@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trane · Records to Get</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f3efe6; --ink: #1b1a17; --muted: #6d675c; --rule: #d6cfbf;
+  --accent: #1f5fa8; --star: #c2401c; --done: #8b8577; --card: #faf7f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121315; --ink: #ece7dc; --muted: #9a9486; --rule: #2c2d31;
+    --accent: #6fa3e0; --star: #ef7a52; --done: #6b675f; --card: #18191c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121315; --ink: #ece7dc; --muted: #9a9486; --rule: #2c2d31;
+  --accent: #6fa3e0; --star: #ef7a52; --done: #6b675f; --card: #18191c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.5 "Newsreader", Georgia, serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+header h1 {
+  font: 600 clamp(44px, 9vw, 76px)/0.95 "Oswald", sans-serif;
+  text-transform: uppercase; letter-spacing: -0.01em; margin: 0;
+}
+header h1 span { color: var(--accent); }
+header p { color: var(--muted); max-width: 52ch; margin: 16px 0 0; }
+.progress { margin: 28px 0 8px; display: flex; align-items: center; gap: 14px;
+  font: 400 14px "Oswald", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bar { flex: 1; height: 4px; background: var(--rule); position: relative; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); transition: width .3s; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
+.filters button {
+  font: 400 13px "Oswald", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  background: none; color: var(--muted); border: 1px solid var(--rule); padding: 5px 12px; cursor: pointer; border-radius: 999px;
+}
+.filters button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+section { margin-top: 48px; }
+section h2 {
+  font: 600 15px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin: 0 0 4px;
+  display: flex; justify-content: space-between;
+}
+section h2 small { font-weight: 400; color: var(--muted); letter-spacing: .08em; }
+section > p.lede { color: var(--muted); font-style: italic; margin: 6px 0 8px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { border-bottom: 1px solid var(--rule); }
+label { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 12px; padding: 14px 0; cursor: pointer; }
+input[type=checkbox] { appearance: none; width: 20px; height: 20px; margin: 4px 0 0; border: 2px solid var(--ink); border-radius: 3px; cursor: pointer; display: grid; place-content: center; }
+input[type=checkbox]:checked { background: var(--ink); }
+input[type=checkbox]:checked::after { content: ""; width: 10px; height: 6px; border: solid var(--bg); border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(1px, -1px); }
+.title { font-weight: 600; font-size: 19px; }
+.artist { font: 400 14px "Oswald", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.year { font: 400 15px "Oswald", sans-serif; color: var(--muted); grid-column: 3; grid-row: 1; }
+.why { grid-column: 2 / 4; color: var(--muted); font-size: 15.5px; }
+.why b { color: var(--ink); font-weight: 600; }
+.tags { grid-column: 2 / 4; display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font: 400 11px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
+.tag.start { border-color: var(--star); color: var(--star); }
+.tag.disk { border-color: var(--accent); color: var(--accent); }
+li.done .title { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--done); }
+li.done .why { opacity: .55; }
+li.hidden { display: none; }
+footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
+code { font-size: 13px; background: var(--card); padding: 1px 5px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Records<br><span>to get</span></h1>
+    <p>Listening path from the classics to the records that lead out toward free jazz. Records found in your Music folder are crossed off automatically. Tick the rest by hand.</p>
+  </header>
+  <div class="progress"><span id="count"></span><div class="bar"><i id="fill"></i></div></div>
+  <div class="filters" role="group" aria-label="Filter">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="todo" aria-pressed="false">Still to get</button>
+    <button data-f="start" aria-pressed="false">Start here</button>
+  </div>
+  <div id="list"></div>
+  <footer>Name new folders <code>Artist__Year__Album</code> in <code>/mnt/media1/Music</code> and they'll be detected here and in the app.</footer>
+</main>
+<script>
+const SECTIONS = [
+  { id: "have", title: "Where you started", lede: "The first four, already on the drive.", items: [
+    { artist: "Charlie Parker et al.", title: "Jazz at Massey Hall", year: 1953, why: "Bebop at full speed. Has <b>“Wee”</b> (rhythm changes) and <b>“Perdido”</b>.", match: ["parker", "massey"] },
+    { artist: "Duke Ellington", title: "Never No Lament (Blanton–Webster Band)", year: 1940, why: "Swing-era composition. <b>“Cotton Tail” ↔ “Wee”</b> and <b>“Perdido” 1942 ↔ 1953</b> come for free.", match: ["ellington", "lament"] },
+    { artist: "Sonny Rollins", title: "Saxophone Colossus", year: 1956, why: "“Blue 7”: thematic improvisation. The first album in the app.", match: ["rollins", "colossus"] },
+    { artist: "Thelonious Monk", title: "Brilliant Corners", year: 1957, why: "Irregular forms, tempo switches, composition pushing against song form.", match: ["monk", "brilliant"] },
+  ]},
+  { id: "found", title: "The foundations", lede: "Gaps in the story the book assumes you know.", items: [
+    { artist: "Miles Davis", title: "Kind of Blue", year: 1959, start: true, why: "Modal jazz: scales instead of chord changes. Pairs with your <b>Alice Coltrane</b>.", match: ["davis", "kind of blue"] },
+    { artist: "John Coltrane", title: "Giant Steps", year: 1960, start: true, why: "Chord changes taken to the limit, which explains why Coltrane then dropped them.", match: ["coltrane", "giant steps"] },
+    { artist: "John Coltrane", title: "My Favorite Things", year: 1961, why: "The modal vamp as a launch pad for spiritual jazz.", match: ["coltrane", "favorite things"] },
+    { artist: "John Coltrane", title: "Live at the Village Vanguard", year: 1962, why: "For <b>“Chasin’ the Trane”</b>: 16 minutes of blues with no piano. Free jazz is close.", match: ["coltrane", "vanguard"] },
+    { artist: "John Coltrane", title: "A Love Supreme", year: 1965, why: "The four-note motif and the modal frame. You know it, but now you'll see how it's built.", match: ["coltrane", "love supreme"] },
+    { artist: "Charles Mingus", title: "Mingus Ah Um", year: 1959, why: "Gospel, blues and Ellington pushed into something rougher.", match: ["mingus", "ah um"] },
+    { artist: "Andrew Hill", title: "Point of Departure", year: 1964, why: "Inside and outside at the same time, with Dolphy.", match: ["hill", "point of departure"] },
+    { artist: "Coleman Hawkins", title: "“Body and Soul” (any compilation)", year: 1939, why: "Pairs with the Ellington “Body and Soul” already on disc 2 of <i>Never No Lament</i>.", match: ["hawkins"] },
+    { artist: "Louis Armstrong", title: "Hot Fives & Sevens (“West End Blues”)", year: 1928, why: "Optional starting point, if you want to begin at the very beginning.", match: ["armstrong"] },
+  ]},
+  { id: "bridges", title: "Bridges out", lede: "One step past the classics. Same player, instrument or problem, a few years later.", items: [
+    { artist: "Sonny Rollins", title: "Our Man in Jazz", year: 1962, start: true, why: "Rollins with Ornette's sidemen Don Cherry and Billy Higgins. ↔ <b>Saxophone Colossus</b>.", match: ["rollins", "our man"] },
+    { artist: "Ornette Coleman", title: "The Shape of Jazz to Come", year: 1959, start: true, why: "“Lonely Woman”, “Peace”: solos growing from the melody, no chord changes. ↔ <b>“Blue 7”</b>.", match: ["ornette", "shape"] },
+    { artist: "Max Roach", title: "We Insist! Freedom Now Suite", year: 1960, start: true, why: "The <i>Colossus</i> drummer four years later, deep in the world Val Wilmer writes about.", match: ["roach", "insist"] },
+    { artist: "Sun Ra", title: "Jazz in Silhouette", year: 1959, start: true, why: "An Ellington-style big band halfway to outer space. ↔ <b>Never No Lament</b>.", match: ["sun ra", "silhouette"] },
+    { artist: "Cecil Taylor", title: "Jazz Advance", year: 1956, why: "Same year as <i>Brilliant Corners</i>. Taylor comes out of Monk and Ellington, already further out.", match: ["taylor", "jazz advance"] },
+    { artist: "Charles Mingus", title: "The Black Saint and the Sinner Lady", year: 1963, why: "Ellington's way of composing for specific players, pushed toward collective chaos.", match: ["mingus", "black saint"] },
+    { artist: "Ornette Coleman", title: "Something Else!!!!", year: 1958, why: "Ornette's most bebop-sounding record: an alto player out of Parker, bending it. ↔ <b>Massey Hall</b>.", match: ["ornette", "something else"] },
+    { artist: "Sonny Rollins", title: "Freedom Suite", year: 1958, why: "Pianoless trio, extended form, and political.", match: ["rollins", "freedom suite"] },
+    { artist: "John Coltrane", title: "Live at Birdland or Crescent", year: 1963, why: "Elvin Jones's polyrhythm: the step between Max Roach and Sunny Murray.", match: ["coltrane", "birdland|crescent"] },
+    { artist: "Steve Lacy", title: "Reflections: Steve Lacy Plays Thelonious Monk", year: 1958, why: "Monk tunes played by a future free player. ↔ <b>Brilliant Corners</b>.", match: ["lacy", "reflections"] },
+    { artist: "Jackie McLean", title: "Let Freedom Ring", year: 1962, why: "A Parker disciple deliberately stepping outside.", match: ["mclean", "freedom ring"] },
+    { artist: "Eric Dolphy", title: "Out to Lunch!", year: 1964, why: "Bebop technique, but the structure has fallen apart.", match: ["dolphy", "lunch"] },
+  ]},
+];
+
+const KEY = "trane-downloads-v1";
+let manual = {};
+try { manual = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+let onDisk = [];
+let filter = "all";
+
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[_\-]+/g, " ");
+const idOf = it => norm(it.artist + " " + it.title).replace(/\W+/g, "-");
+const found = it => onDisk.some(d => it.match.every(m => new RegExp(m).test(d)));
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  let total = 0, done = 0;
+  for (const sec of SECTIONS) {
+    const s = document.createElement("section");
+    const n = sec.items.length;
+    const d = sec.items.filter(it => found(it) || manual[idOf(it)]).length;
+    s.innerHTML = `<h2>${sec.title}<small>${d} / ${n}</small></h2><p class="lede">${sec.lede}</p>`;
+    const ul = document.createElement("ul");
+    for (const it of sec.items) {
+      const id = idOf(it), disk = found(it), checked = disk || !!manual[id];
+      total++; if (checked) done++;
+      const li = document.createElement("li");
+      li.className = (checked ? "done " : "") +
+        ((filter === "todo" && checked) || (filter === "start" && !it.start) ? "hidden" : "");
+      li.innerHTML = `<label>
+        <input type="checkbox" ${checked ? "checked" : ""} ${disk ? "disabled title='Found on the drive'" : ""}>
+        <div><div class="artist">${it.artist}</div><div class="title">${it.title}</div></div>
+        <span class="year">${it.year}</span>
+        <div class="why">${it.why}</div>
+        <div class="tags">${it.start ? '<span class="tag start">Start here</span>' : ""}${disk ? '<span class="tag disk">On the drive</span>' : ""}</div>
+      </label>`;
+      li.querySelector("input").addEventListener("change", e => {
+        manual[id] = e.target.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(manual)); } catch {}
+        render();
+      });
+      ul.appendChild(li);
+    }
+    s.appendChild(ul);
+    list.appendChild(s);
+  }
+  document.getElementById("count").textContent = `${done} of ${total}`;
+  document.getElementById("fill").style.width = `${(100 * done) / total}%`;
+}
+
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+}));
+
+render();
+fetch("/api/owned").then(r => r.json()).then(j => { onDisk = j.folders.map(norm); render(); }).catch(() => {});
+</script>
+</body>
+</html>

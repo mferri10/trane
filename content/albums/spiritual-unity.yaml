@@ -1,0 +1,56 @@
+title: Spiritual Unity
+artist: Albert Ayler Trio
+year: 1964
+dir: Albert_Ayler_Trio__1964__Spiritual_Unity
+companion: true
+blurb: Eight years after Colossus. Same instrument, same head-solos-head shell, no shared time.
+personnel:
+  - Albert Ayler — tenor saxophone
+  - Gary Peacock — bass
+  - Sunny Murray — drums
+recorded: July 10, 1964 · New York · ESP-Disk
+intro: |
+  A companion record here: it's on this page to be heard *against* Saxophone Colossus.
+  Same tenor saxophone, same basic shape (theme, solos, theme), but the grid is gone, and
+  so is the shared tempo. Watch the steadiness curve stay near the floor.
+tracks:
+  - title: "Ghosts: First Variation"
+    id: ghosts-first-variation
+    file: "01 - Ghosts First Variation.mp3"
+    summary: A folk-simple theme, then pure sound. Peacock and Murray move freely around Ayler instead of keeping time.
+    sections:
+      - {id: theme, start: 0, end: 40, label: Theme, kind: head}
+      - {id: ayler, start: 40, end: 165, label: Ayler, kind: sax}
+      - {id: peacock, start: 165, end: 248, label: Peacock, kind: bass}
+      - {id: theme-out, start: 248, end: 313, label: Theme, kind: head}
+    notes:
+      - id: theme
+        t: 0
+        title: A tune a child could sing
+        concepts: [head, quotation]
+        text: |
+          Ayler's "Ghosts" is almost a nursery melody, close to a folk song or a hymn. Like
+          "Blue 7", a deliberately simple theme. What happens to it next is the opposite
+          of Rollins.
+      - id: no-timekeeper
+        t: 40
+        title: Nobody is keeping time
+        concepts: [pulse, swing-feel]
+        text: |
+          Look at the steadiness curve: near zero for the whole track. Sunny Murray plays
+          washes and flurries, with no ride pattern and no "1". There's a strong *pulse*,
+          you feel the motion, but no tempo to tap your foot to.
+      - id: peacock
+        t: 165
+        title: Peacock, not walking
+        concepts: [rhythm-section]
+        text: |
+          The bass solo. Even behind Ayler, Peacock wasn't walking four to the bar. He plays
+          melodic lines as an equal voice. The rhythm section has stopped being a section.
+      - id: theme-back
+        t: 248
+        title: The theme returns
+        concepts: [head]
+        text: |
+          The shell is still head-solos-head, the same container as Colossus. Ayler kept the
+          frame and changed everything inside it.

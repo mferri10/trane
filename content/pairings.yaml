@@ -1,0 +1,43 @@
+- id: time-vs-pulse
+  title: Keeping time vs. pulse
+  concept: pulse
+  years: 1956 → 1964
+  question: Both drummers are free. What is each one free *from*?
+  a: {album: saxophone-colossus, track: st-thomas, start: 185, end: 255, label: Max Roach, St. Thomas}
+  b: {album: spiritual-unity, track: ghosts-first-variation, start: 40, end: 105, label: Sunny Murray, Ghosts}
+  text: |
+    Look at both steadiness curves first: they're both low. Roach is playing across the beat
+    just as freely as Murray. The difference is at **3:49** in clip A. Rollins and the band
+    come crashing back in exactly on bar 1 of a 16-bar chorus, and the curve jumps straight
+    to the top. Roach was counting the whole time.
+
+    Murray isn't counting anything, and there's no bar 1 to return to. Then just listen.
+    Both are full of forward motion. That motion without a countable beat is what "pulse"
+    means in free jazz.
+
+- id: theme-as-material
+  title: The theme as raw material
+  concept: thematic-improvisation
+  years: 1956 → 1964
+  question: Two simple themes. How does each player get from the melody to the solo?
+  a: {album: saxophone-colossus, track: blue-7, start: 44, end: 110, label: Rollins, Blue 7}
+  b: {album: spiritual-unity, track: ghosts-first-variation, start: 0, end: 70, label: Ayler, Ghosts}
+  text: |
+    Both tunes are deliberately plain. Rollins develops his by **logic**: fragments of the
+    theme are repeated, shifted and recombined inside the 12-bar form. Ayler develops his by
+    **intensity**: the melody's feeling is kept while the sound itself (pitch, vibrato,
+    timbre) is stretched until it tears. Rollins showed that a solo could rest on its own
+    material. Ayler let the material carry everything.
+
+- id: who-holds-the-floor
+  title: Who's holding the floor?
+  concept: rhythm-section
+  years: 1956 → 1964
+  question: Is the bass serving the band, or is it a voice in the conversation?
+  a: {album: saxophone-colossus, track: blue-7, start: 0, end: 44, label: Doug Watkins, Blue 7}
+  b: {album: spiritual-unity, track: ghosts-first-variation, start: 165, end: 230, label: Gary Peacock, Ghosts}
+  text: |
+    Watkins walks: four even notes per bar, spelling out the blues so clearly you could
+    learn the form from him alone. Peacock, eight years later, plays the bass as a melody
+    instrument. No walking, no form to spell out. The jobs of the rhythm section dissolve,
+    and every player becomes a soloist all the time.

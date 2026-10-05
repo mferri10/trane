@@ -1,0 +1,292 @@
+title: Saxophone Colossus
+artist: Sonny Rollins
+year: 1956
+dir: Sonny_Rollins__1956__Saxophone_Colossus
+blurb: The record where a hard-bop saxophonist starts treating a solo as a composition.
+personnel:
+  - Sonny Rollins — tenor saxophone
+  - Tommy Flanagan — piano
+  - Doug Watkins — bass
+  - Max Roach — drums
+recorded: June 22, 1956 · Van Gelder Studio, Hackensack NJ · Prestige
+intro: |
+  Four days after this session, Clifford Brown, Roach's co-leader and Rollins's bandmate,
+  died in a car crash. What survives from that June day is the clearest statement of where
+  mid-50s jazz was heading.
+
+  The key idea is in "Blue 7": a solo built from its theme's own material instead of a run
+  through the chords. Once a solo can hold together that way, the chord changes become
+  optional. That's Ornette's move, three years later. Listen here for the moment the form
+  stops being a cage and becomes a choice.
+
+  **About the markers:** the timings were placed from audio analysis (texture, beat
+  tracking, chorus boundaries), not by ear. Most should be within a few seconds. Use
+  **Edit** to nudge any that are off.
+
+tracks:
+  - title: St. Thomas
+    file: "01 st. thomas.mp3"
+    summary: A Caribbean folk tune turned into a calypso. Then Roach solos, and the band comes back swinging.
+    form:
+      id: form
+      name: 16-bar song form
+      key: C major
+      bars: 16
+      perRow: 4
+      beatsPerBar: 4
+      anchor: 18.88
+      before: Drum intro
+    sections:
+      - {id: intro, start: 0, end: 18.9, label: Drum intro, kind: drums}
+      - {id: head, start: 18.9, end: 90.5, label: Head ×2, kind: head}
+      - {id: rollins1, start: 90.5, end: 150, label: Rollins, kind: sax}
+      - {id: drums, start: 150, end: 228.6, label: Roach, kind: drums}
+      - {id: rollins2, start: 228.6, end: 296.8, label: Rollins swings, kind: sax}
+      - {id: piano, start: 296.8, end: 364.5, label: Flanagan, kind: piano}
+      - {id: headout, start: 364.5, end: 406, label: Head, kind: head}
+    notes:
+      - id: calypso
+        t: 0.7
+        title: Calypso, not swing
+        concepts: [calypso]
+        text: |
+          Roach alone, setting up the groove. The eighth notes are even, not swing's
+          long-short, and the accents fall off the beat. Eight bars of this before the tune
+          starts.
+      - id: grid-starts
+        t: 18.9
+        title: The grid starts
+        concepts: [chorus, head]
+        text: |
+          Melody in. Watch the grid: **16 bars**, four rows of four. The melody goes round
+          twice. Every solo after this is the same 16-bar loop going round again. Try to
+          feel bar 1 arriving.
+      - id: rollins-sparse
+        t: 90.5
+        title: Rollins starts with almost nothing
+        concepts: [space, thematic-improvisation]
+        text: |
+          Listen to how little he plays at first: short, percussive figures with rests
+          between them, more rhythm than melody. Bebop soloists usually came in at full
+          throttle. This is the opposite.
+      - id: roach-solo
+        t: 150
+        title: Roach solos and keeps the form
+        concepts: [melodic-drumming, pulse]
+        text: |
+          The band drops out. Watch the **steadiness** curve: it dips, because Roach plays
+          across the beat and varies the density. But follow the grid. When Rollins comes
+          back in at about 3:49, he lands right on a chorus line. Roach kept the 16-bar form
+          in his head the whole time.
+      - id: swing-now
+        t: 228.6
+        title: Back in, and the feel has changed
+        concepts: [swing-feel, pulse]
+        text: |
+          The steadiness curve jumps to the top and stays there for over two minutes. Listen
+          for the bass walking four even notes per bar and the ride cymbal on top. The
+          calypso has become **swing**. Same tune, same form, different groove.
+      - id: flanagan
+        t: 296.8
+        title: Flanagan's turn
+        concepts: [rhythm-section]
+        text: |
+          The sax drops out and the texture thins: piano, bass, drums. Flanagan's lines are
+          light and bebop-rooted. Notice how much you can hear the bass now.
+      - id: head-out
+        t: 364.5
+        title: Head out
+        concepts: [head]
+        text: The melody returns, once through, and it's over. Head → solos → head.
+
+  - title: You Don't Know What Love Is
+    file: "02 you don't know what love is.mp3"
+    summary: A slow ballad where the beat floats. Phrasing, tone and timing carry everything.
+    sections:
+      - {id: ballad, start: 0, end: 390, label: Ballad, kind: sax}
+    notes:
+      - id: floating
+        t: 0
+        title: A floating beat
+        concepts: [ballad, pulse]
+        text: |
+          Look at the steadiness curve for the whole track: mostly low. At ballad tempo the
+          beat stretches and breathes. A 1941 pop song by Gene de Paul and Don Raye, played
+          as if Rollins were singing it.
+      - id: steady-stretch
+        t: 280
+        title: The time firms up
+        concepts: [pulse, rhythm-section]
+        text: |
+          The analysis shows the one stretch where the tempo locks steady for about 40
+          seconds. Hear how the music changes character when everyone agrees on the beat.
+        approx: true
+
+  - title: Strode Rode
+    file: "03 strode rode.mp3"
+    summary: Fast hard bop. Partway through, piano and drums vanish and Rollins duets with the bass.
+    sections:
+      - {id: head, start: 0, end: 44, label: Head, kind: head}
+      - {id: solos, start: 44, end: 112.5, label: Rollins, kind: sax}
+      - {id: duet, start: 112.5, end: 156, label: Sax + bass, kind: bass}
+      - {id: solos2, start: 156, end: 270, label: Solos, kind: piano}
+      - {id: headout, start: 270, end: 315, label: Head, kind: head}
+    notes:
+      - id: hardbop
+        t: 0
+        title: Hard bop at speed
+        concepts: [changes]
+        text: |
+          Rollins's own tune, fast and angular. I haven't verified the exact form for this
+          one, so no grid here. If you count it out, tell me and I'll add it.
+      - id: duet
+        t: 112.5
+        title: Piano and drums drop out
+        concepts: [rhythm-section]
+        text: |
+          The cymbals vanish from the spectrum here. For roughly two choruses it's just
+          tenor and bass. Without the piano fixing the chords, the harmony suddenly feels
+          open. A year later Rollins recorded whole albums with no piano (*Way Out West*),
+          and Ornette's pianoless quartet followed.
+
+  - title: Moritat
+    file: "04 moritat.mp3"
+    summary: '"Mack the Knife" from The Threepenny Opera, played deadpan. Every solo is cut to the 16-bar form.'
+    form:
+      id: form
+      name: 16-bar song form
+      bars: 16
+      perRow: 4
+      beatsPerBar: 2
+      anchor: 0.6
+    sections:
+      - {id: head, start: 0.6, end: 45.6, label: Head, kind: head}
+      - {id: rollins1, start: 45.6, end: 230.7, label: Rollins, kind: sax}
+      - {id: piano, start: 230.7, end: 342.9, label: Flanagan, kind: piano}
+      - {id: rollins2, start: 342.9, end: 390.9, label: Rollins, kind: sax}
+      - {id: drums, start: 390.9, end: 437, label: Roach, kind: drums}
+      - {id: bass, start: 437, end: 509.8, label: Watkins, kind: bass}
+      - {id: headout, start: 509.8, end: 603, label: Head, kind: head}
+    notes:
+      - id: weill
+        t: 0.6
+        title: Kurt Weill, 1928
+        concepts: [quotation, chorus]
+        text: |
+          "Mack the Knife", from Brecht and Weill's *Threepenny Opera*, a hit for Louis
+          Armstrong just before this session. The form is a simple **16 bars**. Watch the
+          grid: every solo is cut exactly to it.
+      - id: roach-two
+        t: 390.9
+        title: Roach, exactly two choruses
+        concepts: [melodic-drumming, chorus]
+        text: |
+          Roach solos for two complete 16-bar choruses, and the bass comes in right on the
+          line. The drum solo isn't time off from the form. It's played *inside* it.
+      - id: watkins
+        t: 437
+        title: Watkins's bass solo
+        concepts: [rhythm-section]
+        text: Three choruses of Doug Watkins, with the drums dropping to near silence.
+      - id: head-out
+        t: 509.8
+        title: Head out
+        concepts: [head]
+        text: The melody returns, and Rollins winks his way out.
+
+  - title: Blue 7
+    file: "05 blue 7.mp3"
+    summary: The track Gunther Schuller wrote about. A 12-bar blues where the solo grows from the theme itself.
+    form:
+      id: form
+      name: 12-bar blues
+      key: B♭
+      bars: 12
+      perRow: 4
+      beatsPerBar: 4
+      anchor: 0.5
+      chords: [B♭7, E♭7, B♭7, B♭7, E♭7, E♭7, B♭7, B♭7, F7, E♭7, B♭7, F7]
+      chordsNote: The basic blues map. The band decorates it heavily.
+    sections:
+      - {id: bass-intro, start: 0, end: 44.2, label: Bass alone, kind: bass}
+      - {id: theme, start: 44.2, end: 65.8, label: Theme, kind: head}
+      - {id: rollins1, start: 65.8, end: 173.8, label: Rollins, kind: sax}
+      - {id: piano, start: 173.8, end: 245, label: Flanagan, kind: piano}
+      - {id: drums, start: 245, end: 385.4, label: Roach, kind: drums}
+      - {id: rollins2, start: 385.4, end: 492.4, label: Rollins, kind: sax}
+      - {id: bass, start: 492.4, end: 558.1, label: Watkins, kind: bass}
+      - {id: trade, start: 558.1, end: 643, label: Rollins + Roach, kind: sax}
+      - {id: outro, start: 643, end: 678, label: Bass alone, kind: bass}
+    notes:
+      - id: bass-alone
+        t: 0.5
+        title: Hear the blues before anyone plays it
+        concepts: [blues, chorus]
+        text: |
+          Two choruses of Doug Watkins alone. The spectrum confirms it's just bass until about
+          0:40. This is the best moment in the record to learn the 12-bar shape. Follow the
+          grid and listen for **bar 5**, where the harmony lifts to E♭.
+      - id: theme
+        t: 44.2
+        title: A lopsided little theme
+        concepts: [thematic-improvisation, head]
+        text: |
+          Drums enter and Rollins plays the theme. It's short, oddly shaped and bluesy, built
+          around a tritone (D against A♭). It's not much of a tune, and that's the point.
+          Everything that follows grows from it.
+      - id: chewing
+        t: 70
+        title: Listen to him work the motif
+        concepts: [thematic-improvisation, space]
+        text: |
+          This is what Schuller's essay is about. Instead of running the chords, Rollins
+          keeps going back to fragments of the theme: repeating them, moving them to a
+          different spot in the bar, turning them around, leaving gaps. Compare it in your
+          head to Parker at Massey Hall, where the line *is* the harmony. Here the line is
+          the theme.
+      - id: flanagan
+        t: 173.8
+        title: Flanagan, the contrast
+        concepts: [rhythm-section, changes]
+        text: |
+          The piano solo is fine conventional bebop: lines that follow the changes. Hearing it
+          right after Rollins makes Rollins's method stand out.
+      - id: roach
+        t: 245
+        title: Roach, composing on drums
+        concepts: [melodic-drumming, pulse]
+        text: |
+          A long drum solo, over two minutes. The **steadiness** curve collapses here, the
+          deepest valley in the track: Roach is playing across and against the beat, not
+          marking it. Yet when Rollins re-enters at about 6:25, it's right on a chorus line.
+          The form never left Roach's head. Listen for short figures that he repeats and
+          develops, the same idea as Rollins's solo, on drums.
+      - id: rollins-again
+        t: 385.4
+        title: Back to the material
+        concepts: [thematic-improvisation]
+        text: |
+          Schuller's larger point: the second solo goes back to the theme's ideas, so the
+          whole eleven minutes hangs together like a composition rather than a string of
+          solos.
+      - id: watkins
+        t: 492.4
+        title: Bass solo
+        concepts: [rhythm-section]
+        text: |
+          Three choruses of Watkins, almost alone, starting and ending exactly on chorus
+          lines (8:12 to 9:18).
+      - id: exchanges
+        t: 558.1
+        title: Rollins and Roach trade
+        concepts: [trading]
+        text: |
+          The texture alternates between horn-heavy and drum-heavy stretches: sax and drums
+          trading phrases inside the form, then the theme.
+      - id: frame
+        t: 643
+        title: Bass alone, like the start
+        concepts: [chorus]
+        text: |
+          The track ends as it began, with Watkins alone. That frame is a compositional
+          choice, and it makes the blowing session feel like a designed piece.

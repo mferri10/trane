@@ -1,0 +1,172 @@
+- id: chorus
+  name: The chorus
+  short: One complete pass through the tune's structure. A jazz performance is a chain of them.
+  body: |
+    Almost everything before free jazz rests on one invisible object: the **form**, a fixed
+    number of bars with a fixed chord sequence. A *chorus* is one trip through it. The band
+    plays the melody for a chorus or two, then each soloist takes choruses over the same loop,
+    then the melody comes back.
+
+    Nobody announces chorus boundaries, but everyone on the bandstand is counting them. That
+    shared count lets four people improvise and still land together.
+  listen: Watch the grid and try to feel bar 1 coming back. After a few choruses you'll sense it without looking.
+  later: Ornette Coleman's quartet dropped the fixed chorus and let solos run as long as the idea lasted. You only hear that freedom once you've felt the loop it escapes.
+
+- id: blues
+  name: The 12-bar blues
+  short: Twelve bars in three lines of four. The most-played form in jazz.
+  body: |
+    The basic map is three lines of four bars:
+
+    - **Bars 1–4**: home chord (I).
+    - **Bar 5**: the harmony lifts to the IV chord. This is the easiest landmark to hear, a
+      sudden change of colour.
+    - **Bars 7–8**: back home.
+    - **Bars 9–10**: tension (V, then IV).
+    - **Bars 11–12**: home, then a turnaround that pushes you into the next chorus.
+
+    Jazz players decorate this map heavily, but the landmarks survive.
+  listen: Count along with the grid and wait for bar 5. That lift is the blues breathing.
+  later: Coltrane's "Chasin' the Trane" is a 12-bar blues stretched to 16 minutes until the form nearly disappears.
+
+- id: head
+  name: Head, solos, head
+  short: The standard arrangement. Melody, a string of solos, melody again.
+  body: |
+    The *head* is the composed melody. The usual shape is head → solos → head, with the
+    solos sometimes ending in exchanges with the drummer. It's a container that's almost
+    invisible once you know it, which is exactly why composers like Monk and Mingus started
+    bending it.
+  listen: Notice how the return of the head feels like coming home, even after ten minutes.
+  later: Ayler kept the head-solos-head shell on Spiritual Unity, but the solos inside it are pure sound and energy.
+
+- id: changes
+  name: Playing the changes
+  short: Improvising by navigating the chord sequence, chord by chord.
+  body: |
+    *Changes* means chord changes. The bebop ideal (Parker, Gillespie, Powell) is to spell
+    out each chord as it flies past, at speed, with melodic logic. The solo is a path through
+    the harmony. This is what "running the changes" means, and it's what Massey Hall sounds
+    like.
+  listen: In a bebop solo the lines rarely rest. They're tracing harmony in real time.
+  later: Free jazz is often described as "playing without changes". Not playing badly, just without that map.
+
+- id: thematic-improvisation
+  name: Thematic improvisation
+  short: Building a solo by developing the tune's own melody instead of running the chords.
+  body: |
+    In 1958 Gunther Schuller published "Sonny Rollins and the Challenge of Thematic
+    Improvisation", using **"Blue 7"** as its example. His point: most jazz solos are strings
+    of ideas over the chords. Rollins instead takes fragments of the theme and *develops*
+    them: repeats them, shifts them in the bar, turns them around, shortens and stretches them.
+    It's composition in real time.
+
+    Once the theme's material can hold a solo together, the chord changes become optional.
+    That door leads straight to Ornette Coleman.
+  listen: When you hear a short figure come back changed (higher, lower, displaced, chopped), that's the technique.
+  later: Ornette's solos on The Shape of Jazz to Come grow out of the melody with no chord sequence underneath.
+
+- id: swing-feel
+  name: Swing feel
+  short: Walking bass, ride cymbal, and eighth notes played long-short.
+  body: |
+    Three things make swing:
+
+    - The **bass walks**: four even notes per bar, outlining the harmony.
+    - The **ride cymbal** plays *ding, ding-a ding*.
+    - Eighth notes are uneven, long-short, with weight on beats 2 and 4.
+
+    The result is a steady, forward-leaning 4/4 that everyone locks onto.
+  listen: Find the bass. Four notes per bar, never stopping. Then find the cymbal on top.
+  later: Sunny Murray (with Ayler) removed the ride pattern and the walking. You can feel the energy, but there's no "1" to find.
+
+- id: calypso
+  name: Calypso and straight eighths
+  short: An even, Caribbean groove instead of swing's long-short lilt.
+  body: |
+    St. Thomas comes from a Caribbean folk song. Rollins's mother's family came from the US
+    Virgin Islands. Its groove uses **straight eighths** (even subdivisions) and syncopated
+    accents, not swing's long-short pattern. Switching between calypso and swing inside a
+    tune was a fresh idea in 1956.
+  listen: Tap your foot to the drum intro, then later to a swinging section. The subdivision feels different.
+  later: Rhythms from outside swing (Afro-Caribbean, North African, Indian) became central in spiritual jazz. Think Pharoah Sanders and Alice Coltrane.
+
+- id: melodic-drumming
+  name: Melodic drumming
+  short: Max Roach's drum solos are shaped like compositions, with motifs and phrases.
+  body: |
+    Before Roach, a drum solo was often a burst of fills. Roach builds solos from **small
+    rhythmic cells** that he repeats and develops, and he plays the tuned drums almost as
+    pitches. Often he keeps the tune's form in his head the whole time, so the band can come
+    back in exactly on bar 1.
+  listen: Listen for one figure that keeps coming back in different places on the kit.
+  later: Roach went on to Freedom Now Suite (1960), and his solo-drum work prefigures Milford Graves and Andrew Cyrille.
+
+- id: pulse
+  name: Time, meter and pulse
+  short: Swing keeps a countable beat. Free jazz often keeps energy without one.
+  body: |
+    Three different things:
+
+    - **Meter**: the beat grouped into bars (4/4), which is what the grid shows.
+    - **Time**: a steady tempo everyone agrees on.
+    - **Pulse**: a felt forward motion, which can exist without either.
+
+    The *steadiness* curve under the waveform measures how stable the dominant tempo is.
+    Swing sits near the top. A drum solo that plays across the beat dips. Ayler's trio
+    hovers near the bottom: lots of motion, no shared tempo.
+  listen: Compare a steady stretch and a dipped stretch of the curve. Can you still tap your foot in both?
+  later: Sunny Murray and Milford Graves are the key figures of "pulse without time".
+
+- id: space
+  name: Space and silence
+  short: Rests are part of the phrase. What's left out shapes what's played.
+  body: |
+    Rollins is famous for leaving holes. He plays a short figure, waits, and answers it.
+    Bebop solos tend to fill every bar. Rollins treats silence like a conversational pause,
+    which makes the next idea land harder. It's also very funny sometimes.
+  listen: Notice the gaps. Count how long he waits before answering himself.
+
+- id: rhythm-section
+  name: The rhythm section
+  short: Piano, bass and drums, and their jobs.
+  body: |
+    In a 1950s group the roles are clear:
+
+    - The **bass** provides harmony plus time (walking).
+    - The **drums** provide time plus colour and punctuation.
+    - The **piano** *comps*, dropping chords to support the soloist.
+
+    When the piano drops out (stroll), the music opens up. When the bass or drums solo, the
+    others keep the form going around them.
+  listen: During a solo, focus on one rhythm-section player at a time.
+  later: Pianoless bands (Rollins's 1957 trio, Ornette's quartet) were a first step to freedom. Without a piano locking down chords, the harmony floats.
+
+- id: trading
+  name: Trading
+  short: Soloist and drummer alternate short phrases, usually four or eight bars each.
+  body: |
+    Near the end of a tune, the horn and drums often *trade fours*: four bars horn, four
+    bars drums, and so on. It's a conversation inside the form, and both sides must keep
+    perfect count.
+  listen: Follow the grid. The swaps happen on row boundaries.
+
+- id: ballad
+  name: The ballad
+  short: Slow songs where tempo can float (rubato) and phrasing matters most.
+  body: |
+    At ballad tempo the beat can stretch or vanish (*rubato*). Rollins treats ballads as
+    songs with words. He has said he learns the lyrics. Tone, vibrato and placement carry
+    the meaning more than speed.
+  listen: Hear how far behind or ahead of the beat he places each phrase.
+  later: Spiritual jazz often lives in this suspended, rubato time. Think of Alice Coltrane's harp intros.
+
+- id: quotation
+  name: Pop songs and irony
+  short: Jazz players reshaping show tunes and pop hits, often with a raised eyebrow.
+  body: |
+    "Moritat" is "Mack the Knife", from Kurt Weill and Bertolt Brecht's *Threepenny Opera*
+    (1928). Louis Armstrong had just had a hit with it. Rollins loved unlikely material and
+    played it with deadpan humour. Taking popular material and transforming it is a jazz
+    tradition from the start.
+  later: Ayler built tunes from marches, hymns and folk melodies, the same instinct pushed to ecstasy.
