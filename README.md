@@ -1,0 +1,158 @@
+# Trane
+
+A self-hosted listening app for working backwards from free jazz to what came before it:
+bebop, hard bop and modal jazz. It plays albums from the local music library and shows what
+to listen for as the music plays: the form grid, a click track, who is playing, how steady
+the beat is, and listening notes linked to short concept explanations. **Pairings** set a
+1950s clip against a free-jazz clip that answers it.
+
+Served over the tailnet at **http://jellyfin:7070**. No Docker, no cloud.
+Designed for the phone first.
+
+## Running it
+
+```sh
+systemctl --user status trane      # systemd user service, starts at boot
+systemctl --user restart trane     # after changing Python code
+journalctl --user -u trane -f      # logs
+```
+
+Content (YAML) is re-read on every request, so editing annotations doesn't need a restart.
+Frontend files are static, so a browser reload is enough.
+
+To run by hand: `uv run python -m trane.server` (env: `TRANE_PORT`, default 7070;
+`TRANE_HOST`, default 0.0.0.0; `TRANE_MUSIC`, default `/mnt/media1/Music`).
+
+## Layout
+
+```
+trane/
+  server.py       Starlette app: JSON API, audio streaming (range requests), static files
+  content.py      loads content/*.yaml and merges in browser edits (data/overrides.json)
+  analyze.py      precomputes per-track audio analysis → data/analysis/<album>/<track>.json
+content/
+  albums/*.yaml   one file per album: tracks, form, sections, listening notes
+  concepts.yaml   concept cards (chorus, blues, pulse, thematic improvisation…)
+  pairings.yaml   A/B clip comparisons across albums
+data/
+  analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
+  overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
+web/
+  index.html, app.js, app.css   the app (vanilla JS module, hash routing, no build step)
+  downloads.html                checklist of records to get, auto-ticked from the Music folder
+```
+
+Music lives in `/mnt/media1/Music`, one folder per album named `Artist__Year__Album`, mixed
+in with plenty of non-jazz. Albums only appear in the app once they have a YAML file in
+`content/albums/`.
+
+### Routes
+
+| Path | What |
+|---|---|
+| `/` | home: albums, pairings, companions, concepts |
+| `/#/album/<id>` | album page with intro, personnel and track list |
+| `/#/album/<id>/<track>?t=90` | listening view, optionally starting at a time |
+| `/#/pair/<id>` | pairing view |
+| `/downloads` | records-to-get checklist |
+| `/api/library`, `/api/album/<id>`, `/api/analysis/<album>/<track>` | JSON |
+| `POST /api/edit/<album>/<track>/<item>` | saves `t` / `start` / `anchor` / `beatsPerBar` |
+| `/api/owned` | folder names in the Music library, used by `/downloads` |
+
+## Audio analysis
+
+`analyze.py` uses librosa to produce, per track:
+
+- **peaks**: the waveform.
+- **beats**: the beat tracker's output. This drives the form grid and the click.
+- **pulse** ("steadiness of beat"): how stable the dominant tempo is over a 12 s window, with
+  half and double time treated as the same tempo. Calibrated on this library:
+  Rollins swinging sits around 0.95–1.0, Ayler's trio around 0.1–0.4, and drum solos that
+  play across the beat dip in between. An earlier autocorrelation-sharpness version was
+  dropped: it scored dense, steady swing lower than it should and couldn't separate it from
+  free playing.
+- **percussive / energy / boundaries**: texture curves and candidate section boundaries.
+
+Run `uv run python -m trane.analyze` after adding an album (it only does missing tracks), or
+`… -m trane.analyze blue-7` to force one. It takes about 15 s per track.
+
+**How annotations get placed.** The model can't hear the audio. Section and note times were
+placed by reading the analysis: energy per frequency band shows when it's bass alone, when
+the cymbals vanish, or when a drum solo starts. Chorus boundaries come from the beat grid.
+Where these cross-check, they agree to about a second. Anything else is approximate and
+meant to be nudged in Edit mode. The scratch scripts used for this (`bands.py`, `peek.py`)
+lived in the session scratchpad. They're worth promoting to `trane/tools/` before writing the
+next album.
+
+## Content schema (album YAML)
+
+```yaml
+title: Saxophone Colossus
+artist: Sonny Rollins
+year: 1956
+dir: Sonny_Rollins__1956__Saxophone_Colossus   # folder in the Music library
+companion: false        # true = shown under "Companions" (heard against a main album)
+blurb / recorded / personnel / intro            # intro is light markdown (**b**, *i*, - lists)
+tracks:
+  - title: Blue 7
+    file: "05 blue 7.mp3"
+    id: blue-7          # optional, defaults to a slug of the title
+    summary: …
+    form:               # optional, enables the grid + click
+      id: form
+      name: 12-bar blues
+      key: B♭
+      bars: 12
+      perRow: 4
+      beatsPerBar: 4    # tracked beats per bar (use 2 if the tracker counted half notes)
+      anchor: 0.5       # time of bar 1, chorus 1
+      before: Drum intro   # label shown before the anchor
+      chords: [B♭7, …]  # optional, one per bar
+    sections:           # coloured strip; kind ∈ sax | piano | bass | drums | head
+      - {id: piano, start: 173.8, label: Flanagan, kind: piano}
+    notes:
+      - {id: theme, t: 44.2, title: …, concepts: [thematic-improvisation], text: …}
+```
+
+A section ends where the next one starts. Every note, section and form needs an `id`,
+because that's the key Edit mode saves against.
+
+## Known gaps
+
+- **Strode Rode** and **You Don't Know What Love Is** have no form grid. Their forms weren't
+  verified.
+- **Moritat's** grid assumes the tracker counted half notes (`beatsPerBar: 2`). Check it with
+  the click.
+- Edit mode and the click track haven't been exercised in a real browser yet. The save
+  endpoint has been tested directly.
+- Audio playback from the phone is untested. Lock-screen controls are wired up through the
+  Media Session API.
+- The beat grid snaps to the tracked beats. If the tracker drifts inside a section, the grid
+  drifts with it. There's no per-section re-anchoring yet.
+
+## Next steps
+
+1. **Listen and correct.** Go through *Saxophone Colossus* with the click on. Fix anchors and
+   markers in Edit mode, then commit `data/overrides.json`. This also shows how good the
+   analysis-first approach really is.
+2. **Brilliant Corners**, with *Ahmed: Play Monk* (already on the drive) as companion. Topics:
+   the irregular-length theme, the double-tempo switch (the steadiness and tempo curves
+   should show it clearly), Monk's use of space, and Rollins appearing again.
+3. **Massey Hall + Never No Lament** as one unit. The free pairings are already on disk:
+   "Cotton Tail" (1940) ↔ "Wee" (1953) on rhythm changes, and "Perdido" 1942 ↔ 1953.
+   Main topics: playing the changes, contrafacts, swing → bebop.
+4. **New downloads, in priority order:** *Our Man in Jazz*, *The Shape of Jazz to Come*,
+   *Kind of Blue*, *Giant Steps*, *We Insist!*, *Jazz in Silhouette*. See `/downloads` for
+   the full list. Each needs a YAML file plus an analysis run.
+5. **Features worth adding:**
+   - Promote the band/texture scripts into `trane/tools/` and add an "instrument activity"
+     lane (bass-only, cymbals, horn) to the timeline. It's the evidence the notes are based
+     on, so it should be visible.
+   - Per-section form overrides (re-anchor after a drum solo, change form mid-track).
+   - Modal/vamp view for *Kind of Blue* and Coltrane, where a single scale or chord colours
+     a whole section instead of a chord per bar.
+   - A tempo view to show tempo switches (*Brilliant Corners*) and the tempo vanishing in
+     free playing.
+   - Concept "threads": follow one idea (the drummer's role, the bass's job) across albums
+     in date order.
+   - Cache the library on the phone for flaky connections.
