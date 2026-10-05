@@ -1,0 +1,39 @@
+# The truth set. Audio paths are relative to TRANE_MUSIC (default /mnt/media1/Music).
+# style drives the per-style report. Dataset keys name the entries in each dataset.
+tracks:
+  - id: blue-7
+    audio: Sonny_Rollins__1956__Saxophone_Colossus/05 blue 7.mp3
+    style: medium blues
+    wjazzd: [379, 380, 381]
+    jsd: SonnyRollins_BlueSeven_Orig
+    jaah: blue_7
+  - id: st-thomas
+    audio: Sonny_Rollins__1956__Saxophone_Colossus/01 st. thomas.mp3
+    style: calypso to swing
+    wjazzd: [385, 386]
+    jsd: SonnyRollins_St.Thomas_Orig
+    jaah: st_thomas
+  - id: so-what
+    audio: Miles_Davis__1959__Kind_of_Blue/01. So What.mp3
+    style: modal
+    wjazzd: [323, 233, 48]
+    jsd: MilesDavis_SoWhat_Orig
+  - id: giant-steps
+    audio: John_Coltrane__1959__Giant_Steps/01 giant steps.mp3
+    style: fast swing
+    wjazzd: [222, 223]
+    jsd: JohnColtrane_GiantSteps_Orig
+    jaah: giant_steps
+  - id: mr-pc
+    audio: John_Coltrane__1959__Giant_Steps/07 mr. p.c..mp3
+    style: fast swing
+    wjazzd: [226]
+    jsd: JohnColtrane_Mr.P.C._Orig
+  - id: ghosts
+    audio: Albert_Ayler_Trio__1964__Spiritual_Unity/01 - Ghosts First Variation.mp3
+    style: free
+    taps: true
+  - id: brilliant-corners
+    audio: Thelonious_Monk__1957__Brilliant_Corners/01. Thelonious Monk - Brilliant Corners.mp3
+    style: irregular form
+    taps: true

@@ -2,3 +2,6 @@
 __pycache__/
 data/analysis/
 *.log
+
+# bench outputs: datasets, stems, predictions
+data/bench/

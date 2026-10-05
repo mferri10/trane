@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trane bench taps</title>
+<style>
+  :root { --bg:#faf8f4; --fg:#1c1b19; --mut:#6d6a63; --line:#ddd8cf; --acc:#b4532a; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161513; --fg:#ece8e1; --mut:#9a958c; --line:#34312c; --acc:#e0794a; --card:#1f1d1a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui, sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:20px; margin:4px 0 12px; }
+  h2 { font-size:17px; margin:0 0 6px; }
+  p, li { color:var(--mut); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin:0 0 14px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .tabs button { flex:1; min-width:120px; }
+  button { font:inherit; padding:9px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+  button.on { border-color:var(--acc); color:var(--acc); font-weight:600; }
+  .tap { width:100%; height:120px; font-size:22px; font-weight:700; background:var(--acc); color:#fff; border:0; touch-action:manipulation; user-select:none; }
+  audio { width:100%; margin:8px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { border-top:1px solid var(--line); padding:6px 4px; vertical-align:middle; }
+  select { font:inherit; padding:4px; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:6px; max-width:100%; }
+  .small { font-size:13px; padding:4px 8px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .ok { color:#3c8a4a; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trane bench: ear truth</h1>
+  <p>Four short tasks, about 15 minutes. Use headphones, not Bluetooth. Start with the calibration.</p>
+  <div class="tabs" id="tabs"></div>
+  <section id="view"></section>
+</main>
+<script type="module">
+const TASKS = {
+  calib: { title: "1 · Calibrate" },
+  ghosts: { title: "2 · Ghosts", track: "ghosts",
+    help: "Tap once each time something new starts: the theme, a solo, the bass taking over, the theme coming back. After the track, label each tap. Nudge it if it is late.",
+    button: "Something new starts",
+    fields: [["what", ["theme", "sax solo", "bass solo", "drums solo", "collective", "other"]]] },
+  bc: { title: "3 · Brilliant Corners", track: "brilliant-corners",
+    help: "Tap bar 1 of every chorus, theme choruses included. Skip a chorus you are not sure of. After the track, label each tap: who leads and whether the chorus is slow or double tempo. Tick 'unsure' when in doubt.",
+    button: "Bar 1 of a chorus",
+    fields: [["who", ["theme", "alto (Henry)", "tenor (Rollins)", "piano (Monk)", "bass (Pettiford)", "drums (Roach)"]], ["tempo", ["slow", "double"]]] },
+  ab: { title: "4 · St. Thomas A/B" },
+};
+let lag = Number(localStorage.getItem("lag") || 0);
+const $ = (s, el = document) => el.querySelector(s);
+const tabs = $("#tabs"), view = $("#view");
+for (const [k, t] of Object.entries(TASKS)) {
+  const b = document.createElement("button"); b.textContent = t.title; b.dataset.k = k;
+  b.onclick = () => show(k); tabs.append(b);
+}
+async function save(task, data) {
+  const r = await fetch(`/api/taps/${task}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...data, lag }) });
+  return r.ok;
+}
+function show(k) {
+  for (const b of tabs.children) b.classList.toggle("on", b.dataset.k === k);
+  view.innerHTML = "";
+  ({ calib: calibView, ab: abView })[k]?.() ?? tapView(k);
+}
+
+function calibView() {
+  view.innerHTML = `<div class="card"><h2>Calibrate your tap delay</h2>
+    <p>Press play. Tap the big button on every click, about 30 clicks. The page measures how late your taps land on this device.</p>
+    <audio id="a" src="/calib.wav" controls preload="auto"></audio>
+    <button class="tap" id="t">Tap on the click</button>
+    <p id="out">Current delay: ${(lag * 1000).toFixed(0)} ms</p></div>`;
+  const a = $("#a"), taps = [];
+  $("#t").onpointerdown = (e) => { e.preventDefault(); if (!a.paused) taps.push(a.currentTime); };
+  a.onended = () => {
+    const clicks = Array.from({ length: 33 }, (_, k) => 2 + k * 0.6);
+    const d = taps.map(t => { const c = clicks.reduce((p, q) => Math.abs(q - t) < Math.abs(p - t) ? q : p); return t - c; })
+                  .filter(x => Math.abs(x) < 0.3).sort((x, y) => x - y);
+    if (d.length < 10) { $("#out").textContent = `Only ${d.length} usable taps. Try again.`; return; }
+    lag = d[Math.floor(d.length / 2)];
+    localStorage.setItem("lag", lag);
+    $("#out").innerHTML = `<span class="ok">Delay ${(lag * 1000).toFixed(0)} ms from ${d.length} taps.</span> It is subtracted from every tap.`;
+    save("calibration", { taps, delay: lag });
+  };
+}
+
+async function tapView(k) {
+  const T = TASKS[k];
+  const prev = await (await fetch(`/api/taps/${T.track}`)).json();
+  let taps = prev.taps || [];
+  view.innerHTML = `<div class="card"><h2>${T.title.slice(4)}</h2><p>${T.help}</p>
+    <p>Tap delay in use: ${(lag * 1000).toFixed(0)} ms.</p>
+    <audio id="a" src="/audio/${T.track}" controls preload="auto"></audio>
+    <button class="tap" id="t">${T.button}</button></div>
+    <div class="card"><div class="row"><h2 style="flex:1">Taps</h2><button id="s">Save</button><span id="msg"></span></div>
+    <table id="list"></table></div>`;
+  const a = $("#a"), list = $("#list");
+  const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+  function draw() {
+    taps.sort((x, y) => x.t - y.t);
+    list.innerHTML = "";
+    taps.forEach((tp, i) => {
+      const tr = document.createElement("tr");
+      const sel = T.fields.map(([f, opts]) => `<select data-f="${f}"><option value="">${f}…</option>${opts.map(o => `<option ${tp[f] === o ? "selected" : ""}>${o}</option>`).join("")}</select>`).join(" ");
+      tr.innerHTML = `<td>${fmt(tp.t)}</td><td>${sel} ${k === "bc" ? `<label class="small"><input type="checkbox" data-f="unsure" ${tp.unsure ? "checked" : ""}> unsure</label>` : ""}</td>
+        <td class="row"><button class="small" data-d="-0.1">−</button><button class="small" data-d="0.1">+</button><button class="small" data-p>▶</button><button class="small" data-x>✕</button></td>`;
+      tr.querySelectorAll("select").forEach(s => s.onchange = () => tp[s.dataset.f] = s.value);
+      tr.querySelectorAll("input").forEach(c => c.onchange = () => tp[c.dataset.f] = c.checked);
+      tr.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { tp.t = Math.max(0, tp.t + Number(b.dataset.d)); draw(); });
+      tr.querySelector("[data-p]").onclick = () => { a.currentTime = Math.max(0, tp.t - 2); a.play(); };
+      tr.querySelector("[data-x]").onclick = () => { taps.splice(i, 1); draw(); };
+      list.append(tr);
+    });
+  }
+  draw();
+  $("#t").onpointerdown = (e) => { e.preventDefault(); if (a.paused) return; taps.push({ t: Math.max(0, a.currentTime - lag), raw: a.currentTime }); draw(); };
+  $("#s").onclick = async () => { $("#msg").textContent = (await save(T.track, { taps })) ? " saved" : " save failed"; };
+}
+
+function abView() {
+  const keys = ["st-thomas-1", "st-thomas-2"];
+  view.innerHTML = `<div class="card"><h2>St. Thomas: where is bar 1?</h2>
+    <p>Two datasets disagree on which beat is bar 1. Each clip has a click on what one dataset calls bar 1. Pick the clip whose click falls on bar 1 of the 16-bar form: the start of the melody phrase, or the start of Rollins's chorus.</p></div>`;
+  const choice = {};
+  for (const key of keys) {
+    const flip = Math.random() < 0.5;
+    const order = flip ? ["jaah", "wjazzd"] : ["wjazzd", "jaah"];
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<h2>${key === "st-thomas-1" ? "Window 1: 0:55 to 1:20, Rollins's first solo begins" : "Window 2: 3:53 to 4:18, Rollins after the drum solo"}</h2>
+      <p>Clip A</p><audio src="/ab/${key}/${order[0]}.wav" controls preload="none"></audio>
+      <p>Clip B</p><audio src="/ab/${key}/${order[1]}.wav" controls preload="none"></audio>
+      <div class="row">${["A", "B", "neither", "can't tell"].map(o => `<button data-o="${o}">${o}</button>`).join("")}</div>`;
+    c.querySelectorAll("button").forEach(b => b.onclick = () => {
+      c.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      const o = b.dataset.o;
+      choice[key] = { pick: o, source: o === "A" ? order[0] : o === "B" ? order[1] : o };
+    });
+    view.append(c);
+  }
+  const s = document.createElement("div"); s.className = "card row";
+  s.innerHTML = `<button id="s">Save</button><span id="msg"></span>`;
+  view.append(s);
+  $("#s").onclick = async () => { $("#msg").textContent = (await save("st-thomas-ab", { choice })) ? " saved" : " save failed"; };
+}
+show("calib");
+</script>
+</body>
+</html>
