@@ -63,7 +63,9 @@ async function save(task, data) {
 function show(k) {
   for (const b of tabs.children) b.classList.toggle("on", b.dataset.k === k);
   view.innerHTML = "";
-  ({ calib: calibView, ab: abView })[k]?.() ?? tapView(k);
+  if (k === "calib") calibView();
+  else if (k === "ab") abView();
+  else tapView(k);
 }
 
 function calibView() {

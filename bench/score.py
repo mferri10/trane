@@ -12,6 +12,7 @@ Metrics, all on our timeline:
   bar1_err      median |error| in beats from each truth chorus start to the nearest prediction
   sect_f        section boundary F-measure, 3 s window. A section is a change of part or soloist
   who_acc       share of time where the predicted section kind matches the truth kind
+  who_acc_h     the same, with sax, trumpet, head and trade folded into 'horn' (instrument family)
   root_acc      share of truth bars where the predicted bass root pitch class is right
   note_f        note F-measure (onset 50 ms, pitch within 50 cents) inside the WJazzD solos
 """
@@ -61,6 +62,10 @@ def kind_at(secs, t):
     return cur
 
 
+# who_acc_h: the instrument family only. A horn leads the head, a horn solo and a trade.
+HORN = {"head": "horn", "sax": "horn", "trumpet": "horn", "horn": "horn", "trade": "horn", "collective": "horn",
+        "piano": "piano", "bass": "bass", "drums": "drums"}
+
 # Truth kinds and prediction kinds use one vocabulary.
 KIND = {"trade": "trade", "head": "head", "theme": "head", "sax": "sax", "trumpet": "trumpet", "piano": "piano", "bass": "bass",
         "drums": "drums", "intro": "intro", "outro": "outro", "collective": "collective"}
@@ -70,7 +75,7 @@ def score_track(tr: dict, pr: dict) -> dict:
     out = {}
     spans = tr.get("beat_spans", [])
     tb = np.array(tr.get("beats", []))
-    ibi = _ibi(tb)
+    ibi = tr.get("ibi") or _ibi(tb)
 
     if len(tb) and pr.get("beats"):
         pb = _clip(pr["beats"], [[s - 0.1, e + 0.1] for s, e in spans])
@@ -121,6 +126,9 @@ def score_track(tr: dict, pr: dict) -> dict:
             hits = [KIND.get(kind_at(tr["sections"], g)) == KIND.get(kind_at(pr["sections"], g)) for g in grid
                     if kind_at(tr["sections"], g) is not None]
             out["who_acc"] = float(np.mean(hits)) if hits else None
+            hits_h = [HORN.get(kind_at(tr["sections"], g)) == HORN.get(kind_at(pr["sections"], g)) for g in grid
+                      if kind_at(tr["sections"], g) is not None]
+            out["who_acc_h"] = float(np.mean(hits_h)) if hits_h else None
 
     if tr.get("bars") and pr.get("roots"):
         pt = np.array([r["t"] for r in pr["roots"]])
@@ -147,7 +155,7 @@ def score_track(tr: dict, pr: dict) -> dict:
     return {k: (round(float(v), 3) if v is not None else None) for k, v in out.items()}
 
 
-METRICS = ["beat_f", "beat_amlt", "down_f", "bar1_hit", "bar1_err", "sect_f", "who_acc", "root_acc", "note_f"]
+METRICS = ["beat_f", "beat_amlt", "down_f", "bar1_hit", "bar1_err", "sect_f", "who_acc", "who_acc_h", "root_acc", "note_f", "runtime_s"]
 
 
 def main(cands):

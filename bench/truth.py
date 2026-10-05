@@ -324,6 +324,71 @@ def impose_solos(base: list[dict], solos: list[dict], duration: float) -> list[d
     return merged
 
 
+# ---------------------------------------------------------------- taps
+
+TAP_KIND = {"theme": "head", "sax solo": "sax", "bass solo": "bass", "drums solo": "drums", "collective": "collective",
+            "other": "other", "alto (Henry)": "sax", "tenor (Rollins)": "sax", "piano (Monk)": "piano",
+            "bass (Pettiford)": "bass", "drums (Roach)": "drums"}
+
+
+def build_taps(t: dict) -> None:
+    """Truth from Marco's taps: sections for every tapped track, chorus starts for Brilliant Corners."""
+    tid = t["id"]
+    src = TRUTH / "taps" / f"{tid}.json"
+    if not src.exists():
+        print(f"{tid}: no taps yet")
+        return
+    taps = sorted(read_json(src)["taps"], key=lambda x: x["t"])
+    duration = len(load_audio(t)) / SR
+    field = "what" if tid == "ghosts" else "who"
+    secs = []
+    for x in taps:
+        k = TAP_KIND.get(x.get(field) or "", None)
+        if k is None or (secs and secs[-1]["kind"] == k):
+            continue
+        secs.append({"start": round(x["t"], 3), "kind": k, "label": x.get(field), "source": "taps"})
+    if secs and secs[0]["start"] > 3.0:
+        secs.insert(0, {"start": 0.0, "kind": None, "label": "before the first tap", "source": "taps"})
+    for i, s in enumerate(secs):
+        s["end"] = secs[i + 1]["start"] if i + 1 < len(secs) else round(duration, 3)
+    truth = {"id": tid, "style": t["style"], "duration": round(duration, 3), "sources": ["taps"],
+             "maps": {"taps": {"lag_s": read_json(src).get("lag")}}, "sections": secs,
+             "beats": [], "downbeats": [], "beat_spans": [], "bars": [], "bass": [], "solo_notes": [], "solos": [],
+             "disputed": [], "chorus_starts": []}
+    if tid == "brilliant-corners":
+        sure = [x for x in taps if not x.get("unsure")]
+        truth["chorus_starts"] = [round(x["t"], 3) for x in sure]
+        truth["chorus_tempo"] = [{"t": round(x["t"], 3), "tempo": x.get("tempo")} for x in sure]
+        # One beat, for the bar-1 tolerance: chorus length over its bars, slow choruses only.
+        d = [b["t"] - a["t"] for a, b in zip(sure, sure[1:]) if a.get("tempo") == "slow"]
+        if d and t.get("form_bars"):
+            truth["ibi"] = round(float(np.median(d)) / (t["form_bars"] * 4), 3)
+    write_json(TRUTH / f"{tid}.json", truth)
+    print(f"{tid}: {len(secs)} sections, {len(truth['chorus_starts'])} chorus starts from taps")
+
+
+def apply_ab(truth: dict, t: dict) -> None:
+    """Marco's St. Thomas A/B: his pick sets the bar phase inside each WJazzD solo."""
+    src = TRUTH / "taps" / "st-thomas-ab.json"
+    if t["id"] != "st-thomas" or not src.exists():
+        return
+    choice = read_json(src).get("choice", {})
+    melid = {"st-thomas-1": 385, "st-thomas-2": 386}
+    jm = truth["maps"]["jaah"]
+    jaah_down = jaah_truth(read_json(JAAH / "annotations" / f"{t['jaah']}.json"), jm["a"], jm["b"])["downbeats"]
+    truth["maps"]["ab"] = choice
+    for key, c in choice.items():
+        so = next((s for s in truth["solos"] if s["melid"] == melid.get(key)), None)
+        if so is None:
+            continue
+        inside = lambda x: so["start"] - 0.1 <= x <= so["end"] + 0.1
+        if c.get("source") == "jaah":
+            truth["downbeats"] = sorted([x for x in truth["downbeats"] if not inside(x)] +
+                                        [round(x, 3) for x in jaah_down if inside(x)])
+        elif c.get("source") != "wjazzd":
+            truth["downbeat_uncertain"] = truth.get("downbeat_uncertain", []) + [[so["start"], so["end"]]]
+
+
 # ---------------------------------------------------------------- build
 
 def build(tid: str) -> None:
@@ -509,10 +574,11 @@ def build(tid: str) -> None:
         "beat_spans": _merge(spans), "bars": sorted(bars, key=lambda x: x["t"]), "bass": bass,
         "solo_notes": sorted(notes, key=lambda n: n["t"]), "solos": solos,
     })
+    apply_ab(truth, t)
     write_json(TRUTH / f"{tid}.json", truth)
 
 
 if __name__ == "__main__":
-    ids = sys.argv[1:] or [t["id"] for t in tracks() if not t.get("taps")]
+    ids = sys.argv[1:] or [t["id"] for t in tracks()]
     for tid in ids:
-        build(tid)
+        build_taps(track(tid)) if track(tid).get("taps") else build(tid)

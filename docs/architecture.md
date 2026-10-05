@@ -32,6 +32,8 @@ Environment variables:
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
 | `web/index.html`, `web/app.js`, `web/app.css` | The single-page app. Vanilla ES module, hash routing |
 | `web/downloads.html` | Standalone checklist of records to get |
+| `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md` |
+| `docs/listening-review.md` | Measured accuracy of each way to map a track, and the recommended stack |
 
 ## Data flow
 
@@ -113,4 +115,4 @@ One track takes about 15 s.
 
 ## Tests
 
-There is no test suite.
+There is no test suite. `bench/` measures analysis accuracy, not code correctness.
