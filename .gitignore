@@ -5,3 +5,4 @@ data/analysis/
 
 # bench outputs: datasets, stems, predictions
 data/bench/
+bench/.venvs/
