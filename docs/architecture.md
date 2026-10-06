@@ -33,6 +33,7 @@ Environment variables:
 | `web/index.html`, `web/app.js`, `web/app.css` | The single-page app. Vanilla ES module, hash routing |
 | `web/downloads.html` | Standalone checklist of records to get |
 | `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md` |
+| `docs/pedagogy.md`, `docs/ux-map.md` | The learning charter, the route map and the stop template. Every screen obeys them |
 | `docs/listening-review.md` | Measured accuracy of each way to map a track, and the recommended stack |
 
 ## Data flow

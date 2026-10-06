@@ -6,6 +6,9 @@ to listen for as the music plays: the form grid, a click track, who is playing, 
 the beat is, and listening notes linked to short concept explanations. **Pairings** set a
 1950s clip against a free-jazz clip that answers it.
 
+How the app teaches, and the one path through it: `docs/pedagogy.md` (the learning charter) and
+`docs/ux-map.md` (routes and the stop template).
+
 Served over the tailnet at **http://jellyfin:7070**. No Docker, no cloud.
 Designed for the phone first.
 
