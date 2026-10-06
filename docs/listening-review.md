@@ -8,7 +8,8 @@ The bench lives in `bench/` (see `bench/README.md`). Every number here comes fro
 
 ## Truth set
 
-Seven tracks. Five take their truth from three public datasets. Two take it from Marco's taps.
+Seven tracks. Five take their truth from three public datasets. Two have no truth: no dataset covers
+them, and ear truth by hand was not available. Every candidate runs on them; nothing on them is scored.
 
 | Track | Style | Truth sources |
 |---|---|---|
@@ -17,8 +18,8 @@ Seven tracks. Five take their truth from three public datasets. Two take it from
 | *So What* | modal | WJazzD (3 solos), JSD |
 | *Giant Steps* | fast swing | WJazzD (2 solos), JSD, JAAH |
 | *Mr. P.C.* | fast swing | WJazzD (1 solo), JSD |
-| *Ghosts: First Variation* | free | Marco's taps |
-| *Brilliant Corners* | irregular form, tempo switch | Marco's taps |
+| *Ghosts: First Variation* | free | none |
+| *Brilliant Corners* | irregular form, tempo switch | none |
 
 - **WJazzD** (Weimar Jazz Database) holds note-level solo transcriptions with beats, bars, choruses, chords and bass notes.
 - **JSD** (Jazz Structure Dataset) holds whole-track segments: theme, solo, soloist, band.
@@ -39,7 +40,7 @@ Each dataset uses its own copy of the recording. Our files differ in offset and 
 The datasets disagree in places. The bench records each case and does not score it.
 
 - **Bar phase.** JAAH puts bar 1 one beat late in all of *Giant Steps*. A bass-root test confirms WJazzD's phase. JAAH is moved onto it.
-- **Bar phase, St. Thomas.** JAAH is one beat late in Rollins's first solo and one beat early in his second. JAAH's downbeats outside the WJazzD solos are therefore not scored.
+- **Bar phase, St. Thomas.** JAAH is one beat late in Rollins's first solo and one beat early in his second. JAAH's downbeats outside the WJazzD solos are therefore not scored. A bass-root test favours WJazzD in the second solo and leans to JAAH in the first. The question stays open.
 - **Solo length.** WJazzD gives Coltrane 11 choruses on *Giant Steps*. JAAH gives 10.
 - **Re-entry.** In *St. Thomas*, WJazzD and JSD put Rollins's return after the drum solo at 233 s. JAAH puts it at 249 s.
 - **Theme or solo.** JSD labels Rollins's thematic choruses in *Blue 7* as "theme". WJazzD and JAAH call them solo. This is Schuller's "thematic improvisation", read two ways.
@@ -140,7 +141,9 @@ The stem adds 0.06 to 0.20 on every track. About three notes in five match. That
 
 ### Free and irregular tracks
 
-*Ghosts* and *Brilliant Corners* wait for Marco's taps. Their rows are not in this report yet.
+No result here covers free playing or an irregular form. The truth set holds no such track.
+The recommended stack is therefore proven on swing, calypso, blues and modal tracks only.
+On *Ghosts* and *Brilliant Corners* it is untested. Treat its output there as unverified.
 
 ## Cost on this box
 

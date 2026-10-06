@@ -24,7 +24,6 @@ import numpy as np
 
 from common import PRED, DATA, load_pred, load_truth, tracks, write_json
 
-TAP_TRUTH_NOTE = "ghosts and brilliant-corners take their truth from Marco's taps"
 
 
 def _in(x, spans):
@@ -75,7 +74,7 @@ def score_track(tr: dict, pr: dict) -> dict:
     out = {}
     spans = tr.get("beat_spans", [])
     tb = np.array(tr.get("beats", []))
-    ibi = tr.get("ibi") or _ibi(tb)
+    ibi = _ibi(tb)
 
     if len(tb) and pr.get("beats"):
         pb = _clip(pr["beats"], [[s - 0.1, e + 0.1] for s, e in spans])

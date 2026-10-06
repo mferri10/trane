@@ -8,11 +8,10 @@ bass roots, and solo notes. It scores every method against the same truth set. T
 
 | Path | Role |
 |---|---|
-| `tracks.yaml` | The truth set: seven tracks, their dataset keys, style and form length |
+| `tracks.yaml` | Seven tracks: five with dataset truth, two (free, irregular) run without truth |
 | `truth.py` | Builds `truth/<track>.json` from WJazzD, JSD and JAAH, aligned to our files |
 | `validate.py` | Checks each WJazzD alignment against chance |
-| `truth/` | Truth files (committed). `truth/taps/` holds Marco's taps |
-| `tap/` | The tap page: calibration, section taps, chorus taps, the St. Thomas A/B |
+| `truth/` | Truth files (committed) |
 | `candidates/` | One runner per method. Each writes `data/bench/pred/<candidate>/<track>.json` |
 | `score.py` | Scores every candidate. Writes `data/bench/scores.json` |
 | `dataset_coverage.py` | Lists the tracks on disk with a title match in a dataset |
@@ -21,7 +20,7 @@ Generated data lives in `data/bench/` (datasets, stems, predictions, sheets, mod
 
 ## Environments
 
-- `bench/.venv` (uv project, Python 3.12): librosa, mir_eval, the scoring, the truth builder, the tap page.
+- `bench/.venv` (uv project, Python 3.12): librosa, mir_eval, the scoring, the truth builder.
 - `bench/.venvs/ml` (plain venv, Python 3.12, 5.7 GB): torch, Demucs, beat_this, basic-pitch (ONNX).
   basic-pitch is installed with `--no-deps`: its TensorFlow pin has no Python 3.12 wheel.
 
@@ -56,8 +55,6 @@ OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py clip
 OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py full
 uv run python score.py
 ```
-
-Tap page: `uv run python tap/server.py 7171`, then open port 7171 from the tailnet.
 
 ## Truth rules
 

@@ -37,9 +37,9 @@ tracks:
   - id: ghosts
     audio: Albert_Ayler_Trio__1964__Spiritual_Unity/01 - Ghosts First Variation.mp3
     style: free
-    taps: true
+    no_truth: true  # no dataset covers it; candidates run, nothing is scored
   - id: brilliant-corners
     form_bars: 22
     audio: Thelonious_Monk__1957__Brilliant_Corners/01. Thelonious Monk - Brilliant Corners.mp3
     style: irregular form
-    taps: true
+    no_truth: true  # no dataset covers it; candidates run, nothing is scored
