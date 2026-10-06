@@ -1,0 +1,115 @@
+import json
+
+import pytest
+from starlette.testclient import TestClient
+
+from trane import content, server
+
+
+def test_library(client):
+    body = client.get("/api/library").json()
+    assert [a["id"] for a in body["albums"]] == ["alpha", "beta"]
+    alpha = body["albums"][0]
+    assert alpha["tracks"] == [
+        {"id": "side-one", "title": "Side One!"},
+        {"id": "custom", "title": "Side Two"},
+    ]
+    assert "dir" not in alpha and "blurb" not in body["albums"][1]
+    assert body["concepts"] == [{"id": "chorus", "name": "The chorus"}]
+    assert body["pairings"] == [{"id": "pair", "title": "A pair"}]
+
+
+def test_album(client):
+    body = client.get("/api/album/alpha").json()
+    assert body["title"] == "Alpha"
+    assert "allTracks" not in body
+    assert body["tracks"][0]["notes"][0]["id"] == "early"
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/api/album/nope",
+        "/api/edit/nope/side-one/early",
+        "/api/edit/alpha/nope/early",
+        "/api/edit/alpha/side-one/nope",
+    ],
+)
+def test_unknown_album_track_item_404(client, path):
+    if path.startswith("/api/edit"):
+        r = client.post(path, json={"t": 1})
+    else:
+        r = client.get(path)
+    assert r.status_code == 404
+    assert not content.OVERRIDES.exists()
+
+
+def test_analysis(client):
+    r = client.get("/api/analysis/alpha/side-one")
+    assert r.status_code == 200
+    assert r.json() == {"tempo": 120}
+
+
+def test_analysis_missing_404(client):
+    assert client.get("/api/analysis/alpha/custom").status_code == 404
+
+
+def test_edit_saves_only_editable_fields(client):
+    r = client.post(
+        "/api/edit/alpha/side-one/early",
+        json={"t": "4.5", "start": 1, "anchor": 2, "beatsPerBar": 3, "end": 9},
+    )
+    assert r.status_code == 200
+    saved = {"t": 4.5, "start": 1.0, "anchor": 2.0, "beatsPerBar": 3.0}
+    assert r.json() == {"ok": True, "saved": saved}
+    assert json.loads(content.OVERRIDES.read_text()) == {"alpha/side-one/early": saved}
+
+
+def test_edit_form_and_section_round_trip(client):
+    assert client.post("/api/edit/alpha/side-one/form", json={"anchor": 2.5}).status_code == 200
+    assert client.post("/api/edit/alpha/side-one/solo", json={"start": 31}).status_code == 200
+    track = client.get("/api/album/alpha").json()["tracks"][0]
+    assert track["form"]["anchor"] == 2.5 and track["form"]["edited"] is True
+    solo = next(s for s in track["sections"] if s["id"] == "solo")
+    assert solo["start"] == 31.0 and solo["edited"] is True
+
+
+@pytest.mark.xfail(strict=True, reason="server.edit casts with float() and 500s on bad input")
+def test_edit_non_numeric_is_400():
+    c = TestClient(server.app, raise_server_exceptions=False)
+    assert c.post("/api/edit/alpha/side-one/early", json={"t": "abc"}).status_code == 400
+
+
+def test_owned_lists_folders_only(client):
+    assert client.get("/api/owned").json() == {"folders": ["Other__Folder", "Tester__1960__Alpha"]}
+
+
+def test_audio(client):
+    r = client.get("/audio/alpha/side-one")
+    assert r.status_code == 200
+    assert r.content == b"ID3fake"
+    assert r.headers["content-type"] == "audio/mpeg"
+
+
+@pytest.mark.parametrize("path", ["/audio/nope/side-one", "/audio/alpha/nope"])
+def test_audio_unknown_404(client, path):
+    assert client.get(path).status_code == 404
+
+
+def test_downloads(client):
+    r = client.get("/downloads")
+    assert r.status_code == 200
+    assert r.text == (content.ROOT / "web" / "downloads.html").read_text()
+
+
+@pytest.mark.parametrize("path", ["/", "/album/alpha/side-one"])
+def test_index_catch_all(client, path):
+    r = client.get(path)
+    assert r.status_code == 200
+    assert r.text == (content.ROOT / "web" / "index.html").read_text()
+
+
+def test_static(client):
+    r = client.get("/static/app.css")
+    assert r.status_code == 200
+    assert r.text == (content.ROOT / "web" / "app.css").read_text()
