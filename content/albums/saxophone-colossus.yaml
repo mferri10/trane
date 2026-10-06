@@ -128,7 +128,7 @@ tracks:
     sections:
       - {id: head, start: 0, end: 44, label: Head, kind: head}
       - {id: solos, start: 44, end: 112.5, label: Rollins, kind: sax}
-      - {id: duet, start: 112.5, end: 156, label: Sax + bass, kind: bass}
+      - {id: sax-bass, start: 112.5, end: 156, label: Sax + bass, kind: bass}
       - {id: solos2, start: 156, end: 270, label: Solos, kind: piano}
       - {id: headout, start: 270, end: 315, label: Head, kind: head}
     notes:
@@ -209,7 +209,7 @@ tracks:
       chordsNote: The basic blues map. The band decorates it heavily.
     sections:
       - {id: bass-intro, start: 0, end: 44.2, label: Bass alone, kind: bass}
-      - {id: theme, start: 44.2, end: 65.8, label: Theme, kind: head}
+      - {id: theme-in, start: 44.2, end: 65.8, label: Theme, kind: head}
       - {id: rollins1, start: 65.8, end: 173.8, label: Rollins, kind: sax}
       - {id: piano, start: 173.8, end: 245, label: Flanagan, kind: piano}
       - {id: drums, start: 245, end: 385.4, label: Roach, kind: drums}
