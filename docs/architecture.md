@@ -116,4 +116,13 @@ One track takes about 15 s.
 
 ## Tests
 
-There is no test suite. `bench/` measures analysis accuracy, not code correctness.
+Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group (`pytest`, `httpx2`).
+
+- `tests/conftest.py` builds a synthetic library in `tmp_path`: two albums, `concepts.yaml`, `pairings.yaml`, a fake mp3 and one analysis file. An autouse fixture points every path there.
+- `server.py` copies `MUSIC_ROOT` and the analysis directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT` and `trane.server.ANALYSIS` as well as the `trane.content` paths.
+- No test reads the real `content/`, `data/` or the music library. `/downloads`, `/` and `/static` read the real `web/` files.
+- `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag and the atomic save.
+- `test_server.py` covers every route, the 404 paths and the editable-field filter of `POST /api/edit`.
+- One test is a strict xfail: `POST /api/edit` with a non-numeric value returns 500, not 400.
+
+`bench/` measures analysis accuracy, not code correctness.
