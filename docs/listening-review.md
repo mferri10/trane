@@ -79,12 +79,15 @@ Means over the five tracks. Per-track numbers are in `data/bench/score_table.txt
 | Today: librosa beats, app grid (`current`, Colossus only) | 0.63 | 0.30 | 0.04 |
 | librosa beats, one anchor, 4 beats per bar | 0.61 | 0.24 | 0.22 |
 | **beat_this**, one anchor | **0.91** | **0.89** | 0.48 |
-| **beat_this, one anchor per section** (simulated form spans) | | | **0.83** |
+| **beat_this, one anchor per section** (simulated form spans, exact anchors) | | | **0.83** |
 
 - beat_this raises beat F on every track: *St. Thomas* 0.46 → 0.94, *Giant Steps* 0.60 → 0.97.
 - librosa tracks half tempo on *St. Thomas* and *Giant Steps*. The app grid on *St. Thomas* then misses by 43 beats.
 - One anchor is not enough. The grid drifts after a drum solo or an irregular chorus (*Blue 7*: 0.04).
-- One anchor per section fixes most of it. Median bar-1 error falls to 0.06 to 0.23 beats on every track.
+- One exact anchor per section fixes most of it. Median bar-1 error falls to 0.06 to 0.23 beats on every track.
+- The anchor must be precise. Section starts snapped to the nearest beat_this downbeat give 0.76 when exact,
+  0.60 at ±0.75 s error, 0.36 at ±1.5 s (the best reader's precision), 0.21 at ±3 s.
+- Snapping a rough anchor to the downbeat with the largest change in the stem lanes fails (0.15). Pickups and bleed mislead it.
 - *So What* is the weakest beat track (0.70). Its slow swing confuses every tracker.
 
 ### Who leads, and section changes
@@ -173,12 +176,19 @@ The whole review spent 0.65 USD on audio models.
 ## Recommended stack
 
 1. **beat_this** for beats and downbeats. It replaces the librosa beat tracker in the grid.
-2. **Form spans with one anchor each** (trane-a5). Marco taps bar 1 at each span. Bars come from beat_this downbeats.
+2. **Form spans with one anchor each** (trane-a5). Bars come from beat_this downbeats. The anchor needs sub-bar precision.
+   No automatic method measured here reaches it. A human tap is not available. See the open question below.
 3. **Demucs htdemucs_6s stems**, run as a batch. Keep the lanes (who plays, 0.5 s steps) and the horn stem. Delete the WAV files after use, or keep them compressed.
 4. **Picture sheets plus text digests** per 30 to 60 s window, read by the annotating Claude session. This is the most accurate reader measured.
 5. **basic-pitch on the horn stem** for the solo lane (trane-a12). Mark it approximate.
 6. **Imported truth** for the five covered tracks only.
 7. **Qwen 3.8 Omni Flash as an optional second ear** on clips, for who leads. It is cheap and independent of the stems. It is slow, so run it as a batch.
+
+## Open question: bar 1 per span without an ear
+
+Every reader and model places a section change within seconds, not within a bar. Bar 1 therefore stays unsolved.
+One lead is untested: for a tune with a known chord chart, pick the bar phase in each span whose bar chroma best matches the chart.
+Bass roots alone do not settle it (see Bass roots). Full chroma over the band may.
 
 ## Rejected
 
@@ -190,6 +200,7 @@ The whole review spent 0.65 USD on audio models.
 | Audio models for timing or bar 1 | Bar-1 hit 0 to 12 %, change errors of 3 to 9 s |
 | Gemini 3.8 Flash | Worse than Qwen on clips, fails a pitch test, costs about 1.5 to 3× more per call |
 | Inkling Small | No working audio path on OpenRouter |
+| Snapping anchors to the largest lane change | Bar-1 hit 0.15. Pickups and stem bleed mislead it |
 | Stem lanes as final labels | They name the instrument family, not the role. Bleed causes false entries |
 | Audio model + digest for Qwen | More false changes than audio alone |
 | Dataset import as a general source | Covers 5 of 94 jazz tracks on disk |
