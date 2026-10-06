@@ -1,0 +1,267 @@
+# The timeline's spine: one entry per record, owned or not.
+# `year` is the recording year, not the folder (reissue) year.
+# `role`: classic (top strand), avant (bottom strand, needs `cousin_of`), also (on neither strand).
+# `match`: regex terms that must all hit the normalised folder name in the music library.
+# `mbid`: optional MusicBrainz release-group id, for a cover the title search misses.
+# `album`: the album YAML id, when one exists. `featured`: a track id in that YAML.
+# The stop fields (question, history, reception, importance, relation, essay, canon, returns,
+# personnel, links) follow docs/ux-map.md. Empty ones are left out; the loader fills them in.
+
+# --- Classics -------------------------------------------------------------------------------
+
+- id: hot-fives-and-sevens
+  title: Hot Fives & Sevens
+  artist: Louis Armstrong
+  year: 1928
+  role: classic
+  match: [armstrong, hot five]
+  why: Optional starting point, if you want to begin at the very beginning. Has **"West End Blues"**.
+
+- id: body-and-soul
+  title: Body and Soul
+  artist: Coleman Hawkins
+  year: 1939
+  role: classic
+  match: [hawkins, body and soul]
+  why: Pairs with the Ellington "Body and Soul" already on disc 2 of *Never No Lament*.
+
+- id: never-no-lament
+  title: Never No Lament (Blanton–Webster Band)
+  artist: Duke Ellington
+  year: 1940
+  role: classic
+  match: [ellington, lament]
+  why: Swing-era composition. **"Cotton Tail" ↔ "Wee"** and **"Perdido" 1942 ↔ 1953** come for free.
+
+- id: jazz-at-massey-hall
+  title: Jazz at Massey Hall
+  artist: Charlie Parker et al.
+  year: 1953
+  role: classic
+  mbid: f9afcb1d-6674-353e-8a8a-0dbff1054ed7
+  match: [parker, massey]
+  also_hear: [let-freedom-ring]
+  why: Bebop at full speed. Has **"Wee"** (rhythm changes) and **"Perdido"**.
+
+- id: saxophone-colossus
+  title: Saxophone Colossus
+  artist: Sonny Rollins
+  year: 1956
+  role: classic
+  album: saxophone-colossus
+  featured: blue-7
+  match: [rollins, colossus]
+  also_hear: [our-man-in-jazz, freedom-suite, we-insist]
+  why: '"Blue 7": thematic improvisation. The first album in the app.'
+
+- id: brilliant-corners
+  title: Brilliant Corners
+  artist: Thelonious Monk
+  year: 1956
+  role: classic
+  match: [monk, brilliant]
+  also_hear: [jazz-advance]
+  why: Irregular forms, tempo switches, composition pushing against song form.
+
+- id: kind-of-blue
+  title: Kind of Blue
+  artist: Miles Davis
+  year: 1959
+  role: classic
+  match: [davis, kind of blue]
+  why: 'Modal jazz: scales instead of chord changes.'
+
+- id: mingus-ah-um
+  title: Mingus Ah Um
+  artist: Charles Mingus
+  year: 1959
+  role: classic
+  match: [mingus, ah um]
+  why: Gospel, blues and Ellington pushed into something rougher.
+
+- id: giant-steps
+  title: Giant Steps
+  artist: John Coltrane
+  year: 1959
+  role: classic
+  match: [coltrane, giant steps]
+  why: Chord changes taken to the limit, which explains why Coltrane then dropped them.
+
+- id: my-favorite-things
+  title: My Favorite Things
+  artist: John Coltrane
+  year: 1960
+  role: classic
+  mbid: b60cdf20-74b7-3bed-b233-0f4818235895
+  match: [coltrane, favorite things]
+  why: The modal vamp as a launch pad for spiritual jazz.
+
+- id: live-at-the-village-vanguard
+  title: Live at the Village Vanguard
+  artist: John Coltrane
+  year: 1961
+  role: classic
+  match: [coltrane, vanguard]
+  also_hear: [point-of-departure]
+  why: 'For **"Chasin'' the Trane"**: 16 minutes of blues with no piano. Free jazz is close.'
+
+- id: a-love-supreme
+  title: A Love Supreme
+  artist: John Coltrane
+  year: 1964
+  role: classic
+  match: [coltrane, love supreme]
+  also_hear: [live-at-birdland]
+  why: The four-note motif and the modal frame. You know it, but now you'll see how it's built.
+
+# --- Avant cousins --------------------------------------------------------------------------
+
+- id: jazz-in-silhouette
+  title: Jazz in Silhouette
+  artist: Sun Ra
+  year: 1958
+  role: avant
+  cousin_of: never-no-lament
+  match: [sun ra, silhouette]
+  why: An Ellington-style big band halfway to outer space.
+
+- id: something-else
+  title: Something Else!!!!
+  artist: Ornette Coleman
+  year: 1958
+  role: avant
+  cousin_of: jazz-at-massey-hall
+  match: [ornette, something else]
+  why: "Ornette's most bebop-sounding record: an alto player out of Parker, bending it."
+
+- id: reflections
+  title: "Reflections: Steve Lacy Plays Thelonious Monk"
+  artist: Steve Lacy
+  year: 1958
+  role: avant
+  cousin_of: brilliant-corners
+  match: [lacy, reflections]
+  why: Monk tunes played by a future free player.
+
+- id: shape-of-jazz-to-come
+  title: The Shape of Jazz to Come
+  artist: Ornette Coleman
+  year: 1959
+  role: avant
+  cousin_of: giant-steps
+  match: [ornette, shape]
+  why: '"Lonely Woman", "Peace": solos growing from the melody, no chord changes.'
+
+- id: black-saint-and-the-sinner-lady
+  title: The Black Saint and the Sinner Lady
+  artist: Charles Mingus
+  year: 1963
+  role: avant
+  cousin_of: mingus-ah-um
+  match: [mingus, black saint]
+  why: Ellington's way of composing for specific players, pushed toward collective chaos.
+
+- id: spiritual-unity
+  title: Spiritual Unity
+  artist: Albert Ayler Trio
+  year: 1964
+  role: avant
+  cousin_of: saxophone-colossus
+  album: spiritual-unity
+  featured: ghosts-first-variation
+  match: [ayler, spiritual unity]
+  why: Same tenor saxophone, same theme-solos-theme shell as *Colossus*, no shared time.
+
+- id: out-to-lunch
+  title: Out to Lunch!
+  artist: Eric Dolphy
+  year: 1964
+  role: avant
+  cousin_of: live-at-the-village-vanguard
+  match: [dolphy, lunch]
+  why: Bebop technique, but the structure has fallen apart. Dolphy also plays on the Vanguard set.
+
+- id: journey-in-satchidananda
+  title: Journey in Satchidananda
+  artist: Alice Coltrane
+  year: 1970
+  role: avant
+  cousin_of: kind-of-blue
+  match: [alice coltrane, satchidananda]
+  why: Modal drones and Indian devotional music, eleven years after *Kind of Blue*.
+
+# --- Also hear ------------------------------------------------------------------------------
+
+- id: jazz-advance
+  title: Jazz Advance
+  artist: Cecil Taylor
+  year: 1956
+  role: also
+  match: [taylor, jazz advance]
+  why: Same year as *Brilliant Corners*. Taylor comes out of Monk and Ellington, already further out.
+
+- id: freedom-suite
+  title: Freedom Suite
+  artist: Sonny Rollins
+  year: 1958
+  role: also
+  match: [rollins, freedom suite]
+  why: Pianoless trio, extended form, and political.
+
+- id: we-insist
+  title: We Insist! Freedom Now Suite
+  artist: Max Roach
+  year: 1960
+  role: also
+  mbid: 74a22423-bc30-3f20-8339-bcee59483819
+  match: [roach, insist]
+  why: The *Colossus* drummer four years later, deep in the world Val Wilmer writes about.
+
+- id: our-man-in-jazz
+  title: Our Man in Jazz
+  artist: Sonny Rollins
+  year: 1962
+  role: also
+  match: [rollins, our man]
+  why: Rollins with Ornette's sidemen Don Cherry and Billy Higgins.
+
+- id: let-freedom-ring
+  title: Let Freedom Ring
+  artist: Jackie McLean
+  year: 1962
+  role: also
+  match: [mclean, freedom ring]
+  why: A Parker disciple deliberately stepping outside.
+
+- id: live-at-birdland
+  title: Live at Birdland (or Crescent)
+  artist: John Coltrane
+  year: 1963
+  role: also
+  mbid: 74cd52d0-d51e-3915-991b-56ea216ca79c
+  match: [coltrane, birdland|crescent]
+  why: "Elvin Jones's polyrhythm: the step between Max Roach and Sunny Murray."
+
+- id: point-of-departure
+  title: Point of Departure
+  artist: Andrew Hill
+  year: 1964
+  role: also
+  match: [hill, point of departure]
+  why: Inside and outside at the same time, with Dolphy.
+
+- id: for-alto
+  title: For Alto
+  artist: Anthony Braxton
+  year: 1968
+  role: also
+  match: [braxton, for alto]
+  why: A whole double album of solo alto saxophone, with no band at all.
+
+- id: urban-bushmen
+  title: Urban Bushmen
+  artist: Art Ensemble of Chicago
+  year: 1980
+  role: also
+  match: [art ensemble, urban bushmen]
+  why: The Chicago collective live, with "little instruments" next to the horns.

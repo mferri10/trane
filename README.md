@@ -33,13 +33,19 @@ trane/
   server.py       Starlette app: JSON API, audio streaming (range requests), static files
   content.py      loads content/*.yaml and merges in browser edits (data/overrides.json)
   analyze.py      precomputes per-track audio analysis → data/analysis/<album>/<track>.json
+  scaffold.py     album YAML skeleton from a library folder and its tags
+  check.py        validates content against itself and the library
+  covers.py       record covers: embedded art, folder image, Cover Art Archive
 content/
+  records.yaml    every record on the timeline, owned or not: role, cousin, match terms
+  eras.yaml       spans of jazz history between the stops
   albums/*.yaml   one file per album: tracks, form, sections, listening notes
   concepts.yaml   concept cards (chorus, blues, pulse, thematic improvisation…)
   pairings.yaml   A/B clip comparisons across albums
 data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
+  covers/         cached covers, gitignored
 web/
   index.html, app.js, app.css   the app (vanilla JS module, hash routing, no build step)
   downloads.html                checklist of records to get, auto-ticked from the Music folder
@@ -47,7 +53,17 @@ web/
 
 Music lives in `/mnt/media1/Music`, one folder per album named `Artist__Year__Album`, mixed
 in with plenty of non-jazz. Albums only appear in the app once they have a YAML file in
-`content/albums/`.
+`content/albums/`. The folder year is often a reissue year; YAML years are recording years.
+
+Adding an album:
+
+```sh
+uv run python -m trane.scaffold <folder>   # writes content/albums/<id>.yaml (never overwrites)
+uv run python -m trane.analyze             # analysis for the new tracks
+uv run python -m trane.check               # one line per problem, exit 1 if any
+```
+
+Then point the record in `content/records.yaml` at it (`album: <id>`, `featured: <track>`).
 
 ### Routes
 
@@ -60,7 +76,9 @@ in with plenty of non-jazz. Albums only appear in the app once they have a YAML 
 | `/downloads` | records-to-get checklist |
 | `/api/library`, `/api/album/<id>`, `/api/analysis/<album>/<track>` | JSON |
 | `POST /api/edit/<album>/<track>/<item>` | saves `t` / `start` / `anchor` / `beatsPerBar` |
-| `/api/owned` | folder names in the Music library, used by `/downloads` |
+| `/api/owned` | folder names in the Music library |
+| `/api/timeline` | records by year with state (`not_owned`, `owned`, `draft`, `checked`), cousin, and the eras |
+| `/api/cover/<record>` | cover image, or a placeholder SVG |
 
 ## Audio analysis
 
@@ -87,6 +105,28 @@ meant to be nudged in Edit mode. The scratch scripts used for this (`bands.py`, 
 lived in the session scratchpad. They're worth promoting to `trane/tools/` before writing the
 next album.
 
+## Content schema (records.yaml)
+
+```yaml
+- id: spiritual-unity
+  title: Spiritual Unity
+  artist: Albert Ayler Trio
+  year: 1964              # recording year
+  role: avant             # classic | avant (needs cousin_of) | also (neither strand)
+  cousin_of: saxophone-colossus
+  album: spiritual-unity  # album YAML id, when one exists
+  featured: ghosts-first-variation
+  match: [ayler, spiritual unity]   # regex terms, all must hit the folder name
+  mbid: …                 # optional MusicBrainz release-group id for the cover
+  also_hear: [our-man-in-jazz]      # ids, or {id, why}
+  why: Same tenor saxophone …       # why to get it
+  # stop fields (docs/ux-map.md): question, history, personnel, reception, importance,
+  # relation, essay, canon, returns, links
+```
+
+`content/eras.yaml`: `id`, `from`, `to` (empty = open), `title`, `short`, `body`, `places`,
+`people`, `sources`.
+
 ## Content schema (album YAML)
 
 ```yaml
@@ -94,12 +134,14 @@ title: Saxophone Colossus
 artist: Sonny Rollins
 year: 1956
 dir: Sonny_Rollins__1956__Saxophone_Colossus   # folder in the Music library
-companion: false        # true = shown under "Companions" (heard against a main album)
+status: draft           # draft | checked (set only by an action that verifies the album)
+companion: false        # old key; records.yaml role: avant now makes an album a companion
 blurb / recorded / personnel / intro            # intro is light markdown (**b**, *i*, - lists)
 tracks:
-  - title: Blue 7
+  - title: Blue 7       # list only the tracks you annotate
     file: "05 blue 7.mp3"
     id: blue-7          # optional, defaults to a slug of the title
+    disc: 1             # optional, for multi-disc sets
     summary: …
     form:               # optional, enables the grid + click
       id: form
@@ -118,7 +160,10 @@ tracks:
 ```
 
 A section ends where the next one starts. Every note, section and form needs an `id`,
-because that's the key Edit mode saves against.
+because that's the key Edit mode saves against. The ids are unique within a track.
+
+Notes, sections and forms take optional provenance: `source: analysis | dataset | literature`
+and `checked: true | false`.
 
 ## Known gaps
 

@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 import yaml
@@ -48,6 +49,7 @@ def load_albums() -> dict:
         album = yaml.safe_load(path.read_text())
         album["id"] = path.stem
         album.setdefault("companion", False)
+        album.setdefault("status", "draft")
         for track in album["tracks"]:
             track.setdefault("id", slug(track["title"]))
             track.setdefault("sections", [])
@@ -61,8 +63,84 @@ def load_albums() -> dict:
             track["sections"].sort(key=lambda s: s.get("start", 0))
         album["allTracks"] = album["tracks"]
         albums[album["id"]] = album
+    # `companion: true` in an album YAML still works; records.yaml `role: avant` replaces it.
+    for r in load_records():
+        if r["role"] == "avant" and r["album"] in albums:
+            albums[r["album"]]["companion"] = True
     return albums
 
 
-def load_yaml(name: str):
-    return yaml.safe_load((CONTENT / name).read_text())
+_MISSING = object()
+
+
+def load_yaml(name: str, default=_MISSING):
+    path = CONTENT / name
+    if default is not _MISSING and not path.exists():
+        return default
+    return yaml.safe_load(path.read_text())
+
+
+ROLES = ("classic", "avant", "also")
+RECORD_TEXT = ("question", "history", "reception", "importance", "relation", "essay", "canon", "why")
+RECORD_LISTS = ("personnel", "also_hear", "links", "returns", "match")
+
+
+def norm(s: str) -> str:
+    """Lower case, no accents, `_` and `-` as spaces. Folder names and match terms meet here."""
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[_\-]+", " ", s)
+
+
+def matches(record: dict, folder: str) -> bool:
+    terms = record["match"]
+    return bool(terms) and all(re.search(t, norm(folder)) for t in terms)
+
+
+def load_records() -> list:
+    records = load_yaml("records.yaml", []) or []
+    for r in records:
+        for k in RECORD_TEXT:
+            r.setdefault(k, "")
+        for k in RECORD_LISTS:
+            r.setdefault(k, [])
+        for k in ("cousin_of", "album", "featured"):
+            r.setdefault(k, None)
+        r["also_hear"] = [{"id": a, "why": ""} if isinstance(a, str) else {"why": ""} | a for a in r["also_hear"]]
+    return records
+
+
+def load_eras() -> list:
+    eras = load_yaml("eras.yaml", []) or []
+    for e in eras:
+        e.setdefault("to", None)
+        for k in ("short", "body"):
+            e.setdefault(k, "")
+        for k in ("places", "people", "sources"):
+            e.setdefault(k, [])
+    return eras
+
+
+def music_folders() -> list:
+    return sorted(p.name for p in MUSIC_ROOT.iterdir() if p.is_dir())
+
+
+def record_folder(record: dict, folders: list):
+    return next((f for f in folders if matches(record, f)), None)
+
+
+def timeline() -> dict:
+    """Records by recording year, each with its state and its cousin, plus the eras."""
+    albums = load_albums()
+    records = load_records()
+    folders = music_folders()
+    cousins = {r["cousin_of"]: r["id"] for r in records if r["role"] == "avant" and r["cousin_of"]}
+    for r in records:
+        r["folder"] = record_folder(r, folders)
+        if r["album"] in albums:
+            r["state"] = albums[r["album"]]["status"]
+        else:
+            r["state"] = "owned" if r["folder"] else "not_owned"
+        r["cousin"] = r["cousin_of"] if r["role"] == "avant" else cousins.get(r["id"])
+    records.sort(key=lambda r: (r["year"], ROLES.index(r["role"]) if r["role"] in ROLES else 9, r["title"]))
+    return {"records": records, "eras": load_eras()}

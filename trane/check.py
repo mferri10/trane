@@ -1,0 +1,201 @@
+"""Validate the content against itself and the music library.
+
+Run via `uv run python -m trane.check`. Prints one line per problem and exits 1 if there is any.
+"""
+
+import json
+import sys
+from collections import Counter
+
+import mutagen
+
+from trane import content
+
+ANALYSIS = content.ROOT / "data" / "analysis"
+STATUSES = ("draft", "checked")
+SOURCES = ("analysis", "dataset", "literature")
+
+
+def _dupes(ids):
+    return sorted(k for k, n in Counter(ids).items() if n > 1)
+
+
+def _duration(album: dict, track: dict):
+    p = ANALYSIS / album["id"] / f"{track['id']}.json"
+    if p.exists():
+        return json.loads(p.read_text()).get("duration")
+    try:
+        f = mutagen.File(content.MUSIC_ROOT / album["dir"] / track["file"])
+        return f.info.length if f else None
+    except Exception:
+        return None
+
+
+def _items(track: dict) -> list:
+    return track["notes"] + track["sections"] + ([track["form"]] if track.get("form") else [])
+
+
+def _times(track: dict):
+    for n in track["notes"]:
+        yield f"note {n['id']} t", n.get("t")
+    for s in track["sections"]:
+        yield f"section {s['id']} start", s.get("start")
+        yield f"section {s['id']} end", s.get("end")
+    if track.get("form"):
+        yield f"form {track['form']['id']} anchor", track["form"].get("anchor")
+
+
+def check_albums(albums, concept_ids, out):
+    durations = {}
+    for a in albums.values():
+        where = f"album {a['id']}"
+        if a["status"] not in STATUSES:
+            out.append(f"{where}: status {a['status']!r} is not one of {', '.join(STATUSES)}")
+        if not (content.MUSIC_ROOT / a["dir"]).is_dir():
+            out.append(f"{where}: folder {a['dir']!r} is not in the music library")
+        for d in _dupes(t["id"] for t in a["tracks"]):
+            out.append(f"{where}: duplicate track id {d!r}")
+        for t in a["tracks"]:
+            where = f"{a['id']}/{t['id']}"
+            if not (content.MUSIC_ROOT / a["dir"] / t["file"]).is_file():
+                out.append(f"{where}: audio file {t['file']!r} is missing")
+            if not (ANALYSIS / a["id"] / f"{t['id']}.json").exists():
+                out.append(f"{where}: no analysis file (run `uv run python -m trane.analyze {t['id']}`)")
+            for d in _dupes(i["id"] for i in _items(t)):
+                out.append(f"{where}: duplicate item id {d!r} (notes, sections and form share one override key space)")
+            for n in t["notes"]:
+                for c in n.get("concepts", []):
+                    if c not in concept_ids:
+                        out.append(f"{where}: note {n['id']} names unknown concept {c!r}")
+            for i in _items(t):
+                if "source" in i and i["source"] not in SOURCES:
+                    out.append(f"{where}: item {i['id']} source {i['source']!r} is not one of {', '.join(SOURCES)}")
+                if "checked" in i and not isinstance(i["checked"], bool):
+                    out.append(f"{where}: item {i['id']} checked must be true or false")
+            dur = durations[(a["id"], t["id"])] = _duration(a, t)
+            for label, value in _times(t):
+                if value is None:
+                    continue
+                if value < 0 or (dur is not None and value > dur):
+                    out.append(f"{where}: {label} {value} is outside the track (0–{dur:.1f} s)")
+    return durations
+
+
+def check_pairings(pairings, albums, concept_ids, durations, out):
+    for d in _dupes(p["id"] for p in pairings):
+        out.append(f"pairings: duplicate id {d!r}")
+    for p in pairings:
+        where = f"pairing {p['id']}"
+        if p.get("concept") and p["concept"] not in concept_ids:
+            out.append(f"{where}: unknown concept {p['concept']!r}")
+        for side in ("a", "b"):
+            clip = p.get(side)
+            if not clip:
+                out.append(f"{where}: clip {side} is missing")
+                continue
+            a = albums.get(clip.get("album"))
+            if a is None:
+                out.append(f"{where}: clip {side} names missing album {clip.get('album')!r}")
+                continue
+            if not any(t["id"] == clip.get("track") for t in a["tracks"]):
+                out.append(f"{where}: clip {side} names missing track {a['id']}/{clip.get('track')}")
+                continue
+            dur = durations.get((a["id"], clip["track"]))
+            start, end = clip.get("start", 0), clip.get("end")
+            if end is not None and start >= end:
+                out.append(f"{where}: clip {side} starts at {start} but ends at {end}")
+            if dur is not None and end is not None and end > dur:
+                out.append(f"{where}: clip {side} end {end} is past the track end ({dur:.1f} s)")
+
+
+def check_records(records, eras, albums, folders, out):
+    ids = {r["id"] for r in records}
+    by_id = {r["id"]: r for r in records}
+    for d in _dupes(r["id"] for r in records):
+        out.append(f"records: duplicate id {d!r}")
+    for d in _dupes(tuple(sorted(r["match"])) for r in records if r["match"]):
+        out.append(f"records: two records share the match terms {list(d)}")
+    cousins = Counter()
+    for r in records:
+        where = f"record {r['id']}"
+        if r.get("role") not in content.ROLES:
+            out.append(f"{where}: role {r.get('role')!r} is not one of {', '.join(content.ROLES)}")
+        if not isinstance(r.get("year"), int):
+            out.append(f"{where}: year must be a whole number (the recording year)")
+        elif not any(e["from"] <= r["year"] <= (e["to"] or 9999) for e in eras):
+            out.append(f"{where}: no era covers {r['year']}")
+        if r.get("role") == "avant":
+            classic = by_id.get(r["cousin_of"])
+            if not r["cousin_of"]:
+                out.append(f"{where}: an avant record needs cousin_of (or role: also)")
+            elif classic is None or classic.get("role") != "classic":
+                out.append(f"{where}: cousin_of {r['cousin_of']!r} is not a classic")
+            else:
+                cousins[r["cousin_of"]] += 1
+        elif r["cousin_of"]:
+            out.append(f"{where}: only an avant record has cousin_of")
+        if not r["match"]:
+            out.append(f"{where}: match is empty")
+        if r["album"]:
+            a = albums.get(r["album"])
+            if a is None:
+                out.append(f"{where}: album {r['album']!r} has no YAML file")
+            else:
+                if not content.matches(r, a["dir"]):
+                    out.append(f"{where}: match {r['match']} does not hit the album folder {a['dir']!r}")
+                if r["featured"] and not any(t["id"] == r["featured"] for t in a["tracks"]):
+                    out.append(f"{where}: featured track {r['featured']!r} is not in album {a['id']}")
+        elif r["featured"]:
+            out.append(f"{where}: featured needs an album")
+        for h in r["also_hear"]:
+            if h["id"] not in ids:
+                out.append(f"{where}: also_hear names unknown record {h['id']!r}")
+    for classic, n in cousins.items():
+        if n > 1:
+            out.append(f"record {classic}: {n} avant records name it as cousin_of; the timeline has room for one")
+    for a in albums:
+        if not any(r["album"] == a for r in records):
+            out.append(f"album {a}: no record in records.yaml points to it, so the timeline cannot show it")
+    for f in folders:
+        hits = [r["id"] for r in records if content.matches(r, f)]
+        if len(hits) > 1:
+            out.append(f"records: folder {f!r} matches {', '.join(hits)}")
+
+
+def check_eras(eras, out):
+    for d in _dupes(e["id"] for e in eras):
+        out.append(f"eras: duplicate id {d!r}")
+    for e in eras:
+        if e["to"] is not None and e["from"] > e["to"]:
+            out.append(f"era {e['id']}: from {e['from']} is after to {e['to']}")
+
+
+def problems() -> list:
+    out = []
+    albums = content.load_albums()
+    concepts = content.load_yaml("concepts.yaml", []) or []
+    pairings = content.load_yaml("pairings.yaml", []) or []
+    records = content.load_records()
+    eras = content.load_eras()
+    for d in _dupes(c["id"] for c in concepts):
+        out.append(f"concepts: duplicate id {d!r}")
+    concept_ids = {c["id"] for c in concepts}
+    durations = check_albums(albums, concept_ids, out)
+    check_pairings(pairings, albums, concept_ids, durations, out)
+    check_records(records, eras, albums, content.music_folders(), out)
+    check_eras(eras, out)
+    return out
+
+
+def main():
+    found = problems()
+    for p in found:
+        print(p)
+    if found:
+        print(f"{len(found)} problem(s)", file=sys.stderr)
+        sys.exit(1)
+    print("ok")
+
+
+if __name__ == "__main__":
+    main()

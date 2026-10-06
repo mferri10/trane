@@ -5,7 +5,9 @@ import json
 import pytest
 from starlette.testclient import TestClient
 
+import trane.check as check
 import trane.content as content
+import trane.covers as covers
 import trane.server as server
 
 ALPHA = """\
@@ -44,6 +46,20 @@ tracks:
     file: "01 only.mp3"
 """
 
+RECORDS = """\
+- {id: alpha, title: Alpha, artist: Tester, year: 1960, role: classic, album: alpha, featured: side-one,
+   match: [tester, alpha], also_hear: [gamma]}
+- {id: beta, title: Beta, artist: Tester, year: 1964, role: avant, cousin_of: alpha, album: beta,
+   match: [tester, beta]}
+- {id: gamma, title: Gamma, artist: Other, year: 1958, role: also, match: [other, folder]}
+- {id: delta, title: Delta, artist: Nobody, year: 1962, role: classic, match: [nobody]}
+"""
+
+ERAS = """\
+- {id: early, from: 1950, to: 1959, title: Early}
+- {id: late, from: 1960, title: Late}
+"""
+
 
 @pytest.fixture(autouse=True)
 def library(tmp_path, monkeypatch):
@@ -53,6 +69,8 @@ def library(tmp_path, monkeypatch):
     (root / "albums" / "beta.yaml").write_text(BETA)
     (root / "concepts.yaml").write_text("- {id: chorus, name: The chorus}\n")
     (root / "pairings.yaml").write_text("- {id: pair, title: A pair}\n")
+    (root / "records.yaml").write_text(RECORDS)
+    (root / "eras.yaml").write_text(ERAS)
 
     music = tmp_path / "music"
     (music / "Tester__1960__Alpha").mkdir(parents=True)
@@ -72,6 +90,13 @@ def library(tmp_path, monkeypatch):
     # server.py binds these names at import; patching content alone does not reach it.
     monkeypatch.setattr(server, "MUSIC_ROOT", music)
     monkeypatch.setattr(server, "ANALYSIS", analysis)
+    monkeypatch.setattr(check, "ANALYSIS", analysis)
+    monkeypatch.setattr(covers, "COVERS", tmp_path / "data" / "covers")
+
+    def offline(url):
+        raise AssertionError(f"network call in a test: {url}")
+
+    monkeypatch.setattr(covers, "_get", offline)
     return tmp_path
 
 

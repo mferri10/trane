@@ -91,6 +91,21 @@ def test_audio(client):
     assert r.headers["content-type"] == "audio/mpeg"
 
 
+@pytest.mark.parametrize("ext, kind", [(".flac", "audio/flac"), (".m4a", "audio/mp4"), (".xyz", "application/octet-stream")])
+def test_audio_type_follows_extension(library, client, ext, kind):
+    alpha = library / "content" / "albums" / "alpha.yaml"
+    alpha.write_text(alpha.read_text().replace("01 side one.mp3", f"01 side one{ext}"))
+    (library / "music" / "Tester__1960__Alpha" / f"01 side one{ext}").write_bytes(b"fLaC")
+    assert client.get("/audio/alpha/side-one").headers["content-type"] == kind
+
+
+def test_provenance_passes_through(library, client):
+    alpha = library / "content" / "albums" / "alpha.yaml"
+    alpha.write_text(alpha.read_text().replace("title: Late}", "title: Late, source: dataset, checked: true}"))
+    late = client.get("/api/album/alpha").json()["tracks"][0]["notes"][1]
+    assert late["source"] == "dataset" and late["checked"] is True
+
+
 @pytest.mark.parametrize("path", ["/audio/nope/side-one", "/audio/alpha/nope"])
 def test_audio_unknown_404(client, path):
     assert client.get(path).status_code == 404

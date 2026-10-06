@@ -1,0 +1,113 @@
+import json
+
+import pytest
+
+from trane import check
+
+
+@pytest.fixture
+def clean(library):
+    """Make the synthetic library pass every check."""
+    music, analysis = library / "music", library / "analysis"
+    (music / "Tester__1960__Alpha" / "02 side two.mp3").write_bytes(b"ID3fake")
+    (music / "Tester__1964__Beta").mkdir()
+    (music / "Tester__1964__Beta" / "01 only.mp3").write_bytes(b"ID3fake")
+    (analysis / "alpha" / "side-one.json").write_text(json.dumps({"duration": 100}))
+    (analysis / "alpha" / "custom.json").write_text(json.dumps({"duration": 100}))
+    (analysis / "beta").mkdir()
+    (analysis / "beta" / "only.json").write_text(json.dumps({"duration": 100}))
+    (library / "content" / "pairings.yaml").write_text("[]\n")
+    return library
+
+
+def edit(library, name, old, new):
+    p = library / "content" / name
+    text = p.read_text()
+    assert old in text
+    p.write_text(text.replace(old, new))
+
+
+def test_clean_library_passes(clean):
+    assert check.problems() == []
+
+
+def test_main_exit_code(clean, capsys):
+    check.main()
+    assert capsys.readouterr().out == "ok\n"
+    edit(clean, "albums/alpha.yaml", "{id: late, t: 50", "{id: late, t: 500")
+    with pytest.raises(SystemExit) as e:
+        check.main()
+    assert e.value.code == 1
+
+
+@pytest.mark.parametrize(
+    "name, old, new, expected",
+    [
+        ("albums/alpha.yaml", "{id: early,", "{id: late,", "alpha/side-one: duplicate item id 'late'"),
+        ("albums/alpha.yaml", "{id: solo,", "{id: form,", "alpha/side-one: duplicate item id 'form'"),
+        ("albums/alpha.yaml", "  - id: custom\n", "  - id: side-one\n", "album alpha: duplicate track id 'side-one'"),
+        ("albums/alpha.yaml", '"02 side two.mp3"', '"03 gone.mp3"', "alpha/custom: audio file '03 gone.mp3' is missing"),
+        ("albums/alpha.yaml", "title: Late}", "title: Late, concepts: [nope]}", "alpha/side-one: note late names unknown concept 'nope'"),
+        ("albums/alpha.yaml", "{id: late, t: 50", "{id: late, t: 500", "alpha/side-one: note late t 500 is outside the track (0–100.0 s)"),
+        ("albums/alpha.yaml", "anchor: 2.0", "anchor: -1", "alpha/side-one: form form anchor -1 is outside the track (0–100.0 s)"),
+        ("albums/alpha.yaml", "dir:", "status: done\ndir:", "album alpha: status 'done' is not one of draft, checked"),
+        ("albums/alpha.yaml", "title: Late}", "title: Late, source: ear}", "alpha/side-one: item late source 'ear' is not one of analysis, dataset, literature"),
+        ("albums/alpha.yaml", "title: Late}", "title: Late, checked: maybe}", "alpha/side-one: item late checked must be true or false"),
+        ("concepts.yaml", "\n", "\n- {id: chorus, name: Again}\n", "concepts: duplicate id 'chorus'"),
+        ("records.yaml", "cousin_of: alpha", "cousin_of: gamma", "record beta: cousin_of 'gamma' is not a classic"),
+        ("records.yaml", "role: avant, cousin_of: alpha,", "role: avant,", "record beta: an avant record needs cousin_of (or role: also)"),
+        ("records.yaml", "role: also,", "role: also, cousin_of: alpha,", "record gamma: only an avant record has cousin_of"),
+        ("records.yaml", "role: also", "role: bridge", "record gamma: role 'bridge' is not one of classic, avant, also"),
+        ("records.yaml", "featured: side-one", "featured: nope", "record alpha: featured track 'nope' is not in album alpha"),
+        ("records.yaml", "match: [nobody]", "featured: x, match: [nobody]", "record delta: featured needs an album"),
+        ("records.yaml", "album: beta,", "album: zeta,", "record beta: album 'zeta' has no YAML file"),
+        ("records.yaml", "match: [tester, beta]", "match: [tester, zeta]", "record beta: match ['tester', 'zeta'] does not hit the album folder 'Tester__1964__Beta'"),
+        ("records.yaml", "match: [nobody]", "match: [other, folder]", "records: two records share the match terms ['folder', 'other']"),
+        ("records.yaml", "match: [nobody]", "match: [other]", "records: folder 'Other__Folder' matches gamma, delta"),
+        ("records.yaml", "match: [nobody]", "match: []", "record delta: match is empty"),
+        ("records.yaml", "also_hear: [gamma]", "also_hear: [omega]", "record alpha: also_hear names unknown record 'omega'"),
+        ("records.yaml", "year: 1958", "year: 1940", "record gamma: no era covers 1940"),
+        ("records.yaml", "year: 1958", "year: '1958'", "record gamma: year must be a whole number (the recording year)"),
+        ("records.yaml", "role: classic, match: [nobody]", "role: avant, cousin_of: alpha, match: [nobody]",
+         "record alpha: 2 avant records name it as cousin_of; the timeline has room for one"),
+        ("records.yaml", "album: beta,", "", "album beta: no record in records.yaml points to it, so the timeline cannot show it"),
+        ("eras.yaml", "from: 1960, title", "from: 1960, to: 1900, title", "era late: from 1960 is after to 1900"),
+        ("eras.yaml", "id: late", "id: early", "eras: duplicate id 'early'"),
+    ],
+)
+def test_problem(clean, name, old, new, expected):
+    edit(clean, name, old, new)
+    assert any(p.startswith(expected) for p in check.problems())
+
+
+def test_missing_analysis_and_folder(library):
+    found = check.problems()
+    assert "alpha/custom: no analysis file (run `uv run python -m trane.analyze custom`)" in found
+    assert "album beta: folder 'Tester__1964__Beta' is not in the music library" in found
+
+
+PAIR = """\
+- id: p
+  concept: chorus
+  a: {album: alpha, track: side-one, start: 10, end: 20}
+  b: {album: beta, track: only, start: 0, end: 30}
+"""
+
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        (None, None, None),
+        ("concept: chorus", "concept: nope", "pairing p: unknown concept 'nope'"),
+        ("album: beta", "album: zeta", "pairing p: clip b names missing album 'zeta'"),
+        ("track: only", "track: nope", "pairing p: clip b names missing track beta/nope"),
+        ("end: 30", "end: 300", "pairing p: clip b end 300 is past the track end (100.0 s)"),
+        ("start: 10", "start: 25", "pairing p: clip a starts at 25 but ends at 20"),
+        ("  b: {album: beta, track: only, start: 0, end: 30}\n", "", "pairing p: clip b is missing"),
+    ],
+)
+def test_pairings(clean, old, new, expected):
+    text = PAIR if old is None else PAIR.replace(old, new)
+    (clean / "content" / "pairings.yaml").write_text(text + PAIR.replace("id: p", "id: q"))
+    found = check.problems()
+    assert found == ([] if expected is None else [expected])

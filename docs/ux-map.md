@@ -28,7 +28,7 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 | `#/album/<id>/<track>?t=<s>` | Track | `GET /api/album/<id>`, `GET /api/analysis/<album>/<track>` | Loads the track at `t` | Built. Has its own audio element |
 | `#/thread/<id>` | Thread | `content/threads.yaml` | Plays the thread's clips in order | Not built |
 | `#/concept/<id>` | Concept | `content/concepts.yaml` | The concept's clip on tap | Not built. Today a concept opens in a bottom sheet |
-| `/downloads` | Records to get | Inline list, `GET /api/owned` | None | Built. The timeline's not-owned state replaces it |
+| `/downloads` | Records to get | `GET /api/timeline` | None | Built. The timeline's not-owned state replaces it |
 
 ### On every route
 

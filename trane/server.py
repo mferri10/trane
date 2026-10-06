@@ -4,15 +4,37 @@ import json
 import os
 
 from starlette.applications import Starlette
+from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import FileResponse, JSONResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
+from trane import covers
 from trane.analyze import OUT as ANALYSIS
-from trane.content import MUSIC_ROOT, ROOT, load_albums, load_yaml, save_override
+from trane.content import (
+    MUSIC_ROOT,
+    ROOT,
+    load_albums,
+    load_records,
+    load_yaml,
+    music_folders,
+    record_folder,
+    save_override,
+    timeline,
+)
 
 EDITABLE = {"t", "start", "anchor", "beatsPerBar"}
+AUDIO_TYPES = {
+    ".mp3": "audio/mpeg",
+    ".flac": "audio/flac",
+    ".m4a": "audio/mp4",
+    ".mp4": "audio/mp4",
+    ".ogg": "audio/ogg",
+    ".opus": "audio/ogg",
+    ".wav": "audio/wav",
+    ".aiff": "audio/aiff",
+}
 
 
 def _album(album_id):
@@ -61,7 +83,7 @@ async def audio(request):
     a = _album(request.path_params["album"])
     t = _track(a, request.path_params["track"])
     path = MUSIC_ROOT / a["dir"] / t["file"]
-    return FileResponse(path, media_type="audio/mpeg")
+    return FileResponse(path, media_type=AUDIO_TYPES.get(path.suffix.lower(), "application/octet-stream"))
 
 
 async def edit(request):
@@ -78,8 +100,28 @@ async def edit(request):
 
 
 async def owned(request):
-    folders = sorted(p.name for p in MUSIC_ROOT.iterdir() if p.is_dir())
-    return JSONResponse({"folders": folders})
+    return JSONResponse({"folders": music_folders()})
+
+
+async def timeline_(request):
+    return JSONResponse(timeline())
+
+
+async def cover(request):
+    record = next((r for r in load_records() if r["id"] == request.path_params["record"]), None)
+    if record is None:
+        raise HTTPException(404)
+    albums = load_albums()
+    if record["album"] in albums:
+        folder = MUSIC_ROOT / albums[record["album"]]["dir"]
+    else:
+        name = record_folder(record, music_folders())
+        folder = MUSIC_ROOT / name if name else None
+    found = await run_in_threadpool(covers.cover, record, folder)
+    if found is None:
+        return Response(covers.placeholder(record), media_type="image/svg+xml", headers={"Cache-Control": "no-cache"})
+    data, kind = found
+    return Response(data, media_type=kind, headers={"Cache-Control": "max-age=86400"})
 
 
 async def downloads(request):
@@ -97,6 +139,8 @@ app = Starlette(
         Route("/api/analysis/{album}/{track}", analysis),
         Route("/api/edit/{album}/{track}/{item}", edit, methods=["POST"]),
         Route("/api/owned", owned),
+        Route("/api/timeline", timeline_),
+        Route("/api/cover/{record}", cover),
         Route("/audio/{album}/{track}", audio),
         Route("/downloads", downloads),
         Mount("/static", StaticFiles(directory=ROOT / "web")),

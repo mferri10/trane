@@ -64,7 +64,6 @@ input[type=checkbox]:checked::after { content: ""; width: 10px; height: 6px; bor
 .why b { color: var(--ink); font-weight: 600; }
 .tags { grid-column: 2 / 4; display: flex; gap: 6px; flex-wrap: wrap; }
 .tag { font: 400 11px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
-.tag.start { border-color: var(--star); color: var(--star); }
 .tag.disk { border-color: var(--accent); color: var(--accent); }
 li.done .title { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--done); }
 li.done .why { opacity: .55; }
@@ -83,81 +82,51 @@ code { font-size: 13px; background: var(--card); padding: 1px 5px; border-radius
   <div class="filters" role="group" aria-label="Filter">
     <button data-f="all" aria-pressed="true">All</button>
     <button data-f="todo" aria-pressed="false">Still to get</button>
-    <button data-f="start" aria-pressed="false">Start here</button>
   </div>
   <div id="list"></div>
   <footer>Name new folders <code>Artist__Year__Album</code> in <code>/mnt/media1/Music</code> and they'll be detected here and in the app.</footer>
 </main>
 <script>
-const SECTIONS = [
-  { id: "have", title: "Where you started", lede: "The first four, already on the drive.", items: [
-    { artist: "Charlie Parker et al.", title: "Jazz at Massey Hall", year: 1953, why: "Bebop at full speed. Has <b>“Wee”</b> (rhythm changes) and <b>“Perdido”</b>.", match: ["parker", "massey"] },
-    { artist: "Duke Ellington", title: "Never No Lament (Blanton–Webster Band)", year: 1940, why: "Swing-era composition. <b>“Cotton Tail” ↔ “Wee”</b> and <b>“Perdido” 1942 ↔ 1953</b> come for free.", match: ["ellington", "lament"] },
-    { artist: "Sonny Rollins", title: "Saxophone Colossus", year: 1956, why: "“Blue 7”: thematic improvisation. The first album in the app.", match: ["rollins", "colossus"] },
-    { artist: "Thelonious Monk", title: "Brilliant Corners", year: 1957, why: "Irregular forms, tempo switches, composition pushing against song form.", match: ["monk", "brilliant"] },
-  ]},
-  { id: "found", title: "The foundations", lede: "Gaps in the story the book assumes you know.", items: [
-    { artist: "Miles Davis", title: "Kind of Blue", year: 1959, start: true, why: "Modal jazz: scales instead of chord changes. Pairs with your <b>Alice Coltrane</b>.", match: ["davis", "kind of blue"] },
-    { artist: "John Coltrane", title: "Giant Steps", year: 1960, start: true, why: "Chord changes taken to the limit, which explains why Coltrane then dropped them.", match: ["coltrane", "giant steps"] },
-    { artist: "John Coltrane", title: "My Favorite Things", year: 1961, why: "The modal vamp as a launch pad for spiritual jazz.", match: ["coltrane", "favorite things"] },
-    { artist: "John Coltrane", title: "Live at the Village Vanguard", year: 1962, why: "For <b>“Chasin’ the Trane”</b>: 16 minutes of blues with no piano. Free jazz is close.", match: ["coltrane", "vanguard"] },
-    { artist: "John Coltrane", title: "A Love Supreme", year: 1965, why: "The four-note motif and the modal frame. You know it, but now you'll see how it's built.", match: ["coltrane", "love supreme"] },
-    { artist: "Charles Mingus", title: "Mingus Ah Um", year: 1959, why: "Gospel, blues and Ellington pushed into something rougher.", match: ["mingus", "ah um"] },
-    { artist: "Andrew Hill", title: "Point of Departure", year: 1964, why: "Inside and outside at the same time, with Dolphy.", match: ["hill", "point of departure"] },
-    { artist: "Coleman Hawkins", title: "“Body and Soul” (any compilation)", year: 1939, why: "Pairs with the Ellington “Body and Soul” already on disc 2 of <i>Never No Lament</i>.", match: ["hawkins"] },
-    { artist: "Louis Armstrong", title: "Hot Fives & Sevens (“West End Blues”)", year: 1928, why: "Optional starting point, if you want to begin at the very beginning.", match: ["armstrong"] },
-  ]},
-  { id: "bridges", title: "Bridges out", lede: "One step past the classics. Same player, instrument or problem, a few years later.", items: [
-    { artist: "Sonny Rollins", title: "Our Man in Jazz", year: 1962, start: true, why: "Rollins with Ornette's sidemen Don Cherry and Billy Higgins. ↔ <b>Saxophone Colossus</b>.", match: ["rollins", "our man"] },
-    { artist: "Ornette Coleman", title: "The Shape of Jazz to Come", year: 1959, start: true, why: "“Lonely Woman”, “Peace”: solos growing from the melody, no chord changes. ↔ <b>“Blue 7”</b>.", match: ["ornette", "shape"] },
-    { artist: "Max Roach", title: "We Insist! Freedom Now Suite", year: 1960, start: true, why: "The <i>Colossus</i> drummer four years later, deep in the world Val Wilmer writes about.", match: ["roach", "insist"] },
-    { artist: "Sun Ra", title: "Jazz in Silhouette", year: 1959, start: true, why: "An Ellington-style big band halfway to outer space. ↔ <b>Never No Lament</b>.", match: ["sun ra", "silhouette"] },
-    { artist: "Cecil Taylor", title: "Jazz Advance", year: 1956, why: "Same year as <i>Brilliant Corners</i>. Taylor comes out of Monk and Ellington, already further out.", match: ["taylor", "jazz advance"] },
-    { artist: "Charles Mingus", title: "The Black Saint and the Sinner Lady", year: 1963, why: "Ellington's way of composing for specific players, pushed toward collective chaos.", match: ["mingus", "black saint"] },
-    { artist: "Ornette Coleman", title: "Something Else!!!!", year: 1958, why: "Ornette's most bebop-sounding record: an alto player out of Parker, bending it. ↔ <b>Massey Hall</b>.", match: ["ornette", "something else"] },
-    { artist: "Sonny Rollins", title: "Freedom Suite", year: 1958, why: "Pianoless trio, extended form, and political.", match: ["rollins", "freedom suite"] },
-    { artist: "John Coltrane", title: "Live at Birdland or Crescent", year: 1963, why: "Elvin Jones's polyrhythm: the step between Max Roach and Sunny Murray.", match: ["coltrane", "birdland|crescent"] },
-    { artist: "Steve Lacy", title: "Reflections: Steve Lacy Plays Thelonious Monk", year: 1958, why: "Monk tunes played by a future free player. ↔ <b>Brilliant Corners</b>.", match: ["lacy", "reflections"] },
-    { artist: "Jackie McLean", title: "Let Freedom Ring", year: 1962, why: "A Parker disciple deliberately stepping outside.", match: ["mclean", "freedom ring"] },
-    { artist: "Eric Dolphy", title: "Out to Lunch!", year: 1964, why: "Bebop technique, but the structure has fallen apart.", match: ["dolphy", "lunch"] },
-  ]},
+// The record list lives in content/records.yaml, served by /api/timeline.
+const GROUPS = [
+  { role: "classic", title: "The classics", lede: "The top strand of the timeline, in recording order." },
+  { role: "avant", title: "Avant cousins", lede: "Each one answers a classic. Same player, instrument or problem, a few years later." },
+  { role: "also", title: "Also hear", lede: "Further records, heard from inside a stop." },
 ];
-
-const KEY = "trane-downloads-v1";
+const KEY = "trane-downloads-v2";
 let manual = {};
 try { manual = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
-let onDisk = [];
+let records = [];
 let filter = "all";
-
-const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[_\-]+/g, " ");
-const idOf = it => norm(it.artist + " " + it.title).replace(/\W+/g, "-");
-const found = it => onDisk.some(d => it.match.every(m => new RegExp(m).test(d)));
-
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+const byId = id => records.find(r => r.id === id);
 function render() {
   const list = document.getElementById("list");
   list.innerHTML = "";
   let total = 0, done = 0;
-  for (const sec of SECTIONS) {
+  for (const g of GROUPS) {
+    const items = records.filter(r => r.role === g.role);
+    if (!items.length) continue;
     const s = document.createElement("section");
-    const n = sec.items.length;
-    const d = sec.items.filter(it => found(it) || manual[idOf(it)]).length;
-    s.innerHTML = `<h2>${sec.title}<small>${d} / ${n}</small></h2><p class="lede">${sec.lede}</p>`;
+    const d = items.filter(r => r.folder || manual[r.id]).length;
+    s.innerHTML = `<h2>${g.title}<small>${d} / ${items.length}</small></h2><p class="lede">${g.lede}</p>`;
     const ul = document.createElement("ul");
-    for (const it of sec.items) {
-      const id = idOf(it), disk = found(it), checked = disk || !!manual[id];
+    for (const r of items) {
+      const disk = !!r.folder, checked = disk || !!manual[r.id];
       total++; if (checked) done++;
+      const cousin = r.cousin && byId(r.cousin);
       const li = document.createElement("li");
-      li.className = (checked ? "done " : "") +
-        ((filter === "todo" && checked) || (filter === "start" && !it.start) ? "hidden" : "");
+      li.className = (checked ? "done " : "") + (filter === "todo" && checked ? "hidden" : "");
       li.innerHTML = `<label>
         <input type="checkbox" ${checked ? "checked" : ""} ${disk ? "disabled title='Found on the drive'" : ""}>
-        <div><div class="artist">${it.artist}</div><div class="title">${it.title}</div></div>
-        <span class="year">${it.year}</span>
-        <div class="why">${it.why}</div>
-        <div class="tags">${it.start ? '<span class="tag start">Start here</span>' : ""}${disk ? '<span class="tag disk">On the drive</span>' : ""}</div>
+        <div><div class="artist">${esc(r.artist)}</div><div class="title">${esc(r.title)}</div></div>
+        <span class="year">${r.year}</span>
+        <div class="why">${md(r.why)}${cousin ? ` ↔ <b>${esc(cousin.title)}</b>.` : ""}</div>
+        <div class="tags">${disk ? '<span class="tag disk">On the drive</span>' : ""}</div>
       </label>`;
       li.querySelector("input").addEventListener("change", e => {
-        manual[id] = e.target.checked;
+        manual[r.id] = e.target.checked;
         try { localStorage.setItem(KEY, JSON.stringify(manual)); } catch {}
         render();
       });
@@ -167,17 +136,14 @@ function render() {
     list.appendChild(s);
   }
   document.getElementById("count").textContent = `${done} of ${total}`;
-  document.getElementById("fill").style.width = `${(100 * done) / total}%`;
+  document.getElementById("fill").style.width = total ? `${(100 * done) / total}%` : "0";
 }
-
 document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
   filter = b.dataset.f;
   document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
   render();
 }));
-
-render();
-fetch("/api/owned").then(r => r.json()).then(j => { onDisk = j.folders.map(norm); render(); }).catch(() => {});
+fetch("/api/timeline").then(r => r.json()).then(j => { records = j.records; render(); }).catch(() => {});
 </script>
 </body>
 </html>

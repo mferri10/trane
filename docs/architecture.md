@@ -25,11 +25,17 @@ Environment variables:
 | `trane/server.py` | HTTP routes: JSON API, audio streaming, static files |
 | `trane/content.py` | Loads the YAML content. Merges browser edits from `data/overrides.json` |
 | `trane/analyze.py` | Offline audio analysis with librosa. Writes one JSON file per track |
+| `trane/scaffold.py` | Writes an album YAML skeleton from a library folder and its audio tags |
+| `trane/check.py` | Validates the content against itself and the music library |
+| `trane/covers.py` | Finds, caches and serves record covers |
 | `content/albums/*.yaml` | One file per album: tracks, form, sections, notes |
+| `content/records.yaml` | The timeline's spine: one entry per record, owned or not |
+| `content/eras.yaml` | Spans of jazz history between the stops |
 | `content/concepts.yaml` | Concept cards. Notes and pairings link to them by `id` |
 | `content/pairings.yaml` | A/B clip comparisons across albums |
 | `data/analysis/` | Generated analysis. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
+| `data/covers/` | Cached covers. Git ignores it |
 | `web/index.html`, `web/app.js`, `web/app.css` | The single-page app. Vanilla ES module, hash routing |
 | `web/downloads.html` | Standalone checklist of records to get |
 | `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md` |
@@ -38,25 +44,40 @@ Environment variables:
 
 ## Data flow
 
-1. An author writes an album YAML file. The `dir` field names the album folder in the music library.
+1. An author runs `uv run python -m trane.scaffold <folder>`. It writes `content/albums/<id>.yaml` from the folder and its audio tags, and never overwrites a file. `--stdout` prints instead. The author keeps only the tracks to annotate.
 2. `uv run python -m trane.analyze` reads each track's audio. It writes `data/analysis/<album>/<track>.json`.
-3. The server reads the YAML on every request. A content change needs no restart.
-4. `content.load_albums()` applies `data/overrides.json` on top of the YAML. An overridden item carries `edited: true`.
-5. The browser fetches the library, the album, and the track analysis. It draws the views from that JSON.
-6. In Edit mode, the browser posts timing changes. The server writes them to `data/overrides.json`.
+3. `uv run python -m trane.check` validates the content. It prints one line per problem and exits 1 if there is any.
+4. The server reads the YAML on every request. A content change needs no restart.
+5. `content.load_albums()` applies `data/overrides.json` on top of the YAML. An overridden item carries `edited: true`.
+6. The browser fetches the library, the album, and the track analysis. It draws the views from that JSON.
+7. In Edit mode, the browser posts timing changes. The server writes them to `data/overrides.json`.
 
 An album appears in the app only when it has a YAML file. Folders in the library without YAML stay hidden.
 
 ## Content model
 
-- An **album** has metadata, an `intro` in light markdown, and a list of tracks. `companion: true` lists it under "Companions".
-- A **track** has a `file` in the album folder and an `id`. The `id` defaults to a slug of the title.
+- A **record** is one entry in `content/records.yaml`, owned or not. It has `id`, `title`, `artist`, `year` (the recording year, not the folder year), `role`, `match`, and `why` (why to get it).
+  - `role` is `classic` (top strand), `avant` (bottom strand) or `also` (on neither strand; heard from a stop's `also_hear`).
+  - An `avant` record needs `cousin_of`: the id of a classic. A classic has at most one cousin.
+  - `match` is a list of regex terms. A folder belongs to the record when every term hits its normalised name (lower case, no accents, `_` and `-` as spaces).
+  - `album` names the album YAML, when one exists. `featured` names a track in it.
+  - `mbid` is an optional MusicBrainz release-group id. It pins the cover when the title search misses.
+  - `also_hear` lists record ids, or `{id, why}` pairs.
+  - The stop fields of `docs/ux-map.md` (`question`, `history`, `personnel`, `reception`, `importance`, `relation`, `essay`, `canon`, `returns`, `links`) are optional. The loader fills empty ones with `""` or `[]`.
+- An **era** is one entry in `content/eras.yaml`: `id`, `from`, `to` (empty means open), `title`, `short`, `body`, `places`, `people`, `sources`.
+- An **album** has metadata, `status`, an `intro` in light markdown, and a list of tracks.
+  - `status` is `draft` (the default) or `checked`. Only an action that verifies the album against a dataset or the literature sets `checked`.
+  - The album is a companion when its record has `role: avant`. The old `companion: true` key still works.
+  - The YAML lists only the tracks it annotates.
+- A **track** has a `file` in the album folder and an `id`. The `id` defaults to a slug of the title. Optional `disc` and `duration`.
 - A **form** describes the chorus grid: bar count, beats per bar, `anchor` (time of bar 1), optional chords.
 - A **section** is a coloured span. It ends where the next section starts. `kind` is one of `sax`, `piano`, `bass`, `drums`, `head`.
 - A **note** is a timed listening note. It links to concept ids.
 - A **pairing** sets clip `a` against clip `b`. Each clip names an album, a track, a start and an end.
 
-Every form, section and note needs an `id`. Overrides use the key `<album>/<track>/<item>`.
+Every form, section and note needs an `id`, unique within its track: notes, sections and the form share one override key space. Overrides use the key `<album>/<track>/<item>`.
+
+A form, section or note may carry provenance: `source` (`analysis`, `dataset` or `literature`) and `checked` (true or false). The API passes them through.
 Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`.
 
 ## HTTP routes
@@ -68,12 +89,38 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`.
 | `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
 | `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item |
 | `GET /api/owned` | Folder names in the music library |
-| `GET /audio/{album}/{track}` | The audio file. Range requests work |
+| `GET /api/timeline` | Records sorted by year, then classic, avant, also. Each carries `state`, `folder` and `cousin`. Plus the eras |
+| `GET /api/cover/{record}` | The record's cover. A placeholder SVG when none is found |
+| `GET /audio/{album}/{track}` | The audio file, with its type from the extension (mp3, flac, m4a, ogg, wav, aiff). Range requests work |
 | `GET /downloads` | `web/downloads.html` |
 | `/static/*` | Files in `web/` |
 | any other path | `web/index.html` |
 
 The edit endpoint has no authentication. Access control is the tailnet.
+
+A record's `state` is `draft` or `checked` when it has an album YAML (the album `status`). Otherwise it is `owned` when a library folder matches it, else `not_owned`. `cousin` is `cousin_of` for an avant record, and the avant record that names it for a classic.
+
+## Covers
+
+`covers.cover()` looks in this order and caches the first hit in `data/covers/<id>.jpg` (or `.png`):
+
+1. The cache.
+2. The embedded front picture of the first tagged audio file in the record's folder (`mutagen`).
+3. `folder.jpg`, `cover.jpg` or `front.jpg` in that folder.
+4. The Cover Art Archive. The release group is `mbid`, or the best three MusicBrainz search hits for title and artist. MusicBrainz gets at most one request per second. Each group tries `front-500`, `front-250`, then `front`.
+
+A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A network failure leaves nothing and is retried on the next request. archive.org fails often, so some covers take a few requests to arrive.
+
+## Content check
+
+`trane.check` fails on:
+
+- albums: an unknown `status`, a missing folder, a duplicate track id, a duplicate item id, a missing audio file, a missing analysis file, an unknown concept id, a time outside the track, a bad `source` or `checked`;
+- pairings: a duplicate id, an unknown concept, a clip that names a missing album or track, a clip that ends before it starts or after the track;
+- records: a duplicate id, an unknown role, a year that is not a whole number or that no era covers, an avant record without a classic `cousin_of`, a classic with two cousins, `cousin_of` on a non-avant record, empty or shared `match` terms, a folder matched by two records, an `album` without YAML or whose folder `match` misses, a `featured` track that is not in the album, an `also_hear` id that does not exist, an album YAML that no record points to;
+- eras and concepts: a duplicate id, an era that ends before it starts.
+
+Track lengths come from the analysis file, else from the audio tags.
 
 ## Audio analysis
 
@@ -105,7 +152,7 @@ One track takes about 15 s.
 - Lock-screen controls use the Media Session API.
 - Concept cards open in a bottom sheet.
 - `localStorage` holds the Edit and Click toggles only.
-- `downloads.html` holds its record list inline. It ticks a record when `/api/owned` has a matching folder.
+- `downloads.html` reads the records from `/api/timeline`, grouped by role. It ticks a record that has a matching folder. `localStorage` holds hand ticks for the rest.
 
 ## Operations
 
@@ -118,11 +165,16 @@ One track takes about 15 s.
 
 Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group (`pytest`, `httpx2`).
 
-- `tests/conftest.py` builds a synthetic library in `tmp_path`: two albums, `concepts.yaml`, `pairings.yaml`, a fake mp3 and one analysis file. An autouse fixture points every path there.
-- `server.py` copies `MUSIC_ROOT` and the analysis directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT` and `trane.server.ANALYSIS` as well as the `trane.content` paths.
+- `tests/conftest.py` builds a synthetic library in `tmp_path`: two albums, `concepts.yaml`, `pairings.yaml`, `records.yaml`, `eras.yaml`, a fake mp3 and one analysis file. An autouse fixture points every path there.
+- `server.py` copies `MUSIC_ROOT` and the analysis directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT`, `trane.server.ANALYSIS`, `trane.check.ANALYSIS` and `trane.covers.COVERS` as well as the `trane.content` paths.
+- The fixture replaces `covers._get`, so a test that reaches the network fails. Cover tests fake it.
 - No test reads the real `content/`, `data/` or the music library. `/downloads`, `/` and `/static` read the real `web/` files.
 - `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag and the atomic save.
-- `test_server.py` covers every route, the 404 paths and the editable-field filter of `POST /api/edit`.
+- `test_server.py` covers every route, the 404 paths, the audio types, the provenance pass-through and the editable-field filter of `POST /api/edit`.
+- `test_timeline.py` covers the records and eras loaders, folder matching, states, cousins and the sort order.
+- `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
+- `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
+- `test_scaffold.py` covers the skeleton from file names, multi-disc sets, duplicate titles, the record id, and no overwrite.
 - One test is a strict xfail: `POST /api/edit` with a non-numeric value returns 500, not 400.
 
 `bench/` measures analysis accuracy, not code correctness.

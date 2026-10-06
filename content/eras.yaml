@@ -1,0 +1,12 @@
+# Spans of jazz history between the stops. Schema from trane-a18:
+# id, from, to (empty = open), title, short (one line), body (at most 150 words),
+# places (venues, scenes, labels, each with a link), people (one line each), sources.
+# Only the titles and years are written so far.
+
+- {id: new-orleans-chicago, from: 1917, to: 1929, title: New Orleans and Chicago}
+- {id: swing, from: 1930, to: 1944, title: Swing}
+- {id: bebop, from: 1945, to: 1954, title: Bebop}
+- {id: hard-bop, from: 1955, to: 1958, title: "Hard bop, cool and Monk"}
+- {id: "1959", from: 1959, to: 1959, title: "1959"}
+- {id: new-thing, from: 1960, to: 1964, title: The New Thing}
+- {id: spiritual, from: 1965, title: Spiritual and after}
