@@ -211,21 +211,26 @@ def check_sources(srcs, out):
             out.append(f"{where}: year must be a whole number")
 
 
-def check_literature(albums, srcs, concept_ids, durations, out, unverified):
-    """Excerpts: each names a known source and a real target, and its quote is in the stored source text."""
+def check_literature(albums, srcs, concept_ids, durations, era_ids, out, unverified):
+    """Excerpts: each names a known source and a real target, and its quote is in the stored source text.
+
+    A file is an album's, or one of content.LITERATURE_EXTRA (intro, eras): no track there, and an era only in eras."""
     folder = content.CONTENT / "literature"
     raw = {}
+    for name in content.LITERATURE_EXTRA:
+        if name in albums:
+            out.append(f"literature {name}: album id {name!r} is reserved for a non-album literature file")
     for p in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
-        if p.stem not in albums:
+        if p.stem not in albums and p.stem not in content.LITERATURE_EXTRA:
             out.append(f"literature {p.stem}: no album has this id")
             continue
         raw[p.stem] = content.load_yaml(f"literature/{p.name}", []) or []
-    for album_id, excerpts in raw.items():
-        a = albums[album_id]
+    for file_id, excerpts in raw.items():
+        a = albums.get(file_id) if file_id not in content.LITERATURE_EXTRA else None
         for d in _dupes(e.get("id") for e in excerpts):
-            out.append(f"literature {album_id}: duplicate id {d!r}")
+            out.append(f"literature {file_id}: duplicate id {d!r}")
         for e in excerpts:
-            where = f"literature {album_id}/{e.get('id')}"
+            where = f"literature {file_id}/{e.get('id')}"
             quote = (e.get("quote") or "").strip()
             if not e.get("id"):
                 out.append(f"{where}: id is missing")
@@ -240,13 +245,21 @@ def check_literature(albums, srcs, concept_ids, durations, out, unverified):
             for c in e.get("concepts") or []:
                 if c not in concept_ids:
                     out.append(f"{where}: unknown concept {c!r}")
-            track, t = e.get("track"), e.get("t")
-            if track is not None and not any(x["id"] == track for x in a["tracks"]):
-                out.append(f"{where}: track {track!r} is not in album {album_id}")
+            track, t, era = e.get("track"), e.get("t"), e.get("era")
+            if era is not None and file_id != "eras":
+                out.append(f"{where}: era is allowed only in literature/eras.yaml")
+            elif era is not None and era not in era_ids:
+                out.append(f"{where}: unknown era {era!r}")
+            if a is None:
+                for k in ("track", "t"):
+                    if e.get(k) is not None:
+                        out.append(f"{where}: {k} is not allowed in a non-album file")
+            elif track is not None and not any(x["id"] == track for x in a["tracks"]):
+                out.append(f"{where}: track {track!r} is not in album {file_id}")
             elif t is not None and track is None:
                 out.append(f"{where}: t needs a track")
             elif t is not None:
-                dur = durations.get((album_id, track))
+                dur = durations.get((file_id, track))
                 if not isinstance(t, (int, float)) or t < 0 or (dur is not None and t > dur):
                     out.append(f"{where}: t {t} is outside the track")
             if quote and e.get("source") in srcs:
@@ -254,7 +267,7 @@ def check_literature(albums, srcs, concept_ids, durations, out, unverified):
                 if status == "missing":
                     out.append(f"{where}: quote not found in data/sources/{e['source']}.txt")
                 elif status == "no-text":
-                    unverified.append(f"{album_id}/{e.get('id')}")
+                    unverified.append(f"{file_id}/{e.get('id')}")
 
 
 def problems(unverified=None) -> list:
@@ -272,7 +285,8 @@ def problems(unverified=None) -> list:
     check_eras(eras, out)
     srcs = content.load_sources()
     check_sources(srcs, out)
-    check_literature(albums, srcs, concept_ids, durations, out, unverified if unverified is not None else [])
+    check_literature(albums, srcs, concept_ids, durations, {e["id"] for e in eras}, out,
+                     unverified if unverified is not None else [])
     return out
 
 

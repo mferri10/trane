@@ -35,7 +35,7 @@ Environment variables:
 | `content/concepts.yaml` | Concept cards and glossary terms. Notes and pairings link to them by `id`. Texts link to them by alias |
 | `content/pairings.yaml` | A/B clip comparisons across albums |
 | `content/sources.yaml` | Bibliographic records of the literature |
-| `content/literature/*.yaml` | One file per album: excerpts from the literature |
+| `content/literature/*.yaml` | One file per album, plus `intro.yaml` and `eras.yaml`: excerpts from the literature |
 | `content/intro.md` | Optional. The text before the first stop of the timeline |
 | `data/analysis/` | Generated analysis. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
@@ -87,6 +87,7 @@ An album appears in the app only when it has a YAML file. Folders in the library
 - A **source** is one entry in `content/sources.yaml`: `id`, `title`, `kind` (`book`, `chapter`, `article`, `liner`, `review`, `interview`, `oral-history`, `web`), and optional `author`, `in` (the journal, magazine or book that holds it), `year`, `publisher`, `url`, `shelf`, `note`.
 - An **excerpt** is one entry in `content/literature/<album>.yaml`: `id`, `source`, `quote` (verbatim, at most 80 words), `why` (one line), and optional `page`, `url` (a deep link), `track`, `t` and `concepts`.
   - The target is the album when `track` is empty, the track when `t` is empty, else the moment.
+  - Two files belong to no album: `content/literature/intro.yaml` (the intro) and `eras.yaml` (the eras). They take the same fields, but no `track` or `t`. An excerpt in `eras.yaml` may carry `era`, an id from `content/eras.yaml`. No album may have the id `intro` or `eras`. The album page does not load these files, and nothing renders them.
   - The loader adds `cite` (light markdown: author, title, where, year, page) and `href` (the excerpt `url`, else the source `url`).
 - An album carries `record`: the id of the record in `records.yaml` that points to it, or null.
 
@@ -139,7 +140,7 @@ A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A net
 - concepts: a duplicate id, an unknown `tier`, a `term` without `short`, an alias used twice (case-insensitive, across all entries), a `clip` with the same faults as a pairing clip;
 - eras: a duplicate id, an era that ends before it starts;
 - sources: a duplicate id, an unknown `kind`, an empty `title`, a `year` that is not a whole number;
-- literature: a file that names no album, a duplicate excerpt id, an unknown source, an empty quote or a quote over 80 words, an empty `why`, an unknown concept, a track not in the album, a `t` without a track or outside the track, a quote not found in the stored source text.
+- literature: a file that names no album and is not `intro` or `eras`, an album with the id `intro` or `eras`, a duplicate excerpt id, an unknown source, an empty quote or a quote over 80 words, an empty `why`, an unknown concept, a track not in the album, a `t` without a track or outside the track, a `track` or `t` in `intro.yaml` or `eras.yaml`, an `era` outside `eras.yaml` or not in `content/eras.yaml`, a quote not found in the stored source text.
 
 A quote whose source text is not in `data/sources/` on this machine, or is thin, is not tested. `trane.check` then says how many quotes it skipped, on stderr, and still prints `ok`.
 
@@ -153,7 +154,8 @@ Every quote in the app is found, verbatim, in a source text stored on this machi
 - `fetch <source-id> <url>`: the page through Oxylabs (`universal`). A refusal, an error status or a short page (under 400 characters) falls back to a direct GET. A PDF URL and `--direct` go straight to the site. `--append` adds a page to the stored text.
 - `ingest <source-id> <file>`: a PDF (`pypdf`, with `[page N]` marks), an EPUB, an HTML or a text file.
 - The text goes to `data/sources/<id>.txt`, the origin to `<id>.json`.
-- `find <source-id> <quote>` and `verify [album]` match after normalisation: lower case, no accents, every run of non-word characters as one space, words joined across a line-end hyphen. `...` or `…` in a quote skips ahead in the text; the parts must appear in order.
+- `verify [file]` tests one file in `content/literature/`, or all of them (`intro` and `eras` too).
+- `find <source-id> <quote>` and `verify` match after normalisation: lower case, no accents, every run of non-word characters as one space, words joined across a line-end hyphen. `...` or `…` in a quote skips ahead in the text; the parts must appear in order.
 - A stored text is **thin** when it has under 50 words, or under 20 words per `[page N]` on average (a scan without a text layer, a login wall, an empty page). `ingest` and `fetch` refuse a thin text and exit 1; `--force` stores it anyway. A thin text counts as absent: its quotes are not tested, and `wanted` lists it with `(thin: N words)`.
 - `wanted` lists the sources without a usable stored text: the fetch list for Marco.
 
@@ -267,7 +269,7 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
 - `test_scaffold.py` covers the skeleton from file names, multi-disc sets, duplicate titles, the record id, and no overwrite.
-- `test_literature.py` covers quote matching, text extraction (HTML, EPUB, text), the Oxylabs and direct fetch paths with fakes, the `.env` reader, the literature loader and citations, the album payload and its literature notes, every literature and source check, and the CLI. `sources.SOURCES` points into `tmp_path`; `_oxylabs` and `_direct` fail on use unless a test fakes them.
+- `test_literature.py` covers quote matching, text extraction (HTML, EPUB, text), the Oxylabs and direct fetch paths with fakes, the `.env` reader, the literature loader and citations, the album payload and its literature notes, every literature and source check, the `intro` and `eras` files, and the CLI. `sources.SOURCES` points into `tmp_path`; `_oxylabs` and `_direct` fail on use unless a test fakes them.
 - One test is a strict xfail: `POST /api/edit` with a non-numeric value returns 500, not 400.
 
 `bench/` measures analysis accuracy, not code correctness.

@@ -165,8 +165,14 @@ def citation(source: dict, page: str = "") -> str:
     return ", ".join(parts)
 
 
+# Literature files that belong to no album: quotes for the intro and for the eras. Nothing renders them yet.
+LITERATURE_EXTRA = ("intro", "eras")
+
+
 def load_literature(album_id: str) -> list:
     """Excerpts in content/literature/<album>.yaml, each with its citation and link out."""
+    if album_id in LITERATURE_EXTRA:
+        return []
     excerpts = load_yaml(f"literature/{album_id}.yaml", []) or []
     sources = load_sources()
     for e in excerpts:

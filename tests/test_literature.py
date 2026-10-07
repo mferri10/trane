@@ -237,6 +237,74 @@ def test_long_quote_and_unknown_album(clean_lit):
     assert "literature nope: no album has this id" in found
 
 
+# ---------------- non-album files ----------------
+
+INTRO = """\
+- id: document
+  source: hodeir-book
+  quote: "A record is a document"
+  why: Why listen to records at all.
+"""
+
+ERA_LIT = """\
+- id: motif
+  source: schuller-1958
+  quote: "the solo is built on a single motif"
+  why: What the late years ask of a solo.
+  era: late
+"""
+
+
+@pytest.fixture
+def extra_lit(clean_lit):
+    (clean_lit / "content" / "literature" / "intro.yaml").write_text(INTRO)
+    (clean_lit / "content" / "literature" / "eras.yaml").write_text(ERA_LIT)
+    return clean_lit
+
+
+def test_intro_and_eras_files_pass_and_are_verified(extra_lit, capsys):
+    unverified = []
+    assert check.problems(unverified) == []
+    (sources.SOURCES / "hodeir-book.txt").unlink()
+    assert check.problems(unverified) == []
+    assert unverified == ["alpha/whole", "intro/document"]
+    store("hodeir-book", "Preface. A record is a document, not a work." + FILLER)
+    sources.main(["verify"])
+    out = capsys.readouterr().out
+    assert "verified  intro/document (hodeir-book)" in out and "verified  eras/motif (schuller-1958)" in out
+
+
+@pytest.mark.parametrize(
+    "name, old, new, expected",
+    [
+        ("literature/intro.yaml", "a document", "a monument", "literature intro/document: quote not found in data/sources/hodeir-book.txt"),
+        ("literature/eras.yaml", "a single motif", "a double motif", "literature eras/motif: quote not found in data/sources/schuller-1958.txt"),
+        ("literature/eras.yaml", "era: late", "era: modern", "literature eras/motif: unknown era 'modern'"),
+        ("literature/eras.yaml", "era: late", "era: late\n  track: side-one", "literature eras/motif: track is not allowed in a non-album file"),
+        ("literature/intro.yaml", "  why:", "  t: 5\n  why:", "literature intro/document: t is not allowed in a non-album file"),
+        ("literature/intro.yaml", "  why:", "  era: late\n  why:", "literature intro/document: era is allowed only in literature/eras.yaml"),
+        ("literature/alpha.yaml", "  t: 40\n", "  t: 40\n  era: late\n", "literature alpha/motif: era is allowed only in literature/eras.yaml"),
+        ("literature/intro.yaml", "source: hodeir-book", "source: nobody", "literature intro/document: unknown source 'nobody'"),
+    ],
+)
+def test_each_non_album_fault(extra_lit, name, old, new, expected):
+    edit(extra_lit, name, old, new)
+    assert expected in check.problems()
+
+
+def test_album_id_intro_is_reserved(extra_lit):
+    out = []
+    check.check_literature({"intro": {"tracks": []}}, content.load_sources(), set(), {}, {"late"}, out, [])
+    assert "literature intro: album id 'intro' is reserved for a non-album literature file" in out
+
+
+def test_album_page_skips_non_album_files(extra_lit, client):
+    assert content.load_literature("intro") == [] and content.load_literature("eras") == []
+    a = client.get("/api/album/alpha").json()
+    assert [e["id"] for e in a["literature"]] == ["motif", "whole"]
+    assert [n["id"] for n in a["tracks"][0]["notes"] if n.get("kind") == "literature"] == ["lit-motif"]
+
+
 # ---------------- CLI ----------------
 
 
