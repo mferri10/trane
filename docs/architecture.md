@@ -150,7 +150,7 @@ Track lengths come from the analysis file, else from the audio tags.
 Every quote in the app is found, verbatim, in a source text stored on this machine. Nothing else counts as verification.
 
 - `uv run python -m trane.sources search <query>`: Google results through the Oxylabs realtime API (`google_search`, parsed). Google `/goto` and `/url` links are followed directly to the page they name, because Oxylabs refuses google.com.
-- `fetch <source-id> <url>`: the page through Oxylabs (`universal`). A refusal, an error status or a thin page (under 400 characters) falls back to a direct GET. A PDF URL and `--direct` go straight to the site. `--append` adds a page to the stored text.
+- `fetch <source-id> <url>`: the page through Oxylabs (`universal`). A refusal, an error status or a short page (under 400 characters) falls back to a direct GET. A PDF URL and `--direct` go straight to the site. `--append` adds a page to the stored text.
 - `ingest <source-id> <file>`: a PDF (`pypdf`, with `[page N]` marks), an EPUB, an HTML or a text file.
 - The text goes to `data/sources/<id>.txt`, the origin to `<id>.json`.
 - `find <source-id> <quote>` and `verify [album]` match after normalisation: lower case, no accents, every run of non-word characters as one space, words joined across a line-end hyphen. `...` or `…` in a quote skips ahead in the text; the parts must appear in order.
