@@ -238,7 +238,10 @@ def search(query: str, pages: int = 1) -> list:
     for page in range(1, pages + 1):
         r = _oxylabs({"source": "google_search", "query": query, "parse": True, "start_page": page, "pages": 1})
         for res in r["results"]:
-            for o in res["content"].get("results", {}).get("organic", []):
+            body = res.get("content")
+            # An unparsed or failed page comes back as a string or a list, not a dict.
+            organic = body.get("results", {}).get("organic", []) if isinstance(body, dict) else []
+            for o in organic:
                 try:
                     url = resolve_google(o["url"])
                 except OSError:

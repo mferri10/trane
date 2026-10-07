@@ -1,0 +1,141 @@
+# Excerpts about Saxophone Colossus. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-07 (trane-a7).
+# Schuller's 1958 essay is not here yet: only a scan exists on hand (see content/sources.yaml).
+
+- id: rollins-st-thomas-folk-song
+  source: shipton-2010-smithsonian
+  page: "pp. 108–109"
+  quote: "It was a folk song from the Virgin Islands, where my mother was born. When I recorded it, I made a little jazz arrangement of it, but it was basically the traditional song, so in that sense I didn’t invent “St. Thomas.”"
+  why: Rollins himself says the tune is a folk song from his mother's islands, arranged for jazz.
+  track: st-thomas
+  t: 0.7
+  concepts: [calypso, head]
+
+- id: gleason-ballad
+  source: downbeat-1957-colossus
+  quote: "Rollins’ playing on the slow ballad, You Don’t Know What Love Is was a moving experience for me to hear. A gentle, easy, carful man—rather like a giant male nurse handling a particularly angry wound."
+  why: In 1957 a reviewer heard gentleness and care in the ballad.
+  track: you-don-t-know-what-love-is
+  concepts: [ballad]
+
+- id: gleason-restatements
+  source: downbeat-1957-colossus
+  quote: "The treatment of Moritat, for instance, or Blue Seven, show Rollins in particularly interesting statements and restatements of ideas."
+  why: In 1957, before Schuller's essay, a reviewer heard Rollins restate his ideas.
+  track: moritat
+  concepts: [thematic-improvisation]
+
+- id: gleason-blue-seven
+  source: downbeat-1957-colossus
+  quote: "From the fascinating bass introduction, through the discontinuity of Sonny’s first chorus, the piano solo, the duet between Sonny and Max, on through the rest of the piece till the final fade out—it is all modern jazz of the first rank."
+  why: A 1957 walk through Blue 7 in order, from the bass alone to the fade.
+  track: blue-7
+  concepts: [trading, rhythm-section, chorus]
+
+- id: blumenthal-studio
+  source: blumenthal-2010-artsfuse
+  quote: "In “Blue 7,” just about everything he plays can be traced back to a little melody which was improvised in the studio. The “composition” part of that piece was Sonny saying, “Here’s the key we’re going to play in, here’s the tempo, and here’s the order we’ll solo in. Now let’s go. Doug [Watkins, the bass player], walk a chorus, and we’ll see what happens.”"
+  why: Blue 7 had no written arrangement, only a key, a tempo, a solo order and the bass to start.
+  track: blue-7
+  t: 0.5
+  concepts: [thematic-improvisation, walking-bass, head]
+
+- id: shipton-cause-celebre
+  source: shipton-2010-smithsonian
+  page: "pp. 108–109"
+  quote: "“Blue 7,” which became something of a musicological cause célèbre when Gunther Schuller used it to demonstrate Rollins’s improvisational methods of developing small motifs derived from fragments of his original theme."
+  why: Schuller's claim in one sentence. Small motifs, taken from the theme, carry the solo.
+  track: blue-7
+  t: 70
+  concepts: [thematic-improvisation]
+
+- id: rollins-didnt-know
+  source: blumenthal-1992-prestige
+  quote: "It's really funny. I didn't know what I was doing. This thing about the thematic approach, I guess it's true, but I had never thought about it; I was just playing it."
+  why: Rollins says the thematic method was not a plan. The analysis came after the playing.
+  track: blue-7
+  concepts: [thematic-improvisation]
+
+- id: givan-improvised
+  source: givan-2014-challenge
+  page: abstract
+  quote: "“Blue 7” was in fact improvised in its entirety, and the melodic pattern that Schuller cited as a thematic motive was one of Rollins's habitual improvisational formulas, heard on many of the saxophonist's other 1950s recordings."
+  why: A scholar's answer to Schuller. The motive may be a phrase Rollins used on other records too.
+  track: blue-7
+  concepts: [thematic-improvisation]
+
+- id: givan-flanagan
+  source: givan-2016-interaction
+  page: para. 12
+  quote: "Spontaneous motivic interaction in jazz ensembles can often be much subtler than this, though; it may involve as little as echoing a single pitch or fleeting rhythmic pattern. Pianist Tommy Flanagan (1930–2001) provides several successive illustrations with his initial accompanimental chords"
+  why: Flanagan's chords can answer Rollins by echoing a single pitch or a short rhythm.
+  track: blue-7
+  concepts: [comping, rhythm-section]
+
+- id: gleason-roach-solo
+  source: downbeat-1957-colossus
+  quote: "His solo on Blue Seven is, to me, the delineation in very definite form of the direction the drum solo must go. Max allows full value to the tones he can draw from his battery; he thinks of figurations always in musical terms"
+  why: In 1957 Gleason heard Roach's solo as music made of tones, not only of rhythm.
+  track: blue-7
+  t: 245
+  concepts: [melodic-drumming]
+
+- id: sperrazza-roach
+  source: sperrazza-2023-roach
+  quote: "Mr. Roach’s drum solo is as equally concerned with balance, theme & development, and contrast as Rollins’s justly-celebrated choruses. At first, Max plays four choruses of time with variation"
+  why: A drummer hears Roach's solo develop its material, and says how it opens.
+  track: blue-7
+  t: 245
+  concepts: [melodic-drumming, chorus, thematic-improvisation]
+
+- id: sperrazza-builds
+  source: sperrazza-2023-roach
+  quote: "The piece has no melody, no theme beyond what Rollins played at the beginning, and no arrangement. Max embraces the openness, and builds toward….Sonny Rollins"
+  why: The drum solo builds toward Rollins's return.
+  track: blue-7
+  t: 245
+  concepts: [melodic-drumming, space]
+
+- id: gleason-roach-economy
+  source: downbeat-1957-colossus
+  quote: "In no spot on this record does Roach appear to have made one sound without a logical reason for its being there. He understands the use of economy, too."
+  why: A test for the whole album. Listen for whether each drum sound has a reason.
+  concepts: [melodic-drumming, space]
+
+- id: rollins-clean
+  source: blumenthal-1992-prestige
+  quote: "Rollins describes it as \"very clean for me—I'm a rough player usually,\" and has admitted that \"it caught everybody on a good day.\""
+  why: Rollins's own verdict on the session, as Blumenthal reports it.
+  concepts: []
+
+- id: rollins-jeweler
+  source: santoro-2006-edgy
+  quote: "“It’s like holding the melody up to the light and rotating it, like a jeweler, to create new melodies,” Rollins explains. “There’s no limit to what you can do that way.”"
+  why: Rollins's own picture of working one melody from many sides.
+  concepts: [thematic-improvisation]
+
+- id: rollins-just-another-date
+  source: redman-2024-jazztimes
+  quote: "It was just another record date, you know? It wasn’t one of my first dates as a leader, so it didn’t have any particular significance."
+  why: To Rollins the session was an ordinary one. Its fame came later.
+  concepts: []
+
+- id: levy-it-stuck
+  source: levy-2023-pw
+  quote: "Sonny did not conceive of his approach to improvisation in these terms at the time, but Schuller makes a compelling case, and it stuck."
+  why: Rollins's biographer says the label "thematic improvisation" came from a critic.
+  concepts: [thematic-improvisation]
+
+- id: gss-organicist
+  source: schullersociety-nd-pedagogy
+  quote: "Later writers have criticized Schuller’s approach for its attempt to valorize the music through its structural coherence, thus applying organicist claims of European music theory to a distinctly African American art form."
+  why: The main critique of judging Blue 7 by a European idea of unity.
+  track: blue-7
+  concepts: [thematic-improvisation]
+
+- id: gss-recurrences
+  source: schullersociety-nd-pedagogy
+  quote: "Other critics have pointed out that the thematic recurrences that Schuller highlights appeared in any number of other Rollins solos."
+  why: Other critics found the same recurrences in many other Rollins solos.
+  track: blue-7
+  concepts: [thematic-improvisation]

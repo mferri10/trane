@@ -27,6 +27,32 @@
 - {id: chase-2019-freejazz, author: Allan Chase, title: "Free Jazz CD Listening Notes", kind: web,
    url: "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf", note: "Teaching notes. The PDF was uploaded in 2019; the writing date is unknown."}
 
+# --- Saxophone Colossus (Sonny Rollins, 1956) ---
+- {id: downbeat-1957-colossus, author: Ralph J. Gleason, title: "Sonny Rollins, Saxophone Colossus", in: Down Beat, year: 1957, kind: review,
+   url: "https://downbeat.com/microsites/prestige/sonny-review-colossus.html", note: "27 June 1957, five stars. Reproduced on the DownBeat Prestige microsite, typos included."}
+- {id: shipton-2010-smithsonian, author: Alyn Shipton, title: "Jazz: The Smithsonian Anthology", publisher: Smithsonian Folkways, year: 2010, kind: liner,
+   url: "https://folkways-media.si.edu/docs/folkways/artwork/SFW40820.pdf", note: "Booklet, SFW40820. Track note on St. Thomas quotes Rollins (2007)."}
+- {id: blumenthal-1992-prestige, author: Bob Blumenthal, title: "Sonny Rollins: The Complete Prestige Recordings", year: 1992, kind: liner,
+   url: "https://jazzprofiles.blogspot.com/2017/09/sonny-rollins-prestige-years-from.html", note: "Box set notes, reprinted on the JazzProfiles blog in 2017. The year is the box set's; the reprint does not print it."}
+- {id: blumenthal-2010-artsfuse, author: Steve Elman, title: "Jazz Colossus at 80: Bob Blumenthal on Sonny Rollins", in: The Arts Fuse, year: 2010, kind: interview,
+   url: "https://artsfuse.org/11829/music-interview-jazz-colossus-at-80-bob-blumenthal-on-sonny-rollins/", note: "6 September 2010. Elman interviews Blumenthal."}
+- {id: santoro-2006-edgy, author: Gene Santoro, title: "The Edgy Optimist", in: The American Scholar, year: 2006, kind: article,
+   url: "https://theamericanscholar.org/the-edgy-optimist/", note: "1 December 2006."}
+- {id: redman-2024-jazztimes, author: Joshua Redman, title: "Sonny Rollins Interviewed by Joshua Redman: Newk's Time", in: JazzTimes, kind: interview,
+   url: "https://jazztimes.com/features/interviews/sonny-rollins-interviewed-by-joshua-redman-newks-time/", note: "The page shows only 'Updated October 5, 2024'. The interview date is unknown."}
+- {id: givan-2014-challenge, author: Benjamin Givan, title: "Gunther Schuller and the Challenge of Sonny Rollins: Stylistic Context, Intentionality, and Jazz Analysis",
+   in: Journal of the American Musicological Society, year: 2014, kind: article, url: "https://doi.org/10.1525/jams.2014.67.1.167",
+   note: "67/1, pp. 167–237. Only the abstract is stored (Crossref). The full text is behind a paywall: wanted."}
+- {id: givan-2016-interaction, author: Benjamin Givan, title: "Rethinking Interaction in Jazz Improvisation", in: Music Theory Online, year: 2016, kind: article,
+   url: "https://mtosmt.org/issues/mto.16.22.3/mto.16.22.3.givan.pdf", note: "22/3."}
+- {id: sperrazza-2023-roach, author: Vinnie Sperrazza, title: "Sonny Rollins and Max Roach", in: Chronicles, year: 2023, kind: web,
+   url: "https://vinniesperrazza.substack.com/p/sonny-rollins-and-max-roach", note: "Substack, 19 May 2023. Sperrazza is a drummer."}
+- {id: schullersociety-nd-pedagogy, author: The Gunther Schuller Society, title: "Historical Voices: Jazz Pedagogy", kind: web,
+   url: "https://www.guntherschullersociety.org/historical-voices-jazz-pedagogy", note: "No date on the page."}
+- {id: levy-2023-pw, author: Eugene Holley Jr., title: "Sonny Rollins: Saxophone Supreme. PW Talks with Aidan Levy", in: Publishers Weekly, year: 2023, kind: interview,
+   url: "https://www.publishersweekly.com/pw/by-topic/authors/interviews/article/91417-sonny-rollins-saxophone-supreme-pw-talks-with-aidan-levy.html",
+   note: "1 February 2023. Holley interviews Rollins's biographer."}
+
 # --- Wanted: books and texts not on hand (run `uv run python -m trane.sources wanted`) ---
 - {id: rosenthal-1992-hardbop, author: David H. Rosenthal, title: "Hard Bop: Jazz and Black Music 1955–1965", publisher: Oxford University Press, year: 1992, kind: book,
    note: "Marco's request, 2026-10-06. The hard bop classics and the road out of them."}
@@ -41,3 +67,14 @@
 - {id: baraka-1967-changing, author: Amiri Baraka (LeRoi Jones), title: "The Changing Same (R&B and New Black Music)", in: Black Music, year: 1967, kind: chapter}
 - {id: michaelsen-2013-interaction, author: Garrett Michaelsen, title: "Analyzing Musical Interaction in Jazz Improvisations of the 1960s", year: 2013, kind: article,
    note: "Indiana University dissertation. Analyses Peacock and Murray on Spiritual Unity. ProQuest."}
+- {id: schuller-1958-rollins, author: Gunther Schuller, title: "Sonny Rollins and the Challenge of Thematic Improvisation", in: The Jazz Review, year: 1958, kind: article,
+   note: "Vol. 1 No. 1, November 1958. Reprinted in Schuller, Musings (1986). The jazzstudiesonline PDF is a scan with no text layer: needs OCR or a text copy."}
+- {id: givan-2014-full, author: Benjamin Givan, title: "Gunther Schuller and the Challenge of Sonny Rollins (full text)", in: Journal of the American Musicological Society, year: 2014, kind: article,
+   url: "https://doi.org/10.1525/jams.2014.67.1.167", note: "The full argument against Schuller, with timed transcriptions. UC Press / JSTOR."}
+- {id: levy-2022-colossus, author: Aidan Levy, title: "Saxophone Colossus: The Life and Music of Sonny Rollins", publisher: Hachette, year: 2022, kind: book,
+   note: "The session of 22 June 1956, from 200+ interviews."}
+- {id: blumenthal-2010-portrait, author: Bob Blumenthal and John Abbott, title: "Saxophone Colossus: A Portrait of Sonny Rollins", publisher: Abrams, year: 2010, kind: book,
+   note: "Five essays named after the five tracks of the album."}
+- {id: nisenson-2000-opensky, author: Eric Nisenson, title: "Open Sky: Sonny Rollins and His World of Improvisation", publisher: St. Martin's Press, year: 2000, kind: book}
+- {id: prestige-1957-colossus, author: Ira Gitler (attributed), title: "Saxophone Colossus", year: 1957, kind: liner,
+   note: "Original liner notes, Prestige 7079. The author is not verified. No transcription found."}

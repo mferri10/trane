@@ -107,6 +107,12 @@ def test_fetch_goes_through_oxylabs(monkeypatch):
     assert data.decode() == page
 
 
+def test_search_skips_unparsed_pages(monkeypatch):
+    parsed = {"results": {"organic": [{"title": "T", "url": "https://example.org/x", "desc": "D"}]}}
+    monkeypatch.setattr(sources, "_oxylabs", lambda payload: {"results": [{"content": ["odd"]}, {"content": "<html>"}, {"content": parsed}]})
+    assert sources.search("q") == [{"title": "T", "url": "https://example.org/x", "desc": "D"}]
+
+
 def test_fetch_falls_back_to_direct(monkeypatch):
     def refuse(payload):
         raise RuntimeError("Oxylabs 400")
