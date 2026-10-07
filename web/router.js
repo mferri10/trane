@@ -16,6 +16,9 @@ let cleanup = null;
 app.addEventListener("click", (e) => {
   const c = e.target.closest("[data-concept]");
   if (c) { e.preventDefault(); openConcept(c.dataset.concept); }
+  // A note marker or its back link scrolls in place. Its #hash would re-route.
+  const f = e.target.closest("[data-fn]");
+  if (f) { e.preventDefault(); document.getElementById(f.dataset.fn)?.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" }); }
 });
 
 async function route() {

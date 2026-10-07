@@ -216,10 +216,18 @@ One track takes about 15 s.
 - The title links back to the loaded track's view. The bar hides on that view, which has its own transport, and until something is loaded.
 - The bar height sets `--bar-h`. The body and the track view's sticky header sit below it.
 
+### Light markdown
+
+- `md()` renders paragraphs, `- ` bullet lists, `**bold**`, `*italic*`, links and notes. `inline()` renders one line: the same, without blocks and without notes.
+- `[label](url)` is a link that opens in a new tab. Only `http` and `https` URLs become links. Any other URL stays text.
+- `[^n]` is a note marker. A block that starts with `[^n]: text` defines the note. A line in that block that is not a definition continues the note above it. `md()` removes the definition blocks and renders a numbered "Notes" list at the end of the text. Markers render as superscript numbers in order of first reference. Each referenced note has a back link (↩). A marker without a definition stays text.
+- Note ids carry a prefix per `md()` call, so two texts on one page never share an id. A click on a marker or a back link scrolls in place (`router.js`). The `#` link never reaches the router.
+- Texts in light markdown: the intro, era bodies, album intros, notes, pairing texts, concept bodies. Stop fields and other one-line texts go through `inline()`: links work there, notes do not.
+
 ### The glossary
 
-- `md()` runs the glossary pass on each paragraph and list item. The first match of each entry's aliases per block becomes `<dfn data-term>`. Matching is case-insensitive, whole-word, longest alias first. Text inside links, buttons, code, headings and other `dfn` is skipped.
-- Texts that pass through `md()`: album intros, notes, pairing texts, concept bodies. A concept's own sheet never underlines that concept. Card blurbs and track summaries sit inside links and are not glossed.
+- `md()` runs the glossary pass on each paragraph and list item. The first match of each entry's aliases per block becomes `<dfn data-term>`. Matching is case-insensitive, whole-word, longest alias first. Text inside links, note markers (`sup`), buttons, code, headings and other `dfn` is skipped.
+- Texts that pass through `md()`: the intro, era bodies, album intros, notes, pairing texts, concept bodies. A concept's own sheet never underlines that concept. Card blurbs and track summaries sit inside links and are not glossed.
 - Touch: the first tap shows a tooltip (`short`, "Hear it" when the entry has a clip, "More"). A second tap on the term opens the bottom sheet. Mouse: hover shows the tooltip; a click opens the sheet.
 - "Hear it" plays the entry's clip through the player.
 
