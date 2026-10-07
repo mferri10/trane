@@ -61,3 +61,11 @@ def test_same_year_sorts_classic_first(library):
         "- {id: x, title: X, artist: A, year: 1960, role: classic, match: [x]}\n"
     )
     assert [r["id"] for r in content.timeline()["records"]] == ["x", "y", "z"]
+
+
+def test_album_carries_its_record_id(library):
+    records = library / "content" / "records.yaml"
+    records.write_text(records.read_text().replace("{id: alpha,", "{id: alpha-rec,").replace("cousin_of: alpha,", "cousin_of: alpha-rec,"))
+    albums = content.load_albums()
+    assert albums["alpha"]["record"] == "alpha-rec"
+    assert albums["beta"]["record"] == "beta"

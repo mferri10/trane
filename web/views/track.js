@@ -3,13 +3,13 @@ import { album, analysis, saveEdit } from "../data.js";
 import { md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
 import { KIND, VIZ_H, drawViz, bindScrub, barStarts, gridPos } from "../viz.js";
-import { blip } from "../player.js";
+import * as player from "../player.js";
 import { homeView } from "./home.js";
 
 let editMode = store.get("trane-edit") === "1";
-let clickOn = store.get("trane-click") === "1";
 
 export async function trackView(albumId, trackId, startAt) {
+  if (!Number.isFinite(startAt)) startAt = null;
   const a = await album(albumId);
   const t = a.tracks.find((x) => x.id === trackId);
   if (!t) return homeView();
@@ -19,11 +19,9 @@ export async function trackView(albumId, trackId, startAt) {
   let starts = form ? barStarts(form, an.beats) : null;
   const chorusLines = () => (starts ? starts.filter((_, i) => i % form.bars === 0) : []);
 
-  const audio = new Audio(`/audio/${albumId}/${trackId}`);
-  audio.preload = "metadata";
-  if ("mediaSession" in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: a.artist, album: a.title });
-  }
+  // The view follows the player while the player holds this track. Otherwise it keeps its own
+  // position, and Play loads this track there.
+  const following = () => player.isLoaded(albumId, trackId);
 
   const idx = a.tracks.indexOf(t);
   app.innerHTML = `<div class="wrap">
@@ -56,7 +54,7 @@ export async function trackView(albumId, trackId, startAt) {
       <div class="grid-note" id="gridnote"></div>
       <div class="panel-head" style="margin-top:10px">
         <span class="grid-note" style="margin:0">${form.chordsNote ? esc(form.chordsNote) : `Each square is one bar. ${chipsHTML(["chorus"])}`}</span>
-        <button class="pill" id="click" aria-pressed="${clickOn}">Click on beats</button>
+        <button class="pill" id="click" aria-pressed="${player.click.on}">Click on beats</button>
       </div>
       <div id="formedit"></div>
     </div>` : ""}
@@ -72,38 +70,39 @@ export async function trackView(albumId, trackId, startAt) {
 
   const $ = (s) => app.querySelector(s);
   const cv = $("#cv"), playBtn = $("#play"), cur = $("#cur");
-  let now = startAt || 0, scrubbing = false, activeNote = null, lastSection = null, lastPos = null, lastNotesKey = "";
+  let now = startAt ?? player.savedPos(albumId, trackId), scrubbing = false, activeNote = null, lastSection = null, lastPos = null, lastNotesKey = "";
 
   const sectionAt = (time) => { let s = null; for (const x of t.sections) if (x.start <= time) s = x; return s; };
   const noteAt = (time) => { let n = null; for (const x of t.notes) if (x.t <= time + 0.05) n = x; return n || t.notes[0]; };
 
   function seek(time, commit) {
     now = Math.max(0, Math.min(an.duration - 0.1, time));
-    if (commit || !scrubbing) audio.currentTime = now;
+    if ((commit || !scrubbing) && following()) player.seek(now);
     scrubbing = !commit;
     tick(true);
   }
   function play(at) {
-    if (at != null) { audio.currentTime = at; now = at; }
-    audio.play().catch(() => {});
+    if (at != null) now = at;
+    if (following() && at == null && !player.now().clip) player.play();
+    else player.play({ album: albumId, track: trackId, at: now });
   }
   bindScrub($("#viz"), () => 0, () => an.duration, seek);
-  playBtn.onclick = () => (audio.paused ? play() : audio.pause());
-  audio.onplay = () => { playBtn.innerHTML = ICON.pause; playBtn.setAttribute("aria-label", "Pause"); };
-  audio.onpause = () => { playBtn.innerHTML = ICON.play; playBtn.setAttribute("aria-label", "Play"); };
+  const playing = () => following() && !player.now().paused;
+  playBtn.onclick = () => (playing() ? player.pause() : play());
+  function showState() {
+    playBtn.innerHTML = playing() ? ICON.pause : ICON.play;
+    playBtn.setAttribute("aria-label", playing() ? "Pause" : "Play");
+    player.setNav(following() ? { prev: () => $("#prevn").click(), next: () => $("#nextn").click() } : null);
+  }
+  const unsubscribe = player.subscribe(showState);
+  showState();
   $("#prevn").onclick = () => { const prev = [...t.notes].reverse().find((n) => n.t < now - 2); play(prev ? prev.t : 0); };
   $("#nextn").onclick = () => { const nx = t.notes.find((n) => n.t > now + 0.5); if (nx) play(nx.t); };
-  if ("mediaSession" in navigator) {
-    navigator.mediaSession.setActionHandler("play", () => play());
-    navigator.mediaSession.setActionHandler("pause", () => audio.pause());
-    navigator.mediaSession.setActionHandler("previoustrack", () => $("#prevn").click());
-    navigator.mediaSession.setActionHandler("nexttrack", () => $("#nextn").click());
-  }
   const onKey = (e) => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); playBtn.click(); } };
   document.addEventListener("keydown", onKey);
   $("#edit").onclick = (e) => { editMode = !editMode; store.set("trane-edit", editMode ? "1" : "0"); e.currentTarget.setAttribute("aria-pressed", editMode); renderNotes(); renderEditors(); };
   const clickBtn = $("#click");
-  if (clickBtn) clickBtn.onclick = () => { clickOn = !clickOn; store.set("trane-click", clickOn ? "1" : "0"); clickBtn.setAttribute("aria-pressed", clickOn); if (clickOn) blip(true); };
+  if (clickBtn) clickBtn.onclick = () => { player.click.set(!player.click.on); clickBtn.setAttribute("aria-pressed", player.click.on); };
 
   /* notes list */
   function renderNotes() {
@@ -132,7 +131,7 @@ export async function trackView(albumId, trackId, startAt) {
   function bindNudge(bar, get, set) {
     if (!bar) return;
     bar.querySelectorAll("button").forEach((b) => b.onclick = () => {
-      const v = b.dataset.set !== undefined ? audio.currentTime : get() + parseFloat(b.dataset.d);
+      const v = b.dataset.set !== undefined ? now : get() + parseFloat(b.dataset.d);
       set(Math.max(0, Math.round(v * 100) / 100));
     });
   }
@@ -151,14 +150,14 @@ export async function trackView(albumId, trackId, startAt) {
       </div>` : "";
       const bar = fe.querySelector(".edit-bar");
       bindNudge(bar, () => form.anchor, (v) => {
-        form.anchor = v; starts = barStarts(form, an.beats);
+        form.anchor = v; starts = barStarts(form, an.beats); if (following()) player.regrid(form);
         bar.querySelector(".val").textContent = v.toFixed(2);
         saveEdit(albumId, trackId, "form", { anchor: v, beatsPerBar: form.beatsPerBar }, bar.querySelector(".saved"));
         tick(true);
       });
       const sel = fe.querySelector("#bpb");
       if (sel) sel.onchange = () => {
-        form.beatsPerBar = +sel.value; starts = barStarts(form, an.beats);
+        form.beatsPerBar = +sel.value; starts = barStarts(form, an.beats); if (following()) player.regrid(form);
         saveEdit(albumId, trackId, "form", { anchor: form.anchor, beatsPerBar: form.beatsPerBar }, bar.querySelector(".saved"));
         tick(true);
       };
@@ -184,7 +183,7 @@ export async function trackView(albumId, trackId, startAt) {
   /* per-frame update */
   const gridCells = form ? [...app.querySelectorAll("#grid .bar")] : [];
   function tick(force) {
-    if (!scrubbing) now = audio.currentTime || now;
+    if (!scrubbing && following()) now = player.now().time;
     cur.textContent = fmt(now);
     const n = noteAt(now);
     drawViz(cv, { an, from: 0, to: an.duration, now, sections: t.sections, notes: t.notes, chorusLines: chorusLines(), activeNote: n?.id });
@@ -199,7 +198,6 @@ export async function trackView(albumId, trackId, startAt) {
       const pos = gridPos(starts, form, now);
       const key = pos ? `${pos.bar}:${pos.beat}` : "idle";
       if (key !== lastPos || force) {
-        if (clickOn && !audio.paused && pos && lastPos && lastPos !== "idle" && !force) blip(pos.beat === 0);
         lastPos = key;
         $("#grid").classList.toggle("idle", !pos);
         gridCells.forEach((c, i) => {
@@ -232,12 +230,13 @@ export async function trackView(albumId, trackId, startAt) {
   window.addEventListener("resize", onResize);
   renderNotes();
   renderEditors();
-  if (startAt) { audio.addEventListener("loadedmetadata", () => { audio.currentTime = startAt; }, { once: true }); }
+  if (startAt != null && following()) player.seek(startAt);
   raf = requestAnimationFrame(loop);
 
   return () => {
     cancelAnimationFrame(raf);
-    audio.pause(); audio.src = "";
+    unsubscribe();
+    player.setNav(null);
     window.removeEventListener("resize", onResize);
     document.removeEventListener("keydown", onKey);
   };

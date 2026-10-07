@@ -7,6 +7,8 @@ import { homeView } from "./views/home.js";
 import { albumView } from "./views/album.js";
 import { trackView } from "./views/track.js";
 import { pairView } from "./views/pair.js";
+import { restore } from "./player.js";
+import "./bar.js";
 
 let cleanup = null;
 
@@ -35,3 +37,4 @@ async function route() {
 window.addEventListener("hashchange", route);
 app.innerHTML = '<div class="loading caps">Loading…</div>';
 route();
+restore();

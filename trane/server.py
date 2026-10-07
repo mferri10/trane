@@ -53,7 +53,7 @@ def _track(album, track_id):
 
 async def library(request):
     albums = [
-        {k: a[k] for k in ("id", "title", "artist", "year", "companion", "blurb") if k in a}
+        {k: a[k] for k in ("id", "title", "artist", "year", "companion", "blurb", "record") if k in a}
         | {"tracks": [{"id": t["id"], "title": t["title"]} for t in a["tracks"]]}
         for a in load_albums().values()
     ]

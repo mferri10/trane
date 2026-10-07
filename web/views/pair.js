@@ -3,6 +3,7 @@ import { LIB, album, analysis } from "../data.js";
 import { inline, md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
 import { VIZ_H, drawViz, bindScrub } from "../viz.js";
+import * as player from "../player.js";
 import { homeView } from "./home.js";
 
 export async function pairView(id) {
@@ -34,40 +35,33 @@ export async function pairView(id) {
     <div class="chips" style="margin:16px 0 64px">${chipsHTML([p.concept])}</div>
   </div>`;
 
-  const audio = new Audio();
-  audio.preload = "metadata";
-  let active = -1, chain = false;
+  // Each side is a clip on the one player. The clip key tells which side is loaded.
   const cards = [...app.querySelectorAll(".side")];
-  const url = (m) => `/audio/${m.s.album}/${m.s.track}`;
+  const clipOf = (i) => ({ album: meta[i].s.album, track: meta[i].s.track, clip: { key: `pair:${p.id}:${i}`, start: meta[i].s.start, end: meta[i].s.end, label: `${"AB"[i]} · ${meta[i].s.label}` } });
+  const loadedSide = () => cards.findIndex((_, i) => player.now().clip?.key === `pair:${p.id}:${i}`);
 
-  function start(i, at) {
-    const m = meta[i];
-    active = i;
-    const go = () => { audio.currentTime = at ?? m.s.start; audio.play().catch(() => {}); };
-    if (!audio.src.endsWith(url(m))) { audio.src = url(m); audio.addEventListener("loadedmetadata", go, { once: true }); audio.load(); }
-    else go();
-  }
-  function stop() { audio.pause(); active = -1; chain = false; }
   cards.forEach((c, i) => {
-    c.querySelector(".play").onclick = () => { chain = false; if (active === i && !audio.paused) stop(); else start(i); };
+    c.querySelector(".play").onclick = () => {
+      const s = player.now();
+      if (loadedSide() === i) s.paused ? player.play() : player.pause();
+      else player.play(clipOf(i));
+    };
     const m = meta[i];
-    bindScrub(c.querySelector(".viz"), () => m.s.start, () => m.s.end, (tm, commit) => { if (commit) { chain = false; start(i, tm); } });
+    bindScrub(c.querySelector(".viz"), () => m.s.start, () => m.s.end, (tm, commit) => { if (commit) player.play({ ...clipOf(i), at: tm }); });
   });
-  app.querySelector("#both").onclick = () => { chain = true; start(0); };
+  app.querySelector("#both").onclick = () => player.chain([clipOf(0), clipOf(1)]);
 
   let raf;
   const loop = () => {
-    if (active >= 0 && !audio.paused && audio.currentTime >= meta[active].s.end) {
-      if (chain && active === 0) start(1); else stop();
-    }
+    const s = player.now(), active = loadedSide();
     meta.forEach((m, i) => {
-      const nowT = i === active ? audio.currentTime : m.s.start;
+      const nowT = i === active ? s.time : m.s.start;
       drawViz(cards[i].querySelector("canvas"), { an: m.an, from: m.s.start, to: m.s.end, now: nowT, sections: m.t.sections, notes: m.t.notes });
-      cards[i].classList.toggle("playing", i === active && !audio.paused);
-      cards[i].querySelector(".play").innerHTML = i === active && !audio.paused ? ICON.pause : ICON.play;
+      cards[i].classList.toggle("playing", i === active && !s.paused);
+      cards[i].querySelector(".play").innerHTML = i === active && !s.paused ? ICON.pause : ICON.play;
     });
     raf = requestAnimationFrame(loop);
   };
   raf = requestAnimationFrame(loop);
-  return () => { cancelAnimationFrame(raf); audio.pause(); audio.src = ""; };
+  return () => cancelAnimationFrame(raf);
 }

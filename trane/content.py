@@ -50,6 +50,7 @@ def load_albums() -> dict:
         album["id"] = path.stem
         album.setdefault("companion", False)
         album.setdefault("status", "draft")
+        album["record"] = None
         for track in album["tracks"]:
             track.setdefault("id", slug(track["title"]))
             track.setdefault("sections", [])
@@ -65,8 +66,10 @@ def load_albums() -> dict:
         albums[album["id"]] = album
     # `companion: true` in an album YAML still works; records.yaml `role: avant` replaces it.
     for r in load_records():
-        if r["role"] == "avant" and r["album"] in albums:
-            albums[r["album"]]["companion"] = True
+        if r["album"] in albums:
+            albums[r["album"]]["record"] = r["id"]
+            if r["role"] == "avant":
+                albums[r["album"]]["companion"] = True
     return albums
 
 

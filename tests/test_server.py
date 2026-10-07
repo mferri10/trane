@@ -15,6 +15,7 @@ def test_library(client):
         {"id": "custom", "title": "Side Two"},
     ]
     assert "dir" not in alpha and "blurb" not in body["albums"][1]
+    assert alpha["record"] == "alpha"
     assert body["concepts"] == [{"id": "chorus", "name": "The chorus"}]
     assert body["pairings"] == [{"id": "pair", "title": "A pair"}]
 
