@@ -141,7 +141,7 @@ A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A net
 - sources: a duplicate id, an unknown `kind`, an empty `title`, a `year` that is not a whole number;
 - literature: a file that names no album, a duplicate excerpt id, an unknown source, an empty quote or a quote over 80 words, an empty `why`, an unknown concept, a track not in the album, a `t` without a track or outside the track, a quote not found in the stored source text.
 
-A quote whose source text is not in `data/sources/` on this machine is not tested. `trane.check` then says how many quotes it skipped, on stderr, and still prints `ok`.
+A quote whose source text is not in `data/sources/` on this machine, or is thin, is not tested. `trane.check` then says how many quotes it skipped, on stderr, and still prints `ok`.
 
 Track lengths come from the analysis file, else from the audio tags.
 
@@ -154,7 +154,8 @@ Every quote in the app is found, verbatim, in a source text stored on this machi
 - `ingest <source-id> <file>`: a PDF (`pypdf`, with `[page N]` marks), an EPUB, an HTML or a text file.
 - The text goes to `data/sources/<id>.txt`, the origin to `<id>.json`.
 - `find <source-id> <quote>` and `verify [album]` match after normalisation: lower case, no accents, every run of non-word characters as one space, words joined across a line-end hyphen. `...` or `…` in a quote skips ahead in the text; the parts must appear in order.
-- `wanted` lists the sources without a stored text: the fetch list for Marco.
+- A stored text is **thin** when it has under 50 words, or under 20 words per `[page N]` on average (a scan without a text layer, a login wall, an empty page). `ingest` and `fetch` refuse a thin text and exit 1; `--force` stores it anyway. A thin text counts as absent: its quotes are not tested, and `wanted` lists it with `(thin: N words)`.
+- `wanted` lists the sources without a usable stored text: the fetch list for Marco.
 
 The harvest is a Claude Code skill, `/harvest-literature <album>`. The `literature-scout` agent searches, fetches and proposes excerpts. The session keeps those that pass `find` and writes the YAML. The `literature-checker` agent then reads each excerpt in a fresh context and rejects a `why` line that says more than the quote. Essay mode drafts a classic's `essay` (at most 800 words) from verified excerpts only.
 

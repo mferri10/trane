@@ -149,6 +149,22 @@ def context(quote: str, text: str, width: int = 300) -> str:
     return "…" + hay[max(0, i - width) : i + len(norm(quote)) + width] + "…"
 
 
+MIN_WORDS = 50
+MIN_WORDS_PER_PAGE = 20
+MARKS = re.compile(r"\[page \d+\]|\[from [^\]]*\]")
+
+
+def words(text: str) -> int:
+    """Words in a stored text, without its `[page N]` and `[from …]` marks."""
+    return len(MARKS.sub(" ", text).split())
+
+
+def thin(text: str) -> bool:
+    """Too little text to verify against: an empty page, a login wall, or a scan without a text layer."""
+    n, pages = words(text), len(re.findall(r"\[page \d+\]", text))
+    return n < MIN_WORDS or (pages > 0 and n / pages < MIN_WORDS_PER_PAGE)
+
+
 def text_of(source_id: str):
     p = SOURCES / f"{source_id}.txt"
     return p.read_text() if p.exists() else None
@@ -163,9 +179,9 @@ def store(source_id: str, text: str, meta: dict) -> Path:
 
 
 def excerpt_status(e: dict) -> str:
-    """`verified`, `missing` (the quote is not in the text) or `no-text` (no stored text here)."""
+    """`verified`, `missing` (the quote is not in the text) or `no-text` (no usable stored text here)."""
     text = text_of(e["source"])
-    if text is None:
+    if text is None or thin(text):
         return "no-text"
     return "verified" if find(e["quote"], text) is not None else "missing"
 
@@ -279,7 +295,13 @@ def all_excerpts(album: str | None = None):
 
 
 def wanted() -> list:
-    return [s for s in content.load_sources().values() if text_of(s["id"]) is None]
+    """Sources without a usable stored text. A thin one carries `thin`: its word count."""
+    out = []
+    for s in content.load_sources().values():
+        text = text_of(s["id"])
+        if text is None or thin(text):
+            out.append(s | {"thin": None if text is None else words(text)})
+    return out
 
 
 def main(argv=None):
@@ -293,9 +315,11 @@ def main(argv=None):
     p.add_argument("url")
     p.add_argument("--direct", action="store_true", help="skip Oxylabs")
     p.add_argument("--append", action="store_true", help="add to the stored text (a source spread over several pages)")
+    p.add_argument("--force", action="store_true", help="store a thin text anyway")
     p = sub.add_parser("ingest")
     p.add_argument("source")
     p.add_argument("file", type=Path)
+    p.add_argument("--force", action="store_true", help="store a thin text anyway")
     p = sub.add_parser("find")
     p.add_argument("source")
     p.add_argument("quote", nargs="+")
@@ -313,10 +337,13 @@ def main(argv=None):
             text, meta = to_text(data, a.url), {"url": a.url, "via": how}
         else:
             text, meta = to_text(a.file.read_bytes(), a.file.name), {"file": str(a.file.resolve())}
+        if thin(text) and not a.force:
+            sys.exit(f"{a.source}: only {words(text)} words; nothing stored. A scan without a text layer needs OCR; "
+                     "a login wall or an empty page needs another copy. --force stores it anyway.")
         if getattr(a, "append", False) and text_of(a.source):
             text = text_of(a.source) + f"\n\n[from {meta.get('url')}]\n" + text
         path = store(a.source, text, meta)
-        print(f"{path}: {len(text)} characters")
+        print(f"{path}: {len(text)} characters, {words(text)} words")
     elif a.cmd == "find":
         text = text_of(a.source)
         if text is None:
@@ -335,7 +362,8 @@ def main(argv=None):
             sys.exit(1)
     elif a.cmd == "wanted":
         for s in wanted():
-            print(f"{s['id']:28} {s['kind']:12} {s['author']}, {s['title']} ({s['year'] or 'n.d.'}){' ' + s['shelf'] if s['shelf'] else ''}{' ' + s['url'] if s['url'] else ''}")
+            mark = f" (thin: {s['thin']} words)" if s["thin"] is not None else ""
+            print(f"{s['id']:28} {s['kind']:12} {s['author']}, {s['title']} ({s['year'] or 'n.d.'}){' ' + s['shelf'] if s['shelf'] else ''}{' ' + s['url'] if s['url'] else ''}{mark}")
 
 
 if __name__ == "__main__":

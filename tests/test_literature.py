@@ -28,7 +28,8 @@ LITERATURE = """\
   url: "https://example.org/hodeir#p12"
 """
 
-SCHULLER = "Here, at last, the solo\nis built on a single motif. Other sentences follow.\n"
+FILLER = " Other sentences follow." * 20
+SCHULLER = "Here, at last, the solo\nis built on a single motif." + FILLER + "\n"
 
 
 @pytest.fixture
@@ -179,7 +180,7 @@ def clean_lit(lit):
     (analysis / "beta" / "only.json").write_text(json.dumps({"duration": 100}))
     (lit / "content" / "pairings.yaml").write_text("[]\n")
     store("schuller-1958", SCHULLER)
-    store("hodeir-book", "Preface. A record is a document, not a work.")
+    store("hodeir-book", "Preface. A record is a document, not a work." + FILLER)
     return lit
 
 
@@ -260,7 +261,43 @@ def test_cli_verify_find_wanted_ingest(clean_lit, tmp_path, capsys):
     assert "hodeir-book" in out and "schuller-1958" not in out
 
     f = tmp_path / "hodeir.html"
-    f.write_text("<html><body><p>A record is a document.</p></body></html>")
+    f.write_text(f"<html><body><p>A record is a document.{FILLER}</p></body></html>")
     sources.main(["ingest", "hodeir-book", str(f)])
-    assert sources.text_of("hodeir-book") == "A record is a document.\n"
+    assert sources.text_of("hodeir-book").startswith("A record is a document. Other")
     assert json.loads((sources.SOURCES / "hodeir-book.json").read_text())["file"] == str(f)
+
+
+# ---------------- thin texts ----------------
+
+SCAN = "".join(f"\n[page {i}]\n\n" for i in range(1, 8))
+
+
+def test_thin_texts():
+    assert sources.words(SCAN + "[from https://x]\nthree real words") == 3
+    assert sources.thin(SCAN)
+    assert sources.thin("word " * 49)
+    assert not sources.thin("word " * 50)
+    assert sources.thin("[page 1]\n" + "word " * 30 + "[page 2]\n[page 3]\n")  # 10 words a page: a scan with stray text
+    assert not sources.thin("[page 1]\n" + "word " * 60 + "[page 2]\n")
+
+
+def test_ingest_refuses_a_scan_and_force_stores_it(lit, tmp_path, monkeypatch):
+    f = tmp_path / "scan.pdf"
+    f.write_bytes(b"%PDF fake")
+    monkeypatch.setattr(sources, "pdf_text", lambda data: SCAN)
+    with pytest.raises(SystemExit) as e:
+        sources.main(["ingest", "hodeir-book", str(f)])
+    assert "only 0 words" in str(e.value)
+    assert sources.text_of("hodeir-book") is None
+    sources.main(["ingest", "hodeir-book", str(f), "--force"])
+    assert sources.text_of("hodeir-book") == SCAN
+
+
+def test_thin_text_counts_as_wanted_and_untested(clean_lit, capsys):
+    store("hodeir-book", SCAN)
+    assert [s["id"] for s in sources.wanted()] == ["hodeir-book"]
+    sources.main(["wanted"])
+    assert "(thin: 0 words)" in capsys.readouterr().out
+    unverified = []
+    assert check.problems(unverified) == []
+    assert unverified == ["alpha/whole"]
