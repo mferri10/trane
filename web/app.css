@@ -154,6 +154,11 @@ button { font: inherit; color: inherit; }
 .note-now .md.lit p:first-child { padding-left: 12px; border-left: 3px solid var(--rule); }
 .note-now .md.lit p:last-child { color: var(--muted); font-size: 14px; }
 .lit-src { display: inline-block; font-size: 14px; padding: 6px 0; }
+.lit-under { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.lit-item { margin-top: 10px; }
+.lit-item .why { font: 600 16px/1.3 "Newsreader", serif; margin-bottom: 4px; }
+.lit-item .md.lit p:first-child { padding-left: 12px; border-left: 3px solid var(--rule); }
+.lit-item .md.lit p:last-child { color: var(--muted); font-size: 14px; }
 .badge { font: 500 10px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--rule); color: var(--muted); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 
 /* ---------- player ---------- */

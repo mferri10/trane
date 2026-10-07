@@ -1,0 +1,124 @@
+# Excerpts about Spiritual Unity. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-07 (trane-a7).
+
+- id: hentoff-hum
+  source: hentoff-1966-ayler
+  page: "pp. 16–18"
+  quote: "I'd like to play something—like the beginning of Ghosts—that people can hum. And I want to play songs like I used to sing when I was real small. Folk melodies that all the people would understand."
+  why: Ayler names the Ghosts theme as the part meant for anyone to hum.
+  track: ghosts-first-variation
+  t: 0
+  concepts: [head]
+
+- id: schwartz-intro
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "The chromatic introduction is played a cappella, with a lot of multi-octave overblowing. He then plays the melody dismissively, without the embellishment, repetition, or tempo variation common in other versions."
+  why: A description of the opening that you can check against the first seconds of the track.
+  track: ghosts-first-variation
+  t: 0
+  concepts: [head]
+
+- id: chase-calypso
+  source: chase-2019-freejazz
+  page: track 8
+  quote: "‘Ghosts’, a major-key calypso theme, was one of his most-played pieces. It is followed by an improvisation that begins by alluding to the melody in key area and phrasing, but quickly gets more chromatic and the pitches are increasingly obscured by runs, extended sound techniques, and vibrato."
+  why: The solo starts near the theme, then moves away from it.
+  track: ghosts-first-variation
+  concepts: [calypso, thematic-improvisation]
+
+- id: broomer-five-minutes
+  source: broomer-1965-ayler
+  quote: "Yet Ghosts, first variation, the first experience to be registered as you play the record, is only five minutes long and that includes the fairly slow opening and closing statements, a bass solo, and a tenor solo that includes several textural changes."
+  why: A 1965 critic sets out the track's theme–solos–theme shape in one sentence.
+  track: ghosts-first-variation
+  concepts: [head]
+
+- id: ostermann-bass
+  source: ostermann-1965-moody
+  quote: "The first version of Ghosts on the Albert Ayler recording, Spiritual Unity, illustrates what happens when a bass player stops keeping a strict tempo and freely improvises, combining shifting rhythms with an eloquent melodic line. It's like hearing the string bass for the first time."
+  why: A 1965 account of Peacock's bass on this track, with no strict tempo and a melodic line.
+  track: ghosts-first-variation
+  t: 165
+  concepts: [walking-bass, pulse]
+
+- id: schwartz-peacock
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "Peacock's solo is a slightly more elaborate version of the high register arpeggio figures he has been using to accompany Ayler. This points to the most extraordinary characteristic of this band. All three members are constantly improvising freely."
+  why: Peacock's solo and his accompaniment are the same kind of playing.
+  track: ghosts-first-variation
+  t: 165
+  concepts: [rhythm-section]
+
+- id: dorham-comedy
+  source: dorham-1965-ayler
+  page: "pp. 29–31"
+  quote: "From the beginning, Ghosts: First Variations is satirical comedy... This track sounds as if it is an attempt at putting the listener on."
+  why: The trumpeter Kenny Dorham heard a joke at the listener's expense.
+  track: ghosts-first-variation
+  concepts: []
+
+- id: mathieu-pulse
+  source: mathieu-1965-ayler
+  page: "pp. 29–31"
+  quote: "Murray is in evidence mostly through the very fast common pulse he lays down for everyone."
+  why: The second Down Beat reviewer hears a fast pulse that all three share.
+  concepts: [pulse]
+
+- id: broomer-breathing
+  source: broomer-1965-ayler
+  quote: "Sonny Murray sounds like breathing - pulse. A drummer prophesied in Billy Higgins' best moments, Murray moves within his co-workers, Ayler and Gary Peacock, as a continuing sympathy."
+  why: Murray's drumming as a pulse like breathing, heard in 1965.
+  concepts: [pulse, melodic-drumming]
+
+- id: murray-beats
+  source: warburton-2000-murray
+  quote: "I'd gotten to the point where, as my music changed, I didn't want to play a lot of beats – I wanted to get more from the beat than just the beat..."
+  why: Murray, in his own words, on why he stopped playing a lot of beats.
+  concepts: [pulse]
+
+- id: woodfin-contra
+  source: woodfin-1966-ayler
+  page: p. 19
+  quote: "Peacock plays contrarhythmically and contramelodically to Ayler's line while Murray's drums lay down an independent quasi-melodic pattern with which Ayler interlaces his improvisation."
+  why: What each of the three players does in this trio.
+  concepts: [rhythm-section, melodic-drumming]
+
+- id: mcrae-unit
+  source: mcrae-1965-ayler
+  quote: "Ayler uses the trio as a contrapuntal unit and I cannot recall a drummer whose part has affected his colleagues less. Yet paradoxically the three men sound far more unified than the Logan Quartet and the listener quickly finds himself oblivious of the component parts."
+  why: Three separate parts that still sound like one group, to a 1965 ear.
+  concepts: [rhythm-section]
+
+- id: cooke-window
+  source: cooke-1965-ayler
+  quote: "after toying with a few paraphrases of his brief, simple, rather folky themes he plunges off with his colleagues into a pretty well uncharted area of total improvisation where everything, chord sequences, bar lines and melodic continuity, goes out the window"
+  why: What the solos drop, named in 1965 as chord sequences, bar lines and melodic continuity.
+  concepts: [changes, out]
+
+- id: ayler-listening
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "We weren't playing, we were listening to each other."
+  why: Ayler on the session, as Schwartz quotes him.
+  concepts: []
+
+- id: don-ayler-sound
+  source: hentoff-1966-ayler
+  page: "pp. 16–18, 40"
+  quote: "One way not to... is to focus on the notes and stuff like that. Instead, try to move your imagination toward the sound. It's a matter of following the sound."
+  why: Don Ayler tells the listener how to hear this music.
+  concepts: []
+
+- id: don-ayler-twice
+  source: ostermann-1965-moody
+  quote: "It's the parallel of a man making a statement twice... I could tell you something one time, and then tell it to you another time using different words. But it would be the same statement. The two Ghosts are that way."
+  why: Don Ayler on why the album has two versions of Ghosts.
+  concepts: []
+
+- id: broomer-greatest
+  source: broomer-1967-free
+  quote: "Ayler's first recording to be issued in America, Spiritual Unity, with bassist Peacock and percussionist Sunny Murray, is still Ayler's greatest achievement on record as an improvisational musician"
+  why: In 1967 a critic still ranked this record as Ayler's best improvising.
+  concepts: []

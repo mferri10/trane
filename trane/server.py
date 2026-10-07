@@ -75,7 +75,7 @@ async def album(request):
     a.pop("allTracks", None)
     a["literature"] = load_literature(a["id"])
     for t in a["tracks"]:
-        t["notes"] = sorted(t["notes"] + literature_notes(a["literature"], t["id"]), key=lambda n: n.get("t", 0))
+        t["notes"] = sorted(t["notes"] + literature_notes(a["literature"], t["id"]), key=lambda n: (n.get("t", 0), n.get("kind") == "literature"))
     return JSONResponse(a)
 
 

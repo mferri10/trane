@@ -101,18 +101,21 @@ def to_text(data: bytes, name: str = "") -> str:
 ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…)\s*")
 
 
-def norm(s: str) -> str:
-    """Lower case, no accents, one kind of quote and dash, words joined across line-end hyphens."""
+def norm(s: str, join: bool = False) -> str:
+    """Lower case, no accents, every run of non-word characters as one space.
+
+    `join` joins words split by a hyphen at a line end ("improvi-\\nsation"). A real hyphen at a
+    line end ("major-\\nkey") needs the plain form, so `find` tries both.
+    """
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
-    s = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", s)
+    if join:
+        s = re.sub(r"(\w)-[ \t]*\n\s*(\w)", r"\1\2", s)
     s = re.sub(r"[^\w]+", " ", s)
     return s.strip()
 
 
-def find(quote: str, text: str):
-    """The position of the quote in the text, or None. `...` or `…` in the quote skips ahead in the text."""
-    hay = norm(text)
+def _find_in(quote: str, hay: str):
     pos, first = 0, None
     for part in (norm(p) for p in ELLIPSIS.split(quote)):
         if not part:
@@ -125,11 +128,24 @@ def find(quote: str, text: str):
     return first
 
 
+def _locate(quote: str, text: str):
+    for join in (False, True):
+        hay = norm(text, join)
+        i = _find_in(quote, hay)
+        if i is not None:
+            return i, hay
+    return None, ""
+
+
+def find(quote: str, text: str):
+    """The position of the quote in the text, or None. `...` or `…` in the quote skips ahead in the text."""
+    return _locate(quote, text)[0]
+
+
 def context(quote: str, text: str, width: int = 300) -> str:
-    i = find(quote, text)
+    i, hay = _locate(quote, text)
     if i is None:
         return ""
-    hay = norm(text)
     return "…" + hay[max(0, i - width) : i + len(norm(quote)) + width] + "…"
 
 

@@ -69,6 +69,10 @@ def test_find_joins_line_end_hyphens_and_accents():
     assert sources.find("thematic improvisation by André", "the- \nmatic improvi-\nsation by Andre") is not None
 
 
+def test_find_keeps_a_real_hyphen_at_a_line_end():
+    assert sources.find("a major-key calypso theme", "Ghosts, a major-\nkey calypso theme, was") is not None
+
+
 def test_html_text_drops_scripts_and_keeps_blocks():
     text = sources.html_text("<html><head><title>x</title></head><body><script>var a</script><p>One &amp; two</p><p>Three</p></body></html>")
     assert text == "One & two\n\nThree\n"

@@ -1,0 +1,43 @@
+# Bibliographic records of the literature. Quotes live in content/literature/<album>.yaml.
+# Every quote is verified against data/sources/<id>.txt (gitignored). See docs/architecture.md, Literature.
+
+# --- Spiritual Unity (Albert Ayler Trio, 1964) ---
+- {id: dorham-1965-ayler, author: Kenny Dorham, title: "Two Views of Three Outer Views", in: Down Beat, year: 1965, kind: review,
+   url: "http://www.ayler.co.uk/html/record1a.html", note: "Vol. 32 No. 15, 15 July 1965, pp. 29–31. Transcribed on ayler.co.uk."}
+- {id: mathieu-1965-ayler, author: Bill Mathieu, title: "Two Views of Three Outer Views", in: Down Beat, year: 1965, kind: review,
+   url: "http://www.ayler.co.uk/html/record1a.html", note: "Same review as Dorham's, second view. Transcribed on ayler.co.uk."}
+- {id: cooke-1965-ayler, author: Jack Cooke, title: "Albert Ayler Trio: Spiritual Unity", in: Jazz Monthly, year: 1965, kind: review,
+   url: "http://www.ayler.co.uk/html/record1a.html", note: "September 1965. Transcribed on ayler.co.uk."}
+- {id: mcrae-1965-ayler, author: Barry McRae, title: "The New Direction?", in: Jazz Journal, year: 1965, kind: review,
+   url: "http://www.ayler.co.uk/html/record1a.html", note: "Review of four ESP-Disk albums. Transcribed on ayler.co.uk."}
+- {id: broomer-1965-ayler, author: Stu Broomer, title: "Spiritual Unity", in: Coda, year: 1965, kind: review,
+   url: "http://www.ayler.co.uk/html/record1a.html", note: "December 1965 – January 1966. Transcribed on ayler.co.uk."}
+- {id: ostermann-1965-moody, author: Robert Ostermann, title: "The Moody Men Who Play the New Music", in: National Observer, year: 1965, kind: article,
+   url: "http://www.ayler.co.uk/html/article1.html", note: "7 June 1965. Quotes Gary Peacock and Don Ayler."}
+- {id: hentoff-1966-ayler, author: Nat Hentoff, title: "The Truth Is Marching In", in: Down Beat, year: 1966, kind: interview,
+   url: "http://www.ayler.co.uk/html/interview1.html", note: "17 November 1966, pp. 16–18, 40. Albert and Don Ayler."}
+- {id: woodfin-1966-ayler, author: Henry Woodfin, title: "Whither Albert Ayler?", in: Down Beat, year: 1966, kind: article,
+   url: "http://www.ayler.co.uk/html/article2.html", note: "17 November 1966, p. 19."}
+- {id: broomer-1967-free, author: Stu Broomer, title: "Albert Ayler on Record: Free Spiritual Music, Part 1", in: Coda, year: 1967, kind: article,
+   url: "http://www.ayler.co.uk/html/article2.html", note: "May 1967, pp. 2–5."}
+- {id: schwartz-1992-ayler, author: Jeff Schwartz, title: "Albert Ayler: His Life and Music", year: 1992, kind: book,
+   url: "https://www.oocities.org/jeff_l_schwartz/ayler.html", note: "Online book. Chapters 2–3 and the Down Beat appendix stored."}
+- {id: warburton-2000-murray, author: Dan Warburton, title: "Sunny Murray", in: Paris Transatlantic, year: 2000, kind: interview,
+   url: "http://www.paristransatlantic.com/magazine/interviews/murray.html", note: "3 November 2000."}
+- {id: chase-2019-freejazz, author: Allan Chase, title: "Free Jazz CD Listening Notes", kind: web,
+   url: "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf", note: "Teaching notes. The PDF was uploaded in 2019; the writing date is unknown."}
+
+# --- Wanted: books and texts not on hand (run `uv run python -m trane.sources wanted`) ---
+- {id: rosenthal-1992-hardbop, author: David H. Rosenthal, title: "Hard Bop: Jazz and Black Music 1955–1965", publisher: Oxford University Press, year: 1992, kind: book,
+   note: "Marco's request, 2026-10-06. The hard bop classics and the road out of them."}
+- {id: wilmer-1977-serious, author: Valerie Wilmer, title: "As Serious As Your Life", publisher: Allison & Busby, year: 1977, kind: book,
+   note: "Ayler, Murray, Roach. Interviews with Albert and Don Ayler."}
+- {id: jost-1974-freejazz, author: Ekkehard Jost, title: "Free Jazz", publisher: Universal Edition, year: 1974, kind: book,
+   note: "A musical analysis chapter on Ayler."}
+- {id: litweiler-1984-freedom, author: John Litweiler, title: "The Freedom Principle: Jazz After 1958", publisher: William Morrow, year: 1984, kind: book}
+- {id: koloda-2022-holyghost, author: Richard Koloda, title: "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler", publisher: Jawbone Press, year: 2022, kind: book}
+- {id: haines-1965-spiritual, author: Paul Haines, title: "Spiritual Unity", year: 1965, kind: liner,
+   note: "The original ESP-Disk liner notes."}
+- {id: baraka-1967-changing, author: Amiri Baraka (LeRoi Jones), title: "The Changing Same (R&B and New Black Music)", in: Black Music, year: 1967, kind: chapter}
+- {id: michaelsen-2013-interaction, author: Garrett Michaelsen, title: "Analyzing Musical Interaction in Jazz Improvisations of the 1960s", year: 2013, kind: article,
+   note: "Indiana University dissertation. Analyses Peacock and Murray on Spiritual Unity. ProQuest."}

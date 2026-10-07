@@ -72,7 +72,16 @@ export async function trackView(albumId, trackId, startAt) {
   let now = startAt ?? player.savedPos(albumId, trackId), scrubbing = false, activeNote = null, lastSection = null, lastPos = null, lastNotesKey = "";
 
   const sectionAt = (time) => { let s = null; for (const x of t.sections) if (x.start <= time) s = x; return s; };
-  const noteAt = (time) => { let n = null; for (const x of t.notes) if (x.t <= time + 0.05) n = x; return n || t.notes[0]; };
+  // The current note is an authored note. Timed literature in its span shows under it, so a
+  // quote never hides the note it comments on. A track with only literature falls back to it.
+  const isLit = (x) => x.kind === "literature";
+  const steps = t.notes.some((x) => !isLit(x)) ? t.notes.filter((x) => !isLit(x)) : t.notes;
+  const noteAt = (time) => { let n = null; for (const x of steps) if (x.t <= time + 0.05) n = x; return n || steps[0]; };
+  const litFor = (n) => {
+    if (!n || isLit(n)) return [];
+    const next = steps[steps.indexOf(n) + 1];
+    return t.notes.filter((x) => isLit(x) && x.t >= (n === steps[0] ? 0 : n.t) && (!next || x.t < next.t));
+  };
 
   function seek(time, commit) {
     now = Math.max(0, Math.min(an.duration - 0.1, time));
@@ -213,12 +222,16 @@ export async function trackView(albumId, trackId, startAt) {
     if (notesKey !== lastNotesKey) {
       lastNotesKey = notesKey;
       activeNote = n;
-      $("#notenow").innerHTML = n ? `<div class="when">${now + 0.05 >= n.t ? "Now" : "Coming up"} · ${fmt(n.t)}${n.kind === "literature" ? " · What was written" : ""}</div>
-        <h2>${esc(n.title)}</h2><div class="md${n.kind === "literature" ? " lit" : ""}">${md(n.text)}</div>
-        ${n.href ? `<a class="lit-src" href="${esc(n.href)}" target="_blank" rel="noopener">Source ↗</a>` : ""}<div class="chips">${chipsHTML(n.concepts)}</div>` : "";
+      const lit = litFor(n);
+      $("#notenow").innerHTML = n ? `<div class="when">${now + 0.05 >= n.t ? "Now" : "Coming up"} · ${fmt(n.t)}${isLit(n) ? " · What was written" : ""}</div>
+        <h2>${esc(n.title)}</h2><div class="md${isLit(n) ? " lit" : ""}">${md(n.text)}</div>
+        ${n.href ? `<a class="lit-src" href="${esc(n.href)}" target="_blank" rel="noopener">Source ↗</a>` : ""}<div class="chips">${chipsHTML(n.concepts)}</div>
+        ${lit.length ? `<div class="lit-under"><div class="when">What was written</div>${lit.map((x) => `<div class="lit-item" data-id="${x.id}">
+          <div class="why">${esc(x.title)}</div><div class="md lit">${md(x.text)}</div>
+          ${x.href ? `<a class="lit-src" href="${esc(x.href)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</div>`).join("")}</div>` : ""}` : "";
       app.querySelectorAll("#timeline li").forEach((li) => {
         const x = t.notes.find((q) => q.id === li.dataset.id);
-        li.classList.toggle("active", x === n);
+        li.classList.toggle("active", x === n || lit.includes(x));
         li.classList.toggle("past", x.t < n.t);
       });
     }
