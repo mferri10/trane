@@ -143,7 +143,13 @@ audio.addEventListener("play", () => { emit(); setPlaybackState(); });
 audio.addEventListener("pause", () => { savePos(true); emit(); setPlaybackState(); });
 audio.addEventListener("timeupdate", () => savePos(false));
 audio.addEventListener("seeking", () => { lastPos = null; });
-audio.addEventListener("ended", () => { savePos(true); next(); });
+audio.addEventListener("ended", () => { savePos(true); markHeard(); next(); });
+
+// The trace: a full track that plays to its end marks its record as heard. A clip never does.
+function markHeard() {
+  if (state.clip || !state.a?.record) return;
+  fetch(`/api/heard/${state.album}`, { method: "POST" }).catch(() => {});
+}
 
 function next() {
   const n = state.queue.shift();

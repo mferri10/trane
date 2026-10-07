@@ -42,15 +42,16 @@ content/
   albums/*.yaml   one file per album: tracks, form, sections, listening notes
   concepts.yaml   concept cards and glossary terms: aliases to underline, a clip to hear
   pairings.yaml   A/B clip comparisons across albums
+  intro.md        optional: the text before the first stop
 data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
   covers/         cached covers, gitignored
+  trace.json      records heard (first date), gitignored
 web/
   index.html, app.css           the app shell: sticky player bar, sheet
   router.js, player.js, …       vanilla ES modules, hash routing, no build step
   views/*.js                    one module per route
-  downloads.html                checklist of records to get, auto-ticked from the Music folder
 ```
 
 Music lives in `/mnt/media1/Music`, one folder per album named `Artist__Year__Album`, mixed
@@ -71,15 +72,17 @@ Then point the record in `content/records.yaml` at it (`album: <id>`, `featured:
 
 | Path | What |
 |---|---|
-| `/` | home: albums, pairings, companions, concepts |
+| `/` | the timeline: classics on top, avant cousins below, eras between; overview toggle; index of pairings, companions, concepts |
+| `/#/stop/<id>` | a stop (placeholder): classic, cousin, their albums and pairings |
 | `/#/album/<id>` | album page with intro, personnel and track list |
 | `/#/album/<id>/<track>?t=90` | listening view, optionally starting at a time |
 | `/#/pair/<id>` | pairing view |
-| `/downloads` | records-to-get checklist |
+| `/downloads` | redirects to `/` (records not on disk show grey on the timeline) |
 | `/api/library`, `/api/album/<id>`, `/api/analysis/<album>/<track>` | JSON |
 | `POST /api/edit/<album>/<track>/<item>` | saves `t` / `start` / `anchor` / `beatsPerBar` |
 | `/api/owned` | folder names in the Music library |
-| `/api/timeline` | records by year with state (`not_owned`, `owned`, `draft`, `checked`), cousin, and the eras |
+| `/api/timeline` | records by year with state (`not_owned`, `owned`, `draft`, `checked`), cousin, heard date, the eras and the intro |
+| `POST /api/heard/<album>` | marks the album's record as heard (the player calls it when a full track ends) |
 | `/api/cover/<record>` | cover image, or a placeholder SVG |
 
 ## Audio analysis
@@ -192,8 +195,8 @@ and `checked: true | false`.
    "Cotton Tail" (1940) ↔ "Wee" (1953) on rhythm changes, and "Perdido" 1942 ↔ 1953.
    Main topics: playing the changes, contrafacts, swing → bebop.
 4. **New downloads, in priority order:** *Our Man in Jazz*, *The Shape of Jazz to Come*,
-   *Kind of Blue*, *Giant Steps*, *We Insist!*, *Jazz in Silhouette*. See `/downloads` for
-   the full list. Each needs a YAML file plus an analysis run.
+   *Kind of Blue*, *Giant Steps*, *We Insist!*, *Jazz in Silhouette*. The timeline shows
+   the full list; records not on disk are grey. Each needs a YAML file plus an analysis run.
 5. **Features worth adding:**
    - Promote the band/texture scripts into `trane/tools/` and add an "instrument activity"
      lane (bass-only, cymbals, horn) to the timeline. It's the evidence the notes are based

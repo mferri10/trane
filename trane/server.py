@@ -1,12 +1,13 @@
 """Tiny Starlette app: JSON API over the content, audio streaming, static frontend."""
 
+import datetime
 import json
 import os
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
-from starlette.responses import FileResponse, JSONResponse, Response
+from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -18,6 +19,7 @@ from trane.content import (
     load_albums,
     load_records,
     load_yaml,
+    mark_heard,
     music_folders,
     record_folder,
     save_override,
@@ -107,6 +109,15 @@ async def timeline_(request):
     return JSONResponse(timeline())
 
 
+async def heard(request):
+    """The player calls this when a track of the album ends. The trace keeps the first date."""
+    album_id = request.path_params["album"]
+    record = next((r for r in load_records() if r["album"] == album_id), None)
+    if album_id not in load_albums() or record is None:
+        raise HTTPException(404)
+    return JSONResponse({"record": record["id"], "heard": mark_heard(record["id"], datetime.date.today().isoformat())[record["id"]]})
+
+
 async def cover(request):
     record = next((r for r in load_records() if r["id"] == request.path_params["record"]), None)
     if record is None:
@@ -125,7 +136,7 @@ async def cover(request):
 
 
 async def downloads(request):
-    return FileResponse(ROOT / "web" / "downloads.html")
+    return RedirectResponse("/#/", status_code=301)
 
 
 async def index(request):
@@ -141,6 +152,7 @@ app = Starlette(
         Route("/api/owned", owned),
         Route("/api/timeline", timeline_),
         Route("/api/cover/{record}", cover),
+        Route("/api/heard/{album}", heard, methods=["POST"]),
         Route("/audio/{album}/{track}", audio),
         Route("/downloads", downloads),
         Mount("/static", StaticFiles(directory=ROOT / "web")),

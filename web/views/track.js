@@ -4,7 +4,6 @@ import { md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
 import { KIND, VIZ_H, drawViz, bindScrub, barStarts, gridPos } from "../viz.js";
 import * as player from "../player.js";
-import { homeView } from "./home.js";
 
 let editMode = store.get("trane-edit") === "1";
 
@@ -12,7 +11,7 @@ export async function trackView(albumId, trackId, startAt) {
   if (!Number.isFinite(startAt)) startAt = null;
   const a = await album(albumId);
   const t = a.tracks.find((x) => x.id === trackId);
-  if (!t) return homeView();
+  if (!t) return void location.replace("#/");
   const an = await analysis(albumId, trackId);
   document.title = `${t.title} · Trane`;
   const form = t.form;

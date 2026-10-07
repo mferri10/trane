@@ -12,7 +12,13 @@ def test_missing_records_and_eras_files_are_empty(library):
     (library / "content" / "records.yaml").unlink()
     (library / "content" / "eras.yaml").unlink()
     assert content.load_records() == [] and content.load_eras() == []
-    assert content.timeline() == {"records": [], "eras": []}
+    assert content.timeline() == {"records": [], "eras": [], "intro": ""}
+
+
+def test_intro(library, client):
+    assert client.get("/api/timeline").json()["intro"] == ""
+    (library / "content" / "intro.md").write_text("Before the first record.\n")
+    assert client.get("/api/timeline").json()["intro"] == "Before the first record.\n"
 
 
 def test_norm_and_matches():
@@ -69,3 +75,22 @@ def test_album_carries_its_record_id(library):
     albums = content.load_albums()
     assert albums["alpha"]["record"] == "alpha-rec"
     assert albums["beta"]["record"] == "beta"
+
+
+def test_heard_marks_the_album_record(client):
+    assert {r["id"]: r["heard"] for r in client.get("/api/timeline").json()["records"]}["alpha"] is None
+    r = client.post("/api/heard/alpha")
+    assert r.status_code == 200 and r.json()["record"] == "alpha"
+    assert {r["id"]: r["heard"] for r in client.get("/api/timeline").json()["records"]}["alpha"] == r.json()["heard"]
+
+
+def test_heard_keeps_the_first_date(library):
+    content.mark_heard("alpha", "2026-01-01")
+    content.mark_heard("alpha", "2026-02-02")
+    assert content.load_trace() == {"alpha": "2026-01-01"}
+    heard = {r["id"]: r["heard"] for r in content.timeline()["records"]}
+    assert heard == {"alpha": "2026-01-01", "beta": None, "gamma": None, "delta": None}
+
+
+def test_heard_unknown_album_404(client):
+    assert client.post("/api/heard/nope").status_code == 404

@@ -3,7 +3,8 @@
 import { app, esc } from "./util.js";
 import { loadLibrary } from "./data.js";
 import { openConcept, closeSheet } from "./concepts.js";
-import { homeView } from "./views/home.js";
+import { timelineView } from "./views/timeline.js";
+import { stopView } from "./views/stop.js";
 import { albumView } from "./views/album.js";
 import { trackView } from "./views/track.js";
 import { pairView } from "./views/pair.js";
@@ -29,7 +30,8 @@ async function route() {
     if (parts[0] === "album" && parts[2]) return (cleanup = (await trackView(parts[1], parts[2], startAt)) || null);
     if (parts[0] === "album") return await albumView(parts[1]);
     if (parts[0] === "pair") return (cleanup = (await pairView(parts[1])) || null);
-    homeView();
+    if (parts[0] === "stop") return await stopView(parts[1]);
+    cleanup = (await timelineView()) || null;
   } catch (err) {
     app.innerHTML = `<div class="wrap loading">Something went wrong: ${esc(err.message)}</div>`;
   }

@@ -4,11 +4,10 @@ import { inline, md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
 import { VIZ_H, drawViz, bindScrub } from "../viz.js";
 import * as player from "../player.js";
-import { homeView } from "./home.js";
 
 export async function pairView(id) {
   const p = LIB.pairings.find((x) => x.id === id);
-  if (!p) return homeView();
+  if (!p) return void location.replace("#/");
   document.title = `${p.title} · Trane`;
   const sides = [p.a, p.b];
   const meta = await Promise.all(sides.map(async (s) => {

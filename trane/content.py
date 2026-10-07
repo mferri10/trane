@@ -11,6 +11,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 OVERRIDES = ROOT / "data" / "overrides.json"
+TRACE = ROOT / "data" / "trace.json"
 MUSIC_ROOT = Path(os.environ.get("TRANE_MUSIC", "/mnt/media1/Music"))
 
 
@@ -31,6 +32,24 @@ def save_override(key: str, fields: dict) -> None:
     tmp = OVERRIDES.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
     tmp.replace(OVERRIDES)
+
+
+def load_trace() -> dict:
+    """Record id -> the date (YYYY-MM-DD) a track of its album first played to its end."""
+    if TRACE.exists():
+        return json.loads(TRACE.read_text())
+    return {}
+
+
+def mark_heard(record_id: str, day: str) -> dict:
+    data = load_trace()
+    if record_id not in data:
+        data[record_id] = day
+        TRACE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = TRACE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
+        tmp.replace(TRACE)
+    return data
 
 
 def _apply(items: list, prefix: str, overrides: dict) -> None:
@@ -133,10 +152,11 @@ def record_folder(record: dict, folders: list):
 
 
 def timeline() -> dict:
-    """Records by recording year, each with its state and its cousin, plus the eras."""
+    """Records by recording year, each with its state and its cousin, plus the eras and the intro."""
     albums = load_albums()
     records = load_records()
     folders = music_folders()
+    heard = load_trace()
     cousins = {r["cousin_of"]: r["id"] for r in records if r["role"] == "avant" and r["cousin_of"]}
     for r in records:
         r["folder"] = record_folder(r, folders)
@@ -145,5 +165,7 @@ def timeline() -> dict:
         else:
             r["state"] = "owned" if r["folder"] else "not_owned"
         r["cousin"] = r["cousin_of"] if r["role"] == "avant" else cousins.get(r["id"])
+        r["heard"] = heard.get(r["id"])
     records.sort(key=lambda r: (r["year"], ROLES.index(r["role"]) if r["role"] in ROLES else 9, r["title"]))
-    return {"records": records, "eras": load_eras()}
+    intro = CONTENT / "intro.md"
+    return {"records": records, "eras": load_eras(), "intro": intro.read_text() if intro.exists() else ""}

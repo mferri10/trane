@@ -33,11 +33,12 @@ Environment variables:
 | `content/eras.yaml` | Spans of jazz history between the stops |
 | `content/concepts.yaml` | Concept cards and glossary terms. Notes and pairings link to them by `id`. Texts link to them by alias |
 | `content/pairings.yaml` | A/B clip comparisons across albums |
+| `content/intro.md` | Optional. The text before the first stop of the timeline |
 | `data/analysis/` | Generated analysis. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
 | `data/covers/` | Cached covers. Git ignores it |
+| `data/trace.json` | The trace: record id → the date it was first heard. Git ignores it |
 | `web/index.html`, `web/*.js`, `web/views/*.js`, `web/app.css` | The single-page app. Vanilla ES modules, hash routing, no build step. See Frontend |
-| `web/downloads.html` | Standalone checklist of records to get |
 | `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md` |
 | `docs/pedagogy.md`, `docs/ux-map.md` | The learning charter, the route map and the stop template. Every screen obeys them |
 | `docs/listening-review.md` | Measured accuracy of each way to map a track, and the recommended stack |
@@ -94,14 +95,17 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`.
 | `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
 | `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item |
 | `GET /api/owned` | Folder names in the music library |
-| `GET /api/timeline` | Records sorted by year, then classic, avant, also. Each carries `state`, `folder` and `cousin`. Plus the eras |
+| `GET /api/timeline` | Records sorted by year, then classic, avant, also. Each carries `state`, `folder`, `cousin` and `heard`. Plus the eras and `intro` (the text of `content/intro.md`, or `""`) |
+| `POST /api/heard/{album}` | Marks the album's record as heard today. Keeps the first date. 404 when no record points to the album |
 | `GET /api/cover/{record}` | The record's cover. A placeholder SVG when none is found |
 | `GET /audio/{album}/{track}` | The audio file, with its type from the extension (mp3, flac, m4a, ogg, wav, aiff). Range requests work |
-| `GET /downloads` | `web/downloads.html` |
+| `GET /downloads` | 301 to `/#/`. The timeline replaces the old checklist |
 | `/static/*` | Files in `web/` |
 | any other path | `web/index.html` |
 
 The edit endpoint has no authentication. Access control is the tailnet.
+
+`heard` is the date in `data/trace.json`, or null. The player posts `POST /api/heard/<album>` when a full track ends. A clip never counts. The trace is a plain mark, never a count (`docs/pedagogy.md`, rule 11).
 
 A record's `state` is `draft` or `checked` when it has an album YAML (the album `status`). Otherwise it is `owned` when a library folder matches it, else `not_owned`. `cousin` is `cousin_of` for an avant record, and the avant record that names it for a classic.
 
@@ -155,13 +159,13 @@ One track takes about 15 s.
 
 | Module | Role |
 |---|---|
-| `router.js` | Routes on the URL hash: home, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`. Runs the cleanup of the previous view |
+| `router.js` | Routes on the URL hash: the timeline (`#/`), `#/stop/<id>`, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`. Runs the cleanup of the previous view |
 | `player.js` | The one player. See below |
 | `bar.js` | The sticky now-playing bar |
 | `concepts.js` | Concept chips, the glossary tooltip, the concept bottom sheet |
 | `md.js` | Light markdown and the glossary pass |
 | `viz.js` | The track canvas (section strip, waveform, note markers, pulse curve), scrubbing, bar-start maths |
-| `data.js` | Library, album and analysis fetches, cached. Edit-mode saves |
+| `data.js` | Library, album and analysis fetches, cached. The timeline fetch is not cached, so the trace stays fresh. Edit-mode saves |
 | `util.js` | Escaping, time format, `localStorage` wrapper, icons |
 | `views/*.js` | One module per route. A view renders into `#app` and returns its cleanup function |
 
@@ -194,7 +198,19 @@ One track takes about 15 s.
 - The form panel shows the bar grid. Bar starts come from the beat closest to `anchor`, then every `beatsPerBar` beats.
 - The click track uses the Web Audio API. It plays on each tracked beat, with an accent on bar 1. It keeps playing after the listener leaves the view.
 - `localStorage` also holds the Edit and Click toggles.
-- `downloads.html` reads the records from `/api/timeline`, grouped by role. It ticks a record that has a matching folder. `localStorage` holds hand ticks for the rest.
+
+### Timeline
+
+- `views/timeline.js` renders `#/` from `GET /api/timeline`. A stop is one classic. Its cousin sits under it, with its year and the gap in years. A classic without a cousin shows a dashed slot: "no cousin chosen yet". `also` records are not on the timeline.
+- Eras sit before the first stop of their span. An era shows its years, title and `short`. "More" expands `body`, `places`, `people` and `sources` in place. A list item is a string, or an object with `name` (or `label`, `title`), `url` (or `link`) and `note`.
+- The intro cell sits before everything when `intro` is not empty. The question cell sits at the right end: "Why does this sound like this?", with a button that scrolls to the first stop.
+- Two modes on one DOM, set by `data-mode` on `.tl`:
+  - `strip`: a horizontal CSS scroll-snap carousel. One stop per screen on a phone. The axis runs through the middle of each stop cell. No custom touch handlers. The default on a phone; it opens at the right end, on the question.
+  - `map`: every cover on one screen, no text. `fit()` picks the largest cover size that fits. Hover on an era divider shows its `short`. A tap on a stop switches to `strip` at that stop. The default on a wide screen with a mouse.
+- `sessionStorage` (`trane-tl`) holds the mode, the stop at the left edge and the page scroll. Coming back to `#/` restores them.
+- A record that is not on disk shows a grey cover, its `why` line and the folder name the matcher expects. An annotated record (`draft` or `checked`) carries "annotated". A heard record carries a plain dot.
+- Under the timeline sits a plain index: pairings, companion albums, concepts.
+- `views/stop.js` is a placeholder for `#/stop/<id>`: both records, their `why` lines, links to their albums, and the pairings that use either album.
 
 ## Operations
 
@@ -210,10 +226,10 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `tests/conftest.py` builds a synthetic library in `tmp_path`: two albums, `concepts.yaml`, `pairings.yaml`, `records.yaml`, `eras.yaml`, a fake mp3 and one analysis file. An autouse fixture points every path there.
 - `server.py` copies `MUSIC_ROOT` and the analysis directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT`, `trane.server.ANALYSIS`, `trane.check.ANALYSIS` and `trane.covers.COVERS` as well as the `trane.content` paths.
 - The fixture replaces `covers._get`, so a test that reaches the network fails. Cover tests fake it.
-- No test reads the real `content/`, `data/` or the music library. `/downloads`, `/` and `/static` read the real `web/` files.
+- No test reads the real `content/`, `data/` or the music library. `/` and `/static` read the real `web/` files.
 - `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag and the atomic save.
 - `test_server.py` covers every route, the 404 paths, the audio types, the provenance pass-through and the editable-field filter of `POST /api/edit`.
-- `test_timeline.py` covers the records and eras loaders, folder matching, states, cousins and the sort order.
+- `test_timeline.py` covers the records and eras loaders, the intro, folder matching, states, cousins, the sort order and the trace.
 - `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
 - `test_scaffold.py` covers the skeleton from file names, multi-disc sets, duplicate titles, the record id, and no overwrite.

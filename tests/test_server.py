@@ -112,10 +112,10 @@ def test_audio_unknown_404(client, path):
     assert client.get(path).status_code == 404
 
 
-def test_downloads(client):
-    r = client.get("/downloads")
-    assert r.status_code == 200
-    assert r.text == (content.ROOT / "web" / "downloads.html").read_text()
+def test_downloads_redirects_to_timeline(client):
+    r = client.get("/downloads", follow_redirects=False)
+    assert r.status_code == 301
+    assert r.headers["location"] == "/#/"
 
 
 @pytest.mark.parametrize("path", ["/", "/album/alpha/side-one"])
