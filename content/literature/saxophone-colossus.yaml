@@ -4,11 +4,11 @@
 
 - id: rollins-st-thomas-folk-song
   source: shipton-2010-smithsonian
-  page: "pp. 108–109"
+  page: "p. 109"
   quote: "It was a folk song from the Virgin Islands, where my mother was born. When I recorded it, I made a little jazz arrangement of it, but it was basically the traditional song, so in that sense I didn’t invent “St. Thomas.”"
   why: Rollins himself says the tune is a folk song from his mother's islands, arranged for jazz.
   track: st-thomas
-  t: 0.7
+  t: 18.9
   concepts: [calypso, head]
 
 - id: gleason-ballad
@@ -21,7 +21,7 @@
 - id: gleason-restatements
   source: downbeat-1957-colossus
   quote: "The treatment of Moritat, for instance, or Blue Seven, show Rollins in particularly interesting statements and restatements of ideas."
-  why: In 1957, before Schuller's essay, a reviewer heard Rollins restate his ideas.
+  why: In 1957 a reviewer heard Rollins state and restate his ideas on Moritat and Blue Seven.
   track: moritat
   concepts: [thematic-improvisation]
 
@@ -35,16 +35,16 @@
 - id: blumenthal-studio
   source: blumenthal-2010-artsfuse
   quote: "In “Blue 7,” just about everything he plays can be traced back to a little melody which was improvised in the studio. The “composition” part of that piece was Sonny saying, “Here’s the key we’re going to play in, here’s the tempo, and here’s the order we’ll solo in. Now let’s go. Doug [Watkins, the bass player], walk a chorus, and we’ll see what happens.”"
-  why: Blue 7 had no written arrangement, only a key, a tempo, a solo order and the bass to start.
+  why: Blumenthal says the only "composition" in Blue 7 was Rollins naming a key, a tempo and a solo order, then sending the bass off alone.
   track: blue-7
   t: 0.5
   concepts: [thematic-improvisation, walking-bass, head]
 
 - id: shipton-cause-celebre
   source: shipton-2010-smithsonian
-  page: "pp. 108–109"
+  page: "p. 108"
   quote: "“Blue 7,” which became something of a musicological cause célèbre when Gunther Schuller used it to demonstrate Rollins’s improvisational methods of developing small motifs derived from fragments of his original theme."
-  why: Schuller's claim in one sentence. Small motifs, taken from the theme, carry the solo.
+  why: Shipton sums up Schuller's claim. Rollins develops small motifs taken from fragments of the theme.
   track: blue-7
   t: 70
   concepts: [thematic-improvisation]
@@ -60,7 +60,7 @@
   source: givan-2014-challenge
   page: abstract
   quote: "“Blue 7” was in fact improvised in its entirety, and the melodic pattern that Schuller cited as a thematic motive was one of Rollins's habitual improvisational formulas, heard on many of the saxophonist's other 1950s recordings."
-  why: A scholar's answer to Schuller. The motive may be a phrase Rollins used on other records too.
+  why: A scholar's answer to Schuller. All of Blue 7 was improvised, and the motive was a formula Rollins used on many other 1950s records.
   track: blue-7
   concepts: [thematic-improvisation]
 
@@ -75,7 +75,7 @@
 - id: gleason-roach-solo
   source: downbeat-1957-colossus
   quote: "His solo on Blue Seven is, to me, the delineation in very definite form of the direction the drum solo must go. Max allows full value to the tones he can draw from his battery; he thinks of figurations always in musical terms"
-  why: In 1957 Gleason heard Roach's solo as music made of tones, not only of rhythm.
+  why: In 1957 Gleason heard Roach's solo as a model for the drum solo, with full value to the tones.
   track: blue-7
   t: 245
   concepts: [melodic-drumming]
@@ -93,7 +93,7 @@
   quote: "The piece has no melody, no theme beyond what Rollins played at the beginning, and no arrangement. Max embraces the openness, and builds toward….Sonny Rollins"
   why: The drum solo builds toward Rollins's return.
   track: blue-7
-  t: 245
+  t: 385.4
   concepts: [melodic-drumming, space]
 
 - id: gleason-roach-economy
@@ -117,19 +117,19 @@
 - id: rollins-just-another-date
   source: redman-2024-jazztimes
   quote: "It was just another record date, you know? It wasn’t one of my first dates as a leader, so it didn’t have any particular significance."
-  why: To Rollins the session was an ordinary one. Its fame came later.
+  why: To Rollins it was an ordinary record date, with no particular significance at the time.
   concepts: []
 
 - id: levy-it-stuck
   source: levy-2023-pw
   quote: "Sonny did not conceive of his approach to improvisation in these terms at the time, but Schuller makes a compelling case, and it stuck."
-  why: Rollins's biographer says the label "thematic improvisation" came from a critic.
+  why: Rollins did not think of his playing in Schuller's terms at the time, but Schuller's case stuck.
   concepts: [thematic-improvisation]
 
 - id: gss-organicist
   source: schullersociety-nd-pedagogy
   quote: "Later writers have criticized Schuller’s approach for its attempt to valorize the music through its structural coherence, thus applying organicist claims of European music theory to a distinctly African American art form."
-  why: The main critique of judging Blue 7 by a European idea of unity.
+  why: Later writers faulted Schuller for judging Blue 7 by a European idea of structural unity.
   track: blue-7
   concepts: [thematic-improvisation]
 
