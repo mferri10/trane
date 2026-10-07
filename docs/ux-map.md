@@ -22,9 +22,9 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 |---|---|---|---|---|
 | `#/` | Timeline | `GET /api/timeline` (records, eras, `content/intro.md`) | Keeps playing | Built. Strip mode on a phone, overview on a desktop. A plain index of pairings, companions and concepts sits under it until stops and concept pages absorb them |
 | `#/stop/<classic-id>` | Stop | `GET /api/timeline` (record fields), `GET /api/album/<id>` for both albums | Question clips and the featured track play through the one player | Placeholder: both records, their `why` lines, album links and pairings. The layers are not built |
-| `#/stop/<classic-id>/theory` | Theory | Stop `essay`, literature for both albums | Keeps playing | Not built |
+| `#/stop/<classic-id>/theory` | Theory | Stop `essay`, `literature` of both albums from `GET /api/album/<id>` | Keeps playing | Not built |
 | `#/pair/<id>` | Pairing | `content/pairings.yaml` via `GET /api/library` | Clip A or clip B, with start and end bounds, through the one player | Built |
-| `#/album/<id>` | Album | `GET /api/album/<id>` | Keeps playing | Built |
+| `#/album/<id>` | Album | `GET /api/album/<id>` (with its `literature`) | Keeps playing | Built. "What was written" lists the album's excerpts, each with its citation and a link out (7, 8) |
 | `#/album/<id>/<track>?t=<s>` | Track | `GET /api/album/<id>`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built. The sticky bar hides here while this track is loaded |
 | `#/thread/<id>` | Thread | `content/threads.yaml` | Plays the thread's clips in order | Not built |
 | `#/concept/<id>` | Concept | `content/concepts.yaml` | The concept's clip on tap | Not built. Today a concept opens in a bottom sheet |

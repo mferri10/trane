@@ -36,18 +36,22 @@ trane/
   scaffold.py     album YAML skeleton from a library folder and its tags
   check.py        validates content against itself and the library
   covers.py       record covers: embedded art, folder image, Cover Art Archive
+  sources.py      literature harvest: search, fetch, ingest, quote verification
 content/
   records.yaml    every record on the timeline, owned or not: role, cousin, match terms
   eras.yaml       spans of jazz history between the stops
   albums/*.yaml   one file per album: tracks, form, sections, listening notes
   concepts.yaml   concept cards and glossary terms: aliases to underline, a clip to hear
   pairings.yaml   A/B clip comparisons across albums
+  sources.yaml    bibliographic records of the literature
+  literature/*.yaml  per album: short verified quotes, each with a source and a target
   intro.md        optional: the text before the first stop
 data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
   covers/         cached covers, gitignored
   trace.json      records heard (first date), gitignored
+  sources/        source texts the quotes are verified against, gitignored
 web/
   index.html, app.css           the app shell: sticky player bar, sheet
   router.js, player.js, …       vanilla ES modules, hash routing, no build step
@@ -74,7 +78,7 @@ Then point the record in `content/records.yaml` at it (`album: <id>`, `featured:
 |---|---|
 | `/` | the timeline: classics on top, avant cousins below, eras between; overview toggle; index of pairings, companions, concepts |
 | `/#/stop/<id>` | a stop (placeholder): classic, cousin, their albums and pairings |
-| `/#/album/<id>` | album page with intro, personnel and track list |
+| `/#/album/<id>` | album page with intro, personnel, track list and "What was written" |
 | `/#/album/<id>/<track>?t=90` | listening view, optionally starting at a time |
 | `/#/pair/<id>` | pairing view |
 | `/downloads` | redirects to `/` (records not on disk show grey on the timeline) |
@@ -169,6 +173,38 @@ because that's the key Edit mode saves against. The ids are unique within a trac
 
 Notes, sections and forms take optional provenance: `source: analysis | dataset | literature`
 and `checked: true | false`.
+
+## Content schema (literature)
+
+`content/sources.yaml`, one record per source:
+
+```yaml
+- id: schuller-1958-rollins
+  author: Gunther Schuller
+  title: Sonny Rollins and the Challenge of Thematic Improvisation
+  in: The Jazz Review       # journal, magazine or book that holds it
+  year: 1958
+  kind: article             # book | chapter | article | liner | review | interview | oral-history | web
+  url: …                    # link out, when one exists
+  publisher / shelf / note  # optional
+```
+
+`content/literature/<album>.yaml`, one entry per excerpt:
+
+```yaml
+- id: schuller-motif
+  source: schuller-1958-rollins
+  page: "p. 6"
+  quote: "short and verbatim"   # at most 80 words; "..." marks a cut
+  why: One line on why it matters.
+  track: blue-7                 # optional
+  t: 70                         # optional, needs track
+  concepts: [thematic-improvisation]
+```
+
+Every quote must be found in `data/sources/<source>.txt`. Harvest with `uv run python -m trane.sources` (`search`, `fetch`,
+`ingest`, `find`, `verify`, `wanted`). The Oxylabs pair (`OXYLABS_USERNAME`,
+`OXYLABS_PASSWORD`) comes from the environment or a gitignored `.env`.
 
 ## Known gaps
 

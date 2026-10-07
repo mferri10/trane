@@ -28,14 +28,19 @@ Environment variables:
 | `trane/scaffold.py` | Writes an album YAML skeleton from a library folder and its audio tags |
 | `trane/check.py` | Validates the content against itself and the music library |
 | `trane/covers.py` | Finds, caches and serves record covers |
+| `trane/sources.py` | The literature harvest CLI: search, fetch, ingest, quote verification. See Literature |
 | `content/albums/*.yaml` | One file per album: tracks, form, sections, notes |
 | `content/records.yaml` | The timeline's spine: one entry per record, owned or not |
 | `content/eras.yaml` | Spans of jazz history between the stops |
 | `content/concepts.yaml` | Concept cards and glossary terms. Notes and pairings link to them by `id`. Texts link to them by alias |
 | `content/pairings.yaml` | A/B clip comparisons across albums |
+| `content/sources.yaml` | Bibliographic records of the literature |
+| `content/literature/*.yaml` | One file per album: excerpts from the literature |
 | `content/intro.md` | Optional. The text before the first stop of the timeline |
 | `data/analysis/` | Generated analysis. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
+| `data/sources/` | Plain text of every source the harvest read, plus a `.json` with where it came from. Quotes are verified against it. Git ignores it |
+| `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest. Git ignores it |
 | `data/covers/` | Cached covers. Git ignores it |
 | `data/trace.json` | The trace: record id → the date it was first heard. Git ignores it |
 | `web/index.html`, `web/*.js`, `web/views/*.js`, `web/app.css` | The single-page app. Vanilla ES modules, hash routing, no build step. See Frontend |
@@ -79,6 +84,10 @@ An album appears in the app only when it has a YAML file. Folders in the library
   - `tier` is `concept` (the default; a full card) or `term` (a glossary term; it needs `short`).
   - `aliases` are the words that the glossary underlines in texts. Only aliases match, never the `name`. An ambiguous word gets a phrase alias (`the head`, not `head`).
   - `clip` is `{album, track, start, end, label}`. It plays when the listener taps "Hear it". A clip is set only where an existing note describes that moment. An entry without one has no "Hear it".
+- A **source** is one entry in `content/sources.yaml`: `id`, `title`, `kind` (`book`, `chapter`, `article`, `liner`, `review`, `interview`, `oral-history`, `web`), and optional `author`, `in` (the journal, magazine or book that holds it), `year`, `publisher`, `url`, `shelf`, `note`.
+- An **excerpt** is one entry in `content/literature/<album>.yaml`: `id`, `source`, `quote` (verbatim, at most 80 words), `why` (one line), and optional `page`, `url` (a deep link), `track`, `t` and `concepts`.
+  - The target is the album when `track` is empty, the track when `t` is empty, else the moment.
+  - The loader adds `cite` (light markdown: author, title, where, year, page) and `href` (the excerpt `url`, else the source `url`).
 - An album carries `record`: the id of the record in `records.yaml` that points to it, or null.
 
 Every form, section and note needs an `id`, unique within its track: notes, sections and the form share one override key space. Overrides use the key `<album>/<track>/<item>`.
@@ -91,7 +100,7 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`.
 | Route | Response |
 |---|---|
 | `GET /api/library` | Album summaries (with `record`), concepts, pairings |
-| `GET /api/album/{album}` | Full album with overrides applied |
+| `GET /api/album/{album}` | Full album with overrides applied. `literature` holds its excerpts. A timed excerpt also appears in its track's `notes` |
 | `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
 | `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item |
 | `GET /api/owned` | Folder names in the music library |
@@ -128,9 +137,28 @@ A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A net
 - pairings: a duplicate id, an unknown concept, a clip that names a missing album or track, a clip that ends before it starts or after the track;
 - records: a duplicate id, an unknown role, a year that is not a whole number or that no era covers, an avant record without a classic `cousin_of`, a classic with two cousins, `cousin_of` on a non-avant record, empty or shared `match` terms, a folder matched by two records, an `album` without YAML or whose folder `match` misses, a `featured` track that is not in the album, an `also_hear` id that does not exist, an album YAML that no record points to;
 - concepts: a duplicate id, an unknown `tier`, a `term` without `short`, an alias used twice (case-insensitive, across all entries), a `clip` with the same faults as a pairing clip;
-- eras: a duplicate id, an era that ends before it starts.
+- eras: a duplicate id, an era that ends before it starts;
+- sources: a duplicate id, an unknown `kind`, an empty `title`, a `year` that is not a whole number;
+- literature: a file that names no album, a duplicate excerpt id, an unknown source, an empty quote or a quote over 80 words, an empty `why`, an unknown concept, a track not in the album, a `t` without a track or outside the track, a quote not found in the stored source text.
+
+A quote whose source text is not in `data/sources/` on this machine is not tested. `trane.check` then says how many quotes it skipped, on stderr, and still prints `ok`.
 
 Track lengths come from the analysis file, else from the audio tags.
+
+## Literature
+
+Every quote in the app is found, verbatim, in a source text stored on this machine. Nothing else counts as verification.
+
+- `uv run python -m trane.sources search <query>`: Google results through the Oxylabs realtime API (`google_search`, parsed). Google `/goto` and `/url` links are followed directly to the page they name, because Oxylabs refuses google.com.
+- `fetch <source-id> <url>`: the page through Oxylabs (`universal`). A refusal, an error status or a thin page (under 400 characters) falls back to a direct GET. A PDF URL and `--direct` go straight to the site. `--append` adds a page to the stored text.
+- `ingest <source-id> <file>`: a PDF (`pypdf`, with `[page N]` marks), an EPUB, an HTML or a text file.
+- The text goes to `data/sources/<id>.txt`, the origin to `<id>.json`.
+- `find <source-id> <quote>` and `verify [album]` match after normalisation: lower case, no accents, every run of non-word characters as one space, words joined across a line-end hyphen. `...` or `…` in a quote skips ahead in the text; the parts must appear in order.
+- `wanted` lists the sources without a stored text: the fetch list for Marco.
+
+The harvest is a Claude Code skill, `/harvest-literature <album>`. The `literature-scout` agent searches, fetches and proposes excerpts. The session keeps those that pass `find` and writes the YAML. The `literature-checker` agent then reads each excerpt in a fresh context and rejects a `why` line that says more than the quote. Essay mode drafts a classic's `essay` (at most 800 words) from verified excerpts only.
+
+In the app, the album page lists the excerpts under "What was written". A timed excerpt is also a note of kind `literature` in its track: its title is the `why` line, its text is the quote and the citation. Edit mode cannot move it.
 
 ## Audio analysis
 
@@ -192,9 +220,14 @@ One track takes about 15 s.
 - Touch: the first tap shows a tooltip (`short`, "Hear it" when the entry has a clip, "More"). A second tap on the term opens the bottom sheet. Mouse: hover shows the tooltip; a click opens the sheet.
 - "Hear it" plays the entry's clip through the player.
 
+### Album view
+
+- Intro, personnel and the track list. Under them, "What was written": each excerpt with its `why` line, the quote, the citation, a "Source ↗" link out, and a link to its moment or track.
+
 ### Track view
 
 - The track view draws one canvas: section strip, waveform, note markers, and the pulse curve.
+- A note of kind `literature` carries a "Written" mark in the list, "What was written" in its header, and a "Source ↗" link. Edit mode shows no nudge bar for it.
 - The form panel shows the bar grid. Bar starts come from the beat closest to `anchor`, then every `beatsPerBar` beats.
 - The click track uses the Web Audio API. It plays on each tracked beat, with an accent on bar 1. It keeps playing after the listener leaves the view.
 - `localStorage` also holds the Edit and Click toggles.
@@ -233,6 +266,7 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
 - `test_scaffold.py` covers the skeleton from file names, multi-disc sets, duplicate titles, the record id, and no overwrite.
+- `test_literature.py` covers quote matching, text extraction (HTML, EPUB, text), the Oxylabs and direct fetch paths with fakes, the `.env` reader, the literature loader and citations, the album payload and its literature notes, every literature and source check, and the CLI. `sources.SOURCES` points into `tmp_path`; `_oxylabs` and `_direct` fail on use unless a test fakes them.
 - One test is a strict xfail: `POST /api/edit` with a non-numeric value returns 500, not 400.
 
 `bench/` measures analysis accuracy, not code correctness.
