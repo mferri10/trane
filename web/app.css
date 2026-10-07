@@ -204,3 +204,17 @@ body { padding-top: var(--bar-h, 0px); }
 .pbar-scrub::before { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 3px; background: var(--rule); }
 .pbar-scrub i { position: absolute; left: 0; bottom: 9px; height: 3px; width: 0; background: var(--accent); }
 .player { top: var(--bar-h, 0px); }
+
+/* ---------- glossary ---------- */
+dfn.term { font-style: inherit; text-decoration: underline dotted color-mix(in srgb, var(--accent) 70%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; }
+dfn.term:hover, dfn.term:focus-visible { color: var(--accent); outline: none; }
+.tip { position: absolute; z-index: 60; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.35); font-size: 15px; line-height: 1.45; }
+.tip[hidden] { display: none; }
+.tip-name { font: 600 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.tip-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.tip-more { background: none; border: 0; padding: 8px 0; cursor: pointer; font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.hear { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; max-width: 100%; }
+.hear svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.hear small { font: 400 11px "Oswald", sans-serif; letter-spacing: .06em; text-transform: none; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tip .hear small { display: none; }
+.sheet .hear { margin: 0 0 16px; }

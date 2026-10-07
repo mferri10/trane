@@ -111,3 +111,41 @@ def test_pairings(clean, old, new, expected):
     (clean / "content" / "pairings.yaml").write_text(text + PAIR.replace("id: p", "id: q"))
     found = check.problems()
     assert found == ([] if expected is None else [expected])
+
+
+CONCEPTS = """\
+- id: chorus
+  name: The chorus
+  aliases: [chorus, choruses]
+  clip: {album: alpha, track: side-one, start: 10, end: 20, label: One chorus}
+- id: bridge
+  name: The bridge
+  tier: term
+  short: The contrasting middle section.
+  aliases: [the bridge]
+"""
+
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        (None, None, None),
+        ("aliases: [the bridge]", "aliases: [the bridge, Choruses]", "concept bridge: alias 'Choruses' is also an alias of chorus"),
+        ("aliases: [chorus, choruses]", "aliases: [chorus, Chorus]", "concept chorus: alias 'Chorus' is listed twice"),
+        ("  short: The contrasting middle section.\n", "", "concept bridge: a term needs a short definition"),
+        ("tier: term", "tier: word", "concept bridge: tier 'word' is not one of concept, term"),
+        ("album: alpha", "album: zeta", "concept chorus: clip names missing album 'zeta'"),
+        ("track: side-one", "track: nope", "concept chorus: clip names missing track alpha/nope"),
+        ("end: 20", "end: 200", "concept chorus: clip end 200 is past the track end (100.0 s)"),
+        ("start: 10", "start: 30", "concept chorus: clip starts at 30 but ends at 20"),
+        ("- id: bridge", "- id: chorus", "concepts: duplicate id 'chorus'"),
+    ],
+)
+def test_concepts(clean, old, new, expected):
+    text = CONCEPTS if old is None else CONCEPTS.replace(old, new)
+    (clean / "content" / "concepts.yaml").write_text(text)
+    found = check.problems()
+    if expected is None:
+        assert found == []
+    else:
+        assert expected in found

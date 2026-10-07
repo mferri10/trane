@@ -31,12 +31,12 @@ Environment variables:
 | `content/albums/*.yaml` | One file per album: tracks, form, sections, notes |
 | `content/records.yaml` | The timeline's spine: one entry per record, owned or not |
 | `content/eras.yaml` | Spans of jazz history between the stops |
-| `content/concepts.yaml` | Concept cards. Notes and pairings link to them by `id` |
+| `content/concepts.yaml` | Concept cards and glossary terms. Notes and pairings link to them by `id`. Texts link to them by alias |
 | `content/pairings.yaml` | A/B clip comparisons across albums |
 | `data/analysis/` | Generated analysis. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
 | `data/covers/` | Cached covers. Git ignores it |
-| `web/index.html`, `web/app.js`, `web/app.css` | The single-page app. Vanilla ES module, hash routing |
+| `web/index.html`, `web/*.js`, `web/views/*.js`, `web/app.css` | The single-page app. Vanilla ES modules, hash routing, no build step. See Frontend |
 | `web/downloads.html` | Standalone checklist of records to get |
 | `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md` |
 | `docs/pedagogy.md`, `docs/ux-map.md` | The learning charter, the route map and the stop template. Every screen obeys them |
@@ -74,6 +74,11 @@ An album appears in the app only when it has a YAML file. Folders in the library
 - A **section** is a coloured span. It ends where the next section starts. `kind` is one of `sax`, `piano`, `bass`, `drums`, `head`.
 - A **note** is a timed listening note. It links to concept ids.
 - A **pairing** sets clip `a` against clip `b`. Each clip names an album, a track, a start and an end.
+- A **concept** is one entry in `content/concepts.yaml`: `id`, `name`, `short`, `body`, and optional `listen` (prose), `later`, `tier`, `aliases`, `clip`.
+  - `tier` is `concept` (the default; a full card) or `term` (a glossary term; it needs `short`).
+  - `aliases` are the words that the glossary underlines in texts. Only aliases match, never the `name`. An ambiguous word gets a phrase alias (`the head`, not `head`).
+  - `clip` is `{album, track, start, end, label}`. It plays when the listener taps "Hear it". A clip is set only where an existing note describes that moment. An entry without one has no "Hear it".
+- An album carries `record`: the id of the record in `records.yaml` that points to it, or null.
 
 Every form, section and note needs an `id`, unique within its track: notes, sections and the form share one override key space. Overrides use the key `<album>/<track>/<item>`.
 
@@ -84,7 +89,7 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`.
 
 | Route | Response |
 |---|---|
-| `GET /api/library` | Album summaries, concepts, pairings |
+| `GET /api/library` | Album summaries (with `record`), concepts, pairings |
 | `GET /api/album/{album}` | Full album with overrides applied |
 | `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
 | `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item |
@@ -118,7 +123,8 @@ A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A net
 - albums: an unknown `status`, a missing folder, a duplicate track id, a duplicate item id, a missing audio file, a missing analysis file, an unknown concept id, a time outside the track, a bad `source` or `checked`;
 - pairings: a duplicate id, an unknown concept, a clip that names a missing album or track, a clip that ends before it starts or after the track;
 - records: a duplicate id, an unknown role, a year that is not a whole number or that no era covers, an avant record without a classic `cousin_of`, a classic with two cousins, `cousin_of` on a non-avant record, empty or shared `match` terms, a folder matched by two records, an `album` without YAML or whose folder `match` misses, a `featured` track that is not in the album, an `also_hear` id that does not exist, an album YAML that no record points to;
-- eras and concepts: a duplicate id, an era that ends before it starts.
+- concepts: a duplicate id, an unknown `tier`, a `term` without `short`, an alias used twice (case-insensitive, across all entries), a `clip` with the same faults as a pairing clip;
+- eras: a duplicate id, an era that ends before it starts.
 
 Track lengths come from the analysis file, else from the audio tags.
 
@@ -145,13 +151,49 @@ One track takes about 15 s.
 
 ## Frontend
 
-- `app.js` routes on the URL hash: home, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`.
+`index.html` loads `router.js`. The modules import each other directly; there is no bundler.
+
+| Module | Role |
+|---|---|
+| `router.js` | Routes on the URL hash: home, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`. Runs the cleanup of the previous view |
+| `player.js` | The one player. See below |
+| `bar.js` | The sticky now-playing bar |
+| `concepts.js` | Concept chips, the glossary tooltip, the concept bottom sheet |
+| `md.js` | Light markdown and the glossary pass |
+| `viz.js` | The track canvas (section strip, waveform, note markers, pulse curve), scrubbing, bar-start maths |
+| `data.js` | Library, album and analysis fetches, cached. Edit-mode saves |
+| `util.js` | Escaping, time format, `localStorage` wrapper, icons |
+| `views/*.js` | One module per route. A view renders into `#app` and returns its cleanup function |
+
+### The player
+
+- `player.js` owns the only `<audio>` element. No view creates `Audio`. Navigation never stops the music.
+- A view calls `player.play({album, track, at, clip})`. A `clip` is `{key, start, end, label}`. The player stops at `end`, or starts the next clip of a `chain([...])`. Without a clip, the full track plays.
+- The player runs the click track. It recomputes bar starts from the loaded track's form and beats. Edit mode calls `regrid(form)` after a change.
+- Media Session: metadata with the record cover, play, pause, seek. The track view adds previous and next note while it shows the loaded track.
+- `localStorage` holds the last position per track (`trane-pos`) and the last track (`trane-last`). On load, `restore()` cues the last track at its position, paused. Browsers block autoplay.
+- The track view follows the player while the player holds its track. Otherwise it keeps its own position (from `?t=`, else the saved position), and Play loads the track there.
+- The pairing view plays each side as a clip. "Play A, then B" is a chain of two clips.
+
+### The sticky bar
+
+- Fixed at the top of every route: cover, title, artist and album (or the clip label), play and pause, time, a thin scrubber. A clip scrubs within its bounds.
+- The title links back to the loaded track's view. The bar hides on that view, which has its own transport, and until something is loaded.
+- The bar height sets `--bar-h`. The body and the track view's sticky header sit below it.
+
+### The glossary
+
+- `md()` runs the glossary pass on each paragraph and list item. The first match of each entry's aliases per block becomes `<dfn data-term>`. Matching is case-insensitive, whole-word, longest alias first. Text inside links, buttons, code, headings and other `dfn` is skipped.
+- Texts that pass through `md()`: album intros, notes, pairing texts, concept bodies. A concept's own sheet never underlines that concept. Card blurbs and track summaries sit inside links and are not glossed.
+- Touch: the first tap shows a tooltip (`short`, "Hear it" when the entry has a clip, "More"). A second tap on the term opens the bottom sheet. Mouse: hover shows the tooltip; a click opens the sheet.
+- "Hear it" plays the entry's clip through the player.
+
+### Track view
+
 - The track view draws one canvas: section strip, waveform, note markers, and the pulse curve.
 - The form panel shows the bar grid. Bar starts come from the beat closest to `anchor`, then every `beatsPerBar` beats.
-- The click track uses the Web Audio API. It plays on each tracked beat, with an accent on bar 1.
-- Lock-screen controls use the Media Session API.
-- Concept cards open in a bottom sheet.
-- `localStorage` holds the Edit and Click toggles only.
+- The click track uses the Web Audio API. It plays on each tracked beat, with an accent on bar 1. It keeps playing after the listener leaves the view.
+- `localStorage` also holds the Edit and Click toggles.
 - `downloads.html` reads the records from `/api/timeline`, grouped by role. It ticks a record that has a matching folder. `localStorage` holds hand ticks for the rest.
 
 ## Operations

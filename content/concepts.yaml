@@ -1,5 +1,8 @@
 - id: chorus
   name: The chorus
+  tier: concept
+  aliases: [chorus, choruses]
+  clip: {album: saxophone-colossus, track: st-thomas, start: 18.9, end: 90.5, label: "St. Thomas: the 16-bar head, twice"}
   short: One complete pass through the tune's structure. A jazz performance is a chain of them.
   body: |
     Almost everything before free jazz rests on one invisible object: the **form**, a fixed
@@ -14,6 +17,9 @@
 
 - id: blues
   name: The 12-bar blues
+  tier: concept
+  aliases: [12-bar blues, blues]
+  clip: {album: saxophone-colossus, track: blue-7, start: 0.5, end: 44.2, label: "Blue 7: two choruses of bass alone"}
   short: Twelve bars in three lines of four. The most-played form in jazz.
   body: |
     The basic map is three lines of four bars:
@@ -31,6 +37,9 @@
 
 - id: head
   name: Head, solos, head
+  tier: concept
+  aliases: [head-solos-head, head out, the head, heads]
+  clip: {album: saxophone-colossus, track: st-thomas, start: 364.5, end: 406, label: "St. Thomas: head out"}
   short: The standard arrangement. Melody, a string of solos, melody again.
   body: |
     The *head* is the composed melody. The usual shape is head → solos → head, with the
@@ -42,6 +51,9 @@
 
 - id: changes
   name: Playing the changes
+  tier: concept
+  aliases: [the changes, chord changes]
+  clip: {album: saxophone-colossus, track: blue-7, start: 173.8, end: 233.8, label: "Blue 7: Flanagan follows the changes"}
   short: Improvising by navigating the chord sequence, chord by chord.
   body: |
     *Changes* means chord changes. The bebop ideal (Parker, Gillespie, Powell) is to spell
@@ -53,6 +65,9 @@
 
 - id: thematic-improvisation
   name: Thematic improvisation
+  tier: concept
+  aliases: [thematic improvisation]
+  clip: {album: saxophone-colossus, track: blue-7, start: 70, end: 130, label: "Blue 7: Rollins works the motif"}
   short: Building a solo by developing the tune's own melody instead of running the chords.
   body: |
     In 1958 Gunther Schuller published "Sonny Rollins and the Challenge of Thematic
@@ -68,6 +83,9 @@
 
 - id: swing-feel
   name: Swing feel
+  tier: concept
+  aliases: [swing feel, swing, swinging]
+  clip: {album: saxophone-colossus, track: st-thomas, start: 228.6, end: 288.6, label: "St. Thomas: the band comes back swinging"}
   short: Walking bass, ride cymbal, and eighth notes played long-short.
   body: |
     Three things make swing:
@@ -82,6 +100,9 @@
 
 - id: calypso
   name: Calypso and straight eighths
+  tier: concept
+  aliases: [calypso, straight eighths]
+  clip: {album: saxophone-colossus, track: st-thomas, start: 0.7, end: 60, label: "St. Thomas: Roach's calypso intro"}
   short: An even, Caribbean groove instead of swing's long-short lilt.
   body: |
     St. Thomas comes from a Caribbean folk song. Rollins's mother's family came from the US
@@ -93,6 +114,9 @@
 
 - id: melodic-drumming
   name: Melodic drumming
+  tier: concept
+  aliases: [melodic drumming]
+  clip: {album: saxophone-colossus, track: st-thomas, start: 150, end: 210, label: "St. Thomas: Roach solos"}
   short: Max Roach's drum solos are shaped like compositions, with motifs and phrases.
   body: |
     Before Roach, a drum solo was often a burst of fills. Roach builds solos from **small
@@ -104,6 +128,9 @@
 
 - id: pulse
   name: Time, meter and pulse
+  tier: concept
+  aliases: [pulse]
+  clip: {album: spiritual-unity, track: ghosts-first-variation, start: 40, end: 100, label: "Ghosts: nobody keeps time"}
   short: Swing keeps a countable beat. Free jazz often keeps energy without one.
   body: |
     Three different things:
@@ -120,6 +147,9 @@
 
 - id: space
   name: Space and silence
+  tier: concept
+  aliases: [space and silence]
+  clip: {album: saxophone-colossus, track: st-thomas, start: 90.5, end: 150, label: "St. Thomas: Rollins starts with almost nothing"}
   short: Rests are part of the phrase. What's left out shapes what's played.
   body: |
     Rollins is famous for leaving holes. He plays a short figure, waits, and answers it.
@@ -129,6 +159,9 @@
 
 - id: rhythm-section
   name: The rhythm section
+  tier: concept
+  aliases: [rhythm section]
+  clip: {album: saxophone-colossus, track: st-thomas, start: 296.8, end: 356.8, label: "St. Thomas: Flanagan with bass and drums"}
   short: Piano, bass and drums, and their jobs.
   body: |
     In a 1950s group the roles are clear:
@@ -144,6 +177,9 @@
 
 - id: trading
   name: Trading
+  tier: concept
+  aliases: [trading fours, trading eights, trading, trade, trades]
+  clip: {album: saxophone-colossus, track: blue-7, start: 558.1, end: 618.1, label: "Blue 7: Rollins and Roach trade"}
   short: Soloist and drummer alternate short phrases, usually four or eight bars each.
   body: |
     Near the end of a tune, the horn and drums often *trade fours*: four bars horn, four
@@ -153,6 +189,9 @@
 
 - id: ballad
   name: The ballad
+  tier: concept
+  aliases: [ballad, ballads, rubato]
+  clip: {album: saxophone-colossus, track: you-don-t-know-what-love-is, start: 0, end: 60, label: "You Don't Know What Love Is"}
   short: Slow songs where tempo can float (rubato) and phrasing matters most.
   body: |
     At ballad tempo the beat can stretch or vanish (*rubato*). Rollins treats ballads as
@@ -163,6 +202,9 @@
 
 - id: quotation
   name: Pop songs and irony
+  tier: concept
+  aliases: [quotation, quote, quotes]
+  clip: {album: saxophone-colossus, track: moritat, start: 0.6, end: 45.6, label: "Moritat: Mack the Knife, deadpan"}
   short: Jazz players reshaping show tunes and pop hits, often with a raised eyebrow.
   body: |
     "Moritat" is "Mack the Knife", from Kurt Weill and Bertolt Brecht's *Threepenny Opera*
@@ -170,3 +212,98 @@
     played it with deadpan humour. Taking popular material and transforming it is a jazz
     tradition from the start.
   later: Ayler built tunes from marches, hymns and folk melodies, the same instinct pushed to ecstasy.
+
+# Glossary terms: short definitions. The underline pass links them in every text.
+
+- id: bridge
+  name: The bridge
+  tier: term
+  aliases: [the bridge, a bridge]
+  short: The contrasting middle section of a song form, often marked B in AABA.
+  body: |
+    Many standards have 32 bars in four parts of eight: A, A, B, A. The **B** part is the
+    bridge. It moves to other chords and often to another key. Then the last A brings the
+    melody home.
+
+- id: vamp
+  name: Vamp
+  tier: term
+  aliases: [vamp, vamps, vamping]
+  short: A short figure or one or two chords, repeated for as long as the band wants.
+  body: |
+    A vamp has no fixed length. The band repeats it until a cue moves the music on. Intros,
+    endings and whole solos can sit on a vamp.
+
+- id: comping
+  name: Comping
+  tier: term
+  aliases: [comping, comps, comp]
+  short: The chords a pianist or guitarist plays behind a soloist, in short, rhythmic jabs.
+  body: |
+    The word comes from "accompanying" and "complementing". The comping player chooses when
+    to place each chord. The choice answers the soloist and pushes the rhythm.
+
+- id: walking-bass
+  name: Walking bass
+  tier: term
+  aliases: [walking bass, walking, walks]
+  short: A bass line with one note on every beat, usually four to the bar.
+  body: |
+    The bassist plays one note per beat, almost always on a different pitch. The notes
+    outline the chords and move step by step between them. Walking bass is the floor of the
+    swing feel.
+  clip: {album: saxophone-colossus, track: st-thomas, start: 228.6, end: 268.6, label: "St. Thomas: the bass walks"}
+
+- id: turnaround
+  name: Turnaround
+  tier: term
+  aliases: [turnaround, turnarounds]
+  short: The chords at the end of a form that lead back to its start.
+  body: |
+    The last one or two bars of a chorus often hold a short chord sequence that points back
+    to bar 1. In a 12-bar blues, that is bars 11 and 12.
+
+- id: rhythm-changes
+  name: Rhythm changes
+  tier: term
+  aliases: [rhythm changes]
+  short: The chord sequence of Gershwin's "I Got Rhythm", the most-used form in jazz after the blues.
+  body: |
+    It is a 32-bar AABA form. Bebop players wrote many new melodies over these chords.
+    "Rhythm changes" names the chords, not any one tune.
+
+- id: contrafact
+  name: Contrafact
+  tier: term
+  aliases: [contrafact, contrafacts]
+  short: A new melody written over the chords of an existing tune.
+  body: |
+    The chords of a song could not be copyrighted, its melody could. Bebop players wrote
+    new melodies over standards and recorded them as their own tunes.
+
+- id: modal
+  name: Modal jazz
+  tier: term
+  aliases: [modal, modal jazz]
+  short: Improvising on a scale (a mode) held for many bars, in place of a fast chord sequence.
+  body: |
+    A modal piece stays on one scale for a long stretch, sometimes eight or sixteen bars. The
+    soloist builds melody from that scale instead of following a chord change every bar or
+    two.
+
+- id: out
+  name: Playing out
+  tier: term
+  aliases: [playing out, playing outside, outside the changes]
+  short: Playing notes that clash with the chords on purpose, for tension.
+  body: |
+    "Outside" means notes that do not belong to the chord of the moment. A player can go out
+    and come back in. Some free players stay out the whole time.
+
+- id: inside
+  name: Playing inside
+  tier: term
+  aliases: [playing inside, inside the changes]
+  short: Playing notes that belong to the chords of the moment.
+  body: |
+    "Inside" is the opposite of "out". The line fits the harmony that the band plays.

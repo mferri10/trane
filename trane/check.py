@@ -13,6 +13,7 @@ from trane import content
 
 ANALYSIS = content.ROOT / "data" / "analysis"
 STATUSES = ("draft", "checked")
+TIERS = ("concept", "term")
 SOURCES = ("analysis", "dataset", "literature")
 
 
@@ -81,6 +82,22 @@ def check_albums(albums, concept_ids, out):
     return durations
 
 
+def _check_clip(where, label, clip, albums, durations, out):
+    a = albums.get(clip.get("album"))
+    if a is None:
+        out.append(f"{where}: {label} names missing album {clip.get('album')!r}")
+        return
+    if not any(t["id"] == clip.get("track") for t in a["tracks"]):
+        out.append(f"{where}: {label} names missing track {a['id']}/{clip.get('track')}")
+        return
+    dur = durations.get((a["id"], clip["track"]))
+    start, end = clip.get("start", 0), clip.get("end")
+    if end is not None and start >= end:
+        out.append(f"{where}: {label} starts at {start} but ends at {end}")
+    if dur is not None and end is not None and end > dur:
+        out.append(f"{where}: {label} end {end} is past the track end ({dur:.1f} s)")
+
+
 def check_pairings(pairings, albums, concept_ids, durations, out):
     for d in _dupes(p["id"] for p in pairings):
         out.append(f"pairings: duplicate id {d!r}")
@@ -93,19 +110,29 @@ def check_pairings(pairings, albums, concept_ids, durations, out):
             if not clip:
                 out.append(f"{where}: clip {side} is missing")
                 continue
-            a = albums.get(clip.get("album"))
-            if a is None:
-                out.append(f"{where}: clip {side} names missing album {clip.get('album')!r}")
-                continue
-            if not any(t["id"] == clip.get("track") for t in a["tracks"]):
-                out.append(f"{where}: clip {side} names missing track {a['id']}/{clip.get('track')}")
-                continue
-            dur = durations.get((a["id"], clip["track"]))
-            start, end = clip.get("start", 0), clip.get("end")
-            if end is not None and start >= end:
-                out.append(f"{where}: clip {side} starts at {start} but ends at {end}")
-            if dur is not None and end is not None and end > dur:
-                out.append(f"{where}: clip {side} end {end} is past the track end ({dur:.1f} s)")
+            _check_clip(where, f"clip {side}", clip, albums, durations, out)
+
+
+def check_concepts(concepts, albums, durations, out):
+    for d in _dupes(c["id"] for c in concepts):
+        out.append(f"concepts: duplicate id {d!r}")
+    owner = {}
+    for c in concepts:
+        where = f"concept {c['id']}"
+        tier = c.get("tier", "concept")
+        if tier not in TIERS:
+            out.append(f"{where}: tier {tier!r} is not one of {', '.join(TIERS)}")
+        if tier == "term" and not c.get("short"):
+            out.append(f"{where}: a term needs a short definition")
+        for alias in c.get("aliases") or []:
+            k = str(alias).strip().lower()
+            if k in owner and owner[k] != c["id"]:
+                out.append(f"{where}: alias {alias!r} is also an alias of {owner[k]}")
+            elif k in owner:
+                out.append(f"{where}: alias {alias!r} is listed twice")
+            owner.setdefault(k, c["id"])
+        if c.get("clip") is not None:
+            _check_clip(where, "clip", c["clip"], albums, durations, out)
 
 
 def check_records(records, eras, albums, folders, out):
@@ -177,10 +204,9 @@ def problems() -> list:
     pairings = content.load_yaml("pairings.yaml", []) or []
     records = content.load_records()
     eras = content.load_eras()
-    for d in _dupes(c["id"] for c in concepts):
-        out.append(f"concepts: duplicate id {d!r}")
     concept_ids = {c["id"] for c in concepts}
     durations = check_albums(albums, concept_ids, out)
+    check_concepts(concepts, albums, durations, out)
     check_pairings(pairings, albums, concept_ids, durations, out)
     check_records(records, eras, albums, content.music_folders(), out)
     check_eras(eras, out)

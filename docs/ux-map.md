@@ -23,9 +23,9 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 | `#/` | Timeline | `GET /api/timeline`, `content/intro.md`, `content/eras.yaml` | Keeps playing | Not built. Today `#/` is a home list: albums, pairings, companions, concepts |
 | `#/stop/<classic-id>` | Stop | `GET /api/timeline` (record fields), `GET /api/album/<id>` for both albums | Question clips and the featured track play through the one player | Not built |
 | `#/stop/<classic-id>/theory` | Theory | Stop `essay`, literature for both albums | Keeps playing | Not built |
-| `#/pair/<id>` | Pairing | `content/pairings.yaml` via `GET /api/library` | Clip A or clip B, with start and end bounds | Built. Has its own audio element |
+| `#/pair/<id>` | Pairing | `content/pairings.yaml` via `GET /api/library` | Clip A or clip B, with start and end bounds, through the one player | Built |
 | `#/album/<id>` | Album | `GET /api/album/<id>` | Keeps playing | Built |
-| `#/album/<id>/<track>?t=<s>` | Track | `GET /api/album/<id>`, `GET /api/analysis/<album>/<track>` | Loads the track at `t` | Built. Has its own audio element |
+| `#/album/<id>/<track>?t=<s>` | Track | `GET /api/album/<id>`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built. The sticky bar hides here while this track is loaded |
 | `#/thread/<id>` | Thread | `content/threads.yaml` | Plays the thread's clips in order | Not built |
 | `#/concept/<id>` | Concept | `content/concepts.yaml` | The concept's clip on tap | Not built. Today a concept opens in a bottom sheet |
 | `/downloads` | Records to get | `GET /api/timeline` | None | Built. The timeline's not-owned state replaces it |
@@ -34,8 +34,8 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 
 | Element | Behaviour | Status |
 |---|---|---|
-| Sticky player | One audio element for the whole app, fixed at the top. Cover, title, play, scrubber, "back to the music" link. It survives route changes (6) | Not built |
-| Glossary | A term in any text is underlined. Tap or hover shows the definition and a "hear it" clip. A second tap opens the concept (6) | Not built. Concept links in notes open the bottom sheet |
+| Sticky player | One audio element for the whole app, fixed at the top. Cover, title, play, scrubber, "back to the music" link. It survives route changes (6) | Built |
+| Glossary | A term in any text is underlined. Tap or hover shows the definition and a "hear it" clip. A second tap opens the concept (6) | Built. The concept opens in the bottom sheet until `#/concept/<id>` exists. A term without a fitting clip in the library has no "hear it" |
 | Listen blind | One toggle hides the grid, the click and the section strip (5) | Not built |
 | Trace | A heard stop or track shows a plain mark. Nothing counted (11) | Not built |
 

@@ -40,14 +40,16 @@ content/
   records.yaml    every record on the timeline, owned or not: role, cousin, match terms
   eras.yaml       spans of jazz history between the stops
   albums/*.yaml   one file per album: tracks, form, sections, listening notes
-  concepts.yaml   concept cards (chorus, blues, pulse, thematic improvisation…)
+  concepts.yaml   concept cards and glossary terms: aliases to underline, a clip to hear
   pairings.yaml   A/B clip comparisons across albums
 data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
   covers/         cached covers, gitignored
 web/
-  index.html, app.js, app.css   the app (vanilla JS module, hash routing, no build step)
+  index.html, app.css           the app shell: sticky player bar, sheet
+  router.js, player.js, …       vanilla ES modules, hash routing, no build step
+  views/*.js                    one module per route
   downloads.html                checklist of records to get, auto-ticked from the Music folder
 ```
 
