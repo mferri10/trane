@@ -1,0 +1,256 @@
+import io
+import json
+import zipfile
+
+import pytest
+
+from trane import check, content, sources
+
+SOURCES = """\
+- {id: schuller-1958, author: Gunther Schuller, title: Sonny Rollins and the Challenge of Thematic Improvisation,
+   in: The Jazz Review, year: 1958, kind: article, url: "https://example.org/schuller"}
+- {id: hodeir-book, author: André Hodeir, title: Jazz, year: 1956, kind: book}
+"""
+
+LITERATURE = """\
+- id: motif
+  source: schuller-1958
+  page: p. 6
+  quote: "the solo is built on a single motif"
+  why: The critic hears one idea grow.
+  track: side-one
+  t: 40
+  concepts: [chorus]
+- id: whole
+  source: hodeir-book
+  quote: "A record is a document"
+  why: The album as an object.
+  url: "https://example.org/hodeir#p12"
+"""
+
+SCHULLER = "Here, at last, the solo\nis built on a single motif. Other sentences follow.\n"
+
+
+@pytest.fixture
+def lit(library):
+    (library / "content" / "sources.yaml").write_text(SOURCES)
+    (library / "content" / "literature").mkdir()
+    (library / "content" / "literature" / "alpha.yaml").write_text(LITERATURE)
+    return library
+
+
+def store(source_id, text):
+    sources.store(source_id, text, {"url": "test"})
+
+
+# ---------------- quote matching ----------------
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "the solo is built on a single motif",
+        "The Solo, is built — on a single motif!",
+        "“the solo is built on a single motif”",
+        "the solo ... a single motif",
+        "the solo … single motif",
+    ],
+)
+def test_find_matches_loosely(quote):
+    assert sources.find(quote, SCHULLER) is not None
+
+
+@pytest.mark.parametrize("quote", ["the solo is built on two motifs", "a single motif ... the solo", "nothing here"])
+def test_find_rejects(quote):
+    assert sources.find(quote, SCHULLER) is None
+
+
+def test_find_joins_line_end_hyphens_and_accents():
+    assert sources.find("thematic improvisation by André", "the- \nmatic improvi-\nsation by Andre") is not None
+
+
+def test_html_text_drops_scripts_and_keeps_blocks():
+    text = sources.html_text("<html><head><title>x</title></head><body><script>var a</script><p>One &amp; two</p><p>Three</p></body></html>")
+    assert text == "One & two\n\nThree\n"
+
+
+def test_epub_text_reads_chapters():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("mimetype", "application/epub+zip")
+        z.writestr("OEBPS/ch1.xhtml", "<html><body><p>Chapter one text.</p></body></html>")
+        z.writestr("OEBPS/ch2.xhtml", "<html><body><p>Chapter two text.</p></body></html>")
+    text = sources.to_text(buf.getvalue(), "book.epub")
+    assert "Chapter one text." in text and "Chapter two text." in text
+
+
+def test_to_text_plain_and_html():
+    assert sources.to_text(b"just words", "a.txt") == "just words"
+    assert sources.to_text(b"<html><body><p>Hi</p></body></html>", "x") == "Hi\n"
+
+
+def test_resolve_google_url_query_without_network():
+    assert sources.resolve_google("/url?q=https://example.org/a&sa=U") == "https://example.org/a"
+    assert sources.resolve_google("https://example.org/b") == "https://example.org/b"
+
+
+def test_fetch_goes_through_oxylabs(monkeypatch):
+    page = "<html><body><p>" + "word " * 200 + "</p></body></html>"
+    calls = []
+    monkeypatch.setattr(sources, "_oxylabs", lambda payload: calls.append(payload) or {"results": [{"content": page, "status_code": 200}]})
+    data, how = sources.fetch("https://example.org/page")
+    assert how == "oxylabs" and calls[0] == {"source": "universal", "url": "https://example.org/page"}
+    assert data.decode() == page
+
+
+def test_fetch_falls_back_to_direct(monkeypatch):
+    def refuse(payload):
+        raise RuntimeError("Oxylabs 400")
+
+    monkeypatch.setattr(sources, "_oxylabs", refuse)
+    monkeypatch.setattr(sources, "_direct", lambda url, follow=True: (200, {}, b"direct body"))
+    assert sources.fetch("https://example.org/page") == (b"direct body", "direct")
+
+
+def test_env_reads_dotenv_without_quotes(tmp_path, monkeypatch):
+    f = tmp_path / ".env"
+    f.write_text('OXYLABS_USERNAME="user"\nOTHER=x\n')
+    monkeypatch.setattr(sources, "ENV_FILE", f)
+    monkeypatch.delenv("OXYLABS_USERNAME", raising=False)
+    assert sources.env("OXYLABS_USERNAME") == "user"
+    with pytest.raises(SystemExit):
+        sources.env("MISSING_VAR")
+
+
+# ---------------- loaders and API ----------------
+
+
+def test_load_literature_cites_and_links(lit):
+    motif, whole = content.load_literature("alpha")
+    assert motif["cite"] == "Gunther Schuller, “Sonny Rollins and the Challenge of Thematic Improvisation”, *The Jazz Review*, 1958, p. 6"
+    assert motif["href"] == "https://example.org/schuller"
+    assert whole["cite"] == "André Hodeir, *Jazz*, 1956"
+    assert whole["href"] == "https://example.org/hodeir#p12"
+    assert whole["track"] is None and whole["t"] is None and whole["concepts"] == []
+
+
+def test_album_without_literature(client):
+    assert client.get("/api/album/beta").json()["literature"] == []
+
+
+def test_album_api_carries_literature_and_timed_notes(lit, client):
+    a = client.get("/api/album/alpha").json()
+    assert [e["id"] for e in a["literature"]] == ["motif", "whole"]
+    notes = a["tracks"][0]["notes"]
+    assert [n["id"] for n in notes] == ["early", "lit-motif", "late"]
+    note = notes[1]
+    assert note["kind"] == "literature" and note["t"] == 40 and note["concepts"] == ["chorus"]
+    assert note["title"] == "The critic hears one idea grow."
+    assert note["text"].startswith("“the solo is built on a single motif”\n\nGunther Schuller")
+    assert a["tracks"][1]["notes"] == []
+
+
+def test_literature_notes_are_not_editable(lit, client):
+    assert client.post("/api/edit/alpha/side-one/lit-motif", json={"t": 3}).status_code == 404
+
+
+# ---------------- check ----------------
+
+
+@pytest.fixture
+def clean_lit(lit):
+    music, analysis = lit / "music", lit / "analysis"
+    (music / "Tester__1960__Alpha" / "02 side two.mp3").write_bytes(b"ID3fake")
+    (music / "Tester__1964__Beta").mkdir()
+    (music / "Tester__1964__Beta" / "01 only.mp3").write_bytes(b"ID3fake")
+    (analysis / "alpha" / "side-one.json").write_text(json.dumps({"duration": 100}))
+    (analysis / "alpha" / "custom.json").write_text(json.dumps({"duration": 100}))
+    (analysis / "beta").mkdir()
+    (analysis / "beta" / "only.json").write_text(json.dumps({"duration": 100}))
+    (lit / "content" / "pairings.yaml").write_text("[]\n")
+    store("schuller-1958", SCHULLER)
+    store("hodeir-book", "Preface. A record is a document, not a work.")
+    return lit
+
+
+def edit(library, name, old, new):
+    p = library / "content" / name
+    text = p.read_text()
+    assert old in text
+    p.write_text(text.replace(old, new))
+
+
+def test_clean_literature_passes(clean_lit):
+    unverified = []
+    assert check.problems(unverified) == []
+    assert unverified == []
+
+
+def test_missing_text_is_reported_not_failed(clean_lit, capsys):
+    (sources.SOURCES / "hodeir-book.txt").unlink()
+    unverified = []
+    assert check.problems(unverified) == []
+    assert unverified == ["alpha/whole"]
+    check.main()
+    out = capsys.readouterr()
+    assert out.out == "ok\n" and "1 quote(s) not tested" in out.err
+
+
+@pytest.mark.parametrize(
+    "name, old, new, expected",
+    [
+        ("literature/alpha.yaml", "a single motif", "a double motif", "literature alpha/motif: quote not found in data/sources/schuller-1958.txt"),
+        ("literature/alpha.yaml", "source: hodeir-book", "source: nobody", "literature alpha/whole: unknown source 'nobody'"),
+        ("literature/alpha.yaml", "track: side-one", "track: gone", "literature alpha/motif: track 'gone' is not in album alpha"),
+        ("literature/alpha.yaml", "  t: 40\n", "  t: 400\n", "literature alpha/motif: t 400 is outside the track"),
+        ("literature/alpha.yaml", "  url: \"https", "  t: 5\n  url: \"https", "literature alpha/whole: t needs a track"),
+        ("literature/alpha.yaml", "concepts: [chorus]", "concepts: [nope]", "literature alpha/motif: unknown concept 'nope'"),
+        ("literature/alpha.yaml", "why: The album as an object.", "why: ''", "literature alpha/whole: why is empty"),
+        ("literature/alpha.yaml", "id: whole", "id: motif", "literature alpha: duplicate id 'motif'"),
+        ("literature/alpha.yaml", 'quote: "A record is a document"', "quote: ''", "literature alpha/whole: quote is empty"),
+        ("sources.yaml", "kind: book", "kind: tweet", "source hodeir-book: kind 'tweet' is not one of book, chapter, article, liner, review, interview, oral-history, web"),
+        ("sources.yaml", "year: 1956", "year: soon", "source hodeir-book: year must be a whole number"),
+        ("sources.yaml", "id: hodeir-book", "id: schuller-1958", "sources: duplicate id 'schuller-1958'"),
+    ],
+)
+def test_each_literature_fault(clean_lit, name, old, new, expected):
+    edit(clean_lit, name, old, new)
+    assert expected in check.problems()
+
+
+def test_long_quote_and_unknown_album(clean_lit):
+    edit(clean_lit, "literature/alpha.yaml", 'quote: "A record is a document"', "quote: " + "word " * 81)
+    (clean_lit / "content" / "literature" / "nope.yaml").write_text("[]\n")
+    found = check.problems()
+    assert "literature alpha/whole: quote has 81 words; keep quotes under 80" in found
+    assert "literature nope: no album has this id" in found
+
+
+# ---------------- CLI ----------------
+
+
+def test_cli_verify_find_wanted_ingest(clean_lit, tmp_path, capsys):
+    sources.main(["verify"])
+    assert capsys.readouterr().out.split("\n")[:2] == ["verified  alpha/motif (schuller-1958)", "verified  alpha/whole (hodeir-book)"]
+
+    edit(clean_lit, "literature/alpha.yaml", "a single motif", "a double motif")
+    with pytest.raises(SystemExit) as e:
+        sources.main(["verify", "alpha"])
+    assert e.value.code == 1
+    assert "missing   alpha/motif" in capsys.readouterr().out
+
+    sources.main(["find", "schuller-1958", "single", "motif"])
+    assert "single motif" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        sources.main(["find", "schuller-1958", "triple", "motif"])
+
+    (sources.SOURCES / "hodeir-book.txt").unlink()
+    sources.main(["wanted"])
+    out = capsys.readouterr().out
+    assert "hodeir-book" in out and "schuller-1958" not in out
+
+    f = tmp_path / "hodeir.html"
+    f.write_text("<html><body><p>A record is a document.</p></body></html>")
+    sources.main(["ingest", "hodeir-book", str(f)])
+    assert sources.text_of("hodeir-book") == "A record is a document.\n"
+    assert json.loads((sources.SOURCES / "hodeir-book.json").read_text())["file"] == str(f)

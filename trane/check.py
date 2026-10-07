@@ -9,12 +9,13 @@ from collections import Counter
 
 import mutagen
 
-from trane import content
+from trane import content, sources as lit
 
 ANALYSIS = content.ROOT / "data" / "analysis"
 STATUSES = ("draft", "checked")
 TIERS = ("concept", "term")
 SOURCES = ("analysis", "dataset", "literature")
+QUOTE_WORDS = 80
 
 
 def _dupes(ids):
@@ -197,7 +198,66 @@ def check_eras(eras, out):
             out.append(f"era {e['id']}: from {e['from']} is after to {e['to']}")
 
 
-def problems() -> list:
+def check_sources(srcs, out):
+    for d in _dupes(s.get("id") for s in content.load_yaml("sources.yaml", []) or []):
+        out.append(f"sources: duplicate id {d!r}")
+    for s in srcs.values():
+        where = f"source {s['id']}"
+        if s.get("kind") not in content.SOURCE_KINDS:
+            out.append(f"{where}: kind {s.get('kind')!r} is not one of {', '.join(content.SOURCE_KINDS)}")
+        if not s["title"]:
+            out.append(f"{where}: title is empty")
+        if s["year"] is not None and not isinstance(s["year"], int):
+            out.append(f"{where}: year must be a whole number")
+
+
+def check_literature(albums, srcs, concept_ids, durations, out, unverified):
+    """Excerpts: each names a known source and a real target, and its quote is in the stored source text."""
+    folder = content.CONTENT / "literature"
+    raw = {}
+    for p in sorted(folder.glob("*.yaml")) if folder.is_dir() else []:
+        if p.stem not in albums:
+            out.append(f"literature {p.stem}: no album has this id")
+            continue
+        raw[p.stem] = content.load_yaml(f"literature/{p.name}", []) or []
+    for album_id, excerpts in raw.items():
+        a = albums[album_id]
+        for d in _dupes(e.get("id") for e in excerpts):
+            out.append(f"literature {album_id}: duplicate id {d!r}")
+        for e in excerpts:
+            where = f"literature {album_id}/{e.get('id')}"
+            quote = (e.get("quote") or "").strip()
+            if not e.get("id"):
+                out.append(f"{where}: id is missing")
+            if e.get("source") not in srcs:
+                out.append(f"{where}: unknown source {e.get('source')!r}")
+            if not quote:
+                out.append(f"{where}: quote is empty")
+            elif len(quote.split()) > QUOTE_WORDS:
+                out.append(f"{where}: quote has {len(quote.split())} words; keep quotes under {QUOTE_WORDS}")
+            if not (e.get("why") or "").strip():
+                out.append(f"{where}: why is empty")
+            for c in e.get("concepts") or []:
+                if c not in concept_ids:
+                    out.append(f"{where}: unknown concept {c!r}")
+            track, t = e.get("track"), e.get("t")
+            if track is not None and not any(x["id"] == track for x in a["tracks"]):
+                out.append(f"{where}: track {track!r} is not in album {album_id}")
+            elif t is not None and track is None:
+                out.append(f"{where}: t needs a track")
+            elif t is not None:
+                dur = durations.get((album_id, track))
+                if not isinstance(t, (int, float)) or t < 0 or (dur is not None and t > dur):
+                    out.append(f"{where}: t {t} is outside the track")
+            if quote and e.get("source") in srcs:
+                status = lit.excerpt_status(e)
+                if status == "missing":
+                    out.append(f"{where}: quote not found in data/sources/{e['source']}.txt")
+                elif status == "no-text":
+                    unverified.append(f"{album_id}/{e.get('id')}")
+
+
+def problems(unverified=None) -> list:
     out = []
     albums = content.load_albums()
     concepts = content.load_yaml("concepts.yaml", []) or []
@@ -210,13 +270,19 @@ def problems() -> list:
     check_pairings(pairings, albums, concept_ids, durations, out)
     check_records(records, eras, albums, content.music_folders(), out)
     check_eras(eras, out)
+    srcs = content.load_sources()
+    check_sources(srcs, out)
+    check_literature(albums, srcs, concept_ids, durations, out, unverified if unverified is not None else [])
     return out
 
 
 def main():
-    found = problems()
+    unverified = []
+    found = problems(unverified)
     for p in found:
         print(p)
+    if unverified:
+        print(f"{len(unverified)} quote(s) not tested: no source text in data/sources/ on this machine", file=sys.stderr)
     if found:
         print(f"{len(found)} problem(s)", file=sys.stderr)
         sys.exit(1)

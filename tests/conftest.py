@@ -9,6 +9,7 @@ import trane.check as check
 import trane.content as content
 import trane.covers as covers
 import trane.server as server
+import trane.sources as sources
 
 ALPHA = """\
 title: Alpha
@@ -98,6 +99,9 @@ def library(tmp_path, monkeypatch):
         raise AssertionError(f"network call in a test: {url}")
 
     monkeypatch.setattr(covers, "_get", offline)
+    monkeypatch.setattr(sources, "SOURCES", tmp_path / "data" / "sources")
+    monkeypatch.setattr(sources, "_oxylabs", offline)
+    monkeypatch.setattr(sources, "_direct", lambda url, follow=True: offline(url))
     return tmp_path
 
 

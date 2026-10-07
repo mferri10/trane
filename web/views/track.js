@@ -107,8 +107,8 @@ export async function trackView(albumId, trackId, startAt) {
   function renderNotes() {
     const tl = $("#timeline");
     tl.innerHTML = t.notes.map((n) => `<li data-id="${n.id}">
-      <button class="row"><span class="tm">${fmt(n.t)}</span><span class="tt">${esc(n.title)}${n.edited ? '<span class="edited-mark">EDITED</span>' : ""}</span></button>
-      ${editMode ? `<div class="edit-bar">${nudgeButtons(n.t)}<span class="saved">Saved</span></div>` : ""}
+      <button class="row"><span class="tm">${fmt(n.t)}</span><span class="tt">${n.kind === "literature" ? '<span class="lit-mark">Written</span>' : ""}${esc(n.title)}${n.edited ? '<span class="edited-mark">EDITED</span>' : ""}</span></button>
+      ${editMode && n.kind !== "literature" ? `<div class="edit-bar">${nudgeButtons(n.t)}<span class="saved">Saved</span></div>` : ""}
     </li>`).join("");
     tl.querySelectorAll("li").forEach((li) => {
       const n = t.notes.find((x) => x.id === li.dataset.id);
@@ -213,8 +213,9 @@ export async function trackView(albumId, trackId, startAt) {
     if (notesKey !== lastNotesKey) {
       lastNotesKey = notesKey;
       activeNote = n;
-      $("#notenow").innerHTML = n ? `<div class="when">${now + 0.05 >= n.t ? "Now" : "Coming up"} · ${fmt(n.t)}</div>
-        <h2>${esc(n.title)}</h2><div class="md">${md(n.text)}</div><div class="chips">${chipsHTML(n.concepts)}</div>` : "";
+      $("#notenow").innerHTML = n ? `<div class="when">${now + 0.05 >= n.t ? "Now" : "Coming up"} · ${fmt(n.t)}${n.kind === "literature" ? " · What was written" : ""}</div>
+        <h2>${esc(n.title)}</h2><div class="md${n.kind === "literature" ? " lit" : ""}">${md(n.text)}</div>
+        ${n.href ? `<a class="lit-src" href="${esc(n.href)}" target="_blank" rel="noopener">Source ↗</a>` : ""}<div class="chips">${chipsHTML(n.concepts)}</div>` : "";
       app.querySelectorAll("#timeline li").forEach((li) => {
         const x = t.notes.find((q) => q.id === li.dataset.id);
         li.classList.toggle("active", x === n);

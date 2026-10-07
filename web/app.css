@@ -142,6 +142,18 @@ button { font: inherit; color: inherit; }
 .tracks .t { font: 600 19px "Newsreader", serif; }
 .tracks .s { grid-column: 2 / 4; color: var(--muted); font-size: 15px; }
 .tracks .badges { display: flex; gap: 6px; align-items: center; }
+.written { list-style: none; padding: 0; margin: 0; }
+.written li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.written .why { font: 600 17px/1.3 "Newsreader", serif; }
+.written blockquote { margin: 8px 0; padding-left: 14px; border-left: 3px solid var(--rule); font-size: 17px; }
+.written .cite { color: var(--muted); font-size: 14px; }
+.written .cite a, .lit-src { color: var(--accent); }
+.written .at { display: inline-block; margin-top: 6px; color: var(--accent); text-decoration: none; font-size: 14px; padding: 6px 0; }
+.written .chips { margin-top: 8px; }
+.lit-mark { font: 500 10px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
+.note-now .md.lit p:first-child { padding-left: 12px; border-left: 3px solid var(--rule); }
+.note-now .md.lit p:last-child { color: var(--muted); font-size: 14px; }
+.lit-src { display: inline-block; font-size: 14px; padding: 6px 0; }
 .badge { font: 500 10px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--rule); color: var(--muted); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 
 /* ---------- player ---------- */

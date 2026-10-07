@@ -16,7 +16,9 @@ from trane.analyze import OUT as ANALYSIS
 from trane.content import (
     MUSIC_ROOT,
     ROOT,
+    literature_notes,
     load_albums,
+    load_literature,
     load_records,
     load_yaml,
     mark_heard,
@@ -71,6 +73,9 @@ async def library(request):
 async def album(request):
     a = _album(request.path_params["album"])
     a.pop("allTracks", None)
+    a["literature"] = load_literature(a["id"])
+    for t in a["tracks"]:
+        t["notes"] = sorted(t["notes"] + literature_notes(a["literature"], t["id"]), key=lambda n: n.get("t", 0))
     return JSONResponse(a)
 
 

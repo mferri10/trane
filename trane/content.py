@@ -143,6 +143,62 @@ def load_eras() -> list:
     return eras
 
 
+SOURCE_KINDS = ("book", "chapter", "article", "liner", "review", "interview", "oral-history", "web")
+
+
+def load_sources() -> dict:
+    """Source id -> bibliographic record from content/sources.yaml."""
+    sources = {}
+    for s in load_yaml("sources.yaml", []) or []:
+        for k in ("author", "title", "in", "publisher", "url", "shelf", "note"):
+            s.setdefault(k, "")
+        s.setdefault("year", None)
+        sources[s["id"]] = s
+    return sources
+
+
+def citation(source: dict, page: str = "") -> str:
+    """A light-markdown citation: author, title, where, year, page."""
+    book = source["kind"] in ("book", "liner")
+    title = f"*{source['title']}*" if book else f"“{source['title']}”"
+    parts = [p for p in (source["author"], title, f"*{source['in']}*" if source["in"] else "", str(source["year"] or ""), page) if p]
+    return ", ".join(parts)
+
+
+def load_literature(album_id: str) -> list:
+    """Excerpts in content/literature/<album>.yaml, each with its citation and link out."""
+    excerpts = load_yaml(f"literature/{album_id}.yaml", []) or []
+    sources = load_sources()
+    for e in excerpts:
+        for k in ("page", "url", "why"):
+            e.setdefault(k, "")
+        for k in ("track", "t"):
+            e.setdefault(k, None)
+        e.setdefault("concepts", [])
+        s = sources.get(e["source"])
+        e["cite"] = citation(s, e["page"]) if s else e["source"]
+        e["href"] = e["url"] or (s["url"] if s else "")
+    return excerpts
+
+
+def literature_notes(excerpts: list, track_id: str) -> list:
+    """Timed excerpts of one track, as notes of kind `literature`. They are not editable."""
+    return [
+        {
+            "id": f"lit-{e['id']}",
+            "t": e["t"],
+            "kind": "literature",
+            "title": e["why"],
+            "text": f"“{e['quote']}”\n\n{e['cite']}",
+            "href": e["href"],
+            "concepts": e["concepts"],
+            "edited": False,
+        }
+        for e in excerpts
+        if e["track"] == track_id and e["t"] is not None
+    ]
+
+
 def music_folders() -> list:
     return sorted(p.name for p in MUSIC_ROOT.iterdir() if p.is_dir())
 

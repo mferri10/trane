@@ -1,6 +1,7 @@
-import { app, esc } from "../util.js";
+import { app, esc, fmt } from "../util.js";
 import { album } from "../data.js";
-import { md } from "../md.js";
+import { md, inline } from "../md.js";
+import { chipsHTML } from "../concepts.js";
 
 export async function albumView(id) {
   const a = await album(id);
@@ -21,6 +22,22 @@ export async function albumView(id) {
         <span class="badges">${t.form ? `<span class="badge">${esc(t.form.name)}</span>` : ""}<span class="badge">${t.notes.length} notes</span></span>
         <span class="s">${esc(t.summary || "")}</span>
       </a></li>`).join("")}</ul>
+    ${writtenHTML(a)}
     <div style="height:64px"></div>
   </div>`;
+}
+
+/** "What was written": each excerpt with its why line, its citation, a link out, and its moment. */
+function writtenHTML(a) {
+  const lit = a.literature || [];
+  if (!lit.length) return "";
+  const title = (id) => a.tracks.find((t) => t.id === id)?.title || id;
+  return `<div class="h2">What was written</div>
+    <ul class="written">${lit.map((e) => `<li>
+      <div class="why">${inline(e.why)}</div>
+      <blockquote class="md">${md(`“${e.quote}”`)}</blockquote>
+      <div class="cite">${inline(e.cite)}${e.href ? ` · <a href="${esc(e.href)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</div>
+      ${e.track ? `<a class="at" href="#/album/${a.id}/${e.track}${e.t != null ? `?t=${e.t}` : ""}">${e.t != null ? `${fmt(e.t)} in ` : ""}${esc(title(e.track))} →</a>` : ""}
+      ${e.concepts.length ? `<div class="chips">${chipsHTML(e.concepts)}</div>` : ""}
+    </li>`).join("")}</ul>`;
 }

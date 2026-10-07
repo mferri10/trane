@@ -8,3 +8,5 @@ data/trace.json
 data/bench/
 bench/.venvs/
 data/covers/
+.env
+data/sources/
