@@ -21,7 +21,7 @@
 
 - id: chase-calypso
   source: chase-2019-freejazz
-  page: track 8
+  page: p. 6
   quote: "‘Ghosts’, a major-key calypso theme, was one of his most-played pieces. It is followed by an improvisation that begins by alluding to the melody in key area and phrasing, but quickly gets more chromatic and the pitches are increasingly obscured by runs, extended sound techniques, and vibrato."
   why: The solo starts near the theme, then moves away from it.
   track: ghosts-first-variation
@@ -108,13 +108,13 @@
   source: hentoff-1966-ayler
   page: "pp. 16–18, 40"
   quote: "One way not to... is to focus on the notes and stuff like that. Instead, try to move your imagination toward the sound. It's a matter of following the sound."
-  why: Don Ayler tells the listener how to hear this music.
+  why: Don Ayler, asked in 1966 how to hear the brothers' music, says to follow the sound, not the notes.
   concepts: []
 
 - id: don-ayler-twice
   source: ostermann-1965-moody
   quote: "It's the parallel of a man making a statement twice... I could tell you something one time, and then tell it to you another time using different words. But it would be the same statement. The two Ghosts are that way."
-  why: Don Ayler on why the album has two versions of Ghosts.
+  why: Don Ayler hears the two versions of Ghosts as one statement said twice in different words.
   concepts: []
 
 - id: broomer-greatest
