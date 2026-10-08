@@ -126,7 +126,7 @@ def load_records() -> list:
             r.setdefault(k, "")
         for k in RECORD_LISTS:
             r.setdefault(k, [])
-        for k in ("cousin_of", "album", "featured"):
+        for k in ("cousin_of", "album", "featured", "pairing"):
             r.setdefault(k, None)
         r["also_hear"] = [{"id": a, "why": ""} if isinstance(a, str) else {"why": ""} | a for a in r["also_hear"]]
     return records
@@ -163,6 +163,65 @@ def citation(source: dict, page: str = "") -> str:
     title = f"*{source['title']}*" if book else f"“{source['title']}”"
     parts = [p for p in (source["author"], title, f"*{source['in']}*" if source["in"] else "", str(source["year"] or ""), page) if p]
     return ", ".join(parts)
+
+
+# Author-date citations in the texts: "(Levy 2022, ch. 16; Gleason 1957)". A name, then a year or "n.d.".
+# A month before a year is a date, not a citation: "(December 1955)".
+CITE_GROUP = re.compile(r"\(([^()]*)\)")
+CITE_PART = re.compile(r"^((?:[A-Z][\w'’.-]*,?\s)+?)(\d{4}\b|n\.d\.)")
+MONTHS = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"}
+
+
+def _author_key(author: str) -> str:
+    """The part of an author that a citation names: "Eugene Holley Jr." -> "Eugene Holley"."""
+    author = re.sub(r"\s*\(.*?\)", "", author)
+    return re.sub(r",?\s+Jr\.?$", "", author).strip()
+
+
+def cited(text: str) -> list:
+    """The (name, year) pairs that a text cites, in order of first use. Year is None for "n.d."."""
+    out = []
+    for group in CITE_GROUP.findall(text or ""):
+        for part in group.split(";"):
+            m = CITE_PART.match(part.strip())
+            name = m.group(1).strip().rstrip(",") if m else ""
+            if not m or name in MONTHS:
+                continue
+            key = (name, None if m.group(2) == "n.d." else int(m.group(2)))
+            if key not in out:
+                out.append(key)
+    return out
+
+
+def resolve_cites(texts: list, sources: dict) -> tuple:
+    """Source ids behind the citations in some texts, plus the citations that match no source.
+
+    A citation matches a source with the same year whose author ends with the cited name.
+    Two sources with the same author, year and url are one work: the first one counts.
+    """
+    ids, missing = [], []
+    for text in texts:
+        for name, year in cited(text):
+            hits = [s for s in sources.values() if s["year"] == year and _author_key(s["author"]).endswith(name)]
+            if not hits:
+                if f"{name} {year or 'n.d.'}" not in missing:
+                    missing.append(f"{name} {year or 'n.d.'}")
+                continue
+            seen = {(sources[i]["author"], sources[i]["url"]) for i in ids if sources[i]["url"]}
+            for s in hits:
+                if s["id"] in ids or (s["url"] and (s["author"], s["url"]) in seen):
+                    continue
+                ids.append(s["id"])
+                seen.add((s["author"], s["url"]))
+    return ids, missing
+
+
+# Fields of a record whose citations show on the stop, and the essay, whose citations show on its theory page.
+CARD_TEXT = ("history", "reception", "importance", "relation", "canon")
+
+
+def record_texts(r: dict) -> list:
+    return [r[k] for k in CARD_TEXT] + [h["why"] for h in r["also_hear"]]
 
 
 # Literature files that belong to no album: quotes for the intro and for the eras. Nothing renders them yet.
@@ -229,5 +288,12 @@ def timeline() -> dict:
         r["cousin"] = r["cousin_of"] if r["role"] == "avant" else cousins.get(r["id"])
         r["heard"] = heard.get(r["id"])
     records.sort(key=lambda r: (r["year"], ROLES.index(r["role"]) if r["role"] in ROLES else 9, r["title"]))
+    sources = load_sources()
+    used = set()
+    for r in records:
+        r["refs"] = resolve_cites(record_texts(r), sources)[0]
+        r["essay_refs"] = resolve_cites([r["essay"]], sources)[0]
+        used.update(r["refs"], r["essay_refs"])
+    refs = {i: {"cite": citation(sources[i]), "href": sources[i]["url"]} for i in sorted(used)}
     intro = CONTENT / "intro.md"
-    return {"records": records, "eras": load_eras(), "intro": intro.read_text() if intro.exists() else ""}
+    return {"records": records, "eras": load_eras(), "intro": intro.read_text() if intro.exists() else "", "sources": refs}

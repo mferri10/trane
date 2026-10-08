@@ -4,7 +4,7 @@
 # `match`: regex terms that must all hit the normalised folder name in the music library.
 # `mbid`: optional MusicBrainz release-group id, for a cover the title search misses.
 # `album`: the album YAML id, when one exists. `featured`: a track id in that YAML.
-# The stop fields (question, history, reception, importance, relation, essay, canon, returns,
+# The stop fields (question, pairing, history, reception, importance, relation, essay, canon, returns,
 # personnel, links) follow docs/ux-map.md. Empty ones are left out; the loader fills them in.
 
 # --- Classics -------------------------------------------------------------------------------
@@ -50,6 +50,7 @@
   role: classic
   album: saxophone-colossus
   featured: blue-7
+  pairing: theme-as-material
   match: [rollins, colossus]
   why: '"Blue 7": thematic improvisation. The first album in the app.'
   question: "Rollins and Ayler both start from a plain tune: how does each one get from the melody to the solo?"
@@ -59,8 +60,8 @@
     1992, p. 34). His band for the day had never played together as a unit: Tommy Flanagan on piano, Doug
     Watkins on bass, and Max Roach on drums, who had driven up from Norfolk with Rollins the day before. In
     a few hours they recorded five pieces: a Weill and Brecht song (*Moritat*), a ballad, one Rollins
-    original (*Strode Rode*), a calypso from his mother's islands (*St. Thomas*) and a blues made up in the
-    studio (*Blue 7*). Decades later, Rollins called it "just another record date" (Levy 2022, ch. 16).
+    original (*Strode Rode*), [a calypso from his mother's islands](#/album/saxophone-colossus/st-thomas?t=18.9) (*St. Thomas*) and [a blues made up in the
+    studio](#/album/saxophone-colossus/blue-7?t=0.5) (*Blue 7*). Decades later, Rollins called it "just another record date" (Levy 2022, ch. 16).
   reception: >-
     Prestige released the record in April 1957, and Ralph J. Gleason gave Rollins his first five-star review
     in Down Beat; he called *Blue 7* "modern jazz of the first rank" (Gleason 1957; Levy 2022, ch. 16).
@@ -76,15 +77,15 @@
   essay: |-
     **Two records, eight years apart.** *Saxophone Colossus* was recorded on 22 June 1956, *Spiritual Unity* on 10 July 1964 (Levy 2022, ch. 16; Koloda 2022, ch. 9). Decades later, Rollins called his session "just another record date" (Levy 2022, ch. 16). At Ayler's session the studio engineer, unaware that it was not a demo, recorded the trio in mono (Koloda 2022, ch. 9).
 
-    **Rollins in 1956.** For Rosenthal, the "full-bodied emotionality" of Rollins's playing and his raw sound tied him to the emerging hard-bop school centred in New York (Rosenthal 1992, p. 35). Gioia hears *Worktime* (December 1955) as a major statement, and *Colossus* as the record that was praised even more (Gioia 2011, p. 284). The record also carries a calypso, *St. Thomas*. 1956 was the year of the calypso craze: Harry Belafonte's *Calypso* reached the top of the album chart that September (Levy 2022, ch. 16).
+    **Rollins in 1956.** For Rosenthal, the "full-bodied emotionality" of Rollins's playing and his raw sound tied him to the emerging hard-bop school centred in New York (Rosenthal 1992, p. 35). Gioia hears *Worktime* (December 1955) as a major statement, and *Colossus* as the record that was praised even more (Gioia 2011, p. 284). The record also carries [a calypso, *St. Thomas*](#/album/saxophone-colossus/st-thomas?t=0.7). 1956 was the year of the calypso craze: Harry Belafonte's *Calypso* reached the top of the album chart that September (Levy 2022, ch. 16).
 
-    **The essay that made *Blue 7*.** In November 1958 the first issue of *The Jazz Review* printed Gunther Schuller's "Sonny Rollins and the Challenge of Thematic Improvisation" (Schuller 1958). Schuller wrote that "the average improvisation is mostly a stringing together of unrelated ideas" over a chord pattern. Rollins, he argued, built a solo from the material of its own theme (Schuller 1958, p. 8). His claim: "with Rollins thematic and structural unity have at last achieved the importance in pure improvisation that elements such as swing, melodic conception and originality of expression have already enjoyed for many years" (Schuller 1958, p. 6). Rosenthal calls the essay "an incisive attempt" to show this (Rosenthal 1992, p. 35). Shipton calls *Blue 7* "something of a musicological cause célèbre" (Shipton 2010, p. 108).
+    **The essay that made *Blue 7*.** In November 1958 the first issue of *The Jazz Review* printed Gunther Schuller's "Sonny Rollins and the Challenge of Thematic Improvisation" (Schuller 1958). Schuller wrote that "the average improvisation is mostly a stringing together of unrelated ideas" over a chord pattern. Rollins, he argued, [built a solo from the material of its own theme](#/album/saxophone-colossus/blue-7?t=70) (Schuller 1958, p. 8). His claim: "with Rollins thematic and structural unity have at last achieved the importance in pure improvisation that elements such as swing, melodic conception and originality of expression have already enjoyed for many years" (Schuller 1958, p. 6). Rosenthal calls the essay "an incisive attempt" to show this (Rosenthal 1992, p. 35). Shipton calls *Blue 7* "something of a musicological cause célèbre" (Shipton 2010, p. 108).
 
-    **The answers to Schuller.** Rollins himself: "I had never thought about it; I was just playing it" (Blumenthal 1992). His biographer Aidan Levy grants that Schuller "makes a compelling case, and it stuck" (Holley 2023). Later writers object on two grounds. First, Schuller judged an African American music by a European ideal of organic unity (Gunther Schuller Society, n.d.). Second, the figure he heard as a motive was not special to *Blue 7*. Benjamin Givan shows that the whole track was improvised, and that the figure was one of Rollins's habitual formulas, heard on many of his other 1950s records (Givan 2014). Givan also listens to the band. Flanagan's chords answer Rollins by echoing a single pitch or a short rhythm (Givan 2016, para. 12). The drummer Vinnie Sperrazza hears Roach's solo develop its own material as carefully as Rollins does (Sperrazza 2023).
+    **The answers to Schuller.** Rollins himself: "I had never thought about it; I was just playing it" (Blumenthal 1992). His biographer Aidan Levy grants that Schuller "makes a compelling case, and it stuck" (Holley 2023). Later writers object on two grounds. First, Schuller judged an African American music by a European ideal of organic unity (Gunther Schuller Society, n.d.). Second, [the figure he heard as a motive](#/album/saxophone-colossus/blue-7?t=44.2) was not special to *Blue 7*. Benjamin Givan shows that the whole track was improvised, and that the figure was one of Rollins's habitual formulas, heard on many of his other 1950s records (Givan 2014). Givan also listens to the band. Flanagan's chords answer Rollins by echoing a single pitch or a short rhythm (Givan 2016, para. 12). The drummer Vinnie Sperrazza hears [Roach's solo](#/album/saxophone-colossus/blue-7?t=245) develop its own material as carefully as Rollins does (Sperrazza 2023).
 
     **Ayler in 1964.** Ekkehard Jost hears Ayler's 1964 records as "not merely a continuation or further evolution of what Coleman had introduced in the late Fifties". What makes Ayler different, for Jost, is "the coupling of radicality with a regression to the simplest musical forms" (Jost 1974, p. 124). Valerie Wilmer places him in a second wave of the new music, emerging in the wake of Coleman, Coltrane, Dolphy, Rollins and Taylor: "Albert Ayler was the most revolutionary" (Wilmer 1977, p. 125). *Spiritual Unity* was his first record for ESP-Disk, a fledgling label, which issued it in 1965 next to two other new records (Koloda 2022, ch. 9).
 
-    **The fight in the magazines.** Down Beat reviewed the record twice, a practice it began with Coleman's *Free Jazz* in 1962 (Koloda 2022, ch. 9). The hard bop trumpeter Kenny Dorham heard "satirical comedy" (Dorham 1965). He later told the drummer Milford Graves that he had not understood the record (Koloda 2022, ch. 9). Bill Mathieu heard "the very fast common pulse" that Murray laid down for everyone (Mathieu 1965). In Britain, Jack Cooke wrote that "chord sequences, bar lines and melodic continuity" all go "out the window" (Cooke 1965). Barry McRae heard three separate parts that still sounded "far more unified" than the Giuseppe Logan Quartet (McRae 1965). In Jazz Monthly, Brian Priestley held Ayler up against Rollins and found him wanting (Koloda 2022, ch. 9).
+    **The fight in the magazines.** Down Beat reviewed the record twice, a practice it began with Coleman's *Free Jazz* in 1962 (Koloda 2022, ch. 9). The hard bop trumpeter Kenny Dorham heard "satirical comedy" (Dorham 1965). He later told the drummer Milford Graves that he had not understood the record (Koloda 2022, ch. 9). Bill Mathieu heard "the very fast common pulse" that [Murray laid down](#/album/spiritual-unity/ghosts-first-variation?t=40) for everyone (Mathieu 1965). In Britain, Jack Cooke wrote that "chord sequences, bar lines and melodic continuity" all go "out the window" (Cooke 1965). Barry McRae heard three separate parts that still sounded "far more unified" than the Giuseppe Logan Quartet (McRae 1965). In Jazz Monthly, Brian Priestley held Ayler up against Rollins and found him wanting (Koloda 2022, ch. 9).
 
     **One question, two answers.** Read side by side, the critics give this stop its question. Schuller praised Rollins for working small pieces of his theme (Shipton 2010, p. 108). Jost writes that Ayler "does not extract individual motives from the tune and work them out (like Rollins)". Ayler paraphrases whole themes and bends their pitches until only the outline is left (Jost 1974, p. 125). Both men start from a plain tune. What differs is what each one keeps of it. The pairing is this app's choice, not a fact of history: Rollins's record is complete on its own terms, and Ayler's is not its sequel.
   also_hear:
@@ -237,10 +238,10 @@
     the trio improvise freely all the time (Wilmer 1977, p. 125; Schwartz 1992, ch. 2).
   relation: >-
     Both records build on a simple theme on the tenor saxophone (Schuller 1958, p. 7; Schwartz 1992, ch. 2).
-    Rollins works small pieces of his theme inside a steady blues; Schuller's name for it is thematic
+    Rollins [works small pieces of his theme](#/album/saxophone-colossus/blue-7?t=70) inside a steady blues; Schuller's name for it is thematic
     improvisation (Schuller 1958, pp. 6–7). Ayler, Jost writes, "does not extract individual motives from
     the tune and work them out (like Rollins)": he paraphrases whole themes and bends their pitches until
-    only the outline remains, while Murray and Peacock keep no shared beat (Jost 1974, p. 125; Koloda 2022,
+    only the outline remains, while [Murray and Peacock keep no shared beat](#/album/spiritual-unity/ghosts-first-variation?t=40) (Jost 1974, p. 125; Koloda 2022,
     ch. 9). On his first record, in Stockholm in 1962, Ayler sounded "a little like Sonny Rollins", and
     later, Rollins said, the two influenced each other (Wilmer 1977, pp. 133–34). Eight years apart, they
     give two answers to one question (Levy 2022, ch. 16; Koloda 2022, ch. 9).

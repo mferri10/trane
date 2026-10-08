@@ -12,7 +12,7 @@ def test_missing_records_and_eras_files_are_empty(library):
     (library / "content" / "records.yaml").unlink()
     (library / "content" / "eras.yaml").unlink()
     assert content.load_records() == [] and content.load_eras() == []
-    assert content.timeline() == {"records": [], "eras": [], "intro": ""}
+    assert content.timeline() == {"records": [], "eras": [], "intro": "", "sources": {}}
 
 
 def test_intro(library, client):
@@ -94,3 +94,42 @@ def test_heard_keeps_the_first_date(library):
 
 def test_heard_unknown_album_404(client):
     assert client.post("/api/heard/nope").status_code == 404
+
+
+SOURCES = {
+    "levy": {"id": "levy", "author": "Aidan Levy", "year": 2022, "url": "", "title": "Colossus", "in": "", "kind": "book"},
+    "holley": {"id": "holley", "author": "Eugene Holley Jr.", "year": 2023, "url": "", "title": "Q&A", "in": "", "kind": "interview"},
+    "soc": {"id": "soc", "author": "The Gunther Schuller Society", "year": None, "url": "", "title": "Pedagogy", "in": "", "kind": "web"},
+    "baraka": {"id": "baraka", "author": "Amiri Baraka (LeRoi Jones)", "year": 1963, "url": "", "title": "Blues People", "in": "", "kind": "book"},
+    "givan-a": {"id": "givan-a", "author": "Benjamin Givan", "year": 2014, "url": "https://doi.org/x", "title": "Challenge", "in": "", "kind": "article"},
+    "givan-b": {"id": "givan-b", "author": "Benjamin Givan", "year": 2014, "url": "https://doi.org/x", "title": "Challenge (full)", "in": "", "kind": "article"},
+    "dorham": {"id": "dorham", "author": "Kenny Dorham", "year": 1965, "url": "https://ayler/r", "title": "Two Views", "in": "", "kind": "review"},
+    "mathieu": {"id": "mathieu", "author": "Bill Mathieu", "year": 1965, "url": "https://ayler/r", "title": "Two Views", "in": "", "kind": "review"},
+}
+
+
+def test_cited_reads_author_date_and_skips_dates():
+    text = "Worktime (December 1955) (Levy 2022, ch. 16; Gleason 1957). Again (Levy 2022, p. 3) (p. 90) (Gunther Schuller Society, n.d.)"
+    assert content.cited(text) == [("Levy", 2022), ("Gleason", 1957), ("Gunther Schuller Society", None)]
+
+
+def test_resolve_cites():
+    text = "(Holley 2023) (Baraka 1963) (Givan 2014) (Dorham 1965; Mathieu 1965) (Gunther Schuller Society, n.d.) (Nobody 1999)"
+    ids, missing = content.resolve_cites([text, "(Levy 2022)"], SOURCES)
+    # One work stored twice (same author and url) counts once; two reviewers on one page count twice.
+    assert ids == ["holley", "baraka", "givan-a", "dorham", "mathieu", "soc", "levy"]
+    assert missing == ["Nobody 1999"]
+
+
+def test_timeline_carries_references(library, client):
+    (library / "content" / "sources.yaml").write_text(
+        "- {id: levy, author: Aidan Levy, title: Colossus, year: 2022, kind: book}\n"
+        "- {id: jost, author: Ekkehard Jost, title: Free Jazz, year: 1974, kind: book, url: 'https://x.org'}\n"
+        "- {id: unused, author: No One, title: Unused, year: 2000, kind: book}\n")
+    records = library / "content" / "records.yaml"
+    records.write_text(records.read_text().replace("also_hear: [gamma]}", "also_hear: [gamma], history: 'A day (Levy 2022, ch. 1).', essay: 'Jost (Jost 1974, p. 3).'}"))
+    body = client.get("/api/timeline").json()
+    alpha = next(r for r in body["records"] if r["id"] == "alpha")
+    assert alpha["refs"] == ["levy"] and alpha["essay_refs"] == ["jost"] and alpha["pairing"] is None
+    assert body["sources"] == {"jost": {"cite": "Ekkehard Jost, *Free Jazz*, 1974", "href": "https://x.org"},
+                               "levy": {"cite": "Aidan Levy, *Colossus*, 2022", "href": ""}}

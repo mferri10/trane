@@ -71,6 +71,14 @@ def test_main_exit_code(clean, capsys):
         ("records.yaml", "role: classic, match: [nobody]", "role: avant, cousin_of: alpha, match: [nobody]",
          "record alpha: 2 avant records name it as cousin_of; the timeline has room for one"),
         ("records.yaml", "album: beta,", "", "album beta: no record in records.yaml points to it, so the timeline cannot show it"),
+        ("records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], pairing: nope}", "record alpha: pairing 'nope' is not in pairings.yaml"),
+        ("records.yaml", "cousin_of: alpha, album: beta,", "cousin_of: alpha, album: beta, pairing: nope,", "record beta: only a classic names the stop's pairing"),
+        ("records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], history: 'See [x](#/album/alpha/zeta?t=5).'}",
+         "record alpha: time link to unknown track alpha/zeta"),
+        ("records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], essay: 'See [x](#/album/alpha/side-one?t=51).'}",
+         "record alpha: time link alpha/side-one?t=51 matches no note or timed excerpt"),
+        ("records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], history: 'A day (Nobody 1999, p. 2).'}",
+         "record alpha: citation (Nobody 1999) matches no source in sources.yaml"),
         ("eras.yaml", "from: 1960, title", "from: 1960, to: 1900, title", "era late: from 1960 is after to 1900"),
         ("eras.yaml", "id: late", "id: early", "eras: duplicate id 'early'"),
         ("eras.yaml", "title: Late}", "title: Late, places: [{name: Savoy Ballroom, Harlem, url: 'https://x.org'}]}",
@@ -166,3 +174,9 @@ def test_era_places_and_people_in_both_forms_pass(clean):
          "title: Late, places: [{name: 'Savoy Ballroom, Harlem', url: 'https://en.wikipedia.org/wiki/Savoy_Ballroom', note: Dances.}, Minton's],"
          " people: [{name: Max Roach, note: Drums.}], sources: ['Gioia, *The History of Jazz* (2011).']}")
     assert not [p for p in check.problems() if p.startswith("era")]
+
+
+def test_backed_time_link_and_known_pairing_pass(clean):
+    (clean / "content" / "pairings.yaml").write_text("- {id: pair, title: A pair, concept: chorus, a: {album: alpha, track: side-one, start: 0, end: 10}, b: {album: alpha, track: side-one, start: 10, end: 20}}\n")
+    edit(clean, "records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], pairing: pair, history: 'See [x](#/album/alpha/side-one?t=50).'}")
+    assert check.problems() == []

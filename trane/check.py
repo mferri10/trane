@@ -4,6 +4,7 @@ Run via `uv run python -m trane.check`. Prints one line per problem and exits 1 
 """
 
 import json
+import re
 import sys
 from collections import Counter
 
@@ -16,6 +17,8 @@ STATUSES = ("draft", "checked")
 TIERS = ("concept", "term")
 SOURCES = ("analysis", "dataset", "literature")
 QUOTE_WORDS = 80
+# A time link in a text: [label](#/album/<album>/<track>?t=<seconds>). See docs/architecture.md.
+TIME_LINK = re.compile(r"\]\(#/album/([\w-]+)/([\w-]+)\?t=([\d.]+)\)")
 
 
 def _dupes(ids):
@@ -136,7 +139,21 @@ def check_concepts(concepts, albums, durations, out):
             _check_clip(where, "clip", c["clip"], albums, durations, out)
 
 
-def check_records(records, eras, albums, folders, out):
+def check_time_links(where, text, albums, out):
+    """A time link must land on an existing note or timed excerpt of its track."""
+    for album_id, track_id, t in TIME_LINK.findall(text or ""):
+        a = albums.get(album_id)
+        track = next((x for x in a["tracks"] if x["id"] == track_id), None) if a else None
+        if track is None:
+            out.append(f"{where}: time link to unknown track {album_id}/{track_id}")
+            continue
+        backed = [n.get("t") for n in track["notes"]]
+        backed += [e["t"] for e in content.load_literature(album_id) if e["track"] == track_id and e["t"] is not None]
+        if not any(b is not None and abs(b - float(t)) <= 0.05 for b in backed):
+            out.append(f"{where}: time link {album_id}/{track_id}?t={t} matches no note or timed excerpt")
+
+
+def check_records(records, eras, albums, folders, out, pairings=(), srcs=None):
     ids = {r["id"] for r in records}
     by_id = {r["id"]: r for r in records}
     for d in _dupes(r["id"] for r in records):
@@ -178,6 +195,17 @@ def check_records(records, eras, albums, folders, out):
         for h in r["also_hear"]:
             if h["id"] not in ids:
                 out.append(f"{where}: also_hear names unknown record {h['id']!r}")
+        if r["pairing"]:
+            p = next((x for x in pairings if x.get("id") == r["pairing"]), None)
+            if r.get("role") != "classic":
+                out.append(f"{where}: only a classic names the stop's pairing")
+            elif p is None:
+                out.append(f"{where}: pairing {r['pairing']!r} is not in pairings.yaml")
+        for text in [r[k] for k in content.RECORD_TEXT] + [h["why"] for h in r["also_hear"]]:
+            check_time_links(where, text, albums, out)
+        if srcs is not None:
+            for name in content.resolve_cites(content.record_texts(r) + [r["essay"]], srcs)[1]:
+                out.append(f"{where}: citation ({name}) matches no source in sources.yaml")
     for classic, n in cousins.items():
         if n > 1:
             out.append(f"record {classic}: {n} avant records name it as cousin_of; the timeline has room for one")
@@ -316,9 +344,9 @@ def problems(unverified=None) -> list:
     durations = check_albums(albums, concept_ids, out)
     check_concepts(concepts, albums, durations, out)
     check_pairings(pairings, albums, concept_ids, durations, out)
-    check_records(records, eras, albums, content.music_folders(), out)
-    check_eras(eras, out)
     srcs = content.load_sources()
+    check_records(records, eras, albums, content.music_folders(), out, pairings, srcs)
+    check_eras(eras, out)
     check_sources(srcs, out)
     check_literature(albums, srcs, concept_ids, durations, {e["id"] for e in eras}, out,
                      unverified if unverified is not None else [])
