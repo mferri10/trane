@@ -12,7 +12,7 @@ Put on *Spiritual Unity*, recorded in July 1964. A tenor saxophone plays a tune 
 
 **A story is a choice.** One warning before you start. In 1991 Scott DeVeaux described the history that textbooks tell: jazz moves "through a succession of styles or periods, each with a conveniently distinctive label and time period" (DeVeaux 1991, p. 525).[^deveaux] This timeline has that shape too. DeVeaux's point is that the idea of a single "Jazz tradition" is "a construction of relatively recent vintage", a story that crowds out other ways to tell it (p. 531). So read the spans as a map someone drew, not as the land. The two strands of the timeline exist for that reason. A classic and its avant cousin are not one step and the next. They are two answers to the same question.
 
-**The first record.** On Friday, 22 June 1956, Sonny Rollins went to a studio in Hackensack, New Jersey, with a band that had never played together. To him it was "just another record date" (Levy 2022, ch. 16).[^levy] The record was *Saxophone Colossus*. It is the first stop. Its question is the one this page opened with: two plain tunes, two tenor saxophones. How does each player get from the melody to the solo?
+**The first record.** On Friday, 22 June 1956, Sonny Rollins went to a studio in Hackensack, New Jersey, with a band that had never played together. Decades later he called it "just another record date" (Levy 2022, ch. 16).[^levy] The record was *Saxophone Colossus*. It is the first stop. Its question is the one this page opened with: two plain tunes, two tenor saxophones. How does each player get from the melody to the solo?
 
 [^gioia]: Ted Gioia, *The History of Jazz*, 2nd ed. (New York: Oxford University Press, 2011). Sublette's words are quoted on p. 4.
 
