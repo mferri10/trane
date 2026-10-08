@@ -126,8 +126,58 @@ button { font: inherit; color: inherit; }
 .tl-links li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .tl-links a { text-decoration: none; font-weight: 600; }
 
-/* ---------- stop (placeholder) ---------- */
-.stop .question { margin-top: 12px; }
+/* ---------- stop ---------- */
+/* Layer 0 fills the first screen under the sticky bar: the question and its clips, nothing else. */
+.q0 { display: flex; flex-direction: column; }
+.q0.full { min-height: calc(100svh - var(--bar-h, 0px)); }
+.q0-in { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 24px 0; }
+.q0 .question { font-size: 26px; line-height: 1.3; margin: 0; }
+.q-clips { display: grid; gap: 10px; margin-top: 8px; }
+.q-clip { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; box-shadow: var(--shadow); cursor: pointer; font: 600 17px "Newsreader", serif; color: var(--ink); }
+.q-clip.playing { border-color: var(--accent); }
+.q-clip .letter { font: 600 22px/1 "Oswald", sans-serif; color: var(--accent); margin-right: 4px; }
+.q-clip small { display: block; font: 400 13px "Oswald", sans-serif; color: var(--muted); margin-top: 2px; }
+.q-clip .tbtn { flex: none; }
+.q0:not(.full) .q0-down { display: none; }
+.q0-down { align-self: center; margin-bottom: 18px; background: none; border: 0; color: var(--muted); font-size: 12px; padding: 10px; cursor: pointer; }
+.stop .personnel { margin-bottom: 14px; }
+.layer { padding-top: 8px; scroll-margin-top: calc(var(--bar-h, 0px) + 8px); }
+.layer > h3, .stop .layer h3.caps { font-size: 13px; color: var(--muted); margin: 22px 0 6px; font-weight: 500; }
+.gap { margin: 36px 0 -8px; color: var(--accent); font-size: 13px; }
+.strip { margin: 18px 0 8px; padding: 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; box-shadow: var(--shadow); }
+.strip-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 8px; }
+.strip-head b { font: 600 18px "Newsreader", serif; }
+.strip-head .caps { font-size: 11px; width: 100%; }
+.strip .panel { box-shadow: none; background: var(--bg); }
+.strip .note-now h3 { font: 600 19px/1.2 "Newsreader", serif; margin: 2px 0 6px; }
+.strip > .pill { display: inline-block; text-decoration: none; margin-top: 14px; }
+.also { list-style: none; padding: 0; margin: 0; }
+.also li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.also .md p { margin: 4px 0 0; font-size: 15px; }
+.canon { margin: 36px 0 0; padding: 12px 14px; border-left: 3px solid var(--faint); font-style: italic; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+@media (max-width: 520px) { .doors { grid-template-columns: 1fr; } }
+.door { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); box-shadow: var(--shadow); text-decoration: none; color: var(--ink); }
+.door:hover { border-color: var(--accent); }
+.door .caps { font-size: 12px; color: var(--accent); }
+.door b { font: 600 20px/1.2 "Newsreader", serif; }
+.door span:last-child { color: var(--muted); font-size: 15px; }
+.stop-album { margin-bottom: 26px; }
+.stop-album .by { font: 500 13px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.stop-album h3 { font: 600 22px "Newsreader", serif; margin: 2px 0 8px; }
+.stop-album h3 a { color: inherit; }
+.refs { margin-top: 28px; font-size: 14px; color: var(--muted); }
+.refs summary { cursor: pointer; font-size: 12px; padding: 8px 0; }
+.refs ol { padding-left: 22px; margin: 6px 0; }
+.refs li { margin: 6px 0; }
+.refs a { color: var(--accent); }
+.theory h1 { font: 600 30px/1.1 "Oswald", sans-serif; text-transform: uppercase; margin: 4px 0 18px; }
+.theory .by { font-size: 12px; color: var(--muted); margin-top: 18px; }
+
+/* time link: a moment in a text, played in place; the arrow opens the track view there */
+.at-play { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.at-play .at-t { font: 500 12px "Oswald", sans-serif; margin-left: 4px; text-decoration: none; display: inline-block; }
+.at-open { color: var(--accent); text-decoration: none; font-size: .85em; padding: 0 2px; }
 .stop-rec { display: grid; grid-template-columns: 120px 1fr; gap: 16px; margin: 22px 0; align-items: start; }
 .stop-rec h2 { font: 600 24px/1.1 "Oswald", sans-serif; text-transform: uppercase; margin: 2px 0; }
 .stop-rec .by { font-size: 12px; color: var(--muted); }

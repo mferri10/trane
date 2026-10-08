@@ -112,3 +112,34 @@ export function gridPos(starts, form, t) {
   const frac = Math.min(0.999, Math.max(0, (t - starts[i]) / len));
   return { bar: i, chorus: Math.floor(i / form.bars) + 1, inChorus: i % form.bars, beat: Math.floor(frac * 4) };
 }
+
+/** The chorus grid: one square per bar, four beat dots each. The 12-bar blues marks bars 5 and 9. */
+export function gridHTML(form, esc) {
+  return `<div class="grid" style="grid-template-columns:repeat(${form.perRow || 4},1fr)">
+    ${Array.from({ length: form.bars }, (_, i) => `<div class="bar${form.bars === 12 && (i === 4 || i === 8) ? " landmark" : ""}">
+      <span class="bn">${i + 1}</span>${form.chords ? `<span class="ch">${esc(form.chords[i])}</span>` : ""}
+      <span class="beats"><i></i><i></i><i></i><i></i></span></div>`).join("")}
+  </div>`;
+}
+
+/**
+ * Light the grid at time `t`. Returns a painter: paint(starts, t, force) -> {pos, changed}.
+ * It touches the DOM only when the bar or the beat changes.
+ */
+export function gridPainter(grid, form) {
+  const cells = [...grid.querySelectorAll(".bar")];
+  let last = null;
+  return (starts, t, force) => {
+    const pos = gridPos(starts, form, t);
+    const key = pos ? `${pos.bar}:${pos.beat}` : "idle";
+    if (key === last && !force) return { pos, changed: false };
+    last = key;
+    grid.classList.toggle("idle", !pos);
+    cells.forEach((c, i) => {
+      c.classList.toggle("cur", !!pos && i === pos.inChorus);
+      c.classList.toggle("past", !!pos && i < pos.inChorus);
+      c.querySelectorAll(".beats i").forEach((b, j) => b.classList.toggle("on", !!pos && i === pos.inChorus && j <= pos.beat));
+    });
+    return { pos, changed: true };
+  };
+}

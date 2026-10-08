@@ -1,13 +1,18 @@
-// Light markdown: paragraphs, bullet lists, **bold**, *italic*, [links](https://…) and [^n] notes.
+// Light markdown: paragraphs, bullet lists, **bold**, *italic*, [links](https://…), time links and [^n] notes.
 // The glossary pass underlines the first match of each glossary alias per block.
 
-import { esc } from "./util.js";
+import { esc, fmt } from "./util.js";
 import { LIB } from "./data.js";
 
 const bi = (s) => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
 // [label](url): http and https only. One level of parentheses inside the URL, as in Wikipedia titles.
 const LINK = /\[([^\]^][^\]]*)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g;
 const MARK = /\[\^([^\]\s]+)\]/g;
+// [label](#/album/<album>/<track>?t=<s>): a moment. The label plays it in place; the arrow opens the track there.
+const TIME = /\[([^\]^][^\]]*)\]\(#\/album\/([\w-]+)\/([\w-]+)\?t=([\d.]+)\)/g;
+const timeLink = (label, album, track, t) =>
+  `<button class="at-play" data-play="${album}/${track}/${t}">${bi(label)}<span class="at-t num">${fmt(+t)}</span></button>` +
+  `<a class="at-open" href="#/album/${album}/${track}?t=${t}" aria-label="Open the track at ${fmt(+t)}">↗</a>`;
 
 /**
  * One line of light markdown to HTML. Links open in a new tab.
@@ -16,7 +21,9 @@ const MARK = /\[\^([^\]\s]+)\]/g;
 export function inline(s, notes) {
   const held = [];
   const hold = (html) => `\u0000${held.push(html) - 1}\u0000`;
-  let out = esc(s).replace(LINK, (_, label, url) => hold(`<a href="${url}" target="_blank" rel="noopener">${bi(label)}</a>`));
+  let out = esc(s)
+    .replace(TIME, (_, label, album, track, t) => hold(timeLink(label, album, track, t)))
+    .replace(LINK, (_, label, url) => hold(`<a href="${url}" target="_blank" rel="noopener">${bi(label)}</a>`));
   if (notes) out = out.replace(MARK, (raw, key) => {
     const n = notes.ref(key);
     return n ? hold(n) : raw;

@@ -2,7 +2,7 @@ import { app, esc, fmt, store, ICON } from "../util.js";
 import { album, analysis, saveEdit } from "../data.js";
 import { md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
-import { KIND, VIZ_H, drawViz, bindScrub, barStarts, gridPos } from "../viz.js";
+import { KIND, VIZ_H, drawViz, bindScrub, barStarts, gridHTML, gridPainter } from "../viz.js";
 import * as player from "../player.js";
 
 let editMode = store.get("trane-edit") === "1";
@@ -45,11 +45,7 @@ export async function trackView(albumId, trackId, startAt) {
         <span class="lbl">${esc(form.name)}${form.key ? ` · ${esc(form.key)}` : ""}</span>
         <span class="chorus-n" id="chorusn"></span>
       </div>
-      <div class="grid" id="grid" style="grid-template-columns:repeat(${form.perRow || 4},1fr)">
-        ${Array.from({ length: form.bars }, (_, i) => `<div class="bar${form.bars === 12 && (i === 4 || i === 8) ? " landmark" : ""}">
-          <span class="bn">${i + 1}</span>${form.chords ? `<span class="ch">${esc(form.chords[i])}</span>` : ""}
-          <span class="beats"><i></i><i></i><i></i><i></i></span></div>`).join("")}
-      </div>
+      ${gridHTML(form, esc)}
       <div class="grid-note" id="gridnote"></div>
       <div class="panel-head" style="margin-top:10px">
         <span class="grid-note" style="margin:0">${form.chordsNote ? esc(form.chordsNote) : `Each square is one bar. ${chipsHTML(["chorus"])}`}</span>
@@ -69,7 +65,7 @@ export async function trackView(albumId, trackId, startAt) {
 
   const $ = (s) => app.querySelector(s);
   const cv = $("#cv"), playBtn = $("#play"), cur = $("#cur");
-  let now = startAt ?? player.savedPos(albumId, trackId), scrubbing = false, activeNote = null, lastSection = null, lastPos = null, lastNotesKey = "";
+  let now = startAt ?? player.savedPos(albumId, trackId), scrubbing = false, activeNote = null, lastSection = null, lastNotesKey = "";
 
   const sectionAt = (time) => { let s = null; for (const x of t.sections) if (x.start <= time) s = x; return s; };
   // The current note is an authored note. Timed literature in its span shows under it, so a
@@ -189,7 +185,7 @@ export async function trackView(albumId, trackId, startAt) {
   }
 
   /* per-frame update */
-  const gridCells = form ? [...app.querySelectorAll("#grid .bar")] : [];
+  const paintGrid = form ? gridPainter(app.querySelector("#formpanel .grid"), form) : null;
   function tick(force) {
     if (!scrubbing && following()) now = player.now().time;
     cur.textContent = fmt(now);
@@ -203,16 +199,8 @@ export async function trackView(albumId, trackId, startAt) {
     }
 
     if (form) {
-      const pos = gridPos(starts, form, now);
-      const key = pos ? `${pos.bar}:${pos.beat}` : "idle";
-      if (key !== lastPos || force) {
-        lastPos = key;
-        $("#grid").classList.toggle("idle", !pos);
-        gridCells.forEach((c, i) => {
-          c.classList.toggle("cur", !!pos && i === pos.inChorus);
-          c.classList.toggle("past", !!pos && i < pos.inChorus);
-          c.querySelectorAll(".beats i").forEach((b, j) => b.classList.toggle("on", !!pos && i === pos.inChorus && j <= pos.beat));
-        });
+      const { pos, changed } = paintGrid(starts, now, force);
+      if (changed) {
         $("#chorusn").innerHTML = pos ? `Chorus <b>${pos.chorus}</b> · bar ${pos.inChorus + 1}` : "";
         $("#gridnote").textContent = pos ? "" : `${form.before || "Before the form"}: the grid starts at ${fmt(starts[0])}.`;
       }
