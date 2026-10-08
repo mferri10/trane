@@ -67,6 +67,7 @@ An album appears in the app only when it has a YAML file. Folders in the library
   - An `avant` record needs `cousin_of`: the id of a classic. A classic has at most one cousin.
   - `match` is a list of regex terms. A folder belongs to the record when every term hits its normalised name (lower case, no accents, `_` and `-` as spaces).
   - `album` names the album YAML, when one exists. `featured` names a track in it.
+  - `pairing` names the stop's pairing in `content/pairings.yaml`. Only a classic has one. The stop plays its two clips first, and its Pairing door opens it.
   - `mbid` is an optional MusicBrainz release-group id. It pins the cover when the title search misses.
   - `also_hear` lists record ids, or `{id, why}` pairs.
   - The stop fields of `docs/ux-map.md` (`question`, `history`, `personnel`, `reception`, `importance`, `relation`, `essay`, `canon`, `returns`, `links`) are optional. The loader fills empty ones with `""` or `[]`.
@@ -93,7 +94,9 @@ An album appears in the app only when it has a YAML file. Folders in the library
 - Citations in the texts (the intro, era bodies and notes, stop fields, the essay):
   - Author-date in brackets: "(Rosenthal 1992, p. 35)". A bare "(p. 90)" continues the last named source in the same paragraph. An EPUB has no printed pages and is cited by chapter: "(Levy 2022, ch. 16)".
   - The page is the printed page of the edition that the source's `note` names. A stored text marks PDF pages as `[page N]`; the two differ by an offset per file.
-  - The intro also uses `[^id]` notes for the full references. Stop fields go through `inline()`, so they carry author-date only.
+  - The intro also uses `[^id]` notes for the full references. Stop fields carry author-date only.
+  - The timeline payload resolves the author-date citations of each record. A citation "(Name Year)" matches the source of that year whose `author` ends with Name; a trailing "Jr." and a bracketed part of the author are ignored. "(Name, n.d.)" matches a source without a year. "(December 1955)" is a date, not a citation. Two sources with the same author and url are one work and count once.
+- Time links in the texts (stop fields, the essay, `also_hear` lines): `[label](#/album/<album>/<track>?t=<seconds>)`. The label plays the moment in place; an arrow next to it opens the track view at that time. The checker accepts a time link only where a note or a timed excerpt of that track sits at that time. No time is invented for a link.
   - A direct quote in any of these texts is also an excerpt: in the album's literature file for stop fields and the essay, in `intro.yaml` or `eras.yaml` otherwise. `verify` then tests it.
 - An album carries `record`: the id of the record in `records.yaml` that points to it, or null.
 
@@ -111,7 +114,7 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`.
 | `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
 | `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item |
 | `GET /api/owned` | Folder names in the music library |
-| `GET /api/timeline` | Records sorted by year, then classic, avant, also. Each carries `state`, `folder`, `cousin` and `heard`. Plus the eras and `intro` (the text of `content/intro.md`, or `""`) |
+| `GET /api/timeline` | Records sorted by year, then classic, avant, also. Each carries `state`, `folder`, `cousin`, `heard`, `refs` (source ids cited in its card texts and `also_hear` lines) and `essay_refs` (source ids cited in its `essay`). Plus the eras, `intro` (the text of `content/intro.md`, or `""`) and `sources` (`{id: {cite, href}}` for every cited source) |
 | `POST /api/heard/{album}` | Marks the album's record as heard today. Keeps the first date. 404 when no record points to the album |
 | `GET /api/cover/{record}` | The record's cover. A placeholder SVG when none is found |
 | `GET /audio/{album}/{track}` | The audio file, with its type from the extension (mp3, flac, m4a, ogg, wav, aiff). Range requests work |
@@ -142,7 +145,7 @@ A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A net
 
 - albums: an unknown `status`, a missing folder, a duplicate track id, a duplicate item id, a missing audio file, a missing analysis file, an unknown concept id, a time outside the track, a bad `source` or `checked`;
 - pairings: a duplicate id, an unknown concept, a clip that names a missing album or track, a clip that ends before it starts or after the track;
-- records: a duplicate id, an unknown role, a year that is not a whole number or that no era covers, an avant record without a classic `cousin_of`, a classic with two cousins, `cousin_of` on a non-avant record, empty or shared `match` terms, a folder matched by two records, an `album` without YAML or whose folder `match` misses, a `featured` track that is not in the album, an `also_hear` id that does not exist, an album YAML that no record points to;
+- records: a duplicate id, an unknown role, a year that is not a whole number or that no era covers, an avant record without a classic `cousin_of`, a classic with two cousins, `cousin_of` on a non-avant record, empty or shared `match` terms, a folder matched by two records, an `album` without YAML or whose folder `match` misses, a `featured` track that is not in the album, an `also_hear` id that does not exist, an album YAML that no record points to, a `pairing` on a record that is not a classic or that is not in `pairings.yaml`, a time link to an unknown track or to a time where no note or timed excerpt sits, an author-date citation that matches no source;
 - concepts: a duplicate id, an unknown `tier`, a `term` without `short`, an alias used twice (case-insensitive, across all entries), a `clip` with the same faults as a pairing clip;
 - eras: a duplicate id, an era that ends before it starts, a `places` or `people` entry that is not a string or a mapping of `name`, `url`, `note` (a stray key usually means an unquoted comma in a flow map), an entry with an empty name, a `url` that does not start with `http://` or `https://`, a `sources` entry that is not a non-empty line;
 - sources: a duplicate id, an unknown `kind`, an empty `title`, a `year` that is not a whole number;
@@ -196,12 +199,12 @@ One track takes about 15 s.
 
 | Module | Role |
 |---|---|
-| `router.js` | Routes on the URL hash: the timeline (`#/`), `#/stop/<id>`, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`. Runs the cleanup of the previous view |
+| `router.js` | Routes on the URL hash: the timeline (`#/`), `#/stop/<id>`, `#/stop/<id>/theory`, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`. Runs the cleanup of the previous view. Plays a time link (`[data-play]`) in place |
 | `player.js` | The one player. See below |
 | `bar.js` | The sticky now-playing bar |
 | `concepts.js` | Concept chips, the glossary tooltip, the concept bottom sheet |
-| `md.js` | Light markdown and the glossary pass |
-| `viz.js` | The track canvas (section strip, waveform, note markers, pulse curve), scrubbing, bar-start maths |
+| `md.js` | Light markdown, time links and the glossary pass |
+| `viz.js` | The track canvas (section strip, waveform, note markers, pulse curve), scrubbing, bar-start maths, the chorus grid (`gridHTML`, `gridPainter`). The track view and the stop's listening strips share all of it |
 | `data.js` | Library, album and analysis fetches, cached. The timeline fetch is not cached, so the trace stays fresh. Edit-mode saves |
 | `util.js` | Escaping, time format, `localStorage` wrapper, icons |
 | `views/*.js` | One module per route. A view renders into `#app` and returns its cleanup function |
@@ -215,6 +218,8 @@ One track takes about 15 s.
 - `localStorage` holds the last position per track (`trane-pos`) and the last track (`trane-last`). On load, `restore()` cues the last track at its position, paused. Browsers block autoplay.
 - The track view follows the player while the player holds its track. Otherwise it keeps its own position (from `?t=`, else the saved position), and Play loads the track there.
 - The pairing view plays each side as a clip. "Play A, then B" is a chain of two clips.
+- The stop's question clips use the pairing's clip keys (`pair:<id>:<0|1>`), so the pairing view shows the same clip as loaded. A listening strip on the stop follows the player while the player holds its track, like the track view.
+- A time link plays its track from its time, as a full track, not a clip.
 
 ### The sticky bar
 
@@ -228,12 +233,13 @@ One track takes about 15 s.
 - `[label](url)` is a link that opens in a new tab. Only `http` and `https` URLs become links. Any other URL stays text.
 - `[^n]` is a note marker. A block that starts with `[^n]: text` defines the note. A line in that block that is not a definition continues the note above it. `md()` removes the definition blocks and renders a numbered "Notes" list at the end of the text. Markers render as superscript numbers in order of first reference. Each referenced note has a back link (↩). A marker without a definition stays text.
 - Note ids carry a prefix per `md()` call, so two texts on one page never share an id. A click on a marker or a back link scrolls in place (`router.js`). The `#` link never reaches the router.
-- Texts in light markdown: the intro, era bodies, album intros, notes, pairing texts, concept bodies. Stop fields and other one-line texts go through `inline()`: links work there, notes do not.
+- `[label](#/album/<album>/<track>?t=<s>)` is a time link: a button that plays the moment (`data-play`), the time, and an arrow link to the track view.
+- Texts in light markdown: the intro, era bodies, album intros, notes, pairing texts, concept bodies, and on the stop the record texts, `also_hear` lines, the canon line and the essay. Other one-line texts go through `inline()`: links and time links work there, notes do not.
 
 ### The glossary
 
 - `md()` runs the glossary pass on each paragraph and list item. The first match of each entry's aliases per block becomes `<dfn data-term>`. Matching is case-insensitive, whole-word, longest alias first. Text inside links, note markers (`sup`), buttons, code, headings and other `dfn` is skipped.
-- Texts that pass through `md()`: the intro, era bodies, album intros, notes, pairing texts, concept bodies. A concept's own sheet never underlines that concept. Card blurbs and track summaries sit inside links and are not glossed.
+- Texts that pass through `md()`: the intro, era bodies, album intros, notes, pairing texts, concept bodies, the stop texts and the essay. A concept's own sheet never underlines that concept. Card blurbs and track summaries sit inside links and are not glossed.
 - Touch: the first tap shows a tooltip (`short`, "Hear it" when the entry has a clip, "More"). A second tap on the term opens the bottom sheet. Mouse: hover shows the tooltip; a click opens the sheet.
 - "Hear it" plays the entry's clip through the player.
 
@@ -260,7 +266,18 @@ One track takes about 15 s.
 - `sessionStorage` (`trane-tl`) holds the mode, the stop at the left edge and the page scroll. Coming back to `#/` restores them.
 - A record that is not on disk shows a grey cover, its `why` line and the folder name the matcher expects. An annotated record (`draft` or `checked`) carries "annotated". A heard record carries a plain dot.
 - Under the timeline sits a plain index: pairings, companion albums, concepts.
-- `views/stop.js` is a placeholder for `#/stop/<id>`: both records, their `why` lines, links to their albums, and the pairings that use either album.
+### The stop
+
+`views/stop.js` renders `#/stop/<id>` from `GET /api/timeline`, `GET /api/album/<id>` for both albums, and the analysis of both featured tracks. It reads top to bottom (`docs/ux-map.md`). An empty field hides its section; no placeholder sentence shows.
+
+- Layer 0: the classic's `question` and the two clips of its `pairing`, as two play buttons. It fills the first screen under the sticky bar. "Read on" scrolls to layer 1. A stop without a question shows its title and no full screen.
+- Layers 1 and 2: a card per record. Cover, label and year, title, artist, personnel (the record's, else the album's), `history`, `reception` ("At the time"), `importance` ("Why it matters"). A record with none of these texts shows its `why` line. The featured track is a listening strip: the canvas, play and pause, the section, the chorus grid with the click toggle, the current note, and "Open the track". The cousin card has the gap in years above it, `relation` ("The two records") under it, then "Also hear".
+- Under the cards: the `canon` line, then `returns` ("Heard before").
+- Layer 3: two doors. *Theory* (`#/stop/<id>/theory`) shows when the classic has an `essay` or either album has literature. *Pairing* opens the stop's pairing. The other pairings of both albums list under the doors.
+- Layer 4: both albums, each with its track list (the album view's `tracksHTML`).
+- At the end: the `links` of both records ("Find more") and the sources cited in the card texts, folded.
+- A record without an album YAML has no strip and says "Not on the drive." or "On the drive. Not annotated yet.". Without a classic album, layer 0 has no play buttons and says so.
+- `views/theory.js` renders `#/stop/<id>/theory`: the `essay`, its sources (open), and "What was written" for each album (the album view's `writtenHTML`). The back link opens the stop at its branch (`?at=branch`).
 
 ## Operations
 
@@ -279,7 +296,7 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - No test reads the real `content/`, `data/` or the music library. `/` and `/static` read the real `web/` files.
 - `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag and the atomic save.
 - `test_server.py` covers every route, the 404 paths, the audio types, the provenance pass-through and the editable-field filter of `POST /api/edit`.
-- `test_timeline.py` covers the records and eras loaders, the intro, folder matching, states, cousins, the sort order and the trace.
+- `test_timeline.py` covers the records and eras loaders, the intro, folder matching, states, cousins, the sort order, the trace, the citation reader and resolver, and the references in the timeline payload.
 - `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
 - `test_scaffold.py` covers the skeleton from file names, multi-disc sets, duplicate titles, the record id, and no overwrite.

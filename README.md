@@ -77,7 +77,8 @@ Then point the record in `content/records.yaml` at it (`album: <id>`, `featured:
 | Path | What |
 |---|---|
 | `/` | the timeline: classics on top, avant cousins below, eras between; overview toggle; index of pairings, companions, concepts |
-| `/#/stop/<id>` | a stop (placeholder): classic, cousin, their albums and pairings |
+| `/#/stop/<id>` | a stop: the question and its clips, the classic, its avant cousin, the doors to theory and the pairing, both albums |
+| `/#/stop/<id>/theory` | the stop's essay, its sources, and what was written about both albums |
 | `/#/album/<id>` | album page with intro, personnel, track list and "What was written" |
 | `/#/album/<id>/<track>?t=90` | listening view, optionally starting at a time |
 | `/#/pair/<id>` | pairing view |
@@ -129,7 +130,7 @@ next album.
   mbid: …                 # optional MusicBrainz release-group id for the cover
   also_hear: [our-man-in-jazz]      # ids, or {id, why}
   why: Same tenor saxophone …       # why to get it
-  # stop fields (docs/ux-map.md): question, history, personnel, reception, importance,
+  # stop fields (docs/ux-map.md): question, pairing, history, personnel, reception, importance,
   # relation, essay, canon, returns, links
 ```
 

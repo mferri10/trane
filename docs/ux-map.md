@@ -21,8 +21,8 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 | Route | Name | Data | Player | Status |
 |---|---|---|---|---|
 | `#/` | Timeline | `GET /api/timeline` (records, eras, `content/intro.md`) | Keeps playing | Built. Strip mode on a phone, overview on a desktop. A plain index of pairings, companions and concepts sits under it until stops and concept pages absorb them |
-| `#/stop/<classic-id>` | Stop | `GET /api/timeline` (record fields), `GET /api/album/<id>` for both albums | Question clips and the featured track play through the one player | Placeholder: both records, their `why` lines, album links and pairings. The layers are not built |
-| `#/stop/<classic-id>/theory` | Theory | Stop `essay`, `literature` of both albums from `GET /api/album/<id>` | Keeps playing | Not built |
+| `#/stop/<classic-id>` | Stop | `GET /api/timeline` (record fields, `refs`, `sources`), `GET /api/album/<id>` for both albums | Question clips and the featured tracks play through the one player | Built. Layers 0 to 4, canon line, returns, links out, sources. A stop without texts shows the reduced cards |
+| `#/stop/<classic-id>/theory` | Theory | Stop `essay` and `essay_refs`, `literature` of both albums from `GET /api/album/<id>` | Keeps playing | Built. Back opens the stop at its branch |
 | `#/pair/<id>` | Pairing | `content/pairings.yaml` via `GET /api/library` | Clip A or clip B, with start and end bounds, through the one player | Built |
 | `#/album/<id>` | Album | `GET /api/album/<id>` (with its `literature`) | Keeps playing | Built. "What was written" lists the album's excerpts, each with its citation and a link out (7, 8) |
 | `#/album/<id>/<track>?t=<s>` | Track | `GET /api/album/<id>`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built. The sticky bar hides here while this track is loaded |
@@ -44,7 +44,7 @@ A stop is one screen. It reads top to bottom. Nothing is locked (1).
 
 | Layer | Content | Fields |
 |---|---|---|
-| 0. Question | The pairing question and its two clips as two play buttons. Nothing else above the fold | `question` |
+| 0. Question | The stop question and the two clips of its pairing as two play buttons. Nothing else above the fold | `question`, `pairing` |
 | 1. Classic | Cover, title, year, personnel. History, reception, importance. The featured track as an embedded listening strip | `history`, `personnel`, `reception`, `importance`, `featured` |
 | 2. Avant cousin | The mirror card for the avant record. The relation to the classic. The gap in years. "Also hear" | same fields as layer 1, plus `cousin_of`, `relation`, `also_hear` |
 | 3. Branch | Two doors side by side. *Theory* opens `#/stop/<id>/theory`. *Pairing* opens `#/pair/<id>` | `essay` |
@@ -62,6 +62,7 @@ One entry per record. The classic carries the stop-level fields. Every text fiel
 | Field | On | Job | Limit |
 |---|---|---|---|
 | `question` | classic | The question the stop opens with. From the stop's pairing (1, 2) | One sentence, 20 words |
+| `pairing` | classic | The pairing whose two clips layer 0 plays, and which the Pairing door opens (2) | A pairing id |
 | `history` | each record | Who made it, where, when, under what conditions | One paragraph, 120 words |
 | `personnel` | each record | Who played, on what | List, from the session data |
 | `reception` | each record | What critics and players said at the time. Cited | Two sentences |
@@ -76,3 +77,5 @@ One entry per record. The classic carries the stop-level fields. Every text fiel
 | `links` | each record | Links out, each with a label and a kind (8) | List |
 
 No field holds a score, a quiz or a task for the listener (5, 11).
+
+A claim about a moment carries a time link: `[label](#/album/<album>/<track>?t=<s>)`. The label plays the moment in place; the arrow opens the track (6, 7). A time link sits only where a note or a timed excerpt already marks that moment.
