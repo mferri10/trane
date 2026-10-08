@@ -53,28 +53,43 @@
    url: "https://www.publishersweekly.com/pw/by-topic/authors/interviews/article/91417-sonny-rollins-saxophone-supreme-pw-talks-with-aidan-levy.html",
    note: "1 February 2023. Holley interviews Rollins's biographer."}
 
-# --- Wanted: books and texts not on hand (run `uv run python -m trane.sources wanted`) ---
+# --- Books and long texts on hand (files in ~/Books/trane/) ---
+# Page numbers in citations are the printed pages of the edition named in `note`, never PDF pages.
+# An EPUB has no printed pages: cite the chapter.
 - {id: rosenthal-1992-hardbop, author: David H. Rosenthal, title: "Hard Bop: Jazz and Black Music 1955–1965", publisher: Oxford University Press, year: 1992, kind: book,
-   note: "Marco's request, 2026-10-06. The hard bop classics and the road out of them."}
-- {id: wilmer-1977-serious, author: Valerie Wilmer, title: "As Serious As Your Life", publisher: Allison & Busby, year: 1977, kind: book,
-   note: "Ayler, Murray, Roach. Interviews with Albert and Don Ayler."}
-- {id: jost-1974-freejazz, author: Ekkehard Jost, title: "Free Jazz", publisher: Universal Edition, year: 1974, kind: book,
-   note: "A musical analysis chapter on Ayler."}
+   note: "Marco's request, 2026-10-06. Cited from the 1993 Oxford paperback; its pages match the 1992 edition."}
+- {id: wilmer-1977-serious, author: Valerie Wilmer, title: "As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977", publisher: Serpent's Tail, year: 1977, kind: book,
+   note: "First published 1977 by Allison & Busby. Cited from the Serpent's Tail Classics edition (2018)."}
+- {id: jost-1974-freejazz, author: Ekkehard Jost, title: "Free Jazz", publisher: Da Capo Press, year: 1974, kind: book,
+   note: "First published 1974 by Universal Edition, Graz. Cited from the Da Capo paperback (1994)."}
 - {id: litweiler-1984-freedom, author: John Litweiler, title: "The Freedom Principle: Jazz After 1958", publisher: William Morrow, year: 1984, kind: book}
-- {id: koloda-2022-holyghost, author: Richard Koloda, title: "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler", publisher: Jawbone Press, year: 2022, kind: book}
-- {id: haines-1965-spiritual, author: Paul Haines, title: "Spiritual Unity", year: 1965, kind: liner,
-   note: "The original ESP-Disk liner notes."}
-- {id: baraka-1967-changing, author: Amiri Baraka (LeRoi Jones), title: "The Changing Same (R&B and New Black Music)", in: Black Music, year: 1967, kind: chapter}
+- {id: koloda-2022-holyghost, author: Richard Koloda, title: "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler", publisher: Jawbone Press, year: 2022, kind: book,
+   note: "EPUB: cited by chapter."}
+- {id: baraka-1967-changing, author: Amiri Baraka (LeRoi Jones), title: "The Changing Same (R&B and New Black Music)", in: Black Music, year: 1967, kind: chapter,
+   note: "Cited from the Akashic reprint of Black Music (2010), EPUB."}
 - {id: michaelsen-2013-interaction, author: Garrett Michaelsen, title: "Analyzing Musical Interaction in Jazz Improvisations of the 1960s", year: 2013, kind: article,
-   note: "Indiana University dissertation. Analyses Peacock and Murray on Spiritual Unity. ProQuest."}
+   note: "Indiana University dissertation. Analyses Peacock and Murray on Spiritual Unity."}
 - {id: schuller-1958-rollins, author: Gunther Schuller, title: "Sonny Rollins and the Challenge of Thematic Improvisation", in: The Jazz Review, year: 1958, kind: article,
-   note: "Vol. 1 No. 1, November 1958. Reprinted in Schuller, Musings (1986). The jazzstudiesonline PDF is a scan with no text layer: needs OCR or a text copy."}
+   note: "Vol. 1 No. 1, November 1958. Reprinted in Schuller, Musings (1986). Stored from an OCR of the scan. Printed Jazz Review page = PDF page + 5 (PDF p. 3 is p. 8)."}
 - {id: givan-2014-full, author: Benjamin Givan, title: "Gunther Schuller and the Challenge of Sonny Rollins (full text)", in: Journal of the American Musicological Society, year: 2014, kind: article,
-   url: "https://doi.org/10.1525/jams.2014.67.1.167", note: "The full argument against Schuller, with timed transcriptions. UC Press / JSTOR."}
-- {id: levy-2022-colossus, author: Aidan Levy, title: "Saxophone Colossus: The Life and Music of Sonny Rollins", publisher: Hachette, year: 2022, kind: book,
-   note: "The session of 22 June 1956, from 200+ interviews."}
-- {id: blumenthal-2010-portrait, author: Bob Blumenthal and John Abbott, title: "Saxophone Colossus: A Portrait of Sonny Rollins", publisher: Abrams, year: 2010, kind: book,
-   note: "Five essays named after the five tracks of the album."}
-- {id: nisenson-2000-opensky, author: Eric Nisenson, title: "Open Sky: Sonny Rollins and His World of Improvisation", publisher: St. Martin's Press, year: 2000, kind: book}
+   url: "https://doi.org/10.1525/jams.2014.67.1.167", note: "67/1, pp. 167–237. The full argument against Schuller, with timed transcriptions."}
+- {id: levy-2022-colossus, author: Aidan Levy, title: "Saxophone Colossus: The Life and Music of Sonny Rollins", publisher: Hachette Books, year: 2022, kind: book,
+   note: "The session of 22 June 1956, from 200+ interviews. EPUB: cited by chapter."}
+- {id: nisenson-2000-opensky, author: Eric Nisenson, title: "Open Sky: Sonny Rollins and His World of Improvisation", publisher: Da Capo Press, year: 2000, kind: book,
+   note: "First published 2000 by St. Martin's Press. Cited from the Da Capo edition (2000)."}
+
+# --- General histories: the intro and the eras (trane-a18) ---
+- {id: gioia-2011-history, author: Ted Gioia, title: "The History of Jazz", publisher: Oxford University Press, year: 2011, kind: book,
+   note: "Second edition. First edition 1997."}
+- {id: deveaux-2009-jazz, author: Scott DeVeaux and Gary Giddins, title: "Jazz", publisher: W. W. Norton, year: 2009, kind: book,
+   note: "First edition."}
+- {id: baraka-1963-blues, author: Amiri Baraka (LeRoi Jones), title: "Blues People: Negro Music in White America", publisher: William Morrow, year: 1963, kind: book,
+   note: "Cited from the Payback Press edition (Edinburgh, 1995); the text is the 1963 text."}
+- {id: deveaux-1991-constructing, author: Scott DeVeaux, title: "Constructing the Jazz Tradition: Jazz Historiography", in: Black American Literature Forum, year: 1991, kind: article,
+   url: "https://doi.org/10.2307/3041812", note: "Vol. 25 No. 3, pp. 525–560."}
+
+# --- Wanted: not on hand (run `uv run python -m trane.sources wanted`). Optional, Marco 2026-10-07. ---
+- {id: haines-1965-spiritual, author: Paul Haines, title: "Spiritual Unity", year: 1965, kind: liner,
+   note: "The original ESP-Disk liner notes. Optional."}
 - {id: prestige-1957-colossus, author: Ira Gitler (attributed), title: "Saxophone Colossus", year: 1957, kind: liner,
-   note: "Original liner notes, Prestige 7079. The author is not verified. No transcription found."}
+   note: "Original liner notes, Prestige 7079. The author is not verified. No transcription found. Optional."}
