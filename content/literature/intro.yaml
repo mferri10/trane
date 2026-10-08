@@ -1,0 +1,50 @@
+# Quotes in the intro (content/intro.md). Same fields as an album file, no track or t.
+# Every quote is verified against data/sources/<source>.txt.
+
+- id: sublette-congo-square
+  source: gioia-2011-history
+  page: p. 4
+  quote: "but to play a hand drum in 1819 in the United States, where overt manifestations of Africanness had elsewhere been so thoroughly, deliberately erased, was a tremendous act of will, memory and resistance."
+  why: Ned Sublette, quoted by Gioia, on what the Congo Square dances meant.
+
+- id: gioia-africanization
+  source: gioia-2011-history
+  page: p. 5
+  quote: "the Americanization of African music had already begun, and with it came the Africanization of American music"
+  why: Gioia's name for the two-way mixing that made jazz.
+
+- id: baraka-americans
+  source: baraka-1963-blues
+  page: p. 12
+  quote: "most of the black people who were freed from formal slavery in 1865 were not Africans. They were Americans."
+  why: Baraka on the change from African captives to Americans.
+
+- id: baraka-captives
+  source: baraka-1963-blues
+  page: p. 17
+  quote: "It is a native American music, the product of the black man in this country: or to put it more exactly the way I have come to think about it, blues could not exist if the African captives had not become American captives."
+  why: Baraka's definition of where the blues comes from.
+
+- id: dg-african-american-music
+  source: deveaux-2009-jazz
+  page: p. 54
+  quote: "We must therefore make the following simple but provocative assertion: Jazz is an African American music."
+  why: DeVeaux and Giddins state the premise, then define it as ethnicity, not race.
+
+- id: deveaux-succession
+  source: deveaux-1991-constructing
+  page: p. 525
+  quote: "After an obligatory nod to African origins and ragtime antecedents, the music is shown to move through a succession of styles or periods, each with a conveniently distinctive label and time period"
+  why: DeVeaux on the textbook shape of jazz history, the shape of this timeline.
+
+- id: deveaux-construction
+  source: deveaux-1991-constructing
+  page: p. 531
+  quote: "the idea of the \"Jazz tradition\" is a construction of relatively recent vintage, an overarching narrative that has crowded out other possible interpretations"
+  why: "The point the intro makes once: the history is a construction."
+
+- id: levy-another-date
+  source: levy-2022-colossus
+  page: chapter 16
+  quote: "It was just another record date, you know?"
+  why: Rollins on the day of the first stop.
