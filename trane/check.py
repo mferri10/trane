@@ -196,6 +196,41 @@ def check_eras(eras, out):
     for e in eras:
         if e["to"] is not None and e["from"] > e["to"]:
             out.append(f"era {e['id']}: from {e['from']} is after to {e['to']}")
+        for field in ("places", "people"):
+            check_era_entries(e["id"], field, e[field], out)
+        if not isinstance(e["sources"], list):
+            out.append(f"era {e['id']} sources: must be a list")
+        else:
+            for n, s in enumerate(e["sources"], 1):
+                if not isinstance(s, str) or not s.strip():
+                    out.append(f"era {e['id']} sources {n}: must be a non-empty citation line")
+
+
+ERA_ENTRY_KEYS = ("name", "url", "note")
+
+
+def check_era_entries(era_id, field, entries, out):
+    """Places and people: a string, or {name, url, note}. A stray key is usually an unquoted comma in a flow map."""
+    if not isinstance(entries, list):
+        out.append(f"era {era_id} {field}: must be a list")
+        return
+    for n, x in enumerate(entries, 1):
+        where = f"era {era_id} {field} {n}"
+        if isinstance(x, str):
+            if not x.strip():
+                out.append(f"{where}: empty entry")
+            continue
+        if not isinstance(x, dict):
+            out.append(f"{where}: must be a string or a mapping of {', '.join(ERA_ENTRY_KEYS)}")
+            continue
+        for k in x:
+            if k not in ERA_ENTRY_KEYS:
+                out.append(f"{where}: unknown key {k!r} (an unquoted comma in a flow map?)")
+        if not isinstance(x.get("name"), str) or not x["name"].strip():
+            out.append(f"{where}: name is empty")
+        url = x.get("url")
+        if url is not None and not (isinstance(url, str) and url.startswith(("http://", "https://"))):
+            out.append(f"{where}: url {url!r} must start with http:// or https://")
 
 
 def check_sources(srcs, out):

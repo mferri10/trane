@@ -73,6 +73,16 @@ def test_main_exit_code(clean, capsys):
         ("records.yaml", "album: beta,", "", "album beta: no record in records.yaml points to it, so the timeline cannot show it"),
         ("eras.yaml", "from: 1960, title", "from: 1960, to: 1900, title", "era late: from 1960 is after to 1900"),
         ("eras.yaml", "id: late", "id: early", "eras: duplicate id 'early'"),
+        ("eras.yaml", "title: Late}", "title: Late, places: [{name: Savoy Ballroom, Harlem, url: 'https://x.org'}]}",
+         "era late places 1: unknown key 'Harlem' (an unquoted comma in a flow map?)"),
+        ("eras.yaml", "title: Late}", "title: Late, people: [{note: Drums.}]}", "era late people 1: name is empty"),
+        ("eras.yaml", "title: Late}", "title: Late, places: [{name: Savoy, url: savoy.org}]}",
+         "era late places 1: url 'savoy.org' must start with http:// or https://"),
+        ("eras.yaml", "title: Late}", "title: Late, people: [7]}", "era late people 1: must be a string or a mapping of name, url, note"),
+        ("eras.yaml", "title: Late}", "title: Late, places: [' ']}", "era late places 1: empty entry"),
+        ("eras.yaml", "title: Late}", "title: Late, places: Savoy}", "era late places: must be a list"),
+        ("eras.yaml", "title: Late}", "title: Late, sources: ['']}", "era late sources 1: must be a non-empty citation line"),
+        ("eras.yaml", "title: Late}", "title: Late, sources: Gioia}", "era late sources: must be a list"),
     ],
 )
 def test_problem(clean, name, old, new, expected):
@@ -149,3 +159,10 @@ def test_concepts(clean, old, new, expected):
         assert found == []
     else:
         assert expected in found
+
+
+def test_era_places_and_people_in_both_forms_pass(clean):
+    edit(clean, "eras.yaml", "title: Late}",
+         "title: Late, places: [{name: 'Savoy Ballroom, Harlem', url: 'https://en.wikipedia.org/wiki/Savoy_Ballroom', note: Dances.}, Minton's],"
+         " people: [{name: Max Roach, note: Drums.}], sources: ['Gioia, *The History of Jazz* (2011).']}")
+    assert not [p for p in check.problems() if p.startswith("era")]
