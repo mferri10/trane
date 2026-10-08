@@ -1,12 +1,169 @@
 # Spans of jazz history between the stops. Schema from trane-a18:
 # id, from, to (empty = open), title, short (one line), body (at most 150 words),
 # places (venues, scenes, labels, each with a link), people (one line each), sources.
-# Only the titles and years are written so far.
+# Citations are author-date with printed pages (content/sources.yaml has the editions).
+# A direct quote in a body is also an excerpt in content/literature/eras.yaml.
 
-- {id: new-orleans-chicago, from: 1917, to: 1929, title: New Orleans and Chicago}
-- {id: swing, from: 1930, to: 1944, title: Swing}
-- {id: bebop, from: 1945, to: 1954, title: Bebop}
-- {id: hard-bop, from: 1955, to: 1958, title: "Hard bop, cool and Monk"}
-- {id: "1959", from: 1959, to: 1959, title: "1959"}
-- {id: new-thing, from: 1960, to: 1964, title: The New Thing}
-- {id: spiritual, from: 1965, title: Spiritual and after}
+- id: new-orleans-chicago
+  from: 1917
+  to: 1929
+  title: New Orleans and Chicago
+  short: New Orleans music goes north, and onto records.
+  body: |
+    In New Orleans, bands played parades by day and dance halls by night. By 1905 the cornetist Buddy Bolden led the band everyone remembered. No recording of him survives (DeVeaux and Giddins 2009, p. 86). From later records we can rebuild the style: cornet, clarinet and trombone improvise all at once over a steady four-beat pulse (pp. 87–88).
+
+    The first jazz records came in 1917, from a white New Orleans group, the Original Dixieland Jazz Band, after a sensation at a New York restaurant (p. 90). The Black musicians went north with the Great Migration, as Southerners left sharecropping, segregation and lynching for Northern cities (pp. 88–89). In 1922 King Oliver's Creole Jazz Band played Lincoln Gardens in Chicago, with the young Louis Armstrong on second cornet (pp. 100–101). Armstrong then turned jazz toward "the achievements of exceptional individuals" (p. 49).
+  places:
+    - {name: Storyville, New Orleans, url: "https://en.wikipedia.org/wiki/Storyville", note: "The district closed in 1917. A myth ties jazz to its brothels; most jazz work was at parades, parks and dances (DeVeaux and Giddins 2009, p. 87)."}
+    - {name: Lincoln Gardens, Chicago, url: "https://en.wikipedia.org/wiki/Lincoln_Gardens", note: "South Side dance hall for a thousand dancers. King Oliver's band from 1922 (DeVeaux and Giddins 2009, pp. 100–101)."}
+    - {name: Gennett Records, Richmond, Indiana, url: "https://en.wikipedia.org/wiki/Gennett_Records", note: "A piano maker's label, next to the railway tracks. Oliver and Jelly Roll Morton recorded there in 1923 (DeVeaux and Giddins 2009, pp. 94, 100–102)."}
+    - {name: Original Dixieland Jazz Band, url: "https://en.wikipedia.org/wiki/Original_Dixieland_Jass_Band", note: "The first jazz records, for Victor, 1917 (DeVeaux and Giddins 2009, p. 90)."}
+  people:
+    - {name: Buddy Bolden, note: "Cornet. The New Orleans bandleader the old-timers remembered (DeVeaux and Giddins 2009, p. 86)."}
+    - {name: Freddie Keppard, note: "Cornet. Took a New Orleans band on tour before 1917, and refused to record in 1916 (DeVeaux and Giddins 2009, pp. 89–90)."}
+    - {name: Jelly Roll Morton, note: "Piano, composer. Recorded at Gennett in July 1923 with the New Orleans Rhythm Kings (DeVeaux and Giddins 2009, p. 94)."}
+    - {name: King Oliver, note: "Cornet. Led the Creole Jazz Band at Lincoln Gardens; first records in April 1923 (DeVeaux and Giddins 2009, pp. 100–102)."}
+    - {name: Louis Armstrong, note: "Cornet, trumpet, voice. Oliver's second cornet from 1922; the Hot Five and Hot Seven records, 1925–28 (DeVeaux and Giddins 2009, p. 3; Gioia 2011, p. 57)."}
+    - {name: Sidney Bechet, note: "Clarinet, soprano saxophone. For a short while he seemed Armstrong's equal as an improviser (Gioia 2011, p. 54)."}
+  sources:
+    - "Scott DeVeaux and Gary Giddins, *Jazz* (Norton, 2009), pp. 49, 79–109."
+    - "Ted Gioia, *The History of Jazz*, 2nd ed. (Oxford, 2011), chapters 2–3."
+
+- id: swing
+  from: 1930
+  to: 1944
+  title: Swing
+  short: Big bands, and a dance music for the whole country.
+  body: |
+    Two events bound swing: the Depression, which began with the crash of October 1929, and the Second World War (DeVeaux and Giddins 2009, pp. 169–70). It was big-band dance music, with sections of trumpets, saxophones and trombones over a steady four-beat groove. It was also the first teenagers' music in American history (pp. 169–70, 172). The dances came from the floor of the Savoy Ballroom in Harlem, open since 1926 (p. 172).
+
+    In August 1935 Benny Goodman's band, playing arrangements by Black arrangers such as Fletcher Henderson, found its audience at the Palomar in Los Angeles (p. 178). In 1936 Count Basie brought his band from the tiny Reno Club in Kansas City to New York (pp. 164, 204, 208). Swing came out of Black dance halls, but most of the money went to white bands, and many Black musicians felt the music had been "stolen" from them (p. 171).
+  places:
+    - {name: Savoy Ballroom, Harlem, url: "https://en.wikipedia.org/wiki/Savoy_Ballroom", note: "Opened 1926, a whole city block. The swing dance style came from its floor (DeVeaux and Giddins 2009, p. 172)."}
+    - {name: Palomar Ballroom, Los Angeles, url: "https://en.wikipedia.org/wiki/Palomar_Ballroom", note: "Where Goodman's band found its audience, August 1935 (DeVeaux and Giddins 2009, p. 178)."}
+    - {name: Kansas City and the Reno Club, url: "https://en.wikipedia.org/wiki/Kansas_City_jazz", note: "Basie's band in a saloon so small that the bassist sometimes sat outside the window (DeVeaux and Giddins 2009, p. 204)."}
+    - {name: Carnegie Hall, New York, url: "https://en.wikipedia.org/wiki/Carnegie_Hall", note: "Goodman brought jazz there in January 1938 (DeVeaux and Giddins 2009, p. 179)."}
+    - {name: 52nd Street, New York, url: "https://en.wikipedia.org/wiki/52nd_Street_(Manhattan)", note: "A street of small jazz clubs from 1936 (DeVeaux and Giddins 2009, p. 164)."}
+  people:
+    - {name: Fletcher Henderson, note: "Bandleader, arranger. Wrote much of the book that made Goodman a star (DeVeaux and Giddins 2009, p. 178)."}
+    - {name: Benny Goodman, note: "Clarinet, bandleader. His 1935 success launched the swing boom (DeVeaux and Giddins 2009, p. 178)."}
+    - {name: Count Basie, note: "Piano, bandleader. From the Reno Club in Kansas City to New York in 1936 (DeVeaux and Giddins 2009, pp. 164, 208)."}
+    - {name: Duke Ellington, note: "Composer, piano, bandleader. Kept working through the Depression when most could not (DeVeaux and Giddins 2009, p. 177)."}
+    - {name: Coleman Hawkins, note: "Tenor saxophone. His *Body and Soul* (1939) showed improvisers how to use dense chromatic harmony (DeVeaux and Giddins 2009, pp. 230, 282)."}
+    - {name: Roy Eldridge, note: "Trumpet. A Black soloist in white bands, refused rooms and even entry to his own dances (DeVeaux and Giddins 2009, p. 171)."}
+  sources:
+    - "Scott DeVeaux and Gary Giddins, *Jazz* (Norton, 2009), pp. 164–225, 282."
+
+- id: bebop
+  from: 1945
+  to: 1954
+  title: Bebop
+  short: Small bands, fast tempos, a music to listen to.
+  body: |
+    In the mid-1940s jazz left the dance halls for small clubs. Bebop was combo music with fast tunes, dense harmony and virtuoso solos, for a small audience of fans (DeVeaux and Giddins 2009, p. 279). It grew out of the after-hours jam sessions of swing musicians, above all at Minton's Playhouse on 118th Street in Harlem, open from 1940. There the drummer Kenny Clarke moved the beat from the bass drum to the ride cymbal, and Charlie Parker and other young players jammed (pp. 280–82). Race and money pushed too. Black bands were kept out of the best radio and hotel jobs and sent on the road through the Jim Crow South. The younger players turned to the jam sessions (p. 283). Historians still argue whether bebop was a revolution or an evolution from swing (pp. 279–80).
+  places:
+    - {name: "Minton's Playhouse, Harlem", url: "https://en.wikipedia.org/wiki/Minton%27s_Playhouse", note: "Jam sessions from 1940 with Kenny Clarke and Thelonious Monk in the house band (DeVeaux and Giddins 2009, pp. 264, 281)."}
+    - {name: 52nd Street, New York, url: "https://en.wikipedia.org/wiki/52nd_Street_(Manhattan)", note: "Swing Street. Dizzy Gillespie's band played there in 1944 (DeVeaux and Giddins 2009, p. 274)."}
+    - {name: Birdland, New York, url: "https://en.wikipedia.org/wiki/Birdland_(New_York_jazz_club)", note: "Opened 1949, named after Charlie Parker (DeVeaux and Giddins 2009, p. 275)."}
+    - {name: Massey Hall, Toronto, url: "https://en.wikipedia.org/wiki/Massey_Hall", note: "The 1953 concert with Parker, Gillespie, Bud Powell, Charles Mingus and Max Roach (DeVeaux and Giddins 2009, p. 354)."}
+  people:
+    - {name: Charlie Parker, note: "Alto saxophone. In 1949 he called bebop something entirely separate from the jazz before it (DeVeaux and Giddins 2009, p. 279)."}
+    - {name: Dizzy Gillespie, note: "Trumpet, bandleader. Showman, and a guide to the new harmonies (DeVeaux and Giddins 2009, pp. 282, 309)."}
+    - {name: Kenny Clarke, note: "Drums. Moved the pulse to the ride cymbal; fired by Teddy Hill in 1940 for it (DeVeaux and Giddins 2009, p. 281)."}
+    - {name: Thelonious Monk, note: "Piano, composer. In the Minton's house band (DeVeaux and Giddins 2009, p. 264)."}
+    - {name: Bud Powell, note: "Piano. The king of bebop piano from 1945 to 1953 (Rosenthal 1992, p. 20)."}
+    - {name: Max Roach, note: "Drums. Found in Clarke's playing what he needed for a modern style (DeVeaux and Giddins 2009, p. 281)."}
+  sources:
+    - "Scott DeVeaux and Gary Giddins, *Jazz* (Norton, 2009), pp. 264, 274–307, 354."
+    - "David H. Rosenthal, *Hard Bop* (Oxford, 1992), p. 20."
+
+- id: hard-bop
+  from: 1955
+  to: 1958
+  title: "Hard bop, cool and Monk"
+  short: Bebop splits into schools.
+  body: |
+    After bebop, critics began to speak of jazz in schools (DeVeaux and Giddins 2009, p. 309). Cool jazz aimed for a light sound. Hard bop, the East Coast answer, wanted a heavy, dark, impassioned one, with the tenor saxophone in front and drummers driving the soloists. Many of its players came to New York from Detroit and Philadelphia (pp. 323–24). The long-playing record let solos run long, and independent labels such as Blue Note, Prestige, Savoy and Riverside recorded what the major labels would not (p. 325; Rosenthal 1992, p. 7). The Jazz Messengers of Art Blakey and Horace Silver, formed at the end of 1954, stressed "swing, emotional openness, and receptivity to older black musical traditions" (Rosenthal 1992, p. 37). In 1957 Thelonious Monk began six months at the Five Spot, with John Coltrane on tenor saxophone (DeVeaux and Giddins 2009, p. 346).
+  places:
+    - {name: Blue Note Records, url: "https://en.wikipedia.org/wiki/Blue_Note_Records", note: "One of the four New York independents of hard bop (Rosenthal 1992, p. 7)."}
+    - {name: Prestige Records, url: "https://en.wikipedia.org/wiki/Prestige_Records", note: "Bob Weinstock's label. He came to the *Saxophone Colossus* session (Rosenthal 1992, p. 7; Levy 2022, ch. 16)."}
+    - {name: Riverside Records, url: "https://en.wikipedia.org/wiki/Riverside_Records", note: "One of the four New York independents. Monk's *Brilliant Corners* (1956) came out on it (Rosenthal 1992, p. 7; DeVeaux and Giddins 2009, p. 369)."}
+    - {name: "Van Gelder Studio, Hackensack", url: "https://en.wikipedia.org/wiki/Van_Gelder_Studio", note: "Rudy Van Gelder's studio, where *Saxophone Colossus* was recorded (Levy 2022, ch. 16)."}
+    - {name: Five Spot Café, New York, url: "https://en.wikipedia.org/wiki/Five_Spot_Caf%C3%A9", note: "Monk's six-month residency with Coltrane, 1957 (DeVeaux and Giddins 2009, p. 346)."}
+  people:
+    - {name: Art Blakey, note: "Drums. The central figure of hard bop (DeVeaux and Giddins 2009, p. 325)."}
+    - {name: Horace Silver, note: "Piano, composer. His rule was \"meaningful simplicity\" (Rosenthal 1992, p. 36)."}
+    - {name: Clifford Brown, note: "Trumpet. Co-led a quintet with Max Roach; killed in a car crash on 27 June 1956 (Levy 2022, ch. 17)."}
+    - {name: Sonny Rollins, note: "Tenor saxophone. Back from a self-imposed exile at the end of 1955 (Rosenthal 1992, p. 34)."}
+    - {name: Miles Davis, note: "Trumpet. Helped turn jazz from cool to hard with *Walkin'* in 1954 (DeVeaux and Giddins 2009, p. 323)."}
+    - {name: Thelonious Monk, note: "Piano, composer. The Five Spot residency of 1957 (DeVeaux and Giddins 2009, p. 346)."}
+  sources:
+    - "Scott DeVeaux and Gary Giddins, *Jazz* (Norton, 2009), pp. 309–25, 346."
+    - "David H. Rosenthal, *Hard Bop: Jazz and Black Music 1955–1965* (Oxford, 1992), pp. 7, 34–37."
+
+- id: "1959"
+  from: 1959
+  to: 1959
+  title: "1959"
+  short: One year, several new directions at once.
+  body: |
+    By 1959, DeVeaux and Giddins write, jazz had been fixed for fifteen years on chromatic harmony, and soloing had become like running hurdles (DeVeaux and Giddins 2009, p. 377). On *Kind of Blue* Miles Davis cleared the hurdles: fewer chords, scales (modes) in place of harmonies. It became one of the best-selling jazz albums of all time (p. 377). Charles Mingus recorded *Mingus Ah Um* for Columbia (p. 357). Dave Brubeck's *Time Out* made hits of unusual meters (p. 323). In New York, Ornette Coleman's long engagement at the Five Spot divided the jazz world. Leonard Bernstein and Gunther Schuller called him a genius; Miles Davis and Charles Mingus scoffed (p. 410). Sonny Rollins stopped performing for more than two years to practise (p. 334). A span of one year is this app's choice. The books place these records inside the late 1950s.
+  places:
+    - {name: Five Spot Café, New York, url: "https://en.wikipedia.org/wiki/Five_Spot_Caf%C3%A9", note: "Ornette Coleman's long engagement, 1959 (DeVeaux and Giddins 2009, p. 410)."}
+    - {name: Atlantic Records, url: "https://en.wikipedia.org/wiki/Atlantic_Records", note: "Coleman's six Atlantic albums, 1959–61 (DeVeaux and Giddins 2009, p. 411)."}
+  people:
+    - {name: Miles Davis, note: "Trumpet. *Kind of Blue* (DeVeaux and Giddins 2009, p. 377)."}
+    - {name: Bill Evans, note: "Piano on *Kind of Blue* (DeVeaux and Giddins 2009, p. 377)."}
+    - {name: John Coltrane, note: "Tenor saxophone on *Kind of Blue*, filling every scale with intensity (DeVeaux and Giddins 2009, p. 377)."}
+    - {name: Charles Mingus, note: "Bass, composer. *Mingus Ah Um* (DeVeaux and Giddins 2009, p. 357)."}
+    - {name: Ornette Coleman, note: "Alto saxophone. Came to New York from Los Angeles in 1959 (DeVeaux and Giddins 2009, pp. 410–11)."}
+    - {name: Dave Brubeck, note: "Piano. *Time Out*, in 5/4 and 9/4 (DeVeaux and Giddins 2009, p. 323)."}
+  sources:
+    - "Scott DeVeaux and Gary Giddins, *Jazz* (Norton, 2009), pp. 323, 334, 357, 377, 410–11."
+
+- id: new-thing
+  from: 1960
+  to: 1964
+  title: The New Thing
+  short: Free jazz, under many names.
+  body: |
+    The new music had many names, few of them neutral: anti-jazz, free jazz (after Coleman's 1961 album), Black Music, the new thing, fire music (DeVeaux and Giddins 2009, p. 409). It dropped the steady dance beat for an ambiguous pulse, and chord patterns for harmony found in the moment (p. 410). Ornette Coleman, Cecil Taylor and John Coltrane came at it from very different angles (p. 409). For Litweiler, the new Black self-awareness of the civil rights years ran under the whole revolution (Litweiler 1984, p. 130). Work was scarce, so musicians made their own. In October 1964 the trumpeter Bill Dixon put on the October Revolution in Jazz at the Cellar Café on West 96th Street. The Jazz Composers Guild grew out of it (Wilmer 1977, pp. 287–88). That July, Albert Ayler had recorded *Spiritual Unity* for ESP-Disk (Koloda 2022, ch. 9).
+  places:
+    - {name: Five Spot Café, New York, url: "https://en.wikipedia.org/wiki/Five_Spot_Caf%C3%A9", note: "Cecil Taylor played there in 1956, Coleman in 1959 (DeVeaux and Giddins 2009, pp. 402–3)."}
+    - {name: "October Revolution in Jazz, Cellar Café", url: "https://en.wikipedia.org/wiki/October_Revolution_in_Jazz", note: "Bill Dixon's festival of new players, October 1964 (Wilmer 1977, pp. 287–88)."}
+    - {name: Jazz Composers Guild, url: "https://en.wikipedia.org/wiki/Jazz_Composers_Guild", note: "Concerts at Judson Hall, then weekly in a loft above the Village Vanguard (Litweiler 1984, p. 139)."}
+    - {name: ESP-Disk, url: "https://en.wikipedia.org/wiki/ESP-Disk", note: "Bernard Stollman's label. *Spiritual Unity* is ESP 1002 (Koloda 2022, ch. 9)."}
+  people:
+    - {name: Ornette Coleman, note: "Alto saxophone. *Free Jazz*, 1961, with a Jackson Pollock on the cover (DeVeaux and Giddins 2009, p. 409)."}
+    - {name: Cecil Taylor, note: "Piano. His *Jazz Advance* (1956) gave the music the name that stuck (DeVeaux and Giddins 2009, p. 409)."}
+    - {name: Eric Dolphy, note: "Alto saxophone, bass clarinet, flute. Joined the small avant-garde at the end of 1959 (Litweiler 1984, p. 59)."}
+    - {name: John Coltrane, note: "Tenor and soprano saxophone. Already a leading voice when the free players arrived (Litweiler 1984, p. 59)."}
+    - {name: Archie Shepp, note: "Tenor saxophone, playwright. A voice of the New York underground (Litweiler 1984, p. 131)."}
+    - {name: Bill Dixon, note: "Trumpet, composer. Organised the October Revolution and the Jazz Composers Guild (Wilmer 1977, p. 288)."}
+  sources:
+    - "Scott DeVeaux and Gary Giddins, *Jazz* (Norton, 2009), pp. 402–11."
+    - "John Litweiler, *The Freedom Principle* (Morrow, 1984), pp. 59, 130–39."
+    - "Valerie Wilmer, *As Serious As Your Life* (1977; Serpent's Tail, 2018), pp. 287–88."
+    - "Richard Koloda, *Holy Ghost* (Jawbone, 2022), chapter 9."
+
+- id: spiritual
+  from: 1965
+  title: Spiritual and after
+  short: Prayer, community, and institutions run by musicians.
+  body: |
+    In December 1964 John Coltrane recorded *A Love Supreme*, a suite about his spiritual awakening of 1957 (Litweiler 1984, p. 98). In 1965 he recorded *Ascension*, with ten musicians improvising (DeVeaux and Giddins 2009, p. 392). For Albert Ayler, Coltrane's was "spiritual music", his way of "getting closer and closer to the Creator" (Wilmer 1977, p. 33). After Coltrane, Archie Shepp and Pharoah Sanders took his hypnotic process further (Wilmer 1977, p. 36). Musicians also built their own institutions. In May 1965 musicians in Chicago chartered the Association for the Advancement of Creative Musicians (AACM), a cooperative to produce their own concerts (Litweiler 1984, p. 173). LeRoi Jones's Black Arts group took the new music into the streets of Harlem (Wilmer 1977, p. 295). The span stays open. This is where the app's own question begins.
+  places:
+    - {name: "AACM, Chicago", url: "https://en.wikipedia.org/wiki/Association_for_the_Advancement_of_Creative_Musicians", note: "Chartered as a nonprofit in May 1965 (Litweiler 1984, p. 173)."}
+    - {name: "Black Arts Movement, Harlem", url: "https://en.wikipedia.org/wiki/Black_Arts_Movement", note: "LeRoi Jones's group played the new music in the street (Wilmer 1977, p. 295)."}
+    - {name: Impulse! Records, url: "https://en.wikipedia.org/wiki/Impulse!_Records", note: "Coltrane's label. He urged its producer to record the new players (Litweiler 1984, p. 99)."}
+  people:
+    - {name: John Coltrane, note: "Tenor and soprano saxophone. *A Love Supreme*, 1964; *Ascension*, 1965 (Litweiler 1984, p. 98; DeVeaux and Giddins 2009, p. 392)."}
+    - {name: Alice Coltrane, note: "Piano, later harp. Replaced McCoy Tyner in Coltrane's band in 1966 (Litweiler 1984, p. 101)."}
+    - {name: Pharoah Sanders, note: "Tenor saxophone. Took the trance-like process further after Coltrane (Wilmer 1977, p. 36)."}
+    - {name: Albert Ayler, note: "Tenor saxophone. Heard Coltrane's music as spiritual music (Wilmer 1977, p. 33)."}
+    - {name: Muhal Richard Abrams, note: "Piano, composer. Led the Experimental Band that became the AACM (Litweiler 1984, pp. 173, 181)."}
+    - {name: Amiri Baraka (LeRoi Jones), note: "Poet, critic. *Blues People* (1963), *Black Music* (1967), the Black Arts group (Wilmer 1977, p. 295)."}
+  sources:
+    - "John Litweiler, *The Freedom Principle* (Morrow, 1984), pp. 98–103, 173, 181."
+    - "Valerie Wilmer, *As Serious As Your Life* (1977; Serpent's Tail, 2018), pp. 33–36, 295."
+    - "Scott DeVeaux and Gary Giddins, *Jazz* (Norton, 2009), p. 392."

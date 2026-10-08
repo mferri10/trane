@@ -1,0 +1,37 @@
+# Quotes in the era texts (content/eras.yaml). Same fields as an album file, no track or t.
+# `era` names the era. Every quote is verified against data/sources/<source>.txt.
+
+- id: dg-exceptional-individuals
+  source: deveaux-2009-jazz
+  page: p. 49
+  quote: "Armstrong transformed jazz from a provincial African American folk music into an art focused less on community tradition than on the achievements of exceptional individuals."
+  why: The shift from the New Orleans ensemble to the soloist, in one sentence.
+  era: new-orleans-chicago
+
+- id: dg-stolen
+  source: deveaux-2009-jazz
+  page: p. 171
+  quote: "As most of the money from swing went into white pockets, many black musicians felt that the music had been “stolen” from them—a feeling that would later help fuel the musical revolution known as bebop."
+  why: Who swing paid, and how Black musicians felt about it.
+  era: swing
+
+- id: rosenthal-messengers
+  source: rosenthal-1992-hardbop
+  page: p. 37
+  quote: "This cooperative unit, which was to stay together with its original personnel for nearly two years, emphasized swing, emotional openness, and receptivity to older black musical traditions."
+  why: What the first Jazz Messengers stood for.
+  era: hard-bop
+
+- id: rosenthal-meaningful-simplicity
+  source: rosenthal-1992-hardbop
+  page: p. 36
+  quote: "Of these, \"meaningful simplicity\" is by far the most significant."
+  why: Horace Silver's own rule for composing, as Rosenthal weighs it.
+  era: hard-bop
+
+- id: ayler-spiritual-music
+  source: wilmer-1977-serious
+  page: p. 33
+  quote: "That's why I regard the music he played as spiritual music — John’s way of getting closer and closer to the Creator."
+  why: Albert Ayler on Coltrane's music.
+  era: spiritual
