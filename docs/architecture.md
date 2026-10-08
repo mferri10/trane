@@ -71,6 +71,7 @@ An album appears in the app only when it has a YAML file. Folders in the library
   - `also_hear` lists record ids, or `{id, why}` pairs.
   - The stop fields of `docs/ux-map.md` (`question`, `history`, `personnel`, `reception`, `importance`, `relation`, `essay`, `canon`, `returns`, `links`) are optional. The loader fills empty ones with `""` or `[]`.
 - An **era** is one entry in `content/eras.yaml`: `id`, `from`, `to` (empty means open), `title`, `short`, `body`, `places`, `people`, `sources`.
+  - `short` is one line. `body` is light markdown, at most 150 words. `places` and `people` are lists of `{name, url, note}` (`url` optional; `places` always link out). `sources` is a list of full citation lines.
 - An **album** has metadata, `status`, an `intro` in light markdown, and a list of tracks.
   - `status` is `draft` (the default) or `checked`. Only an action that verifies the album against a dataset or the literature sets `checked`.
   - The album is a companion when its record has `role: avant`. The old `companion: true` key still works.
@@ -89,6 +90,11 @@ An album appears in the app only when it has a YAML file. Folders in the library
   - The target is the album when `track` is empty, the track when `t` is empty, else the moment.
   - Two files belong to no album: `content/literature/intro.yaml` (the intro) and `eras.yaml` (the eras). They take the same fields, but no `track` or `t`. An excerpt in `eras.yaml` may carry `era`, an id from `content/eras.yaml`. No album may have the id `intro` or `eras`. The album page does not load these files, and nothing renders them.
   - The loader adds `cite` (light markdown: author, title, where, year, page) and `href` (the excerpt `url`, else the source `url`).
+- Citations in the texts (the intro, era bodies and notes, stop fields, the essay):
+  - Author-date in brackets: "(Rosenthal 1992, p. 35)". A bare "(p. 90)" continues the last named source in the same paragraph. An EPUB has no printed pages and is cited by chapter: "(Levy 2022, ch. 16)".
+  - The page is the printed page of the edition that the source's `note` names. A stored text marks PDF pages as `[page N]`; the two differ by an offset per file.
+  - The intro also uses `[^id]` notes for the full references. Stop fields go through `inline()`, so they carry author-date only.
+  - A direct quote in any of these texts is also an excerpt: in the album's literature file for stop fields and the essay, in `intro.yaml` or `eras.yaml` otherwise. `verify` then tests it.
 - An album carries `record`: the id of the record in `records.yaml` that points to it, or null.
 
 Every form, section and note needs an `id`, unique within its track: notes, sections and the form share one override key space. Overrides use the key `<album>/<track>/<item>`.
