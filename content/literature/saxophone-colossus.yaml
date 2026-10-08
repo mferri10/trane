@@ -139,3 +139,42 @@
   why: Other critics found the same recurrences in many other Rollins solos.
   track: blue-7
   concepts: [thematic-improvisation]
+
+# Added 2026-10-08 (trane-a18): the quotes behind the stop texts in records.yaml.
+
+- id: levy-reception
+  source: levy-2022-colossus
+  page: chapter 16
+  quote: "“Rollins is in his fearful prime,” wrote Whitney Balliett in the New Yorker. … Ralph J. Gleason gave Sonny his first five-star review in Down Beat. … Yet Saxophone Colossus never cracked Down Beat’s biweekly “Jazz Best-sellers” list."
+  why: Praise from the New Yorker and Down Beat in 1957, and no place on the best-seller list.
+  concepts: []
+
+- id: rosenthal-since-parker
+  source: rosenthal-1992-hardbop
+  page: p. 35
+  quote: "Rollins established a reputation as the most original and compelling saxophonist since Charlie Parker. The full-bodied emotionality of his style, and his raw, expressive sound, also led him to be universally associated with the emerging hard-bop school centered in New York City."
+  why: Rosenthal places Rollins, with this record among others, at the centre of hard bop.
+  concepts: []
+
+- id: rosenthal-incisive
+  source: rosenthal-1992-hardbop
+  page: p. 35
+  quote: "Schuller's piece, \"Sonny Rollins and the Challenge of Thematic Improvisation\" (originally published in Jazz Review] is an incisive attempt to demonstrate through a close analysis of \"Blue Seven,\""
+  why: A historian's verdict on Schuller's essay.
+  track: blue-7
+  concepts: [thematic-improvisation]
+
+- id: schuller-unity
+  source: schuller-1958-rollins
+  page: p. 6
+  quote: "with Rollins thematic and structural unity have at last achieved the importance in pure improvisation that elements such as swing, melodic conception and originality of expression have already enjoyed for many years."
+  why: Schuller's thesis, in his own words.
+  track: blue-7
+  concepts: [thematic-improvisation]
+
+- id: schuller-unrelated
+  source: schuller-1958-rollins
+  page: p. 6
+  quote: "the average improvisation is mostly a stringing together of unrelated ideas"
+  why: The problem Schuller says Rollins solves.
+  concepts: [thematic-improvisation]

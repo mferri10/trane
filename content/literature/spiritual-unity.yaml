@@ -122,3 +122,48 @@
   quote: "Ayler's first recording to be issued in America, Spiritual Unity, with bassist Peacock and percussionist Sunny Murray, is still Ayler's greatest achievement on record as an improvisational musician"
   why: In 1967 a critic still ranked this record as Ayler's best improvising.
   concepts: []
+
+# Added 2026-10-08 (trane-a18): the quotes behind the stop texts in records.yaml.
+
+- id: koloda-auspicious
+  source: koloda-2022-holyghost
+  page: chapter 9
+  quote: "Stollman began to dance around the studio, saying to Annette, ‘My God! What an auspicious beginning for a record label.’"
+  why: The label owner's reaction on the day of the session.
+  concepts: []
+
+- id: jost-renunciation
+  source: jost-1974-freejazz
+  page: p. 124
+  quote: "Albert Ayler achieved the most radical (and probably the most shocking) renunciation of the conventions of jazz — and in a certain way of the nascent conventions of free jazz."
+  why: Jost on what Ayler's 1964 records did to the rules of jazz, free jazz included.
+  concepts: []
+
+- id: jost-not-coleman
+  source: jost-1974-freejazz
+  page: p. 124
+  quote: "what Ayler was then playing was not merely a continuation or further evolution of what Coleman had introduced in the late Fifties … The source of that difference is the coupling of radicality with a regression to the simplest musical forms."
+  why: Ayler is not a next step after Coleman. Radical sound meets the simplest forms.
+  concepts: []
+
+- id: jost-not-rollins
+  source: jost-1974-freejazz
+  page: p. 125
+  quote: "Ayler does not extract individual motives from the tune and work them out (like Rollins), nor does he connect a number of organically evolving motivic chains (like Coleman). His method is to paraphrase whole themes"
+  why: The difference from Rollins, in one sentence. The bridge of this stop.
+  track: ghosts-first-variation
+  concepts: [thematic-improvisation]
+
+- id: wilmer-revolutionary
+  source: wilmer-1977-serious
+  page: p. 125
+  quote: "Of all the ‘second wave’ of new music players to emerge in the wake of Coleman, Coltrane, Dolphy, Rollins and Taylor, Albert Ayler was the most revolutionary."
+  why: Wilmer ranks Ayler among the players who came after the first free generation.
+  concepts: []
+
+- id: wilmer-like-rollins
+  source: wilmer-1977-serious
+  page: p. 133
+  quote: "Ayler sounded a little like Sonny Rollins, but already the unmistakable stamp of his personality was showing through."
+  why: On Ayler's first record, made in Stockholm in October 1962, Rollins can still be heard.
+  concepts: []
