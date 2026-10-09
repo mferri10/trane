@@ -34,7 +34,7 @@ tracks:
       bars: 16
       perRow: 4
       beatsPerBar: 4
-      anchor: 18.88
+      anchor: 18.6
       before: Drum intro
     sections:
       - {id: intro, start: 0, end: 18.9, label: Drum intro, kind: drums}
@@ -157,8 +157,8 @@ tracks:
       name: 16-bar song form
       bars: 16
       perRow: 4
-      beatsPerBar: 2
-      anchor: 0.6
+      beatsPerBar: 4
+      anchor: 1.32
     sections:
       - {id: head, start: 0.6, end: 45.6, label: Head, kind: head}
       - {id: rollins1, start: 45.6, end: 230.7, label: Rollins, kind: sax}
@@ -204,7 +204,7 @@ tracks:
       bars: 12
       perRow: 4
       beatsPerBar: 4
-      anchor: 0.5
+      anchor: 0.48
       chords: [B♭7, E♭7, B♭7, B♭7, E♭7, E♭7, B♭7, B♭7, F7, E♭7, B♭7, F7]
       chordsNote: The basic blues map. The band decorates it heavily.
     sections:

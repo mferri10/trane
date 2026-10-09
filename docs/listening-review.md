@@ -177,18 +177,65 @@ The whole review spent 0.65 USD on audio models.
 
 1. **beat_this** for beats and downbeats. It replaces the librosa beat tracker in the grid.
 2. **Form spans with one anchor each** (trane-a5). Bars come from beat_this downbeats. The anchor needs sub-bar precision.
-   No automatic method measured here reaches it. A human tap is not available. See the open question below.
+   For a tune with a varied chord chart, the chart chroma finds it (0.67 overall, 0.82 to 1.00 on varied charts). See Bar 1 per span.
 3. **Demucs htdemucs_6s stems**, run as a batch. Keep the lanes (who plays, 0.5 s steps) and the horn stem. Delete the WAV files after use, or keep them compressed.
 4. **Picture sheets plus text digests** per 30 to 60 s window, read by the annotating Claude session. This is the most accurate reader measured.
 5. **basic-pitch on the horn stem** for the solo lane (trane-a12). Mark it approximate.
 6. **Imported truth** for the five covered tracks only.
 7. **Qwen 3.8 Omni Flash as an optional second ear** on clips, for who leads. It is cheap and independent of the stems. It is slow, so run it as a batch.
 
-## Open question: bar 1 per span without an ear
+## Bar 1 per span from the chord chart
 
-Every reader and model places a section change within seconds, not within a bar. Bar 1 therefore stays unsolved.
-One lead is untested: for a tune with a known chord chart, pick the bar phase in each span whose bar chroma best matches the chart.
-Bass roots alone do not settle it (see Bass roots). Full chroma over the band may.
+The open lead of the first review is now tested (trane-a4, `trane/evidence/phase.py`, candidate `chart-phase`).
+For each span, the method tries every bar grid the beats allow and every rotation of the chart. It scores each by
+the mean cosine between bar chroma and the chord template of the chart bar. It uses no anchor. The chart is the
+chords of the first truth chorus; the spans are the truth sections.
+
+| Method | bar-1 hit | Median bar-1 error (beats) |
+|---|---|---|
+| beat_this, one anchor (`prod-beats`) | 0.48 | |
+| beat_this, one exact anchor per section (simulated) | 0.83 | |
+| **Chart chroma per section, no anchor (`chart-phase`)** | **0.67** | |
+
+| Track | bar-1 hit | Median error |
+|---|---|---|
+| *Blue 7* | 0.32 | 1.05 |
+| *St. Thomas* | 1.00 | 0.05 |
+| *So What* | 0.33 | 1.00 |
+| *Giant Steps* | 0.82 | 0.08 |
+| *Mr. P.C.* | 0.88 | 0.06 |
+
+- It works where the chart changes often: *St. Thomas*, *Giant Steps*, *Mr. P.C.*
+- It fails where bars repeat: the blues of *Blue 7* (I and IV chords recur) and the two-chord modal form of *So What*.
+  The `margin` field shows it: on *Blue 7* the best rotation leads the second by 0.000 to 0.015.
+- On *St. Thomas* it hits every truth chorus start, so it agrees with the WJazzD bar phase in both Rollins solos, against JAAH (see Dataset disagreements).
+- The span still needs a start within a few seconds. Section starts from content or from the lanes give that.
+- How the app uses it is trane-a5's decision. The `phase` stage writes candidates only; nothing reads them yet.
+
+Bar 1 for a track without a chart, or with a repetitive chart, stays unsolved.
+
+## Production pipeline (trane-a4)
+
+The recommended stack now runs as `trane/evidence` stages. `bench/candidates/production.py` scores the production
+code on the same truth. Means over the five dataset tracks.
+
+| Candidate | Metric | trane-a4 | First review |
+|---|---|---|---|
+| `prod-beats` | beat F | 0.91 | 0.91 |
+| `prod-beats` | downbeat F | 0.89 | 0.89 |
+| `prod-beats` | bar-1 hit, one anchor | 0.48 | 0.48 |
+| `prod-lanes` (leader hint) | section F | 0.35 | 0.35 |
+| `prod-lanes` (leader hint) | who (family) | 0.78 | 0.78 |
+| `prod-notes` (whole track, horn stem) | note F | 0.59 | 0.58 (solo spans only) |
+
+- Stems are kept as mono Opus at 40 kbit/s, not WAV. The lanes and notes read the Opus files. The scores do not move.
+- `prod-grid` is the app's bar rule (`barStarts()`) with the bench anchors unsnapped: 0.31. An anchor one beat off the
+  tracked phase keeps its own phase, and beat_this's phase is the better one on these tracks. So the content anchors
+  sit on the nearest tracked downbeat.
+- The live grid, after the change: *St. Thomas* bar-1 hit 0.05 → 0.32; *Blue 7* 0.04 → 0.04. One anchor per track
+  still drifts. Form spans (trane-a5) fix that.
+- Cost per track on this box: stems 95 to 217 s, beats 10 to 20 s, curves 13 to 35 s, lanes 5 to 12 s, notes 6 to 14 s.
+  Stems take 8 to 16 MB per track as Opus (0.7 GB as WAV).
 
 ## Rejected
 

@@ -24,7 +24,9 @@ Environment variables:
 |---|---|
 | `trane/server.py` | HTTP routes: JSON API, audio streaming, static files |
 | `trane/content.py` | Loads the YAML content. Merges browser edits from `data/overrides.json` |
-| `trane/analyze.py` | Offline audio analysis with librosa. Writes one JSON file per track |
+| `trane/analyze.py` | Packs the evidence stages `beats` and `curves` into the analysis JSON the browser draws. One file per track |
+| `trane/evidence/` | The evidence stages, their cache and the batch CLI. See Evidence |
+| `trane/listen.py` | The text digest and picture sheets the model reads before it writes a note. See Evidence |
 | `trane/scaffold.py` | Writes an album YAML skeleton from a library folder and its audio tags |
 | `trane/check.py` | Validates the content against itself and the music library |
 | `trane/covers.py` | Finds, caches and serves record covers |
@@ -38,6 +40,7 @@ Environment variables:
 | `content/literature/*.yaml` | One file per album, plus `intro.yaml` and `eras.yaml`: excerpts from the literature |
 | `content/intro.md` | Optional. The text before the first stop of the timeline |
 | `data/analysis/` | Generated analysis. Git ignores it |
+| `data/evidence/` | Evidence per track: one JSON per stage, Opus stems, picture sheets. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
 | `data/sources/` | Plain text of every source the harvest read, plus a `.json` with where it came from. Quotes are verified against it. Git ignores it |
 | `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest. Git ignores it |
@@ -51,7 +54,7 @@ Environment variables:
 ## Data flow
 
 1. An author runs `uv run python -m trane.scaffold <folder>`. It writes `content/albums/<id>.yaml` from the folder and its audio tags, and never overwrites a file. `--stdout` prints instead. The author keeps only the tracks to annotate.
-2. `uv run python -m trane.analyze` reads each track's audio. It writes `data/analysis/<album>/<track>.json`.
+2. `uv run python -m trane.analyze` reads each track's audio. It writes `data/analysis/<album>/<track>.json`. `uv run python -m trane.evidence` writes the fuller evidence the model reads (see Evidence).
 3. `uv run python -m trane.check` validates the content. It prints one line per problem and exits 1 if there is any.
 4. The server reads the YAML on every request. A content change needs no restart.
 5. `content.load_albums()` applies `data/overrides.json` on top of the YAML. An overridden item carries `edited: true`.
@@ -112,6 +115,7 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`.
 | `GET /api/library` | Album summaries (with `record`), concepts, pairings |
 | `GET /api/album/{album}` | Full album with overrides applied. `literature` holds its excerpts. A timed excerpt also appears in its track's `notes` |
 | `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
+| `GET /api/evidence/{album}/{track}` | Slim evidence: `lanes` (`step`, `source`, one 0..1 list per `horn`, `piano`, `bass`, `drums`), `beats` (`beats`, `downbeats`, `tempo`, `meter`, `source`), and `truth` (`chorusStarts`, `sections`) for a dataset-covered track. A missing stage is `null`. 404 when no lanes or beats exist |
 | `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item |
 | `GET /api/owned` | Folder names in the music library |
 | `GET /api/timeline` | Records sorted by year, then classic, avant, also. Each carries `state`, `folder`, `cousin`, `heard`, `refs` (source ids cited in its card texts and `also_hear` lines) and `essay_refs` (source ids cited in its `essay`). Plus the eras, `intro` (the text of `content/intro.md`, or `""`) and `sources` (`{id: {cite, href}}` for every cited source) |
@@ -174,13 +178,16 @@ In the app, the album page lists the excerpts under "What was written". A timed 
 
 ## Audio analysis
 
-`analyze.py` produces these fields per track:
+`analyze.py` runs the evidence stages `curves` and `beats` (cached; see Evidence) and packs these fields per track:
 
 | Field | Meaning |
 |---|---|
-| `duration`, `tempo` | Track length in seconds. Global tempo estimate |
+| `duration`, `tempo` | Track length in seconds. Tempo from the median beat interval |
 | `peaks` | Waveform, 1600 bins, normalised to the loudest bin |
-| `beats` | Beat times from the librosa beat tracker. The form grid and the click use them |
+| `beats` | Beat times from beat_this. The form grid and the click use them |
+| `downbeats` | Bar starts from beat_this. The form grid uses them when they fit (see Track view) |
+| `meter` | Median beats per tracked bar |
+| `beatsSource` | `beat_this`, or `librosa` when the ML venv is missing (then `downbeats` is empty and `meter` null) |
 | `localTempo` | Tempo curve from 6 s windows |
 | `pulse` | Beat steadiness, 0 to 1, over 12 s windows. Half and double time count as one tempo |
 | `percussive` | Share of energy in the percussive layer. Drum solos rise here |
@@ -190,8 +197,38 @@ In the app, the album page lists the excerpts under "What was written". A timed 
 Curves have one point per 0.5 s (`curveStep`).
 
 Without arguments, the analyzer processes only tracks with no output file.
-An argument is a substring filter on `<album>/<track>`. A filtered run re-analyzes matching tracks.
-One track takes about 15 s.
+An argument is a substring filter on `<album>/<track>`. A filtered run re-packs matching tracks from the cached stages.
+A new track takes about 15 to 35 s (`curves`) plus 8 to 18 s (`beats`).
+
+## Evidence
+
+The model cannot hear. It reads evidence that code extracts from the audio. `docs/listening-review.md` measures each method.
+
+`uv run python -m trane.evidence [<album>[/<track>] ...] [--stages a,b] [--force]` runs the stale stages of each selected content track. No selector means every track. It is a batch job; no request ever runs a stage.
+
+| Stage | Needs | Output | Time per track |
+|---|---|---|---|
+| `stems` | | Demucs htdemucs_6s. Six mono Opus files (40 kbit/s) under `stems/`: drums, bass, piano, guitar, vocals, other. The WAV is deleted | 100 to 200 s (about 3.5x faster than real time) |
+| `beats` | | beat_this beats and downbeats, `tempo`, `meter` | 8 to 18 s |
+| `curves` | | The librosa curves of the analysis, plus librosa's own beats as a fallback | 15 to 35 s |
+| `lanes` | `stems` | Activity 0..1 per family (`horn` = other + vocals + guitar, `piano`, `bass`, `drums`) in 0.5 s steps, and `leader`: a hint, not a label | 2 to 6 s |
+| `notes` | `stems` | basic-pitch on other + vocals, one line in horn range. `approximate: true` | about 10 s |
+| `truth` | | Dataset truth from `bench/truth/` when `bench/tracks.yaml` names this audio file. `covered: false` otherwise | instant |
+| `phase` | `beats` | Bar-1 candidates per span from the form's chord chart (`trane/evidence/phase.py`). `applicable: false` without a chart of one chord per bar | a few s |
+
+- Output: `data/evidence/<album>/<track>/<stage>.json`. `manifest.json` records each stage's version, run time, run stamp and the stamps of its inputs.
+- A stage re-runs when its output is missing, its version changed, or an input re-ran. Bump a stage's version in `stages.py` when its output changes.
+- `stems`, `beats` and `notes` run in a separate ML venv (Python 3.12, torch on CPU), as a subprocess of `trane/evidence/_ml.py`. The server's own environment stays light.
+  - Path: `TRANE_ML_PYTHON`, default `~/.local/share/trane/ml/bin/python`. It sits outside the checkout, so every worktree and the live checkout share it.
+  - Setup: the header of `trane/evidence/requirements-ml.txt`. About 6 GB.
+  - Without it, a heavy stage raises `MLUnavailable`. `analyze.py` then falls back to librosa beats.
+- Stems are derived audio. They stay under `data/evidence/`, never in the music library.
+
+`uv run python -m trane.listen <album>/<track> [--from s] [--to s] [--sheet] [--window s]` reads the evidence; it runs no stage.
+
+- The digest: one row per bar from the form anchor on (2 s rows before it, and for a track without a form). Columns: time, bar as `c<chorus>.<bar>`, the leader hint, the active families (above 0.5), energy, pulse, local tempo, horn notes (count and range), and marks: `S:` content section starts, `D:` dataset chorus starts and sections. The header names each source and its limits.
+- `--sheet` writes one PNG per window to `sheets/`: spectrogram to 4 kHz with horn notes and the bass-stem pitch, one lane per family, beat lines, downbeat lines, and bar 1 of each chorus. It prints the paths. The model opens them as images.
+- Bars use the same rule as `barStarts()` in `web/viz.js` (`listen.bar_starts`).
 
 ## Frontend
 
@@ -251,7 +288,7 @@ One track takes about 15 s.
 
 - The track view draws one canvas: section strip, waveform, note markers, and the pulse curve.
 - A note of kind `literature` carries a "Written" mark in the list, "What was written" in its header, and a "Source ↗" link. Edit mode shows no nudge bar for it.
-- The form panel shows the bar grid. Bar starts come from the beat closest to `anchor`, then every `beatsPerBar` beats.
+- The form panel shows the bar grid. Bar starts begin at `anchor`. When `beatsPerBar` equals the tracked `meter`, the tracked downbeats after it are the bars, each moved by the anchor's offset in beats from its nearest downbeat. So an anchor one beat after the tracked phase keeps its own phase, and the tracked bar lengths still hold. Otherwise every `beatsPerBar`-th beat after the beat closest to `anchor` starts a bar.
 - The click track uses the Web Audio API. It plays on each tracked beat, with an accent on bar 1. It keeps playing after the listener leaves the view.
 - `localStorage` also holds the Edit and Click toggles.
 
@@ -291,7 +328,7 @@ One track takes about 15 s.
 Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group (`pytest`, `httpx2`).
 
 - `tests/conftest.py` builds a synthetic library in `tmp_path`: two albums, `concepts.yaml`, `pairings.yaml`, `records.yaml`, `eras.yaml`, a fake mp3 and one analysis file. An autouse fixture points every path there.
-- `server.py` copies `MUSIC_ROOT` and the analysis directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT`, `trane.server.ANALYSIS`, `trane.check.ANALYSIS` and `trane.covers.COVERS` as well as the `trane.content` paths.
+- `server.py` copies `MUSIC_ROOT`, the analysis directory and the evidence directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT`, `trane.server.ANALYSIS`, `trane.server.EVIDENCE`, `trane.check.ANALYSIS` and `trane.covers.COVERS` as well as the `trane.content` paths. It points `trane.evidence.core.EVIDENCE` into `tmp_path` and `ML_PYTHON` at a missing file, so no test runs torch.
 - The fixture replaces `covers._get`, so a test that reaches the network fails. Cover tests fake it.
 - No test reads the real `content/`, `data/` or the music library. `/` and `/static` read the real `web/` files.
 - `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag and the atomic save.
@@ -301,6 +338,7 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
 - `test_scaffold.py` covers the skeleton from file names, multi-disc sets, duplicate titles, the record id, and no overwrite.
 - `test_literature.py` covers quote matching, text extraction (HTML, EPUB, text), the Oxylabs and direct fetch paths with fakes, the `.env` reader, the literature loader and citations, the album payload and its literature notes, every literature and source check, the `intro` and `eras` files, and the CLI. `sources.SOURCES` points into `tmp_path`; `_oxylabs` and `_direct` fail on use unless a test fakes them.
+- `test_evidence.py` covers the stage cache (fresh, version bump, input re-run, force), track selection, the missing ML venv, the bar rule, chord parsing, the chart phase on synthetic chroma, the digest rows, the evidence route and the analysis packing. The `stages.py` stages themselves need audio and the ML venv; the bench runs them (`bench/candidates/production.py`).
 - One test is a strict xfail: `POST /api/edit` with a non-numeric value returns 500, not 400.
 
 `bench/` measures analysis accuracy, not code correctness.
