@@ -219,6 +219,12 @@ def check_records(records, eras, albums, folders, out, pairings=(), srcs=None):
                 cousins[r["cousin_of"]] += 1
         elif r["cousin_of"]:
             out.append(f"{where}: only an avant record has cousin_of")
+        if r["stop_of"]:
+            target = by_id.get(r["stop_of"])
+            if r.get("role") != "also":
+                out.append(f"{where}: only an also record has stop_of")
+            elif target is None or target.get("role") != "classic":
+                out.append(f"{where}: stop_of {r['stop_of']!r} is not a classic")
         if not r["match"]:
             out.append(f"{where}: match is empty")
         if r["album"]:

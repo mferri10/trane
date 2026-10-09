@@ -1,5 +1,5 @@
 // The theory door of a stop: the essay on both records, its sources, and what was written
-// about each album. The player keeps playing; the back link returns to the stop's branch.
+// about each album of the stop, the third record's too. The player keeps playing; the back link returns to the stop's branch.
 
 import { app, esc } from "../util.js";
 import { timeline, album } from "../data.js";
@@ -13,7 +13,8 @@ export async function theoryView(id) {
   if (!c) throw new Error(`no stop ${id}`);
   const cousin = T.records.find((r) => r.id === c.cousin) || null;
   document.title = `Theory · ${c.title} · Trane`;
-  const albums = (await Promise.all([c, cousin].map((r) => (r?.album ? album(r.album).catch(() => null) : null)))).filter(Boolean);
+  const others = c.others.map((x) => T.records.find((r) => r.id === x)).filter(Boolean);
+  const albums = (await Promise.all([c, cousin, ...others].map((r) => (r?.album ? album(r.album).catch(() => null) : null)))).filter(Boolean);
   app.innerHTML = `<div class="wrap theory">
     <div class="topbar"><a class="back" href="#/stop/${c.id}?at=branch">← ${esc(c.title)}</a></div>
     <div class="by caps">Theory · ${esc(c.title)}${cousin ? ` and ${esc(cousin.title)}` : ""}</div>

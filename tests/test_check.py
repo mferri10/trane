@@ -58,6 +58,8 @@ def test_main_exit_code(clean, capsys):
         ("records.yaml", "role: avant, cousin_of: alpha,", "role: avant,", "record beta: an avant record needs cousin_of (or role: also)"),
         ("records.yaml", "role: also,", "role: also, cousin_of: alpha,", "record gamma: only an avant record has cousin_of"),
         ("records.yaml", "role: also", "role: bridge", "record gamma: role 'bridge' is not one of classic, avant, also"),
+        ("records.yaml", "role: also,", "role: also, stop_of: beta,", "record gamma: stop_of 'beta' is not a classic"),
+        ("records.yaml", "cousin_of: alpha, album: beta,", "cousin_of: alpha, stop_of: alpha, album: beta,", "record beta: only an also record has stop_of"),
         ("records.yaml", "featured: side-one", "featured: nope", "record alpha: featured track 'nope' is not in album alpha"),
         ("records.yaml", "match: [nobody]", "featured: x, match: [nobody]", "record delta: featured needs an album"),
         ("records.yaml", "album: beta,", "album: zeta,", "record beta: album 'zeta' has no YAML file"),

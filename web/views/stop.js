@@ -1,5 +1,6 @@
 // A stop: one classic and its avant cousin on one screen, read top to bottom (docs/ux-map.md).
-// Layer 0 is the question and its two clips, 1 the classic, 2 the cousin, 3 the branch, 4 the albums.
+// Layer 0 is the question and its two clips, 1 the classic, 2 the cousin and any record whose
+// `stop_of` names this classic, 3 the branch, 4 the albums.
 // Hear first, then read (docs/pedagogy.md, 1 and 6). An empty field hides its section; no placeholder text.
 
 import { app, esc, fmt, ICON } from "../util.js";
@@ -148,20 +149,21 @@ export async function stopView(id, query) {
   if (!c) throw new Error(`no stop ${id}`);
   const byId = Object.fromEntries(T.records.map((r) => [r.id, r]));
   const cousin = byId[c.cousin] || null;
+  const others = c.others.map((x) => byId[x]).filter(Boolean);
   document.title = `${c.title} · Trane`;
   const p = LIB.pairings.find((x) => x.id === c.pairing) || null;
-  const [ca, va] = await Promise.all([c, cousin].map((r) => (r?.album ? quiet(album(r.album)) : null)));
+  const [ca, va, ...oa] = await Promise.all([c, cousin, ...others].map((r) => (r?.album ? quiet(album(r.album)) : null)));
   const feat = async (r, a) => {
     const t = a?.tracks.find((x) => x.id === r.featured);
     const an = t ? await quiet(analysis(a.id, t.id)) : null;
     return t && an ? { a, t, an } : null;
   };
-  const [cf, vf] = await Promise.all([feat(c, ca), cousin ? feat(cousin, va) : null]);
-  const albums = [ca, va].filter(Boolean);
-  const others = LIB.pairings.filter((x) => x !== p && albums.some((a) => x.a?.album === a.id || x.b?.album === a.id));
+  const [cf, vf, ...xf] = await Promise.all([feat(c, ca), cousin ? feat(cousin, va) : null, ...others.map((r, i) => feat(r, oa[i]))]);
+  const albums = [ca, va, ...oa].filter(Boolean);
+  const morePairs = LIB.pairings.filter((x) => x !== p && albums.some((a) => x.a?.album === a.id || x.b?.album === a.id));
   const returns = c.returns.map((x) => (typeof x === "string" ? { id: x, why: "" } : x)).filter((x) => byId[x.id]);
   const theory = c.essay || albums.some((a) => a.literature?.length);
-  const refs = [...new Set([...c.refs, ...(cousin?.refs || [])])];
+  const refs = [...new Set([c, cousin, ...others].flatMap((r) => r?.refs || []))];
 
   app.innerHTML = `<div class="wrap stop">
     ${questionHTML({ ...c, cousinYear: cousin?.year }, p)}
@@ -174,6 +176,9 @@ export async function stopView(id, query) {
       ${cousin ? `<div class="gap caps">${gap(cousin.year - c.year)}</div>
         ${cardHTML(cousin, va, "Avant cousin", vf && stripHTML(1, vf.a, vf.t, vf.an))}
         ${cousin.relation ? `<h3 class="caps">The two records</h3><div class="md">${md(cousin.relation)}</div>` : ""}` : `<p class="muted">No avant cousin chosen yet.</p>`}
+      ${others.map((r, i) => `<div class="gap caps">${gap(r.year - c.year)}</div>
+        ${cardHTML(r, oa[i], "Another answer", xf[i] && stripHTML(2 + i, xf[i].a, xf[i].t, xf[i].an))}
+        ${r.relation ? `<h3 class="caps">The records together</h3><div class="md">${md(r.relation)}</div>` : ""}`).join("")}
       ${alsoHTML(c, byId)}
     </section>
 
@@ -187,7 +192,7 @@ export async function stopView(id, query) {
         ${theory ? `<a class="door" href="#/stop/${c.id}/theory"><span class="caps">Theory</span><b>What was written</b><span>What the critics and the literature say about both records, and where each one sits in the history.</span></a>` : ""}
         ${p ? `<a class="door" href="#/pair/${p.id}"><span class="caps">Pairing</span><b>${esc(p.title)}</b><span>${inline(p.question)}</span></a>` : ""}
       </div>
-      ${others.length ? `<ul class="tl-links">${others.map((x) => `<li><a href="#/pair/${x.id}">Pairing: ${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
+      ${morePairs.length ? `<ul class="tl-links">${morePairs.map((x) => `<li><a href="#/pair/${x.id}">Pairing: ${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
     </section>` : ""}
 
     ${albums.length ? `<section class="layer" id="l4">
@@ -199,7 +204,7 @@ export async function stopView(id, query) {
       </div>`).join("")}
     </section>` : ""}
 
-    ${linksHTML([c, cousin].filter(Boolean))}
+    ${linksHTML([c, cousin, ...others].filter(Boolean))}
     ${refsHTML(refs, T.sources)}
     <div style="height:64px"></div>
   </div>`;
@@ -218,7 +223,7 @@ export async function stopView(id, query) {
     else player.play(clipOf(i));
   }));
 
-  const strips = [cf, vf].map((f, k) => {
+  const strips = [cf, vf, ...xf].map((f, k) => {
     const el = app.querySelector(`.strip[data-k="${k}"]`);
     return f && el ? bindStrip(el, f.a, f.t, f.an) : null;
   }).filter(Boolean);

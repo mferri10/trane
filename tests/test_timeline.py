@@ -53,6 +53,13 @@ def test_timeline(client):
     assert body["eras"][1]["to"] is None
 
 
+def test_stop_of_puts_a_record_on_the_stop(library, client):
+    records = library / "content" / "records.yaml"
+    records.write_text(records.read_text().replace("role: also,", "role: also, stop_of: alpha,"))
+    others = {r["id"]: r["others"] for r in client.get("/api/timeline").json()["records"]}
+    assert others == {"gamma": [], "alpha": ["gamma"], "delta": [], "beta": []}
+
+
 def test_timeline_checked_state(library, client):
     alpha = library / "content" / "albums" / "alpha.yaml"
     alpha.write_text(alpha.read_text().replace("dir:", "status: checked\ndir:"))

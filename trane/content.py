@@ -164,7 +164,7 @@ def load_records() -> list:
             r.setdefault(k, "")
         for k in RECORD_LISTS:
             r.setdefault(k, [])
-        for k in ("cousin_of", "album", "featured", "pairing"):
+        for k in ("cousin_of", "stop_of", "album", "featured", "pairing"):
             r.setdefault(k, None)
         r["also_hear"] = [{"id": a, "why": ""} if isinstance(a, str) else {"why": ""} | a for a in r["also_hear"]]
     return records
@@ -317,6 +317,10 @@ def timeline() -> dict:
     folders = music_folders()
     heard = load_trace()
     cousins = {r["cousin_of"]: r["id"] for r in records if r["role"] == "avant" and r["cousin_of"]}
+    others = {}
+    for r in records:
+        if r["role"] == "also" and r["stop_of"]:
+            others.setdefault(r["stop_of"], []).append(r["id"])
     for r in records:
         r["folder"] = record_folder(r, folders)
         if r["album"] in albums:
@@ -324,6 +328,7 @@ def timeline() -> dict:
         else:
             r["state"] = "owned" if r["folder"] else "not_owned"
         r["cousin"] = r["cousin_of"] if r["role"] == "avant" else cousins.get(r["id"])
+        r["others"] = others.get(r["id"], [])
         r["heard"] = heard.get(r["id"])
     records.sort(key=lambda r: (r["year"], ROLES.index(r["role"]) if r["role"] in ROLES else 9, r["title"]))
     sources = load_sources()
