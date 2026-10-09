@@ -61,6 +61,45 @@ def _apply(items: list, prefix: str, overrides: dict) -> None:
             item["edited"] = True
 
 
+SPAN_KINDS = ("chorus", "vamp", "break", "free", "rubato")
+GRID_KINDS = ("chorus", "vamp")
+# A chorus span takes these from the chorus span before it unless it sets them.
+CHORUS_KEYS = ("name", "key", "bars", "perRow", "rows", "beatsPerBar", "chords", "chordsNote", "before")
+
+
+def form_spans(form, overrides: dict | None = None, prefix: str = "") -> list:
+    """The form of a track as an ordered list of spans. An old single `form` mapping is a list of one.
+
+    Each span gets its `kind` (default `chorus`), `start`, and `end` (the next span's start, or None).
+    A grid span (`chorus`, `vamp`) gets `anchor` (default: its start) and `beatsPerBar`.
+    A chorus span inherits CHORUS_KEYS from the chorus span before it. Overrides apply first.
+    """
+    if not form:
+        return []
+    spans = [dict(s) for s in ([form] if isinstance(form, dict) else form)]
+    _apply(spans, prefix, overrides or {})
+    prev = {}
+    for s in spans:
+        s.setdefault("kind", "chorus")
+        if s["kind"] == "chorus":
+            if "bars" not in s and s.get("rows"):
+                s["bars"] = sum(s["rows"])
+            for k in CHORUS_KEYS:
+                if k not in s and k in prev:
+                    s[k] = prev[k]
+            s.setdefault("perRow", 4)
+            prev = s
+        if s["kind"] in GRID_KINDS:
+            s.setdefault("beatsPerBar", prev.get("beatsPerBar", 4))
+            s.setdefault("start", s.get("anchor", 0))
+            s.setdefault("anchor", s["start"])
+        else:
+            s.setdefault("start", 0)
+    for i, s in enumerate(spans):
+        s["end"] = spans[i + 1]["start"] if i + 1 < len(spans) else None
+    return spans
+
+
 def load_albums() -> dict:
     overrides = load_overrides()
     albums = {}
@@ -77,8 +116,7 @@ def load_albums() -> dict:
             prefix = f"{album['id']}/{track['id']}"
             _apply(track["sections"], prefix, overrides)
             _apply(track["notes"], prefix, overrides)
-            if track.get("form"):
-                _apply([track["form"]], prefix, overrides)
+            track["form"] = form_spans(track.get("form"), overrides, prefix)
             track["notes"].sort(key=lambda n: n.get("t", 0))
             track["sections"].sort(key=lambda s: s.get("start", 0))
         album["allTracks"] = album["tracks"]

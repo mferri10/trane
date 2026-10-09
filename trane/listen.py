@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
+from trane.content import GRID_KINDS
 from trane.evidence import core
 
 ROW_S = 2.0
@@ -42,16 +43,57 @@ def bar_starts(form: dict, beats: list, downbeats: list, meter: int | None) -> l
     return [anchor] + beats[i0 + bpb::bpb].tolist()
 
 
-def rows_for(starts: list[float], a: float, b: float, duration: float) -> list[tuple[float, float, str]]:
-    """(start, end, bar label) rows. Before bar 1, and without a form, rows are 2 s long."""
+def span_bars(spans: list, beats: list, downbeats: list, meter: int | None) -> list[tuple[dict, list[float]]]:
+    """Bar starts per grid span, cut at the span's end. The same rule as spanBars() in web/viz.js.
+
+    Explicit `barTimes` win over the tracked beats. Spans without a grid (`break`, `free`, `rubato`) have no bars.
+    """
     out = []
-    first = starts[0] if starts else duration
-    for x in np.arange(a, min(b, first), ROW_S):
-        out.append((float(x), float(min(x + ROW_S, first, b)), "-"))
-    for i, s in enumerate(starts):
-        e = starts[i + 1] if i + 1 < len(starts) else duration
+    for sp in spans:
+        if sp["kind"] not in GRID_KINDS:
+            continue
+        end = sp["end"] if sp["end"] is not None else float("inf")
+        st = list(sp["barTimes"]) if sp.get("barTimes") else bar_starts(sp, beats, downbeats, meter)
+        out.append((sp, [x for x in st if x < end]))
+    return out
+
+
+def bar_label(sp: dict, i: int) -> str:
+    """c<chorus>.<bar in chorus> in a chorus span, v.<bar> in a vamp span."""
+    i += (sp.get("firstBar") or 1) - 1
+    if sp["kind"] == "vamp":
+        return f"v.{i + 1:02d}"
+    n = sp["bars"]
+    return f"c{i // n + 1}.{i % n + 1:02d}"
+
+
+def rows_for(spans: list, bars: list[tuple[dict, list[float]]], a: float, b: float, duration: float) -> list[tuple[float, float, str]]:
+    """(start, end, label) rows. A bar is a row. Outside the bars, rows are 2 s long and carry the span kind, or "-"."""
+    segs = []
+    for sp, st in bars:
+        end = min(sp["end"] if sp["end"] is not None else duration, duration)
+        for i, x in enumerate(st):
+            segs.append((x, st[i + 1] if i + 1 < len(st) else end, bar_label(sp, i)))
+    segs.sort()
+
+    def kind_at(x):
+        k = "-"
+        for sp in spans:
+            if sp["start"] <= x:
+                k = "-" if sp["kind"] in GRID_KINDS else sp["kind"]
+        return k
+
+    out, x = [], a
+    for s, e, lbl in segs + [(duration, duration, None)]:
+        while x < min(s, b) - 1e-6:
+            y = min(x + ROW_S, s, b)
+            out.append((float(x), float(y), kind_at(x)))
+            x = y
+        if lbl is None:
+            break
         if e > a and s < b:
-            out.append((s, e, str(i)))
+            out.append((float(s), float(e), lbl))
+        x = max(x, e)
     return out
 
 
@@ -63,10 +105,9 @@ def digest(t: core.Track, a: float = 0.0, b: float | None = None) -> str:
     truth, phase = core.load(t, "truth") or {}, core.load(t, "phase") or {}
     duration = curves["duration"]
     b = min(b if b is not None else duration, duration)
-    form = t.form
+    spans = t.form
     bt = beats["beats"] if beats else []
-    starts = bar_starts(form, bt, beats["downbeats"], beats["meter"]) if beats and form else []
-    nbars = form["bars"] if form else None
+    bars = span_bars(spans, bt, beats["downbeats"], beats["meter"]) if beats else []
 
     head = [f"# {t.key}  {a:.1f}-{b:.1f} s of {duration:.1f} s"]
     if beats:
@@ -75,9 +116,14 @@ def digest(t: core.Track, a: float = 0.0, b: float | None = None) -> str:
             head.append("# warning: the pulse is weak over the track (free or rubato?). Tempo, meter and bars are unreliable; nothing here is verified.")
     else:
         head.append("# beats: none (run the beats stage). Rows are 2 s.")
-    if form:
-        head.append(f"# form: {form.get('name', '')} {nbars} bars, bar 1 at {form['anchor']} s (content). "
-                    "bar = c<chorus>.<bar in chorus>, counted from that anchor; one anchor per track, so the grid can drift after an irregular chorus.")
+    if spans:
+        head.append("# form spans (content). bar = c<chorus>.<bar in chorus> from the span's anchor, v.<bar> in a vamp. "
+                    "Each span re-anchors; rows outside a grid are 2 s and carry the span kind.")
+        for sp in spans:
+            end = f"{sp['end']}" if sp["end"] is not None else "end"
+            grid = (f" {sp.get('bars', '')} bars, bar {sp.get('firstBar') or 1} at {sp['anchor']} s" if sp["kind"] in GRID_KINDS else "")
+            by = f", anchor by {sp['anchorBy']}" if sp.get("anchorBy") else ""
+            head.append(f"#   {sp['id']} {sp['start']}-{end}: {sp['kind']}{grid}{by}")
     else:
         head.append("# form: none. Rows are 2 s.")
     head.append("# active: stem families above half their own range (Demucs). Family, not role: a head and a sax solo look alike; stems bleed.")
@@ -102,11 +148,7 @@ def digest(t: core.Track, a: float = 0.0, b: float | None = None) -> str:
         marks += [(s["start"], "D:" + (s.get("kind") or "?")) for s in truth.get("sections") or []]
 
     rows = ["time    bar     lead   active               energy pulse tempo  notes         marks"]
-    for s, e, bar in rows_for(starts, a, b, duration):
-        label = "-"
-        if bar != "-" and nbars:
-            i = int(bar)
-            label = f"c{i // nbars + 1}.{i % nbars + 1:02d}"
+    for s, e, label in rows_for(spans, bars, a, b, duration):
         act = "-"
         if lanes:
             m = (lt >= s) & (lt < max(e, s + lanes["step"]))
@@ -151,7 +193,7 @@ def sheet(t: core.Track, a: float, b: float) -> Path:
     if beats:
         title += "   thin: beats   thick: downbeats (beat_this)"
     if t.form and beats:
-        title += "   green: bar 1 of a chorus (content anchor)"
+        title += "   green: bar 1 of a chorus (content form spans)"
     axes[0].set_title(title)
     if lanes:
         lt = np.arange(len(lanes["lanes"]["horn"])) * lanes["step"]
@@ -165,9 +207,9 @@ def sheet(t: core.Track, a: float, b: float) -> Path:
         bx = [x for x in beats["beats"] if a <= x <= b]
         dx = [x for x in beats["downbeats"] if a <= x <= b]
         cx = []
-        if t.form:
-            st = bar_starts(t.form, beats["beats"], beats["downbeats"], beats["meter"])
-            cx = [x for x in st[:: t.form["bars"]] if a <= x <= b]
+        for sp, st in span_bars(t.form, beats["beats"], beats["downbeats"], beats["meter"]):
+            n, f = sp.get("bars") or 4, sp.get("firstBar") or 1
+            cx += [x for i, x in enumerate(st) if (i + f - 1) % n == 0 and a <= x <= b]
         for ax in axes:
             top = ax is axes[0]
             for x in bx:

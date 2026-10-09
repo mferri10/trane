@@ -49,7 +49,7 @@ def test_main_exit_code(clean, capsys):
         ("albums/alpha.yaml", '"02 side two.mp3"', '"03 gone.mp3"', "alpha/custom: audio file '03 gone.mp3' is missing"),
         ("albums/alpha.yaml", "title: Late}", "title: Late, concepts: [nope]}", "alpha/side-one: note late names unknown concept 'nope'"),
         ("albums/alpha.yaml", "{id: late, t: 50", "{id: late, t: 500", "alpha/side-one: note late t 500 is outside the track (0–100.0 s)"),
-        ("albums/alpha.yaml", "anchor: 2.0", "anchor: -1", "alpha/side-one: form form anchor -1 is outside the track (0–100.0 s)"),
+        ("albums/alpha.yaml", "anchor: 2.0", "anchor: -1", "alpha/side-one: form span form anchor -1 is outside the track (0–100.0 s)"),
         ("albums/alpha.yaml", "dir:", "status: done\ndir:", "album alpha: status 'done' is not one of draft, checked"),
         ("albums/alpha.yaml", "title: Late}", "title: Late, source: ear}", "alpha/side-one: item late source 'ear' is not one of analysis, dataset, literature"),
         ("albums/alpha.yaml", "title: Late}", "title: Late, checked: maybe}", "alpha/side-one: item late checked must be true or false"),
@@ -180,3 +180,46 @@ def test_backed_time_link_and_known_pairing_pass(clean):
     (clean / "content" / "pairings.yaml").write_text("- {id: pair, title: A pair, concept: chorus, a: {album: alpha, track: side-one, start: 0, end: 10}, b: {album: alpha, track: side-one, start: 10, end: 20}}\n")
     edit(clean, "records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], pairing: pair, history: 'See [x](#/album/alpha/side-one?t=50).'}")
     assert check.problems() == []
+
+
+OLD_FORM = """    form:
+      id: form
+      bars: 12
+      beatsPerBar: 4
+      anchor: 2.0
+"""
+
+
+def spans(library, body):
+    edit(library, "albums/alpha.yaml", OLD_FORM, "    form:\n" + "".join(f"      - {line}\n" for line in body))
+
+
+def test_span_list_passes(clean):
+    spans(clean, ["{id: form, start: 2, bars: 12, chords: [C7, F7, C7, C7, F7, F7, C7, C7, G7, F7, C7, G7], anchorBy: chart}",
+                  "{id: drums, kind: break, start: 40}",
+                  "{id: back, start: 60, anchor: 60.5, rows: [4, 4, 4], chords: null, barTimes: [60.5, 62.5]}",
+                  "{id: vamp, kind: vamp, start: 80}", "{id: out, kind: rubato, start: 90}"])
+    assert check.problems() == []
+
+
+@pytest.mark.parametrize(
+    "body, expected",
+    [
+        (["{id: a, kind: swing, start: 2}"], "alpha/side-one: form span a: kind 'swing' is not one of"),
+        (["{id: a, start: 2, bars: 12}", "{id: b, start: 2}"], "alpha/side-one: form span b: start 2 is not after the span before it (2)"),
+        (["{id: a, kind: break, start: 2, anchor: 3}"], "alpha/side-one: form span a: a break span has no grid, so no anchor"),
+        (["{id: a, start: 2, bars: 12}", "{id: b, start: 30, anchor: 20}"], "alpha/side-one: form span b: anchor 20 is outside the span (30–None)"),
+        (["{id: a, start: 2}"], "alpha/side-one: form span a: a chorus span needs bars"),
+        (["{id: a, start: 2, bars: 12, rows: [8, 7]}"], "alpha/side-one: form span a: rows [8, 7] add up to 15, not 12 bars"),
+        (["{id: a, start: 2, bars: 4, chords: [C, F]}"], "alpha/side-one: form span a: 2 chords for 4 bars"),
+        (["{id: a, start: 2, bars: 4, barTimes: [3, 2.5]}"], "alpha/side-one: form span a: barTimes must rise"),
+        (["{id: a, start: 2, bars: 4}", "{id: b, start: 30, barTimes: [29]}"], "alpha/side-one: form span b: barTimes leave the span"),
+        (["{id: a, start: 2, bars: 4, firstBar: 5}"], "alpha/side-one: form span a: firstBar 5 is not a bar of the chorus (1–4)"),
+        (["{id: a, start: 2, bars: 4, anchorBy: ear}"], "alpha/side-one: form span a: anchorBy 'ear' is not one of"),
+        (["{id: solo, start: 2, bars: 4}"], "alpha/side-one: duplicate item id 'solo'"),
+        (["{id: a, start: 2, bars: 4}", "{id: b, start: 300}"], "alpha/side-one: form span b start 300 is outside the track"),
+    ],
+)
+def test_span_problem(clean, body, expected):
+    spans(clean, body)
+    assert any(p.startswith(expected) for p in check.problems()), check.problems()

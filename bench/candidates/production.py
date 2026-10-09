@@ -26,10 +26,13 @@ from trane.listen import bar_starts  # noqa: E402
 
 
 def chart(tr: dict, n: int) -> list[str]:
-    """The tune's chart: the chords of the first truth chorus, one per bar."""
-    cs = tr["chorus_starts"][0]
-    bars = [b for b in tr["bars"] if b["t"] >= cs - 0.05][:n]
-    return [b["chord"] for b in bars]
+    """The tune's chart: the chords of the first truth chorus that has chords, one per bar.
+    (A drum intro is a chorus of N.C.; its chart scores every candidate 0.)"""
+    for cs in tr["chorus_starts"]:
+        bars = [b["chord"] for b in tr["bars"] if b["t"] >= cs - 0.05][:n]
+        if any(c != "N" for c in bars):
+            return bars
+    return []
 
 
 def main(ids):

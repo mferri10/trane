@@ -28,7 +28,7 @@ class Track:
     key: str  # <album>/<track>, or a bench id
     audio: Path
     dir: Path
-    form: dict | None = None
+    form: list = field(default_factory=list)  # form spans (content.form_spans)
     sections: list = field(default_factory=list)
 
     def path(self, name: str) -> Path:
@@ -58,7 +58,7 @@ def track(album_id: str, track_id: str, albums: dict | None = None) -> Track:
     album = albums[album_id]
     t = next(x for x in album["allTracks"] if x["id"] == track_id)
     return Track(f"{album_id}/{track_id}", content.MUSIC_ROOT / album["dir"] / t["file"],
-                 EVIDENCE / album_id / track_id, t.get("form"), t.get("sections", []))
+                 EVIDENCE / album_id / track_id, t["form"], t.get("sections", []))
 
 
 def select(selectors: list[str]) -> list[Track]:

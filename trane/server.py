@@ -108,7 +108,7 @@ async def edit(request):
     a = _album(request.path_params["album"])
     t = _track(a, request.path_params["track"])
     item_id = request.path_params["item"]
-    items = t["notes"] + t["sections"] + ([t["form"]] if t.get("form") else [])
+    items = t["notes"] + t["sections"] + t["form"]
     if not any(i["id"] == item_id for i in items):
         raise HTTPException(404)
     fields = {k: float(v) for k, v in body.items() if k in EDITABLE}

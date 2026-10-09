@@ -61,11 +61,6 @@ def bar_chroma(chroma: np.ndarray, ct: np.ndarray, starts: np.ndarray) -> np.nda
     return out
 
 
-def spans_from_sections(sections: list, anchor: float | None) -> list[tuple[float, float]]:
-    starts = sorted({float(s["start"]) for s in sections} | ({float(anchor)} if anchor is not None else set()))
-    return [(a, starts[i + 1] if i + 1 < len(starts) else float("inf")) for i, a in enumerate(starts)]
-
-
 def candidates(chroma, ct, beats, meter: int, chart: list[str], spans) -> list[dict]:
     parsed = [parse_chord(c) for c in chart]
     n = len(chart)

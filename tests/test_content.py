@@ -47,7 +47,7 @@ def test_notes_and_sections_sorted_by_time():
 
 def test_edited_false_without_overrides():
     track = content.load_albums()["alpha"]["tracks"][0]
-    items = track["notes"] + track["sections"] + [track["form"]]
+    items = track["notes"] + track["sections"] + track["form"]
     assert all(i["edited"] is False for i in items)
 
 
@@ -64,8 +64,8 @@ def test_override_applied_and_flagged(overrides):
     head = next(s for s in track["sections"] if s["id"] == "head")
     assert early["t"] == 7.5 and early["edited"] is True
     assert head["start"] == 1.25 and head["edited"] is True
-    assert track["form"]["anchor"] == 3.5 and track["form"]["beatsPerBar"] == 3
-    assert track["form"]["edited"] is True
+    assert track["form"][0]["anchor"] == 3.5 and track["form"][0]["beatsPerBar"] == 3
+    assert track["form"][0]["edited"] is True
     late = next(n for n in track["notes"] if n["id"] == "late")
     assert late["edited"] is False
 
@@ -95,3 +95,45 @@ def test_save_override_creates_merges_and_leaves_no_tmp():
 
 def test_load_yaml():
     assert content.load_yaml("concepts.yaml") == [{"id": "chorus", "name": "The chorus"}]
+
+
+SPANS = [
+    {"id": "head", "start": 2.0, "name": "Blues", "bars": 12, "beatsPerBar": 4, "chords": ["C7"] * 12},
+    {"id": "drums", "kind": "break", "start": 40},
+    {"id": "back", "start": 60, "anchor": 61.5},
+    {"id": "corners", "start": 80, "rows": [8, 7, 7], "chords": None},
+    {"id": "vamp", "kind": "vamp", "start": 90, "mode": "E dorian"},
+    {"id": "out", "kind": "free", "start": 95},
+]
+
+
+def test_old_form_is_one_span():
+    form = content.load_albums()["alpha"]["tracks"][0]["form"]
+    assert len(form) == 1
+    assert form[0] | {"edited": False} == {"id": "form", "kind": "chorus", "bars": 12, "beatsPerBar": 4, "anchor": 2.0,
+                                          "start": 2.0, "end": None, "perRow": 4, "edited": False}
+    assert content.load_albums()["alpha"]["tracks"][1]["form"] == []
+
+
+def test_spans_inherit_and_end():
+    spans = content.form_spans(SPANS)
+    head, drums, back, corners, vamp, out = spans
+    assert [s["end"] for s in spans] == [40, 60, 80, 90, 95, None]
+    assert head["anchor"] == 2.0 and back["anchor"] == 61.5
+    assert "anchor" not in drums and "bars" not in drums
+    assert back["bars"] == 12 and back["chords"] == ["C7"] * 12 and back["name"] == "Blues"
+    assert corners["bars"] == 22 and corners["rows"] == [8, 7, 7] and corners["chords"] is None
+    assert vamp["anchor"] == 90 and vamp["beatsPerBar"] == 4 and "chords" not in vamp
+    assert "anchor" not in out
+
+
+def test_span_override_by_id_before_inheritance():
+    ov = {"t/x/head": {"beatsPerBar": 3}, "t/x/back": {"anchor": 62.0}}
+    spans = content.form_spans(SPANS, ov, "t/x")
+    assert spans[0]["edited"] and spans[2]["edited"] and not spans[1]["edited"]
+    assert spans[2]["anchor"] == 62.0 and spans[2]["beatsPerBar"] == 3
+
+
+def test_form_spans_do_not_touch_the_input():
+    content.form_spans(SPANS)
+    assert "end" not in SPANS[0] and "kind" not in SPANS[0]

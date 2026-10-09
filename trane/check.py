@@ -16,6 +16,7 @@ ANALYSIS = content.ROOT / "data" / "analysis"
 STATUSES = ("draft", "checked")
 TIERS = ("concept", "term")
 SOURCES = ("analysis", "dataset", "literature")
+ANCHOR_BY = ("dataset", "chart", "downbeat", "repeat")
 QUOTE_WORDS = 80
 # A time link in a text: [label](#/album/<album>/<track>?t=<seconds>). See docs/architecture.md.
 TIME_LINK = re.compile(r"\]\(#/album/([\w-]+)/([\w-]+)\?t=([\d.]+)\)")
@@ -37,7 +38,7 @@ def _duration(album: dict, track: dict):
 
 
 def _items(track: dict) -> list:
-    return track["notes"] + track["sections"] + ([track["form"]] if track.get("form") else [])
+    return track["notes"] + track["sections"] + track["form"]
 
 
 def _times(track: dict):
@@ -46,8 +47,46 @@ def _times(track: dict):
     for s in track["sections"]:
         yield f"section {s['id']} start", s.get("start")
         yield f"section {s['id']} end", s.get("end")
-    if track.get("form"):
-        yield f"form {track['form']['id']} anchor", track["form"].get("anchor")
+    for s in track["form"]:
+        yield f"form span {s['id']} start", s.get("start")
+        yield f"form span {s['id']} anchor", s.get("anchor")
+        for x in s.get("barTimes") or []:
+            yield f"form span {s['id']} bar time", x
+
+
+def check_form(where: str, spans: list, out: list) -> None:
+    """Span kinds, order, and the fields each kind needs."""
+    for i, s in enumerate(spans):
+        w = f"{where}: form span {s['id']}"
+        if s["kind"] not in content.SPAN_KINDS:
+            out.append(f"{w}: kind {s['kind']!r} is not one of {', '.join(content.SPAN_KINDS)}")
+            continue
+        if i and s["start"] <= spans[i - 1]["start"]:
+            out.append(f"{w}: start {s['start']} is not after the span before it ({spans[i - 1]['start']})")
+        if s["kind"] not in content.GRID_KINDS:
+            for k in ("anchor", "bars", "chords", "rows", "barTimes", "firstBar"):
+                if k in s:
+                    out.append(f"{w}: a {s['kind']} span has no grid, so no {k}")
+            continue
+        if "anchorBy" in s and s["anchorBy"] not in ANCHOR_BY:
+            out.append(f"{w}: anchorBy {s['anchorBy']!r} is not one of {', '.join(ANCHOR_BY)}")
+        end = s["end"] if s["end"] is not None else float("inf")
+        if not s["start"] <= s["anchor"] < end:
+            out.append(f"{w}: anchor {s['anchor']} is outside the span ({s['start']}–{s['end']})")
+        if s["kind"] == "chorus" and not s.get("bars"):
+            out.append(f"{w}: a chorus span needs bars")
+            continue
+        if "firstBar" in s and not (isinstance(s["firstBar"], int) and 1 <= s["firstBar"] <= (s.get("bars") or 4)):
+            out.append(f"{w}: firstBar {s['firstBar']!r} is not a bar of the chorus (1–{s.get('bars') or 4})")
+        if s.get("rows") and sum(s["rows"]) != s.get("bars"):
+            out.append(f"{w}: rows {s['rows']} add up to {sum(s['rows'])}, not {s.get('bars')} bars")
+        if s.get("chords") and len(s["chords"]) != s.get("bars"):
+            out.append(f"{w}: {len(s['chords'])} chords for {s.get('bars')} bars")
+        bt = s.get("barTimes") or []
+        if any(b <= a for a, b in zip(bt, bt[1:])):
+            out.append(f"{w}: barTimes must rise")
+        if bt and not (s["start"] <= bt[0] and bt[-1] < end):
+            out.append(f"{w}: barTimes leave the span ({s['start']}–{s['end']})")
 
 
 def check_albums(albums, concept_ids, out):
@@ -67,7 +106,8 @@ def check_albums(albums, concept_ids, out):
             if not (ANALYSIS / a["id"] / f"{t['id']}.json").exists():
                 out.append(f"{where}: no analysis file (run `uv run python -m trane.analyze {t['id']}`)")
             for d in _dupes(i["id"] for i in _items(t)):
-                out.append(f"{where}: duplicate item id {d!r} (notes, sections and form share one override key space)")
+                out.append(f"{where}: duplicate item id {d!r} (notes, sections and form spans share one override key space)")
+            check_form(where, t["form"], out)
             for n in t["notes"]:
                 for c in n.get("concepts", []):
                     if c not in concept_ids:

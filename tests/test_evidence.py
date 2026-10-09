@@ -51,7 +51,7 @@ def test_select():
     assert [t.key for t in core.select(["alpha/custom"])] == ["alpha/custom"]
     assert [t.key for t in core.select(["alph"])] == []
     t = core.track("alpha", "side-one")
-    assert t.form["bars"] == 12 and t.audio.name == "01 side one.mp3"
+    assert t.form[0]["bars"] == 12 and t.audio.name == "01 side one.mp3"
 
 
 def test_ml_stage_without_venv():
@@ -170,3 +170,61 @@ def test_analysis_pack():
     assert (a["beats"], a["downbeats"], a["meter"], a["beatsSource"]) == ([0.5, 1.0], [0.5], 4, "beat_this")
     b = analyze.pack(curves, None)
     assert (b["beats"], b["tempo"], b["beatsSource"], b["downbeats"]) == ([1.0, 2.0], 60.0, "librosa", [])
+
+
+def test_span_bars_cut_at_span_end_and_use_bar_times():
+    from trane import content
+    beats = [0.5 * i for i in range(200)]
+    spans = content.form_spans([
+        {"id": "a", "start": 2.0, "bars": 4, "beatsPerBar": 4},
+        {"id": "b", "kind": "break", "start": 10.0},
+        {"id": "c", "start": 20.0, "anchor": 20.5, "barTimes": [20.5, 23.0, 25.0]},
+    ])
+    out = listen.span_bars(spans, beats, beats[::4], 4)
+    assert [sp["id"] for sp, _ in out] == ["a", "c"]
+    assert out[0][1] == [2.0, 4.0, 6.0, 8.0]
+    assert out[1][1] == [20.5, 23.0, 25.0]
+
+
+def test_digest_re_anchors_per_span(monkeypatch):
+    from trane import content
+    t = core.track("alpha", "side-one")
+    t.form = content.form_spans([
+        {"id": "form", "start": 2.0, "bars": 12, "beatsPerBar": 4},
+        {"id": "form-break", "kind": "break", "start": 10.0},
+        {"id": "form-back", "start": 14.0, "anchor": 14.5, "firstBar": 11},
+    ])
+    sample(t)
+    out = listen.digest(t, 0, 20)
+    assert "#   form-break 10.0-14.0: break" in out
+    assert "#   form-back 14.0-end: chorus 12 bars, bar 11 at 14.5 s" in out
+    rows = [l.split()[:2] for l in out.splitlines() if not l.startswith("#")][1:]
+    assert rows[:3] == [["0.0", "-"], ["2.0", "c1.01"], ["4.0", "c1.02"]]
+    assert ["10.0", "break"] in rows and ["12.0", "break"] in rows
+    assert ["14.0", "-"] in rows and ["14.5", "c1.11"] in rows and ["18.5", "c2.01"] in rows
+
+
+def test_anchor_chain_dataset_then_chart_then_downbeat(capsys):
+    from trane import content, spans as sp_cli
+    span = content.form_spans([{"id": "s", "start": 10.0, "bars": 12}])[0]
+    beats = {"downbeats": [8.0, 10.4, 12.4], "beats": []}
+    truth = {"covered": True, "sources": ["wjazzd"], "chorus_starts": [1.0, 9.0, 30.0]}
+    phase_ = {"spans": [{"span": "s", "start": 10.0, "bar1": 12.4, "score": 0.6, "margin": 0.01}]}
+    assert sp_cli.anchor_for(span, truth, phase_, beats)[:2] == (9.0, "dataset")
+    assert sp_cli.anchor_for(span, {"covered": False}, phase_, beats)[:2] == (12.4, "chart")
+    assert sp_cli.anchor_for(span, {}, {}, beats)[:2] == (10.4, "downbeat")
+    stale = {"spans": [{"span": "s", "start": 5.0, "bar1": 5.0, "score": 0.6, "margin": 0.01}]}
+    assert sp_cli.anchor_for(span, {}, stale, beats)[:2] == (10.4, "downbeat")
+    assert "Re-run" in capsys.readouterr().err
+    assert sp_cli.anchor_for(span, {}, {}, None) is None
+
+
+def test_spans_cli_report_and_propose(capsys):
+    from trane import spans as sp_cli
+    t = core.track("alpha", "side-one")
+    sample(t)
+    out = sp_cli.report(t)
+    assert "- {id: form, start: 2.0, anchor: 2.0, anchorBy: downbeat, source: analysis}" in out
+    out = sp_cli.propose(t)
+    assert "- {id: form, kind: chorus, start: 0, bars: 12, perRow: 4, beatsPerBar: 4}   # section: Head" in out
+    assert "- {id: form-solo, kind: chorus, start: 30}   # section: Solo" in out

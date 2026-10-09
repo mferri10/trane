@@ -70,7 +70,7 @@ def test_edit_form_and_section_round_trip(client):
     assert client.post("/api/edit/alpha/side-one/form", json={"anchor": 2.5}).status_code == 200
     assert client.post("/api/edit/alpha/side-one/solo", json={"start": 31}).status_code == 200
     track = client.get("/api/album/alpha").json()["tracks"][0]
-    assert track["form"]["anchor"] == 2.5 and track["form"]["edited"] is True
+    assert track["form"][0]["anchor"] == 2.5 and track["form"][0]["edited"] is True
     solo = next(s for s in track["sections"] if s["id"] == "solo")
     assert solo["start"] == 31.0 and solo["edited"] is True
 

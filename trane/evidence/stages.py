@@ -256,14 +256,23 @@ def truth(t: Track) -> dict:
     return {"covered": True, "source": "dataset", "bench": bid, **{k: tr.get(k) for k in TRUTH_KEYS}}
 
 
-@stage("phase", 1, needs=("beats",))
+@stage("phase", 2, needs=("beats",))
 def phase(t: Track) -> dict:
-    form = t.form or {}
-    chart = form.get("chords")
-    if not chart or form.get("bars") != len(chart):
-        return {"applicable": False, "reason": "no chord chart with one chord per bar"}
+    """Bar-1 candidates for each chorus span with a chart of one chord per bar. Content edits to the
+    spans do not make this stage stale: re-run it with `--stages phase --force` after a span moves.
+
+    When the span's beats per bar equals the tracked meter, the bar grid is the tracked downbeats and
+    the chart picks only which downbeat is bar 1. That keeps the candidate on the app's bar rule."""
+    spans = [s for s in t.form if s["kind"] == "chorus" and s.get("chords") and len(s["chords"]) == s.get("bars")]
+    if not spans:
+        return {"applicable": False, "reason": "no chorus span with a chord chart of one chord per bar"}
     b = load(t, "beats")
-    spans = phase_mod.spans_from_sections(t.sections, form.get("anchor"))
     chroma, ct = phase_mod.bar_chroma_source(load_mix(t), SR)
-    return {"applicable": True, "source": "chart-chroma", "bars": len(chart),
-            "spans": phase_mod.candidates(chroma, ct, b["beats"], b["meter"] or 4, chart, spans)}
+    out = []
+    for sp in spans:
+        end = sp["end"] if sp["end"] is not None else float("inf")
+        on_downbeats = bool(b["downbeats"]) and round(sp["beatsPerBar"]) == b["meter"]
+        grid, meter = (b["downbeats"], 1) if on_downbeats else (b["beats"], round(sp["beatsPerBar"]))
+        for c in phase_mod.candidates(chroma, ct, grid, meter, sp["chords"], [(sp["start"], end)]):
+            out.append({"span": sp["id"], "grid": "downbeats" if on_downbeats else "beats", **c})
+    return {"applicable": True, "source": "chart-chroma", "spans": out}
