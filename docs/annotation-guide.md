@@ -66,14 +66,27 @@ An album that the procedure writes stays `status: draft`. Only an action that ch
 
 ## Cost
 
-The pilot run on *Brilliant Corners*, *Reflections* and *Ahmed: Play Monk* (trane-a6) is the baseline. Its numbers are in the table below.
+The pilot run on *Brilliant Corners*, *Reflections* and *Ahmed: Play Monk* (trane-a6, 9 October 2026) is the baseline: 3 albums, 18 tracks, 3.6 hours of audio.
 
-| Stage | Wall time | Tokens | Note |
-|---|---|---|---|
-| Evidence (3 albums, 18 tracks, 3.6 h of audio) | | 0 | CPU only. Demucs runs at about 3.4× real time |
-| Literature scouts (4 agents) | | | |
-| Session research | | | |
-| Form analysis | | | |
-| Notes | | | |
-| Stop texts and essay | | | |
-| Checker | | | |
+- Wall time: about 2 h 30 min from the first scaffold to the last check. Evidence set the pace: 1 h 54 min in two parallel processes, Demucs at about 2 to 3.4 times real time on CPU under load.
+- Subagent tokens: 5.9 M in 47 agent runs. Agent time is the sum over agents; up to eight ran at once.
+- The session's own tokens (orchestration, YAML writes, fixes) are not counted here.
+
+| Stage | Runs | Tokens | Agent time | Note |
+|---|---|---|---|---|
+| Evidence (stems, beats, lanes, notes, analysis) | 2 processes | 0 | 114 min wall | CPU only |
+| Literature scouts | 4 | 0.50 M | 24 min | 146 excerpts kept, 28 new sources |
+| Session research | 3 | 0.39 M | 15 min | |
+| Literature checkers (excerpts, essay) | 3 | 0.35 M | 10 min | |
+| Form analysis | 13 | 1.42 M | 71 min | One track per agent; 4 to 8 minutes each |
+| Notes | 12 | 1.20 M | 30 min | |
+| Form and notes in one agent | 5 | 0.79 M | 42 min | Faster per track than two agents; used for the last tracks |
+| Stop texts and essay | 2 | 0.35 M | 10 min | |
+| Checker | 5 | 0.92 M | 30 min | About one fix in three notes; no note dropped |
+
+Lessons from the pilot:
+
+- Start the evidence first and run the literature and session research while it runs.
+- Brief every agent on the album's traps. On *Reflections*, Demucs filed the piano under the horn stems; on *Play Monk*, the beat tracker read half and double counts.
+- A long free track needs few notes but a long form analysis: the form analyst measures cycles from the piano stem's chroma.
+- The checker finds the same faults each time: times a few seconds off, claims of who plays from one row, pitch claims from approximate notes, and history without a citation. Brief the note-writer on them.
