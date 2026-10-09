@@ -153,26 +153,39 @@ tracks:
     id: blue-7          # optional, defaults to a slug of the title
     disc: 1             # optional, for multi-disc sets
     summary: …
-    form:               # optional, enables the grid + click
-      id: form
-      name: 12-bar blues
-      key: B♭
-      bars: 12
-      perRow: 4
-      beatsPerBar: 4    # tracked beats per bar (use 2 if the tracker counted half notes)
-      anchor: 0.5       # time of bar 1, chorus 1
-      before: Drum intro   # label shown before the anchor
-      chords: [B♭7, …]  # optional, one per bar
+    form:               # optional: an ordered list of form spans; enables the grid + click
+      - id: form        # the first span keeps the id `form` (old Edit-mode saves still move it)
+        kind: chorus    # chorus (default) | vamp | break | free | rubato
+        start: 0.5      # where the span begins; it ends where the next span starts
+        anchor: 0.5     # time of bar `firstBar` (default 1); defaults to start
+        anchorBy: dataset   # dataset | chart | downbeat | repeat (see trane.spans)
+        source: dataset
+        name: 12-bar blues
+        key: B♭
+        bars: 12
+        perRow: 4       # or rows: [12, 12, 4, 12] for an uneven form
+        beatsPerBar: 4  # tracked beats per bar (8 if the tracker counts a double-time feel)
+        before: Drum intro   # label shown before the first span
+        chords: [B♭7, …]  # optional, one per bar
+        barTimes: [0.5, 2.38, …]  # optional explicit bar starts where the tracker fails
+      - {id: form-drums, start: 238.6}   # re-anchors; takes name, bars, chords … from the span before
+      - {id: form-coda, kind: rubato, start: 640}
     sections:           # coloured strip; kind ∈ sax | piano | bass | drums | head
       - {id: piano, start: 173.8, label: Flanagan, kind: piano}
     notes:
       - {id: theme, t: 44.2, title: …, concepts: [thematic-improvisation], text: …}
 ```
 
-A section ends where the next one starts. Every note, section and form needs an `id`,
+A section ends where the next one starts. Every note, section and form span needs an `id`,
 because that's the key Edit mode saves against. The ids are unique within a track.
+The old single `form:` mapping still loads, as a list of one span.
 
-Notes, sections and forms take optional provenance: `source: analysis | dataset | literature`
+`uv run python -m trane.spans <album>/<track>` proposes bar-1 anchors for the spans in content,
+without an ear: a dataset chorus start, else the chord-chart chroma (`phase` stage), else the
+nearest tracked downbeat. `--propose` drafts a span list from the section starts. It prints
+YAML and writes nothing.
+
+Notes, sections and form spans take optional provenance: `source: analysis | dataset | literature`
 and `checked: true | false`.
 
 ## Content schema (literature)
@@ -209,38 +222,29 @@ Every quote must be found in `data/sources/<source>.txt`. Harvest with `uv run p
 
 ## Known gaps
 
-- **Strode Rode** and **You Don't Know What Love Is** have no form grid. Their forms weren't
-  verified.
-- **Moritat's** grid assumes the tracker counted half notes (`beatsPerBar: 2`). Check it with
-  the click.
-- Edit mode and the click track haven't been exercised in a real browser yet. The save
-  endpoint has been tested directly.
+- **Strode Rode**: the anchors after about 255 s are not re-checked; the repeat no longer fits
+  whole choruses there. The head out may be partial.
+- **Moritat**: the head is 31 bars from its anchor to the first solo; the solo re-anchor absorbs it.
 - Audio playback from the phone is untested. Lock-screen controls are wired up through the
   Media Session API.
-- The beat grid snaps to the tracked beats. If the tracker drifts inside a section, the grid
-  drifts with it. There's no per-section re-anchoring yet.
+- Between two span anchors the grid follows the tracked beats. If the tracker drifts inside a
+  span, the grid drifts with it until the next span.
 
 ## Next steps
 
-1. **Listen and correct.** Go through *Saxophone Colossus* with the click on. Fix anchors and
-   markers in Edit mode, then commit `data/overrides.json`. This also shows how good the
-   analysis-first approach really is.
-2. **Brilliant Corners**, with *Ahmed: Play Monk* (already on the drive) as companion. Topics:
+1. **Brilliant Corners**, with *Ahmed: Play Monk* (already on the drive) as companion. Topics:
    the irregular-length theme, the double-tempo switch (the steadiness and tempo curves
    should show it clearly), Monk's use of space, and Rollins appearing again.
-3. **Massey Hall + Never No Lament** as one unit. The free pairings are already on disk:
+2. **Massey Hall + Never No Lament** as one unit. The free pairings are already on disk:
    "Cotton Tail" (1940) ↔ "Wee" (1953) on rhythm changes, and "Perdido" 1942 ↔ 1953.
    Main topics: playing the changes, contrafacts, swing → bebop.
-4. **New downloads, in priority order:** *Our Man in Jazz*, *The Shape of Jazz to Come*,
+3. **New downloads, in priority order:** *Our Man in Jazz*, *The Shape of Jazz to Come*,
    *Kind of Blue*, *Giant Steps*, *We Insist!*, *Jazz in Silhouette*. The timeline shows
    the full list; records not on disk are grey. Each needs a YAML file plus an analysis run.
-5. **Features worth adding:**
+4. **Features worth adding:**
    - Promote the band/texture scripts into `trane/tools/` and add an "instrument activity"
      lane (bass-only, cymbals, horn) to the timeline. It's the evidence the notes are based
      on, so it should be visible.
-   - Per-section form overrides (re-anchor after a drum solo, change form mid-track).
-   - Modal/vamp view for *Kind of Blue* and Coltrane, where a single scale or chord colours
-     a whole section instead of a chord per bar.
    - A tempo view to show tempo switches (*Brilliant Corners*) and the tempo vanishing in
      free playing.
    - Concept "threads": follow one idea (the drummer's role, the bass's job) across albums

@@ -31,7 +31,7 @@ Environment variables:
 | `trane/check.py` | Validates the content against itself and the music library |
 | `trane/covers.py` | Finds, caches and serves record covers |
 | `trane/sources.py` | The literature harvest CLI: search, fetch, ingest, quote verification. See Literature |
-| `content/albums/*.yaml` | One file per album: tracks, form, sections, notes |
+| `content/albums/*.yaml` | One file per album: tracks, form spans, sections, notes |
 | `content/records.yaml` | The timeline's spine: one entry per record, owned or not |
 | `content/eras.yaml` | Spans of jazz history between the stops |
 | `content/concepts.yaml` | Concept cards and glossary terms. Notes and pairings link to them by `id`. Texts link to them by alias |
@@ -81,7 +81,12 @@ An album appears in the app only when it has a YAML file. Folders in the library
   - The album is a companion when its record has `role: avant`. The old `companion: true` key still works.
   - The YAML lists only the tracks it annotates.
 - A **track** has a `file` in the album folder and an `id`. The `id` defaults to a slug of the title. Optional `disc` and `duration`.
-- A **form** describes the chorus grid: bar count, beats per bar, `anchor` (time of bar 1), optional chords.
+- A **form** is an ordered list of **form spans**. A span starts at `start` and ends where the next span starts (`end`, set by the loader; null for the last). An old single `form` mapping loads as a list of one span.
+  - `kind`: `chorus` (the default: a bar grid), `vamp` (one mode or chord: `mode`; bars count in phrases of `bars`, default 4), `break` (a solo break out of the form: pulse, no grid), `free` (no grid), `rubato` (no steady time, no grid).
+  - A grid span (`chorus`, `vamp`) has `anchor`, the time of bar `firstBar` (default 1; a span can start mid-chorus, for example on the bridge), default `start`, and `beatsPerBar`.
+  - A chorus span has `bars`, `perRow` or `rows` (bars per line for an uneven form, for example 12, 12, 4, 12), optional `chords` (one per bar), `chordsNote`, `key`, `name`. It takes these, and `before`, from the chorus span before it unless it sets them. `rows` without `bars` sets `bars` to their sum.
+  - `barTimes` lists explicit bar starts. They replace the tracked bars of that span, for stretches where the tracker drifts.
+  - `anchorBy` records how the anchor was found: `dataset` (a dataset chorus start), `chart` (the `phase` stage), `downbeat` (the nearest tracked downbeat to the span start), `repeat` (the track's own repeat: chroma self-similarity, run by the authoring session). No anchor comes from an ear.
 - A **section** is a coloured span. It ends where the next section starts. `kind` is one of `sax`, `piano`, `bass`, `drums`, `head`.
 - A **note** is a timed listening note. It links to concept ids.
 - A **pairing** sets clip `a` against clip `b`. Each clip names an album, a track, a start and an end.
@@ -103,10 +108,12 @@ An album appears in the app only when it has a YAML file. Folders in the library
   - A direct quote in any of these texts is also an excerpt: in the album's literature file for stop fields and the essay, in `intro.yaml` or `eras.yaml` otherwise. `verify` then tests it.
 - An album carries `record`: the id of the record in `records.yaml` that points to it, or null.
 
-Every form, section and note needs an `id`, unique within its track: notes, sections and the form share one override key space. Overrides use the key `<album>/<track>/<item>`.
+Every form span, section and note needs an `id`, unique within its track: notes, sections and form spans share one override key space. The first span keeps the id `form`, so the old key `<album>/<track>/form` still moves it; other span ids use `form-<name>`. Overrides use the key `<album>/<track>/<item>`.
 
-A form, section or note may carry provenance: `source` (`analysis`, `dataset` or `literature`) and `checked` (true or false). The API passes them through.
-Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`.
+A form span, section or note may carry provenance: `source` (`analysis`, `dataset` or `literature`) and `checked` (true or false). The API passes them through.
+Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`. Overrides apply before span inheritance.
+
+`trane.check` tests the spans: a known kind, starts that rise, an anchor inside its span, `bars` on a chorus span, `rows` that add up to `bars`, one chord per bar, `firstBar` within the chorus, rising `barTimes` inside the span, a known `anchorBy`, and no grid fields on a `break`, `free` or `rubato` span.
 
 ## HTTP routes
 
@@ -214,7 +221,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | `lanes` | `stems` | Activity 0..1 per family (`horn` = other + vocals + guitar, `piano`, `bass`, `drums`) in 0.5 s steps, and `leader`: a hint, not a label | 2 to 6 s |
 | `notes` | `stems` | basic-pitch on other + vocals, one line in horn range. `approximate: true` | about 10 s |
 | `truth` | | Dataset truth from `bench/truth/` when `bench/tracks.yaml` names this audio file. `covered: false` otherwise | instant |
-| `phase` | `beats` | Bar-1 candidates per span from the form's chord chart (`trane/evidence/phase.py`). `applicable: false` without a chart of one chord per bar | a few s |
+| `phase` | `beats` | Bar-1 candidates for each chorus span with a chart of one chord per bar (`trane/evidence/phase.py`). When the span's beats per bar equals the tracked meter, the bar grid is the tracked downbeats and the chart picks only which downbeat is bar 1. Span edits do not make it stale: re-run with `--stages phase --force` | a few s |
 
 - Output: `data/evidence/<album>/<track>/<stage>.json`. `manifest.json` records each stage's version, run time, run stamp and the stamps of its inputs.
 - A stage re-runs when its output is missing, its version changed, or an input re-ran. Bump a stage's version in `stages.py` when its output changes.
@@ -226,9 +233,14 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 `uv run python -m trane.listen <album>/<track> [--from s] [--to s] [--sheet] [--window s]` reads the evidence; it runs no stage.
 
-- The digest: one row per bar from the form anchor on (2 s rows before it, and for a track without a form). Columns: time, bar as `c<chorus>.<bar>`, the leader hint, the active families (above 0.5), energy, pulse, local tempo, horn notes (count and range), and marks: `S:` content section starts, `D:` dataset chorus starts and sections. The header names each source and its limits.
+- The digest: one row per bar of each grid span (`listen.span_bars`), and 2 s rows elsewhere, labelled with the span kind (`break`, `free`, `rubato`) or `-`. The header lists the spans. Columns: time, bar as `c<chorus>.<bar>` (`v.<bar>` in a vamp), counted from each span's anchor, the leader hint, the active families (above 0.5), energy, pulse, local tempo, horn notes (count and range), and marks: `S:` content section starts, `D:` dataset chorus starts and sections. The header names each source and its limits.
 - `--sheet` writes one PNG per window to `sheets/`: spectrogram to 4 kHz with horn notes and the bass-stem pitch, one lane per family, beat lines, downbeat lines, and bar 1 of each chorus. It prints the paths. The model opens them as images.
-- Bars use the same rule as `barStarts()` in `web/viz.js` (`listen.bar_starts`).
+- Bars use the same rule as `barStarts()` and `spanBars()` in `web/viz.js` (`listen.bar_starts`, `listen.span_bars`).
+
+`uv run python -m trane.spans <album>/<track> [--propose]` proposes form spans without an ear. It prints YAML and writes nothing.
+
+- Without `--propose`: an anchor per grid span in content. The first source that has one wins: a dataset chorus start or JAAH section start from 3 s before the span start to its end (chorus spans only), then the span's `phase` candidate, then the nearest tracked downbeat. It warns when `phase` ran on other span starts. An anchor before the span start moves the start back to it.
+- `--propose`: one chorus span per section start, ids `form` and `form-<section>`. The author merges spans the form runs through and marks breaks, vamps and free time.
 
 ## Frontend
 
@@ -241,7 +253,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | `bar.js` | The sticky now-playing bar |
 | `concepts.js` | Concept chips, the glossary tooltip, the concept bottom sheet |
 | `md.js` | Light markdown, time links and the glossary pass |
-| `viz.js` | The track canvas (section strip, waveform, note markers, pulse curve), scrubbing, bar-start maths, the chorus grid (`gridHTML`, `gridPainter`). The track view and the stop's listening strips share all of it |
+| `viz.js` | The track canvas (section strip, waveform, note markers, pulse curve), scrubbing, bar-start maths per span (`barStarts`, `spanBars`, `spanAt`), the grid of one span (`gridHTML`, `gridPainter`) and the form panel (`formPanel`). The track view and the stop's listening strips share all of it |
 | `data.js` | Library, album and analysis fetches, cached. The timeline fetch is not cached, so the trace stays fresh. Edit-mode saves |
 | `util.js` | Escaping, time format, `localStorage` wrapper, icons |
 | `views/*.js` | One module per route. A view renders into `#app` and returns its cleanup function |
@@ -250,7 +262,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 - `player.js` owns the only `<audio>` element. No view creates `Audio`. Navigation never stops the music.
 - A view calls `player.play({album, track, at, clip})`. A `clip` is `{key, start, end, label}`. The player stops at `end`, or starts the next clip of a `chain([...])`. Without a clip, the full track plays.
-- The player runs the click track. It recomputes bar starts from the loaded track's form and beats. Edit mode calls `regrid(form)` after a change.
+- The player runs the click track. It recomputes bar starts per span from the loaded track's form and beats. Edit mode calls `regrid()` after a change; the spans are the album's own objects, so the edit is already in them.
 - Media Session: metadata with the record cover, play, pause, seek. The track view adds previous and next note while it shows the loaded track.
 - `localStorage` holds the last position per track (`trane-pos`) and the last track (`trane-last`). On load, `restore()` cues the last track at its position, paused. Browsers block autoplay.
 - The track view follows the player while the player holds its track. Otherwise it keeps its own position (from `?t=`, else the saved position), and Play loads the track there.
@@ -288,8 +300,10 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 - The track view draws one canvas: section strip, waveform, note markers, and the pulse curve.
 - A note of kind `literature` carries a "Written" mark in the list, "What was written" in its header, and a "Source ↗" link. Edit mode shows no nudge bar for it.
-- The form panel shows the bar grid. Bar starts begin at `anchor`. When `beatsPerBar` equals the tracked `meter`, the tracked downbeats after it are the bars, each moved by the anchor's offset in beats from its nearest downbeat. So an anchor one beat after the tracked phase keeps its own phase, and the tracked bar lengths still hold. Otherwise every `beatsPerBar`-th beat after the beat closest to `anchor` starts a bar.
-- The click track uses the Web Audio API. It plays on each tracked beat, with an accent on bar 1. It keeps playing after the listener leaves the view.
+- The form panel shows the span that holds the playhead (before the first span: the first span). It swaps the grid when the span changes. Its head names the span (name and key, "Vamp · mode", or the kind), and "Chorus n · bar m" ("Phrase" in a vamp), counted from the span's anchor and `firstBar`. A `break`, `free` or `rubato` span shows a card in place of the grid. `rows` draw one line per row. The canvas draws a line at bar 1 of every chorus of every span.
+- Bar starts of a span begin at `anchor` and stop at the span's end. `barTimes`, when set, are the bars. When `beatsPerBar` equals the tracked `meter`, the tracked downbeats after it are the bars, each moved by the anchor's offset in beats from its nearest downbeat. So an anchor one beat after the tracked phase keeps its own phase, and the tracked bar lengths still hold. Otherwise every `beatsPerBar`-th beat after the beat closest to `anchor` starts a bar.
+- The click track uses the Web Audio API. In a grid span it plays on each beat, with an accent on bar 1. In a `break` it plays the tracked beats without an accent. It is silent in `free` and `rubato` spans and before the first span. It keeps playing after the listener leaves the view.
+- Edit mode moves `anchor` and `beatsPerBar` of the span that holds the playhead, and saves them under that span's id. The anchor stays inside the span. The label names `anchorBy`. No span field needs the listener's ear.
 - `localStorage` also holds the Edit and Click toggles.
 
 ### Timeline

@@ -177,7 +177,7 @@ The whole review spent 0.65 USD on audio models.
 
 1. **beat_this** for beats and downbeats. It replaces the librosa beat tracker in the grid.
 2. **Form spans with one anchor each** (trane-a5). Bars come from beat_this downbeats. The anchor needs sub-bar precision.
-   For a tune with a varied chord chart, the chart chroma finds it (0.67 overall, 0.82 to 1.00 on varied charts). See Bar 1 per span.
+   For a tune with a varied chord chart, the chart chroma finds it about half the time (11 of 22 sections). See Bar 1 per span.
 3. **Demucs htdemucs_6s stems**, run as a batch. Keep the lanes (who plays, 0.5 s steps) and the horn stem. Delete the WAV files after use, or keep them compressed.
 4. **Picture sheets plus text digests** per 30 to 60 s window, read by the annotating Claude session. This is the most accurate reader measured.
 5. **basic-pitch on the horn stem** for the solo lane (trane-a12). Mark it approximate.
@@ -186,33 +186,38 @@ The whole review spent 0.65 USD on audio models.
 
 ## Bar 1 per span from the chord chart
 
-The open lead of the first review is now tested (trane-a4, `trane/evidence/phase.py`, candidate `chart-phase`).
-For each span, the method tries every bar grid the beats allow and every rotation of the chart. It scores each by
-the mean cosine between bar chroma and the chord template of the chart bar. It uses no anchor. The chart is the
-chords of the first truth chorus; the spans are the truth sections.
+`trane/evidence/phase.py` (candidate `chart-phase`) tries every bar grid the beats allow and every rotation of the chart, per span. It scores each by the mean cosine between bar chroma and the chord template of the chart bar. It uses no anchor. The spans are the truth sections.
 
-| Method | bar-1 hit | Median bar-1 error (beats) |
+**Correction (trane-a5).** trane-a4 reported 0.67 bar-1 hit, with *St. Thomas* at 1.00. The chart came from the first truth chorus, and on *St. Thomas* that chorus is the drum intro: every chord is N.C. Every candidate then scored 0, the first beat of each span won, and truth sections start on chorus lines. The bench now takes the first chorus that has chords. The re-run per truth section (bar 1 within half a beat):
+
+| Grid the chart chooses on | Sections hit | |
 |---|---|---|
-| beat_this, one anchor (`prod-beats`) | 0.48 | |
-| beat_this, one exact anchor per section (simulated) | 0.83 | |
-| **Chart chroma per section, no anchor (`chart-phase`)** | **0.67** | |
+| Every beat phase (trane-a4 method) | 10 of 22 | 0.45 |
+| beat_this downbeats only (the chart picks which downbeat) | 11 of 22 | 0.50 |
 
-| Track | bar-1 hit | Median error |
+- It hits on *Giant Steps*, *Mr. P.C.* and parts of *St. Thomas*. It misses on the repeating blues of *Blue 7* and on *So What*.
+- The `margin` does not separate hits from misses: 0.000 to 0.016 on hits, 0.001 to 0.027 on misses. It is not a usable gate.
+- The `phase` stage uses the downbeat grid, so a candidate agrees with the app's bar rule.
+
+## Form spans (trane-a5)
+
+One anchor per span, from the chain in `trane.spans`, fixes drift. Live grid bar-1 hit against the dataset chorus starts:
+
+| Track | One anchor (trane-a4) | Spans |
 |---|---|---|
-| *Blue 7* | 0.32 | 1.05 |
-| *St. Thomas* | 1.00 | 0.05 |
-| *So What* | 0.33 | 1.00 |
-| *Giant Steps* | 0.82 | 0.08 |
-| *Mr. P.C.* | 0.88 | 0.06 |
+| *St. Thomas* | 0.32 | 1.00 (18 of 18; six dataset anchors) |
+| *Blue 7* | 0.04 | 0.96 (27 of 28; ten dataset anchors, dataset `barTimes` under the bass intro and the drum solo) |
 
-- It works where the chart changes often: *St. Thomas*, *Giant Steps*, *Mr. P.C.*
-- It fails where bars repeat: the blues of *Blue 7* (I and IV chords recur) and the two-chord modal form of *So What*.
-  The `margin` field shows it: on *Blue 7* the best rotation leads the second by 0.000 to 0.015.
-- On *St. Thomas* it hits every truth chorus start, so it agrees with the WJazzD bar phase in both Rollins solos, against JAAH (see Dataset disagreements).
-- The span still needs a start within a few seconds. Section starts from content or from the lanes give that.
-- How the app uses it is trane-a5's decision. The `phase` stage writes candidates only; nothing reads them yet.
+The one *Blue 7* miss sits in the trades, which the datasets dispute.
 
-Bar 1 for a track without a chart, or with a repetitive chart, stays unsolved.
+Tracks without a dataset:
+
+- Chroma self-similarity (mean cosine of bar chroma at each bar lag) finds the chorus length: 16 on *St. Thomas*, 12 on *Blue 7*, 16 (and 8) on *Moritat*.
+- *Moritat*: anchors at tracked downbeats near the solo changes, each a whole number of choruses apart (8, 5, 2, 2, 3). The second Rollins solo starts two bars after the nearest downbeat: the chorus chroma says so, and the drum solo starts exactly two choruses after it. Roach's two choruses and Watkins's three match the notes.
+- *Strode Rode*: AABA in 40 bars, 12-12-4-12 (AllSolos). The track repeats every 35.75 s, 40 bars at the tracked beat. Chorus starts chained by local repeat: 39.5, 79.0, 116.3, 152.0, 187.5, 222.5 s. The stem lanes put the bass-only duet at 39.5 to 77 s, Rollins's first improvised chorus as Nisenson describes it; the content had it at 112.5 s. After about 255 s the repeat no longer fits whole choruses.
+- *You Don't Know What Love Is*: AABA in 32 bars. The track repeats every 103.5 s (32 bars at 73 bpm). The A sections match each other (0.83) and not the bridge (0.61). Piano enters on the bridge: its chroma matches bar 17 (0.72 against 0.62). A double-time feel (bars 1 to 16 of chorus 3) doubles the tracked tempo; that span counts 8 tracked beats per bar. The coda is rubato.
+- *Ghosts*: one `free` span.
+- *St. Thomas*: Roach's drum solo stays in the form (5.06 choruses of tracked bars between dataset chorus starts), as the note says. It is a chorus span, not a `break`.
 
 ## Production pipeline (trane-a4)
 

@@ -18,6 +18,9 @@ tracks:
     id: ghosts-first-variation
     file: "01 - Ghosts First Variation.mp3"
     summary: A folk-simple theme, then pure sound. Peacock and Murray move freely around Ayler instead of keeping time.
+    form:
+      # No grid: the trio plays without a steady meter (the beat tracker's pulse stays low).
+      - {id: form, kind: free, start: 0}
     sections:
       - {id: theme-in, start: 0, end: 40, label: Theme, kind: head}
       - {id: ayler, start: 40, end: 165, label: Ayler, kind: sax}
