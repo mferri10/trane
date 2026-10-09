@@ -74,8 +74,8 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who sets the slow pace? Monk does, alone, for four bars. The beat sits near 93 per minute, slow and
-          heavy. Bass and horns come in at 0:10.
+          Who sets the slow pace? Monk does, alone at the piano, for four bars (Chambert-Loir 2022). The beat
+          sits near 93 per minute, slow and heavy. Bass and horns come in at 0:10.
       - id: "uneven-theme"
         t: 10.4
         title: "A theme that stops short"
@@ -113,9 +113,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Does a solo keep the theme's plan? Yes. Rollins starts slow again, near 100 beats a minute, for one
-          22-bar chorus, and then the band doubles. Goodwin (1958) heard all four soloists keep the same
-          changes of pace. The tempo drops back to slow for Monk at 2:54 and for Henry at 3:58.
+          Does a solo keep the theme's plan? Yes. Rollins starts slow again, near 100 beats a minute, for
+          about one chorus. The speed-up starts a few bars late, near 2:21, and locks in at 2:29. Goodwin
+          (1958) heard all four soloists keep the same changes of pace. The tempo drops back to slow for Monk
+          at 2:54 and for Henry at 3:58.
       - id: "rollins-monks-way"
         t: 148.8
         title: "Rollins plays Monk's way"
@@ -153,9 +154,9 @@ tracks:
         checked: false
         text: |
           Did Henry's solo end, or was it cut? The alto and bass stop together before their chorus is over,
-          with no slowing down. A second of near silence follows, then Roach plays alone. Altrockchick (2025),
-          following Kelley, hears a splice between these two solos. This join fits it, but the evidence does
-          not prove it.
+          with no slowing down. A second of near silence follows, then Roach plays alone. Altrockchick (2025)
+          hears a splice between these two solos, one that Kelley did not count. This join fits it, but the
+          evidence does not prove it.
       - id: "roach-melody"
         t: 313.88
         title: "Roach plays the tune"
@@ -182,7 +183,7 @@ tracks:
     id: "ba-lue-bolivar-ba-lues-are"
     file: "02. Thelonious Monk - Ba-lue Bolivar Ba-lues-are.mp3"
     duration: 786.9
-    summary: "A riff blues in B-flat with long solos, where the players keep dropping out behind each other: Monk often lays out behind the horns, takes most of his own solo without drums, and leaves Pettiford almost alone."
+    summary: "A blues in B-flat with long solos, where the players keep dropping out behind each other: Monk lays out for Henry's last chorus, plays most of his own solo without drums, and Pettiford ends up almost alone."
     form:
       # evidence: Two head choruses. There are 48 tracked beats in 0.76–28.6 and 48 in 28.6–56.5, at about 104 bpm (bar 2.31 s, chorus 27.7 s). The sheet repeat agrees. So the tracked quarter is the real beat: at half that tempo a 12-bar chorus would last 55 s.
       - {id: "form", kind: "chorus", start: 0.0, anchor: 0.76, anchorBy: "downbeat", source: "analysis", name: "Ba-lue Bolivar Ba-lues-are (12-bar blues)", key: "B-flat", bars: 12, perRow: 4, beatsPerBar: 4}
@@ -209,14 +210,14 @@ tracks:
     notes:
       - id: "one-riff"
         t: 0.0
-        title: "One riff, three times"
+        title: "One figure, then an answer"
         concepts: ["riff", "blues", "head"]
         source: "analysis"
         checked: false
         text: |
-          How many ideas does this theme have? Just one. A short riff drives all three four-bar phrases of a
-          12-bar blues in B-flat. In the last phrase Monk's accents fall off the bar lines. The two horns play
-          it twice.
+          How many ideas does this theme have? It sounds like a simple AAB blues in B-flat: one short figure
+          twice, then a third phrase (Musicaficionado 2018). In that last phrase the accents do not fall where
+          the bar lines lead you to expect. The two horns play the theme twice.
       - id: "drums-arrive"
         t: 24.0
         title: "The drums come in late"
@@ -246,8 +247,8 @@ tracks:
         checked: false
         text: |
           Where did the piano go? For Henry's last chorus Monk stops playing, and only bass and drums stay
-          under the alto. Keepnews's 1957 liner notes point the listener to the things Monk does behind the
-          horns. Dropping out is one of them.
+          under the alto. Keepnews (1957) points the listener to the several things Monk does behind the
+          horns.
       - id: "monk-no-drums"
         t: 187.0
         title: "Roach drops out for Monk"
@@ -287,9 +288,8 @@ tracks:
         checked: false
         text: |
           Whose ideas does Rollins build on? He comes in about four bars before the chorus line, over the end
-          of Monk's last chorus. A drum fill marks bar 1 at about 6:26. Schuller (1958) heard a strongly
-          Monk-influenced solo. Rollins said that playing with Monk meant building on Monk's style (Levy
-          2022).
+          of Monk's last chorus. Schuller (1958) heard a strongly Monk-influenced solo. Rollins said that
+          playing with Monk meant building on Monk's style (Levy 2022).
       - id: "rollins-builds"
         t: 449.2
         title: "Roach pushes Rollins harder"
@@ -375,8 +375,8 @@ tracks:
         checked: false
         text: |
           What is that bell-like sound? It is a celeste, which Monk found in the studio. He set it at right
-          angles to the piano so he could play celeste with his right hand and piano with his left. Before the
-          band comes in, he plays the tune's opening phrase.
+          angles to the piano so he could play celeste with his right hand and piano with his left (Keepnews
+          1957). Before the band comes in, he plays the tune's opening phrase.
       - id: "tape-slide"
         t: 16.22
         title: "The tape bends, not the band"
@@ -416,9 +416,9 @@ tracks:
         source: "literature"
         checked: false
         text: |
-          What does Monk take from the solo before his? Rosenthal hears him echo one of Rollins's phrases,
-          then build his solo from variations on his own theme. He moves the melody's rhythm and harmony
-          around and keeps it in view. Under him, the doubled feel drops back to the slow beat.
+          What does Monk take from the solo before his? Rosenthal (1992) hears him echo one of Rollins's
+          phrases, then build his solo from variations on his own theme. He moves the melody's rhythm and
+          harmony around and keeps it in view. Under him, the doubled feel drops back to the slow beat.
       - id: "texture-thins"
         t: 327.14
         title: "The sound grows thin"
@@ -428,9 +428,9 @@ tracks:
         approx: true
         text: |
           What drops away halfway through Monk's chorus? From about here the piano part thins, and the steady
-          beat fades for some 20 seconds while high notes ring on. Jarrett puts the celeste-and-piano passage
-          in the second 16 bars of the solo, which begin about here. Another listener hears it start earlier,
-          so the exact moment is open.
+          beat fades for some 20 seconds while high notes ring on. Jarrett (2025) puts the celeste-and-piano
+          passage in the second 16 bars of the solo, which begin about here. Rosenthal (1992) hears Monk on
+          both from the start of his solo, so the exact moment is open.
       - id: "note-head-out"
         t: 392.18
         title: "The melody returns with bells"
@@ -439,8 +439,8 @@ tracks:
         checked: false
         text: |
           What is Monk doing behind the horns this time? The saxes bring the melody back for one last pass.
-          Tim Jarrett hears Monk moving between piano and celeste here, dropping high celeste accents into the
-          tune.
+          Jarrett (2025) hears Monk moving between piano and celeste here, dropping high celeste accents into
+          the tune.
       - id: "the-tag"
         t: 514.3
         title: "One bar more"
@@ -449,8 +449,8 @@ tracks:
         checked: false
         text: |
           Where does the tune end? After 33 bars, not 32. The last A section carries one extra bar, a tag. On
-          an earlier take Monk stopped the band because a horn player missed it. Here the tag closes the
-          record, and the last note fades by about 8:44.
+          an earlier take Monk stopped the band because a horn player missed it (Levy 2022). Here the tag
+          closes the record, and the last note fades by about 8:44.
 
   - title: "I Surrender, Dear"
     id: "i-surrender-dear"
@@ -484,8 +484,8 @@ tracks:
         checked: false
         text: |
           What was Monk asked to play? At the end of the December 7, 1956 session, producer Orrin Keepnews
-          asked him for a solo piano standard of about five minutes, in one take if possible. Monk plays it
-          alone, with no band. Keepnews tells us about the request. No source counts the takes.
+          asked him for a solo piano standard of about five minutes, in one take if possible (Keepnews 2010;
+          Levy 2022). Monk plays it alone, with no band. No source counts the takes.
       - id: "beat-comes-and-goes"
         t: 58.0
         title: "A beat comes and goes"
@@ -503,9 +503,10 @@ tracks:
         source: "literature"
         checked: false
         text: |
-          How far does Monk move from the song? From here the time stays steady. Keith Goodwin (1958) heard
-          Monk keep close to the original melody, yet found this version unlike any other he knew. David
-          Rosenthal (1992) calls it one of Monk's lovingly humorous treatments of standards.
+          How far does Monk move from the song? From here a steadier beat holds for stretches, firmest from
+          about 2:04, though it loosens again around 2:32. Keith Goodwin (1958) heard Monk keep close to the
+          original melody, yet found this version unlike any other he knew. David Rosenthal (1992) calls it
+          one of Monk's lovingly humorous treatments of standards.
       - id: "fuller-and-pushing"
         t: 166.0
         title: "Louder, fuller, a little faster"
@@ -513,9 +514,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Does the time hold as the sound fills out? It holds, and it pushes ahead. The piano gets louder and
-          its attacks heavier, and the tempo creeps up from about 77 to 81–87 beats a minute. At about 3:12 a
-          flourish ends in a held moment, and then steady time returns.
+          Does the time hold as the sound fills out? The tempo pushes ahead, but the beat grows less steady.
+          The piano gets louder and its attacks heavier, and the tempo creeps up from about 77 to 81–87 beats
+          a minute. At about 3:12 a flourish ends in a held moment, and then steady time returns at about
+          3:21.
       - id: "fewer-notes"
         t: 198.0
         title: "Fewer notes, quieter time"
@@ -523,9 +525,10 @@ tracks:
         source: "literature"
         checked: false
         text: |
-          What is left when Monk plays less? This is the quietest stretch of the track, and the steadiest: the
-          beat holds near 80 a minute. Gerald Lascelles (1961) heard Monk cut notes and harmonies down to a
-          minimum on this track. He called that simplicity perhaps Monk's biggest hallmark.
+          What is left when Monk plays less? This is one of the quietest stretches of the track, and one of
+          the steadiest: the beat holds near 80 a minute. Gerald Lascelles (1961) heard Monk cut notes and
+          harmonies down to a minimum on this track. He called that simplicity perhaps Monk's biggest
+          hallmark.
       - id: "time-lets-go"
         t: 264.0
         title: "Time lets go at the end"
@@ -533,8 +536,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Does the song end in tempo? No. From about 80 the beat slows to 60–70 a minute, and the steady beat
-          falls away, as at the start. The last minute is in free time. The sound dies away at about 5:20.
+          Does the song end in tempo? No. From about 4:24 the beat slows from about 80 to 60–70 a minute, and
+          the steady beat falls away, as at the start. The last minute is in free time. The sound dies away at
+          about 5:21.
 
   - title: "Bemsha Swing"
     id: "bemsha-swing"
@@ -611,9 +615,8 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Which horn is this? At 3:24 the piano comes back in and the solo line moves up. This is Clark Terry
-          on trumpet, higher than anything in the tenor solo. He plays two choruses and ends with a long
-          falling run at about 4:06.
+          Which horn is this? At 3:24 the piano comes back in and a new horn takes the solo: Clark Terry on
+          trumpet (Goodwin 1958). He plays two choruses, up to Monk's second solo at about 4:06.
       - id: "kit-and-timpani"
         t: 287.78
         title: "Drums answered by timpani"
@@ -641,8 +644,8 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who comes back first? Rollins, right on a chorus line, with bass and Roach's drums. The piano only
-          returns faintly at about 6:16, and fully at about 6:32. Rosenthal hears this stretch as a duet of
+          Who comes back first? Rollins, right on a chorus line, with bass and Roach's drums. The piano
+          returns only at about 6:27, and stays from about 6:31. Rosenthal hears this stretch as a duet of
           Rollins and Roach before the theme comes back (Rosenthal 1992).
       - id: "faster-head"
         t: 413.14

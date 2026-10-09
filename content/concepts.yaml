@@ -316,9 +316,9 @@
   - the piano lays out
   short: The pianist stops playing behind a soloist, so only the horn, bass and drums are left.
   body: The pianist usually plays chords behind a soloist. When the pianist stops, the soloist no longer hears those
-    chords and is free to choose the harmony. The band sounds thinner and more open. Monk often stood up from the
-    piano during his sidemen's solos. Later groups such as Rollins's trios and Ornette Coleman's quartet used no
-    piano at all.
+    chords and is free to choose the harmony. The band sounds thinner and more open. Monk often got up from the
+    piano during his sidemen's solos (Giddins 2002). Later groups such as Rollins's trios used no piano at all,
+    a format Ornette Coleman also explored (Santoro 2006).
   listen: On Bemsha Swing, listen for the moment the piano chords stop under Rollins. The tenor goes on with only
     bass and drums.
   clip:
@@ -340,7 +340,6 @@
   aliases:
   - lydian mode
   short: A major scale with its fourth note raised. It sounds bright and slightly unresolved.
-
 - id: riff
   name: The riff
   tier: concept
@@ -352,17 +351,14 @@
   short: A short figure repeated again and again. A riff tune builds its whole theme from one.
   body: A riff is a short melodic and rhythmic figure that the band plays over and over, often while the chords
     change under it. A tune made of a riff has no long melody to remember. It has one figure, stated, restated and
-    bent to fit each phrase. In a blues, the same riff can fill all three four-bar phrases, and the ear hears the
-    chords move because the figure stays.
-  listen: Hear the same short figure come back at the start of each four-bar phrase, and notice how the chords seem
-    to shift under it.
+    bent to fit each phrase.
+  listen: Hear the same short figure open the first two four-bar phrases, and the third phrase go somewhere else.
   clip:
     album: brilliant-corners
     track: ba-lue-bolivar-ba-lues-are
     start: 0.76
     end: 28.6
-    label: 'Ba-lue Bolivar Ba-lues-are: one riff fills a 12-bar chorus'
-
+    label: 'Ba-lue Bolivar Ba-lues-are: one figure, stated twice, then answered'
 - id: double-time
   name: Double-time feel
   tier: concept
@@ -390,7 +386,6 @@
   - a tag
   - the tag
   short: An extra bar or phrase added to the end of a tune's form, often to its last section.
-
 - id: irregular-form
   name: Irregular form
   tier: concept
@@ -402,8 +397,8 @@
   short: A chorus built from sections that are not the usual eight bars, so it ends where the ear does not expect.
   body: 'Most jazz tunes are built from sections of eight bars: 32 bars in a song form, or three lines of four in
     a blues. An irregular form breaks that habit with a section of seven bars, an extra bar, or a 22-bar chorus.
-    The players still keep count. What gets tripped is the listener''s sense of where bar 1 comes back. Monk''s
-    Brilliant Corners has sections of eight, seven and seven bars (Suls 2024).'
+    Players and listeners both have to track where bar 1 comes back. Monk''s Brilliant Corners has sections of eight,
+    seven and seven bars (Suls 2024), and in 24 takes the band never finished one (Levy 2022).'
   listen: Hear each seven-bar section end, and the next one begin, sooner than an eight-bar section would.
   clip:
     album: brilliant-corners
@@ -419,7 +414,6 @@
   - spliced
   - tape edit
   short: A join between two pieces of recording tape, so that one released track can come from several takes.
-
 - id: whole-tone-scale
   name: Whole-tone scale
   tier: term
@@ -430,7 +424,6 @@
   - whole-tone
   short: A scale of six notes, each a whole step from the next. It has no home note, so it sounds unsettled, as
     if it floats.
-
 - id: collective-improvisation
   name: Collective improvisation
   tier: concept

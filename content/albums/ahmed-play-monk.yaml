@@ -224,6 +224,7 @@ tracks:
     id: "epistrophy"
     file: "Epistrophy.mp3"
     duration: 455.6
+    summary: "The record's short Epistrophy: a fast, steady beat for under a minute, then about six minutes of stop-start churn, with the bass dropping in and out, a sudden stop with held alto tones at about 5:27, and Grip alone at the end."
     form:
       # evidence: pulse 0.00–0.10 for 0–9 s and 0.56 at 10 s; the bass plays alone with no steady beat yet
       - {id: "form", kind: "free", start: 0.0, source: "analysis"}
@@ -245,6 +246,78 @@ tracks:
       - {id: "s-quartet-return", start: 338.0, label: "Quartet slams back in, then a heavy loose stretch", kind: "sax", source: "analysis"}
       - {id: "s-bass-drums", start: 392.0, label: "Alto stops: bass and drums carry, alto and piano in fragments", kind: "bass", source: "analysis"}
       - {id: "s-bass-alone", start: 434.0, label: "Bass alone, fade to silence", kind: "bass", source: "analysis"}
+    notes:
+      - id: "grip-starts-alone"
+        t: 0.0
+        title: "Grip alone, then the band"
+        concepts: ["rhythm-section", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the short Epistrophy begin? Grip plays alone, with a few piano dabs. The alto comes in at
+          about 0:21 and the drums at about 0:38. Sharpe hears the track as walking in halfway through an
+          argument. The measured loudness builds slowly, but a fast, steady beat is already running by about
+          0:12.
+      - id: "fast-steady-no-chorus"
+        t: 12.08
+        title: "Fast and steady, no chorus"
+        concepts: ["pulse", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is there a beat to hold on to? From about 0:12 to 0:58 the steadiness curve sits near the top, at
+          about 300 bpm, or 150 if you feel it in half time. Epistrophy is a 32-bar tune. But this stretch is
+          about 57 bars long, not a whole number of choruses, and the evidence shows no repeating cycle.
+      - id: "beat-stutters"
+        t: 58.0
+        title: "The beat starts to stutter"
+        concepts: ["pulse", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the beat? At about 0:58 the steadiness curve drops, and the tempo readings jump
+          between about 160 and 270 bpm. The alto stops for a few seconds at about 1:06, then cuts back in.
+          Rosenstein calls this short track a stuttering interlude. The steady beat never comes back for long.
+      - id: "bass-keeps-leaving"
+        t: 130.0
+        title: "The bass keeps leaving"
+        concepts: ["rhythm-section", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is missing? From about 2:10 to 2:23 the bass drops out, and only alto, piano and drums are left.
+          It happens again from about 3:32 to 3:53, and at about 5:27, as it did near the start. The stems
+          bleed, so Grip may sometimes just be playing very softly.
+      - id: "alto-climbs"
+        t: 158.0
+        title: "The alto climbs high"
+        concepts: ["collective-improvisation", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the alto go? From about 2:38 Wright's line moves up into the high register of the alto,
+          and the band grows louder, to a first peak at about 3:02. The beat stays loose. Near 3:10 a steady
+          beat comes back for about eight seconds, then dissolves again.
+      - id: "stop-held-tones"
+        t: 322.0
+        title: "Everyone stops but alto and drums"
+        concepts: ["space", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left when the band stops? From about 5:22 only alto and drums play. By about 5:27 the bass
+          is gone and no beat can be tracked. Wright holds long tones over the drums for about ten seconds. At
+          about 5:38 the whole quartet crashes back in, near the loudest point of the track.
+      - id: "down-to-the-bass"
+        t: 392.0
+        title: "Down to the bass"
+        concepts: ["rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who closes the track? At about 6:32 the alto stops, and the energy halves within seconds. Bass and
+          drums carry on, with alto and piano coming back only in short fragments. From about 7:14 Grip plays
+          alone, quieter and quieter, until silence at about 7:28. He opened the track alone too.
 
   - title: Evidence
     id: evidence
