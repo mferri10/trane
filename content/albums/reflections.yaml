@@ -124,15 +124,42 @@ tracks:
           quartet plays it faster than Monk's own record of 1951 (Citizen Jazz 2004), near 175 beats a minute.
           From about 5:58 the beat lets go for the last chord.
 
-  - title: Reflections
-    id: reflections
-    file: 02 Reflections.mp3
+  - title: "Reflections"
+    id: "reflections"
+    file: "02 Reflections.mp3"
     duration: 250.3
+    form:
+      # evidence: Chorus length from the track's own repeat. Beat-synced chroma, mean cosine over beat lags: the peak is at 127–128 beats (0.20), then 32, 64 and 96 beats (≈0.09). At 4 tracked beats per bar that is 32 bars in 8-8-8-8, which is the lead sheet. A = 19.6 s, chorus ≈ 78.4 s, tracked tempo ≈ 97 bpm in quarters. No eighth-note counting, so beatsPerBar stays 4. The anchor is the first tracked downbeat (0.46; the first horn note is at 0.52). A1↔A2 matches at exactly 32 beats from bar 3 on. Bars 1–2 match weakly (−0.06…0.16), hence mid. barTimes are the tracked downbeats minus a spurious one at 58.02, which would add a bar in A3.
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.46, anchorBy: "repeat", source: "analysis", name: "Reflections", key: "A-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [0.46, 2.94, 5.34, 7.74, 10.18, 12.66, 15.16, 17.64, 20.08, 22.56, 25.0, 27.44, 29.92, 32.36, 34.8, 37.22, 39.66, 42.1, 44.58, 47.0, 49.42, 51.88, 54.32, 56.8, 59.24, 61.68, 64.14, 66.6, 69.06, 71.5, 73.96, 76.44]}
+      # evidence: Head A1, A2, B and A3 recur at 78.89, 99.02, 118.6 and 138.18 s (frame chroma). The tracked downbeats are 78.86, 98.74, 118.58 and 138.14: bars 1, 9, 17 and 25. The downbeats here are clean, 32 of them from 78.86 to 155.26.
+      - {id: "form-solo", kind: "chorus", start: 78.86, anchor: 78.86, anchorBy: "repeat", source: "analysis", beatsPerBar: 4}
+      # evidence: Beat 255 = 128 beats after chorus 2. The chroma of the head's B, A3 and last four bars lands at bars 17 (196.15 vs 196.4), 25 (215.22 vs 215.48) and 29 (225.04 vs 225.12). barTimes are needed in two places. At 180.86–188.02 the tracked downbeats sit half a bar off (on beat 3), and at 188–207 the tracker marks two per bar. There every 4th beat from 177.26 is used. From 210.74 the tracker counts half notes (tempo column ≈ 50), so its downbeats, every 2.4 s, are used.
+      - {id: "form-out", kind: "chorus", start: 157.72, anchor: 157.72, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [157.72, 160.22, 162.7, 165.2, 167.6, 170.06, 172.46, 174.86, 177.26, 179.66, 182.06, 184.46, 186.84, 189.22, 191.62, 194.0, 196.4, 198.78, 201.18, 203.56, 205.96, 208.34, 210.74, 213.08, 215.48, 217.88, 220.28, 222.7, 225.12, 227.56, 229.98, 232.42]}
+      # evidence: After bar 32 of chorus 3: a tag of about two bars in time (downbeats 237.26, 239.72), then the beat stops at 240.96 and the sound decays by 246.
+      - {id: "form-coda", kind: "rubato", start: 234.82, source: "analysis", approx: true}
+    sections:
+      - {id: "head", start: 0.0, label: "Head (Lacy)", kind: "head", source: "analysis"}
+      - {id: "lacy", start: 78.86, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "waldron", start: 157.72, label: "Waldron", kind: "piano", source: "analysis", approx: true}
+      - {id: "head-out", start: 196.4, label: "Head out (from the bridge)", kind: "head", source: "analysis"}
+      - {id: "coda", start: 234.82, label: "Coda", kind: "head", source: "analysis", approx: true}
 
-  - title: Hornin' In
-    id: hornin-in
-    file: 03 Hornin' In.mp3
+  - title: "Hornin' In"
+    id: "hornin-in"
+    file: "03 Hornin' In.mp3"
     duration: 319.1
+    form:
+      # evidence: One continuous grid: an 8-bar intro (bars 25–32), then 7 choruses of 32 bars. barTimes is every 4th beat_this beat from 0.5 s, after dropping the false beat at 255.16 (a 0.10 s interval inside the drum break). The tracker's downbeat list adds half-bar extras (for example 18.5, 21.18, 55.08–59.18, 279.02–286.54, 294.08–307.82), so with beatsPerBar 4 equal to the meter it would insert bars; hence barTimes. Each section start falls on a chorus line (11.14, 54.42, 97.28, 140.6, 183.4, 225.58, 268.64) or a half-chorus or 8-bar line inside the sixth chorus (247.34, 257.78). Chorus lengths are 42.2–43.3 s, i.e. 32 bars at 1.32–1.35 s. The intro-to-last-A chroma match and the head-in/head-out repeat (0.872) fix the phase.
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.5, firstBar: 25, anchorBy: "repeat", source: "analysis", name: "Hornin' In", key: "D-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [0.5, 1.86, 3.2, 4.52, 5.86, 7.18, 8.5, 9.84, 11.14, 12.46, 13.8, 15.14, 16.5, 17.84, 19.18, 20.52, 21.84, 23.16, 24.52, 25.86, 27.24, 28.6, 29.98, 31.34, 32.68, 34.04, 35.4, 36.76, 38.12, 39.5, 40.84, 42.18, 43.54, 44.9, 46.26, 47.64, 49.0, 50.38, 51.76, 53.12, 54.42, 55.76, 57.12, 58.48, 59.84, 61.18, 62.52, 63.84, 65.14, 66.48, 67.8, 69.16, 70.5, 71.82, 73.16, 74.46, 75.76, 77.08, 78.42, 79.78, 81.14, 82.46, 83.78, 85.1, 86.44, 87.78, 89.12, 90.52, 91.88, 93.24, 94.58, 95.94, 97.28, 98.62, 100.0, 101.34, 102.7, 104.04, 105.4, 106.76, 108.12, 109.48, 110.84, 112.2, 113.54, 114.9, 116.24, 117.6, 118.96, 120.32, 121.68, 123.06, 124.42, 125.8, 127.18, 128.52, 129.88, 131.24, 132.6, 133.94, 135.28, 136.62, 137.96, 139.28, 140.6, 141.96, 143.32, 144.68, 146.06, 147.42, 148.76, 150.1, 151.44, 152.8, 154.16, 155.52, 156.86, 158.18, 159.5, 160.8, 162.12, 163.46, 164.8, 166.12, 167.44, 168.78, 170.1, 171.42, 172.74, 174.06, 175.38, 176.72, 178.06, 179.38, 180.72, 182.06, 183.4, 184.72, 186.04, 187.36, 188.7, 190.0, 191.32, 192.64, 193.94, 195.26, 196.6, 197.92, 199.26, 200.56, 201.88, 203.2, 204.52, 205.84, 207.14, 208.46, 209.76, 211.06, 212.38, 213.7, 215.02, 216.36, 217.66, 218.98, 220.3, 221.62, 222.94, 224.26, 225.58, 226.9, 228.28, 229.64, 231.02, 232.4, 233.76, 235.1, 236.46, 237.82, 239.18, 240.54, 241.88, 243.24, 244.6, 245.98, 247.34, 248.7, 249.98, 251.28, 252.6, 253.96, 255.38, 256.46, 257.78, 259.16, 260.52, 261.9, 263.26, 264.62, 265.96, 267.32, 268.64, 270.04, 271.44, 272.84, 274.24, 275.62, 276.98, 278.36, 279.7, 281.08, 282.44, 283.82, 285.18, 286.54, 287.92, 289.28, 290.66, 292.02, 293.4, 294.76, 296.1, 297.44, 298.82, 300.16, 301.56, 302.96, 304.34, 305.74, 307.12, 308.52, 309.88, 311.28]}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro (piano)", kind: "piano", source: "analysis"}
+      - {id: "head", start: 11.14, label: "Head", kind: "head", source: "analysis"}
+      - {id: "lacy-1", start: 54.42, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "waldron", start: 140.6, label: "Waldron", kind: "piano", source: "analysis"}
+      - {id: "lacy-2", start: 225.58, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "drums", start: 247.34, label: "Elvin Jones", kind: "drums", source: "analysis"}
+      - {id: "bass", start: 257.78, label: "Neidlinger", kind: "bass", source: "analysis"}
+      - {id: "head-out", start: 268.64, label: "Head out", kind: "head", source: "analysis"}
 
   - title: Bye-Ya
     id: bye-ya

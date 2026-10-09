@@ -185,15 +185,66 @@ tracks:
     file: Friday Thirteenth.mp3
     duration: 1559.7
 
-  - title: Round Midnight
-    id: round-midnight
-    file: Round Midnight.mp3
+  - title: "Round Midnight"
+    id: "round-midnight"
+    file: "Round Midnight.mp3"
     duration: 1523.3
+    form:
+      # evidence: pulse is mostly 0.00-0.30 at 0-100, with tracked tempo jumping between 34 and 136. Beats 0-60 have a median of 71 bpm but an interval stdev of 0.23-0.30 s, and 60-150 has stdev 0.7-2.5 s. The brief's facts say 'Rubato ballad intro'. Key from the facts (the tune's original key), not from the evidence
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "Rubato intro: theme fragments over arco bass and cymbals", key: "E-flat minor"}
+      # evidence: the start is the step in the piano lane at 136.5 (sheet 120-180) and the lead changes to piano at 138. The pulse stays unsteady up to about 200: beats at 150-180 run at about 70 bpm with stdev 0.25 s, and pulse is 0.00 at 178-192 even though beat_this tracks a dense 273-300 bpm grid there
+      - {id: "form-motif", kind: "free", start: 136.5, source: "analysis", name: "Piano motif: momentum builds, no steady beat yet"}
+      # evidence: from the 208.38 downbeat the beats run every 0.42-0.44 s (143 bpm, stdev 0.014 in 210-240), downbeats fall every 2 beats to 215.2, then every 1.64 s (4 beats at about 147-150 bpm). Pulse is 0.71-0.84 at 208-220 and 1.00 at 238-296. The bass drops out at 209. mode is left unset: no chroma stage was run, and horn notes are approximate
+      - {id: "form-vamp", kind: "vamp", start: 208.38, anchor: 208.38, anchorBy: "downbeat", source: "analysis", name: "Vamp on the motif, gradual accelerando", bars: 4, beatsPerBar: 4}
+      # evidence: pulse falls from 0.77 (1382) to 0.22-0.28 (1386-1390), then 0.00-0.12 at 1394-1422. Beats at 1410-1440 have stdev 0.49-0.77 s. The piano is gone from 1394, and energy falls to 0.00 by 1486
+      - {id: "form-free-close", kind: "free", start: 1390.0, source: "analysis", name: "Close: the time dissolves"}
+    sections:
+      - {id: "sec-wright-open", start: 0.0, label: "Wright: the opening notes", kind: "head", source: "analysis"}
+      - {id: "sec-grip-arco", start: 5.0, label: "Grip: arco", kind: "bass", source: "analysis"}
+      - {id: "sec-wright-theme", start: 26.0, label: "Wright: the theme over bass and cymbals", kind: "head", source: "analysis"}
+      - {id: "sec-piano-motif", start: 136.5, label: "Thomas: the piano motif", kind: "piano", source: "analysis"}
+      - {id: "sec-wright-over-motif", start: 164.0, label: "Wright over the motif, the pulse sets in", kind: "sax", source: "analysis"}
+      - {id: "sec-thomas-leads", start: 258.0, label: "Thomas leads, the time locked", kind: "piano", source: "analysis"}
+      - {id: "sec-wright-riff", start: 382.0, label: "Wright: hammered riff, full band", kind: "sax", source: "analysis"}
+      - {id: "sec-thomas-2", start: 436.0, label: "Thomas", kind: "piano", source: "analysis"}
+      - {id: "sec-wright-long", start: 460.0, label: "Wright, long stretch", kind: "sax", source: "analysis"}
+      - {id: "sec-thomas-3", start: 754.0, label: "Thomas, the tempo moves up", kind: "piano", source: "analysis"}
+      - {id: "sec-wright-3", start: 790.0, label: "Wright", kind: "sax", source: "analysis"}
+      - {id: "sec-thomas-peak", start: 1060.0, label: "Thomas: the energy peak", kind: "piano", source: "analysis"}
+      - {id: "sec-wright-4", start: 1098.0, label: "Wright", kind: "sax", source: "analysis"}
+      - {id: "sec-thomas-4", start: 1154.0, label: "Thomas", kind: "piano", source: "analysis"}
+      - {id: "sec-no-piano", start: 1188.0, label: "Gerbal and Grip, no piano", kind: "drums", source: "analysis"}
+      - {id: "sec-wright-trio", start: 1242.0, label: "Wright with bass and drums", kind: "sax", source: "analysis"}
+      - {id: "sec-full-again", start: 1318.0, label: "Full band again", kind: "sax", source: "analysis"}
+      - {id: "sec-wright-alone", start: 1394.0, label: "The band thins, Wright almost alone", kind: "sax", source: "analysis"}
+      - {id: "sec-grip-close", start: 1426.0, label: "Grip", kind: "bass", source: "analysis"}
+      - {id: "sec-gerbal-close", start: 1436.0, label: "Gerbal: the hushed close", kind: "drums", source: "analysis", approx: true}
 
-  - title: Epistrophy
-    id: epistrophy
-    file: Epistrophy.mp3
+  - title: "Epistrophy"
+    id: "epistrophy"
+    file: "Epistrophy.mp3"
     duration: 455.6
+    form:
+      # evidence: pulse 0.00–0.10 for 0–9 s and 0.56 at 10 s; the bass plays alone with no steady beat yet
+      - {id: "form", kind: "free", start: 0.0, source: "analysis"}
+      # evidence: the only long steady stretch: pulse 0.84–1.00 from 12 to 47 s and 0.50–0.71 to 56 s. beat_this median IOI 0.200 s (300 bpm, cv 0.13), downbeats 0.80 s apart (4 beats). Anchor = the tracked downbeat at 12.08. There is no mode: no source or dataset gives one, and the horn notes are approximate
+      - {id: "form-pulse", kind: "vamp", start: 12.08, anchor: 12.08, anchorBy: "downbeat", source: "analysis", bars: 4, beatsPerBar: 4}
+      # evidence: pulse below 0.5 for most of 58–455 s; steady only in short spells (0.85–0.96 for 190–197 s, 0.62 at 226, 0.63 at 248). Tempo readings wander from 37 to 375 bpm; the 20 s beat-IOI cv is 0.32–2.07 against 0.13 in the steady stretch
+      - {id: "form-free", kind: "free", start: 58.0, source: "analysis"}
+    sections:
+      - {id: "s-bass-open", start: 0.0, label: "Bass opens, piano dabs", kind: "bass", source: "analysis"}
+      - {id: "s-horn-piano", start: 21.0, label: "Alto and piano over a fast pulse, bass out", kind: "sax", source: "analysis"}
+      - {id: "s-quartet-in-time", start: 38.5, label: "Drums and bass enter: full quartet in time", kind: "sax", source: "analysis"}
+      - {id: "s-churn", start: 58.0, label: "The pulse breaks: stop-start churn", kind: "sax", source: "analysis"}
+      - {id: "s-slow-loose", start: 104.0, label: "Horn gap, then a looser, slower churn", kind: "sax", source: "analysis"}
+      - {id: "s-no-bass-1", start: 130.0, label: "Bass drops out: alto, piano, drums", kind: "sax", source: "analysis"}
+      - {id: "s-high-alto", start: 158.0, label: "Alto climbs into the high register, first peak", kind: "sax", source: "analysis"}
+      - {id: "s-no-bass-2", start: 212.0, label: "Bass out again: alto, piano, drums", kind: "sax", source: "analysis"}
+      - {id: "s-peak", start: 278.0, label: "Full-band peak, fastest readings", kind: "sax", source: "analysis"}
+      - {id: "s-alto-drums", start: 322.0, label: "Alto and drums alone, held tones, beat lost", kind: "sax", source: "analysis"}
+      - {id: "s-quartet-return", start: 338.0, label: "Quartet slams back in, then a heavy loose stretch", kind: "sax", source: "analysis"}
+      - {id: "s-bass-drums", start: 392.0, label: "Alto stops: bass and drums carry, alto and piano in fragments", kind: "bass", source: "analysis"}
+      - {id: "s-bass-alone", start: 434.0, label: "Bass alone, fade to silence", kind: "bass", source: "analysis"}
 
   - title: Evidence
     id: evidence
