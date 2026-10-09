@@ -372,10 +372,97 @@ tracks:
           opening's in the analysis. After it, the players stop one at a time: the bass near 4:26, the soprano
           near 4:28. Jones plays alone until about 4:33, then the sound fades.
 
-  - title: Let's Call This
-    id: let-s-call-this
-    file: 05 Let's Call This.mp3
+  - title: "Let's Call This"
+    id: "let-s-call-this"
+    file: "05 Let's Call This.mp3"
     duration: 437.9
+    summary: "Monk's AABA tune on chords close to Honeysuckle Rose: hear the head, two choruses of Lacy, one of Neidlinger's bass, two of Waldron, a chorus of fours with Jones, and the head again."
+    form:
+      # evidence: digest 0–6 s: drums alone (drums stem −16…−30 dB), pulse 0.19 → 0.94; two short stabs in the guitar stem at about 3.5 and 4.5 s; bass stem silent until 7.0 s. In tempo but only about 4 bars long and without bass, so no grid.
+      - {id: "form", kind: "break", start: 0.0, source: "analysis"}
+      # evidence: Beat-synced chroma: 8-bar blocks from 6.74 give A1·A2 0.67, A1·A3 0.62, A·B 0.09–0.18 (AABA); head-in ↔ head-out match 0.68 at lag 895 beats (7 choruses), bridge in ↔ bridge out 0.63. Lag profile peaks at 32/64/96/128 beats. Bass and guitar stems enter at 6.7–7.0; curves boundary 6.0. Key G is the openrealb chart; bass-stem chroma agrees (bars 1–4 on A, the ii of G; bridge bars 17–19 on G, bar 20 on C). Chorus 51.5 s ≈ 149 bpm. barTimes = every 4th beat_this beat (gaps at 281.30, 282.96 and 335.44 filled by even interpolation: +1, +1, +2 beats), because the tracked downbeat list adds half-bar extras (0.78, 1.94, 2.32, 3.52, 3.92, 5.14, 5.52, 6.74 …).
+      - {id: "form-head", kind: "chorus", start: 6.74, anchor: 6.74, anchorBy: "repeat", source: "analysis", name: "Let's Call This", key: "G", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [6.74, 8.32, 9.92, 11.52, 13.1, 14.68, 16.3, 17.88, 19.46, 21.06, 22.66, 24.26, 25.82, 27.4, 29.02, 30.62, 32.16, 33.78, 35.4, 37.0, 38.56, 40.12, 41.7, 43.34, 44.98, 46.62, 48.26, 49.9, 51.52, 53.18, 54.86, 56.52]}
+      # evidence: 128 beats after the head anchor; chroma against the head chorus peaks at offset +1 beat (0.218 vs 0.198 at 0); curves boundary 58.0. Two choruses: 58.20–112.44 (54.2 s) and 112.44–166.96 (54.5 s), ≈ 143 bpm. The lead stays soprano, so only the form marks this line.
+      - {id: "form-lacy", kind: "chorus", start: 58.2, anchor: 58.2, anchorBy: "repeat", source: "analysis", barTimes: [58.2, 59.88, 61.56, 63.24, 64.92, 66.58, 68.28, 69.96, 71.66, 73.36, 75.04, 76.74, 78.44, 80.14, 81.82, 83.52, 85.22, 86.94, 88.64, 90.34, 92.02, 93.7, 95.4, 97.12, 98.84, 100.56, 102.28, 104.0, 105.68, 107.38, 109.06, 110.76, 112.44, 114.14, 115.82, 117.5, 119.18, 120.9, 122.62, 124.34, 126.08, 127.8, 129.5, 131.16, 132.82, 134.5, 136.2, 137.88, 139.54, 141.22, 142.94, 144.64, 146.36, 148.08, 149.8, 151.54, 153.26, 154.98, 156.7, 158.42, 160.12, 161.84, 163.52, 165.22]}
+      # evidence: Chorus line 128×3 beats after 58.20; chroma vs head peaks at offset 0 (0.204). Soprano lines end about 167, drums drop out 168–170 (rows 168–216 never list drums), curves boundary 168.0. One chorus, 52.8 s.
+      - {id: "form-neidlinger", kind: "chorus", start: 166.96, anchor: 166.96, anchorBy: "repeat", source: "analysis", barTimes: [166.96, 168.7, 170.42, 172.12, 173.82, 175.48, 177.14, 178.82, 180.46, 182.12, 183.76, 185.44, 187.1, 188.74, 190.38, 192.02, 193.66, 195.32, 196.94, 198.62, 200.28, 201.92, 203.56, 205.16, 206.74, 208.38, 210.04, 211.7, 213.32, 214.98, 216.58, 218.18]}
+      # evidence: Chorus line 128 beats after 166.96 (chroma vs head: offset −2 beats, 0.208 vs 0.196); guitar-stem lead resumes about 218.5–219.8 with the vocals (soprano) stem silent; drums back at row 220. Two choruses 219.78–272.90–326.26. The last bar (324.62) holds only 3 tracked beats, one beat lost by the tracker between 272.9 and 377.6 (head-out chroma lands at 895, not 896 beats).
+      - {id: "form-waldron", kind: "chorus", start: 219.78, anchor: 219.78, anchorBy: "repeat", source: "analysis", barTimes: [219.78, 221.46, 223.1, 224.72, 226.4, 228.06, 229.74, 231.42, 233.08, 234.76, 236.4, 238.06, 239.72, 241.36, 243.02, 244.68, 246.32, 248.0, 249.64, 251.3, 252.92, 254.58, 256.22, 257.86, 259.5, 261.18, 262.84, 264.54, 266.2, 267.88, 269.58, 271.26, 272.9, 274.58, 276.26, 277.96, 279.62, 281.3, 282.96, 284.64, 286.3, 287.98, 289.66, 291.34, 293.02, 294.7, 296.4, 298.06, 299.76, 301.44, 303.1, 304.72, 306.36, 308.0, 309.62, 311.26, 312.92, 314.58, 316.26, 317.94, 319.62, 321.3, 322.96, 324.62]}
+      # evidence: Set as 128 beats before the head-out anchor. Drums-alone rows 334–338, 348–352, 360–366, 374–378 fall on bars 5–8 (332.52), 13–16 (346.00), 21–24 (359.28), 29–32 (372.46) of this grid. Pulse 0.00–0.53 here: the tracker loosens in the drum breaks.
+      - {id: "form-trades", kind: "chorus", start: 325.84, anchor: 325.84, anchorBy: "repeat", source: "analysis", barTimes: [325.84, 327.52, 329.18, 330.86, 332.52, 334.2, 335.89, 337.62, 339.3, 340.96, 342.66, 344.34, 346.0, 347.66, 349.2, 350.86, 352.54, 354.22, 355.88, 357.62, 359.28, 360.96, 362.54, 364.12, 365.7, 367.42, 369.08, 370.78, 372.46, 374.18, 375.9, 377.58]}
+      # evidence: Chroma match with the head-in 0.68 (beat 912 ↔ beat 17); A/B block pattern repeats (bridge in ↔ out 0.63). Chorus ≈ 51.2 s, ≈ 150 bpm, tempo column 150 again from 378.
+      - {id: "form-out", kind: "chorus", start: 379.22, anchor: 379.22, anchorBy: "repeat", source: "analysis", barTimes: [379.22, 380.82, 382.42, 384.04, 385.62, 387.22, 388.82, 390.4, 391.98, 393.58, 395.18, 396.76, 398.34, 399.94, 401.56, 403.14, 404.7, 406.3, 407.92, 409.52, 411.08, 412.64, 414.22, 415.84, 417.38, 419.0, 420.62, 422.24, 423.78, 425.42, 427.06, 428.72]}
+      # evidence: Tracked beats end at 429.54 (beat 3 of bar 32); energy 0.51 at 430, 0.10 at 432, 0 from 434. A last chord rings out after bar 32.
+      - {id: "form-end", kind: "rubato", start: 430.36, source: "analysis", approx: true}
+    sections:
+      - {id: "intro", start: 0.0, label: "Jones", kind: "drums", source: "analysis"}
+      - {id: "head", start: 6.74, label: "Head", kind: "head", source: "analysis"}
+      - {id: "lacy", start: 58.2, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "neidlinger", start: 166.96, label: "Neidlinger", kind: "bass", source: "analysis"}
+      - {id: "waldron", start: 219.78, label: "Waldron", kind: "piano", source: "analysis"}
+      - {id: "trades", start: 325.84, label: "Lacy and Jones trade fours", kind: "drums", source: "analysis"}
+      - {id: "head-out", start: 379.22, label: "Head out", kind: "head", source: "analysis"}
+    notes:
+      - id: "borrowed-chords"
+        t: 6.74
+        title: "Familiar chords, a new tune"
+        concepts: ["head", "contrafact", "bridge"]
+        source: "literature"
+        checked: false
+        text: |
+          What sits under this melody? Monk's 32-bar AABA tune runs on chords very like those of Honeysuckle
+          Rose (Wikipedia). In the analysis the A sections match each other, and the bridge does not. Jones
+          plays alone for the first seven seconds, then bass and soprano come in together.
+      - id: "straight-not-plain"
+        t: 58.2
+        title: "Straight, but not plain"
+        concepts: ["chorus", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          How strange does Lacy get here? Jones (2024) hears this track as fairly straight next to the sly
+          style Lacy and Waldron later shared, but still distinctive. Lacy solos for two choruses of 32 bars,
+          about 54 seconds each. Waldron drops chords behind him in short bursts.
+      - id: "bass-takes-a-chorus"
+        t: 166.96
+        title: "The bass steps to the front"
+        concepts: ["rhythm-section", "comping"]
+        source: "literature"
+        checked: false
+        text: |
+          Who leads at about 2:47? Neidlinger. The soprano stops and the drums drop out, so the bass stands in
+          front for one chorus while Waldron comps in short blocks. Hatteau (2004) hears in this track the
+          breadth of Neidlinger's sound and his melodic sense.
+      - id: "struck-not-bent"
+        t: 219.78
+        title: "Struck notes replace bent ones"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who plays at about 3:40? Waldron, for two choruses. The analysis reads him from the sound: short,
+          decaying notes in place of the soprano's long, bending lines, while the soprano's own stem stays
+          silent. The stem separation files his piano with the horn, and Jones comes back in softly.
+      - id: "lacy-jones-fours"
+        t: 325.84
+        title: "Lacy and Jones swap fours"
+        concepts: ["trading", "break"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who answers Lacy at about 5:26? Jones alone: for one chorus they trade fours, four bars of soprano
+          with the band, then four bars of drums with bass and piano stopped. Jones's turns start at about
+          5:33, 5:46, 5:59 and 6:12. In Four in One the bass traded with the drums; here the horn does.
+      - id: "head-returns-quicker"
+        t: 379.22
+        title: "The tune returns, a bit quicker"
+        concepts: ["head", "bridge", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this the opening tune again? Yes: in the analysis the chords from about 6:19 match the opening
+          bar for bar, bridge included. Both heads run near 150 beats a minute, the solos nearer 143. The band
+          stops near 7:10 and the last chord fades.
 
   - title: Ask Me Now
     id: ask-me-now
