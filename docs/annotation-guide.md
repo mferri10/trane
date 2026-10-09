@@ -1,0 +1,79 @@
+# Annotation guide
+
+This guide fixes how trane annotates an album: the voice, the density and length of the notes, and the evidence rule.
+The frame is `docs/pedagogy.md`. The stop template is in `docs/ux-map.md`. The procedure is the skill `/annotate-album`.
+
+## Who writes, who reads
+
+- The writer is a model. It cannot hear the audio. It reads the evidence: the `trane.listen` digest, the sheets, the analysis curves, dataset truth and the literature.
+- The reader is one listener. Not a musicologist, not a player. The notes teach that listener; they never test the listener's ear (pedagogy 5).
+- Nothing in a note asks the listener to tap, count, find or verify a moment. Nothing in the procedure asks Marco to listen either.
+
+## The note
+
+A note is one timed entry in `notes:` of a track.
+
+- **Ask first, then say.** A note opens with what to listen for, then says what is there (pedagogy 1). Good: "Where is bar 1? The band agrees on it only every second chorus." Bad: "The theme is 22 bars long."
+- **Title.** At most six words. A thing to hear, not a label: "Monk leaves a hole", not "Piano solo".
+- **Text.** Two to four sentences. At most 70 words. Short sentences, present tense, active voice.
+- **One idea.** One note, one thing to hear. A second idea is a second note at its own time.
+- **Concepts.** Each note links one to three concept ids from `content/concepts.yaml`. A new idea that will come back on other records becomes a new concept card. A word that only needs a definition becomes a `tier: term` entry.
+- **No verdicts.** Not "brilliant", not "the greatest". Not "led to", "paved the way" or "finally" without a source that says it (pedagogy 10).
+
+### Density
+
+- One note at every section change that a listener can hear: head, each soloist, a break, a tempo switch, the head out.
+- One more note inside a long solo only when the evidence shows something in it: a double-time stretch, a drop-out, a quote the literature names.
+- About one note per minute of music on a classic. On a long free or repetitive track, one note per change of texture, and never more than one per minute.
+- Every track has a `summary`: one sentence, what to hear in it.
+
+## The evidence rule
+
+Every claim about the sound cites the evidence it rests on (pedagogy 7). An unverifiable claim is cut.
+
+| Claim | Evidence it needs |
+|---|---|
+| Who plays at a moment | `active` and `lead` columns of the digest, over at least two rows. Stems bleed: a lone row is not enough |
+| A section change | A change in `active` or `energy` that lasts, plus a section start from the literature or the session facts where one exists |
+| The tempo, a tempo switch | The `tempo` column, and the beat source in the digest header. A halving or doubling of `tempo` is a double-time switch only when the literature or the form says so |
+| A steady or a free beat | The `pulse` column (0 to 1). Above 0.8 is steady, below 0.4 is loose |
+| The form, bar 1, a chorus count | A form span with an `anchorBy` other than a guess (`docs/architecture.md`, Content model) |
+| Pitch, a motif, a quote | Horn notes in the digest are approximate (about 3 in 5). Name a pitch only with a source: the literature, a lead sheet, a dataset |
+| History, a person, a date | A source in `content/sources.yaml` with its text in `data/sources/`, cited author-date |
+
+- A note placed from the evidence is `source: analysis`, `checked: false`. A note placed at a dataset boundary is `source: dataset`. A note built on a quote is `source: literature`.
+- `checked: true` comes only from a dataset or a cross-check by the checker agent against an independent source. Never from an ear.
+- An approximate time carries `approx: true`. The text then says "about".
+- A time link in a stop field (`[label](#/album/<album>/<track>?t=<s>)`) points only at a note or a timed excerpt that already marks that moment.
+
+## The stop texts
+
+The stop-writer fills the record fields of `docs/ux-map.md`. The template is the *Saxophone Colossus* stop in `content/records.yaml` (trane-a18).
+
+- `question` opens the stop. It is the question of the stop's pairing. One sentence, at most 20 words. A real question with no answer in it.
+- `history`, `reception`, `importance`: one paragraph, two sentences, two sentences. Every sentence that claims a fact carries an author-date citation.
+- `relation` sits on the cousin, and on any record with `stop_of`. How the two records answer the same question differently. One paragraph, at most 120 words. The later record is not the goal of the earlier one.
+- `essay`, `canon`, `returns`, `links`: see `/harvest-literature` (essay mode) and `docs/ux-map.md`.
+- A direct quote in a stop field is also an excerpt in the album's literature file, so `trane.sources verify` tests it.
+
+## "Listen first"
+
+The skill ends with five moments worth hearing on the stop, as invitations. Each is a time link and one sentence that asks something. They are not a task and not a test. They go in the hand-off report, not into content.
+
+## Album status
+
+An album that the procedure writes stays `status: draft`. Only an action that checks it against a dataset or the literature sets `checked`.
+
+## Cost
+
+The pilot run on *Brilliant Corners*, *Reflections* and *Ahmed: Play Monk* (trane-a6) is the baseline. Its numbers are in the table below.
+
+| Stage | Wall time | Tokens | Note |
+|---|---|---|---|
+| Evidence (3 albums, 18 tracks, 3.6 h of audio) | | 0 | CPU only. Demucs runs at about 3.4× real time |
+| Literature scouts (4 agents) | | | |
+| Session research | | | |
+| Form analysis | | | |
+| Notes | | | |
+| Stop texts and essay | | | |
+| Checker | | | |
