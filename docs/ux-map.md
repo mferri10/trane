@@ -47,6 +47,7 @@ A stop is one screen. It reads top to bottom. Nothing is locked (1).
 | 0. Question | The stop question and the two clips of its pairing as two play buttons. Nothing else above the fold | `question`, `pairing` |
 | 1. Classic | Cover, title, year, personnel. History, reception, importance. The featured track as an embedded listening strip | `history`, `personnel`, `reception`, `importance`, `featured` |
 | 2. Avant cousin | The mirror card for the avant record. The relation to the classic. The gap in years. "Also hear" | same fields as layer 1, plus `cousin_of`, `relation`, `also_hear` |
+| 2b. Another answer | Optional. A further record that answers the same question, for example a present-day record. Same card, its gap in years, its relation | same fields as layer 1, plus `stop_of`, `relation` |
 | 3. Branch | Two doors side by side. *Theory* opens `#/stop/<id>/theory`. *Pairing* opens `#/pair/<id>` | `essay` |
 | 4. Albums | Both albums in full, every track annotated: the album and track routes | album YAML |
 
@@ -69,7 +70,8 @@ One entry per record. The classic carries the stop-level fields. Every text fiel
 | `importance` | each record | Why it matters, in its own terms (10). Cited | Two sentences |
 | `featured` | each record | The one track the stop plays in full | A track id |
 | `cousin_of` | avant | The classic it pairs with | A record id |
-| `relation` | avant | How the two records answer the same question differently (10) | One paragraph, 120 words |
+| `relation` | avant, `stop_of` | How the records answer the same question differently (10) | One paragraph, 120 words |
+| `stop_of` | also | The classic whose stop this record joins as a further card | A record id |
 | `essay` | classic | What the literature says about both records, and where each sits in the history. Cited | 800 words |
 | `also_hear` | classic | Further records, each with one line on why | List |
 | `canon` | classic | Why this stop is here and what it leaves out (9) | Two sentences |

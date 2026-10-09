@@ -44,6 +44,7 @@ Environment variables:
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
 | `data/sources/` | Plain text of every source the harvest read, plus a `.json` with where it came from. Quotes are verified against it. Git ignores it |
 | `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest. Git ignores it |
+| `docs/annotation-guide.md` | The rules every annotation obeys: voice, note density, the evidence rule, the stop texts, the cost baseline |
 | `data/covers/` | Cached covers. Git ignores it |
 | `data/trace.json` | The trace: record id → the date it was first heard. Git ignores it |
 | `web/index.html`, `web/*.js`, `web/views/*.js`, `web/app.css` | The single-page app. Vanilla ES modules, hash routing, no build step. See Frontend |
@@ -68,6 +69,7 @@ An album appears in the app only when it has a YAML file. Folders in the library
 - A **record** is one entry in `content/records.yaml`, owned or not. It has `id`, `title`, `artist`, `year` (the recording year, not the folder year), `role`, `match`, and `why` (why to get it).
   - `role` is `classic` (top strand), `avant` (bottom strand) or `also` (on neither strand; heard from a stop's `also_hear`).
   - An `avant` record needs `cousin_of`: the id of a classic. A classic has at most one cousin.
+  - An `also` record may carry `stop_of`: the id of a classic. The record then joins that stop as a further card after the cousin. The timeline does not show it. The timeline payload lists these record ids on the classic as `others`.
   - `match` is a list of regex terms. A folder belongs to the record when every term hits its normalised name (lower case, no accents, `_` and `-` as spaces).
   - `album` names the album YAML, when one exists. `featured` names a track in it.
   - `pairing` names the stop's pairing in `content/pairings.yaml`. Only a classic has one. The stop plays its two clips first, and its Pairing door opens it.
@@ -182,6 +184,16 @@ Every quote in the app is found, verbatim, in a source text stored on this machi
 The harvest is a Claude Code skill, `/harvest-literature <album>`. The `literature-scout` agent searches, fetches and proposes excerpts. The session keeps those that pass `find` and writes the YAML. The `literature-checker` agent then reads each excerpt in a fresh context and rejects a `why` line that says more than the quote. Essay mode drafts a classic's `essay` (at most 800 words) from verified excerpts only.
 
 In the app, the album page lists the excerpts under "What was written". A timed excerpt is also a note of kind `literature` in its track: its title is the `why` line, its text is the quote and the citation. Edit mode cannot move it.
+
+## Annotation
+
+Album annotation is a Claude Code procedure, not code. The rules are in `docs/annotation-guide.md`.
+
+- `/annotate-album <folder>` runs the whole procedure for one album: record, scaffold, evidence, session facts, literature, form, notes, stop texts, check, and five "listen first" moments for the hand-off.
+- `/annotate-track <album>/<track>` re-runs form, notes and check for one track. It keeps existing item ids, so Edit-mode overrides still apply.
+- `/pair <concept>` writes one pairing. Its question becomes the stop's `question`.
+- The agents each have one job and return JSON. The session writes every file. `session-researcher` finds session facts and stores their sources. `form-analyst` reads the digest and sheets and proposes spans and sections with a confidence per boundary. `note-writer` writes notes and proposes concepts. `stop-writer` writes the stop fields from stored sources. `checker` re-reads the evidence and the sources in a fresh context and returns keep, fix or drop per item.
+- No step asks for an ear. Notes are `source: analysis`, `checked: false` unless a dataset or the checker's cross-check says more.
 
 ## Audio analysis
 
@@ -322,13 +334,13 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 `views/stop.js` renders `#/stop/<id>` from `GET /api/timeline`, `GET /api/album/<id>` for both albums, and the analysis of both featured tracks. It reads top to bottom (`docs/ux-map.md`). An empty field hides its section; no placeholder sentence shows.
 
 - Layer 0: the classic's `question` and the two clips of its `pairing`, as two play buttons. It fills the first screen under the sticky bar. "Read on" scrolls to layer 1. A stop without a question shows its title and no full screen.
-- Layers 1 and 2: a card per record. Cover, label and year, title, artist, personnel (the record's, else the album's), `history`, `reception` ("At the time"), `importance` ("Why it matters"). A record with none of these texts shows its `why` line. The featured track is a listening strip: the canvas, play and pause, the section, the chorus grid with the click toggle, the current note, and "Open the track". The cousin card has the gap in years above it, `relation` ("The two records") under it, then "Also hear".
+- Layers 1 and 2: a card per record: the classic, the cousin, then each record whose `stop_of` names the classic ("Another answer", with its gap in years and its `relation` as "The records together"). Cover, label and year, title, artist, personnel (the record's, else the album's), `history`, `reception` ("At the time"), `importance` ("Why it matters"). A record with none of these texts shows its `why` line. The featured track is a listening strip: the canvas, play and pause, the section, the chorus grid with the click toggle, the current note, and "Open the track". The cousin card has the gap in years above it, `relation` ("The two records") under it, then "Also hear".
 - Under the cards: the `canon` line, then `returns` ("Heard before").
 - Layer 3: two doors. *Theory* (`#/stop/<id>/theory`) shows when the classic has an `essay` or either album has literature. *Pairing* opens the stop's pairing. The other pairings of both albums list under the doors.
-- Layer 4: both albums, each with its track list (the album view's `tracksHTML`).
-- At the end: the `links` of both records ("Find more") and the sources cited in the card texts, folded.
+- Layer 4: the albums of the stop, each with its track list (the album view's `tracksHTML`).
+- At the end: the `links` of all the stop's records ("Find more") and the sources cited in the card texts, folded.
 - A record without an album YAML has no strip and says "Not on the drive." or "On the drive. Not annotated yet.". Without a classic album, layer 0 has no play buttons and says so.
-- `views/theory.js` renders `#/stop/<id>/theory`: the `essay`, its sources (open), and "What was written" for each album (the album view's `writtenHTML`). The back link opens the stop at its branch (`?at=branch`).
+- `views/theory.js` renders `#/stop/<id>/theory`: the `essay`, its sources (open), and "What was written" for each album of the stop (the album view's `writtenHTML`). The back link opens the stop at its branch (`?at=branch`).
 
 ## Operations
 

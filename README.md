@@ -62,7 +62,7 @@ Music lives in `/mnt/media1/Music`, one folder per album named `Artist__Year__Al
 in with plenty of non-jazz. Albums only appear in the app once they have a YAML file in
 `content/albums/`. The folder year is often a reissue year; YAML years are recording years.
 
-Adding an album:
+Adding an album: run the skill `/annotate-album <folder>` (rules in `docs/annotation-guide.md`). By hand:
 
 ```sh
 uv run python -m trane.scaffold <folder>   # writes content/albums/<id>.yaml (never overwrites)
@@ -124,6 +124,7 @@ next album.
   year: 1964              # recording year
   role: avant             # classic | avant (needs cousin_of) | also (neither strand)
   cousin_of: saxophone-colossus
+  # stop_of: <classic id>  # role: also only: the record joins that stop as a further card
   album: spiritual-unity  # album YAML id, when one exists
   featured: ghosts-first-variation
   match: [ayler, spiritual unity]   # regex terms, all must hit the folder name
@@ -232,16 +233,13 @@ Every quote must be found in `data/sources/<source>.txt`. Harvest with `uv run p
 
 ## Next steps
 
-1. **Brilliant Corners**, with *Ahmed: Play Monk* (already on the drive) as companion. Topics:
-   the irregular-length theme, the double-tempo switch (the steadiness and tempo curves
-   should show it clearly), Monk's use of space, and Rollins appearing again.
-2. **Massey Hall + Never No Lament** as one unit. The free pairings are already on disk:
+1. **Massey Hall + Never No Lament** as one unit. The free pairings are already on disk:
    "Cotton Tail" (1940) ↔ "Wee" (1953) on rhythm changes, and "Perdido" 1942 ↔ 1953.
    Main topics: playing the changes, contrafacts, swing → bebop.
-3. **New downloads, in priority order:** *Our Man in Jazz*, *The Shape of Jazz to Come*,
+2. **New downloads, in priority order:** *Our Man in Jazz*, *The Shape of Jazz to Come*,
    *Kind of Blue*, *Giant Steps*, *We Insist!*, *Jazz in Silhouette*. The timeline shows
    the full list; records not on disk are grey. Each needs a YAML file plus an analysis run.
-4. **Features worth adding:**
+3. **Features worth adding:**
    - Promote the band/texture scripts into `trane/tools/` and add an "instrument activity"
      lane (bass-only, cymbals, horn) to the timeline. It's the evidence the notes are based
      on, so it should be visible.
