@@ -68,7 +68,7 @@ An album that the procedure writes stays `status: draft`. Only an action that ch
 
 The pilot run on *Brilliant Corners*, *Reflections* and *Ahmed: Play Monk* (trane-a6, 9 October 2026) is the baseline: 3 albums, 18 tracks, 3.6 hours of audio.
 
-- Wall time: about 2 h 30 min from the first scaffold to the last check. Evidence set the pace: 1 h 54 min in two parallel processes, Demucs at about 2 to 3.4 times real time on CPU under load.
+- Wall time: about 2 h 20 min from the first scaffold to the last check. Evidence set the pace: 1 h 54 min in two parallel processes, Demucs at about 2 to 3.4 times real time on CPU under load.
 - Subagent tokens: 5.9 M in 47 agent runs. Agent time is the sum over agents; up to eight ran at once.
 - The session's own tokens (orchestration, YAML writes, fixes) are not counted here.
 
