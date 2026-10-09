@@ -15,8 +15,8 @@ intro: |
   The quartet is named after Ahmed Abdul-Malik, Monk's bassist in the late 1950s.
 
   There are no solos in turn and no full heads. The band breaks a tune into short units and repeats
-  them, changing timbre, pitch and metre step by step (Sharpe 2026). A track lasts as long as that
-  process does: here, 20 to 30 minutes.
+  them (Sharpe 2024), changing timbre, pitch and metre step by step (Sharpe 2026). A track lasts as
+  long as that process does: here, mostly 20 to 30 minutes, with one seven-minute "Epistrophy".
 
   Hear it after *Brilliant Corners* and *Reflections*. The question is the same: what do you do with
   a Monk tune?
@@ -28,7 +28,7 @@ tracks:
     id: "bye-ya-epistrophy"
     file: "Bye-Ya  Epistrophy.mp3"
     duration: 1244.1
-    summary: "Twenty minutes with no solos in turn: Monk's Latin \"Bye-Ya\" shrinks to one small cell over a groove that speeds up into a wall of sound, restarts slow, and gives way to the shards the reviews call \"Epistrophy\"."
+    summary: "Twenty minutes with no solos in turn: Monk's Latin \"Bye-Ya\" is broken into short units over a groove that speeds up into a wall of sound and restarts slow, then bass and piano bring in new material, likely the \"Epistrophy\" shards Rosenstein hears."
     form:
       # evidence: pulse 0.8–1.0 on most rows from 8 s to 380 s (short dips at 200–230 s and 340–350 s); downbeats every 1.30 → 1.12 s with a steady accelerando; no mode given: Bye-Ya's key is disputed (A-flat or E-flat) and the chroma shows no clear centre
       - {id: "form", kind: "vamp", start: 0.0, anchor: 0.68, anchorBy: "downbeat", source: "analysis", name: "Bye-Ya groove", bars: 4, beatsPerBar: 4}
@@ -72,9 +72,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who brings the tune in? Thomas starts alone, then Grip's bass, Gerbal's drums at about 0:18 and
-          Wright's alto at 0:21. "Bye-Ya" is Monk's 32-bar Latin tune in AABA form, first recorded in 1952.
-          Listen for small pieces of it, changed a little at each pass: the quartet never plays the tune
+          Who brings the tune in? Thomas starts alone, then Grip's bass, Wright's alto at about 0:21 and
+          Gerbal's drums a moment later. "Bye-Ya" is Monk's 32-bar Latin tune in AABA form, first recorded in
+          1952. Listen for small pieces of it, changed a little at each pass: the quartet never plays the tune
           through.
       - id: "low-note-steady-floor"
         t: 226.0
@@ -104,9 +104,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Where is the soloist? From about 8:04 all four play flat out, the loudest stretch of the track, at
-          about 330 bpm against 187 at the start. The steadiness curve stays low. Two reviewers hear no solos
-          in turn, only a churning wall of sound.
+          Where is the soloist? From about 8:04 all four play flat out, the loudest stretch of the track. The
+          tempo readings fall from about 300 to about 160 here, most likely the tracker counting every second
+          beat of a pulse above 300. The steadiness curve stays low. Two reviewers hear no solos in turn, only
+          a churning wall of sound.
       - id: "one-note-hammered"
         t: 600.0
         title: "The wall thins to one note"
@@ -130,15 +131,14 @@ tracks:
           Wright comes back in at about 11:56.
       - id: "cell-returns"
         t: 778.0
-        title: "A two-note cell, stepped down"
+        title: "The second wave builds"
         concepts: ["thematic-improvisation", "accelerando"]
         source: "analysis"
         checked: false
         text: |
-          What has Wright kept from the opening? Gerbal has been back since about 12:24, and the tempo climbs
-          again, from about 176 to 214 bpm. At about 12:58 Wright repeats a two-note cell and moves it down a
-          step at a time, the same pattern he played at about 0:42. A second wave builds from one small
-          fragment.
+          What does the second wave build from? Gerbal has been back since about 12:24, and the tempo climbs
+          again, from about 176 to 214 bpm. The steadiness curve wobbles, then sits at the top from about
+          13:20. A second wave builds the way the first did.
       - id: "beat-dissolves"
         t: 866.0
         title: "The beat dissolves"
@@ -146,9 +146,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Where did the groove go? From about 14:26 the steadiness curve falls to the bottom, the drums are
-          gone by about 14:45, and the sound thins almost to silence by 15:26. Sharpe hears treading water in
-          the move from "Bye-Ya" to "Epistrophy". He gives no time, but this stretch is the likeliest place.
+          Where did the groove go? From about 14:26 the steadiness curve drops and recovers only in short
+          spells, the drums are gone by about 14:45, and the sound thins almost to silence by 15:26. Sharpe
+          hears treading water in the move from "Bye-Ya" to "Epistrophy". He gives no time, but this stretch
+          is the likeliest place.
       - id: "new-material"
         t: 928.0
         title: "Bass, then piano, bring something new"
@@ -156,9 +157,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Is this still "Bye-Ya"? At about 15:28 Grip plays alone, then Thomas alone from about 15:38, over a
-          new steady pulse. The reviews name this new material "Epistrophy", a tune Monk first recorded in
-          1948, and say Grip and Thomas bring its shards in. Wright joins at about 16:06; the drums stay out.
+          Is this still "Bye-Ya"? At about 15:28 Grip plays alone, then Thomas from about 15:38, over a new
+          steady pulse. Rosenstein says Grip and Thomas bring in shards of "Epistrophy", a tune Monk first
+          recorded in 1948. He gives no time, but this is the likeliest place. Wright joins at about 16:06;
+          the drums stay out.
       - id: "grip-riff"
         t: 1052.0
         title: "Grip alone, one short riff"
@@ -184,7 +186,7 @@ tracks:
     id: "friday-thirteenth"
     file: "Friday Thirteenth.mp3"
     duration: 1559.7
-    summary: "Monk's whole tune is four bars, and the quartet shrinks it to its two-bar first phrase. Thomas repeats that phrase for most of 26 minutes while the band speeds it up from about 195 to 260 bpm, loses it in a collective peak, and brings it back at the opening tempo."
+    summary: "Monk's whole tune is four bars; from about 3:34 the piano repeats a two-bar cell, which fits what Rosenstein calls the first phrase, for most of 26 minutes while the band speeds it up from about 195 to 260 bpm, loses it in a collective peak, and brings it back at the opening tempo."
     form:
       # evidence: Piano/mix chroma repeats every 5.95 → 5.45 s (r 0.45–0.65). The tracker counts half time here (beat 0.63–0.73 s, about 8 tracked beats per cycle), so a 4-bar cycle is 2 tracked beats per bar. The downbeats before 12 s are erratic (1.34, 6.02, 9.08, 9.72; cv 0.3–0.5).
       - {id: "form", kind: "vamp", start: 0.0, anchor: 1.34, anchorBy: "downbeat", source: "analysis", mode: "G, Andalusian cadence", bars: 4, beatsPerBar: 2, approx: true}
@@ -247,9 +249,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who keeps the time now? From about 4:43 Gerbal stops, and until about 9:40 he comes back only in
-          short bursts. The steadiness curve stays near the top anyway. Grip's bowed bass, at its loudest so
-          far, and the piano cell carry the beat under Wright.
+          Who keeps the time now? From about 4:43 Gerbal mostly stops, and until about 10:00 he plays only now
+          and then. Until about 8:15 the steadiness curve stays mostly near the top anyway: Grip's bass and
+          the piano cell carry the beat under Wright.
       - id: "cell-speeds-up"
         t: 600.0
         title: "The cell keeps speeding up"
@@ -257,9 +259,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Is the cell getting faster? Yes, slowly: about 195 bpm at 3:45, 235 by 10:00, 260 by 15:30, and
-          always eight beats long. From about 10:00 the drums are back for good, and the repeat is the
-          tightest of the track. Dayan hears the piano's repetition as hypnotic.
+          Is the cell getting faster? Yes, slowly: about 195 bpm at 3:45, 230 by 10:00, 260 by 15:30, and
+          always eight beats long. From about 10:15 the drums are back in full. Dayan hears the piano's
+          repetition as hypnotic.
       - id: "cell-goes-blurry"
         t: 780.0
         title: "The cell goes blurry"
@@ -268,9 +270,7 @@ tracks:
         checked: false
         text: |
           Is the piano still repeating? Only faintly. From about 13:00 the measured repeat almost vanishes
-          from the mix and the drums play lighter, yet the beat stays steady and keeps speeding up. The cell's
-          notes drift over the track too, as Sharpe says the band changes timbre, pitch and metre step by
-          step.
+          from the mix and the drums play lighter. The beat holds steady for about half a minute, then wavers.
       - id: "fastest-beat-slips"
         t: 894.0
         title: "Fastest, and the beat slips"
@@ -288,9 +288,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Where did the phrase go? From about 17:40 the piano repeat disappears for three minutes, and all
-          four play at once. The loudest stretch of the track comes at about 19:08–19:36. For about half a
-          minute near 19:00, no tempo can be measured at all.
+          Where did the phrase go? From about 17:40 the piano repeat disappears for three minutes and the band
+          plays at full force; near 19:00 the piano drops back while the others push on. The loudest stretch
+          of the track comes at about 19:08–19:36. For about half a minute near 19:00, no tempo can be
+          measured at all.
       - id: "cell-back-bass-out"
         t: 1245.12
         title: "Back to the cell, bass out"
@@ -300,7 +301,7 @@ tracks:
         text: |
           What comes out of the storm? At about 20:45 the beat is steady again, and the two-bar cell is back,
           a little slower, near 223 bpm. Grip stops for half a minute from about 20:50. At about 21:20 his
-          bowed bass returns and the drums drop out, as at 4:43.
+          bass returns and the drums drop out, as at 4:43.
       - id: "breaks-up-slows"
         t: 1356.0
         title: "Breaking up, slowing down"
@@ -408,7 +409,7 @@ tracks:
         checked: false
         text: |
           Is this still "'Round Midnight"? From 6:22 all four play over the locked beat, louder than before,
-          and Wright stays inside one narrow band of notes for about fifty seconds. The band repeats a short
+          and Wright stays inside one narrow band of notes for about forty seconds. The band repeats a short
           unit until little of the tune is left. Dayan says that after the opening the piece would be hardly
           recognizable out of context.
       - id: "vamp-inward"
@@ -430,9 +431,9 @@ tracks:
         checked: false
         approx: true
         text: |
-          Is it faster than at 3:28? Yes, by steps too small to notice: about 143 bpm then, 150 by 3:54, 158
-          from 5:30 and about 167 from about 12:50. Thomas is in front here, from 12:34. There is no break and
-          no new count-in: the tempo creeps.
+          Is it faster than at 3:28? Yes, by steps too small to notice: about 143 bpm then, 150 by 3:54 and
+          158 from 5:30. From about 12:50 the tracker reads about 333, most likely double a beat near 167.
+          Thomas is in front here, from 12:34. There is no break and no new count-in: the tempo creeps.
       - id: "peak"
         t: 1060.0
         title: "The beat drops, then the peak"
@@ -461,8 +462,8 @@ tracks:
         checked: false
         text: |
           Is the vamp still climbing? All four play again from 21:58. From about 22:22 the beat settles at
-          about 176 bpm, the fastest of the track and nearly a quarter faster than at 3:28. It is the last
-          step: about a minute later the time comes apart.
+          about 176 bpm, nearly a quarter faster than at 3:28; the readings near 333–375 just before are most
+          likely double counts. About a minute later the time comes apart.
       - id: "time-dissolves"
         t: 1390.0
         title: "The beat comes apart"
@@ -490,7 +491,7 @@ tracks:
     id: "epistrophy"
     file: "Epistrophy.mp3"
     duration: 455.6
-    summary: "The record's short Epistrophy: a fast, steady beat for under a minute, then about six minutes of stop-start churn, with the bass dropping in and out, a sudden stop with held alto tones at about 5:27, and Grip alone at the end."
+    summary: "The record's short Epistrophy: a fast, steady beat for under a minute, then about six minutes of stop-start churn, with the bass dropping in and out, a sudden drop to alto and drums at about 5:22, and Grip alone at the end."
     form:
       # evidence: pulse 0.00–0.10 for 0–9 s and 0.56 at 10 s; the bass plays alone with no steady beat yet
       - {id: "form", kind: "free", start: 0.0, source: "analysis"}
@@ -531,9 +532,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Is there a beat to hold on to? From about 0:12 to 0:58 the steadiness curve sits near the top, at
-          about 300 bpm, or 150 if you feel it in half time. Epistrophy is a 32-bar tune. But this stretch is
-          about 57 bars long, not a whole number of choruses, and the evidence shows no repeating cycle.
+          Is there a beat to hold on to? From about 0:12 to 0:48 the steadiness curve sits near the top, and
+          it holds more loosely to about 0:58. The tracker reads about 300 bpm, or 150 if you feel it in half
+          time. Epistrophy is a 32-bar tune, but nothing in the evidence marks where a chorus begins or ends.
       - id: "beat-stutters"
         t: 58.0
         title: "The beat starts to stutter"
@@ -552,8 +553,8 @@ tracks:
         checked: false
         text: |
           Who is missing? From about 2:10 to 2:23 the bass drops out, and only alto, piano and drums are left.
-          It happens again from about 3:32 to 3:53, and at about 5:27, as it did near the start. The stems
-          bleed, so Grip may sometimes just be playing very softly.
+          It happens again from about 3:32 to 3:53, and from about 5:12 to 5:38, as it did near the start. The
+          stems bleed, so Grip may sometimes just be playing very softly.
       - id: "alto-climbs"
         t: 158.0
         title: "The alto climbs high"
@@ -571,9 +572,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          What is left when the band stops? From about 5:22 only alto and drums play. By about 5:27 the bass
-          is gone and no beat can be tracked. Wright holds long tones over the drums for about ten seconds. At
-          about 5:38 the whole quartet crashes back in, near the loudest point of the track.
+          What is left when the band stops? From about 5:22 only alto and drums play; the bass has been out
+          since about 5:12, and from about 5:32 no tempo can be tracked. At about 5:38 the whole quartet
+          crashes back in, near the loudest point of the track.
       - id: "down-to-the-bass"
         t: 392.0
         title: "Down to the bass"
