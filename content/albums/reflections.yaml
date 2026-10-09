@@ -464,10 +464,77 @@ tracks:
           bar for bar, bridge included. Both heads run near 150 beats a minute, the solos nearer 143. The band
           stops near 7:10 and the last chord fades.
 
-  - title: Ask Me Now
-    id: ask-me-now
-    file: 06 Ask Me Now.mp3
+  - title: "Ask Me Now"
+    id: "ask-me-now"
+    file: "06 Ask Me Now.mp3"
     duration: 296.8
+    summary: "Monk's ballad in three choruses: Lacy plays the melody, Waldron takes a whole chorus while the soprano rests, then Lacy solos up high and keeps the melody for the last eight bars."
+    form:
+      # evidence: Chorus length comes from the track's own repeat. Mix chroma at 0.5 s frames peaks at a lag of 91 s (0.15), 23 s (0.15) and 46 s: chorus, A section and half chorus. Beat-synced chroma over the gap-filled beat list matches at exactly 128 beats (chorus 2) and 256 beats (chorus 3) in every 4-bar window of chorus 1, which is 32 bars at 4 tracked beats per bar, so the 32-bar AABA lead sheet holds. The tracker counts quarters (~85 bpm, bar ≈ 2.83 s), not eighths: at eighths the chorus would be 16 bars, which no source supports. Bar 1 is the horn entry and tracked downbeat 11.92. Melodic A1↔A2↔A3 repeats land on bars 9 and 25. The bar-1 chroma of all three choruses lacks D-flat (B/C/G on top), while the intro is D-flat-centred, which agrees with Iverson. barTimes = every 4th beat after filling 13 dropped beats (e.g. 4.14, 107.36, 110.13, 114.24, 115.61, 123.78, 125.18, 129.31, 138.86, 140.22) and dropping the doubled beats 40.8/54.28. Every bar time is a real tracked beat. The tracker's downbeat list adds half-bar downbeats at 79.78–99.7, 112–119, 132–149, 176–179, 196–207 and 279–285, so barTimes are needed
+      - {id: "form", kind: "chorus", start: 11.92, anchor: 11.92, anchorBy: "repeat", source: "analysis", name: "Ask Me Now", key: "D-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, before: "Waldron's piano intro (4 bars)", barTimes: [11.92, 14.72, 17.5, 20.32, 23.14, 26.0, 28.84, 31.66, 34.5, 37.34, 40.16, 43.0, 45.84, 48.72, 51.54, 54.28, 57.12, 59.96, 62.76, 65.54, 68.32, 71.16, 74.06, 76.96, 79.78, 82.64, 85.46, 88.3, 91.1, 93.94, 96.82, 99.7]}
+      # evidence: 128 beats after bar 1 (chroma lag 128 beats, 0.25–0.63 in every 4-bar window); tracked downbeat 102.48; soprano stems go silent at 103. Chorus length 88.1 s (bar 2.75 s, a little faster than the head's 2.83 s)
+      - {id: "form-waldron", kind: "chorus", start: 102.48, anchor: 102.48, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [102.48, 105.28, 108.06, 110.82, 113.56, 116.3, 119.02, 121.7, 124.48, 127.26, 130.0, 132.7, 135.46, 138.18, 140.9, 143.62, 146.36, 149.16, 151.9, 154.66, 157.38, 160.1, 162.8, 165.5, 168.22, 170.98, 173.76, 176.52, 179.28, 182.1, 184.92, 187.74]}
+      # evidence: 256 beats after bar 1 (chroma 0.26–0.75 in every 4-bar window; bars 1–4 0.54, bars 25–28 0.75). Lacy enters at bar 3 (196.26), the melody returns at bar 25 (257.82). Chorus length 90.0 s. Bars 96–97 still tracked at ~0.7 s beats (277.72 → 280.62)
+      - {id: "form-lacy", kind: "chorus", start: 190.58, anchor: 190.58, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [190.58, 193.46, 196.26, 199.08, 201.9, 204.68, 207.48, 210.28, 213.06, 215.86, 218.64, 221.42, 224.24, 227.06, 229.88, 232.74, 235.56, 238.36, 241.14, 243.92, 246.68, 249.46, 252.22, 255.04, 257.82, 260.72, 263.58, 266.42, 269.26, 272.12, 275.02, 277.72]}
+      # evidence: end of the 32-bar grid (bar 97 = 280.62). Beats slow and break off: 282.04, 282.9, then 284.42, 285.12, 285.96; tracker tempo 81 → 71 → none; pulse 0.00 from 280. The final chord at 284.4 rings to 292.5
+      - {id: "form-coda", kind: "rubato", start: 280.62, source: "analysis"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro (Waldron)", kind: "piano", source: "analysis"}
+      - {id: "head", start: 11.92, label: "Head (Lacy)", kind: "head", source: "analysis"}
+      - {id: "waldron", start: 102.48, label: "Waldron", kind: "piano", source: "analysis"}
+      - {id: "lacy", start: 196.26, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 257.82, label: "Head out (last A)", kind: "head", source: "analysis"}
+      - {id: "coda", start: 277.0, label: "Ending: piano and drums", kind: "piano", source: "analysis"}
+    notes:
+      - id: "key-hidden"
+        t: 11.92
+        title: "The home key hides first"
+        concepts: ["head", "ballad"]
+        source: "literature"
+        checked: false
+        text: |
+          Where is home when the melody starts, at about 0:12? Out of sight for a moment: Iverson (2017) says
+          the home key is hidden for two bars before everything settles in D-flat. In the analysis each chorus
+          opens the same way, so that doubt comes back at the top of every pass.
+      - id: "soprano-rests"
+        t: 102.48
+        title: "The soprano rests a whole chorus"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who carries the second chorus, from about 1:42? Waldron, out in front for all 32 bars. The soprano's
+          own stem stays silent until about 3:16, and the sound turns to short, decaying strokes and rising
+          runs. Jones plays a little louder behind him.
+      - id: "lacy-two-bars-in"
+        t: 196.26
+        title: "Lacy comes in two bars late"
+        concepts: ["chorus", "thematic-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          When does the soprano come back? Not on bar 1 of the third chorus, at about 3:11, but two bars
+          later, at about 3:16, with a bent note. From there Lacy improvises instead of playing the melody.
+          Hatteau (2004) hears a solo in the high register that adds tension to a lyrical reading.
+      - id: "melody-last-eight"
+        t: 257.82
+        title: "The melody waits until the end"
+        concepts: ["head", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the melody now? Back only for the last eight bars, from about 4:18. In the analysis Lacy's
+          notes here match the head's last A section, while his A sections and bridge before it do not. In
+          Reflections the melody returned at the bridge. Here it waits for the very end.
+      - id: "slow-ending"
+        t: 277.0
+        title: "The bass stops, the beat slows"
+        concepts: ["ballad", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? Lacy's last phrase stops at about 4:37, the bass drops out, and piano and drums
+          carry on as the beat slows. A final chord rings from about 4:44 until the sound fades near 4:52.
 
   - title: Skippy
     id: skippy
