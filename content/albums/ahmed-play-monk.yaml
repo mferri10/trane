@@ -24,27 +24,32 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-- title: Bye-Ya / Epistrophy
-  id: bye-ya-epistrophy
-  file: Bye-Ya  Epistrophy.mp3
-  duration: 1244.1
-- title: Friday Thirteenth
-  id: friday-thirteenth
-  file: Friday Thirteenth.mp3
-  duration: 1559.7
-- title: Round Midnight
-  id: round-midnight
-  file: Round Midnight.mp3
-  duration: 1523.3
-- title: Epistrophy
-  id: epistrophy
-  file: Epistrophy.mp3
-  duration: 455.6
-- title: Evidence
-  id: evidence
-  file: Evidence.mp3
-  duration: 1770.5
-- title: Oska T
-  id: oska-t
-  file: Oska T.mp3
-  duration: 1203.8
+  - title: Bye-Ya / Epistrophy
+    id: bye-ya-epistrophy
+    file: Bye-Ya  Epistrophy.mp3
+    duration: 1244.1
+
+  - title: Friday Thirteenth
+    id: friday-thirteenth
+    file: Friday Thirteenth.mp3
+    duration: 1559.7
+
+  - title: Round Midnight
+    id: round-midnight
+    file: Round Midnight.mp3
+    duration: 1523.3
+
+  - title: Epistrophy
+    id: epistrophy
+    file: Epistrophy.mp3
+    duration: 455.6
+
+  - title: Evidence
+    id: evidence
+    file: Evidence.mp3
+    duration: 1770.5
+
+  - title: Oska T
+    id: oska-t
+    file: Oska T.mp3
+    duration: 1203.8

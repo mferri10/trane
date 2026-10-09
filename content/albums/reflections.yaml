@@ -22,31 +22,37 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-- title: Four In One
-  id: four-in-one
-  file: 01 Four In One.mp3
-  duration: 369.3
-- title: Reflections
-  id: reflections
-  file: 02 Reflections.mp3
-  duration: 250.3
-- title: Hornin' In
-  id: hornin-in
-  file: 03 Hornin' In.mp3
-  duration: 319.1
-- title: Bye-Ya
-  id: bye-ya
-  file: 04 Bye-Ya.mp3
-  duration: 281.2
-- title: Let's Call This
-  id: let-s-call-this
-  file: 05 Let's Call This.mp3
-  duration: 437.9
-- title: Ask Me Now
-  id: ask-me-now
-  file: 06 Ask Me Now.mp3
-  duration: 296.8
-- title: Skippy
-  id: skippy
-  file: 07 Skippy.mp3
-  duration: 261.9
+  - title: Four In One
+    id: four-in-one
+    file: 01 Four In One.mp3
+    duration: 369.3
+
+  - title: Reflections
+    id: reflections
+    file: 02 Reflections.mp3
+    duration: 250.3
+
+  - title: Hornin' In
+    id: hornin-in
+    file: 03 Hornin' In.mp3
+    duration: 319.1
+
+  - title: Bye-Ya
+    id: bye-ya
+    file: 04 Bye-Ya.mp3
+    duration: 281.2
+
+  - title: Let's Call This
+    id: let-s-call-this
+    file: 05 Let's Call This.mp3
+    duration: 437.9
+
+  - title: Ask Me Now
+    id: ask-me-now
+    file: 06 Ask Me Now.mp3
+    duration: 296.8
+
+  - title: Skippy
+    id: skippy
+    file: 07 Skippy.mp3
+    duration: 261.9

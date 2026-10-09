@@ -28,23 +28,27 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-- title: Brilliant Corners
-  id: brilliant-corners
-  file: 01. Thelonious Monk - Brilliant Corners.mp3
-  duration: 464.4
-- title: Ba-Lue Bolivar Ba-Lues-Are
-  id: ba-lue-bolivar-ba-lues-are
-  file: 02. Thelonious Monk - Ba-lue Bolivar Ba-lues-are.mp3
-  duration: 786.9
-- title: Pannonica
-  id: pannonica
-  file: 03. Thelonious Monk - Pannonica.mp3
-  duration: 530.0
-- title: I Surrender, Dear
-  id: i-surrender-dear
-  file: 04. Thelonious Monk - I Surrender, Dear.mp3
-  duration: 326.6
-- title: Bemsha Swing
-  id: bemsha-swing
-  file: 05. Thelonious Monk - Bemsha Swing.mp3
-  duration: 460.4
+  - title: Brilliant Corners
+    id: brilliant-corners
+    file: 01. Thelonious Monk - Brilliant Corners.mp3
+    duration: 464.4
+
+  - title: Ba-Lue Bolivar Ba-Lues-Are
+    id: ba-lue-bolivar-ba-lues-are
+    file: 02. Thelonious Monk - Ba-lue Bolivar Ba-lues-are.mp3
+    duration: 786.9
+
+  - title: Pannonica
+    id: pannonica
+    file: 03. Thelonious Monk - Pannonica.mp3
+    duration: 530.0
+
+  - title: I Surrender, Dear
+    id: i-surrender-dear
+    file: 04. Thelonious Monk - I Surrender, Dear.mp3
+    duration: 326.6
+
+  - title: Bemsha Swing
+    id: bemsha-swing
+    file: 05. Thelonious Monk - Bemsha Swing.mp3
+    duration: 460.4
