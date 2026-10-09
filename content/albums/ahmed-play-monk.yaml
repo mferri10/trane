@@ -223,6 +223,7 @@ tracks:
     id: "round-midnight"
     file: "Round Midnight.mp3"
     duration: 1523.3
+    summary: "Monk's ballad is stated over bowed bass and cymbals, then a simple piano figure starts a vamp that speeds up by small steps for twenty minutes, until the beat comes apart into a hush."
     form:
       # evidence: pulse is mostly 0.00-0.30 at 0-100, with tracked tempo jumping between 34 and 136. Beats 0-60 have a median of 71 bpm but an interval stdev of 0.23-0.30 s, and 60-150 has stdev 0.7-2.5 s. The brief's facts say 'Rubato ballad intro'. Key from the facts (the tune's original key), not from the evidence
       - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "Rubato intro: theme fragments over arco bass and cymbals", key: "E-flat minor"}
@@ -253,6 +254,123 @@ tracks:
       - {id: "sec-wright-alone", start: 1394.0, label: "The band thins, Wright almost alone", kind: "sax", source: "analysis"}
       - {id: "sec-grip-close", start: 1426.0, label: "Grip", kind: "bass", source: "analysis"}
       - {id: "sec-gerbal-close", start: 1436.0, label: "Gerbal: the hushed close", kind: "drums", source: "analysis", approx: true}
+    notes:
+      - id: "theme-stated"
+        t: 0.0
+        title: "The ballad, stated almost plainly"
+        concepts: ["ballad", "head", "arco"]
+        source: "literature"
+        checked: false
+        text: |
+          How much of the tune do you get? Wright wails a few notes alone, then Grip's bow comes in at 0:05.
+          From 0:26 Wright states the theme over bowed bass and cymbal splashes, with no steady beat. "'Round
+          Midnight" is Monk's ballad, first recorded in 1947, and one of the most recorded standards by a jazz
+          composer.
+      - id: "piano-motif"
+        t: 136.5
+        title: "A plain piano figure starts things"
+        concepts: ["vamp", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          What sets the ballad moving? At 2:16 Thomas comes in with a short, simple figure and keeps it going.
+          Sharpe hears this piano motif prompt the momentum. For another minute the beat stays loose: the
+          steadiness curve sits near the bottom while bass and alto gather round the figure.
+      - id: "beat-locks"
+        t: 208.4
+        title: "The beat locks in"
+        concepts: ["pulse", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          When does it become a groove? The steadiness curve jumps at about 3:22, and from 3:28 the beat runs
+          steady at about 143 bpm. Grip stops playing at about the same moment. By about 3:58 the curve sits
+          at the top: a vamp on the motif, which runs for almost twenty minutes.
+      - id: "stuck-riff"
+        t: 382.0
+        title: "Wright sticks to one spot"
+        concepts: ["riff", "thematic-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this still "'Round Midnight"? From 6:22 all four play over the locked beat, louder than before,
+          and Wright stays inside one narrow band of notes for about fifty seconds. The band repeats a short
+          unit until little of the tune is left. Dayan says that after the opening the piece would be hardly
+          recognizable out of context.
+      - id: "vamp-inward"
+        t: 460.0
+        title: "A vamp that turns inward"
+        concepts: ["vamp", "modal", "collective-improvisation"]
+        source: "literature"
+        checked: false
+        text: |
+          What does this long stretch compare to? From 7:40 Wright leads for about five minutes over the
+          steady vamp, with only a short piano turn. Dayan hears the whole piece as the deepest inversion of
+          the modal vamping Coltrane's quartet pioneered on "My Favorite Things". He means a turn inside out,
+          not a likeness: the band pushes inward, together.
+      - id: "slow-accelerando"
+        t: 770.0
+        title: "Faster, with no single switch"
+        concepts: ["accelerando", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Is it faster than at 3:28? Yes, by steps too small to notice: about 143 bpm then, 150 by 3:54, 158
+          from 5:30 and about 167 from about 12:50. Thomas is in front here, from 12:34. There is no break and
+          no new count-in: the tempo creeps.
+      - id: "peak"
+        t: 1060.0
+        title: "The beat drops, then the peak"
+        concepts: ["pulse", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the top of the arc? From 17:40 Thomas leads, and the steadiness curve falls to the bottom
+          for about fifteen seconds while the energy stays high. At about 17:59 the beat locks again, and
+          about 17:58 to 18:14 is the loudest stretch of the track, with piano, bass and drums all up.
+      - id: "piano-out"
+        t: 1182.0
+        title: "The piano goes silent"
+        concepts: ["strolling", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes when Thomas stops? From 19:42 the piano is out for over two minutes. Gerbal and Grip
+          carry the music at first. From about 20:04 Wright plays over bass and drums alone, and the sound is
+          thinner and more open. Thomas is back at 21:58.
+      - id: "last-notch"
+        t: 1318.0
+        title: "Full band, one notch faster"
+        concepts: ["accelerando", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is the vamp still climbing? All four play again from 21:58. From about 22:22 the beat settles at
+          about 176 bpm, the fastest of the track and nearly a quarter faster than at 3:28. It is the last
+          step: about a minute later the time comes apart.
+      - id: "time-dissolves"
+        t: 1390.0
+        title: "The beat comes apart"
+        concepts: ["pulse", "ballad"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left of the groove? From 23:10 the steadiness curve falls to the bottom, and the piano is
+          gone by 23:14. Wright plays almost alone for about half a minute, then Grip has a short turn at
+          about 23:46 and Gerbal at about 23:56. The time floats again, as it did at the start.
+      - id: "hushed-close"
+        t: 1466.0
+        title: "A hush, then nothing"
+        concepts: ["pulse"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          How does it end? From about 24:26 the sound is very faint, and the energy curve reaches zero at
+          about 24:46. Rosenstein hears cycling, hushed snare abrasions bring the piece to a close. The
+          analysis tracks a faint steady tick at about 80 bpm up to about 25:18, but the separated drum track
+          cannot confirm that it is the snare.
 
   - title: "Epistrophy"
     id: "epistrophy"

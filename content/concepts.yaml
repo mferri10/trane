@@ -450,3 +450,13 @@
   - speeding up
   - accelerates
   short: A gradual speeding up of the tempo.
+
+- id: arco
+  name: Arco
+  tier: term
+  aliases:
+  - arco
+  - bowed bass
+  - the bow
+  short: Playing a string instrument with the bow instead of plucking it. On the double bass it gives long, sustained
+    notes.
