@@ -32,6 +32,7 @@ tracks:
     id: "brilliant-corners"
     file: "01. Thelonious Monk - Brilliant Corners.mp3"
     duration: 464.4
+    summary: "An uneven 22-bar theme, played slow and then more than twice as fast, a switch every soloist keeps, on a track joined together from several takes."
     form:
       # evidence: Tracked beats at 92–94 bpm. The tracker puts a downbeat every 2 beats here, so the bars are given explicitly, one every 4 beats from the first downbeat. The literature's 4-bar intro matches the 16 beats.
       - {id: "form", kind: "chorus", start: 0.0, anchor: 0.32, anchorBy: "downbeat", source: "analysis", name: "Intro", key: "B-flat", bars: 4, rows: [4], beatsPerBar: 4, barTimes: [0.32, 2.86, 5.48, 8.06]}
@@ -65,6 +66,117 @@ tracks:
       - {id: "henry", start: 238.22, label: "Henry", kind: "sax", source: "analysis"}
       - {id: "roach", start: 313.88, label: "Roach", kind: "drums", source: "analysis"}
       - {id: "head-out", start: 382.2, label: "Theme out (slow, then double tempo)", kind: "head", source: "analysis"}
+    notes:
+      - id: "monk-sets-pace"
+        t: 0.0
+        title: "Monk alone sets the pace"
+        concepts: ["head", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who sets the slow pace? Monk does, alone, for four bars. The beat sits near 93 per minute, slow and
+          heavy. Bass and horns come in at 0:10.
+      - id: "uneven-theme"
+        t: 10.4
+        title: "A theme that stops short"
+        concepts: ["irregular-form", "chorus", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          How long is this tune? Twenty-two bars, not the usual 32: one section of eight bars, then two of
+          seven (Suls 2024). Each seven-bar section ends a bar sooner than an eight-bar one would. The beat
+          stays in four all the way. What is uneven is the bar count (Musicaficionado 2018).
+      - id: "drums-in-gaps"
+        t: 41.1
+        title: "Drums only in the gaps"
+        concepts: ["swing-feel", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          Where is the drummer in the slow theme? Mostly silent. Chambert-Loir (2022) hears the horns play it
+          straight, with no swing, while Roach steps in only where the melody pauses. Here, at 0:41, is one of
+          his longest entries.
+      - id: "more-than-double"
+        t: 63.98
+        title: "Same theme, more than twice as fast"
+        concepts: ["pulse", "swing-feel"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes when the theme comes back? The speed. The slow chorus ran near 97 beats a minute and
+          this one runs near 215, a little more than double. The band also starts to swing (Chambert-Loir
+          2022).
+      - id: "every-soloist-switches"
+        t: 89.02
+        title: "Every soloist keeps the switch"
+        concepts: ["chorus", "irregular-form", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does a solo keep the theme's plan? Yes. Rollins starts slow again, near 100 beats a minute, for one
+          22-bar chorus, and then the band doubles. Goodwin (1958) heard all four soloists keep the same
+          changes of pace. The tempo drops back to slow for Monk at 2:54 and for Henry at 3:58.
+      - id: "rollins-monks-way"
+        t: 148.8
+        title: "Rollins plays Monk's way"
+        concepts: ["thematic-improvisation"]
+        source: "literature"
+        checked: false
+        text: |
+          Whose ideas does Rollins build on, now at double tempo? Monk's. Rollins said that with Monk you had
+          to play like him and could not get away from what Monk laid down (Levy 2022). Rosenthal (1992) hears
+          wide leaps, and phrases that begin and end in unusual places.
+      - id: "monk-solo"
+        t: 173.9
+        title: "The composer takes his turn"
+        concepts: ["chorus", "space"]
+        source: "literature"
+        checked: false
+        text: |
+          What does Monk play on his own tune? The tempo drops to slow and the piano comes forward from about
+          2:56. Rosenthal (1992) hears minor seconds, dissonances and quirky runs and flourishes.
+      - id: "piano-quiet-for-henry"
+        t: 238.22
+        title: "The piano goes quiet for Henry"
+        concepts: ["strolling", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where did the piano go? Monk stops playing for all of Ernie Henry's alto solo, so Henry plays with
+          no chords under him. Wikipedia says Monk did this to make the recording easier for Henry. The tempo
+          is back to slow.
+      - id: "henry-cut"
+        t: 312.6
+        title: "A cut before the drums"
+        concepts: ["splice", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Did Henry's solo end, or was it cut? The alto and bass stop together before their chorus is over,
+          with no slowing down. A second of near silence follows, then Roach plays alone. Altrockchick (2025),
+          following Kelley, hears a splice between these two solos. This join fits it, but the evidence does
+          not prove it.
+      - id: "roach-melody"
+        t: 313.88
+        title: "Roach plays the tune"
+        concepts: ["melodic-drumming", "quotation"]
+        source: "literature"
+        checked: false
+        text: |
+          Can a drum solo follow a melody? Chambert-Loir (2022) hears Roach play on the theme's melody all
+          through his solo, from 5:16. Rosenthal (1992) hears him quote the tune at times. The beat tracker
+          cannot follow him: the pulse stays low and the measured tempo jumps between slow and fast.
+      - id: "splice-622"
+        t: 380.4
+        title: "Where two takes meet"
+        concepts: ["splice", "head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Can you hear where two takes meet? The drums fade, nearly two seconds of near silence follow, and
+          then the whole band comes in at once with the theme. Musicaficionado (2018) places a splice joining
+          two takes at 6:22. The analysis suggests the theme comes in just after its first bar, but it is not
+          sure of this.
 
   - title: "Ba-Lue Bolivar Ba-Lues-Are"
     id: "ba-lue-bolivar-ba-lues-are"
@@ -344,6 +456,7 @@ tracks:
     id: "i-surrender-dear"
     file: "04. Thelonious Monk - I Surrender, Dear.mp3"
     duration: 326.6
+    summary: "Monk plays a standard alone. Listen for a beat that comes and goes: free time at the start, steady time in the middle, free time again at the end."
     form:
       # evidence: pulse 0.00–0.18 over 0–56 and 0.00–0.13 over 86–108; beat gaps irregular. The tracked in-tempo stretch at 58–84 (pulse up to 1.00) is too short and too isolated to anchor a grid, so it stays inside this span
       - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "Rubato opening"}
@@ -362,6 +475,66 @@ tracks:
       - {id: "louder-tempo", start: 236.0, label: "Steady and louder", kind: "piano", source: "analysis"}
       - {id: "ending", start: 264.0, label: "Out-of-tempo ending", kind: "piano", source: "analysis"}
       - {id: "coda", start: 294.0, label: "Closing cadenza", kind: "piano", source: "analysis", approx: true}
+    notes:
+      - id: "asked-for-a-standard"
+        t: 0.0
+        title: "A five-minute standard, on request"
+        concepts: ["ballad", "quotation"]
+        source: "literature"
+        checked: false
+        text: |
+          What was Monk asked to play? At the end of the December 7, 1956 session, producer Orrin Keepnews
+          asked him for a solo piano standard of about five minutes, in one take if possible. Monk plays it
+          alone, with no band. Keepnews tells us about the request. No source counts the takes.
+      - id: "beat-comes-and-goes"
+        t: 58.0
+        title: "A beat comes and goes"
+        concepts: ["pulse", "ballad"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the beat? For the first minute there is no steady beat. Monk stretches each phrase, and
+          near 0:44 he almost stops. At 0:58 a steady beat sets in, near 77 beats a minute. It lasts about 25
+          seconds, then loosens again at about 1:26.
+      - id: "near-the-tune"
+        t: 108.0
+        title: "Near the tune, unlike it"
+        concepts: ["quotation", "ballad"]
+        source: "literature"
+        checked: false
+        text: |
+          How far does Monk move from the song? From here the time stays steady. Keith Goodwin (1958) heard
+          Monk keep close to the original melody, yet found this version unlike any other he knew. David
+          Rosenthal (1992) calls it one of Monk's lovingly humorous treatments of standards.
+      - id: "fuller-and-pushing"
+        t: 166.0
+        title: "Louder, fuller, a little faster"
+        concepts: ["pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the time hold as the sound fills out? It holds, and it pushes ahead. The piano gets louder and
+          its attacks heavier, and the tempo creeps up from about 77 to 81–87 beats a minute. At about 3:12 a
+          flourish ends in a held moment, and then steady time returns.
+      - id: "fewer-notes"
+        t: 198.0
+        title: "Fewer notes, quieter time"
+        concepts: ["space"]
+        source: "literature"
+        checked: false
+        text: |
+          What is left when Monk plays less? This is the quietest stretch of the track, and the steadiest: the
+          beat holds near 80 a minute. Gerald Lascelles (1961) heard Monk cut notes and harmonies down to a
+          minimum on this track. He called that simplicity perhaps Monk's biggest hallmark.
+      - id: "time-lets-go"
+        t: 264.0
+        title: "Time lets go at the end"
+        concepts: ["pulse", "ballad"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the song end in tempo? No. From about 80 the beat slows to 60–70 a minute, and the steady beat
+          falls away, as at the start. The last minute is in free time. The sound dies away at about 5:20.
 
   - title: "Bemsha Swing"
     id: "bemsha-swing"

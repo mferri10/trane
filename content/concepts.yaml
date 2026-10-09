@@ -390,3 +390,32 @@
   - a tag
   - the tag
   short: An extra bar or phrase added to the end of a tune's form, often to its last section.
+
+- id: irregular-form
+  name: Irregular form
+  tier: concept
+  aliases:
+  - uneven form
+  - irregular chorus
+  - odd bar count
+  - 22-bar form
+  short: A chorus built from sections that are not the usual eight bars, so it ends where the ear does not expect.
+  body: 'Most jazz tunes are built from sections of eight bars: 32 bars in a song form, or three lines of four in
+    a blues. An irregular form breaks that habit with a section of seven bars, an extra bar, or a 22-bar chorus.
+    The players still keep count. What gets tripped is the listener''s sense of where bar 1 comes back. Monk''s
+    Brilliant Corners has sections of eight, seven and seven bars (Suls 2024).'
+  listen: Hear each seven-bar section end, and the next one begin, sooner than an eight-bar section would.
+  clip:
+    album: brilliant-corners
+    track: brilliant-corners
+    start: 10.4
+    end: 63.98
+    label: 'Brilliant Corners: the 22-bar theme, slow'
+- id: splice
+  name: Splice
+  tier: term
+  aliases:
+  - tape splice
+  - spliced
+  - tape edit
+  short: A join between two pieces of recording tape, so that one released track can come from several takes.

@@ -22,10 +22,35 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-  - title: Four In One
-    id: four-in-one
-    file: 01 Four In One.mp3
+  - title: "Four In One"
+    id: "four-in-one"
+    file: "01 Four In One.mp3"
     duration: 369.3
+    form:
+      # evidence: drums alone, 0–10.76 s ≈ 7.8 bars at 1.374 s (about an 8-bar drum intro in tempo, first beat at 0.02 s); no other instrument, so no grid
+      - {id: "form", kind: "break", start: 0.0, source: "analysis"}
+      # evidence: tracked downbeat 10.76; horn entry at 10.0–10.5 is the pickup; head-out repeat lag 307.74 s (10.76 → 318.5) agrees with chroma lag 307.8–308.0. 7 choruses from 10.76 to 318.5 = 43.96 s per 32 bars = 1.374 s per bar ≈ 174.7 bpm
+      - {id: "form-head", kind: "chorus", start: 10.76, anchor: 10.76, anchorBy: "downbeat", source: "analysis", name: "Four in One", key: "E-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
+      # evidence: tracked downbeat 54.14 at the section change; the even 43.96 s grid puts bar 1 at 54.7 (half-bar ambiguity in the tracker). Three choruses: 54.1, ~98.4, ~142.3 (downbeats 98.4, 142.3; beat counts give 53.8/98.1/142.0)
+      - {id: "form-lacy", kind: "chorus", start: 54.14, anchor: 54.14, anchorBy: "downbeat", source: "analysis"}
+      # evidence: tracked downbeat 186.72; even grid 186.6; harmonic (bass+piano chroma) alignment to the head-out puts the chorus start at about 185.1; piano enters about 1.5 s early
+      - {id: "form-waldron", kind: "chorus", start: 186.72, anchor: 186.72, anchorBy: "downbeat", source: "analysis"}
+      # evidence: tracked downbeat 230.9; even grid 230.6; the drum/bass turns fall on bars 1–4 D, 5–8 B, 9–12 D, 13–16 B, 17–20 D, 21–24 B, 25–28 D, 29–32 Lacy of this grid
+      - {id: "form-trades", kind: "chorus", start: 230.9, anchor: 230.9, anchorBy: "downbeat", source: "analysis"}
+      # evidence: nearest tracked downbeat 273.98 (the other candidate is 275.38); even grid 274.5; curves boundary 274.0; drums 0.85 and piano 0.64 return at 273.5–274
+      - {id: "form-lacy-2", kind: "chorus", start: 273.98, anchor: 273.98, anchorBy: "downbeat", source: "analysis"}
+      # evidence: chroma self-similarity with the head-in (lag ~307.8 s) plus tracked downbeat 318.5
+      - {id: "form-out", kind: "chorus", start: 318.5, anchor: 318.5, anchorBy: "repeat", source: "analysis"}
+      # evidence: pulse 0.42 → 0.00 between 354 and 358 s, tracker tempo 167 at 360; the head-out's grid ends about 362.4; sound stops at 364.0. Probably a held final chord or ritard over the last bars
+      - {id: "form-end", kind: "rubato", start: 358.0, source: "analysis", approx: true}
+    sections:
+      - {id: "intro", start: 0.0, label: "Jones", kind: "drums", source: "analysis"}
+      - {id: "head", start: 10.0, label: "Head", kind: "head", source: "analysis"}
+      - {id: "lacy", start: 54.1, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "waldron", start: 185.0, label: "Waldron", kind: "piano", source: "analysis"}
+      - {id: "trades", start: 231.0, label: "Jones and Neidlinger trade fours", kind: "drums", source: "analysis"}
+      - {id: "lacy-2", start: 269.0, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 318.5, label: "Head out", kind: "head", source: "analysis"}
 
   - title: Reflections
     id: reflections

@@ -24,10 +24,45 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-  - title: Bye-Ya / Epistrophy
-    id: bye-ya-epistrophy
-    file: Bye-Ya  Epistrophy.mp3
+  - title: "Bye-Ya / Epistrophy"
+    id: "bye-ya-epistrophy"
+    file: "Bye-Ya  Epistrophy.mp3"
     duration: 1244.1
+    form:
+      # evidence: pulse 0.8–1.0 on most rows from 8 s to 380 s (short dips at 200–230 s and 340–350 s); downbeats every 1.30 → 1.12 s with a steady accelerando; no mode given: Bye-Ya's key is disputed (A-flat or E-flat) and the chroma shows no clear centre
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 0.68, anchorBy: "downbeat", source: "analysis", name: "Bye-Ya groove", bars: 4, beatsPerBar: 4}
+      # evidence: pulse below 0.5 on most rows from 400 to 684 s (0.0 on many rows at 436–660 s), energy 0.7–0.92. The beat tracker still holds a fast grid here (IBI spread 0.03–0.10 at 400–580 s): see doubts
+      - {id: "form-tornado", kind: "free", start: 400.0, source: "analysis"}
+      # evidence: beats steady at 136–143 bpm, IBI spread 0.02–0.03, pulse 0.71–1.0 from 684 to 742 s; downbeats about 1.73 s apart (4 beats at 138 bpm)
+      - {id: "form-reset", kind: "vamp", start: 684.0, anchor: 685.62, anchorBy: "downbeat", source: "analysis", name: "slow restart, no drums", bars: 4, beatsPerBar: 4}
+      # evidence: pulse 0.5–1.0 from 750 to 864 s; tempo rises 176 → 214 bpm; bar 1.38 → 1.10 s
+      - {id: "form-build2", kind: "vamp", start: 744.0, anchor: 744.86, anchorBy: "downbeat", source: "analysis", name: "Bye-Ya groove, second build", bars: 4, beatsPerBar: 4}
+      # evidence: pulse 0.0–0.6 at 866–926 s; beat IBI spread 0.52 at 880 s and 0.72 at 920 s; tempo column jumps 214 → 111 → 130
+      - {id: "form-unwind", kind: "free", start: 866.0, source: "analysis"}
+      # evidence: pulse 0.93–1.0 at 930–950 s at about 130 bpm, but only 24 s long and from two solo instruments in turn; a grid here is weak
+      - {id: "form-epi-solo", kind: "vamp", start: 927.72, anchor: 927.72, anchorBy: "downbeat", source: "analysis", name: "Epistrophy shards, bass then piano", bars: 4, beatsPerBar: 4, approx: true}
+      # evidence: pulse 0.0–0.5 on most rows 954–1044 s (short rises to 0.77–0.95 at 1000–1006 and 1026–1028 s); tracked tempo 273 with IBI spread 0.21–0.27
+      - {id: "form-epi-trio", kind: "free", start: 954.0, source: "analysis"}
+      # evidence: pulse 0.71–1.0 at 1046–1078 s, IBI spread 0.07; a bass figure repeats (F#2–A2, 1070–1074 s). The anchor is the span start: the nearest tracked downbeat was not checked separately for 1046 s
+      - {id: "form-bass-riff", kind: "vamp", start: 1046.0, anchor: 1046.52, anchorBy: "downbeat", source: "analysis", name: "Grip's riff", bars: 4, beatsPerBar: 4, approx: true}
+      # evidence: pulse 0.0–0.35 at 1082–1134 s; few beats at 1160–1200 s (11–12 in 20 s, spread 1.87 at 1160 s); tempo column empty or erratic (65–429) to the end
+      - {id: "form-end", kind: "free", start: 1082.0, source: "analysis"}
+    sections:
+      - {id: "s-open", start: 0.0, label: "Thomas opens Bye-Ya over Grip's shuffle", kind: "piano", source: "analysis"}
+      - {id: "s-wright-in", start: 21.3, label: "Gerbal's Latin groove, then Wright: the quartet on the Bye-Ya vamp", kind: "sax", source: "analysis"}
+      - {id: "s-tornado", start: 380.0, label: "The tornado: the rhythm section speeds up", kind: "sax", source: "analysis"}
+      - {id: "s-fever", start: 484.0, label: "Fever pitch: a wall of sound at the top speed", kind: "sax", source: "analysis"}
+      - {id: "s-thin", start: 600.0, label: "The wall thins: Wright hammers a low note", kind: "sax", source: "analysis", approx: true}
+      - {id: "s-reset", start: 684.0, label: "Reset: drums out, piano and bass restart slower", kind: "piano", source: "analysis"}
+      - {id: "s-build2", start: 744.0, label: "Second build: drums back, the opening horn figure returns", kind: "sax", source: "analysis"}
+      - {id: "s-unwind", start: 866.0, label: "Unwinding into the transition ('treading water')", kind: "sax", source: "analysis"}
+      - {id: "s-grip-epi", start: 928.0, label: "Grip alone: the first shards of Epistrophy", kind: "bass", source: "analysis"}
+      - {id: "s-thomas-epi", start: 938.0, label: "Thomas alone on Epistrophy fragments", kind: "piano", source: "analysis"}
+      - {id: "s-epi-trio", start: 966.0, label: "Wright joins: Epistrophy as a trio, no steady drums", kind: "sax", source: "analysis"}
+      - {id: "s-grip-alone", start: 1052.0, label: "Grip alone again, a short bass riff", kind: "bass", source: "analysis"}
+      - {id: "s-drone", start: 1084.0, label: "Wright's low drone with drums, then piano", kind: "sax", source: "analysis"}
+      - {id: "s-drums-out", start: 1140.0, label: "Near silence, then drums and bass", kind: "drums", source: "analysis"}
+      - {id: "s-coda", start: 1182.0, label: "Coda: Wright almost alone, fading out", kind: "sax", source: "analysis"}
 
   - title: Friday Thirteenth
     id: friday-thirteenth
