@@ -33,22 +33,323 @@ tracks:
     file: 01. Thelonious Monk - Brilliant Corners.mp3
     duration: 464.4
 
-  - title: Ba-Lue Bolivar Ba-Lues-Are
-    id: ba-lue-bolivar-ba-lues-are
-    file: 02. Thelonious Monk - Ba-lue Bolivar Ba-lues-are.mp3
+  - title: "Ba-Lue Bolivar Ba-Lues-Are"
+    id: "ba-lue-bolivar-ba-lues-are"
+    file: "02. Thelonious Monk - Ba-lue Bolivar Ba-lues-are.mp3"
     duration: 786.9
+    summary: "A riff blues in B-flat with long solos, where the players keep dropping out behind each other: Monk often lays out behind the horns, takes most of his own solo without drums, and leaves Pettiford almost alone."
+    form:
+      # evidence: Two head choruses. There are 48 tracked beats in 0.76–28.6 and 48 in 28.6–56.5, at about 104 bpm (bar 2.31 s, chorus 27.7 s). The sheet repeat agrees. So the tracked quarter is the real beat: at half that tempo a 12-bar chorus would last 55 s.
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.76, anchorBy: "downbeat", source: "analysis", name: "Ba-lue Bolivar Ba-lues-are (12-bar blues)", key: "B-flat", bars: 12, perRow: 4, beatsPerBar: 4}
+      # evidence: 56.48–187.0 = 130.5 s = 5 choruses of 26.1 s, which gives 110 bpm. The tracker shows 107–111. Walking 48 beats at a time lands on downbeats 82.6, 108.9, 134.8, 161.1 and 187.0.
+      - {id: "form-henry", kind: "chorus", start: 56.48, anchor: 56.48, anchorBy: "downbeat", source: "analysis", bars: 12, perRow: 4, beatsPerBar: 4}
+      # evidence: 187.0–385.8 = 198.8 s = 8 choruses of 24.85 s, which gives 116 bpm. The tracker shows 111–120. The chorus lines fall on downbeats 212.7, 237.7, 263.0, 288.0, 312.5, 337.1, 361.5 and 385.8. The tracker doubles the downbeats in 189–200; those extra downbeats were not counted.
+      - {id: "form-monk", kind: "chorus", start: 187.0, anchor: 187.0, anchorBy: "downbeat", source: "analysis", bars: 12, perRow: 4, beatsPerBar: 4}
+      # evidence: 385.8–533.92 = 148.1 s = 6 choruses of 24.7 s, which gives 117 bpm. The tracker shows 115–120. The chorus lines fall on downbeats 410.5, 435.0, 459.4, 484.3, 509.1 and 533.9. Rollins comes in 4 bars early (from 377.6), over the last 4 bars of Monk's eighth chorus.
+      - {id: "form-rollins", kind: "chorus", start: 385.8, anchor: 385.8, anchorBy: "downbeat", source: "analysis", bars: 12, perRow: 4, beatsPerBar: 4}
+      # evidence: 533.92–684.74 = 150.8 s = 6 choruses of 25.1 s, which gives 115 bpm. The tracker mostly shows 113–115; it doubles to 135 around 600–620, and those beats were ignored. The chorus lines fall on downbeats 559.1, 583.4, 609.7, 634.7 and 658.9.
+      - {id: "form-pettiford", kind: "chorus", start: 533.92, anchor: 533.92, anchorBy: "downbeat", source: "analysis", bars: 12, perRow: 4, beatsPerBar: 4}
+      # evidence: This is the drum solo. Pulse is near 0 from 686 to 718. The tempo column jumps to 130–176, so the tracker loses the beat. 684.74–730.36 = 45.6 s, which is 1.85 choruses at the 25 s chorus around it. That is not a whole number, so it gets no grid. If Roach kept the form it would be 2 choruses at about 126 bpm, which the evidence cannot confirm.
+      - {id: "form-roach", kind: "break", start: 684.74, source: "analysis", approx: true}
+      # evidence: 730.36–781.54 = 51.2 s = 2 choruses of 25.6 s, which gives 112.5 bpm. The tracker shows 111–113. Downbeats 755.8 and 781.5. The horns hold the final note to about 784, with silence from 784.
+      - {id: "form-head-out", kind: "chorus", start: 730.36, anchor: 730.36, anchorBy: "downbeat", source: "analysis", bars: 12, perRow: 4, beatsPerBar: 4}
+    sections:
+      - {id: "head-in", start: 0.0, label: "Head", kind: "head", source: "analysis"}
+      - {id: "henry", start: 56.48, label: "Ernie Henry", kind: "sax", source: "analysis"}
+      - {id: "monk", start: 187.0, label: "Monk", kind: "piano", source: "analysis"}
+      - {id: "rollins", start: 377.6, label: "Sonny Rollins", kind: "sax", source: "analysis"}
+      - {id: "pettiford", start: 533.92, label: "Oscar Pettiford", kind: "bass", source: "analysis"}
+      - {id: "roach", start: 684.74, label: "Max Roach", kind: "drums", source: "analysis"}
+      - {id: "head-out", start: 730.36, label: "Head out", kind: "head", source: "analysis"}
+    notes:
+      - id: "one-riff"
+        t: 0.0
+        title: "One riff, three times"
+        concepts: ["riff", "blues", "head"]
+        source: "analysis"
+        checked: false
+        text: |
+          How many ideas does this theme have? Just one. A short riff drives all three four-bar phrases of a
+          12-bar blues in B-flat. In the last phrase Monk's accents fall off the bar lines. The two horns play
+          it twice.
+      - id: "drums-arrive"
+        t: 24.0
+        title: "The drums come in late"
+        concepts: ["rhythm-section", "head"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          When does the drummer join? Not at the start. The horns and piano carry most of the first chorus.
+          Drums come in at about 0:24, near its end, and play steadily under the second chorus from about
+          0:45.
+      - id: "henry-collage"
+        t: 56.48
+        title: "Henry bends the bebop"
+        concepts: ["chorus", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          What happens to bebop in Ernie Henry's hands? His alto takes the first solo, five choruses long.
+          Rosenthal (1992) hears bebop bent out of shape: fragments of bop and rhythm and blues pasted
+          together like a collage.
+      - id: "monk-strolls"
+        t: 161.1
+        title: "Monk leaves Henry alone"
+        concepts: ["strolling", "comping", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where did the piano go? For Henry's last chorus Monk stops playing, and only bass and drums stay
+          under the alto. Keepnews's 1957 liner notes point the listener to the things Monk does behind the
+          horns. Dropping out is one of them.
+      - id: "monk-no-drums"
+        t: 187.0
+        title: "Roach drops out for Monk"
+        concepts: ["rhythm-section", "space", "strolling"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who stays with Monk? When the piano takes over, the drums stop almost at once. For most of his eight
+          choruses Monk plays with bass only. Roach comes back only in short spots, around 4:46 and again near
+          the end of the solo.
+      - id: "monk-alone"
+        t: 208.0
+        title: "Then the bass stops too"
+        concepts: ["space", "strolling"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          What is left when the bass falls quiet? From about 3:27 to 3:45 Monk plays almost alone. Rosenthal
+          (1992) calls this solo calm and lucidly minimal. Goodwin (1958) hears it using the keyboard
+          sparingly.
+      - id: "tempo-creep"
+        t: 312.5
+        title: "The beat has crept faster"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is the band speeding up? Yes, slowly. The head ran at about 104 beats per minute. Henry's choruses
+          sit near 110. By here, in Monk's solo, the beat is near 116 and steady, and it stays there through
+          Rollins and Pettiford.
+      - id: "rollins-monk-language"
+        t: 377.6
+        title: "Rollins slips in early"
+        concepts: ["thematic-improvisation", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          Whose ideas does Rollins build on? He comes in about four bars before the chorus line, over the end
+          of Monk's last chorus. A drum fill marks bar 1 at about 6:26. Schuller (1958) heard a strongly
+          Monk-influenced solo. Rollins said that playing with Monk meant building on Monk's style (Levy
+          2022).
+      - id: "rollins-builds"
+        t: 449.2
+        title: "Roach pushes Rollins harder"
+        concepts: ["rhythm-section", "swing-feel"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          When does the band start to push? In Rollins's first two choruses the drums are mostly quiet. From
+          about 7:29 Roach plays under him all the way, and the music grows louder to the end of the solo.
+          Lascelles (1961) heard Rollins as strident but exciting.
+      - id: "pettiford-alone"
+        t: 533.92
+        title: "Pettiford with nobody under him"
+        concepts: ["strolling", "space", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What does a bass solo sound like with no one under it? The drums stop as Rollins's last phrase ends,
+          around 8:57. Monk adds a few sparse jabs in Pettiford's first chorus. From about 9:19 the bass plays
+          alone for over two minutes.
+      - id: "pettiford-tone"
+        t: 583.4
+        title: "A big tone, all alone"
+        concepts: ["rhythm-section", "space"]
+        source: "literature"
+        checked: false
+        text: |
+          How big can a bass sound with no band? Reviewers of the time singled this solo out. Goodwin (1958)
+          praised its big tone. Schuller (1958) heard it as clean and highly expressive. Lascelles (1961) gave
+          it the honours of the track.
+      - id: "roach-no-beat"
+        t: 684.74
+        title: "Roach lets the beat go"
+        concepts: ["melodic-drumming", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the beat now? Pettiford stops and Roach plays alone. From about 11:26 to 12:00 the beat is
+          not steady at all. It returns, steady again, just before the band comes back. Rosenthal (1992) hears
+          a melodic, polyrhythmic solo. Schuller (1958) found Roach overly busy.
+      - id: "riff-returns"
+        t: 730.36
+        title: "The riff comes back hotter"
+        concepts: ["riff", "head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this the same theme as the start? Yes, for two choruses, but the drums play from bar 1 now, it is
+          louder, and the beat is a little faster, near 112 against 104. The horns hold the last note to about
+          13:04.
 
-  - title: Pannonica
-    id: pannonica
-    file: 03. Thelonious Monk - Pannonica.mp3
+  - title: "Pannonica"
+    id: "pannonica"
+    file: "03. Thelonious Monk - Pannonica.mp3"
     duration: 530.0
+    form:
+      # evidence: 4 tracked bars and 16 beats from 0.36 to 16.22. Chroma: 4–16 best matches 20–32, a semitone up (tape slide), so the intro states the opening A phrase. Tape-speed fault: these bars run 4.06–4.14 s against about 3.78 s later
+      - {id: "form", kind: "chorus", start: 0.36, anchor: 0.36, anchorBy: "downbeat", source: "analysis", name: "Intro (celeste)", key: "C", bars: 4, rows: [4], beatsPerBar: 4}
+      # evidence: 132 tracked beats = 33 bars to 140.74. Chroma self-similarity: the chorus period is 123–127 s (whole-track lag peak at 126 s), and the head in matches the head out at lag 376.0. Tracked downbeats are clean (3.66–4.06 s), so no barTimes are needed. Bridge at bar 17 = 76.96 (pulse dip 74–80), last A at bar 25 = 107.04
+      - {id: "form-head", kind: "chorus", start: 16.22, anchor: 16.22, anchorBy: "repeat", source: "analysis", name: "Pannonica", key: "C", bars: 33, rows: [8, 8, 8, 9], beatsPerBar: 4}
+      # evidence: the tracker counts half-bar downbeats (1.86 s) from 148.1 and quarter-bar downbeats (0.95 s) in 209–238, so the beatsPerBar 4 grid would double the bars. barTimes are tracked downbeats picked every 3.66–3.96 s. 33 bars, next downbeat 265.0 = Monk. beatsPerBar 8 would drift: 251 tracked eighths from 148.1 to 266.94 against 248
+      - {id: "form-rollins", kind: "chorus", start: 140.74, anchor: 140.74, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [140.74, 144.44, 148.1, 151.76, 155.44, 159.14, 162.82, 166.58, 170.32, 174.06, 177.78, 181.5, 185.22, 188.92, 192.64, 196.4, 200.14, 203.94, 207.74, 211.54, 215.32, 219.06, 222.84, 226.62, 230.44, 234.26, 238.06, 241.88, 245.7, 249.52, 253.32, 257.18, 261.14]}
+      # evidence: half-bar downbeats in 266–292 and 357–388, so barTimes take every other tracked downbeat there. Full-bar downbeats 292.4–357.76 (3.78–3.94 s). 33 bars land on 392.18. The chroma lag over 280–390 is 126 s, one chorus
+      - {id: "form-monk", kind: "chorus", start: 265.02, anchor: 265.02, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4, barTimes: [265.02, 268.9, 272.82, 276.76, 280.66, 284.62, 288.48, 292.4, 296.26, 300.16, 304.1, 308.02, 311.86, 315.68, 319.48, 323.36, 327.14, 330.96, 334.8, 338.58, 342.36, 346.18, 350.04, 353.92, 357.76, 361.54, 365.38, 369.2, 372.98, 376.96, 380.8, 384.62, 388.44]}
+      # evidence: chroma repeat of the head in at lag 376.0 (16.22 → 392.18). The tracker doubles in 445.68–475.64 (half-bar downbeats, beats dropped), so barTimes take every other tracked downbeat there (bars 15–22). Bar 33, the tag, is 514.3–518.22
+      - {id: "form-head-out", kind: "chorus", start: 392.18, anchor: 392.18, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [392.18, 396.12, 399.98, 403.74, 407.62, 411.42, 415.28, 419.08, 422.82, 426.64, 430.42, 434.16, 438.02, 441.84, 445.68, 449.5, 453.3, 457.06, 460.8, 464.54, 468.34, 471.98, 475.64, 479.46, 483.34, 487.18, 491.02, 494.82, 498.72, 502.66, 506.54, 510.46, 514.3]}
+      # evidence: the final chord rings out: sustained C5 at 516–520, energy 0.30 → 0.00 by 526, no beats tracked after 518.22
+      - {id: "form-end", kind: "free", start: 518.22, source: "analysis"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro: Monk, celeste", kind: "piano", source: "analysis"}
+      - {id: "head", start: 16.22, label: "Head (Henry, Rollins)", kind: "head", source: "analysis"}
+      - {id: "rollins", start: 140.74, label: "Rollins", kind: "sax", source: "analysis"}
+      - {id: "monk", start: 265.02, label: "Monk (piano, then celeste and piano)", kind: "piano", source: "analysis"}
+      - {id: "head-out", start: 392.18, label: "Head out", kind: "head", source: "analysis"}
 
   - title: I Surrender, Dear
     id: i-surrender-dear
     file: 04. Thelonious Monk - I Surrender, Dear.mp3
     duration: 326.6
 
-  - title: Bemsha Swing
-    id: bemsha-swing
-    file: 05. Thelonious Monk - Bemsha Swing.mp3
+  - title: "Bemsha Swing"
+    id: "bemsha-swing"
+    file: "05. Thelonious Monk - Bemsha Swing.mp3"
     duration: 460.4
+    summary: "A short 16-bar tune you can follow phrase by phrase. Listen for Rollins soloing with the piano gone, Roach playing timpani as well as drums, and a last chord that does not land at home."
+    form:
+      # evidence: the head melody (notes.json) sits on downbeat 11.88 and repeats exactly 64 beats later at 33.94: 22.06 s = 16 bars at 1.379 s, so the 16-bar chorus is confirmed. After removing spurious beats (gaps under 0.25 s at 307, 316, 327, 345–347), the head out at 413.14 falls 1214 beats after the anchor. 19 choruses would be 1216 beats, so the form runs straight through with no splice: 2 head + 2 Monk + 5 Rollins + 2 Terry + 2 Monk + 2 Roach + 2 Chambers + 2 Rollins = 19. Each solo boundary falls on a chorus line of this grid
+      - {id: "form", kind: "chorus", start: 11.88, anchor: 11.88, anchorBy: "downbeat", source: "analysis", name: "Bemsha Swing (16-bar AABA)", key: "C", bars: 16, perRow: 4, rows: [4, 4, 4, 4], beatsPerBar: 4, before: "Monk piano intro (about 8 bars)"}
+      # evidence: re-anchors the grid after the weak-pulse drum and bass solos (pulse 0.0–0.5; the tracker doubles downbeats at 300–330 and 360–390, and the accumulated drift there is ~0.66 s). The horn entry at 370.8 coincides with downbeat 370.98, and 2 × 16 bars from here (1.32 s/bar) lands on the head-out downbeat 413.14
+      - {id: "form-rollins2", kind: "chorus", start: 370.98, anchor: 370.98, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      # evidence: the head melody's note sequence from 11.5–55.3 recurs at 412.9–453.9 (same pitches, same phrase spacing). Downbeat 413.14 and second chorus at downbeat 434.26 (21.12 s = 16 bars at 1.32 s)
+      - {id: "form-out", kind: "chorus", start: 413.14, anchor: 413.14, anchorBy: "repeat", source: "analysis", beatsPerBar: 4}
+      # evidence: the second head-out chorus ends at downbeat 455.32 (434.26 + 21.1). After it come held low notes F3/Eb3/Bb3/Eb4 at 454.9–456.2 and a fade (energy 0.33 → 0.00 by 460), with no new phrase: the final chord. Iverson places the Db-lydian ending here
+      - {id: "form-coda", kind: "rubato", start: 455.32, source: "analysis"}
+    sections:
+      - {id: "intro", start: 0.66, label: "Monk intro", kind: "piano", source: "analysis"}
+      - {id: "head-in", start: 11.88, label: "Head (Terry, Rollins)", kind: "head", source: "analysis"}
+      - {id: "monk-1", start: 55.78, label: "Monk", kind: "piano", source: "analysis"}
+      - {id: "rollins-1", start: 98.18, label: "Rollins", kind: "sax", source: "analysis", approx: true}
+      - {id: "terry", start: 204.16, label: "Clark Terry", kind: "sax", source: "analysis"}
+      - {id: "monk-2", start: 246.32, label: "Monk (with Roach)", kind: "piano", source: "analysis"}
+      - {id: "roach", start: 287.78, label: "Roach (kit and timpani)", kind: "drums", source: "analysis"}
+      - {id: "chambers", start: 328.62, label: "Paul Chambers", kind: "bass", source: "analysis"}
+      - {id: "rollins-2", start: 370.98, label: "Rollins (with Roach, then band)", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 413.14, label: "Head out", kind: "head", source: "analysis"}
+    notes:
+      - id: "four-phrases"
+        t: 11.88
+        title: "Four phrases, one moved up"
+        concepts: ["head", "chorus", "bridge"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long is the tune? Only four short phrases. The first two are in C, the third is the same phrase
+          moved up to F, and the last one is back in C (Hein 2023). Each phrase lasts about five and a half
+          seconds. Terry and Rollins play the whole tune twice before anyone solos.
+      - id: "monk-trio"
+        t: 55.78
+        title: "Monk alone with the rhythm section"
+        concepts: ["chorus", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where did the horns go? From 0:56 Monk solos with only bass and drums behind him. He plays two
+          choruses, about 22 seconds each, and the four-phrase shape of the tune keeps running under his
+          lines.
+      - id: "rollins-creeps-in"
+        t: 98.18
+        title: "Rollins comes in quietly"
+        concepts: ["space", "chorus"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          When does the tenor take over? The start is blurred. The horn comes in sparsely at about 1:38, and
+          dense tenor lines only begin at about 1:59. Rollins plays a long solo, about five choruses if it
+          starts at 1:38.
+      - id: "piano-drops-out"
+        t: 137.7
+        title: "The piano drops out"
+        concepts: ["strolling", "rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is missing behind Rollins? The piano. From about 2:18 Monk stops playing, apart from short
+          returns, and the tenor goes on with only bass and drums. A 1958 review heard the same thing: Rollins
+          plays most of his solo without piano (Goodwin 1958). Without the chords, the tenor line has more
+          room.
+      - id: "trumpet-on-top"
+        t: 204.16
+        title: "A higher horn takes over"
+        concepts: ["chorus", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Which horn is this? At 3:24 the piano comes back in and the solo line moves up. This is Clark Terry
+          on trumpet, higher than anything in the tenor solo. He plays two choruses and ends with a long
+          falling run at about 4:06.
+      - id: "kit-and-timpani"
+        t: 287.78
+        title: "Drums answered by timpani"
+        concepts: ["melodic-drumming", "timpani", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is the low thud with a pitch, between the drum strokes? Timpani. Roach found them in the studio
+          and played them along with his kit, on the spot (Keepnews 1957; Levy 2022). In this solo the kit and
+          the timpani answer each other (Rosenthal 1992), and the steady beat almost disappears.
+      - id: "chambers-alone"
+        t: 328.62
+        title: "Bass alone"
+        concepts: ["rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left? Only the bass. The drums stop, and Paul Chambers plays two choruses with almost nothing
+          behind him. Chambers was called in for this session in place of Oscar Pettiford, who plays bass on
+          the album's other band tracks (Levy 2022; Keepnews 2010).
+      - id: "rollins-returns"
+        t: 370.98
+        title: "Rollins back, piano still out"
+        concepts: ["strolling", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who comes back first? Rollins, right on a chorus line, with bass and Roach's drums. The piano only
+          returns faintly at about 6:16, and fully at about 6:32. Rosenthal hears this stretch as a duet of
+          Rollins and Roach before the theme comes back (Rosenthal 1992).
+      - id: "faster-head"
+        t: 413.14
+        title: "Same tune, a little faster"
+        concepts: ["head", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is the band at the same speed as at the start? No, it is a little faster. At the start one chorus
+          took about 22 seconds. Now it takes about 21. Over seven minutes the tempo crept up from about 174
+          to about 182 beats per minute.
+      - id: "wrong-last-chord"
+        t: 455.32
+        title: "The last chord is not home"
+        concepts: ["lydian", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          Does the last chord sound like the end? The tune is in C, but Monk ends a half step higher, on a
+          D-flat chord with a Lydian colour (Iverson 2017). The band holds it and the sound fades out.

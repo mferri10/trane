@@ -307,3 +307,58 @@
   short: Playing notes that belong to the chords of the moment.
   body: |
     "Inside" is the opposite of "out". The line fits the harmony that the band plays.
+
+- id: strolling
+  name: Strolling
+  tier: concept
+  aliases:
+  - laying out
+  - the piano lays out
+  short: The pianist stops playing behind a soloist, so only the horn, bass and drums are left.
+  body: The pianist usually plays chords behind a soloist. When the pianist stops, the soloist no longer hears those
+    chords and is free to choose the harmony. The band sounds thinner and more open. Monk often stood up from the
+    piano during his sidemen's solos. Later groups such as Rollins's trios and Ornette Coleman's quartet used no
+    piano at all.
+  listen: On Bemsha Swing, listen for the moment the piano chords stop under Rollins. The tenor goes on with only
+    bass and drums.
+  clip:
+    album: brilliant-corners
+    track: bemsha-swing
+    start: 137.7
+    end: 184.0
+    label: Rollins with the piano gone
+- id: timpani
+  name: Timpani
+  tier: term
+  aliases:
+  - kettle drums
+  - tympany
+  short: Large orchestral kettle drums. Each one is tuned to sound a definite low pitch.
+- id: lydian
+  name: Lydian
+  tier: term
+  aliases:
+  - lydian mode
+  short: A major scale with its fourth note raised. It sounds bright and slightly unresolved.
+
+- id: riff
+  name: The riff
+  tier: concept
+  aliases:
+  - riff
+  - riffs
+  - riff tune
+  - riff-based
+  short: A short figure repeated again and again. A riff tune builds its whole theme from one.
+  body: A riff is a short melodic and rhythmic figure that the band plays over and over, often while the chords
+    change under it. A tune made of a riff has no long melody to remember. It has one figure, stated, restated and
+    bent to fit each phrase. In a blues, the same riff can fill all three four-bar phrases, and the ear hears the
+    chords move because the figure stays.
+  listen: Hear the same short figure come back at the start of each four-bar phrase, and notice how the chords seem
+    to shift under it.
+  clip:
+    album: brilliant-corners
+    track: ba-lue-bolivar-ba-lues-are
+    start: 0.76
+    end: 28.6
+    label: 'Ba-lue Bolivar Ba-lues-are: one riff fills a 12-bar chorus'
