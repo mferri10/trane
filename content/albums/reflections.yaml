@@ -26,6 +26,7 @@ tracks:
     id: "four-in-one"
     file: "01 Four In One.mp3"
     duration: 369.3
+    summary: "Lacy plays Monk's knotty 32-bar tune fast on soprano. Then the band thins out: the piano drops out, then the drums, then Jones and Neidlinger take turns, before the head comes back."
     form:
       # evidence: drums alone, 0–10.76 s ≈ 7.8 bars at 1.374 s (about an 8-bar drum intro in tempo, first beat at 0.02 s); no other instrument, so no grid
       - {id: "form", kind: "break", start: 0.0, source: "analysis"}
@@ -51,6 +52,77 @@ tracks:
       - {id: "trades", start: 231.0, label: "Jones and Neidlinger trade fours", kind: "drums", source: "analysis"}
       - {id: "lacy-2", start: 269.0, label: "Lacy", kind: "sax", source: "analysis"}
       - {id: "head-out", start: 318.5, label: "Head out", kind: "head", source: "analysis"}
+    notes:
+      - id: "flourish-then-stuck"
+        t: 10.0
+        title: "A flourish, then a stuck needle"
+        concepts: ["head", "whole-tone-scale"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the tune open after Jones's drum intro? With a quick flourish, then a phrase that sticks in
+          the whole-tone scale like a needle stuck in a groove (Iverson 2017). The same low phrase comes back
+          at the start of each A section. The tune is 32 bars long, AABA.
+      - id: "shapes-from-the-tune"
+        t: 54.1
+        title: "A solo shaped by the tune"
+        concepts: ["thematic-improvisation", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          What does Lacy build his solo from? Stryker (2022) hears him avoid stock licks and carve shapes out
+          of the form and mood of each Monk tune on this record. Rollins does something like it on Brilliant
+          Corners. Here the solo runs chorus after chorus over the 32-bar form, with bass and drums only.
+      - id: "soprano-and-bass-alone"
+        t: 142.3
+        title: "Only soprano and bass left"
+        concepts: ["strolling", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left behind Lacy now? Only Neidlinger's bass. Waldron's piano has been out since the solo
+          began, and at 2:22 Jones drops out too, for one chorus. The music gets quieter but the beat holds
+          steady.
+      - id: "piano-returns"
+        t: 185.0
+        title: "The piano comes back in"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who takes over at about 3:05? The piano comes back strongly for one chorus, and the analysis reads
+          it as Waldron's solo. It is not certain: the soprano's lane stays busy, so Lacy may still be playing
+          over the piano. Stryker (2022) hears Waldron understand Monk by instinct.
+      - id: "drums-and-bass-trade"
+        t: 231.0
+        title: "Drums and bass take turns"
+        concepts: ["trading", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who trades fours here? Not the horn. Lacy and the piano stop, and Jones and Neidlinger take turns,
+          four bars each, for one chorus. Citizen Jazz (2004) hears classic stop-chorus breaks for Jones on
+          this track. In Blue 7 the horn traded with the drums; here the horn steps aside.
+      - id: "lacy-takes-the-bass-slot"
+        t: 269.0
+        title: "Lacy cuts in on the bass"
+        concepts: ["thematic-improvisation", "trading"]
+        source: "literature"
+        checked: false
+        text: |
+          Whose four bars are these at 4:29? The bass's turn, by the pattern, but Lacy comes in there, ahead
+          of his next chorus. Stryker (2022) hears his second solo pick up the bass's figure and play with it,
+          with humour. Piano and drums come back at the next bar 1, at about 4:34.
+      - id: "note-head-out"
+        t: 318.5
+        title: "The head returns, still fast"
+        concepts: ["head", "whole-tone-scale"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this the opening tune again? Yes. The flourish and the stuck whole-tone phrase come back. The
+          quartet plays it faster than Monk's own record of 1951 (Citizen Jazz 2004), near 175 beats a minute.
+          From about 5:58 the beat lets go for the last chord.
 
   - title: Reflections
     id: reflections

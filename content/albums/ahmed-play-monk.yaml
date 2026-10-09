@@ -28,6 +28,7 @@ tracks:
     id: "bye-ya-epistrophy"
     file: "Bye-Ya  Epistrophy.mp3"
     duration: 1244.1
+    summary: "Twenty minutes with no solos in turn: Monk's Latin \"Bye-Ya\" shrinks to one small cell over a groove that speeds up into a wall of sound, restarts slow, and gives way to the shards the reviews call \"Epistrophy\"."
     form:
       # evidence: pulse 0.8–1.0 on most rows from 8 s to 380 s (short dips at 200–230 s and 340–350 s); downbeats every 1.30 → 1.12 s with a steady accelerando; no mode given: Bye-Ya's key is disputed (A-flat or E-flat) and the chroma shows no clear centre
       - {id: "form", kind: "vamp", start: 0.0, anchor: 0.68, anchorBy: "downbeat", source: "analysis", name: "Bye-Ya groove", bars: 4, beatsPerBar: 4}
@@ -63,6 +64,121 @@ tracks:
       - {id: "s-drone", start: 1084.0, label: "Wright's low drone with drums, then piano", kind: "sax", source: "analysis"}
       - {id: "s-drums-out", start: 1140.0, label: "Near silence, then drums and bass", kind: "drums", source: "analysis"}
       - {id: "s-coda", start: 1182.0, label: "Coda: Wright almost alone, fading out", kind: "sax", source: "analysis"}
+    notes:
+      - id: "thomas-opens"
+        t: 0.0
+        title: "A Latin tune, played in pieces"
+        concepts: ["head", "thematic-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who brings the tune in? Thomas starts alone, then Grip's bass, Gerbal's drums at about 0:18 and
+          Wright's alto at 0:21. "Bye-Ya" is Monk's 32-bar Latin tune in AABA form, first recorded in 1952.
+          Listen for small pieces of it, changed a little at each pass: the quartet never plays the tune
+          through.
+      - id: "low-note-steady-floor"
+        t: 226.0
+        title: "Wright digs low, the groove holds"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who keeps the dance going? From about 3:46 Wright drops to the bottom of the alto and worries one
+          low note for over a minute. Under him Grip and Gerbal keep the Latin groove. After a short wobble,
+          the steadiness curve climbs back near the top.
+      - id: "tornado"
+        t: 380.0
+        title: "The groove starts to run"
+        concepts: ["pulse", "accelerando"]
+        source: "analysis"
+        checked: false
+        text: |
+          How fast is it going now? The tempo has crept up since the start, from about 187 to 214 bpm. From
+          about 6:20 it climbs much faster, to about 250 by 6:40 and about 300 by 7:40, while the steadiness
+          curve sinks. Dayan compares the rhythm section to a gathering tornado.
+      - id: "wall-of-sound"
+        t: 484.0
+        title: "Everyone at once, top speed"
+        concepts: ["collective-improvisation", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the soloist? From about 8:04 all four play flat out, the loudest stretch of the track, at
+          about 330 bpm against 187 at the start. The steadiness curve stays low. Two reviewers hear no solos
+          in turn, only a churning wall of sound.
+      - id: "one-note-hammered"
+        t: 600.0
+        title: "The wall thins to one note"
+        concepts: ["riff", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What is left when the wall thins? From about 10:00 the energy drops and the piano leaves gaps.
+          Wright hammers one low note over and over while the drums keep churning. At about 10:56 one more
+          surge comes, then the music breaks off.
+      - id: "reset"
+        t: 684.0
+        title: "Drums out, slower, start again"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What comes after the peak? At about 11:24 the drums drop out and the tempo falls to about 140 bpm.
+          Thomas and Grip restart with a light, steady pulse, and the steadiness curve is back at the top.
+          Wright comes back in at about 11:56.
+      - id: "cell-returns"
+        t: 778.0
+        title: "A two-note cell, stepped down"
+        concepts: ["thematic-improvisation", "accelerando"]
+        source: "analysis"
+        checked: false
+        text: |
+          What has Wright kept from the opening? Gerbal has been back since about 12:24, and the tempo climbs
+          again, from about 176 to 214 bpm. At about 12:58 Wright repeats a two-note cell and moves it down a
+          step at a time, the same pattern he played at about 0:42. A second wave builds from one small
+          fragment.
+      - id: "beat-dissolves"
+        t: 866.0
+        title: "The beat dissolves"
+        concepts: ["pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where did the groove go? From about 14:26 the steadiness curve falls to the bottom, the drums are
+          gone by about 14:45, and the sound thins almost to silence by 15:26. Sharpe hears treading water in
+          the move from "Bye-Ya" to "Epistrophy". He gives no time, but this stretch is the likeliest place.
+      - id: "new-material"
+        t: 928.0
+        title: "Bass, then piano, bring something new"
+        concepts: ["thematic-improvisation", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this still "Bye-Ya"? At about 15:28 Grip plays alone, then Thomas alone from about 15:38, over a
+          new steady pulse. The reviews name this new material "Epistrophy", a tune Monk first recorded in
+          1948, and say Grip and Thomas bring its shards in. Wright joins at about 16:06; the drums stay out.
+      - id: "grip-riff"
+        t: 1052.0
+        title: "Grip alone, one short riff"
+        concepts: ["riff", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left holding the time? After a short drum burst, Grip plays alone from about 17:32. He
+          repeats one short figure, and the steadiness curve sits at the top. At about 18:04 the drums and
+          alto come back, and the steady beat melts again.
+      - id: "no-head-out"
+        t: 1182.0
+        title: "No theme to come home to"
+        concepts: ["head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the tune come back at the end? No. After near silence at about 19:00 and a short stretch of
+          drums and bass, a thin horn line carries the last minute, quieter and quieter, until silence at
+          about 20:36. There is no head out: the pieces of Monk are never put back together.
 
   - title: Friday Thirteenth
     id: friday-thirteenth

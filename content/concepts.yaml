@@ -419,3 +419,41 @@
   - spliced
   - tape edit
   short: A join between two pieces of recording tape, so that one released track can come from several takes.
+
+- id: whole-tone-scale
+  name: Whole-tone scale
+  tier: term
+  aliases:
+  - whole-tone scale
+  - whole tone scale
+  - whole-tone run
+  - whole-tone
+  short: A scale of six notes, each a whole step from the next. It has no home note, so it sounds unsettled, as
+    if it floats.
+
+- id: collective-improvisation
+  name: Collective improvisation
+  tier: concept
+  aliases:
+  - collective improvisation
+  - group improvisation
+  - no solos in turn
+  short: Everyone improvises at once. Nobody takes a solo while the others accompany.
+  body: 'In the head arrangement the players take turns: one solos, the rest accompany, then the next one solos.
+    In collective improvisation all the players invent at the same time, and no one stays in front for long. The
+    music moves as one mass. You follow the whole band''s shape (louder, faster, thinner) rather than one voice.'
+  listen: 'Hear how no player steps back to accompany: the alto, the piano, the bass and the drums all push at once.'
+  clip:
+    album: ahmed-play-monk
+    track: bye-ya-epistrophy
+    start: 484.0
+    end: 598.0
+    label: 'Bye-Ya / Epistrophy: a wall of sound, no solos in turn'
+- id: accelerando
+  name: Accelerando
+  tier: term
+  aliases:
+  - accelerando
+  - speeding up
+  - accelerates
+  short: A gradual speeding up of the tempo.
