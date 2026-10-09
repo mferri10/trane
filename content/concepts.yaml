@@ -362,3 +362,31 @@
     start: 0.76
     end: 28.6
     label: 'Ba-lue Bolivar Ba-lues-are: one riff fills a 12-bar chorus'
+
+- id: double-time
+  name: Double-time feel
+  tier: concept
+  aliases:
+  - double time
+  - double-time
+  - double-time feel
+  - doubles up
+  - doubled feel
+  short: Lines played twice as fast while the chords keep their original, slower pace.
+  body: 'In double time a soloist, or the whole band, moves in notes twice as fast as the beat. The form does not
+    change: each chord lasts as long as before. So a ballad can feel fast while its harmony still moves slowly.
+    Bands use it to add lift partway through a slow tune, then drop back.'
+  listen: Hear the fast lines on top, and the chords changing at the same slow pace underneath.
+  clip:
+    album: brilliant-corners
+    track: pannonica
+    start: 140.74
+    end: 200.0
+    label: 'Pannonica: Rollins doubles up over slow chords'
+- id: tag
+  name: Tag
+  tier: term
+  aliases:
+  - a tag
+  - the tag
+  short: An extra bar or phrase added to the end of a tune's form, often to its last section.

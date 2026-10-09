@@ -28,10 +28,43 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-  - title: Brilliant Corners
-    id: brilliant-corners
-    file: 01. Thelonious Monk - Brilliant Corners.mp3
+  - title: "Brilliant Corners"
+    id: "brilliant-corners"
+    file: "01. Thelonious Monk - Brilliant Corners.mp3"
     duration: 464.4
+    form:
+      # evidence: Tracked beats at 92–94 bpm. The tracker puts a downbeat every 2 beats here, so the bars are given explicitly, one every 4 beats from the first downbeat. The literature's 4-bar intro matches the 16 beats.
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.32, anchorBy: "downbeat", source: "analysis", name: "Intro", key: "B-flat", bars: 4, rows: [4], beatsPerBar: 4, barTimes: [0.32, 2.86, 5.48, 8.06]}
+      # evidence: Slow at a median of 97 bpm (Chambert-Loir gives 98). From 59.6 to 64.0 the tracker counts at the fast level (216–258, pulse 0.0–0.1), so those beats count half. Grouped that way, 10.74–63.98 holds 22 bars, which is what the form says. Tracked downbeats come every 2 beats, so the bars are explicit.
+      - {id: "form-head-slow", kind: "chorus", start: 10.4, anchor: 10.74, anchorBy: "downbeat", source: "analysis", name: "Brilliant Corners (slow)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [10.74, 13.34, 15.86, 18.4, 20.98, 23.54, 26.06, 28.64, 31.26, 33.68, 36.16, 38.66, 41.1, 43.28, 45.76, 48.14, 50.58, 53.02, 55.44, 57.9, 59.9, 62.24]}
+      # evidence: Steady at 212–220 bpm from 64.0 (pulse 0.6–0.8 after 70). That gives 90 beats = 22.5 bars of 4 to 89.02. Curve boundary at 62. Downbeats are erratic at 64–73, so the bars are explicit.
+      - {id: "form-head-fast", kind: "chorus", start: 63.98, anchor: 63.98, anchorBy: "downbeat", source: "analysis", name: "Brilliant Corners (double tempo)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [63.98, 65.1, 66.16, 67.26, 68.34, 69.42, 70.52, 71.64, 72.74, 73.86, 75.0, 76.12, 77.24, 78.36, 79.48, 80.6, 81.72, 82.86, 83.96, 85.08, 86.22, 87.34, 88.48]}
+      # evidence: 89.02–141.28 is 88 beats at 100.0 bpm, exactly 22 bars (pulse 0.9–1.0 at 120–135). After that, 141.3–148.8 speeds up from 107 to 120 bpm at the slow level: about 3 extra bars (bars 23–25 in barTimes) before the fast tempo locks in.
+      - {id: "form-rollins-slow", kind: "chorus", start: 89.02, anchor: 89.02, anchorBy: "downbeat", source: "analysis", name: "Rollins (slow)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [89.02, 91.56, 93.98, 96.34, 98.74, 101.18, 103.56, 105.98, 108.36, 110.72, 113.12, 115.52, 117.94, 120.38, 122.82, 125.24, 127.64, 130.06, 132.42, 134.78, 137.14, 139.5, 141.84, 144.1, 146.22]}
+      # evidence: Steady at 233 bpm from 148.8 (pulse 0.93–1.0, drums lane up to 0.55), easing to 216–220 at 168.7–173.9. That is 96 beats = 24 bars: two more than the form. Tracked downbeats agree with bars of 4 (24 downbeats).
+      - {id: "form-rollins-fast", kind: "chorus", start: 148.8, anchor: 148.8, anchorBy: "downbeat", source: "analysis", name: "Rollins (double tempo)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [148.8, 149.84, 150.84, 151.86, 152.9, 153.94, 154.98, 156.0, 157.04, 158.08, 159.1, 160.12, 161.14, 162.18, 163.22, 164.24, 165.26, 166.32, 167.32, 168.38, 169.5, 170.6, 171.7, 172.82], approx: true}
+      # evidence: 173.9–208.5 at 107.6 bpm (62 beats = 15.5 bars). Then 208.5–216.2 is tracked at 185–212, close to twice the slow tempo, so it counts as a double-time feel inside the slow chorus (8 tracked beats per bar). That gives only about 19 slow bars, not 22.
+      - {id: "form-monk-slow", kind: "chorus", start: 173.9, anchor: 173.9, anchorBy: "downbeat", source: "analysis", name: "Monk (slow)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [173.9, 176.08, 178.26, 180.46, 182.62, 184.86, 187.08, 189.32, 191.54, 193.8, 196.08, 198.32, 200.58, 202.82, 205.06, 207.32, 209.66, 211.96, 214.2], approx: true}
+      # evidence: Steady at 233–242 bpm (pulse about 0 by the column, but even IOIs), 216.18–238.22: 87 beats = 21.75 bars, about one 22-bar chorus. Curve boundary at 220. There are 22 tracked downbeats.
+      - {id: "form-monk-fast", kind: "chorus", start: 216.18, anchor: 216.18, anchorBy: "downbeat", source: "analysis", name: "Monk (double tempo)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [216.18, 217.22, 218.24, 219.26, 220.28, 221.3, 222.32, 223.34, 224.36, 225.4, 226.42, 227.42, 228.44, 229.42, 230.42, 231.4, 232.42, 233.42, 234.4, 235.4, 236.4, 237.4]}
+      # evidence: 238.2–268.8 at 106 bpm (13.8 bars). Then 268.8–290.6 is tracked at 203–218, about twice the slow tempo, so it is a double-time feel (counted 8 beats per bar). That makes about 22–23 slow bars to 290.58. Curve boundary at 290.
+      - {id: "form-henry-slow", kind: "chorus", start: 238.22, anchor: 238.22, anchorBy: "downbeat", source: "analysis", name: "Henry (slow)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [238.22, 240.46, 242.7, 244.92, 247.16, 249.44, 251.74, 254.0, 256.22, 258.52, 260.82, 263.08, 265.34, 267.6, 269.9, 272.22, 274.6, 276.94, 279.24, 281.48, 283.72, 286.06, 288.38]}
+      # evidence: Steady at 226–233 bpm from 290.6 to 312.6: 83 beats = 20.75 bars, cut about 1.25 bars short of 22 by the abrupt stop at 312.6. There are 21 tracked downbeats.
+      - {id: "form-henry-fast", kind: "chorus", start: 290.58, anchor: 290.58, anchorBy: "downbeat", source: "analysis", name: "Henry (double tempo)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [290.58, 291.64, 292.7, 293.8, 294.86, 295.92, 296.96, 298.0, 299.06, 300.1, 301.16, 302.22, 303.26, 304.3, 305.36, 306.4, 307.42, 308.46, 309.5, 310.54, 311.58]}
+      # evidence: Drum solo. The pulse column is below 0.4 for most of 322–380, and the tracker jumps between about 250–300 (314–327), about 120–125 (327–356) and about 250 (357–380). Literature (Chambert-Loir, Goodwin) says Roach plays over the melody and keeps the tempo changes, but the tracked beats cannot place a bar grid.
+      - {id: "form-roach", kind: "free", start: 313.88, source: "analysis", approx: true}
+      # evidence: 382.2–386.8 is tracked at the fast level (182–214), 386.8–414.0 slow at 94.5–97, and 414–433.7 at 190–202 (= 2 × 97: double-time feel). Counting the fast-level beats at half gives 21 slow bars to 433.66. A 22-bar chorus would then start just before the gap, so the band enters at about bar 2 (firstBar 2).
+      - {id: "form-out-slow", kind: "chorus", start: 382.2, anchor: 382.2, firstBar: 2, anchorBy: "downbeat", source: "analysis", name: "Brilliant Corners out (slow)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [382.2, 384.32, 386.58, 389.12, 391.64, 394.16, 396.66, 400.08, 402.64, 405.04, 407.46, 409.88, 412.28, 415.28, 418.22, 420.64, 423.1, 425.62, 428.06, 430.48, 432.74], approx: true}
+      # evidence: Steady at 210–214 bpm from 433.7 (curve boundary at 434, piano lane up at 444–454): 95 beats = 23.75 bars to 460.6, i.e. 22 bars plus a short ending. Downbeats are erratic at 430–433 and 455–460, so the bars are explicit.
+      - {id: "form-out-fast", kind: "chorus", start: 433.66, anchor: 433.66, anchorBy: "downbeat", source: "analysis", name: "Brilliant Corners out (double tempo)", bars: 22, rows: [8, 7, 7], beatsPerBar: 4, barTimes: [433.66, 434.88, 436.06, 437.22, 438.32, 439.46, 440.58, 441.7, 442.82, 443.96, 445.08, 446.22, 447.36, 448.5, 449.6, 450.72, 451.84, 452.96, 454.08, 455.22, 456.36, 457.46, 458.6, 459.72]}
+    sections:
+      - {id: "intro", start: 0.0, label: "Monk intro", kind: "piano", source: "analysis"}
+      - {id: "head", start: 10.4, label: "Theme (slow, then double tempo)", kind: "head", source: "analysis"}
+      - {id: "rollins", start: 89.02, label: "Rollins", kind: "sax", source: "analysis"}
+      - {id: "monk", start: 173.9, label: "Monk", kind: "piano", source: "analysis"}
+      - {id: "henry", start: 238.22, label: "Henry", kind: "sax", source: "analysis"}
+      - {id: "roach", start: 313.88, label: "Roach", kind: "drums", source: "analysis"}
+      - {id: "head-out", start: 382.2, label: "Theme out (slow, then double tempo)", kind: "head", source: "analysis"}
 
   - title: "Ba-Lue Bolivar Ba-Lues-Are"
     id: "ba-lue-bolivar-ba-lues-are"
@@ -201,6 +234,7 @@ tracks:
     id: "pannonica"
     file: "03. Thelonious Monk - Pannonica.mp3"
     duration: 530.0
+    summary: "A slow Monk ballad of 33 bars: bell-like celeste, a tape fault that bends the opening pitch, Rollins doubling up over slow chords, and Monk playing celeste and piano at once."
     form:
       # evidence: 4 tracked bars and 16 beats from 0.36 to 16.22. Chroma: 4–16 best matches 20–32, a semitone up (tape slide), so the intro states the opening A phrase. Tape-speed fault: these bars run 4.06–4.14 s against about 3.78 s later
       - {id: "form", kind: "chorus", start: 0.36, anchor: 0.36, anchorBy: "downbeat", source: "analysis", name: "Intro (celeste)", key: "C", bars: 4, rows: [4], beatsPerBar: 4}
@@ -220,11 +254,114 @@ tracks:
       - {id: "rollins", start: 140.74, label: "Rollins", kind: "sax", source: "analysis"}
       - {id: "monk", start: 265.02, label: "Monk (piano, then celeste and piano)", kind: "piano", source: "analysis"}
       - {id: "head-out", start: 392.18, label: "Head out", kind: "head", source: "analysis"}
+    notes:
+      - id: "celeste-intro"
+        t: 0.0
+        title: "Bells before the band"
+        concepts: ["ballad", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          What is that bell-like sound? It is a celeste, which Monk found in the studio. He set it at right
+          angles to the piano so he could play celeste with his right hand and piano with his left. Before the
+          band comes in, he plays the tune's opening phrase.
+      - id: "tape-slide"
+        t: 16.22
+        title: "The tape bends, not the band"
+        concepts: ["pulse"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Do the saxes sound low and a little slow at first, then settle? That is the tape, not the players.
+          From the first note to about 0:32 the pitch slides up from A to C, and the tempo creeps up with it.
+          Phil Schaap shows the band played in C all along. The recorder had not yet settled to its proper
+          speed.
+      - id: "bridge"
+        t: 76.96
+        title: "Where the tune turns"
+        concepts: ["bridge", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the melody turn away from its opening? Here, at bar 17, the bridge starts. The steadiness
+          curve dips for a few seconds as the band crosses into it. The last A section comes back at about
+          1:47. It is one bar longer than the other three.
+      - id: "rollins-doubles"
+        t: 140.74
+        title: "Rollins doubles up, chords don't"
+        concepts: ["double-time", "ballad"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the ballad suddenly speed up? Listen under Rollins. From about 2:28 his lines move in notes
+          twice as fast, so the music feels doubled. The chords still change at the slow ballad pace. His is
+          the only horn solo, one pass through the 33 bars.
+      - id: "monk-answers"
+        t: 265.02
+        title: "Monk picks up Rollins's thread"
+        concepts: ["thematic-improvisation"]
+        source: "literature"
+        checked: false
+        text: |
+          What does Monk take from the solo before his? Rosenthal hears him echo one of Rollins's phrases,
+          then build his solo from variations on his own theme. He moves the melody's rhythm and harmony
+          around and keeps it in view. Under him, the doubled feel drops back to the slow beat.
+      - id: "texture-thins"
+        t: 327.14
+        title: "The sound grows thin"
+        concepts: ["space", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What drops away halfway through Monk's chorus? From about here the piano part thins, and the steady
+          beat fades for some 20 seconds while high notes ring on. Jarrett puts the celeste-and-piano passage
+          in the second 16 bars of the solo, which begin about here. Another listener hears it start earlier,
+          so the exact moment is open.
+      - id: "note-head-out"
+        t: 392.18
+        title: "The melody returns with bells"
+        concepts: ["head"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is Monk doing behind the horns this time? The saxes bring the melody back for one last pass.
+          Tim Jarrett hears Monk moving between piano and celeste here, dropping high celeste accents into the
+          tune.
+      - id: "the-tag"
+        t: 514.3
+        title: "One bar more"
+        concepts: ["chorus", "head", "tag"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the tune end? After 33 bars, not 32. The last A section carries one extra bar, a tag. On
+          an earlier take Monk stopped the band because a horn player missed it. Here the tag closes the
+          record, and the last note fades by about 8:44.
 
-  - title: I Surrender, Dear
-    id: i-surrender-dear
-    file: 04. Thelonious Monk - I Surrender, Dear.mp3
+  - title: "I Surrender, Dear"
+    id: "i-surrender-dear"
+    file: "04. Thelonious Monk - I Surrender, Dear.mp3"
     duration: 326.6
+    form:
+      # evidence: pulse 0.00–0.18 over 0–56 and 0.00–0.13 over 86–108; beat gaps irregular. The tracked in-tempo stretch at 58–84 (pulse up to 1.00) is too short and too isolated to anchor a grid, so it stays inside this span
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "Rubato opening"}
+      # evidence: Chroma self-similarity (1 s frames, smoothed along the diagonals): an A-type passage returns every ~48.5 s. The A vs A' (lag L/2) minus B vs C contrast peaks at phase 37–41 s for chorus lengths of 96–98 s, which puts A starts at ~38, 87, 135.5, 184.3, 232.7, 281. The lag-100 diagonal is strongest at 100–160 ↔ 200–260 (one 32-bar chorus is ~97–100 s). Beat counts between A starts in steady time are 62, 61 and 57 beats (16 bars = 64 beats; the tracker drops beats at the held moments). At the tracked ~77–80 bpm, a bar is ~3.0 s, so 16 bars ≈ 48 s: tempo and repeat agree on the period. The anchor 135.5 is the tracked downbeat nearest the repeat phase (~±2 s)
+      - {id: "form-grid", kind: "chorus", start: 108.0, anchor: 135.5, anchorBy: "repeat", source: "analysis", name: "I Surrender, Dear (16-bar half-chorus: A + B, or A + C)", bars: 16, rows: [8, 8], beatsPerBar: 4, approx: true}
+      # evidence: pulse below 0.3 from 266 on (one row at 0.55); tempo 59–70; beat gaps 1.0–2.5 s; the tracked downbeat at 262.18 is the last one in steady time
+      - {id: "form-ending", kind: "rubato", start: 262.2, source: "analysis", name: "Out-of-tempo ending"}
+    sections:
+      - {id: "rubato-opening", start: 0.0, label: "Rubato opening", kind: "piano", source: "analysis"}
+      - {id: "first-tempo", start: 58.0, label: "Monk finds a tempo", kind: "piano", source: "analysis"}
+      - {id: "rubato-turn", start: 86.0, label: "Loose again", kind: "piano", source: "analysis"}
+      - {id: "in-tempo", start: 108.0, label: "In tempo", kind: "piano", source: "analysis"}
+      - {id: "dense", start: 166.0, label: "Louder, denser passage", kind: "piano", source: "analysis"}
+      - {id: "flourish", start: 190.0, label: "Flourish and pause", kind: "piano", source: "analysis"}
+      - {id: "quiet-tempo", start: 198.0, label: "Quiet, steady time", kind: "piano", source: "analysis"}
+      - {id: "louder-tempo", start: 236.0, label: "Steady and louder", kind: "piano", source: "analysis"}
+      - {id: "ending", start: 264.0, label: "Out-of-tempo ending", kind: "piano", source: "analysis"}
+      - {id: "coda", start: 294.0, label: "Closing cadenza", kind: "piano", source: "analysis", approx: true}
 
   - title: "Bemsha Swing"
     id: "bemsha-swing"
