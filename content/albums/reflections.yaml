@@ -288,10 +288,90 @@ tracks:
           chorus is split three ways: soprano, then drums, then bass. At about 4:29 the whole band comes back
           together for the head.
 
-  - title: Bye-Ya
-    id: bye-ya
-    file: 04 Bye-Ya.mp3
+  - title: "Bye-Ya"
+    id: "bye-ya"
+    file: "04 Bye-Ya.mp3"
     duration: 281.2
+    summary: "A fast Monk tune written for a Latin groove: eight bars of bass first, then one chorus of Lacy, two of Waldron, one more of Lacy over the full band, the head again, and Jones's drums alone at the end."
+    form:
+      # evidence: Bass and drums only for 8 tracked bars, 0.8 → 11.02. Downbeat intervals are steady (median 1.31 s, no half-bar extras anywhere in the track).
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 0.8, anchorBy: "downbeat", source: "analysis", bars: 4, beatsPerBar: 4}
+      # evidence: Six choruses at 11.02, 53.04, 95.3, 179.04 (with 137.42 inside the piano solo), 220.78 and 263.02 in the tracked grid (bars 8, 40, 72, 104, 136, 168). Evidence of a second kind confirms the chorus lines: the piano layout at 54 s, the soprano → piano texture change at about 96 s, the energy jump at 178 s, and the head-out pitch match at 220.78 s. Head-in → head-out is 160 bars = 5 whole choruses. Tempo about 184–188 bpm; the tempo column's 94 over 0–18 s is a half-tempo reading, not a tempo change.
+      - {id: "form-chorus", kind: "chorus", start: 11.02, anchor: 11.02, anchorBy: "downbeat", source: "analysis", name: "Bye-Ya", key: "A-flat (disputed: A-flat or E-flat)", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
+      # evidence: After 6 choruses the grid goes on (bars 200–208) with soprano and drums. Bass out at 266.3, horn out at 268.3, drums decay after 273.5. The tag's shape (vamp or tag on the last A) cannot be told apart without the chart.
+      - {id: "form-coda", kind: "vamp", start: 263.02, anchor: 263.02, anchorBy: "downbeat", source: "analysis", bars: 4, beatsPerBar: 4}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro: bass and drums", kind: "bass", source: "analysis"}
+      - {id: "head", start: 11.02, label: "Head", kind: "head", source: "analysis"}
+      - {id: "lacy-1", start: 53.04, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "waldron", start: 95.3, label: "Waldron", kind: "piano", source: "analysis"}
+      - {id: "lacy-2", start: 179.04, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 220.78, label: "Head out", kind: "head", source: "analysis"}
+      - {id: "coda", start: 263.02, label: "Coda", kind: "head", source: "analysis"}
+    notes:
+      - id: "bass-before-the-tune"
+        t: 0.8
+        title: "The bass goes first"
+        concepts: ["vamp", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who plays before the tune starts? Neidlinger's bass, with the drums low behind it, for eight bars at
+          about 187 beats a minute. A vamp like this has no fixed length. Here it lasts eight bars. Piano and
+          soprano come in at about 0:10.
+      - id: "written-for-a-latin-groove"
+        t: 11.02
+        title: "A tune written for clave"
+        concepts: ["head", "clave"]
+        source: "literature"
+        checked: false
+        text: |
+          What groove is this tune built for? Monk wrote Bye-Ya as a 32-bar AABA tune for a Latin groove. One
+          lead sheet sets it on a 3/2 son clave (OpenRealBook). The stems cannot show whether the drums play
+          it that way here. The same Monk tune opens Ahmed's Play Monk (2025), on this stop.
+      - id: "lacy-opens-without-piano"
+        t: 53.04
+        title: "Lacy starts with no piano"
+        concepts: ["strolling", "thematic-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes when the solo starts at about 0:53? Waldron stops for the first few bars, from about
+          0:54 to 0:57, so the soprano opens over bass and drums. Lacy's line then covers a wider range than
+          in the head, with a long slide near 1:18. Stryker (2022) hears Lacy at his most talkative on this
+          record.
+      - id: "waldron-two-choruses"
+        t: 95.3
+        title: "Long lines give way to strokes"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who takes over at about 1:35? The long, bending soprano lines stop. Short, decaying notes take their
+          place: Waldron's piano, read from its sound, because the stem separation files it under the horn. He
+          plays two choruses, the longest solo on the track. The analysis infers this solo order from the
+          texture.
+      - id: "full-band-surges-back"
+        t: 179.04
+        title: "Everyone back, louder"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this a duet or a solo? At about 2:58 all four players are in again, and the energy jumps after
+          the thin end of Waldron's turn, where the bass had dropped out. Lacy plays one more chorus. The
+          piano drops out near 3:19 and 3:32, and he plays straight through the gaps. So it reads as a solo,
+          not a trade.
+      - id: "band-leaves-one-by-one"
+        t: 220.78
+        title: "The band leaves one by one"
+        concepts: ["head", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the track end? The head comes back at about 3:41, and its pitches line up with the
+          opening's in the analysis. After it, the players stop one at a time: the bass near 4:26, the soprano
+          near 4:28. Jones plays alone until about 4:33, then the sound fades.
 
   - title: Let's Call This
     id: let-s-call-this

@@ -471,3 +471,14 @@
   - stop chorus
   - stop-chorus
   short: A few bars where the band stops and one player fills the gap alone, while the form keeps counting.
+
+- id: clave
+  name: Clave
+  tier: term
+  aliases:
+  - clave
+  - son clave
+  - 3/2 clave
+  - 3/2 son clave
+  short: A two-bar rhythm pattern under much Afro-Cuban music. A 3/2 son clave has three strokes in the first bar
+    and two in the second.
