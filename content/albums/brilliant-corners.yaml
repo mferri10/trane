@@ -1,0 +1,50 @@
+title: Brilliant Corners
+artist: Thelonious Monk
+year: 1956
+dir: Thelonious_Monk__1957__Brilliant_Corners
+status: draft
+blurb: Monk's own tunes, hard enough that the band never finished a single take of the title track.
+personnel:
+  - Thelonious Monk — piano; celeste on Pannonica
+  - Sonny Rollins — tenor saxophone (not on I Surrender, Dear)
+  - Ernie Henry — alto saxophone (first three tracks)
+  - Oscar Pettiford — bass (first three tracks)
+  - Max Roach — drums (not on I Surrender, Dear); timpani on Bemsha Swing
+  - Clark Terry — trumpet (Bemsha Swing)
+  - Paul Chambers — bass (Bemsha Swing)
+recorded: October 9, October 15 and December 7, 1956 · Reeves Sound Studios, New York · Riverside
+intro: |
+  Three sessions in the autumn of 1956. Pannonica and the blues came on October 9, the title track on
+  October 15, Bemsha Swing and the solo standard on December 7 (Levy 2022, ch. 17).
+
+  The title track is the hard one. Its theme is 22 bars, not 32: eight, then seven, then seven (Suls 2024).
+  The band plays it slow, then plays it again at double speed, and every solo keeps that switch
+  (Kelley 1999). In 24 takes they never finished one; the producer, Orrin Keepnews, joined pieces of
+  several takes into the record you hear (Levy 2022, ch. 17).
+
+  Listen for what Monk leaves out, and for Rollins four months after *Saxophone Colossus*: here he has
+  to play Monk's way (Levy 2022, ch. 17).
+
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+- title: Brilliant Corners
+  id: brilliant-corners
+  file: 01. Thelonious Monk - Brilliant Corners.mp3
+  duration: 464.4
+- title: Ba-Lue Bolivar Ba-Lues-Are
+  id: ba-lue-bolivar-ba-lues-are
+  file: 02. Thelonious Monk - Ba-lue Bolivar Ba-lues-are.mp3
+  duration: 786.9
+- title: Pannonica
+  id: pannonica
+  file: 03. Thelonious Monk - Pannonica.mp3
+  duration: 530.0
+- title: I Surrender, Dear
+  id: i-surrender-dear
+  file: 04. Thelonious Monk - I Surrender, Dear.mp3
+  duration: 326.6
+- title: Bemsha Swing
+  id: bemsha-swing
+  file: 05. Thelonious Monk - Bemsha Swing.mp3
+  duration: 460.4

@@ -1,0 +1,201 @@
+# Excerpts about Reflections (Steve Lacy, 1958). Every quote is verified against data/sources/<source>.txt.
+
+- id: stryker-2022-lacy-landmark
+  source: stryker-2022-lacy
+  quote: 'Taped a full year later, Reflections is one of Lacy’s most rewarding recordings and a landmark: the first
+    LP devoted solely to Monk’s music aside from those led by the composer. Four of the seven songs had not been
+    recorded since Monk introduced them: “Four in One,” “Hornin’ In,” “Ask Me Now,” “Skippy.”'
+  why: Says why the record matters and which four tunes nobody but Monk had recorded.
+- id: stryker-2022-lacy-shapes
+  source: stryker-2022-lacy
+  quote: While Reflections documents the peak of his Rollins infatuation, Lacy now has such a deep understanding
+    of his idol’s conception that he personalizes it without sounding like a copy. Sidestepping licks, he carves
+    fresh shapes derived from the formal structures and emotional moods of Monk’s compositions.
+  why: Tells you to hear Lacy's solos shaped by each tune's form and mood, not by stock licks.
+  concepts:
+  - thematic-improvisation
+- id: stryker-2022-lacy-band
+  source: stryker-2022-lacy
+  quote: The band is almost perfect. Pianist Mal Waldron gets Monk innately. Drummer Elvin Jones’ rapturous polyrhythms
+    lift the bandstand. Neidlinger remains overmatched, but Jones, strong as a bull, puts the bassist on his back
+    and carries him.
+  why: 'A frank ranking of the rhythm section: Waldron and Jones strong, Neidlinger weaker.'
+  concepts:
+  - rhythm-section
+- id: stryker-2022-lacy-ware
+  source: stryker-2022-lacy
+  quote: Wilbur Ware was supposed to be on the date, but when he didn’t show for the rehearsal, Lacy called his
+    former colleague.
+  why: Neidlinger was a late replacement for Monk's own bassist Wilbur Ware.
+- id: stryker-2022-lacy-tone
+  source: stryker-2022-lacy
+  quote: His tone is broader, warmer, balancing a reedy expressiveness with the brassy punch of a trumpet. He’s
+    also downright loquacious. Never again would he solo so volubly—a stark difference from the almost Webern-like
+    distillation he favored by the late ’70s.
+  why: This is Lacy at his most talkative, set against the spare player he later became.
+- id: stryker-2022-lacy-snake
+  source: stryker-2022-lacy
+  quote: Lacy attacks the daedal melody of “Four in One” like a lion tearing into prey and solos with uninhibited
+    ardor. When he returns later for a second solo, he picks up the bassist’s hee-haw figure and chews on it humorously.
+    Then he launches into a dazzling 10-bar snake that carries him well into the bridge.
+  why: 'Things to listen for: his second solo takes up the bass figure, then a long line runs into the bridge.'
+  track: four-in-one
+  concepts:
+  - thematic-improvisation
+  - bridge
+- id: stryker-2022-lacy-bap
+  source: stryker-2022-lacy
+  quote: 'There’s one more tip of the hat to Rollins in the third bar of the last A section. He hammers the quarter
+    notes on beats 2 and 3: BAP! BAP! Sonny is the king of aggressive articulation, and Lacy’s startling homage
+    is the sound of a gifted apprentice becoming a master.'
+  why: 'Points to a bar you can find: two hammered quarter notes, a nod to Rollins.'
+  track: four-in-one
+- id: stryker-2022-lacy-rhyme
+  source: stryker-2022-lacy
+  quote: the concern for thematic improvising, melodic and rhythmic rhyme, drama, and humor—lessons Lacy absorbed
+    from Rollins, who had earlier absorbed them from Monk—remained integral to his DNA.
+  why: Traces thematic improvising from Monk through Rollins to Lacy.
+  concepts:
+  - thematic-improvisation
+- id: jones-2024-lacy-letscall
+  source: jones-2024-lacy
+  quote: At this early stage the sly inscrutability that might be regarded as a mark of their shared work is less
+    entrenched than it was destined to be, as exemplified by Let’s Call This, which for all of its relative “straightness”
+    still comes with hallmarks of distinction.
+  why: The first Lacy–Waldron meeting on record, still fairly straight, before their long duo partnership.
+  track: let-s-call-this
+- id: reney-2012-lacy-fit
+  source: reney-2012-lacy
+  quote: When I found the music of Monk I finally found music that fit that horn. Every one of his tunes fit it
+    perfectly, so I started really studying his music but I also studied the songs of Webern because that also fit
+    my horn.
+  why: 'Lacy (to Mel Martin, 1991): Monk''s tunes solved the problem of what to play on soprano.'
+- id: reney-2012-lacy-containers
+  source: reney-2012-lacy
+  quote: What Monk had was the appropriate containers. He wrote the lines that made the guys sound good and that
+    they liked to play. ... You could play them over and over again, even just the heads. You could play them badly
+    and they sounded good!
+  why: Lacy on why Monk's heads give improvisers a frame that holds together.
+  concepts:
+  - head
+- id: reney-2012-lacy-copy
+  source: reney-2012-lacy
+  quote: Once Reflections was released, Lacy delivered a personal copy to his main man, and Monk apparently dug
+    it. He hired the saxophonist for four months in 1960
+  why: One account of how Monk took the record. Kelley disagrees.
+- id: kelley-1999-monastery-choice
+  source: kelley-1999-monastery
+  quote: Lacy chose to record more difficult and/or less well-known compositions such as “Four in One”, “Skippy,”
+    and “Hornin In” as well as the lovely ballads “Ask Me Now” and “Reflections.”
+  why: Sorts the programme into hard, little-known tunes and two ballads.
+  concepts:
+  - ballad
+- id: kelley-1999-monastery-thirty
+  source: kelley-1999-monastery
+  quote: To prepare for the album, Lacy learned about thirty Monk tunes and “listened to Monk’s records hundreds
+    of times.”
+  why: 'How Lacy prepared: he learned the tunes by playing Monk''s records over and over.'
+- id: kelley-1999-monastery-monkheard
+  source: kelley-1999-monastery
+  quote: If Monk heard Lacy’s album, he certainly did not give any indication of it.
+  why: Monk's biographer doubts Monk ever responded to the record.
+- id: kelley-1999-monastery-gitler
+  source: kelley-1999-monastery
+  quote: The inner strength of songs like Ask Me Now and Reflections demonstrates that it is not slow tempos and
+    lower decibels which necessarily indicate an effeminate performance.
+  why: Ira Gitler's original liner notes, quoted by Kelley, on the strength of the two ballads.
+  concepts:
+  - ballad
+- id: kelley-1999-monastery-melody
+  source: kelley-1999-monastery
+  quote: playing with Monk had taught him “to try to get more with the melody, to have what I play relate to the
+    melody, to get inside a song”
+  why: 'Lacy in 1961: working with Monk taught him to build solos on the melody.'
+  concepts:
+  - thematic-improvisation
+- id: davidson-1974-lacy-repertoire
+  source: davidson-1974-lacy
+  quote: There were all these interesting tunes that he had just recorded once years ago and he wasn't even playing
+    them himself. So, it excited me a lot that there was this body of music. I found it the most interesting repertoire
+    around, and it fitted my horn and my personality.
+  why: Lacy explains why he picked tunes Monk had recorded once and then dropped.
+- id: davidson-1974-lacy-strict
+  source: davidson-1974-lacy
+  quote: We played them very strictly, especially at first we didn't dare deviate at all. We improvised right on
+    the structures whether there were five bars or seven bars or funny keys or everything.
+  why: 'Lacy''s early method with Monk tunes: solo strictly on the written form and changes.'
+  concepts:
+  - changes
+- id: davidson-1974-lacy-level
+  source: davidson-1974-lacy
+  quote: It was wonderful to play with him, but I never felt that I was on that level. I couldn't relax enough to
+    play well.
+  why: Lacy on his sixteen weeks in Monk's band in 1960.
+- id: litweiler-1984-freedom-lacy
+  source: litweiler-1984-freedom
+  page: '241'
+  quote: Instinctively he recognized that Thelonious Monk had solved some of the problems that concerned him, so
+    beginning with an LP of Monk songs in 1958, he spent several years playing and recording almost nothing but
+    the great composer’s repertoire; he even talked Monk into hiring him for a season in 1960.
+  why: Puts this LP at the start of Lacy's years of playing almost only Monk.
+- id: gioia-2011-history-lacy
+  source: gioia-2011-history
+  page: '359'
+  quote: Steve Lacy’s work from this period also anticipated a number of currents that would crystallize in the
+    work of such later postmodernists as Anthony Braxton, David Murray, and John Zorn, including a blending of a
+    progressive aesthetic with an interest in celebrating past stylists (most notably Thelonious Monk, in Lacy’s
+    case)
+  why: Gioia sees Lacy's mix of avant-garde playing and Monk tribute as a model for later players.
+- id: levy-2022-colossus-askmenow
+  source: levy-2022-colossus
+  page: Chapter 23
+  quote: Monk had introduced Lacy to Sonny at the Five Spot in 1958, during Sonny’s two weeks with Monk. On the
+    Bridge, they would sometimes work through tunes like “Ask Me Now.”
+  why: Lacy and Rollins practised "Ask Me Now" together on the Williamsburg Bridge.
+  track: ask-me-now
+- id: iverson-2017-monk-fourinone
+  source: iverson-2017-centennial
+  quote: Four In One A brilliant flourish! And then, my god, the needle gets stuck in the whole tone scale.
+  why: 'Tells you what to listen for in the head: a flourish, then a stuck whole-tone phrase.'
+  track: four-in-one
+  concepts:
+  - head
+- id: iverson-2017-monk-skippy
+  source: iverson-2017-centennial
+  quote: It is telling that “Skippy,” never revived by Monk himself and once considered essentially impossible —
+    Lucky Thompson groans with frustration during his solo — now boasts over 50 recordings by later musicians.
+  why: Shows how hard "Skippy" was when Lacy chose it.
+  track: skippy
+- id: iverson-2017-monk-reflections
+  source: iverson-2017-centennial
+  quote: The first all-Monk album (not by Monk) was by Steve Lacy. Reflections is still interesting — that ... “Hornin’
+    In” with both Mal Waldron and Elvin Jones in full effect is a hell of a thing — but truthfully Lacy was just
+    getting started in a lifetime of exploring Monk
+  why: 'A pianist''s measured verdict: Waldron and Jones shine on "Hornin'' In"; Lacy was only starting.'
+  track: hornin-in
+  concepts:
+  - rhythm-section
+- id: porter-2025-lacy-wilen
+  source: porter-2025-lacy
+  quote: French saxophonist Barney Wilen’s first album as a leader, recorded in January 1957, has one side of Monk
+    tunes, but was clearly not conceived of as a tribute to Monk.
+  why: 'Qualifies the "first all-Monk album" claim: Wilen''s 1957 LP had one side of Monk.'
+- id: lacy-1960-advice-bridge
+  source: lacy-1960-advice
+  quote: THE INSIDE OF THE TUNE (THE BRIDGE) IS THE PART THAT MAKES THE OUTSIDE SOUND GOOD.
+  why: 'Monk''s own rule, written down by Lacy: the bridge makes the A sections work.'
+  concepts:
+  - bridge
+- id: lacy-1960-advice-space
+  source: lacy-1960-advice
+  quote: DON’T PLAY EVERYTHING (OR EVERY TIME); LET SOME THINGS GO BY. SOME MUSIC JUST IMAGINED. WHAT YOU DON’T
+    PLAY CAN BE MORE IMPORTANT THAT WHAT YOU DO.
+  why: Monk on leaving space, as Lacy wrote it down in 1960.
+  concepts:
+  - space
+- id: lacy-1960-advice-melody
+  source: lacy-1960-advice
+  quote: STOP PLAYING ALL THOSE WEIRD NOTES (THAT BULLSHIT), PLAY THE MELODY!
+  why: 'Monk''s advice to Lacy: play the melody, not stray notes.'
+  concepts:
+  - thematic-improvisation

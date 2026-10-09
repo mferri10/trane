@@ -1,0 +1,288 @@
+# Excerpts about Play Monk (Ahmed, 2025). Every quote is verified against data/sources/<source>.txt.
+
+- id: ahmed-2026-bandcamp-sessions
+  source: ahmed-2026-bandcamp
+  page: about
+  quote: Play Monk, recorded in the same three-day London studio sessions as Sama’a (Audition), is the first released
+    documentation of the group's versions of Monk’s music which began with a spontaneous interpretation of ‘Evidence’
+    in Novara, Italy, 2023.
+  why: A studio record, not a live one; the group's Monk began with an unplanned 'Evidence'.
+- id: ahmed-2026-bandcamp-credits
+  source: ahmed-2026-bandcamp
+  page: credits
+  quote: Recorded and mixed by Benedic Lamdin on Saturday 1st and Sunday 2nd March, 2025 at Fish Factory Studios,
+    London.
+  why: Gives the recording date and place.
+- id: ahmed-2026-bandcamp-time
+  source: ahmed-2026-bandcamp
+  page: about
+  quote: Abdul-Malik and Monk share a critical engagement with time - specifically in challenging its linear trajectory
+    and offering sites and modes of synthesis and rupture instead.
+  why: The band's own reason for linking Monk to Abdul-Malik.
+- id: dayan-2026-byeya-open
+  source: dayan-2026-playmonk
+  quote: Pianist Pat Thomas performs the Thelonious Monk standard “Bye-Ya” with a delicate approach, as Joel Grip
+    plays a standard shuffle on his upright bass. Drummer Antonin Gerbal joins in with a tumbao-esque rhythm faithful
+    to the tune’s Latin characteristics, followed by Seymour Wright on alto saxophone.
+  why: Says what order the instruments come in and what Latin feel the opening has.
+  track: bye-ya-epistrophy
+  concepts:
+  - head
+  - rhythm-section
+- id: dayan-2026-byeya-build
+  source: dayan-2026-playmonk
+  quote: As his tone grows more drawn-out and guttural, and Thomas’ lyrical touch gives way to percussive attack,
+    the rhythm section ups the ante, picking up speed like a gathering tornado. Gradually and without warning, the
+    group hits a fever pitch.
+  why: 'Describes the slow build: tone hardens, piano turns percussive, tempo rises.'
+  track: bye-ya-epistrophy
+  concepts:
+  - rhythm-section
+  - pulse
+- id: dayan-2026-method
+  source: dayan-2026-playmonk
+  quote: They never rehearse and rarely make space for any solos, yet they play in lockstep, with a seemingly intrinsic
+    sense of each other’s every next move.
+  why: Tells the listener to expect group motion, not a series of solos.
+- id: dayan-2026-friday
+  source: dayan-2026-playmonk
+  quote: Their take on “Friday the 13th” zeroes in on the serpentine nature of the melody, and Thomas’ repetition
+    of the main theme is almost maddeningly hypnotic.
+  why: Points to the piano repeating the theme as the track's anchor.
+  track: friday-thirteenth
+  concepts:
+  - thematic-improvisation
+  - head
+- id: dayan-2026-midnight
+  source: dayan-2026-playmonk
+  quote: It opens with Wright soulfully wailing four notes of the tune, but the remaining 25 minutes take things
+    so far out that it would be hardly recognizable if heard out of context.
+  why: Shows how far the ballad goes from its melody after the opening notes.
+  track: round-midnight
+  concepts:
+  - ballad
+  - out
+- id: dayan-2026-midnight-vamp
+  source: dayan-2026-playmonk
+  quote: Their reimagining of the standard feels like the deepest inversion of the modal vamping Coltrane and his
+    quartet pioneered on “My Favorite Things,”
+  why: Compares the long middle of 'Round Midnight to Coltrane's modal vamps.
+  track: round-midnight
+  concepts:
+  - modal
+  - vamp
+- id: sharpe-2026-fit
+  source: sharpe-2026-playmonk
+  quote: Monk's asymmetrical melodies and abrupt rhythmic displacements lend themselves unusually well to Ahmed's
+    method of incremental transformation.
+  why: Explains why Monk's tunes suit the band's step-by-step method.
+  concepts:
+  - thematic-improvisation
+- id: sharpe-2026-needle
+  source: sharpe-2026-playmonk
+  quote: Instead of full theme expositions, Ahmed subtly modulates every component—timbre, pitch and meter. The
+    effect is hypnotic, a jumping needle perpetually wearing a furrow.
+  why: Tells the listener to follow small changes in sound, pitch and meter, not complete heads.
+  concepts:
+  - head
+  - thematic-improvisation
+- id: sharpe-2026-midnight
+  source: sharpe-2026-playmonk
+  quote: Wright tempers his caress of the familiar contours of "'Round Midnight" with distorted honks, shadowed
+    by Grip's woozy arco asides and Gerbal's cymbal wash in a lovely intro, until a simple piano motif prompts momentum
+    and a gradual loosening of the moorings.
+  why: Names the moment a piano motif ends the rubato intro and starts the motion.
+  track: round-midnight
+  concepts:
+  - ballad
+  - pulse
+- id: sharpe-2026-byeya
+  source: sharpe-2026-playmonk
+  quote: Grip and Gerbal stick close to the Latin groove of "Bye-Ya," and even when the digressions become inescapable,
+    they maintain buoyancy.
+  why: Tells the listener to follow the bass and drums keeping the Latin groove under everything.
+  track: bye-ya-epistrophy
+  concepts:
+  - rhythm-section
+  - pulse
+- id: sharpe-2026-epistrophy
+  source: sharpe-2026-playmonk
+  quote: the second version of "Epistrophy" is dense and compressed, as if walking in halfway through an argument
+    that's been going on for some time.
+  why: The short track begins at full density, with no build-up.
+  track: epistrophy
+- id: sharpe-2026-evidence
+  source: sharpe-2026-playmonk
+  quote: '"Evidence" unfurls from an unrelenting piano riff and rumbling bass and drums, before Wright splinters
+    the theme.'
+  why: 'Gives the order of ''Evidence'': piano riff first, theme broken up after.'
+  track: evidence
+  concepts:
+  - vamp
+  - thematic-improvisation
+- id: sharpe-2026-water
+  source: sharpe-2026-playmonk
+  quote: occasional passages of treading water unfold during the two-hour-plus program, like in the transition from
+    "Bye-Ya" to the first version of "Epistrophy,"
+  why: 'A named critic finds a weak spot: the move from ''Bye-Ya'' to ''Epistrophy''.'
+  track: bye-ya-epistrophy
+- id: sharpe-2026-thomas
+  source: sharpe-2026-playmonk
+  quote: His staccato delivery, fondness for dissonance and percussive attack situate him firmly within a lineage
+    that also takes in Duke Ellington, Cecil Taylor and Mal Waldron, as he emphasizes weight, texture and frequent
+    repetition of a single note or curt pattern.
+  why: Places Pat Thomas's piano in Monk's line and tells you what to hear in it.
+  concepts:
+  - comping
+- id: rosenstein-2026-known
+  source: rosenstein-2026-playmonk
+  quote: Because the pieces covered are so well known, their teasing apart and restructuring of the underlying thematic
+    kernels are more readily evident.
+  why: Because you know these tunes, you can hear the band taking them apart.
+  concepts:
+  - thematic-improvisation
+- id: rosenstein-2026-byeya-open
+  source: rosenstein-2026-playmonk
+  quote: Bass and piano circle around the theme and Gerbal’s lithe drumming circles up to drive momentum. Wright’s
+    stabbing alto picks apart the melody
+  why: 'Describes the opening roles: bass and piano on the theme, alto cutting it up.'
+  track: bye-ya-epistrophy
+  concepts:
+  - head
+  - melodic-drumming
+- id: rosenstein-2026-shards
+  source: rosenstein-2026-playmonk
+  quote: Shards of “Epistrophy” are introduced into the mix by Grip and Thomas, slowly accruing with multifaceted
+    erudition.
+  why: Says bass and piano bring 'Epistrophy' into the first track.
+  track: bye-ya-epistrophy
+  concepts:
+  - quotation
+- id: rosenstein-2026-friday
+  source: rosenstein-2026-playmonk
+  quote: Thomas insistently repeats the first phrase of the tune against Grip’s growling arco inversions.
+  why: 'Names what to listen for: repeated piano phrase against bowed bass.'
+  track: friday-thirteenth
+  concepts:
+  - thematic-improvisation
+- id: rosenstein-2026-midnight-open
+  source: rosenstein-2026-playmonk
+  quote: “’Round Midnight” gets a relatively straightforward introduction with Wright intoning the theme over sinuous
+    bass and cymbal splashes.
+  why: The tune is clearly stated at the start, so you can hear where it goes after.
+  track: round-midnight
+  concepts:
+  - ballad
+  - head
+- id: rosenstein-2026-midnight-end
+  source: rosenstein-2026-playmonk
+  quote: resolving with the riveting cycling hushed snare abrasions that brings the piece to a close.
+  why: 'Describes how ''Round Midnight'' ends: quiet, cycling snare sounds.'
+  track: round-midnight
+- id: rosenstein-2026-evidence
+  source: rosenstein-2026-playmonk
+  quote: takes Monk’s stop-start theme and explodes it with relentless, spiraled piano phrases and the hurtling
+    momentum of bass and drums driving Wright’s coruscating alto
+  why: Contrasts Monk's stop-start theme with the band's continuous drive.
+  track: evidence
+  concepts:
+  - head
+  - rhythm-section
+  - space
+- id: rosenstein-2026-oska
+  source: rosenstein-2026-playmonk
+  quote: Monk’s “Oska T.,” structured around an obsessively cyclical riff, is a fitting conclusion to the release.
+    The quartet slows things down to a free shuffle with bass and alto arcing over the mutable pulse of piano and
+    drums.
+  why: Names the riff and the slower shuffle feel of the closing track.
+  track: oska-t
+  concepts:
+  - vamp
+  - pulse
+- id: rosenstein-2026-repertoire
+  source: rosenstein-2026-playmonk
+  quote: six pieces by Thelonious Monk, all but one of which he recorded in the late 1950s when Abdul-Malik was
+    part of his group.
+  why: Links the choice of tunes to Abdul-Malik's years with Monk.
+- id: amn-2026-blocks
+  source: amn-2026-playmonk
+  quote: أحمد [Ahmed] uses ideas from these pieces, deconstructs them into building blocks, and rearranges the fragments
+    into new works that can – through improvisation – be of any length.
+  why: Explains why the tracks run 20 to 30 minutes.
+  concepts:
+  - thematic-improvisation
+- id: amn-2026-wall
+  source: amn-2026-playmonk
+  quote: There are no long-form solos, just a churning wall of sound.
+  why: Tells the listener there are no long solos to wait for.
+- id: martinotti-2026-wall
+  source: martinotti-2026-playmonk
+  quote: no self-indulgence or self-referential (or falsely free-form) rotating solos, but a “wall of sound” that
+    Phil Spector would have liked to produce
+  why: A second critic also hears one collective mass, not solos in turn.
+- id: shepherd-2025-agreement
+  source: shepherd-2025-wright
+  quote: We agree on which piece we will re-imagine, usually before we meet, sometimes on the day/in the sound check.
+    That’s ‘the arrangement’ – an agreement.
+  why: The saxophonist says the only plan is the choice of tune.
+- id: shepherd-2025-monk
+  source: shepherd-2025-wright
+  quote: We have often played Monk compositions, too, over the last eighteen months. The process is the same.
+  why: Wright says the band treats Monk the same way it treats Abdul-Malik.
+- id: shepherd-2025-repeat
+  source: shepherd-2025-wright
+  quote: When any one of us chooses to repeat one of the complexes of sound we use in [Ahmed], or when we repeat
+    whole group things together, I think it’s an emphatic statement of personal – and [Ahmed]-collective – expression
+    through, and at, the committed ‘edge’ of improvisation.
+  why: A player explains what the repetition means to the band.
+- id: kim-2024-novara
+  source: kim-2024-ahmed
+  quote: When we were in Novara, Italy we played Monk’s “Evidence.” After the soundcheck we were like, okay, let’s
+    play “Evidence.”
+  why: 'Wright on the first time the band played Monk: an unplanned ''Evidence''.'
+  track: evidence
+- id: kim-2024-grip-misterioso
+  source: kim-2024-ahmed
+  quote: what impressed me most was that it was really punchy and percussive. Later, I discovered where it was coming
+    from, that it was from playing the oud and from this North African approach of playing the bass, and he incorporated
+    that into the modern sound of Monk.
+  why: The bassist hears Abdul-Malik's oud-like attack in Monk's late-1950s band.
+  concepts:
+  - walking-bass
+  - rhythm-section
+- id: kim-2024-gerbal
+  source: kim-2024-ahmed
+  quote: With Ahmed Abdul-Malik, it is the way he conceptualizes repetition and rhythm and fragments.
+  why: The drummer names the three things the band takes from Abdul-Malik.
+- id: sharpe-2024-units
+  source: sharpe-2024-giantbeauty
+  quote: as they deconstruct the melody into short rhythmic units which they replicate until they have scant connection
+    to the original.
+  why: Describes the band's basic method, from a review of an earlier record.
+  concepts:
+  - thematic-improvisation
+- id: sharpe-2024-solos
+  source: sharpe-2024-giantbeauty
+  quote: It’s a communal practice in which there are no solos in the conventional sense, other than in sometimes
+    unaccompanied preambles. Or perhaps they are all soloing all the time.
+  why: Explains the solo-free form; solo playing appears only in intros.
+- id: sharpe-2024-stuck
+  source: sharpe-2024-giantbeauty
+  quote: Wright and Thomas frequently lock into hammered riffs, especially on “Nights On Saturn,” the first night
+    of the run. At times it suggests turntablism or a vinyl LP getting stuck, then jumping on and getting stuck
+    again.
+  why: A picture of their riff-locking that also fits the Monk record.
+  concepts:
+  - vamp
+- id: sharpe-2024-dna
+  source: sharpe-2024-giantbeauty
+  quote: Each rendition retains some of the original DNA, haunting the improvisations. Just when the tension reaches
+    unbearable levels, they can drop back into syncopated cadences reminding of the starting point.
+  why: Tells the listener the tune comes back at peaks of tension.
+  concepts:
+  - head
+- id: sharpe-2024-oto
+  source: sharpe-2024-giantbeauty
+  quote: In a four-day residency at Cafe Oto in London in April 2024, they subjected four Monk tunes to the same
+    treatment, alongside four from Abdul-Malik’s repertoire.
+  why: Monk entered their live sets before this studio record.

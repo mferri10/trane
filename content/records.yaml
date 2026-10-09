@@ -104,6 +104,7 @@
   artist: Thelonious Monk
   year: 1956
   role: classic
+  album: brilliant-corners
   match: [monk, brilliant]
   also_hear: [jazz-advance]
   why: Irregular forms, tempo switches, composition pushing against song form.
@@ -185,6 +186,7 @@
   year: 1958
   role: avant
   cousin_of: brilliant-corners
+  album: reflections
   match: [lacy, reflections]
   why: Monk tunes played by a future free player.
 
@@ -345,3 +347,13 @@
   role: also
   match: [art ensemble, urban bushmen]
   why: The Chicago collective live, with "little instruments" next to the horns.
+
+- id: ahmed-play-monk
+  title: Play Monk
+  artist: Ahmed
+  year: 2025
+  role: also
+  album: ahmed-play-monk
+  match: [ahmed, play monk]
+  stop_of: brilliant-corners
+  why: A London quartet plays Monk at length, 69 years after *Brilliant Corners*.

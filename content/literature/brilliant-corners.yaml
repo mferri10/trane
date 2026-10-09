@@ -1,0 +1,609 @@
+# Excerpts about Brilliant Corners (Thelonious Monk, 1956). Every quote is verified against data/sources/<source>.txt.
+
+- id: keepnews-1957-backbreaker
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: Brilliant Corners, with its uneven meter and its tempo changes, is undoubtedly the real back-breaker
+  why: 'The producer names the two difficulties of the title track: the uneven meter and the tempo changes.'
+  track: brilliant-corners
+  concepts:
+  - head
+  - pulse
+- id: keepnews-1957-impossible
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: 'These men worked hard. They struggled and concentrated and shook their heads over some passages with those
+    half-smiles that mean: "Hard? This is impossible!"'
+  why: A witness at the session tells how hard the players found the new tunes.
+- id: keepnews-1957-near-ballad
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: Pannonica, which I'd describe as a near-ballad with guts; the blues, which has lots of extended blowing
+    room (and don't neglect to dig the several things Monk is doing behind the horns)
+  why: Tells the listener to follow Monk's comping behind the horns on the blues.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+  - comping
+  - ballad
+- id: keepnews-1957-celeste
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: Thelonious came across a celeste in the studio, decided it would go well in Pannonica, and so set it up
+    at right angles to the piano to be able to play celeste with the right hand, piano with the left, during part
+    of this number.
+  why: 'Explains the bell sound on Pannonica: celeste in the right hand, piano in the left.'
+  track: pannonica
+- id: keepnews-1957-tympany
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: it was an impromptu bit of experimentation that resulted in Max Roach's ‘doubling’ on tympany and drums
+    through Bemsha Swing, in most unorthodox and effective fashion.
+  why: The timpani on Bemsha Swing was improvised at the session, not planned.
+  track: bemsha-swing
+  concepts:
+  - melodic-drumming
+- id: keepnews-1957-bemsha-not-static
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: Thelonious wrote it several years ago, with drummer Denzil Best, and has recorded it twice previously,
+    but comparison will show that it hasn't remained static during that time.
+  why: Asks the listener to compare this Bemsha Swing with Monk's earlier recordings of it.
+  track: bemsha-swing
+  concepts:
+  - head
+- id: keepnews-1957-fusion
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: during a preliminary run through of a number, between 'takes' or even during one, changes of phrasing or
+    of detail will evolve, as a constant fusion of arrangement and improvisation keeps taking place.
+  why: Monk changed his arrangements between takes, so the arranged parts were not fixed.
+- id: keepnews-1957-perfectionist
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: a perfectionist ("I've never been satisfied with one of my records yet," he says, and means it) who knows
+    just how he wants each note bent and phrased
+  why: Monk in his own words, with the producer on how he led the session.
+- id: keepnews-1957-title-phonetic
+  source: keepnews-1957-brilliant
+  page: back cover
+  quote: it is merely an attempt to set down phonetically the pronounciation Monk insisted on as most fitting for
+    what might most simply be called Blue Bolivar Blues.
+  why: Explains the odd title of the blues.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+- id: schuller-1958-performance
+  source: schuller-1958-monk
+  page: Jazz Review 1/1, PDF p. 22
+  quote: In "Brilliant Corners" (Riverside 12-226) the problem seems to have been primarily that of performance
+    and insufficient familiarity with the material.
+  why: A major critic of the time heard a band that did not yet know the music.
+- id: schuller-1958-harsh
+  source: schuller-1958-monk
+  page: Jazz Review 1/1, PDF p. 22
+  quote: I find the saxes ... needlessly harsh and out-of tune. Monk himself does not play anything that he had
+    not already done somewhere earlier and much of it seems routine.
+  why: A dissenting view from 1958, given against the record's later reputation.
+- id: schuller-1958-bemsha
+  source: schuller-1958-monk
+  page: Jazz Review 1/1, PDF p. 22
+  quote: The album does come to life again with Bemsha Swing, mostly by virtue of a rather light airy rendition,
+    a fine Pettiford solo and Max Roach's pulsating work on timpani.
+  why: Schuller praises the light feel and the timpani on Bemsha Swing.
+  track: bemsha-swing
+  concepts:
+  - melodic-drumming
+- id: schuller-1958-balue
+  source: schuller-1958-monk
+  page: Jazz Review 1/1, PDF p. 22
+  quote: piano, a strongly Monk-influenced Roliins solo, some overly busy Roach, and a clean highly expressive Pettiford
+    solo never quite jell into a unified performance.
+  why: Hears Rollins's solo as built on Monk's style, and the parts of the blues as not fitting together.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+  - thematic-improvisation
+- id: schuller-1958-pannonica
+  source: schuller-1958-monk
+  page: Jazz Review 1/1, PDF p. 22
+  quote: I found some of this set emotionally depressing (especially Pannonica)
+  why: A strongly negative reaction to Pannonica from the time of the record.
+  track: pannonica
+  concepts:
+  - ballad
+- id: schuller-1958-not-realized
+  source: schuller-1958-monk
+  page: Jazz Review 1/1, PDF p. 22
+  quote: What is left in "Brilliant Corners" is a feeling of the potential strength and immediacy of Monk's work
+    but not its realization.
+  why: Schuller's verdict on the album in 1958.
+- id: goodwin-1958-two-tempos
+  source: jazzjournal-1958-monk
+  page: PDF p. 23
+  quote: '"Corners" is a strange-sounding tune which is played at two senarate tempos. The soloists—Sonny Rollins,
+    followed by Monk, Henry, and Max Roach—ali observe the same changes of pace during their improvised contributions.'
+  why: Gives the solo order and says each solo keeps the tempo changes of the theme.
+  track: brilliant-corners
+  concepts:
+  - chorus
+  - changes
+  - pulse
+- id: goodwin-1958-roach
+  source: jazzjournal-1958-monk
+  page: PDF p. 23
+  quote: Roach turns in a well-constructed, intelligent solo.
+  why: Draws attention to Roach's drum solo on the title track.
+  track: brilliant-corners
+  concepts:
+  - melodic-drumming
+- id: goodwin-1958-balue
+  source: jazzjournal-1958-monk
+  page: PDF p. 23
+  quote: Monk's stabbing solo here makes economic use of the keyboard, while Rollins blows with controlled force
+    and vigour. Pettiford's big-toned bass solo is a real gem
+  why: Describes the three main solos on the blues.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+  - space
+- id: goodwin-1958-pannonica
+  source: jazzjournal-1958-monk
+  page: PDF p. 23
+  quote: The slow "Pannonica" may sound a little weird at first hearing, but after a time, one finds it is an extremely
+    pretty melody. Monk plays celeste with his right hand and piano with his left at certain points during this
+    track—a pleasing and successful innovation. Rollins fashions an exceptional solo here.
+  why: Says the melody becomes pretty after a few listens, and notes the celeste and Rollins's solo.
+  track: pannonica
+  concepts:
+  - ballad
+- id: goodwin-1958-surrender
+  source: jazzjournal-1958-monk
+  page: PDF p. 23
+  quote: '"Surrender" is a piano solo—unpredictable, absorbing ... entirely unlike any other version of the tune
+    I''ve ever heard'
+  why: Hears the standard as unlike any other version of it.
+  track: i-surrender-dear
+- id: goodwin-1958-bemsha-order
+  source: jazzjournal-1958-monk
+  page: PDF p. 24
+  quote: Clark Terry takes over from Henry on "Bemsha", and Roach doubles tympani thoughout this track. Following
+    Monk's solo, Rollins plays the major portion of his solo minus piano accompaniment, and Terry blows a little
+    before Monk's second solo paves the way for solos from Roach and Paul Chambers.
+  why: Gives the solo order on Bemsha Swing; Rollins plays most of his solo with no piano.
+  track: bemsha-swing
+  concepts:
+  - comping
+  - rhythm-section
+  - melodic-drumming
+- id: lascelles-1961-title
+  source: jazzjournal-1961-monk
+  page: '33'
+  quote: But one must always return to the title piece for the final analysis. The theme is written in varying tempos,
+    which makes it a real test of the soloist's ability to recreate the same digressions. It is in some respects
+    a restless composition, but it is so typically Monk's that I find it almost impossible to put down.
+  why: The tempo changes of the theme test every soloist.
+  track: brilliant-corners
+  concepts:
+  - head
+  - pulse
+- id: lascelles-1961-blues
+  source: jazzjournal-1961-monk
+  page: '33'
+  quote: The blues track is fascinating, with solos all round, the honours going to Pettiford's bass work.
+  why: A second British critic also picks Pettiford's bass solo as the best on the blues.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+- id: lascelles-1961-surrender
+  source: jazzjournal-1961-monk
+  page: '33'
+  quote: It showcases his extreme simplicity, that "reductio ad absurdum" in terms of notes and harmonies, which
+    in some ways is his biggest hallmark.
+  why: Hears the solo standard as Monk cutting notes and harmonies down to a minimum.
+  track: i-surrender-dear
+  concepts:
+  - space
+- id: lascelles-1961-pannonica
+  source: jazzjournal-1961-monk
+  page: '33'
+  quote: '"Pannonica" finds him on celeste being nostalgic to a surprising degree.'
+  why: Gives the mood of the celeste on Pannonica.
+  track: pannonica
+  concepts:
+  - ballad
+- id: lascelles-1961-rollins
+  source: jazzjournal-1961-monk
+  page: '33'
+  quote: Rollins, who has worked with Monk on previous occasions, is strident but exciting in his solos, and seems
+    to be one of the most compatible partners for the great pianist.
+  why: Hears Rollins as a natural partner for Monk.
+- id: lascelles-1961-yardstick
+  source: jazzjournal-1961-monk
+  page: '33'
+  quote: I have lived with this record for three years—it was formerly issued on London—without tiring of one note,
+    and I have come to accept it as the yardstick of Monk's work, both as writer and pianist.
+  why: By 1961 a critic took the album as the standard for judging Monk.
+- id: riverside-1957-praised
+  source: riverside-1957-ad
+  page: PDF p. 7
+  quote: Surely the most universally praised album of the year, and deservedly so.
+  why: Riverside's own ad of July 1957 claims the album had wide praise.
+- id: keepnews-2010-surrender
+  source: keepnews-2010-oralhistory
+  page: '13'
+  quote: Can you give me, in one take, hopefully, a five-minute solo piano tune? Preferably a standard?" And that's
+    how the last tune on "Brilliant Corners" got recorded
+  why: I Surrender Dear was a single take, made to fill the LP at the end of the session.
+  track: i-surrender-dear
+- id: keepnews-2010-henry
+  source: keepnews-2010-oralhistory
+  page: '13'
+  quote: Ernie Henry had been on the earlier sessions of this record, and Ernie Henry was the horn in Monk's quartet.
+    Except Monk made the statement, "Out of my band, off my record date." So, instead of having Ernie Henry on this
+    final session it was Clark Terry.
+  why: Tells why trumpet replaces alto on Bemsha Swing.
+  track: bemsha-swing
+- id: keepnews-2010-pettiford
+  source: keepnews-2010-oralhistory
+  page: '13'
+  quote: That was a young bass player, who had recently started working for Miles Davis. Having had a fight with
+    Oscar Pettiford during the previous session.
+  why: Tells why Paul Chambers, not Pettiford, plays bass on Bemsha Swing.
+  track: bemsha-swing
+  concepts:
+  - walking-bass
+- id: levy-bc-form
+  source: levy-2022-colossus
+  quote: Unlike conventional thirty-two-bar forms, “Brilliant Corners” was twenty-two bars with unusual changes.
+    It was metrically and harmonically complex, full of triplet quarter-notes that stretched across the bar line
+    and, in the third measure, a sixteenth-note line at the bottom of Sonny’s register that required double-tonguing;
+    it occasionally went into double time. Some choruses were in straight time, some swung.
+  why: The odd 22-bar form, the triplets across the bar line, the straight and swung choruses.
+  track: brilliant-corners
+  concepts:
+  - head
+  - chorus
+  - swing-feel
+- id: levy-bc-takes
+  source: levy-2022-colossus
+  quote: On October 15, they returned to Reeves to record the album’s title track, “Brilliant Corners.” Though they
+    recorded twenty-four takes, they never finished a single one.
+  why: Not one complete take of the title track exists.
+  track: brilliant-corners
+- id: levy-bc-pettiford
+  source: levy-2022-colossus
+  quote: After Monk delivered a harsh rebuke and the two almost came to blows, the bassist was so irate that on
+    the next take he laid out altogether and pantomimed his part, thinking it would only go better.
+  why: The quarrel between Monk and Pettiford during the title-track session.
+  track: brilliant-corners
+  concepts:
+  - rhythm-section
+- id: levy-bc-rote
+  source: levy-2022-colossus
+  quote: At the end of the session, Monk “pulled the music out of his suitcase and put it up in front of us, but
+    by that time we had learned it by rote,” Roach said.
+  why: Monk taught the band by ear and held back the written music.
+  track: brilliant-corners
+- id: levy-bc-welded
+  source: levy-2022-colossus
+  quote: “Brilliant Corners” would have to be “welded together” by Keepnews into one seamless take. Yet it would
+    become, as Roach put it, “one of the landmarks of that period.”
+  why: The released take is an edit, and Roach still called it a landmark.
+  track: brilliant-corners
+- id: levy-first-session
+  source: levy-2022-colossus
+  quote: The first session for Brilliant Corners was on October 9, in the midst of the Roach Quintet’s Café Bohemia
+    run.
+  why: Dates the first session.
+- id: levy-amram-rehearsal
+  source: levy-2022-colossus
+  quote: David Amram witnessed Monk teaching Sonny his new compositions “Brilliant Corners” and “Ba-Lue Bolivar
+    Ba-Lues-Are,” a modified B-flat blues written in response to Nica’s ongoing battle with hotel management over
+    her “unruly” guests. Monk didn’t provide a lead sheet; he imparted a new tune, and Sonny imbibed it.
+  why: Monk taught Rollins the new tunes by ear; Bolivar is a changed B-flat blues.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+- id: levy-rollins-play-like-him
+  source: levy-2022-colossus
+  quote: “It was always different playing with Monk because you had to play like him,” Sonny said. “You couldn’t
+    play something that didn’t have anything to do with his style, his approach and the things that he laid down,
+    which meant that you couldn’t get away from them while you were playing.
+  why: 'Rollins: soloing with Monk meant building on Monk''s own material.'
+  concepts:
+  - thematic-improvisation
+- id: levy-celeste
+  source: levy-2022-colossus
+  quote: Monk noticed a celeste in the studio and decided to butt it up to the piano so he could play the bell-like
+    instrument with his right hand and the piano with his left.
+  why: Why you hear celeste and piano at once.
+  track: pannonica
+- id: levy-pannonica-tag
+  source: levy-2022-colossus
+  quote: “Hold up, hold up,” said Monk. “You messed up on that, on that… what you call it… tag. When you play it,
+    man, keep it in mind. There’s a tag on the song, you know?”
+  why: Monk points to the tag at the end of the Pannonica melody.
+  track: pannonica
+  concepts:
+  - head
+- id: levy-pannonica-duel
+  source: levy-2022-colossus
+  quote: On the completed take, Sonny leads off on the solos, improvising confidently through the form. Monk plays
+    what is probably the only dueling celeste-piano solo in jazz history.
+  why: The solo order, and Monk playing a duel with himself on celeste and piano.
+  track: pannonica
+  concepts:
+  - ballad
+- id: levy-bemsha-island
+  source: levy-2022-colossus
+  quote: “Bemsha Swing,” the puckish sixteen-bar tune he cowrote with Denzil Best, who was of Barbadian ancestry
+    and infused the song with island rhythms.
+  why: The 16-bar form and the Caribbean roots of its rhythm.
+  track: bemsha-swing
+  concepts:
+  - calypso
+  - head
+- id: levy-bemsha-timpani
+  source: levy-2022-colossus
+  quote: Max found some timpani drums in the studio, and Monk had Max play that as well as the drum kit, adding
+    to the rhythmic tapestry and to Max’s sideman rate.
+  why: Where the timpani on Bemsha Swing came from.
+  track: bemsha-swing
+  concepts:
+  - melodic-drumming
+- id: levy-dec7-personnel
+  source: levy-2022-colossus
+  quote: What he hoped would be the album’s final session took place December 7 at an optimistic 10 a.m. There were
+    personnel changes; Paul Chambers was called in to replace Pettiford.
+  why: Dates the last session and the change of bassist.
+  track: bemsha-swing
+- id: levy-surrender-filler
+  source: levy-2022-colossus
+  quote: “‘Can you give me, in one take hopefully, a five-minute solo piano tune? Preferably a standard?’” Monk
+    whipped out a solo rendition of “I Surrender Dear,” and the session was complete.
+  why: The solo standard was a one-take fill for the LP's length.
+  track: i-surrender-dear
+- id: rosenthal-bc-solos
+  source: rosenthal-1992-hardbop
+  page: p. 135
+  quote: The raunchy, squawky theme, played first in medium tempo and then faster, leads into a Rollins solo marked
+    by wide intervalic leaps, extended harmonies, and phrases that begin and end in unwonted places.
+  why: The two tempos of the theme and what Rollins does in his solo.
+  track: brilliant-corners
+  concepts:
+  - head
+- id: rosenthal-bc-monk-henry-roach
+  source: rosenthal-1992-hardbop
+  page: p. 135
+  quote: Then Monk comes in, all minor seconds, dissonances, and idiosyncratic runs and fillips. Henry is gruff
+    and raw, leaning heavily on his vocalized tone, from which he draws a variety of growls and slurs. The last
+    soloist is Roach, playing melodically and even quoting the tune at times.
+  why: The order of the solos and the sound of each one, to the drum solo that quotes the tune.
+  track: brilliant-corners
+  concepts:
+  - melodic-drumming
+  - quotation
+- id: rosenthal-bc-spliced
+  source: rosenthal-1992-hardbop
+  page: p. 135
+  quote: they never did get the head quite right, and the take finally released was spliced together from various
+    attempts
+  why: The released title track is an edit of several takes.
+  track: brilliant-corners
+  concepts:
+  - head
+- id: rosenthal-bolivar-henry
+  source: rosenthal-1992-hardbop
+  page: p. 135
+  quote: The result, in Henry's case, is a kind of bent-out-of-shape bebop, a fractured sequence of ideas, as though
+    fragments of bop and R & B had been pasted together in a collage.
+  why: How Ernie Henry's blues solo sounds.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+- id: rosenthal-bolivar-monk
+  source: rosenthal-1992-hardbop
+  page: pp. 135–136
+  quote: Monk is calm, lucidly minimal, toying with a few ... elements to see how far out you can go while staying
+    deep inside.
+  why: Monk's spare blues solo, far out but still inside the form.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - space
+  - out
+  - inside
+- id: rosenthal-bolivar-roach
+  source: rosenthal-1992-hardbop
+  page: p. 136
+  quote: Max contributes another marvelously melodic and dazzlingly polyrhythmic statement, sounding at times like
+    a whole African percussion ensemble.
+  why: Roach's melodic, polyrhythmic drum solo in the blues.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - melodic-drumming
+- id: rosenthal-pannonica
+  source: rosenthal-1992-hardbop
+  page: p. 136
+  quote: After a full-blooded, rhapsodic Rollins, Monk enters on both piano and celeste, echoing one of Rollins's
+    phrases and then dueling with himself in a solo built around variations on his own theme, whose melody he alters
+    through subtle rhythmic and harmonic displacements.
+  why: Monk picks up a Rollins phrase, then varies his own theme on two keyboards.
+  track: pannonica
+  concepts:
+  - ballad
+  - thematic-improvisation
+- id: rosenthal-surrender
+  source: rosenthal-1992-hardbop
+  page: p. 136
+  quote: 'Another ballad follows: "I Surrender, Dear," one of Monk''s lovingly humorous treatments of standards.'
+  why: 'How to hear the solo standard: warm and wry.'
+  track: i-surrender-dear
+  concepts:
+  - ballad
+- id: rosenthal-bemsha-monk-roach
+  source: rosenthal-1992-hardbop
+  page: p. 136
+  quote: The record closes with "Bemsha Swing," where Monk again bases his solo initially on the theme and then
+    launches into a simultaneous improvisation with Roach, who plays both jazz drums and tympani on this cut.
+  why: Monk's solo grows from the theme, then becomes a duet with Roach.
+  track: bemsha-swing
+  concepts:
+  - thematic-improvisation
+  - melodic-drumming
+- id: rosenthal-bemsha-drums
+  source: rosenthal-1992-hardbop
+  page: p. 136
+  quote: Roach moves to the foreground, first in duet with Monk, then alone, setting up call-and-response patterns
+    between his two sets of tubs, and finally in duet with Rollins before the band takes the theme out.
+  why: 'The shape of Roach''s feature: call and response between kit and timpani.'
+  track: bemsha-swing
+  concepts:
+  - melodic-drumming
+  - trading
+- id: nisenson-keepnews-fistfight
+  source: nisenson-2000-opensky
+  page: p. 99
+  quote: I don’t remember that Sonny had any problems, but Max and Oscar Pettiford did. It almost caused a fistfight
+    between Pettiford and Monk.
+  why: Keepnews remembers the session that recorded the title track.
+  track: brilliant-corners
+- id: nisenson-bc-pasting
+  source: nisenson-2000-opensky
+  page: p. 99
+  quote: Keepnews managed to create a complete performance by pasting together sections from a number of takes.
+  why: The released take is an edit.
+  track: brilliant-corners
+- id: nisenson-celeste
+  source: nisenson-2000-opensky
+  page: p. 99
+  quote: somehow his playing is eerily poignant and affecting.
+  why: One critic's reaction to Monk on celeste.
+  track: pannonica
+- id: giddins-bc-double
+  source: giddins-2002-monk
+  quote: It is a very long and difficult piece, because after they play it once, they play it again in double time.
+    They constantly work through this piece, and the solos have to really feed off the melody in a way that is coherent
+    from beginning to end.
+  why: The double-time second chorus, and solos that must build on the melody.
+  track: brilliant-corners
+  concepts:
+  - chorus
+  - thematic-improvisation
+- id: giddins-composer
+  source: giddins-2002-monk
+  quote: With the third album, Brilliant Corners, listeners are confronted with Monk as a composer, playing with
+    a larger ensemble than those of the first two albums.
+  why: Monk's first Riverside album of his own tunes, after two of standards.
+- id: fordham-keepnews-tempo
+  source: fordham-2010-monk
+  quote: The most obvious thing was a tempo change every eight bars. The nature of almost any Monk composition is
+    that it's difficult to play – but Thelonious's problem was that he didn't want to admit there was anything unusual
+    or difficult. If he understood it, then the others should.
+  why: Keepnews, speaking in 2004, on the tempo changes and Monk's impatience.
+  track: brilliant-corners
+- id: fordham-dirge-swing
+  source: fordham-2010-monk
+  quote: It took 24 takes to make the title track, as the opening dirgey theme with its bleakly reverberating phrase-turns
+    shifted into swing and back, and even some of the most accomplished players in New York couldn't time it right.
+  why: A slow dirge-like theme that changes to swing and back.
+  track: brilliant-corners
+  concepts:
+  - swing-feel
+  - head
+- id: jackson-splice-audible
+  source: jackson-2012-blowin
+  quote: The released version of the recording is spliced together from several takes. Keepnews’s inexperience with
+    tape splicing and editing is painfully audible at a few points in the recording.
+  why: A scholar says you can hear the edits.
+  track: brilliant-corners
+- id: iverson-rough
+  source: iverson-2017-centennial
+  quote: A famous session that is a bit rough around the edges. Sonny Rollins is masterful but most of the others
+    have trouble nailing every detail.
+  why: 'A pianist''s frank view: Rollins plays it cleanly, most of the others do not.'
+- id: iverson-edited
+  source: iverson-2017-centennial
+  quote: The title track is heavily edited and it shows.
+  why: Listen for the edits in the title track.
+  track: brilliant-corners
+- id: iverson-surrender
+  source: iverson-2017-centennial
+  quote: The solo piano “I Surrender Dear” is divine.
+  why: A pianist singles out the solo standard.
+  track: i-surrender-dear
+- id: iverson-bolivar-changes
+  source: iverson-2017-centennial
+  quote: Blues in B-flat that pushes past E-flat all the way to A-flat.
+  why: How the changes of Monk's blues differ from the standard blues.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+  - changes
+- id: iverson-bemsha-lydian
+  source: iverson-2017-centennial
+  quote: he helped popularize Lydian as a deceptive finish, for example D-flat lydian at end of C major “Bemsha.”
+  why: The unexpected last chord of Bemsha Swing.
+  track: bemsha-swing
+  concepts:
+  - head
+  - changes
+- id: kelley-dirge-double
+  source: kelley-1999-monastery
+  quote: The first chorus is played as a slow dirge and then in double time on the second chorus.
+  why: 'The basic plan of the tune: slow chorus, then double time.'
+  track: brilliant-corners
+  concepts:
+  - chorus
+- id: suls-bc-form
+  source: suls-2024-titles
+  quote: '"Brilliant Corners" consists of twenty-two bars, arranged A (eight bars), B (seven bars), and repeat A
+    (seven bars), with unexpected accents.'
+  why: The 8-7-7 bar plan you can count.
+  track: brilliant-corners
+  concepts:
+  - head
+  - bridge
+- id: suls-bc-horn
+  source: suls-2024-titles
+  quote: Both sections build to the repetition of one note, like a traffic horn, followed by an ending phrase.
+  why: A repeated note and an ending phrase mark each section.
+  track: brilliant-corners
+  concepts:
+  - head
+- id: suls-forrester-sharp-turns
+  source: suls-2024-titles
+  quote: 'it reduces to [has the same meaning as] Sharp Turns, which is just what happens⎯in both the heads and
+    the solos⎯halfway through the form: the time doubles up.'
+  why: Joel Forrester explains the title by the tempo doubling.
+  track: brilliant-corners
+  concepts:
+  - head
+- id: chambertloir-straight
+  source: chambertloir-2022-monk40
+  quote: the musicians play the theme in a completely straight way, no swing at all, and no systematic rhythm on
+    drums except that Roach uses the silences of the melody for interventions to reinforce this strange melody
+  why: The first theme has no swing; Roach plays only in the melody's gaps.
+  track: brilliant-corners
+  concepts:
+  - swing-feel
+  - space
+  - melodic-drumming
+- id: chambertloir-tempo
+  source: chambertloir-2022-monk40
+  quote: Heavy mood, moderate tempo (98 bpm) for the first theme, but the band doubles the tempo for the second
+    one, and play it in a swing style.
+  why: A measured tempo for the slow theme, then double time and swing.
+  track: brilliant-corners
+  concepts:
+  - swing-feel
+  - pulse
+- id: chambertloir-roach-solo
+  source: chambertloir-2022-monk40
+  quote: a remarkable chorus by Max Roach on the drums at 05:16. He will play on the melody all over his two choruses.
+  why: Roach's drum solo follows the melody throughout.
+  track: brilliant-corners
+  t: 316
+  concepts:
+  - melodic-drumming
+  - thematic-improvisation
