@@ -767,7 +767,137 @@ tracks:
           mostly alone while the tempo readings keep rising, to about 250 bpm by 27:20. Then the steadiness
           curve sags, and the bass fades out by about 29:20.
 
-  - title: Oska T
-    id: oska-t
-    file: Oska T.mp3
+  - title: "Oska T"
+    id: "oska-t"
+    file: "Oska T.mp3"
     duration: 1203.8
+    summary: "Monk's 8-bar, one-chord tune becomes a slow loop: drums alone, then a piano riff centred on A-flat under alto and bass. The band speeds up from about 111 to 150 bpm, reaches a peak with no countable beat, takes a drum break, and comes apart quietly with no head out."
+    form:
+      # evidence: Cycle: the mix chroma repeats every 8 tracked beats at 0–40 (L8 r 0.72/0.61/0.49; 4.75 s at 111 bpm). The piano stem repeats every 32 beats at 60–95 (L32 r 0.54/0.67/0.61 > L8 0.37–0.51) = 16.0 s at 0.50 s/beat: 8 bars of 4, Monk's tune length (wiki-monk-compositions), with a 2-bar cell as a quarter of it. L32 shows again weakly at 180–220 (0.40–0.48) and 400–420 (0.46). Mode: a Krumhansl A-flat major profile ranks 1st on the mix at 60–300 (r 0.67–0.78) and on the piano at 60–300 (r 0.45–0.57). It does not rank 1st at 0–60 (drums with sparse piano). From 300–496 the mix leans B-flat minor while the piano keeps A-flat at rank 1–2. Anchor: the first beat and downbeat, but the downbeats are erratic: beat_this reports meter 3 at 1.6–4.0 beats per downbeat, which contradicts the 8/32-beat repeats. Bar 1 is not proven
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 0.12, anchorBy: "downbeat", source: "analysis", name: "Oska T. riff, one chord", mode: "A-flat", bars: 8, beatsPerBar: 4, approx: true}
+      # evidence: Tempo steps 130 → 143 between 478 and 496 (median IBI: 143 at 480–720, 150 at 720–870; cv 0.03–0.07). No mode set: A-flat ranks 1st on both mix and piano only at 540–720 (mix r 0.56–0.68), not at 480–540 or 720–886. No repeat measured: in 40 s windows no lag beats the others (piano L2/L4 ≈ 0.4–0.6, L32 isolated at 640 0.56 and 700 0.51). bars 8 is Monk's tune length from the facts, not a measured cycle
+      - {id: "form-fast", kind: "vamp", start: 496.38, anchor: 496.38, anchorBy: "downbeat", source: "analysis", name: "Faster vamp, drums forward", bars: 8, beatsPerBar: 4, approx: true}
+      # evidence: pulse 0.00–0.37 for 886–958 and 0.00 at 922–952. Tempo readings jump between 250 and 429 (median-IBI cv 0.45 at 900–960)
+      - {id: "form-peak", kind: "free", start: 886.0, source: "analysis"}
+      # evidence: drums alone 966–1040, pulse 1.00, tracked at 273 bpm (most likely twice about 136). This is a solo break outside the vamp
+      - {id: "form-drums", kind: "break", start: 966.0, source: "analysis"}
+      # evidence: tempo 136 → 130 from 1040, cv 0.03 at 1080–1140. Pulse dips to 0.00–0.03 at 1088–1098. No mode set: A-flat ranks 4th on the mix and 2nd on the piano only at 1140–1200. Repeat is weak: piano L8 0.42–0.47 at 1160–1180 (the 8-beat cell may return), mix L32 0.56 at 1180 on a thin texture
+      - {id: "form-return", kind: "vamp", start: 1040.44, anchor: 1040.44, anchorBy: "downbeat", source: "analysis", name: "Vamp again, near 130 bpm", bars: 8, beatsPerBar: 4, approx: true}
+      # evidence: pulse 0.74 → 0.05 at 1188–1192; horn alone 1194–1196; energy 0.00 from 1198
+      - {id: "form-end", kind: "free", start: 1190.0, source: "analysis"}
+    sections:
+      - {id: "s-drums-open", start: 0.0, label: "Gerbal alone, in tempo", kind: "drums", source: "analysis"}
+      - {id: "s-riff", start: 14.0, label: "Thomas enters on the riff, Grip at 0:30", kind: "piano", source: "analysis"}
+      - {id: "s-wright", start: 68.0, label: "Wright over the riff, bass and alto in front", kind: "sax", source: "analysis"}
+      - {id: "s-hammer", start: 320.0, label: "One sound hammered, drums come up", kind: "sax", source: "analysis"}
+      - {id: "s-drums-forward", start: 444.0, label: "Gerbal full on, the tempo steps up", kind: "drums", source: "analysis"}
+      - {id: "s-loose", start: 776.0, label: "Full band, the beat blurs", kind: "sax", source: "analysis", approx: true}
+      - {id: "s-peak", start: 886.0, label: "Collective peak, no countable beat", kind: "sax", source: "analysis"}
+      - {id: "s-drum-break", start: 966.0, label: "Gerbal alone", kind: "drums", source: "analysis"}
+      - {id: "s-alto-drums", start: 1040.0, label: "Wright and Gerbal", kind: "sax", source: "analysis"}
+      - {id: "s-full-again", start: 1068.0, label: "Full band again", kind: "sax", source: "analysis"}
+      - {id: "s-thin", start: 1132.0, label: "The band leaves one by one", kind: "sax", source: "analysis"}
+    notes:
+      - id: "drums-then-riff"
+        t: 0.0
+        title: "Drums alone, then the riff"
+        concepts: ["riff", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the record end? It starts with Gerbal alone, at a steady beat, for about 14 seconds. At
+          about 0:14 Thomas comes in with a short figure that comes round about every 4.5 seconds; Grip joins
+          at about 0:30. Monk recorded "Oska T." only once, in concert in 1963: an 8-bar tune in A-flat.
+          Iverson calls it a long number on one chord.
+      - id: "eight-bar-loop"
+        t: 68.0
+        title: "Eight bars, round and round"
+        concepts: ["riff", "chorus", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long is the loop? From about 1:08 Wright comes in, and for half a minute the piano's pitches
+          repeat every 16 seconds. That is 32 beats, or eight bars of four, the length of Monk's tune. The
+          4-second figure fits a quarter of it. From 1:00 to 5:00 the pitch analysis centres on A-flat, the
+          key the sources give.
+      - id: "slow-shuffle"
+        t: 180.0
+        title: "A slow, loose shuffle"
+        concepts: ["pulse", "swing-feel", "shuffle"]
+        source: "literature"
+        checked: false
+        text: |
+          How fast is the shuffle? Slow for this band: about 111 bpm at the start, about 130 by 3:00, where it
+          stays until about 7:40. The other long tracks here mostly run well above 140 bpm. Rosenstein hears a
+          free shuffle, with bass and alto arcing over piano and drums. Gerbal stays quiet under them.
+      - id: "one-sound-hammered"
+        t: 320.0
+        title: "One sound, hammered"
+        concepts: ["riff", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the loop? From about 5:20 to 6:05 the pitch analysis barely changes, whatever
+          stretch you compare. The band seems to hammer one sound rather than cycle a phrase. The drums come
+          up. From about 5:00 the pitch centre of the whole band drifts away from A-flat.
+      - id: "drums-forward-faster"
+        t: 444.0
+        title: "Drums forward, one notch faster"
+        concepts: ["accelerando", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who drives now? From about 7:24 Gerbal plays at full strength, and he stays there for nine minutes.
+          Near 7:50 the beat wobbles, and at about 8:16 it settles one notch up, near 143 bpm, then near 150
+          by 12:00. No 16-second loop can be measured in this stretch.
+      - id: "beat-blurs"
+        t: 776.0
+        title: "The beat goes soft"
+        concepts: ["pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Is the beat still there? From about 12:56 the steadiness curve stays low, between a quarter and a
+          half, while the tempo readings hold near 143 to 150 bpm. All four keep playing loud. The beat is
+          felt more than counted.
+      - id: "peak-no-beat"
+        t: 886.0
+        title: "Full force, no countable beat"
+        concepts: ["collective-improvisation", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          How far can it go? From about 14:46 the steadiness curve falls to the bottom and the tempo readings
+          scatter. The piano drops out for about ten seconds near 14:50. The loudest moment of the track comes
+          at about 15:34, with all four playing at once.
+      - id: "drum-break"
+        t: 966.0
+        title: "Gerbal alone, a drum break"
+        concepts: ["break", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left? From about 16:06 Gerbal plays alone for over a minute, at a steady beat. Critics hear
+          no long solos on this record (AMN 2026). On an earlier record, Sharpe heard solos only in
+          unaccompanied preambles. Here a drum break sits near the end instead.
+      - id: "back-all-four"
+        t: 1040.0
+        title: "Alto and drums, then all four"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the band come back? At about 17:20 Wright returns over the drums, near 130 bpm, back at the
+          tempo of 3:00. Thomas and Grip rejoin at about 17:48, and the band plays loud again. Near 18:08 the
+          steadiness curve drops to the bottom for about ten seconds.
+      - id: "leave-one-by-one"
+        t: 1132.0
+        title: "One by one, they stop"
+        concepts: ["head", "riff"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the tune come back whole? No head out can be measured. From about 18:52 the band plays quieter.
+          Gerbal stops at about 19:30, Grip at about 19:44, Thomas soon after, and Wright plays the last
+          seconds alone. The sound ends at about 19:57.

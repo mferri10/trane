@@ -482,3 +482,11 @@
   - 3/2 son clave
   short: A two-bar rhythm pattern under much Afro-Cuban music. A 3/2 son clave has three strokes in the first bar
     and two in the second.
+
+- id: shuffle
+  name: Shuffle
+  tier: term
+  aliases:
+  - shuffle
+  - free shuffle
+  short: A swung beat with a long-short bounce on each beat, common in blues and in groove tunes.
