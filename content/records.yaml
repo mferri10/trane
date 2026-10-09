@@ -244,14 +244,6 @@
   featured: four-in-one
   match: [lacy, reflections]
   why: Monk tunes played by a future free player.
-  history: >-
-    17 October 1958, at Rudy Van Gelder's studio in Hackensack, for Prestige's New Jazz label; the record
-    came out in 1959 (Capeless 2017; Stryker 2022). It was Lacy's second album as a leader, and every tune
-    on it is Monk's (Kelley 1999). Wilbur Ware was booked on bass but missed the rehearsal, so Lacy called
-    Buell Neidlinger, his bandmate from Cecil Taylor's group (Stryker 2022). To prepare, Lacy learned about
-    thirty Monk tunes and "listened to Monk's records hundreds of times" (Kelley 1999). He was drawn to
-    tunes that Monk had recorded once, years before, and no longer played (Davidson 1974). Four of the seven
-    had been recorded by no one but Monk (Stryker 2022).
   reception: >-
     Ira Gitler's 1958 liner notes praised the "inner strength" of the ballads in gendered terms, and Monk's
     own response is disputed: Tom Reney writes that Monk "apparently dug it", while Robin Kelley says that
@@ -280,6 +272,14 @@
     - {label: "Lewis Porter, Steve Lacy Plays Monk, part 1 (2025)", url: "https://lewisporter.substack.com/p/steve-lacy-plays-monk1-his-first", kind: "article"}
     - {label: "Martin Davidson's 1974 interview with Steve Lacy", url: "http://www.emanemdisc.com/addenda/stevelacy.html", kind: "interview"}
     - {label: "T. Monk's Advice, written down by Steve Lacy (1960)", url: "https://web.archive.org/web/20200303064142/http://www.listsofnote.com/2012/02/thelonious-monks-advice.html", kind: "document"}
+  history: >-
+    17 October 1958, at Rudy Van Gelder's studio in Hackensack, for Prestige's New Jazz label; the record
+    came out in 1959 (Capeless 2017; Stryker 2022). It was Lacy's second album as a leader, and every tune
+    on it is Monk's (Kelley 1999). Wilbur Ware was booked on bass but missed the rehearsal, so Lacy called
+    Buell Neidlinger, his bandmate from Cecil Taylor's group (Stryker 2022). To prepare, Lacy learned about
+    thirty Monk tunes and "listened to Monk's records hundreds of times" (Kelley 1999). He was drawn to
+    tunes that Monk had recorded once, years before, and no longer played (Davidson 1974). Except for
+    Bye-Ya, nobody but Monk had recorded any of them (Kelley 1999).
 
 - id: shape-of-jazz-to-come
   title: The Shape of Jazz to Come
@@ -469,15 +469,6 @@
     Abdul-Malik "a critical engagement with time" against its straight line, and Wright calls a repeat, by
     one player or by the whole group, "an emphatic statement" of personal and collective expression (OTOROKU
     2026; Shepherd 2025).
-  relation: >-
-    On *Brilliant Corners* every soloist keeps the theme's changes of pace, and on *Reflections* Lacy carves
-    his solos from "the formal structures" of Monk's tunes (Goodwin 1958; Stryker 2022). Ahmed plays no full
-    heads and no solos in turn (Sharpe 2026; Dayan 2026). Here the piano is often what holds the room: on
-    Friday Thirteenth Thomas [repeats the tune's first
-    phrase](#/album/ahmed-play-monk/friday-thirteenth?t=214.5) against Grip's bowed bass (Rosenstein 2026).
-    When the piano does drop out, [for over two minutes of 'Round
-    Midnight](#/album/ahmed-play-monk/round-midnight?t=1182), alto, bass and drums carry the vamp alone. The
-    three records give three answers to one question.
   links:
     - {label: "Play Monk on Bandcamp (OTOROKU)", url: "https://ahmedquartet.bandcamp.com/album/play-monk", kind: "label"}
     - {label: "Levi Dayan, Pitchfork (2026)", url: "https://pitchfork.com/reviews/albums/ahmed-play-monk/", kind: "review"}
@@ -485,3 +476,12 @@
     - {label: "Michael Rosenstein, Point of Departure (2026)", url: "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html", kind: "review"}
     - {label: "Rob Shepherd, A Conversation with Seymour Wright (PostGenre, 2025)", url: "https://postgenre.org/seymour-wright-ahmed/", kind: "interview"}
     - {label: "Tone Glow 141: the group interview (2024)", url: "https://toneglow.substack.com/p/tone-glow-141-ahmed", kind: "interview"}
+  relation: >-
+    On *Brilliant Corners* every soloist keeps the theme's changes of pace, and on *Reflections* Lacy carves
+    his solos from "the formal structures" of Monk's tunes (Goodwin 1958; Stryker 2022). Ahmed plays no full
+    heads and no rotating solos (Sharpe 2026; Martinotti 2026). Here the piano is often what holds the room:
+    on Friday Thirteenth Thomas [repeats the tune's first
+    phrase](#/album/ahmed-play-monk/friday-thirteenth?t=214.5) against Grip's bowed bass (Rosenstein 2026).
+    When the piano does drop out, [for over two minutes of 'Round
+    Midnight](#/album/ahmed-play-monk/round-midnight?t=1182), alto, bass and drums carry the vamp alone. The
+    three records give three answers to one question.

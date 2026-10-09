@@ -11,16 +11,12 @@ personnel:
   - Elvin Jones — drums
 recorded: October 17, 1958 · Van Gelder Studio, Hackensack NJ · New Jazz (Prestige)
 intro: |
-  Two years after *Brilliant Corners*, a young soprano player records seven Monk tunes. Four of
-  them nobody but Monk had recorded (Stryker 2022). Lacy learned about thirty of them from Monk's
-  records first (Kelley 1999).
+  Two years after *Brilliant Corners*, a young soprano player records seven Monk tunes. Except for Bye-Ya, nobody but Monk had recorded any of them (Kelley 1999). To prepare, Lacy learned about thirty Monk tunes and "listened to Monk's records hundreds of times" (Kelley 1999).
 
-  Lacy said they played the tunes "very strictly", improvising right on the structures, "whether there
-  were five bars or seven bars" (Davidson 1974). So this is the record where you can follow a Monk form
-  most easily, played by someone who later left forms behind.
+  Later, with his own quartet in the 1960s, Lacy said they played Monk's tunes "very strictly", improvising right on the structures, "whether there were five bars or seven bars" (Davidson 1974). This record began the years in which he played almost nothing but Monk (Litweiler 1984, p. 241).
 
-  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
-  any that are off.
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge any that are off.
+
 tracks:
   - title: "Four In One"
     id: "four-in-one"
@@ -61,8 +57,8 @@ tracks:
         checked: false
         text: |
           How does the tune open after Jones's drum intro? With a quick flourish, then a phrase that sticks in
-          the whole-tone scale like a needle stuck in a groove (Iverson 2017). The same low phrase comes back
-          at the start of each A section. The tune is 32 bars long, AABA.
+          the whole-tone scale like a needle stuck in a groove (Iverson 2017). That stuck phrase fills the
+          last five bars of each A section (Iverson 2017). The tune is 32 bars long, AABA (Wikipedia).
       - id: "shapes-from-the-tune"
         t: 54.1
         title: "A solo shaped by the tune"
@@ -71,8 +67,8 @@ tracks:
         checked: false
         text: |
           What does Lacy build his solo from? Stryker (2022) hears him avoid stock licks and carve shapes out
-          of the form and mood of each Monk tune on this record. Rollins does something like it on Brilliant
-          Corners. Here the solo runs chorus after chorus over the 32-bar form, with bass and drums only.
+          of the form and mood of each Monk tune on this record, a habit Stryker traces to Rollins. Here the
+          solo runs chorus after chorus over the 32-bar form, with bass and drums only.
       - id: "soprano-and-bass-alone"
         t: 142.3
         title: "Only soprano and bass left"
@@ -81,8 +77,8 @@ tracks:
         checked: false
         text: |
           Who is left behind Lacy now? Only Neidlinger's bass. Waldron's piano has been out since the solo
-          began, and at 2:22 Jones drops out too, for one chorus. The music gets quieter but the beat holds
-          steady.
+          began, and at 2:22 Jones drops out too, staying out until the drum breaks at about 3:51. The music
+          gets quieter but the beat holds steady.
       - id: "piano-returns"
         t: 185.0
         title: "The piano comes back in"
@@ -90,9 +86,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who takes over at about 3:05? The piano comes back strongly for one chorus, and the analysis reads
-          it as Waldron's solo. It is not certain: the soprano's lane stays busy, so Lacy may still be playing
-          over the piano. Stryker (2022) hears Waldron understand Monk by instinct.
+          Who takes over at about 3:05? The piano lane comes back for one chorus, and the analysis reads it as
+          Waldron's solo. It is not certain: the horn lane stays busy too, and on this record the stem
+          separation often files the piano there. Stryker (2022) hears Waldron understand Monk by instinct.
       - id: "drums-and-bass-trade"
         t: 231.0
         title: "Drums and bass take turns"
@@ -105,14 +101,15 @@ tracks:
           this track. In Blue 7 the horn traded with the drums; here the horn steps aside.
       - id: "lacy-takes-the-bass-slot"
         t: 269.0
-        title: "Lacy cuts in on the bass"
+        title: "The bass hands over its figure"
         concepts: ["thematic-improvisation", "trading"]
         source: "literature"
         checked: false
         text: |
-          Whose four bars are these at 4:29? The bass's turn, by the pattern, but Lacy comes in there, ahead
-          of his next chorus. Stryker (2022) hears his second solo pick up the bass's figure and play with it,
-          with humour. Piano and drums come back at the next bar 1, at about 4:34.
+          Whose four bars are these at about 4:28? The bass's turn, by the pattern. The horn lane wakes here,
+          but its notes sit below the soprano's range, so this is probably still the bass. Piano and drums
+          come back at the next bar 1, at about 4:34, with Lacy's second solo, which Stryker (2022) hears pick
+          up the bass's figure and play with it, with humour.
       - id: "note-head-out"
         t: 318.5
         title: "The head returns, still fast"
@@ -165,7 +162,7 @@ tracks:
         text: |
           What changes at bar 17, about 0:40? The bridge starts. Its melody matches neither A section, and the
           A comes back at about 0:59. In 1960, two years after this session, Lacy wrote down a rule of Monk's:
-          the inside of the tune, the bridge, is what makes the outside sound good.
+          the inside of the tune, the bridge, is what makes the outside sound good (Lacy 1960).
       - id: "piano-steps-away"
         t: 78.86
         title: "The piano steps away"
@@ -197,8 +194,8 @@ tracks:
         text: |
           Where does the melody come back? Halfway through the chorus, at the bridge, about 3:16. The band
           skips the first two A sections and plays only the second half of the tune. The bass leads at first,
-          and the soprano returns strongly from about 3:25. The last four bars match the opening melody most
-          closely of anything in the track.
+          and the soprano returns strongly from about 3:25; in the last four bars, from about 3:45, the piano
+          takes the lead.
 
   - title: "Hornin' In"
     id: "hornin-in"
@@ -236,8 +233,9 @@ tracks:
         checked: false
         text: |
           What tune is this? Monk's 32-bar AABA in D-flat, which he recorded only once, in 1952 (Wikipedia).
-          It is one of four tunes on this record that nobody but Monk had recorded (Stryker 2022). Lacy states
-          it over piano, bass and drums at a steady 176 beats a minute.
+          Kelley (1999) writes that, except for Bye-Ya, nobody but Monk had recorded any tune on this record;
+          Stryker (2022) counts four. Lacy states it over piano, bass and drums at a steady 176 beats a
+          minute.
       - id: "two-choruses-no-piano"
         t: 54.42
         title: "Two choruses without piano"
@@ -255,9 +253,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who keeps time when Waldron's solo starts at about 2:21? Only Neidlinger's bass, and thinly. Jones's
-          drums stay out until about 2:35, then come back. The piano is read from its sound, short decaying
-          chords, because the stem separation files it under the wrong instrument.
+          Who keeps time when the next solo starts at about 2:21? Only Neidlinger's bass, and thinly. Jones's
+          drums stay out until about 2:41. The analysis reads this as Waldron's piano from its sound, short
+          decaying chords filed under the horn by the stem separation, so it is likely but not certain.
       - id: "tempo-leans-forward"
         t: 183.4
         title: "The tempo leans forward"
@@ -275,8 +273,9 @@ tracks:
         checked: false
         text: |
           How is this chorus shared? Lacy plays only its first 16 bars, from about 3:46. At the bridge, about
-          4:07, everyone else stops and Jones plays alone for eight bars. Citizen Jazz (2004) hears classic
-          stop-chorus breaks for Jones on this track. Iverson (2017) singles out Waldron and Jones here.
+          4:07, the soprano and bass stop and Jones's drums take over for eight bars, with the piano gone
+          after the first few. Citizen Jazz (2004) hears classic stop-chorus breaks for Jones on this track,
+          and Iverson (2017) singles out Waldron and Jones on it.
       - id: "bass-takes-last-a"
         t: 257.78
         title: "Then the bass alone"
@@ -292,7 +291,7 @@ tracks:
     id: "bye-ya"
     file: "04 Bye-Ya.mp3"
     duration: 281.2
-    summary: "A fast Monk tune written for a Latin groove: eight bars of bass first, then one chorus of Lacy, two of Waldron, one more of Lacy over the full band, the head again, and Jones's drums alone at the end."
+    summary: "A fast Monk tune written for a Latin groove: eight bars of bass, the head, one chorus of Lacy, two choruses that are probably Waldron's, one more of Lacy over the full band, the head again, and Jones's drums alone at the end."
     form:
       # evidence: Bass and drums only for 8 tracked bars, 0.8 → 11.02. Downbeat intervals are steady (median 1.31 s, no half-bar extras anywhere in the track).
       - {id: "form", kind: "vamp", start: 0.0, anchor: 0.8, anchorBy: "downbeat", source: "analysis", bars: 4, beatsPerBar: 4}
@@ -317,8 +316,8 @@ tracks:
         checked: false
         text: |
           Who plays before the tune starts? Neidlinger's bass, with the drums low behind it, for eight bars at
-          about 187 beats a minute. A vamp like this has no fixed length. Here it lasts eight bars. Piano and
-          soprano come in at about 0:10.
+          about 187 beats a minute. A vamp like this has no fixed length; here it lasts eight bars. The piano
+          comes in at about 0:10, and the soprano is steady from about 0:29.
       - id: "written-for-a-latin-groove"
         t: 11.02
         title: "A tune written for clave"
@@ -338,7 +337,7 @@ tracks:
         text: |
           What changes when the solo starts at about 0:53? Waldron stops for the first few bars, from about
           0:54 to 0:57, so the soprano opens over bass and drums. Lacy's line then covers a wider range than
-          in the head, with a long slide near 1:18. Stryker (2022) hears Lacy at his most talkative on this
+          in the head, reaching its top near 1:18. Stryker (2022) hears Lacy at his most talkative on this
           record.
       - id: "waldron-two-choruses"
         t: 95.3
@@ -347,10 +346,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who takes over at about 1:35? The long, bending soprano lines stop. Short, decaying notes take their
-          place: Waldron's piano, read from its sound, because the stem separation files it under the horn. He
-          plays two choruses, the longest solo on the track. The analysis infers this solo order from the
-          texture.
+          Who takes over at about 1:35? The soprano's long lines seem to stop, and the energy drops. The
+          analysis reads the next two choruses as Waldron's piano, filed under the horn by the stem
+          separation, which would make it the longest solo on the track. Citizen Jazz (2004) hears a dialogue
+          between piano and soprano on this track, so a trade cannot be ruled out.
       - id: "full-band-surges-back"
         t: 179.04
         title: "Everyone back, louder"
