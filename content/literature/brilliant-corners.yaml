@@ -25,7 +25,6 @@
   concepts:
   - blues
   - comping
-  - ballad
 - id: keepnews-1957-celeste
   source: keepnews-1957-brilliant
   page: back cover
@@ -84,7 +83,7 @@
   page: Jazz Review 1/1, PDF p. 22
   quote: I find the saxes ... needlessly harsh and out-of tune. Monk himself does not play anything that he had
     not already done somewhere earlier and much of it seems routine.
-  why: A dissenting view from 1958, given against the record's later reputation.
+  why: Schuller in 1958 found the saxophones harsh and out of tune, and Monk's own playing routine.
 - id: schuller-1958-bemsha
   source: schuller-1958-monk
   page: Jazz Review 1/1, PDF p. 22
@@ -97,7 +96,7 @@
 - id: schuller-1958-balue
   source: schuller-1958-monk
   page: Jazz Review 1/1, PDF p. 22
-  quote: piano, a strongly Monk-influenced Roliins solo, some overly busy Roach, and a clean highly expressive Pettiford
+  quote: a strongly Monk-influenced Rollins solo, some overly busy Roach, and a clean highly expressive Pettiford
     solo never quite jell into a unified performance.
   why: Hears Rollins's solo as built on Monk's style, and the parts of the blues as not fitting together.
   track: ba-lue-bolivar-ba-lues-are
@@ -108,7 +107,7 @@
   source: schuller-1958-monk
   page: Jazz Review 1/1, PDF p. 22
   quote: I found some of this set emotionally depressing (especially Pannonica)
-  why: A strongly negative reaction to Pannonica from the time of the record.
+  why: Schuller found Pannonica emotionally depressing.
   track: pannonica
   concepts:
   - ballad
@@ -121,13 +120,12 @@
 - id: goodwin-1958-two-tempos
   source: jazzjournal-1958-monk
   page: PDF p. 23
-  quote: '"Corners" is a strange-sounding tune which is played at two senarate tempos. The soloists—Sonny Rollins,
-    followed by Monk, Henry, and Max Roach—ali observe the same changes of pace during their improvised contributions.'
+  quote: '"Corners" is a strange-sounding tune which is played at two separate tempos. The soloists—Sonny Rollins,
+    followed by Monk, Henry, and Max Roach—all observe the same changes of pace during their improvised contributions.'
   why: Gives the solo order and says each solo keeps the tempo changes of the theme.
   track: brilliant-corners
   concepts:
   - chorus
-  - changes
   - pulse
 - id: goodwin-1958-roach
   source: jazzjournal-1958-monk
@@ -142,7 +140,7 @@
   page: PDF p. 23
   quote: Monk's stabbing solo here makes economic use of the keyboard, while Rollins blows with controlled force
     and vigour. Pettiford's big-toned bass solo is a real gem
-  why: Describes the three main solos on the blues.
+  why: Describes Monk's, Rollins's and Pettiford's solos on the blues.
   track: ba-lue-bolivar-ba-lues-are
   concepts:
   - blues
@@ -162,7 +160,8 @@
   page: PDF p. 23
   quote: '"Surrender" is a piano solo—unpredictable, absorbing ... entirely unlike any other version of the tune
     I''ve ever heard'
-  why: Hears the standard as unlike any other version of it.
+  why: Hears the standard as unlike any other version of it, though the review adds that Monk stays close to the
+    melody.
   track: i-surrender-dear
 - id: goodwin-1958-bemsha-order
   source: jazzjournal-1958-monk
@@ -191,7 +190,7 @@
   source: jazzjournal-1961-monk
   page: '33'
   quote: The blues track is fascinating, with solos all round, the honours going to Pettiford's bass work.
-  why: A second British critic also picks Pettiford's bass solo as the best on the blues.
+  why: Lascelles gives the honours on the blues to Pettiford's bass.
   track: ba-lue-bolivar-ba-lues-are
   concepts:
   - blues
@@ -234,7 +233,7 @@
   page: '13'
   quote: Can you give me, in one take, hopefully, a five-minute solo piano tune? Preferably a standard?" And that's
     how the last tune on "Brilliant Corners" got recorded
-  why: I Surrender Dear was a single take, made to fill the LP at the end of the session.
+  why: Keepnews asked Monk for a one-take solo standard to fill out the LP at the end of the session.
   track: i-surrender-dear
 - id: keepnews-2010-henry
   source: keepnews-2010-oralhistory
@@ -251,8 +250,6 @@
     Oscar Pettiford during the previous session.
   why: Tells why Paul Chambers, not Pettiford, plays bass on Bemsha Swing.
   track: bemsha-swing
-  concepts:
-  - walking-bass
 - id: levy-bc-form
   source: levy-2022-colossus
   quote: Unlike conventional thirty-two-bar forms, “Brilliant Corners” was twenty-two bars with unusual changes.
@@ -269,7 +266,7 @@
   source: levy-2022-colossus
   quote: On October 15, they returned to Reeves to record the album’s title track, “Brilliant Corners.” Though they
     recorded twenty-four takes, they never finished a single one.
-  why: Not one complete take of the title track exists.
+  why: In twenty-four takes the band never finished one.
   track: brilliant-corners
 - id: levy-bc-pettiford
   source: levy-2022-colossus
@@ -362,7 +359,7 @@
   source: levy-2022-colossus
   quote: “‘Can you give me, in one take hopefully, a five-minute solo piano tune? Preferably a standard?’” Monk
     whipped out a solo rendition of “I Surrender Dear,” and the session was complete.
-  why: The solo standard was a one-take fill for the LP's length.
+  why: Asked for a one-take solo standard to fill the LP, Monk played I Surrender Dear.
   track: i-surrender-dear
 - id: rosenthal-bc-solos
   source: rosenthal-1992-hardbop

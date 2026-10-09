@@ -18,7 +18,7 @@
   page: about
   quote: Abdul-Malik and Monk share a critical engagement with time - specifically in challenging its linear trajectory
     and offering sites and modes of synthesis and rupture instead.
-  why: The band's own reason for linking Monk to Abdul-Malik.
+  why: 'The album notes say Monk and Abdul-Malik shared a non-linear handling of time: fragments scattered and rearranged.'
 - id: dayan-2026-byeya-open
   source: dayan-2026-playmonk
   quote: Pianist Pat Thomas performs the Thelonious Monk standard “Bye-Ya” with a delicate approach, as Joel Grip
@@ -66,7 +66,7 @@
   source: dayan-2026-playmonk
   quote: Their reimagining of the standard feels like the deepest inversion of the modal vamping Coltrane and his
     quartet pioneered on “My Favorite Things,”
-  why: Compares the long middle of 'Round Midnight to Coltrane's modal vamps.
+  why: Dayan hears the track as an inversion of Coltrane's modal vamping on 'My Favorite Things', turned inward.
   track: round-midnight
   concepts:
   - modal
@@ -91,7 +91,7 @@
   quote: Wright tempers his caress of the familiar contours of "'Round Midnight" with distorted honks, shadowed
     by Grip's woozy arco asides and Gerbal's cymbal wash in a lovely intro, until a simple piano motif prompts momentum
     and a gradual loosening of the moorings.
-  why: Names the moment a piano motif ends the rubato intro and starts the motion.
+  why: Names the moment a simple piano motif ends the intro and sets the piece moving.
   track: round-midnight
   concepts:
   - ballad
@@ -203,12 +203,12 @@
   source: rosenstein-2026-playmonk
   quote: six pieces by Thelonious Monk, all but one of which he recorded in the late 1950s when Abdul-Malik was
     part of his group.
-  why: Links the choice of tunes to Abdul-Malik's years with Monk.
+  why: Five of the six tunes are ones Monk recorded in the late 1950s, while Abdul-Malik was in his group.
 - id: amn-2026-blocks
   source: amn-2026-playmonk
   quote: أحمد [Ahmed] uses ideas from these pieces, deconstructs them into building blocks, and rearranges the fragments
     into new works that can – through improvisation – be of any length.
-  why: Explains why the tracks run 20 to 30 minutes.
+  why: The band breaks each tune into fragments and rebuilds them into pieces that can run to any length.
   concepts:
   - thematic-improvisation
 - id: amn-2026-wall
@@ -253,7 +253,7 @@
 - id: kim-2024-gerbal
   source: kim-2024-ahmed
   quote: With Ahmed Abdul-Malik, it is the way he conceptualizes repetition and rhythm and fragments.
-  why: The drummer names the three things the band takes from Abdul-Malik.
+  why: 'The drummer names what drew him to Abdul-Malik: the way he thinks about repetition, rhythm and fragments.'
 - id: sharpe-2024-units
   source: sharpe-2024-giantbeauty
   quote: as they deconstruct the melody into short rhythmic units which they replicate until they have scant connection
@@ -265,20 +265,22 @@
   source: sharpe-2024-giantbeauty
   quote: It’s a communal practice in which there are no solos in the conventional sense, other than in sometimes
     unaccompanied preambles. Or perhaps they are all soloing all the time.
-  why: Explains the solo-free form; solo playing appears only in intros.
+  why: 'From Sharpe''s review of the earlier Giant Beauty: no conventional solos except in unaccompanied preambles.'
 - id: sharpe-2024-stuck
   source: sharpe-2024-giantbeauty
   quote: Wright and Thomas frequently lock into hammered riffs, especially on “Nights On Saturn,” the first night
     of the run. At times it suggests turntablism or a vinyl LP getting stuck, then jumping on and getting stuck
     again.
-  why: A picture of their riff-locking that also fits the Monk record.
+  why: 'From Sharpe''s review of the earlier Giant Beauty: Wright and Thomas lock into hammered riffs, like a record
+    getting stuck.'
   concepts:
   - vamp
 - id: sharpe-2024-dna
   source: sharpe-2024-giantbeauty
   quote: Each rendition retains some of the original DNA, haunting the improvisations. Just when the tension reaches
     unbearable levels, they can drop back into syncopated cadences reminding of the starting point.
-  why: Tells the listener the tune comes back at peaks of tension.
+  why: 'From Sharpe''s review of the earlier Giant Beauty: each version keeps traces of the tune and can drop back
+    to it when tension peaks.'
   concepts:
   - head
 - id: sharpe-2024-oto

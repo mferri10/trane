@@ -26,7 +26,7 @@
   source: stryker-2022-lacy
   quote: Wilbur Ware was supposed to be on the date, but when he didn’t show for the rehearsal, Lacy called his
     former colleague.
-  why: Neidlinger was a late replacement for Monk's own bassist Wilbur Ware.
+  why: Wilbur Ware was booked for the date; when he missed the rehearsal, Lacy called Neidlinger, his former bandmate.
 - id: stryker-2022-lacy-tone
   source: stryker-2022-lacy
   quote: His tone is broader, warmer, balancing a reedy expressiveness with the brassy punch of a trumpet. He’s
@@ -62,20 +62,23 @@
   quote: At this early stage the sly inscrutability that might be regarded as a mark of their shared work is less
     entrenched than it was destined to be, as exemplified by Let’s Call This, which for all of its relative “straightness”
     still comes with hallmarks of distinction.
-  why: The first Lacy–Waldron meeting on record, still fairly straight, before their long duo partnership.
+  why: 'Jones hears the sly style of Lacy and Waldron''s later work only in early form here: ''Let''s Call This''
+    is fairly straight but still distinctive.'
   track: let-s-call-this
 - id: reney-2012-lacy-fit
   source: reney-2012-lacy
   quote: When I found the music of Monk I finally found music that fit that horn. Every one of his tunes fit it
     perfectly, so I started really studying his music but I also studied the songs of Webern because that also fit
     my horn.
-  why: 'Lacy (to Mel Martin, 1991): Monk''s tunes solved the problem of what to play on soprano.'
+  why: 'Lacy in a 1991 interview with Mel Martin, quoted by Reney: Monk''s tunes solved the problem of what to play
+    on soprano.'
 - id: reney-2012-lacy-containers
   source: reney-2012-lacy
   quote: What Monk had was the appropriate containers. He wrote the lines that made the guys sound good and that
     they liked to play. ... You could play them over and over again, even just the heads. You could play them badly
     and they sounded good!
-  why: Lacy on why Monk's heads give improvisers a frame that holds together.
+  why: 'Lacy to Mel Martin, quoted by Reney: Monk''s heads were ''appropriate containers'' that make players sound
+    good, even when they play badly.'
   concepts:
   - head
 - id: reney-2012-lacy-copy
@@ -94,23 +97,26 @@
   source: kelley-1999-monastery
   quote: To prepare for the album, Lacy learned about thirty Monk tunes and “listened to Monk’s records hundreds
     of times.”
-  why: 'How Lacy prepared: he learned the tunes by playing Monk''s records over and over.'
+  why: 'Per Gitler''s liner notes, cited by Kelley: Lacy learned about thirty Monk tunes and listened to Monk''s
+    records hundreds of times.'
 - id: kelley-1999-monastery-monkheard
   source: kelley-1999-monastery
   quote: If Monk heard Lacy’s album, he certainly did not give any indication of it.
-  why: Monk's biographer doubts Monk ever responded to the record.
+  why: Kelley says Monk gave no sign of having heard the record (Reney says Monk liked it); Monk still hired Lacy
+    later.
 - id: kelley-1999-monastery-gitler
   source: kelley-1999-monastery
   quote: The inner strength of songs like Ask Me Now and Reflections demonstrates that it is not slow tempos and
     lower decibels which necessarily indicate an effeminate performance.
-  why: Ira Gitler's original liner notes, quoted by Kelley, on the strength of the two ballads.
+  why: 'Ira Gitler''s 1958 liner notes, quoted by Kelley: the ballads prove strength in gendered terms (''effeminate''),
+    a framing Kelley questions.'
   concepts:
   - ballad
 - id: kelley-1999-monastery-melody
   source: kelley-1999-monastery
   quote: playing with Monk had taught him “to try to get more with the melody, to have what I play relate to the
     melody, to get inside a song”
-  why: 'Lacy in 1961: working with Monk taught him to build solos on the melody.'
+  why: 'Lacy in 1961, quoted by Kelley: playing with Monk taught him to make what he plays relate to the melody.'
   concepts:
   - thematic-improvisation
 - id: davidson-1974-lacy-repertoire
@@ -123,14 +129,15 @@
   source: davidson-1974-lacy
   quote: We played them very strictly, especially at first we didn't dare deviate at all. We improvised right on
     the structures whether there were five bars or seven bars or funny keys or everything.
-  why: 'Lacy''s early method with Monk tunes: solo strictly on the written form and changes.'
+  why: 'Lacy on his 1960s Monk quartet with Roswell Rudd: at first they improvised strictly on each tune''s structure,
+    odd bar counts included.'
   concepts:
   - changes
 - id: davidson-1974-lacy-level
   source: davidson-1974-lacy
   quote: It was wonderful to play with him, but I never felt that I was on that level. I couldn't relax enough to
     play well.
-  why: Lacy on his sixteen weeks in Monk's band in 1960.
+  why: 'Lacy on his sixteen-week job in Monk''s band: he never felt he was on Monk''s level.'
 - id: litweiler-1984-freedom-lacy
   source: litweiler-1984-freedom
   page: '241'
@@ -145,7 +152,8 @@
     work of such later postmodernists as Anthony Braxton, David Murray, and John Zorn, including a blending of a
     progressive aesthetic with an interest in celebrating past stylists (most notably Thelonious Monk, in Lacy’s
     case)
-  why: Gioia sees Lacy's mix of avant-garde playing and Monk tribute as a model for later players.
+  why: Gioia hears in Lacy's 1960s–70s work, progressive playing joined to celebrating Monk, an early sign of later
+    postmodernists like Braxton, Murray and Zorn.
 - id: levy-2022-colossus-askmenow
   source: levy-2022-colossus
   page: Chapter 23
