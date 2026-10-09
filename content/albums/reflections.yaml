@@ -97,7 +97,7 @@ tracks:
         checked: false
         text: |
           Who trades fours here? Not the horn. Lacy and the piano stop, and Jones and Neidlinger take turns,
-          four bars each, for one chorus. Citizen Jazz (2004) hears classic stop-chorus breaks for Jones on
+          four bars each, for one chorus. Hatteau (2004) hears classic stop-chorus breaks for Jones on
           this track. In Blue 7 the horn traded with the drums; here the horn steps aside.
       - id: "lacy-takes-the-bass-slot"
         t: 269.0
@@ -150,7 +150,7 @@ tracks:
         checked: false
         text: |
           How slow is this ballad? About 97 beats a minute, so one pass through Monk's 32-bar AABA form takes
-          about 78 seconds. Lacy plays the melody on soprano over piano, bass and drums. Citizen Jazz (2004)
+          about 78 seconds. Lacy plays the melody on soprano over piano, bass and drums. Hatteau (2004)
           hears it as gentle but still swinging. Ira Gitler's liner notes heard "inner strength" in it, slow
           and quiet as it is (quoted in Kelley 1999).
       - id: "bridge-inside"
@@ -245,7 +245,7 @@ tracks:
         text: |
           What's missing behind Lacy's solo? The piano. Waldron lays out from about 0:56 for two full
           choruses, so soprano, bass and drums carry the 32-bar form alone. He comes back for only a few bars,
-          near 2:08. Citizen Jazz (2004) hears long, winding phrases from Lacy on this track.
+          near 2:08. Hatteau (2004) hears long, winding phrases from Lacy on this track.
       - id: "piano-drums-out"
         t: 140.6
         title: "Piano solo, drums out"
@@ -274,7 +274,7 @@ tracks:
         text: |
           How is this chorus shared? Lacy plays only its first 16 bars, from about 3:46. At the bridge, about
           4:07, the soprano and bass stop and Jones's drums take over for eight bars, with the piano gone
-          after the first few. Citizen Jazz (2004) hears classic stop-chorus breaks for Jones on this track,
+          after the first few. Hatteau (2004) hears classic stop-chorus breaks for Jones on this track,
           and Iverson (2017) singles out Waldron and Jones on it.
       - id: "bass-takes-last-a"
         t: 257.78
@@ -348,7 +348,7 @@ tracks:
         text: |
           Who takes over at about 1:35? The soprano's long lines seem to stop, and the energy drops. The
           analysis reads the next two choruses as Waldron's piano, filed under the horn by the stem
-          separation, which would make it the longest solo on the track. Citizen Jazz (2004) hears a dialogue
+          separation, which would make it the longest solo on the track. Hatteau (2004) hears a dialogue
           between piano and soprano on this track, so a trade cannot be ruled out.
       - id: "full-band-surges-back"
         t: 179.04
@@ -376,7 +376,7 @@ tracks:
     id: "let-s-call-this"
     file: "05 Let's Call This.mp3"
     duration: 437.9
-    summary: "Monk's AABA tune on chords close to Honeysuckle Rose: hear the head, two choruses of Lacy, one of Neidlinger's bass, two of Waldron, a chorus of fours with Jones, and the head again."
+    summary: "Monk's AABA tune on chords close to Honeysuckle Rose: the head, two choruses of Lacy, one that is probably Neidlinger's bass, two that are probably Waldron's, a chorus of fours between Lacy and Jones, and the head again."
     form:
       # evidence: digest 0–6 s: drums alone (drums stem −16…−30 dB), pulse 0.19 → 0.94; two short stabs in the guitar stem at about 3.5 and 4.5 s; bass stem silent until 7.0 s. In tempo but only about 4 bars long and without bass, so no grid.
       - {id: "form", kind: "break", start: 0.0, source: "analysis"}
@@ -411,8 +411,8 @@ tracks:
         checked: false
         text: |
           What sits under this melody? Monk's 32-bar AABA tune runs on chords very like those of Honeysuckle
-          Rose (Wikipedia). In the analysis the A sections match each other, and the bridge does not. Jones
-          plays alone for the first seven seconds, then bass and soprano come in together.
+          Rose (Wikipedia). In the analysis the A sections match each other, and the bridge does not. Elvin
+          Jones's drums open alone; after two short stabs, bass and the tune come in together at about 0:07.
       - id: "straight-not-plain"
         t: 58.2
         title: "Straight, but not plain"
@@ -420,9 +420,9 @@ tracks:
         source: "literature"
         checked: false
         text: |
-          How strange does Lacy get here? Jones (2024) hears this track as fairly straight next to the sly
-          style Lacy and Waldron later shared, but still distinctive. Lacy solos for two choruses of 32 bars,
-          about 54 seconds each. Waldron drops chords behind him in short bursts.
+          How strange does Lacy get here? The critic Nic Jones (2024) hears this track as fairly straight next
+          to the sly style Lacy and Waldron later shared, but still distinctive. Lacy solos for two choruses
+          of 32 bars, about 54 seconds each. Behind him the piano comes and goes in short stretches.
       - id: "bass-takes-a-chorus"
         t: 166.96
         title: "The bass steps to the front"
@@ -430,19 +430,19 @@ tracks:
         source: "literature"
         checked: false
         text: |
-          Who leads at about 2:47? Neidlinger. The soprano stops and the drums drop out, so the bass stands in
-          front for one chorus while Waldron comps in short blocks. Hatteau (2004) hears in this track the
-          breadth of Neidlinger's sound and his melodic sense.
+          Who leads at about 2:47? Probably Neidlinger, for one chorus. In the analysis the soprano stops, the
+          drums fall back and the bass is at its loudest, with the piano coming in and out behind it. Hatteau
+          (2004) hears in this track the breadth of Neidlinger's sound and his melodic sense.
       - id: "struck-not-bent"
         t: 219.78
-        title: "Struck notes replace bent ones"
+        title: "The piano takes the horn's place"
         concepts: ["rhythm-section", "chorus"]
         source: "analysis"
         checked: false
         text: |
-          Who plays at about 3:40? Waldron, for two choruses. The analysis reads him from the sound: short,
-          decaying notes in place of the soprano's long, bending lines, while the soprano's own stem stays
-          silent. The stem separation files his piano with the horn, and Jones comes back in softly.
+          Who plays at about 3:40? Probably Waldron, for two choruses. In the analysis the soprano's own stem
+          stays silent while the horn lane plays on; the stem separation files his piano with the horn, so
+          this is likely, not certain. Jones's drums come back in.
       - id: "lacy-jones-fours"
         t: 325.84
         title: "Lacy and Jones swap fours"
@@ -468,7 +468,7 @@ tracks:
     id: "ask-me-now"
     file: "06 Ask Me Now.mp3"
     duration: 296.8
-    summary: "Monk's ballad in three choruses: Lacy plays the melody, Waldron takes a whole chorus while the soprano rests, then Lacy solos up high and keeps the melody for the last eight bars."
+    summary: "Monk's ballad in three choruses: Lacy plays the melody, probably Waldron takes a whole chorus while the soprano rests, then Lacy solos up high and returns to the melody only for the last eight bars."
     form:
       # evidence: Chorus length comes from the track's own repeat. Mix chroma at 0.5 s frames peaks at a lag of 91 s (0.15), 23 s (0.15) and 46 s: chorus, A section and half chorus. Beat-synced chroma over the gap-filled beat list matches at exactly 128 beats (chorus 2) and 256 beats (chorus 3) in every 4-bar window of chorus 1, which is 32 bars at 4 tracked beats per bar, so the 32-bar AABA lead sheet holds. The tracker counts quarters (~85 bpm, bar ≈ 2.83 s), not eighths: at eighths the chorus would be 16 bars, which no source supports. Bar 1 is the horn entry and tracked downbeat 11.92. Melodic A1↔A2↔A3 repeats land on bars 9 and 25. The bar-1 chroma of all three choruses lacks D-flat (B/C/G on top), while the intro is D-flat-centred, which agrees with Iverson. barTimes = every 4th beat after filling 13 dropped beats (e.g. 4.14, 107.36, 110.13, 114.24, 115.61, 123.78, 125.18, 129.31, 138.86, 140.22) and dropping the doubled beats 40.8/54.28. Every bar time is a real tracked beat. The tracker's downbeat list adds half-bar downbeats at 79.78–99.7, 112–119, 132–149, 176–179, 196–207 and 279–285, so barTimes are needed
       - {id: "form", kind: "chorus", start: 11.92, anchor: 11.92, anchorBy: "repeat", source: "analysis", name: "Ask Me Now", key: "D-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, before: "Waldron's piano intro (4 bars)", barTimes: [11.92, 14.72, 17.5, 20.32, 23.14, 26.0, 28.84, 31.66, 34.5, 37.34, 40.16, 43.0, 45.84, 48.72, 51.54, 54.28, 57.12, 59.96, 62.76, 65.54, 68.32, 71.16, 74.06, 76.96, 79.78, 82.64, 85.46, 88.3, 91.1, 93.94, 96.82, 99.7]}
@@ -503,9 +503,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who carries the second chorus, from about 1:42? Waldron, out in front for all 32 bars. The soprano's
-          own stem stays silent until about 3:16, and the sound turns to short, decaying strokes and rising
-          runs. Jones plays a little louder behind him.
+          Who carries the second chorus, from about 1:42? Probably Waldron, out in front for all 32 bars. The
+          soprano's own stem stays silent until about 3:18, and the stem separation files the piano in the
+          horn lane, so this is likely, not certain. Jones plays a little louder behind him.
       - id: "lacy-two-bars-in"
         t: 196.26
         title: "Lacy comes in two bars late"
@@ -513,9 +513,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          When does the soprano come back? Not on bar 1 of the third chorus, at about 3:11, but two bars
-          later, at about 3:16, with a bent note. From there Lacy improvises instead of playing the melody.
-          Hatteau (2004) hears a solo in the high register that adds tension to a lyrical reading.
+          When does the soprano come back? Not on bar 1 of the third chorus, at about 3:11, but in the
+          analysis two or three bars later, at about 3:18. From there Lacy improvises instead of playing the
+          melody. Hatteau (2004) hears a solo in the high register that adds tension to a lyrical reading.
       - id: "melody-last-eight"
         t: 257.82
         title: "The melody waits until the end"
@@ -523,9 +523,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Where is the melody now? Back only for the last eight bars, from about 4:18. In the analysis Lacy's
-          notes here match the head's last A section, while his A sections and bridge before it do not. In
-          Reflections the melody returned at the bridge. Here it waits for the very end.
+          Where is the melody now? Back only for the last eight bars, from about 4:18. In the analysis the
+          sound here matches the head's last A section far more closely than anything earlier in this chorus.
+          In Reflections the melody returned at the bridge; here it waits for the very end.
       - id: "slow-ending"
         t: 277.0
         title: "The bass stops, the beat slows"
@@ -533,8 +533,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          How does it end? Lacy's last phrase stops at about 4:37, the bass drops out, and piano and drums
-          carry on as the beat slows. A final chord rings from about 4:44 until the sound fades near 4:52.
+          How does it end? Lacy's last phrase stops at about 4:37 and the bass drops out for a few seconds,
+          while piano and drums carry on as the beat slows. A final chord, with the bass back under it, rings
+          from about 4:44 until the sound fades near 4:52.
 
   - title: "Skippy"
     id: "skippy"
@@ -566,10 +567,10 @@ tracks:
         source: "literature"
         checked: false
         text: |
-          Where is home in this tune? Out of sight. Monk built Skippy's 32 bars from dominant chords that
-          never stop moving, and only the last four bars settle in A-flat (Wikipedia). Stern (2015) hears
-          Monk's reworking of Tea for Two under it. Monk recorded it only once, in 1952, and Iverson (2017)
-          says players once thought it close to impossible.
+          Where is home in this tune? Out of sight: Skippy's 32 bars cycle through dominant chords, and only
+          the last four settle in A-flat (Wikipedia). Stern (2015) hears Monk's reworking of Tea for Two under
+          it. Monk recorded it only once, in 1952 (Wikipedia), and Iverson (2017) says it was once thought
+          close to impossible.
       - id: "the-bass-sits-out-the-dash"
         t: 24.0
         title: "The bass sits out the dash"
@@ -589,20 +590,20 @@ tracks:
         checked: false
         text: |
           How fast is this? One 32-bar chorus takes about 29 seconds, near 263 beats a minute, and the band
-          creeps up to about 272. No other tune on this record goes so fast, and Citizen Jazz (2004) hears it
-          played faster than Monk's original. Lacy solos for three choruses. He starts with the bass and piano
+          creeps up to about 272. No other tune on this record goes so fast, and Hatteau (2004) hears it
+          played faster than Monk's original. Lacy solos for three choruses, starting with the bass and piano
           still out.
       - id: "quick-lines-no-soprano"
         t: 116.05
-        title: "Quick lines, and no soprano"
+        title: "No soprano for three choruses"
         concepts: ["chorus", "walking-bass"]
         source: "analysis"
         checked: false
         text: |
-          Who solos from about 1:56? Probably Waldron, for three choruses. The soprano's own stem goes silent
-          until about 3:21, and the sound turns to quick single lines in the middle register over Neidlinger's
-          walking bass. Citizen Jazz (2004) hears Waldron play like Bud Powell on this track. The stem
-          separation mixes his piano with the soprano, so this is likely, not certain.
+          Who solos from about 1:56? Probably Waldron, for three choruses, over Neidlinger's walking bass. The
+          soprano's own stem goes silent until about 3:21, but the stem separation mixes his piano with the
+          soprano, so this is likely, not certain. Hatteau (2004) hears Waldron play like Bud Powell on this
+          track.
       - id: "lacy-and-jones-swap-eights"
         t: 200.7
         title: "Lacy and Jones swap eights"
@@ -610,9 +611,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who answers Lacy when he comes back at about 3:21? Jones alone. For one chorus they trade eight bars
-          each: soprano with bass and drums, then drums with everyone else stopped. Jones's turns start at
-          about 3:28 and 3:42. In Let's Call This the turns were four bars. Citizen Jazz (2004) hears classic
+          Who answers Lacy when he comes back at about 3:21? Jones alone: for one chorus they trade eight bars
+          each, soprano with bass and drums, then drums with everyone else stopped. Jones's turns start at
+          about 3:28 and 3:42; in Let's Call This the turns were four bars. Hatteau (2004) hears classic
           stop-chorus breaks for Jones on this track.
       - id: "the-head-and-the-dash-again"
         t: 229.0
