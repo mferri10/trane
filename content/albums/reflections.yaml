@@ -536,7 +536,91 @@ tracks:
           How does it end? Lacy's last phrase stops at about 4:37, the bass drops out, and piano and drums
           carry on as the beat slows. A final chord rings from about 4:44 until the sound fades near 4:52.
 
-  - title: Skippy
-    id: skippy
-    file: 07 Skippy.mp3
+  - title: "Skippy"
+    id: "skippy"
+    file: "07 Skippy.mp3"
     duration: 261.9
+    summary: "Monk's hidden-key tune at the fastest tempo on the record: the head, three choruses of Lacy, three that are probably Waldron's, a chorus of eights between Lacy and Jones, and the head again."
+    form:
+      # evidence: first downbeat 0.3. Chorus length checked against the head: mix and bass chroma self-similarity peaks at 29.4–29.6 s lag early in the track and at 28.1–28.3 s from 110 s on (bass 0.43–0.64). That is 32 bars at the tracked beat (0.22–0.23 s), not 16. Chorus starts, chained by bass-chroma repeat and by 128-beat counts, agree within 0.25 s: 0.3, 29.5, 58.6, 87.3, 116.05, 144.4, 172.5, 200.7, 229.0. That gives 8 choruses before the head out, and the head out is one chorus ending about 257.3
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.3, anchorBy: "repeat", source: "analysis", name: "Skippy", key: "A-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [0.3, 1.21, 2.12, 3.04, 3.95, 4.86, 5.77, 6.69, 7.6, 8.51, 9.43, 10.34, 11.25, 12.16, 13.08, 13.99, 14.9, 15.81, 16.73, 17.64, 18.55, 19.46, 20.38, 21.29, 22.2, 23.11, 24.02, 24.94, 25.85, 26.76, 27.68, 28.59]}
+      # evidence: bass-chroma repeat 29.6 and beat count 29.72. The tracked downbeat 29.42 sits in a cluster of extra beats (28.96, 29.28, 29.42). Three choruses: 29.5, 58.6 (repeat 58.5, count 58.68, downbeat 58.44), 87.3 (repeat 87.2, count 87.46, downbeat 87.02)
+      - {id: "form-lacy", kind: "chorus", start: 29.5, anchor: 29.5, anchorBy: "repeat", source: "analysis", barTimes: [29.5, 30.41, 31.32, 32.23, 33.14, 34.05, 34.96, 35.87, 36.77, 37.68, 38.59, 39.5, 40.41, 41.32, 42.23, 43.14, 44.05, 44.96, 45.87, 46.78, 47.69, 48.6, 49.51, 50.42, 51.33, 52.23, 53.14, 54.05, 54.96, 55.87, 56.78, 57.69, 58.6, 59.5, 60.39, 61.29, 62.19, 63.08, 63.98, 64.88, 65.78, 66.67, 67.57, 68.47, 69.36, 70.26, 71.16, 72.05, 72.95, 73.85, 74.74, 75.64, 76.54, 77.43, 78.33, 79.23, 80.12, 81.02, 81.92, 82.82, 83.71, 84.61, 85.51, 86.4, 87.3, 88.2, 89.1, 90.0, 90.89, 91.79, 92.69, 93.59, 94.49, 95.39, 96.28, 97.18, 98.08, 98.98, 99.88, 100.78, 101.67, 102.57, 103.47, 104.37, 105.27, 106.17, 107.07, 107.96, 108.86, 109.76, 110.66, 111.56, 112.46, 113.35, 114.25, 115.15]}
+      # evidence: bass-chroma repeat 116.05 (template 116.24) and beat count 116.04. The tracked downbeats are 115.62 and 116.5, half a bar either side. Next choruses: 144.4 (count 144.42) and 172.5 (repeat 172.45, count 172.54)
+      - {id: "form-waldron", kind: "chorus", start: 116.05, anchor: 116.05, anchorBy: "repeat", source: "analysis", barTimes: [116.05, 116.94, 117.82, 118.71, 119.59, 120.48, 121.37, 122.25, 123.14, 124.02, 124.91, 125.8, 126.68, 127.57, 128.45, 129.34, 130.22, 131.11, 132.0, 132.88, 133.77, 134.65, 135.54, 136.43, 137.31, 138.2, 139.08, 139.97, 140.86, 141.74, 142.63, 143.51, 144.4, 145.28, 146.16, 147.03, 147.91, 148.79, 149.67, 150.55, 151.43, 152.3, 153.18, 154.06, 154.94, 155.82, 156.69, 157.57, 158.45, 159.33, 160.21, 161.08, 161.96, 162.84, 163.72, 164.6, 165.47, 166.35, 167.23, 168.11, 168.99, 169.87, 170.74, 171.62, 172.5, 173.38, 174.26, 175.14, 176.03, 176.91, 177.79, 178.67, 179.55, 180.43, 181.31, 182.19, 183.07, 183.96, 184.84, 185.72, 186.6, 187.48, 188.36, 189.24, 190.12, 191.01, 191.89, 192.77, 193.65, 194.53, 195.41, 196.29, 197.17, 198.06, 198.94, 199.82]}
+      # evidence: beat count 200.72, exactly 3 choruses after 116.05 at 28.2 s, and two choruses before the head out by chroma. The eight-bar soprano and drum blocks start at 201.0, 208.5, 215.0 and 222.5, on bars 1, 9, 17 and 25 of this grid. Tracked downbeats 200.28 and 201.18 are half a bar either side
+      - {id: "form-trades", kind: "chorus", start: 200.7, anchor: 200.7, anchorBy: "repeat", source: "analysis", barTimes: [200.7, 201.58, 202.47, 203.35, 204.24, 205.12, 206.01, 206.89, 207.77, 208.66, 209.54, 210.43, 211.31, 212.2, 213.08, 213.97, 214.85, 215.73, 216.62, 217.5, 218.39, 219.27, 220.16, 221.04, 221.93, 222.81, 223.69, 224.58, 225.46, 226.35, 227.23, 228.12]}
+      # evidence: chroma repeat of the head-in, lag about 228.6 s (0.3 → 228.9 on the bass template, 230.5 → 2.07 on mix), plus beat count 229.18. Downbeats 228.5 and 229.38 straddle it. One chorus: 28.3 s, ending about 257.3; the last tracked beat is 257.36
+      - {id: "form-out", kind: "chorus", start: 229.0, anchor: 229.0, anchorBy: "repeat", source: "analysis", barTimes: [229.0, 229.88, 230.77, 231.65, 232.54, 233.42, 234.31, 235.19, 236.07, 236.96, 237.84, 238.73, 239.61, 240.5, 241.38, 242.27, 243.15, 244.03, 244.92, 245.8, 246.69, 247.57, 248.46, 249.34, 250.23, 251.11, 251.99, 252.88, 253.76, 254.65, 255.53, 256.42]}
+    sections:
+      - {id: "head", start: 0.3, label: "Head", kind: "head", source: "analysis"}
+      - {id: "lacy", start: 29.5, label: "Lacy", kind: "sax", source: "analysis"}
+      - {id: "waldron", start: 116.05, label: "Waldron", kind: "piano", source: "analysis"}
+      - {id: "trades", start: 200.7, label: "Lacy and Jones trade eights", kind: "drums", source: "analysis"}
+      - {id: "head-out", start: 229.0, label: "Head out", kind: "head", source: "analysis"}
+    notes:
+      - id: "home-stays-hidden"
+        t: 0.3
+        title: "Home stays hidden until the end"
+        concepts: ["head", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          Where is home in this tune? Out of sight. Monk built Skippy's 32 bars from dominant chords that
+          never stop moving, and only the last four bars settle in A-flat (Wikipedia). Stern (2015) hears
+          Monk's reworking of Tea for Two under it. Monk recorded it only once, in 1952, and Iverson (2017)
+          says players once thought it close to impossible.
+      - id: "the-bass-sits-out-the-dash"
+        t: 24.0
+        title: "The bass sits out the dash"
+        concepts: ["rhythm-section", "changes"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens in the tune's last eight bars? Stern (2015) calls them a mad dash to the finish, with a
+          new chord on every beat. Here the bass stops at about 0:24 and the piano soon after, so the melody
+          races over the drums. The gap runs on into Lacy's solo, and the band is whole again only at about
+          0:35.
+      - id: "fastest-on-the-record"
+        t: 29.5
+        title: "The fastest tempo on the record"
+        concepts: ["chorus", "accelerando"]
+        source: "analysis"
+        checked: false
+        text: |
+          How fast is this? One 32-bar chorus takes about 29 seconds, near 263 beats a minute, and the band
+          creeps up to about 272. No other tune on this record goes so fast, and Citizen Jazz (2004) hears it
+          played faster than Monk's original. Lacy solos for three choruses. He starts with the bass and piano
+          still out.
+      - id: "quick-lines-no-soprano"
+        t: 116.05
+        title: "Quick lines, and no soprano"
+        concepts: ["chorus", "walking-bass"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who solos from about 1:56? Probably Waldron, for three choruses. The soprano's own stem goes silent
+          until about 3:21, and the sound turns to quick single lines in the middle register over Neidlinger's
+          walking bass. Citizen Jazz (2004) hears Waldron play like Bud Powell on this track. The stem
+          separation mixes his piano with the soprano, so this is likely, not certain.
+      - id: "lacy-and-jones-swap-eights"
+        t: 200.7
+        title: "Lacy and Jones swap eights"
+        concepts: ["trading", "break"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who answers Lacy when he comes back at about 3:21? Jones alone. For one chorus they trade eight bars
+          each: soprano with bass and drums, then drums with everyone else stopped. Jones's turns start at
+          about 3:28 and 3:42. In Let's Call This the turns were four bars. Citizen Jazz (2004) hears classic
+          stop-chorus breaks for Jones on this track.
+      - id: "the-head-and-the-dash-again"
+        t: 229.0
+        title: "The head, and the dash again"
+        concepts: ["head", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this the opening tune again? Yes: in the analysis its chords line up with the opening's. In the
+          last eight bars, from about 4:10, the bass drops out again, as it did at about 0:24. The last four
+          bars bring the home key at last (Wikipedia), and the sound stops at about 4:18.
