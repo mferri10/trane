@@ -253,6 +253,10 @@ button { font: inherit; color: inherit; }
 .bar.cur .beats i.on { background: var(--accent); }
 .bar.landmark .bn::after { content: " ·"; color: var(--k-sax); }
 .grid.idle { opacity: .45; }
+.grid.rows { display: flex; flex-direction: column; }
+.grid-row { display: grid; gap: 6px; }
+.grid.nogrid { display: flex; flex-direction: column; gap: 4px; border: 1.5px dashed var(--faint); border-radius: 4px; padding: 12px; color: var(--muted); }
+.grid.nogrid b { font: 600 15px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 .grid-note { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .click-toggle { display: inline-flex; align-items: center; gap: 8px; }
 

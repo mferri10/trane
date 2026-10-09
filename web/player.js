@@ -1,9 +1,9 @@
 // The one player. It owns the only <audio> element, the Media Session, the click track
 // and the now-playing state. Views ask it to play; they never create their own Audio.
 
-import { store } from "./util.js";
+import { store, upperBound } from "./util.js";
 import { album, analysis } from "./data.js";
-import { barStarts, gridPos } from "./viz.js";
+import { GRID_KINDS, spanAt, spanBars, gridPos } from "./viz.js";
 
 const audio = new Audio();
 audio.preload = "metadata";
@@ -47,7 +47,7 @@ export function blip(accent) {
 }
 
 let clickOn = store.get("trane-click") === "1";
-let grid = null; // {form, starts} for the loaded track, or null
+let grid = null; // {spans, grids, beats, downbeats, meter} for the loaded track, or null
 let lastPos = null;
 
 export const click = {
@@ -55,19 +55,37 @@ export const click = {
   set(on) { clickOn = on; store.set("trane-click", on ? "1" : "0"); if (on) blip(true); },
 };
 
-/** Recompute bar starts after Edit mode moves the anchor or beats per bar. */
-export function regrid(form) {
-  if (grid && form) { grid.form = form; grid.starts = barStarts(form, grid.beats, grid.downbeats, grid.meter); }
+/** Recompute bar starts after Edit mode moves a span's anchor or beats per bar. The spans are the album's
+ * own objects, so the edit is already in them. */
+export function regrid() {
+  if (grid) grid.grids = spanBars(grid.spans, grid.beats, grid.downbeats, grid.meter);
   lastPos = null;
 }
 
 async function loadGrid(albumId, trackId, t) {
   grid = null;
-  if (!t?.form) return;
+  if (!t?.form?.length) return;
   try {
     const an = await analysis(albumId, trackId);
-    if (state.album === albumId && state.track === trackId) grid = { form: t.form, beats: an.beats, downbeats: an.downbeats ?? [], meter: an.meter, starts: barStarts(t.form, an.beats, an.downbeats, an.meter) };
+    if (state.album === albumId && state.track === trackId) {
+      grid = { spans: t.form, beats: an.beats, downbeats: an.downbeats ?? [], meter: an.meter };
+      regrid();
+    }
   } catch {}
+}
+
+/** Where the click is at time t: "<span>:<bar>:<beat>" with an accent on bar 1, a plain beat in a break, or
+ * null (before the form, free time, rubato). */
+function clickAt(t) {
+  const s = spanAt(grid.spans, t);
+  if (!s || t < s.start) return null;
+  if (GRID_KINDS.includes(s.kind)) {
+    const g = grid.grids.find((x) => x.span === s);
+    const pos = g && gridPos(g.starts, s, t);
+    return pos && { key: `${s.id}:${pos.bar}:${pos.beat}`, accent: pos.beat === 0 };
+  }
+  if (s.kind === "break") return { key: `${s.id}:${upperBound(grid.beats, t)}`, accent: false };
+  return null;
 }
 
 /* ---------------- loading and playing ---------------- */
@@ -164,10 +182,10 @@ function frame() {
     const t = audio.currentTime;
     if (state.clip && t >= state.clip.end) next();
     if (grid) {
-      const pos = gridPos(grid.starts, grid.form, t);
-      const k = pos ? `${pos.bar}:${pos.beat}` : "idle";
+      const c = clickAt(t);
+      const k = c ? c.key : "idle";
       if (k !== lastPos) {
-        if (clickOn && pos && lastPos && lastPos !== "idle") blip(pos.beat === 0);
+        if (clickOn && c && lastPos && lastPos !== "idle") blip(c.accent);
         lastPos = k;
       }
     }

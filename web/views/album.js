@@ -27,7 +27,7 @@ export function tracksHTML(a) {
   return `<ul class="tracks">${a.tracks.map((t, i) => `
       <li><a href="#/album/${a.id}/${t.id}">
         <span class="n">${i + 1}</span><span class="t">${esc(t.title)}</span>
-        <span class="badges">${t.form ? `<span class="badge">${esc(t.form.name)}</span>` : ""}<span class="badge">${t.notes.length} notes</span></span>
+        <span class="badges">${t.form[0]?.name ? `<span class="badge">${esc(t.form[0].name)}</span>` : ""}<span class="badge">${t.notes.length} notes</span></span>
         <span class="s">${esc(t.summary || "")}</span>
       </a></li>`).join("")}</ul>`;
 }

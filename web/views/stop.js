@@ -5,7 +5,7 @@
 import { app, esc, fmt, ICON } from "../util.js";
 import { LIB, timeline, album, analysis } from "../data.js";
 import { inline, md } from "../md.js";
-import { KIND, VIZ_H, drawViz, bindScrub, barStarts, gridHTML, gridPainter } from "../viz.js";
+import { KIND, VIZ_H, drawViz, bindScrub, formPanel } from "../viz.js";
 import { tracksHTML } from "./album.js";
 import { gap } from "./timeline.js";
 import * as player from "../player.js";
@@ -52,9 +52,10 @@ function stripHTML(k, a, t, an) {
       <div class="tbtns"><button class="tbtn play" aria-label="Play">${ICON.play}</button></div>
       <span class="time r num">${fmt(an.duration)}</span>
     </div>
-    ${t.form ? `<div class="panel">
-      <div class="panel-head"><span class="lbl">${esc(t.form.name)}${t.form.key ? ` · ${esc(t.form.key)}` : ""}</span><span class="chorus-n"></span></div>
-      ${gridHTML(t.form, esc)}
+    ${t.form.length ? `<div class="panel">
+      <div class="panel-head"><span class="lbl"></span><span class="chorus-n"></span></div>
+      <div class="gridbox"></div>
+      <div class="grid-note"></div>
       <div class="panel-head" style="margin-top:10px"><span></span><button class="pill click" aria-pressed="${player.click.on}">Click on beats</button></div>
     </div>` : ""}
     <div class="note-now"></div>
@@ -68,9 +69,7 @@ function bindStrip(el, a, t, an) {
   const cv = q("canvas"), playBtn = q(".play"), cur = q(".cur");
   const following = () => player.isLoaded(a.id, t.id);
   let now = player.savedPos(a.id, t.id), lastNote = null, lastSec = null;
-  const starts = t.form ? barStarts(t.form, an.beats, an.downbeats, an.meter) : null;
-  const paint = t.form ? gridPainter(q(".grid"), t.form) : null;
-  const chorusLines = starts ? starts.filter((_, i) => i % t.form.bars === 0) : [];
+  const panel = t.form.length ? formPanel(q(".panel"), t.form, an, esc) : null;
   const steps = t.notes.filter((n) => n.kind !== "literature");
   const noteAt = (time) => { let n = null; for (const x of steps) if (x.t <= time + 0.05) n = x; return n || steps[0]; };
   const sectionAt = (time) => { let s = null; for (const x of t.sections) if (x.start <= time) s = x; return s; };
@@ -92,7 +91,7 @@ function bindStrip(el, a, t, an) {
     if (following()) now = player.now().time;
     cur.textContent = fmt(now);
     const n = noteAt(now);
-    drawViz(cv, { an, from: 0, to: an.duration, now, sections: t.sections, notes: t.notes, chorusLines, activeNote: n?.id });
+    drawViz(cv, { an, from: 0, to: an.duration, now, sections: t.sections, notes: t.notes, chorusLines: panel?.lines, activeNote: n?.id });
     playBtn.innerHTML = playing() ? ICON.pause : ICON.play;
     playBtn.setAttribute("aria-label", playing() ? "Pause" : "Play");
     const sec = sectionAt(now);
@@ -100,10 +99,7 @@ function bindStrip(el, a, t, an) {
       lastSec = sec;
       q(".now-section").innerHTML = sec ? `<span class="dot" style="background:var(${KIND[sec.kind] || "--k-head"})"></span>${esc(sec.label)}` : "";
     }
-    if (paint) {
-      const { pos, changed } = paint(starts, now);
-      if (changed) q(".chorus-n").innerHTML = pos ? `Chorus <b>${pos.chorus}</b> · bar ${pos.inChorus + 1}` : "";
-    }
+    panel?.update(now);
     if (n !== lastNote) {
       lastNote = n;
       q(".note-now").innerHTML = n ? `<div class="when">${fmt(n.t)}</div><h3>${esc(n.title)}</h3><div class="md">${md(n.text)}</div>` : "";

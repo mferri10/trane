@@ -2,7 +2,7 @@ import { app, esc, fmt, store, ICON } from "../util.js";
 import { album, analysis, saveEdit } from "../data.js";
 import { md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
-import { KIND, VIZ_H, drawViz, bindScrub, barStarts, gridHTML, gridPainter } from "../viz.js";
+import { KIND, VIZ_H, GRID_KINDS, drawViz, bindScrub, formPanel } from "../viz.js";
 import * as player from "../player.js";
 
 let editMode = store.get("trane-edit") === "1";
@@ -14,9 +14,7 @@ export async function trackView(albumId, trackId, startAt) {
   if (!t) return void location.replace("#/");
   const an = await analysis(albumId, trackId);
   document.title = `${t.title} · Trane`;
-  const form = t.form;
-  let starts = form ? barStarts(form, an.beats, an.downbeats, an.meter) : null;
-  const chorusLines = () => (starts ? starts.filter((_, i) => i % form.bars === 0) : []);
+  const spans = t.form;
 
   // The view follows the player while the player holds this track. Otherwise it keeps its own
   // position, and Play loads this track there.
@@ -40,15 +38,15 @@ export async function trackView(albumId, trackId, startAt) {
         <span class="time r num">${fmt(an.duration)}</span>
       </div>
     </div>
-    ${form ? `<div class="panel" id="formpanel">
+    ${spans.length ? `<div class="panel" id="formpanel">
       <div class="panel-head">
-        <span class="lbl">${esc(form.name)}${form.key ? ` · ${esc(form.key)}` : ""}</span>
-        <span class="chorus-n" id="chorusn"></span>
+        <span class="lbl"></span>
+        <span class="chorus-n"></span>
       </div>
-      ${gridHTML(form, esc)}
-      <div class="grid-note" id="gridnote"></div>
+      <div class="gridbox"></div>
+      <div class="grid-note"></div>
       <div class="panel-head" style="margin-top:10px">
-        <span class="grid-note" style="margin:0">${form.chordsNote ? esc(form.chordsNote) : `Each square is one bar. ${chipsHTML(["chorus"])}`}</span>
+        <span class="grid-note" id="chordsnote" style="margin:0"></span>
         <button class="pill" id="click" aria-pressed="${player.click.on}">Click on beats</button>
       </div>
       <div id="formedit"></div>
@@ -141,31 +139,35 @@ export async function trackView(albumId, trackId, startAt) {
   }
 
   /* form + section editors */
-  function renderEditors() {
+  // Edit mode moves bar 1 (anchor) and beats per bar of the span that holds the playhead.
+  function renderFormEdit() {
     const fe = $("#formedit");
-    if (fe) {
-      fe.innerHTML = editMode ? `<div class="edit-bar flush">
-        <span class="lbl caps" style="font-size:11px;width:100%">Bar 1 of chorus 1 (anchor)</span>
-        ${nudgeButtons(form.anchor).replaceAll('data-d="-1"', 'data-d="-0.5"').replace("−1s", "−.5").replaceAll('data-d="1"', 'data-d="0.5"').replace("+1s", "+.5").replace('data-d="-0.2"', 'data-d="-0.05"').replace("−.2", "−.05").replace('data-d="0.2"', 'data-d="0.05"').replace("+.2", "+.05")}
+    const span = panel?.span;
+    if (!fe || !span) return;
+    if (!editMode || !GRID_KINDS.includes(span.kind)) { fe.innerHTML = ""; return; }
+    fe.innerHTML = `<div class="edit-bar flush">
+        <span class="lbl caps" style="font-size:11px;width:100%">Bar 1 of this span (anchor)${span.anchorBy ? ` · from ${esc(span.anchorBy)}` : ""}</span>
+        ${nudgeButtons(span.anchor).replaceAll('data-d="-1"', 'data-d="-0.5"').replace("−1s", "−.5").replaceAll('data-d="1"', 'data-d="0.5"').replace("+1s", "+.5").replace('data-d="-0.2"', 'data-d="-0.05"').replace("−.2", "−.05").replace('data-d="0.2"', 'data-d="0.05"').replace("+.2", "+.05")}
         <label class="caps" style="font-size:11px;display:flex;gap:6px;align-items:center">Tracked beats per bar
-          <select id="bpb">${[1, 2, 3, 4, 6, 8].map((n) => `<option ${n === Math.round(form.beatsPerBar) ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+          <select id="bpb">${[1, 2, 3, 4, 6, 8].map((n) => `<option ${n === Math.round(span.beatsPerBar) ? "selected" : ""}>${n}</option>`).join("")}</select></label>
         <span class="saved">Saved</span>
         <span class="grid-note" style="width:100%">Turn on the click: it should land on every beat, with the high click on bar 1. If it ticks twice per beat, raise beats per bar. If half as often, lower it.</span>
-      </div>` : "";
-      const bar = fe.querySelector(".edit-bar");
-      bindNudge(bar, () => form.anchor, (v) => {
-        form.anchor = v; starts = barStarts(form, an.beats, an.downbeats, an.meter); if (following()) player.regrid(form);
-        bar.querySelector(".val").textContent = v.toFixed(2);
-        saveEdit(albumId, trackId, "form", { anchor: v, beatsPerBar: form.beatsPerBar }, bar.querySelector(".saved"));
-        tick(true);
-      });
-      const sel = fe.querySelector("#bpb");
-      if (sel) sel.onchange = () => {
-        form.beatsPerBar = +sel.value; starts = barStarts(form, an.beats, an.downbeats, an.meter); if (following()) player.regrid(form);
-        saveEdit(albumId, trackId, "form", { anchor: form.anchor, beatsPerBar: form.beatsPerBar }, bar.querySelector(".saved"));
-        tick(true);
-      };
-    }
+      </div>`;
+    const bar = fe.querySelector(".edit-bar");
+    const save = () => {
+      panel.regrid(); if (following()) player.regrid();
+      saveEdit(albumId, trackId, span.id, { anchor: span.anchor, beatsPerBar: span.beatsPerBar }, bar.querySelector(".saved"));
+      tick(true);
+    };
+    bindNudge(bar, () => span.anchor, (v) => {
+      span.anchor = Math.min(Math.max(v, span.start), (span.end ?? Infinity) - 0.01);
+      bar.querySelector(".val").textContent = span.anchor.toFixed(2);
+      save();
+    });
+    fe.querySelector("#bpb").onchange = (e) => { span.beatsPerBar = +e.target.value; save(); };
+  }
+  function renderEditors() {
+    renderFormEdit();
     const se = $("#secedit");
     se.innerHTML = editMode && t.sections.length ? `<div class="h2">Sections</div><ul class="sections-list">${t.sections.map((s) => `
       <li data-id="${s.id}"><div class="sl"><span class="dot" style="background:var(${KIND[s.kind] || "--k-head"})"></span>${esc(s.label)}
@@ -185,12 +187,15 @@ export async function trackView(albumId, trackId, startAt) {
   }
 
   /* per-frame update */
-  const paintGrid = form ? gridPainter(app.querySelector("#formpanel .grid"), form) : null;
+  const panel = spans.length ? formPanel($("#formpanel"), spans, an, esc, (span) => {
+    $("#chordsnote").innerHTML = span.chordsNote ? esc(span.chordsNote) : GRID_KINDS.includes(span.kind) ? `Each square is one bar. ${chipsHTML(["chorus"])}` : "";
+    renderFormEdit();
+  }) : null;
   function tick(force) {
     if (!scrubbing && following()) now = player.now().time;
     cur.textContent = fmt(now);
     const n = noteAt(now);
-    drawViz(cv, { an, from: 0, to: an.duration, now, sections: t.sections, notes: t.notes, chorusLines: chorusLines(), activeNote: n?.id });
+    drawViz(cv, { an, from: 0, to: an.duration, now, sections: t.sections, notes: t.notes, chorusLines: panel?.lines, activeNote: n?.id });
 
     const sec = sectionAt(now);
     if (sec !== lastSection || force) {
@@ -198,13 +203,7 @@ export async function trackView(albumId, trackId, startAt) {
       $("#nowsec").innerHTML = sec ? `<span class="dot" style="background:var(${KIND[sec.kind] || "--k-head"})"></span>${esc(sec.label)}` : "";
     }
 
-    if (form) {
-      const { pos, changed } = paintGrid(starts, now, force);
-      if (changed) {
-        $("#chorusn").innerHTML = pos ? `Chorus <b>${pos.chorus}</b> · bar ${pos.inChorus + 1}` : "";
-        $("#gridnote").textContent = pos ? "" : `${form.before || "Before the form"}: the grid starts at ${fmt(starts[0])}.`;
-      }
-    }
+    panel?.update(now, force);
 
     const notesKey = n ? n.id + (editMode ? "e" : "") : "";
     if (notesKey !== lastNotesKey) {
