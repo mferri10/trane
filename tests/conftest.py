@@ -8,6 +8,7 @@ from starlette.testclient import TestClient
 import trane.check as check
 import trane.content as content
 import trane.covers as covers
+import trane.evidence.core as evidence
 import trane.server as server
 import trane.sources as sources
 
@@ -93,6 +94,9 @@ def library(tmp_path, monkeypatch):
     monkeypatch.setattr(server, "MUSIC_ROOT", music)
     monkeypatch.setattr(server, "ANALYSIS", analysis)
     monkeypatch.setattr(check, "ANALYSIS", analysis)
+    monkeypatch.setattr(evidence, "EVIDENCE", tmp_path / "data" / "evidence")
+    monkeypatch.setattr(server, "EVIDENCE", tmp_path / "data" / "evidence")
+    monkeypatch.setattr(evidence, "ML_PYTHON", tmp_path / "no-ml-venv" / "python")
     monkeypatch.setattr(covers, "COVERS", tmp_path / "data" / "covers")
 
     def offline(url):

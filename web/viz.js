@@ -97,8 +97,21 @@ export function bindScrub(el, from, to, seek) {
 
 /* ---------------- form grid ---------------- */
 
-export function barStarts(form, beats) {
+/** Bar starts from the anchor on. When the form's beats per bar matches the tracked meter, the tracked
+ * downbeats give the bars, each moved by the anchor's offset in beats from its nearest downbeat (an anchor
+ * one beat after the tracked phase keeps that phase). Else every bpb-th beat counts. */
+export function barStarts(form, beats, downbeats = [], meter = null) {
   const bpb = Math.max(1, Math.round(form.beatsPerBar));
+  if (downbeats.length && bpb === meter) {
+    const d0 = nearest(downbeats, form.anchor);
+    const k = nearest(beats, form.anchor) - nearest(beats, downbeats[d0]);
+    const starts = [form.anchor];
+    for (let j = d0 + 1; j < downbeats.length; j++) {
+      const i = nearest(beats, downbeats[j]) + k;
+      if (i >= 0 && i < beats.length) starts.push(beats[i]);
+    }
+    return starts;
+  }
   const i0 = nearest(beats, form.anchor);
   const starts = [form.anchor];
   for (let i = i0 + bpb; i < beats.length; i += bpb) starts.push(beats[i]);

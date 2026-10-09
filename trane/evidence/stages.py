@@ -1,0 +1,269 @@
+"""The evidence stages. Each returns the JSON that `core.run` writes to <stage>.json.
+
+stems   Demucs htdemucs_6s (ML venv). Six mono Opus files under stems/. The WAV is deleted.
+beats   beat_this beats and downbeats (ML venv), plus tempo and meter.
+curves  librosa on the mix: waveform peaks, energy, pulse clarity, local tempo, percussive share.
+lanes   who plays: activity 0..1 per stem family in 0.5 s steps, and a leader hint.
+notes   basic-pitch on the horn stem, one line. Approximate.
+truth   imported dataset truth for the few tracks a dataset covers (bench/truth).
+phase   candidate bar-1 phases per span from a known chord chart. See phase.py.
+"""
+
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+import librosa
+import numpy as np
+import yaml
+
+from trane import content
+from trane.content import ROOT
+from trane.evidence import phase as phase_mod
+from trane.evidence.core import Track, load, ml, stage
+
+SR = 22050
+HOP = 512
+PEAK_BINS = 1600
+CURVE_STEP = 0.5  # seconds per point for the slow curves
+LANE_STEP = 0.5
+STEM_NAMES = ["drums", "bass", "piano", "guitar", "vocals", "other"]
+LANES = ["horn", "piano", "bass", "drums"]
+BENCH = ROOT / "bench"
+
+
+def _resample_curve(values, frame_times, duration):
+    grid = np.arange(0, duration, CURVE_STEP)
+    return np.interp(grid, frame_times, values).round(3).tolist()
+
+
+def load_mix(t: Track) -> np.ndarray:
+    return librosa.load(t.audio, sr=SR, mono=True)[0]
+
+
+def stem_file(t: Track, name: str) -> Path:
+    return t.dir / "stems" / f"{name}.opus"
+
+
+@stage("stems", 1)
+def stems(t: Track) -> dict:
+    wav = t.dir / "stems-wav"
+    ml("stems", str(t.audio), str(wav))
+    dest = t.dir / "stems"
+    dest.mkdir(parents=True, exist_ok=True)
+    for name in STEM_NAMES:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav / f"{name}.wav"),
+                        "-ac", "1", "-c:a", "libopus", "-b:a", "40k", str(stem_file(t, name))], check=True)
+    shutil.rmtree(wav)
+    return {"model": "htdemucs_6s", "stems": STEM_NAMES, "format": "opus mono 40k"}
+
+
+def tempo_meter(beats: list[float], downbeats: list[float]) -> tuple[float | None, int | None]:
+    b = np.asarray(beats)
+    tempo = round(float(60 / np.median(np.diff(b))), 1) if len(b) > 2 else None
+    if len(downbeats) < 3:
+        return tempo, None
+    per_bar = [int(((b >= x) & (b < y)).sum()) for x, y in zip(downbeats, downbeats[1:])]
+    return tempo, int(np.median(per_bar))
+
+
+@stage("beats", 1)
+def beats(t: Track) -> dict:
+    with tempfile.NamedTemporaryFile(suffix=".json") as f:
+        ml("beats", str(t.audio), f.name)
+        d = json.loads(Path(f.name).read_text())
+    d["tempo"], d["meter"] = tempo_meter(d["beats"], d["downbeats"])
+    d["source"] = "beat_this"
+    return d
+
+
+@stage("curves", 1)
+def curves(t: Track) -> dict:
+    """The original librosa analysis, minus the grid. Its librosa beats stay as a fallback."""
+    y = load_mix(t)
+    sr = SR
+    duration = len(y) / sr
+
+    # Waveform peaks (max abs per bin), normalised to the loudest bin.
+    bins = np.array_split(np.abs(y), PEAK_BINS)
+    peaks = np.array([b.max() if len(b) else 0.0 for b in bins])
+    peaks = (peaks / (peaks.max() or 1)).round(3).tolist()
+
+    onset_env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=HOP)
+    frame_times = librosa.frames_to_time(np.arange(len(onset_env)), sr=sr, hop_length=HOP)
+
+    tempo, beat_frames = librosa.beat.beat_track(
+        onset_envelope=onset_env, sr=sr, hop_length=HOP, tightness=120
+    )
+    lbeats = librosa.frames_to_time(beat_frames, sr=sr, hop_length=HOP).round(3).tolist()
+
+    # Local tempo from a sliding tempogram (6 s windows).
+    win = int(6 * sr / HOP)
+    tg = librosa.feature.tempogram(onset_envelope=onset_env, sr=sr, hop_length=HOP, win_length=win)
+    local_tempo = librosa.feature.tempo(
+        onset_envelope=onset_env, sr=sr, hop_length=HOP, aggregate=None, ac_size=8
+    )
+
+    # Pulse steadiness: does the dominant tempo stay put? Take the strongest
+    # tempogram lag per frame, fold octaves (so half/double time count as the same
+    # pulse), and measure how concentrated that phase is over a 12 s window.
+    # Calibrated on this library: Rollins swing ~0.95-1.0, Ayler ~0.4, drum solos
+    # that play across the beat dip in between.
+    lags_bpm = librosa.tempo_frequencies(tg.shape[0], sr=sr, hop_length=HOP)
+    band = (lags_bpm > 60) & (lags_bpm < 300)
+    dominant = lags_bpm[band][tg[band].argmax(axis=0)]
+    ph = np.exp(2j * np.pi * (np.log2(dominant) % 1))
+    w = int(12 * sr / HOP)
+    resultant = np.abs(np.convolve(ph, np.ones(w) / w, mode="same"))
+    clarity = np.clip((resultant - 0.3) / 0.65, 0, 1)
+
+    # Texture: share of energy in the percussive layer (drum solos spike here).
+    S = np.abs(librosa.stft(y, hop_length=HOP))
+    H, P = librosa.decompose.hpss(S)
+    h_e, p_e = (H**2).sum(axis=0), (P**2).sum(axis=0)
+    perc = p_e / (h_e + p_e + 1e-9)
+    perc = np.convolve(perc, np.ones(43) / 43, mode="same")
+    rms = librosa.feature.rms(S=S, hop_length=HOP)[0]
+    rms = np.convolve(rms, np.ones(43) / 43, mode="same")
+    rms = rms / (rms.max() or 1)
+
+    # Candidate section boundaries: novelty on a beat-free MFCC self-similarity.
+    mfcc = librosa.feature.mfcc(y=y, sr=sr, hop_length=HOP, n_mfcc=13)
+    chroma = librosa.feature.chroma_cqt(y=y, sr=sr, hop_length=HOP)
+    feats = np.vstack([librosa.util.normalize(mfcc, axis=1), chroma])
+    pooled = librosa.util.sync(feats, np.arange(0, feats.shape[1], int(2 * sr / HOP)))
+    k = max(4, int(duration // 35))
+    bounds = librosa.segment.agglomerative(pooled, k)
+    bound_times = (bounds * 2.0).round(1).tolist()
+
+    tt = frame_times[: len(clarity)]
+    return {
+        "duration": round(duration, 3),
+        "peaks": peaks,
+        "curveStep": CURVE_STEP,
+        "localTempo": _resample_curve(local_tempo[: len(tt)], tt, duration),
+        "pulse": _resample_curve(clarity, tt, duration),
+        "percussive": _resample_curve(perc[: len(tt)], tt, duration),
+        "energy": _resample_curve(rms[: len(tt)], tt, duration),
+        "boundaries": [b for b in bound_times if b > 0],
+        "librosaTempo": round(float(np.atleast_1d(tempo)[0]), 1),
+        "librosaBeats": lbeats,
+    }
+
+
+def stem_rms(t: Track) -> dict[str, np.ndarray]:
+    hop = int(LANE_STEP * SR)
+    out = {}
+    for name in STEM_NAMES:
+        y = librosa.load(stem_file(t, name), sr=SR, mono=True)[0]
+        out[name] = librosa.feature.rms(y=y, frame_length=2 * hop, hop_length=hop)[0]
+    n = min(len(v) for v in out.values())
+    out = {k: v[:n] for k, v in out.items()}
+    out["horn"] = np.sqrt(out.pop("other") ** 2 + out.pop("vocals") ** 2 + out.pop("guitar") ** 2)
+    return out
+
+
+def activity(rms: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Activity 0..1 per stem: loudness in dB between the stem's 10th and 95th percentile."""
+    act = {}
+    for k, v in rms.items():
+        db = 20 * np.log10(v + 1e-6)
+        lo, hi = np.percentile(db, 10), np.percentile(db, 95)
+        act[k] = np.clip((db - lo) / (hi - lo + 1e-6), 0, 1)
+    return act
+
+
+def leader(act: dict[str, np.ndarray], step: float = LANE_STEP) -> list[dict]:
+    """A plain hint, not a label: a horn above half its range leads, else the piano, else the
+    louder of bass and drums. Runs shorter than 8 s merge into a neighbour."""
+    from scipy.ndimage import median_filter
+
+    sm = {k: median_filter(v, size=9) for k, v in act.items()}  # 4.5 s smoothing
+    n = len(sm["horn"])
+    lead = []
+    for i in range(n):
+        if sm["horn"][i] > 0.55:
+            lead.append("horn")
+        elif sm["piano"][i] > 0.55:
+            lead.append("piano")
+        elif sm["drums"][i] > sm["bass"][i]:
+            lead.append("drums")
+        else:
+            lead.append("bass")
+    runs, start = [], 0
+    for i in range(1, n + 1):
+        if i == n or lead[i] != lead[start]:
+            runs.append([start, i, lead[start]])
+            start = i
+    changed = True
+    while changed and len(runs) > 1:
+        changed = False
+        for j, (a, b, k) in enumerate(runs):
+            if (b - a) * step < 8:
+                tgt = j - 1 if j > 0 else j + 1
+                runs[tgt][0], runs[tgt][1] = min(runs[tgt][0], a), max(runs[tgt][1], b)
+                runs.pop(j)
+                changed = True
+                break
+        merged = []
+        for r in runs:
+            if merged and merged[-1][2] == r[2]:
+                merged[-1][1] = r[1]
+            else:
+                merged.append(r)
+        runs = merged
+    return [{"start": round(a * step, 2), "kind": k} for a, b, k in runs]
+
+
+@stage("lanes", 1, needs=("stems",))
+def lanes(t: Track) -> dict:
+    act = activity(stem_rms(t))
+    return {"step": LANE_STEP, "lanes": {k: np.round(act[k], 2).tolist() for k in LANES},
+            "leader": leader(act), "source": "demucs"}
+
+
+@stage("notes", 1, needs=("stems",))
+def notes(t: Track) -> dict:
+    with tempfile.NamedTemporaryFile(suffix=".json") as f:
+        ml("notes", f.name, str(stem_file(t, "other")), str(stem_file(t, "vocals")))
+        d = json.loads(Path(f.name).read_text())
+    return {**d, "source": "basic-pitch", "approximate": True}
+
+
+def bench_id(t: Track) -> str | None:
+    """The bench truth id whose audio is this track's file, if any."""
+    try:
+        rel = str(t.audio.relative_to(content.MUSIC_ROOT))
+    except ValueError:
+        return None
+    for b in yaml.safe_load((BENCH / "tracks.yaml").read_text())["tracks"]:
+        if b["audio"] == rel and not b.get("no_truth") and (BENCH / "truth" / f"{b['id']}.json").exists():
+            return b["id"]
+    return None
+
+
+TRUTH_KEYS = ["sources", "beats", "downbeats", "chorus_starts", "sections", "solos", "bars", "disputed", "downbeat_uncertain"]
+
+
+@stage("truth", 1)
+def truth(t: Track) -> dict:
+    bid = bench_id(t)
+    if not bid:
+        return {"covered": False}
+    tr = json.loads((BENCH / "truth" / f"{bid}.json").read_text())
+    return {"covered": True, "source": "dataset", "bench": bid, **{k: tr.get(k) for k in TRUTH_KEYS}}
+
+
+@stage("phase", 1, needs=("beats",))
+def phase(t: Track) -> dict:
+    form = t.form or {}
+    chart = form.get("chords")
+    if not chart or form.get("bars") != len(chart):
+        return {"applicable": False, "reason": "no chord chart with one chord per bar"}
+    b = load(t, "beats")
+    spans = phase_mod.spans_from_sections(t.sections, form.get("anchor"))
+    chroma, ct = phase_mod.bar_chroma_source(load_mix(t), SR)
+    return {"applicable": True, "source": "chart-chroma", "bars": len(chart),
+            "spans": phase_mod.candidates(chroma, ct, b["beats"], b["meter"] or 4, chart, spans)}

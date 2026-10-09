@@ -68,7 +68,7 @@ function bindStrip(el, a, t, an) {
   const cv = q("canvas"), playBtn = q(".play"), cur = q(".cur");
   const following = () => player.isLoaded(a.id, t.id);
   let now = player.savedPos(a.id, t.id), lastNote = null, lastSec = null;
-  const starts = t.form ? barStarts(t.form, an.beats) : null;
+  const starts = t.form ? barStarts(t.form, an.beats, an.downbeats, an.meter) : null;
   const paint = t.form ? gridPainter(q(".grid"), t.form) : null;
   const chorusLines = starts ? starts.filter((_, i) => i % t.form.bars === 0) : [];
   const steps = t.notes.filter((n) => n.kind !== "literature");

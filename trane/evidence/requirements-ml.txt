@@ -1,0 +1,18 @@
+# The ML venv for the heavy evidence stages. Python 3.12 (torch and basic-pitch have no 3.14 wheels).
+#   uv venv --python 3.12 ~/.local/share/trane/ml
+#   VIRTUAL_ENV=~/.local/share/trane/ml uv pip install -r trane/evidence/requirements-ml.txt
+#   VIRTUAL_ENV=~/.local/share/trane/ml uv pip install --no-deps basic-pitch
+# basic-pitch goes in with --no-deps: its TensorFlow pin has no Python 3.12 wheel. It runs on ONNX.
+torch
+torchaudio
+demucs
+beat_this @ git+https://github.com/CPJKU/beat_this.git
+soundfile
+librosa
+mir_eval
+scipy
+pyyaml
+onnxruntime
+pretty_midi
+resampy
+mido

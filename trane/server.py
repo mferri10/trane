@@ -13,6 +13,7 @@ from starlette.staticfiles import StaticFiles
 
 from trane import covers
 from trane.analyze import OUT as ANALYSIS
+from trane.evidence.core import EVIDENCE, slim
 from trane.content import (
     MUSIC_ROOT,
     ROOT,
@@ -86,6 +87,15 @@ async def analysis(request):
     return FileResponse(p, media_type="application/json")
 
 
+async def evidence(request):
+    a = _album(request.path_params["album"])
+    t = _track(a, request.path_params["track"])
+    data = slim(EVIDENCE / a["id"] / t["id"])
+    if data is None:
+        raise HTTPException(404, "no evidence yet — run `uv run python -m trane.evidence`")
+    return JSONResponse(data)
+
+
 async def audio(request):
     a = _album(request.path_params["album"])
     t = _track(a, request.path_params["track"])
@@ -153,6 +163,7 @@ app = Starlette(
         Route("/api/library", library),
         Route("/api/album/{album}", album),
         Route("/api/analysis/{album}/{track}", analysis),
+        Route("/api/evidence/{album}/{track}", evidence),
         Route("/api/edit/{album}/{track}/{item}", edit, methods=["POST"]),
         Route("/api/owned", owned),
         Route("/api/timeline", timeline_),

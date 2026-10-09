@@ -15,7 +15,7 @@ export async function trackView(albumId, trackId, startAt) {
   const an = await analysis(albumId, trackId);
   document.title = `${t.title} · Trane`;
   const form = t.form;
-  let starts = form ? barStarts(form, an.beats) : null;
+  let starts = form ? barStarts(form, an.beats, an.downbeats, an.meter) : null;
   const chorusLines = () => (starts ? starts.filter((_, i) => i % form.bars === 0) : []);
 
   // The view follows the player while the player holds this track. Otherwise it keeps its own
@@ -154,14 +154,14 @@ export async function trackView(albumId, trackId, startAt) {
       </div>` : "";
       const bar = fe.querySelector(".edit-bar");
       bindNudge(bar, () => form.anchor, (v) => {
-        form.anchor = v; starts = barStarts(form, an.beats); if (following()) player.regrid(form);
+        form.anchor = v; starts = barStarts(form, an.beats, an.downbeats, an.meter); if (following()) player.regrid(form);
         bar.querySelector(".val").textContent = v.toFixed(2);
         saveEdit(albumId, trackId, "form", { anchor: v, beatsPerBar: form.beatsPerBar }, bar.querySelector(".saved"));
         tick(true);
       });
       const sel = fe.querySelector("#bpb");
       if (sel) sel.onchange = () => {
-        form.beatsPerBar = +sel.value; starts = barStarts(form, an.beats); if (following()) player.regrid(form);
+        form.beatsPerBar = +sel.value; starts = barStarts(form, an.beats, an.downbeats, an.meter); if (following()) player.regrid(form);
         saveEdit(albumId, trackId, "form", { anchor: form.anchor, beatsPerBar: form.beatsPerBar }, bar.querySelector(".saved"));
         tick(true);
       };

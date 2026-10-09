@@ -56,6 +56,17 @@ OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py full
 uv run python score.py
 ```
 
+The production stages (`trane/evidence`, since trane-a4) run as candidates too. From the repo root, with the
+app's venv and the shared ML venv (`~/.local/share/trane/ml`, see `trane/evidence/requirements-ml.txt`):
+
+```
+uv run python bench/candidates/production.py   # prod-beats, prod-grid, prod-lanes, prod-notes, chart-phase
+cd bench && uv run python score.py prod-beats prod-grid prod-lanes prod-notes chart-phase
+```
+
+Its evidence lands in `data/bench/evidence/<track>/`. `chart-phase` takes each tune's chart from the chords of
+the first truth chorus and the truth sections as spans; it uses no anchor.
+
 ## Truth rules
 
 - WJazzD solo notes are matched to our audio by pitch and time. That gives one speed and one offset per solo.

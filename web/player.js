@@ -57,7 +57,7 @@ export const click = {
 
 /** Recompute bar starts after Edit mode moves the anchor or beats per bar. */
 export function regrid(form) {
-  if (grid && form) { grid.form = form; grid.starts = barStarts(form, grid.beats); }
+  if (grid && form) { grid.form = form; grid.starts = barStarts(form, grid.beats, grid.downbeats, grid.meter); }
   lastPos = null;
 }
 
@@ -66,7 +66,7 @@ async function loadGrid(albumId, trackId, t) {
   if (!t?.form) return;
   try {
     const an = await analysis(albumId, trackId);
-    if (state.album === albumId && state.track === trackId) grid = { form: t.form, beats: an.beats, starts: barStarts(t.form, an.beats) };
+    if (state.album === albumId && state.track === trackId) grid = { form: t.form, beats: an.beats, downbeats: an.downbeats ?? [], meter: an.meter, starts: barStarts(t.form, an.beats, an.downbeats, an.meter) };
   } catch {}
 }
 
