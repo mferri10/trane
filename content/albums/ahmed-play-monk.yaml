@@ -184,6 +184,7 @@ tracks:
     id: "friday-thirteenth"
     file: "Friday Thirteenth.mp3"
     duration: 1559.7
+    summary: "Monk's whole tune is four bars, and the quartet shrinks it to its two-bar first phrase. Thomas repeats that phrase for most of 26 minutes while the band speeds it up from about 195 to 260 bpm, loses it in a collective peak, and brings it back at the opening tempo."
     form:
       # evidence: Piano/mix chroma repeats every 5.95 → 5.45 s (r 0.45–0.65). The tracker counts half time here (beat 0.63–0.73 s, about 8 tracked beats per cycle), so a 4-bar cycle is 2 tracked beats per bar. The downbeats before 12 s are erratic (1.34, 6.02, 9.08, 9.72; cv 0.3–0.5).
       - {id: "form", kind: "vamp", start: 0.0, anchor: 1.34, anchorBy: "downbeat", source: "analysis", mode: "G, Andalusian cadence", bars: 4, beatsPerBar: 2, approx: true}
@@ -218,6 +219,119 @@ tracks:
       - {id: "s-drums-swap", start: 1420.0, label: "Drums take Grip's place", kind: "drums", source: "analysis"}
       - {id: "s-cell-last", start: 1445.0, label: "Cell at the opening tempo", kind: "piano", source: "analysis"}
       - {id: "s-dissolve", start: 1514.0, label: "Dissolve", kind: "sax", source: "analysis"}
+    notes:
+      - id: "four-bar-tune"
+        t: 0.0
+        title: "The whole tune: four bars"
+        concepts: ["chorus", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long is Monk's tune? Only four bars: one phrase that keeps returning home (Iverson). Monk wrote
+          and recorded it in 1953, with Sonny Rollins. Here Grip opens alone on low, sustained notes. From
+          about 0:28 the piano circles the whole tune about every 5.2 seconds, near 180 bpm.
+      - id: "four-shrink-to-two"
+        t: 214.5
+        title: "Four bars shrink to two"
+        concepts: ["riff", "thematic-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is the piano holding on to now? At about 3:34 its cycle halves, from about 5 seconds to about
+          2.5. Rosenstein hears Thomas insistently repeat the tune's first phrase against Grip's growling
+          bowed bass, and the halving fits that. Wright has been on top since about 3:19.
+      - id: "drums-drop-out"
+        t: 283.0
+        title: "The drums drop out"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who keeps the time now? From about 4:43 Gerbal stops, and until about 9:40 he comes back only in
+          short bursts. The steadiness curve stays near the top anyway. Grip's bowed bass, at its loudest so
+          far, and the piano cell carry the beat under Wright.
+      - id: "cell-speeds-up"
+        t: 600.0
+        title: "The cell keeps speeding up"
+        concepts: ["accelerando", "riff"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is the cell getting faster? Yes, slowly: about 195 bpm at 3:45, 235 by 10:00, 260 by 15:30, and
+          always eight beats long. From about 10:00 the drums are back for good, and the repeat is the
+          tightest of the track. Dayan hears the piano's repetition as hypnotic.
+      - id: "cell-goes-blurry"
+        t: 780.0
+        title: "The cell goes blurry"
+        concepts: ["thematic-improvisation", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is the piano still repeating? Only faintly. From about 13:00 the measured repeat almost vanishes
+          from the mix and the drums play lighter, yet the beat stays steady and keeps speeding up. The cell's
+          notes drift over the track too, as Sharpe says the band changes timbre, pitch and metre step by
+          step.
+      - id: "fastest-beat-slips"
+        t: 894.0
+        title: "Fastest, and the beat slips"
+        concepts: ["accelerando", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          How fast can it go? From about 14:54 the cell is clear again and at its fastest, near 260 bpm, with
+          the drums pushing harder. At about 15:03 the steadiness curve drops, yet the piano cell still
+          repeats on schedule. The beat gets hard to follow while the phrase holds.
+      - id: "cell-vanishes"
+        t: 1060.0
+        title: "The phrase disappears"
+        concepts: ["collective-improvisation", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where did the phrase go? From about 17:40 the piano repeat disappears for three minutes, and all
+          four play at once. The loudest stretch of the track comes at about 19:08–19:36. For about half a
+          minute near 19:00, no tempo can be measured at all.
+      - id: "cell-back-bass-out"
+        t: 1245.12
+        title: "Back to the cell, bass out"
+        concepts: ["riff", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What comes out of the storm? At about 20:45 the beat is steady again, and the two-bar cell is back,
+          a little slower, near 223 bpm. Grip stops for half a minute from about 20:50. At about 21:20 his
+          bowed bass returns and the drums drop out, as at 4:43.
+      - id: "breaks-up-slows"
+        t: 1356.0
+        title: "Breaking up, slowing down"
+        concepts: ["pulse", "accelerando"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the speed-up go on? No. At about 22:36 the cell breaks up and the tempo readings jump around.
+          From about 23:20 a steady beat returns at about 158 bpm, the slowest since the opening. At about
+          23:40 Gerbal comes back just as Grip stops.
+      - id: "home-tempo"
+        t: 1445.0
+        title: "Back at the opening tempo"
+        concepts: ["riff", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Where has the music arrived? At about 24:05 Grip returns, and the beat settles near 185 bpm. The
+          two-bar cell shows again, at about 2.6 seconds, the same tempo as the four-bar tune at 1:00. The
+          thirteen-minute speed-up has been undone.
+      - id: "phrase-lets-go"
+        t: 1514.0
+        title: "The phrase lets go"
+        concepts: ["pulse", "head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the whole tune come back at the end? No. At about 25:14 the steadiness curve falls to the
+          bottom, and the tempo readings slow and scatter. The full four bars have not been heard since about
+          3:34. The sound stops at about 25:42.
 
   - title: "Round Midnight"
     id: "round-midnight"
