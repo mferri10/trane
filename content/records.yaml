@@ -105,6 +105,8 @@
   year: 1956
   role: classic
   album: brilliant-corners
+  featured: brilliant-corners
+  pairing: room-without-piano
   match: [monk, brilliant]
   also_hear: [jazz-advance]
   why: Irregular forms, tempo switches, composition pushing against song form.
@@ -187,6 +189,7 @@
   role: avant
   cousin_of: brilliant-corners
   album: reflections
+  featured: four-in-one
   match: [lacy, reflections]
   why: Monk tunes played by a future free player.
 
@@ -354,6 +357,7 @@
   year: 2025
   role: also
   album: ahmed-play-monk
+  featured: friday-thirteenth
   match: [ahmed, play monk]
   stop_of: brilliant-corners
   why: A London quartet plays Monk at length, 69 years after *Brilliant Corners*.
