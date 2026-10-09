@@ -460,3 +460,14 @@
   - the bow
   short: Playing a string instrument with the bow instead of plucking it. On the double bass it gives long, sustained
     notes.
+
+- id: break
+  name: Break
+  tier: term
+  aliases:
+  - break
+  - breaks
+  - drum break
+  - stop chorus
+  - stop-chorus
+  short: A few bars where the band stops and one player fills the gap alone, while the form keeps counting.
