@@ -586,10 +586,186 @@ tracks:
           drums carry on, with alto and piano coming back only in short fragments. From about 7:14 Grip plays
           alone, quieter and quieter, until silence at about 7:28. He opened the track alone too.
 
-  - title: Evidence
-    id: evidence
-    file: Evidence.mp3
+  - title: "Evidence"
+    id: "evidence"
+    file: "Evidence.mp3"
     duration: 1770.5
+    summary: "Thirty minutes grown from one piano riff: it cycles under Wright, breaks into a wall of sound, comes back as a cycle that speeds up, vanishes during a long alto stretch driven by bass and drums, returns slower, and gives way to a last climb that ends with Grip alone, still speeding up."
+    form:
+      # evidence: Beat-synchronous piano chroma: lag 3 r 0.67 (0–20), 0.46 (40–60); time lag 1.38–1.39 s r 0.75–0.80. Tracker at 130–136 bpm, so one riff cycle = 3 tracked beats. A 'bar' here is one riff cycle, not a measured bar line. Anchor = first tracked downbeat; downbeats are erratic (meter 2).
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 0.58, anchorBy: "downbeat", source: "analysis", name: "Thomas's riff", bars: 4, beatsPerBar: 3, approx: true}
+      # evidence: Tracker switches to 273 bpm (IBI 0.22) at 58; riff lag 6 r 0.52–0.68 and lag 12 r 0.41–0.60 in every 20 s window 60–140; cycle still 1.32 s
+      - {id: "form-riff-2", kind: "vamp", start: 58.06, anchor: 58.06, anchorBy: "downbeat", source: "analysis", name: "Thomas's riff (tracker at double count)", bars: 4, beatsPerBar: 6, approx: true}
+      # evidence: Tracker back at 136–143 bpm (IBI 0.42) for 150–176; lag 3 r 0.57 (1.26 s). The tracker goes back to 273 at 178, so 178–190 draws two bars per cycle
+      - {id: "form-riff-3", kind: "vamp", start: 150.12, anchor: 150.12, anchorBy: "downbeat", source: "analysis", name: "Thomas's riff under Wright", bars: 4, beatsPerBar: 3, approx: true}
+      # evidence: Piano repeat gone (r ≤ 0.16 at 210–230; ≤ 0.4 to 340); pulse 0.0–0.12 at 202–206, 228–238, 246–278; 0.5–0.66 only at 284–292 and 304–316
+      - {id: "form-free-1", kind: "free", start: 190.0, source: "analysis"}
+      # evidence: Pulse 0.94–1.0 at 358–384 and 398–424 at 300 bpm (IBI 0.20); piano cell 4 tracked beats = 0.80 s, r 0.55 only at 400–420 (0.2 at 360–390)
+      - {id: "form-cell", kind: "vamp", start: 358.1, anchor: 358.1, anchorBy: "downbeat", source: "analysis", name: "a shorter cell", bars: 4, beatsPerBar: 4, approx: true}
+      # evidence: Pulse 0.0–0.18 at 438–446 and 0.0–0.17 at 480–498, 0.0–0.11 at 520–530; tempo column jumps 300/150/80/167/333; the 0.80 s cell shows only briefly at 470–480 (r 0.46)
+      - {id: "form-free-2", kind: "free", start: 438.0, source: "analysis"}
+      # evidence: Tracker at 333 (IBI 0.18). Piano lag 4 r 0.58–0.64 and lag 8 r 0.52–0.59 (550–590): a cycle of 8 tracked beats = 1.44 s whose two halves match. Pulse 0.7–1.0 from 540
+      - {id: "form-cycle", kind: "vamp", start: 540.1, anchor: 540.1, anchorBy: "downbeat", source: "analysis", name: "the 1.4-second cycle", bars: 4, beatsPerBar: 8, approx: true}
+      # evidence: Tracker switches to the half count at 626 (167 bpm, cv 0.03–0.04). Cycle = 4 beats: lag 4 r 0.47–0.53 (670–790); 1.36 s (650–690) → 1.28 s (710–870). Pulse 0.8–1.0 to 864
+      - {id: "form-cycle-b", kind: "vamp", start: 626.12, anchor: 626.12, anchorBy: "downbeat", source: "analysis", name: "the cycle, speeding up", bars: 4, beatsPerBar: 4}
+      # evidence: Pulse 0.89 → 0.21 at 866–872, 0.0 at 884–902, 914–922, 938–940; no piano repeat (r ≤ 0.28 from 890 to 1290); steady spells are short (970–992, 1020–1038, 1086–1106, 1142–1158); tracker loses the beat at 1210–1260
+      - {id: "form-free-3", kind: "free", start: 866.0, source: "analysis"}
+      # evidence: Pulse 0.94–1.0 from 1308; tracker 158–187, cv 0.03. Piano cycle 4 beats: 1.44 s r 0.88 (1320) → 1.52 s r 0.58 (1400–1420) → halves of 0.68 s r 0.84 (1520) → 1.28 s r 0.58 (1540). No repeat after 1580 (r ≤ 0.37), but the pulse holds to 1646. Nearest downbeat 1305.84 is just before the 1306 section start
+      - {id: "form-riff-return", kind: "vamp", start: 1305.84, anchor: 1305.84, anchorBy: "downbeat", source: "analysis", name: "the riff returns", bars: 4, beatsPerBar: 4}
+      # evidence: Pulse 0.62 → 0.14 at 1646–1656, 0.0 at 1676–1684 and 1754–1770; above 0.8 only at 1660–1670 and 1702–1706; Grip mostly alone; silent from 1760
+      - {id: "form-end", kind: "free", start: 1646.0, source: "analysis"}
+    sections:
+      - {id: "s-riff", start: 0.0, label: "Thomas's riff, Grip joins", kind: "piano", source: "analysis"}
+      - {id: "s-riff-blur", start: 60.0, label: "The riff holds, alto flecks, the beat loosens", kind: "piano", source: "analysis"}
+      - {id: "s-wright-front", start: 142.0, label: "Wright to the front over the riff", kind: "sax", source: "analysis"}
+      - {id: "s-bass-drums", start: 190.0, label: "Piano out: bass and drums", kind: "bass", source: "analysis"}
+      - {id: "s-wall", start: 222.0, label: "Everyone at once, no steady beat", kind: "sax", source: "analysis"}
+      - {id: "s-steady", start: 358.0, label: "Steady again, drums mostly out", kind: "sax", source: "analysis"}
+      - {id: "s-thomas-grip", start: 396.0, label: "Thomas and Grip lock on a short cell", kind: "piano", source: "analysis"}
+      - {id: "s-wright-waver", start: 426.0, label: "Wright back, the beat wavers", kind: "sax", source: "analysis"}
+      - {id: "s-piano-bass", start: 476.0, label: "Piano and bass alone", kind: "piano", source: "analysis"}
+      - {id: "s-wright-over", start: 580.0, label: "Wright over piano and bass", kind: "sax", source: "analysis"}
+      - {id: "s-faster", start: 626.0, label: "The cycle speeds up", kind: "piano", source: "analysis"}
+      - {id: "s-bass-drums-2", start: 700.0, label: "Bass and drums carry the cycle", kind: "bass", source: "analysis"}
+      - {id: "s-thomas-cycle", start: 766.0, label: "Thomas back on the cycle", kind: "piano", source: "analysis"}
+      - {id: "s-bass-drums-3", start: 822.0, label: "Bass and drums again, building", kind: "bass", source: "analysis"}
+      - {id: "s-wright-long", start: 878.0, label: "Wright's long stretch over bass and drums", kind: "sax", source: "analysis"}
+      - {id: "s-loudest", start: 1006.0, label: "The loudest minute", kind: "sax", source: "analysis"}
+      - {id: "s-bass-thins", start: 1040.0, label: "Bass thins: alto and drums in front", kind: "sax", source: "analysis"}
+      - {id: "s-surge", start: 1128.0, label: "A second surge, no beat", kind: "sax", source: "analysis"}
+      - {id: "s-duo", start: 1200.0, label: "Alto and drums", kind: "sax", source: "analysis"}
+      - {id: "s-riff-return", start: 1306.0, label: "The riff returns under Wright", kind: "sax", source: "analysis"}
+      - {id: "s-thin", start: 1374.0, label: "Near silence, Thomas alone", kind: "piano", source: "analysis"}
+      - {id: "s-alto-piano", start: 1406.0, label: "Alto and piano, sparse", kind: "sax", source: "analysis"}
+      - {id: "s-last-climb", start: 1440.0, label: "Full band, the last climb", kind: "sax", source: "analysis"}
+      - {id: "s-piano-alto", start: 1538.0, label: "Piano and alto trade, drums leave", kind: "piano", source: "analysis"}
+      - {id: "s-grip", start: 1610.0, label: "Grip alone, still speeding up", kind: "bass", source: "analysis"}
+    notes:
+      - id: "riff-round"
+        t: 0.0
+        title: "One riff, round and round"
+        concepts: ["riff", "vamp", "contrafact"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is Monk's tune? Thomas starts alone on a short figure and repeats it, about every 1.4 seconds;
+          Grip joins at 0:04. "Evidence" is Monk's 32-bar AABA tune on the chords of "Just You, Just Me",
+          first recorded in 1948. Sharpe hears the track unfurl from this unrelenting piano riff.
+      - id: "wright-front"
+        t: 142.0
+        title: "Wright steps to the front"
+        concepts: ["thematic-improvisation", "riff"]
+        source: "analysis"
+        checked: false
+        text: |
+          What does the alto do with the riff? From about 2:22 Wright leads for the first time, and the piano
+          riff keeps cycling under him; the steadiness curve sits near the top. Sharpe hears Wright splinter
+          the theme after the riff. He gives no time, but this is the likeliest place.
+      - id: "riff-stops-wall"
+        t: 222.0
+        title: "The riff stops, the wall starts"
+        concepts: ["collective-improvisation", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens when the riff stops? At about 3:10 the piano drops out and the repeat vanishes, leaving
+          bass and drums. From about 3:42 all four come back at full force, the steadiness curve falls to the
+          bottom, and the loudness peaks at about 3:56. No steady beat holds again until about 5:58.
+      - id: "beat-locks-drums-back"
+        t: 358.0
+        title: "The beat locks, the drums step back"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who keeps the time now? From about 5:58 the steadiness curve is back at the top, and the drums
+          mostly drop out until about 7:00. At about 6:36 Thomas and Grip lock together, and the piano picks
+          up a new, shorter figure, about 0.8 seconds long.
+      - id: "piano-bass-alone"
+        t: 476.0
+        title: "Piano and bass on their own"
+        concepts: ["rhythm-section", "riff"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left without alto and drums? From about 7:56 Thomas and Grip play mostly alone. The beat
+          comes and goes for over a minute, then settles: by about 9:16 the steadiness curve is at the top and
+          the piano repeats a figure about 1.4 seconds long. Wright comes back over it at about 9:40.
+      - id: "cycle-speeds-up"
+        t: 626.0
+        title: "The cycle speeds up"
+        concepts: ["accelerando", "riff"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is it getting faster? Yes: the piano's cycle shrinks from about 1.44 seconds at 9:10 to about 1.28
+          by 12:00, and the tempo readings climb from about 167 to 187 bpm. The earlier readings near 333 were
+          most likely the tracker counting twice per beat. From about 11:40 bass and drums carry the cycle
+          until Thomas returns at about 12:46.
+      - id: "bass-drums-drive"
+        t: 878.0
+        title: "Bass and drums drive the alto"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who pushes whom? From about 14:38 Wright leads for about seven minutes over Grip and Gerbal, with
+          the piano mostly out for the first minute and a half. The steadiness curve drops near the bottom and
+          rises only in short spells. Rosenstein hears bass and drums driving Wright's alto. He gives no time,
+          but this stretch is the likeliest place.
+      - id: "loudest-minute"
+        t: 1006.0
+        title: "The loudest minute"
+        concepts: ["collective-improvisation", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          How loud does it get? From about 16:46 the piano is back, and the loudness reaches its top for the
+          whole track at about 16:54; at 17:02 the steadiness curve climbs to the top. From about 17:20 Grip's
+          bass thins out, and alto and drums are often left at the front.
+      - id: "duo-uncounted"
+        t: 1200.0
+        title: "Alto and drums, an uncounted pulse"
+        concepts: ["pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          What holds the duo together? From about 20:00 only alto and drums remain, with the piano in and out
+          until about 20:34. Between about 20:10 and 21:00 the beat tracker finds almost no beats, yet from
+          about 20:26 the steadiness curve sits near the top. Something regular is there that the tracker
+          cannot count.
+      - id: "riff-returns-slower"
+        t: 1305.84
+        title: "The riff comes back, slower"
+        concepts: ["riff", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the riff come home? At about 21:46 a steady beat returns, and the piano cycles a figure under
+          Wright: the clearest repeat of the whole track. It takes about 1.44 seconds, later about 1.5, slower
+          than at 12:00. The band thins to near silence at about 23:06, and Thomas plays alone for a few
+          seconds at about 23:16.
+      - id: "last-climb"
+        t: 1440.0
+        title: "One last climb"
+        concepts: ["accelerando", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does it end faster or slower? From about 24:00 Grip is back, the full quartet plays, and the tempo
+          readings climb again, from about 167 to 187 bpm by about 25:44. The loudness rises to a last peak
+          between about 24:42 and 25:30, with the alto high in its range.
+      - id: "grip-alone-faster"
+        t: 1610.0
+        title: "Grip alone, still speeding up"
+        concepts: ["accelerando", "head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the theme come back at the end? Not as a whole: Sharpe writes that on this record the band
+          avoids full theme statements. The drums are gone from about 26:34, and from about 26:50 Grip plays
+          mostly alone while the tempo readings keep rising, to about 250 bpm by 27:20. Then the steadiness
+          curve sags, and the bass fades out by about 29:20.
 
   - title: Oska T
     id: oska-t
