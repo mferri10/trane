@@ -659,8 +659,9 @@ tracks:
         checked: false
         text: |
           What does the alto do with the riff? From about 2:22 Wright leads for the first time, and the piano
-          riff keeps cycling under him; the steadiness curve sits near the top. Sharpe hears Wright splinter
-          the theme after the riff. He gives no time, but this is the likeliest place.
+          riff keeps cycling under him; the steadiness curve starts at the bottom and climbs to the top by
+          about 2:38. Sharpe hears Wright splinter the theme after the riff. He gives no time, but this is the
+          likeliest place.
       - id: "riff-stops-wall"
         t: 222.0
         title: "The riff stops, the wall starts"
@@ -673,7 +674,7 @@ tracks:
           bottom, and the loudness peaks at about 3:56. No steady beat holds again until about 5:58.
       - id: "beat-locks-drums-back"
         t: 358.0
-        title: "The beat locks, the drums step back"
+        title: "The beat locks, drums step back"
         concepts: ["pulse", "rhythm-section"]
         source: "analysis"
         checked: false
@@ -711,7 +712,7 @@ tracks:
         text: |
           Who pushes whom? From about 14:38 Wright leads for about seven minutes over Grip and Gerbal, with
           the piano mostly out for the first minute and a half. The steadiness curve drops near the bottom and
-          rises only in short spells. Rosenstein hears bass and drums driving Wright's alto. He gives no time,
+          rises only in short spells. Rosenstein hears bass and drums driving Wright's alto; he gives no time,
           but this stretch is the likeliest place.
       - id: "loudest-minute"
         t: 1006.0
@@ -720,9 +721,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          How loud does it get? From about 16:46 the piano is back, and the loudness reaches its top for the
-          whole track at about 16:54; at 17:02 the steadiness curve climbs to the top. From about 17:20 Grip's
-          bass thins out, and alto and drums are often left at the front.
+          How loud does it get? At about 16:54 the piano is back, and the loudness reaches its top for the
+          whole track; at 17:02 the steadiness curve climbs to the top. From about 17:20 Grip's bass thins
+          out, and alto and drums are often left at the front.
       - id: "duo-uncounted"
         t: 1200.0
         title: "Alto and drums, an uncounted pulse"
@@ -730,7 +731,7 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          What holds the duo together? From about 20:00 only alto and drums remain, with the piano in and out
+          What holds the duo together? From about 20:08 only alto and drums remain, with the piano in and out
           until about 20:34. Between about 20:10 and 21:00 the beat tracker finds almost no beats, yet from
           about 20:26 the steadiness curve sits near the top. Something regular is there that the tracker
           cannot count.
@@ -742,8 +743,8 @@ tracks:
         checked: false
         text: |
           Does the riff come home? At about 21:46 a steady beat returns, and the piano cycles a figure under
-          Wright: the clearest repeat of the whole track. It takes about 1.44 seconds, later about 1.5, slower
-          than at 12:00. The band thins to near silence at about 23:06, and Thomas plays alone for a few
+          Wright: by the analysis, the clearest repeat of the track. It takes about 1.44 seconds, later about
+          1.5, slower than at 12:00. The band thins out at about 23:06, and Thomas plays alone for a few
           seconds at about 23:16.
       - id: "last-climb"
         t: 1440.0
@@ -754,7 +755,7 @@ tracks:
         text: |
           Does it end faster or slower? From about 24:00 Grip is back, the full quartet plays, and the tempo
           readings climb again, from about 167 to 187 bpm by about 25:44. The loudness rises to a last peak
-          between about 24:42 and 25:30, with the alto high in its range.
+          between about 24:42 and 25:30; near its end the note analysis puts the alto high in its range.
       - id: "grip-alone-faster"
         t: 1610.0
         title: "Grip alone, still speeding up"
@@ -805,10 +806,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          How does the record end? It starts with Gerbal alone, at a steady beat, for about 14 seconds. At
-          about 0:14 Thomas comes in with a short figure that comes round about every 4.5 seconds; Grip joins
-          at about 0:30. Monk recorded "Oska T." only once, in concert in 1963: an 8-bar tune in A-flat.
-          Iverson calls it a long number on one chord.
+          How does the last track begin? Gerbal plays alone at a steady beat for about 14 seconds; then Thomas
+          comes in with a short figure that, by the analysis, comes round about every 4.7 seconds, and Grip
+          joins at about 0:30. Monk's 'Oska T.' appears on one album only, a 1963 concert: an 8-bar tune in
+          A-flat. Iverson calls it a long number based on one chord.
       - id: "eight-bar-loop"
         t: 68.0
         title: "Eight bars, round and round"
@@ -816,10 +817,10 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          How long is the loop? From about 1:08 Wright comes in, and for half a minute the piano's pitches
-          repeat every 16 seconds. That is 32 beats, or eight bars of four, the length of Monk's tune. The
-          4-second figure fits a quarter of it. From 1:00 to 5:00 the pitch analysis centres on A-flat, the
-          key the sources give.
+          How long is the loop? Wright comes in at about 1:08, and between about 1:00 and 1:35 the analysis
+          finds the piano's pitches repeating about every 16 seconds: about 32 beats, the length of Monk's
+          8-bar tune if counted in fours, with the shorter 8-beat figure as a quarter of it. From 1:00 to 5:00
+          the pitch analysis centres on A-flat, the key the sources give.
       - id: "slow-shuffle"
         t: 180.0
         title: "A slow, loose shuffle"
@@ -827,19 +828,19 @@ tracks:
         source: "literature"
         checked: false
         text: |
-          How fast is the shuffle? Slow for this band: about 111 bpm at the start, about 130 by 3:00, where it
-          stays until about 7:40. The other long tracks here mostly run well above 140 bpm. Rosenstein hears a
-          free shuffle, with bass and alto arcing over piano and drums. Gerbal stays quiet under them.
+          How fast is the shuffle? Slow: the tempo readings run about 111 bpm at the start and about 125 to
+          130 from 3:00 until about 7:40, with Gerbal mostly quiet. Rosenstein hears a free shuffle, with bass
+          and alto arcing over piano and drums. He gives no time, but this stretch is the likeliest place.
       - id: "one-sound-hammered"
         t: 320.0
-        title: "One sound, hammered"
+        title: "The drums come up"
         concepts: ["riff", "collective-improvisation"]
         source: "analysis"
         checked: false
         text: |
-          What happens to the loop? From about 5:20 to 6:05 the pitch analysis barely changes, whatever
-          stretch you compare. The band seems to hammer one sound rather than cycle a phrase. The drums come
-          up. From about 5:00 the pitch centre of the whole band drifts away from A-flat.
+          What happens to the loop? From about 5:20 the drums come up and the band grows louder, still near
+          125 to 130 bpm. From about 5:00 the pitch analysis of the whole band drifts away from A-flat, while
+          the piano keeps it near the top.
       - id: "drums-forward-faster"
         t: 444.0
         title: "Drums forward, one notch faster"
@@ -858,9 +859,9 @@ tracks:
         checked: false
         approx: true
         text: |
-          Is the beat still there? From about 12:56 the steadiness curve stays low, between a quarter and a
-          half, while the tempo readings hold near 143 to 150 bpm. All four keep playing loud. The beat is
-          felt more than counted.
+          Is the beat still there? From about 12:56 the steadiness curve stays mostly below a half and touches
+          the bottom near 13:34, while the tempo readings hold near 143 to 150 bpm. All four keep playing
+          loud.
       - id: "peak-no-beat"
         t: 886.0
         title: "Full force, no countable beat"
@@ -868,9 +869,9 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          How far can it go? From about 14:46 the steadiness curve falls to the bottom and the tempo readings
-          scatter. The piano drops out for about ten seconds near 14:50. The loudest moment of the track comes
-          at about 15:34, with all four playing at once.
+          How far can it go? From about 14:50 the tempo readings scatter, and the piano drops out for about
+          ten seconds. From about 15:20 to 15:52 the steadiness curve sits at the bottom, and the loudest
+          moment of the track comes at about 15:38, with all four playing at once.
       - id: "drum-break"
         t: 966.0
         title: "Gerbal alone, a drum break"
@@ -878,8 +879,8 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Who is left? From about 16:06 Gerbal plays alone for over a minute, at a steady beat. Critics hear
-          no long solos on this record (AMN 2026). On an earlier record, Sharpe heard solos only in
+          Who is left? From about 16:06 Gerbal plays alone for over a minute, at a steady beat. AMN hears no
+          long-form solos on this record, and on an earlier record Sharpe heard solos only in sometimes
           unaccompanied preambles. Here a drum break sits near the end instead.
       - id: "back-all-four"
         t: 1040.0
@@ -898,6 +899,6 @@ tracks:
         source: "analysis"
         checked: false
         text: |
-          Does the tune come back whole? No head out can be measured. From about 18:52 the band plays quieter.
-          Gerbal stops at about 19:30, Grip at about 19:44, Thomas soon after, and Wright plays the last
+          Does the tune come back whole? No head out can be measured: from about 18:52 the band plays quieter.
+          Gerbal stops at about 19:30, Grip at about 19:44 and Thomas soon after, so Wright plays the last
           seconds alone. The sound ends at about 19:57.
