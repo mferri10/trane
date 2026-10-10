@@ -35,7 +35,7 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 |---|---|---|
 | Sticky player | One audio element for the whole app, fixed at the top. Cover, title, play, scrubber, "back to the music" link. It survives route changes (6) | Built |
 | Glossary | A term in any text is underlined. Tap or hover shows the definition and a "hear it" clip. A second tap opens the concept (6) | Built. The concept opens in the bottom sheet until `#/concept/<id>` exists. A term without a fitting clip in the library has no "hear it" |
-| Listen blind | One toggle hides the grid, the click and the section strip (5) | Not built |
+| Listen blind | One toggle hides the grid, the click and the section strip (5) | Built on the track view. It hides the grid, the section strip, the lanes and the notes. The click keeps its own toggle. It stays on until the listener turns it off |
 | Trace | A heard stop or track shows a plain mark. Nothing counted (11) | Built for records on the timeline and the stop: a full track played to its end marks its record. Tracks carry no mark yet |
 
 ## The stop

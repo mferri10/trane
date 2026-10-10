@@ -129,3 +129,9 @@ def test_static(client):
     r = client.get("/static/app.css")
     assert r.status_code == 200
     assert r.text == (content.ROOT / "web" / "app.css").read_text()
+
+
+def test_static_strip_module(client):
+    r = client.get("/static/strip.js")
+    assert r.status_code == 200
+    assert "listeningStrip" in r.text

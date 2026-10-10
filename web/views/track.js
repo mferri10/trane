@@ -1,18 +1,30 @@
 import { app, esc, fmt, store, ICON } from "../util.js";
-import { album, analysis, saveEdit } from "../data.js";
+import { album, analysis, evidence, saveEdit } from "../data.js";
 import { md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
-import { KIND, VIZ_H, GRID_KINDS, drawViz, bindScrub, formPanel } from "../viz.js";
+import { KIND, LANES, GRID_KINDS, formPanel } from "../viz.js";
+import { listeningStrip } from "../strip.js";
 import * as player from "../player.js";
 
 let editMode = store.get("trane-edit") === "1";
+// Listen blind hides the scaffold: grid, section strip, lanes, note markers and note texts. It stays on
+// until the listener turns it off.
+let blind = store.get("trane-blind") === "1";
+
+const SOURCE = { analysis: "From the analysis", dataset: "From a dataset", literature: "From the literature" };
+/** Where an item comes from, and whether it was checked. A literature note is a quote, verified in its source text. */
+export function trustLine(x) {
+  if (x.kind === "literature") return "From the literature · quote verified in the source text";
+  const from = SOURCE[x.source] || "From the annotation";
+  return x.checked === true ? `${from} · checked` : x.checked === false ? `${from} · not checked` : from;
+}
 
 export async function trackView(albumId, trackId, startAt) {
   if (!Number.isFinite(startAt)) startAt = null;
   const a = await album(albumId);
   const t = a.tracks.find((x) => x.id === trackId);
   if (!t) return void location.replace("#/");
-  const an = await analysis(albumId, trackId);
+  const [an, ev] = await Promise.all([analysis(albumId, trackId), evidence(albumId, trackId)]);
   document.title = `${t.title} · Trane`;
   const spans = t.form;
 
@@ -21,19 +33,31 @@ export async function trackView(albumId, trackId, startAt) {
   const following = () => player.isLoaded(albumId, trackId);
 
   const idx = a.tracks.indexOf(t);
-  app.innerHTML = `<div class="wrap">
+  const prevT = a.tracks[idx - 1], nextT = a.tracks[idx + 1];
+  app.innerHTML = `<div class="wrap${blind ? " blind" : ""}" id="trackwrap">
     <div class="player">
       <div class="topbar"><a class="back" href="#/album/${a.id}">← ${esc(a.title)}</a>
         <button class="pill" id="edit" aria-pressed="${editMode}">Edit</button></div>
-      <div class="player-title"><h1>${esc(t.title)}</h1><span class="now-section" id="nowsec"></span></div>
-      <div class="viz" id="viz"><canvas id="cv" style="height:${VIZ_H}px"></canvas></div>
-      <div class="viz-legend"><span>Sections · waveform · notes ▲</span><button data-concept="pulse">Steadiness of beat (?)</button></div>
+      <div class="player-title"><h1>${esc(t.title)}</h1><span class="now-section scaffold" id="nowsec"></span></div>
+      <div class="tools">
+        <button class="pill" id="blind" aria-pressed="${blind}">Listen blind</button>
+        <button class="pill" id="click" aria-pressed="${player.click.on}">Click on beats</button>
+      </div>
+      <div class="blind-note" id="blindnote">Listening blind. The grid, the lanes and the notes are hidden. Tap “Listen blind” to bring them back.</div>
+      <div class="viz" id="viz"><canvas id="cv"></canvas></div>
+      <div class="viz-legend scaffold">
+        <span class="lanes-key">${ev?.lanes ? LANES.map(([, c, label]) => `<i style="background:var(${c})"></i>${label}`).join(" ") : "No instrument lanes yet"}</span>
+        <button data-concept="pulse">Tempo (?)</button>
+      </div>
+      <div class="viz-legend scaffold" id="zoomnote"><span>Double-tap: zoom to a chorus</span><span class="num" id="bpm"></span></div>
       <div class="transport">
         <span class="time num" id="cur">0:00</span>
         <div class="tbtns">
-          <button class="tbtn" id="prevn" aria-label="Previous note">${ICON.prev}</button>
+          <button class="tbtn sm" id="prevt" aria-label="Previous track" ${prevT ? "" : "disabled"}>${ICON.prevTrack}</button>
+          <button class="tbtn scaffold-btn" id="prevn" aria-label="Previous note">${ICON.prev}</button>
           <button class="tbtn play" id="play" aria-label="Play">${ICON.play}</button>
-          <button class="tbtn" id="nextn" aria-label="Next note">${ICON.next}</button>
+          <button class="tbtn scaffold-btn" id="nextn" aria-label="Next note">${ICON.next}</button>
+          <button class="tbtn sm" id="nextt" aria-label="Next track" ${nextT ? "" : "disabled"}>${ICON.nextTrack}</button>
         </div>
         <span class="time r num">${fmt(an.duration)}</span>
       </div>
@@ -45,24 +69,21 @@ export async function trackView(albumId, trackId, startAt) {
       </div>
       <div class="gridbox"></div>
       <div class="grid-note"></div>
-      <div class="panel-head" style="margin-top:10px">
-        <span class="grid-note" id="chordsnote" style="margin:0"></span>
-        <button class="pill" id="click" aria-pressed="${player.click.on}">Click on beats</button>
-      </div>
+      <div class="grid-note" id="chordsnote"></div>
       <div id="formedit"></div>
     </div>` : ""}
-    <div class="note-now" id="notenow"></div>
-    <div class="h2">Listening notes</div>
-    <ul class="timeline" id="timeline"></ul>
+    <div class="note-now scaffold" id="notenow"></div>
+    <div class="h2 scaffold">Listening notes</div>
+    <ul class="timeline scaffold" id="timeline"></ul>
     <div id="secedit"></div>
     <div class="topbar" style="margin:28px 0 64px">
-      ${idx > 0 ? `<a class="back" href="#/album/${a.id}/${a.tracks[idx - 1].id}">← ${esc(a.tracks[idx - 1].title)}</a>` : "<span></span>"}
-      ${idx < a.tracks.length - 1 ? `<a class="back" href="#/album/${a.id}/${a.tracks[idx + 1].id}">${esc(a.tracks[idx + 1].title)} →</a>` : ""}
+      ${prevT ? `<a class="back" href="#/album/${a.id}/${prevT.id}">← ${esc(prevT.title)}</a>` : "<span></span>"}
+      ${nextT ? `<a class="back" href="#/album/${a.id}/${nextT.id}">${esc(nextT.title)} →</a>` : ""}
     </div>
   </div>`;
 
   const $ = (s) => app.querySelector(s);
-  const cv = $("#cv"), playBtn = $("#play"), cur = $("#cur");
+  const playBtn = $("#play"), cur = $("#cur");
   let now = startAt ?? player.savedPos(albumId, trackId), scrubbing = false, activeNote = null, lastSection = null, lastNotesKey = "";
 
   const sectionAt = (time) => { let s = null; for (const x of t.sections) if (x.start <= time) s = x; return s; };
@@ -88,13 +109,26 @@ export async function trackView(albumId, trackId, startAt) {
     if (following() && at == null && !player.now().clip) player.play();
     else player.play({ album: albumId, track: trackId, at: now });
   }
-  bindScrub($("#viz"), () => 0, () => an.duration, seek);
   const playing = () => following() && !player.now().paused;
   playBtn.onclick = () => (playing() ? player.pause() : play());
+  // Track buttons: when this track is loaded, the player moves on (and keeps playing if it played).
+  // Otherwise they open the neighbour track.
+  const goTrack = (d, x) => () => {
+    if (!x) return;
+    if (following()) return d > 0 ? player.nextTrack() : player.prevTrack();
+    location.hash = `#/album/${a.id}/${x.id}`;
+  };
+  $("#prevt").onclick = goTrack(-1, prevT);
+  $("#nextt").onclick = goTrack(1, nextT);
   function showState() {
+    const s = player.now();
+    // The player moved on from this track (the track ended, or a track button): the view follows.
+    if (s.from === `${albumId}/${trackId}` && s.album === albumId && s.track !== trackId) {
+      location.hash = `#/album/${albumId}/${s.track}`;
+      return;
+    }
     playBtn.innerHTML = playing() ? ICON.pause : ICON.play;
     playBtn.setAttribute("aria-label", playing() ? "Pause" : "Play");
-    player.setNav(following() ? { prev: () => $("#prevn").click(), next: () => $("#nextn").click() } : null);
   }
   const unsubscribe = player.subscribe(showState);
   showState();
@@ -102,9 +136,16 @@ export async function trackView(albumId, trackId, startAt) {
   $("#nextn").onclick = () => { const nx = t.notes.find((n) => n.t > now + 0.5); if (nx) play(nx.t); };
   const onKey = (e) => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); playBtn.click(); } };
   document.addEventListener("keydown", onKey);
+  $("#blind").onclick = (e) => {
+    blind = !blind;
+    store.set("trane-blind", blind ? "1" : "0");
+    e.currentTarget.setAttribute("aria-pressed", blind);
+    $("#trackwrap").classList.toggle("blind", blind);
+    tick(true);
+  };
   $("#edit").onclick = (e) => { editMode = !editMode; store.set("trane-edit", editMode ? "1" : "0"); e.currentTarget.setAttribute("aria-pressed", editMode); renderNotes(); renderEditors(); };
   const clickBtn = $("#click");
-  if (clickBtn) clickBtn.onclick = () => { player.click.set(!player.click.on); clickBtn.setAttribute("aria-pressed", player.click.on); };
+  clickBtn.onclick = () => { player.click.set(!player.click.on); clickBtn.setAttribute("aria-pressed", player.click.on); };
 
   /* notes list */
   function renderNotes() {
@@ -188,14 +229,25 @@ export async function trackView(albumId, trackId, startAt) {
 
   /* per-frame update */
   const panel = spans.length ? formPanel($("#formpanel"), spans, an, esc, (span) => {
-    $("#chordsnote").innerHTML = span.chordsNote ? esc(span.chordsNote) : GRID_KINDS.includes(span.kind) ? `Each square is one bar. ${chipsHTML(["chorus"])}` : "";
+    const what = span.chordsNote ? esc(span.chordsNote) : GRID_KINDS.includes(span.kind) ? `Each square is one bar. ${chipsHTML(["chorus"])}` : "";
+    $("#chordsnote").innerHTML = `${what}${what ? "<br>" : ""}<span class="trust">${esc(trustLine(span))}</span>`;
     renderFormEdit();
   }) : null;
+  const strip = listeningStrip($("#viz"), {
+    an, ev, notes: t.notes, sections: t.sections, lines: () => panel?.lines || [], seek,
+    onZoom: (w) => { $("#zoomnote span").textContent = w ? `Zoomed ${fmt(w[0])}–${fmt(w[1])} · double-tap: out` : "Double-tap: zoom to a chorus"; },
+  });
+  if (strip.tempo) $("#bpm").textContent = `≈ ${strip.tempo.bpm} beats a minute`;
+  const spanOf = (n) => {
+    if (!n) return null;
+    const next = steps[steps.indexOf(n) + 1];
+    return [n.t, next ? next.t : an.duration];
+  };
   function tick(force) {
     if (!scrubbing && following()) now = player.now().time;
     cur.textContent = fmt(now);
     const n = noteAt(now);
-    drawViz(cv, { an, from: 0, to: an.duration, now, sections: t.sections, notes: t.notes, chorusLines: panel?.lines, activeNote: n?.id });
+    strip.draw(now, { activeNote: n?.id, noteSpan: spanOf(n), blind });
 
     const sec = sectionAt(now);
     if (sec !== lastSection || force) {
@@ -211,7 +263,7 @@ export async function trackView(albumId, trackId, startAt) {
       activeNote = n;
       const lit = litFor(n);
       $("#notenow").innerHTML = n ? `<div class="when">${now + 0.05 >= n.t ? "Now" : "Coming up"} · ${fmt(n.t)}${isLit(n) ? " · What was written" : ""}</div>
-        <h2>${esc(n.title)}</h2><div class="md${isLit(n) ? " lit" : ""}">${md(n.text)}</div>
+        <h2>${esc(n.title)}</h2><div class="trust${isLit(n) || n.checked === true ? "" : " hollow"}">${esc(trustLine(n))}</div><div class="md${isLit(n) ? " lit" : ""}">${md(n.text)}</div>
         ${n.href ? `<a class="lit-src" href="${esc(n.href)}" target="_blank" rel="noopener">Source ↗</a>` : ""}<div class="chips">${chipsHTML(n.concepts)}</div>
         ${lit.length ? `<div class="lit-under"><div class="when">What was written</div>${lit.map((x) => `<div class="lit-item" data-id="${x.id}">
           <div class="why">${esc(x.title)}</div><div class="md lit">${md(x.text)}</div>
@@ -236,7 +288,6 @@ export async function trackView(albumId, trackId, startAt) {
   return () => {
     cancelAnimationFrame(raf);
     unsubscribe();
-    player.setNav(null);
     window.removeEventListener("resize", onResize);
     document.removeEventListener("keydown", onKey);
   };

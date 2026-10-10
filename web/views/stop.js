@@ -4,9 +4,10 @@
 // Hear first, then read (docs/pedagogy.md, 1 and 6). An empty field hides its section; no placeholder text.
 
 import { app, esc, fmt, ICON } from "../util.js";
-import { LIB, timeline, album, analysis } from "../data.js";
+import { LIB, timeline, album, analysis, evidence } from "../data.js";
 import { inline, md } from "../md.js";
-import { KIND, VIZ_H, drawViz, bindScrub, formPanel } from "../viz.js";
+import { KIND, formPanel } from "../viz.js";
+import { listeningStrip } from "../strip.js";
 import { tracksHTML } from "./album.js";
 import { gap } from "./timeline.js";
 import * as player from "../player.js";
@@ -47,7 +48,7 @@ function questionHTML(c, p) {
 function stripHTML(k, a, t, an) {
   return `<div class="strip" data-k="${k}">
     <div class="strip-head"><span class="caps muted">Featured track</span><b>${esc(t.title)}</b><span class="now-section"></span></div>
-    <div class="viz"><canvas style="height:${VIZ_H}px"></canvas></div>
+    <div class="viz"><canvas></canvas></div>
     <div class="transport">
       <span class="time num cur">0:00</span>
       <div class="tbtns"><button class="tbtn play" aria-label="Play">${ICON.play}</button></div>
@@ -65,9 +66,9 @@ function stripHTML(k, a, t, an) {
 }
 
 /** Wire one strip. Returns its per-frame update. It follows the player while the player holds its track. */
-function bindStrip(el, a, t, an) {
+function bindStrip(el, a, t, an, ev) {
   const q = (s) => el.querySelector(s);
-  const cv = q("canvas"), playBtn = q(".play"), cur = q(".cur");
+  const playBtn = q(".play"), cur = q(".cur");
   const following = () => player.isLoaded(a.id, t.id);
   let now = player.savedPos(a.id, t.id), lastNote = null, lastSec = null;
   const panel = t.form.length ? formPanel(q(".panel"), t.form, an, esc) : null;
@@ -81,9 +82,12 @@ function bindStrip(el, a, t, an) {
     if (following() && !player.now().clip) return player.play();
     player.play({ album: a.id, track: t.id, at: now });
   };
-  bindScrub(q(".viz"), () => 0, () => an.duration, (tm, commit) => {
-    now = tm;
-    if (commit) following() ? player.seek(tm) : player.play({ album: a.id, track: t.id, at: tm });
+  const strip = listeningStrip(q(".viz"), {
+    an, ev, notes: t.notes, sections: t.sections, lines: () => panel?.lines || [],
+    seek: (tm, commit) => {
+      now = tm;
+      if (commit) following() ? player.seek(tm) : player.play({ album: a.id, track: t.id, at: tm });
+    },
   });
   const click = q(".click");
   if (click) click.onclick = () => { player.click.set(!player.click.on); click.setAttribute("aria-pressed", player.click.on); };
@@ -92,7 +96,8 @@ function bindStrip(el, a, t, an) {
     if (following()) now = player.now().time;
     cur.textContent = fmt(now);
     const n = noteAt(now);
-    drawViz(cv, { an, from: 0, to: an.duration, now, sections: t.sections, notes: t.notes, chorusLines: panel?.lines, activeNote: n?.id });
+    const next = steps[steps.indexOf(n) + 1];
+    strip.draw(now, { activeNote: n?.id, noteSpan: n ? [n.t, next ? next.t : an.duration] : null });
     playBtn.innerHTML = playing() ? ICON.pause : ICON.play;
     playBtn.setAttribute("aria-label", playing() ? "Pause" : "Play");
     const sec = sectionAt(now);
@@ -155,8 +160,8 @@ export async function stopView(id, query) {
   const [ca, va, ...oa] = await Promise.all([c, cousin, ...others].map((r) => (r?.album ? quiet(album(r.album)) : null)));
   const feat = async (r, a) => {
     const t = a?.tracks.find((x) => x.id === r.featured);
-    const an = t ? await quiet(analysis(a.id, t.id)) : null;
-    return t && an ? { a, t, an } : null;
+    const [an, ev] = t ? await Promise.all([quiet(analysis(a.id, t.id)), evidence(a.id, t.id)]) : [null, null];
+    return t && an ? { a, t, an, ev } : null;
   };
   const [cf, vf, ...xf] = await Promise.all([feat(c, ca), cousin ? feat(cousin, va) : null, ...others.map((r, i) => feat(r, oa[i]))]);
   const albums = [ca, va, ...oa].filter(Boolean);
@@ -225,7 +230,7 @@ export async function stopView(id, query) {
 
   const strips = [cf, vf, ...xf].map((f, k) => {
     const el = app.querySelector(`.strip[data-k="${k}"]`);
-    return f && el ? bindStrip(el, f.a, f.t, f.an) : null;
+    return f && el ? bindStrip(el, f.a, f.t, f.an, f.ev) : null;
   }).filter(Boolean);
 
   let raf;

@@ -357,3 +357,19 @@ dfn.term:hover, dfn.term:focus-visible { color: var(--accent); outline: none; }
 .hear small { font: 400 11px "Oswald", sans-serif; letter-spacing: .06em; text-transform: none; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tip .hear small { display: none; }
 .sheet .hear { margin: 0 0 16px; }
+
+/* listening view (trane-a8) */
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.blind-note { display: none; margin-top: 8px; font: 400 15px/1.4 "Newsreader", Georgia, serif; color: var(--muted); }
+.blind .blind-note { display: block; }
+.blind .scaffold, .blind #formpanel, .blind #secedit { display: none; }
+.blind .scaffold-btn { visibility: hidden; }
+.lanes-key { display: inline-flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; }
+.lanes-key i { display: inline-block; width: 10px; height: 6px; margin-right: 3px; }
+.trust { font: 400 11px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 2px 0 6px; }
+.trust.hollow::before { content: "△ "; color: var(--accent); }
+.tbtns { gap: 6px; }
+.tbtn.sm { width: 36px; height: 36px; }
+.tbtn.sm svg { width: 16px; height: 16px; }
+.tbtn:disabled { opacity: .3; cursor: default; }
+.viz.zoomed { box-shadow: inset 0 -2px 0 var(--accent); }

@@ -9,6 +9,9 @@ const ANALYSIS = {};
 export async function loadLibrary() { return (LIB ??= await getJSON("/api/library")); }
 export async function album(id) { return (ALBUMS[id] ??= await getJSON(`/api/album/${id}`)); }
 export async function analysis(a, t) { return (ANALYSIS[`${a}/${t}`] ??= await getJSON(`/api/analysis/${a}/${t}`)); }
+const EVIDENCE = {};
+/** Slim evidence (lanes, beats), or null when the track has none. */
+export async function evidence(a, t) { return (EVIDENCE[`${a}/${t}`] ??= await getJSON(`/api/evidence/${a}/${t}`).catch(() => null)); }
 // Not cached: the trace changes while the page is open.
 export const timeline = () => getJSON("/api/timeline");
 export const concept = (id) => LIB.concepts.find((c) => c.id === id);

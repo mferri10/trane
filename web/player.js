@@ -9,7 +9,9 @@ const audio = new Audio();
 audio.preload = "metadata";
 
 // Now playing. clip: {key, start, end, label} or null. queue: clips still to play after this one.
-const state = { album: null, track: null, a: null, t: null, clip: null, queue: [] };
+// from: "<album>/<track>" when the player moved on from that track by itself or by a track button, so the
+// track view of that track can follow. Any other load clears it.
+const state = { album: null, track: null, a: null, t: null, clip: null, queue: [], from: null };
 const subs = new Set();
 const emit = () => subs.forEach((fn) => fn(state));
 
@@ -118,6 +120,7 @@ async function load(albumId, trackId, at) {
  */
 export async function play(opts = {}) {
   if (opts.album) {
+    state.from = opts.from || null;
     state.clip = opts.clip || null;
     state.queue = opts.queue || [];
     await load(opts.album, opts.track, opts.at ?? opts.clip?.start ?? null);
@@ -147,7 +150,7 @@ export function seek(t) {
 /** Seek a track that may not be loaded: load it, keep play or pause as it was. */
 export async function cue(albumId, trackId, at) {
   const wasPlaying = !audio.paused;
-  state.clip = null; state.queue = [];
+  state.clip = null; state.queue = []; state.from = null;
   await load(albumId, trackId, at);
   emit();
   if (wasPlaying) audio.play().catch(() => {});
@@ -169,11 +172,36 @@ function markHeard() {
   fetch(`/api/heard/${state.album}`, { method: "POST" }).catch(() => {});
 }
 
+// After a clip: the next queued clip, else stop. After a full track: the next track of the album.
 function next() {
   const n = state.queue.shift();
   if (n) play({ ...n, queue: state.queue });
+  else if (!state.clip && neighbour(1)) step(1, true);
   else { state.clip = null; audio.pause(); emit(); }
 }
+
+/* ---------------- album flow ---------------- */
+
+const neighbour = (d) => { const ts = state.a?.tracks || []; return ts[ts.findIndex((x) => x.id === state.track) + d] || null; };
+
+// Load the track d places away in the album at 0:00. It plays when the player played (or when `go`).
+function step(d, go) {
+  const n = neighbour(d);
+  if (!n) return;
+  const playing = go || !audio.paused;
+  const from = key(state.album, state.track);
+  if (playing) return play({ album: state.album, track: n.id, at: 0, from });
+  return cue(state.album, n.id, 0).then(() => { state.from = from; emit(); });
+}
+
+/** The next track of the album. */
+export function nextTrack() { step(1); }
+/** Back to 0:00 when more than 3 s in, else the previous track of the album. */
+export function prevTrack() {
+  if (audio.currentTime > 3 || !neighbour(-1)) { seek(0); emit(); }
+  else step(-1);
+}
+export const hasTrack = (d) => !!neighbour(d);
 
 /* ---------------- per-frame: clip end and click ---------------- */
 
@@ -196,16 +224,6 @@ requestAnimationFrame(frame);
 
 /* ---------------- Media Session ---------------- */
 
-let nav = null; // {prev, next} from the view that shows the loaded track
-
-/** The track view sets note navigation for the lock screen while it shows the loaded track. */
-export function setNav(handlers) {
-  nav = handlers;
-  if (!("mediaSession" in navigator)) return;
-  navigator.mediaSession.setActionHandler("previoustrack", nav?.prev || null);
-  navigator.mediaSession.setActionHandler("nexttrack", nav?.next || null);
-}
-
 function setMeta() {
   if (!("mediaSession" in navigator) || !state.t) return;
   const artwork = state.a.record ? [{ src: `/api/cover/${state.a.record}`, sizes: "500x500" }] : [];
@@ -217,6 +235,9 @@ function setPlaybackState() {
 if ("mediaSession" in navigator) {
   navigator.mediaSession.setActionHandler("play", () => play());
   navigator.mediaSession.setActionHandler("pause", () => pause());
+  // The lock screen moves by track, through the album.
+  navigator.mediaSession.setActionHandler("previoustrack", () => prevTrack());
+  navigator.mediaSession.setActionHandler("nexttrack", () => nextTrack());
   try {
     navigator.mediaSession.setActionHandler("seekto", (d) => seek(d.seekTime));
   } catch {}

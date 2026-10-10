@@ -267,8 +267,9 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | `bar.js` | The sticky now-playing bar |
 | `concepts.js` | Concept chips, the glossary tooltip, the concept bottom sheet |
 | `md.js` | Light markdown, time links and the glossary pass |
-| `viz.js` | The track canvas (section strip, waveform, note markers, pulse curve), scrubbing, bar-start maths per span (`barStarts`, `spanBars`, `spanAt`), the grid of one span (`gridHTML`, `gridPainter`) and the form panel (`formPanel`). The track view and the stop's listening strips share all of it |
-| `data.js` | Library, album and analysis fetches, cached. The timeline fetch is not cached, so the trace stays fresh. Edit-mode saves |
+| `viz.js` | The canvas drawing (`drawViz`: section strip, waveform, note markers, instrument lanes, tempo lane or pulse curve), the tempo curve (`tempoCurve`), bar-start maths per span (`barStarts`, `spanBars`, `spanAt`), the grid of one span (`gridHTML`, `gridPainter`) and the form panel (`formPanel`). The pairing view calls `drawViz` with the pulse curve |
+| `strip.js` | The listening strip: one canvas with its touch handling (scrub, tap a marker, double-tap or pinch to zoom). The track view and the stop's featured tracks use it |
+| `data.js` | Library, album, analysis and evidence fetches, cached (a missing evidence is `null`). The timeline fetch is not cached, so the trace stays fresh. Edit-mode saves |
 | `util.js` | Escaping, time format, `localStorage` wrapper, icons |
 | `views/*.js` | One module per route. A view renders into `#app` and returns its cleanup function |
 
@@ -277,9 +278,12 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 - `player.js` owns the only `<audio>` element. No view creates `Audio`. Navigation never stops the music.
 - A view calls `player.play({album, track, at, clip})`. A `clip` is `{key, start, end, label}`. The player stops at `end`, or starts the next clip of a `chain([...])`. Without a clip, the full track plays.
 - The player runs the click track. It recomputes bar starts per span from the loaded track's form and beats. Edit mode calls `regrid()` after a change; the spans are the album's own objects, so the edit is already in them.
-- Media Session: metadata with the record cover, play, pause, seek. The track view adds previous and next note while it shows the loaded track.
+- When a full track ends, the next track of the album plays from 0:00. This holds on every route. After the last track, the player stops. A clip never moves on to a track.
+- `nextTrack()` and `prevTrack()` move through the album. `prevTrack()` goes back to 0:00 when more than 3 s have played. A paused player stays paused on the new track.
+- When the player moves on from a track by itself or by a track button, `now().from` names that track (`<album>/<track>`). Any other load clears it.
+- Media Session: metadata with the record cover, play, pause, seek, and previous and next track.
 - `localStorage` holds the last position per track (`trane-pos`) and the last track (`trane-last`). On load, `restore()` cues the last track at its position, paused. Browsers block autoplay.
-- The track view follows the player while the player holds its track. Otherwise it keeps its own position (from `?t=`, else the saved position), and Play loads the track there.
+- The track view follows the player while the player holds its track. Otherwise it keeps its own position (from `?t=`, else the saved position), and Play loads the track there. When `from` names the view's track, the view opens the track the player moved to.
 - The pairing view plays each side as a clip. "Play A, then B" is a chain of two clips.
 - The stop's question clips use the pairing's clip keys (`pair:<id>:<0|1>`), so the pairing view shows the same clip as loaded. A listening strip on the stop follows the player while the player holds its track, like the track view.
 - A time link plays its track from its time, as a full track, not a clip.
@@ -312,13 +316,20 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 ### Track view
 
-- The track view draws one canvas: section strip, waveform, note markers, and the pulse curve.
+- The track view draws one listening strip (`strip.js`). From the top: the section strip, the waveform with a line at bar 1 of each chorus, the note markers, the instrument lanes, and the tempo lane.
+- Note markers: a triangle per authored note, solid when `checked` is true, hollow otherwise. A timed quote is a small diamond. A tap on a marker plays from that note. The note card and each form span name their source: "From the analysis · not checked", "From a dataset", "From the literature · quote verified in the source text".
+- Instrument lanes: one heat row each for horn, piano, bass and drums, from `GET /api/evidence` (`lanes`). A row is dark where the family plays; values under 0.15 are blank. The span of the current note is lit behind the rows. A track without evidence has no lanes, and the legend says so.
+- Tempo lane (`tempoCurve`): the local tempo of the tracked beats (6 s windows, one point per second) against the track's median tempo, the dotted middle line. Higher is faster, on a log scale. The line breaks where there is no steady beat: fewer than 3 beats in the window, or `pulse` under 0.2. A run of at least 8 s above 1.7× or under 0.6× the median is drawn in the drums colour and labelled "×2" or "½". The legend gives the median in beats a minute.
+- Zoom: a double-tap, or a pinch out, zooms the strip to the chorus under the finger (bar 1 to the next bar 1, at most 120 s). Outside a chorus it shows 60 s. A zoomed strip moves on with the playhead, chorus by chorus. A second double-tap, or a pinch in, zooms out.
+- The form panel counts choruses within the span that holds the playhead: "Chorus 2 of 4 · bar 3". The total is the span's bars (from `firstBar`) over the bars per chorus, rounded, so a short tag does not count. A vamp shows "Phrase n" without a total.
+- Listen blind hides the section strip, the chorus lines, the note markers, the lanes, the tempo lane, the form panel, the section name, the current note and the notes list. The waveform, the playhead, the time and the transport stay. A line says what is hidden. The click keeps its own toggle. Nothing is counted. The toggle stays on across tracks and visits (`trane-blind`).
+- The transport: previous track, previous note, play, next note, next track. On the loaded track the track buttons call the player; otherwise they open the neighbour track's view.
 - A note of kind `literature` carries a "Written" mark in the list, "What was written" in its header, and a "Source ↗" link. Edit mode shows no nudge bar for it.
 - The form panel shows the span that holds the playhead (before the first span: the first span). It swaps the grid when the span changes. Its head names the span (name and key, "Vamp · mode", or the kind), and "Chorus n · bar m" ("Phrase" in a vamp), counted from the span's anchor and `firstBar`. A `break`, `free` or `rubato` span shows a card in place of the grid. `rows` draw one line per row. The canvas draws a line at bar 1 of every chorus of every span.
 - Bar starts of a span begin at `anchor` and stop at the span's end. `barTimes`, when set, are the bars. When `beatsPerBar` equals the tracked `meter`, the tracked downbeats after it are the bars, each moved by the anchor's offset in beats from its nearest downbeat. So an anchor one beat after the tracked phase keeps its own phase, and the tracked bar lengths still hold. Otherwise every `beatsPerBar`-th beat after the beat closest to `anchor` starts a bar.
 - The click track uses the Web Audio API. In a grid span it plays on each beat, with an accent on bar 1. In a `break` it plays the tracked beats without an accent. It is silent in `free` and `rubato` spans and before the first span. It keeps playing after the listener leaves the view.
 - Edit mode moves `anchor` and `beatsPerBar` of the span that holds the playhead, and saves them under that span's id. The anchor stays inside the span. The label names `anchorBy`. No span field needs the listener's ear.
-- `localStorage` also holds the Edit and Click toggles.
+- `localStorage` also holds the Edit, Click and Listen blind toggles.
 
 ### Timeline
 
@@ -336,7 +347,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 `views/stop.js` renders `#/stop/<id>` from `GET /api/timeline`, `GET /api/album/<id>` for both albums, and the analysis of both featured tracks. It reads top to bottom (`docs/ux-map.md`). An empty field hides its section; no placeholder sentence shows.
 
 - Layer 0: the classic's `question` and the two clips of its `pairing`, as two play buttons. It fills the first screen under the sticky bar. "Read on" scrolls to layer 1. A stop without a question shows its title and no full screen.
-- Layers 1 and 2: a card per record: the classic, the cousin, then each record whose `stop_of` names the classic ("Another answer", with its gap in years and its `relation` as "The records together"). Cover, label and year, title, artist, personnel (the record's, else the album's), `history`, `reception` ("At the time"), `importance` ("Why it matters"). A record with none of these texts shows its `why` line. The featured track is a listening strip: the canvas, play and pause, the section, the chorus grid with the click toggle, the current note, and "Open the track". The cousin card has the gap in years above it, `relation` ("The two records") under it, then "Also hear".
+- Layers 1 and 2: a card per record: the classic, the cousin, then each record whose `stop_of` names the classic ("Another answer", with its gap in years and its `relation` as "The records together"). Cover, label and year, title, artist, personnel (the record's, else the album's), `history`, `reception` ("At the time"), `importance` ("Why it matters"). A record with none of these texts shows its `why` line. The featured track is a listening strip: the same strip as the track view (lanes, tempo lane, zoom; no Listen blind), play and pause, the section, the chorus grid with the click toggle, the current note, and "Open the track". The cousin card has the gap in years above it, `relation` ("The two records") under it, then "Also hear".
 - Under the cards: the `canon` line, then `returns` ("Heard before").
 - Layer 3: two doors. *Theory* (`#/stop/<id>/theory`) shows when the classic has an `essay` or either album has literature. *Pairing* opens the stop's pairing. The other pairings of both albums list under the doors.
 - Layer 4: the albums of the stop, each with its track list (the album view's `tracksHTML`).
