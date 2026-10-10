@@ -100,10 +100,10 @@
   why: 'Per Gitler''s liner notes, cited by Kelley: Lacy learned about thirty Monk tunes and listened to Monk''s
     records hundreds of times.'
 - id: kelley-1999-monastery-monkheard
-  source: kelley-1999-monastery
+  source: kelley-1999-bmrj
+  page: "p. 156"
   quote: If Monk heard Lacy’s album, he certainly did not give any indication of it.
-  why: Kelley says Monk gave no sign of having heard the record (Reney says Monk liked it); Monk still hired Lacy
-    later.
+  why: Kelley says Monk gave no sign that he had heard Lacy's album.
 - id: kelley-1999-monastery-gitler
   source: kelley-1999-monastery
   quote: The inner strength of songs like Ask Me Now and Reflections demonstrates that it is not slow tempos and
@@ -205,5 +205,133 @@
   source: lacy-1960-advice
   quote: STOP PLAYING ALL THOSE WEIRD NOTES (THAT BULLSHIT), PLAY THE MELODY!
   why: 'Monk''s advice to Lacy: play the melody, not stray notes.'
+  concepts:
+  - thematic-improvisation
+
+# --- Lacy's foreword to Fitterling 1997 (trane-a24) ---
+- id: lacy1997-problems
+  source: lacy-1997-foreword
+  page: p. 11
+  quote: They were not too high, not too low, not too easy (I didn't yet know how hard they were!), full of interesting
+    rhythmic, melodic, dynamic, harmonic, and structural problems.
+  why: Lacy explains why Monk's tunes suited the soprano and what made them hard.
+- id: lacy1997-askmenow
+  source: lacy-1997-foreword
+  page: p. 12
+  quote: When the LP came out, T. was very pleased, and I was gratified when he again began to perform 'Ask Me Now',
+    after not having played it for many years.
+  why: Lacy says Monk was pleased with Reflections and began playing Ask Me Now again.
+  track: ask-me-now
+
+# --- Lacy in Weiss 2006, Steve Lacy: Conversations (trane-a24) ---
+- id: weiss2006-skippy-learn
+  source: weiss-2006-lacy
+  page: p. 13
+  quote: When I heard Monk’s record of ‘‘Skippy,’’ I was determined to learn it ... I had such a ball learning it
+    that I started to look into his other tunes. I had previously recorded ‘‘Work.’’ Each song of Monk’s that I
+    learned left me with something invaluable and permanent
+  why: 'Lacy in 1959: learning Skippy from Monk''s record led him to look into Monk''s other tunes.'
+  track: skippy
+  concepts:
+  - head
+- id: weiss2006-fit-tee
+  source: weiss-2006-lacy
+  page: p. 199
+  quote: At that point I started to buy records and try to learn his tunes. Because the compositions intrigued me
+    so much and it seemed like they fit my instrument perfectly. I like to say they fit my instrument to a tee.
+  why: Lacy (Friedlander interview, 1997) learned Monk's tunes from records because they suited the soprano.
+- id: weiss2006-nobody-playing
+  source: weiss-2006-lacy
+  page: p. 201
+  quote: Monk’s lines fitted my horn very well and I could really dig into them. ... Every one of them was wonderful
+    and nobody was playing them. I couldn’t believe it. I said, ‘‘Why doesn’t anybody play this? This stuff is great.’’
+    Monk himself didn’t even play these tunes anymore, stuff that he had recorded in the late ’40s. This was the
+    middle ’50s and ‘‘Skippy’’ and those tunes were gone.
+  why: 'Lacy (Friedlander, 1997) explains why he picked forgotten Monk tunes such as Skippy: nobody else played
+    them.'
+  track: skippy
+- id: weiss2006-prepared
+  source: weiss-2006-lacy
+  page: p. 200
+  quote: For the second record, two years later, I resolved to be prepared. I had this idea of doing only Monk tunes.
+    I had Mal Waldron on piano and Elvin Jones on drums. It was supposed to be Wilbur Ware on bass, but Wilbur didn’t
+    show up for the rehearsal, so I panicked. I called Buell and asked him to do the date.
+  why: Lacy (Friedlander, 1997) on preparing Reflections and how Neidlinger came to replace Wilbur Ware.
+  concepts:
+  - rhythm-section
+- id: weiss2006-monk-liked
+  source: weiss-2006-lacy
+  page: p. 200
+  quote: But as it happened, it came out okay. Monk heard it and liked it. He had to like it that somebody was doing
+    a record of all of his music. We played some hard tunes too, some really difficult ones.
+  why: Lacy (Friedlander, 1997) says Monk heard Reflections and liked it.
+- id: weiss2006-ask-me-now
+  source: weiss-2006-lacy
+  page: pp. 160–161
+  quote: It was in ’58 when I recorded the album ... based on his music, with Mal Waldron and Elvin Jones. ... He
+    appreciated it a lot and he started to play ‘‘Ask Me Now’’ again until ... the end of his life. He hadn’t played
+    that since the ’40s.
+  why: Lacy (Kirili interview, 1994) says Monk took Ask Me Now back into his set after Reflections.
+  track: ask-me-now
+- id: weiss2006-what-not-to-do
+  source: weiss-2006-lacy
+  page: p. 98
+  quote: It was how to play and what to do, and mostly what not to do. Monk showed me what not to do and that was
+    invaluable. He gave me a lot of tips that were fantastic. In other words, don’t play so much bullshit, stick
+    with the melody, don’t lose the beat, make the rhythm section sound
+  why: 'Lacy (Weiss interview, 1980) on what Monk taught him: stick with the melody, don''t lose the beat.'
+  concepts:
+  - rhythm-section
+  - thematic-improvisation
+- id: weiss2006-given-gotten
+  source: weiss-2006-lacy
+  page: p. 98
+  quote: The thing that interested me most was the relation between the given and the gotten, between what you’re
+    playing on and what you come up with. And when Monk played that music, it was very consistent. In other words,
+    the tune came and then he played, and it was all one thing really. And the language that he improvised in was
+    the same as the language he wrote in.
+  why: 'Lacy (Weiss, 1980): in Monk''s playing, tune and solo spoke one language.'
+  concepts:
+  - thematic-improvisation
+  - head
+  - chorus
+- id: weiss2006-containers
+  source: weiss-2006-lacy
+  page: p. 136
+  quote: By finding the appropriate structures to contain the type of improvisational material that we had discovered.
+    What Monk had was the appropriate containers. He wrote the lines that made the guys sound good and that they
+    liked to play. They developed a language and improvisation came naturally out of that material and it was a
+    coherent whole.
+  why: 'Lacy (Mel Martin interview, 1990), in his own words: Monk''s tunes were containers for improvising.'
+  concepts:
+  - head
+  - thematic-improvisation
+- id: weiss2006-inside-outside
+  source: weiss-2006-lacy
+  page: p. 190
+  quote: 'This is what Monk is about: a prepared structure that can be played in an improvised manner and can be
+    elaborated upon improvisationally. It promulgates improvisation; the tune is not complete without improvisation.
+    ... Monk told me: the inside of a tune is what makes the outside sound good. That’s a very succinct definition
+    of form, but it’s true!'
+  why: 'Lacy (Corbett interview, 1996) remembers Monk''s rule: the inside of a tune makes the outside sound good.'
+  concepts:
+  - inside
+  - bridge
+  - thematic-improvisation
+- id: weiss2006-unisons
+  source: weiss-2006-lacy
+  page: p. 202
+  quote: When I played in the group, he wouldn’t let us play any harmony. He had us play unisons and octaves only
+    because he said that that’s the hardest thing to do. ‘‘You can always add harmony parts,’’ he said. ‘‘That’s
+    easy. But to play unisons and octaves, that’s the hardest thing in the world.’’
+  why: 'Lacy (Friedlander, 1997): in Monk''s band the horns played only unisons and octaves, never harmony.'
+  concepts:
+  - head
+- id: weiss2006-rhyme
+  source: weiss-2006-lacy
+  page: pp. 13–14
+  quote: Monk’s tunes are the ones that I most enjoy playing. I like his use of melody, harmony, and especially
+    his rhythm. ... Monk, by the way, like Louis Armstrong, is a master of rhyme.
+  why: Lacy in 1959 names Monk's rhythm, and his mastery of rhyme, as what he likes most.
   concepts:
   - thematic-improvisation

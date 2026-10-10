@@ -93,6 +93,8 @@
    note: "The original ESP-Disk liner notes. Optional."}
 - {id: prestige-1957-colossus, author: Ira Gitler (attributed), title: "Saxophone Colossus", year: 1957, kind: liner,
    note: "Original liner notes, Prestige 7079. The author is not verified. No transcription found. Optional."}
+- {id: kelley-2009-monk, author: "Robin D. G. Kelley", title: "Thelonious Monk: The Life and Times of an American Original", publisher: Free Press, year: 2009, kind: book,
+   note: "For the Brilliant Corners stop. The 2026-10-10 fetch through acad was refused by its reader gate."}
 
 # --- Brilliant Corners (Thelonious Monk, 1956) ---
 - {id: "keepnews-1957-brilliant", author: "Orrin Keepnews", title: "Brilliant Corners (liner notes)", in: "Riverside RLP 12-226", year: 1957, kind: "liner", url: "http://albumlinernotes.com/Brilliant_Corners.html", publisher: "Riverside Records"}
@@ -106,6 +108,12 @@
 - {id: "jackson-2012-blowin", author: "Travis A. Jackson", title: "Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene", year: 2012, kind: "book", url: "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html", publisher: "University of California Press"}
 - {id: "iverson-2017-centennial", author: "Ethan Iverson", title: "Thelonious Sphere Monk Centennial: Primary and Secondary Documents", in: "Do the Math", year: 2017, kind: "web", url: "https://ethaniverson.com/thelonious-sphere-monk-centennial-primary-and-secondary-documents/"}
 - {id: "kelley-1999-monastery", author: "Robin D. G. Kelley", title: "New Monastery: Monk and the Jazz Avant-Garde", in: "Black Music Research Journal", year: 1999, kind: "article", url: "http://www.monkzone.com/revanaly/Kelley%20New%20Monastery.htm"}
+- {id: "kelley-1999-bmrj", author: "Robin D. G. Kelley", title: "New Monastery: Monk and the Jazz Avant-Garde", in: "Black Music Research Journal", year: 1999, kind: "article", url: "https://doi.org/10.2307/779339",
+   note: "Vol. 19 No. 2, pp. 135–168. The printed journal text, with page numbers. Printed page = PDF page + 133. Its wording differs from the web text (kelley-1999-monastery)."}
+- {id: keepnews-1988-view, author: Orrin Keepnews, title: "The View from Within: Jazz Writings, 1948–1987", publisher: Oxford University Press, year: 1988, kind: book,
+   note: "Riverside's producer on his own sessions, Brilliant Corners among them. Printed page = PDF page − 14 in the stored scan."}
+- {id: fitterling-1997-monk, author: Thomas Fitterling, title: "Thelonious Monk: His Life and Music", publisher: Berkeley Hills Books, year: 1997, kind: book,
+   note: "Translated from the German (1987). The stored text is OCR of a library scan. Printed page = PDF page − 2."}
 - {id: "suls-2024-titles", author: "Jerry Suls", title: "Monk's Song Titles: Guest Post by Jerry Suls", in: "Lewis Porter (Substack)", year: 2024, kind: "web", url: "https://lewisporter.substack.com/p/monks-song-titles-guest-post-by-jerry"}
 - {id: "chambertloir-2022-monk40", author: "Antoine Chambert-Loir", title: "Monk40: 40 compositions by Thelonious Monk", year: 2022, kind: "web", url: "https://webusers.imj-prg.fr/~antoine.chambert-loir/Musique/Monk40.html"}
 
@@ -116,6 +124,10 @@
 - {id: "davidson-1974-lacy", author: "Martin Davidson", title: "The great big beautiful sounds of Steve Lacy", in: "Into Jazz (May 1974), transcribed on emanemdisc.com", year: 1974, kind: "interview", url: "http://www.emanemdisc.com/addenda/stevelacy.html"}
 - {id: "porter-2025-lacy", author: "Lewis Porter", title: "Steve Lacy Plays Monk, 1: His First Recordings, and \"Evidence\"", in: "Playback with Lewis Porter! (Substack)", year: 2025, kind: "article", url: "https://lewisporter.substack.com/p/steve-lacy-plays-monk1-his-first"}
 - {id: "lacy-1960-advice", author: "Steve Lacy", title: "T. Monk's Advice (1960)", in: "Lists of Note (transcription of Lacy's handwritten list, via Wayback Machine)", year: 1960, kind: "web", url: "https://web.archive.org/web/20200303064142/http://www.listsofnote.com/2012/02/thelonious-monks-advice.html"}
+- {id: lacy-1997-foreword, author: Steve Lacy, title: "Foreword", in: "Thomas Fitterling, Thelonious Monk: His Life and Music (Berkeley Hills Books)", year: 1997, kind: chapter,
+   note: "Pp. 11–14. Stored from the same scan as fitterling-1997-monk: printed page = PDF page − 2."}
+- {id: weiss-2006-lacy, author: Jason Weiss (ed.), title: "Steve Lacy: Conversations", publisher: Duke University Press, year: 2006, kind: book,
+   note: "Interviews with Lacy and his own writings, 1959–2004. The why line names the interview. Printed page = PDF page − 12."}
 
 # --- Play Monk (Ahmed, 2025) ---
 - {id: "ahmed-2026-bandcamp", author: "أحمد [Ahmed] / OTOROKU", title: "Play Monk (album page: about and credits)", in: "Bandcamp (ahmedquartet.bandcamp.com)", year: 2026, kind: "liner", url: "https://ahmedquartet.bandcamp.com/album/play-monk", publisher: "OTOROKU"}

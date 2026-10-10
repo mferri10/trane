@@ -18,9 +18,9 @@ intro: |
   October 15, Bemsha Swing and the solo standard on December 7 (Levy 2022, ch. 17).
 
   The title track is the hard one. Its theme is 22 bars, not 32: eight, then seven, then seven (Suls 2024).
-  The band plays it slow, then plays it again at double speed (Kelley 1999), and every soloist keeps
-  the same changes of pace (Goodwin 1958). In 24 takes they never finished one; the producer, Orrin Keepnews, joined pieces of
-  several takes into the record you hear (Levy 2022, ch. 17).
+  The band plays it slow, then plays it again at double speed (Fitterling 1997, p. 156), and every soloist keeps
+  the same changes of pace (Goodwin 1958). The producer, Orrin Keepnews, counts at least twenty-five starts in one
+  night and not one complete take; he joined pieces of several takes into the record you hear (Keepnews 1988, pp. 131–132).
 
   Listen for what Monk leaves out, and for Rollins four months after *Saxophone Colossus*: here he has
   to play Monk's way (Levy 2022, ch. 17).
@@ -144,8 +144,8 @@ tracks:
         checked: false
         text: |
           Where did the piano go? Monk stops playing for all of Ernie Henry's alto solo, so Henry plays with
-          no chords under him. Wikipedia says Monk did this to make the recording easier for Henry. The tempo
-          is back to slow.
+          no chords under him. The producer, Orrin Keepnews, writes that Henry came close to falling apart, and
+          that Monk laid out to ease the pressure on him (Keepnews 1988, p. 132). The tempo is back to slow.
       - id: "henry-cut"
         t: 312.6
         title: "A cut before the drums"
@@ -448,9 +448,9 @@ tracks:
         source: "literature"
         checked: false
         text: |
-          Where does the tune end? After 33 bars, not 32. The last A section carries one extra bar, a tag. On
-          an earlier take Monk stopped the band because a horn player missed it (Levy 2022). Here the tag
-          closes the record, and the last note fades by about 8:44.
+          Where does the tune end? After 33 bars, not 32. The last A section carries one extra bar, a tag. At
+          the session Monk stopped the band more than once and reminded them they were forgetting the tag
+          (Keepnews 1988, p. 131). Here the tag closes the record, and the last note fades by about 8:44.
 
   - title: "I Surrender, Dear"
     id: "i-surrender-dear"
@@ -484,8 +484,8 @@ tracks:
         checked: false
         text: |
           What was Monk asked to play? At the end of the December 7, 1956 session, producer Orrin Keepnews
-          asked him for a solo piano standard of about five minutes, in one take if possible (Keepnews 2010;
-          Levy 2022). Monk plays it alone, with no band. No source counts the takes.
+          asked him for a solo piano standard of about five minutes, in one take if possible. Keepnews calls it
+          a "once-through unaccompanied standard" (Keepnews 1988, p. 133; Keepnews 2010). Monk plays it alone, with no band. No source counts the takes.
       - id: "beat-comes-and-goes"
         t: 58.0
         title: "A beat comes and goes"
@@ -625,7 +625,7 @@ tracks:
         checked: false
         text: |
           What is the low thud with a pitch, between the drum strokes? Timpani. Roach found them in the studio
-          and played them along with his kit, on the spot (Keepnews 1957; Levy 2022). In this solo the kit and
+          and played them along with his kit, on the spot (Keepnews 1957; Keepnews 1988, p. 133). In this solo the kit and
           the timpani answer each other (Rosenthal 1992), and the steady beat almost disappears.
       - id: "chambers-alone"
         t: 328.62
@@ -636,7 +636,7 @@ tracks:
         text: |
           Who is left? Only the bass. The drums stop, and Paul Chambers plays two choruses with almost nothing
           behind him. Chambers was called in for this session in place of Oscar Pettiford, who plays bass on
-          the album's other band tracks (Levy 2022; Keepnews 2010).
+          the album's other band tracks (Keepnews 1988, p. 132; Keepnews 2010).
       - id: "rollins-returns"
         t: 370.98
         title: "Rollins back, piano still out"

@@ -546,10 +546,10 @@
   - head
   - changes
 - id: kelley-dirge-double
-  source: kelley-1999-monastery
+  source: kelley-1999-bmrj
+  page: "p. 158"
   quote: The first chorus is played as a slow dirge and then in double time on the second chorus.
-  why: 'The basic plan of the tune: slow chorus, then double time.'
-  track: brilliant-corners
+  why: 'Kelley on the Lacy–Rudd version: the first chorus is a slow dirge, the second is in double time.'
   concepts:
   - chorus
 - id: suls-bc-form
@@ -615,3 +615,297 @@
   why: Places one splice of the title track at the end of the drum solo.
   track: brilliant-corners
   t: 380.4
+
+# --- Keepnews 1988: the producer's own account (trane-a24) ---
+- id: keepnews1988-twenty-five
+  source: keepnews-1988-view
+  page: p. 131
+  quote: we spent a full four hours in the studio that night, began this piece at least twenty-five times (again
+    there is no written documentation, but I have no doubts about the number), and quit without the quintet having
+    once played it to completion.
+  why: 'The producer''s own count: twenty-five or more starts and no complete take of the title track.'
+  track: brilliant-corners
+  concepts:
+  - splice
+- id: keepnews1988-tricky
+  source: keepnews-1988-view
+  page: pp. 131–132
+  quote: The composition is incredibly tricky ... every second chorus is played at doubled tempo. The mere fact
+    that such thorough professionals as Roach and Rollins and Pettiford were unable to satisfy Thelonious says all
+    that need be said about the immensity of their task.
+  why: 'Says what to listen for: every second chorus is played twice as fast.'
+  track: brilliant-corners
+  t: 63.98
+  concepts:
+  - double-time
+  - irregular-form
+  - chorus
+- id: keepnews1988-henry
+  source: keepnews-1988-view
+  page: p. 132
+  quote: As for young Ernie Henry, who tended to feel insecure under the best of circumstances, he soon came close
+    to falling apart, even though Monk tried to ease the pressure by not playing during the alto solo.
+  why: Explains, first hand, why there is no piano under Henry's alto solo.
+  track: brilliant-corners
+  t: 238.22
+  concepts:
+  - comping
+  - space
+- id: keepnews1988-pettiford
+  source: keepnews-1988-view
+  page: p. 132
+  quote: 'Late in the evening, Pettiford and the leader exchanged harsh words, leading to an amazing situation ...
+    During one take, we in the control room were sure the bass mike was malfunctioning: Oscar was obviously playing,
+    but not a sound could be heard. The unpleasant truth was that the bassist actually was not playing; he was merely
+    pantomiming quite convincingly!'
+  why: Keepnews's own account of the Monk–Pettiford quarrel and the silent bass take.
+  track: brilliant-corners
+  concepts:
+  - rhythm-section
+- id: keepnews1988-welded
+  source: keepnews-1988-view
+  page: p. 132
+  quote: When we finally quit, I was aware that several portions had been very excitingly executed; I could only
+    hope that the pieces could be welded together—in particular, that one abruptly concluded opening chorus could
+    be used as an ending. Although I had no previous experience with such drastic tape editing, it all succeeded
+    far ... (although I would now like to improve the editing in a couple of places).
+  why: The editor says the ending is an opening chorus moved there by tape editing.
+  track: brilliant-corners
+  t: 380.4
+  concepts:
+  - splice
+  - head
+- id: keepnews1988-pannonica-tag
+  source: keepnews-1988-view
+  page: p. 131
+  quote: on several occasions, Monk stopped the band at the end of the first chorus of “Pannonica.” ... It includes
+    his impatient reminder that they are forgetting the “tag”—the structure is more complicated than the players
+    realize, and Thelonious expects quicker and better execution than he is getting from them.
+  why: Points to the tag at the end of each Pannonica chorus as the trap.
+  track: pannonica
+  t: 514.3
+  concepts:
+  - tag
+  - chorus
+- id: keepnews1988-balue-only-blues
+  source: keepnews-1988-view
+  page: p. 131
+  quote: Despite its strangely spelled and pronounced title, “Ba-lue Bolivar Ba-lues-are” was only a blues, named
+    after the Bolivar, a West Side apartment hotel where Nica was then living.
+  why: Tells the listener to hear a plain blues under the strange title.
+  track: ba-lue-bolivar-ba-lues-are
+  concepts:
+  - blues
+- id: keepnews1988-timpani
+  source: keepnews-1988-view
+  page: p. 133
+  quote: when Roach spotted some tympani in the corner and insisted on adding it to his equipment (possibly in emulation
+    of Monk’s piano/celeste pairing), things began to seem hopeless.
+  why: Roach's timpani were a studio find, possibly in answer to Monk's celeste.
+  track: bemsha-swing
+  t: 287.78
+  concepts:
+  - timpani
+- id: keepnews1988-surrender
+  source: keepnews-1988-view
+  page: p. 133
+  quote: All I could do was ask Thelonious for a once-through unaccompanied standard; he responded with a flawless
+    five and a half minutes of “I Surrender, Dear,”
+  why: Keepnews asked for one unaccompanied run-through; Monk gave five and a half flawless minutes.
+  track: i-surrender-dear
+  t: 0.0
+  concepts:
+  - ballad
+- id: keepnews1988-terry-behind-you
+  source: keepnews-1988-view
+  page: p. 124
+  quote: “Don’t pay too much attention to what I’m playing behind you now,” I heard Thelonious tell him, “because
+    when we record I’ll probably be playing something completely different and it’ll only confuse you. ...”
+  why: Monk warns Terry that his comping on the take will differ from what he plays in rehearsal.
+  track: bemsha-swing
+  t: 204.16
+  concepts:
+  - comping
+- id: keepnews1988-terry-replaces-henry
+  source: keepnews-1988-view
+  page: p. 132
+  quote: his feelings were hurt, and he responded by replacing Ernie with an experienced young trumpet player ...
+    named Clark Terry.
+  why: Explains why a trumpet, not Henry's alto, plays on Bemsha Swing.
+  track: bemsha-swing
+- id: keepnews1988-starting-point
+  source: keepnews-1988-view
+  page: p. 113
+  quote: it can be extremely helpful to know the precise structural and melodic starting point of a musician’s improvisations.
+    It can often mean the difference between following the unfolding of a performance with awe and delight or finding
+    yourself just groping, bewildered, and almost inevitably somewhat irritated.
+  why: 'Keepnews''s advice for Monk: know the tune''s shape and melody before the solos.'
+  concepts:
+  - head
+  - thematic-improvisation
+
+# --- Fitterling 1997 (trane-a24) ---
+- id: fitterling-bc-irregular-form
+  source: fitterling-1997-monk
+  page: p. 156
+  quote: In a condensed and irregular ABA' scheme, in which A consists of eight bars, but B and A' are seven bars
+    each, the accents of the melody come at different, unexpected places with every new motif. And yet the whole
+    thing seems natural rather than contrived.
+  why: Gives the 8-7-7 bar plan and says the melody's accents land in a new place each time.
+  track: brilliant-corners
+  t: 10.4
+  concepts:
+  - irregular-form
+  - head
+- id: fitterling-bc-tempo-plan
+  source: fitterling-1997-monk
+  page: p. 156
+  quote: After the theme is run through once, it is repeated in double time. The alternation between slow and fast
+    tempi is reproduced in the parade of solos.
+  why: Says the slow-then-double plan of the theme carries on through every solo.
+  track: brilliant-corners
+  t: 63.98
+  concepts:
+  - double-time
+  - head
+- id: fitterling-bc-rollins-provocation
+  source: fitterling-1997-monk
+  page: p. 156
+  quote: In exploring the difficult form Sonny Rollins is accompanied by Monk with a mixture of support and provocation,
+    resulting in a glorious statement that works masterful variations on the theme.
+  why: Asks the listener to hear Monk's comping push Rollins, and Rollins vary the theme.
+  track: brilliant-corners
+  t: 89.02
+  concepts:
+  - comping
+  - thematic-improvisation
+- id: fitterling-bc-monk-bass-notes
+  source: fitterling-1997-monk
+  page: p. 156
+  quote: In Monk's playing the harmonic beauty of this composition is illuminated by the contrast between the discreet
+    playing of the bass notes and the elaboration of the melodic motifs in the right hand.
+  why: Tells the listener to hear Monk's quiet left hand against his busy right-hand motifs.
+  track: brilliant-corners
+  t: 173.9
+  concepts:
+  - thematic-improvisation
+- id: fitterling-bc-henry-no-piano
+  source: fitterling-1997-monk
+  page: p. 156
+  quote: Ernie Henry's solo, without piano accompaniment, is extremely eloquent.
+  why: Confirms that Henry solos with no piano under him.
+  track: brilliant-corners
+  t: 238.22
+  concepts:
+  - strolling
+  - rhythm-section
+- id: fitterling-bc-editing-roach
+  source: fitterling-1997-monk
+  page: p. 62
+  quote: The title piece, 'Brilliant Corners', had such odd variations in rhythm that a version fit for release
+    had to be created by the producer's patient editing, after many vain attempts to record a continuous take ...
+    Max Roach, recalling the date in a December 1996 interview, gives a rather different account. He says that Monk
+    had tried for four days to get the musicians to learn the number by ear.
+  why: Sets Keepnews's account of the splice against Roach's 1996 memory of the sessions.
+  track: brilliant-corners
+  concepts:
+  - splice
+- id: fitterling-balue-three-over-four
+  source: fitterling-1997-monk
+  page: p. 157
+  quote: The typical four-bar blues motif opens with ... movement suggesting three over four, which following its
+    repetition turns into a genuine three movement
+  why: Points to a three-against-four feel inside the blues theme, which the listener can count.
+  track: ba-lue-bolivar-ba-lues-are
+  t: 0.0
+  concepts:
+  - blues
+  - head
+  - riff
+- id: fitterling-balue-duet
+  source: fitterling-1997-monk
+  page: p. 157
+  quote: Rollins' solo is somewhat pedestrian, but Monk's spacious accompaniment is very fine, amounting almost
+    to a duet.
+  why: Tells the listener to follow Monk's sparse comping behind Rollins as a second voice.
+  track: ba-lue-bolivar-ba-lues-are
+  t: 377.6
+  concepts:
+  - comping
+  - space
+- id: fitterling-pannonica-celeste-solo
+  source: fitterling-1997-monk
+  page: p. 157
+  quote: Rollins interprets the theme more than adequately while the brushes keep double-time. He remains anchored
+    to the theme presented on piano. During his solo Monk's right hand plays subtle thematic variations on the celeste,
+    while the left contributes darkly glowing and serene chords.
+  why: 'Names three layers under Rollins: double-time brushes, celeste variations and piano chords.'
+  track: pannonica
+  t: 140.74
+  concepts:
+  - ballad
+  - double-time
+  - comping
+- id: fitterling-bemsha-tympani
+  source: fitterling-1997-monk
+  page: pp. 157–158
+  quote: He supplemented his kit with tympani, giving the rather simple theme a powerful allure. During Rollins'
+    solo he makes the tympani thunder. Unaccompanied by piano, Rollins in his solo translates this percussive power
+    into ... his own playing.
+  why: Ties the timpani under Rollins to his percussive playing when the piano is out.
+  track: bemsha-swing
+  t: 137.7
+  concepts:
+  - timpani
+  - strolling
+- id: fitterling-bemsha-solos
+  source: fitterling-1997-monk
+  page: p. 158
+  quote: Clark Terry, on the other hand, seems overwhelmed by the piano and enhanced percussion. Monk himself keeps
+    it short. Max Roach gets somewhat lost in tympani effects during his solo. Paul Chambers' workmanlike contribution
+    on bass is refreshing by comparison.
+  why: 'Judges each later Bemsha solo: Terry, Monk, Roach with timpani, Chambers.'
+  track: bemsha-swing
+  concepts:
+  - timpani
+- id: fitterling-bc-three-pieces
+  source: fitterling-1997-monk
+  page: p. 156
+  quote: They sound perfectly natural at first hearing; closer listening, however, reveals their technical sophistication,
+    not to mention their inner wit and power.
+  why: Says the three new tunes sound plain at first and show their craft on closer listening.
+- id: fitterling-minor-second
+  source: fitterling-1997-monk
+  page: p. 100
+  quote: More careful observation reveals that the two notes of the interval are rarely played at equal volume.
+    More often they are struck with different intensity, so that the more heavily accented one proper to the scale
+    alone is sustained.
+  why: 'Tells the listener how Monk''s minor seconds sound: one note louder and held.'
+- id: fitterling-non-accompaniment
+  source: fitterling-1997-monk
+  page: pp. 107–108
+  quote: Monk increasingly cultivated this for whole choruses, with the simple explanation that a piano-less ...
+    rhythm section produced a whole new world ... especially in the horns, a world he particularly liked.
+  why: Gives Monk's reason for laying out for whole choruses behind the horns.
+  concepts:
+  - strolling
+  - rhythm-section
+
+# --- Lacy in Weiss 2006, Steve Lacy: Conversations (trane-a24) ---
+- id: weiss2006-rehearsals
+  source: weiss-2006-lacy
+  page: p. 127
+  quote: 'It’s like Monk told me a long time ago: the reason he made those tunes so interesting and so difficult
+    was to get the musicians interested enough to come to rehearsals.'
+  why: Lacy (Silsbee interview, 1988) gives Monk's own reason for writing hard tunes.
+  concepts:
+  - head
+- id: weiss2006-trip-up
+  source: weiss-2006-lacy
+  page: p. 251
+  quote: This music was elaborated and shaped into certain working struc ... something to play, something to play
+    on. These pieces were deliberately made, so as to ‘‘trip-up’’ advanced players
+  why: 'Lacy (essay ''What about Monk?'', 1980): Monk''s tunes are something to play on, built to trip up experts.'
+  concepts:
+  - head
+  - changes
