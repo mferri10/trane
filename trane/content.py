@@ -188,7 +188,7 @@ def load_sources() -> dict:
     """Source id -> bibliographic record from content/sources.yaml."""
     sources = {}
     for s in load_yaml("sources.yaml", []) or []:
-        for k in ("author", "title", "in", "publisher", "url", "shelf", "note"):
+        for k in ("author", "title", "in", "publisher", "url", "shelf", "note", "isbn", "doi"):
             s.setdefault(k, "")
         s.setdefault("year", None)
         sources[s["id"]] = s

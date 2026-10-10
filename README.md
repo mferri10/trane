@@ -202,6 +202,8 @@ and `checked: true | false`.
   kind: article             # book | chapter | article | liner | review | interview | oral-history | web
   url: …                    # link out, when one exists
   publisher / shelf / note  # optional
+  isbn: "9780684831909"     # optional, quoted; ISBN-10 or ISBN-13
+  doi: 10.2307/779339       # optional, bare DOI
 ```
 
 `content/literature/<album>.yaml`, one entry per excerpt:

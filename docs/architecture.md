@@ -96,7 +96,7 @@ An album appears in the app only when it has a YAML file. Folders in the library
   - `tier` is `concept` (the default; a full card) or `term` (a glossary term; it needs `short`).
   - `aliases` are the words that the glossary underlines in texts. Only aliases match, never the `name`. An ambiguous word gets a phrase alias (`the head`, not `head`).
   - `clip` is `{album, track, start, end, label}`. It plays when the listener taps "Hear it". A clip is set only where an existing note describes that moment. An entry without one has no "Hear it".
-- A **source** is one entry in `content/sources.yaml`: `id`, `title`, `kind` (`book`, `chapter`, `article`, `liner`, `review`, `interview`, `oral-history`, `web`), and optional `author`, `in` (the journal, magazine or book that holds it), `year`, `publisher`, `url`, `shelf`, `note`.
+- A **source** is one entry in `content/sources.yaml`: `id`, `title`, `kind` (`book`, `chapter`, `article`, `liner`, `review`, `interview`, `oral-history`, `web`), and optional `author`, `in` (the journal, magazine or book that holds it), `year`, `publisher`, `url`, `shelf`, `note`, `isbn`, `doi`. `isbn` is a quoted ISBN-10 or ISBN-13 whose check digit holds. `doi` is a bare DOI (`10.NNNN/suffix`), not a link. The harvest hands both to acad.
 - An **excerpt** is one entry in `content/literature/<album>.yaml`: `id`, `source`, `quote` (verbatim, at most 80 words), `why` (one line), and optional `page`, `url` (a deep link), `track`, `t` and `concepts`.
   - The target is the album when `track` is empty, the track when `t` is empty, else the moment.
   - Two files belong to no album: `content/literature/intro.yaml` (the intro) and `eras.yaml` (the eras). They take the same fields, but no `track` or `t`. An excerpt in `eras.yaml` may carry `era`, an id from `content/eras.yaml`. No album may have the id `intro` or `eras`. The album page does not load these files, and nothing renders them.
@@ -161,7 +161,7 @@ A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A net
 - records: a duplicate id, an unknown role, a year that is not a whole number or that no era covers, an avant record without a classic `cousin_of`, a classic with two cousins, `cousin_of` on a non-avant record, empty or shared `match` terms, a folder matched by two records, an `album` without YAML or whose folder `match` misses, a `featured` track that is not in the album, an `also_hear` id that does not exist, an album YAML that no record points to, a `pairing` on a record that is not a classic or that is not in `pairings.yaml`, a time link to an unknown track or to a time where no note or timed excerpt sits, an author-date citation that matches no source;
 - concepts: a duplicate id, an unknown `tier`, a `term` without `short`, an alias used twice (case-insensitive, across all entries), a `clip` with the same faults as a pairing clip;
 - eras: a duplicate id, an era that ends before it starts, a `places` or `people` entry that is not a string or a mapping of `name`, `url`, `note` (a stray key usually means an unquoted comma in a flow map), an entry with an empty name, a `url` that does not start with `http://` or `https://`, a `sources` entry that is not a non-empty line;
-- sources: a duplicate id, an unknown `kind`, an empty `title`, a `year` that is not a whole number;
+- sources: a duplicate id, an unknown `kind`, an empty `title`, a `year` that is not a whole number, an `isbn` that is not a valid quoted ISBN-10 or ISBN-13, a `doi` that is not a bare `10.NNNN/suffix`;
 - literature: a file that names no album and is not `intro` or `eras`, an album with the id `intro` or `eras`, a duplicate excerpt id, an unknown source, an empty quote or a quote over 80 words, an empty `why`, an unknown concept, a track not in the album, a `t` without a track or outside the track, a `track` or `t` in `intro.yaml` or `eras.yaml`, an `era` outside `eras.yaml` or not in `content/eras.yaml`, a quote not found in the stored source text.
 
 A quote whose source text is not in `data/sources/` on this machine, or is thin, is not tested. `trane.check` then says how many quotes it skipped, on stderr, and still prints `ok`.
@@ -179,9 +179,11 @@ Every quote in the app is found, verbatim, in a source text stored on this machi
 - `verify [file]` tests one file in `content/literature/`, or all of them (`intro` and `eras` too).
 - `find <source-id> <quote>` and `verify` match after normalisation: lower case, no accents, every run of non-word characters as one space, words joined across a line-end hyphen. `...` or `…` in a quote skips ahead in the text; the parts must appear in order.
 - A stored text is **thin** when it has under 50 words, or under 20 words per `[page N]` on average (a scan without a text layer, a login wall, an empty page). `ingest` and `fetch` refuse a thin text and exit 1; `--force` stores it anyway. A thin text counts as absent: its quotes are not tested, and `wanted` lists it with `(thin: N words)`.
-- `wanted` lists the sources without a usable stored text: the fetch list for Marco.
+- `wanted` lists the sources without a usable stored text, with the ISBN or DOI of each that has one. It is the fetch list.
 
 The harvest is a Claude Code skill, `/harvest-literature <album>`. The `literature-scout` agent searches, fetches and proposes excerpts. The session keeps those that pass `find` and writes the YAML. The `literature-checker` agent then reads each excerpt in a fresh context and rejects a `why` line that says more than the quote. Essay mode drafts a classic's `essay` (at most 800 words) from verified excerpts only.
+
+The books, chapters and articles on the `wanted` list are fetched by hand into `~/Books/trane/`; `ingest` then stores their text.
 
 In the app, the album page lists the excerpts under "What was written". A timed excerpt is also a note of kind `literature` in its track: its title is the `why` line, its text is the quote and the citation. Edit mode cannot move it.
 

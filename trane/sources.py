@@ -363,7 +363,8 @@ def main(argv=None):
     elif a.cmd == "wanted":
         for s in wanted():
             mark = f" (thin: {s['thin']} words)" if s["thin"] is not None else ""
-            print(f"{s['id']:28} {s['kind']:12} {s['author']}, {s['title']} ({s['year'] or 'n.d.'}){' ' + s['shelf'] if s['shelf'] else ''}{' ' + s['url'] if s['url'] else ''}{mark}")
+            ids = "".join(f" {k}:{s[k]}" for k in ("isbn", "doi") if s[k])
+            print(f"{s['id']:28} {s['kind']:12} {s['author']}, {s['title']} ({s['year'] or 'n.d.'}){ids}{' ' + s['shelf'] if s['shelf'] else ''}{' ' + s['url'] if s['url'] else ''}{mark}")
 
 
 if __name__ == "__main__":

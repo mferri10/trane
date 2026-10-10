@@ -41,7 +41,7 @@
 - {id: redman-2024-jazztimes, author: Joshua Redman, title: "Sonny Rollins Interviewed by Joshua Redman: Newk's Time", in: JazzTimes, kind: interview,
    url: "https://jazztimes.com/features/interviews/sonny-rollins-interviewed-by-joshua-redman-newks-time/", note: "The page shows only 'Updated October 5, 2024'. The interview date is unknown."}
 - {id: givan-2014-challenge, author: Benjamin Givan, title: "Gunther Schuller and the Challenge of Sonny Rollins: Stylistic Context, Intentionality, and Jazz Analysis",
-   in: Journal of the American Musicological Society, year: 2014, kind: article, url: "https://doi.org/10.1525/jams.2014.67.1.167",
+   in: Journal of the American Musicological Society, year: 2014, kind: article, url: "https://doi.org/10.1525/jams.2014.67.1.167", doi: "10.1525/jams.2014.67.1.167",
    note: "67/1, pp. 167–237. Only the abstract is stored (Crossref). The full text is behind a paywall: wanted."}
 - {id: givan-2016-interaction, author: Benjamin Givan, title: "Rethinking Interaction in Jazz Improvisation", in: Music Theory Online, year: 2016, kind: article,
    url: "https://mtosmt.org/issues/mto.16.22.3/mto.16.22.3.givan.pdf", note: "22/3."}
@@ -72,7 +72,7 @@
 - {id: schuller-1958-rollins, author: Gunther Schuller, title: "Sonny Rollins and the Challenge of Thematic Improvisation", in: The Jazz Review, year: 1958, kind: article,
    note: "Vol. 1 No. 1, November 1958. Reprinted in Schuller, Musings (1986). Stored from an OCR of the scan. Printed Jazz Review page = PDF page + 5 (PDF p. 3 is p. 8)."}
 - {id: givan-2014-full, author: Benjamin Givan, title: "Gunther Schuller and the Challenge of Sonny Rollins (full text)", in: Journal of the American Musicological Society, year: 2014, kind: article,
-   url: "https://doi.org/10.1525/jams.2014.67.1.167", note: "67/1, pp. 167–237. The full argument against Schuller, with timed transcriptions."}
+   url: "https://doi.org/10.1525/jams.2014.67.1.167", doi: "10.1525/jams.2014.67.1.167", note: "67/1, pp. 167–237. The full argument against Schuller, with timed transcriptions."}
 - {id: levy-2022-colossus, author: Aidan Levy, title: "Saxophone Colossus: The Life and Music of Sonny Rollins", publisher: Hachette Books, year: 2022, kind: book,
    note: "The session of 22 June 1956, from 200+ interviews. EPUB: cited by chapter."}
 - {id: nisenson-2000-opensky, author: Eric Nisenson, title: "Open Sky: Sonny Rollins and His World of Improvisation", publisher: Da Capo Press, year: 2000, kind: book,
@@ -86,14 +86,14 @@
 - {id: baraka-1963-blues, author: Amiri Baraka (LeRoi Jones), title: "Blues People: Negro Music in White America", publisher: William Morrow, year: 1963, kind: book,
    note: "Cited from the Payback Press edition (Edinburgh, 1995); the text is the 1963 text."}
 - {id: deveaux-1991-constructing, author: Scott DeVeaux, title: "Constructing the Jazz Tradition: Jazz Historiography", in: Black American Literature Forum, year: 1991, kind: article,
-   url: "https://doi.org/10.2307/3041812", note: "Vol. 25 No. 3, pp. 525–560."}
+   url: "https://doi.org/10.2307/3041812", doi: "10.2307/3041812", note: "Vol. 25 No. 3, pp. 525–560."}
 
 # --- Wanted: not on hand (run `uv run python -m trane.sources wanted`). Optional, Marco 2026-10-07. ---
 - {id: haines-1965-spiritual, author: Paul Haines, title: "Spiritual Unity", year: 1965, kind: liner,
    note: "The original ESP-Disk liner notes. Optional."}
 - {id: prestige-1957-colossus, author: Ira Gitler (attributed), title: "Saxophone Colossus", year: 1957, kind: liner,
    note: "Original liner notes, Prestige 7079. The author is not verified. No transcription found. Optional."}
-- {id: kelley-2009-monk, author: "Robin D. G. Kelley", title: "Thelonious Monk: The Life and Times of an American Original", publisher: Free Press, year: 2009, kind: book,
+- {id: kelley-2009-monk, author: "Robin D. G. Kelley", title: "Thelonious Monk: The Life and Times of an American Original", publisher: Free Press, year: 2009, kind: book, isbn: "9780684831909",
    note: "For the Brilliant Corners stop. The 2026-10-10 fetch through acad was refused by its reader gate."}
 
 # --- Brilliant Corners (Thelonious Monk, 1956) ---
@@ -108,7 +108,7 @@
 - {id: "jackson-2012-blowin", author: "Travis A. Jackson", title: "Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene", year: 2012, kind: "book", url: "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html", publisher: "University of California Press"}
 - {id: "iverson-2017-centennial", author: "Ethan Iverson", title: "Thelonious Sphere Monk Centennial: Primary and Secondary Documents", in: "Do the Math", year: 2017, kind: "web", url: "https://ethaniverson.com/thelonious-sphere-monk-centennial-primary-and-secondary-documents/"}
 - {id: "kelley-1999-monastery", author: "Robin D. G. Kelley", title: "New Monastery: Monk and the Jazz Avant-Garde", in: "Black Music Research Journal", year: 1999, kind: "article", url: "http://www.monkzone.com/revanaly/Kelley%20New%20Monastery.htm"}
-- {id: "kelley-1999-bmrj", author: "Robin D. G. Kelley", title: "New Monastery: Monk and the Jazz Avant-Garde", in: "Black Music Research Journal", year: 1999, kind: "article", url: "https://doi.org/10.2307/779339",
+- {id: "kelley-1999-bmrj", author: "Robin D. G. Kelley", title: "New Monastery: Monk and the Jazz Avant-Garde", in: "Black Music Research Journal", year: 1999, kind: "article", url: "https://doi.org/10.2307/779339", doi: "10.2307/779339",
    note: "Vol. 19 No. 2, pp. 135–168. The printed journal text, with page numbers. Printed page = PDF page + 133. Its wording differs from the web text (kelley-1999-monastery)."}
 - {id: keepnews-1988-view, author: Orrin Keepnews, title: "The View from Within: Jazz Writings, 1948–1987", publisher: Oxford University Press, year: 1988, kind: book,
    note: "Riverside's producer on his own sessions, Brilliant Corners among them. Printed page = PDF page − 14 in the stored scan."}

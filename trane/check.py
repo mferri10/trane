@@ -318,6 +318,22 @@ def check_sources(srcs, out):
             out.append(f"{where}: title is empty")
         if s["year"] is not None and not isinstance(s["year"], int):
             out.append(f"{where}: year must be a whole number")
+        if s["isbn"] and not _isbn_ok(s["isbn"]):
+            out.append(f"{where}: isbn {s['isbn']!r} is not a valid ISBN-10 or ISBN-13 (quote it in YAML)")
+        if s["doi"] and not (isinstance(s["doi"], str) and re.fullmatch(r"10\.\d{4,9}/\S+", s["doi"])):
+            out.append(f"{where}: doi {s['doi']!r} must look like 10.NNNN/suffix, without https://doi.org/")
+
+
+def _isbn_ok(isbn) -> bool:
+    """A quoted ISBN-10 or ISBN-13 whose check digit holds. Hyphens and spaces are allowed."""
+    if not isinstance(isbn, str):
+        return False
+    d = re.sub(r"[\s-]", "", isbn).upper()
+    if re.fullmatch(r"\d{9}[\dX]", d):
+        return sum((10 - i) * (10 if c == "X" else int(c)) for i, c in enumerate(d)) % 11 == 0
+    if re.fullmatch(r"97[89]\d{10}", d):
+        return sum((3 if i % 2 else 1) * int(c) for i, c in enumerate(d)) % 10 == 0
+    return False
 
 
 def check_literature(albums, srcs, concept_ids, durations, era_ids, out, unverified):

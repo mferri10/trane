@@ -222,11 +222,20 @@ def test_missing_text_is_reported_not_failed(clean_lit, capsys):
         ("sources.yaml", "kind: book", "kind: tweet", "source hodeir-book: kind 'tweet' is not one of book, chapter, article, liner, review, interview, oral-history, web"),
         ("sources.yaml", "year: 1956", "year: soon", "source hodeir-book: year must be a whole number"),
         ("sources.yaml", "id: hodeir-book", "id: schuller-1958", "sources: duplicate id 'schuller-1958'"),
+        ("sources.yaml", "year: 1956,", "year: 1956, isbn: \"978-0-684-83190-8\",", "source hodeir-book: isbn '978-0-684-83190-8' is not a valid ISBN-10 or ISBN-13 (quote it in YAML)"),
+        ("sources.yaml", "year: 1956,", "year: 1956, isbn: 9780684831909,", "source hodeir-book: isbn 9780684831909 is not a valid ISBN-10 or ISBN-13 (quote it in YAML)"),
+        ("sources.yaml", "year: 1958,", "year: 1958, doi: \"https://doi.org/10.2307/779339\",", "source schuller-1958: doi 'https://doi.org/10.2307/779339' must look like 10.NNNN/suffix, without https://doi.org/"),
     ],
 )
 def test_each_literature_fault(clean_lit, name, old, new, expected):
     edit(clean_lit, name, old, new)
     assert expected in check.problems()
+
+
+@pytest.mark.parametrize("isbn", ["978-0-684-83190-9", "0684831902", "0 684 83190 2", "080442957X"])
+def test_good_identifiers_pass(clean_lit, isbn):
+    edit(clean_lit, "sources.yaml", "year: 1956,", f'year: 1956, isbn: "{isbn}", doi: "10.2307/779339",')
+    assert check.problems() == []
 
 
 def test_long_quote_and_unknown_album(clean_lit):
@@ -327,6 +336,10 @@ def test_cli_verify_find_wanted_ingest(clean_lit, tmp_path, capsys):
     sources.main(["wanted"])
     out = capsys.readouterr().out
     assert "hodeir-book" in out and "schuller-1958" not in out
+
+    edit(clean_lit, "sources.yaml", "year: 1956,", 'year: 1956, isbn: "9780684831909",')
+    sources.main(["wanted"])
+    assert "isbn:9780684831909" in capsys.readouterr().out
 
     f = tmp_path / "hodeir.html"
     f.write_text(f"<html><body><p>A record is a document.{FILLER}</p></body></html>")
