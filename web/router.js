@@ -9,6 +9,8 @@ import { theoryView } from "./views/theory.js";
 import { albumView } from "./views/album.js";
 import { trackView } from "./views/track.js";
 import { pairView } from "./views/pair.js";
+import { threadView } from "./views/thread.js";
+import { conceptView } from "./views/concept.js";
 import { restore, play } from "./player.js";
 import "./bar.js";
 
@@ -37,6 +39,8 @@ async function route() {
     if (parts[0] === "album" && parts[2]) return (cleanup = (await trackView(parts[1], parts[2], startAt)) || null);
     if (parts[0] === "album") return await albumView(parts[1]);
     if (parts[0] === "pair") return (cleanup = (await pairView(parts[1])) || null);
+    if (parts[0] === "thread") return (cleanup = (await threadView(parts[1])) || null);
+    if (parts[0] === "concept") return await conceptView(parts[1]);
     if (parts[0] === "stop" && parts[2] === "theory") return await theoryView(parts[1]);
     if (parts[0] === "stop") return (cleanup = (await stopView(parts[1], query)) || null);
     cleanup = (await timelineView()) || null;

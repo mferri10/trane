@@ -43,6 +43,7 @@ content/
   albums/*.yaml   one file per album: tracks, form, sections, listening notes
   concepts.yaml   concept cards and glossary terms: aliases to underline, a clip to hear
   pairings.yaml   A/B clip comparisons across albums
+  threads.yaml    one concept followed across the albums, clip after clip
   sources.yaml    bibliographic records of the literature
   literature/*.yaml  per album: short verified quotes, each with a source and a target
   intro.md        optional: the text before the first stop
@@ -50,7 +51,7 @@ data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
   covers/         cached covers, gitignored
-  trace.json      records heard (first date), gitignored
+  trace.json      records and tracks heard (first date), gitignored
   sources/        source texts the quotes are verified against, gitignored
 web/
   index.html, app.css           the app shell: sticky player bar, sheet
@@ -76,18 +77,21 @@ Then point the record in `content/records.yaml` at it (`album: <id>`, `featured:
 
 | Path | What |
 |---|---|
-| `/` | the timeline: classics on top, avant cousins below, eras between; overview toggle; index of pairings, companions, concepts |
+| `/` | the timeline: classics on top, avant cousins below, eras between; overview toggle; index of pairings, companions, threads, concepts |
 | `/#/stop/<id>` | a stop: the question and its clips, the classic, its avant cousin, the doors to theory and the pairing, both albums |
 | `/#/stop/<id>/theory` | the stop's essay, its sources, and what was written about both albums |
-| `/#/album/<id>` | album page with intro, personnel, track list and "What was written" |
+| `/#/album/<id>` | album page with intro, personnel, track list, its stop, pairings and threads, and "What was written" |
 | `/#/album/<id>/<track>?t=90` | listening view, optionally starting at a time |
 | `/#/pair/<id>` | pairing view |
+| `/#/thread/<id>` | a thread: its clips in recording order, played one after another |
+| `/#/concept/<id>` | a concept: definition, every note that names it, its threads, pairings and literature |
 | `/downloads` | redirects to `/` (records not on disk show grey on the timeline) |
-| `/api/library`, `/api/album/<id>`, `/api/analysis/<album>/<track>` | JSON |
+| `/api/library`, `/api/album/<id>`, `/api/analysis/<album>/<track>`, `/api/concept/<id>` | JSON |
 | `POST /api/edit/<album>/<track>/<item>` | saves `t` / `start` / `anchor` / `beatsPerBar` |
 | `/api/owned` | folder names in the Music library |
 | `/api/timeline` | records by year with state (`not_owned`, `owned`, `draft`, `checked`), cousin, heard date, the eras and the intro |
-| `POST /api/heard/<album>` | marks the album's record as heard (the player calls it when a full track ends) |
+| `POST /api/heard/<album>/<track>` | marks the track and its record as heard (the player calls it when a full track ends) |
+| `/api/trace` | what was heard: records and tracks, each with its first date |
 | `/api/cover/<record>` | cover image, or a placeholder SVG |
 
 ## Audio analysis

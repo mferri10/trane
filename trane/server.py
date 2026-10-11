@@ -17,15 +17,19 @@ from trane.evidence.core import EVIDENCE, slim
 from trane.content import (
     MUSIC_ROOT,
     ROOT,
+    concept_uses,
     literature_notes,
     load_albums,
     load_literature,
     load_records,
+    load_threads,
+    load_trace,
     load_yaml,
     mark_heard,
     music_folders,
     record_folder,
     save_override,
+    stop_id,
     timeline,
 )
 
@@ -67,6 +71,7 @@ async def library(request):
             "albums": albums,
             "concepts": load_yaml("concepts.yaml"),
             "pairings": load_yaml("pairings.yaml"),
+            "threads": load_threads(),
         }
     )
 
@@ -75,6 +80,9 @@ async def album(request):
     a = _album(request.path_params["album"])
     a.pop("allTracks", None)
     a["literature"] = load_literature(a["id"])
+    records = load_records()
+    record = next((r for r in records if r["id"] == a["record"]), None)
+    a["stop"] = stop_id(record, records) if record else None
     for t in a["tracks"]:
         t["notes"] = sorted(t["notes"] + literature_notes(a["literature"], t["id"]), key=lambda n: (n.get("t", 0), n.get("kind") == "literature"))
     return JSONResponse(a)
@@ -125,12 +133,33 @@ async def timeline_(request):
 
 
 async def heard(request):
-    """The player calls this when a track of the album ends. The trace keeps the first date."""
-    album_id = request.path_params["album"]
+    """The player calls this when a full track ends. It marks the track and its album's record. The trace keeps the first date.
+
+    The path without a track marks the record only. A browser that still runs an older page posts it.
+    """
+    album_id, track_id = request.path_params["album"], request.path_params.get("track")
+    albums = load_albums()
     record = next((r for r in load_records() if r["album"] == album_id), None)
-    if album_id not in load_albums() or record is None:
+    if album_id not in albums or (track_id is None and record is None):
         raise HTTPException(404)
-    return JSONResponse({"record": record["id"], "heard": mark_heard(record["id"], datetime.date.today().isoformat())[record["id"]]})
+    if track_id is not None:
+        _track(albums[album_id], track_id)
+    key = f"{album_id}/{track_id}" if track_id else None
+    data = mark_heard(record["id"] if record else None, datetime.date.today().isoformat(), key)
+    return JSONResponse({"record": record["id"] if record else None, "heard": data["records"].get(record["id"]) if record else None,
+                         "track": key, "trackHeard": data["tracks"].get(key) if key else None})
+
+
+async def trace(request):
+    return JSONResponse(load_trace())
+
+
+async def concept(request):
+    concepts = load_yaml("concepts.yaml", []) or []
+    c = next((x for x in concepts if x["id"] == request.path_params["concept"]), None)
+    if c is None:
+        raise HTTPException(404)
+    return JSONResponse({"concept": c} | concept_uses(c["id"]))
 
 
 async def cover(request):
@@ -169,6 +198,9 @@ app = Starlette(
         Route("/api/timeline", timeline_),
         Route("/api/cover/{record}", cover),
         Route("/api/heard/{album}", heard, methods=["POST"]),
+        Route("/api/heard/{album}/{track}", heard, methods=["POST"]),
+        Route("/api/trace", trace),
+        Route("/api/concept/{concept}", concept),
         Route("/audio/{album}/{track}", audio),
         Route("/downloads", downloads),
         Mount("/static", StaticFiles(directory=ROOT / "web")),

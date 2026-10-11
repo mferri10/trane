@@ -35,16 +35,27 @@ def save_override(key: str, fields: dict) -> None:
 
 
 def load_trace() -> dict:
-    """Record id -> the date (YYYY-MM-DD) a track of its album first played to its end."""
-    if TRACE.exists():
-        return json.loads(TRACE.read_text())
-    return {}
+    """What was heard: `records` (record id -> date) and `tracks` ("<album>/<track>" -> date).
+
+    A date (YYYY-MM-DD) is the day a full track first played to its end. The file from before tracks
+    were kept is a flat map of record ids; it loads as `records`.
+    """
+    data = json.loads(TRACE.read_text()) if TRACE.exists() else {}
+    if not isinstance(data.get("records"), dict):
+        data = {"records": data}
+    data.setdefault("tracks", {})
+    return data
 
 
-def mark_heard(record_id: str, day: str) -> dict:
+def mark_heard(record_id: str | None, day: str, track_key: str | None = None) -> dict:
+    """Mark a record and a track as heard on `day`. Each keeps its first date."""
     data = load_trace()
-    if record_id not in data:
-        data[record_id] = day
+    changed = False
+    for part, key in (("records", record_id), ("tracks", track_key)):
+        if key and key not in data[part]:
+            data[part][key] = day
+            changed = True
+    if changed:
         TRACE.parent.mkdir(parents=True, exist_ok=True)
         tmp = TRACE.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
@@ -315,7 +326,7 @@ def timeline() -> dict:
     albums = load_albums()
     records = load_records()
     folders = music_folders()
-    heard = load_trace()
+    heard = load_trace()["records"]
     cousins = {r["cousin_of"]: r["id"] for r in records if r["role"] == "avant" and r["cousin_of"]}
     others = {}
     for r in records:
@@ -340,3 +351,46 @@ def timeline() -> dict:
     refs = {i: {"cite": citation(sources[i]), "href": sources[i]["url"]} for i in sorted(used)}
     intro = CONTENT / "intro.md"
     return {"records": records, "eras": load_eras(), "intro": intro.read_text() if intro.exists() else "", "sources": refs}
+
+
+def stop_id(record: dict, records: list):
+    """The classic whose stop a record belongs to: itself, the classic of its cousin, or its `stop_of`."""
+    if record["role"] == "classic":
+        return record["id"]
+    if record["role"] == "avant":
+        return record["cousin_of"]
+    return record["stop_of"]
+
+
+def load_threads() -> list:
+    """Threads from content/threads.yaml: a concept followed across albums, one clip after another."""
+    threads = load_yaml("threads.yaml", []) or []
+    for th in threads:
+        th.setdefault("concept", None)
+        th.setdefault("intro", "")
+        th.setdefault("clips", [])
+        for c in th["clips"]:
+            c.setdefault("line", "")
+            c.setdefault("label", "")
+    return threads
+
+
+def concept_uses(concept_id: str) -> dict:
+    """Every note and excerpt that names a concept, tracks in album order.
+
+    Albums sort by year, then by the order of their records in records.yaml, which lists records as they were made.
+    """
+    order = {r["id"]: i for i, r in enumerate(load_records())}
+    albums = sorted(load_albums().values(), key=lambda a: (a.get("year") or 0, order.get(a["record"], len(order)), a["title"]))
+    notes, excerpts = [], []
+    for a in albums:
+        head = {"album": a["id"], "albumTitle": a["title"], "artist": a.get("artist", ""), "year": a.get("year")}
+        titles = {t["id"]: t["title"] for t in a["tracks"]}
+        for t in a["tracks"]:
+            for n in t["notes"]:
+                if concept_id in (n.get("concepts") or []):
+                    notes.append(head | {"track": t["id"], "trackTitle": t["title"], "t": n.get("t", 0), "id": n["id"], "title": n.get("title", "")})
+        for e in load_literature(a["id"]):
+            if concept_id in e["concepts"]:
+                excerpts.append(head | {"trackTitle": titles.get(e["track"], "")} | e)
+    return {"notes": notes, "excerpts": excerpts}

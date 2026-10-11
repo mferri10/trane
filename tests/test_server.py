@@ -25,6 +25,29 @@ def test_album(client):
     assert body["title"] == "Alpha"
     assert "allTracks" not in body
     assert body["tracks"][0]["notes"][0]["id"] == "early"
+    assert body["stop"] == "alpha"
+    assert client.get("/api/album/beta").json()["stop"] == "alpha"
+
+
+def test_library_threads(client, library):
+    assert client.get("/api/library").json()["threads"] == []
+    (library / "content" / "threads.yaml").write_text(
+        "- {id: t, title: T, concept: chorus, clips: [{album: alpha, track: side-one, start: 0, end: 10}]}\n")
+    th = client.get("/api/library").json()["threads"][0]
+    assert th["intro"] == "" and th["clips"][0]["line"] == "" and th["clips"][0]["label"] == ""
+
+
+def test_concept_page(client, library):
+    (library / "content" / "albums" / "alpha.yaml").write_text(
+        (library / "content" / "albums" / "alpha.yaml").read_text().replace("title: Late}", "title: Late, concepts: [chorus]}"))
+    (library / "content" / "literature").mkdir()
+    (library / "content" / "literature" / "alpha.yaml").write_text(
+        "- {id: q, source: s, quote: A quote, why: Why, track: side-one, concepts: [chorus]}\n- {id: r, source: s, quote: Other, why: W}\n")
+    body = client.get("/api/concept/chorus").json()
+    assert body["concept"]["name"] == "The chorus"
+    assert [(n["album"], n["track"], n["id"], n["t"], n["trackTitle"], n["year"]) for n in body["notes"]] == [("alpha", "side-one", "late", 50, "Side One!", 1960)]
+    assert [(e["id"], e["album"], e["trackTitle"]) for e in body["excerpts"]] == [("q", "alpha", "Side One!")]
+    assert client.get("/api/concept/nope").status_code == 404
 
 
 @pytest.mark.parametrize(

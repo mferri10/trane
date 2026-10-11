@@ -14,6 +14,11 @@ const EVIDENCE = {};
 export async function evidence(a, t) { return (EVIDENCE[`${a}/${t}`] ??= await getJSON(`/api/evidence/${a}/${t}`).catch(() => null)); }
 // Not cached: the trace changes while the page is open.
 export const timeline = () => getJSON("/api/timeline");
+/** What was heard: {records: {id: date}, tracks: {"<album>/<track>": date}}. Not cached either. */
+export const trace = () => getJSON("/api/trace").catch(() => ({ records: {}, tracks: {} }));
+const USES = {};
+/** A concept with every note and excerpt that names it. */
+export async function conceptUses(id) { return (USES[id] ??= await getJSON(`/api/concept/${id}`)); }
 export const concept = (id) => LIB.concepts.find((c) => c.id === id);
 
 const pending = {};

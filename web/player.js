@@ -166,10 +166,10 @@ audio.addEventListener("timeupdate", () => savePos(false));
 audio.addEventListener("seeking", () => { lastPos = null; });
 audio.addEventListener("ended", () => { savePos(true); markHeard(); next(); });
 
-// The trace: a full track that plays to its end marks its record as heard. A clip never does.
+// The trace: a full track that plays to its end marks the track and its record as heard. A clip never does.
 function markHeard() {
-  if (state.clip || !state.a?.record) return;
-  fetch(`/api/heard/${state.album}`, { method: "POST" }).catch(() => {});
+  if (state.clip || !state.track) return;
+  fetch(`/api/heard/${state.album}/${state.track}`, { method: "POST" }).catch(() => {});
 }
 
 // After a clip: the next queued clip, else stop. After a full track: the next track of the album.

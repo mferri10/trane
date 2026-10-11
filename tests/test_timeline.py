@@ -1,3 +1,7 @@
+import json
+
+import pytest
+
 from trane import content
 
 
@@ -94,13 +98,44 @@ def test_heard_marks_the_album_record(client):
 def test_heard_keeps_the_first_date(library):
     content.mark_heard("alpha", "2026-01-01")
     content.mark_heard("alpha", "2026-02-02")
-    assert content.load_trace() == {"alpha": "2026-01-01"}
+    assert content.load_trace() == {"records": {"alpha": "2026-01-01"}, "tracks": {}}
     heard = {r["id"]: r["heard"] for r in content.timeline()["records"]}
     assert heard == {"alpha": "2026-01-01", "beta": None, "gamma": None, "delta": None}
 
 
 def test_heard_unknown_album_404(client):
     assert client.post("/api/heard/nope").status_code == 404
+
+
+def test_old_flat_trace_loads_as_records(library):
+    content.TRACE.parent.mkdir(parents=True, exist_ok=True)
+    content.TRACE.write_text('{"alpha": "2026-01-01"}')
+    assert content.load_trace() == {"records": {"alpha": "2026-01-01"}, "tracks": {}}
+    content.mark_heard("beta", "2026-03-03", "beta/only")
+    assert json.loads(content.TRACE.read_text()) == {"records": {"alpha": "2026-01-01", "beta": "2026-03-03"}, "tracks": {"beta/only": "2026-03-03"}}
+    assert {r["id"]: r["heard"] for r in content.timeline()["records"]}["alpha"] == "2026-01-01"
+
+
+def test_heard_track_marks_track_and_record(client):
+    r = client.post("/api/heard/alpha/custom")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["record"] == "alpha" and body["track"] == "alpha/custom" and body["trackHeard"] == body["heard"]
+    client.post("/api/heard/alpha/custom")
+    assert client.get("/api/trace").json() == {"records": {"alpha": body["heard"]}, "tracks": {"alpha/custom": body["heard"]}}
+
+
+def test_heard_track_keeps_the_first_date(library):
+    content.mark_heard("alpha", "2026-01-01", "alpha/side-one")
+    content.mark_heard("alpha", "2026-02-02", "alpha/side-one")
+    content.mark_heard("alpha", "2026-02-02", "alpha/custom")
+    assert content.load_trace() == {"records": {"alpha": "2026-01-01"}, "tracks": {"alpha/side-one": "2026-01-01", "alpha/custom": "2026-02-02"}}
+
+
+@pytest.mark.parametrize("path", ["/api/heard/nope/x", "/api/heard/alpha/nope"])
+def test_heard_track_unknown_404(client, path):
+    assert client.post(path).status_code == 404
+    assert client.get("/api/trace").json() == {"records": {}, "tracks": {}}
 
 
 SOURCES = {

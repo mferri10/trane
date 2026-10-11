@@ -1,10 +1,10 @@
 import { app, esc, fmt } from "../util.js";
-import { album } from "../data.js";
+import { LIB, album, trace } from "../data.js";
 import { md, inline } from "../md.js";
 import { chipsHTML } from "../concepts.js";
 
 export async function albumView(id) {
-  const a = await album(id);
+  const [a, heard] = await Promise.all([album(id), trace()]);
   document.title = `${a.title} · Trane`;
   app.innerHTML = `<div class="wrap">
     <div class="topbar"><a class="back" href="#/">← Trane</a></div>
@@ -16,17 +16,33 @@ export async function albumView(id) {
       <div class="intro md">${md(a.intro)}</div>
     </div>
     <div class="h2">Tracks</div>
-    ${tracksHTML(a)}
+    ${tracksHTML(a, heard)}
+    ${aroundHTML(a)}
     ${writtenHTML(a)}
     <div style="height:64px"></div>
   </div>`;
 }
 
-/** The annotated tracks of an album, each a link to its track view. */
-export function tracksHTML(a) {
+/** Where else the album is heard: its stop, its pairings, the threads that pass through it. */
+function aroundHTML(a) {
+  const pairs = LIB.pairings.filter((p) => p.a?.album === a.id || p.b?.album === a.id);
+  const threads = (LIB.threads || []).filter((t) => t.clips.some((c) => c.album === a.id));
+  const items = [
+    ...(a.stop ? [`<li><a href="#/stop/${a.stop}">The stop</a> <span class="muted">this record on the timeline</span></li>`] : []),
+    ...pairs.map((p) => `<li><a href="#/pair/${p.id}">${esc(p.title)}</a> <span class="muted">pairing</span></li>`),
+    ...threads.map((t) => `<li><a href="#/thread/${t.id}">${esc(t.title)}</a> <span class="muted">thread</span></li>`),
+  ];
+  return items.length ? `<div class="h2">Around this record</div><ul class="tl-links">${items.join("")}</ul>` : "";
+}
+
+/** A plain mark for a heard track. Nothing is counted. */
+export const heardMark = (on) => (on ? ' <span class="tl-heard" title="Heard">●</span>' : "");
+
+/** The annotated tracks of an album, each a link to its track view. `heard` is the trace. */
+export function tracksHTML(a, heard) {
   return `<ul class="tracks">${a.tracks.map((t, i) => `
       <li><a href="#/album/${a.id}/${t.id}">
-        <span class="n">${i + 1}</span><span class="t">${esc(t.title)}</span>
+        <span class="n">${i + 1}</span><span class="t">${esc(t.title)}${heardMark(heard?.tracks?.[`${a.id}/${t.id}`])}</span>
         <span class="badges">${t.form[0]?.name ? `<span class="badge">${esc(t.form[0].name)}</span>` : ""}<span class="badge">${t.notes.length} notes</span></span>
         <span class="s">${esc(t.summary || "")}</span>
       </a></li>`).join("")}</ul>`;

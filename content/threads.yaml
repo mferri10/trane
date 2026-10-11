@@ -1,0 +1,50 @@
+# Threads: one concept followed across the albums, in recording order. See docs/architecture.md.
+# A clip starts on a note of its track. Its line says what changed since the clip before it.
+
+- id: who-keeps-time
+  title: Who keeps time?
+  concept: pulse
+  intro: |
+    In 1956 the drummer keeps the beat and the form, even in a solo. Follow the drums across the
+    records, and listen for who holds the time when the drummer stops.
+  clips:
+    - album: saxophone-colossus
+      track: st-thomas
+      start: 150
+      end: 210
+      label: "St. Thomas: Roach solos"
+      line: >-
+        Roach solos alone. The beat wavers, because he plays across it, yet Rollins comes back
+        right on a chorus line: the 16-bar form never left Roach's head.
+    - album: brilliant-corners
+      track: bemsha-swing
+      start: 287.78
+      end: 328.62
+      label: "Bemsha Swing: kit and timpani"
+      line: >-
+        Roach again, in December 1956. Kit and timpani answer each other, and the steady beat
+        almost disappears (Rosenthal 1992).
+    - album: reflections
+      track: four-in-one
+      start: 142.3
+      end: 185
+      label: "Four in One: soprano and bass alone"
+      line: >-
+        Now the drummer steps out. At 2:22 Elvin Jones stops, the piano is already gone, and
+        Neidlinger's bass alone holds the beat. It stays steady.
+    - album: spiritual-unity
+      track: ghosts-first-variation
+      start: 40
+      end: 100
+      label: "Ghosts: nobody keeps time"
+      line: >-
+        The drums are back, but nobody keeps time. Sunny Murray plays washes and flurries, with no
+        ride pattern and no "1". You feel motion, and no tempo to tap.
+    - album: ahmed-play-monk
+      track: friday-thirteenth
+      start: 283
+      end: 343
+      label: "Friday the 13th: the drums drop out"
+      line: >-
+        Sixty years on, the drummer steps out again. From 4:43 Gerbal mostly stops, and Grip's
+        bass and a repeated piano cell carry the beat under Wright.

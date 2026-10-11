@@ -1,5 +1,6 @@
 import { app, esc, fmt, store, ICON } from "../util.js";
-import { album, analysis, evidence, saveEdit } from "../data.js";
+import { album, analysis, evidence, trace, saveEdit } from "../data.js";
+import { heardMark } from "./album.js";
 import { md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
 import { KIND, LANES, GRID_KINDS, formPanel } from "../viz.js";
@@ -24,7 +25,7 @@ export async function trackView(albumId, trackId, startAt) {
   const a = await album(albumId);
   const t = a.tracks.find((x) => x.id === trackId);
   if (!t) return void location.replace("#/");
-  const [an, ev] = await Promise.all([analysis(albumId, trackId), evidence(albumId, trackId)]);
+  const [an, ev, heard] = await Promise.all([analysis(albumId, trackId), evidence(albumId, trackId), trace()]);
   document.title = `${t.title} · Trane`;
   const spans = t.form;
 
@@ -38,7 +39,7 @@ export async function trackView(albumId, trackId, startAt) {
     <div class="player">
       <div class="topbar"><a class="back" href="#/album/${a.id}">← ${esc(a.title)}</a>
         <button class="pill" id="edit" aria-pressed="${editMode}">Edit</button></div>
-      <div class="player-title"><h1>${esc(t.title)}</h1><span class="now-section scaffold" id="nowsec"></span></div>
+      <div class="player-title"><h1>${esc(t.title)}${heardMark(heard.tracks[`${albumId}/${trackId}`])}</h1><span class="now-section scaffold" id="nowsec"></span></div>
       <div class="tools">
         <button class="pill" id="blind" aria-pressed="${blind}">Listen blind</button>
         <button class="pill" id="click" aria-pressed="${player.click.on}">Click on beats</button>

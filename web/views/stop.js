@@ -4,7 +4,7 @@
 // Hear first, then read (docs/pedagogy.md, 1 and 6). An empty field hides its section; no placeholder text.
 
 import { app, esc, fmt, ICON } from "../util.js";
-import { LIB, timeline, album, analysis, evidence } from "../data.js";
+import { LIB, timeline, trace, album, analysis, evidence } from "../data.js";
 import { inline, md } from "../md.js";
 import { KIND, formPanel } from "../viz.js";
 import { listeningStrip } from "../strip.js";
@@ -149,7 +149,7 @@ function linksHTML(records) {
 /* ---------------- the view ---------------- */
 
 export async function stopView(id, query) {
-  const T = await timeline();
+  const [T, heard] = await Promise.all([timeline(), trace()]);
   const c = T.records.find((r) => r.id === id && r.role === "classic");
   if (!c) throw new Error(`no stop ${id}`);
   const byId = Object.fromEntries(T.records.map((r) => [r.id, r]));
@@ -167,6 +167,7 @@ export async function stopView(id, query) {
   const albums = [ca, va, ...oa].filter(Boolean);
   const morePairs = LIB.pairings.filter((x) => x !== p && albums.some((a) => x.a?.album === a.id || x.b?.album === a.id));
   const returns = c.returns.map((x) => (typeof x === "string" ? { id: x, why: "" } : x)).filter((x) => byId[x.id]);
+  const threads = (LIB.threads || []).filter((t) => t.clips.some((x) => albums.some((a) => a.id === x.album)));
   const theory = c.essay || albums.some((a) => a.literature?.length);
   const refs = [...new Set([c, cousin, ...others].flatMap((r) => r?.refs || []))];
 
@@ -191,13 +192,13 @@ export async function stopView(id, query) {
     ${returns.length ? `<div class="h2">Heard before</div><ul class="tl-links">${returns.map((x) =>
       `<li><a href="#/stop/${x.id}">${esc(byId[x.id].title)}</a>${x.why ? ` · ${inline(x.why)}` : ""}</li>`).join("")}</ul>` : ""}
 
-    ${theory || p ? `<section class="layer" id="branch">
+    ${theory || p || threads.length ? `<section class="layer" id="branch">
       <div class="h2">Go deeper</div>
       <div class="doors">
         ${theory ? `<a class="door" href="#/stop/${c.id}/theory"><span class="caps">Theory</span><b>What was written</b><span>What the critics and the literature say about both records, and where each one sits in the history.</span></a>` : ""}
         ${p ? `<a class="door" href="#/pair/${p.id}"><span class="caps">Pairing</span><b>${esc(p.title)}</b><span>${inline(p.question)}</span></a>` : ""}
       </div>
-      ${morePairs.length ? `<ul class="tl-links">${morePairs.map((x) => `<li><a href="#/pair/${x.id}">Pairing: ${esc(x.title)}</a></li>`).join("")}</ul>` : ""}
+      ${morePairs.length || threads.length ? `<ul class="tl-links">${morePairs.map((x) => `<li><a href="#/pair/${x.id}">Pairing: ${esc(x.title)}</a></li>`).join("")}${threads.map((t) => `<li><a href="#/thread/${t.id}">Thread: ${esc(t.title)}</a></li>`).join("")}</ul>` : ""}
     </section>` : ""}
 
     ${albums.length ? `<section class="layer" id="l4">
@@ -205,7 +206,7 @@ export async function stopView(id, query) {
       ${albums.map((a) => `<div class="stop-album">
         <div class="by">${esc(a.artist)} · ${a.year}</div>
         <h3><a href="#/album/${a.id}">${esc(a.title)}</a></h3>
-        ${tracksHTML(a)}
+        ${tracksHTML(a, heard)}
       </div>`).join("")}
     </section>` : ""}
 

@@ -225,3 +225,44 @@ def test_span_list_passes(clean):
 def test_span_problem(clean, body, expected):
     spans(clean, body)
     assert any(p.startswith(expected) for p in check.problems()), check.problems()
+
+
+THREAD = """\
+- id: t
+  title: A thread
+  concept: chorus
+  clips:
+    - {album: alpha, track: side-one, start: 0, end: 10, label: Early, line: The start.}
+    - {album: alpha, track: side-one, start: 40, end: 60, label: Late, line: What changed.}
+"""
+
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        (None, None, None),
+        ("concept: chorus", "concept: nope", "thread t: unknown concept 'nope'"),
+        ("  title: A thread\n", "", "thread t: no title"),
+        (" line: What changed.", " line: ''", "thread t: clip 2 has no line"),
+        ("start: 40, end: 60", "start: 40", "thread t: clip 2 needs an end"),
+        ("start: 40, end: 60", "start: 60, end: 70", "thread t: clip 2 alpha/side-one 60–70 holds no note or timed excerpt"),
+        ("track: side-one, start: 40", "track: gone, start: 40", "thread t: clip 2 names missing track alpha/gone"),
+        ("start: 40, end: 60", "start: 40, end: 160", "thread t: clip 2 end 160 is past the track end (100.0 s)"),
+    ],
+)
+def test_threads(clean, old, new, expected):
+    text = THREAD if old is None else THREAD.replace(old, new)
+    (clean / "content" / "threads.yaml").write_text(text)
+    assert check.problems() == ([] if expected is None else [expected])
+
+
+def test_thread_needs_two_clips_and_a_unique_id(clean):
+    one = THREAD.split("    - {album: alpha, track: side-one, start: 40")[0]
+    (clean / "content" / "threads.yaml").write_text(one + one)
+    assert check.problems() == ["threads: duplicate id 't'", "thread t: a thread needs at least two clips", "thread t: a thread needs at least two clips"]
+
+
+def test_thread_runs_in_recording_order(clean):
+    edit(clean, "albums/beta.yaml", '    file: "01 only.mp3"\n', '    file: "01 only.mp3"\n    notes:\n      - {id: n, t: 5, title: N}\n')
+    (clean / "content" / "threads.yaml").write_text(THREAD.replace("clips:\n", "clips:\n    - {album: beta, track: only, start: 0, end: 10, label: Later, line: First.}\n"))
+    assert check.problems() == ["thread t: clip 2 (alpha, 1960) comes before the clip above it in time"]

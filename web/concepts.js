@@ -1,4 +1,4 @@
-// Concept chips, the glossary tooltip, and the concept bottom sheet.
+// Concept chips, the glossary tooltip, and the concept bottom sheet. The full page is views/concept.js.
 
 import { esc, fmt, ICON } from "./util.js";
 import { LIB, album, concept } from "./data.js";
@@ -18,7 +18,7 @@ function hear(c) {
   const k = c.clip;
   player.play({ album: k.album, track: k.track, clip: { key: `concept:${c.id}`, start: k.start, end: k.end, label: k.label || c.name } });
 }
-const hearHTML = (c) => (c.clip ? `<button class="hear" data-hear="${c.id}">${ICON.play}<span>Hear it</span><small>${esc(c.clip.label || "")}</small></button>` : "");
+export const hearHTML = (c) => (c.clip ? `<button class="hear" data-hear="${c.id}">${ICON.play}<span>Hear it</span><small>${esc(c.clip.label || "")}</small></button>` : "");
 
 /* ---------------- sheet ---------------- */
 
@@ -36,6 +36,7 @@ export async function openConcept(id) {
   sheetBody.innerHTML = `
     <h2 id="sheet-title">${esc(c.name)}</h2>
     <p class="short">${inline(c.short)}</p>
+    <a class="sheet-page" href="#/concept/${c.id}" data-close>Open the page →</a>
     ${hearHTML(c)}
     <div class="md">${md(c.body, { skip: id })}</div>
     ${c.listen ? `<div class="box"><div class="caps">Listen for</div><div>${gloss(inline(c.listen), id)}</div></div>` : ""}

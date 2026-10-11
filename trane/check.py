@@ -179,6 +179,41 @@ def check_concepts(concepts, albums, durations, out):
             _check_clip(where, "clip", c["clip"], albums, durations, out)
 
 
+def check_threads(threads, albums, concept_ids, durations, out):
+    """A thread follows a known concept through at least two clips in recording order. A note backs every clip."""
+    for d in _dupes(th.get("id") for th in threads):
+        out.append(f"threads: duplicate id {d!r}")
+    for th in threads:
+        where = f"thread {th.get('id')}"
+        if not th.get("title"):
+            out.append(f"{where}: no title")
+        if th["concept"] not in concept_ids:
+            out.append(f"{where}: unknown concept {th['concept']!r}")
+        if len(th["clips"]) < 2:
+            out.append(f"{where}: a thread needs at least two clips")
+        year = None
+        for i, c in enumerate(th["clips"], 1):
+            label = f"clip {i}"
+            if not str(c["line"]).strip():
+                out.append(f"{where}: {label} has no line")
+            if c.get("end") is None:
+                out.append(f"{where}: {label} needs an end")
+            n = len(out)
+            _check_clip(where, label, c, albums, durations, out)
+            if len(out) > n:
+                continue
+            a = albums[c["album"]]
+            if year is not None and (a.get("year") or 0) < year:
+                out.append(f"{where}: {label} ({a['id']}, {a.get('year')}) comes before the clip above it in time")
+            year = a.get("year") or 0
+            track = next(t for t in a["tracks"] if t["id"] == c["track"])
+            start, end = c.get("start", 0), c.get("end")
+            backed = [x.get("t") for x in track["notes"]]
+            backed += [e["t"] for e in content.load_literature(a["id"]) if e["track"] == track["id"] and e["t"] is not None]
+            if not any(b is not None and start - 0.05 <= b < (end if end is not None else float("inf")) for b in backed):
+                out.append(f"{where}: {label} {a['id']}/{track['id']} {start}–{end} holds no note or timed excerpt")
+
+
 def check_time_links(where, text, albums, out):
     """A time link must land on an existing note or timed excerpt of its track."""
     for album_id, track_id, t in TIME_LINK.findall(text or ""):
@@ -406,6 +441,7 @@ def problems(unverified=None) -> list:
     durations = check_albums(albums, concept_ids, out)
     check_concepts(concepts, albums, durations, out)
     check_pairings(pairings, albums, concept_ids, durations, out)
+    check_threads(content.load_threads(), albums, concept_ids, durations, out)
     srcs = content.load_sources()
     check_records(records, eras, albums, content.music_folders(), out, pairings, srcs)
     check_eras(eras, out)
