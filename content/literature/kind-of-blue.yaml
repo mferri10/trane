@@ -1,0 +1,629 @@
+# Excerpts about Kind of Blue (Miles Davis, 1959). Every quote is verified against data/sources/<source>.txt.
+
+- id: evans-sowhat-form
+  source: evans-1959-kindofblue
+  page: Improvisation in Jazz, para. 7
+  quote: “So What” is a simple figure based on 16 measures of one scale, 8 of another and 8 more of the first, following
+    a piano and bass introduction in free rhythmic style.
+  why: 'The pianist on the date gives the plan: two scales in a 16-8-8 order, after a free intro.'
+  track: so-what
+  concepts:
+  - modal
+  - bridge
+- id: evans-freddie-form
+  source: evans-1959-kindofblue
+  page: Improvisation in Jazz, para. 7
+  quote: “Freddie Freeloader” is a 12-measure blues form given new personality by effective melodic and rhythmic
+    simplicity.
+  why: 'Evans: a 12-bar blues given new personality by plain melody and rhythm.'
+  track: freddie-freeloader
+  concepts:
+  - blues
+- id: evans-blueingreen-form
+  source: evans-1959-kindofblue
+  page: Improvisation in Jazz, para. 7
+  quote: “Blue In Green” is a ... circular form following a 4-measure introduction, and played by soloists in various
+    augmentation and diminution of time values.
+  why: The form goes round in a circle; soloists stretch or shrink its time values.
+  track: blue-in-green
+  concepts:
+  - irregular-form
+- id: evans-allblues-form
+  source: evans-1959-kindofblue
+  page: Improvisation in Jazz, para. 7
+  quote: “All Blues” is a 6/8 12-measure blues form that produces its mood through only a few modal changes and
+    Miles Davis' free melodic conception.
+  why: A 12-bar blues in 6/8 with only a few modal changes under it.
+  track: all-blues
+  concepts:
+  - blues
+  - modal
+- id: evans-flamenco-form
+  source: evans-1959-kindofblue
+  page: Improvisation in Jazz, para. 7
+  quote: “Flamenco Sketches” is a series of five scales, each to be played as long as the soloist wishes until he
+    has completed the series.
+  why: 'The instruction for the open form: five scales, each held as long as the soloist wishes.'
+  track: flamenco-sketches
+  concepts:
+  - modal
+  - irregular-form
+- id: evans-frameworks
+  source: evans-1959-kindofblue
+  page: Improvisation in Jazz, para. 4
+  quote: As the painter needs his framework of parchment, the improvising musical group needs its framework in time.
+    Miles Davis presents here frameworks which are exquisite in their simplicity and yet contain all that is necessary
+    to stimulate performance with a sure reference to the primary conception.
+  why: 'Evans calls the pieces frameworks: simple settings that still guide the improvisers.'
+  concepts:
+  - modal
+- id: evans-group
+  source: evans-1959-kindofblue
+  page: Improvisation in Jazz, para. 3
+  quote: Group improvisation is a further challenge. Aside from the weighty technical problem of collective coherent
+    thinking, there is the very human, even social need for sympathy from all members to bend for the common result.
+  why: 'Evans on the group problem: every member must bend toward the common result.'
+  concepts:
+  - rhythm-section
+- id: evans-hours
+  source: evans-1959-kindofblue
+  page: Improvisation in Jazz, para. 5
+  quote: Miles conceived these settings only hours before the recording dates and arrived with sketches which indicated
+    to the group what was to be played.
+  why: 'Evans in 1959: Davis conceived the settings hours before and brought only sketches.'
+- id: davis-goonforever
+  source: hentoff-1958-afternoon
+  page: p. 12
+  quote: When you go this way, you can go on forever. You don't have to worry about changes and you can do more
+    with the line. It becomes a challenge to see how melodically inventive you are. When you're based on chords,
+    you know at the end of 32 bars that the chords have run out and there's nothing to do but repeat what you've
+    just done—with variations.
+  why: Davis, months before the sessions, on what a scale gives a soloist that chords do not.
+  concepts:
+  - modal
+  - changes
+- id: davis-fewerchords
+  source: hentoff-1958-afternoon
+  page: p. 12
+  quote: I think a movement in jazz is beginning away from the conventional string of chords, and a return to emphasis
+    on melodic rather than harmonic variation. There will be fewer chords but infinite possibilities as to what
+    to do with them.
+  why: Davis in 1958 senses a movement beginning away from chord strings toward melodic variation.
+  concepts:
+  - modal
+  - changes
+- id: davis-scales-evans
+  source: hentoff-1958-afternoon
+  page: p. 12
+  quote: Bill Evans knows too what can be done with scales. All chords, after all, are relative to scales and certain
+    chords make certain scales. I wrote a tune recently that's more a scale than a line.
+  why: Davis names Bill Evans as one who knows what can be done with scales.
+  concepts:
+  - modal
+- id: davis-thick
+  source: hentoff-1958-afternoon
+  page: p. 12
+  quote: The music has gotten thick. Guys give me tunes and they're full of chords. I can't play them.
+  why: 'Davis in 1958: tunes have got thick with chords, and he can''t play them.'
+  concepts:
+  - changes
+- id: davis-coltrane-1958
+  source: hentoff-1958-afternoon
+  page: p. 11
+  quote: He's been working on those arpeggios and playing chords that lead into chords, playing them fifty different
+    ways and playing them all at once. He's beginning to leave more space except when he gets nervous.
+  why: 'Davis in 1958 on Coltrane: chords leading into chords, but beginning to leave more space.'
+  concepts:
+  - changes
+  - space
+- id: coltrane-fewer-changes
+  source: coltrane-1960-coltrane
+  page: p. 27
+  quote: But now it seemed that he was moving in the opposite direction to the use of fewer and fewer chord changes
+    in songs. He used tunes with free-flowing lines and chordal direction. This approach allowed the soloist the
+    choice of playing chordally (vertically) or melodically (horizontally).
+  why: 'Coltrane on Davis''s band of 1958–59: fewer changes, and a choice of vertical or horizontal playing.'
+  concepts:
+  - modal
+  - changes
+- id: coltrane-freedom
+  source: coltrane-1960-coltrane
+  page: p. 27
+  quote: That way I could play three chords on one. But on the other hand, if I wanted to, I could play melodically.
+    Miles' music gave me plenty of freedom. It's a beautiful approach.
+  why: 'Coltrane on Davis''s settings: room to stack chords or to play melodically.'
+  concepts:
+  - modal
+  - changes
+- id: downbeat-remarkable
+  source: downbeat-1959-kindofblue
+  page: p. 28
+  quote: This is a remarkable album.
+  why: The first line of Down Beat's five-star review, October 1959.
+- id: downbeat-cannonball
+  source: downbeat-1959-kindofblue
+  page: p. 28
+  quote: Cannonball seems to be under wraps on all the tracks except Freeloader
+  why: The 1959 reviewer hears Adderley under wraps on every track except Freddie Freeloader.
+  track: freddie-freeloader
+  concepts:
+  - blues
+- id: palmer-allmelody
+  source: palmer-1997-kindofblue
+  page: booklet essay
+  quote: 'Technical though it may seem to non-musicians, Davis'' statement can be reduced to a single, simple proposition:
+    a return to melody. Kind Of Blue is, in a sense, all melody--and atmosphere.'
+  why: Palmer reads Davis's 1958 remarks as a call to return to melody.
+  concepts:
+  - modal
+- id: palmer-earlyreviews
+  source: palmer-1997-kindofblue
+  page: booklet essay
+  quote: some early reviews of the album described Miles' playing as "morose," "maudlin," even "sluggish (!) and
+    low in energy output."
+  why: Palmer reports early reviews calling Davis's playing morose, maudlin, even sluggish.
+- id: palmer-allman
+  source: palmer-1997-kindofblue
+  page: booklet essay
+  quote: '"You know," he told me one night after soaring for hours on wings of lyrical song, "that kind of playing
+    comes from Miles and Coltrane, and particularly Kind Of Blue.'
+  why: Duane Allman, as Palmer recalls him, traces that kind of playing to Davis, Coltrane and Kind of Blue.
+  concepts:
+  - vamp
+- id: palmer-howto
+  source: palmer-1997-kindofblue
+  page: booklet essay
+  quote: It's also a how-to, a method for improvisers that shows them how to get at the pure melody all-too-frequently
+    obscured by "hip" chord changes or flashy fingerwork.
+  why: Palmer calls the album a how-to for reaching melody that hip changes and flashy fingerwork obscure.
+  concepts:
+  - modal
+  - changes
+- id: palmer-adderley-takes
+  source: palmer-1997-kindofblue
+  page: booklet essay
+  quote: Adderley, however, can be heard formulating and organizing melodic materials that coalesce into an altogether
+    different sort of melodic statement on his second try, the issued take.
+  why: 'Compare the two takes: Adderley''s solo takes shape on the second.'
+  track: flamenco-sketches
+- id: kahn-onetake
+  source: kahn-2002-jerryjazz
+  page: interview
+  quote: 'One thing that access to the original master session tapes definitely helped to debunk was the one-take
+    myth regarding Kind of Blue: Miles just didn''t walk into the studio on those days, count off the tunes and
+    create magic.'
+  why: 'Kahn: the session tapes debunk the myth that each tune was made in one take.'
+  concepts:
+  - head
+- id: kahn-allblues-waltz
+  source: kahn-2002-jerryjazz
+  page: interview
+  quote: there is ample evidence that two of the tunes – So What ... All Blues – had been worked out on the bandstand
+    prior to the recording (though it was at the session itself on April 22 that Miles opted to record the latter
+    in waltz time rather than straight 4/4.)
+  why: All Blues was worked out on the bandstand; Davis chose waltz time over 4/4 at the session.
+  track: all-blues
+- id: kahn-flamenco-nomelody
+  source: kahn-2002-jerryjazz
+  page: interview
+  quote: the tune had no pre-established melody, no chord structure to play off – not even a distinctive opening
+    arrangement like So What or All Blues – just a slow bass pattern and piano vamp (“ostinato” in musician parlance.)
+  why: 'Flamenco Sketches has no theme: it starts from a bass pattern and a piano vamp.'
+  track: flamenco-sketches
+  concepts:
+  - vamp
+- id: kahn-metronome
+  source: kahn-2002-jerryjazz
+  page: interview
+  quote: Almost universally positive. Metronome was the odd journal out, bemoaning its simplicity and reductive
+    sound.
+  why: How the press took the album in 1959, by the historian of its making.
+- id: kahn-handshake
+  source: kahn-2002-jerryjazz
+  page: interview
+  quote: So What and All Blues became the tunes by which players – be they jazz, pop or R&B; black, white or other
+    – first jammed together, testing each others mettle, getting to know each other.
+  why: 'Kahn: So What and All Blues became the tunes players of every kind first jammed on.'
+- id: mehldau-onemode
+  source: kahn-2002-jerryjazz
+  page: interview (Brad Mehldau's email)
+  quote: In a simple, reductive sense, as a soloist, there's not too much more you can do than Miles if you decide
+    to stay within the mode, on a tune that only uses one mode in two different keys.
+  why: 'Brad Mehldau, in an email Kahn quotes: within one mode, a soloist can do little more than Davis.'
+  track: so-what
+  concepts:
+  - modal
+- id: deveaux-downbeat-131
+  source: deveaux-2009-jazz
+  page: p. 18
+  quote: At the beginning of the trumpet solo on “So What” (1:31), Miles Davis plays two preliminary notes (the
+    upbeat), and then places the third precisely on the downbeat, reinforced by accents on the cymbal and the bass.
+    You can feel the meter kicking in at this point.
+  why: 'Count from Davis''s third note: the downbeat lands with cymbal and bass.'
+  track: so-what
+  concepts:
+  - pulse
+- id: deveaux-foundation
+  source: deveaux-2009-jazz
+  page: p. 18
+  quote: In the lowest range, the bass plays a steady stream of evenly spaced notes. High above it, the drummer
+    reinforces this pattern on the ride cymbal.
+  why: Under Davis's solo, bass and ride cymbal keep the time at the two extremes.
+  track: so-what
+  concepts:
+  - walking-bass
+  - rhythm-section
+- id: deveaux-swing8ths
+  source: deveaux-2009-jazz
+  page: p. 20
+  quote: If you listen closely to the passage in Miles Davis’s solo on “So What” where he plays four quick notes
+    in succession (1:45), you may notice that the notes are not the same length.
+  why: Four quick trumpet notes show the uneven swing eighth note.
+  track: so-what
+  concepts:
+  - swing-feel
+- id: deveaux-terse
+  source: deveaux-2009-jazz
+  page: p. 24
+  quote: Listen to the beginning of Miles Davis’s solo on “So What” (1:31–1:55). Most of the phrases are short and
+    terse—a few notes surrounded by silence (or more precisely, by the rhythm section’s response).
+  why: Davis's opening phrases are short, with space left for the band's answer.
+  track: so-what
+  concepts:
+  - space
+- id: deveaux-riff
+  source: deveaux-2009-jazz
+  page: p. 25
+  quote: In the main melody of “So What” (0:34–1:31), the bass plays a phrase that’s answered by a two-note riff
+    in the piano—barely long enough to count as a musical thought
+  why: The head is a bass call and a two-note answer.
+  track: so-what
+  concepts:
+  - riff
+  - head
+- id: deveaux-bridge-256
+  source: deveaux-2009-jazz
+  page: p. 40
+  quote: Pay particular attention to the bridge of Davis’s second chorus (2:56), when the trumpet signals the change
+    with a sudden, forceful note.
+  why: Davis marks the bridge of his second chorus with a sudden, forceful note.
+  track: so-what
+  concepts:
+  - bridge
+  - chorus
+- id: deveaux-taut-gusts
+  source: deveaux-2009-jazz
+  page: p. 40
+  quote: Davis with simple, taut phrases, Coltrane with lengthy gusts of notes.
+  why: The two soloists meet the same form in opposite ways.
+  track: so-what
+  concepts:
+  - modal
+- id: deveaux-chambers-line
+  source: deveaux-2009-jazz
+  page: p. 42
+  quote: During Miles Davis’s solo on “So What” (1:31–3:24), Paul Chambers’s bass line lies underneath the solo,
+    never calling attention to itself
+  why: 'Listen under the trumpet: Chambers walks without drawing attention.'
+  track: so-what
+  concepts:
+  - walking-bass
+- id: deveaux-hurdles
+  source: deveaux-2009-jazz
+  page: p. 377
+  quote: 'But modal jazz sent him in the opposite direction: fewer chords and less concentrated harmonies—or rather,
+    scales (modes) that override harmonies, clearing away the hurdles.'
+  why: DeVeaux and Giddins on what modal jazz removed from the soloist's path.
+  concepts:
+  - modal
+  - changes
+- id: deveaux-sowhat-triad
+  source: deveaux-2009-jazz
+  page: p. 379
+  quote: In practice, this means that musicians improvise mostly on a D minor triad. A transcription of Davis’s
+    lyrical solo shows that a great deal of it employs just the triad’s three notes (D-F-A), yet he found the experience
+    melodically liberating
+  why: Much of Davis's solo uses just the D minor triad's three notes, D, F and A.
+  track: so-what
+  concepts:
+  - modal
+- id: deveaux-sowhat-aaba
+  source: deveaux-2009-jazz
+  page: p. 379
+  quote: “So What” presents modal jazz in the context of a thirty-two-bar A A B A tune, which makes it easy to hear
+    the only harmonic change.
+  why: A 32-bar AABA tune makes the only harmonic change easy to hear.
+  track: so-what
+  concepts:
+  - modal
+  - bridge
+- id: deveaux-flamenco-bars
+  source: deveaux-2009-jazz
+  page: p. 379
+  quote: On “Flamenco Sketches,” the soloists are required to improvise on a sequence of scales, usually modulating
+    every four or eight bars, though the soloist can extend his use of a scale if he desires.
+  why: Soloists usually move to the next scale every four or eight bars, but may stay longer.
+  track: flamenco-sketches
+  concepts:
+  - modal
+  - irregular-form
+- id: deveaux-blueingreen-circle
+  source: deveaux-2009-jazz
+  page: p. 379
+  quote: “Blue in Green,” written for Kind of Blue, is a ten-measure circular sequence of chords that ... has no
+    obvious beginning or ending.
+  why: Ten bars that loop without a clear start or end.
+  track: blue-in-green
+  concepts:
+  - irregular-form
+- id: deveaux-lg-034
+  source: deveaux-2009-jazz
+  page: p. 380 (listening guide)
+  quote: Suddenly striking up a steady tempo, Chambers plays a repetitive riff, answered by Evans with the famous
+    two-note “So What” chord in quartal harmony (voiced in fourths).
+  why: 'The head starts: bass riff, then Evans''s chord in fourths.'
+  track: so-what
+  concepts:
+  - head
+  - riff
+- id: deveaux-lg-103
+  source: deveaux-2009-jazz
+  page: p. 380 (listening guide)
+  quote: In a subtle change, Chambers moves a half step higher. The horns play the riff in the new key.
+  why: 'The bridge of the head: everything moves up a half step.'
+  track: so-what
+  concepts:
+  - bridge
+- id: deveaux-lg-228
+  source: deveaux-2009-jazz
+  page: p. 381 (listening guide)
+  quote: Davis plays a hauntingly lyrical, sustained passage over a rhythmically active but harmonically static
+    bass ostinato.
+  why: In Davis's second chorus a sustained trumpet line sits over a static bass ostinato.
+  track: so-what
+  concepts:
+  - modal
+  - walking-bass
+- id: deveaux-lg-338
+  source: deveaux-2009-jazz
+  page: p. 381 (listening guide)
+  quote: 'Suddenly he switches to a more intense style of improvising, with ... Evans responds with a peculiar comping
+    pattern: holding a few notes, releasing others.'
+  why: Coltrane's solo turns more intense; Evans answers by holding some notes and releasing others.
+  track: so-what
+  concepts:
+  - comping
+- id: deveaux-lg-515
+  source: deveaux-2009-jazz
+  page: p. 381 (listening guide)
+  quote: The rhythm section quiets down to allow Adderley (alto saxophone) to enter, mimicking Coltrane’s extensive
+    double-time lines.
+  why: Adderley picks up the double-time lines Coltrane left.
+  track: so-what
+  concepts:
+  - double-time
+- id: deveaux-lg-705
+  source: deveaux-2009-jazz
+  page: p. 381 (listening guide)
+  quote: The horns enter with the “So What” riff, shifting their role from the response to the call. Evans plays
+    dense, dissonant chords.
+  why: Behind the piano solo the horns turn the riff into the call.
+  track: so-what
+  concepts:
+  - riff
+  - comping
+- id: deveaux-lg-858
+  source: deveaux-2009-jazz
+  page: p. 382 (listening guide)
+  quote: Evans continues to respond to the bass, while the other instruments drop out. The music fades to silence.
+  why: 'The coda: bass and piano trade the riff and fade.'
+  track: so-what
+  concepts:
+  - tag
+- id: deveaux-modal-everywhere
+  source: deveaux-2009-jazz
+  page: p. 380
+  quote: Davis continued to play the piece for years, at ever-faster tempos. By the early 1960s, modal jazz was
+    everywhere, as young musicians rose to the test of improvising in the absence of chord changes.
+  why: So What stayed in Davis's book, faster each year, as modal playing spread.
+  track: so-what
+  concepts:
+  - modal
+- id: gioia-austerity
+  source: gioia-2011-history
+  page: p. 273
+  quote: This approach gave the players unprecedented freedom but also demanded a degree of austerity unknown in
+    bebop.
+  why: 'Gioia: the scales free the soloist but ask for restraint.'
+  track: flamenco-sketches
+  concepts:
+  - modal
+- id: gioia-stitt
+  source: gioia-2011-history
+  page: p. 273
+  quote: When Sonny Stitt played “So What” with the Davis band, he treated the modal sections as long vamps on minor
+    chords, spicing them with Parkeresque chromaticism.
+  why: 'Another way through the same form: a bebop player hears minor-chord vamps.'
+  track: so-what
+  concepts:
+  - modal
+  - vamp
+- id: gioia-childlike
+  source: gioia-2011-history
+  page: p. 273
+  quote: But Davis’s original conception, although more restrictive, bespoke an almost childlike fascination with
+    the basic building blocks of music. In his hands, modal jazz served as a healthy corrective, a minimalist response
+    to the maximalist tendencies of postwar jazz.
+  why: 'Gioia: Davis''s modal conception as a minimalist response to the maximalism of postwar jazz.'
+  concepts:
+  - modal
+- id: gioia-crisp
+  source: gioia-2011-history
+  page: p. 273
+  quote: Coltrane and Adderley, who by temperament were much hotter players, responded with some of the crispest
+    solos of their careers.
+  why: 'Gioia: Coltrane and Adderley, hotter players, responded with some of their crispest solos.'
+- id: rosenthal-sowhat-mood
+  source: rosenthal-1992-hardbop
+  page: p. 145
+  quote: 'On the first number, "So What" (in the Dorian mode), the melody is played by the bass, while the band
+    replies with a two-note figure. Thus the mood of the album is immediately established: a blend of the blues
+    legacy, with its bare-bones lyricism and call-and-response patterns; and the freshness of scalar experimentation.'
+  why: The opening call and response sets blues and scales side by side.
+  track: so-what
+  concepts:
+  - head
+  - modal
+  - blues
+- id: rosenthal-soloists
+  source: rosenthal-1992-hardbop
+  page: p. 145
+  quote: Coltrane's voice is flatter and harder, harking back to his experience in blues bands yet pushing into
+    the future through asymmetrical, arching arpeggios and cascades of sixteenth notes. Evans's solos are sketchy
+    and introverted, almost spectral
+  why: Rosenthal contrasts Coltrane's hard cascades with Evans's spectral solos.
+- id: rosenthal-cooking
+  source: rosenthal-1992-hardbop
+  page: p. 145
+  quote: Cannonball, Kelly, and Cobb concentrate on hard cooking, bringing the sound of the streets into play as
+    a major ingredient.
+  why: Rosenthal hears hard-bop heat from alto, Kelly's piano and drums.
+- id: litweiler-coltrane-despair
+  source: litweiler-1984-freedom
+  page: pp. 88–89
+  quote: After the loneliness and reflection of the trumpet solo in “So What,” the stately, symmetrical lines that
+    Coltrane plays ... turn the mood to near despair.
+  why: Litweiler hears the mood change when Coltrane follows Davis.
+  track: so-what
+- id: litweiler-sowhat-dorian
+  source: litweiler-1984-freedom
+  page: p. 111
+  quote: “So What” uses the Dorian mode, at a slower tempo than “Miles” and with greater care for inflection, and
+    now the loneliness of his lines bridges the cities of America’s hard bop and the vast, clouded plains of Spain.
+  why: 'Compared with Milestones: slower, with more care for inflection.'
+  track: so-what
+  concepts:
+  - modal
+- id: litweiler-flamenco
+  source: litweiler-1984-freedom
+  page: p. 111
+  quote: “Flamenco Sketches” is a series of five scales (in the Ionian, Phrygian, and Aeolian modes) upon which
+    each improviser, in the way of a flamenco musician, improvises as long as he wishes.
+  why: Litweiler names the mode types and links the form to flamenco practice.
+  track: flamenco-sketches
+  concepts:
+  - modal
+- id: barrett-moanin
+  source: barrett-2006-economy
+  page: p. 186
+  quote: The title track is marked by a call-and-response theme whose two-bar structure, overall rhythmic profile,
+    and ‘Amen’ cadence are all echoed in the theme of ‘So What’
+  why: Barrett hears Blakey's Moanin' in the So What theme.
+  track: so-what
+  concepts:
+  - head
+  - blues
+- id: barrett-allblues-groove
+  source: barrett-2006-economy
+  page: p. 186
+  quote: is characterised by its blues figuration, with its rising and falling between chordal tones over a static
+    harmony ( see Example 1.1 ). This same figuration was then used as the groove on ‘All Blues’ on Kind of Blue
+  why: The All Blues groove reuses the Milestones blues figure over a static harmony.
+  track: all-blues
+  concepts:
+  - blues
+  - vamp
+- id: barrett-chart
+  source: barrett-2006-economy
+  page: p. 189
+  quote: Evans’ indication at the top of chart, ‘Play in [the] sound of these scales’, implying that the listed
+    scales served simply as cues to creating overall sonorities.
+  why: Barrett reads Evans's note on the chart as making the scales cues for overall sonorities.
+  track: flamenco-sketches
+  concepts:
+  - modal
+- id: barrett-gminor-end
+  source: barrett-2006-economy
+  page: p. 190
+  quote: the track ends not on C major but on G minor, and each soloist cadences in the G minor section rather than
+    continuing to Cmaj7 as both the end and the beginning of the cycle.
+  why: Each solo comes to rest on the last scale, G minor, not on C.
+  track: flamenco-sketches
+  concepts:
+  - modal
+- id: barrett-blueingreen-layers
+  source: barrett-2006-economy
+  page: p. 191
+  quote: There is also a similar stratification of texture, with Chambers keeping to roots, Evans exploring shifting
+    chordal textures in the mid-range, and the front-line players staying close to single scales.
+  why: 'Three layers to follow: bass roots, Evans''s shifting chords, horns on single scales.'
+  track: blue-in-green
+  concepts:
+  - rhythm-section
+- id: barrett-fouroreight
+  source: barrett-2006-economy
+  page: p. 195
+  quote: Despite Evans’ claim in the liner notes that the scales on ‘Flamenco Sketches’ are ‘to be played as long
+    as the soloist wishes’, each soloist chooses standard patterns of four or eight bars.
+  why: The open form is played in four- or eight-bar blocks.
+  track: flamenco-sketches
+  concepts:
+  - irregular-form
+- id: barrett-soloists
+  source: barrett-2006-economy
+  page: p. 195
+  quote: Davis plays ‘within the changes’ creating space through his use of rests and held notes, Coltrane explores
+    scalar runs and organises his phrasing around goal tones and short repeated ideas, while Adderley retains his
+    fluid funky style with its strong rhythmic emphasis and even implies chord progressions within modal areas.
+  why: Three soloists, three ways over the same scales.
+  concepts:
+  - space
+  - modal
+- id: barrett-rhythm
+  source: barrett-2006-economy
+  page: p. 195
+  quote: Chambers and Evans are restricted by the need to keep close to vamp figurations and Jimmy Cobb offers little
+    in the way of rhythmic interjections or variations.
+  why: Barrett finds the rhythm section held to vamps, not free.
+  concepts:
+  - vamp
+  - rhythm-section
+- id: italianpiano-davis-bars
+  source: italianpiano-nd-flamenco
+  page: Monday Notes no. 148
+  quote: Miles Davis plays on each scale for four measures, with the exception of the phrygian scale, on which he
+    plays for eight measures.
+  why: 'Count Davis''s first chorus: four bars per scale, eight on the Phrygian.'
+  track: flamenco-sketches
+  concepts:
+  - modal
+- id: italianpiano-chambers-early
+  source: italianpiano-nd-flamenco
+  page: Monday Notes no. 148
+  quote: at the end of the chorus played by Miles (1’58”) we can hear that the band’s bassist Paul Chambers changes
+    chords one measure before pianist Bill Evans.
+  why: At the end of Davis's chorus, Chambers changes chord a bar before Evans.
+  track: flamenco-sketches
+  concepts:
+  - modal
+- id: italianpiano-coltrane
+  source: italianpiano-nd-flamenco
+  page: Monday Notes no. 148
+  quote: John Coltrane is less strict than Miles in respecting the assigned modal scales, in fact on the last chord
+    Gm7 he does not limit himself to the Dorian mode but also plays the melodic minor scale, in the long and fiery
+    final phrase.
+  why: Coltrane leaves the given scale on the last segment.
+  track: flamenco-sketches
+  concepts:
+  - modal
+  - out
+- id: berkman-drone
+  source: berkman-2010-monument
+  page: p. 53
+  quote: The static harmony and tonic pedals that defined modal jazz—found on Davis’s albums such as the 1958 Milestones
+    and the 1959 Kind of Blue—allowed for the incorporation of music that relied on a drone, or an unchanging tonal
+    center, a device common in Asian and African music.
+  why: Berkman links the static harmony of this record to music built on a drone.
+  concepts:
+  - modal
+  - vamp

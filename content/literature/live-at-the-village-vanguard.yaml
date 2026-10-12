@@ -1,0 +1,441 @@
+# Excerpts about Live at the Village Vanguard (John Coltrane, 1961). Every quote is verified against data/sources/<source>.txt.
+
+- id: hentoff-chasin-unconceived
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: In this case, however, the melody not only wasn’t written but it wasn’t even conceived before we played
+    it. We set the tempo, and in we went.
+  why: 'Coltrane says Chasin'' had no written or planned melody: they set the tempo and went in.'
+  track: chasin-the-trane
+  concepts:
+  - blues
+  - head
+- id: hentoff-chasin-textures
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: Coltrane is on tenor in Chasin’ The Trane and plunges in from the top. The solo is particularly fascinating
+    for the astonishing variety of textures Coltrane draws from the full range of his horn
+  why: Hentoff hears the solo start at once and use the whole range of the tenor.
+  track: chasin-the-trane
+- id: hentoff-chasin-going-for-broke
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: Usually, even in jazz, some polishing has been done beforehand to avoid at least some of the dangers of
+    unbridled improvisation; but here the whole piece comes newly and unpredictably alive before us.
+  why: The original notes present Chasin' as unpolished improvisation made in front of the listener.
+  track: chasin-the-trane
+- id: hentoff-length
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: I’m still primarily looking into certain sounds, certain scales. The result can be long or short. I never
+    know. It’s always one thing leading into another.
+  why: 'Coltrane on why his pieces ran long: he did not plan the length.'
+  track: chasin-the-trane
+- id: hentoff-spiritual-theme
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: After the somber opening in which Coltrane on soprano saxophone states the brooding theme, he expands reflectively
+    on that keening line
+  why: Hentoff hears the soprano state the theme, then build the solo out of that line.
+  track: spiritual
+  concepts:
+  - head
+  - thematic-improvisation
+- id: hentoff-spiritual-essence
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: It’s a piece we’d been working with for some time because I wanted to make sure before we recorded it that
+    we would be able to get the original emotional essence of the spiritual.
+  why: Coltrane says Spiritual comes from a real spiritual and that the band worked on it before recording.
+  track: spiritual
+- id: hentoff-spiritual-dolphy
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: Coltrane is followed by Eric Dolphy in one of his characteristic speech-like solos on the bass clarinet.
+  why: Dolphy's bass clarinet solo follows Coltrane's; Hentoff calls it speech-like.
+  track: spiritual
+- id: hentoff-softly-variety
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: Softly As In A Morning Sunrise was included, Coltrane notes, “because I like to get a sensible variety
+    in an album. It seems to me to round out the two originals, and I especially liked the swinging by Jones in
+    this particular take.”
+  why: Coltrane chose the standard for variety and for Elvin Jones's swing on this take.
+  track: softly-as-in-a-morning-sunrise
+  concepts:
+  - swing-feel
+- id: hentoff-softly-tyner-first
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: Tyner opens with a brightly relaxed, crystalline solo which leads into an intriguing Coltrane series of
+    thematic variations in which he doesn’t spare himself technically while proving how malleable even the stubborn
+    soprano saxophone can be.
+  why: On Softly the piano solos first, then Coltrane's soprano varies the theme.
+  track: softly-as-in-a-morning-sunrise
+  concepts:
+  - thematic-improvisation
+- id: hentoff-elvin-three-places
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: As for Elvin Jones, I especially like his ability to mix and juggle rhythms. He’s also always aware of
+    everything else that’s happening. I guess you could say he has the ability to be in three places at the same
+    time.
+  why: 'Coltrane on Elvin Jones: several rhythms at once, while hearing the whole band.'
+  concepts:
+  - melodic-drumming
+- id: hentoff-nobody-leans
+  source: hentoff-1962-vanguard
+  page: liner notes, The Music
+  quote: Most times, the other musicians set their own parts. Reggie, for example, is very adept at creating his
+    own bass line. In this band, nobody can lean on anyone else.
+  why: Coltrane says the players made their own parts, the bass line included.
+  concepts:
+  - rhythm-section
+- id: gitler-freight-train
+  source: jazztome-2023-vanguard
+  page: Down Beat, 26 April 1962 (Ira Gitler, 2.5 stars)
+  quote: Chasin’ the Trane, a blues that consumes all of the second side, is more like waitin’ for a train – a 100-car
+    freight train – to pass. Jones’ dynamic drumming is the most arresting thing happening.
+  why: In DownBeat's double review Gitler finds Chasin' long and Jones's drumming the most arresting thing on it.
+  track: chasin-the-trane
+- id: gitler-woodshed
+  source: jazztome-2023-vanguard
+  page: Down Beat, 26 April 1962 (Ira Gitler, 2.5 stars)
+  quote: Coltrane may be searching for new avenues of expression, but if it is going to take this form of yawps,
+    squawks, and countless repetitive runs, then it should be confined to the woodshed.
+  why: 'Gitler names what he dislikes on Chasin'': cries, squawks and repeated runs.'
+  track: chasin-the-trane
+- id: gitler-spiritual-timbre
+  source: jazztome-2023-vanguard
+  page: Down Beat, 26 April 1962 (Ira Gitler, 2.5 stars)
+  quote: He plays soprano, but in his opening solo the soprano’s timbre sounds much like his tenor’s.
+  why: Gitler hears a tenor-like sound in the first Spiritual solo; compare it with his later soprano.
+  track: spiritual
+- id: gitler-spiritual-reentry
+  source: jazztome-2023-vanguard
+  page: Down Beat, 26 April 1962 (Ira Gitler, 2.5 stars)
+  quote: Coltrane’s re-entry finds him in the upper register of the soprano for a summation that includes a suspended-ending
+    benediction of beauty.
+  why: After the piano solo Coltrane returns high on the soprano and ends the piece in suspense.
+  track: spiritual
+- id: gitler-softly-sticks
+  source: jazztome-2023-vanguard
+  page: Down Beat, 26 April 1962 (Ira Gitler, 2.5 stars)
+  quote: Sunrise has a fine opening solo by Tyner with Workman and Jones (brushes) really swinging him. The runs
+    at the end of this solo bear a marked similarity to Coltrane’s style. Jones switches to sticks for Coltrane
+    and heightens the intensity.
+  why: 'On Softly Jones plays brushes behind Tyner and sticks behind Coltrane: listen for the change.'
+  track: softly-as-in-a-morning-sunrise
+  concepts:
+  - rhythm-section
+- id: welding-exorcism
+  source: jazztome-2023-vanguard
+  page: Down Beat, 26 April 1962 (Pete Welding, 3.5 stars)
+  quote: This piece, with its gaunt, waspish angularities, its ire-ridden intensity, raw, spontaneous passion, and,
+    in the final analysis, its sputtering inconclusiveness, seems more properly a piece of musical exorcism than
+    anything else, a frenzied sort of soul-baring.
+  why: The other DownBeat reviewer hears raw passion on Chasin' but no conclusion.
+  track: chasin-the-trane
+- id: welding-noble-failure
+  source: jazztome-2023-vanguard
+  page: Down Beat, 26 April 1962 (Pete Welding, 3.5 stars)
+  quote: The degree of Coltrane’s striving on Chasin’ in no wise [sic] mitigates the failure in attainment. If anything,
+    the very loftiness of the goal tends to magnify it out of all proportion. It is, however, one of the noblest
+    failures on record.
+  why: 'Welding''s verdict in 1962: Chasin'' fails, but nobly.'
+  track: chasin-the-trane
+- id: welding-dolphy-tame
+  source: jazztome-2023-vanguard
+  page: Down Beat, 26 April 1962 (Pete Welding, 3.5 stars)
+  quote: Strangely enough, after Coltrane’s solo on Spiritual, Dolphy’s brief vocal-dominated bass-clarinet segment
+    sounds surprisingly tame, albeit appropriate.
+  why: Welding finds Dolphy's short bass clarinet solo tame after Coltrane's.
+  track: spiritual
+- id: goldberg-one-chord
+  source: jazztome-2023-vanguard
+  page: HiFi/Stereo Review, June 1962 (Joe Goldberg)
+  quote: It has been said that he wishes to play with as few chords as possible; and on Spiritual, which he found
+    in a songbook, he uses the irreducible minimum of one. It is a brooding, passionate minor theme
+  why: Goldberg hears Spiritual on one chord, a minor theme from a songbook.
+  track: spiritual
+  concepts:
+  - modal
+- id: goldberg-dolphy-lyrical
+  source: jazztome-2023-vanguard
+  page: HiFi/Stereo Review, June 1962 (Joe Goldberg)
+  quote: On bass clarinet, Eric Dolphy abandons some personal cliches, and is lyrically moving in his final few
+    bars, revealing a welcome new facet of his talent.
+  why: Goldberg likes how Dolphy's bass clarinet solo ends.
+  track: spiritual
+- id: goldberg-chasin-coleman
+  source: jazztome-2023-vanguard
+  page: HiFi/Stereo Review, June 1962 (Joe Goldberg)
+  quote: The second side is devoted to Chasin’ the Trane, a blues not quite sixteen minutes long played on tenor
+    and accompanied only by bass and drums. A furious, atonal excursion, the performance demonstrates Coltrane’s
+    growing involvement with the music of Ornette Coleman, whose short, field-holler phrases he sometimes evokes
+    here.
+  why: Goldberg hears tenor, bass and drums only, with short Coleman-like phrases.
+  track: chasin-the-trane
+  concepts:
+  - blues
+- id: hobson-cannot-follow
+  source: jazztome-2023-vanguard
+  page: Saturday Review, 28 April 1962 (Wilder Hobson)
+  quote: On the reverse side, Coltrane takes up the tenor saxophone for a fast blues which moves into an agitated
+    free-style clamor where I cannot follow him.
+  why: Hobson hears Chasin' as a fast blues that turns into an agitated free-style clamor he cannot follow.
+  track: chasin-the-trane
+- id: williams-spiritual-lyricism
+  source: jazztome-2023-vanguard
+  page: Saturday Review, 16 June 1962 (Martin Williams)
+  quote: Spiritual seems a decided departure for Coltrane; his soprano sings its songs with a direct and simply
+    lyricism, a marked contrast from the furiously compulsive virtuosity he has shown previously.
+  why: Martin Williams hears a plain, lyrical soprano on Spiritual.
+  track: spiritual
+- id: williams-elvin-voice
+  source: jazztome-2023-vanguard
+  page: Saturday Review, 16 June 1962 (Martin Williams)
+  quote: He has truly raised the function of jazz percussion from accompaniment and timekeeping to the level of
+    an interplaying, almost polyphonic, percussive voice, participating directly in the music
+  why: Williams hears Elvin Jones as a voice in the music, not only a timekeeper.
+  concepts:
+  - melodic-drumming
+- id: levin-dolphy-charge
+  source: jazztome-2023-vanguard
+  page: American Record Guide, October 1962 (Robert Levin)
+  quote: though his presence is ostensibly subordinate to the leader’s (he solos, in fact, only on one selection)
+    his presence was the group’s animation and special charge.
+  why: Levin notes Dolphy solos only once on the LP but calls him the group's charge.
+- id: tynan-anti-jazz
+  source: demichael-1962-answer
+  page: DownBeat, 12 April 1962, quoting John Tynan, DownBeat, 23 November 1961
+  quote: I heard a good rhythm section… go to waste behind the nihilistic exercises of the two horns.… Coltrane
+    and Dolphy seem intent on deliberately destroying [swing].… They seem bent on pursuing an anarchistic course
+    in their music that can but be termed anti-jazz.
+  why: The 1961 column that named Coltrane and Dolphy's music anti-jazz.
+  concepts:
+  - swing-feel
+- id: coltrane-types-of-swing
+  source: demichael-1962-answer
+  page: DownBeat, 12 April 1962
+  quote: “There are various types of swing,” Coltrane said. “There’s straight 4/4, with heavy bass drum accents.
+    Then there’s the kind of thing that goes on in Count Basie’s band. In fact, every group of individuals assembled
+    has a different feeling—a different swing.
+  why: Coltrane answers the charge that the band does not swing.
+  concepts:
+  - swing-feel
+- id: coltrane-why-long
+  source: demichael-1962-answer
+  page: DownBeat, 12 April 1962
+  quote: They’re long because all the soloists try to explore all the avenues that the tune offers. They try to
+    use all their resources in their solos.
+  why: Coltrane's answer to the charge that the pieces were too long.
+- id: coltrane-dolphy-family
+  source: demichael-1962-answer
+  page: DownBeat, 12 April 1962
+  quote: So I told him to come on down and play, and he did—and turned us all around. I’d felt at ease with just
+    a quartet till then, but he came in, and it was like having another member of the family.
+  why: 'Coltrane on Dolphy sitting in and turning the quartet around: like another member of the family.'
+- id: baraka-what-does-anti-jazz-mean
+  source: baraka-1967-changing
+  page: “Jazz and the White Critic” (1963)
+  quote: Such phrases as “anti-jazz” have been used to describe musicians who are making the most exciting music
+    produced in this country. ... What does anti-jazz mean? And who coined the phrase?
+  why: Baraka in 1963, repeating A. B. Spellman's question, asks what anti-jazz means and who coined it.
+- id: baraka-a10-individual
+  source: baraka-1967-changing
+  page: “Three Ways to Play the Saxophone” (1963)
+  quote: on Coltrane’s recently recorded Live (Impulse A-10), or in-person solos, the influence of this revived
+    concept of free improvisation based, finally, on the oldest sense of form in Afro-American music, the individual,
+    reaches its most impressive manifestation.
+  why: Baraka names this LP as a peak of free improvisation built on the individual player.
+- id: baraka-blues-people-anti
+  source: baraka-1963-blues
+  page: p. 234 (ch. 12, The Modern Scene)
+  quote: a somewhat reactionary Downbeat jazz critic can call the music of Ornette Coleman and John Coltrane “anti-jazz,”
+    apparently appropriating the term from reactionary critics in other fields
+  why: Baraka traces the anti-jazz label to critics of modern theatre and painting.
+- id: kahn-no-piano
+  source: mosaic-2021-chasin
+  page: from The House That Trane Built
+  quote: To Coltrane himself it was merely an impromptu blues – no theme, no opening statement, pure solo – that
+    featured his horn, Jimmy Garrison’s bass, and Elvin Jone’s drums. It was the first time the bassist had played
+    with the group. And significantly, no piano.
+  why: 'Kahn lists what Chasin'' lacks: theme, opening statement and piano.'
+  track: chasin-the-trane
+  concepts:
+  - blues
+  - head
+- id: kahn-birth-cry
+  source: mosaic-2021-chasin
+  page: from The House That Trane Built
+  quote: Later generations revere “Chasin’ The Trane” as the birth cry of sixties avant-garde jazz
+  why: Kahn on how later listeners place Chasin' in jazz history.
+  track: chasin-the-trane
+- id: shepp-piano-never-came
+  source: mosaic-2021-chasin
+  page: Archie Shepp, from The House That Trane Built
+  quote: 'But the piano never came in. As he began to develop the line it became clear that the structure wasn’t
+    so apparent and he was playing around with sounds: playing way above the normal scale of the horn, neutral and
+    freak notes, overtones, and so on.'
+  why: Archie Shepp hears no piano, high notes above the normal range, and overtones.
+  track: chasin-the-trane
+- id: shepp-not-totally-free
+  source: mosaic-2021-chasin
+  page: Archie Shepp, from The House That Trane Built
+  quote: 'You could say that it’s free jazz, but it’s not totally free because there are still very strong structural
+    indications: chords, harmony.'
+  why: 'Shepp: Chasin'' keeps chords and harmony under its freedom.'
+  track: chasin-the-trane
+  concepts:
+  - changes
+- id: deveaux-bar-lines
+  source: deveaux-2009-jazz
+  page: p. 389
+  quote: He asked Tyner not to play on it, so that the primary drama is between Coltrane and Jones. ... the piece
+    is a twelve-bar blues, there are instances when Coltrane seems determined to knock down the bar lines and play
+    with complete freedom; Jones and Garrison forcefully pull him back to the blues structure by signaling the end
+    of each chorus
+  why: Bass and drums mark each twelve-bar chorus end while Coltrane pushes past the bar lines.
+  track: chasin-the-trane
+  concepts:
+  - blues
+  - chorus
+- id: deveaux-all-middle
+  source: deveaux-2009-jazz
+  page: p. 389
+  quote: “Chasin’ the Trane” doesn’t really end, it stops; it doesn’t really begin, it starts.
+  why: 'DeVeaux: Chasin'' has no opening and no close; it starts and stops.'
+  track: chasin-the-trane
+- id: deveaux-eighty-choruses
+  source: deveaux-2009-jazz
+  page: p. 389
+  quote: Coltrane wails some eighty choruses, using multiphonics (chords played on an instrument designed to play
+    only one note at a time), split tones (cracked notes played that way on purpose), cries, and squeals.
+  why: 'DeVeaux names the sounds to listen for: multiphonics, split tones, cries.'
+  track: chasin-the-trane
+  concepts:
+  - chorus
+- id: rosenthal-duet
+  source: rosenthal-1992-hardbop
+  page: p. 149
+  quote: “Chasin’ the Trane” is a sixteen-minute solo, but in another sense it is really a duet with Elvin Jones,
+    whose interactive drumming swirls around, above, below, and behind the beat as he dialogues with Trane.
+  why: Rosenthal hears Chasin' as a tenor-and-drums duet.
+  track: chasin-the-trane
+  concepts:
+  - melodic-drumming
+- id: rosenthal-primal
+  source: rosenthal-1992-hardbop
+  page: p. 149
+  quote: Trane takes elemental phrases and turns them upside down, playing them all kinds of ways, transposing and
+    fragmenting them. You can hear him thinking as he improvises
+  why: Listen for short blues phrases that Coltrane moves, turns and breaks up.
+  track: chasin-the-trane
+  concepts:
+  - thematic-improvisation
+- id: jost-one-chorus
+  source: jost-1974-freejazz
+  page: p. 31
+  quote: The stumbling block, then, was not the duration per se, but that in modal improvisation the listener lost
+    familiar aids to orientation.
+  why: 'Jost explains the length complaints: modal pieces remove the usual signposts.'
+  concepts:
+  - modal
+- id: litweiler-preposterous
+  source: litweiler-1984-freedom
+  page: p. 96
+  quote: 'Four years later Coltrane recalled the 1961-62 attacks: “Oh, that was terrible, I couldn''t believe it,
+    you know, it just seemed so preposterous.'
+  why: Coltrane, years later, on the anti-jazz attacks.
+- id: litweiler-tenor-drum-duets
+  source: litweiler-1984-freedom
+  page: p. 96
+  quote: Typically Coltrane performances were largely tenor-drum duets, whether or not the bass and piano also played
+  why: Litweiler hears Coltrane's 1961 performances as mostly tenor-drum duets, whether or not bass and piano played.
+  concepts:
+  - melodic-drumming
+- id: porter-nobody-knows
+  source: encyclopedia-nd-coltrane
+  quote: His “Spiritual” is a melody for “Nobody Knows De Trouble I See” from James Weldon Johnson.
+  why: Porter identifies the spiritual that Coltrane's Spiritual uses.
+  track: spiritual
+- id: porter-same-key
+  source: porter-2022-spiritual
+  quote: It is the same song—in the same key!!
+  why: 'Porter compares Spiritual with the rare version in Johnson''s book: same melody, same key.'
+  track: spiritual
+- id: ratliff-two-and-a-half
+  source: wikipedia-nd-vanguard61
+  page: 'quoting Ratliff, Coltrane: The Story of a Sound, p. 74'
+  quote: Coltrane (and Jones) still demarcate the end of the 12 bars by the beginning of a new melodic idea and
+    an emphatic cymbal crash... at two and a half minutes in, Coltrane starts to disregard the 12-bar markers, and
+    he's off, at large, exploring texture, fooling with short, sweet melodies.
+  why: 'Ratliff: chorus ends marked by a new idea and a cymbal crash, until about 2:30.'
+  track: chasin-the-trane
+  concepts:
+  - blues
+  - chorus
+- id: giddins-gone-are
+  source: wikipedia-nd-vanguard61
+  page: quoting Giddins, Visions of Jazz, p. 479
+  quote: Gone are the piano, routine theme, harmonic substitutions, auxiliary soloist(s), call-and-response, and
+    conventional duration.
+  why: Giddins lists what Chasin' leaves out.
+  track: chasin-the-trane
+  concepts:
+  - head
+- id: giddins-bring-him-home
+  source: wikipedia-nd-vanguard61
+  page: quoting Giddins, Visions of Jazz, p. 479
+  quote: Garrison and Jones follow him... but whenever he threatens to push beyond the blues, they bring him home.
+  why: Giddins hears bass and drums hold Coltrane to the blues form.
+  track: chasin-the-trane
+  concepts:
+  - blues
+  - rhythm-section
+- id: kofsky-what-happened
+  source: kofsky-1966-coltrane
+  page: interview transcript
+  quote: Only when - at the time that it came out - I used to listen to it and wonder what happened to me...
+  why: Coltrane in 1966 on hearing Chasin' back.
+  track: chasin-the-trane
+- id: kofsky-gilmore
+  source: kofsky-1966-coltrane
+  page: interview transcript
+  quote: a lot of those things I'd - I'd listened to John Gilmore... kinda closely before I made 'Chasin' the Trane'
+    too. So some of those things on there are really - direct influences of listenin' to this cat.
+  why: Coltrane names John Gilmore as a direct influence on Chasin'.
+  track: chasin-the-trane
+- id: kofsky-two-horns
+  source: kofsky-1966-coltrane
+  page: interview transcript
+  quote: 'Do you ever use the two horns on the same piece like you did on Spiritual?" JC: "I think that''s the only
+    time I''ve done that.'
+  why: Coltrane confirms he plays both tenor and soprano on Spiritual.
+  track: spiritual
+- id: kofsky-soprano-range
+  source: kofsky-1966-coltrane
+  page: interview transcript
+  quote: by playin' on the soprano and becomin' accustomed to playin' from that low Bb on up, it soon got so that
+    when I went to tenor I found myself doin' the same thing
+  why: Coltrane says the soprano taught him to use the whole tenor range.
+- id: parker-homework
+  source: parker-nd-coltrane
+  quote: please go home and listen to “Chasin’ The Trane” from beginning to end. I think you can hear the tension
+    between the structure and the tempo, elements are required to hold each chorus together, and the elements which
+    are really being stretched
+  why: Evan Parker asks listeners to hear what holds each chorus and what stretches it.
+  track: chasin-the-trane
+  concepts:
+  - chorus
+- id: chinen-lapse
+  source: jazztimes-2011-chasin
+  quote: But “anti-jazz” was a lapse, a litmus test disguised as a judgment, too reactionary to address the music
+    on its terms.
+  why: Chinen, fifty years on, judges the anti-jazz label.
+- id: chinen-dolphy-muted
+  source: jazztimes-2011-chasin
+  quote: Dolphy appears all over the Vanguard recordings, though his presence would seem muted when Live at the
+    Village Vanguard was later released.
+  why: Dolphy is all over the Vanguard tapes, but his presence seemed muted on the released LP.

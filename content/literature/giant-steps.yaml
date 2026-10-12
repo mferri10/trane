@@ -1,0 +1,564 @@
+# Excerpts about Giant Steps (John Coltrane, 1959). Every quote is verified against data/sources/<source>.txt.
+
+- id: hentoff-blueprint
+  source: hentoff-1960-giantsteps
+  quote: I feel like I can't hear but so much in the ordinary chords we usually have going in the accompaniment.
+    I just have to have more of a blueprint.
+  why: Coltrane, quoted on the 1960 sleeve, on why he wants more chords than the usual accompaniment gives.
+  concepts:
+  - changes
+- id: hentoff-piano-problem
+  source: hentoff-1960-giantsteps
+  quote: I sit there and run over chord progressions and sequences, and eventually, I usually get a song - or songs
+    - out of each little musical problem.
+  why: Coltrane says his tunes start as chord problems worked out at the piano.
+  concepts:
+  - changes
+- id: hentoff-prettier
+  source: hentoff-1960-giantsteps
+  quote: I'm worried that sometimes what I'm doing sounds like just academic exercises, and I'm trying more and
+    more to make it sound prettier.
+  why: Coltrane's own worry about this music, quoted on the original sleeve.
+- id: hentoff-miles-five-ways
+  source: hentoff-1960-giantsteps
+  quote: What he does, for example, is to play five notes of a chord and then keep changing it around, trying to
+    see how many different ways it can sound. It's like explaining something five different ways.
+  why: Miles Davis, quoted on the 1960 sleeve, on what Coltrane does with one chord.
+- id: hentoff-loping-bass
+  source: hentoff-1960-giantsteps
+  quote: the bass line is kind of a loping one. It goes from minor thirds to fourths, kind of a lop-sided pattern
+    in contrast to moving strictly in fourths or in half-steps.
+  why: 'Coltrane describes the tune''s bass line as loping: minor thirds to fourths, a lop-sided pattern.'
+  track: giant-steps
+- id: hentoff-flanagan-space
+  source: hentoff-1960-giantsteps
+  quote: Tommy Flanagan's relatively spare solo and the way it uses space as part of its structure is an effective
+    contrast to Coltrane's intensely crowded choruses.
+  why: The 1960 sleeve hears Flanagan's gaps as space, set against Coltrane's crowded choruses.
+  track: giant-steps
+  concepts:
+  - space
+- id: hentoff-cousin-mary
+  source: hentoff-1960-giantsteps
+  quote: The figure is riff-like and although the changes are not conventional blues progressions, I tried to retain
+    the flavor of the blues.
+  why: 'Coltrane on Cousin Mary: a riff with blues flavour over changes that are not standard blues.'
+  concepts:
+  - riff
+  - blues
+- id: hentoff-countdown
+  source: hentoff-1960-giantsteps
+  quote: Countdown's changes are based in large part on Tune Up, but against that, Coltrane uses essentially the
+    same sequence of minor thirds to fourths that characterizes Giant Steps.
+  why: Countdown puts the Giant Steps movement over the chords of Tune Up.
+  concepts:
+  - contrafact
+  - changes
+- id: hentoff-syeeda-child
+  source: hentoff-1960-giantsteps
+  quote: When I ran across it on the piano ... It reminded me of her because it sounded like a happy, child's song.
+  why: Coltrane on how the Syeeda tune got its name.
+  track: syeeda-s-song-flute
+- id: hentoff-naima-pedals
+  source: hentoff-1960-giantsteps
+  quote: The tune is built ... on suspended chords over an Eb pedal tone on the outside. On the inside-the channel-the
+    chords are suspended over a Bb pedal tone.
+  why: 'Coltrane''s own map of Naima: one held bass note in the A sections, another in the bridge.'
+  track: naima
+  concepts:
+  - bridge
+- id: hentoff-listen-to-paul
+  source: hentoff-1960-giantsteps
+  quote: for an insight into the importance of the bass's function, it might be valuable to go through the record
+    once, paying attention primarily to Paul.
+  why: 'A 1960 listening task: play the album once and follow only Chambers.'
+  concepts:
+  - walking-bass
+  - rhythm-section
+- id: hentoff98-converted
+  source: rhino-1998-giantsteps
+  quote: And, as I remember, Giant Steps converted a number of listeners who had initially found Coltrane “difficult.”
+  why: The original annotator recalls the album winning over listeners who found Coltrane hard.
+- id: gleason-db-pretty
+  source: jazztome-2023-giantsteps
+  page: Down Beat, 31 March 1960
+  quote: There seems to exist some feeling that John Coltrane, while granting him his importance as a major tenor
+    influence, is a harsh-sounding player to whom it is difficult to listen. This LP, if it does nothing else, should
+    dispel that idea quickly.
+  why: Gleason's five-star Down Beat review answers the charge that Coltrane is harsh.
+- id: gleason-db-naima
+  source: jazztome-2023-giantsteps
+  page: Down Beat, 31 March 1960
+  quote: on Naima ... JC starts out calling the title almost on his horn (it's his wife's name, by the way) in a
+    hauntingly beautiful passage. Then again at the end of the same tune, JC cries wistfully and poignantly on the
+    horn.
+  why: Gleason points to the opening and the ending of Naima.
+  track: naima
+- id: gleason-db-syeeda
+  source: jazztome-2023-giantsteps
+  page: Down Beat, 31 March 1960
+  quote: In Syeeda's Song Flute there's a throw-away phrase just before Tommy Flanagan's piano solo that is exquisite
+    in its beauty.
+  why: 'A moment to listen for: Coltrane''s last phrase before the piano solo.'
+  track: syeeda-s-song-flute
+- id: gleason-db-pc
+  source: jazztome-2023-giantsteps
+  page: Down Beat, 31 March 1960
+  quote: Paul Chambers works particularly well with Coltrane and on the final track there is some hard digging by
+    PC
+  why: Gleason singles out Chambers on the tune named for him.
+  track: mr-p-c
+- id: cooke-fragmentary
+  source: jazztome-2023-giantsteps
+  page: Jazz Monthly, January 1961
+  quote: Coltrane's improvising is not yet constant in its flow, and on Giant steps, Countdown, and parts of Syeeda
+    his solos become rather fragmentary.
+  why: A 1961 critic heard the title solo as fragmentary.
+  track: giant-steps
+- id: cooke-pc
+  source: jazztome-2023-giantsteps
+  page: Jazz Monthly, January 1961
+  quote: On Mr. P.C. he really excels himself and produces a breathtaking statement, complex in form yet direct
+    in its emotionalism, suffused with the real fury of creation.
+  why: 'The same critic hears Coltrane excel himself on Mr. P.C.: complex in form, direct in feeling.'
+  track: mr-p-c
+- id: shera-ornette
+  source: jazztome-2023-giantsteps
+  page: Jazz Journal, December 1960
+  quote: If, following the strange quirks of fashion, New Yorkers now reject John Coltrane as an “old Traddy”, it
+    is their fault, not Coltrane's. There must be something radically wrong when a musician of Coltrane's stature
+    becomes obsolete in favour of Ornette Coleman.
+  why: By late 1960 a British critic saw Coltrane set against Ornette Coleman in New York.
+- id: shera-melodic
+  source: jazztome-2023-giantsteps
+  page: Jazz Journal, December 1960
+  quote: he has learnt that you can't always play everything you hear, and whilst his playing here is still full
+    of fantastic runs, it also shows more melodic inventiveness than on his previous records.
+  why: Shera hears fewer notes and more melody than on earlier Coltrane records.
+- id: wilson-countdown-ornette
+  source: jazztome-2023-giantsteps
+  page: Oakland Tribune, 7 February 1960
+  quote: At the opposite extreme is Countdown, in which the racing solo suggests the path which Ornette Coleman
+    is following.
+  why: A 1960 reviewer hears the racing Countdown solo suggest the path Ornette Coleman is following.
+- id: wilson-naima-few-notes
+  source: jazztome-2023-giantsteps
+  page: Oakland Tribune, 7 February 1960
+  quote: The ballad Naima is a delightful demonstration of Coltrane's ability to make moving use of few notes.
+  why: A 1960 ear for how few notes Coltrane plays on Naima.
+  track: naima
+  concepts:
+  - ballad
+- id: wilson-spiral
+  source: jazztome-2023-giantsteps
+  page: Oakland Tribune, 7 February 1960
+  quote: Coltrane's solo on Spiral, which uses a descending chromatic line, is intense yet not fierce.
+  why: The descending line of Spiral, heard in 1960.
+  track: spiral
+- id: hill-spiral-flanagan
+  source: jazztome-2023-giantsteps
+  page: Roanoke Times, 26 March 1960
+  quote: Coltrane dominates the other musicians, except bassist Paul Chambers, to the point where they lose some
+    individuality. This seems especially evident in Spiral where pianist Tommy Flanagan virtually repeats a Coltrane
+    solo.
+  why: 'A claim to test: does Flanagan''s Spiral solo echo Coltrane''s?'
+  track: spiral
+- id: stone-spiral
+  source: jazztome-2023-giantsteps
+  page: New York Age, 13 February 1960
+  quote: Spiral, though appropriately blessed, is undistinguished, but Flanagan's solo is well formed and lyrical.
+  why: A second 1960 voice on Flanagan's solo in Spiral.
+  track: spiral
+- id: ramsey-syeeda
+  source: jazztome-2023-giantsteps
+  page: Saturday Review, 16 April 1960
+  quote: He seems to want to break away from the long marathon of breathing that is characteristic of many tenor
+    saxophone solos, to cut through to a kind of composition that provides him with something to sing. There are
+    moments, especially in the tender Syeeda's Song Flute, where he touches the goal
+  why: Ramsey hears Coltrane reach for a singable line, most on Syeeda.
+  track: syeeda-s-song-flute
+- id: goldberg-authority
+  source: jazztome-2023-giantsteps
+  page: American Record Guide, July 1960
+  quote: Those two words—spontaneity and authority—are the keys to this album.
+  why: A 1960 critic's two-word summary of the record.
+- id: goldberg-songfulness
+  source: jazztome-2023-giantsteps
+  page: American Record Guide, July 1960
+  quote: The compositions, all Coltrane originals, have a songfulness that has emerged only intermittently in his
+    work before this.
+  why: Goldberg hears a songfulness in the tunes that had shown only intermittently in Coltrane's work before.
+- id: woideck-formulas
+  source: woideck-nd-giantsteps
+  page: p. 2
+  quote: On the recording, Coltrane sprints through this challenging chord progression with authority, although
+    he understandably employs some well-prepared melodic formulas.
+  why: Woideck hears Coltrane use well-prepared melodic formulas to get through the title tune's changes.
+  track: giant-steps
+  concepts:
+  - changes
+- id: woideck-slonimsky
+  source: woideck-nd-giantsteps
+  page: p. 2
+  quote: Not recognized at the time, the second half of “Giant Steps” was taken directly from a passage in theorist
+    Nicolas Slonimsky’s “Thesaurus Of Scales And Melodic Patterns” which visits the same three keys that the first
+    half of Coltrane’s piece does.
+  why: The second half of the tune comes from Slonimsky's book.
+  track: giant-steps
+- id: woideck-davis-opposite
+  source: woideck-nd-giantsteps
+  page: p. 2
+  quote: Ironically, just as Coltrane was reaching a height of chordal complexity in “Giant Steps,” Davis was pursuing
+    simplification through what is called modal organization of music, a system in which compositions are based
+    on scales (often called modes), not chords.
+  why: 'The same year, Davis went the other way: fewer chords, more scale.'
+  concepts:
+  - modal
+  - changes
+- id: woideck-chord-phase
+  source: woideck-nd-giantsteps
+  page: pp. 2–3
+  quote: There was a ... time when I was going through a ‘chord’ phase, that was the period that I recorded ‘Giant
+    Steps’; now I’m in my modal period.
+  why: Coltrane in 1962, as quoted by Woideck, calls the Giant Steps period his chord phase.
+  concepts:
+  - modal
+  - changes
+- id: woideck-woodfin
+  source: woideck-nd-giantsteps
+  page: p. 3
+  quote: Writing in “Metronome” in 1960, H.A. (Henry) Woodfin said that on the title composition (“Giant Steps”),
+    Coltrane’s improvising showed “rhythmic stiffness and melodic tameness,” and that Coltrane’s arpeggios did not
+    create a melodic line.
+  why: 'Woideck reports Woodfin''s 1960 Metronome verdict: stiff rhythm, tame melody, arpeggios without a line.'
+  track: giant-steps
+- id: deveaux-every-note
+  source: deveaux-2009-jazz
+  page: p. 384
+  quote: “Giant Steps” is a sixteen-bar composition in which almost every note of the melody is signaled by a new
+    chord. Indeed, playing the chord changes is practically the same thing as playing the melody.
+  why: In the head, the melody and the chords move together, note for note.
+  track: giant-steps
+  concepts:
+  - head
+  - changes
+- id: deveaux-aggregate
+  source: deveaux-2009-jazz
+  page: p. 384
+  quote: the import of his eleven-chorus solo on “Giant Steps” resides less in details than in the aggregate attack—the
+    overall whooshing energy.
+  why: Hear the eleven choruses as one rush, not note by note.
+  track: giant-steps
+  concepts:
+  - chorus
+- id: deveaux-keys-13s
+  source: deveaux-2009-jazz
+  page: p. 385
+  quote: The tune changes keys 10 times in 13 seconds.
+  why: 'One chorus of the head: ten key changes in thirteen seconds.'
+  track: giant-steps
+  concepts:
+  - head
+- id: deveaux-pattern
+  source: deveaux-2009-jazz
+  page: p. 385
+  quote: Coltrane launches into his solo with a pattern he’ll return to again and again.
+  why: Catch the opening figure here, then hear it come back.
+  track: giant-steps
+- id: deveaux-repeat-ch5
+  source: deveaux-2009-jazz
+  page: p. 385
+  quote: Coltrane repeats the opening of chorus 3 before shifting into a new direction.
+  why: In chorus 5 Coltrane repeats the opening of chorus 3, then turns a new way.
+  track: giant-steps
+- id: deveaux-last-chorus
+  source: deveaux-2009-jazz
+  page: p. 386
+  quote: Coltrane’s last chorus is built primarily around ever-higher notes, with a throaty timbre.
+  why: Coltrane's last chorus before the piano climbs through ever-higher notes with a throaty tone.
+  track: giant-steps
+- id: deveaux-flanagan-stops
+  source: deveaux-2009-jazz
+  page: p. 386
+  quote: Early on, it becomes obvious that he can’t remember all the chords; when he reaches an unfamiliar spot,
+    his line stops.
+  why: Hear Flanagan's line break off at a chord change.
+  track: giant-steps
+- id: deveaux-flanagan-chords
+  source: deveaux-2009-jazz
+  page: p. 386
+  quote: Flanagan stops trying to create a single-note line, and simply plays chords.
+  why: 'Flanagan''s last chorus: chords only, no line.'
+  track: giant-steps
+- id: deveaux-naima-scales
+  source: deveaux-2009-jazz
+  page: p. 384
+  quote: melodic arc of his measured and poignant ballad “Naima,” for example, is based on two scales.
+  why: DeVeaux and Giddins hear Naima's melody as built on two scales.
+  track: naima
+  concepts:
+  - ballad
+- id: gioia-opposite
+  source: gioia-2011-history
+  page: p. 276
+  quote: This music stood at the opposite end of the spectrum from the Davis modal work. In many ways, the title
+    track represented the epitome of chord-based jazz material
+  why: Gioia places the title track at the far end of playing on chords.
+  concepts:
+  - changes
+  - modal
+- id: gioia-stamp
+  source: gioia-2011-history
+  page: p. 276
+  quote: But Coltrane’s adroit execution and relentless energy are impressive. No other saxophonist of his generation
+    could have put his personal stamp so completely on this music.
+  why: 'Gioia on the title solo: drive and execution.'
+  track: giant-steps
+- id: gioia-naima
+  source: gioia-2011-history
+  page: p. 276
+  quote: the ballad “Naima, ” played over a shifting pedal point, ranks as one of the tenorist’s loveliest compositions.
+  why: Gioia hears Naima as a ballad over a shifting pedal point.
+  track: naima
+  concepts:
+  - ballad
+- id: litweiler-achievement
+  source: litweiler-1984-freedom
+  page: p. 89
+  quote: In Giant Steps Coltrane’s achievement overshadows his quest for a change. Now that he is not obsessed,
+    melody flows in a stream, his phrases are rhythmically dispersed, and his music acquires new power.
+  why: Litweiler hears flowing melody where earlier Coltrane sounded obsessed.
+- id: litweiler-motive
+  source: litweiler-1984-freedom
+  page: p. 89
+  quote: A rising four-note motive gives happy character to “Giant Steps”
+  why: Litweiler hears a rising four-note motive give Giant Steps a happy character.
+  track: giant-steps
+  concepts:
+  - head
+- id: litweiler-syeeda
+  source: litweiler-1984-freedom
+  page: p. 89
+  quote: “Syeeda’s Song Flute” takes flight from a long, sinuous line.
+  why: Litweiler on the long line of the Syeeda melody.
+  track: syeeda-s-song-flute
+- id: litweiler-naima
+  source: litweiler-1984-freedom
+  page: p. 90
+  quote: His tone is soft, and the setting is as simple as possible, over a one-note bass pedal; the melody of “Naima”
+    ... is worthy of Coltrane’s reverence, the unsuspected calm in the midst of his storms.
+  why: 'Naima as the calm piece: soft tone over one held bass note.'
+  track: naima
+  concepts:
+  - ballad
+- id: litweiler-pc
+  source: litweiler-1984-freedom
+  page: p. 90
+  quote: a new blues, “Mr. P.C.,” has the effect of prophecy, but now harmonic exploration and rhythmic certainty
+    are no longer at opposite poles
+  why: Litweiler hears harmony and steady rhythm join on Mr. P.C.
+  track: mr-p-c
+  concepts:
+  - blues
+- id: jost-etude
+  source: jost-1974-freejazz
+  page: p. 25
+  quote: At a first hearing, Coltrane’s improvisatory treatment sounds very impressive, but a more detailed analysis
+    is disillusioning. The exaggerated tempo suggests a stream of melodic ideas, but what in fact occurs is an uninterrupted
+    sequence of arpeggiated chords
+  why: 'A sceptic on the title solo: arpeggios, not melody, under the speed.'
+  track: giant-steps
+- id: jost-repeat
+  source: jost-1974-freejazz
+  page: p. 25
+  quote: Some melodic patterns in the first chorus, like those underlined in Example 5, also appear note for note
+    in the following choruses.
+  why: Jost found first-chorus patterns repeated note for note later in the solo.
+  track: giant-steps
+  concepts:
+  - chorus
+- id: baraka-rhythm
+  source: baraka-1963-coltrane
+  quote: Giant Steps, the first album of the trilogy, was concerned mostly with rhythmical ideas. On “Naima,” “Giant
+    Steps” and “Spiral,” John seemed to be finding ways of projecting his line over entire choruses without having
+    to restate the basic beat of the tunes.
+  why: 'Baraka hears the album as rhythmic: long lines across whole choruses.'
+  concepts:
+  - chorus
+- id: baraka-prison
+  source: baraka-1963-coltrane
+  quote: It is the prison of the changes or the recurring chords that sent Ornette Coleman and so many others recently
+    over the hump ... But Coltrane’s reaction to the constant pounding chords and flat static, if elegant, rhythm
+    section, was to try to play almost every note of the chord separately
+  why: 'Baraka: the changes sent Coleman over the hump; Coltrane tried to play almost every note of the chord. source:
+    re-cite to ''A Jazz Great: John Coltrane'' (Metronome 1963)'
+  concepts:
+  - changes
+- id: coltrane60-fives-sevens
+  source: coltrane-1960-coltrane
+  quote: I found there were a certain number of chord progressions to play in a given time, and sometimes what I
+    played didn’t work out in eighth notes, 16th notes, or triplets. I had to put the notes in uneven groups like
+    fives and sevens in order to get them all in.
+  why: Coltrane explains why his fast runs fall in uneven groups.
+- id: coltrane60-not-broad
+  source: coltrane-1960-coltrane
+  quote: I haven’t completely abandoned this approach, but it wasn’t broad enough. I’m trying to play these progressions
+    in a more flexible manner now.
+  why: Months after the record, Coltrane judges the sheets-of-sound approach too narrow.
+- id: coltrane60-time-aside
+  source: coltrane-1960-coltrane
+  quote: I haven’t experimented too much with time; most of my experimenting has been in a harmonic form. I put
+    time and rhythms to one side, in the past.
+  why: 'Coltrane in 1960: his experiments had been in harmony, not rhythm.'
+- id: coltrane60-miles-fewer
+  source: coltrane-1960-coltrane
+  quote: But now it seemed that he was moving in the opposite direction to the use of fewer and fewer chord changes
+    in songs.
+  why: Coltrane on Davis moving toward fewer and fewer chord changes in songs.
+  concepts:
+  - modal
+  - changes
+- id: nicholson-porter-slonimsky
+  source: nicholson-2021-giantsteps
+  quote: Everybody was looking at Slonimsky’s book, trying to see how it fitted into Coltrane’s thinking on ‘Giant
+    Steps,’ ... And as an example he gave one of his patterns harmonised, and it turns out to be very close to the
+    second eight bars, the second half, of ‘Giant Steps.’
+  why: 'Lewis Porter, quoted by Nicholson: a harmonised pattern in Slonimsky''s book is close to the tune''s second
+    half.'
+  track: giant-steps
+- id: nicholson-35-times
+  source: nicholson-2021-giantsteps
+  quote: most notably a i-ii-iii-v grouping (equivalent to do, re, mi, so in Tonic sol-fa) which in both root and
+    inverted forms appears numerous times throughout his solo – indeed, on the master take Coltrane would use the
+    pattern in root form some 35 times.
+  why: A four-note do-re-mi-so cell to listen for, about 35 times in the solo.
+  track: giant-steps
+- id: nicholson-porter-pentatonic
+  source: nicholson-2021-giantsteps
+  quote: This use of ‘pentatonic patterns’… is widespread today, primarily through Coltrane’s influence.
+  why: 'Lewis Porter, quoted by Nicholson: pentatonic patterns are widespread today through Coltrane''s influence.'
+  track: giant-steps
+- id: nicholson-wettre-keys
+  source: nicholson-2021-giantsteps
+  quote: Although ‘Giant Steps’ has 26 chords, there are only 10 key changes, and those 10 key changes involve just
+    three keys – B, G and Eb.
+  why: 'Saxophonist Petter Wettre, quoted by Nicholson: 26 chords, but only ten key changes among three keys.'
+  track: giant-steps
+  concepts:
+  - changes
+- id: nicholson-naima-tone-poem
+  source: nicholson-2021-giantsteps
+  quote: ‘Naima’ is a serene, almost exotic tribute to his wife and is largely based on a pedal point (a sustained
+    note, usually in the bass) with a hypnotic, pre-arranged bass part. It’s a piece that is very difficult to describe
+    as “a ballad”; perhaps tone poem is more appropriate.
+  why: Listen to the fixed bass part under Naima.
+  track: naima
+  concepts:
+  - ballad
+- id: kahn-exhibit-a
+  source: waxpoetics-2021-giantsteps
+  quote: Giant Steps is Exhibit A of how Coltrane’s obsession with the inner mechanics of music could not—and did
+    not—impede his lyrical priority as a soloist, nor his compositional knack for inventing memorable, deeply entrancing
+    melodies
+  why: 'Ashley Kahn''s Rhino liner notes, quoted in Wax Poetics: the record''s theory never impedes its melody.'
+- id: kahn-spiral
+  source: waxpoetics-2021-giantsteps
+  quote: ‘Countdown’ is a dizzying slalom down a mountainside, while ‘Spiral’ thrills with a more relaxed energy,
+    a gear-shifting exercise.
+  why: Kahn's Rhino notes, quoted in Wax Poetics, set Spiral's relaxed energy against Countdown's slalom.
+  track: spiral
+- id: ravi-three-keys
+  source: waxpoetics-2021-giantsteps
+  quote: ‘Giant Steps’ is three separate keys, and you’re moving from V–I to V–I, in each of those keys in rapid
+    tempo, so the band is really hustling to keep up and play all those harmonies.
+  why: Ravi Coltrane on the three keys and the band's work to keep up.
+  track: giant-steps
+  concepts:
+  - changes
+- id: ravi-bop-record
+  source: waxpoetics-2021-giantsteps
+  quote: 'Essentially, that’s what Giant Steps is: a bop record, or a hard bop record. It’s all 4/4 times, walking
+    bass, swinging drums.'
+  why: 'Ravi Coltrane: under the harmony, the rhythm section plays straight hard bop.'
+  concepts:
+  - walking-bass
+  - swing-feel
+- id: yanow-ballad
+  source: mosaic-2021-giantsteps
+  quote: When Tommy Flanagan was given a copy of Coltrane’s original “Giant Steps” to practice, the pianist thought
+    that it was a ballad.
+  why: Given the tune to practise, Flanagan took it for a ballad.
+  track: giant-steps
+- id: yanow-flanagan-chords
+  source: mosaic-2021-giantsteps
+  quote: He did his best but gave up near the end of his solo, switching to just stating the chords until the saxophonist
+    jumped back in.
+  why: 'Listen for the end of the piano solo: chords only.'
+  track: giant-steps
+- id: yanow-spiral-bass
+  source: mosaic-2021-giantsteps
+  quote: “Spiral” has more original chord changes and a downward bass pattern that makes the song sound both challenging
+    and somewhat accessible.
+  why: Follow the bass going down under Spiral.
+  track: spiral
+- id: yanow-syeeda-chambers
+  source: mosaic-2021-giantsteps
+  quote: It also has Chambers’ most extensive solo of the album.
+  why: Syeeda holds the longest bass solo on the record.
+  track: syeeda-s-song-flute
+- id: jarrett-syeeda-beats
+  source: jarrett-2024-giantsteps
+  quote: beginning with the rhythm section playing only on the second (later second and fourth) beat of each measure,
+    and Trane playing a melody primarily consisting of even 8th notes.
+  why: 'A check for the ear: where the band hits in the Syeeda head.'
+  track: syeeda-s-song-flute
+  concepts:
+  - head
+  - rhythm-section
+- id: jarrett-spiral-melody
+  source: jarrett-2024-giantsteps
+  quote: Trane’s melody is built around a descending chromatic scale, with ornamentation at each step that implies
+    the spiral of the title.
+  why: 'Why the tune is called Spiral: a falling line with a turn on each step.'
+  track: spiral
+- id: jarrett-pc-fours
+  source: jarrett-2024-giantsteps
+  quote: Flanagan’s piano takes over the exploration, elegantly exploring the edges of the chords and slipping in
+    a passing Bach reference at one point. Trane returns and trades fours with Taylor for an entire chorus.
+  why: In Mr. P.C., listen for a Bach quote and the fours with the drums.
+  track: mr-p-c
+  concepts:
+  - trading
+  - quotation
+- id: hein-naima-a
+  source: hein-2019-naima
+  quote: The tune’s A section is a prolonged Eb7 to Ab cadence. However, because of the slow tempo, each chord also
+    feels like a center of tonal gravity unto itself.
+  why: At ballad speed, each chord of Naima feels like a home of its own.
+  track: naima
+  concepts:
+  - ballad
+- id: hein-keys-distant
+  source: hein-2018-giantsteps
+  quote: But “Giant Steps” is unusual because its three keys are as harmonically distant from each other as possible,
+    and because the tune jumps between them constantly, never settling on any one for more than a bar or two.
+  why: 'Why the tune is hard: three far keys, none held long.'
+  track: giant-steps
+  concepts:
+  - changes
+- id: hein-melody
+  source: hein-2018-giantsteps
+  quote: It’s not just a mathematical puzzle; it’s also one of the loveliest and most memorable melodies in jazz
+    history.
+  why: 'Hein: hear Giant Steps as a tune, not only a puzzle.'
+  track: giant-steps
+  concepts:
+  - head
+- id: saul-half-measure
+  source: saul-1999-giantsteps
+  quote: If “Giant Steps” had shifted its underlying chords every half-measure, Davis’s “So What” gave an improviser
+    sixteen measures to explore a single scale
+  why: 'The two poles of 1959: a chord every two beats versus one scale for sixteen bars.'
+  concepts:
+  - modal
+  - changes

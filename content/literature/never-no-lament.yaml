@@ -1,0 +1,307 @@
+# Excerpts about Never No Lament (Duke Ellington, 1940–1942). Every quote is verified against data/sources/<source>.txt.
+
+- id: downbeat-jackthebear-recording
+  source: downbeat-1940-0415
+  page: p. 15
+  quote: Not only is the music superb, but the recording, techni­cally, is perfect
+  why: DownBeat's 1940 review of the Jack the Bear disc praised the music and the sound of the recording.
+  track: jack-the-bear
+- id: downbeat-koko-studio
+  source: downbeat-1940-0515
+  page: p. 12
+  quote: Not up to the Ellington stand­ard. Ko-Ko sounds as if it were con­structed in the studio and is mostly
+    ensemble.
+  why: In May 1940 DownBeat heard Ko-Ko as built in the studio, mostly ensemble, and below Ellington's standard.
+  track: ko-ko
+- id: downbeat-1940-peak
+  source: downbeat-1940-0615
+  page: p. 12
+  quote: for all the worthy material which has been issued under his name, Ellington has never before touched his
+    present ... peak.
+  why: In June 1940 a DownBeat reviewer judged Ellington's present work the highest he had ever reached.
+- id: downbeat-cottontail-hawkins
+  source: downbeat-1940-0615
+  page: p. 12
+  quote: Interesting is the manner in which Ben sounds off a la Hawkins —a recent development which has been noted
+    before in this column.
+  why: The 1940 reviewer heard Coleman Hawkins in Webster's Cotton Tail solo.
+  track: cotton-tail
+- id: downbeat-cottontail-saxchorus
+  source: downbeat-1940-0615
+  page: p. 12
+  quote: Eight brief bars of piano and Harry Carney baritone and a gor­geous 5-way sax chorus top Tail off.
+  why: The 1940 review names the short piano and baritone spot and the five-sax chorus after it.
+  track: cotton-tail
+  concepts:
+  - chorus
+- id: downbeat-cottontail-rhythm
+  source: downbeat-1940-0615
+  page: p. 12
+  quote: To those who have criti­cized Ellington’s rhythm section, there is only one answer remain­ing. Listen to
+    each of these sides three times. Jimmy Blanton, Daddy Greer, Freddie Guy and the leader will take care of you.
+  why: 'The 1940 reviewer points the listener to the rhythm section: Blanton, Greer, Guy and Ellington.'
+  track: cotton-tail
+  concepts:
+  - rhythm-section
+- id: dexter-duets-butchered
+  source: downbeat-1941-0601
+  page: p. 14
+  quote: The first title, a jazz classic revered by all who ever sat in on a session, is ... slashed and brutally
+    butchered by Blanton’s bullish bass bowings
+  why: In 1941 Dave Dexter heard Blanton's bowed Body and Soul as a ruin of the song.
+  track: body-and-soul
+  concepts:
+  - arco
+- id: esquire-1945-koko-favorite
+  source: esquire-1945-jazzbook
+  page: p. 47
+  quote: 'BAND TABULATION FOR FAVORITE RECORDS ... DUKE ELLINGTON: Ko Ko 3; Reminiscing in Tempo, Cotton Tail, Conga
+    Brava 2'
+  why: In Esquire's 1945 critics' tally of favorite records, Ko-Ko leads the Ellington list.
+  track: ko-ko
+- id: esquire-1945-cootie
+  source: esquire-1945-jazzbook
+  page: p. 79
+  quote: 'The fierce “growl” style of Cootie Williams, once a distinguishing trade-mark of the Ellington band ...
+    No other jazz trumpeter has handled that style quite so artistically and powerfully as has Cootie: the records
+    on which it may be heard number in hundreds, but among the best, surely, are Concerto for Cootie'
+  why: Esquire in 1945 named Concerto for Cootie among the best records of Cootie's growl style.
+  track: concerto-for-cootie
+- id: levin-1945-webster
+  source: esquire-1945-jazzbook
+  page: p. 39
+  quote: I still think Webster is more consistent and doesn’t commit the breaches of taste that Hawk occasionally
+    does.
+  why: Mike Levin of DownBeat, voting in 1945, ranked Webster above Coleman Hawkins.
+- id: hodeir-cootie-concerto
+  source: hentoff-1959-verybest
+  page: Side 1
+  quote: We have here a real concerto in which the orchestra is not a simple background, in which the soloist doesn’t
+    waste his time in technical acrobatics or in gratuitous effects. Both have something to say, they say it well,
+    and what they say is beautiful.
+  why: Hodeir, quoted in the 1959 notes, hears orchestra and trumpet as equal partners.
+  track: concerto-for-cootie
+- id: hodeir-cootie-unity
+  source: hentoff-1959-verybest
+  page: Side 1
+  quote: Concerto for Cootie is a masterpiece because what the orchestra says is the indispensable complement to
+    what the soloist says; because nothing is out of place or superfluous in it; and because the composition thus
+    attains unity.
+  why: 'Hodeir, quoted in the 1959 notes: a masterpiece because orchestra complements soloist and nothing is superfluous.'
+  track: concerto-for-cootie
+- id: feather-jackthebear-blanton
+  source: hentoff-1959-verybest
+  page: Side 1
+  quote: the first band number written to present Jimmy Blanton ... raising it from the level of a rhythm instrument
+    to one with melodic solo potentialities.
+  why: Leonard Feather, quoted in 1959 notes, calls Jack the Bear the first piece built to present Blanton.
+  track: jack-the-bear
+- id: hentoff-koko-modern
+  source: hentoff-1959-verybest
+  page: Side 1
+  quote: Ko-Ko also indicates several of the ways — harmonic especially — in which Ellington presaged a goodly portion
+    of current “modern jazz” writing.
+  why: Hentoff in 1959 heard Ko-Ko's harmony as an early form of modern jazz writing.
+  track: ko-ko
+- id: ellington-airshaft-1944
+  source: green-2011-airshaft
+  page: p. 29
+  quote: “So much goes on in a Harlem air shaft. You get the full essence of Harlem in an air shaft. You hear fights,
+    you smell dinner, you hear people making love. You hear intimate gossip floating down. ... I tried to put all
+    that in ‘Harlem Air Shaft.’
+  why: Ellington's 1944 account, quoted by Green, of what Harlem Air Shaft depicts.
+  track: harlem-air-shaft
+- id: green-airshaft-form
+  source: green-2011-airshaft
+  page: p. 28
+  quote: First we hear a 12-bar Intro divided into three 4-bar segments—respectively in A, C, and E major. ... Then,
+    a series of 32-bar choruses follows. They are all in A
+  why: 'Green maps the form: a three-key introduction, then 32-bar choruses all in one key.'
+  track: harlem-air-shaft
+  concepts:
+  - chorus
+- id: green-airshaft-drums
+  source: green-2011-airshaft
+  page: p. 42
+  quote: In chorus two, the drums make a sudden, crashing re-entry, as the unsupported saxophones totter high above,
+    desperately seeking a solid beat beneath.
+  why: Green points to the drums dropping out and crashing back in during the second chorus.
+  track: harlem-air-shaft
+- id: green-airshaft-gossip
+  source: green-2011-airshaft
+  page: p. 42
+  quote: Chorus four begins with a quiet, insinuating pixie muted plunger trumpet playing what sounds like “intimate
+    gossip floating down.”
+  why: Green hears the muted trumpet at the start of chorus four as Ellington's gossip.
+  track: harlem-air-shaft
+- id: green-airshaft-bigard
+  source: green-2011-airshaft
+  page: p. 43
+  quote: Eighteen measures into chorus four, the clarinet’s rapid scales and sudden changes of register boldly conjure
+    up the jitterbuggers
+  why: Green hears Bigard's clarinet runs in chorus four as the jitterbugs of Ellington's story.
+  track: harlem-air-shaft
+- id: heyman-jackthebear-frame
+  source: heyman-2019-stringbass
+  page: p. 36 (author version)
+  quote: he is framed as the soloist in an introductory call-and-response with the band, a procedure that is repeated
+    at the closing of “Jack the Bear” as well, now with an appended four-bar coda that is entirely solo.
+  why: 'Heyman maps Blanton''s role: call and response at both ends, then a solo four-bar coda.'
+  track: jack-the-bear
+  concepts:
+  - tag
+- id: heyman-jackthebear-lines
+  source: heyman-2019-stringbass
+  page: p. 36 (author version)
+  quote: Save for a four-bar melodic interlude in which the string bass doubles the saxophone section, all the bass
+    lines are of Blanton’s own creation.
+  why: Heyman says Blanton made up his own lines, except one four-bar unison with the saxes.
+  track: jack-the-bear
+- id: heyman-koko-percussion
+  source: heyman-2019-stringbass
+  page: p. 39 (author version)
+  quote: Blanton’s bass accompaniment, which is not the typical walking bass line it appears to be, but almost functions
+    as a melodic percussion instrument, somewhat comparable to a series of tuned toms.
+  why: Heyman hears Blanton's Ko-Ko line as melodic percussion, like tuned toms, rather than a walking bass.
+  track: ko-ko
+  concepts:
+  - walking-bass
+- id: heyman-koko-solo
+  source: heyman-2019-stringbass
+  page: p. 39 (author version)
+  quote: In the call-and-response section between band and bass that follows a rousing tutti section, Blanton maintains
+    the general atmosphere by playing a decorated extension of his four-beat line rather than venturing into a true
+    virtuoso solo flight.
+  why: 'Heyman on Blanton''s Ko-Ko solo: it stays close to his four-beat line.'
+  track: ko-ko
+- id: heyman-cootie-contrast
+  source: heyman-2019-stringbass
+  page: p. 40 (author version)
+  quote: 'One of its main attractions is the use of contrast: swing vs. even; piano vs. fortissimo; solo vs. tutti,
+    chromatic vs. diatonic, muted vs. open trumpet, legato vs. staccato.'
+  why: Heyman lists the pairs of opposites a listener can follow through Concerto for Cootie.
+  track: concerto-for-cootie
+- id: heyman-cootie-bassline
+  source: heyman-2019-stringbass
+  page: p. 40 (author version)
+  quote: this was the first time he—or any jazz composer, for that matter—worked out an entire bass line
+  why: Heyman says Ellington wrote out Blanton's whole part here, a first in jazz composition.
+  track: concerto-for-cootie
+- id: heyman-bodysoul-rubato
+  source: heyman-2019-stringbass
+  page: p. 44 (author version)
+  quote: he does not limit himself to a few bars of bass solo, but takes the lead throughout most of “Body and Soul”
+    and “Sophisticated Lady,” making them even more singular statements.
+  why: Heyman notes that Blanton takes the lead through most of the Body and Soul duet.
+  track: body-and-soul
+- id: heyman-bodysoul-pulse
+  source: heyman-2019-stringbass
+  page: p. 44 (author version)
+  quote: Another aspect that was virtually without precedent in jazz bass playing ... was his rubato approach in
+    terms of phrasing and pulse, as such imbuing both ballads with a lively expressivity.
+  why: Heyman hears Blanton bend the pulse in the ballad duets, almost without precedent on bass.
+  track: body-and-soul
+  concepts:
+  - ballad
+  - pulse
+- id: nicholson-jackthebear
+  source: nicholson-2021-finestyear
+  quote: On it he shows how the bass could contribute exciting solo lines and interact with the ensemble without
+    surrendering its basic timekeeping role.
+  why: 'Nicholson on Jack the Bear: Blanton solos and still keeps time.'
+  track: jack-the-bear
+- id: nicholson-koko-fourth
+  source: nicholson-2021-finestyear
+  quote: Its tonal ambiguity and use of dissonance, particularly in the fourth chorus, instantly separates Ellington
+    from the conventional dance bands of the period.
+  why: Nicholson points to the fourth chorus of Ko-Ko for its dissonance.
+  track: ko-ko
+  concepts:
+  - chorus
+- id: nicholson-cottontail-trio
+  source: nicholson-2021-finestyear
+  quote: Note too, how piano and guitar drop out at points in Webster’s solo, anticipating the “tenor trio” of sax,
+    bass and drums
+  why: Nicholson asks the listener to notice piano and guitar dropping out under Webster.
+  track: cotton-tail
+  concepts:
+  - strolling
+- id: nicholson-airshaft-climax
+  source: nicholson-2021-finestyear
+  quote: ‘Harlem Air Shaft’, the latter an inspired piece of writing notable for creating a remarkable climax in
+    a short space of time during the final chorus.
+  why: Nicholson points to the quick climax of the final chorus.
+  track: harlem-air-shaft
+  concepts:
+  - chorus
+- id: rickert-cottontail-head
+  source: rickert-2005-cottontail
+  quote: Ellington leaps right into the tune with no introduction and leads his band through a jagged head with
+    a nebulous tonal center based on the popular changes to "I Got Rhythm.
+  why: 'Rickert: no introduction, an angular head, and the I Got Rhythm changes underneath.'
+  track: cotton-tail
+  concepts:
+  - head
+  - rhythm-changes
+- id: rickert-cottontail-dancing
+  source: rickert-2005-cottontail
+  quote: Cotton Tail is as much of a blowing tune as he ever wrote, and an up-tempo number clearly not intended
+    for dancing.
+  why: Rickert calls Cotton Tail a blowing tune, an up-tempo number not meant for dancing.
+  track: cotton-tail
+- id: tucker-cottontail-express
+  source: swingandbeyond-2018-cottontail
+  quote: 'As Mark Tucker (4) said: “the orchestra could roar ahead like an express train and stop on a dime.”'
+  why: Tucker, quoted by Zirpolo, on the band's sudden stops in the closing ensembles.
+  track: cotton-tail
+- id: schuller-cottontail-gust
+  source: jazzstandards-nd-cottontail
+  quote: Hasse also quotes Gunther Schuller as saying that “‘Cotton Tail,’ particularly in its execution, let in
+    a gust of spontaneity, of freshness, of flexibility, which the Ellington band was never to lose again and which
+    offered a whole new way of integrating composition and improvisation.”
+  why: Schuller, via Hasse, hears Cotton Tail joining composition and improvisation in a new way.
+  track: cotton-tail
+- id: schuller-1940-economy
+  source: shipton-2010-smithsonian
+  page: p. 70
+  quote: Beginning in March 1940, wrote Gunther Schuller, “the best of the Ellington band’s performances for some
+    years are marked by an astonishing economy , even simplicity of means, a feeling of all non-essentials having
+    been trimmed off
+  why: Schuller, quoted by Hasse, hears the band's best work from March 1940 as economical, all non-essentials trimmed.
+- id: hasse-koko-form
+  source: shipton-2010-smithsonian
+  page: p. 70
+  quote: The recording consists of an eight-bar introduction, seven blues choruses, a repeat of the introduction,
+    and a four-bar coda.
+  why: 'Hasse gives the Ko-Ko form: introduction, seven blues choruses, introduction again, coda.'
+  track: ko-ko
+  concepts:
+  - blues
+  - chorus
+- id: strayhorn-1952-effect
+  source: downbeat-1952-salutes
+  page: p. 4
+  quote: his real instrument is his band. Each member of his band is to him a distinctive tone color
+  why: 'Strayhorn in 1952: Ellington''s real instrument is his band, each member a distinctive tone color.'
+- id: keepnews-1993-serious
+  source: nyt-1993-ellingtonreader
+  quote: Ellington was the first jazz artist to inspire the kind of serious study previously reserved for music
+    in the European classical tradition
+  why: 'Keepnews in 1993: Ellington was the first jazz artist to draw study once reserved for classical music.'
+- id: gopnik-1940-allstars
+  source: newyorker-2013-twobands
+  quote: with the 1940 band, he achieved something extraordinary—an all-star band that played together, soloed luminously,
+    and never sounded competitive.
+  why: 'Gopnik on the 1940 band: star soloists who played as one band.'
+- id: gopnik-webster-cottontail
+  source: newyorker-2013-twobands
+  quote: If you want to know what a fully empowered human being sounds like, listen to Ben Webster play “Cotton
+    Tail”
+  why: Gopnik hears in Webster's Cotton Tail what a fully empowered human being sounds like.
+  track: cotton-tail
+- id: obrien-yardstick
+  source: obrien-2010-grandestduke
+  quote: A generation of listeners understandably overwhelmed by the 1940–1942 recordings ... made them a yardstick
+    by which his subsequent work was sometimes found wanting.
+  why: 'O''Brien: a generation of listeners made these records a yardstick, sometimes finding Ellington''s later
+    work wanting.'

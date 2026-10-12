@@ -1,0 +1,464 @@
+# Excerpts about Out to Lunch! (Eric Dolphy, 1964). Every quote is verified against data/sources/<source>.txt.
+
+- id: dolphy-monk-ninefour
+  source: sovetov-nd-dolphy
+  page: post by Vladimir Sovetov, quoting the Spellman liner notes
+  quote: I was thinking about Monk when I wrote this tune. He's so musical no matter what he's doing, even if he's
+    just walking around. It opens in 5/4, but once the whole group is in, the basic count is really 9/4.
+  why: '''Dolphy had Monk in mind writing it; it opens in 5/4, then the count is 9/4.'''
+  track: hat-and-beard
+- id: bishop-all-in-nine
+  source: bishop-2013-hatandbeard
+  quote: The tune is the very unusual Hat And Beard, which is in 9/4 with a couple of beats added/subtracted on
+    the B part.
+  why: A drummer who transcribed the head counts 9/4, with odd bars in the B part.
+  track: hat-and-beard
+- id: bishop-plays-sounds
+  source: bishop-2013-hatandbeard
+  quote: The rhythmic conception is extremely modern— he handles straight 8th and 16th notes in a way unprecedented
+    in jazz— and there is little in the way of traditional vocabulary. Instead he plays sounds, treating the drum
+    set almost as a multi-percussion set up.
+  why: Williams plays straight eighths and sixteenths and treats the kit as a set of separate sounds.
+  track: hat-and-beard
+  concepts:
+  - melodic-drumming
+- id: litweiler-hat-walking
+  source: litweiler-1984-freedom
+  page: p. 75
+  quote: The theme of "Hat and Beard" is in walking tones, bass clarinet and bass together, but this meter is 9/4;
+    the line dissipates to faint vibes walking, but then comes a slash of band melody, and Dolphy is off with a
+    convoluted solo which plays off the theme and against Williams in fantastic knots and gnarls.
+  why: Bass clarinet and bass walk the theme together in 9/4 before the band cuts in.
+  track: hat-and-beard
+  concepts:
+  - head
+- id: kelley-bass-motive
+  source: kelley-1999-bmrj
+  page: p. 160
+  quote: the theme of "Hat and Beard" works somewhat like Monk's "Friday the Thirteenth" in that the bass counterpoint
+    is played so forcefully against the melody that it emerges as the principal motive.
+  why: Kelley hears the bass line, not the melody, as the main motive, as in a Monk tune.
+  track: hat-and-beard
+- id: cunniffe-hat-entrance
+  source: cunniffe-nd-outtolunch
+  quote: after the shock of Dolphy's squawking bass clarinet entrance on "Hat and Beard", listen to how his rhythms
+    seem utterly divorced from the ground beat or any standard musical notation.
+  why: Listen to the bass clarinet solo float free of the underlying beat.
+  track: hat-and-beard
+- id: dolphy-sweet-bowing
+  source: grasse-2024-dolphy
+  page: web excerpt
+  quote: I think the title explains the tune. The opening bars, with Richard bowing under me, set up the whole piece.
+    The group got just the lyrical feeling that I wanted, and, taking it out, Richard and I really got together
+    in the unison duet.
+  why: Dolphy points to Davis's bowed bass at the start and their unison duet at the end.
+  track: something-sweet-something-tender
+  concepts:
+  - arco
+  - ballad
+- id: litweiler-sweet-five-parts
+  source: litweiler-1984-freedom
+  page: pp. 74–75
+  quote: “Something Sweet Something Tender” is in five parts of equal length, with Dolphy on bass clarinet. ...
+    his fast solo, with lines shooting up high and low, is over virtually no pulse at all despite the rhythm section’s
+    high activity, then, after the theme reprise, ... bass clarinet and bass, in a lovely low unison, play the theme
+    a final time, in dark hues and without hardness or harshness.
+  why: Gives the ballad's plan in five equal parts and the low unison of bass clarinet and bass.
+  track: something-sweet-something-tender
+  concepts:
+  - ballad
+  - pulse
+- id: grasse-sweet-duet
+  source: grasse-2024-dolphy
+  page: web excerpt
+  quote: '''Something Sweet, Something Tender'' starts as a dark yet inviting bass/bass clarinet duet, and then
+    a beautiful counterpoint with Hubbard unfolds with Williams'' minimal snare and cymbals.'
+  why: The ballad opens as a bass and bass clarinet duet; Hubbard enters in counterpoint.
+  track: something-sweet-something-tender
+  concepts:
+  - ballad
+- id: dolphy-gazzelloni-freedom
+  source: grasse-2024-dolphy
+  page: web excerpt
+  quote: Everybody holds to the construction for the first thirteen bars, then--freedom.
+  why: 'Dolphy''s own plan: a fixed thirteen-bar head, then free playing.'
+  track: gazzelloni
+  concepts:
+  - head
+  - irregular-form
+- id: grasse-gazzelloni-half-minute
+  source: grasse-2024-dolphy
+  page: web excerpt
+  quote: The 'construction' is an angular, up-tempo head foregrounding flute and near-unison vibes, a leaping, craggy
+    contour followed by calm, then repeated with Hubbard accenting the line. The tune runs for only a half-minute
+    of the seven and-a-half-minute track.
+  why: The written head is played twice and lasts about half a minute.
+  track: gazzelloni
+  concepts:
+  - head
+- id: hannaford-gazzelloni-form
+  source: hannaford-2025-synthetic
+  page: para. 4.2
+  quote: The bass part for "Gazzelloni" (Example 22) shows that two transpositions of the scale structure the piece's
+    13-measure ABA form (divided as 8+3+2 measures). ... Richard Davis largely adheres to Dolphy's notated bass
+    part during the opening moments of the recording, 0:00–0:32.
+  why: Dolphy's own bass part gives the 13-bar form, 8+3+2; Davis follows it in the head.
+  track: gazzelloni
+  concepts:
+  - irregular-form
+  - head
+- id: hannaford-gazzelloni-vibes
+  source: hannaford-2025-synthetic
+  page: note 36
+  quote: Vibraphonist Bobby Hutchinson plays these dyads during the opening melody (0:00–0:32), usually realizing
+    the former with a Charleston rhythm and the latter with a sustained quartal voicing.
+  why: In the head the vibes play a Charleston rhythm in the A sections and a held chord in B.
+  track: gazzelloni
+  concepts:
+  - comping
+- id: litweiler-gazzelloni
+  source: litweiler-1984-freedom
+  page: p. 75
+  quote: '"Gazzelloni" is a jaunty, elegant theme, a perfect portrait of the real Severino Gazzelloni''s stage personality;
+    Gazzelloni is Dolphy''s counterpart in modern classical music, a flute virtuoso who investigates sound modification
+    and variation, and Dolphy''s solo here is given over to sound abstraction and harmonic distance.'
+  why: The tune portrays a classical flute virtuoso; the flute solo works with sound itself.
+  track: gazzelloni
+- id: grasse-gazzelloni-vibes-pulse
+  source: grasse-2024-dolphy
+  page: web excerpt
+  quote: Hutcherson's picturesque clouds of vibe resonances float behind Dolphy's aggressive flute explorations
+    and emerge as a real counterpoint. Davis sets a strong pulse to which Williams is tethered at times.
+  why: Under the flute solo, the vibes float and Davis holds the pulse.
+  track: gazzelloni
+  concepts:
+  - pulse
+  - comping
+- id: cunniffe-gazzelloni-path
+  source: cunniffe-nd-outtolunch
+  quote: From Williams' animated commentary alongside Dolphy's flute to the near dissipation of the rhythm in the
+    middle of Hubbard's solo, and then back up again behind Hutcherson, the rhythm section seems to spontaneously
+    find its own path.
+  why: 'Follow the rhythm section: busy behind flute, almost gone under trumpet, back for vibes.'
+  track: gazzelloni
+  concepts:
+  - rhythm-section
+- id: dolphy-birds-1962
+  source: demichael-1962-answer
+  quote: Birds have notes in between our notes—you try to imitate something they do and, like, maybe it's between
+    F and F-sharp, and you'll have to go up or come down on the pitch.
+  why: '''Dolphy in 1962: birds sing between our notes, so imitating them means bending the pitch.'''
+  track: gazzelloni
+- id: dipiero-snare-intro
+  source: dipiero-2022-contingent
+  page: p. 37
+  quote: '"Out to Lunch" begins with a four-bar snare solo by Tony Williams in a march-style, with the hi-hat on
+    all four beats'
+  why: The track opens with a four-bar march on Williams's snare.
+  track: out-to-lunch
+- id: dipiero-nine-bar
+  source: dipiero-2022-contingent
+  page: p. 38
+  quote: We have in the end a nine-bar melodic phrase, essentially made up of two parts, A (bars one through five)
+    and B (bars six through nine), where B extends and elaborates A's quarter-note cadence. A nine-bar tune with
+    no chord changes, while not necessarily unusual in the post-bop era, adheres to no standard song form.
+  why: The head is nine bars in two parts, with no chord changes.
+  track: out-to-lunch
+  concepts:
+  - irregular-form
+  - head
+- id: dipiero-five-four-bar
+  source: dipiero-2022-contingent
+  page: pp. 37–38
+  quote: The second bar of the melody is in 5/4 and features some characteristically angular ... Dolphyisms. These
+    sound natural in the context of what’s going on, but at the same time, the 5/4 meter complicates any effort
+    to tap our feet along— sense and nonsense at the same time.
+  why: One bar of the head is in 5/4.
+  track: out-to-lunch
+  concepts:
+  - head
+- id: dipiero-vibes-thirds
+  source: dipiero-2022-contingent
+  page: p. 39
+  quote: Bobby Hutcherson, for instance, repeats the same motif for the duration of the melody, a completely consistent
+    series of thirds (played on beats 1, 2, 3, and the and-of-4) with a blatantly dissonant minor ninth thrown in
+    at the top of the tune.
+  why: Under the head the vibes repeat one figure of thirds, with a clashing minor ninth at the top.
+  track: out-to-lunch
+  concepts:
+  - head
+  - comping
+- id: dipiero-piano-part
+  source: dipiero-2022-contingent
+  page: p. 47
+  quote: it appears that he has settled on the instrumentation, except for the fact that we have in the collection
+    a piano part, rather than a vibraphone part.
+  why: '''Dolphy''''s archived parts include a piano part, not a vibraphone part.'''
+  track: out-to-lunch
+- id: dipiero-williams-irregular
+  source: dipiero-2022-contingent
+  page: p. 50
+  quote: Tony Williams keeps time, but that he does so without swinging on the ride cymbal and playing the hi-hat
+    on beats two and four is highly irregular
+  why: Williams keeps time without the usual swing ride pattern and hi-hat on two and four.
+  track: out-to-lunch
+  concepts:
+  - pulse
+- id: dipiero-davis-brakes
+  source: dipiero-2022-contingent
+  page: p. 42
+  quote: Immediately after finishing the head, for instance, Davis stops walking, slamming on the brakes while Dolphy
+    goes flying (happily) through the windshield.
+  why: At the start of the alto solo, Davis stops walking.
+  track: out-to-lunch
+  concepts:
+  - walking-bass
+- id: dipiero-dolphy-leap
+  source: dipiero-2022-contingent
+  page: p. 42
+  quote: Dolphy's jagged, looping phrase starts on a high C and navigates a series of runs and leaps before landing
+    on a D, nearly three full octaves lower than the starting note, a phrase that in only one measure covers nearly
+    the full range of his instrument.
+  why: The first alto phrase drops almost three octaves in one bar.
+  track: out-to-lunch
+- id: hannaford-hubbard-entry
+  source: hannaford-2025-synthetic
+  page: para. 4.6
+  quote: his joyful entry at 3:11 introduces an entirely new set of sounds into the sonic landscape. Hubbard begins
+    with a D♭–E♭–F whole-tone fragment before adding A and B.
+  why: Hubbard's solo starts at 3:11 with a whole-tone fragment.
+  track: out-to-lunch
+  concepts:
+  - whole-tone-scale
+- id: hannaford-davis-scale
+  source: hannaford-2025-synthetic
+  page: para. 4.7
+  quote: Dolphy writes, “No E♭ or D♯, play scale on Freddie’s solo.” ... Davis’s improvised bass part during Hubbard’s
+    solo adopts some aspects of the scale and ignores others.
+  why: Dolphy's bass part gives Davis a scale for the trumpet solo; Davis uses it loosely.
+  track: out-to-lunch
+- id: dipiero-swing-together
+  source: dipiero-2022-contingent
+  page: p. 42
+  quote: The hemiola that begins to transition out of Dolphy's solo and into Hubbard's lasts almost a full minute,
+    finally giving way to the only instance where Davis and Williams swing together in the track, triumphantly and
+    so briefly, from 4:15 to 4:25.
+  why: The only ten seconds where bass and drums swing together come at 4:15.
+  track: out-to-lunch
+  concepts:
+  - swing-feel
+- id: dipiero-vibes-interjections
+  source: dipiero-2022-contingent
+  page: p. 205, note 2
+  quote: Besides every moment that Dolphy enters, my favorite example is Hutcherson's intense and jumbled interjections
+    at 6:24 and 6:28.
+  why: '''Two intense, jumbled vibes interjections at 6:24 and 6:28.'''
+  track: out-to-lunch
+- id: dipiero-pulse-lost
+  source: dipiero-2022-contingent
+  page: p. 43
+  quote: The rhythm section plays in this space, moving eventually to a place where any consistent sense of pulse
+    is lost (roughly 7:30–8:15); it is the closest we come to a space of complete indeterminacy
+  why: In the vibes solo, from about 7:30, the pulse disappears.
+  track: out-to-lunch
+  concepts:
+  - pulse
+  - space
+- id: dipiero-walking-returns
+  source: dipiero-2022-contingent
+  page: p. 43
+  quote: just when the band sounds as if they have definitively crossed over into a space of absolute oblivion (the
+    end of Hutcherson's solo, 8:13–8:16, a series of descending fourths that Davis picks up), at that precise moment
+    the walking bass returns to establish order, even briefly.
+  why: At 8:13 the vibes end with falling fourths and Davis starts walking again.
+  track: out-to-lunch
+  concepts:
+  - walking-bass
+- id: cunniffe-fours
+  source: cunniffe-nd-outtolunch
+  quote: When everyone returns after Davis, there is an episode that sounds like a series of fours with Williams,
+    but it never really turns out that way.
+  why: After the bass solo, the horns seem to trade fours with drums, but not quite.
+  track: out-to-lunch
+  concepts:
+  - trading
+- id: dolphy-basic-pulse
+  source: grasse-2024-dolphy
+  page: web excerpt
+  quote: the rhythms overlap. The bass follows no bar line at all. . . . Even though the rhythm section breaks the
+    time up, there's a basic pulse coming from inside the tune. That's the pulse the musicians have to play.
+  why: 'Dolphy: the bass ignores bar lines, but a pulse inside the tune holds the band.'
+  track: out-to-lunch
+  concepts:
+  - pulse
+- id: litweiler-otl-alto
+  source: litweiler-1984-freedom
+  page: p. 75
+  quote: his alto solo in "Out to Lunch," specifically the recurring extremes of broken phrasing in his crashing
+    solo, appears the source of the rhythm section's disassociation, for the independence of its playing increases.
+  why: Litweiler hears the broken alto phrases push the rhythm section further apart.
+  track: out-to-lunch
+  concepts:
+  - rhythm-section
+- id: dolphy-tony-plays
+  source: sovetov-nd-dolphy
+  page: post by Vladimir Sovetov, quoting the Spellman liner notes
+  quote: '''Notice Tony. He doesn''''t play time, he plays.'''
+  why: Dolphy asks the listener to notice that Williams does not keep time.
+  concepts:
+  - pulse
+- id: dipiero-sud-modulation
+  source: dipiero-2022-contingent
+  page: p. 204, note 1
+  quote: There is an incredible moment, for instance, in "Straight Up and Down," right in the beginning of the solo
+    section (0:56), where Williams metrically modulates to a swing tempo based on the dotted-eighth note of the
+    original tempo. Davis, however, had already and virtually simultaneously begun a repetitive groove in the original
+    tempo.
+  why: At 0:56 drums and bass start two different grooves at once.
+  track: straight-up-and-down
+  concepts:
+  - swing-feel
+- id: gregor-sud-walking
+  source: gregor-2019-davis
+  quote: Approximately two minutes into the composition, during Eric Dolphy's solo, Davis abruptly establishes a
+    medium swinging D-minor feel reminiscent of the initial framework created at the end of the melody.
+  why: '''About two minutes in, under the alto, Davis suddenly sets up a medium swing feel in D minor.'''
+  track: straight-up-and-down
+  concepts:
+  - walking-bass
+  - swing-feel
+- id: dolphy-drunk-walking
+  source: grasse-2024-dolphy
+  page: web excerpt
+  quote: This one reminds me of a drunk walking, straight up and down I call it,
+  why: 'Dolphy''s image for the tune: a drunk trying to walk straight.'
+  track: straight-up-and-down
+- id: litweiler-sud-alto
+  source: litweiler-1984-freedom
+  page: p. 75
+  quote: '"Straight Up and Down," a portrait of a drunk attempting to walk, has a stop-start theme; Dolphy''s solo
+    has a minimum of very fast phrases but many fragments and broken tones, his agonized sound featuring upward
+    slurs and phrases extended into overtones.'
+  why: Listen for the stop-start head and the alto's upward slurs and overtones.
+  track: straight-up-and-down
+- id: dolphy-vibes-open
+  source: wikipedia-nd-outtolunch
+  page: Background
+  quote: Bobby's vibes have a freer, more open sound than a piano. Pianos seem to control you, Bobby's vibes seems
+    to open you up.
+  why: Dolphy on why vibes, not piano, sit in this rhythm section.
+  concepts:
+  - comping
+- id: allmusic-hutcherson
+  source: allmusic-nd-outtolunch
+  quote: special mention has to be made of Hutcherson, who has fully perfected his pianoless accompaniment technique;
+    his creepy, floating chords and quick stabs of dissonance anchor the album's texture, and he punctuates the
+    soloists' lines at the least expected times, suggesting completely different pulses.
+  why: The vibes, not a piano, set the album's sound with floating chords and sudden stabs.
+  concepts:
+  - comping
+- id: dolphy-davis-lines
+  source: wikipedia-nd-outtolunch
+  page: Background
+  quote: Richard doesn't play the usual bass lines. He plays rhythm with his lines. He leads you somewhere else.
+  why: '''Dolphy on Davis''''s bass: not the usual lines; he plays rhythm with them.'''
+  concepts:
+  - walking-bass
+- id: spellman-davis-reference
+  source: gregor-2019-davis
+  page: quoting Spellman's liner notes, p. 3
+  quote: The importance of this is that in a rhythm section where everyone solos constantly ("Everyone's a leader
+    in this session," says Eric.), Richard is a steady reference for changing rhythmic patterns
+  why: 'Spellman in 1964: everyone solos, and Davis is the band''s steady reference.'
+  concepts:
+  - rhythm-section
+- id: litweiler-rhythm-section
+  source: litweiler-1984-freedom
+  page: p. 74
+  quote: Williams leads the rhythm section with his ingenious disruptions and contrary rhythms, and his innovatory
+    nonaccompaniments encourage Davis's freedom of line, while Hutcherson dislocates rhythm, harmony, and dynamics,
+    all three.
+  why: 'Names each rhythm-section player''s job: Williams disrupts, Davis roams, Hutcherson dislocates.'
+  concepts:
+  - rhythm-section
+- id: cunniffe-commentators
+  source: cunniffe-nd-outtolunch
+  quote: Not only are they free from keeping time, the pulse is allowed to fluctuate as the pieces evolve (this
+    concept was also present on Hill's "Judgment"). Indeed, all three of these musicians are commentators, not timekeepers.
+  why: The rhythm section comments on the soloists and lets the pulse move.
+  concepts:
+  - pulse
+  - rhythm-section
+- id: dolphy-free-date
+  source: wikipedia-nd-outtolunch
+  page: Music
+  quote: It gasses me that everyone was so free. I wanted a free date to begin with. All rhythm sections are different,
+    but this one was really open...
+  why: Dolphy wanted a free date and found this rhythm section open.
+  concepts:
+  - rhythm-section
+- id: litweiler-broken-links
+  source: litweiler-1984-freedom
+  page: p. 75
+  quote: There should be no doubt that with the Alan Douglas sessions and Out to Lunch Eric Dolphy has finally and
+    fully broken his last remaining links to bop and hard bop.
+  why: 'Litweiler''s 1984 claim: here Dolphy leaves bop behind.'
+- id: dipiero-bebop-premise
+  source: dipiero-2022-contingent
+  page: p. 51
+  quote: Thus it is more accurate to say that the band uses jazz's conventions and mutates them from the inside
+    out, experimenting with what they can do in this space. Rather than a radical break, "Out to Lunch" takes the
+    bebop premise and pushes it as far as it will go.
+  why: '''DiPiero: not a radical break; the band mutates jazz conventions from inside and pushes bebop to its limit.'''
+  track: out-to-lunch
+- id: cook-bebop-logic
+  source: cook-2005-dolphy
+  quote: Dolphy's music nudged the borders of free playing, and he is marvellous on Ornette Coleman's Free Jazz
+    (1960), avowedly influenced by that leader; but his music never quite escapes the logic and the trajectories
+    of bebop
+  why: Cook also hears bebop logic under Dolphy's free playing.
+- id: cook-thrilling-document
+  source: cook-2005-dolphy
+  quote: His sole date as leader for Blue Note, Out To Lunch, emerged at the beginning of 1964 and, flawed though
+    it is, it remains a thrilling document of the new American jazz, the playing and the writing memorable and intensely
+    challenging
+  why: 'A critic''s verdict: flawed but thrilling, strong in both playing and writing.'
+- id: cook-bass-clarinet
+  source: cook-2005-dolphy
+  quote: On bass clarinet, he all but invented the jazz vocabulary, extending his alto approach into a thick, cello-like
+    rotundity.
+  why: '''Cook: Dolphy all but invented jazz bass clarinet, carrying his alto approach into a thick, cello-like
+    sound.'''
+- id: cook-williams-kit
+  source: cook-2005-williams
+  quote: Williams approached the drumkit as an assembly of different instruments, each requiring individual attention.
+    His cymbals were used to accent the pulse in unusual ways, and he sometimes played patterns on them as if they
+    might be drums themselves
+  why: Hear Williams treat each drum and cymbal as its own instrument.
+  concepts:
+  - melodic-drumming
+  - pulse
+- id: hannaford-kind-of-blue
+  source: hannaford-2025-synthetic
+  page: note 40
+  quote: Dolphy's modal music, on the other hand, utilizes less conventional scales, and the musicians deploy them
+    in obtuse ways (or ignore them all together).
+  why: '''Hannaford: Dolphy''''s modal music uses unusual scales, which the players bend or ignore.'''
+  concepts:
+  - modal
+- id: dolphy-europe
+  source: litweiler-1984-freedom
+  page: p. 76
+  quote: I'm on my way to Europe to live for a while. Why? Because I can get more work there playing my own music,
+    and because if you try to do anything different in this country, people put you down for it.
+  why: Dolphy, in the liner notes, on leaving the United States.
+- id: dolphy-gone-in-the-air
+  source: deruyter-1964-interview
+  quote: when you hear music after it's over, after it's over, it's gone in the air, you can never capture it again,
+    so it's pure creation.
+  why: '''Dolphy in April 1964, six weeks after the session: music, once played, is gone and cannot be captured.'''
+- id: spellman-not-so-out
+  source: npr-2001-outtolunch
+  page: transcript
+  quote: It still sounds fresh, but it doesn't sound nearly so "out." The world has turned a few times since 1964.
+  why: 'The liner-note writer in 2001: the record is still fresh, but less shocking.'

@@ -1,0 +1,388 @@
+# Excerpts about Something Else!!!! (Ornette Coleman, 1958). Every quote is verified against data/sources/<source>.txt.
+
+- id: tynan-monk
+  source: downbeat-1958-somethingelse
+  page: p. 25
+  quote: the piano approach of Thelonious Monk. There is in it the same reaching, striving feeling
+  why: 'Tynan likened Coleman''s playing to Monk''s piano: reaching and striving.'
+- id: tynan-heard
+  source: downbeat-1958-somethingelse
+  page: p. 25
+  quote: His album should be heard.
+  why: Tynan closed his Down Beat review with this advice.
+- id: tynan-writing
+  source: downbeat-1958-somethingelse
+  page: p. 25
+  quote: Much of the rating here ... is inspired by this excellent writing.
+  why: Tynan said much of his rating came from Coleman's tunes.
+  concepts:
+  - head
+- id: tynan-force
+  source: downbeat-1958-somethingelse
+  page: p. 25
+  quote: He also writes with force ... and a real personality.
+  why: Tynan heard a strong personal voice in the tunes themselves.
+  concepts:
+  - head
+- id: tynan-goose
+  source: downbeat-1958-somethingelse
+  page: p. 25
+  quote: One is puzzled by Coleman’s jagged, ... fragmentary playing
+  why: 'On first hearing, Tynan wrote, Coleman''s playing puzzles: jagged and fragmentary.'
+- id: crnews-violent
+  source: contemporary-1959-crnews
+  page: p. 4
+  quote: Pro or con the reaction was violent.
+  why: A year after release, Contemporary's own news sheet described the reaction to the album.
+- id: gleason-tynan
+  source: jazztome-2025-shape
+  quote: Tynan voted for Ornette Coleman in the 1958 Critics Poll saying “he is showing more originality on his
+    instrument than ANY of the newer group of altoists on either coast or points between.”
+  why: 'Gleason, 1959: Tynan voted for Coleman in the 1958 Critics Poll for his originality.'
+- id: gleason-lewis
+  source: jazztome-2025-shape
+  quote: 'John Lewis, pianist and musical director of the Modern Jazz Quartet, says: “I feel he’s an extension of
+    Charlie Parker, but I mean a REAL extension…”'
+  why: 'Gleason, 1959, quotes John Lewis: Coleman is a real extension of Parker.'
+- id: hentoff-pattern
+  source: litweiler-1984-freedom
+  page: p. 34
+  quote: I think one day music will be a lot freer. Then the pattern for a tune, for instance, will be forgotten
+    and the tune itself will be the pattern, and won’t have to be forced into conventional patterns.
+  why: 'Coleman in the sleeve note: one day the tune itself will be the pattern.'
+- id: litweiler-freedom
+  source: litweiler-1984-freedom
+  page: p. 34
+  quote: Here is the Freedom principle. The era of Free jazz begins with this first document.
+  why: Litweiler dates the start of free jazz from this record.
+- id: litweiler-parker-alpha
+  source: litweiler-1984-freedom
+  page: pp. 34-35
+  quote: Coleman’s alto soloing is ... shot through with the adrenaline of Charlie Parker, the aggression of Parker
+    in blues such as “Alpha”
+  why: Listen for Parker's attack in Coleman's blues solo.
+  track: alpha
+  concepts:
+  - blues
+- id: litweiler-bridges
+  source: litweiler-1984-freedom
+  page: p. 34
+  quote: usually blues or thirty-two-bar bop themes with improvised bridges
+  why: 'The forms of Coleman''s 1958 tunes: blues and 32-bar bop themes.'
+  concepts:
+  - blues
+  - bridge
+- id: litweiler-rhythm
+  source: litweiler-1984-freedom
+  page: p. 35
+  quote: In every solo, Coleman plays phrases that turn around the beat, or accents fall asymmetrically, or phrases
+    are spaced so that they begin irregularly within bars
+  why: Listen for where Coleman's phrases start in the bar.
+- id: litweiler-plastic
+  source: litweiler-1984-freedom
+  page: p. 35
+  quote: He was playing an English-made plastic alto in this period, like the one Charlie Parker played in his 1953
+    Massey Hall recording.
+  why: Coleman's alto was the same kind Parker played at Massey Hall.
+- id: hentoff-melody-first
+  source: iverson-2010-mystic
+  quote: I always write the melody line first because several different chords can fit the same melody line.
+  why: 'Coleman''s sleeve note: the melody comes first, the chords after.'
+  concepts:
+  - changes
+  - head
+- id: hentoff-changes-combo
+  source: iverson-2010-mystic
+  quote: On this recording, the changes finally decided on for the tunes are a combination of some I suggested and
+    some the musicians suggested.
+  why: The chords under the tunes were partly the sidemen's choice.
+  concepts:
+  - changes
+- id: iverson-forms
+  source: iverson-2010-mystic
+  quote: “The Disguise,” “Alpha,” and “When Will the Blues Leave” are blues; “Chippie,” “Angel Voice,” and “The
+    Sphinx,” are more or less rhythm changes; “Jayne” is “Out of Nowhere” in the solos
+  why: Iverson's map of the forms on the record.
+  concepts:
+  - blues
+  - rhythm-changes
+- id: iverson-floating
+  source: iverson-2010-mystic
+  quote: To my ears, he is just floating over the conservative Norris harmony without accepting those changes as
+    authoritative.
+  why: Iverson hears Coleman float over Norris's chords without treating them as binding.
+  concepts:
+  - changes
+  - comping
+- id: iverson-jayne-melody
+  source: iverson-2010-mystic
+  quote: The first 8 bars of “Jayne” never leave G major, whereas “Nowhere” is distinguished by a big out-of-key
+    II/V in bar 3.
+  why: 'Iverson: Jayne''s first 8 bars stay in G major; Out of Nowhere has an out-of-key II–V in bar 3.'
+  track: jayne
+  concepts:
+  - contrafact
+  - changes
+- id: iverson-jayne-error
+  source: iverson-2010-mystic
+  quote: However, Norris and Payne do use the changes of “Nowhere” for solos, which is an aesthetic error.
+  why: Under the Jayne solos the rhythm section plays Out of Nowhere changes.
+  track: jayne
+  concepts:
+  - changes
+  - rhythm-section
+- id: haden-jayne
+  source: iverson-2010-mystic
+  quote: Yeah, Walter Norris and Don Payne played those “Out of Nowhere” changes behind Ornette. You can’t do that!
+  why: Charlie Haden, Coleman's later bassist, on the Jayne rhythm section.
+  track: jayne
+  concepts:
+  - changes
+  - rhythm-section
+- id: haden-norris
+  source: iverson-2010-mystic
+  quote: But as much as he knew about harmony, Norris couldn’t forget it when he played with Ornette.
+  why: Haden on why the piano and Coleman pull apart.
+  concepts:
+  - comping
+- id: iverson-bridge-free
+  source: iverson-2010-mystic
+  quote: I asked Ornette about this, and he said that the bridge of rhythm changes was how he first knew how to
+    leave the home key.
+  why: Coleman said the rhythm-changes bridge first took him out of the key.
+  concepts:
+  - rhythm-changes
+  - bridge
+- id: iverson-chippie-bridge
+  source: iverson-2010-mystic
+  quote: On two of the rhythm changes tunes on Something Else, “Chippie” and “Alpha,” the bridge is improvised,
+    without a written melody.
+  why: On Chippie the head has no written bridge; it is improvised.
+  track: chippie
+  concepts:
+  - rhythm-changes
+  - bridge
+  - head
+- id: iverson-angel-voice
+  source: iverson-2010-mystic
+  quote: He mostly plays in the tonic key on the beginning and ending A sections and leaves that key (and normal
+    bridge changes) behind for the whole bridge.
+  why: In his first Angel Voice solo, listen for the key change at each bridge.
+  track: angel-voice
+  concepts:
+  - rhythm-changes
+  - bridge
+- id: iverson-sphinx
+  source: iverson-2010-mystic
+  quote: The only composed bridge on near-rhythm changes is on “The Sphinx.” It is also the only rubato music on
+    Something Else.
+  why: The Sphinx has a written bridge, out of tempo.
+  track: the-sphinx
+  concepts:
+  - bridge
+  - rhythm-changes
+- id: iverson-sphinx-blowing
+  source: iverson-2010-mystic
+  quote: But the superb rubato bridge is rendered as a collection of II/Vs starting on C-sharp half-diminished for
+    blowing.
+  why: In the Sphinx solos the rubato bridge becomes a run of II–V chords.
+  track: the-sphinx
+  concepts:
+  - bridge
+  - changes
+- id: iverson-tomorrow
+  source: iverson-2010-mystic
+  quote: Without a piano, Ornette’s concept immediately sounds less “wrong,” so Tomorrow is the Question is a better
+    record than Something Else.
+  why: Iverson blames the piano for what sounds wrong on this record.
+  concepts:
+  - comping
+- id: gordon-piano
+  source: gordon-1986-westcoast
+  quote: The use of the piano dictated that chord changes had to be adhered to (Ornette would never again use a
+    piano on any of his own recordings)
+  why: The piano tied the soloists to chord changes.
+  concepts:
+  - changes
+  - comping
+- id: gordon-quirky
+  source: gordon-1986-westcoast
+  quote: Much of the music undoubtedly sounded like a slightly quirky brand of bebop to the listeners of the day.
+  why: Gordon thinks 1958 listeners heard it as a slightly quirky bebop.
+- id: gordon-oleo
+  source: gordon-1986-westcoast
+  quote: Don Cherry actually quotes from a well-known Horace Silver solo from the 'Rhythm' clone 'Oleo' during his
+    solo on 'Chippie', and the boppish theme on that tune carries strong hints of 'Anthropology'.
+  why: Listen for Cherry's Oleo quote and the Anthropology flavour in the head.
+  track: chippie
+  concepts:
+  - quotation
+  - rhythm-changes
+- id: gordon-jayne
+  source: gordon-1986-westcoast
+  quote: '''Jayne'', named for Ornette''s wife, is based on ''Out of Nowhere''.'
+  why: Gordon names the standard behind Jayne.
+  track: jayne
+  concepts:
+  - contrafact
+- id: gordon-disguise
+  source: gordon-1986-westcoast
+  quote: '''The Disguise'', in D, has a thirteen-bar theme'
+  why: 'Count the bars of the Disguise head: thirteen, not twelve.'
+  track: the-disguise
+  concepts:
+  - irregular-form
+  - head
+- id: gordon-sphinx
+  source: gordon-1986-westcoast
+  quote: '''The Sphinx'' has the sort of restless melody line and abrupt tempo changes that would soon become closely
+    identified with Coleman.'
+  why: Listen for the Sphinx head's sudden tempo changes.
+  track: the-sphinx
+  concepts:
+  - head
+- id: gordon-invisible
+  source: gordon-1986-westcoast
+  quote: '''Invisible'' has a deliberately vague tonal centre (it''s in D flat, one of Ornette''s favorite keys)'
+  why: 'Gordon: Invisible is in D flat, with a deliberately vague tonal centre.'
+  track: invisible
+- id: gordon-blessing
+  source: gordon-1986-westcoast
+  quote: '''The Blessing'', a slightly up-tempo mood piece, stands somewhere between these two extremes. On this
+    tune, by the way, Don Cherry takes a very hard-boppish solo in Harmon mute.'
+  why: Listen for Cherry's muted trumpet solo on The Blessing.
+  track: the-blessing
+- id: gordon-blues
+  source: gordon-1986-westcoast
+  quote: There are two blues, 'Alpha' and 'When Will the Blues Leave?' and two variations on the 'I Got Rhythm'
+    format, 'Chippie' and 'Angel Voice'.
+  why: Gordon's map of the blues and Rhythm tunes on the record.
+  concepts:
+  - blues
+  - rhythm-changes
+- id: gordon-audition
+  source: gordon-1986-westcoast
+  quote: Ornette tried to pick out some of his tunes on the piano, but he wasn't a pianist and was doing a poor
+    job of it. Finally, in desperation, he and Cherry got out their horns and ran down some of the tunes.
+  why: 'Gordon: Coleman fumbled his tunes on piano, then he and Cherry played them on their horns.'
+- id: jost-collisions
+  source: jost-1974-freejazz
+  page: p. 47
+  quote: Coleman was forced to improvise by and large on the given changes, if he did not want to risk head-on collisions
+    with the pianist’s chord patterns.
+  why: 'Jost: the piano pinned Coleman to the chord changes.'
+  concepts:
+  - changes
+  - comping
+- id: jost-mixture
+  source: jost-1974-freejazz
+  page: p. 47
+  quote: This resulted in choruses that are a weird mixture of bebop-oriented clichés and explosive, hectic phrases,
+    which in this context often sound bizarre.
+  why: Listen for bebop stock phrases next to sudden outbursts in Coleman's solos.
+  concepts:
+  - chorus
+- id: jost-jayne
+  source: jost-1974-freejazz
+  page: p. 47
+  quote: Especially in Yayne, a piece based on the changes of Out of Nowhere, the discrepancy between what Coleman
+    wants and what his surroundings permit is often painfully evident.
+  why: Jost singles out Jayne as the track where Coleman and the band clash.
+  track: jayne
+  concepts:
+  - contrafact
+  - changes
+- id: jost-parker-themes
+  source: jost-1974-freejazz
+  page: p. 56
+  quote: often reminds one of compositions by Charlie Parker (Chippie, The Disguise, Alpha)
+  why: Jost hears Parker's compositions in the intervals of Chippie, The Disguise and Alpha.
+  concepts:
+  - head
+- id: gioia-norris
+  source: gioia-2011-history
+  page: p. 314
+  quote: But the funny thing was that at every rehearsal Ornette would change what we had done the last time. He
+    would change the structure of the song or where the rubato was.
+  why: 'Walter Norris on rehearsing the tunes: the forms kept moving.'
+- id: gioia-less-radical
+  source: gioia-2011-history
+  page: p. 314
+  quote: In retrospect, we can see that Something Else! represents a less radical departure from the jazz tradition
+    than both its critics and supporters claimed at the time.
+  why: 'Gioia: the record departs less from jazz tradition than its critics and supporters claimed.'
+- id: gioia-forms
+  source: gioia-2011-history
+  page: p. 314
+  quote: Conventional thirty-two-bar and twelve-bar structures are evident, and familiar chord changes, borrowed
+    from standards such as “I Got Rhythm” and “Out of Nowhere,” underpin the solos.
+  why: Gioia names the standard forms under the solos.
+  concepts:
+  - chorus
+  - changes
+  - rhythm-changes
+  - blues
+- id: wilmer-piano
+  source: wilmer-1977-serious
+  page: p. 77
+  quote: the piano has only cropped up on one record date. This was his first
+  why: 'Wilmer, 1977: this was the only Coleman record date with a piano.'
+- id: deveaux-sidemen
+  source: deveaux-2009-jazz
+  page: p. 411
+  quote: He was accompanied by Cherry, Higgins, and a few established bebop musicians suggested by the label.
+  why: Besides Cherry and Higgins, the label suggested established bebop players.
+  concepts:
+  - rhythm-section
+- id: layman-sphinx
+  source: popmatters-2011-somethingelse
+  quote: The opening fanfare jabs and thrusts over irregular rhythmic punches, and then the tune moves into a rubato
+    middle section.
+  why: 'Listen for the Sphinx head: punches, then an out-of-tempo middle.'
+  track: the-sphinx
+  concepts:
+  - bridge
+  - head
+- id: layman-angel
+  source: popmatters-2011-somethingelse
+  quote: Of course, Norris and Payne are simply playing bebop — just listen to their solos on “Angel Voice” and
+    you will hear utterly conventional bop playing of the late ‘50s.
+  why: Layman hears Norris and Payne's Angel Voice solos as conventional late-50s bop.
+  track: angel-voice
+- id: layman-cherry-alpha
+  source: popmatters-2011-somethingelse
+  quote: His long solo on “Alpha” is a clear balance. On the one hand, Cherry crackles with licks that run across
+    the harmonies, just as if he were Kenny Dorham.
+  why: Layman hears one side of Cherry's long Alpha solo as Dorham-like bebop licks.
+  track: alpha
+- id: layman-tone
+  source: popmatters-2011-somethingelse
+  quote: Not only does Coleman use an off-putting and highly vocalized tone, but he tends to play flat in ways that
+    makes all his notes sounds like blues tones.
+  why: 'Listen for Coleman''s pitch: flat, like blue notes.'
+- id: layman-chippie
+  source: popmatters-2011-somethingelse
+  quote: the horns seem to rush ahead in spots (“Chippie”)
+  why: Listen for the horns pushing ahead of the beat in the Chippie head.
+  track: chippie
+  concepts:
+  - head
+- id: amorosi-disguise
+  source: waxpoetics-nd-somethingelse
+  quote: Listen to the unbridled soloing path Coleman races along, quickly, on “The Disguise.”
+  why: The Disguise is fast; Coleman races through his solo.
+  track: the-disguise
+- id: ansell-unisons
+  source: jazzjournal-2023-somethingelse
+  quote: His unisons with trumpeter Cherry are marvels of instant togetherness.
+  why: Listen to the alto and trumpet together in the heads.
+  concepts:
+  - head
+- id: ansell-blues
+  source: jazzjournal-2023-somethingelse
+  quote: When Will The Blues Leave is a typical Coleman blues that swings smoothly and sounds like a forerunner
+    to Ramblin’ on his second Atlantic LP.
+  why: Ansell hears this blues as a forerunner of Ramblin'.
+  track: when-will-the-blues-leave
+  concepts:
+  - blues

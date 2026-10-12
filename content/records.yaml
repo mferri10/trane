@@ -30,6 +30,7 @@
   artist: Duke Ellington
   year: 1940
   role: classic
+  album: never-no-lament
   match: [ellington, lament]
   why: Swing-era composition. **"Cotton Tail" ↔ "Wee"** and **"Perdido" 1942 ↔ 1953** come for free.
 
@@ -38,6 +39,7 @@
   artist: Charlie Parker et al.
   year: 1953
   role: classic
+  album: jazz-at-massey-hall
   mbid: f9afcb1d-6674-353e-8a8a-0dbff1054ed7
   match: [parker, massey]
   also_hear: [let-freedom-ring]
@@ -172,6 +174,7 @@
   artist: Miles Davis
   year: 1959
   role: classic
+  album: kind-of-blue
   match: [davis, kind of blue]
   why: 'Modal jazz: scales instead of chord changes.'
 
@@ -188,6 +191,7 @@
   artist: John Coltrane
   year: 1959
   role: classic
+  album: giant-steps
   match: [coltrane, giant steps]
   why: Chord changes taken to the limit, which explains why Coltrane then dropped them.
 
@@ -205,6 +209,7 @@
   artist: John Coltrane
   year: 1961
   role: classic
+  album: live-at-the-village-vanguard
   match: [coltrane, vanguard]
   also_hear: [point-of-departure]
   why: 'For **"Chasin'' the Trane"**: 16 minutes of blues with no piano. Free jazz is close.'
@@ -223,8 +228,9 @@
 - id: jazz-in-silhouette
   title: Jazz in Silhouette
   artist: Sun Ra
-  year: 1958
+  year: 1959
   role: avant
+  album: jazz-in-silhouette
   cousin_of: never-no-lament
   match: [sun ra, silhouette]
   why: An Ellington-style big band halfway to outer space.
@@ -234,6 +240,7 @@
   artist: Ornette Coleman
   year: 1958
   role: avant
+  album: something-else
   cousin_of: jazz-at-massey-hall
   match: [ornette, something else]
   why: "Ornette's most bebop-sounding record: an alto player out of Parker, bending it."
@@ -291,6 +298,7 @@
   artist: Ornette Coleman
   year: 1959
   role: avant
+  album: shape-of-jazz-to-come
   cousin_of: giant-steps
   match: [ornette, shape]
   why: '"Lonely Woman", "Peace": solos growing from the melody, no chord changes.'
@@ -355,6 +363,7 @@
   artist: Eric Dolphy
   year: 1964
   role: avant
+  album: out-to-lunch
   cousin_of: live-at-the-village-vanguard
   match: [dolphy, lunch]
   why: Bebop technique, but the structure has fallen apart. Dolphy also plays on the Vanguard set.
@@ -364,6 +373,7 @@
   artist: Alice Coltrane
   year: 1970
   role: avant
+  album: journey-in-satchidananda
   cousin_of: kind-of-blue
   match: [alice coltrane, satchidananda]
   why: Modal drones and Indian devotional music, eleven years after *Kind of Blue*.
@@ -400,6 +410,8 @@
   artist: Sonny Rollins
   year: 1962
   role: also
+  stop_of: giant-steps
+  album: our-man-in-jazz
   match: [rollins, our man]
   why: Rollins with Ornette's sidemen Don Cherry and Billy Higgins.
 

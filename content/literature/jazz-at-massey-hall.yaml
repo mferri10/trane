@@ -1,0 +1,739 @@
+# Excerpts about Jazz at Massey Hall (The Quintet, 1953). Every quote is verified against data/sources/<source>.txt.
+
+- id: laver-perdido-laura
+  source: laver-2013-greatest
+  quote: After Parker’s solo, Gillespie takes over. It is here (eight bars into his first chorus) that he quotes
+    the opening from “Laura,” a tune that had been a hit for Parker on his 1950 Verve release, Bird with Strings.
+  why: Eight bars into Gillespie's first chorus comes the opening of Laura, a Parker hit.
+  track: perdido
+  concepts:
+  - quotation
+- id: laver-perdido-squeal
+  source: laver-2013-greatest
+  quote: “Not long into Parker’s third chorus, a woman squeals sharply. The audience responds with a cheer. But
+    nothing in Bird’s playing would warrant such a response. The joke is visual.
+  why: Miller hears a cheer in Parker's third chorus that the music does not explain.
+  track: perdido
+  concepts:
+  - chorus
+- id: laver-hothouse-parker-habanera
+  source: laver-2013-greatest
+  quote: Parker quotes Bizet’s four-measure theme in its entirety ... during the final eight measures of his first
+    pass through the thirty-two measure form; however, he commences the theme on the second measure of the four-measure
+    harmonic phrase of Dameron’s tune
+  why: Parker's Habanera comes late in his first chorus, one bar off the tune's four-bar phrases.
+  track: hot-house
+  concepts:
+  - quotation
+  - chorus
+- id: laver-hothouse-gillespie-habanera
+  source: laver-2013-greatest
+  quote: Gillespie brazenly states the theme twice at the very beginning of the second chorus of his solo. ... Gillespie
+    does disfigure it to a certain extent by starting the second iteration of the theme with a noisy rip up to a
+    scorching E. ... At the end of Gillespie’s eight-bar phrase, the audience applauds appreciatively, seemingly
+    in on the joke.
+  why: Gillespie opens his second chorus with the Habanera twice, the second time ripping up to a high E.
+  track: hot-house
+  concepts:
+  - quotation
+- id: laver-attya-kerry-dance
+  source: laver-2013-greatest
+  quote: Mark Miller has identified several references during Parker’s solo on “All the Things You Are,” including
+    to the Irish folk melody, “The Kerry Dance,” and Ferde Grofé’s “On the Trail”
+  why: Mark Miller, cited by Laver, hears The Kerry Dance and On the Trail inside Parker's solo.
+  track: all-the-things-you-are
+  concepts:
+  - quotation
+- id: laver-greatest-1973
+  source: laver-2013-greatest
+  quote: the descriptor “greatest” was not affixed to the concert until eighteen years later when the recording
+    (originally released on Mingus’s Debut label) was re-released by Prestige Records in 1973.
+  why: The 'greatest' label came from a 1973 reissue, not from the night itself.
+- id: owens74-wee-rain
+  source: owens-1974-parker
+  page: p. 101
+  quote: Parker's solo is well played, and in spite of the fast tempo, contains ... a cleverly interpolated quote
+    from the popular song, "Rain on the Roof"
+  why: Listen for Rain on the Roof slipped into Parker's fast Wee solo.
+  track: wee
+  concepts:
+  - quotation
+- id: owens74-hothouse-climax
+  source: owens-1974-parker
+  page: pp. 173–174
+  quote: Parker's solo is three choruses long and becomes ... increasingly ornate as it progresses. ... The next
+    chorus begins with a two-measure flurry, a hint of things to come. The b section contains six more measures
+    of sixteenths. But the climax occurs in the middle of the final chorus, where an entire ten-measure segment
+    of the solo is constructed with sixteenth notes.
+  why: Parker's Hot House solo gets busier each chorus, peaking in ten bars of sixteenths mid-third chorus.
+  track: hot-house
+  concepts:
+  - chorus
+- id: owens74-hothouse-gillespie
+  source: owens-1974-parker
+  page: p. 174
+  quote: This performance also contains fine solos by Gillespie, who constructs a more logical and even more imaginative
+    solo than Parker, and pianist Bud Powell.
+  why: 'Owens rates Gillespie''s Hot House solo above Parker''s: more logical, more imaginative.'
+  track: hot-house
+- id: owens74-tunisia-break
+  source: owens-1974-parker
+  page: p. 202
+  quote: Because of the rapid tempo, Parker plays a simplified version of his break, but reverts to sixteenth notes
+    several times in the course of his solo. Six times he quotes the main motive of the theme, one time transposed
+    a minor third higher
+  why: Parker's break is simplified at this tempo; the tune's main motive returns six times in his solo.
+  track: a-night-in-tunisia
+  concepts:
+  - break
+  - thematic-improvisation
+- id: owens95-hothouse-best
+  source: owens-1995-bebop
+  page: p. 44
+  quote: Overall their best performance is of Hot House; the solos by Parker (playing a plastic saxophone!), Gillespie,
+    and Powell are superb and Roach's support for them is masterful.
+  why: Owens names Hot House the quintet's best performance, with Roach's support masterful.
+  track: hot-house
+- id: owens95-salt-peanuts
+  source: owens-1995-bebop
+  page: p. 44
+  quote: Salt Peanuts suffers from a lack of rehearsal
+  why: Owens hears an unrehearsed band on Salt Peanuts.
+  track: salt-peanuts
+- id: owens95-attya-powell
+  source: owens-1995-bebop
+  page: p. 44
+  quote: Powell's relentlessly busy and non-swinging chordal backgrounds in All the Things You Are seem out of place
+    in this quintet
+  why: 'Listen behind the horns: Owens finds Powell''s chords busy and non-swinging here.'
+  track: all-the-things-you-are
+  concepts:
+  - comping
+- id: owens95-mingus-mic
+  source: owens-1995-bebop
+  page: p. 44
+  quote: the placement of the rhythm section's microphone slights Mingus's bass lines.
+  why: The bass is faint on the original tape because of where the microphone stood.
+- id: ramsey-sure-thing
+  source: ramsey-2013-powell
+  page: p. 114
+  quote: He also performed a trio set of standards plus one original titled “Sure Thing,” a piece paying obvious
+    homage to Bach’s Two-Part Inventions, albeit splayed with whole tone scales.
+  why: Sure Thing is Powell's own Bach-like invention, coloured with whole-tone scales.
+  track: sure-thing
+  concepts:
+  - whole-tone-scale
+- id: ramsey-gillespie-spontaneity
+  source: ramsey-2013-powell
+  page: p. 114
+  quote: “So it was pure spontaneity,” recalls Gillespie. “That’s the thing about that date. It wasn’t like, ‘O.K.,
+    we’ll rehearse two or three hours.’ We just went onstage, and things began to happen.”
+  why: 'Gillespie: no rehearsal, the quintet just went on stage and played.'
+- id: gioia-powell-late
+  source: gioia-2011-history
+  page: p. 220
+  quote: Clearly the later Powell was capable of occasional stellar performances. The best of these were often in
+    the company of other premier jazz players—with Parker and Gillespie at Massey Hall in 1953
+  why: Gioia counts Massey Hall among the best of Powell's later performances.
+- id: miller03-hype
+  source: miller-2003-night
+  quote: 'But really, the greatest jazz concert ever? Jazz lends itself to hype but not to absolutes. ... Or this:
+    the greatest jazz concert ever recorded poorly and edited badly.'
+  why: 'Miller questions the ''greatest'' label: recorded poorly and edited badly.'
+- id: miller03-47-minutes
+  source: miller-2003-night
+  quote: The quintet accounts for just 47 minutes of music, six tunes in full and part of a seventh.
+  why: 'The quintet''s tape is short: six complete tunes and a fragment.'
+- id: miller03-52nd-street
+  source: miller-2003-night
+  quote: One of the tunes they recorded was 52nd Street Theme, which would be heard in passing at Massey Hall.
+  why: 52nd Street Theme is only heard in passing on the tape.
+  track: 52nd-street-theme
+- id: miller03-parker-rises
+  source: miller-2003-night
+  quote: In 1953, Parker was still playing well enough to rise rather magnificently to the occasion of a reunion
+    with Gillespie, Powell and Roach -- an occasion that saw both history revisited and history made.
+  why: Miller hears Parker still rising magnificently to this reunion.
+- id: miller03-alleyne
+  source: miller-2003-night
+  quote: From his vantage point up in the balcony, he watched Dizzy Gillespie clowning around and noted that Bud
+    Powell seemed “a bit distant in his mood.”
+  why: A drummer in the balcony saw Gillespie clowning and Powell distant.
+- id: albertson-powell-star
+  source: albertson-1973-greatest
+  page: p. 84
+  quote: As things turned out, Powell became, ... last burst of greatness, the star of this get-together.
+  why: Albertson hears Powell, in a last burst of greatness, as the star of the night.
+- id: albertson-wee
+  source: albertson-1973-greatest
+  page: p. 84
+  quote: Parker's breakneck solo on Wee (a Denzil Best tune formerly known as Allen's Alley) is one of the highlights
+    of the evening, and Powell's four choruses, as well as Roach's three, are simply brilliant.
+  why: On Wee, follow Parker's breakneck solo, then Powell's four choruses and Roach's three.
+  track: wee
+  concepts:
+  - chorus
+- id: albertson-attya
+  source: albertson-1973-greatest
+  page: p. 84
+  quote: 'All the Things You Are best illustrates the confusion of the evening: Powell seems lost until he begins
+    his solo, and Gillespie and Parker seem to have different ideas as to just how the arrangement should go.'
+  why: 'Albertson hears confusion here: Powell lost, the horns disagreeing on the arrangement.'
+  track: all-the-things-you-are
+- id: albertson-hothouse
+  source: albertson-1973-greatest
+  page: p. 84
+  quote: Hot House, Tadd Dameron's paraphrase of What Is This Thing Called Love, features good solos (three choruses
+    each) by Parker, Gillespie, and Powell and plenty of quotes (as was the custom of the day), Parker's being inserted
+    with more finesse than Gillespie's.
+  why: Three choruses each on Dameron's contrafact; Parker's quotes fit more neatly than Gillespie's.
+  track: hot-house
+  concepts:
+  - contrafact
+  - quotation
+  - chorus
+- id: albertson-tunisia
+  source: albertson-1973-greatest
+  page: p. 84
+  quote: But Gillespie is at his best on his own A Night in Tunisia, which ends the quintet segment.
+  why: Albertson hears Gillespie's best playing on his own tune, the closer.
+  track: a-night-in-tunisia
+- id: giddins-jazz-factory
+  source: giddins-2013-bird
+  page: p. 168
+  quote: The Jazz Factory import, which includes the savory Bud Powell Trio portion of the program, dispenses with
+    the overdubs and is thus preferable to the Debut edition. Can music be scorching and serene at the same time?
+    Massey Hall says yes.
+  why: Giddins prefers this undubbed Jazz Factory edition, trio set included, to the Debut issue.
+- id: gabbard-powell-inspired
+  source: gabbard-2016-mingus
+  page: p. 51
+  quote: But Powell was the most inspired musician that evening. In two sets with the quintet and one with just
+    Mingus and Roach, he played poignant and moving melodies even while improvising at lightning speed.
+  why: Gabbard names Powell the night's most inspired player, in quintet and trio alike.
+- id: gabbard-bass-inaudible
+  source: gabbard-2016-mingus
+  page: p. 52
+  quote: Mingus was upset to discover that his bass was practically inaudible, probably because the acoustics in
+    the hall did not favor the lower registers.
+  why: 'Gabbard: the bass was practically inaudible, probably because the hall''s acoustics did not favour low registers.'
+- id: roach-tape
+  source: chenard-2013-roach
+  quote: It was his idea to commit this concert to tape. In fact, he hired a technician and put him up in the rafters
+    of the hall and recorded it without anybody knowing, except he and I.
+  why: 'Roach: the taping was Mingus''s idea, known only to the two of them.'
+- id: roach-powell
+  source: chenard-2013-roach
+  quote: Now, returning to the Massey Hall concert, we got him out of a sanatorium where he was getting shock treatments.
+    He was all doped up that night, but he still played beautifully.
+  why: 'Roach on Powell that night: heavily medicated, yet he played beautifully.'
+- id: roach-feud
+  source: chenard-2013-roach
+  quote: Writers and critics tend to create false stories about these kinds of things. This feud was totally fabricated
+    by Ross Russell.
+  why: Roach calls the Parker–Gillespie feud a story invented by Ross Russell.
+- id: ullman-undubbed
+  source: ullman-2024-massey
+  quote: I can now confidently conclude that I prefer the original version. Mingus’s dubbing muddies the water.
+    The band sounds clearer and more compact in the undubbed recording. It’s as if a veil were taken away.
+  why: 'Ullman prefers the undubbed tape: the band sounds clearer and more compact.'
+- id: ullman-perdido
+  source: ullman-2024-massey
+  quote: The Massey Hall quintet sounds relaxed from the opening number, “Perdido,” whose familiar melody is met
+    with a burst of applause not just once, but every time they play the recognizable phrase.
+  why: In Perdido's head, the audience applauds each time the familiar phrase returns.
+  track: perdido
+  concepts:
+  - head
+- id: ullman-salt-peanuts-yell
+  source: ullman-2024-massey
+  quote: Later, as Parker solos with his miraculous fluency and seemingly effortless lyrical grace on that novelty
+    number, we hear Gillespie yelling in the background.
+  why: Behind Parker's Salt Peanuts solo you can hear Gillespie yelling.
+  track: salt-peanuts
+- id: ullman-salt-peanuts-roach
+  source: ullman-2024-massey
+  quote: 'All praise is also due to drummer Roach: his precisely swinging introduction to “Salt Peanuts” is miraculous,
+    given its ferocious tempo.'
+  why: Roach's drum introduction swings precisely at a ferocious tempo.
+  track: salt-peanuts
+- id: ullman-attya-gillespie
+  source: ullman-2024-massey
+  quote: Gillespie is at a peak as well. I admire the unexpectedly sweet way he plays the melody of “All the Things
+    You Are.” It’s the gentlest version I know.
+  why: Listen to how gently Gillespie states the melody.
+  track: all-the-things-you-are
+  concepts:
+  - head
+- id: ullman-wee
+  source: ullman-2024-massey
+  quote: His relaxed solo on “Wee (Allen’s Alley)” stands as a challenge to every other jazz saxophonist.
+  why: Ullman hears Parker relaxed even at the Wee tempo.
+  track: wee
+- id: ullman-drum-conversation
+  source: ullman-2024-massey
+  quote: “Go Max,” someone calls out at the beginning of Roach’s solo performance, “Drum Conversation.” The discussion
+    is among his drums; his snare is overseen (as it were, or commented on) by tom toms.
+  why: 'Hear the solo as a dialogue: snare statements answered by the tom-toms.'
+  track: drum-conversation
+  concepts:
+  - melodic-drumming
+- id: ullman-under-my-skin
+  source: ullman-2024-massey
+  quote: 'Powell gives no audible sign of his recent illness: he sounds lighthearted playing the theme statement
+    of this Cole Porter tune. In the unaccompanied part of his solo Powell even produces some Art Tatum-like runs.'
+  why: Powell's theme is lighthearted; his unaccompanied passage has Tatum-like runs.
+  track: i-ve-got-you-under-my-skin
+- id: ullman-embraceable
+  source: ullman-2024-massey
+  quote: Mingus solos enthusiastically on “Embraceable You.” In most of the trio sides, Roach is underrecorded.
+  why: Embraceable You has a Mingus solo; Roach is faint on most trio tracks.
+  track: embraceable-you
+- id: ullman-cherokee
+  source: ullman-2024-massey
+  quote: the bebop flag-waver, “Cherokee.” Here the recorded sound shifts; somehow the mike had been moved so that
+    we hear Roach prominently.
+  why: On Cherokee the sound changes and Roach comes forward.
+  track: cherokee
+- id: cunniffe-perdido-parker
+  source: cunniffe-2023-hothouse
+  quote: some clapped on the off-beats during Parker’s opening solo. Dizzy may have been clowning at the same time,
+    for there are several moments of spontaneous laughter while Bird plays.
+  why: Off-beat clapping and laughter run under Parker's Perdido solo.
+  track: perdido
+- id: cunniffe-perdido-gillespie
+  source: cunniffe-2023-hothouse
+  quote: Gillespie’s solo opened with an echo of Parker’s final line, and within a chorus, the trumpeter sent high-register
+    motives rocketing off each other.
+  why: Gillespie starts by echoing Parker's last phrase, then climbs high.
+  track: perdido
+- id: cunniffe-salt-peanuts
+  source: cunniffe-2023-hothouse
+  quote: he played a very logical and highly inspired solo that used the tune’s main riff as building material (and
+    some of this played to the composer’s antic screaming of the tune title!)
+  why: Parker builds his Salt Peanuts solo from the tune's main riff.
+  track: salt-peanuts
+  concepts:
+  - riff
+  - thematic-improvisation
+- id: cunniffe-attya-powell
+  source: cunniffe-2023-hothouse
+  quote: Although Powell does not play the chords the hornmen expect, the only person he throws off is himself,
+    losing track of the song form near the middle of the trumpet solo (at one point, Gillespie tries to remedy the
+    problem by going back to the melody).
+  why: Midway through the trumpet solo Powell loses the form; Gillespie goes back to the melody.
+  track: all-the-things-you-are
+  concepts:
+  - comping
+- id: cunniffe-52nd-street
+  source: cunniffe-2023-hothouse
+  quote: The quintet—which had not had a rehearsal or sound check before the concert—then segued into Monk’s “52nd
+    Street Theme” as a signal for the intermission.
+  why: 52nd Street Theme is the quintet's signal for the intermission.
+  track: 52nd-street-theme
+- id: cunniffe-drum-conversation
+  source: cunniffe-2023-hothouse
+  quote: Roach’s fine sense of dynamics was displayed in the solo’s central section which featured an effective
+    diminuendo. The piece continued with impeccably executed high-speed patterns, and another decrease in volume
+    to signal the coda.
+  why: 'Follow Roach''s dynamics: a quiet middle, fast patterns, then a softening into the coda.'
+  track: drum-conversation
+  concepts:
+  - melodic-drumming
+- id: cunniffe-under-my-skin
+  source: cunniffe-2023-hothouse
+  quote: Powell opened with a Latin-flavored arrangement of “I’ve Got You Under My Skin”. The setting included a
+    mid-chorus break for Powell’s breathtaking unaccompanied runs up and down the keyboard.
+  why: A Latin-flavoured arrangement with a mid-chorus break for Powell alone.
+  track: i-ve-got-you-under-my-skin
+  concepts:
+  - break
+- id: cunniffe-embraceable
+  source: cunniffe-2023-hothouse
+  quote: Powell’s lush chords back a version of “Embraceable You” in walking tempo, and his lovely solo is complimented
+    by Mingus’ lyrical bass solo.
+  why: Embraceable You at walking tempo, with a lyrical Mingus solo after Powell's.
+  track: embraceable-you
+  concepts:
+  - walking-bass
+- id: cunniffe-cherokee
+  source: cunniffe-2023-hothouse
+  quote: The briskly-paced “Cherokee” gets us back to the bop repertoire, with Powell spinning long lines over the
+    insistent beat of Mingus’ walking pattern and Roach’s brushes. Max stays with the brushes and the steady bass
+    drum for an astounding solo displaying both technique and artistry.
+  why: Long Powell lines over walking bass and brushes; Roach solos on brushes too.
+  track: cherokee
+  concepts:
+  - walking-bass
+- id: cunniffe-hallelujah
+  source: cunniffe-2023-hothouse
+  quote: “Hallelujah” (mis-identified as “Jubilee” on earlier releases) is played slightly slower than “Cherokee”
+    but maintains the same rhythmic background. Powell’s solo is a little more fragmented here, but rests between
+    the phrases accentuate their unique shapes and contours.
+  why: The track is Hallelujah, not Jubilee; listen for the rests between Powell's phrases.
+  track: hallelujah-jubilee
+  concepts:
+  - space
+- id: cunniffe-lullaby
+  source: cunniffe-2023-hothouse
+  quote: George Shearing’s “Lullaby of Birdland”, taken at a tempo considerably faster than usual, showcases the
+    great interplay between the three musicians.
+  why: A fast Lullaby of Birdland built on trio interplay.
+  track: lullaby-of-birdland
+  concepts:
+  - rhythm-section
+- id: cunniffe-wee-bass
+  source: cunniffe-2023-hothouse
+  quote: Mingus’ bass is missing entirely, leaving Roach’s bass drum to fill the void in the low frequencies.
+  why: On Wee the bass is absent; Roach's bass drum carries the low end.
+  track: wee
+- id: cunniffe-hothouse
+  source: cunniffe-2023-hothouse
+  quote: Parker plays his best solo of the night, relying on the bass player in his head instead of the human one
+    standing behind him. I love how Parker alternates wailing blues with virtuosic runs.
+  why: Cunniffe hears Parker's best solo here, swinging between blues cries and fast runs.
+  track: hot-house
+- id: cunniffe-hothouse-mingus
+  source: cunniffe-2023-hothouse
+  quote: before the track ends, Mingus is back for another solo. We don’t know where he was before, but the bass
+    is beautifully captured on the original tape.
+  why: Late in Hot House the bass finally comes through clearly, in Mingus's solo.
+  track: hot-house
+- id: cunniffe-tunisia
+  source: cunniffe-2023-hothouse
+  quote: Gillespie’s solo builds in intensity over three choruses, with each phrase contributing to the solo as
+    a whole. ... Gillespie’s dramatic cadenza takes the piece out and brings the audience to its feet.
+  why: Gillespie's three choruses build steadily; his cadenza brings the audience to its feet.
+  track: a-night-in-tunisia
+  concepts:
+  - chorus
+- id: salvucci-caricature
+  source: salvucci-2023-hothouse
+  quote: Gillespie, Parker, and Roach play so much at times that they occasionally seem to be caricaturing themselves
+    —well known licks and quotes draw occasional laughter from a clued-in audience
+  why: 'Hear the laughter: the audience catches the players'' familiar licks and quotes.'
+  concepts:
+  - quotation
+- id: downbeat-1953-fete-announce
+  source: downbeat-1953-fete
+  quote: Toronto—Charlie Parker, Dizzy Gillespie, and Max Roach will be among some 20 musicians participating in
+    the New Jazz Society’s first annual Festival of Creative Jazz at Massey Hall, May 15.
+  why: Before the concert, the trade press billed it as a festival of some 20 musicians.
+- id: debut-dlp2-quintet-of-year
+  source: debut-1953-dlp2
+  quote: This get-together of what may be termed the “Quintet of the Year” will undoubtedly long be remembered as
+    a truly representative example of modern jazz as we know it today
+  why: The first LP's notes call the group the 'Quintet of the Year'.
+- id: debut-dlp3-jubilee
+  source: debut-1953-dlp3
+  quote: After an absence of over a year, due to illness, Bud returns to the music scene here with fresh melodic
+    lines (Jubilee)
+  why: The trio LP presented this set as Powell's return after more than a year of illness.
+  track: hallelujah-jubilee
+- id: debut-dlp3-cherokee-brushes
+  source: debut-1953-dlp3
+  quote: Max in his subtle, well-chosen percussive accents and phenomenal brush solo on Cherokee
+  why: Roach's Cherokee solo is played with brushes.
+  track: cherokee
+- id: debut-dlp3-sure-thing
+  source: debut-1953-dlp3
+  quote: in Sure Thing where he matches, note for note, Bud’s fleet left-hand construction in this fast-moving example
+    of contrapuntal jazz
+  why: In Sure Thing, Mingus doubles Powell's fast left-hand line note for note.
+  track: sure-thing
+  concepts:
+  - walking-bass
+- id: debut-dlp3-ballads
+  source: debut-1953-dlp3
+  quote: an even greater feeling for ballads (Embraceable You)
+  why: The original notes heard Embraceable You as Powell's ballad statement.
+  track: embraceable-you
+  concepts:
+  - ballad
+- id: ulanov-wee-alto
+  source: ulanov-1954-liner
+  quote: Wee spurts across the opening track of this disc on the alto’s wings, and how his flights still absorb
+    the attention!
+  why: Ulanov puts Parker's alto at the centre of Wee.
+  track: wee
+- id: ulanov-wee-bud-max
+  source: ulanov-1954-liner
+  quote: Then come Bud and Max, in solos only they in all the jazz world could play
+  why: On Wee, Powell and Roach solo after the two horns.
+  track: wee
+- id: ulanov-hothouse-mingus
+  source: ulanov-1954-liner
+  quote: with Mingus steeping Hot in his poignant bass lines in a concluding solo of such size that nothing much
+    could — or does — come after.
+  why: Hot House closes with a long Mingus bass solo.
+  track: hot-house
+- id: ulanov-hothouse-carmen-laura
+  source: ulanov-1954-liner
+  quote: Dizzy quotes the opera Carmen and the pop tune Laura in his solo, suggesting as he does so the tune upon
+    the chords of which Hot House is based, What Is This Thing Called Love?
+  why: Listen for Carmen and Laura in Gillespie's Hot House solo; the tune borrows What Is This Thing Called Love's
+    chords.
+  track: hot-house
+  concepts:
+  - quotation
+  - contrafact
+- id: ulanov-tunisia-intro
+  source: ulanov-1954-liner
+  quote: In a spoken introduction, Diz offers a French version of the title of Tunisia that converts it into Tonight
+    in Tunis
+  why: Gillespie's spoken announcement before A Night in Tunisia is a pun.
+  track: a-night-in-tunisia
+- id: ulanov-tunisia-powell
+  source: ulanov-1954-liner
+  quote: Here, Bud puts together a piano solo of extraordinary precision, clear in every measure, cleanly articulated,
+    and swinging with something approaching passion
+  why: Ulanov singles out the clarity of Powell's Tunisia solo.
+  track: a-night-in-tunisia
+- id: ulanov-rhythm-section
+  source: ulanov-1954-liner
+  quote: how it moves behind and in front of the beat, or rather the various beats, Max and Mingus keep pushing
+    from bar to bar, from chorus to chorus, from performance to performance. For once, the guitar is not missed
+    in a rhythm section
+  why: Ulanov hears Roach and Mingus push the beat; there is no guitar.
+  concepts:
+  - rhythm-section
+  - pulse
+- id: downbeat53-tension
+  source: downbeat-1953-massey
+  page: p. 14
+  quote: To use an understatement, there was tension even before that between Bud and the horns.
+  why: Down Beat in 1953 heard tension between Powell and the horns in All the Things You Are.
+  track: all-the-things-you-are
+- id: downbeat53-kerry-dance
+  source: downbeat-1953-massey
+  page: p. 14
+  quote: The exhibitionism returns in Things, with Bird tossing in a Kerry Dance figure
+  why: Parker quotes The Kerry Dance in All the Things You Are.
+  track: all-the-things-you-are
+  concepts:
+  - quotation
+- id: downbeat53-perdido
+  source: downbeat-1953-massey
+  page: p. 14
+  quote: Perdido is marred by the hornmen’s tendency toward exhibitionism.
+  why: Down Beat in 1953 disliked the horns' showmanship on Perdido.
+  track: perdido
+- id: downbeat53-cherokee-max
+  source: downbeat-1953-massey
+  page: p. 14
+  quote: Max's solo on Cherokee builds like the Twelve Days of Christmas
+  why: Roach's Cherokee solo builds by adding on, like a cumulative song.
+  track: cherokee
+  concepts:
+  - melodic-drumming
+- id: downbeat53-trio
+  source: downbeat-1953-massey
+  page: p. 14
+  quote: Charlie Mingus and Max Roach are equal to the exacting task of keeping up with Bud’s unpredictable explorations.
+  why: 'The trio set: Mingus and Roach follow where Powell goes.'
+  concepts:
+  - rhythm-section
+- id: downbeat54-sustained
+  source: downbeat-1954-massey
+  page: p. 11
+  quote: Not only is the general level of performance more sustained than on volume one
+  why: Down Beat rated Vol. 3 (Wee, Hot House, Tunisia) more even than Vol. 1.
+- id: barris-trio-best
+  source: barris-1954-globe
+  quote: Dizzy and Parker were, on this concert, not at their best, in our opinion.
+  why: Toronto's own critic thought the horns were off form that night.
+- id: barris-meaningless
+  source: barris-1954-globe
+  quote: they play a lot of music that doesn’t really mean anything and only occasionally enliven it with something
+    worthwhile.
+  why: Barris heard much of the horn playing as empty.
+- id: foster-salt-peanuts
+  source: foster-1954-pilot
+  quote: Salt Peanuts, taken at a terrific tempo, is best, with altoist “Chan” taking flight, Gillespie rippling
+    and sharp, some inventive piano from Bud and a swing Max Roach drum solo.
+  why: A 1954 reviewer picks Salt Peanuts as the best of Vol. 1.
+  track: salt-peanuts
+- id: foster-things-corny
+  source: foster-1954-pilot
+  quote: All The Things is uneven with “Chan” and Diz just competent and even a little corny as they inject snatches
+    of Kerry Dancers and “Grand Canyon Suite” In their solos.
+  why: The horns quote The Kerry Dance and the Grand Canyon Suite in All the Things You Are.
+  track: all-the-things-you-are
+  concepts:
+  - quotation
+- id: foster-perdido-diz
+  source: foster-1954-pilot
+  quote: “Chan” gets off a good solo in Perdido but Diz doesn’t take things seriously and starts playing down to
+    the crowd.
+  why: 'Foster in 1954: a good Parker solo on Perdido, while Gillespie plays down to the crowd.'
+  track: perdido
+- id: smith-tunisia-diz
+  source: smith-1954-pilot
+  quote: Diz has never been in finer form; he races through blistering choruses, concluding with a solo on Night
+    which leaves little doubt as to what he means by referring to himself as a “hot” modern trumpeter.
+  why: Smith rates Gillespie's playing on Vol. 3 his finest.
+  track: a-night-in-tunisia
+- id: smith-cherokee-violence
+  source: smith-1954-pilot
+  quote: His playing ranges from the facile flavoring of Embraceable You to the happy violence of Cherokee
+  why: Smith hears Powell range from the facile flavoring of Embraceable You to the happy violence of Cherokee.
+  track: cherokee
+- id: coss-asides
+  source: coss-1956-liner
+  quote: Chan’s unusual amount of interpolations on Perdido; Chan blowing Bud off of his back on Things; Chan seemingly
+    furious on his early choruses of Peanuts as if he were scolding the clowning Gillespie
+  why: 'Coss hears asides on stage: Parker''s many quotes, pushing Powell off, scolding a clowning Gillespie.'
+  concepts:
+  - quotation
+- id: coss-worthy-constituent
+  source: coss-1956-liner
+  quote: whom he had announced before the tune as “my worthy constituent.” One can wonder if the use of that word
+    was deliberate or not.
+  why: Parker's spoken introduction of Gillespie before Salt Peanuts.
+  track: salt-peanuts
+- id: coss-no-zenith
+  source: coss-1956-liner
+  quote: These were no golden days of bop, this commemorates no zenith of a style, but it is eloquent music played
+    by five exceptional musicians
+  why: Coss did not call the concert bebop's peak.
+- id: garrigues-cliches
+  source: garrigues-1957-examiner
+  quote: 'There are cliches, true: cliches that, probably, none of the personnel would have blown in a formal recording
+    session.'
+  why: A 1957 reviewer hears concert habits that a studio date would not have.
+- id: gleason-magnificent
+  source: gleason-1957-chronicle
+  quote: Parker and Gillespie are really magnificent here. l wouldn’t be without this album.
+  why: Gleason in 1957 finds Parker and Gillespie magnificent on the record.
+- id: wiedemann-things-comping
+  source: wiedemann-1959-liner
+  quote: In All the Things You Are, the proceedings are notably hampered by Powell’s quite untypical, monotonously
+    wandering chord accompaniment, which seems to paralyze the other musicians, especially Roach.
+  why: Listen to Powell's comping behind the horns in All the Things You Are.
+  track: all-the-things-you-are
+  concepts:
+  - comping
+- id: wiedemann-things-powell-solo
+  source: wiedemann-1959-liner
+  quote: However, it is not until Powell starts his solo chorus that the rhythm section begins to move a bit.
+  why: The rhythm section picks up when Powell solos.
+  track: all-the-things-you-are
+  concepts:
+  - rhythm-section
+- id: wiedemann-52nd-street
+  source: wiedemann-1959-liner
+  quote: A bass solo is interrupted by the 8-bar conclusion, Gillespie is preparing a coda, but Chan cuts through
+    and the number ends with a short and frenetic 52nd Street Theme, Chan’s signature tune.
+  why: 52nd Street Theme follows straight on from All the Things You Are, cut in by Parker.
+  track: 52nd-street-theme
+- id: wiedemann-perdido
+  source: wiedemann-1959-liner
+  quote: Again, the piano solo is the most lively part of the number, as Powell warms up considerably during his
+    three choruses. The concluding chorus is played by trumpet and alto with a drum solo in the release.
+  why: On Perdido, Powell's three choruses, then Roach drums in the bridge of the last chorus.
+  track: perdido
+  concepts:
+  - bridge
+  - chorus
+- id: wiedemann-salt-peanuts
+  source: wiedemann-1959-liner
+  quote: once more Powell surpasses both in his solo, in spite of a slight uncertainty at the beginning of the second
+    of his four choruses. Finally, four brilliant drum choruses and a short conclusion.
+  why: 'Salt Peanuts: four Powell choruses, then four drum choruses.'
+  track: salt-peanuts
+  concepts:
+  - chorus
+- id: wiedemann-intermission
+  source: wiedemann-1959-liner
+  quote: It would seem that an intermission took place before the last three numbers. For these, the microphone
+    balance is considerably improved, so that the bass playing comes through clearly.
+  why: In Wee, Hot House and Tunisia, the bass is heard more clearly.
+- id: wiedemann-wee-allens-alley
+  source: wiedemann-1959-liner
+  quote: It is the Denzil Best tune originally known as Allen’s Alley and named for tenor player Allen Eager.
+  why: Wee is Denzil Best's Allen's Alley.
+  track: wee
+- id: wiedemann-wee-solos
+  source: wiedemann-1959-liner
+  quote: The following four solos are delivered with a tremendous authority, especially Chan’s, whose three choruses
+    are among his most striking at this tempo.
+  why: Wiedemann ranks Parker's three Wee choruses among his best at this tempo.
+  track: wee
+- id: wiedemann-hothouse-quotes
+  source: wiedemann-1959-liner
+  quote: Chan uses more quotes than customary, but it should be noted that they are integrated in the context to
+    a much higher degree than are Gillespie’s in his solo.
+  why: Compare how Parker and Gillespie fit quotations into their Hot House solos.
+  track: hot-house
+  concepts:
+  - quotation
+- id: wiedemann-hothouse-mingus
+  source: wiedemann-1959-liner
+  quote: then leave the microphone to Mingus, who solos with imagination and virtuosity during the last half of
+    this chorus, all of the 12th and three fourths of the 13th.
+  why: Mingus's Hot House solo starts inside the returning theme chorus.
+  track: hot-house
+  concepts:
+  - chorus
+- id: wiedemann-tunisia-break
+  source: wiedemann-1959-liner
+  quote: a 12-bar interlude with unison riffs, creating a rhythmic tension which is finally released by Chan’s equilibristic
+    break.
+  why: In Tunisia, the interlude builds tension and Parker's break releases it.
+  track: a-night-in-tunisia
+  concepts:
+  - break
+  - riff
+- id: wiedemann-tunisia-diz
+  source: wiedemann-1959-liner
+  quote: Gillespie’s three choruses are his most coherent and resourceful at this concert.
+  why: Wiedemann rates Gillespie's Tunisia solo his best of the night.
+  track: a-night-in-tunisia
+- id: wiedemann-tribute-past
+  source: wiedemann-1959-liner
+  quote: one feels that the music is a tribute to the past rather than an overture to that neo-bop movement which
+    started germinating shortly after this concert.
+  why: In about 1959, Wiedemann heard the concert as a look back, not forward.
+- id: demicheal62-dub-ghost
+  source: demicheal-1962-downbeat
+  quote: If one listens closely he can hear Mingus’ original All the Things solo faintly in the background of the
+    one dubbed in.
+  why: 'DeMicheal in 1962: on the dubbed issue, Mingus''s original solo is faintly audible behind the new one.'
+  track: all-the-things-you-are
+- id: demicheal62-diz-moods
+  source: demicheal-1962-downbeat
+  quote: Gillespie is by turn witty (Perdido), joyous (A Night in Tunisia), burning (Hot House).
+  why: Three Gillespie moods across three tracks.
+- id: demicheal62-powell
+  source: demicheal-1962-downbeat
+  quote: Powell is closest to Parker in consistent excellence, his richly harmonic, long-lined piano work sparkling.
+  why: DeMicheal ranks Powell second only to Parker on the quintet set.
+- id: wilson62-wee-powell
+  source: wilson-1962-hifi
+  quote: Powell rips through an amazing piano solo on Wee.
+  why: Wilson singles out Powell's Wee solo.
+  track: wee
+- id: wilson62-drums
+  source: wilson-1962-hifi
+  quote: Roach takes two of the most effectively fiery drum solos ever caught on records.
+  why: Wilson praises Roach's two drum solos on the quintet set.
+- id: demicheal64-mellowed
+  source: demicheal-1964-basics
+  page: p. 24
+  quote: The 1953 Massey Hall concert shows how Gillespie and Parker had mellowed during the years following their
+    first meeting on record.
+  why: Down Beat in 1964 heard a calmer Parker and Gillespie than on their 1940s records.
+- id: demicheal64-trio
+  source: demicheal-1964-basics
+  page: p. 40
+  quote: Though Powell's playing is not quite up to his work with the quintet at the concert, there are several
+    high points
+  why: Down Beat in 1964 rated Powell's trio set below his quintet playing.
+- id: ortiz-jazz-today-1957
+  source: ortiz-2013-massey
+  quote: '"This is music of conflict. From the outset, this is music of anger, frustration and violence."'
+  why: A 1957 Jazz Today review read the record as conflict.
+- id: ortiz-no-mention
+  source: ortiz-2013-massey
+  quote: In the few press notices about the concert, and the early record reviews, there's no mention to those circumstances.
+  why: 'Ortiz: early press notices and reviews do not mention the borrowed horn or the Parker-Gillespie feud.'

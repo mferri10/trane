@@ -1,0 +1,493 @@
+# Excerpts about Jazz in Silhouette (Sun Ra and His Arkestra, 1959). Every quote is verified against data/sources/<source>.txt.
+
+- id: szwed-notes-forecasts
+  source: szwed-1997-space
+  page: p. 167
+  quote: 'Elsewhere, the cover proclaims: "This is the sound of silhouettes, im­ages and forecasts of tomorrow disguised
+    as jazz."'
+  why: The original cover presents the music as forecasts of tomorrow disguised as jazz.
+- id: szwed-notes-think
+  source: szwed-1997-space
+  page: p. 167
+  quote: '"In tomorrow''s world, men will not need artificial instruments such as jets and space ships. In the world
+    of tomorrow, the new man will ''think'' the place he wants to go, then his mind will take him there."'
+  why: 'Szwed quotes the original sleeve notes: in tomorrow''s world the mind, not machines, will travel.'
+- id: szwed-major-statement
+  source: szwed-1997-space
+  page: p. 167
+  quote: Jazz in Silhouettewas a major statement by the Arkestra, helped by Hobart Dotson, an exceptional trumpet
+    player who later worked with Lionel Hampton and Charles Mingus. Dotson immediately brightened the ensemble sound.
+  why: Szwed credits trumpeter Hobart Dotson with a brighter ensemble sound on this record.
+- id: szwed-enlightenment-rhythms
+  source: szwed-1997-space
+  page: pp. 167-168
+  quote: '"Enlightenment," a space march he cowrote with Sonny, announced the band, first with loping figures like
+    some Disney ... cartoon theme, and then quickly transformed itself by turns into a hard bop anthem and a rhapsodic
+    theme, cut by cha-cha, march, and 4/4 swing rhythms, all of it accomplished without the melody repeating it­self.'
+  why: 'A map of Enlightenment: listen for the cha-cha, march and 4/4 swing sections, and no repeated melody.'
+  track: enlightenment
+  concepts:
+  - swing-feel
+- id: szwed-enlightenment-staple
+  source: szwed-1997-space
+  page: p. 168
+  quote: '"Enlightenment" became a nightly staple with the Arkestra for the next thirty-six years'
+  why: 'Szwed: the Arkestra played Enlightenment nightly for the next thirty-six years.'
+  track: enlightenment
+- id: szwed-aiethopia-ellington
+  source: szwed-1997-space
+  page: p. 169
+  quote: '"Ancient Aiethopia" calls up the spirit of Ellington''s programmatic statements on Africa like "Pyramid"
+    or "Menelik."'
+  why: Szwed ties Ancient Aiethopia to Ellington's Africa pieces such as Pyramid.
+  track: ancient-aiethopia
+- id: szwed-aiethopia-chord
+  source: szwed-1997-space
+  page: p. 169
+  quote: by means of the sim­plest of structures (a single chord and a crisp but subtly shifting "Latin tinge" rhythm
+    of bass, tom-toms, and timpani) the Arkestra is set free from the conventions of the pop song
+  why: One chord and a shifting Latin rhythm of bass, tom-toms and timpani carry the whole piece.
+  track: ancient-aiethopia
+  concepts:
+  - timpani
+- id: szwed-aiethopia-order
+  source: szwed-1997-space
+  page: p. 169
+  quote: Once the ensemble states the melody, two flutes begin to improvise collectively; a poised trumpet solo
+    by Dotson takes full advantage of the harmonic freedom which in a few years would be called modality; the piano
+    solos with the bass tones allowed to ring out rhythmically against the drums; musicians blow through mouthpieces
+    without their horns
+  why: 'The running order of Ancient Aiethopia: melody, two flutes together, Dotson, piano, bare mouthpieces.'
+  track: ancient-aiethopia
+  concepts:
+  - collective-improvisation
+  - modal
+- id: szwed-aiethopia-singers
+  source: szwed-1997-space
+  page: p. 169
+  quote: two singers intone words so softly and inde­pendently of each other that their parts cancel each other
+    out.
+  why: Listen for two singers so soft and independent that their parts cancel each other out.
+  track: ancient-aiethopia
+- id: szwed-aiethopia-direction
+  source: szwed-1997-space
+  page: p. 169
+  quote: As im­provised and open as it is, there is an inexorable sense of direction, a destiny about the piece.
+  why: Szwed hears a firm direction in this open piece.
+  track: ancient-aiethopia
+- id: szwed-hours-after
+  source: szwed-1997-space
+  page: pp. 169-170
+  quote: pieces as prophetic as these peculiarly coexist on the same record with slight ... compositions like "Hours
+    After," with a two-beat feel which alludes to the Erskine Hawkins band ("After Hours") of more than a decade
+    before.
+  why: Hours After looks back to the Erskine Hawkins band, with a two-beat feel.
+  track: hours-after
+- id: szwed-henderson-angel
+  source: szwed-1997-space
+  page: p. 57
+  quote: Fletcher was really part of an angelic thing. I wouldn't say he was a man. I wouldn't say Coleman Hawkins
+    was a man, because they did things men hadn't done, and hadn't done before.
+  why: 'Sun Ra, quoted by Szwed: Henderson and Coleman Hawkins did things men had not done before.'
+- id: szwed-henderson-esteem
+  source: szwed-1997-space
+  page: p. 57
+  quote: But Sonny held Henderson in the highest esteem for the rest of his life, praising him in almost every interview,
+    lecturing his own band about what Henderson represented.
+  why: Sun Ra held Henderson in the highest esteem for life and lectured his band about him.
+- id: szwed-dreams-sources
+  source: szwed-1997-space
+  page: p. 150
+  quote: But the sources for the dreams of music he had were Fletcher Henderson's "Soft Winds," "Moonrise on the
+    Lowlands," or "Shanghai Shuffle," or Duke Ellington's "Dust in the Desert," "Pyra­mid," "Moon Mist," "Perfume
+    Suite," or "Magenta Haze,"
+  why: Szwed names the Henderson and Ellington pieces that were the sources of Sun Ra's musical dreams.
+- id: szwed-dameron
+  source: szwed-1997-space
+  page: p. 150
+  quote: He knew how to use bebop conventions, and used them effec­tively-some of his recordings from the late fifties
+    compare favorably with Tadd Dameron's efforts to orchestrate bop lines for big bands.
+  why: Sun Ra scored bop lines for a big band, as Tadd Dameron did.
+- id: szwed-ellington-backstage
+  source: szwed-1997-space
+  page: p. 35
+  quote: Once when Duke Ellington was in town, Sonny took his book of arrangements backstage to show him. They talked
+    for over an hour, Ellington gracious and regal in his black silk dressing gown.
+  why: Sun Ra once took his book of arrangements backstage to Ellington; they talked for over an hour.
+- id: szwed-ellington-dissonance
+  source: szwed-1997-space
+  page: p. 35
+  quote: He saw that Ellington also used dissonance in his writing, only it never seemed dissonant.
+  why: In Ellington's arrangements Sun Ra saw dissonance that never seemed dissonant.
+- id: szwed-ellington-composition
+  source: szwed-1997-space
+  page: p. 123
+  quote: It was a process of composition comparable to Duke Ellington's, with the band serving as the leader's instrument.
+  why: 'Szwed compares Sun Ra''s way of composing to Ellington''s: the band was the leader''s instrument.'
+- id: szwed-like-ellington-sound
+  source: szwed-1997-space
+  page: p. 49
+  quote: Like Duke Ellington, Sonny felt that each musician should play in a manner true to himself, and he should
+    sound like no one else.
+  why: Sun Ra, like Ellington, wanted each player's own sound in the band.
+- id: szwed-jungle-titles
+  source: szwed-1997-space
+  page: p. 125
+  quote: his compositions which referred to Egypt, Africa, and the ancient world sought an exotic change of place
+    ... as did Duke Ellington's in his "jungle" phase)
+  why: Titles such as Ancient Aiethopia sought a change of place, Szwed says, like Ellington's jungle pieces.
+  track: ancient-aiethopia
+- id: szwed-cry-of-jazz
+  source: szwed-1997-space
+  page: p. 162
+  quote: concluding with Sun Ra, who the narrator says combines "bebop melody, Duke Ellington, and Thelonious Monk."
+  why: The film The Cry of Jazz heard bebop, Ellington and Monk in Sun Ra.
+- id: szwed-transcribed
+  source: szwed-1997-space
+  page: p. 144
+  quote: maybe some classic swing tunes which Sonny had transcribed from records by Jimmy Lunceford, Fletcher Henderson,
+    or Duke Ellington
+  why: Lucious Randolph recalled the late-1950s band playing some swing tunes Sun Ra transcribed from records.
+- id: litweiler-hardbop
+  source: litweiler-1984-freedom
+  page: p. 142
+  quote: Sun Ra's composing in the Arkestra's earliest albums sounds very hard boppish—kin to the kinds of music
+    the Art Blakey and Horace Silver groups were playing in the mid-fifties, but for a larger and more exotic ensemble.
+  why: Litweiler hears the early Arkestra as hard bop for a larger band.
+- id: litweiler-baritones
+  source: litweiler-1984-freedom
+  page: p. 142
+  quote: Ra loved the sound of the baritone sax so much that for several years he kept a second baritonist, Charles
+    Davis, in the Arkestra.
+  why: Sun Ra loved the baritone sax enough to keep a second baritonist, Charles Davis, for years.
+- id: litweiler-enlightenment
+  source: litweiler-1984-freedom
+  page: p. 142
+  quote: '"Enlightenment" is a long string of unrelated, sentimental pop tunes, beginning with a world-weary "Black
+    Orpheus"- like theme on baritones'
+  why: Litweiler hears Enlightenment as a chain of unrelated tunes, opening on the baritones.
+  track: enlightenment
+- id: litweiler-saturn-intro
+  source: litweiler-1984-freedom
+  page: p. 142
+  quote: the fine, twisted Parker-like introduction to "Saturn" has nothing to do with the riff theme.
+  why: Saturn's introduction and its riff theme are two separate things.
+  track: saturn
+  concepts:
+  - riff
+- id: litweiler-aiethopia-parade
+  source: litweiler-1984-freedom
+  page: p. 142
+  quote: In "Ancient Aiethopia" the stately percussion throb as Ra and then the baritones parade in like noblemen
+    in review; flutes chirp over scratching and throbbing percussion that becomes insistent and yields a tympani
+    passage
+  why: 'Litweiler''s order: percussion, Ra, the baritones, flutes, then a timpani passage.'
+  track: ancient-aiethopia
+  concepts:
+  - timpani
+- id: litweiler-aiethopia-dotson
+  source: litweiler-1984-freedom
+  page: p. 142
+  quote: the warm, rich, low trumpet tones of Hobart Dotson are heard in a modal solo which gives way to Ra’s piano
+    thunder; between percussion passages, singers improvise low melodies in unknown languages.
+  why: Dotson's low modal trumpet, then Sun Ra's piano, then wordless singers.
+  track: ancient-aiethopia
+  concepts:
+  - modal
+- id: litweiler-aiethopia-end
+  source: litweiler-1984-freedom
+  page: p. 142
+  quote: All these strange textures and wondrous colors conclude, unfortunately, with a conventional Latin riff
+  why: Litweiler regrets the Latin riff that ends Ancient Aiethopia.
+  track: ancient-aiethopia
+  concepts:
+  - riff
+- id: jost-hardbop-ellington
+  source: jost-1974-freejazz
+  page: p. 184
+  quote: Sun Ra’s orchestra played what can be called at best a relatively unconventional variety of hard bop with
+    Ellington influences that add a certain element of timelessness.
+  why: 'Jost on the 1956-57 albums Sun Song and Sound of Joy: unconventional hard bop with Ellington influences.'
+- id: jost-saturn-intro
+  source: jost-1974-freejazz
+  page: p. 184
+  quote: Over a simple ostinato pattern in the piano, there is an unusually angular 7-bar melody with a range of
+    more than two octaves, whose tonal relationships are heavily veiled and at some points completely cancelled.
+  why: 'Jost on Saturn''s introduction, from an earlier recording: piano ostinato, angular seven-bar line.'
+  track: saturn
+  concepts:
+  - vamp
+- id: jost-ellington-method
+  source: jost-1974-freejazz
+  page: p. 190
+  quote: Both know their players’ style characteristics and musical capabilities from years of contact with them,
+    and both do not write far their orchestras but compose with them.
+  why: 'Jost: Sun Ra and Ellington both composed with their players, not just for them.'
+- id: campbell-no-review
+  source: campbell-2026-chicago
+  page: Sun57
+  quote: As for Jazz in Silhouette, it didn't get one single review in the jazz press. Its importance wasn't understood
+    until it was reissued by Impulse 15 years later.
+  why: No jazz paper reviewed it; its importance was understood only after the Impulse reissue fifteen years later.
+- id: campbell-old-new
+  source: campbell-2026-chicago
+  page: Sun57
+  quote: Jazz in Silhouette carefully balances the old and the new.
+  why: 'Campbell''s one-line verdict: the record holds old and new together.'
+- id: campbell-hours-after
+  source: campbell-2026-chicago
+  page: Sun57
+  quote: It's often considered to be a soul-funk number a la Horace Silver. Horace Silver, huh? Try Erskine Hawkins.
+  why: Campbell hears Hours After as Erskine Hawkins swing, not Horace Silver funk.
+  track: hours-after
+- id: campbell-processional
+  source: campbell-2026-chicago
+  page: Sun57
+  quote: he wrote a processional to commemorate it, normally a 4 or 5-minute piece performed with lots of percussion
+    and maybe a flute solo. On this occasion Jim Herndon wasn't available, and the percussion couldn't be quite
+    as heavy as usual.
+  why: Ancient Aiethopia is a processional, normally four or five minutes; here the percussion was lighter than
+    usual.
+  track: ancient-aiethopia
+- id: campbell-ankhaton
+  source: campbell-2026-chicago
+  page: Sun57
+  quote: '"Ankhaton" may have been left off Jazz in Silhouette because the string of solos format was already employed
+    on "Blues at Midnight."'
+  why: Blues at Midnight is the record's string of solos.
+  track: blues-at-midnight
+- id: campbell-stereo
+  source: campbell-2026-chicago
+  page: Sun57
+  quote: Although the session was recorded in stereo, all issues except the Evidence CD are in mono!
+  why: 'Which copy you hear matters: only the Evidence CD is in stereo.'
+- id: campbell-impulse-fade
+  source: campbell-2026-chicago
+  page: Sun57
+  quote: Impulse faded the theme statement at the end of “Blues at Midnight”
+  why: On the Impulse issue, the closing theme of Blues at Midnight is faded out.
+  track: blues-at-midnight
+  concepts:
+  - head
+- id: campbell-bracketed
+  source: campbell-2026-chicago
+  page: Sun56
+  quote: The Jazz in Silhouette session was neatly bracketed between John Coltrane's semi-legendary meeting with
+    Sun Ra, which took place in early February, and the second session for Miles Davis's Kind of Blue album, which
+    took place in April.
+  why: The date places the record beside Kind of Blue in time.
+- id: campbell-unknown-lp
+  source: campbell-2026-chicago
+  page: Sun58
+  quote: Sunny and Alton hoped that Jazz in Silhouette would make the Arkestra famous. Instead, it became the great
+    unknown jazz LP.
+  why: The record made no name for the band in 1959.
+- id: wuethrich-velvet
+  source: wuethrich-2003-silhouette
+  quote: The rhythm section plays in a brisk 4/4 while the rest of the ensemble deftly navigates an arrangement
+    that seems intent on creating confusion with irregular accents and off-balance phrases.
+  why: In Velvet, hear steady 4/4 underneath and off-balance accents in the horns.
+  track: velvet
+  concepts:
+  - swing-feel
+  - rhythm-section
+- id: wuethrich-saturn
+  source: wuethrich-2003-silhouette
+  quote: On “Saturn” he subtly blends the abstract melody and rapid propulsion of bebop with more conventional big
+    band themes without sacrificing the essential character of either.
+  why: Saturn mixes bebop lines with older big-band themes.
+  track: saturn
+- id: wuethrich-aiethopia-pulse
+  source: wuethrich-2003-silhouette
+  quote: Here, Boykins' bass, the floor toms and Ra’s left hand set up an interlocking pulse. Ominous brass figures
+    and a percussive flute solo follow, then Dotson builds a penetrating solo on the prevailing mood of mystery
+    and distance.
+  why: Bass, floor toms and piano left hand lock into one pulse under Ancient Aiethopia.
+  track: ancient-aiethopia
+  concepts:
+  - pulse
+- id: wuethrich-ellington
+  source: wuethrich-2003-silhouette
+  quote: Ra’s Arkestra swings intricate big band charts worthy of Ellington, never forgetting their blues roots.
+  why: A reviewer of the CD reissue hears Ellington-class charts here.
+- id: wuethrich-hours-after
+  source: wuethrich-2003-silhouette
+  quote: Hobart Dotson extemporize with grace and wit on the two-beat gospel number “Hours After”.
+  why: Dotson improvises with grace and wit on Hours After, a two-beat gospel number.
+  track: hours-after
+- id: gamble-strict-tempo
+  source: jazzjournal-2022-silhouette
+  quote: Those who have constantly dismissed the leader as a charlatan and a purveyor of non-jazz elements at points
+    in his career will probably be startled by the strict tempo experience of Enlightenment
+  why: Enlightenment keeps a strict tempo, against the image of Sun Ra as a charlatan.
+  track: enlightenment
+- id: gamble-1940s
+  source: jazzjournal-2022-silhouette
+  quote: Ra famously supplied arrangements for the ailing Fletcher Henderson after the war and it should be noted
+    that a couple of the charts he wrote for this version of his mini big band would not have sounded out of place
+    in the 1940s.
+  why: Gamble hears 1940s big-band writing in some of these charts.
+- id: gamble-dotson
+  source: jazzjournal-2022-silhouette
+  quote: the relatively forgotten Hobart Dotson delivers trumpet features of a quality matching his illustrious
+    colleagues, varying from open horn to muted.
+  why: Listen for Dotson on open and muted trumpet.
+- id: gamble-band-instrument
+  source: jazzjournal-2022-silhouette
+  quote: Like Ellington, his true instrument was his band
+  why: 'The Ellington comparison again: the band was Sun Ra''s instrument.'
+- id: evensmo-solos
+  source: evensmo-2026-gilmore
+  page: p. 7
+  quote: Some very interesting JG items can be found here. Foremo st is a new, faster and longer version of “Blues
+    …”. Then a colourful solo on “Saturn” and fine swinging “Velvet”, “Horoscope” and “Images”.
+  why: Evensmo puts Gilmore's longer, faster Blues first, then his Saturn solo; Velvet, Horoscope and Images swing.
+- id: evensmo-carney
+  source: evensmo-2026-gilmore
+  page: p. 7
+  quote: But he might have been thinking similarly to Harry Carney; Duke was the safest place to make a living.
+    So was Sun Ra.
+  why: Evensmo compares Gilmore's life in the Arkestra with Carney's in Ellington's band.
+- id: planer-velvet
+  source: planer-nd-silhouette
+  quote: The latter title comes off like a confused version of "Jeepers Creepers" as Hobart Dotson (trumpet) prominently
+    displays his unquestionable tonality.
+  why: Velvet sounds like a bent Jeepers Creepers, with Dotson's trumpet in front.
+  track: velvet
+- id: planer-blues
+  source: planer-nd-silhouette
+  quote: '"Blues at Midnight" is another expansive (nearly 12 minutes) outing that, by contrast, is for the soloists
+    rather than full ensemble.'
+  why: Blues at Midnight is a soloists' piece, not an ensemble one.
+  track: blues-at-midnight
+  concepts:
+  - blues
+- id: planer-dialogue
+  source: planer-nd-silhouette
+  quote: Equally significant is the running dialogue Ra maintains during other musicians' leads, directing the ebb
+    and flow with an uncanny fusion of melody and rhythm.
+  why: 'Listen to Sun Ra''s piano behind the soloists: it steers them.'
+  track: blues-at-midnight
+  concepts:
+  - comping
+- id: fleming-boykins
+  source: jazztimes-2022-cornucopia
+  quote: Ra’s piano is a dexterous table-setter on “Blues at Midnight,” with Ronnie Boykins’ bass being the number’s
+    real driver.
+  why: 'On Blues at Midnight, follow Boykins''s bass: it drives the piece.'
+  track: blues-at-midnight
+  concepts:
+  - walking-bass
+- id: fleming-saturn
+  source: jazztimes-2022-cornucopia
+  quote: A coil of smart, urban funk starts “Saturn,” as if the planet is cutting through a city alley, knowing
+    where the best shortcuts are.
+  why: A listener's image for the opening of Saturn.
+  track: saturn
+- id: fleming-baritones
+  source: jazztimes-2022-cornucopia
+  quote: Twenty percent of the musicians on the record—so, two players—are baritone saxophonists, Pat Patrick and
+    Charles Davis (both of whom also contribute percussion).
+  why: Two of the ten players are baritone saxophonists.
+- id: fleming-ellington
+  source: jazztimes-2022-cornucopia
+  quote: The idea that Ra is somehow “weird”—with the name, the album cover art, the persona—can deflect from the
+    reality that he’s every bit as much about the music as a Duke Ellington was.
+  why: Fleming puts Sun Ra's seriousness on Ellington's level.
+- id: mitchell-enlightenment
+  source: mitchell-2013-silhouette
+  quote: Written by trumpeter Hobart Dotson, here it lopes along rather bluesily, before counter melodies and the
+    walking bass pick things up. Even moments of Latin 'cha cha cha's are thrown in the mix
+  why: 'Enlightenment: a bluesy lope, then counter-melodies and walking bass, then cha-cha.'
+  track: enlightenment
+  concepts:
+  - walking-bass
+- id: mitchell-images
+  source: mitchell-2013-silhouette
+  quote: My re-issue LP starts with "Images," Ra's shimmering cocktail piano soon making way for a swinging, minor
+    key tune which the whole Arkestra fully gets behind.
+  why: Images opens on solo piano, then the band enters on a swinging minor tune.
+  track: images
+- id: may-swing-masterpiece
+  source: may-2022-afrofuturist
+  quote: Nowhere is his grasp of the tradition clearer than on the swing-based masterpiece Jazz In Silhouette—the
+    provenance of which, bar one track, would elude any Blindfold Test participant
+  why: 'May: bar one track, a blindfold listener would not guess this swing-based record is Sun Ra''s.'
+- id: sentinel-horoscope
+  source: sentinel-1992-sunra
+  quote: Jazz in Silhouette, from 1958, has plenty of big-band moments, such as “Horoscope,” with its bright, bubbly
+    horns and the joyous interplay be-tween Gilmore with his warm, woodsy tone and the ebullient Hobart Dotson on
+    trumpet.
+  why: 'Horoscope: listen for Gilmore''s tenor against Dotson''s trumpet.'
+  track: horoscope
+- id: sentinel-saturn
+  source: sentinel-1992-sunra
+  quote: “Saturn” isn’t as extraterrestrial as its title, but some unusual harmonic movement and the terse statements
+    by the baritone sax point the way toward future explorations.
+  why: In Saturn, listen for the short baritone sax statements.
+  track: saturn
+- id: sentinel-aiethopia
+  source: sentinel-1992-sunra
+  quote: At the climax, Sun Ra’s left hand sends chords rumbling while his right hand does a sort of pyramid climb.
+    Temple bells begin to ring, and voices chant in priestly fashion.
+  why: 'The climax of Ancient Aiethopia: piano rumble, bells, then chanting voices.'
+  track: ancient-aiethopia
+- id: coleman-masterpiece
+  source: coleman-2022-sundays
+  page: p. 427
+  quote: This universally acclaimed masterpiece is the pinnacle of Ra’s Chi -cago era, at once totally typical of
+    his output of the 1950s and also the most original and avant-garde manifestation of it.
+  why: Coleman hears the record as both typical of 1950s Sun Ra and his most advanced.
+- id: coleman-horoscope-images
+  source: coleman-2022-sundays
+  page: p. 427
+  quote: The hard-driving “Horoscope” and the swinging “Im -ages” stand in stark yet fitting contrast to the African
+    soundscape of “ Ancient Aiethiopia.”
+  why: Coleman sets the swinging Horoscope and Images against Ancient Aiethopia.
+- id: coleman-enlightenment-later
+  source: coleman-2022-sundays
+  page: p. 131
+  quote: But by 1969, Sun Ra had abandoned Dotson’s counter-melodies and added typi -cally Saturnalian lyrics.
+  why: By 1969 Sun Ra had dropped Dotson's counter-melodies from Enlightenment and added lyrics.
+  track: enlightenment
+- id: chase-aiethopia
+  source: chase-2019-freejazz
+  page: p. 2
+  quote: One of Sun Ra's first ceremonial, processional pieces. For the first time, Sun Ra's sidemen are exploring
+    the new ideas that he had used in solos earlier.
+  why: 'Chase: in Ancient Aiethopia the sidemen, not only Sun Ra, try the new ideas.'
+  track: ancient-aiethopia
+- id: chase-aiethopia-solos
+  source: chase-2019-freejazz
+  page: pp. 2-3
+  quote: A modal flute duet becomes more gestural and pointillistic, followed by Hobart Dotson's modal/chromatic
+    trumpet solo. Sun Ra's piano solo goes quickly from conventional chords to rumbling bass clusters and dissonant
+    sonorities, followed by a trio for ... detached alto sax and trumpet mouthpieces and guiro, then chanting by
+    members of the band.
+  why: 'Chase''s order: flute duet, Dotson, piano clusters, mouthpieces and guiro, chant.'
+  track: ancient-aiethopia
+  concepts:
+  - modal
+- id: lock-big-bands
+  source: lock-1999-blutopia
+  page: p. 24
+  quote: in particular, he drew on the repertoire of his idol, Fletcher Henderson (with whom he had worked briefly
+    in Chicago in 194647)
+  why: Henderson was Sun Ra's idol; later the Arkestra played his charts.
+- id: lock-natural-beauty
+  source: lock-1999-blutopia
+  page: p. 24
+  quote: Ra told Tam Fiofori in 1970 that the early big bands he'd heard as a teenager represented "truly natural
+    Black beauty,"
+  why: Sun Ra in 1970 on the big bands he heard as a teenager.
+- id: deveaux-henderson
+  source: deveaux-2009-jazz
+  page: p. 428
+  quote: In 1946, he worked with a rhythm and blues band before hiring on for a year as pianist for Fletcher Henderson—an
+    important association that grounded him in the big-band tradition.
+  why: A year as Henderson's pianist grounded Sun Ra in the big-band tradition.
+- id: deveaux-highlights
+  source: deveaux-2009-jazz
+  page: p. 429
+  quote: Highlights among his dozens of albums are Jazz in Silhouette
+  why: A standard jazz textbook names this record first among Sun Ra's highlights.

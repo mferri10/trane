@@ -1,0 +1,452 @@
+# Excerpts about Our Man in Jazz (Sonny Rollins, 1962). Every quote is verified against data/sources/<source>.txt.
+
+- id: levy-spoken-dialogue
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: Our Man in Jazz sounded more like spoken dialogue than anything Sonny had ever recorded, with pregnant
+    pauses, interruptions, and a kind of rhythmic punctuation.
+  why: 'Levy hears the record as talk: pauses, interruptions, punctuation.'
+  concepts:
+  - space
+- id: levy-oleo-gallop
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: they played a twenty-five-and-a-half-minute “Oleo,” ... with Sonny playing in and out of metronomic time,
+    shifting tempo from a brisk gallop to half-time, growling, playing multiphonics, then superimposing a blues
+    onto a rhythm changes.
+  why: 'A checklist for Oleo: tempo shifts, half-time, growls, multiphonics, a blues laid over rhythm changes.'
+  track: oleo
+  concepts:
+  - rhythm-changes
+  - blues
+  - pulse
+- id: levy-logical-music
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: He referred to it not as “improvised music,” he wrote, but as “Logical Music.” The “format of composition”
+    was essentially a round-robin of conversations in duo, with a third and fourth voice entering to create a “dissonance”
+    that advanced the musical discourse.
+  why: 'Rollins''s own plan for the band: duos, with a third and fourth voice entering.'
+  concepts:
+  - collective-improvisation
+- id: levy-heroes-deviation
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: '“My heroes usually played a song without any deviation,” Sonny later told saxophonist Jon Irabagon, adding:
+    “The spirit of the way Charlie Parker played suggested freedom. ... It is trying to push the tradition forward
+    and still be in the tradition.”'
+  why: 'Rollins, later: Parker''s spirit suggested freedom, pushed forward inside the tradition.'
+- id: levy-higgins-minds
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: And Sonny’s band had to master “the reading of minds,” recalled Billy Higgins, Sonny being “one of the
+    most rhythmically original players… you can’t take anything for granted playing with him.”
+  why: 'Higgins on playing behind Rollins: nothing could be taken for granted.'
+  concepts:
+  - rhythm-section
+- id: levy-higgins-plan
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: “Billy had a grasp of the big picture,” Sonny said. “It wasn’t just about what was happening here in the
+    song or there in the song. He seemed to have that understanding of where the whole thing should be
+  why: 'Rollins on Higgins: a drummer who heard the shape of the whole piece.'
+  concepts:
+  - rhythm-section
+- id: levy-doxy-medley
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: a version of Sonny’s “Doxy” that segued into Gershwin’s “Love Walked In,” with a cadenza by Sonny in the
+    middle that quoted “Someone to Watch over Me,” culminating in a bluesy take on Chopin’s “Funeral March,”
+  why: 'Levy, from the Gate tapes: Doxy ran into other songs, a cadenza, and quotations.'
+  concepts:
+  - quotation
+- id: levy-edits
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: They cut about forty seconds from “Doxy” to fit it on side two. ... To round out the album, “Dearly Beloved”
+    was edited down from eighteen minutes to eight.
+  why: The issued Doxy and Dearly Beloved are edits of longer performances.
+  track: dearly-beloved
+  concepts:
+  - splice
+- id: levy-welding
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: Pete Welding gave it three stars in Down Beat, Sonny’s worst review in a decade. “Much of it is just plain
+    boring,” he wrote. “It just goes on and on.”
+  why: 'Down Beat''s verdict on the record: three stars and ''just plain boring''.'
+- id: levy-avakian-liner
+  source: levy-2022-colossus
+  page: ch. 24, note 218
+  quote: As Avakian wrote in the liner notes, “Harmonies, as well as rhythms and the normal bar-by-bar construction
+    of a composition, are altered on the spot in a fascinating demonstration of collective improvisation by four
+    sensitively attuned musicians.”
+  why: 'The producer''s sleeve note: harmony, rhythm and bar structure altered on the spot.'
+  concepts:
+  - collective-improvisation
+- id: levy-avakian-memo
+  source: levy-2022-colossus
+  page: ch. 25
+  quote: There was more than enough “material in the can that could be used, but should not be if it can be avoided,”
+    Avakian wrote in an internal RCA memo, “as all the good things are very long and very difficult to cut without
+    doing violence to the music.”
+  why: '''Avakian''s RCA memo: the best material was very long and hard to cut without harming the music.'''
+  concepts:
+  - splice
+- id: levy-3injazz
+  source: levy-2022-colossus
+  page: ch. 25
+  quote: On February 20, Sonny recorded “You Are My Lucky Star,” “I Could Write a Book,” and “There Will Never Be
+    Another You.” ... In an uncharacteristic show of restraint, the first two tracks were under four minutes; “Another
+    You” was under six.
+  why: The three studio tracks of February 1963 are short by this band's standard.
+- id: nisenson-oleo-free
+  source: nisenson-2000-opensky
+  page: p. 159
+  quote: It is literally free jazz; that is, there seems to be nothing taken for granted. Sonny plays both within
+    and without the chord changes; tempos change; shifting and contrasting moods blend.
+  why: 'Nisenson on Oleo: inside and outside the changes, with shifting tempos.'
+  track: oleo
+  concepts:
+  - inside
+  - out
+- id: nisenson-oleo-escalator
+  source: nisenson-2000-opensky
+  page: p. 159
+  quote: Midway through his solo comes that medium-funky blues, while the rhythm section continues at the same fast
+    tempo. ... When the rhythm section finally slows down and plays at the same tempo as Sonny, the listener feels
+    an almost visceral lessening of tension.
+  why: In Oleo Rollins slows to a blues while the band stays fast, then the band follows.
+  track: oleo
+  concepts:
+  - blues
+  - pulse
+- id: nisenson-cherry-bass
+  source: nisenson-2000-opensky
+  page: p. 159
+  quote: in the middle of Don Cherry’s “Oleo” solo, Higgins drops out and Cherry plays with only the bass
+  why: 'A moment to find in Oleo: Cherry with bass alone, drums out.'
+  track: oleo
+  concepts:
+  - rhythm-section
+- id: nisenson-dearly-zenith
+  source: nisenson-2000-opensky
+  page: p. 160
+  quote: Their interplay reaches its zenith on “Dearly Beloved.” There seem to be absolutely no ground rules for
+    this piece. The two horns constantly either duet or back the other up.
+  why: '''On Dearly Beloved the two horns constantly either duet or back each other up.'''
+  track: dearly-beloved
+  concepts:
+  - collective-improvisation
+- id: nisenson-bugle
+  source: nisenson-2000-opensky
+  page: p. 160
+  quote: There are some laugh-out-loud moments, as when Sonny suddenly breaks into a bugle call and Higgins breaks
+    into a martial drill.
+  why: 'Humour on the record: a bugle call answered by a martial drum drill.'
+  concepts:
+  - quotation
+- id: nisenson-tenuous
+  source: nisenson-2000-opensky
+  page: p. 160
+  quote: At times there seems to be only the thinnest and most tenuous connection between what he is playing and
+    what the rhythm section is doing.
+  why: '''Nisenson: at times Rollins''s line keeps only a thin, tenuous link to the rhythm section.'''
+  concepts:
+  - pulse
+- id: nisenson-studio-harmony
+  source: nisenson-2000-opensky
+  page: p. 160
+  quote: Most of the solos virtually abandon the harmonic structure altogether.
+  why: '''Nisenson on the studio standards: most solos virtually abandon the harmonic structure.'''
+  concepts:
+  - out
+- id: nisenson-higgins-williams
+  source: nisenson-2000-opensky
+  page: '''p. 161'''
+  quote: Higgins takes a solo and proves that the great drummer Tony Williams ... must have listened very closely
+    to both his accompaniment and his solo style
+  why: '''Nisenson: Higgins''s solos here suggest Tony Williams listened closely to his drumming.'''
+  concepts:
+  - melodic-drumming
+- id: nisenson-horizontal
+  source: nisenson-2000-opensky
+  page: p. 161
+  quote: Its emphasis on horizontal rather than vertical structure was where Sonny had been heading since the mid-1950s.
+  why: Nisenson places the record on Rollins's own line since the mid-1950s.
+  concepts:
+  - thematic-improvisation
+- id: nisenson-rollins-sideways
+  source: nisenson-2000-opensky
+  page: p. 157
+  quote: It was really just another step, not necessarily up or down, but just sideways, just another avenue, another
+    change in the things I was trying to do in order to express myself. ... I had practiced with Ornette years before.
+  why: '''Rollins calls the new band a sideways step and says he had practised with Ornette years before.'''
+- id: nisenson-rollins-phrases
+  source: nisenson-2000-opensky
+  page: p. 158
+  quote: When we were playing in the free style, or whatever you want to call it, we didn’t play, say, a chord progression
+    like C, F, G, C. What we played was phrases. Within those phrases there was the essence of the chord. ... So
+    whatever phrase I would play had its own inner logic.
+  why: Rollins explains how he kept harmony inside each phrase without following the chords.
+  concepts:
+  - changes
+- id: nisenson-rollins-forgot
+  source: nisenson-2000-opensky
+  page: p. 158
+  quote: After a while, after three or four nights, we sort of forgot about it, and played more naturally.
+  why: Rollins on being recorded every night at the Gate.
+- id: rosenthal-rooted
+  source: rosenthal-1992-hardbop
+  page: p. 153
+  quote: Despite what one might have expected, the group is certainly rooted in hard bop. Rollins sounds like his
+    former self, and both Cherry and Higgins had extensive modern-jazz credentials. Yet the record leaves one feeling
+    that everything eccentric, original, and exploratory in Rollins's post-1955 production was here taken to its
+    logical consequences.
+  why: 'Rosenthal: rooted in hard bop, with Rollins''s eccentricities taken to their end.'
+- id: rosenthal-oleo-opens
+  source: rosenthal-1992-hardbop
+  page: p. 153
+  quote: A tune like "Oleo," which occupies an entire side, opens with an up-tempo cascade of tumbling phrases interspersed
+    with deep-funk figures and half-time passages. Cherry follows Rollins's lead with sensitive obbligatos that
+    sometimes build into simultaneous improvisations.
+  why: 'How Oleo opens: fast tumbling phrases, half-time passages, Cherry answering behind.'
+  track: oleo
+  concepts:
+  - collective-improvisation
+- id: rosenthal-oleo-halfway
+  source: rosenthal-1992-hardbop
+  page: p. 153
+  quote: About halfway through this cut, a descending, Ornettishly bluesy secondary theme is introduced, eventually
+    kicking off another Rollins solo that turns what had been a breakneck chase into a laid-back medium tempo. Higgins
+    follows the sax's lead till it eases into a loping duet with Cherry's mournful riffs.
+  why: 'Near Oleo''s middle: a bluesy second theme, then the tempo drops to medium.'
+  track: oleo
+  concepts:
+  - blues
+  - pulse
+- id: rosenthal-pointless
+  source: rosenthal-1992-hardbop
+  page: p. 154
+  quote: The side stands, however, both as a sign of Ornette's intensely magnetic attraction and as an indication
+    of how pointless the bebop versus free-jazz controversy was essentially. Rollins, Cherry, and Higgins could
+    and did play in both modes
+  why: 'Rosenthal: this band played both bebop and free, so the quarrel was empty.'
+- id: rosenthal-higgins
+  source: rosenthal-1992-hardbop
+  page: p. 155
+  quote: Like Our Man in Jazz, it benefits enormously from Higgins's relaxation, his rattling commentaries on the
+    solos, his kaleidoscopic accents and cross rhythms.
+  why: 'What to hear in Higgins: relaxed time, comments on the solos, cross rhythms.'
+  concepts:
+  - rhythm-section
+- id: litweiler-oleo
+  source: litweiler-1984-freedom
+  page: p. 127
+  quote: In place of his former close dramatic organization, Rollins was now inclined to very long, free-form fancies,
+    swaggering and impetuous. “Oleo” begins very fast, and as Rollins solos, Cherry engages in passing duet with
+    or commentary on his lines; Rollins’s sense of chord changes is eventually obliterated until he turns the performance
+    into a blues.
+  why: Litweiler traces Oleo from a very fast start to a blues, Cherry commenting.
+  track: oleo
+  concepts:
+  - changes
+  - blues
+- id: litweiler-rhythm
+  source: litweiler-1984-freedom
+  page: p. 128
+  quote: the rhythm section accompanies in four, drops out, breaks rhythm, halves and doubles time, as the outside
+    groups of the day were beginning to do. If Rollins’s playing with this group seems dry, staccato to an extreme,
+    the lyricism of Cherry’s soloing provides fine relief
+  why: The rhythm section on Oleo drops out, halves and doubles time.
+  track: oleo
+  concepts:
+  - rhythm-section
+  - double-time
+- id: litweiler-medley
+  source: litweiler-1984-freedom
+  page: p. 128
+  quote: What developed from Rollins’s ideas with this quartet was not Coleman-like Freedom but the free-association
+    medley form that he continues to offer right to the present.
+  why: '''Litweiler: what grew from this quartet was Rollins''s free-association medley, not Coleman-like freedom.'''
+  concepts:
+  - quotation
+- id: jost-opposite-path
+  source: jost-1974-freejazz
+  page: p. 139
+  quote: 'Coleman is consistent in eliminating the bonds of functional harmony and divisions into bar-patterns.
+    But he holds fast to what could be called the traditional superstructure: the schematic order of theme, solo
+    improvisation and theme, with the tempo remaining constant. Rollins takes the opposite path.'
+  why: 'Jost: Coleman freed the harmony and kept the form; Rollins did the reverse.'
+  concepts:
+  - head
+  - changes
+- id: jost-open-form
+  source: jost-1974-freejazz
+  page: p. 139
+  quote: While the inner structures of his music, their melodic and harmonic content, are largely in line with the
+    laws of Fifties’ jazz, the overall form of his pieces is permanently open to spontaneous alteration.
+  why: 'Fifties language inside, an open overall form: Jost''s account of this band.'
+- id: jost-dismembered
+  source: jost-1974-freejazz
+  page: p. 139
+  quote: It sometimes happens that even while the tune is being introduced, it is dismembered beyond recognition
+    and finally dropped entirely ... to turn up again as fragments during what are usually very long pieces.
+  why: 'Jost on Oleo and Doxy: the theme breaks up and returns in fragments.'
+  track: doxy
+  concepts:
+  - head
+- id: jost-mingus
+  source: jost-1974-freejazz
+  page: p. 139
+  quote: Like Mingus, Rollins does not eliminate traditional models in general, but calls them into question by
+    playing with them, thus stripping them of their normative value.
+  why: Rollins plays with the old models instead of dropping them.
+- id: jost-cherry-phrase
+  source: jost-1974-freejazz
+  page: p. 140
+  quote: For although Sonny Rollins usually takes the lead in initiating structural alterations, he proves as well
+    to be receptive to every musical idea his colleagues suggest while the piece is in progress. There is a good
+    example of this in the above-mentioned ... where Don Cherry unexpectedly tosses a short phrase into Rollins’s
+    solo; taken up by Rollins, it gives his improvisation a new direction.
+  why: In Oleo a phrase from Cherry turns Rollins's solo in a new direction.
+  track: oleo
+  concepts:
+  - collective-improvisation
+- id: jost-cherry-lesson
+  source: jost-1974-freejazz
+  page: p. 140
+  quote: It is likely that one of the most important lessons he learned was that traditional models and improvisational
+    freedom are by no means incompatible.
+  why: '''Jost thinks Cherry likely learned from Rollins that old models and freedom can coexist.'''
+- id: baraka-whole-story
+  source: baraka-1967-changing
+  page: '"Sonny Rollins (Our Man in Jazz)"'
+  quote: Our Man in Jazz, recorded live, like they say, at the Village Gate, finally begins to tell the whole story.
+  why: '''Baraka: this live record finally begins to tell the whole story of Rollins''s music.'''
+- id: baraka-singular
+  source: baraka-1967-changing
+  page: '"Sonny Rollins (Our Man in Jazz)"'
+  quote: Our Man shows the move Sonny made away from the purposefully ornamental towards the harsh classicism of
+    a music that might seem similar ... like that of Ornette Coleman or the “controversial” aspect of John Coltrane.
+    But Rollins is too singular an artist to be similar merely for the sake of being
+  why: Baraka sets the record beside Coleman and Coltrane, and keeps Rollins apart.
+- id: baraka-oleo-shape
+  source: baraka-1967-changing
+  page: '"Sonny Rollins (Our Man in Jazz)"'
+  quote: “Oleo” becomes not merely a set of chords fixed under a set of changes, but a growing and constantly changing
+    work based on the total musical shape of the piece.
+  why: Baraka hears Oleo shaped as a whole, not chorus by chorus on the chords.
+  track: oleo
+  concepts:
+  - changes
+  - thematic-improvisation
+- id: baraka-art-school
+  source: baraka-1967-changing
+  page: '"Sonny Rollins (Our Man in Jazz)"'
+  quote: “Dearly Beloved” and “Doxy” are almost like exhaustive exercises in preparation for the long work, “Oleo,”
+    which is performed here with an intensity and imaginative concern that make estimable works like “Blues For
+    Philly Joe” or “Wagon Wheels” or “Blue 7” ... seem like art school sketches.
+  why: '''Baraka: beside this Oleo, Blue 7 and other earlier Rollins works seem like art-school sketches.'''
+  track: oleo
+- id: baraka-cherry-new
+  source: baraka-1967-changing
+  page: '"Sonny Rollins (Our Man in Jazz)"'
+  quote: Trumpeter Don Cherry is easily the most consistently adventurous trumpet player working. The solos on “Doxy”
+    or “Oleo” should bear this out to anyone who will listen without hoping to hear Miles Davis, Dizzy Gillespie
+    or Louis Armstrong. This is new, friends.
+  why: 'Baraka on Cherry''s solos on Doxy and Oleo: not Miles, not Dizzy.'
+  track: doxy
+- id: baraka-higgins
+  source: baraka-1967-changing
+  page: '"Sonny Rollins (Our Man in Jazz)"'
+  quote: His solo on “Oleo” is really fantastic (but so is the one on “Doxy”); the attack, the humor, the total
+    rhythmic figure he provides, all work almost perfectly.
+  why: Baraka singles out the Higgins drum solos on Oleo and Doxy.
+  track: oleo
+  concepts:
+  - melodic-drumming
+- id: baraka-cranshaw
+  source: baraka-1967-changing
+  page: '"Sonny Rollins (Our Man in Jazz)"'
+  quote: He is most impressive when what he is playing is the single basis for whatever improvisation is moving
+    just above him. Then he becomes concomitantly expansive and literally sings.
+  why: 'Baraka on Cranshaw: strongest when the bass alone carries the improvising.'
+  concepts:
+  - walking-bass
+- id: baraka-anti-jazz
+  source: baraka-1967-changing
+  page: '"Sonny Rollins (Our Man in Jazz)"'
+  quote: So now the music is here, and the “secret” completely out. I am waiting now for the “anti-jazz” people
+    to show up with evidence that that’s what Sonny’s music should be called. I dare them.
+  why: Baraka dares critics to call Rollins's new music 'anti-jazz'.
+- id: baraka-three-ways
+  source: baraka-1967-changing
+  page: '"Three Ways to Play the Saxophone"'
+  quote: On Rollins’ latest records, e.g., Our Man in Jazz (Victor LSP-2612), and club dates, or on Coltrane’s recently
+    recorded Live (Impulse A-10), or in-person solos, the influence of this revived concept of free improvisation
+    based, finally, on the oldest sense of form in Afro-American music, the individual, reaches its most impressive
+    manifestation.
+  why: Baraka names this record beside Coltrane's Live as a peak of the new free improvisation.
+- id: giddins-own-terms
+  source: giddins-2002-jerryjazz
+  quote: He is not going to play quarter-tone pitch like Ornette. He is not going to play a lot of free music, or
+    squealing in the hidden register like Coltrane ... He is going to do it his own way. He is playing melodically,
+    he is playing thematically, playing it in the lower and mid-to-lower register, but he is showing he likes this
+    new freedom and is willing to explore it on his own terms.
+  why: 'Giddins contrasts Rollins here with Ornette and Coltrane: melodic, thematic, low register.'
+  concepts:
+  - thematic-improvisation
+- id: giddins-scary-march
+  source: giddins-2002-jerryjazz
+  quote: It was a very scary record that included a 25 minute version of “Oleo” and a very funny version of “Dearly
+    Beloved” by Jerome Kern, which turned into a military march at one point.
+  why: Giddins remembers a scary record, and a Dearly Beloved that turns into a military march.
+  track: dearly-beloved
+- id: giddins-cherry-space
+  source: giddins-2002-jerryjazz
+  quote: He gives Don Cherry a lot of space, he clearly loves the rhythm section, and he is in clover for that session.
+  why: 'Giddins on Rollins as leader: room for Cherry, delight in the rhythm section.'
+- id: freeman-oleo-talking
+  source: burningambulance-2015-rollins
+  quote: The melody, one of Rollins’ most powerful (that’s why it’s become a standard), is rendered in an oblique
+    and digressive manner, with the saxophonist and the trumpeter talking past each other as Cranshaw and Higgins
+    push and shove.
+  why: 'How Oleo begins: the head stated obliquely, the horns talking past each other.'
+  track: oleo
+  concepts:
+  - head
+- id: freeman-murmurs-chirps
+  source: burningambulance-2015-rollins
+  quote: Instead, one will handle the melody while the other tosses in little interjections or sidelong comments.
+    Rollins murmurs, Cherry chirps.
+  why: '''Rollins and Cherry: one horn takes the melody, the other tosses in comments.'''
+  concepts:
+  - call-and-response
+- id: legendre-dearly-mosaic
+  source: legendre-2017-jazzwise
+  quote: Yet the much more leisurely approach of ‘Dearly Beloved’ is an equally thrilling display of tension-release
+    dynamics as the various tempo and texture shifts make the piece a beautiful miniature mosaic.
+  why: Dearly Beloved as a chain of tempo and texture changes.
+  track: dearly-beloved
+  concepts:
+  - pulse
+- id: legendre-oleo-blur
+  source: legendre-2017-jazzwise
+  quote: The 25-minute examination of ‘Oleo’ is one of the great exhaustive workouts in the Rollins canon, replete
+    with the rich rhythmic and harmonic creativity that blurs the boundary between post-bop and avant-garde.
+  why: Le Gendre places Oleo on the line between post-bop and avant-garde.
+  track: oleo
+- id: priestley-cherry
+  source: priestley-2015-villagegate
+  quote: Some listeners to the 1962 album commented unfavourably on Cherry's contribution but, while he wasn't up
+    to Rollins' amazingly high technical standard, he shows a ready ear and imaginative responses.
+  why: 'Priestley answers the old complaint about Cherry: a quick ear, imaginative replies.'
+- id: deveaux-witty
+  source: deveaux-2009-jazz
+  page: p. 428
+  quote: Sonny Rollins teamed with Don Cherry and Coleman-drummer Billy Higgins in 1962 to record Our Man in Jazz,
+    a surprisingly witty session combining extended improvisation with interactive group dynamics
+  why: 'The textbook line: witty, long improvisations, a group that interacts.'
+  concepts:
+  - collective-improvisation

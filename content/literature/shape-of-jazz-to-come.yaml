@@ -1,0 +1,585 @@
+# Excerpts about The Shape of Jazz to Come (Ornette Coleman, 1959). Every quote is verified against data/sources/<source>.txt.
+
+- id: williams-next-note
+  source: williams-1959-shape
+  page: liner notes
+  quote: if you put a conventional chord under my note, you limit the number of choices I have for my next note;
+    if you do not, my melody may move freely in a far greater choice of directions.
+  why: 'In Coleman''s voice, Williams gives the basis: no conventional chord under the note, so the melody moves
+    more freely.'
+  concepts:
+  - changes
+- id: williams-write-it-out
+  source: williams-1959-shape
+  page: liner notes
+  quote: “For me, if I am just going to use the changes themselves, I might as well write out what I am going to
+    play.”
+  why: Coleman's own reason for dropping the chord changes under his solos.
+  concepts:
+  - changes
+- id: williams-haden-lonely
+  source: williams-1959-shape
+  page: liner notes
+  quote: By abandoning conventional bass positions and the usual ideas of harmonic bass lines, he has found for
+    himself and his instrument the pitch in which a piece and the improvisors are playing ... his bass forms a percussive
+    melodic part that participates much more directly in the music, rather than functioning as a contributing “accompaniment”.
+    Hear him especially on Lonely Woman.
+  why: Williams sends the listener to Haden's bass on Lonely Woman as a melodic part, not an accompaniment.
+  track: lonely-woman
+  concepts:
+  - rhythm-section
+- id: williams-higgins
+  source: williams-1959-shape
+  page: liner notes
+  quote: drummer Billy Higgins, who was brought into the group by Don Cherry, can shift tempos and play freely around
+    the rhythm and time while maintaining the basic movement of, and swing of, a jazz beat.
+  why: Higgins plays freely around the time but keeps the swing of a jazz beat.
+  concepts:
+  - swing-feel
+  - pulse
+- id: williams-peace-blues
+  source: williams-1959-shape
+  page: liner notes
+  quote: Like most of the great ones, Coleman has a deep and personal feeling for the blues which is unmistakable.
+    Peace seems to me a lovely example of that, and of how his playing adds to the emotional range of jazz.
+  why: Williams hears the blues feeling of Coleman's playing on Peace.
+  track: peace
+  concepts:
+  - blues
+- id: williams-congeniality-intro
+  source: williams-1959-shape
+  page: liner notes
+  quote: I think that compositionally Congeniality is an excellent introduction to many of these things, to the
+    authenticity of his work and the way he is extending the whole idea of instrumental composition in jazz.
+  why: Williams names Congeniality as the way in to Coleman the composer.
+  track: congeniality
+- id: williams-solos-relate
+  source: williams-1959-shape
+  page: liner notes
+  quote: to say (as some have) that the solos on such a piece do not have a relationship to his melodies is quite
+    wrong. ... Coleman and Cherry may relate to the emotion, the pitch, the rhythm, the melody of a theme, without
+    relating to “chords” or bar divisions.
+  why: The solos on Congeniality tie to the theme's feeling, pitch and rhythm, not to its chords.
+  track: congeniality
+  concepts:
+  - thematic-improvisation
+- id: williams-congeniality-title
+  source: williams-1959-shape
+  page: liner notes
+  quote: Congeniality, for example, was originally named for a wandering preacher but, Coleman says, “I’m not a
+    preacher, I’m a musician, so I named it for what I think a musician feels toward an audience.”
+  why: Coleman explains the title Congeniality.
+  track: congeniality
+- id: williams-schuller-freedom
+  source: williams-1959-shape
+  page: liner notes (Gunther Schuller quoted)
+  quote: His musical inspiration operates in a world uncluttered by conventional bar lines, conventional chord changes,
+    and conventional ways of blowing or fingering a saxophone.
+  why: Gunther Schuller, quoted in the notes, names the three things Coleman did without.
+  concepts:
+  - changes
+- id: wilson-peace
+  source: jazztome-2025-shape
+  page: Down Beat review, John S. Wilson, 10 December 1959
+  quote: Peace, the most easily assimilated selection in the set, is in a relaxed blues vein, and Coleman, who often
+    produces an extremely harsh, shrill tone on his plastic alto, plays with an ease and warmth here that is direct
+    and communicative.
+  why: Down Beat in 1959 heard Peace as the easiest track, relaxed and warm in tone.
+  track: peace
+  concepts:
+  - blues
+- id: wilson-lonely-dirge
+  source: jazztome-2025-shape
+  page: Down Beat review, John S. Wilson, 10 December 1959
+  quote: Lonely Woman, on which Coleman makes formidable use of his interest in paralleling his instrument with
+    the human voice, achieves a lamenting wail that is strikingly similar to the New Orleans dirges as they have
+    been recorded by the Eureka Brass band and others.
+  why: Down Beat compared the wail of Lonely Woman to New Orleans brass-band dirges.
+  track: lonely-woman
+- id: balliett-rhythm
+  source: jazztome-2025-shape
+  page: New Yorker review, Whitney Balliett, 28 November 1959
+  quote: The tempos tend to be faster and the rhythmic foundations are full of wobbly, steadily shifting twists
+    and turns, with the drums and bass performing decorative-melodic rather than purely percussive roles.
+  why: 'Balliett in 1959: on this record bass and drums play melodic, not only timekeeping, roles.'
+  concepts:
+  - melodic-drumming
+  - rhythm-section
+- id: balliett-voice
+  source: jazztome-2025-shape
+  page: New Yorker review, Whitney Balliett, 28 November 1959
+  quote: Coleman’s most adventurous tonal flights appear to be attempts to reproduce on his horn the more passionate
+    inflections of the human voice, which, of course, provided the first model for instrumental jazz.
+  why: Balliett hears Coleman's strangest sounds as imitations of the human voice.
+- id: goldberg-fast-slow
+  source: jazztome-2025-shape
+  page: American Record Guide review, Joe Goldberg, January 1960
+  quote: The uptempo selections are nerve-shattering unrealized fragments, departing, it would seem, from Charlie
+    Parker at the time of KoKo. On slower numbers, Coleman, who sounds much like the late Ernie Henry, is capable
+    of composing strange melody lines that stick naggingly in the mind for days
+  why: 'Goldberg in 1960: fast tracks are unrealized fragments out of Parker; slow ones have melodies that stick
+    in the mind.'
+- id: goldberg-no-piano
+  source: jazztome-2025-shape
+  page: American Record Guide review, Joe Goldberg, January 1960
+  quote: Coleman’s musicians have taken harmonic advantage of the absence of a piano, while Mulligan’s thought in
+    such a harmonically conventional way that the piano might as well have been there all along.
+  why: Goldberg says this pianoless quartet, unlike Mulligan's, uses the missing piano harmonically.
+  concepts:
+  - changes
+- id: kagler-congeniality
+  source: jazztome-2025-shape
+  page: Delaware County Daily Times, Bill Kagler, 19 February 1960
+  quote: Only on Congeniality, where Coleman swings lightly, does any Parkerism show through — and then it’s only
+    Bird’s familiar tone, not his sense of timing and steaming technical execution.
+  why: Kagler in 1960 hears only Parker's tone on Congeniality, not his timing or technique.
+  track: congeniality
+- id: gleason-implicit-time
+  source: jazztome-2025-shape
+  page: HiFi/Stereo Review, Ralph J. Gleason, February 1960
+  quote: The Atlantic, however, is more truly a step in the direction of what Coleman is looking for in free-flowing
+    improvisation with only the command of the instrument, the limitations of the musical imagination and the implicit
+    time signature to govern what comes out.
+  why: 'Gleason in 1960: this album is a step toward Coleman''s aim, improvising governed only by technique, imagination
+    and implied meter.'
+  concepts:
+  - pulse
+- id: cashbox-forms
+  source: jazztome-2025-shape
+  page: Cashbox review, 28 November 1959
+  quote: he combines a harsh, almost aggravating alto tone with a complete breakaway from usual jazz forms.
+  why: The trade press in 1959 heard a harsh tone and a break with the usual forms.
+- id: gleason-hidden-logic
+  source: jazztome-2025-shape
+  page: San Francisco Chronicle, Ralph J. Gleason, 17 December 1959
+  quote: Despite the lack of obvious logic to the music of Ornette it is just as obvious that there is a hidden
+    logic to it. Otherwise Don Cherry, who has played with him for some time now, could not improvise so tightly
+    with him.
+  why: Gleason takes Cherry's close fit with Coleman as proof of a hidden logic.
+- id: williams-lenox
+  source: williams-1959-lenox
+  page: p. 31
+  quote: When he stood up to solo on the blues with the big band on the first day of school, I was taken. It was
+    as if he opened up something in one's soul and opened up the way for jazz to grow.
+  why: Williams on first hearing Coleman at the Lenox School of Jazz in summer 1959.
+- id: lewis-twins
+  source: thorne-1960-lewis
+  page: p. 9
+  quote: They're almost like twins; they play together like I've never heard anybody play together. It's not like
+    any ensemble that I have ever heard, and I can't figure out what it's all about yet. Ornette is, in a sense,
+    an extension of Charlie Parker and the first I've heard.
+  why: John Lewis, summer 1959, on how Coleman and Cherry play together.
+  concepts:
+  - head
+- id: hoefer-fivespot
+  source: hoefer-1960-fivespot
+  page: p. 40
+  quote: “He’ll change the entire course of jazz.” “He’s a fake.” “He’s a genius.” “I can’t say; I’ll have to hear
+    him a lot more times.” “He has no form.” “He swings like HELL.”
+  why: Remarks Down Beat overheard at the Five Spot press preview of the quartet.
+- id: gleason-no-pleasure
+  source: gleason-1960-perspectives
+  page: p. 44
+  quote: I don’t know what he is doing. I find no pleasure in it—yet. But I have no wish to stop him from doing
+    it
+  why: 'Gleason, January 1960: he doesn''t know what Coleman is doing, finds no pleasure yet, but won''t stop him.'
+- id: jost-haden
+  source: jost-1974-freejazz
+  page: p. 47
+  quote: Haden, as Leonard Feather has remarked, is more a participating than an accompanying bassist. He follows
+    the horn lines independent of functional harmonic thinking and, playing preferably in low registers, provides
+    a basis that allows the improvisers to evolve free lines while serving at the same time as a point of reference
+    and a framework.
+  why: 'Jost on Haden: he follows the horns, not chords, and still gives them a frame.'
+  concepts:
+  - rhythm-section
+- id: jost-chronology-form
+  source: jost-1974-freejazz
+  page: p. 51
+  quote: 'In principle, its structure follows the 32-bar song form A-A-B-A. But there is a very important difference:
+    together, the four sections of the form do make up a metrical framework, but the individual sections imply no
+    harmonic differentiation whatever; instead, they are related to various tonal centres.'
+  why: Chronology keeps the AABA length but drops the chords; each section has a tonal centre.
+  track: chronology
+  concepts:
+  - changes
+  - bridge
+- id: jost-chronology-bridge
+  source: jost-1974-freejazz
+  page: p. 51
+  quote: Coleman, then, accepts the song pattern quasi as an ‘empty form,” but he does not completely ignore its
+    functional harmonic implications. He observes the “bridge’’ function of the B section by shifting to a secondary
+    tonal centre.
+  why: In his Chronology solo Coleman marks the bridge by moving to another tonal centre.
+  track: chronology
+  concepts:
+  - bridge
+- id: jost-vocal-sound
+  source: jost-1974-freejazz
+  page: p. 53
+  quote: first, as he says himself, to give his music that human vocal sound, which is such a marked contrast to
+    the sterilized tone quality of West Coast jazz ... (examples are found at every stage of Coleman’s playing,
+    especially in slow pieces like Lorraine, Lonely Woman, Sadness, etc.)
+  why: Jost names Lonely Woman as a place to hear the human vocal sound Coleman seeks in his tone.
+  track: lonely-woman
+- id: jost-coleman-theme
+  source: jost-1974-freejazz
+  page: p. 57
+  quote: It has since been widely imitated; in fact the ‘‘Coleman theme,”’ like the ‘’Parker theme” before it, became
+    a technical term. When other musicians write a ‘‘Coleman theme’”’ it somehow usually resembles Congeniality.
+  why: 'Jost: Congeniality became the model for what musicians call a Coleman theme.'
+  track: congeniality
+  concepts:
+  - head
+- id: jost-congeniality-strata
+  source: jost-1974-freejazz
+  page: p. 58
+  quote: The expression emanating from this sequence of rhythms is neither happy, nor sad, nor hectic, but all three
+    together. It is up to the improviser to choose from the reservoir of emotional content.
+  why: The Congeniality theme changes rhythm and mood several times; the soloist chooses among them.
+  track: congeniality
+  concepts:
+  - head
+- id: litweiler-lonely
+  source: litweiler-1984-freedom
+  page: p. 37
+  quote: If this quartet had played “Lonely Woman” in a slow tempo, self-pity would have resulted. But with the
+    fast drums of Higgins and Haden’s bass suspended in irregular double stops, the setting is ambiguous and the
+    slow theme emerges as pity, sorrow, and resignation in unevenly measured strains
+  why: Litweiler hears the slow theme over fast drums and bass double stops as the key to its mood.
+  track: lonely-woman
+  concepts:
+  - rhythm-section
+- id: litweiler-peace-choruses
+  source: litweiler-1984-freedom
+  page: p. 37
+  quote: Here and in “Peace” Coleman retains a vestigial feature of bop by soloing in identifiable choruses, even
+    if his choruses are varilength.
+  why: On Lonely Woman and Peace Coleman still solos in choruses, but of varying length.
+  track: peace
+  concepts:
+  - chorus
+- id: litweiler-focus-bass
+  source: litweiler-1984-freedom
+  page: p. 37
+  quote: It’s the bass solo that begins the distortion of reason and emotion in “Focus on Sanity”; the unstable
+    dissonances that rise in his solo are the suppressed form of the mad yelps and lashing trills in Coleman’s.
+  why: Haden's bass solo on Focus on Sanity foreshadows the yelps and trills of Coleman's solo.
+  track: focus-on-sanity
+- id: litweiler-eventually
+  source: litweiler-1984-freedom
+  page: p. 38
+  quote: Coleman plays a rising three-note lick ten times; this lick becomes a cell motive for his asymmetric solo,
+    heard most often to begin phrases
+  why: 'Litweiler: a rising three-note lick, played ten times, becomes the cell motive of Coleman''s asymmetric
+    solo.'
+  track: eventually
+  concepts:
+  - thematic-improvisation
+  - bridge
+- id: litweiler-focus-discontinuity
+  source: litweiler-1984-freedom
+  page: p. 38
+  quote: “Focus on Sanity” offers an opposite kind of Coleman soloing, in which the unity thematic improvisation
+    promises is deliberately cast aside in favor of discontinuity.
+  why: Coleman's Focus on Sanity solo breaks into contrasts instead of developing one motive.
+  track: focus-on-sanity
+  concepts:
+  - thematic-improvisation
+- id: litweiler-cherry
+  source: litweiler-1984-freedom
+  page: p. 46
+  quote: His rhythmic ideas in solos such as “Congeniality” leave even such sophisticates as Lee Morgan and Booker
+    Little back in the dust. He plays solos such as “Peace” in which his ideas require Haden’s reinforcement
+  why: Litweiler points to Cherry's trumpet solo on Congeniality for its rhythmic ideas.
+  track: congeniality
+- id: deveaux-lonely-melody
+  source: deveaux-2009-jazz
+  page: p. 413
+  quote: One reason it became popular is that most of his 1959 recording consists of statements of the melody, and
+    Coleman’s solo sounds almost like a transitional passage between melody statements, extending the feeling and
+    character of the piece.
+  why: Most of Lonely Woman is the melody; the solo sounds like a passage between statements.
+  track: lonely-woman
+  concepts:
+  - head
+- id: deveaux-lonely-intro
+  source: deveaux-2009-jazz
+  page: p. 414 (listening guide)
+  quote: Higgins switches to a rapid accompaniment. As if in a slower rhythmic space, Haden simultaneously holds
+    down a pedal tone with one string while soloing with the other.
+  why: At 0:07 the drums go fast while the bass stays in a slower space.
+  track: lonely-woman
+  concepts:
+  - rhythm-section
+- id: deveaux-lonely-bridge
+  source: deveaux-2009-jazz
+  page: p. 414 (listening guide)
+  quote: Over a new harmony, Coleman repeats a riff-like phrase. Behind him, Cherry and Haden creep upward chromatically,
+    their background line accentuated by drum strokes.
+  why: 'At 1:08 the bridge of the theme: a repeated phrase over a rising chromatic line.'
+  track: lonely-woman
+  concepts:
+  - bridge
+  - riff
+- id: deveaux-lonely-swing
+  source: deveaux-2009-jazz
+  page: p. 413
+  quote: Still, the piece undoubtedly swings in a jazz sense—especially during Coleman’s solo (for example, at 2:01–2:21),
+    where he holds his rhythmic authority in reserve, suggesting swing without emphasizing it.
+  why: From 2:01 Coleman's solo suggests swing without stressing it.
+  track: lonely-woman
+  concepts:
+  - swing-feel
+- id: deveaux-lonely-whoo
+  source: deveaux-2009-jazz
+  page: p. 414 (listening guide)
+  quote: He moves to a harder-swinging rhythmic feeling, evoking a cry of “whoo!” from one of the musicians.
+  why: At 2:08 Coleman swings harder and a band member shouts.
+  track: lonely-woman
+  concepts:
+  - swing-feel
+- id: deveaux-lonely-clinker
+  source: deveaux-2009-jazz
+  page: p. 413
+  quote: Cherry hits a clinker. Coleman once said that it wasn’t until he made mistakes that he knew he was on the
+    right track.
+  why: At 4:02 Cherry plays a wrong note; Coleman said mistakes told him he was on track.
+  track: lonely-woman
+- id: gioia-breadth
+  source: gioia-2011-history
+  page: p. 314
+  quote: Coleman was able to record using his working quartet of Cherry, Haden, and Higgins. The breadth of their
+    music was striking, ranging from the almost unbearably poignant “Lonely Woman” to the forceful “Congeniality”
+    and the moody “Peace.”
+  why: Gioia on the range of moods of Coleman's working quartet on this record.
+- id: cogswell-lonely-form
+  source: cogswell-nd-harmolodics
+  page: p. 47
+  quote: The head of "Lonely Woman" is in AABA form with an improvised bridge, a compositional structure typical
+    of bebop and of popular song of the 1930s and 1940s. Coleman's solo acknowledges the AABA form of the head but
+    does not copy it. The solo instead follows an ABA' form.
+  why: The Lonely Woman theme is AABA; Coleman's solo has its own ABA' shape.
+  track: lonely-woman
+  concepts:
+  - head
+  - bridge
+  - irregular-form
+- id: cogswell-congeniality-swing
+  source: cogswell-nd-harmolodics
+  page: p. 55
+  quote: Despite the freedom in approach, the overall mood of the performance corresponds to a traditional, up-tempo
+    swing style. Were the performance to be based upon a recurring harmonic progression, it would sound very similar
+    to a typical performance of a post-bop ensemble.
+  why: Coleman's Congeniality solo keeps an up-tempo swing mood but no recurring chord progression.
+  track: congeniality
+  concepts:
+  - swing-feel
+  - changes
+- id: iverson-haden-bass-melody
+  source: iverson-2010-mystic
+  page: Haden interview
+  quote: 'On some of the early music like “Lonely Woman,” “Ramblin,''” and “Una Muy Bonita,” there is also a strong
+    melody in the bass. I have a strong suspicion that those are yours too. CH: Sometimes I would play what I was
+    hearing instead of what he had written and he usually accepted it.'
+  why: 'Iverson suspects the Lonely Woman bass melody is Haden''s; Haden: he sometimes played what he heard, and
+    Coleman accepted it.'
+  track: lonely-woman
+  concepts:
+  - rhythm-section
+- id: iverson-first-record
+  source: iverson-2010-mystic
+  quote: If the first Ornette record on the shelves had been the masterpiece The Shape of Jazz to Come (with Cherry,
+    Haden, Higgins, and the transcendent opening track “Lonely Woman”) he would have had a better chance of being
+    understood by the jazz community at large.
+  why: 'Iverson: had this masterpiece been Coleman''s first record in stores, he would have stood a better chance
+    of being understood.'
+- id: iverson-no-changes
+  source: iverson-2010-mystic
+  quote: As far as I can tell, there is no common-practice blowing over changes by anybody on those three discs,
+    although they hint at it sometimes.
+  why: 'Iverson: nobody on the Haden-era Atlantic records solos over chord changes in the usual way.'
+  concepts:
+  - changes
+- id: rush-lonely-drone
+  source: rush-2012-shape
+  page: p. 2
+  quote: The bass part (offered by Charlie Haden) is a drone; it is unlike any jazz work up to this point, and is
+    possibly a precursor to the drone-like accompaniment used just a bit later in time by John Coltrane on “My Favorite
+    Things.”
+  why: Rush links Haden's drone on Lonely Woman to Coltrane's My Favorite Things.
+  track: lonely-woman
+- id: rush-eventually
+  source: rush-2012-shape
+  page: p. 2
+  quote: “Eventually,” the second track, is a fast bebop vehicle, but the phrasing is liberated from a 2- or 4-bar
+    structure, and the tonality is free.
+  why: Eventually has a bebop tempo but free phrase lengths and tonality.
+  track: eventually
+- id: rush-focus
+  source: rush-2012-shape
+  page: p. 2
+  quote: “Focus on Sanity” starts with a bebop gesture then moves into free improvisation--shockingly enough with
+    just bass and drums. What follows are sax and trumpet solos-- in two completely different grooves.
+  why: 'Focus on Sanity: bass and drums alone after the opening, then horn solos in different grooves.'
+  track: focus-on-sanity
+- id: rush-congeniality
+  source: rush-2012-shape
+  page: p. 2
+  quote: The piece starts as a bebop piece, which only lasts a few measures before stopping to play a few chorale-like
+    phrases, then moves back to bop.
+  why: The Congeniality theme stops its bebop line for chorale-like phrases, then returns.
+  track: congeniality
+  concepts:
+  - head
+- id: rush-chronology-tone
+  source: rush-2012-shape
+  page: p. 2
+  quote: Coleman’s tone at the beginning of this solo portends much of what became known as the “Free Jazz” saxophone
+    sound--overblown (on purpose), “natural intonation,” angularity, and unpredictable phrasing.
+  why: Rush hears in the start of Coleman's Chronology solo the overblown, angular sound later known as free jazz
+    saxophone.
+  track: chronology
+- id: fletcher-focus-eight-bars
+  source: silentform-nd-focus
+  quote: The opening to Charlie Haden’s solo is steeped in country blues, and in terms of the way the improvised
+    parts unfold, the bass, alto and trumpet solo sections adhere to an eight-bar structure, with each interlude
+    landing right at the top of the form.
+  why: Fletcher, who transcribed Focus on Sanity, hears its solos keep an eight-bar form.
+  track: focus-on-sanity
+  concepts:
+  - chorus
+- id: fletcher-focus-koko
+  source: silentform-nd-focus
+  quote: To my ears, the rapid unison sax and trumpet intro could be an abstract-expressionist rendering of Charlie
+    Parker’s Koko
+  why: Fletcher hears Parker's Koko behind the fast unison opening of Focus on Sanity.
+  track: focus-on-sanity
+  concepts:
+  - head
+- id: fletcher-chronology-bebop
+  source: silentform-nd-chronology
+  quote: The unison sax & trumpet melody, AABA structure, and its ‘-ology’ title echoing Anthropology, Crazeology
+    et al are all in keeping with a bebop aesthetic.
+  why: Chronology's theme, form and title follow bebop models.
+  track: chronology
+  concepts:
+  - head
+- id: fletcher-chronology-rhythm
+  source: silentform-nd-chronology
+  quote: Both solos follow a 32-bar structure, and according to what now seems to the consensus among scholars,
+    Charlie Haden’s walking bass line sticks very closely to something like a Rhythm changes-style piece. While
+    nobody plays ‘the changes’ per se, they are very much implied.
+  why: 'Fletcher reports a scholarly consensus: under the Chronology solos Haden walks close to rhythm changes,
+    implied, not played.'
+  track: chronology
+  concepts:
+  - rhythm-changes
+  - walking-bass
+  - chorus
+- id: fletcher-peace-stopstart
+  source: silentform-nd-peace
+  quote: Perhaps the thing that most sets the composed melody apart from bebop/hard bop convention is its stop-start
+    variations in the A sections (assuming we take Charlie Haden’s bowed interlude as the B section/bridge).
+  why: The Peace theme stops and starts in its A sections, if Haden's bowed interlude is taken as the bridge.
+  track: peace
+  concepts:
+  - head
+  - arco
+  - bridge
+- id: fletcher-peace-rubato
+  source: silentform-nd-peace
+  quote: The moment I’ve highlighted comes at what would be the ‘bridge’ of the form, and – to my ears - Cherry
+    makes a clear offer to move away from the established pulse into a more rubato area. Both Haden and Higgins
+    initially respond, before Haden reintroduces the tempo again.
+  why: In Cherry's Peace solo the band briefly leaves the pulse, then Haden brings the tempo back.
+  track: peace
+  concepts:
+  - pulse
+  - bridge
+- id: jazzomat-peace-solo
+  source: jazzomat-nd-peace
+  quote: 'Position in Track 01:29-04:15 ... Chord changes of solo: A1: ||NC ||'
+  why: Coleman's Peace solo runs 1:29 to 4:15, transcribed with no chords.
+  track: peace
+  concepts:
+  - changes
+- id: jazzomat-congeniality-solo
+  source: jazzomat-nd-congeniality
+  quote: 'Position in Track 00:52-03:39 ... Chord changes of solo: A1: ||NC ||'
+  why: Coleman's Congeniality solo runs 0:52 to 3:39, transcribed with no chords.
+  track: congeniality
+  concepts:
+  - changes
+- id: vickery-lonely-bsection
+  source: vickery-2016-lonely
+  page: p. 55
+  quote: This metric displacement is most evident in the B section of the head where the trumpet appears to be playing
+    3/4 per note whilst the drummer is playing two bars of 4/4.
+  why: In the Lonely Woman bridge the horns and drums seem to be in different meters.
+  track: lonely-woman
+  concepts:
+  - bridge
+  - pulse
+- id: vickery-lonely-higgins
+  source: vickery-2016-lonely
+  page: p. 63
+  quote: Without any evidence of time-synchronising devices, the phrase synchrony explored in the performance in
+    Lonely Woman seems to be attributable to the high degree of musicianship in the ensemble. Billy Higgins masterfully
+    pushes and pulls the time in order to manipulate the tempo to land more closely in synchrony with the phrasing
+    of the horns.
+  why: With no syncing device, Higgins pushes and pulls his fast tempo to land with the horns' phrasing.
+  track: lonely-woman
+  concepts:
+  - pulse
+  - rhythm-section
+- id: davis-suppression
+  source: davis-1985-permanent
+  quote: In one sense, the alternative that Coleman proposed amounted to nothing more drastic than a necessary (and,
+    in retrospect, inevitable) suppression of harmony in favor of melody and rhythm--but that was regarded as heresy
+    in 1959.
+  why: 'Davis sums up the change: harmony gives way to melody and rhythm.'
+  concepts:
+  - changes
+- id: davis-rhythm-melody
+  source: davis-1985-permanent
+  quote: Perhaps the trick of listening to his performances lies in an ability to hear rhythm as melody, the way
+    he seems to do, and the way early jazz musicians did.
+  why: 'A listening tip: hear Coleman''s rhythm as melody.'
+- id: davis-bass-drums
+  source: davis-1985-permanent
+  quote: the idea of collective group improvisation ... began with the partial liberation of bass and drums from
+    chordal and timekeeping duties in the first Ornette Coleman Quartet.
+  why: 'Davis: collective improvisation began with the first Coleman quartet partly freeing bass and drums from
+    chords and timekeeping.'
+  concepts:
+  - collective-improvisation
+  - rhythm-section
+- id: davis-visionary
+  source: davis-1985-permanent
+  quote: Coleman was either a visionary or a charlatan, and there was no middle ground between advocacy and disapproval.
+  why: 'Davis: opinion on Coleman split cleanly, visionary or charlatan, with no middle ground.'
+- id: ratliff-minor-key
+  source: ratliff-2006-mystical
+  quote: It contains Mr. Coleman's most famous composition, the uncharacteristically minor-key ballad "Lonely Woman."
+  why: 'Ratliff notes Lonely Woman is unusual for Coleman: a minor-key ballad.'
+  track: lonely-woman
+  concepts:
+  - ballad
+- id: chinen-innovations
+  source: chinen-2006-language
+  quote: 'Its formal innovations are easily identifiable: the plasticization of tempo; the explosion of established
+    song structure; an improvisational blueprint based on melodic intuition rather than harmonic prescription.'
+  why: 'Chinen lists the formal innovations of Coleman''s early output: elastic tempo, broken song structure, melody
+    over harmony.'
+- id: shteamer-painting
+  source: shteamer-2019-lonely
+  quote: I came across a gallery where someone had painted a very rich white woman who had absolutely everything
+    that you could desire in life, and she had the most solitary expression in the world
+  why: Coleman, in 1997, on the painting that gave Lonely Woman its subject.
+  track: lonely-woman
+- id: shatz-no-countoff
+  source: shatz-2015-diary
+  quote: Coleman never counted off his pieces, and yet – as George Russell marvels in Made in America – ‘everybody
+    would instinctively or intuitively come in at the same time and you didn’t nod your head. How did that work?’
+  why: The quartet started pieces together without a count-off.

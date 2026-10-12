@@ -1,0 +1,304 @@
+# Excerpts about Journey in Satchidananda (Alice Coltrane, 1970). Every quote is verified against data/sources/<source>.txt.
+
+- id: berkman-liner
+  source: berkman-2010-monument
+  page: p. 72
+  quote: Anyone listening to this selection should try to envision himself ﬂoating on an ocean of Satchidanandaji’s
+    love, which is literally carrying countless devotees across the vicissitudes and stormy blasts of life to the
+    other shore.
+  why: Alice Coltrane's own liner note tells the listener how to hear the title piece.
+  track: journey-in-satchidananda
+- id: berkman-tamboura
+  source: berkman-2010-monument
+  page: p. 72
+  quote: For the ﬁrst time, Alice used the tamboura, an Indian string instrument customarily tuned in ﬁfths and
+    octaves, to provide a hypnotic wash of harmonics.
+  why: Her first record with the tamboura, used for its hypnotic wash of harmonics.
+- id: berkman-ostinato
+  source: berkman-2010-monument
+  page: p. 73
+  quote: For four of the ﬁve tracks on the album, she composed memorable bass ostinato patterns, over which she
+    and Sanders play largely pentatonic improvisations.
+  why: A repeated bass figure holds four of the five tracks; she and Sanders improvise over it.
+  concepts:
+  - vamp
+  - modal
+- id: berkman-sajc
+  source: berkman-2010-monument
+  page: p. 73
+  quote: the tune “Something about John Coltrane,” a blues-inﬂected piano feature that expands into a free-meter
+    improvisational section, allowing her band members ample time to stretch out.
+  why: The track starts as a blues-tinged piano piece, then opens into a section without fixed meter.
+  track: something-about-john-coltrane
+  concepts:
+  - blues
+  - pulse
+- id: berkman-isis
+  source: berkman-2010-monument
+  page: p. 73
+  quote: “Isis and Osiris” is largely unmetered and features the bass playing of Charlie Haden
+  why: “Isis and Osiris” is mostly unmetered and features Charlie Haden on bass.
+  track: isis-and-osiris
+  concepts:
+  - pulse
+- id: berkman-isis-texture
+  source: berkman-2010-monument
+  page: p. 73
+  quote: Although oud, harp, bass, drums, and soprano sax would never be played together in traditional settings,
+    Alice combines them here, with beautiful textural results.
+  why: Berkman notes oud, harp, bass, drums and soprano never meet in traditional settings, and praises the texture.
+  track: isis-and-osiris
+- id: berkman-kob
+  source: berkman-2010-monument
+  page: p. 53
+  quote: The static harmony and tonic pedals that deﬁned modal jazz—found on Davis’s albums such as the 1958 Milestones
+    and the 1959 Kind of Blue—allowed for the incorporation of music that relied on a drone, or an unchanging tonal
+    center, a device common in Asian and African music.
+  why: 'Berkman: the static harmony of modal jazz, as on Kind of Blue, made room for drone-based music.'
+  concepts:
+  - modal
+- id: berkman-harp-style
+  source: berkman-2010-monument
+  page: p. 70
+  quote: Self-taught on the instrument, Alice developed a unique style, relying extensively on pentatonic modality,
+    glissandi, accented arpeggios, and pedal points.
+  why: 'Names the harp devices to listen for: glissandi, accented arpeggios, pedal points.'
+  concepts:
+  - modal
+- id: berkman-sunrise
+  source: berkman-2010-monument
+  page: p. 70
+  quote: Then listen to the sonorities of the harp, the subtleties, the quietness, the peacefulness; that’s like
+    our sunsets.
+  why: Alice Coltrane hears the harp as quiet and peaceful, like a sunset.
+- id: berkman-mcbee-subtle
+  source: berkman-2010-monument
+  page: p. 71
+  quote: So Alice Coltrane, when she arrived, was more subtle in her statements, from a very spiritual point of
+    view. She was very quiet, expressing the various sounds and waves of spirits and essences of the gods and the
+    earth.
+  why: Cecil McBee recalls her statements as subtler and quieter, from a spiritual point of view.
+- id: berkman-mcbee-bassline
+  source: berkman-2010-monument
+  page: p. 66
+  quote: This is the way the bass line feels, and I’m going to play this.
+  why: McBee recalls Alice telling the band how the bass line feels and what she would play.
+- id: beta-field-2
+  source: rollingstone-2026-satchidananda
+  quote: So you can play almost any note and it will work, if you touch it exactly right. It sets out a field that
+    everything else floats in and the trick is to sustain it. That can never break, because you cannot miss a note.
+  why: Reynolds explains why the drone must never stop under the other players.
+- id: beta-title-track
+  source: rollingstone-2026-satchidananda
+  quote: McBee’s methodical ostinato is both rooted in Reynolds’s drone and spiring far above it. And when Alice’s
+    harp comes in, it’s like the gates of Eden swinging wide, beckoning you into paradise.
+  why: On the title track McBee's ostinato rests on the drone; then the harp enters.
+  track: journey-in-satchidananda
+  concepts:
+  - vamp
+- id: beta-solos
+  source: rollingstone-2026-satchidananda
+  quote: Sanders takes a rare turn on soprano saxophone, and in his solo he conveys both a deep gorge of grief and
+    a yearning for transcendence. Alice soars to the uppermost register of her harp, punctuating her phrases with
+    steep descents into the lower octaves and back.
+  why: Who solos on the title track, and how the harp moves between registers.
+  track: journey-in-satchidananda
+- id: beta-sanders
+  source: rollingstone-2026-satchidananda
+  quote: You know, her playing was amazing. I loved what she was doing. But I always felt like what I was doing
+    wasn’t good enough,
+  why: Pharoah Sanders on how he felt playing with her.
+- id: beta-mcbee-session
+  source: rollingstone-2026-satchidananda
+  quote: The lights were low and she had incense and there was not much conversation, dictation, or verbalization
+    about what was to be.
+  why: 'McBee, as quoted by Beta: low lights, incense, little talk about what was to be played.'
+- id: beta-reynolds-rehearsal
+  source: rollingstone-2026-satchidananda
+  quote: And we started working on the album. We had very little rehearsal.
+  why: The tamboura player says the band had little rehearsal.
+- id: beta-sajc
+  source: rollingstone-2026-satchidananda
+  quote: “Something About John Coltrane” uses the complementary low frequencies of Tulsi and McBee again to meditative
+    effect, accentuated by overdubbed sleigh bells from Majid Shabazz.
+  why: Tamboura and bass again carry this track; the sleigh bells were overdubbed.
+  track: something-about-john-coltrane
+- id: beta-sajc-solos
+  source: rollingstone-2026-satchidananda
+  quote: the solos from Alice and Pharoah are especially poignant, redolent of the Classic Quartet era, rather than
+    the more challenging explorations of the late quintet.
+  why: Beta hears Alice's and Pharoah's solos as closer to the Classic Quartet than to the late quintet.
+  track: something-about-john-coltrane
+- id: beta-contrasts
+  source: rollingstone-2026-satchidananda
+  quote: It was avant-garde free jazz, but calm and centered. It drew on classical Indian music, but you would never
+    mistake it for Ravi Shankar. There was fire flaring up from Sanders’s horn, but it was tempered and soothing.
+  why: Beta sums up the album as a set of contrasts.
+- id: beta-harp-alice
+  source: rollingstone-2026-satchidananda
+  quote: The harp sound is flowing, oceanic, and ethereal. It has a celestial sound that people often associate
+    with heaven.
+  why: Alice Coltrane's own description of the harp sound.
+- id: beta-titles
+  source: rollingstone-2026-satchidananda
+  quote: “Shiva-Loka” was instead “Almighty Shiva-Loka” and the original title of “Journey in Satchidananda” was
+    “Journey on the Ship of Satchidananda,”
+  why: Ed Michel's session notes give the first titles of two tracks.
+- id: pitchfork-opening
+  source: pitchfork-2019-satchidananda
+  quote: The record opens with three droning tamboura notes, anchoring the title track. The three-note phrase looped
+    around, holding me inside it, while a soft and well-assured bassline spread out beneath.
+  why: Livingstone hears a three-note tamboura loop and a bass line under it at the start.
+  track: journey-in-satchidananda
+- id: pitchfork-modal
+  source: pitchfork-2019-satchidananda
+  quote: Nothing as boring as chord progressions governs Journey. Instead, like John, Alice worked in the modal
+    style, discarding functional harmony in favor of freely-chosen chords around a root note.
+  why: No chord progression governs the album; the music stays around a root note.
+  concepts:
+  - modal
+  - changes
+- id: pitchfork-return
+  source: pitchfork-2019-satchidananda
+  quote: dissonance is a place to visit but not to stay. Every top melody is an exploration, but Coltrane’s orchestration
+    always provides a stable and repetitive place of return.
+  why: The melodies wander, but the accompaniment always gives a stable place of return.
+  concepts:
+  - out
+  - inside
+- id: pitchfork-sajc
+  source: pitchfork-2019-satchidananda
+  quote: Coltrane switches over to piano and it falls like rain, patterning the space with cool irregularity. When
+    Sanders’ sax beings to scream, you hardly know whether he is laughing or crying.
+  why: She moves to piano here, and Sanders reaches a scream.
+  track: something-about-john-coltrane
+- id: pitchfork-isis
+  source: pitchfork-2019-satchidananda
+  quote: Over 11 committed minutes, Vishnu Wood gives us an oud melody that sounds trapped inside the minor scale.
+  why: Livingstone hears the oud in a minor scale on the live track.
+  track: isis-and-osiris
+- id: treble-opening
+  source: treble-2021-satchidananda
+  quote: The opening title track emerges from a memorable bassline by Cecil McBee. Backed by tambourine and a droning
+    Indian string instrument called the tanpura, the arching line takes on a mystical quality.
+  why: The title track grows out of McBee's bass line, over tambourine and tamboura drone.
+  track: journey-in-satchidananda
+- id: treble-shiva
+  source: treble-2021-satchidananda
+  quote: It begins with effervescent ripples of harp, percussion, and bowed bass, and transitions seamlessly into
+    groovy interplay between bass and saxophone.
+  why: Shiva-Loka opens with harp, percussion and bowed bass, then moves into bass and saxophone interplay.
+  track: shiva-loka
+  concepts:
+  - arco
+- id: treble-shiva-harp
+  source: treble-2021-satchidananda
+  quote: Coltrane demonstrates the diversity of her new instrument, using it in more percussive ways alongside her
+    signature billows
+  why: On this track the harp also plays percussive figures, not only sweeps.
+  track: shiva-loka
+- id: treble-bombay
+  source: treble-2021-satchidananda
+  quote: With Coltrane on piano instead of harp, the brief centerpiece “Stopover Bombay” builds on the momentum
+    of the previous track, translating it into a more recognizable jazz tune colored by Sanders’ idiosyncratic playing.
+  why: The short track has piano, not harp, and sounds closer to a jazz tune.
+  track: stopover-bombay
+- id: treble-mcbee-solo
+  source: treble-2021-satchidananda
+  quote: At one point, they yield the floor to McBee for a frenetic solo; you can almost feel his hands dancing
+    up and down the neck of his instrument.
+  why: McBee takes a fast bass solo on this track.
+  track: something-about-john-coltrane
+- id: treble-isis
+  source: treble-2021-satchidananda
+  quote: It’s also by far the most abstract piece; six minutes of free improvisation amble by before a clear theme
+    emerges.
+  why: About six minutes of free improvisation come before a clear theme on the live track.
+  track: isis-and-osiris
+- id: allmusic-drone
+  source: allmusic-2026-satchidananda
+  quote: With the drone factor supplied either by the tamboura or the oud, the elongation of line and extended duration
+    of intervallic exploration is wondrous.
+  why: 'Jurek names the album''s two drone sources: the tamboura and the oud.'
+- id: allmusic-dminor
+  source: allmusic-2026-satchidananda
+  quote: tracks such as “Stopover Bombay” and the D-minor, modally drenched “Something About John Coltrane” become
+    an exercise in truly Eastern blues improvisation.
+  why: Jurek places Something About John Coltrane in D minor, a modal blues.
+  track: something-about-john-coltrane
+  concepts:
+  - modal
+  - blues
+- id: allmusic-isis
+  source: allmusic-2026-satchidananda
+  quote: the "Isis and Osiris" track, which was recorded live at the Village Gate, features some of the most intense
+    bass and drum interplay -- as it exists between Haden and Ali -- in the history of vanguard jazz.
+  why: Listen to Haden's bass and Ali's drums together on the live track.
+  track: isis-and-osiris
+  concepts:
+  - rhythm-section
+- id: allmusic-harp
+  source: allmusic-2026-satchidananda
+  quote: Coltrane's harp playing, too, is an element of tonal expansion as much as it is a modal and melodic device.
+  why: Jurek hears the harp as tonal expansion as much as a modal and melodic device.
+  concepts:
+  - modal
+- id: npr-door
+  source: monday-2018-satchidananda
+  quote: The title track unfolds, as pianist and music professor Courtney Bryan says, "like a flower," with the
+    tamboura providing the space for Cecil McBee's unforgettable bassline. But "when she brings in that harp gliss[ando],"
+    Bryan says, "it's just like a door opens."
+  why: Courtney Bryan points to the harp glissando entry on the title track.
+  track: journey-in-satchidananda
+- id: npr-younger
+  source: monday-2018-satchidananda
+  quote: It takes you into this other space. And yet it's still not foreign to a listener that's used to hearing
+    gospel or the blues. It's a comfortable space — it's free but still familiar.
+  why: 'Harpist Brandee Younger: the music is free, yet familiar to listeners used to gospel or blues.'
+  concepts:
+  - blues
+- id: npr-reynolds
+  source: monday-2018-satchidananda
+  quote: What we were trying to do was find a common ground that was beyond any one individual thinking.
+  why: Tulsi Reynolds, the tamboura player, on the band's aim.
+- id: albumism-liner
+  source: albumism-2026-satchidananda
+  quote: I hope this album will be a form of meditation and a spiritual awakening for those who will listen with
+    their inner ear.
+  why: Alice Coltrane's liner note on how she hoped the record would be heard.
+- id: allan-opening
+  source: allan-2020-coltrane
+  quote: In its opening (title) track, there are all the aspects of Alice Coltrane’s music – jazz player Cecil McBee
+    lays down a double bass motif, joined by a sharp drone from an Indian tamboura, then Coltrane’s sparkling harp
+    pours in like cool water as Pharoah Sanders’s saxophone dances over the top.
+  why: 'Allan: McBee''s bass motif, joined by the tamboura drone, then the harp, with Sanders''s saxophone over
+    the top.'
+  track: journey-in-satchidananda
+- id: allan-fusion
+  source: allan-2020-coltrane
+  quote: It ought strictly to be called fusion music, with elements taken from Indian music and combined with western
+    traditions, but in Coltrane’s music there are no visible joins
+  why: Allan hears the Indian and Western parts as one sound.
+- id: popmatters-downbeat
+  source: popmatters-2026-coltrane
+  quote: Upon its release, the influential jazz journal Down Beat proclaimed it to be “sacred jazz of the highest
+    order.”
+  why: DownBeat's 1971 verdict, as reported later; the review itself is not on hand.
+- id: popmatters-bass
+  source: popmatters-2026-coltrane
+  quote: Cecil McBee’s sonorous, cyclical upright bass lines anchor the music in the familiar, while the drifting,
+    droning tanpura played by Tulsi Sen Gupta opens new possibilities.
+  why: Bass lines keep the music familiar; the tamboura drone makes it new.
+- id: aquarium-lope
+  source: aquariumdrunkard-2020-satchidananda
+  quote: if you're going to listen to a single bass line for 120 minutes, I can think of no better candidate than
+    the god-like lope that Cecil McBee originally laid down back in 1970.
+  why: Aquarium Drunkard singles out the bass line McBee laid down in 1970.
+  track: journey-in-satchidananda
+  concepts:
+  - vamp
+- id: kalamu-legacy
+  source: kalamu-2007-satchidananda
+  quote: This is the album on which Alice Coltrane successfully manages to extend the John Coltrane musical legacy
+    and simultaneously mark out her own directions.
+  why: Kalamu ya Salaam hears both John Coltrane's legacy and her own direction here.
