@@ -1,0 +1,1149 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: Jazz at Massey Hall
+artist: Charlie Parker et al.
+year: 1953
+dir: Charlie_Parker__2004__Complete_Jazz_at_Massey_Hall
+status: draft
+blurb: The only time these five recorded together, live, with bebop at full speed.
+personnel:
+  - Charlie Parker — alto saxophone (quintet tracks)
+  - Dizzy Gillespie — trumpet; vocal on Salt Peanuts (quintet tracks)
+  - Bud Powell — piano (all but Drum Conversation)
+  - Charles Mingus — bass (all but Drum Conversation)
+  - Max Roach — drums
+recorded: May 15, 1953 · Massey Hall, Toronto · Debut (this edition without the later bass overdubs)
+intro: |
+  One concert in Toronto, on 15 May 1953. DeVeaux and Giddins call it "a bebop pinnacle" (DeVeaux and Giddins 2009, p. 354).
+  The tape came from the hall's public address system (Bailey 2005). Mingus later overdubbed his bass in the studio
+  (Bailey 2005); this edition leaves the overdubs out (Discogs 2003). Parker played a plastic alto that night (Owens 1974, p. 274).
+
+  Seven tracks are the quintet. Between them sit Roach's drum solo and the Powell trio: standards, and Powell's
+  own "Sure Thing" (Ramsey 2013, p. 114).
+
+  Most of the quintet tunes rest on borrowed chords. "Salt Peanuts" and "Wee" use the changes of "I Got Rhythm"
+  (Owens 1974, p. 380). "Hot House" is Tadd Dameron's melody on "What Is This Thing Called Love" (Laver 2013).
+  Listen for what the players drop in: eight bars into his first chorus on "Perdido", Gillespie quotes "Laura" (Laver 2013).
+
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+  - title: "Perdido"
+    id: "perdido"
+    file: "01. Perdido.mp3"
+    duration: 496.4
+    summary: "Juan Tizol's 32-bar tune at a steady 188 beats a minute: the theme, long solos by Parker, Gillespie and Powell, then a new riff theme with eight bars of Roach alone before the theme closes it."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.38, anchorBy: "downbeat", source: "analysis", name: "Perdido (AABA)", key: "B-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [0.38, 1.66, 2.96, 4.24, 5.56, 6.82, 8.1, 9.4, 10.72, 12.02, 13.3, 14.6, 15.9, 17.2, 18.52, 19.82, 21.1, 22.4, 23.7, 25.0, 26.32, 27.62, 28.94, 30.22, 31.54, 32.82, 34.12, 35.4, 36.7, 38.0, 39.3, 40.62]}
+      - {id: "form-parker", kind: "chorus", start: 41.92, anchor: 41.92, anchorBy: "downbeat", source: "analysis", barTimes: [41.92, 43.24, 44.54, 45.86, 47.16, 48.48, 49.78, 51.06, 52.34, 53.62, 54.88, 56.16, 57.44, 58.72, 59.98, 61.24, 62.5, 63.78, 65.06, 66.34, 67.62, 68.88, 70.18, 71.46, 72.74, 74.04, 75.28, 76.52, 77.76, 79.02, 80.3, 81.58, 82.88, 84.18, 85.48, 86.8, 88.12, 89.44, 90.78, 92.08, 93.42, 94.74, 96.04, 97.34, 98.66, 99.98, 101.26, 102.56, 103.86, 105.14, 106.44, 107.74, 109.02, 110.3, 111.58, 112.86, 114.14, 115.44, 116.72, 117.98, 119.24, 120.52, 121.8, 123.08, 124.36, 125.66, 126.94, 128.24, 129.52, 130.8, 132.08, 133.34, 134.58, 135.86, 137.14, 138.4, 139.68, 140.98, 142.26, 143.54, 144.84, 146.12, 147.42, 148.7, 149.96, 151.24, 152.5, 153.78, 155.08, 156.36, 157.66, 158.96, 160.26, 161.52, 162.8, 164.06]}
+      - {id: "form-gillespie", kind: "chorus", start: 165.34, anchor: 165.34, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-powell", kind: "chorus", start: 327.22, anchor: 327.22, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-out", kind: "chorus", start: 451.38, anchor: 451.38, anchorBy: "downbeat", source: "analysis", name: "New riff theme, Roach, theme", barTimes: [451.38, 452.68, 453.98, 455.3, 456.6, 457.92, 459.2, 460.5, 461.78, 463.08, 464.4, 465.7, 467.02, 468.32, 469.64, 470.96, 472.26, 473.58, 474.9, 476.18, 477.48, 478.76, 480.08, 481.3, 482.6, 483.88, 485.16, 486.46, 487.72, 489.0, 490.28, 491.58]}
+    sections:
+      - {id: "head", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "parker", start: 41.92, label: "Parker", kind: "sax", source: "analysis"}
+      - {id: "gillespie", start: 165.34, label: "Gillespie", kind: "sax", source: "analysis"}
+      - {id: "powell", start: 327.22, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "riff-theme", start: 451.38, label: "New riff theme", kind: "head", source: "analysis"}
+      - {id: "roach", start: 472.26, label: "Roach", kind: "drums", source: "analysis"}
+      - {id: "theme-out", start: 482.6, label: "Theme out", kind: "head", source: "analysis"}
+    notes:
+      - id: "crowd-knows-tune"
+        t: 0.38
+        title: "The crowd knows this tune"
+        concepts: ["head", "aaba"]
+        source: "literature"
+        checked: false
+        text: |
+          What does the crowd do when the theme starts? Ullman (2024) hears applause each time its familiar phrase comes round. The tune is Juan Tizol's "Perdido" (JazzStandards.com, n.d.): 32 bars in four parts of eight, in B-flat (Owens 1974, p. 380). The second part, from 0:10, repeats the first.
+      - id: "piano-out-bridge"
+        t: 20.86
+        title: "The piano drops out"
+        concepts: ["bridge", "strolling", "aaba"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes in the third part of the theme? This is the bridge, the contrasting eight bars. Powell stops playing under it. In the first two parts he only drops in short fills, and he comes back for the last part, near 0:35.
+      - id: "parker-three-choruses"
+        t: 41.92
+        title: "Parker gets three times through"
+        concepts: ["chorus", "aaba"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long is Parker's turn? Three choruses: three times through the 32 bars (Owens 1974, p. 380), about 41 seconds each at near 188 beats a minute. The beat holds steady at that speed from here to the end.
+      - id: "gillespie-answers"
+        t: 165.34
+        title: "Gillespie picks up Parker's line"
+        concepts: ["chorus", "call-and-response"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the trumpet take over? Cunniffe (2023) hears Gillespie open with an echo of Parker's last phrase. He takes four choruses, one more than Parker (Owens 1974, p. 380), and runs to 5:27.
+      - id: "laura"
+        t: 175.58
+        title: "A Parker hit in the trumpet"
+        concepts: ["quotation"]
+        source: "literature"
+        checked: false
+        text: |
+          Whose tune does Gillespie borrow here? Eight bars into his first chorus he quotes the opening of "Laura", a song Parker had recorded on Bird with Strings in 1950 (Laver 2013).
+      - id: "roach-pushes"
+        t: 206.24
+        title: "Roach pushes the trumpet"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          How loud is the drummer behind Gillespie? Louder than behind most of Parker's solo. From Gillespie's second chorus, at 3:26, the drums stay strong in every stretch, and the energy rises again. Roach drops back only when Powell takes over at 5:27.
+      - id: "powell-drums-back"
+        t: 327.22
+        title: "The drums step back for Powell"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the drums when the piano solos? They drop far back, and stay back for all three of Powell's choruses (Owens 1974, p. 380). The trumpet's bright upper sound is gone too. The band is now a trio until 7:31.
+      - id: "new-riff-theme"
+        t: 451.38
+        title: "A new theme to close"
+        concepts: ["riff", "head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this the tune coming back? No: Owens (1974, p. 380) hears a new theme here, 16 bars long, in place of the usual theme out. The whole band is back, drums and bass loud again. In its last bars the band thins out.
+      - id: "roach-eight"
+        t: 472.26
+        title: "Eight bars of Roach alone"
+        concepts: ["break", "melodic-drumming"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who fills the gap? Roach, alone, for eight bars (Owens 1974, p. 380). They sit where the bridge would be in this last chorus: 16 bars of new theme, 8 of drums, then 8 of the old tune. The beat tracker loses the pulse under his solo.
+      - id: "theme-last-eight"
+        t: 482.6
+        title: "Parker ends with the tune"
+        concepts: ["head", "aaba"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? With the last eight bars of "Perdido". Owens (1974, p. 380) hears Parker on the theme and Gillespie filling around him. The band stops at 8:12.
+  - title: "Salt Peanuts"
+    id: "salt-peanuts"
+    file: "02. Salt Peanuts.mp3"
+    duration: 457.5
+    summary: "Rhythm changes at about 306 beats a minute: a riff theme, a chorus where Gillespie shouts the title, three choruses each for Parker and Gillespie, four for Powell and four on drums, with no theme to close."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", approx: true, name: "Spoken introduction"}
+      - {id: "form-intro", kind: "chorus", start: 11.7, anchor: 11.7, anchorBy: "downbeat", source: "analysis", approx: true, name: "Intro", key: "F", bars: 16, rows: [8, 8], beatsPerBar: 4, barTimes: [11.7, 12.42, 13.14, 13.86, 14.58, 15.4, 16.22, 16.95, 17.68, 18.43, 19.18, 19.93, 20.68, 21.42, 22.16, 22.85]}
+      - {id: "form-theme", kind: "chorus", start: 23.54, anchor: 23.54, anchorBy: "downbeat", source: "analysis", name: "Salt Peanuts (I Got Rhythm, AABA)", key: "F", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [23.54, 24.34, 25.13, 25.93, 26.73, 27.52, 28.32, 29.11, 29.91, 30.71, 31.5, 32.3, 33.09, 33.89, 34.69, 35.48, 36.28, 37.08, 37.87, 38.67, 39.47, 40.26, 41.06, 41.85, 42.65, 43.45, 44.24, 45.04, 45.84, 46.63, 47.43, 48.22]}
+      - {id: "form-interlude", kind: "chorus", start: 49.02, anchor: 49.02, anchorBy: "downbeat", source: "analysis", name: "Interlude", bars: 8, rows: [8], beatsPerBar: 4, barTimes: [49.02, 49.8, 50.57, 51.34, 52.12, 52.9, 53.67, 54.45]}
+      - {id: "form-vocal", kind: "chorus", start: 55.22, anchor: 55.22, anchorBy: "downbeat", source: "analysis", name: "Vocal chorus", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [55.22, 56.02, 56.83, 57.63, 58.44, 59.24, 60.05, 60.86, 61.66, 62.47, 63.27, 64.08, 64.88, 65.69, 66.49, 67.3, 68.1, 68.91, 69.71, 70.52, 71.32, 72.12, 72.93, 73.73, 74.54, 75.34, 76.15, 76.95, 77.76, 78.56, 79.37, 80.18]}
+      - {id: "form-parker", kind: "chorus", start: 80.98, anchor: 80.98, anchorBy: "downbeat", source: "analysis", name: "Parker", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [80.98, 81.76, 82.53, 83.31, 84.09, 84.87, 85.65, 86.42, 87.2, 87.98, 88.75, 89.53, 90.31, 91.09, 91.87, 92.64, 93.42, 94.2, 94.97, 95.75, 96.53, 97.31, 98.09, 98.86, 99.64, 100.42, 101.19, 101.97, 102.75, 103.53, 104.31, 105.08, 105.86, 106.65, 107.44, 108.23, 109.02, 109.81, 110.6, 111.39, 112.19, 112.98, 113.77, 114.56, 115.35, 116.14, 116.93, 117.72, 118.51, 119.3, 120.09, 120.88, 121.67, 122.46, 123.25, 124.04, 124.83, 125.63, 126.42, 127.21, 128.0, 128.79, 129.58, 130.37, 131.16, 131.95, 132.73, 133.52, 134.3, 135.09, 135.87, 136.66, 137.44, 138.23, 139.02, 139.8, 140.59, 141.37, 142.16, 142.94, 143.73, 144.52, 145.3, 146.09, 146.87, 147.66, 148.44, 149.23, 150.02, 150.8, 151.59, 152.37, 153.16, 153.94, 154.73, 155.51]}
+      - {id: "form-interlude2", kind: "chorus", start: 156.3, anchor: 156.3, anchorBy: "downbeat", source: "analysis", name: "Interlude", bars: 8, rows: [8], beatsPerBar: 4, barTimes: [156.3, 157.11, 157.93, 158.74, 159.55, 160.36, 161.18, 161.99]}
+      - {id: "form-gillespie", kind: "chorus", start: 162.8, anchor: 162.8, anchorBy: "downbeat", source: "analysis", name: "Gillespie", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [162.8, 163.59, 164.38, 165.17, 165.96, 166.74, 167.53, 168.32, 169.11, 169.9, 170.69, 171.48, 172.27, 173.05, 173.84, 174.63, 175.42, 176.21, 177.0, 177.79, 178.57, 179.36, 180.15, 180.94, 181.73, 182.52, 183.31, 184.1, 184.88, 185.67, 186.46, 187.25, 188.04, 188.82, 189.6, 190.39, 191.17, 191.95, 192.73, 193.52, 194.3, 195.08, 195.87, 196.65, 197.43, 198.21, 199.0, 199.78, 200.56, 201.34, 202.12, 202.91, 203.69, 204.47, 205.25, 206.04, 206.82, 207.6, 208.39, 209.17, 209.95, 210.73, 211.52, 212.3, 213.08, 213.86, 214.65, 215.43, 216.21, 216.99, 217.78, 218.56, 219.34, 220.12, 220.91, 221.69, 222.47, 223.25, 224.03, 224.82, 225.6, 226.38, 227.17, 227.95, 228.73, 229.51, 230.3, 231.08, 231.86, 232.64, 233.43, 234.21, 234.99, 235.77, 236.56, 237.34]}
+      - {id: "form-interlude3", kind: "chorus", start: 238.12, anchor: 238.12, anchorBy: "downbeat", source: "analysis", name: "Band-Powell interlude", bars: 8, rows: [8], beatsPerBar: 4, barTimes: [238.12, 238.9, 239.69, 240.47, 241.25, 242.03, 242.81, 243.6]}
+      - {id: "form-powell", kind: "chorus", start: 244.38, anchor: 244.38, anchorBy: "downbeat", source: "analysis", name: "Powell", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [244.38, 245.15, 245.91, 246.68, 247.44, 248.21, 248.97, 249.74, 250.5, 251.27, 252.04, 252.8, 253.57, 254.33, 255.1, 255.86, 256.63, 257.4, 258.16, 258.93, 259.69, 260.46, 261.22, 261.99, 262.75, 263.52, 264.29, 265.05, 265.82, 266.58, 267.35, 268.11, 268.88, 269.66, 270.44, 271.22, 272.0, 272.78, 273.56, 274.34, 275.12, 275.89, 276.67, 277.45, 278.23, 279.01, 279.79, 280.57, 281.35, 282.13, 282.91, 283.69, 284.47, 285.25, 286.03, 286.81, 287.58, 288.36, 289.14, 289.92, 290.7, 291.48, 292.26, 293.04, 293.82, 294.59, 295.36, 296.13, 296.9, 297.67, 298.44, 299.21, 299.98, 300.75, 301.52, 302.29, 303.06, 303.83, 304.6, 305.37, 306.14, 306.91, 307.68, 308.45, 309.22, 309.99, 310.76, 311.53, 312.3, 313.07, 313.84, 314.61, 315.38, 316.15, 316.92, 317.69, 318.46, 319.22, 319.98, 320.74, 321.5, 322.25, 323.01, 323.77, 324.53, 325.29, 326.05, 326.81, 327.56, 328.32, 329.08, 329.84, 330.6, 331.36, 332.12, 332.88, 333.63, 334.39, 335.15, 335.91, 336.67, 337.43, 338.19, 338.95, 339.7, 340.46, 341.22, 341.98]}
+      - {id: "form-roach", kind: "chorus", start: 342.74, anchor: 342.74, anchorBy: "downbeat", source: "analysis", approx: true, name: "Roach", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [342.74, 343.49, 344.24, 344.99, 345.75, 346.5, 347.25, 348.0, 348.75, 349.5, 350.25, 351.0, 351.75, 352.51, 353.26, 354.01, 354.76, 355.51, 356.26, 357.01, 357.76, 358.52, 359.27, 360.02, 360.77, 361.52, 362.27, 363.02, 363.77, 364.53, 365.28, 366.03, 366.78, 367.52, 368.25, 368.99, 369.72, 370.46, 371.19, 371.93, 372.66, 373.4, 374.14, 374.87, 375.61, 376.34, 377.08, 377.81, 378.55, 379.29, 380.02, 380.76, 381.49, 382.23, 382.96, 383.7, 384.44, 385.17, 385.91, 386.64, 387.38, 388.11, 388.85, 389.58, 390.32, 391.06, 391.81, 392.55, 393.3, 394.04, 394.78, 395.53, 396.27, 397.01, 397.76, 398.5, 399.25, 399.99, 400.73, 401.48, 402.22, 402.96, 403.71, 404.45, 405.19, 405.94, 406.68, 407.43, 408.17, 408.91, 409.66, 410.4, 411.14, 411.89, 412.63, 413.38, 414.12, 414.85, 415.58, 416.31, 417.04, 417.77, 418.5, 419.23, 419.97, 420.7, 421.43, 422.16, 422.89, 423.62, 424.35, 425.08, 425.81, 426.54, 427.27, 428.0, 428.73, 429.46, 430.19, 430.92, 431.65, 432.39, 433.12, 433.85, 434.58, 435.31, 436.04, 436.77]}
+      - {id: "form-coda", kind: "free", start: 437.5, source: "analysis", approx: true, name: "Coda and applause"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Announcement, then intro", kind: "drums", source: "analysis"}
+      - {id: "theme", start: 23.54, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "vocal", start: 55.22, label: "Salt peanuts! (vocal chorus)", kind: "head", source: "analysis"}
+      - {id: "parker", start: 80.98, label: "Parker", kind: "sax", source: "analysis"}
+      - {id: "gillespie", start: 162.8, label: "Gillespie", kind: "sax", source: "analysis"}
+      - {id: "powell", start: 244.38, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "roach", start: 342.74, label: "Roach", kind: "drums", source: "analysis"}
+      - {id: "coda", start: 437.5, label: "Coda", kind: "head", source: "analysis"}
+    notes:
+      - id: "talk-first"
+        t: 0.0
+        title: "Talk before the tune"
+        concepts: ["pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          What comes before the music? About twelve seconds of talk from the stage, with no beat under it. Coss (1956) writes that Parker introduced Gillespie before this tune with a pointed choice of word, and wonders whether it was meant as a dig.
+      - id: "roach-starts"
+        t: 13.4
+        title: "Roach sets the speed alone"
+        concepts: ["pulse", "rhythm-section"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          How fast will this go? Roach starts alone at about 0:13, and the band joins him for an introduction of sixteen bars (Owens 1974, p. 380). Ullman (2024) hears the drum introduction swing precisely at a ferocious tempo.
+      - id: "rhythm-riff"
+        t: 23.54
+        title: "A riff on Rhythm changes"
+        concepts: ["riff", "rhythm-changes", "aaba"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is the tune built from? A short riff over the chords of "I Got Rhythm" in F: 32 bars in AABA form (Owens 1974, p. 380). The whole band is in from 0:24. The beat settles near 306 a minute, about 25 seconds for each chorus.
+      - id: "salt-peanuts-calls"
+        t: 55.22
+        title: "The title becomes a shout"
+        concepts: ["call-and-response", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          What happens to the theme the second time? Gillespie sings the title as a call while Parker plays the melody, and Parker has the middle eight alone (Owens 1974, p. 380). The drums thin out from 0:56, and the sound breaks into short bursts with gaps between them.
+      - id: "parker-riff"
+        t: 80.98
+        title: "Parker builds from the riff"
+        concepts: ["thematic-improvisation", "riff", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does Parker's solo come from? Cunniffe (2023) hears him use the tune's main riff as building material, over three choruses from 1:21 (Owens 1974, p. 380). Coss (1956) hears him almost furious in the early choruses, as if scolding Gillespie for clowning. Ullman (2024) hears Gillespie yelling behind him.
+      - id: "gillespie-turn"
+        t: 162.8
+        title: "An interlude, then Gillespie"
+        concepts: ["ritornello", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the band pass from Parker to Gillespie? Through an eight-bar interlude from 2:36, the same kind of join that followed the theme (Owens 1974, p. 380). Gillespie then plays three choruses from 2:43 to about 3:58.
+      - id: "powell-drums-back"
+        t: 244.38
+        title: "Powell, with the drums pulled back"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes when the piano takes over? After a short band interlude, Powell plays four choruses from 4:04 (Owens 1974, p. 381). The level drops, and the drum stem stays almost silent until about 5:30. The beat also creeps up, to about 312 a minute.
+      - id: "powell-second-chorus"
+        t: 268.88
+        title: "A wobble at the second chorus"
+        concepts: ["chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the form get tested? Wiedemann (1959) hears a slight uncertainty as Powell begins the second of his four choruses, here at 4:29. The piano stem drops out for a few seconds just before that chorus line.
+      - id: "roach-four-choruses"
+        t: 342.74
+        title: "Four choruses on drums"
+        concepts: ["melodic-drumming", "chorus", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          Does the drum solo keep the form? Owens (1974, p. 381) and Wiedemann (1959) both count four choruses for Roach. The tracked beats fit four if the tempo rises to about 320 a minute. The beat tracker jumps between full and half speed here, so the bar lines are approximate.
+      - id: "no-theme-out"
+        t: 437.5
+        title: "No theme on the way out"
+        concepts: ["head"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Does the theme come back after the drums? Not in full. Owens (1974, p. 381) lists only a 16-bar coda, and Wiedemann (1959) a short ending. The drums stop at about 7:17. After a few quiet seconds, the ending runs to about 7:30, and applause takes over.
+  - title: "All the Things You Are"
+    id: "all-the-things-you-are"
+    file: "03. All The Things You Are.mp3"
+    duration: 434.2
+    summary: "A 36-bar standard at medium-up speed, where the beat stays restless behind the horns and settles once Powell takes his solo."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.2, anchorBy: "downbeat", source: "analysis", name: "Intro", key: "A♭", bars: 4, rows: [4], beatsPerBar: 4}
+      - {id: "form-theme", kind: "chorus", start: 7.26, anchor: 7.26, anchorBy: "downbeat", source: "analysis", name: "All the Things You Are", key: "A♭", bars: 36, rows: [8, 8, 8, 12], beatsPerBar: 4}
+      - {id: "form-parker", kind: "chorus", start: 68.22, anchor: 68.22, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-gillespie", kind: "chorus", start: 187.76, anchor: 187.76, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-powell", kind: "chorus", start: 305.26, anchor: 305.26, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-mingus", kind: "chorus", start: 363.22, anchor: 363.22, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-coda", kind: "rubato", start: 421.9, source: "analysis", approx: true}
+    sections:
+      - {id: "intro", start: 0.0, label: "Powell intro", kind: "piano", source: "analysis"}
+      - {id: "theme", start: 7.26, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "parker", start: 68.22, label: "Parker", kind: "sax", source: "analysis"}
+      - {id: "gillespie", start: 187.76, label: "Gillespie", kind: "sax", source: "analysis"}
+      - {id: "powell", start: 305.26, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "mingus", start: 363.22, label: "Mingus", kind: "bass", source: "analysis"}
+      - {id: "coda", start: 421.9, label: "Coda", kind: "head", source: "analysis"}
+    notes:
+      - id: "powell-intro"
+        t: 0.2
+        title: "The piano starts alone"
+        concepts: ["chorus", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who starts the tune? The piano, alone, for a four-bar intro (Owens 1974, p. 381). The drums join at about 0:07, where the theme begins.
+      - id: "thirty-six-bars"
+        t: 7.26
+        title: "Thirty-six bars, not 32"
+        concepts: ["irregular-form", "tag", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long is one chorus of this song? Thirty-six bars, not the usual 32. Four extra bars stretch the last section to twelve (JazzStandards.com, n.d.). Every solo that follows keeps the 36-bar shape (Owens 1974, p. 381).
+      - id: "parker-bridge"
+        t: 34.48
+        title: "Parker takes the bridge"
+        concepts: ["bridge", "head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who plays the middle of the tune? Parker. In the theme, Gillespie plays the first sixteen bars, Parker the eight-bar bridge, and Gillespie the last twelve (Owens 1974, p. 381). The horns get louder from about 0:33.
+      - id: "parker-quotes"
+        t: 68.22
+        title: "Parker borrows other tunes"
+        concepts: ["quotation", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          What does Parker slip into his two choruses? Pieces of other melodies. Mark Miller hears the Irish tune "The Kerry Dance" and Grofé's "On the Trail" in this solo (Laver 2013).
+      - id: "restless-beat"
+        t: 90.0
+        title: "A restless beat behind Parker"
+        concepts: ["comping", "pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How steady is the beat under the solo? Not very. From about 1:30 to 1:42 the steadiness curve falls near zero while piano, bass and drums all play. Owens (1995, p. 44) hears Powell's chords behind the horns as busy and not swinging.
+      - id: "gillespie-answers"
+        t: 187.76
+        title: "Gillespie answers Parker"
+        concepts: ["chorus", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who follows Parker? Gillespie, for two choruses of his own (Owens 1974, p. 381). Right at the change, about 3:02 to 3:14, the steadiness curve drops near zero again.
+      - id: "drums-drop-out"
+        t: 223.0
+        title: "The drums drop out"
+        concepts: ["rhythm-section", "comping"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Where are the drums? From about 3:43 to 3:56 the drum stem goes nearly silent while trumpet, piano and bass go on. Cunniffe (2023) hears Powell lose the form somewhere near the middle of this solo, and Gillespie go back to the melody to fix it.
+      - id: "beat-settles"
+        t: 305.26
+        title: "The beat settles for Powell"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes when Powell solos? The beat steadies. Through his one chorus the steadiness curve stays high, where behind the horns it often fell near zero. Wiedemann (1959) heard the rhythm section begin to move only here.
+      - id: "faint-bass"
+        t: 363.22
+        title: "A bass solo you can barely hear"
+        concepts: ["rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Can you hear the bass solo? Only just. Mingus's bass was nearly inaudible on the night's tape (Gabbard 2016, p. 52), and this edition keeps the original, undubbed solo (Discogs 2003). The horns play behind him in places (Mueller 2024, p. 4), near 6:08 and again from 6:36.
+      - id: "cut-short"
+        t: 421.9
+        title: "An ending that gets cut off"
+        concepts: ["coda", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How does the tune end? It barely does. At about 7:02 the horns come back for a closing passage and the beat loosens. Wiedemann (1959) says Parker cuts through it into the 52nd Street Theme, the next track.
+  - title: "52nd Street Theme"
+    id: "52nd-street-theme"
+    file: "04. 52nd Street Theme.mp3"
+    duration: 42.5
+    summary: "Parker cuts off All the Things You Are with Monk's closing theme (Wiedemann 1959): one 32-bar chorus at about 300 beats a minute, a two-bar coda, then a held chord."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.04, anchorBy: "downbeat", source: "analysis", checked: false, name: "52nd Street Theme (rhythm changes, Honeysuckle Rose bridge)", key: "C", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [0.04, 0.88, 1.78, 2.62, 3.42, 4.26, 5.12, 5.98, 6.82, 7.56, 8.44, 9.22, 10.12, 10.9, 11.74, 12.58, 13.3, 14.14, 14.9, 15.68, 16.5, 17.32, 18.12, 18.86, 19.72, 20.46, 21.24, 22.0, 22.74, 23.52, 24.28, 25.02]}
+      - {id: "form-coda", kind: "chorus", start: 25.8, anchor: 25.84, anchorBy: "downbeat", source: "analysis", checked: false, name: "Coda", key: "C", bars: 2, rows: [2], beatsPerBar: 4, barTimes: [25.84, 26.64]}
+      - {id: "form-end", kind: "rubato", start: 27.4, source: "analysis", checked: false}
+    sections:
+      - {id: "second-theme", start: 0.0, label: "Second theme", kind: "head", source: "analysis", checked: false}
+      - {id: "theme", start: 13.3, label: "The theme", kind: "head", source: "analysis", checked: false}
+      - {id: "coda", start: 25.8, label: "Coda", kind: "head", source: "analysis", checked: false}
+    notes:
+      - id: "parker-cuts-in"
+        t: 0.0
+        title: "A tune that ends a set"
+        concepts: ["head", "rhythm-changes"]
+        source: "literature"
+        checked: false
+        text: |
+          Why does a new tune burst in here? Parker cuts off the end of All the Things You Are with Monk's 52nd Street Theme (Wiedemann 1959). The quintet used it as the signal for the intermission (Cunniffe 2023). The beat runs at about 300 a minute from the first second.
+      - id: "the-theme-arrives"
+        t: 13.3
+        title: "Monk's tune, second half"
+        concepts: ["rhythm-changes", "aaba", "chorus"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Is the opening already Monk's tune? Owens counts 16 bars of a second theme first, then 16 bars of the theme (Owens 1974, p. 381). The theme starts about here. Both halves run over rhythm changes in C with a Honeysuckle Rose bridge (Owens 1974, p. 318).
+      - id: "two-bars-and-out"
+        t: 25.8
+        title: "Two bars, then a held chord"
+        concepts: ["pulse", "coda"]
+        source: "analysis"
+        checked: false
+        text: |
+          How do you stop at this speed? Owens counts a two-bar coda (Owens 1974, p. 381). The energy peaks as it starts. After about 27 s the steady beat breaks up, and from about 30 s the band holds a last chord that fades out by about 37 s.
+  - title: "Drum Conversation"
+    id: "drum-conversation"
+    file: "05. Drum Conversation.mp3"
+    duration: 278.2
+    summary: "Max Roach alone for about three and a half minutes, a solo shaped by loud and soft: a near-silent drop in the middle, a long loud stretch, then a second, smoother drop before the coda."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Drum Conversation (unaccompanied drum solo)"}
+    sections:
+      - {id: "opening", start: 0.0, label: "Before the solo", kind: "drums", source: "analysis"}
+      - {id: "roach", start: 29.9, label: "Roach alone", kind: "drums", source: "analysis"}
+      - {id: "diminuendo", start: 112.5, label: "Down to a whisper", kind: "drums", source: "analysis"}
+      - {id: "full-force", start: 122.5, label: "Full force", kind: "drums", source: "analysis"}
+      - {id: "second-drop", start: 198.5, label: "Second drop", kind: "drums", source: "analysis"}
+      - {id: "coda", start: 208.0, label: "Coda", kind: "drums", source: "analysis"}
+      - {id: "applause", start: 239.0, label: "Applause and announcement", kind: "drums", source: "analysis"}
+    notes:
+      - id: "conversation"
+        t: 30.0
+        title: "Snare speaks, tom-toms answer"
+        concepts: ["melodic-drumming"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is talking to whom? After half a minute of low, scattered sound, the drums take over at 0:30. Ullman hears the snare make statements and the tom-toms comment on them (Ullman 2024).
+      - id: "beat-loosens"
+        t: 50.0
+        title: "The shared beat dissolves"
+        concepts: ["pulse", "melodic-drumming"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is there still a beat under the strokes? From 0:36 to 0:47 the steadiness curve sits near the top. From 0:50 it sinks, and from 1:04 to 1:14 it is at zero. The drums keep going; the steady beat does not.
+      - id: "whisper"
+        t: 112.5
+        title: "Down to almost nothing"
+        concepts: ["dynamics", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          How quiet can a drum solo get? In about two seconds the level falls to near silence, and it stays there until 2:02. This may be the diminuendo Cunniffe hears in the solo's central section (Cunniffe 2023).
+      - id: "full-force-note"
+        t: 122.5
+        title: "Back at full force"
+        concepts: ["dynamics", "melodic-drumming"]
+        source: "analysis"
+        checked: false
+        text: |
+          What comes after the hush? At 2:02 the drums return at the highest level of the whole track. The next minute and a quarter stays loud, the longest loud stretch of the solo. Cunniffe hears high-speed patterns after the diminuendo (Cunniffe 2023).
+      - id: "second-drop-note"
+        t: 198.5
+        title: "The strokes blur together"
+        concepts: ["dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where did the separate strokes go? At 3:18 the level drops, and sharp attacks thin out to their lowest point in the solo until 3:25. Cunniffe hears a second drop in volume that signals the coda (Cunniffe 2023).
+      - id: "coda-note"
+        t: 208.0
+        title: "A breath, then the ending"
+        concepts: ["dynamics", "melodic-drumming"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the ending start? After a near-silent second, the drums restart at 3:28. From 3:55 the level falls again, the solo is over by about 3:59, and the hall breaks into applause at about 4:04.
+  - title: "Cherokee"
+    id: "cherokee"
+    file: "06. Cherokee.mp3"
+    duration: 295.9
+    summary: "Powell races through three 48-second choruses of a 64-bar tune, then Roach takes a long solo on brushes before the trio comes back for one last A."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.32, firstBar: 17, anchorBy: "repeat", source: "analysis", name: "Cherokee (theme, from the second A)", key: "B-flat", bars: 64, rows: [16, 16, 16, 16], beatsPerBar: 4}
+      - {id: "form-powell1", kind: "chorus", start: 36.82, anchor: 36.82, anchorBy: "repeat", source: "analysis", name: "Powell, chorus 1"}
+      - {id: "form-powell2", kind: "chorus", start: 84.84, anchor: 84.84, anchorBy: "repeat", source: "analysis", name: "Powell, chorus 2"}
+      - {id: "form-powell3", kind: "chorus", start: 133.06, anchor: 133.06, anchorBy: "repeat", source: "analysis", name: "Powell, chorus 3"}
+      - {id: "form-roach", kind: "break", start: 181.56, source: "analysis"}
+      - {id: "form-out", kind: "chorus", start: 265.4, anchor: 265.74, firstBar: 49, anchorBy: "downbeat", source: "analysis", approx: true, name: "Last A"}
+      - {id: "form-coda", kind: "rubato", start: 278.0, source: "analysis", approx: true}
+    sections:
+      - {id: "theme", start: 0.0, label: "Theme (from the second A)", kind: "head", source: "analysis"}
+      - {id: "powell", start: 36.82, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "roach", start: 182.4, label: "Roach, brushes", kind: "drums", source: "analysis"}
+      - {id: "out", start: 265.4, label: "Last A and ending", kind: "head", source: "analysis"}
+    notes:
+      - id: "theme-partway"
+        t: 0.3
+        title: "The theme starts partway in"
+        concepts: ["aaba", "bridge", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the tune begin? Cherokee runs A, A, bridge, A: 64 bars, sixteen to a part (JazzStandards.com, n.d.). Here the bridge arrives at about 0:13, only sixteen bars in. So the track opens on an A and holds 48 bars of theme before the first solo chorus at 0:37.
+      - id: "powell-at-speed"
+        t: 36.8
+        title: "Powell's long lines at speed"
+        concepts: ["walking-bass", "changes", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          How fast is this? Near 320 beats a minute: a whole 64-bar chorus passes in about 48 seconds. Powell spins long lines over Mingus's walking bass and Roach's brushes (Cunniffe 2023). He keeps going for three choruses, to about 3:02.
+      - id: "bridge-comes-round"
+        t: 109.0
+        title: "The bridge keeps coming round"
+        concepts: ["bridge", "modulation", "changes"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the solo keep the tune's shape? It does. The bridge's chords step down through three keys (JazzStandards.com, n.d.), and that colour returns in Powell's solo at about 1:01, 1:49 and 2:37, every 48 seconds. This is the second of them.
+      - id: "roach-brushes"
+        t: 182.4
+        title: "Roach alone, on brushes"
+        concepts: ["melodic-drumming", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left when Powell stops at about 3:02? Roach, alone. The piano stays silent for some 80 seconds while the drums lead. He solos with brushes over a steady bass drum (Cunniffe 2023).
+      - id: "solo-adds-on"
+        t: 236.0
+        title: "A drum solo that adds on"
+        concepts: ["melodic-drumming", "dynamics"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the drum solo grow? A 1953 reviewer heard it build like a cumulative song, where each verse adds a line (Down Beat 1953, p. 14). The energy curve climbs with it: about half near 3:10, its top near 4:06.
+      - id: "trio-back"
+        t: 265.4
+        title: "The trio comes back in"
+        concepts: ["chorus", "aaba", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the band re-enter? At about 4:25, piano and bass return together. If Roach kept the 48-second chorus through his solo, this is where its last A falls. The trio then plays about sixteen bars in time.
+      - id: "time-lets-go"
+        t: 278.0
+        title: "The time lets go"
+        concepts: ["coda", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How does it end? From about 4:38 the beat loosens: the pulse curve falls below 0.3 and the tempo reading drops. The trio closes on a held ending, and by about 4:52 the music is over.
+  - title: "Embraceable You"
+    id: "embraceable-you"
+    file: "07. Embraceable You.mp3"
+    duration: 265.1
+    summary: "Powell's trio plays Gershwin's ballad and lets it slow as it goes: a chorus of the tune on piano, half a chorus of Mingus on bass, Powell again, then a free ending."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.36, anchorBy: "downbeat", source: "analysis", approx: true, name: "Embraceable You", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
+      - {id: "form-mingus", kind: "chorus", start: 119.6, anchor: 119.6, firstBar: 1, anchorBy: "downbeat", source: "analysis", approx: true, beatsPerBar: 8}
+      - {id: "form-powell", kind: "chorus", start: 180.06, anchor: 180.06, firstBar: 17, anchorBy: "downbeat", source: "analysis", approx: true, beatsPerBar: 4}
+      - {id: "form-coda", kind: "rubato", start: 238.14, source: "analysis", approx: true}
+    sections:
+      - {id: "theme", start: 0.0, label: "Theme (Powell)", kind: "head", source: "analysis"}
+      - {id: "mingus", start: 119.6, label: "Mingus", kind: "bass", source: "analysis", approx: true}
+      - {id: "powell", start: 180.06, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "coda", start: 238.14, label: "Coda", kind: "head", source: "analysis", approx: true}
+    notes:
+      - id: "trio-alone"
+        t: 0.36
+        title: "Three players, no horns"
+        concepts: ["ballad", "rhythm-section", "head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is on stage now? Only the trio: Powell on piano, Mingus on bass, Roach on drums (Discogs 2003). Parker and Gillespie sit this set out. Powell plays a slow ballad, and the first time through the tune is his alone.
+      - id: "drums-vanish"
+        t: 44.0
+        title: "The drums fall silent"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What keeps the time here? From about 0:44 to 0:55 the drum stem goes nearly silent, yet the beat is at its steadiest. Piano and bass carry it between them. Ullman (2024) notes that Roach is underrecorded on most of the trio sides.
+      - id: "beat-slows"
+        t: 98.0
+        title: "The ballad keeps slowing"
+        concepts: ["ballad", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is the beat where it started? No, it is slower. The tracked beat drifts from about 83 a minute in the first seconds to about 60 here, and the steadiness stays high. The slow count holds for the rest of the track, apart from the bass solo.
+      - id: "mingus-solo"
+        t: 119.6
+        title: "Mingus steps forward"
+        concepts: ["rhythm-section", "double-time", "chorus"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who leads now? The bass. From about 2:00 the piano stem nearly drops out while the bass stays strong; Ullman (2024) and Cunniffe (2023) both name a Mingus solo here. The beat tracker counts twice as many beats, about 125 a minute, until 3:00. No source says whether the trio moves into double time.
+      - id: "powell-returns"
+        t: 180.06
+        title: "Powell takes the tune back"
+        concepts: ["chorus", "ballad"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes at about 3:00? The slow count comes back, near 60 beats a minute, and the piano stem rises again. This is the second half of the chorus, after Mingus's sixteen bars. From about 3:20 the piano leads clearly, with its strongest stretch of the track.
+      - id: "free-ending"
+        t: 238.14
+        title: "An ending out of time"
+        concepts: ["coda", "ballad"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How does the ballad close? Out of tempo. From about 3:58 the beat breaks up and the drums drop away, while piano and bass play on. The last sound comes near 4:10, and applause fills the tape to about 4:22.
+  - title: "Hallelujah (Jubilee)"
+    id: "hallelujah-jubilee"
+    file: "08. Hallelujah (Jubilee).mp3"
+    duration: 240.6
+    summary: "Powell's trio alone at close to 280 beats a minute: about seven choruses of piano over a steady beat, then piano and drums take turns before a short ending."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 1.98, anchorBy: "repeat", source: "analysis", checked: false, name: "Hallelujah (32 bars, AABA by the track's repeat)", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [1.98, 2.86, 3.74, 4.62, 5.48, 6.34, 7.2, 8.04, 8.9, 9.74, 10.58, 11.44, 12.28, 13.14, 13.98, 14.84, 15.68, 16.52, 17.38, 18.22, 19.08, 19.94, 20.8, 21.64, 22.5, 23.34, 24.18, 25.04, 25.84, 26.68, 27.52, 28.36, 29.2, 30.04, 30.88, 31.72, 32.56, 33.4, 34.22, 35.06, 35.9, 36.74, 37.58, 38.42, 39.26, 40.1, 40.94, 41.78, 42.64, 43.48, 44.32, 45.16, 46.0, 46.84, 47.68, 48.52, 49.36, 50.18, 50.98, 51.82, 52.68, 53.52, 54.34, 55.18, 56.02, 56.86, 57.7, 58.56, 59.4, 60.26, 61.1, 61.94, 62.78, 63.64, 64.48, 65.32, 66.18, 67.04, 67.9, 68.74, 69.6, 70.46, 71.32, 72.2, 73.06, 73.92, 74.76, 75.62, 76.48, 77.32, 78.18, 79.02, 79.86, 80.72, 81.58, 82.4, 83.26, 84.08, 84.92, 85.76, 86.6, 87.44, 88.28, 89.14, 89.96, 90.82, 91.68, 92.5, 93.34, 94.2, 95.04, 95.9, 96.74, 97.6, 98.44, 99.28, 100.14, 101.0, 101.86, 102.68, 103.54, 104.38, 105.24, 106.1, 106.96, 107.8, 108.64, 109.48, 110.32, 111.16, 112.0, 112.86, 113.7, 114.54, 115.4, 116.26, 117.1, 117.94, 118.8, 119.64, 120.52, 121.36, 122.22, 123.08, 123.94, 124.8, 125.62, 126.5, 127.36, 128.22, 129.06, 129.92, 130.78, 131.62, 132.48, 133.34, 134.18, 135.04, 135.86, 136.72, 137.54, 138.4, 139.24, 140.08, 140.92, 141.78, 142.62, 143.46, 144.3, 145.14, 146.0, 146.84, 147.7, 148.56, 149.38, 150.22, 151.1, 151.92, 152.76, 153.64, 154.5, 155.36, 156.2, 157.06, 157.9, 158.74, 159.6, 160.46, 161.3, 162.16, 163.02, 163.88, 164.72, 165.56, 166.42, 167.28, 168.16, 169.0, 169.84, 170.68, 171.54, 172.4, 173.22, 174.08, 174.92, 175.76, 176.62, 177.48, 178.32, 179.16, 180.02, 180.86, 181.7, 182.54, 183.36, 184.22, 185.06, 185.9, 186.74, 187.58, 188.44, 189.26, 190.14, 190.96, 191.82, 192.64, 193.44, 194.28, 195.12, 195.96, 196.8, 197.66, 198.46, 199.28, 200.08, 200.92, 201.76, 202.62, 203.46, 204.32, 205.18, 206.02, 206.88, 207.74, 208.62, 209.44, 210.28, 211.1, 211.92, 212.74, 213.56, 214.4, 215.24, 216.06, 216.92, 217.75, 218.58, 219.41, 220.24, 221.08, 221.94, 222.8, 223.64]}
+      - {id: "form-end", kind: "rubato", start: 224.5, source: "analysis", checked: false, approx: true}
+    sections:
+      - {id: "powell", start: 0.0, label: "Powell", kind: "piano", source: "analysis", checked: false}
+      - {id: "trade", start: 197.66, label: "Powell and Roach trade", kind: "drums", source: "analysis", checked: false}
+      - {id: "close", start: 220.24, label: "Trio together", kind: "piano", source: "analysis", checked: false}
+    notes:
+      - id: "trio-alone"
+        t: 2.0
+        title: "Three players, one tune"
+        concepts: ["piano-trio", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who leads here? Only Powell, Mingus and Roach: Parker and Gillespie sit out this set (Discogs 2003). The piano sounds from the first second, and bass and drums are in within the first few seconds. Earlier issues called the tune "Jubilee"; Cunniffe (2023) names it "Hallelujah".
+      - id: "thirty-two-bars"
+        t: 29.2
+        title: "The same 32 bars again"
+        concepts: ["chorus", "aaba", "bridge"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long is one trip through the tune? About 27 seconds: 32 bars at close to 280 beats a minute. The harmony comes round again at that distance through the whole track. Inside each chorus, the first two eight-bar parts match and the third one differs: the bridge.
+      - id: "time-underneath"
+        t: 110.32
+        title: "What keeps time under Powell"
+        concepts: ["walking-bass", "brushes", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          What holds the beat under the piano? Cunniffe (2023) hears the same background as on "Cherokee": walking bass and Roach's brushes. The beat stays steady from the first bars to past the three-minute mark. The bass is faint, because the tape was made from the hall's public address system (Bailey 2005).
+      - id: "gap-in-the-line"
+        t: 157.5
+        title: "A gap in the piano line"
+        concepts: ["space"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does Powell fill every bar? Not here: near 2:37 his line thins and drops away for about two seconds, and the bass carries on nearly alone. Cunniffe (2023) hears this solo as more broken up than "Cherokee", with rests that set off the shape of each phrase.
+      - id: "turns-with-roach"
+        t: 198.0
+        title: "Piano and drums take turns"
+        concepts: ["trading"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who answers the piano now? The piano drops out and the drums take over, then Powell comes back. The swap comes round every eight bars, about every seven seconds, until about 3:40. Each drum turn lasts a few bars.
+      - id: "last-chord"
+        t: 220.3
+        title: "All three back for the end"
+        concepts: ["coda", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? Piano, bass and drums play together again for a few bars. Then the drums stop near 3:47 and a last chord rings. Applause takes over at about 3:52.
+  - title: "Sure Thing"
+    id: "sure-thing"
+    file: "09. Sure Thing.mp3"
+    duration: 133.0
+    summary: "Powell's own Bach-like piece: a two-part line that the trio plays twice through, then a slowing ending."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.3, anchorBy: "downbeat", source: "analysis", name: "Intro", bars: 16, rows: [8, 8], beatsPerBar: 2, barTimes: [0.3, 1.6, 2.9, 4.24, 5.58, 6.92, 8.28, 9.66, 11.02, 12.38, 13.72, 15.08, 16.46, 17.82, 19.22, 20.62]}
+      - {id: "form-theme", kind: "chorus", start: 21.98, anchor: 21.98, anchorBy: "repeat", source: "analysis", name: "Sure Thing (theme)", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 2, barTimes: [21.98, 23.34, 24.72, 26.1, 27.46, 28.82, 30.18, 31.54, 32.9, 34.24, 35.6, 36.96, 38.32, 39.69, 41.06, 42.44, 43.8, 45.18, 46.56, 47.94, 49.32, 50.67, 52.02, 53.38, 54.76, 56.12, 57.5, 58.88, 60.24, 61.6, 63.0, 64.36]}
+      - {id: "form-theme-2", kind: "chorus", start: 65.72, anchor: 65.72, anchorBy: "repeat", source: "analysis", name: "Sure Thing (theme again)", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 2, barTimes: [65.72, 67.09, 68.46, 69.84, 71.2, 72.54, 73.88, 75.24, 76.6, 77.94, 79.28, 80.64, 82.0, 83.38, 84.74, 86.12, 87.52, 88.9, 90.3, 91.72, 93.12, 94.5, 95.88, 97.26, 98.72]}
+      - {id: "form-ending", kind: "rubato", start: 100.08, source: "analysis", name: "Ending (slowing)"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro", kind: "piano", source: "analysis"}
+      - {id: "theme", start: 21.98, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "theme-again", start: 65.72, label: "Theme again", kind: "head", source: "analysis"}
+      - {id: "ending", start: 100.08, label: "Ending, slowing", kind: "head", source: "analysis"}
+    notes:
+      - id: "powell-sets-off"
+        t: 0.3
+        title: "Powell sets off alone"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who starts? Powell, at the piano, for a moment on his own. The drums are in within seconds and the bass by about 0:04. From there the beat holds steady all the way to 1:30.
+      - id: "two-part-line"
+        t: 21.98
+        title: "A line written for two hands"
+        concepts: ["counterpoint", "whole-tone-scale", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          Why does this tune sound like a keyboard lesson? Powell wrote it as a nod to Bach's two-part inventions, coloured with whole-tone scales (Ramsey 2013, p. 114). Two lines run at once, one in each hand, rather than a tune over chords.
+      - id: "same-music-again"
+        t: 65.72
+        title: "The same music, once more"
+        concepts: ["head", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this a solo now? The evidence says no. Bar for bar, the chords and the pitches match the pass that began at 0:22, about 44 seconds earlier. The trio plays the written line a second time rather than improvising on it.
+      - id: "bass-shadows-left-hand"
+        t: 77.94
+        title: "Drums out, two lines left"
+        concepts: ["unison", "counterpoint", "walking-bass"]
+        source: "literature"
+        checked: false
+        text: |
+          What is left when Roach drops back? Piano and bass, for about ten seconds, to 1:29. The Debut notes heard Mingus match Powell's fast left-hand line note for note (Unsigned 1953). On this tape the bass is faint, so the pairing sits low in the mix.
+      - id: "slowing-ending"
+        t: 100.08
+        title: "The beat lets go"
+        concepts: ["pulse", "ritardando"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How does it end? Not in tempo. From about 1:40 the beat loosens and slows by about a fifth. The piano steps back for a few seconds and the bass carries the line. The music stops near 2:03 and the applause takes over.
+  - title: "Lullaby of Birdland"
+    id: "lullaby-of-birdland"
+    file: "10. Lullaby Of Birdland.mp3"
+    duration: 153.7
+    summary: "Powell's trio races through George Shearing's 32-bar tune five times: the drums wait out the first eight bars, the beat loosens in one bridge, and the bass comes forward in the last chorus before the piano closes."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.28, anchorBy: "downbeat", source: "analysis", name: "Lullaby of Birdland (AABA)", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [0.28, 1.18, 2.06, 2.94, 3.82, 4.68, 5.58, 6.44, 7.32, 8.2, 9.1, 9.96, 10.84, 11.74, 12.62, 13.5, 14.38, 15.28, 16.14, 17.04, 17.92, 18.8, 19.68, 20.56, 21.44, 22.32, 23.2, 24.08, 24.96, 25.84, 26.72, 27.6]}
+      - {id: "form-powell", kind: "chorus", start: 28.5, anchor: 28.5, anchorBy: "downbeat", source: "analysis", barTimes: [28.5, 29.38, 30.26, 31.14, 32.02, 32.9, 33.78, 34.66, 35.54, 36.4, 37.3, 38.16, 39.04, 39.92, 40.82, 41.7, 42.6, 43.48, 44.36, 45.24, 46.12, 47.02, 47.88, 48.76, 49.64, 50.54, 51.42, 52.3, 53.18, 54.06, 54.94, 55.84, 56.72, 57.61, 58.5, 59.4, 60.28, 61.18, 62.08, 62.98, 63.86, 64.76, 65.66, 66.56, 67.44, 68.34, 69.22, 70.12, 71.0, 71.9, 72.8, 73.68, 74.56, 75.46, 76.36, 77.26, 78.12, 79.02, 79.9, 80.79, 81.68, 82.56, 83.42, 84.32, 85.2, 86.1, 86.98, 87.86, 88.74, 89.6, 90.5, 91.38, 92.26, 93.16, 94.06, 94.92, 95.8, 96.68, 97.56, 98.44, 99.32, 100.22, 101.12, 102.0, 102.9, 103.78, 104.68, 105.56, 106.44, 107.3, 108.18, 109.08, 109.98, 110.86, 111.76, 112.66]}
+      - {id: "form-bass", kind: "chorus", start: 113.54, anchor: 113.54, anchorBy: "downbeat", source: "analysis", barTimes: [113.54, 114.46, 115.34, 116.2, 117.12, 118.02, 118.9, 119.8, 120.7, 121.6, 122.48, 123.36, 124.24, 125.12, 126.02, 126.92, 127.82, 128.72, 129.6, 130.48, 131.4, 132.32, 133.18, 134.06, 134.98, 135.88, 136.78, 137.66, 138.56, 139.44, 140.3, 141.2]}
+    sections:
+      - {id: "theme", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "powell", start: 28.5, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "bass-forward", start: 113.54, label: "Bass forward", kind: "bass", source: "analysis", approx: true}
+      - {id: "last-eight", start: 134.98, label: "Piano closes", kind: "piano", source: "analysis"}
+    notes:
+      - id: "drums-wait"
+        t: 0.28
+        title: "The drums wait eight bars"
+        concepts: ["rhythm-section", "aaba"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is missing at the start? The drums. Powell and Mingus open George Shearing's tune alone (Discogs 2003), and Roach comes in at 0:07, where the second eight-bar part begins. The chorus is 32 bars in four parts of eight, and at this speed it passes in about 28 seconds.
+      - id: "powell-solo"
+        t: 28.5
+        title: "Powell takes the chorus"
+        concepts: ["chorus", "changes"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the tune end and the solo begin? At 0:28 the 32 bars start again, and Powell runs his own lines over them for three choruses, to 1:53. The bass almost vanishes from the tape here: the microphone placement slighted Mingus (Owens 1995, p. 44).
+      - id: "bridge-loose"
+        t: 71.0
+        title: "The beat goes loose"
+        concepts: ["pulse", "bridge"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the beat in this bridge? The beat tracker loses it from about 1:13 to 1:25, while the bass grows louder. The form still holds: the chords line up with the earlier bridges, and the next chorus starts on time at 1:25.
+      - id: "bass-forward-note"
+        t: 113.54
+        title: "The bass comes forward"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who is in front in the last chorus? From about 1:54 the bass stays loud while the piano thins out, and the harmony sounds less like the earlier choruses. This may be a Mingus solo, faint as the bass is on this tape (Owens 1995, p. 44); the evidence cannot tell a solo from louder support.
+      - id: "piano-closes"
+        t: 134.98
+        title: "The piano has the last word"
+        concepts: ["aaba", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? At about 2:15 the bass drops back and the piano returns for the last eight bars of the chorus. The trio stops at about 2:22, and applause fills the rest.
+  - title: "I've Got You Under My Skin"
+    id: "i-ve-got-you-under-my-skin"
+    file: "11. I've Got You Under My Skin.mp3"
+    duration: 182.2
+    summary: "Powell's trio plays Cole Porter's song in a Latin-flavoured arrangement: one chorus of the theme, a solo that soon drops into unaccompanied runs out of time, the tune's closing bars, and the intro again as a coda."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", approx: true, name: "Intro"}
+      - {id: "form-theme", kind: "chorus", start: 7.64, anchor: 7.64, anchorBy: "downbeat", source: "analysis", name: "I've Got You Under My Skin (A1 A2 B)", bars: 56, rows: [16, 16, 24], beatsPerBar: 4, barTimes: [7.64, 9.17, 10.75, 12.31, 13.91, 15.58, 17.11, 18.69, 20.32, 21.87, 23.41, 25.01, 26.49, 28.0, 29.58, 31.11, 32.65, 34.18, 35.64, 37.17, 38.75, 40.29, 42.05, 43.63, 45.21, 46.74, 48.27, 49.9, 51.48, 53.01, 54.54, 56.15, 57.7, 59.19, 60.6, 62.16, 63.81, 65.34, 66.99, 68.52, 70.1, 71.77, 73.4, 74.95, 76.63, 78.25, 79.85, 81.53, 83.1, 84.73, 86.33, 87.93, 89.61, 91.25, 92.83, 94.5]}
+      - {id: "form-powell", kind: "chorus", start: 96.11, anchor: 96.11, anchorBy: "repeat", source: "analysis", approx: true, name: "Powell, chorus 2"}
+      - {id: "form-alone", kind: "rubato", start: 99.3, source: "analysis", approx: true, name: "Powell alone, out of time"}
+      - {id: "form-out", kind: "chorus", start: 127.16, anchor: 127.16, firstBar: 44, anchorBy: "repeat", source: "analysis", name: "Theme, last 13 bars", barTimes: [127.16, 128.54, 130.42, 132.06, 133.66, 135.28, 136.88, 138.54, 140.18, 141.78, 143.38, 145.0, 146.62]}
+      - {id: "form-coda", kind: "free", start: 148.22, source: "analysis", approx: true, name: "Coda (the intro returns) and applause"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro", kind: "head", source: "analysis"}
+      - {id: "theme", start: 7.64, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "powell", start: 96.11, label: "Powell", kind: "piano", source: "analysis", approx: true}
+      - {id: "alone", start: 99.3, label: "Powell alone, out of time", kind: "piano", source: "analysis", approx: true}
+      - {id: "out", start: 127.16, label: "Theme, closing bars", kind: "head", source: "analysis"}
+      - {id: "coda", start: 148.22, label: "Coda", kind: "head", source: "analysis"}
+    notes:
+      - id: "latin-intro"
+        t: 1.82
+        title: "A Latin-flavoured opening"
+        concepts: ["latin-feel", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          What groove does the trio pick for Cole Porter's song? Cunniffe (2023) hears a Latin-flavoured arrangement. Powell, Mingus and Roach play it without the horns (Discogs 2003). A short intro comes first, and the theme starts at about 0:08.
+      - id: "two-long-as"
+        t: 7.64
+        title: "Two long A parts, then B"
+        concepts: ["head", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          How is the theme laid out? Porter's song has no verse and three parts: A1, A2 and B (JazzStandards.com, n.d.). Here each A lasts about 25 seconds, near 16 bars, and the second starts at about 0:33. Ullman (2024) hears Powell play the theme in a light-hearted way.
+      - id: "groove-turns"
+        t: 58.08
+        title: "The groove turns at B"
+        concepts: ["latin-feel", "swing-feel", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the B part keep the groove of the As? The speed stays near 152 beats a minute. But the beat tracker counts every second beat through the A parts, and every beat from 0:58. That points to a change of feel at B, not of speed.
+      - id: "band-stops"
+        t: 96.11
+        title: "The beat drops away"
+        concepts: ["break", "cadenza", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What happens when Powell starts a second chorus at about 1:36? Within seconds the steadiness curve falls to near zero, and from about 1:40 the bass and drum lanes go quiet. Cunniffe (2023) hears a mid-chorus break for Powell's runs alone. Ullman (2024) hears runs like Art Tatum's in this unaccompanied part.
+      - id: "back-in-time"
+        t: 127.16
+        title: "Back in time near the end"
+        concepts: ["chorus", "head", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Where does the beat come back? At about 2:07 the steadiness curve rises again. From 2:10 the tracked bars line up with the theme's closing bars from 1:15 to 1:36. The unaccompanied runs took the place of most of the chorus, and the trio plays the tune's last 13 bars.
+      - id: "intro-returns"
+        t: 148.22
+        title: "The intro comes back to close"
+        concepts: ["coda", "latin-feel"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? At about 2:28 the music matches the intro from 0:00 to 0:08. The beat tracker again counts every second beat, as in the A parts. The trio stops at about 2:50, and applause fills the rest.
+  - title: "Wee (Allen's Alley)"
+    id: "wee"
+    file: "12. Wee (Allen's Alley).mp3"
+    duration: 407.3
+    summary: "\"I Got Rhythm\" chords at about 300 beats a minute: Parker, Gillespie, Powell and Roach take turns, and the first handover lands two bars past the chorus line."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 1.9, anchorBy: "downbeat", source: "analysis", name: "Wee (rhythm changes)", key: "B-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
+      - {id: "form-parker", kind: "chorus", start: 26.78, anchor: 26.78, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-gillespie", kind: "chorus", start: 101.64, anchor: 101.64, anchorBy: "downbeat", source: "analysis", barTimes: [101.64, 102.44, 103.22, 104.0, 104.76, 105.54, 106.34, 107.1, 107.88, 108.66, 109.44, 110.22, 110.98, 111.74, 112.5, 113.28, 114.08, 114.84, 115.6, 116.38, 117.14, 117.92, 118.66, 119.46, 120.24, 121.04, 121.8, 122.56, 123.32, 124.08, 124.86, 125.62, 126.42, 127.2, 127.98, 128.78, 129.54, 130.3, 131.08, 131.86, 132.64, 133.4, 134.14, 134.96, 135.78, 136.5, 137.28, 138.06, 138.82, 139.58, 140.34, 141.12, 141.88, 142.68, 143.44, 144.22, 145.0, 145.78, 146.54, 147.32, 148.08, 148.82, 149.56, 150.36, 151.12, 151.94, 152.68, 153.46, 154.24, 155.0, 155.76, 156.52, 157.32, 158.06, 158.8, 159.62, 160.34, 161.1, 161.86, 162.62, 163.38, 164.14, 164.88, 165.66, 166.44, 167.16, 167.92, 168.68, 169.44, 170.18, 170.94, 171.68, 172.46, 173.2, 173.94, 174.72, 175.46, 176.26, 177.02, 177.78, 178.54, 179.28, 180.06, 180.82, 181.6, 182.34, 183.12, 183.86, 184.62, 185.42, 186.18, 186.92, 187.74, 188.5, 189.26, 190.04, 190.74, 191.54, 192.3, 193.06, 193.84, 194.64, 195.42, 196.18, 196.96, 197.76, 198.52, 199.28]}
+      - {id: "form-powell", kind: "chorus", start: 200.02, anchor: 200.02, anchorBy: "downbeat", source: "analysis", barTimes: [200.02, 200.8, 201.58, 202.32, 203.1, 203.9, 204.68, 205.44, 206.24, 207.0, 207.76, 208.56, 209.34, 210.14, 210.92, 211.7, 212.44, 213.26, 213.98, 214.8, 215.54, 216.34, 217.14, 217.92, 218.72, 219.48, 220.3, 221.06, 221.86, 222.68, 223.44, 224.24, 225.04, 225.82, 226.62, 227.42, 228.2, 229.02, 229.84, 230.62, 231.42, 232.22, 233.0, 233.8, 234.62, 235.38, 236.18, 236.98, 237.78, 238.56, 239.32, 240.12, 240.9, 241.68, 242.46, 243.26, 244.04, 244.86, 245.64, 246.42, 247.2, 247.98, 248.8, 249.6, 250.4, 251.16, 251.94, 252.76, 253.54, 254.34, 255.08, 255.9, 256.62, 257.44, 258.22, 259.0, 259.82, 260.6, 261.36, 262.16, 262.92, 263.72, 264.48, 265.26, 266.06, 266.82, 267.6, 268.4, 269.16, 269.96, 270.76, 271.52, 272.32, 273.12, 273.92, 274.74, 275.46, 276.26, 277.06, 277.82, 278.64, 279.42, 280.18, 280.94, 281.76, 282.52, 283.32, 284.06, 284.86, 285.64, 286.4, 287.16, 287.96, 288.7, 289.48, 290.26, 291.04, 291.8, 292.58, 293.3, 294.1, 294.9, 295.62, 296.4, 297.18, 297.94, 298.72, 299.5]}
+      - {id: "form-roach", kind: "chorus", start: 300.42, anchor: 300.42, anchorBy: "downbeat", source: "analysis", approx: true, barTimes: [300.42, 301.16, 301.9, 302.64, 303.38, 304.13, 304.87, 305.61, 306.35, 307.09, 307.83, 308.57, 309.31, 310.06, 310.8, 311.54, 312.28, 313.02, 313.76, 314.5, 315.25, 315.99, 316.73, 317.47, 318.21, 318.95, 319.69, 320.43, 321.18, 321.92, 322.66, 323.4, 324.14, 324.88, 325.62, 326.36, 327.11, 327.85, 328.59, 329.33, 330.07, 330.81, 331.55, 332.29, 333.04, 333.78, 334.52, 335.26, 336.0, 336.74, 337.48, 338.22, 338.96, 339.71, 340.45, 341.19, 341.93, 342.67, 343.41, 344.15, 344.89, 345.64, 346.38, 347.12, 347.86, 348.6, 349.34, 350.08, 350.82, 351.57, 352.31, 353.05, 353.79, 354.53, 355.27, 356.01, 356.75, 357.5, 358.24, 358.98, 359.72, 360.46, 361.2, 361.94, 362.69, 363.43, 364.17, 364.91, 365.65, 366.39, 367.13, 367.87, 368.62, 369.36, 370.1, 370.84]}
+      - {id: "form-out", kind: "chorus", start: 371.58, anchor: 371.58, anchorBy: "downbeat", source: "analysis", approx: true, barTimes: [371.58, 372.39, 373.19, 374.0, 374.81, 375.61, 376.42, 377.23, 378.03, 378.84, 379.65, 380.46, 381.26, 382.07, 382.88, 383.68, 384.49, 385.3, 386.1, 386.91, 387.72, 388.52, 389.33, 390.14, 390.94, 391.75, 392.56, 393.37, 394.17, 394.98, 395.79, 396.59]}
+      - {id: "form-coda", kind: "rubato", start: 397.4, source: "analysis"}
+    sections:
+      - {id: "head", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "parker", start: 26.78, label: "Parker", kind: "sax", source: "analysis"}
+      - {id: "gillespie", start: 103.22, label: "Gillespie", kind: "sax", source: "analysis", approx: true}
+      - {id: "powell", start: 200.02, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "roach", start: 300.42, label: "Roach", kind: "drums", source: "analysis"}
+      - {id: "head-out", start: 371.58, label: "Theme out", kind: "head", source: "analysis"}
+    notes:
+      - id: "rhythm-at-300"
+        t: 1.9
+        title: "Rhythm changes at top speed"
+        concepts: ["rhythm-changes", "contrafact", "aaba"]
+        source: "literature"
+        checked: false
+        text: |
+          What tune is under this theme? The chords of "I Got Rhythm" in B-flat, 32 bars in AABA form (Owens 1974, p. 381). The new melody is Denzil Best's (Albertson 1973, p. 84). The beat runs at about 300 a minute, so a bar lasts under a second.
+      - id: "parker-three-choruses"
+        t: 26.78
+        title: "Parker stays relaxed at speed"
+        concepts: ["chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          How long does Parker stay out front? Three choruses and two bars (Owens 1974, p. 381), about 77 seconds at this speed. Ullman (2024) hears the solo as relaxed, tempo and all.
+      - id: "gillespie-off-the-line"
+        t: 103.22
+        title: "Gillespie enters two bars late"
+        concepts: ["chorus"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Where does one solo end and the next begin? Not on the chorus line. Parker runs two bars into a fourth chorus, and Gillespie takes its last 30 bars, then three more choruses (Owens 1974, p. 381). The horns thin out for a moment at about 1:44.
+      - id: "gillespie-peak"
+        t: 150.0
+        title: "The loudest stretch of the track"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the track peak? In Gillespie's solo, at about 2:30, near the top of his second full chorus. The loudness curve reaches its highest point here, and all four instrument groups are up at once.
+      - id: "powell-four"
+        t: 200.02
+        title: "The horns step back for Powell"
+        concepts: ["chorus", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who takes over when both horns stop? Powell, for four choruses (Owens 1974, p. 381; Albertson 1973, p. 84). From about 3:34 the piano carries the band almost alone.
+      - id: "no-bass"
+        t: 246.0
+        title: "A band with no bass"
+        concepts: ["rhythm-section", "walking-bass"]
+        source: "literature"
+        checked: false
+        text: |
+          What holds up the bottom of the band? Cunniffe (2023) hears no bass at all on this track: Roach's bass drum fills the low end. The tape came from the hall's sound system (Bailey 2005), and this edition adds no later bass (Discogs 2003).
+      - id: "roach-across"
+        t: 300.42
+        title: "Roach plays across the beat"
+        concepts: ["melodic-drumming", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the beat survive without the band? Roach plays three choruses alone (Owens 1974, p. 381). The beat tracker loses its grip: from about 5:08 to 5:56 it counts near 160 a minute, half the band's speed, and the steadiness stays mostly low. The horns come back at about 6:12.
+      - id: "theme-out"
+        t: 371.58
+        title: "The theme comes back"
+        concepts: ["head", "aaba", "bridge"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the track close? With one more 32-bar pass of the theme (Owens 1974, p. 381). Owens lists the bridge under both horns, as at the start. The beat stops at about 6:37 and the band holds its last sound.
+  - title: "Hot House"
+    id: "hot-house"
+    file: "13. Hot House.mp3"
+    duration: 550.4
+    summary: "Dameron's new tune on the chords of \"What Is This Thing Called Love\": three choruses each for Parker, Gillespie and Powell, two quotes of the same Carmen tune, and a bass solo dropped into the middle of the last theme."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Before the count"}
+      - {id: "form-intro", kind: "chorus", start: 5.38, anchor: 5.38, anchorBy: "downbeat", source: "analysis", name: "Roach intro", key: "C", bars: 4, rows: [4], beatsPerBar: 4, barTimes: [5.38, 6.62, 7.9, 9.16]}
+      - {id: "form-theme", kind: "chorus", start: 10.4, anchor: 10.4, anchorBy: "downbeat", source: "analysis", name: "Hot House (What Is This Thing Called Love, AABA)", key: "C", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [10.4, 11.64, 12.88, 14.1, 15.32, 16.56, 17.8, 19.02, 20.26, 21.5, 22.78, 24.02, 25.28, 26.54, 27.82, 29.1, 30.42, 31.7, 33.0, 34.28, 35.56, 36.84, 38.1, 39.4, 40.7, 42.0, 43.26, 44.54, 45.84, 47.14, 48.44, 49.76]}
+      - {id: "form-parker", kind: "chorus", start: 51.08, anchor: 51.08, anchorBy: "downbeat", source: "analysis", name: "Parker", barTimes: [51.08, 52.4, 53.7, 55.02, 56.32, 57.62, 58.9, 60.2, 61.48, 62.76, 64.02, 65.3, 66.6, 67.9, 69.18, 70.4, 71.68, 72.96, 74.24, 75.52, 76.78, 78.04, 79.32, 80.56, 81.86, 83.12, 84.4, 85.66, 86.9, 88.16, 89.4, 90.66, 91.94, 93.2, 94.46, 95.72, 96.98, 98.22, 99.48, 100.74, 102.0, 103.26, 104.54, 105.8, 107.08, 108.36, 109.64, 110.92, 112.2, 113.46, 114.7, 115.96, 117.22, 118.46, 119.7, 120.96, 122.22, 123.48, 124.74, 126.0, 127.26, 128.52, 129.78, 131.04, 132.3, 133.54, 134.82, 136.08, 137.32, 138.6, 139.86, 141.12, 142.38, 143.64, 144.92, 146.18, 147.42, 148.68, 149.92, 151.18, 152.42, 153.68, 154.96, 156.24, 157.5, 158.74, 160.02, 161.3, 162.56, 163.82, 165.08, 166.34, 167.58, 168.86, 170.14, 171.42]}
+      - {id: "form-gillespie", kind: "chorus", start: 172.68, anchor: 172.68, anchorBy: "downbeat", source: "analysis", name: "Gillespie", barTimes: [172.68, 173.94, 175.2, 176.48, 177.78, 179.08, 180.36, 181.6, 182.88, 184.12, 185.36, 186.64, 187.9, 189.16, 190.42, 191.7, 192.98, 194.26, 195.52, 196.76, 198.02, 199.28, 200.52, 201.8, 203.06, 204.34, 205.58, 206.84, 208.12, 209.34, 210.6, 211.88, 213.1, 214.36, 215.6, 216.84, 218.1, 219.36, 220.6, 221.84, 223.1, 224.36, 225.6, 226.84, 228.08, 229.34, 230.6, 231.84, 233.08, 234.3, 235.52, 236.72, 237.94, 239.18, 240.42, 241.66, 242.88, 244.12, 245.34, 246.56, 247.8, 249.02, 250.24, 251.48, 252.72, 253.94, 255.16, 256.4, 257.64, 258.86, 260.1, 261.3, 262.5, 263.7, 264.92, 266.14, 267.38, 268.62, 269.86, 271.1, 272.36, 273.62, 274.9, 276.14, 277.4, 278.66, 279.9, 281.16, 282.4, 283.64, 284.88, 286.14, 287.36, 288.6, 289.84, 291.1]}
+      - {id: "form-powell", kind: "chorus", start: 292.36, anchor: 292.36, anchorBy: "downbeat", source: "analysis", name: "Powell", barTimes: [292.36, 293.64, 294.92, 296.2, 297.5, 298.76, 300.02, 301.3, 302.58, 303.84, 305.1, 306.38, 307.64, 308.9, 310.18, 311.44, 312.7, 313.96, 315.22, 316.48, 317.74, 319.02, 320.28, 321.54, 322.82, 324.08, 325.34, 326.6, 327.86, 329.12, 330.38, 331.66, 332.94, 334.22, 335.5, 336.78, 338.04, 339.3, 340.56, 341.82, 343.06, 344.32, 345.58, 346.82, 348.06, 349.32, 350.6, 351.86, 353.12, 354.38, 355.64, 356.92, 358.2, 359.48, 360.76, 362.02, 363.3, 364.58, 365.84, 367.1, 368.38, 369.64, 370.92, 372.18, 373.46, 374.74, 376.0, 377.28, 378.56, 379.82, 381.12, 382.4, 383.7, 384.96, 386.26, 387.52, 388.8, 390.06, 391.36, 392.64, 393.92, 395.22, 396.52, 397.82, 399.1, 400.4, 401.7, 402.96, 404.26, 405.54, 406.82, 408.1, 409.4, 410.72, 412.02, 413.32]}
+      - {id: "form-out", kind: "chorus", start: 414.64, anchor: 414.64, anchorBy: "downbeat", source: "analysis", name: "Theme 16, Mingus 72, theme 8", barTimes: [414.64, 415.96, 417.26, 418.56, 419.84, 421.14, 422.42, 423.7, 424.98, 426.24, 427.52, 428.82, 430.1, 431.36, 432.64, 433.92, 435.2, 436.5, 437.78, 439.06, 440.32, 441.6, 442.88, 444.16, 445.46, 446.78, 448.08, 449.4, 450.7, 452.0, 453.3, 454.6, 455.88, 457.18, 458.48, 459.78, 461.06, 462.36, 463.68, 464.98, 466.3, 467.58, 468.9, 470.22, 471.52, 472.82, 474.14, 475.44, 476.72, 478.02, 479.32, 480.58, 481.88, 483.18, 484.46, 485.76, 487.1, 488.4, 489.68, 490.98, 492.26, 493.56, 494.86, 496.14, 497.44, 498.74, 500.04, 501.34, 502.62, 503.92, 505.2, 506.48, 507.78, 509.06, 510.36, 511.64, 512.94, 514.22, 515.48, 516.76, 518.06, 519.38, 520.64, 521.94, 523.24, 524.56, 525.84, 527.16, 528.52, 529.8, 531.14, 532.46, 533.74, 535.02, 536.34, 537.64]}
+      - {id: "form-end", kind: "free", start: 538.34, source: "analysis", name: "Final chord and applause"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Roach", kind: "drums", source: "analysis"}
+      - {id: "head", start: 10.4, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "parker", start: 51.08, label: "Parker", kind: "sax", source: "analysis"}
+      - {id: "gillespie", start: 172.68, label: "Gillespie", kind: "sax", source: "analysis"}
+      - {id: "powell", start: 292.36, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "head-out", start: 414.64, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "mingus", start: 435.2, label: "Mingus", kind: "bass", source: "analysis"}
+      - {id: "head-last", start: 528.52, label: "Theme", kind: "head", source: "analysis"}
+    notes:
+      - id: "roach-count-in"
+        t: 5.38
+        title: "Roach sets the tempo alone"
+        concepts: ["pulse", "swing-feel"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who sets the speed? Max Roach, alone on drums for four bars (Owens 1974, p. 381). The beat he sets, about 188 a minute, holds for the next nine minutes.
+      - id: "borrowed-chords"
+        t: 10.4
+        title: "A new tune on old chords"
+        concepts: ["contrafact", "aaba", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          Which standard hides under this theme? "What Is This Thing Called Love": Tadd Dameron wrote a new melody on its chords (Albertson 1973, p. 84). The form is 32 bars, AABA, in C (Owens 1974, p. 381). Each chorus lasts about 40 seconds.
+      - id: "parker-builds"
+        t: 51.08
+        title: "Parker gets busier each chorus"
+        concepts: ["chorus", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          How does a solo grow over three choruses? Parker takes three (Owens 1974, p. 381), and they grow more ornate as they go (Owens 1974, pp. 173-174). The first is the plainest.
+      - id: "parker-habanera"
+        t: 81.86
+        title: "Carmen slips into the solo"
+        concepts: ["quotation", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          What is that tune inside the line? The Habanera from Bizet's Carmen, near the end of Parker's first chorus (Laver 2013). He starts it one bar into a four-bar phrase, so it sits across the tune's seams.
+      - id: "parker-sixteenths"
+        t: 146.0
+        title: "The fastest notes come mid-chorus"
+        concepts: ["chorus"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Where does Parker peak? In the middle of his last chorus, where ten bars run in sixteenth notes (Owens 1974, pp. 173-174). The horn stem grows denser here, at about 2:26.
+      - id: "gillespie-enters"
+        t: 172.68
+        title: "The trumpet raises the heat"
+        concepts: ["chorus", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes when Gillespie takes over? The level climbs. Near the end of his first chorus it runs higher than anywhere in Parker's solo. He also takes three choruses (Owens 1974, p. 381).
+      - id: "gillespie-habanera"
+        t: 213.1
+        title: "Gillespie plays the same quote"
+        concepts: ["quotation"]
+        source: "literature"
+        checked: false
+        text: |
+          Heard that tune before? Gillespie opens his second chorus with the Habanera too, twice, the second time ripping up to a high E (Laver 2013). Laver reads it as a tease of Parker's quieter quote, and the hall applauds.
+      - id: "powell-alone"
+        t: 292.36
+        title: "The horns step back for Powell"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left when the horns stop? Bud Powell's piano with bass and drums, for three choruses (Owens 1974, p. 381). The level drops at once and stays low to the end of his solo.
+      - id: "half-a-theme"
+        t: 414.64
+        title: "Only half the theme returns"
+        concepts: ["head", "aaba"]
+        source: "literature"
+        checked: false
+        text: |
+          Where did the rest of the theme go? The horns play the first sixteen bars, the two A sections, then step aside for Mingus (Owens 1974, p. 381; Wiedemann 1959).
+      - id: "mingus-solo"
+        t: 435.2
+        title: "Mingus solos inside the theme"
+        concepts: ["chorus", "bridge"]
+        source: "analysis"
+        checked: false
+        text: |
+          Can you hear the bass at last? Mingus solos from the bridge of this chorus for 72 bars, about a minute and a half (Owens 1974, p. 381). Owens heard an overdubbed solo on the first issue; this edition leaves overdubs out (Discogs 2003).
+      - id: "last-eight"
+        t: 528.52
+        title: "Eight bars to close"
+        concepts: ["head", "coda"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? The horns return only for the theme's last eight bars (Owens 1974, p. 381). Then a final chord, and the applause.
+  - title: "A Night in Tunisia"
+    id: "a-night-in-tunisia"
+    file: "14. A Night In Tunisia.mp3"
+    duration: 454.0
+    summary: "A fast live 'A Night in Tunisia': an interlude and a four-bar break launch Parker, Gillespie builds over three choruses, Powell plays with the horns gone, and Gillespie ends out of time."
+    form:
+      # evidence: Owens 1974 p. 381: 'Band intro. 12'; Wiedemann 1959: 'the traditional 12-bar introduction'. Tracked downbeats 8.06→21.54 give exactly 12 bars to the head at 22.74. Drums enter at 7–8 s (stem RMS, lanes drums 0.69→0.89). 0–5 s is talk or applause in the vocals stem; bass alone ~4–7 s, before bar 1.
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 8.06, anchorBy: "downbeat", source: "analysis", name: "Introduction", key: "D minor", bars: 12, rows: [4, 4, 4], beatsPerBar: 4, barTimes: [8.06, 9.34, 10.74, 11.92, 13.16, 14.4, 15.58, 16.78, 17.94, 19.14, 20.34, 21.54]}
+      # evidence: Owens 1974 p. 381: 'Theme 16, Parker 8, theme 8' (aaba - 32 - D minor). Vocals/horn stem RMS jumps at 22–23 s; downbeats 22.74→60.70 give 32 bars to 61.92. Bars 3–6 smoothed (tracker double-counts 25–30 s, tempo column 300–375).
+      - {id: "form-head", kind: "chorus", start: 22.74, anchor: 22.74, anchorBy: "downbeat", source: "analysis", name: "A Night in Tunisia (AABA)", key: "D minor", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [22.74, 23.96, 25.18, 26.41, 27.64, 28.87, 30.09, 31.32, 32.56, 33.8, 35.0, 36.24, 37.42, 38.64, 39.84, 41.08, 42.32, 43.56, 44.78, 46.02, 47.26, 48.48, 49.7, 50.9, 52.1, 53.36, 54.54, 55.8, 57.0, 58.24, 59.44, 60.7]}
+      # evidence: Owens 1974 p. 381: 'Band-Parker inter. 12 + 4'. Drums enter hard at 62 s (lanes), pulse 0.84–1.00 from 64 s; drums drop to 0 at 77.0–80.5 s = the 4-bar break from downbeat 76.28; downbeats give exactly 16 bars 61.92→81.16. Two kinds of evidence agree.
+      - {id: "form-interlude", kind: "chorus", start: 61.92, anchor: 61.92, anchorBy: "downbeat", source: "analysis", name: "Interlude and break", bars: 16, rows: [12, 4], beatsPerBar: 4, barTimes: [61.92, 63.16, 64.38, 65.58, 66.76, 67.98, 69.14, 70.34, 71.5, 72.7, 73.86, 75.06, 76.28, 77.48, 78.7, 79.92]}
+      # evidence: Drums return at 81.0 s (lanes 0→1.00) after the break; Owens p. 381 'Parker 3 x 32'; 384 tracked beats (96 bars) from 81.16 to 195.76, steady 0.30 s beats. Chorus 2 at 119.52, chorus 3 at 157.60.
+      - {id: "form-parker", kind: "chorus", start: 81.16, anchor: 81.16, anchorBy: "downbeat", source: "analysis", name: "A Night in Tunisia (AABA)", key: "D minor", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [81.16, 82.38, 83.58, 84.8, 86.02, 87.22, 88.44, 89.64, 90.86, 92.06, 93.26, 94.46, 95.66, 96.88, 98.08, 99.28, 100.46, 101.68, 102.88, 104.1, 105.3, 106.52, 107.7, 108.88, 110.04, 111.2, 112.38, 113.58, 114.76, 115.96, 117.16, 118.34, 119.52, 120.72, 121.92, 123.14, 124.34, 125.56, 126.76, 127.94, 129.12, 130.3, 131.5, 132.7, 133.92, 135.12, 136.32, 137.52, 138.74, 139.94, 141.16, 142.36, 143.56, 144.76, 145.94, 147.12, 148.3, 149.44, 150.6, 151.76, 152.94, 154.1, 155.26, 156.42, 157.6, 158.78, 159.96, 161.14, 162.34, 163.52, 164.7, 165.9, 167.08, 168.26, 169.44, 170.64, 171.82, 173.02, 174.22, 175.4, 176.58, 177.76, 178.94, 180.12, 181.3, 182.5, 183.68, 184.9, 186.1, 187.3, 188.5, 189.7, 190.9, 192.12, 193.32, 194.54]}
+      # evidence: Bar count: 96 bars after 81.16 (Owens p. 381 'Gillespie 3 x 32'); horn lane rises 194.5–198 (0.67–0.98), energy 0.41 at 196. Downbeat labels slip 237–251 s (gaps 1.78 s); barTimes taken as every 4th tracked beat (steady 0.30 s), 96 bars to 310.62. Chorus 2 at 234.24, chorus 3 at 272.44.
+      - {id: "form-gillespie", kind: "chorus", start: 195.76, anchor: 195.76, anchorBy: "downbeat", source: "analysis", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [195.76, 196.98, 198.18, 199.38, 200.58, 201.78, 202.98, 204.18, 205.38, 206.56, 207.78, 208.94, 210.14, 211.34, 212.56, 213.76, 214.94, 216.16, 217.34, 218.54, 219.74, 220.96, 222.16, 223.36, 224.56, 225.76, 226.98, 228.2, 229.4, 230.62, 231.84, 233.04, 234.24, 235.42, 236.62, 237.82, 239.0, 240.22, 241.4, 242.58, 243.76, 244.96, 246.12, 247.34, 248.52, 249.7, 250.9, 252.08, 253.28, 254.48, 255.68, 256.9, 258.08, 259.26, 260.46, 261.66, 262.84, 264.04, 265.24, 266.44, 267.62, 268.84, 270.04, 271.22, 272.44, 273.64, 274.82, 276.0, 277.2, 278.4, 279.62, 280.8, 281.98, 283.2, 284.4, 285.6, 286.82, 288.0, 289.2, 290.4, 291.6, 292.78, 293.98, 295.16, 296.34, 297.54, 298.72, 299.92, 301.1, 302.32, 303.5, 304.7, 305.86, 307.06, 308.26, 309.44]}
+      # evidence: Horn lane falls to 0.00 at 310.5–311.0, lead piano from 316.5 (lanes leader) to 405.5; 320 tracked beats (80 bars) from 310.62 to 407.48 = Owens p. 381 'Powell 2 x 32 + 16'. Chorus 2 at 349.04, chorus 3 at 387.70.
+      - {id: "form-powell", kind: "chorus", start: 310.62, anchor: 310.62, anchorBy: "downbeat", source: "analysis", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [310.62, 311.84, 313.02, 314.2, 315.38, 316.58, 317.8, 319.02, 320.22, 321.42, 322.62, 323.8, 325.0, 326.2, 327.38, 328.58, 329.78, 331.0, 332.2, 333.4, 334.6, 335.8, 336.98, 338.18, 339.38, 340.6, 341.82, 343.02, 344.24, 345.46, 346.66, 347.86, 349.04, 350.24, 351.44, 352.66, 353.86, 355.06, 356.26, 357.44, 358.64, 359.86, 361.02, 362.22, 363.42, 364.62, 365.82, 367.02, 368.24, 369.44, 370.64, 371.84, 373.04, 374.26, 375.46, 376.66, 377.9, 379.12, 380.32, 381.56, 382.78, 384.0, 385.22, 386.46, 387.7, 388.92, 390.16, 391.4, 392.62, 393.86, 395.08, 396.32, 397.56, 398.78, 400.02, 401.26, 402.52, 403.76, 405.0, 406.24]}
+      # evidence: Owens p. 381: after Powell's 2 x 32 + 16, 'theme 6'; bar 81 of Powell's span is bar 17 of the chorus. Horn lane back from 405.5 (0.62), drums 1.00 at 407.0–409.0. Downbeats 407.48, 408.76, 410.02, 411.30, 412.56, 413.86 give the six bars to ~415.2. Which part of the theme the horns play is not settled (see doubts).
+      - {id: "form-theme-out", kind: "chorus", start: 407.48, anchor: 407.48, firstBar: 17, anchorBy: "downbeat", source: "analysis", approx: true, bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
+      # evidence: Owens p. 381: 'Gillespie free-rhythm coda 2'. Tracked beats break off after 415.2 (gaps 4.9, 3.0, 3.1 s); tempo column 61–77 or blank from 418 s, pulse 0.00–0.34 to the end. Boundary between rows.
+      - {id: "form-coda", kind: "rubato", start: 415.2, source: "analysis", approx: true}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro", kind: "head", source: "analysis"}
+      - {id: "head-in", start: 22.74, label: "Head", kind: "head", source: "analysis"}
+      - {id: "interlude", start: 61.92, label: "Interlude", kind: "head", source: "analysis"}
+      - {id: "parker", start: 76.28, label: "Parker", kind: "sax", source: "analysis"}
+      - {id: "gillespie", start: 195.76, label: "Gillespie", kind: "sax", source: "analysis"}
+      - {id: "powell", start: 310.62, label: "Powell", kind: "piano", source: "analysis"}
+      - {id: "head-out", start: 406.0, label: "Theme out", kind: "head", source: "analysis"}
+      - {id: "coda", start: 415.2, label: "Gillespie coda", kind: "sax", source: "analysis", approx: true}
+    notes:
+      - id: "bass-starts"
+        t: 5.0
+        title: "The bass comes in first"
+        concepts: ["vamp", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What sets the scene? The bass comes in first, on its own, at about 0:05. Drums join at about 0:08 and piano at about 0:14, for a twelve-bar introduction (Owens 1974, p. 381). JazzStandards.com describes the tune's bass line as a step away from the regular four-beat bass (JazzStandards.com, n.d.).
+      - id: "two-horns-theme"
+        t: 22.7
+        title: "Two horns state the theme"
+        concepts: ["head", "aaba"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who carries the melody? Trumpet and alto play the theme together (Wiedemann 1959). The horns come up at about 0:22, after the introduction. The chorus is AABA, 32 bars, in D minor (Owens 1974, p. 381).
+      - id: "parker-bridge"
+        t: 42.3
+        title: "Parker alone on the bridge"
+        concepts: ["bridge", "aaba"]
+        source: "literature"
+        checked: false
+        text: |
+          What changes in the middle of the theme? For eight bars the alto plays alone over the rhythm section, then both horns return for the last eight (Owens 1974, p. 381; Wiedemann 1959). The energy curve dips here, from about 0.3 to about 0.2.
+      - id: "interlude-builds"
+        t: 61.9
+        title: "The interlude winds up"
+        concepts: ["interlude", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens between the theme and the solos? A twelve-bar interlude of unison riffs builds tension (Wiedemann 1959). The drums come in hard at about 1:02, and the beat locks: its steadiness reaches the top of the scale from about 1:06.
+      - id: "parker-break"
+        t: 76.3
+        title: "The band stops for Parker"
+        concepts: ["break"]
+        source: "literature"
+        checked: false
+        text: |
+          Where did the band go? The drums stop at about 1:17, and Parker fills four bars almost alone. The band comes back at about 1:21 with his first chorus. At this tempo, Parker plays a simplified version of his usual break (Owens 1974, p. 202).
+      - id: "parker-motive"
+        t: 81.2
+        title: "Parker keeps quoting the theme"
+        concepts: ["thematic-improvisation", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          What does Parker hold on to at this speed? In his three choruses he returns to the theme's main motive six times, once moved up a minor third (Owens 1974, p. 202). Wiedemann (1959) hears the choruses built around ideas taken up several times.
+      - id: "gillespie-builds"
+        t: 195.8
+        title: "Gillespie builds over three choruses"
+        concepts: ["chorus", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the second solo grow? Gillespie takes three choruses (Owens 1974, p. 381), and Cunniffe (2023) hears each phrase add to the whole. The horn stem is louder from his second chorus, at about 3:54, than in his first. The energy curve jumps at about 4:04.
+      - id: "powell-alone-on-top"
+        t: 310.6
+        title: "The horns drop out for Powell"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left when the horns stop? Powell solos for two and a half choruses (Owens 1974, p. 381). The horn stem goes quiet at about 5:10, and the piano leads from there to about 6:45. Ulanov (1954) praised the solo's precision and clean articulation.
+      - id: "horns-return-mid-chorus"
+        t: 406.0
+        title: "The horns return mid-chorus"
+        concepts: ["head", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the theme come back? Not at the top of a chorus. The horns re-enter at about 6:46, halfway through Powell's third chorus, and play only six bars of the theme (Owens 1974, p. 381).
+      - id: "gillespie-coda"
+        t: 415.2
+        title: "Gillespie ends out of time"
+        concepts: ["coda", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What happens to the beat at the end? It dissolves. From about 6:55 the beat tracker loses the pulse, and Gillespie plays a free-rhythm coda (Owens 1974, p. 381). The energy curve reaches its highest point in the track at about 7:22. Cunniffe (2023) says the cadenza brought the audience to its feet.

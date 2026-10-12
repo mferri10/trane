@@ -686,3 +686,94 @@
     start: 108.0
     end: 135.0
     label: 'Drum Conversation: near silence, then full force'
+
+- id: brushes
+  name: Brushes
+  tier: term
+  aliases:
+  - brushes
+  - brush solo
+  short: Wire brushes a drummer uses in place of sticks. Swept and tapped on the drums, they give a soft, hissing
+    sound.
+
+- id: counterpoint
+  name: Counterpoint
+  aliases:
+  - counterpoint
+  - contrapuntal
+  short: Two or more independent lines played at the same time, each a melody of its own.
+  body: 'In most bebop a melody sits on top of chords. In counterpoint, two or more lines move at once and each
+    makes sense on its own. The model is Bach''s keyboard music, where each hand plays a separate voice. Jazz players
+    return to it again and again: in written themes, in pianoless groups where horns weave around each other, and
+    in collective improvisation.'
+  listen: Follow one line, then switch to the other. Neither is the accompaniment.
+  clip:
+    album: jazz-at-massey-hall
+    track: sure-thing
+    start: 21.98
+    end: 65.72
+    label: 'Sure Thing: Powell''s two-part line'
+
+- id: ritardando
+  name: Ritardando
+  tier: term
+  aliases:
+  - ritardando
+  - slowing down
+  short: A gradual slowing of the tempo, often at an ending.
+
+- id: piano-trio
+  name: The piano trio
+  aliases:
+  - piano trio
+  - the trio set
+  short: 'Piano, bass and drums alone: the pianist is both the soloist and the band''s harmony.'
+  body: With no horn, the piano carries the tune, the solo and the chords. The bass walks the harmony and the drums
+    keep time and answer. The three can trade, drop out, or push each other, so the band's balance is easy to hear.
+  listen: Hear who carries the line and who keeps the time.
+  clip:
+    album: jazz-at-massey-hall
+    track: hallelujah-jubilee
+    start: 2.0
+    end: 29.2
+    label: 'Hallelujah: the Powell trio''s first chorus'
+
+- id: latin-feel
+  name: Latin feel
+  aliases:
+  - Latin feel
+  - Latin groove
+  - Latin-flavoured
+  - Latin-flavored
+  short: 'A groove from Afro-Cuban and other Latin American music: even eighths and a patterned bass and drums in
+    place of swing''s walking line.'
+  body: 'Swing has a walking bass and long-short eighth notes. A Latin feel keeps the eighths even and gives the
+    bass and drums a repeating, syncopated pattern. Jazz bands often switch between the two inside one tune: a Latin
+    A part, a swinging bridge. The tempo can stay the same; only the feel changes. Calypso is a Caribbean cousin
+    of this groove.'
+  listen: Hear whether the bass walks four even notes to the bar or plays a short repeating figure. The tempo can
+    stay put while the feel turns.
+  clip:
+    album: jazz-at-massey-hall
+    track: i-ve-got-you-under-my-skin
+    start: 1.8
+    end: 66.0
+    label: 'I''ve Got You Under My Skin: the Latin-flavoured A parts and the turn at B'
+
+- id: cadenza
+  name: Cadenza
+  tier: term
+  aliases:
+  - cadenza
+  - cadenzas
+  short: 'An unaccompanied passage out of time: the band stops, the soloist sets the pace, and the form waits until
+    the band comes back.'
+
+- id: interlude
+  name: Interlude
+  tier: term
+  aliases:
+  - interlude
+  - interludes
+  short: A composed passage between two parts of a performance, outside the tune's chorus, such as the bars that
+    link the theme to the first solo.
