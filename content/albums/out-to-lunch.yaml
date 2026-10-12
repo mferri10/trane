@@ -29,23 +29,291 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-- title: Hat and Beard
-  id: hat-and-beard
-  file: Eric Dolphy - Out To Lunch - 01 - Hat and Beard.mp3
-  duration: 504.9
-- title: Something Sweet, Something Tender
-  id: something-sweet-something-tender
-  file: Eric Dolphy - Out To Lunch - 02 - Something Sweet, Something Tender.mp3
-  duration: 363.9
-- title: Gazzelloni
-  id: gazzelloni
-  file: Eric Dolphy - Out To Lunch - 03 - Gazzelloni.mp3
-  duration: 443.0
-- title: Out to Lunch
-  id: out-to-lunch
-  file: Eric Dolphy - Out To Lunch - 04 - Out to Lunch.mp3
-  duration: 729.3
-- title: Straight Up and Down
-  id: straight-up-and-down
-  file: Eric Dolphy - Out To Lunch - 05 - Straight Up and Down.mp3
-  duration: 499.0
+  - title: "Hat and Beard"
+    id: "hat-and-beard"
+    file: "Eric Dolphy - Out To Lunch - 01 - Hat and Beard.mp3"
+    duration: 504.9
+    summary: "A Monk tribute in nine beats to the bar where the bass figure is the tune; after the theme the beat loosens and tightens under bass clarinet, trumpet and the rhythm section, and the theme comes back faster."
+    form:
+      # evidence: Bass stem chroma self-similarity over 1.4-18 and 18-47 peaks at 3.8-3.9 s; tracked beats there are 0.42-0.43 s apart (median 143 bpm, tempo column 136-143), so one cycle is 9 beats, as Dolphy's 9/4 and Bishop's transcription say. Anchor 1.44 = bass entry and a tracked downbeat. 9-beat groups of tracked beats give the barTimes; the horn stabs (horn lane up at 5.2 and 13.0) land on bars 2 and 4, and the vibes/horn entry at 48.0 on bar 13. Rows: 12 bars of ostinato with stabs and bass-clarinet unison (Grasse 2024), 4 bars of the new phrase 'repeated four times' (Grasse 2024; 48.0-64.0), 5 bars of the returning theme to the solo at 83.0. The bar at 59.8 spans 4.22 s (about 10 beats): a tracker gap at 59.8/59.98 or Bishop's added beat in the B part, so bars 17-21 may sit a beat off.
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 1.44, anchorBy: "repeat", source: "analysis", approx: true, name: "Hat and Beard (theme, 9/4)", bars: 21, rows: [12, 4, 5], beatsPerBar: 9, barTimes: [1.44, 5.28, 9.1, 12.88, 16.7, 20.58, 24.46, 28.4, 32.36, 36.26, 40.16, 44.12, 48.0, 51.94, 55.88, 59.8, 64.02, 67.82, 71.58, 75.42, 79.22]}
+      # evidence: Solo starts at 83.0 (vibes lane drops at 83.5, horn notes widen from 84). Pulse swings 0.00-1.00 and the tempo column runs 128-375 over 84-442 with no bar repeat to anchor; Kelley 1999 (p. 160) says the piece evolves into a more free-form rhythm. No grid.
+      - {id: "form-open", kind: "free", start: 83.02, source: "analysis", name: "Open time: solos and rhythm-section passage"}
+      # evidence: Horn lane rises at 443.4 (tracked downbeat 443.42). Tracked beats 0.34-0.36 s (median IOI 0.36 s = 167 bpm; tempo column 167-176); bass-stem chroma repeat 3.2 s over 444-478 and 3.3 s over 478-500 = 9 beats. barTimes are 9-beat groups from 443.42. The phase (which beat is bar 1) is not checked against the head in; the reprise is 11 bars to 478.2, then the bass figure alone to the fade.
+      - {id: "form-head-out", kind: "vamp", start: 443.42, anchor: 443.42, anchorBy: "downbeat", source: "analysis", approx: true, name: "Theme out over the ostinato", mode: "Kelley hears the theme outline a G7(#5) vamp with a whole-tone feel (Kelley 1999, p. 161)", bars: 1, beatsPerBar: 9, barTimes: [443.42, 446.4, 449.42, 452.5, 455.84, 458.98, 462.08, 465.3, 468.54, 471.76, 474.92, 478.2, 481.5, 484.78, 488.1, 491.48, 494.8, 498.04]}
+    sections:
+      - {id: "theme-in", start: 0.0, label: "Theme in 9/4", kind: "head", source: "analysis"}
+      - {id: "dolphy", start: 83.0, label: "Dolphy, bass clarinet", kind: "sax", source: "analysis"}
+      - {id: "hubbard", start: 196.0, label: "Hubbard", kind: "sax", source: "analysis", approx: true}
+      - {id: "rhythm-section", start: 314.0, label: "Vibes, bass, drums", kind: "piano", source: "analysis"}
+      - {id: "hutcherson", start: 402.0, label: "Hutcherson leads", kind: "piano", source: "analysis"}
+      - {id: "bass-break", start: 430.0, label: "Bass alone", kind: "bass", source: "analysis"}
+      - {id: "theme-out", start: 443.4, label: "Theme out", kind: "head", source: "analysis"}
+      - {id: "bass-out", start: 478.0, label: "Bass figure alone", kind: "bass", source: "analysis"}
+    notes:
+      - id: "bass-is-the-tune"
+        t: 1.4
+        title: "Which line is the tune?"
+        concepts: ["ostinato", "counterpoint", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          Which line carries the tune here? The bass figure starts in the first two seconds and comes round again about every 3.9 seconds. Kelley hears this bass line pressed so hard against the melody that it becomes the main motive, as in Monk's "Friday the Thirteenth" (Kelley 1999, p. 160). The bass clarinet later doubles it (Grasse 2024).
+      - id: "five-or-nine"
+        t: 5.3
+        title: "Five beats or nine?"
+        concepts: ["odd-meter", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Do the horn stabs fall in fives or in nines? Dolphy said the tune opens in 5/4 and becomes 9/4 once the whole group is in (Grasse 2024). A drummer's transcription counts nine throughout (Bishop 2013). Here the tracked beats fall into nine-beat bars from 0:01, and the first stabs land on the second and fourth of them.
+      - id: "new-phrase"
+        t: 48.0
+        title: "The bass line stops"
+        concepts: ["head", "odd-meter"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the bass figure at 0:48? The bass lane goes quiet until about 1:02, while horns and vibes play something new. Grasse hears a new 9/4 phrase, played four times before the descending theme comes back (Grasse 2024). Four nine-beat bars run from 0:48 to 1:04.
+      - id: "vibes-step-out"
+        t: 83.0
+        title: "The vibes step out"
+        concepts: ["bass-clarinet", "rhythm-section", "comping"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left behind the bass clarinet? From about 1:23 the vibes lane drops, and for almost a minute the stems show only horn, bass and drums. Litweiler hears Dolphy's solo play off the theme and against Williams (Litweiler 1984, p. 75).
+      - id: "trumpet-first"
+        t: 196.0
+        title: "Trumpet first, band later"
+        concepts: ["rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who comes in under Hubbard? From about 3:16 to 3:34 the stems show the horn alone. The vibes and bass return at about 3:36, and the drums at about 3:48. Grasse hears the three players come together for Hubbard each on their own (Grasse 2024).
+      - id: "beat-lets-go"
+        t: 262.0
+        title: "The beat lets go, then locks"
+        concepts: ["pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does Hubbard's tempo hold? From 3:36 to 4:00 the tempo column reads 158, with pulse 0.96 to 1.00. Then the pulse falls to 0.00 to 0.09 from 4:22 to 4:34. When it locks again, from 4:40 to 5:00, the column reads 214 to 231: about three to two, not a doubling.
+      - id: "horns-stop"
+        t: 314.0
+        title: "The horns stop"
+        concepts: ["rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who takes over when Hubbard stops? From 5:14 to 5:22 the stems show only bass and drums, and the bass lane leads until about 5:32. Grasse hears the track turn spacey under Hutcherson, held together by bass and drums (Grasse 2024).
+      - id: "low-line-steady"
+        t: 346.0
+        title: "A low line, a steady pulse"
+        concepts: ["pulse", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is there still a beat in the floating part? From 5:46 to 6:08 the pulse column reads 0.93 to 1.00 under a low line. The tempo column wanders from 176 to 375 there, so the speed of that beat stays open. The stems put the low line in the horn lane while the bass lane is quiet, so they cannot say who plays it.
+      - id: "vibes-forward"
+        t: 402.0
+        title: "The vibes come forward"
+        concepts: ["vibraphone", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where have the vibes been? From 6:42 they lead for about 26 seconds, with the bass under them in every row. Then the bass is left almost alone from 7:10 to 7:24, before the theme returns.
+      - id: "theme-faster"
+        t: 443.4
+        title: "The theme comes back faster"
+        concepts: ["head", "odd-meter"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this the same theme at the same speed? The 9/4 material returns at about 7:23, and the tempo column reads 167 to 176, against 136 to 143 at the start. Each nine-beat cycle now lasts about 3.2 seconds, against 3.9 in the opening.
+      - id: "bass-walks-off"
+        t: 478.0
+        title: "The bass figure walks off"
+        concepts: ["ostinato", "coda"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the piece end? From about 7:58 the stems show the bass almost alone, its figure coming round about every 3.3 seconds. Energy falls from 0.43 to 0.04 by 8:18. Grasse hears the descending bass line disappear into the fog (Grasse 2024).
+  - title: "Something Sweet, Something Tender"
+    id: "something-sweet-something-tender"
+    file: "Eric Dolphy - Out To Lunch - 02 - Something Sweet, Something Tender.mp3"
+    duration: 363.9
+    summary: "A slow ballad in five parts: a duet of bass clarinet and bowed bass, the theme, a fast solo over almost no beat, the theme again, and a low unison duet to close."
+    form:
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "Intro: bass clarinet and bowed bass"}
+      - {id: "form-theme", kind: "rubato", start: 62.5, source: "analysis", name: "Theme"}
+      - {id: "form-solo", kind: "free", start: 128.5, source: "analysis", name: "Dolphy solo"}
+      - {id: "form-reprise", kind: "rubato", start: 195.0, source: "analysis", name: "Theme reprise"}
+      - {id: "form-coda", kind: "rubato", start: 266.0, source: "analysis", approx: true, name: "Unison duet"}
+      - {id: "form-ending", kind: "rubato", start: 345.0, source: "analysis", name: "Ending"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Bass clarinet + bowed bass", kind: "sax", source: "analysis"}
+      - {id: "theme", start: 62.5, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "solo", start: 128.5, label: "Dolphy", kind: "sax", source: "analysis"}
+      - {id: "reprise", start: 195.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "coda", start: 266.0, label: "Unison duet", kind: "head", source: "analysis"}
+    notes:
+      - id: "duet-intro"
+        t: 0.0
+        title: "Bass clarinet over a bowed bass"
+        concepts: ["arco", "introduction", "ballad"]
+        source: "literature"
+        checked: false
+        text: |
+          What sits under the bass clarinet? Richard Davis bows his bass beneath Dolphy, and the drums stay out (Grasse 2024). Dolphy said these opening bars set up the whole piece (Grasse 2024). The intro ends at about 0:53 on a drawn-out harmonic (Litweiler 1984, p. 74).
+      - id: "theme-enters"
+        t: 62.5
+        title: "The trumpet joins in counterpoint"
+        concepts: ["counterpoint", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          What changes at 1:02? The drums come in, and Freddie Hubbard's trumpet joins the bass clarinet in counterpoint (Grasse 2024). Tony Williams keeps to snare and cymbals (Grasse 2024). Davis's bass stays prominent through the first twenty seconds of the theme.
+      - id: "solo-no-pulse"
+        t: 128.5
+        title: "Fast lines, no beat underneath"
+        concepts: ["pulse", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          Where is the beat under the solo? Dolphy plays fast lines that shoot high and low over almost no pulse (Litweiler 1984, p. 74). Bass and drums keep busy under him, but they never settle into a steady beat.
+      - id: "theme-again"
+        t: 195.0
+        title: "The theme, then equal parts"
+        concepts: ["head", "through-composed"]
+        source: "literature"
+        checked: false
+        text: |
+          Is this the theme again? At 3:15 the busy lines stop and the melody returns (Litweiler 1984, p. 74). Litweiler hears the piece in five parts of equal length (p. 74). Here the intro, theme, solo and reprise each run between about 62 and 71 seconds.
+      - id: "beat-settles"
+        t: 222.0
+        title: "The beat settles, once"
+        concepts: ["pulse", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the band ever settle on a beat? Here, late in the reprise, the beat reads steady from about 3:42 to 4:02. Vibes, bass and drums all come up with it. At the matching point of the first theme, near 1:44, the band swelled too, but without a steady beat.
+      - id: "unison-duet"
+        t: 266.0
+        title: "A low unison to close"
+        concepts: ["unison", "arco", "coda"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Who plays the theme last? From about 4:26, bass clarinet and bowed bass take it as a duet, in a low unison (Litweiler 1984, p. 75). Dolphy called this the unison duet with Richard Davis (Grasse 2024). The drums stay out until the last seconds.
+      - id: "last-sound"
+        t: 345.0
+        title: "Vibes ring out last"
+        concepts: ["coda", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? After a breath of silence at 5:44, drums and a horn come back for one last swell. Bobby Hutcherson's vibes ring on after the horn stops and close the track.
+  - title: "Gazzelloni"
+    id: "gazzelloni"
+    file: "Eric Dolphy - Out To Lunch - 03 - Gazzelloni.mp3"
+    duration: 443.0
+    summary: "Thirteen written bars played twice, then six minutes in which the beat comes and goes under flute, trumpet, vibes and bass, before the head returns faster and the band runs down."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.2, anchorBy: "repeat", source: "analysis", checked: false, name: "Gazzelloni", bars: 13, rows: [8, 3, 2], beatsPerBar: 4, barTimes: [0.2, 1.46, 2.72, 3.98, 5.23, 6.49, 7.75, 9.01, 10.27, 11.53, 12.78, 14.04, 15.3, 16.56, 17.82, 19.08, 20.34, 21.59, 22.85, 24.11, 25.37, 26.63, 27.89, 29.14, 30.4, 31.66]}
+      - {id: "form-solos", kind: "free", start: 32.9, source: "analysis", checked: false}
+      - {id: "form-head-out", kind: "chorus", start: 387.96, anchor: 387.96, anchorBy: "repeat", source: "analysis", checked: false, bars: 13, rows: [8, 3, 2], beatsPerBar: 4}
+      - {id: "form-coda", kind: "free", start: 417.1, source: "analysis", checked: false}
+    sections:
+      - {id: "head-in", start: 0.0, label: "Head, twice", kind: "head", source: "analysis"}
+      - {id: "dolphy", start: 32.9, label: "Dolphy, flute", kind: "sax", source: "analysis"}
+      - {id: "hubbard", start: 176.0, label: "Hubbard", kind: "sax", source: "analysis"}
+      - {id: "hutcherson", start: 218.0, label: "Hutcherson", kind: "piano", source: "analysis"}
+      - {id: "davis", start: 324.0, label: "Davis", kind: "bass", source: "analysis"}
+      - {id: "head-out", start: 387.96, label: "Head, faster", kind: "head", source: "analysis"}
+      - {id: "coda", start: 417.1, label: "Coda runs down", kind: "head", source: "analysis"}
+    notes:
+      - id: "thirteen-bars"
+        t: 0.2
+        title: "Thirteen bars that everyone holds"
+        concepts: ["head", "irregular-form"]
+        source: "literature"
+        checked: false
+        text: |
+          What holds the band together at the start? A written head of 13 bars, split 8 + 3 + 2 (Hannaford 2025, para. 4.2). It goes by twice in the first half-minute, and Davis keeps to Dolphy's written bass part (Hannaford 2025, para. 4.2). The second time round, Hubbard's trumpet accents the line (Grasse 2024).
+      - id: "then-freedom"
+        t: 33.0
+        title: "Then the form lets go"
+        concepts: ["pulse", "multiphonics"]
+        source: "literature"
+        checked: false
+        text: |
+          What comes after bar 13? No chord grid at all: Dolphy's plan was a fixed head, then freedom (Grasse 2024). His flute solo works with sound itself (Litweiler 1984, p. 75): overblowing, harmonics, multiphonics and trills (Grasse 2024). At first the beat still holds: the pulse reads 0.94 to 1.00 from 0:40 to 0:54.
+      - id: "beat-comes-and-goes"
+        t: 92.0
+        title: "The beat comes and goes"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is there still a beat under the flute? Only at times. The pulse reads 0.00 to 0.33 from 1:32 to 1:54, and 0.00 to 0.21 from 2:18 to 2:50. Davis keeps a pulse that Williams ties himself to only now and then (Grasse 2024).
+      - id: "hubbard-takes-over"
+        t: 176.0
+        title: "The trumpet takes over"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who leads now? By about 2:56 Hubbard's trumpet has taken over from the flute, second in the solo order (Grasse 2024). The sound gets brassier, with dense overtones in the spectrum. The pulse comes back for a moment, 0.70 to 0.77 from 2:56 to 3:06.
+      - id: "rhythm-dissolves"
+        t: 202.0
+        title: "The rhythm nearly dissolves"
+        concepts: ["rhythm-section", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          What happens to the band under the trumpet? In the middle of Hubbard's solo the rhythm almost falls away (Cunniffe, n.d.). The pulse reads 0.00 to 0.08 from 3:22 to 3:42.
+      - id: "vibes-lift"
+        t: 218.0
+        title: "Vibes, and the beat returns"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the energy go next? Hutcherson's vibraphone takes the lead from about 3:38 (Grasse 2024). Behind him the rhythm builds back up (Cunniffe, n.d.). The pulse climbs from 0.00 at 3:40 to 1.00 at 4:00.
+      - id: "davis-plucks"
+        t: 324.0
+        title: "Bass in the open"
+        concepts: ["pizzicato", "space"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who is left when the vibes fade? From about 5:24 Davis's plucked bass leads, last in the order (Niweliński 2014). Williams thins out: the active column shows no drums from 5:30 to 6:04.
+      - id: "head-faster"
+        t: 388.0
+        title: "Same head, faster"
+        concepts: ["head", "irregular-form"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is it the same tune at the same speed? The 13 bars come back twice, but quicker. The tempo column reads 214 to 231 from 6:34 to 6:50, against 187 to 188 in the opening head.
+      - id: "runs-down"
+        t: 417.0
+        title: "The band runs out of gas"
+        concepts: ["coda", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? After the second pass the coda runs down freely (Grasse 2024). The bass stops at about 6:57 and the drums at about 7:04. The last held tones fade by about 7:17.
+  - title: "Out to Lunch"
+    id: "out-to-lunch"
+    file: "Eric Dolphy - Out To Lunch - 04 - Out to Lunch.mp3"
+    duration: 729.3
+  - title: "Straight Up and Down"
+    id: "straight-up-and-down"
+    file: "Eric Dolphy - Out To Lunch - 05 - Straight Up and Down.mp3"
+    duration: 499.0

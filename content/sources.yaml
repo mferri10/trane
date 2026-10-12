@@ -428,6 +428,7 @@
 
 # --- Live at the Village Vanguard (John Coltrane, 1961) ---
 - {id: "kofsky-1966-coltrane", author: "Frank Kofsky", title: "Interview with John Coltrane (1966), transcript", in: "Published in Kofsky, Black Nationalism and the Revolution in Music (1970); tape transcription by Brad Baker, hosted by Amber Habib", year: 1966, kind: "interview", url: "https://www.geocities.ws/a_habib/Jazz/coltrane.html"}
+- {id: "porter-1998-coltrane", author: "Lewis Porter", title: "John Coltrane: His Life and Music", year: 1998, kind: "book", publisher: "University of Michigan Press", note: "Fetched via acad 2026-10-12. Printed page = stored [page N] − 36."}
 - {id: "porter-2022-spiritual", author: "Lewis Porter", title: "Coltrane: The Origin of \"Spiritual\" (+Bonus)", in: "Playback with Lewis Porter (Substack), 5 November 2022", year: 2022, kind: "web", url: "https://lewisporter.substack.com/p/coltrane-origin-of-spiritual"}
 - {id: "parker-nd-coltrane", author: "Evan Parker", title: "Evan Parker on John Coltrane (a talk, continued)", in: "Point of Departure, issue 9", kind: "web", url: "https://www.pointofdeparture.org/PoD9/PoD9EvanParker2.html"}
 - {id: "jazztimes-2011-chasin", author: "Nate Chinen", title: "Still Searching, Still Chasin’: John Coltrane’s Village Vanguard Recordings", in: "JazzTimes", year: 2011, kind: "article", url: "https://jazztimes.com/features/columns/still-searching-still-chasin-john-coltranes-village-vanguard-recordings/"}

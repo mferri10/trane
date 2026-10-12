@@ -1100,3 +1100,62 @@
     start: 496.0
     end: 536.0
     label: 'Oleo: the gallop drops to half-time'
+
+- id: multiphonics
+  name: Multiphonics
+  tier: term
+  aliases:
+  - multiphonics
+  - multiphonic
+  short: Two or more pitches at once from a wind instrument built to play one, made with special fingerings and
+    breath.
+
+- id: soprano-saxophone
+  name: Soprano saxophone
+  tier: term
+  aliases:
+  - soprano saxophone
+  - soprano sax
+  short: The small, straight saxophone, pitched an octave above the tenor. Coltrane plays it on Spiritual and Softly
+    here.
+
+- id: bass-clarinet
+  name: Bass clarinet
+  tier: term
+  aliases:
+  - bass clarinet
+  short: 'The clarinet''s large, low cousin: a dark, reedy voice an octave below the clarinet. Eric Dolphy made
+    it a jazz solo instrument.'
+
+- id: odd-meter
+  name: Odd meter
+  aliases:
+  - odd meter
+  - odd meters
+  - odd time signature
+  - in 9/4
+  - in 5/4
+  short: A bar of five, seven or nine beats instead of the usual three or four.
+  body: 'Most jazz counts in four, or in three for a waltz. An odd meter groups the beat in fives, sevens or nines,
+    so a phrase comes round later or sooner than the ear expects.
+
+
+    The beat itself can stay steady: only the grouping changes. On *Hat and Beard* the bass figure takes nine beats
+    before it starts again.'
+  listen: On Hat and Beard the bass figure takes nine beats to come round, and the horn stabs land on the start
+    of those nine-beat bars.
+  clip:
+    album: out-to-lunch
+    track: hat-and-beard
+    start: 1.4
+    end: 20.6
+    label: 'Hat and Beard: nine beats to the bar'
+
+- id: vibraphone
+  name: Vibraphone
+  tier: term
+  aliases:
+  - vibraphone
+  - vibes
+  short: A keyboard of metal bars struck with mallets, with motor-driven fans that make the notes shimmer; it can
+    play chords like a piano.
