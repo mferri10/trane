@@ -985,3 +985,29 @@
   - Phrygian scale
   short: 'A minor-sounding scale with a lowered second note: the white keys from E to E. Spanish flamenco leans
     on it.'
+
+- id: coltrane-changes
+  name: Coltrane changes
+  aliases:
+  - Coltrane changes
+  - Giant Steps changes
+  short: Chords that jump between three keys a major third apart, often two chords to a bar.
+  body: 'In "Giant Steps" the chords move through three keys, B, G and E-flat, each a major third from the next
+    (Woideck n.d.). The tune changes key ten times in thirteen seconds (DeVeaux and Giddins 2009, p. 385). Coltrane
+    uses the same movement over the chords of other tunes: on "Countdown" he lays it over the changes of "Tune Up"
+    (Hentoff 1960).'
+  listen: Hear how the melody seems to step into a new key every bar or two, and how the soloist has to land each
+    new chord at full speed.
+  clip:
+    album: giant-steps
+    track: giant-steps
+    start: 1.32
+    end: 27.98
+    label: Giant Steps, the head twice
+
+- id: oud
+  name: Oud
+  tier: term
+  aliases:
+  - oud
+  short: A short-necked, fretless lute with a round body, plucked with a pick. It is central to Arabic music.

@@ -32,23 +32,436 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-- title: Journey in Satchidananda
-  id: journey-in-satchidananda
-  file: 01 Journey in Satchidananda.mp3
-  duration: 401.0
-- title: Shiva-Loka
-  id: shiva-loka
-  file: 02 Shiva-Loka.mp3
-  duration: 398.0
-- title: Stopover Bombay
-  id: stopover-bombay
-  file: 03 Stopover Bombay.mp3
-  duration: 174.9
-- title: Something About John Coltrane
-  id: something-about-john-coltrane
-  file: 04 Something About John Coltrane.mp3
-  duration: 585.4
-- title: Isis and Osiris
-  id: isis-and-osiris
-  file: 05 Isis and Osiris.mp3
-  duration: 689.5
+  - title: "Journey in Satchidananda"
+    id: "journey-in-satchidananda"
+    file: "01 Journey in Satchidananda.mp3"
+    duration: 401.0
+    summary: "One bass line repeats from the first second to the fade over a tamboura drone, while the harp and the soprano saxophone take turns above it."
+    form:
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 0.54, anchorBy: "repeat", source: "analysis", checked: false, name: "Bass ostinato over the tamboura drone", mode: "One tonal centre over the drone (no source names the key)", bars: 4, beatsPerBar: 3, barTimes: [0.54, 2.47, 4.41, 6.34, 8.28, 10.23, 12.18, 14.14, 16.09, 18.03, 19.97, 21.91, 23.85, 25.77, 27.7, 29.62, 31.54, 33.43, 35.31, 37.2, 39.09, 40.97, 42.84, 44.72, 46.6, 48.47, 50.34, 52.21, 54.08, 55.95, 57.83, 59.7, 61.58, 63.49, 65.39, 67.3, 69.21, 71.1, 72.99, 74.88, 76.77, 78.67, 80.56, 82.46, 84.36, 86.26, 88.16, 90.06, 91.96, 93.88, 95.8, 97.72, 99.64, 101.5, 103.37, 105.23, 107.09, 108.97, 110.84, 112.72, 114.59, 116.5, 118.41, 120.32, 122.23, 124.1, 125.97, 127.85, 129.72, 131.59, 133.45, 135.31, 137.18, 139.09, 141.0, 142.9, 144.81, 146.68, 148.55, 150.41, 152.28, 154.17, 156.06, 157.96, 159.85, 161.7, 163.56, 165.41, 167.26, 169.12, 170.97, 172.82, 174.68, 176.52, 178.36, 180.19, 182.03, 183.84, 185.66, 187.47, 189.29, 191.17, 193.05, 194.92, 196.8, 198.65, 200.5, 202.35, 204.2, 206.02, 207.84, 209.66, 211.48, 213.34, 215.21, 217.07, 218.94, 220.77, 222.6, 224.43, 226.26, 228.07, 229.88, 231.69, 233.5, 235.29, 237.08, 238.87, 240.66, 242.51, 244.36, 246.2, 248.05, 249.91, 251.78, 253.64, 255.5, 257.38, 259.25, 261.13, 263.01, 264.81, 266.61, 268.41, 270.21, 272.04, 273.88, 275.72, 277.55, 279.38, 281.22, 283.06, 284.89, 286.7, 288.5, 290.31, 292.12, 293.95, 295.77, 297.6, 299.43, 301.23, 303.03, 304.84, 306.64, 308.46, 310.27, 312.09, 313.91, 315.77, 317.63, 319.5, 321.36, 323.23, 325.1, 326.96, 328.83, 330.68, 332.52, 334.37, 336.22, 338.11, 340.0, 341.9, 343.79, 345.68, 347.57, 349.46, 351.35, 353.23, 355.12, 357.0, 358.88, 360.76, 362.65, 364.54, 366.42, 368.35, 370.27, 372.19, 374.12, 376.02, 377.92, 379.82, 381.72, 383.6, 385.47, 387.35, 389.22]}
+    sections:
+      - {id: "bass-drone", start: 0.0, label: "Bass and tamboura", kind: "bass", source: "analysis", checked: false}
+      - {id: "harp-in", start: 31.0, label: "Harp enters", kind: "piano", source: "analysis", checked: false}
+      - {id: "soprano-1", start: 61.0, label: "Sanders, soprano", kind: "sax", source: "analysis", checked: false}
+      - {id: "harp-2", start: 105.0, label: "Harp", kind: "piano", source: "analysis", checked: false}
+      - {id: "soprano-2", start: 124.0, label: "Sanders, soprano", kind: "sax", source: "analysis", checked: false}
+      - {id: "harp-solo", start: 196.0, label: "Alice Coltrane, harp", kind: "piano", source: "analysis", checked: false}
+      - {id: "soprano-3", start: 270.0, label: "Sanders, soprano", kind: "sax", source: "analysis", checked: false}
+      - {id: "harp-3", start: 312.0, label: "Harp", kind: "piano", source: "analysis", checked: false, approx: true}
+      - {id: "bass-out", start: 346.0, label: "Bass and tamboura", kind: "bass", source: "analysis", checked: false}
+    notes:
+      - id: "drone-and-bass"
+        t: 0.5
+        title: "A floor that never moves"
+        concepts: ["vamp", "drone"]
+        source: "analysis"
+        checked: false
+        text: |
+          What holds the music up before anyone solos? Two things: the tamboura's drone and Cecil McBee's bass ostinato, a short phrase that comes round every eight seconds or so. No soloist plays for half a minute. The phrase you hear now is the one you hear at the fade.
+      - id: "harp-door"
+        t: 31.0
+        title: "The harp sweeps in"
+        concepts: ["glissando"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the harp come in? With a sweep across the strings, a glissando, then plucked figures above the bass. The bass phrase does not change at all. The pianist Courtney Bryan hears a door open at this entry (Monday 2018).
+      - id: "soprano-enters"
+        t: 61.0
+        title: "Sanders on soprano"
+        concepts: ["modal", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          What does the saxophone have to work with? No chord changes, only the drone and the bass phrase. Pharoah Sanders comes in on soprano with long held notes. Over these ostinatos the leaders improvise in mostly pentatonic lines (Berkman 2010, p. 73).
+      - id: "turns"
+        t: 105.0
+        title: "The lead changes hands"
+        concepts: ["vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who leads now? The harp takes over here, and the soprano is back at 2:04. They trade the lead in long turns. Under every turn the bass phrase stays the same.
+      - id: "harp-high"
+        t: 196.0
+        title: "The harp climbs high"
+        concepts: ["glissando"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the harp go in its long turn? Up. The sound sits much higher than under the soprano, in quick plucked runs and sweeps. Andy Beta describes her reaching the top of the harp and dropping back to the low octaves (Beta 2026).
+      - id: "faster"
+        t: 270.5
+        title: "Faster than it began"
+        concepts: ["tempo-drift", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          Has the band sped up? Yes, a little. Sanders is back, and each turn of the bass phrase now takes about 7.3 seconds, against about 7.8 at the start. Nobody announced it: the tempo drifted up over the track.
+      - id: "ends-as-began"
+        t: 346.0
+        title: "Back to bass and drone"
+        concepts: ["vamp", "drone"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left when the harp stops? The same two layers as at the start: the drone and the bass phrase. They play on alone for half a minute, then the track fades from about 6:18.
+  - title: "Shiva-Loka"
+    id: "shiva-loka"
+    file: "02 Shiva-Loka.mp3"
+    duration: 398.0
+    summary: "An opening with no beat, then a bass figure that circles every four seconds under Sanders's soprano, until at about 4:00 the beat loosens around sweeping harp and harp and bass close the track."
+    form:
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis"}
+      - {id: "form-ostinato", kind: "vamp", start: 56.0, anchor: 62.04, anchorBy: "downbeat", source: "analysis", approx: true, name: "Bass ostinato", mode: "G", bars: 2, beatsPerBar: 4}
+      - {id: "form-loose", kind: "free", start: 240.0, source: "analysis"}
+    sections:
+      - {id: "s-open", start: 0.0, label: "Harp, bells, bowed bass; no beat", kind: "piano", source: "analysis"}
+      - {id: "s-groove", start: 60.0, label: "Bass figure and drums, harp on top", kind: "bass", source: "analysis"}
+      - {id: "s-sanders", start: 74.0, label: "Sanders over the bass figure", kind: "sax", source: "analysis"}
+      - {id: "s-harp", start: 240.0, label: "Harp sweeps, the beat loosens", kind: "piano", source: "analysis"}
+      - {id: "s-end", start: 381.0, label: "Harp and bass alone", kind: "piano", source: "analysis"}
+    notes:
+      - id: "no-beat-yet"
+        t: 0.0
+        title: "Ripples, bells, and no beat"
+        concepts: ["rubato", "arco"]
+        source: "literature"
+        checked: false
+        text: |
+          Where is the beat? For about the first minute there is none to hold: the steadiness reading stays low. Bauchner (2021) hears ripples of harp, percussion and bowed bass here. From about 0:36 the bass carries the sound almost alone.
+      - id: "figure-circles"
+        t: 60.0
+        title: "The bass figure starts to circle"
+        concepts: ["vamp", "ostinato", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          When does the music start to turn in a circle? From about 0:56 the bass repeats one figure every 4.2 seconds, and at 1:00 the drums settle into time. At the tracked tempo that is about eight beats. Berkman (2010, p. 73) says bass ostinatos hold four of the album's five tracks.
+      - id: "soprano-over-loop"
+        t: 74.0
+        title: "Soprano over the bass loop"
+        concepts: ["modal", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who leads over the loop? After a short harp figure, the horn stem takes over at about 1:14, its partials wavering like a reed's vibrato: Sanders on soprano. Bauchner (2021) hears the opening turn into an interplay of bass and saxophone. Under him the bass figure keeps circling until about 4:00.
+      - id: "firmest-beat"
+        t: 150.0
+        title: "The beat at its firmest"
+        concepts: ["pulse", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          How firm does the groove get? From about 2:22 the soprano drops back and the bass leads the mix, and near 2:30 the steadiness reading reaches 0.8 to 0.9, its highest on the track. Livingstone (2019) hears the pulse of this track grow thicker than on the first.
+      - id: "beat-loosens"
+        t: 240.0
+        title: "The beat loosens, sweeps arrive"
+        concepts: ["pulse", "glissando"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the beat at about 4:00? The steadiness reading falls to near zero and stays low for a minute, and the bass figure breaks off. Long sweeping arcs fill the spectrum, the shape of harp glissandi, a device Berkman (2010, p. 70) names in Coltrane's harp style.
+      - id: "bass-steps-out"
+        t: 260.0
+        title: "The bass steps out"
+        concepts: ["rhythm-section", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left when the bass stops? From about 4:20 to 4:38 the bass is silent, and only the upper instruments and the drums sound. At about 4:40 the bass comes back with its figure for a few turns, then lets it go.
+      - id: "harp-and-bass-close"
+        t: 381.0
+        title: "Harp and bass close it"
+        concepts: ["dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the track end? At about 6:21 the drums and the soprano-range sound stop, and the harp leads over the bass alone. The sound thins away to silence by about 6:32.
+  - title: "Stopover Bombay"
+    id: "stopover-bombay"
+    file: "03 Stopover Bombay.mp3"
+    duration: 174.9
+    summary: "A two-bar bass figure that steps up to a new home note about every thirty seconds, with Sanders's soprano and Alice Coltrane's piano over it, until the beat dissolves and the bass ends alone."
+    form:
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 1.48, anchorBy: "downbeat", source: "analysis", name: "Ostinato", mode: "bass ostinato on one home note (first of four; pitch not sourced)", bars: 2, beatsPerBar: 4}
+      - {id: "form-step2", kind: "vamp", start: 31.5, anchor: 31.7, anchorBy: "downbeat", source: "analysis", name: "Ostinato, second home note", mode: "same ostinato, moved up (pitch not sourced)", bars: 2, beatsPerBar: 4}
+      - {id: "form-step3", kind: "vamp", start: 61.3, anchor: 61.48, anchorBy: "downbeat", source: "analysis", name: "Ostinato, third home note", mode: "same ostinato, moved up again (pitch not sourced)", bars: 2, beatsPerBar: 4}
+      - {id: "form-step4", kind: "vamp", start: 90.8, anchor: 91.1, anchorBy: "downbeat", source: "analysis", name: "Ostinato, fourth home note", mode: "same ostinato, moved up again (pitch not sourced); holds to the end", bars: 2, beatsPerBar: 4}
+      - {id: "form-coda", kind: "rubato", start: 134.5, source: "analysis", name: "Out of time"}
+    sections:
+      - {id: "opening", start: 0.0, label: "Ostinato", kind: "head", source: "analysis"}
+      - {id: "sanders", start: 44.0, label: "Sanders", kind: "sax", source: "analysis"}
+      - {id: "piano", start: 115.5, label: "Alice Coltrane", kind: "piano", source: "analysis"}
+      - {id: "close", start: 134.5, label: "Out of time", kind: "sax", source: "analysis"}
+      - {id: "bass-end", start: 160.0, label: "Bass alone", kind: "bass", source: "analysis"}
+    notes:
+      - id: "ostinato"
+        t: 0.0
+        title: "A bass figure that never stops"
+        concepts: ["vamp", "ostinato"]
+        source: "analysis"
+        checked: false
+        text: |
+          What holds this short tune together? Cecil McBee's bass starts a figure about two bars long and repeats it under everything. Alice Coltrane built four of the album's five tracks on such a figure (Berkman 2010, p. 73). Here she plays piano, not harp (Bauchner 2021).
+      - id: "ground-steps-up"
+        t: 31.5
+        title: "The ground steps up"
+        concepts: ["modulation", "vamp", "tonal-centre"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the bass figure stay on one note? At about 0:31 the bass and piano move together to a new, higher home note, and the figure carries on there. The same step comes again at about 1:01 and 1:31, each sixteen bars after the last.
+      - id: "soprano-leads"
+        t: 44.0
+        title: "The soprano takes the lead"
+        concepts: ["modal", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the soprano saxophone take over? From about 0:44 the horn line gets louder and busier, with many more notes in each bar. Pharoah Sanders is the only soloist the sources name here. Berkman hears largely pentatonic lines from both leaders over these ostinatos (Berkman 2010, p. 73).
+      - id: "piano-forward"
+        t: 115.5
+        title: "The piano steps forward"
+        concepts: ["vamp", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who leads when the saxophone stops? From about 1:56 Alice Coltrane's piano leads over the bass for about twenty seconds. The drums play less here, and the bass figure keeps turning underneath.
+      - id: "beat-lets-go"
+        t: 135.0
+        title: "The beat lets go"
+        concepts: ["rubato", "pulse", "coda"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the beat at the end? At about 2:15 the drums fall back and the steady pulse dissolves. Sanders returns with long held tones over piano and bass, and the tune closes out of time.
+      - id: "bass-last"
+        t: 160.0
+        title: "The bass has the last word"
+        concepts: ["coda", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left at the end? The piano drops out at about 2:34 and the soprano by about 2:40. McBee's bass rings on alone until the sound dies near 2:48.
+  - title: "Something About John Coltrane"
+    id: "something-about-john-coltrane"
+    file: "04 Something About John Coltrane.mp3"
+    duration: 585.4
+    summary: "A piano feature over a repeating bass figure and the tamboura drone that lets go of its beat, hands the floor to Sanders's soprano and McBee's bass, then comes home to the figure."
+    form:
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 0.4, anchorBy: "downbeat", source: "analysis", name: "McBee's ostinato", mode: "one minor home note (Jurek 2026 names D minor; see doubts)", bars: 2, beatsPerBar: 6, barTimes: [0.4, 3.7, 7.02, 10.48, 13.84, 17.26, 20.68, 24.0, 27.32, 30.66, 33.96, 37.28, 40.56, 43.9, 47.18, 50.48, 53.76]}
+      - {id: "form-free", kind: "free", start: 57.0, source: "analysis", approx: true}
+      - {id: "form-ostinato-return", kind: "vamp", start: 456.8, anchor: 456.83, anchorBy: "repeat", source: "analysis", name: "McBee's ostinato, back and faster", bars: 2, beatsPerBar: 6, barTimes: [456.83, 459.94, 462.93, 465.93, 469.02, 472.11, 475.24, 478.33, 481.47, 484.61, 487.75, 490.89, 494.03, 497.16, 500.3, 503.44, 506.58, 509.72, 512.6, 515.76, 519.08, 522.19, 525.26, 528.21, 531.37, 534.69, 537.66, 541.05, 544.21, 547.39, 550.64, 553.84, 557.05, 560.51, 563.97]}
+    sections:
+      - {id: "intro", start: 0.0, label: "Bass ostinato, then drone and bells", kind: "bass", source: "analysis"}
+      - {id: "piano", start: 26.0, label: "Alice Coltrane, piano", kind: "piano", source: "analysis"}
+      - {id: "sanders", start: 221.0, label: "Sanders, soprano", kind: "sax", source: "analysis"}
+      - {id: "piano-2", start: 322.0, label: "Piano", kind: "piano", source: "analysis", approx: true}
+      - {id: "mcbee", start: 340.0, label: "McBee", kind: "bass", source: "analysis"}
+      - {id: "piano-3", start: 460.0, label: "Piano over the ostinato", kind: "piano", source: "analysis"}
+      - {id: "coda", start: 556.0, label: "Bass alone", kind: "bass", source: "analysis"}
+    notes:
+      - id: "bass-ground"
+        t: 0.4
+        title: "The bass sets the ground"
+        concepts: ["ostinato", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is this music built on? Cecil McBee's bass starts alone with a short figure and repeats it, about every three and a half seconds. Alice Coltrane built four of the album's five tracks on such a figure (Berkman 2010, p. 73).
+      - id: "hum-and-bells"
+        t: 7.7
+        title: "A hum and bells above"
+        concepts: ["drone", "tamboura"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What joins the bass at about 0:08? A held, buzzing layer and a jingle: Tulsi's tamboura and Majid Shabazz's sleigh bells, which were overdubbed (Beta 2026). Tamboura and bass together carry this track (Beta 2026).
+      - id: "piano-enters"
+        t: 26.0
+        title: "The piano comes in"
+        concepts: ["blues", "ostinato"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Where does the piano join? At about 0:26 Alice Coltrane starts on piano over the bass figure. Berkman hears the track as a blues-inflected piano feature (Berkman 2010, p. 73). The beat is steady here, and the figure keeps coming back.
+      - id: "figure-lets-go"
+        t: 57.0
+        title: "The bass lets go"
+        concepts: ["pulse", "ostinato"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What happens to the bass figure after about 0:57? It stops coming back, and the beat loses its steady count. Berkman describes the piece opening into a section in free meter (Berkman 2010, p. 73). The figure stays away for more than six minutes.
+      - id: "bass-drops-out"
+        t: 174.0
+        title: "Piano and drums, no bass"
+        concepts: ["rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who stops playing at about 2:54? The bass drops out for several seconds, and the piano and drums carry on. It happens again at about 3:16. When the bass comes back, it does not return to its opening figure.
+      - id: "soprano-enters"
+        t: 221.0
+        title: "The soprano takes over"
+        concepts: ["modal", "drone"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who comes in at about 3:41? Pharoah Sanders, on soprano saxophone, with long held notes that waver. The piano keeps playing under him. Andy Beta hears these solos as closer to John Coltrane's classic quartet than to his late quintet (Beta 2026).
+      - id: "loudest"
+        t: 274.0
+        title: "The loudest stretch"
+        concepts: ["dynamics", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Where does the track peak? From about 4:34 to 4:44 the band plays at its loudest, with soprano, piano and bass together. The beat stays loose even here.
+      - id: "mcbee-floor"
+        t: 340.0
+        title: "McBee takes the floor"
+        concepts: ["rhythm-section", "ostinato"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who is left at about 5:40? The soprano faded out at about 5:21, and now the piano mostly stops too. Cecil McBee plays on without his opening figure: the others give him the floor for a solo (Bauchner 2021).
+      - id: "figure-returns"
+        t: 456.8
+        title: "The figure comes back faster"
+        concepts: ["ostinato", "pulse", "vamp"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What brings the band back together at about 7:37? The bass figure returns, now about every three seconds instead of three and a half, and the beat is steady again. The piano comes back at about 7:40.
+      - id: "bass-closes"
+        t: 556.0
+        title: "The bass closes alone"
+        concepts: ["ostinato", "coda"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How does the track end? At about 9:16 the piano drops away, and the bass plays its figure alone, as at the start. A last piano sound comes at about 9:26, and the music fades out by about 9:38.
+  - title: "Isis and Osiris"
+    id: "isis-and-osiris"
+    file: "05 Isis and Osiris.mp3"
+    duration: 689.5
+    summary: "Six minutes of free playing with no beat to count, then a short bass figure that repeats under soprano, harp and oud before the band drifts free again."
+    form:
+      # evidence: pulse column below 0.4 on most rows 0-362 (brief rises to 0.69-0.75 at 34-36, 90-94, 0.87-0.93 at 192-194, 0.57-0.71 at 316-332, none lasting); tempo column empty on most rows; bass-stem chroma shows no repeat at any lag 1-16 s over 0-350 (only trivial lag-1 s smoothness). Berkman 2010, p. 73: largely unmetered; Bauchner 2021 (Treble): six minutes of free improvisation before a clear theme.
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", checked: false, name: "Free opening, no steady metre"}
+      # evidence: Bass-stem chroma (hop 128 at 11025 Hz): sliding 8 s windows show a self-similarity peak at lag 2.52-2.72 s with contrast 0.14-0.33 over off-lags from the window at 364 to the window at 604; contrast is 0.00-0.04 before 360 and after 608. Guitar stem repeats at the same 2.6 s lag over 350-612. Phrase starts chained by best chroma match from 363.89 (bass onset) to 606.98; phrase length 2.6-2.68 s (370-430), 2.5-2.6 s (440-570), 2.4-2.5 s (575-607). Tracked downbeats 440-460 and 560-580 are 1.24-1.30 s apart (2 beats of about 0.64 s; tempo column 94 at 548-582, 167-188 = doubled at 354-500), so one phrase = 2 tracked bars of 2 beats; barTimes split each phrase in half. The phrase may also be heard as one bar of 4 at about 94 bpm.
+      - {id: "form-ostinato", kind: "vamp", start: 363.89, anchor: 363.89, anchorBy: "repeat", source: "analysis", checked: false, name: "Repeating bass figure under the theme", mode: "One tonal centre (no source names the key; Livingstone 2019 hears a minor scale)", bars: 2, beatsPerBar: 2, barTimes: [363.89, 365.04, 366.19, 367.6, 369.0, 370.25, 371.51, 372.82, 374.14, 375.38, 376.63, 377.94, 379.26, 380.57, 381.89, 383.29, 384.69, 386.0, 387.31, 388.62, 389.93, 391.24, 392.54, 393.87, 395.19, 396.5, 397.81, 399.12, 400.44, 401.76, 403.08, 404.42, 405.76, 407.03, 408.31, 409.61, 410.91, 412.21, 413.51, 414.84, 416.17, 417.51, 418.85, 420.14, 421.43, 422.73, 424.02, 425.31, 426.6, 427.94, 429.27, 430.58, 431.89, 433.19, 434.49, 435.78, 437.07, 438.31, 439.54, 440.83, 442.11, 443.35, 444.59, 445.89, 447.19, 448.47, 449.75, 451.01, 452.28, 453.54, 454.81, 456.07, 457.33, 458.63, 459.93, 461.18, 462.43, 463.69, 464.96, 466.24, 467.52, 468.82, 470.12, 471.4, 472.68, 473.98, 475.27, 476.55, 477.83, 479.12, 480.4, 481.65, 482.9, 484.17, 485.45, 486.72, 487.98, 489.25, 490.52, 491.79, 493.07, 494.35, 495.62, 496.92, 498.22, 499.51, 500.8, 502.09, 503.37, 504.66, 505.95, 507.27, 508.59, 509.89, 511.2, 512.5, 513.79, 515.04, 516.29, 517.54, 518.8, 520.07, 521.33, 522.55, 523.76, 525.01, 526.27, 527.54, 528.81, 530.07, 531.32, 532.6, 533.88, 535.18, 536.49, 537.75, 539.0, 540.15, 541.3, 542.58, 543.85, 545.09, 546.32, 547.62, 548.91, 550.2, 551.5, 552.83, 554.15, 555.42, 556.69, 557.95, 559.21, 560.47, 561.72, 563.0, 564.27, 565.55, 566.83, 568.06, 569.29, 570.61, 571.93, 573.19, 574.46, 575.82, 577.18, 578.34, 579.49, 580.74, 581.98, 583.17, 584.37, 585.62, 586.88, 588.12, 589.36, 590.63, 591.91, 593.11, 594.31, 595.66, 597.02, 598.28, 599.55, 600.82, 602.08, 603.26, 604.44, 605.71, 606.98]}
+      # evidence: bass-stem repeat contrast drops to 0.04 at 596, 0.035 at 608, 0.007 at 612; chain similarity falls 0.906 → 0.676 at 609.4; pulse 0.00-0.10 at 610-644; tempo column empty 622-689.
+      - {id: "form-free-end", kind: "free", start: 609.4, source: "analysis", checked: false, name: "Free close"}
+    sections:
+      - {id: "free-opening", start: 0.0, label: "Free opening", kind: "bass", source: "analysis", checked: false}
+      - {id: "high-line", start: 66.0, label: "Soprano, probably", kind: "sax", source: "analysis", checked: false}
+      - {id: "climb", start: 160.0, label: "The long climb", kind: "sax", source: "analysis", checked: false}
+      - {id: "drums-bass", start: 252.0, label: "Ali and Haden", kind: "drums", source: "analysis", checked: false}
+      - {id: "haden-front", start: 328.0, label: "Haden in front", kind: "bass", source: "analysis", checked: false}
+      - {id: "theme", start: 363.89, label: "Theme over a bass figure", kind: "head", source: "analysis", checked: false}
+      - {id: "soprano", start: 402.0, label: "Sanders, soprano", kind: "sax", source: "analysis", checked: false, approx: true}
+      - {id: "plucked", start: 534.0, label: "Harp and oud", kind: "piano", source: "analysis", checked: false}
+      - {id: "tutti", start: 596.0, label: "Everyone at once", kind: "sax", source: "analysis", checked: false}
+      - {id: "haden-free", start: 620.0, label: "Haden, free", kind: "bass", source: "analysis", checked: false}
+      - {id: "close", start: 638.0, label: "Closing rise", kind: "sax", source: "analysis", checked: false}
+    notes:
+      - id: "no-beat"
+        t: 0.5
+        title: "Nothing to count"
+        concepts: ["pulse", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the beat? There isn't one yet. Charlie Haden's bass leads a quiet, loose opening, and the players move without a shared count. Berkman calls the track largely unmetered (Berkman 2010, p. 73).
+      - id: "high-line-note"
+        t: 66.0
+        title: "A long line on top"
+        concepts: ["pulse", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who takes the lead? A long, held line, most likely Pharoah Sanders on soprano saxophone. The music gets louder under it. The beat still floats.
+      - id: "climb-note"
+        t: 160.0
+        title: "The first big climb"
+        concepts: ["dynamics", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is this heading? Up. The high line pushes, and bass and drums push back. At about 2:52 comes the loudest moment of the whole track. Still no steady beat settles under it.
+      - id: "rhythm-pair"
+        t: 252.0
+        title: "Drums and bass in front"
+        concepts: ["rhythm-section", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who leads now? The high line thins out, and Rashied Ali's drums and Haden's bass carry the music for over a minute. Thom Jurek singles out the bass and drum interplay of Haden and Ali on this track (Jurek 2026).
+      - id: "near-pulse"
+        t: 328.0
+        title: "A beat almost forms"
+        concepts: ["pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is a beat taking shape? For a few seconds the playing steadies, with Haden's bass in front. Then it loosens again. The theme is still half a minute away.
+      - id: "theme-note"
+        t: 364.0
+        title: "A figure that comes round"
+        concepts: ["ostinato", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          When does a theme arrive? About six minutes in, says Emma Bauchner (Bauchner 2021). Here the bass locks into a short figure that comes round every two and a half seconds or so. It holds for about four minutes.
+      - id: "soprano-over"
+        t: 402.0
+        title: "High above the figure"
+        concepts: ["ostinato", "vamp"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who rides on top now? From about 6:42 a high, held line, most likely Sanders's soprano, climbs over bass and drums. Underneath, the bass figure does not change.
+      - id: "plucked-lead"
+        t: 534.0
+        title: "Plucked strings take over"
+        concepts: ["ostinato", "vamp"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where did the saxophone go? It mostly drops out for about a minute. Plucked strings lead over the same bass figure: Alice Coltrane's harp, Vishnu Wood's oud, or both.
+      - id: "tutti-note"
+        t: 596.0
+        title: "The figure frays"
+        concepts: ["ostinato", "dynamics", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the bass figure? The saxophone comes back, everyone plays at once, and the band reaches its second loudest point. By about 10:09 the figure has come apart.
+      - id: "haden-free-note"
+        t: 620.0
+        title: "Haden plays free"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is in front now? Charlie Haden. The repeating figure is gone, and the bass plays free, with drums around it.
+      - id: "last-rise"
+        t: 638.0
+        title: "One last rise"
+        concepts: ["dynamics", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? The high line comes back and swells. Around 10:55 the time nearly steadies, then everything thins out. The drums are alone as the sound fades away.
