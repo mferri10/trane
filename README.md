@@ -77,7 +77,7 @@ Then point the record in `content/records.yaml` at it (`album: <id>`, `featured:
 
 | Path | What |
 |---|---|
-| `/` | the timeline: classics on top, avant cousins below, eras between; overview toggle; index of pairings, companions, threads, concepts |
+| `/` | the timeline: classics on top, avant cousins below, eras between; overview toggle; index of pairings, threads, concepts |
 | `/#/stop/<id>` | a stop: the question and its clips, the classic, its avant cousin, the doors to theory and the pairing, both albums |
 | `/#/stop/<id>/theory` | the stop's essay, its sources, and what was written about both albums |
 | `/#/album/<id>` | album page with intro, personnel, track list, its stop, pairings and threads, and "What was written" |

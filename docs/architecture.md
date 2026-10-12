@@ -376,7 +376,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
   - `map`: every cover on one screen, no text. `fit()` picks the largest cover size that fits. Hover on an era divider shows its `short`. A tap on a stop switches to `strip` at that stop. The default on a wide screen with a mouse.
 - `sessionStorage` (`trane-tl`) holds the mode, the stop at the left edge and the page scroll. Coming back to `#/` restores them.
 - A record that is not on disk shows a grey cover, its `why` line and the folder name the matcher expects. An annotated record (`draft` or `checked`) carries "annotated". A heard record carries a plain dot.
-- Under the timeline sits a plain index: pairings, companion albums, concepts.
+- Under the timeline sits a plain index: pairings, threads, concepts. No album list: the cousins are on the map (trane-a29 dropped the Companions list).
 ### The stop
 
 `views/stop.js` renders `#/stop/<id>` from `GET /api/timeline`, `GET /api/album/<id>` for both albums, and the analysis of both featured tracks. It reads top to bottom (`docs/ux-map.md`). An empty field hides its section; no placeholder sentence shows.

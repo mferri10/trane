@@ -20,7 +20,7 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 
 | Route | Name | Data | Player | Status |
 |---|---|---|---|---|
-| `#/` | Timeline | `GET /api/timeline` (records, eras, `content/intro.md`) | Keeps playing | Built. Strip mode on a phone, overview on a desktop. A plain index of pairings, companions, threads and concepts sits under it |
+| `#/` | Timeline | `GET /api/timeline` (records, eras, `content/intro.md`) | Keeps playing | Built. Strip mode on a phone, overview on a desktop. A plain index of pairings, threads and concepts sits under it |
 | `#/stop/<classic-id>` | Stop | `GET /api/timeline` (record fields, `refs`, `sources`), `GET /api/album/<id>` for both albums | Question clips and the featured tracks play through the one player | Built. Layers 0 to 4, canon line, returns, links out, sources. A stop without texts shows the reduced cards |
 | `#/stop/<classic-id>/theory` | Theory | Stop `essay` and `essay_refs`, `literature` of both albums from `GET /api/album/<id>` | Keeps playing | Built. Back opens the stop at its branch |
 | `#/pair/<id>` | Pairing | `content/pairings.yaml` via `GET /api/library` | Clip A or clip B, with start and end bounds, through the one player | Built |

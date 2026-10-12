@@ -89,13 +89,11 @@ function eraCell(e) {
   </section>`;
 }
 
+// The index under the timeline: pairings, threads, concepts. The cousins are on the map already, so no album list.
 function indexHTML() {
-  const comp = LIB.albums.filter((a) => a.companion);
   return `<div class="wrap tl-index">
     <div class="h2">Pairings</div>
     <ul class="tl-links">${LIB.pairings.map((p) => `<li><a href="#/pair/${p.id}">${esc(p.title)}</a> <span class="muted num">${esc(p.years || "")}</span></li>`).join("")}</ul>
-    ${comp.length ? `<div class="h2">Companions</div>
-    <ul class="tl-links">${comp.map((a) => `<li><a href="#/album/${a.id}">${esc(a.title)}</a> <span class="muted">${esc(a.artist)} · ${a.year}</span></li>`).join("")}</ul>` : ""}
     ${LIB.threads?.length ? `<div class="h2">Threads</div>
     <ul class="tl-links">${LIB.threads.map((t) => `<li><a href="#/thread/${t.id}">${esc(t.title)}</a> <span class="muted">${t.clips.length} clips</span></li>`).join("")}</ul>` : ""}
     <div class="h2">Concepts</div>
