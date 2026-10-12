@@ -226,6 +226,9 @@ button { font: inherit; color: inherit; }
 .viz { position: relative; margin-top: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
 .viz canvas { display: block; width: 100%; }
 .viz-legend { display: flex; justify-content: space-between; font: 400 10.5px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.roll { position: relative; margin-top: 12px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.roll canvas { display: block; width: 100%; }
+.roll-motif { font: 400 12px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); min-height: 16px; margin-top: 2px; }
 .viz-legend button { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .transport { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 8px; }
 .transport .time { font: 400 14px "Oswald", sans-serif; font-variant-numeric: tabular-nums; color: var(--muted); }

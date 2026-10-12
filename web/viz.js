@@ -19,7 +19,7 @@ export function vizLayout(o) {
   return L;
 }
 
-function sizeCanvas(cv, h) {
+export function sizeCanvas(cv, h) {
   const dpr = window.devicePixelRatio || 1;
   const w = cv.clientWidth;
   if (cv.style.height !== `${h}px`) cv.style.height = `${h}px`;
@@ -362,6 +362,7 @@ export function formPanel(el, spans, an, esc, onSpan = () => {}) {
   return {
     get span() { return cur; },
     get lines() { return chorusLines(grids); },
+    get bars() { return grids.flatMap((g) => g.starts); },
     regrid() { grids = spanBars(spans, an.beats, an.downbeats, an.meter); if (cur) show(cur); },
     update(now, force) {
       const s = spanAt(spans, now);

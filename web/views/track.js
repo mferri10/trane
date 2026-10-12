@@ -5,6 +5,7 @@ import { md } from "../md.js";
 import { chipsHTML } from "../concepts.js";
 import { KIND, LANES, GRID_KINDS, formPanel } from "../viz.js";
 import { listeningStrip } from "../strip.js";
+import { noteRoll, motifsOf, motifLine } from "../roll.js";
 import * as player from "../player.js";
 
 let editMode = store.get("trane-edit") === "1";
@@ -51,6 +52,9 @@ export async function trackView(albumId, trackId, startAt) {
         <button data-concept="pulse">Tempo (?)</button>
       </div>
       <div class="viz-legend scaffold" id="zoomnote"><span>Double-tap: zoom to a chorus</span><span class="num" id="bpm"></span></div>
+      ${ev?.notes ? `<div class="roll scaffold" id="roll"><canvas></canvas></div>
+      <div class="viz-legend scaffold roll-legend"><span id="rollsrc"></span><button data-concept="motif">Motif (?)</button></div>
+      <div class="roll-motif scaffold" id="rollmotif"></div>` : ""}
       <div class="transport">
         <span class="time num" id="cur">0:00</span>
         <div class="tbtns">
@@ -238,6 +242,24 @@ export async function trackView(albumId, trackId, startAt) {
     an, ev, notes: t.notes, sections: t.sections, lines: () => panel?.lines || [], seek,
     onZoom: (w) => { $("#zoomnote span").textContent = w ? `Zoomed ${fmt(w[0])}–${fmt(w[1])} · double-tap: out` : "Double-tap: zoom to a chorus"; },
   });
+  const roll = ev?.notes ? noteRoll($("#roll"), {
+    lane: ev.notes, motifs: motifsOf(t.notes), bars: () => panel?.bars || [], lines: () => panel?.lines || [], seek,
+  }) : null;
+  let lastRoll = "";
+  const ROLL_SRC = {
+    dataset: (s) => `Notes · hand transcription (WJazzD)${s ? ` · ${s.performer}` : ""}`,
+    machine: () => "Notes · machine transcription · approximate",
+  };
+  function drawRoll(n) {
+    if (!roll) return;
+    const hit = roll.draw(now, { activeNote: n?.id, blind });
+    const src = roll.sourceAt(now), solo = ev.notes.solos.find((s) => s.start <= now && now < s.end);
+    const key = `${src}|${solo?.performer}|${motifLine(hit)}`;
+    if (key === lastRoll) return;
+    lastRoll = key;
+    $("#rollsrc").textContent = src ? ROLL_SRC[src](solo) : "";
+    $("#rollmotif").textContent = motifLine(hit);
+  }
   if (strip.tempo) $("#bpm").textContent = `≈ ${strip.tempo.bpm} beats a minute`;
   const spanOf = (n) => {
     if (!n) return null;
@@ -249,6 +271,7 @@ export async function trackView(albumId, trackId, startAt) {
     cur.textContent = fmt(now);
     const n = noteAt(now);
     strip.draw(now, { activeNote: n?.id, noteSpan: spanOf(n), blind });
+    drawRoll(n);
 
     const sec = sectionAt(now);
     if (sec !== lastSection || force) {
