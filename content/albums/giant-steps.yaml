@@ -33,23 +33,422 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-- title: Giant Steps
-  id: giant-steps
-  file: 01 giant steps.mp3
-  duration: 287.5
-- title: Spiral
-  id: spiral
-  file: 04 spiral.mp3
-  duration: 360.7
-- title: Syeeda's Song Flute
-  id: syeeda-s-song-flute
-  file: 05 syeeda's song flute.mp3
-  duration: 425.4
-- title: Naima
-  id: naima
-  file: 06 naima.mp3
-  duration: 264.3
-- title: Mr. P.C.
-  id: mr-p-c
-  file: 07 mr. p.c..mp3
-  duration: 422.3
+  - title: "Giant Steps"
+    id: "giant-steps"
+    file: "01 giant steps.mp3"
+    duration: 287.5
+    summary: "Sixteen bars that change key almost every bar, taken at about 290 beats a minute: Coltrane runs them eleven times, Flanagan's piano solo stops and starts, and Coltrane comes back for two more choruses."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 1.318, anchorBy: "dataset", source: "dataset", name: "Giant Steps", key: "B, closing on E♭", bars: 16, rows: [4, 4, 4, 4], beatsPerBar: 4, chords: ["Bmaj7", "Gmaj7", "E♭maj7", "Am7", "Gmaj7", "E♭maj7", "Bmaj7", "Fm7", "E♭maj7", "Am7", "Gmaj7", "C♯m7", "Bmaj7", "Fm7", "E♭maj7", "C♯m7"], chordsNote: "Most bars hold two chords, one every two beats; the grid shows the first. Three keys a major third apart: B, G and E♭.", barTimes: [1.318, 1.949, 2.79, 3.631, 4.472, 5.313, 6.154, 6.995, 7.836, 8.677, 9.518, 10.329, 11.13, 11.951, 12.792, 13.633, 14.474, 15.355, 16.196, 17.037, 17.918, 18.779, 19.62, 20.461, 21.302, 22.143, 22.984, 23.825, 24.666, 25.487, 26.288, 27.129]}
+      - {id: "form-coltrane", kind: "chorus", start: 27.976, anchor: 27.976, anchorBy: "dataset", source: "dataset", barTimes: [27.976, 28.823, 29.644, 30.46, 31.319, 32.14, 32.951, 33.767, 34.549, 35.365, 36.222, 37.057, 37.894, 38.711, 39.541, 40.379, 41.183, 42.049, 42.886, 43.687, 44.513, 45.343, 46.146, 46.944, 47.759, 48.614, 49.468, 50.29, 51.122, 51.904, 52.714, 53.525, 54.341, 55.202, 56.043, 56.86, 57.634, 58.481, 59.307, 60.141, 60.995, 61.831, 62.682, 63.558, 64.393, 65.227, 66.023, 66.868, 67.66, 68.468, 69.287, 70.063, 70.855, 71.715, 72.582, 73.388, 74.253, 75.06, 75.916, 76.742, 77.549, 78.358, 79.196, 79.997, 80.828, 81.647, 82.486, 83.272, 84.131, 85.0, 85.835, 86.697, 87.548, 88.374, 89.245, 90.096, 90.932, 91.769, 92.615, 93.451, 94.306, 95.159, 96.002, 96.835, 97.686, 98.522, 99.331, 100.134, 100.996, 101.862, 102.678, 103.49, 104.283, 105.122, 105.978, 106.779, 107.569, 108.425, 109.237, 110.082, 110.88, 111.715, 112.562, 113.397, 114.219, 115.08, 115.891, 116.752, 117.563, 118.4, 119.226, 120.043, 120.851, 121.706, 122.521, 123.352, 124.19, 125.017, 125.823, 126.674, 127.483, 128.353, 129.21, 130.071, 130.942, 131.763, 132.609, 133.442, 134.296, 135.127, 135.979, 136.79, 137.616, 138.462, 139.334, 140.179, 141.016, 141.841, 142.668, 143.459, 144.275, 145.072, 145.898, 146.689, 147.536, 148.407, 149.218, 150.048, 150.88, 151.682, 152.473, 153.309, 154.171, 155.018, 155.817, 156.643, 157.464, 158.29, 159.098, 159.902, 160.745, 161.58, 162.426, 163.227, 164.054, 164.884, 165.726, 166.537, 167.39, 168.19, 168.981, 169.812, 170.609, 171.43, 172.266, 173.092]}
+      - {id: "form-flanagan", kind: "chorus", start: 173.914, anchor: 173.914, anchorBy: "dataset", source: "dataset", barTimes: [173.914, 174.755, 175.567, 176.372, 177.213, 178.044, 178.845, 179.646, 180.487, 181.288, 182.089, 182.89, 183.691, 184.492, 185.293, 186.094, 186.905, 187.716, 188.517, 189.318, 190.118, 190.919, 191.72, 192.521, 193.322, 194.123, 194.924, 195.725, 196.526, 197.327, 198.158, 199.039, 199.88, 200.681, 201.482, 202.283, 203.084, 203.885, 204.686, 205.487, 206.288, 207.089, 207.89, 208.691, 209.492, 210.313, 211.154]}
+      - {id: "form-flanagan-chords", kind: "chorus", start: 211.995, anchor: 211.995, anchorBy: "dataset", source: "dataset", barTimes: [211.995, 212.816, 213.617, 214.418, 215.219, 216.02, 216.821, 217.622, 218.423, 219.224, 220.045, 220.926, 221.747, 222.548, 223.349, 224.15]}
+      - {id: "form-coltrane2", kind: "chorus", start: 225.13, anchor: 225.13, anchorBy: "dataset", source: "dataset", barTimes: [225.13, 225.911, 226.673, 227.455, 228.25, 229.022, 229.813, 230.605, 231.406, 232.242, 233.068, 233.912, 234.681, 235.498, 236.318, 237.09, 237.946, 238.753, 239.519, 240.336, 241.171, 241.948, 242.739, 243.566, 244.367, 245.164, 245.994, 246.822, 247.622, 248.439, 249.24, 250.087, 250.902]}
+      - {id: "form-headout", kind: "chorus", start: 251.729, anchor: 251.729, anchorBy: "dataset", source: "dataset", barTimes: [251.729, 252.538, 253.346, 254.187, 255.058, 255.899, 256.74, 257.581, 258.422, 259.263, 260.094, 260.915, 261.756, 262.597, 263.438, 264.279, 265.12, 265.961, 266.842, 267.713, 268.554, 269.415, 270.296, 271.157, 271.999, 272.84, 273.681, 274.522, 275.393, 276.274, 277.155]}
+      - {id: "form-coda", kind: "free", start: 278.066, source: "analysis", approx: true}
+    sections:
+      - {id: "head", start: 0.0, label: "Head ×2", kind: "head", source: "dataset"}
+      - {id: "coltrane1", start: 27.98, label: "Coltrane, 11 choruses", kind: "sax", source: "dataset"}
+      - {id: "flanagan", start: 176.15, label: "Flanagan", kind: "piano", source: "dataset"}
+      - {id: "coltrane2", start: 225.13, label: "Coltrane, 2 choruses", kind: "sax", source: "dataset"}
+      - {id: "headout", start: 251.73, label: "Head ×2, coda", kind: "head", source: "dataset"}
+    notes:
+      - id: "chord-every-note"
+        t: 1.32
+        title: "A new chord under every note"
+        concepts: ["head", "changes", "coltrane-changes"]
+        source: "dataset"
+        checked: false
+        text: |
+          How often does the harmony move under this melody? Almost every note gets its own chord, and most bars hold two. The chords jump between three keys, B, G and E-flat. The band plays the 16 bars twice.
+      - id: "eleven-choruses"
+        t: 27.98
+        title: "Eleven trips round sixteen bars"
+        concepts: ["chorus", "changes"]
+        source: "dataset"
+        checked: false
+        text: |
+          Where does the tune end and the solo begin? The melody stops and Coltrane keeps going over the same sixteen bars. He goes round eleven times, to about 2:54. Piano and drums play under him most of the way.
+      - id: "pattern-returns"
+        t: 54.34
+        title: "The solo's opening comes back"
+        concepts: ["chorus", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          Does each chorus start fresh? This one opens with the pattern that began the solo at 0:28, then turns a new way. Coltrane returns to a few such patterns all through his eleven choruses.
+      - id: "top-register"
+        t: 80.83
+        title: "The solo's loudest stretch"
+        concepts: ["chorus", "dynamics"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the first solo peak? This chorus stays up in the high register, and the music is at its loudest of the whole track from here to about 1:33.
+      - id: "flanagan-gaps"
+        t: 176.15
+        title: "Flanagan's line stops and starts"
+        concepts: ["space", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the piano handle the same chords? Flanagan's lines start and stop. When he reaches a chord he cannot place, the line breaks off and a gap opens. After Coltrane's crowded choruses, the gaps stand out.
+      - id: "chords-only"
+        t: 212.0
+        title: "Only the chords are left"
+        concepts: ["comping", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          What is left when the line runs out? In his last chorus Flanagan stops playing single-note lines. He plays the chords alone, bar after bar, until Coltrane comes back in.
+      - id: "coltrane-returns"
+        t: 225.13
+        title: "Coltrane picks up the thread"
+        concepts: ["chorus"]
+        source: "dataset"
+        checked: false
+        text: |
+          Does the second solo start over? Coltrane comes back for two more choruses and takes up where his first solo left off. Early on he holds some notes long, a change from the running lines before.
+      - id: "head-returns"
+        t: 251.73
+        title: "The long notes come back"
+        concepts: ["head", "chorus"]
+        source: "dataset"
+        checked: false
+        text: |
+          Does the melody sound different after four minutes of fast lines? It moves mostly in long notes over the same racing chords. The band plays it twice, as at the start.
+      - id: "coda-run"
+        t: 277.16
+        title: "One chord held, one last run"
+        concepts: ["coda"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          How does a tune this restless stop? The band holds the last chord, and Coltrane runs down into his low register over it. A snare-drum roll covers his last note.
+  - title: "Spiral"
+    id: "spiral"
+    file: "04 spiral.mp3"
+    duration: 360.7
+    summary: "A melody that keeps falling, in a long 44-bar AABA chorus, goes round five times: the theme, two Coltrane choruses, one each for Flanagan and Chambers, and the theme again."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.36, anchorBy: "downbeat", source: "analysis", name: "Spiral (head)", bars: 44, rows: [12, 12, 8, 12], beatsPerBar: 4, barTimes: [0.36, 1.66, 2.94, 4.24, 5.5, 6.78, 8.02, 9.28, 10.54, 11.78, 13.02, 14.26, 15.5, 16.78, 18.08, 19.36, 20.64, 21.94, 23.22, 24.5, 25.78, 27.06, 28.3, 29.58, 30.82, 32.1, 33.38, 34.68, 35.94, 37.22, 38.48, 39.78, 41.06, 42.38, 43.7, 45.02, 46.3, 47.64, 48.94, 50.24, 51.5, 52.76, 54.0, 55.26]}
+      - {id: "form-coltrane", kind: "chorus", start: 56.56, anchor: 56.56, anchorBy: "downbeat", source: "analysis", name: "Coltrane", bars: 44, rows: [12, 12, 8, 12], beatsPerBar: 4, barTimes: [56.56, 57.86, 59.18, 60.52, 61.82, 63.14, 64.42, 65.7, 67.0, 68.28, 69.56, 70.84, 72.12, 73.44, 74.74, 76.08, 77.42, 78.74, 80.04, 81.36, 82.66, 83.98, 85.28, 86.56, 87.9, 89.2, 90.5, 91.78, 93.06, 94.34, 95.62, 96.94, 98.28, 99.58, 100.92, 102.26, 103.6, 104.92, 106.24, 107.58, 108.88, 110.16, 111.44, 112.72, 114.02, 115.36, 116.66, 117.98, 119.3, 120.64, 121.94, 123.22, 124.52, 125.82, 127.12, 128.44, 129.76, 131.08, 132.38, 133.7, 135.02, 136.36, 137.66, 138.94, 140.22, 141.48, 142.76, 144.04, 145.36, 146.68, 147.96, 149.24, 150.52, 151.8, 153.08, 154.4, 155.7, 157.04, 158.36, 159.68, 161.0, 162.3, 163.6, 164.9, 166.18, 167.5, 168.82, 170.12]}
+      - {id: "form-flanagan", kind: "chorus", start: 171.42, anchor: 171.42, anchorBy: "downbeat", source: "analysis", name: "Flanagan", bars: 44, rows: [12, 12, 8, 12], beatsPerBar: 4, barTimes: [171.42, 172.74, 174.08, 175.38, 176.7, 178.02, 179.28, 180.56, 181.84, 183.12, 184.42, 185.7, 187.0, 188.32, 189.64, 190.96, 192.28, 193.58, 194.9, 196.2, 197.48, 198.78, 200.08, 201.36, 202.64, 203.94, 205.22, 206.48, 207.74, 209.04, 210.34, 211.64, 212.94, 214.24, 215.58, 216.88, 218.2, 219.5, 220.78, 222.06, 223.32, 224.6, 225.86, 227.12]}
+      - {id: "form-chambers", kind: "chorus", start: 228.42, anchor: 228.42, anchorBy: "downbeat", source: "analysis", name: "Chambers", bars: 44, rows: [12, 12, 8, 12], beatsPerBar: 4, barTimes: [228.42, 229.72, 231.04, 232.36, 233.68, 235.0, 236.3, 237.62, 238.92, 240.24, 241.56, 242.9, 244.2, 245.56, 246.9, 248.22, 249.56, 250.92, 252.22, 253.56, 254.86, 256.14, 257.46, 258.78, 260.08, 261.38, 262.68, 264.0, 265.3, 266.6, 267.9, 269.22, 270.58, 271.9, 273.2, 274.5, 275.82, 277.16, 278.48, 279.8, 281.08, 282.4, 283.68, 284.96]}
+      - {id: "form-head-out", kind: "chorus", start: 286.28, anchor: 286.28, anchorBy: "downbeat", source: "analysis", name: "Spiral (head out)", bars: 44, rows: [12, 12, 8, 12], beatsPerBar: 4, barTimes: [286.28, 287.62, 288.96, 290.3, 291.66, 293.0, 294.32, 295.62, 296.94, 298.22, 299.58, 300.88, 302.2, 303.56, 304.92, 306.28, 307.62, 308.98, 310.3, 311.64, 312.98, 314.3, 315.66, 317.02, 318.34, 319.64, 320.92, 322.22, 323.52, 324.84, 326.14, 327.48, 328.82, 330.18, 331.58, 332.94, 334.3, 335.68, 337.0, 338.32, 339.62, 340.96, 342.26, 343.58]}
+      - {id: "form-ending", kind: "rubato", start: 344.88, source: "analysis", approx: true, name: "Ending"}
+    sections:
+      - {id: "head", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "coltrane", start: 56.56, label: "Coltrane", kind: "sax", source: "analysis"}
+      - {id: "flanagan", start: 171.42, label: "Flanagan", kind: "piano", source: "analysis"}
+      - {id: "chambers", start: 228.42, label: "Chambers", kind: "bass", source: "analysis"}
+      - {id: "head-out", start: 286.28, label: "Theme", kind: "head", source: "analysis"}
+    notes:
+      - id: "falling-line"
+        t: 0.4
+        title: "A melody that keeps falling"
+        concepts: ["head"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the tune go? Down, one small step at a time, with a turn on each step. A listener who wrote about it hears the title in that shape (Jarrett House North 2024). The fall starts again twice before the solos.
+      - id: "long-a-sections"
+        t: 30.8
+        title: "Long A sections, short bridge"
+        concepts: ["aaba", "bridge", "irregular-form"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How long is one chorus? About 44 bars. The falling line takes twelve bars, comes back for twelve more, gives way to an eight-bar bridge at about 0:31, then returns for a last twelve. Twelve-bar sections, not the usual eight.
+      - id: "coltrane-two"
+        t: 56.6
+        title: "Two choruses of Coltrane"
+        concepts: ["chorus", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long does the first solo run? Coltrane goes twice through the 44-bar form, about two minutes, with piano, bass and drums behind. A 1960 reviewer called this solo intense but not fierce (The Jazz Tome 2023).
+      - id: "flanagan-echo"
+        t: 171.4
+        title: "Flanagan answers, or echoes?"
+        concepts: ["chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          Does the piano solo sound like a reply to the sax? Tommy Flanagan takes one chorus. In 1960 one reviewer heard him almost repeat Coltrane's solo; another heard a well-formed, lyrical one (The Jazz Tome 2023).
+      - id: "chambers-bass"
+        t: 228.4
+        title: "The piano steps back"
+        concepts: ["rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left when the piano drops out? Paul Chambers takes one chorus on bass, with light drums and only a few piano chords. It is the quietest stretch before the ending.
+      - id: "head-out-note"
+        t: 286.3
+        title: "The fall comes back, louder"
+        concepts: ["head", "aaba"]
+        source: "analysis"
+        checked: false
+        text: |
+          Has the tune changed after the solos? The falling line returns at the top of the fifth chorus, at the loudest moment of the track. The same long A sections and short bridge follow.
+      - id: "ending"
+        t: 344.9
+        title: "The beat lets go"
+        concepts: ["coda", "ritardando"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How does it stop? After the last A section the steady beat loosens, the tempo slows a little, and the track ends on one long held note of about five seconds.
+  - title: "Syeeda's Song Flute"
+    id: "syeeda-s-song-flute"
+    file: "05 syeeda's song flute.mp3"
+    duration: 425.4
+    summary: "A forty-bar tune that opens with the band hitting once a bar, then gives two choruses each to Coltrane, Flanagan and Chambers before the quiet opening returns."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 1.06, anchorBy: "downbeat", source: "analysis", name: "Syeeda's Song Flute", key: "G major", bars: 40, rows: [8, 8, 8, 8, 8], beatsPerBar: 4, barTimes: [1.06, 2.34, 3.6, 4.86, 6.1, 7.36, 8.6, 9.84, 11.12, 12.4, 13.7, 14.98, 16.26, 17.54, 18.82, 20.1, 21.4, 22.68, 23.96, 25.22, 26.5, 27.78, 29.04, 30.3, 31.64, 32.94, 34.24, 35.54, 36.86, 38.16, 39.44, 40.72, 42.0, 43.3, 44.58, 45.86, 47.12, 48.4, 49.66, 50.94]}
+      - {id: "form-coltrane", kind: "chorus", start: 52.2, anchor: 52.2, anchorBy: "repeat", source: "analysis", barTimes: [52.2, 53.46, 54.72, 55.96, 57.2, 58.46, 59.72, 60.98, 62.26, 63.52, 64.8, 66.08, 67.32, 68.56, 69.8, 71.04, 72.28, 73.56, 74.8, 76.02, 77.26, 78.52, 79.76, 81.02, 82.26, 83.52, 84.78, 86.06, 87.34, 88.58, 89.8, 91.06, 92.34, 93.62, 94.9, 96.2, 97.46, 98.72, 100.0, 101.28, 102.54, 103.8, 105.08, 106.34, 107.62, 108.88, 110.12, 111.36, 112.6, 113.86, 115.12, 116.38, 117.64, 118.92, 120.18, 121.46, 122.74, 124.04, 125.32, 126.58, 127.82, 129.1, 130.38, 131.62, 132.9, 134.16, 135.42, 136.7, 137.94, 139.18, 140.44, 141.74, 143.04, 144.36, 145.66, 146.96, 148.26, 149.54, 150.82, 152.1]}
+      - {id: "form-flanagan", kind: "chorus", start: 153.38, anchor: 153.38, anchorBy: "repeat", source: "analysis", barTimes: [153.38, 154.66, 155.92, 157.2, 158.5, 159.78, 161.06, 162.32, 163.6, 164.88, 166.16, 167.44, 168.74, 170.02, 171.3, 172.58, 173.86, 175.14, 176.44, 177.7, 179.0, 180.28, 181.58, 182.86, 184.14, 185.42, 186.7, 187.98, 189.26, 190.56, 191.82, 193.1, 194.38, 195.68, 197.0, 198.28, 199.56, 200.86, 202.16, 203.44, 204.72, 206.0, 207.28, 208.58, 209.86, 211.14, 212.4, 213.64, 214.9, 216.16, 217.42, 218.68, 219.94, 221.22, 222.48, 223.76, 225.04, 226.32, 227.58, 228.84, 230.12, 231.4, 232.68, 233.96, 235.22, 236.52, 237.82, 239.08, 240.38, 241.68, 242.94, 244.2, 245.5, 246.8, 248.1, 249.4, 250.68, 251.96, 253.24, 254.54]}
+      - {id: "form-chambers", kind: "chorus", start: 255.82, anchor: 255.82, anchorBy: "repeat", source: "analysis", barTimes: [255.82, 257.12, 258.4, 259.68, 260.98, 262.26, 263.56, 264.82, 266.12, 267.42, 268.68, 270.0, 271.3, 272.6, 273.88, 275.16, 276.46, 277.78, 279.08, 280.38, 281.7, 283.02, 284.32, 285.64, 286.94, 288.24, 289.54, 290.82, 292.1, 293.36, 294.66, 295.96, 297.26, 298.56, 299.8, 301.16, 302.44, 303.72, 304.94, 306.3, 307.58, 308.88, 310.2, 311.46, 312.76, 314.04, 315.26, 316.62, 317.94, 319.24, 320.46, 321.82, 323.12, 324.4, 325.66, 326.98, 328.24, 329.56, 330.84, 332.18, 333.48, 334.78, 336.08, 337.38, 338.68, 339.98, 341.26, 342.56, 343.84, 345.14, 346.42, 347.68, 348.98, 350.26, 351.58, 352.86, 354.16, 355.48, 356.76, 358.02]}
+      - {id: "form-head-out", kind: "chorus", start: 359.32, anchor: 359.32, anchorBy: "repeat", source: "analysis", barTimes: [359.32, 360.62, 361.92, 363.22, 364.52, 365.82, 367.14, 368.46, 369.78, 371.08, 372.4, 373.72, 375.02, 376.34, 377.62, 378.94, 380.24, 381.58, 382.86, 384.16, 385.44, 386.78, 388.02, 389.3, 390.64, 391.96, 393.28, 394.58, 395.92, 397.24, 398.56, 399.88, 401.2, 402.52, 403.82, 405.12, 406.44, 407.74, 409.04, 410.38]}
+      - {id: "form-end", kind: "rubato", start: 411.74, source: "analysis"}
+    sections:
+      - {id: "head-in", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "coltrane", start: 52.2, label: "Coltrane", kind: "sax", source: "analysis"}
+      - {id: "flanagan", start: 153.4, label: "Flanagan", kind: "piano", source: "analysis"}
+      - {id: "chambers", start: 255.8, label: "Chambers", kind: "bass", source: "analysis"}
+      - {id: "head-out", start: 359.3, label: "Theme", kind: "head", source: "analysis"}
+    notes:
+      - id: "once-a-bar"
+        t: 1.1
+        title: "The band hits once a bar"
+        concepts: ["head", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the band land? At the start the rhythm section plays only on the second beat of each bar, later on the second and fourth (Jarrett House North 2024). The piano stays out until about 0:17, and these are the quietest bars of the theme.
+      - id: "key-steps-down"
+        t: 47.1
+        title: "The key steps down"
+        concepts: ["modulation", "tonal-centre"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          What happens in the last four bars of the theme? The tune leaves G and moves down to E, then returns home for the next chorus (Jarrett House North 2024). On this grid those four bars run from about 0:47 to 0:52.
+      - id: "forty-bars"
+        t: 52.2
+        title: "Forty bars to a chorus"
+        concepts: ["chorus", "changes"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long is one trip through this tune? About 51 seconds: forty bars at about 188 beats a minute. Coltrane solos for two of them, from 0:52 to 2:33. Piano and drums play under him all the way, and the sound is fuller than in the theme.
+      - id: "loudest-stretch"
+        t: 122.0
+        title: "The solo's loudest stretch"
+        concepts: ["dynamics", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does Coltrane push hardest? Near 2:02, in his second chorus, the sound reaches its loudest point of the track. Right after, from about 2:06 to 2:13, the beat turns loose on the steadiness curve, though the tempo holds.
+      - id: "handover-phrase"
+        t: 151.0
+        title: "A last phrase before the piano"
+        concepts: ["space"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          What does Coltrane leave as he hands over? In 1960 Ralph J. Gleason singled out the short phrase just before the piano solo (Jazz Tome 2023). Here the horn fades between about 2:32 and 2:36, around the chorus line at 2:33.
+      - id: "flanagan-note"
+        t: 155.0
+        title: "Flanagan takes two choruses"
+        concepts: ["changes", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who answers Coltrane? Tommy Flanagan, for two choruses, from about 2:35 to 4:16. The sound drops back from the tenor's peak, and the beat stays steady the whole way. Jarrett House North (2024) hears him move nimbly around the changes.
+      - id: "chambers-note"
+        t: 256.0
+        title: "The drums drop away"
+        concepts: ["rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          What falls quiet when Paul Chambers starts? The drums almost vanish, and the piano only comments now and then. Chambers plays two full choruses, from about 4:16 to 5:59, his longest solo on the album (Yanow 2021).
+      - id: "opening-returns"
+        t: 359.3
+        title: "The opening comes back"
+        concepts: ["head", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this new, or the start again? At 5:59 the quiet, sparse bars of the opening return, and the harmony lines up with the first twenty seconds. Jarrett House North (2024) hears Coltrane come back with one note on the downbeat of each bar. One held chord ends it at about 6:52.
+  - title: "Naima"
+    id: "naima"
+    file: "06 naima.mp3"
+    duration: 264.3
+    summary: "A slow ballad over two held bass notes, E-flat and B-flat: Coltrane plays the tune, Wynton Kelly takes one chorus on piano, and the melody returns at the bridge before its last phrase repeats."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.48, anchorBy: "repeat", source: "analysis", name: "Naima", key: "A♭ (over E♭ and B♭ pedals)", bars: 20, rows: [4, 4, 8, 4], beatsPerBar: 4, chords: ["D♭maj7/E♭", "E♭m9", "Amaj7/E♭ Gmaj7/E♭", "A♭maj7", "D♭maj7/E♭", "E♭m9", "Amaj7/E♭ Gmaj7/E♭", "A♭maj7", "Bmaj7/B♭", "B♭13(♭9)", "Bmaj7/B♭", "B♭13(♭9)", "Dmaj7/B♭", "Bmaj7/B♭", "A♭maj7/B♭", "Emaj7/B♭", "D♭maj7/E♭", "E♭m9", "Amaj7/E♭ Gmaj7/E♭", "A♭maj7"], chordsNote: "Hein (2019), checked against Coltrane's manuscript: A = 4 bars over E♭, B = 8 bars over B♭. Bar 3 of each A holds two chords.", barTimes: [0.48, 4.46, 8.38, 12.4, 16.36, 20.42, 24.38, 28.46, 32.46, 36.54, 40.66, 44.82, 48.94, 53.12, 57.36, 61.56, 65.8, 70.02, 74.16, 78.32]}
+      - {id: "form-kelly", kind: "chorus", start: 82.52, anchor: 82.52, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [82.52, 86.68, 90.9, 95.08, 99.26, 103.54, 107.8, 112.04, 116.28, 120.48, 124.66, 128.84, 133.04, 137.18, 141.38, 145.6, 149.88, 154.14, 158.36, 162.62]}
+      - {id: "form-head-out", kind: "chorus", start: 166.88, anchor: 166.88, firstBar: 9, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [166.88, 171.22, 175.46, 179.78, 184.1, 188.4, 192.74, 197.04, 201.36, 205.74, 209.98, 214.18]}
+      - {id: "form-tag", kind: "chorus", start: 218.36, anchor: 218.36, anchorBy: "repeat", source: "analysis", name: "Tag: last two bars again", bars: 2, rows: [2], chords: ["Amaj7/E♭ Gmaj7/E♭", "A♭maj7"], barTimes: [218.36, 222.54, 226.72, 231.06, 235.2]}
+      - {id: "form-outro", kind: "rubato", start: 239.48, source: "analysis"}
+    sections:
+      - {id: "head", start: 0.0, label: "Head: Coltrane", kind: "head", source: "analysis"}
+      - {id: "kelly", start: 82.52, label: "Kelly", kind: "piano", source: "analysis"}
+      - {id: "head-out", start: 166.88, label: "Head out, from the bridge", kind: "head", source: "analysis"}
+      - {id: "coda", start: 218.36, label: "Tag and ending", kind: "head", source: "analysis"}
+    notes:
+      - id: "eb-pedal"
+        t: 0.48
+        title: "One bass note, moving chords"
+        concepts: ["pedal-point", "ballad"]
+        source: "literature"
+        checked: false
+        text: |
+          What stays still while the harmony moves? Under the opening sections Chambers holds one low note, E-flat, and the chords change above it (Hentoff 1960). The melody moves slowly, a few long notes to a bar. Each A section is only four slow bars (Hein 2019).
+      - id: "bridge-bb"
+        t: 32.46
+        title: "The ground drops to B-flat"
+        concepts: ["bridge", "pedal-point", "aaba"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the tune turn? Here, at bar 9, the held bass note moves to B-flat and stays there. This bridge lasts eight bars, twice as long as each A section (Hein 2019). E-flat returns at about 1:06 for the last A.
+      - id: "kelly-chorus"
+        t: 82.52
+        title: "Kelly takes the whole tune"
+        concepts: ["chorus", "aaba", "pedal-point"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who carries the song now? Wynton Kelly's piano leads for one full chorus, over the same two bass notes: E-flat, B-flat for the bridge at about 1:56, E-flat again at about 2:30. The horn melody stays away until about 2:47.
+      - id: "steady-beat"
+        t: 102.0
+        title: "The beat firms up"
+        concepts: ["pulse", "ballad"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Does the time feel more settled under the piano? From about 1:42 to 1:50 the steadiness curve climbs above 0.8, its highest on the track. Over most of the horn passages it stays near zero: the slow beat floats.
+      - id: "head-out-bridge"
+        t: 166.88
+        title: "The melody returns mid-tune"
+        concepts: ["head", "bridge"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does Coltrane come back in? Not at the top of the tune, but at the bridge, over B-flat. The horn line matches the opening's bridge. Then the last A section returns over E-flat at about 3:21.
+      - id: "tag-three"
+        t: 218.36
+        title: "The last phrase, three times"
+        concepts: ["tag", "coda"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the tune want to end? After the last A, the band plays its final two bars again, then starts them a third time, at about 3:38, 3:47 and 3:55. The bass stays on E-flat through all of it.
+      - id: "walk-up"
+        t: 239.48
+        title: "A slow climb to the end"
+        concepts: ["coda", "ritardando", "pedal-point"]
+        source: "literature"
+        checked: false
+        text: |
+          What happens under the final notes? The bass leaves E-flat at last. Hein (2019) describes the ending as a walk up the A-flat major scale, from E-flat to E-flat, over two alternating chords. The beat slows, and the sound fades out by about 4:20.
+  - title: "Mr. P.C."
+    id: "mr-p-c"
+    file: "07 mr. p.c..mp3"
+    duration: 422.3
+    summary: "A fast twelve-bar blues in C minor: sixteen choruses of Coltrane, ten of Tommy Flanagan's piano, seven choruses of fours between Coltrane and Art Taylor's drums, then the melody once more."
+    form:
+      # evidence: 24 tracked downbeats 0.44–22.0 (0.94 s a bar) run straight into the dataset grid at 22.974; JSD theme_01 0.078–22.786 = 2 choruses
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.44, anchorBy: "downbeat", source: "analysis", name: "Mr. P.C.", key: "C minor", bars: 12, rows: [4, 4, 4], beatsPerBar: 4, chords: ["Cm7", "Cm7", "Cm7", "Cm7", "Fm7", "Fm7", "Cm7", "Cm7", "A♭7", "G7", "Cm7", "Cm7"], chordsNote: "A twelve-bar minor blues. Chords from the Weimar Jazz Database bars of Coltrane's solo; the band may vary them.", barTimes: [0.44, 1.36, 2.26, 3.2, 4.1, 5.02, 5.94, 6.88, 7.78, 8.72, 9.68, 10.64, 11.6, 12.54, 13.5, 14.44, 15.38, 16.32, 17.26, 18.2, 19.16, 20.1, 21.04, 22.0]}
+      # evidence: truth.json: WJazzD 226 solo 22.974–201.784, 16 chorus starts, 192 dataset downbeats; chords C-7/F-7/Ab7/G7
+      - {id: "form-coltrane", kind: "chorus", start: 22.974, anchor: 22.974, anchorBy: "dataset", source: "dataset", barTimes: [22.974, 23.88, 24.861, 25.796, 26.731, 27.638, 28.573, 29.498, 30.389, 31.315, 32.26, 33.161, 34.112, 35.082, 36.002, 36.898, 37.809, 38.759, 39.704, 40.621, 41.53, 42.481, 43.392, 44.323, 45.262, 46.178, 47.094, 48.03, 48.94, 49.876, 50.782, 51.695, 52.642, 53.569, 54.503, 55.419, 56.32, 57.246, 58.197, 59.127, 60.052, 60.997, 61.938, 62.864, 63.795, 64.68, 65.616, 66.527, 67.487, 68.432, 69.323, 70.248, 71.164, 72.09, 73.026, 73.981, 74.887, 75.822, 76.738, 77.683, 78.609, 79.564, 80.49, 81.431, 82.341, 83.277, 84.19, 85.137, 86.063, 86.999, 87.96, 88.869, 89.76, 90.692, 91.636, 92.572, 93.507, 94.469, 95.394, 96.359, 97.255, 98.19, 99.116, 100.042, 100.952, 101.903, 102.838, 103.764, 104.719, 105.654, 106.619, 107.57, 108.511, 109.456, 110.373, 111.263, 112.208, 113.156, 114.094, 115.005, 115.94, 116.9, 117.836, 118.752, 119.662, 120.568, 121.524, 122.448, 123.384, 124.31, 125.271, 126.215, 127.141, 128.067, 129.003, 129.918, 130.854, 131.799, 132.735, 133.66, 134.62, 135.556, 136.502, 137.427, 138.36, 139.268, 140.188, 141.129, 142.065, 143.001, 143.926, 144.826, 145.762, 146.687, 147.623, 148.556, 149.474, 150.419, 151.358, 152.271, 153.215, 154.166, 155.112, 156.089, 157.017, 157.978, 158.889, 159.84, 160.769, 161.687, 162.591, 163.526, 164.452, 165.381, 166.322, 167.223, 168.149, 169.065, 169.99, 170.936, 171.896, 172.842, 173.776, 174.702, 175.613, 176.554, 177.499, 178.425, 179.338, 180.25, 181.187, 182.172, 183.117, 184.052, 184.943, 185.859, 186.771, 187.685, 188.621, 189.536, 190.446, 191.397, 192.376, 193.293, 194.232, 195.164, 196.064, 197.019, 197.977, 198.948, 199.866, 200.837]}
+      # evidence: JSD solo_02 piano 201.797–310.324; tracked downbeats 201.74–309.1 (spurious 208.6 and 304.52 dropped, one bar filled at 304.69) give 120 bars = 10 choruses
+      - {id: "form-flanagan", kind: "chorus", start: 201.784, anchor: 201.784, anchorBy: "dataset", source: "dataset", barTimes: [201.784, 202.68, 203.6, 204.5, 205.46, 206.38, 207.28, 208.18, 209.06, 209.98, 210.92, 211.86, 212.78, 213.72, 214.66, 215.58, 216.52, 217.44, 218.36, 219.28, 220.2, 221.12, 222.04, 222.96, 223.88, 224.78, 225.7, 226.62, 227.52, 228.42, 229.32, 230.22, 231.14, 232.04, 232.94, 233.84, 234.76, 235.66, 236.56, 237.46, 238.38, 239.28, 240.18, 241.08, 242.0, 242.88, 243.78, 244.68, 245.58, 246.5, 247.4, 248.3, 249.2, 250.12, 251.02, 251.92, 252.82, 253.74, 254.66, 255.56, 256.48, 257.38, 258.3, 259.2, 260.12, 261.0, 261.9, 262.8, 263.72, 264.62, 265.54, 266.44, 267.34, 268.24, 269.14, 270.0, 270.92, 271.82, 272.74, 273.66, 274.56, 275.48, 276.4, 277.3, 278.18, 279.06, 279.96, 280.84, 281.74, 282.62, 283.54, 284.4, 285.28, 286.18, 287.06, 287.96, 288.86, 289.74, 290.64, 291.54, 292.42, 293.3, 294.18, 295.06, 295.94, 296.82, 297.68, 298.58, 299.48, 300.38, 301.28, 302.16, 303.04, 303.92, 304.69, 305.46, 306.36, 307.28, 308.18, 309.1]}
+      # evidence: JSD solo_03 sax with drums 310.324–397.519; tracked downbeats 310.02–396.14 (spurious 312.52, 374.48 dropped, two bars filled) give 96 bars = 8 choruses; JSD start sits 0.3 s after the downbeat
+      - {id: "form-fours", kind: "chorus", start: 310.02, anchor: 310.02, anchorBy: "downbeat", source: "analysis", barTimes: [310.02, 310.9, 311.82, 312.62, 313.42, 314.32, 315.22, 316.14, 317.04, 317.96, 318.84, 319.72, 320.64, 321.58, 322.52, 323.44, 324.34, 325.26, 326.08, 326.96, 327.8, 328.74, 329.68, 330.62, 331.54, 332.48, 333.2, 334.16, 335.04, 336.0, 336.94, 337.86, 338.74, 339.58, 340.44, 341.34, 342.3, 343.22, 344.16, 345.06, 345.98, 346.84, 347.72, 348.6, 349.48, 350.38, 351.28, 352.18, 353.08, 353.94, 354.82, 355.74, 356.62, 357.54, 358.46, 359.38, 360.3, 361.2, 362.1, 362.98, 363.88, 364.82, 365.74, 366.66, 367.58, 368.48, 369.38, 370.3, 371.2, 372.14, 373.08, 374.02, 374.73, 375.44, 376.42, 377.36, 378.26, 379.22, 380.16, 381.1, 382.04, 382.98, 383.92, 384.68, 385.62, 386.58, 387.56, 388.48, 389.44, 390.4, 391.34, 392.3, 393.22, 394.12, 395.14, 396.14]}
+      # evidence: JSD theme_02 397.519–416.577; tracked downbeats 397.12–407.62 = 12 bars; JSD start 0.4 s after the downbeat
+      - {id: "form-headout", kind: "chorus", start: 397.12, anchor: 397.12, anchorBy: "downbeat", source: "analysis", barTimes: [397.12, 398.1, 399.04, 400.0, 400.96, 401.94, 402.88, 403.84, 404.8, 405.74, 406.72, 407.62]}
+      # evidence: downbeats 408.62–411.56 then none; lanes: horn 408.5–411, piano alone 411–413.5, a short horn sound 414–415, silence from 416; 397.5–416.6 is too short for a second chorus (~22 s)
+      - {id: "form-coda", kind: "free", start: 408.62, source: "analysis", approx: true}
+    sections:
+      - {id: "head", start: 0.078, label: "Head ×2", kind: "head", source: "dataset"}
+      - {id: "coltrane", start: 22.974, label: "Coltrane, 16 choruses", kind: "sax", source: "dataset"}
+      - {id: "flanagan", start: 201.797, label: "Flanagan, 10 choruses", kind: "piano", source: "dataset"}
+      - {id: "fours", start: 310.324, label: "Fours: Coltrane and Taylor", kind: "sax", source: "dataset"}
+      - {id: "coltrane-last", start: 385.62, label: "Coltrane, one chorus", kind: "sax", source: "analysis"}
+      - {id: "headout", start: 397.519, label: "Head, ending", kind: "head", source: "dataset"}
+    notes:
+      - id: "minor-blues-twice"
+        t: 0.08
+        title: "Twelve bars, in a minor key"
+        concepts: ["head", "blues", "minor-blues"]
+        source: "dataset"
+        checked: false
+        text: |
+          How long is the tune? Twelve bars: a blues in C minor. The chords move to F minor in bar 5, and to A-flat and G in bars 9 and 10. The band plays the melody twice before Coltrane solos.
+      - id: "sixteen-choruses"
+        t: 22.97
+        title: "Sixteen trips round the blues"
+        concepts: ["chorus", "changes"]
+        source: "dataset"
+        checked: false
+        text: |
+          Where does the melody end and the solo begin? At 0:23 Coltrane keeps going over the same twelve bars. Each trip takes about eleven seconds. He goes round sixteen times, to about 3:22.
+      - id: "mr-pc-is-chambers"
+        t: 89.76
+        title: "The tune's name is the bassist"
+        concepts: ["rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          Who is Mr. P.C.? Paul Chambers, the bassist on this date (Hentoff 1960). He keeps an even pulse under every solo and takes no solo on the tune named for him (Jarrett House North 2024).
+      - id: "solo-builds"
+        t: 157.02
+        title: "The last choruses press harder"
+        concepts: ["dynamics", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the solo stay at one level? From about 2:37, Coltrane's last four choruses carry the most energy of his solo. His first four carry the least. Piano and drums stay in under him to the end.
+      - id: "piano-drops-down"
+        t: 201.78
+        title: "The piano brings the level down"
+        concepts: ["piano-trio", "rhythm-section"]
+        source: "dataset"
+        checked: false
+        text: |
+          What changes when the piano takes over? The sound gets lighter. For the first fifteen seconds the energy falls well below Coltrane's, with the piano in front. Tommy Flanagan plays ten choruses, to about 5:10.
+      - id: "fours-with-taylor"
+        t: 310.32
+        title: "Coltrane and Taylor take turns"
+        concepts: ["trading", "chorus"]
+        source: "dataset"
+        checked: false
+        text: |
+          Who answers Coltrane now? The drums. Art Taylor plays four bars alone, then Coltrane plays four, then Taylor again. The swap runs for seven choruses, to about 6:26.
+      - id: "trading-stops"
+        t: 385.62
+        title: "The last chorus is Coltrane's"
+        concepts: ["trading", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the swap run to the end? No. For the last chorus before the melody, Coltrane plays all twelve bars. The drums no longer take a turn alone.
+      - id: "head-once-ending"
+        t: 397.52
+        title: "The melody once, then out"
+        concepts: ["head", "coda"]
+        source: "dataset"
+        checked: false
+        text: |
+          How does it end? The melody comes back for one chorus, not two as at the start. A short ending follows from about 6:49. The sound stops at about 6:56.
