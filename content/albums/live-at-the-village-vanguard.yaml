@@ -1,0 +1,46 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: Live at the Village Vanguard
+artist: John Coltrane
+year: 1961
+dir: John_Coltrane__1961__Live_At_The_Village_Vanguard
+status: draft
+blurb: Coltrane live in a small club, 1961. One side is a blues he plays alone with bass and drums for sixteen minutes.
+personnel:
+  - John Coltrane — tenor saxophone; soprano saxophone on Spiritual and Softly
+  - Eric Dolphy — bass clarinet (Spiritual)
+  - McCoy Tyner — piano (Spiritual, Softly)
+  - Reggie Workman — bass (Spiritual, Softly)
+  - Jimmy Garrison — bass (Chasin' the Trane; not credited on the LP)
+  - Elvin Jones — drums
+recorded: November 2 and 3, 1961 · Village Vanguard, New York (live) · Impulse!
+intro: |
+  Recorded live at the Village Vanguard on 2 and 3 November 1961 (Hentoff 1962). The engineer, Rudy Van Gelder,
+  gave "Chasin' the Trane" its name (Kahn 2021).
+
+  On "Spiritual", Joe Goldberg wrote in 1962, Coltrane uses "the irreducible minimum of one" chord (Jazz Tome 2023), and its melody is the spiritual "Nobody Knows
+  De Trouble I See" (Porter n.d.). Eric Dolphy plays bass clarinet on it. "Softly as in a Morning Sunrise" is
+  a show tune from 1928 (JazzStandards.com n.d.), with Coltrane on soprano.
+
+  "Chasin' the Trane" is a twelve-bar blues. Coltrane asked McCoy Tyner not to play on it, and plays some eighty
+  choruses (DeVeaux and Giddins 2009, p. 389). There is no theme statement: the solo starts from the top (Kahn 2021).
+  The bassist is Jimmy Garrison, his first time with the group (Kahn 2021).
+
+  The critics split. In Down Beat, Ira Gitler wrote that the track "should be confined to the woodshed"; Pete Welding
+  heard "a torrential and anguished outpouring" (Jazz Tome 2023).
+
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+- title: Spiritual
+  id: spiritual
+  file: 01 Spiritual.mp3
+  duration: 829.7
+- title: Softly As In A Morning Sunrise
+  id: softly-as-in-a-morning-sunrise
+  file: 02 Softly As In A Morning Sunrise.mp3
+  duration: 399.5
+- title: Chasin' The Trane
+  id: chasin-the-trane
+  file: 03 Chasin' The Trane.mp3
+  duration: 971.2

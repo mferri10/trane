@@ -1,0 +1,54 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: The Shape of Jazz to Come
+artist: Ornette Coleman
+year: 1959
+dir: Ornette_Coleman__1959__The_Shape_Of_Jazz_To_Come
+status: draft
+blurb: No piano, no chord changes under the solos. Themes that sound like bebop, and solos that follow the tune's feeling instead.
+personnel:
+  - Ornette Coleman — alto saxophone
+  - Don Cherry — cornet
+  - Charlie Haden — bass
+  - Billy Higgins — drums
+recorded: May 22, 1959 · Radio Recorders, Hollywood · Atlantic
+intro: |
+  One session in Hollywood on 22 May 1959, eighteen days after Coltrane recorded "Giant Steps" (Gioia 2011, pp. 406–407).
+  It is the first record of Coleman's working quartet (Gioia 2011), with no piano and no guitar.
+
+  The plan looks like bebop: a theme, the solos, the theme again. What changed is under the solos. Martin Williams
+  wrote in the liner notes that Coleman and Cherry may relate to "the emotion, the pitch, the rhythm, the melody of a
+  theme, without relating to 'chords' or bar divisions" (Williams 1959). Coleman put it this way: "if I am just going
+  to use the changes themselves, I might as well write out what I am going to play" (Williams 1959).
+
+  "Lonely Woman" sets two speeds against each other: Higgins's fast cymbal and Haden's slow double stops under a slow
+  melody (DeVeaux and Giddins 2009, p. 413). "Chronology" keeps a 32-bar AABA plan, but without chord changes inside
+  the sections (Jost 1974, p. 51).
+
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+- title: Lonely Woman
+  id: lonely-woman
+  file: 01 - Ornette Coleman - Lonely Woman.mp3
+  duration: 302.0
+- title: Eventually
+  id: eventually
+  file: 02 - Ornette Coleman - Eventually.mp3
+  duration: 262.7
+- title: Peace
+  id: peace
+  file: 03 - Ornette Coleman - Peace.mp3
+  duration: 544.4
+- title: Focus On Sanity
+  id: focus-on-sanity
+  file: 04 - Ornette Coleman - Focus On Sanity.mp3
+  duration: 412.1
+- title: Congeniality
+  id: congeniality
+  file: 05 - Ornette Coleman - Congeniality.mp3
+  duration: 408.1
+- title: Chronology
+  id: chronology
+  file: 06 - Ornette Coleman - Chronology.mp3
+  duration: 363.2

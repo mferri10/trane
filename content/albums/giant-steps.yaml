@@ -1,0 +1,55 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: Giant Steps
+artist: John Coltrane
+year: 1959
+dir: John_Coltrane__1959__Giant_Steps
+status: draft
+blurb: Chord changes pushed as far as they go. Five of the record's seven tracks are on hand.
+personnel:
+  - John Coltrane — tenor saxophone
+  - Tommy Flanagan — piano (all but Naima)
+  - Wynton Kelly — piano (Naima)
+  - Paul Chambers — bass
+  - Art Taylor — drums (all but Naima)
+  - Jimmy Cobb — drums (Naima)
+recorded: May 4 and 5, December 2, 1959 · Atlantic Studios, New York · Atlantic
+intro: |
+  Spiral was recorded on 4 May 1959, Giant Steps, Syeeda's Song Flute and Mr. P.C. on 5 May, and Naima on 2 December
+  with Wynton Kelly and Jimmy Cobb (Rhino Records 1998). It is the first set made only of Coltrane's own tunes (Hentoff 1960).
+
+  **This copy is incomplete.** The LP has seven tracks. "Cousin Mary" and "Countdown" are not in the folder,
+  so the app annotates five.
+
+  "Giant Steps" is sixteen bars, and almost every note of the melody gets a new chord (DeVeaux and Giddins 2009, p. 384).
+  The chords run through three keys a major third apart: B, G and E-flat (Woideck n.d.). The tune changes key ten
+  times in thirteen seconds (DeVeaux and Giddins 2009, p. 385). Coltrane did not show it to the band until the day
+  of the session (DeVeaux and Giddins 2009, p. 384). Listen to the piano solo after his: Tommy Flanagan plays sparely,
+  and near the end only states the chords (Hentoff 1960; Yanow 2021).
+
+  "Naima" goes the other way: slow, over a held bass note, E-flat under the A sections and B-flat under the bridge
+  (Hentoff 1960).
+
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+- title: Giant Steps
+  id: giant-steps
+  file: 01 giant steps.mp3
+  duration: 287.5
+- title: Spiral
+  id: spiral
+  file: 04 spiral.mp3
+  duration: 360.7
+- title: Syeeda's Song Flute
+  id: syeeda-s-song-flute
+  file: 05 syeeda's song flute.mp3
+  duration: 425.4
+- title: Naima
+  id: naima
+  file: 06 naima.mp3
+  duration: 264.3
+- title: Mr. P.C.
+  id: mr-p-c
+  file: 07 mr. p.c..mp3
+  duration: 422.3

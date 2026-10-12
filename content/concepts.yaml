@@ -808,3 +808,92 @@
   - out of tempo
   - out of time
   short: 'Playing with no steady beat: the tempo stretches and holds, and the band follows the lead line.'
+
+- id: two-beat
+  name: Two-beat feel
+  aliases:
+  - two-beat feel
+  - two-beat
+  - in two
+  short: Two strong beats to the bar, with the bass on beats one and three, in place of four even ones.
+  body: A band can mark each bar with four beats or with two. In a two-beat feel the bass plays on beats one and
+    three, and the music steps like a march. In four the bass plays every beat. Bands often switch from two to four
+    inside one tune. The tempo stays the same; only the count inside the bar changes.
+  listen: On Enlightenment the bar stays about 1.8 seconds long while the count inside it goes from two to four,
+    and back to two near the end.
+  clip:
+    album: jazz-in-silhouette
+    track: enlightenment
+    start: 266.7
+    end: 292.0
+    label: 'Enlightenment: back to two beats'
+
+- id: through-composed
+  name: Through-composed
+  aliases:
+  - through-composed
+  - through-composition
+  short: A piece that moves on through new music from start to end, in place of circling one chorus.
+  body: 'Most jazz performances circle one chorus: the theme, solos over the same chords, the theme again. A through-composed
+    piece goes on through a chain of new strains and need not return to its start. The listener follows a route,
+    not a cycle.'
+  listen: Enlightenment changes strain and rhythm several times in five minutes, and Szwed hears no melody repeat.
+  clip:
+    album: jazz-in-silhouette
+    track: enlightenment
+    start: 3.0
+    end: 61.5
+    label: 'Enlightenment: the first strains'
+
+- id: strain
+  name: Strain
+  tier: term
+  aliases:
+  - strain
+  - strains
+  short: One self-contained section of a many-part composition, as in a march or a rag.
+
+- id: introduction
+  name: Introduction
+  tier: term
+  aliases:
+  - introduction
+  - the intro
+  short: A composed opening before the first theme, outside the tune's chorus. Some bands bring it back at the end
+    as a coda.
+
+- id: dorian
+  name: Dorian mode
+  tier: term
+  aliases:
+  - Dorian
+  - Dorian mode
+  short: 'A minor-sounding scale with a raised sixth note: the white keys from D to D. Modal jazz holds it for many
+    bars.'
+
+- id: quartal-voicing
+  name: Quartal voicing
+  tier: term
+  aliases:
+  - voiced in fourths
+  - quartal harmony
+  - So What chord
+  short: A chord built from stacked fourths instead of thirds. It sounds open and leaves major or minor unclear.
+
+- id: diminution
+  name: Diminution
+  tier: term
+  aliases:
+  - diminution
+  - augmentation
+  short: Playing a form's chords at a faster rate (diminution) or a slower one (augmentation) while the beat stays
+    the same.
+
+- id: celeste
+  name: Celeste
+  tier: term
+  aliases:
+  - celeste
+  - celesta
+  short: A small keyboard whose hammers strike metal bars, giving a bell-like tone. Sun Ra plays it on several 1950s
+    Saturn records.

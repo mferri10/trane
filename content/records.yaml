@@ -44,6 +44,62 @@
   match: [parker, massey]
   also_hear: [let-freedom-ring]
   why: Bebop at full speed. Has **"Wee"** (rhythm changes) and **"Perdido"**.
+  question: 'Rhythm changes in 1953 and 1958: where does each soloist go at the bridge?'
+  pairing: two-altos-at-the-bridge
+  history: 'Friday, 15 May 1953, at Massey Hall in Toronto. The five were names on a wish list of the city''s New
+    Jazz Society, together for the first and only time (Miller 2003). Powell had left a New York mental-health centre
+    two months before (Miller 2003). There was no rehearsal: "We just went onstage, and things began to happen," Gillespie
+    recalled, and they [opened with Perdido](#/album/jazz-at-massey-hall/perdido?t=0.38) (Ramsey 2013, p. 114; Brown
+    2009). Parker, billed as "Charlie Chan" because of his Verve contract, played a plastic alto (Bailey 2005; Litweiler
+    1984, p. 35). Little more than half the house was sold, and Mingus issued the tapes on Debut, his and Roach''s
+    label (Miller 2003; Bailey 2005).'
+  personnel:
+  - Charlie Parker — alto saxophone (quintet tracks)
+  - Dizzy Gillespie — trumpet; vocal on Salt Peanuts (quintet tracks)
+  - Bud Powell — piano (all but Drum Conversation)
+  - Charles Mingus — bass (all but Drum Conversation)
+  - Max Roach — drums
+  reception: Down Beat's 1953 review found Perdido "marred by the hornmen's tendency toward exhibitionism", and in
+    the Globe and Mail Alex Barris called it "neither a great concert nor a bad one" (Down Beat 1953, p. 14; Miller
+    2003). Bill Coss's 1956 sleeve note said "this commemorates no zenith of a style", while Ralph J. Gleason wrote
+    in 1957 that "Parker and Gillespie are really magnificent here" (Coss 1956; Gleason 1957).
+  importance: DeVeaux and Giddins call the concert "a bebop pinnacle", and for Gioia, "for once the exaggerated hype
+    of the record company" is in part borne out by the level of the music (DeVeaux and Giddins 2009, p. 354; Gioia
+    2011, pp. 213–214). For Mark Miller it was one of Parker's "last, great hurrahs", two years before his death,
+    though the label "greatest" was attached only with the 1973 reissue (Miller 2003; Laver 2013).
+  canon: 'This stop is here for rhythm changes at full speed: Parker''s solo on [Wee](#/album/jazz-at-massey-hall/wee?t=26.78)
+    beside a younger alto player on the same chords (Owens 1974, p. 381; Gioia 2011, p. 314). It leaves out the Debut
+    issue, with Mingus''s bass overdubbed in the studio, and what the tape missed: the Toronto big band that opened
+    the evening, and the closing blues that Parker and Gillespie played with it after the recorder was turned off
+    (Bailey 2005; Brown 2009).'
+  returns:
+  - id: never-no-lament
+    why: 'Rhythm changes and Perdido both come back: Ellington''s Cotton Tail of 1940 is built on variations of the
+      chords of "I Got Rhythm", and his band recorded Juan Tizol''s Perdido for Victor on 21 January 1942 (Shipton
+      2010, p. 138; JazzStandards.com n.d.).'
+  links:
+  - label: 'Discogs: this edition, without the overdubs (The Jazz Factory, 2003)'
+    url: https://www.discogs.com/release/3769405-Charlie-Parker-Complete-Jazz-At-Massey-Hall
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Jazz_at_Massey_Hall
+    kind: reference
+  - label: The sleeve notes and reviews, 1953–1962, transcribed on The Jazz Tome
+    url: https://thejazztome.info/the-quintet-jazz-at-massey-hall/
+    kind: review
+  - label: 'Thomas Owens, Charlie Parker: Techniques of Improvisation (1974)'
+    url: https://archive.org/details/CharlieParkerDissertationVolumeIThomasOwens1974
+    kind: book
+  - label: Mark Miller, A night to remember (Globe and Mail, 2003)
+    url: https://www.theglobeandmail.com/arts/a-night-to-remember/article1015031/
+    kind: article
+  - label: Mark Laver, "The Greatest Jazz Concert Ever" (2013)
+    url: https://www.criticalimprov.com/index.php/csieci/article/download/972/1625?inline=1
+    kind: article
+  - label: Max Roach interviewed by Marc Chénard (1978)
+    url: https://www.pointofdeparture.org/archives/PoD-45/PoD45Roach.html
+    kind: interview
+  featured: wee
 
 - id: saxophone-colossus
   title: Saxophone Colossus
@@ -244,6 +300,55 @@
   cousin_of: jazz-at-massey-hall
   match: [ornette, something else]
   why: "Ornette's most bebop-sounding record: an alto player out of Parker, bending it."
+  history: Three sessions for Contemporary in Los Angeles, on 10 and 22 February and 24 March 1958 (Gordon 1986).
+    Coleman had come to Les Koenig to sell tunes; he could not play them on the piano, so he and Don Cherry played
+    them on their horns, and Koenig offered him a record (Gordon 1986; Gioia 2011, p. 314). Walter Norris recalled
+    six months of rehearsals, and that "at every rehearsal Ornette would change what we had done the last time" (Gioia
+    2011, p. 314). Every tune was Coleman's, written years before in Fort Worth (Gordon 1986). It was his only record
+    date with a piano (Wilmer 1977, p. 77).
+  personnel:
+  - Ornette Coleman — alto saxophone
+  - Don Cherry — trumpet
+  - Walter Norris — piano
+  - Don Payne — bass
+  - Billy Higgins — drums
+  reception: 'In Down Beat John Tynan heard in Coleman a wish to do to jazz what Parker had done in the 1940s, was
+    puzzled by his "jagged, ... fragmentary playing", and ended: "His album should be heard" (Tynan 1958, pp. 24–25).
+    A year later Contemporary''s own news sheet reported "Pro or con the reaction was violent", and John Lewis called
+    Coleman "an extension of Charlie Parker, but I mean a REAL extension" (Contemporary Records 1959, p. 4; The Jazz
+    Tome 2025).'
+  importance: 'For John Litweiler, Coleman''s sleeve note, where one day "the tune itself will be the pattern", states
+    the Freedom principle, and "The era of Free jazz begins with this first document" (Litweiler 1984, p. 34). Ted
+    Gioia hears "a less radical departure from the jazz tradition than both its critics and supporters claimed at
+    the time": 32- and 12-bar forms, and chords borrowed from "I Got Rhythm" and "Out of Nowhere" under the solos
+    (Gioia 2011, p. 314).'
+  relation: 'Both records stand on the chords of "I Got Rhythm": Wee at Massey Hall, Chippie and Angel Voice here
+    (Owens 1974, p. 381; Gordon 1986). Parker [takes three choruses and two bars of Wee](#/album/jazz-at-massey-hall/wee?t=26.78)
+    on them (Owens 1974, p. 381). Coleman, on the same kind of English plastic alto (Litweiler 1984, p. 35), told
+    Ethan Iverson that the bridge of rhythm changes was how he first knew how to leave the home key. In [his first
+    solo on Angel Voice](#/album/something-else/angel-voice?t=37.86) he leaves it, and the usual bridge chords, for
+    the whole bridge; across the record Iverson hears him float over Norris''s chords "without accepting those changes
+    as authoritative" (Iverson 2010). Two answers to one question.'
+  links:
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Something_Else!!!!
+    kind: reference
+  - label: 'Ornette Coleman discography: the Contemporary sessions (jazzdisco.org)'
+    url: https://www.jazzdisco.org/ornette-coleman/discography/
+    kind: discography
+  - label: John Tynan's Down Beat review (30 October 1958)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-10-30-25-22.pdf
+    kind: review
+  - label: 'Ethan Iverson, Ornette 2: This Is Our Mystic (2010)'
+    url: https://ethaniverson.com/rhythm-and-blues/this-is-our-mystic/
+    kind: essay
+  - label: Robert Gordon, Jazz West Coast (1986), excerpt
+    url: https://jazzprofiles.blogspot.com/2019/12/robert-gordon-jazz-west-coast-los_18.html
+    kind: book
+  - label: Reviews of Coleman, 1958–1959, transcribed on The Jazz Tome
+    url: https://thejazztome.info/ornette-coleman-the-shape-of-jazz-to-come/
+    kind: review
+  featured: angel-voice
 
 - id: reflections
   title: "Reflections: Steve Lacy Plays Thelonious Monk"

@@ -56,3 +56,91 @@
     Listen to what holds the time. In clip A the slow chorus has almost no drums, and the
     steadiness curve sits low for long stretches. In clip B Neidlinger's bass carries the
     32-bar form by itself, and the curve stays near the top. Same empty space, two different floors under the horn.
+
+- id: two-altos-at-the-bridge
+  title: Two solos at the bridge
+  concept: rhythm-changes
+  years: 1953 → 1958
+  question: 'Rhythm changes in 1953 and 1958: where does each soloist go at the bridge?'
+  a:
+    album: jazz-at-massey-hall
+    track: wee
+    start: 26.78
+    end: 103.22
+    label: Charlie Parker, Wee
+  b:
+    album: something-else
+    track: angel-voice
+    start: 37.86
+    end: 109.28
+    label: Angel Voice, the first horn solo
+  text: 'Both tunes are 32-bar AABA choruses on the chords of "I Got Rhythm", or close to them (Owens 1974, p. 381;
+    Iverson 2010). The bridge is the third eight bars.
+
+
+    Clip A is Parker''s whole solo on Wee: three choruses and two bars at about 300 beats a minute (Owens 1974,
+    p. 381). Count to each bridge.
+
+
+    Clip B is the first horn solo on Angel Voice. In Coleman''s first solo on this track, Iverson hears him keep
+    the home key on the A sections, then leave both it and the usual bridge chords behind for the whole bridge (Iverson
+    2010). Here the first bridge starts at about 0:56. Coleman told Iverson that this bridge was how he first knew
+    how to leave the home key.'
+
+- id: who-takes-the-rhythm-bridge
+  title: Who takes the bridge?
+  concept: rhythm-changes
+  years: 1940 → 1953
+  question: 'Two themes on the chords of "I Got Rhythm": who takes the bridge, and how much is written?'
+  a:
+    album: never-no-lament
+    track: cotton-tail
+    start: 0.37
+    end: 61.21
+    label: Cootie Williams and Ben Webster, Cotton Tail
+  b:
+    album: jazz-at-massey-hall
+    track: wee
+    start: 371.58
+    end: 407.2
+    label: Parker and Gillespie, Wee
+  text: 'Both themes sit on variations of the chords of "I Got Rhythm" (Shipton 2010, p. 138; Owens 1974, p. 381).
+
+
+    In clip A the band plays Ellington''s written theme. On the bridge, from 0:17, Cootie Williams plays alone on
+    trumpet while the reeds push behind him (Zirpolo 2018), over chords that move every two bars, D7, G7, C7, F7
+    (JAAH n.d.). From 0:29 Webster takes his first chorus on the same chords.
+
+
+    In clip B the quintet plays the theme out of Wee: sixteen bars of theme, eight bars of bridge for Parker and
+    Gillespie, eight of theme (Owens 1974, p. 381). Iverson names Wee as a famous example of a rhythm-changes bridge
+    with no written melody (Iverson 2010).'
+
+- id: perdido-last-bridge
+  title: 'Perdido: the last bridge'
+  concept: bridge
+  years: 1942 → 1953
+  question: 'Same tune, last chorus: what happens to the drums when the bridge comes?'
+  a:
+    album: never-no-lament
+    track: perdido
+    start: 127.2
+    end: 190.4
+    label: Ellington band, Perdido
+  b:
+    album: jazz-at-massey-hall
+    track: perdido
+    start: 451.38
+    end: 496.4
+    label: Max Roach, Perdido
+  text: 'Both clips are the last chorus of Juan Tizol''s 32-bar AABA tune (JazzStandards.com n.d.; Owens 1974, p.
+    380).
+
+
+    In clip A the drums play their loudest of the record from 2:07. In the bridge, from about 2:35 to 2:50, they
+    drop out, and the horns and bass carry the time on their own. The whole band comes back for the last eight bars.
+
+
+    In clip B the quintet plays a new 16-bar theme in place of the tune''s first half. The bridge goes to Roach
+    alone, for eight bars from 7:52, and Parker takes the tune''s last eight bars (Owens 1974, p. 380; Wiedemann
+    1959).'

@@ -1,0 +1,51 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: Out to Lunch!
+artist: Eric Dolphy
+year: 1964
+dir: Eric_Dolphy__1964__Out_To_Lunch
+status: draft
+blurb: Dolphy's only Blue Note record as leader. Vibraphone instead of piano, and a drummer who plays pulse, not time.
+personnel:
+  - Eric Dolphy — bass clarinet (Hat and Beard, Something Sweet); flute (Gazzelloni); alto saxophone (Out to Lunch, Straight Up and Down)
+  - Freddie Hubbard — trumpet
+  - Bobby Hutcherson — vibraphone
+  - Richard Davis — bass
+  - Tony Williams — drums
+recorded: February 25, 1964 · Van Gelder Studio, Englewood Cliffs NJ · Blue Note
+intro: |
+  One session at Rudy Van Gelder's studio, on 25 February 1964 (Discogs 1964). The record came out
+  only a few months after Dolphy died (Grasse 2024).
+
+  Bobby Hutcherson's vibraphone takes the place of the piano (Litweiler 1984, p. 116). Litweiler hears the rhythm section
+  break up the time: Tony Williams leads with disruptions and contrary rhythms, and Hutcherson dislocates rhythm,
+  harmony and dynamics (Litweiler 1984, p. 74). Dolphy plays three instruments: bass clarinet, flute and alto saxophone.
+
+  "Hat and Beard" is for Thelonious Monk (Kelley 1999, p. 160). Its theme pairs the bass clarinet with the bass, in
+  nine beats to the bar (Litweiler 1984, p. 75). "Gazzelloni" is named for an Italian flautist, and Dolphy plays it
+  on flute (Grasse 2024). "Something Sweet, Something Tender" is a ballad in five parts, with Richard Davis bowing
+  the bass (Litweiler 1984, pp. 74–75).
+
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+- title: Hat and Beard
+  id: hat-and-beard
+  file: Eric Dolphy - Out To Lunch - 01 - Hat and Beard.mp3
+  duration: 504.9
+- title: Something Sweet, Something Tender
+  id: something-sweet-something-tender
+  file: Eric Dolphy - Out To Lunch - 02 - Something Sweet, Something Tender.mp3
+  duration: 363.9
+- title: Gazzelloni
+  id: gazzelloni
+  file: Eric Dolphy - Out To Lunch - 03 - Gazzelloni.mp3
+  duration: 443.0
+- title: Out to Lunch
+  id: out-to-lunch
+  file: Eric Dolphy - Out To Lunch - 04 - Out to Lunch.mp3
+  duration: 729.3
+- title: Straight Up and Down
+  id: straight-up-and-down
+  file: Eric Dolphy - Out To Lunch - 05 - Straight Up and Down.mp3
+  duration: 499.0

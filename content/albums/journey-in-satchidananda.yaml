@@ -1,0 +1,54 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: Journey in Satchidananda
+artist: Alice Coltrane
+year: 1970
+dir: Alice_Coltrane__1970__Journey_in_Satchidananda
+status: draft
+blurb: A harp, a soprano saxophone and a bass line that never stops, over the drone of a tamboura. No chord changes.
+personnel:
+  - Alice Coltrane — harp; piano on Stopover Bombay and Something About John Coltrane
+  - Pharoah Sanders — soprano saxophone, percussion
+  - Cecil McBee — bass (first four tracks)
+  - Charlie Haden — bass (Isis and Osiris)
+  - Rashied Ali — drums
+  - Tulsi — tamboura (first four tracks)
+  - Majid Shabazz — bells, tambourine (first four tracks)
+  - Vishnu Wood — oud (Isis and Osiris)
+recorded: November 8, 1970 · the Coltrane home studio, Dix Hills NY; Isis and Osiris July 4, 1970 · the Village Gate, New York · Impulse!
+intro: |
+  Four tracks come from the Coltrane home in Dix Hills, New York, on 8 November 1970. "Isis and Osiris" was
+  recorded live at the Village Gate on 4 July 1970 (AliceColtrane.com 2026).
+
+  For the first time Alice Coltrane used the tamboura, an Indian string instrument tuned in fifths and octaves,
+  as a drone (Berkman 2010, p. 72). Over it she wrote bass ostinatos: short bass lines that repeat. She and
+  Sanders improvise above them in mostly pentatonic lines (Berkman 2010, p. 73). The record opens with three
+  tamboura notes, and McBee's bass line holds the title track (Livingstone 2019).
+
+  Franya Berkman ties this music to modal jazz: the static harmony of records such as *Kind of Blue* made room
+  for music on one unchanging tonal centre (Berkman 2010, p. 53). "Isis and Osiris" is the exception here:
+  mostly without a steady metre, with Charlie Haden on bass (Berkman 2010, p. 73).
+
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+- title: Journey in Satchidananda
+  id: journey-in-satchidananda
+  file: 01 Journey in Satchidananda.mp3
+  duration: 401.0
+- title: Shiva-Loka
+  id: shiva-loka
+  file: 02 Shiva-Loka.mp3
+  duration: 398.0
+- title: Stopover Bombay
+  id: stopover-bombay
+  file: 03 Stopover Bombay.mp3
+  duration: 174.9
+- title: Something About John Coltrane
+  id: something-about-john-coltrane
+  file: 04 Something About John Coltrane.mp3
+  duration: 585.4
+- title: Isis and Osiris
+  id: isis-and-osiris
+  file: 05 Isis and Osiris.mp3
+  duration: 689.5

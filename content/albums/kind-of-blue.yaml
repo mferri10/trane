@@ -1,0 +1,350 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: Kind of Blue
+artist: Miles Davis
+year: 1959
+dir: Miles_Davis__1959__Kind_of_Blue
+status: draft
+blurb: Two days in 1959. Davis brings sketches of scales instead of chord changes, and the sextet plays them at first sight.
+personnel:
+  - Miles Davis — trumpet
+  - Julian "Cannonball" Adderley — alto saxophone (not on Blue in Green)
+  - John Coltrane — tenor saxophone
+  - Bill Evans — piano (all but Freddie Freeloader)
+  - Wynton Kelly — piano (Freddie Freeloader)
+  - Paul Chambers — bass
+  - Jimmy Cobb — drums
+recorded: March 2 and April 22, 1959 · Columbia 30th Street Studio, New York · Columbia
+intro: |
+  Two sessions in New York: So What, Freddie Freeloader and Blue in Green on 2 March 1959, All Blues and
+  Flamenco Sketches on 22 April (Evans 1959). Bill Evans wrote in the liner notes that Davis conceived the
+  settings only hours before and brought sketches of what to play (Evans 1959).
+
+  The sketches give scales, not a chord for every bar. "So What" is sixteen bars of one scale, eight of another,
+  eight of the first again (Evans 1959): D Dorian, and a half step up for the bridge (DeVeaux and Giddins 2009, p. 379).
+  In "Flamenco Sketches" each soloist moves through five scales and stays on each one as long as he wishes (Evans 1959).
+  In practice every soloist chooses blocks of four or eight bars (Barrett 2006, p. 195).
+
+  Two tracks are blues: "Freddie Freeloader", with Wynton Kelly on piano in place of Evans (Rosenthal 1992, p. 144),
+  and "All Blues", a blues in 6/8 (Evans 1959).
+
+  On older pressings the first three tracks play slightly sharp: one tape machine ran about 1.25% slow (Stanfield 2025).
+
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+  - title: "So What"
+    id: "so-what"
+    file: "01. So What.mp3"
+    duration: 565.5
+    summary: "A 32-bar AABA tune on two scales a half step apart, where the bass asks and the band answers, and four soloists take very different roads through the same plain form."
+    form:
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "Intro"}
+      - {id: "form-head", kind: "chorus", start: 35.8, anchor: 35.8, anchorBy: "downbeat", source: "analysis", name: "So What (head)", key: "D Dorian (bridge E♭ Dorian)", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, chords: ["Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "E♭m7", "E♭m7", "E♭m7", "E♭m7", "E♭m7", "E♭m7", "E♭m7", "E♭m7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7", "Dm7"], chordsNote: "Two scales, not a chord sequence: D Dorian on the A sections, E♭ Dorian on the bridge (DeVeaux and Giddins 2009, p. 379). The symbols name the mode.", barTimes: [35.8, 37.62, 39.42, 41.24, 43.04, 44.82, 46.64, 48.42, 50.22, 52.02, 53.8, 55.6, 57.38, 59.18, 60.94, 62.72, 64.48, 66.26, 68.04, 69.84, 71.6, 73.38, 75.14, 76.9, 78.66, 80.44, 82.22, 84.0, 85.76, 87.52, 89.28, 91.04]}
+      - {id: "form-davis", kind: "chorus", start: 92.721, anchor: 92.721, anchorBy: "dataset", source: "dataset", name: "Davis", barTimes: [92.721, 94.469, 96.254, 97.977, 99.761, 101.576, 103.335, 105.073, 106.822, 108.601, 110.351, 112.155, 113.929, 115.673, 117.457, 119.24, 120.984, 122.769, 124.538, 126.335, 128.091, 129.876, 131.661, 133.429, 135.178, 136.999, 138.833, 140.612, 142.406, 144.191, 146.005, 147.754, 149.523, 151.308, 153.076, 154.789, 156.584, 158.382, 160.138, 161.912, 163.655, 165.429, 167.254, 169.003, 170.739, 172.602, 174.34, 176.085, 177.869, 179.608, 181.356, 183.125, 184.875, 186.643, 188.392, 190.161, 191.889, 193.75, 195.544, 197.293, 199.072, 200.802, 202.58, 204.309]}
+      - {id: "form-coltrane", kind: "chorus", start: 205.867, anchor: 205.867, anchorBy: "dataset", source: "dataset", name: "Coltrane", barTimes: [205.867, 207.607, 209.415, 211.141, 212.872, 214.659, 216.407, 218.148, 219.905, 221.672, 223.43, 225.184, 226.922, 228.662, 230.336, 232.075, 233.785, 235.497, 237.185, 238.918, 240.616, 242.336, 244.05, 245.808, 247.52, 249.245, 251.018, 252.749, 254.468, 256.223, 257.934, 259.685, 261.382, 263.132, 264.845, 266.58, 268.304, 270.009, 271.762, 273.442, 275.159, 276.851, 278.542, 280.253, 282.001, 283.714, 285.467, 287.211, 288.942, 290.668, 292.393, 294.126, 295.852, 297.589, 299.302, 301.059, 302.765, 304.561, 306.273, 308.04, 309.74, 311.496, 313.185, 314.922]}
+      - {id: "form-adderley", kind: "chorus", start: 316.642, anchor: 316.642, anchorBy: "dataset", source: "dataset", name: "Adderley", barTimes: [316.642, 318.358, 320.081, 321.812, 323.562, 325.295, 327.015, 328.739, 330.443, 332.186, 333.907, 335.657, 337.37, 339.084, 340.796, 342.511, 344.232, 345.944, 347.687, 349.38, 351.064, 352.76, 354.473, 356.156, 357.871, 359.605, 361.371, 363.085, 364.807, 366.511, 368.242, 369.938, 371.635, 373.334, 375.076, 376.846, 378.605, 380.356, 382.079, 383.801, 385.505, 387.235, 388.967, 390.738, 392.45, 394.192, 395.924, 397.59, 399.322, 401.081, 402.823, 404.601, 406.34, 408.045, 409.731, 411.458, 413.148, 414.851, 416.545, 418.296, 420.038, 421.778, 423.51, 425.251]}
+      - {id: "form-evans", kind: "chorus", start: 427.06, anchor: 427.06, anchorBy: "downbeat", source: "analysis", name: "Evans (horns play the riff)", barTimes: [427.06, 428.84, 430.62, 432.38, 434.14, 435.9, 437.66, 439.42, 441.2, 442.96, 444.72, 446.5, 448.26, 450.02, 451.78, 453.56, 455.3, 457.08, 458.86, 460.62, 462.38, 464.16, 465.94, 467.68, 469.46, 471.24, 473.02, 474.8, 476.56, 478.34, 480.1, 481.88]}
+      - {id: "form-head-out", kind: "chorus", start: 483.64, anchor: 483.64, anchorBy: "downbeat", source: "analysis", name: "So What (head out)", barTimes: [483.64, 485.4, 487.16, 488.94, 490.7, 492.46, 494.22, 495.98, 497.74, 499.48, 501.26, 503.02, 504.76, 506.52, 508.28, 510.06, 511.8, 513.58, 515.32, 517.1, 518.86, 520.62, 522.36, 524.12, 525.88, 527.64, 529.4, 531.14, 532.9, 534.66, 536.44, 538.2]}
+      - {id: "form-coda", kind: "vamp", start: 539.96, anchor: 539.96, anchorBy: "downbeat", source: "analysis", name: "Coda", mode: "D Dorian", bars: 4, beatsPerBar: 4}
+    sections:
+      - {id: "intro", start: 0.0, label: "Piano and bass, out of time", kind: "piano", source: "analysis"}
+      - {id: "head", start: 35.8, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "davis", start: 92.721, label: "Davis", kind: "sax", source: "dataset"}
+      - {id: "coltrane", start: 205.867, label: "Coltrane", kind: "sax", source: "dataset"}
+      - {id: "adderley", start: 316.642, label: "Adderley", kind: "sax", source: "dataset"}
+      - {id: "evans", start: 427.06, label: "Evans (horns play the riff)", kind: "piano", source: "analysis"}
+      - {id: "head-out", start: 483.64, label: "Theme out", kind: "head", source: "analysis"}
+      - {id: "coda", start: 539.96, label: "Coda: bass and piano fade", kind: "bass", source: "analysis"}
+    notes:
+      - id: "duet-out-of-time"
+        t: 0.0
+        title: "A duet with no steady beat"
+        concepts: ["rubato", "call-and-response"]
+        source: "literature"
+        checked: false
+        text: |
+          Is there a beat yet? Not for the first half minute. Evans on piano and Chambers on bass play out of time, as Evans's own liner notes describe (Evans 1959). The bass rises and the piano answers it, a slow preview of the theme to come (DeVeaux and Giddins 2009, p. 380).
+      - id: "bass-asks"
+        t: 35.8
+        title: "The bass asks, the band answers"
+        concepts: ["call-and-response", "riff", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          Who carries the tune? The bass. A steady beat sets in, Chambers plays a short phrase, and Evans answers with a two-note chord voiced in fourths (DeVeaux and Giddins 2009, p. 380). At 0:50 the horns take over the answer.
+      - id: "half-step-bridge"
+        t: 64.48
+        title: "The only change: a half step"
+        concepts: ["bridge", "modal", "aaba"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the music move? Only here, at the bridge. Bass and horns lift the same riff a half step, from D Dorian to E-flat Dorian (DeVeaux and Giddins 2009, pp. 379–380). Eight bars later, at 1:19, everything drops back home for the last A.
+      - id: "davis-leaves-room"
+        t: 92.72
+        title: "Davis leaves room"
+        concepts: ["space", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the first solo begin? Over a drum fill, Davis plays a few short phrases with silence around them (DeVeaux and Giddins 2009, p. 24). Bass and cymbal mark the downbeat with him (p. 18). For sixteen bars the scale stays the same.
+      - id: "davis-flags-bridge"
+        t: 177.87
+        title: "A clashing note flags the bridge"
+        concepts: ["bridge", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          How does Davis mark the move up in his second chorus? With a sudden, clashing note, about one beat before the band shifts (DeVeaux and Giddins 2009, pp. 40, 381). The band follows him a half step up for eight bars.
+      - id: "coltrane-fills-it"
+        t: 205.87
+        title: "Same form, many more notes"
+        concepts: ["modal", "space"]
+        source: "literature"
+        checked: false
+        text: |
+          What does the next player do with the same two scales? Coltrane starts in Davis's calm mood, then breaks into long runs of fast notes (DeVeaux and Giddins 2009, p. 381). Where Davis left gaps, Coltrane fills them (p. 40). The form underneath does not change.
+      - id: "cobb-pushes"
+        t: 233.79
+        title: "The drummer pushes back"
+        concepts: ["rhythm-section", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          What is the drummer doing on Coltrane's bridge? Cobb stops only keeping time and jabs at the snare, prodding the saxophone on (DeVeaux and Giddins 2009, p. 381). The beat no longer sits evenly on the cymbal here. Near 4:20 he adds a Latin cross-rhythm (p. 381).
+      - id: "adderley-double"
+        t: 316.64
+        title: "Alto in double time"
+        concepts: ["double-time", "modal"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the third soloist come in? Adderley picks up Coltrane's way, with lines twice as fast as the beat (DeVeaux and Giddins 2009, p. 381). Now and then he settles into the groove, then races again. The band's tempo under him stays where it was.
+      - id: "horns-ask"
+        t: 427.06
+        title: "Now the horns ask"
+        concepts: ["call-and-response", "riff", "comping"]
+        source: "literature"
+        checked: false
+        text: |
+          Who plays the call now? The horns. Under Evans's one piano chorus they play the riff as the call, where they answered in the head, and Evans replies with dense, clashing chords (DeVeaux and Giddins 2009, p. 381). The roles of the theme have turned around.
+      - id: "theme-comes-back-bare"
+        t: 483.64
+        title: "The theme comes back bare"
+        concepts: ["head", "call-and-response"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the theme return? Thinly at first. The bass calls and Evans answers alone, with no horns for eight bars (DeVeaux and Giddins 2009, p. 382). At 8:18 the horns join the answer again, as in the first chorus.
+      - id: "fade-on-the-riff"
+        t: 539.96
+        title: "Call and answer into silence"
+        concepts: ["coda", "vamp", "call-and-response"]
+        source: "literature"
+        checked: false
+        text: |
+          How does it end? Not on a final chord. The horns and drums drop away, and bass and piano keep trading the riff over D Dorian while the sound fades (DeVeaux and Giddins 2009, p. 382). The fade takes about twenty seconds.
+  - title: "Freddie Freeloader"
+    id: "freddie-freeloader"
+    file: "02. Freddie Freeloader.mp3"
+    duration: 588.5
+    summary: "A relaxed 12-bar blues whose last two bars sit on A♭7, Wynton Kelly's only track on the album, with Kelly, Davis, Coltrane, Adderley and Chambers soloing in turn."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.46, anchorBy: "downbeat", source: "analysis", name: "Freddie Freeloader (theme)", key: "B♭", bars: 12, rows: [4, 4, 4], beatsPerBar: 4, chords: ["B♭7", "B♭7", "B♭7", "B♭7", "E♭7", "E♭7", "B♭7", "B♭7", "F7", "E♭7", "A♭7", "A♭7"], chordsNote: "Bars 11 and 12 sit on A♭7, not the usual turnaround (Wikipedia). Bars 1–10 are the basic blues map, not checked against a lead sheet."}
+      - {id: "form-kelly", kind: "chorus", start: 44.9, anchor: 44.9, anchorBy: "downbeat", source: "analysis", name: "Kelly"}
+      - {id: "form-davis", kind: "chorus", start: 134.44, anchor: 134.44, anchorBy: "downbeat", source: "analysis", name: "Davis"}
+      - {id: "form-coltrane", kind: "chorus", start: 269.58, anchor: 269.58, anchorBy: "downbeat", source: "analysis", name: "Coltrane", barTimes: [269.58, 271.46, 273.34, 275.18, 277.04, 278.9, 280.8, 282.68, 284.56, 286.44, 288.3, 290.1, 292.02, 293.88, 295.74, 297.6, 299.44, 301.28, 303.12, 304.96, 306.8, 308.64, 310.48, 312.34, 314.2, 316.06, 317.9, 319.74, 321.58, 323.44, 325.26, 327.1, 328.94, 330.8, 332.64, 334.5, 336.36, 338.22, 340.08, 341.94, 343.76, 345.62, 347.44, 349.3, 351.16, 353.0, 354.86, 356.7, 358.58, 360.46, 362.34, 364.2, 366.08, 367.92, 369.78, 371.62, 373.48, 375.32, 377.18, 379.04]}
+      - {id: "form-adderley", kind: "chorus", start: 380.88, anchor: 380.88, anchorBy: "downbeat", source: "analysis", name: "Adderley"}
+      - {id: "form-chambers", kind: "chorus", start: 491.96, anchor: 491.96, anchorBy: "downbeat", source: "analysis", name: "Chambers"}
+      - {id: "form-head-out", kind: "chorus", start: 536.7, anchor: 536.7, anchorBy: "downbeat", source: "analysis", name: "Freddie Freeloader (theme out)"}
+    sections:
+      - {id: "head", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "kelly", start: 44.9, label: "Kelly", kind: "piano", source: "analysis"}
+      - {id: "davis", start: 134.44, label: "Davis", kind: "sax", source: "analysis"}
+      - {id: "coltrane", start: 269.58, label: "Coltrane", kind: "sax", source: "analysis"}
+      - {id: "adderley", start: 380.88, label: "Adderley", kind: "sax", source: "analysis"}
+      - {id: "chambers", start: 491.96, label: "Chambers", kind: "bass", source: "analysis"}
+      - {id: "head-out", start: 536.7, label: "Theme", kind: "head", source: "analysis"}
+    notes:
+      - id: "blues-or-modal"
+        t: 0.46
+        title: "A blues, or a modal tune?"
+        concepts: ["blues", "modal", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          Is this a modal piece like So What? Evans calls it a 12-bar blues, kept simple in melody and rhythm (Evans 1959). Writers disagree on whether the album's two blues count as modal at all (Barrett 2006, pp. 187–188). The band plays the theme twice, in B♭ (Wikipedia), at a steady pace near 130 beats a minute.
+      - id: "last-two-bars"
+        t: 18.78
+        title: "The last two bars go elsewhere"
+        concepts: ["blues", "turnaround"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does each chorus end? Not on the usual turnaround. Bars 11 and 12 sit on A♭7, a step below home, where a blues usually has B♭7 and F7 (Wikipedia). Every chorus of the track ends this way.
+      - id: "kelly-one-tune"
+        t: 44.9
+        title: "A blues pianist for one tune"
+        concepts: ["rhythm-section", "blues"]
+        source: "literature"
+        checked: false
+        text: |
+          Who takes the first solo? Wynton Kelly, on his only track of the album; Bill Evans plays piano on the rest (Rosenthal 1992, p. 144). Rosenthal credits Kelly's swing and his feel for the blues with the invitation (Rosenthal 1992, pp. 52–53). He plays four choruses, to about 2:14.
+      - id: "davis-room"
+        t: 134.44
+        title: "Davis leaves room"
+        concepts: ["space", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          How much does the trumpet play? Less than the saxophones after him. Davis takes six choruses, and the analysis finds about 50 notes per chorus in the horns, against about 80 under Coltrane and Adderley. Barrett hears Davis on this album making space with rests and held notes (Barrett 2006, p. 195).
+      - id: "coltrane-fills"
+        t: 269.58
+        title: "The tenor fills the bars"
+        concepts: ["changes", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes when the tenor comes in? The line fills up: the analysis finds far more notes per chorus than under Davis. Rosenthal hears Coltrane on this album as flat and hard in sound, with arching arpeggios and fast runs of sixteenth notes (Rosenthal 1992, p. 145). He plays five choruses, to about 6:21.
+      - id: "drums-step-back"
+        t: 380.88
+        title: "The drums step back again"
+        concepts: ["rhythm-section", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens under each new saxophone? As Adderley's alto comes in, the drum stem nearly vanishes for most of his first chorus, as it did when Coltrane came in at 4:30, and the beat's steadiness dips with it. The drums are back near 6:43. Adderley plays five choruses, to about 8:12.
+      - id: "piano-under-alto"
+        t: 396.0
+        title: "More piano under the alto"
+        concepts: ["comping", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is behind Adderley? More piano than under the other horns. In the analysis the piano barely registers under Davis and Coltrane, and rises here from about 6:36. Rosenthal puts Adderley, Kelly and Cobb on the hard-cooking side of the band (Rosenthal 1992, p. 145).
+      - id: "bass-forward"
+        t: 491.96
+        title: "The bass steps forward"
+        concepts: ["rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who leads now? Paul Chambers on bass, for two choruses. The horns fade out and the drum stem stays low, so the bass sits in front with the piano behind it.
+      - id: "horns-mark-turn"
+        t: 510.54
+        title: "The horns mark the turn"
+        concepts: ["turnaround", "blues"]
+        source: "analysis"
+        checked: false
+        text: |
+          When do the horns come back? At bar 11 of each bass chorus, the A♭7 bars: here at 8:31, and again at 8:53. In between, the piano fills the middle of the chorus. The second time, the horns run on into the theme.
+      - id: "theme-out"
+        t: 536.7
+        title: "The theme, twice more"
+        concepts: ["head"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? As it began: the theme, twice through, with horns, piano and bass. The music stops near 9:41, at the close of the second chorus.
+  - title: "Blue in Green"
+    id: "blue-in-green"
+    file: "03. Blue in Green.mp3"
+    duration: 339.1
+    summary: "A ten-bar loop with no clear last bar: Davis plays it slow, Evans and Coltrane run it twice and four times as fast over the same slow beat, and the beat lets go at the end."
+    form:
+      # evidence: Tracked beats steady at 1.04–1.14 s (about 56 bpm) from 0.44; four bars of four beats end at 17.82, where the horn lane comes up (digest 16.0) and the bass stem starts the ten-bar pattern. Evans 1959: a 4-measure introduction. The tracker's own downbeats fall every 2 beats in places (meter 2), so the bars are explicit.
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.44, anchorBy: "downbeat", source: "analysis", name: "Introduction", bars: 4, rows: [4], beatsPerBar: 4, barTimes: [0.44, 4.8, 9.04, 13.44]}
+      # evidence: Bass-stem chroma, beat-synchronous over 17.8–104.9: self-similarity peaks at a lag of 40 tracked beats (0.84; whole track 0.70 against 0.4–0.56 at other lags) = 10 bars of 4. The bass root changes every 4 beats and the 10-root pattern restarts at 17.82 and 61.48 (both tracked downbeats). Horn lane up from digest 16.0 to 104; Davis first in the solo order (Wikipedia, after Kahn).
+      - {id: "form-davis", kind: "chorus", start: 17.82, anchor: 17.82, anchorBy: "repeat", source: "analysis", name: "Blue in Green: ten-bar cycle", key: "D Dorian tonic (Barrett 2006, p. 191)", bars: 10, rows: [2, 4, 4], beatsPerBar: 4, chordsNote: "Ten bars that loop with no clear start or end (DeVeaux and Giddins 2009, p. 379). Barrett (2006, p. 193) hears the first two bars as an appendix to an eight-bar frame, with points of rest on bars 3, 5, 7 and 9. Here a chord lasts one bar of four beats.", barTimes: [17.82, 22.32, 26.66, 31.18, 35.46, 39.84, 44.2, 48.54, 52.84, 57.2, 61.48, 65.8, 70.08, 74.4, 78.76, 83.0, 87.36, 91.76, 96.02, 100.42]}
+      # evidence: Beat stays 1.04–1.10 s, but the bass-stem root now changes every 2 tracked beats: self-similarity over 104.9–189.7 peaks at a lag of 20 beats (0.86) instead of 40, and the cycle restarts at 104.88 and 126.28. Two cycles in 42 s. Evans 1959: soloists play the form in augmentation and diminution of time values. Digest 108–146: lead piano, horn off (except bleed rows 124–126).
+      - {id: "form-evans", kind: "chorus", start: 104.88, anchor: 104.88, anchorBy: "repeat", source: "analysis", beatsPerBar: 2, barTimes: [104.88, 107.14, 109.28, 111.44, 113.56, 115.72, 117.86, 120.0, 122.08, 124.18, 126.28, 128.42, 130.56, 132.72, 134.82, 136.94, 139.06, 141.18, 143.28, 145.42]}
+      # evidence: Bass-stem roots every 2 tracked beats; the 20-beat cycle restarts at 147.56 and 168.74 (the first pass is blurred in the chroma, the second is clean). Digest 148–190: lead horn, horn active in every row. Coltrane third in the solo order (Wikipedia, after Kahn).
+      - {id: "form-coltrane", kind: "chorus", start: 147.56, anchor: 147.56, anchorBy: "repeat", source: "analysis", beatsPerBar: 2, barTimes: [147.56, 149.64, 151.78, 153.84, 155.96, 158.1, 160.22, 162.34, 164.52, 166.6, 168.74, 170.84, 172.88, 174.98, 177.06, 179.14, 181.2, 183.38, 185.52, 187.62]}
+      # evidence: Bass-stem root changes on every tracked beat: self-similarity over 189.7–210.5 peaks at a lag of 10 beats (0.96); the ten-root pattern starts at 189.74 and 200.06. Two cycles in about 21 s, before Davis restarts the slow cycle at 210.52. Digest 192–210: lead piano, piano/bass/drums active, horn off.
+      - {id: "form-evans2", kind: "chorus", start: 189.74, anchor: 189.74, anchorBy: "repeat", source: "analysis", beatsPerBar: 1, barTimes: [189.74, 190.78, 191.84, 192.88, 193.92, 194.96, 196.0, 197.02, 198.06, 199.08, 200.06, 201.08, 202.16, 203.22, 204.22, 205.28, 206.3, 207.34, 208.42, 209.46]}
+      # evidence: Bass roots back to one per 4 beats (the first root is held over 210.5–214.7); self-similarity over 210.5–296 peaks at 40 beats (0.91). Cycles start at 210.52 and 252.74; the last bar (291.20) ends at 295.74. Digest 212–298: lead horn.
+      - {id: "form-davis2", kind: "chorus", start: 210.52, anchor: 210.52, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [210.52, 214.76, 218.98, 223.26, 227.44, 231.64, 235.8, 240.0, 244.22, 248.52, 252.74, 256.98, 261.14, 265.46, 269.74, 273.96, 278.36, 282.62, 286.92, 291.2]}
+      # evidence: Tracked beat intervals break up after 295.74 (3.14 s gap, then 0.5–2.0 s); digest tempo column jumps 44–120 from 298; pulse 0.0–0.36. Lead piano 300–338, energy falls to 0 by 334. Wikipedia (after Kahn): the piece fades over bowed notes from Chambers.
+      - {id: "form-coda", kind: "rubato", start: 295.74, source: "analysis"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Evans intro", kind: "piano", source: "analysis"}
+      - {id: "davis", start: 17.8, label: "Davis", kind: "head", source: "analysis"}
+      - {id: "evans", start: 104.9, label: "Evans", kind: "piano", source: "analysis"}
+      - {id: "coltrane", start: 147.6, label: "Coltrane", kind: "sax", source: "analysis"}
+      - {id: "evans2", start: 189.7, label: "Evans", kind: "piano", source: "analysis"}
+      - {id: "davis2", start: 210.5, label: "Davis", kind: "head", source: "analysis"}
+      - {id: "coda", start: 295.7, label: "Evans and bowed bass", kind: "piano", source: "analysis"}
+    notes:
+      - id: "evans-sets-the-scene"
+        t: 0.4
+        title: "Four bars before the tune"
+        concepts: ["introduction", "rhythm-section", "ballad"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who sets the mood? Bill Evans at the piano, with Chambers's bass under him, for four bars outside the tune (Evans 1959). The beat is very slow, near 56 to the minute. On the session tape it is Evans, not Davis, who counts this tune off (Kahn 2002).
+      - id: "ten-bar-circle"
+        t: 17.8
+        title: "A loop with no last bar"
+        concepts: ["irregular-form", "chorus", "mute"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the tune end? It doesn't, quite. The cycle is ten bars, and it slides back to its start with no clear ending (DeVeaux and Giddins 2009, p. 379). Davis, on muted trumpet (Wikipedia), goes round it twice. In the analysis the bass pattern repeats every ten bars, about 43 seconds.
+      - id: "three-layers"
+        t: 61.5
+        title: "Three layers at once"
+        concepts: ["rhythm-section", "modal"]
+        source: "literature"
+        checked: false
+        text: |
+          What is each player doing? Barrett (2006, p. 191) hears three layers. Chambers keeps to the roots of the chords. Evans moves his chords around in the middle register. The trumpet stays close to a single scale. Davis's second time round leaves room for all three.
+      - id: "evans-twice-as-fast"
+        t: 104.9
+        title: "The loop goes twice as fast"
+        concepts: ["diminution", "irregular-form", "ballad"]
+        source: "analysis"
+        checked: false
+        text: |
+          Has the tempo changed? No: the beat stays near 56. But the bass now moves to a new chord every two beats, not every four. The ten-bar loop passes twice in the time it took once. The liner notes call this diminution of time values (Evans 1959). Evans solos here, with the horn out.
+      - id: "coltrane-keeps-the-pace"
+        t: 147.6
+        title: "Coltrane takes the fast loop"
+        concepts: ["diminution", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the horn bring the slow loop back? Not yet. Coltrane's tenor comes in and the bass keeps the doubled chord rate, so he too goes round the loop twice in about 42 seconds. It is his only solo on the track, the middle of a solo order that runs Davis, Evans, Coltrane, Evans, Davis (Wikipedia).
+      - id: "evans-four-times"
+        t: 189.7
+        title: "Now four times as fast"
+        concepts: ["diminution", "irregular-form"]
+        source: "analysis"
+        checked: false
+        text: |
+          How short can the loop get? Evans returns and the bass now changes chord on every beat. The whole ten-bar loop takes about ten seconds, and he plays it twice. The beat under it has not moved.
+      - id: "davis-slow-again"
+        t: 210.5
+        title: "Back to the slow loop"
+        concepts: ["chorus", "space", "mute"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens when Davis comes back? The loop stretches out again to one chord per bar, about 43 seconds a time, and he goes round twice. His muted playing is mostly long-held notes (Wikipedia). After the fast passes, the slow rate is easy to hear.
+      - id: "bowed-fade"
+        t: 296.0
+        title: "The beat lets go"
+        concepts: ["coda", "rubato", "arco"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where did the beat go? After Davis's last loop the steady pulse breaks up and the piano leads. Evans plays the theme once more, and the track fades over Chambers's bowed bass (Wikipedia).
+  - title: "All Blues"
+    id: "all-blues"
+    file: "04. All Blues.mp3"
+    duration: 695.1
+  - title: "Flamenco Sketches"
+    id: "flamenco-sketches"
+    file: "05. Flamenco Sketches.mp3"
+    duration: 567.2

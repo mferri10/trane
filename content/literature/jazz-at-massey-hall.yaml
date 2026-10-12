@@ -737,3 +737,21 @@
   source: ortiz-2013-massey
   quote: In the few press notices about the concert, and the early record reviews, there's no mention to those circumstances.
   why: 'Ortiz: early press notices and reviews do not mention the borrowed horn or the Parker-Gillespie feud.'
+- id: miller03-barris
+  source: miller-2003-night
+  quote: All in all, it was neither a great concert nor a bad one.
+  why: Alex Barris's Globe and Mail review of the night, quoted by Miller.
+- id: miller03-hurrahs
+  source: miller-2003-night
+  quote: Massey Hall would be one of Parker's last, great hurrahs.
+  why: Miller places the night near the end of Parker's life.
+- id: gioia-massey-hype
+  source: gioia-2011-history
+  page: p. 214
+  quote: for once the exaggerated hype of the record company
+  why: Gioia finds the 'Greatest Jazz Concert Ever' hype for once borne out by the music.
+- id: deveaux-pinnacle
+  source: deveaux-2009-jazz
+  page: p. 354
+  quote: a bebop pinnacle
+  why: 'DeVeaux and Giddins: Debut''s most celebrated recording, a bebop pinnacle.'
