@@ -57,6 +57,7 @@ The listener is one person: not a musicologist, not a player. The app teaches th
 - The author of the notes cannot hear. The listener can.
 - Every claim about the music carries a timestamp the listener can play. Every claim about history carries a citation the listener can check.
 - An unverifiable claim is cut.
+- Ask more obeys this in code, not in the model: a quote the code cannot find in its source, or a time where the model read nothing, drops with its sentence. With nothing checked left, Ask says the literature does not answer, and shows no guess. The sentences between the checked marks are the model's words, and the sheet says so (`docs/ask.md`).
 
 ## 8. Learning webs
 
@@ -64,6 +65,7 @@ The listener is one person: not a musicologist, not a player. The app teaches th
 
 - "Find more" means links out: Discogs, archive.org, interviews, books. More in-app prose is not more learning.
 - Out-of-order listening is allowed. Every route works as an entry.
+- Ask more answers in at most 400 words and ends on the sources: each quote carries its citation and its link out. It answers one question and keeps no chat. Its answer never becomes a note.
 
 ## 9. The canon is a choice
 

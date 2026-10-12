@@ -17,6 +17,7 @@ Environment variables:
 | `TRANE_PORT` | `7070` | Listen port |
 | `TRANE_HOST` | `0.0.0.0` | Listen address |
 | `TRANE_MUSIC` | `/mnt/media1/Music` | Root of the music library (read only) |
+| `TRANE_ASK_MODEL` | `deepseek/deepseek-v4.1-flash` | The OpenRouter model behind Ask more |
 
 ## Components
 
@@ -31,6 +32,9 @@ Environment variables:
 | `trane/check.py` | Validates the content against itself and the music library |
 | `trane/covers.py` | Finds, caches and serves record covers |
 | `trane/sources.py` | The literature harvest CLI: search, fetch, ingest, quote verification. See Literature |
+| `trane/ask/` | Ask more: the literature index, the tool loop, the citation check, the CLI and the eval. See `docs/ask.md` |
+| `data/ask/` | The Ask index (`index.sqlite`), the run log (`runs.jsonl`) and the eval answers. Git ignores it |
+| `bench/ask/questions.yaml` | The 15 Ask eval questions |
 | `content/albums/*.yaml` | One file per album: tracks, form spans, sections, notes |
 | `content/records.yaml` | The timeline's spine: one entry per record, owned or not |
 | `content/eras.yaml` | Spans of jazz history between the stops |
@@ -44,7 +48,7 @@ Environment variables:
 | `data/evidence/` | Evidence per track: one JSON per stage, Opus stems, picture sheets. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
 | `data/sources/` | Plain text of every source the harvest read, plus a `.json` with where it came from. Quotes are verified against it. Git ignores it |
-| `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest. Git ignores it |
+| `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest, `OPENROUTER_API_KEY` for Ask more. Git ignores it |
 | `docs/annotation-guide.md` | The rules every annotation obeys: voice, note density, the evidence rule, the stop texts, the cost baseline |
 | `data/covers/` | Cached covers. Git ignores it |
 | `data/trace.json` | The trace: `records` (record id → the date it was first heard) and `tracks` (`<album>/<track>` → the same). Git ignores it |
@@ -139,6 +143,8 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`. Overrides ap
 | `GET /api/trace` | `{records, tracks}`: what was heard, each with its first date |
 | `GET /api/cover/{record}` | The record's cover. A placeholder SVG when none is found |
 | `GET /audio/{album}/{track}` | The audio file, with its type from the extension (mp3, flac, m4a, ogg, wav, aiff). Range requests work |
+| `POST /api/ask` | Starts an Ask run for `{question, context}`. Returns `{run}`. 400 for an empty or too long question, 503 without the index. See `docs/ask.md` |
+| `GET /api/ask/{run}` | Server-sent events: the run's steps, then the answer or the error, then `event: end`. 404 for an unknown run |
 | `GET /downloads` | 301 to `/#/`. The timeline replaces the old checklist |
 | `/static/*` | Files in `web/` |
 | any other path | `web/index.html` |
@@ -193,6 +199,8 @@ Every quote in the app is found, verbatim, in a source text stored on this machi
 The harvest is a Claude Code skill, `/harvest-literature <album>`. The `literature-scout` agent searches, fetches and proposes excerpts. The session keeps those that pass `find` and writes the YAML. The `literature-checker` agent then reads each excerpt in a fresh context and rejects a `why` line that says more than the quote. Essay mode drafts a classic's `essay` (at most 800 words) from verified excerpts only.
 
 The books, chapters and articles on the `wanted` list are fetched by hand into `~/Books/trane/`; `ingest` then stores their text.
+
+Ask more searches every stored text, not only the excerpts. It quotes only what its code check finds in a text (`docs/ask.md`).
 
 In the app, the album page lists the excerpts under "What was written". A timed excerpt is also a note of kind `literature` in its track: its title is the `why` line, its text is the quote and the citation. Edit mode cannot move it.
 
@@ -387,6 +395,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 - YAML or `web/` change: no restart.
 - Logs: `journalctl --user -u trane`.
 - A second instance for testing: `TRANE_PORT=<free port> uv run python -m trane.server`.
+- After a harvest adds or changes texts in `data/sources/`: `uv run python -m trane.ask index`. No restart.
 
 ## Tests
 
@@ -404,6 +413,7 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `test_scaffold.py` covers the skeleton from file names, multi-disc sets, duplicate titles, the record id, and no overwrite.
 - `test_literature.py` covers quote matching, text extraction (HTML, EPUB, text), the Oxylabs and direct fetch paths with fakes, the `.env` reader, the literature loader and citations, the album payload and its literature notes, every literature and source check, the `intro` and `eras` files, and the CLI. `sources.SOURCES` points into `tmp_path`; `_oxylabs` and `_direct` fail on use unless a test fakes them.
 - `test_evidence.py` covers the stage cache (fresh, version bump, input re-run, force), track selection, the missing ML venv, the bar rule, chord parsing, the chart phase on synthetic chroma, the digest rows, the evidence route, the solo lane merge (dataset notes inside the transcribed solos, machine notes elsewhere) and the analysis packing. The `stages.py` stages themselves need audio and the ML venv; the bench runs them (`bench/candidates/production.py`).
+- `test_ask.py` covers chunking, the incremental index, the query syntax, every rule of the citation check, the loop with a scripted fake model (grounded answer, fallback, bad tool arguments, cut-off, cost cap, step limit, wall clock), the tools, the context block, cost pricing and the two Ask routes. The fixture points the index and the run log into `tmp_path`, and `trane.ask.model._post` fails on use.
 - One test is a strict xfail: `POST /api/edit` with a non-numeric value returns 500, not 400.
 
 `bench/` measures analysis accuracy, not code correctness.
