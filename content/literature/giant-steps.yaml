@@ -596,3 +596,17 @@
   track: giant-steps
   concepts:
   - changes
+- id: shera-complete
+  source: jazztome-2023-giantsteps
+  page: Jazz Journal, December 1960
+  quote: His style of playing is complete in itself; nothing need be added.
+  why: 'Shera in 1960: on this record Coltrane''s style is complete in itself.'
+- id: jost-negative-role
+  source: jost-1974-freejazz
+  page: p. 25
+  quote: This example of Coltrane’s work played a negative role — but perhaps an important one precisely for that
+    reason — on the road to free jazz.
+  why: Jost reads the title solo as a negative example on his road to free jazz; the road is his frame.
+  track: giant-steps
+  concepts:
+  - changes
