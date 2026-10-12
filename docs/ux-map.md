@@ -25,7 +25,7 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 | `#/stop/<classic-id>/theory` | Theory | Stop `essay` and `essay_refs`, `literature` of both albums from `GET /api/album/<id>` | Keeps playing | Built. Back opens the stop at its branch |
 | `#/pair/<id>` | Pairing | `content/pairings.yaml` via `GET /api/library` | Clip A or clip B, with start and end bounds, through the one player | Built |
 | `#/album/<id>` | Album | `GET /api/album/<id>` (with its `literature` and `stop`), `GET /api/trace` | Keeps playing | Built. Heard tracks carry a dot. "Around this record" links its stop, pairings and threads (4). "What was written" lists the album's excerpts, each with its citation and a link out (7, 8) |
-| `#/album/<id>/<track>?t=<s>` | Track | `GET /api/album/<id>`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built. The sticky bar hides here while this track is loaded |
+| `#/album/<id>/<track>?t=<s>` | Track | `GET /api/album/<id>`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built. The sticky bar hides here while this track is loaded. The note lane shows the solo line and lights each return of a marked motif (5, 7) |
 | `#/thread/<id>` | Thread | `content/threads.yaml` via `GET /api/library` | Plays the thread's clips in order, or from any clip on | Built. One clip per card with its line: what changed since the clip before (3, 4) |
 | `#/concept/<id>` | Concept | `GET /api/concept/<id>` (every note and excerpt that names it), the library for its threads and pairings | The concept's clip on tap; every note plays its moment in place | Built. The bottom sheet stays for quick looks and links to the page |
 
@@ -35,7 +35,7 @@ Every route is also an entry (8). The sticky player and the glossary work on eve
 |---|---|---|
 | Sticky player | One audio element for the whole app, fixed at the top. Cover, title, play, scrubber, "back to the music" link. It survives route changes (6) | Built |
 | Glossary | A term in any text is underlined. Tap or hover shows the definition and a "hear it" clip. A second tap opens the concept (6) | Built. The concept opens in the bottom sheet, which links to `#/concept/<id>`. A term without a fitting clip in the library has no "hear it" |
-| Listen blind | One toggle hides the grid, the click and the section strip (5) | Built on the track view. It hides the grid, the section strip, the lanes and the notes. The click keeps its own toggle. It stays on until the listener turns it off |
+| Listen blind | One toggle hides the grid, the click and the section strip (5) | Built on the track view. It hides the grid, the section strip, the lanes, the note lane and the notes. The click keeps its own toggle. It stays on until the listener turns it off |
 | Trace | A heard stop or track shows a plain mark. Nothing counted (11) | Built. A full track played to its end marks the track and its record. Records carry the mark on the timeline and the stop; tracks in every track list and on the track view |
 
 ## The stop

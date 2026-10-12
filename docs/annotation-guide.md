@@ -44,6 +44,7 @@ Every claim about the sound cites the evidence it rests on (pedagogy 7). An unve
 - A note placed from the evidence is `source: analysis`, `checked: false`. A note placed at a dataset boundary is `source: dataset`. A note built on a quote is `source: literature`.
 - `checked: true` comes only from a dataset or a cross-check by the checker agent against an independent source. Never from an ear.
 - An approximate time carries `approx: true`. The text then says "about".
+- A `motif` on a note marks a figure and its returns (`docs/architecture.md`, Content model). Find the returns in the solo lane, not by ear: an exact interval match of at least four intervals, with repeated pitches merged. A range in a stretch without dataset notes rests on machine notes. Name the figure's pitches only when a dataset range or the literature shows them. Say in the text how many returns the lane lights and where.
 - A time link in a stop field (`[label](#/album/<album>/<track>?t=<s>)`) points only at a note or a timed excerpt that already marks that moment.
 
 ## The stop texts
