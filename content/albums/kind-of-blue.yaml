@@ -62,7 +62,7 @@ tracks:
         title: "A duet with no steady beat"
         concepts: ["rubato", "call-and-response"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Is there a beat yet? Not for the first half minute. Evans on piano and Chambers on bass play out of time, as Evans's own liner notes describe (Evans 1959). The bass rises and the piano answers it, a slow preview of the theme to come (DeVeaux and Giddins 2009, p. 380).
       - id: "bass-asks"
@@ -70,7 +70,7 @@ tracks:
         title: "The bass asks, the band answers"
         concepts: ["call-and-response", "riff", "head"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who carries the tune? The bass. A steady beat sets in, Chambers plays a short phrase, and Evans answers with a two-note chord voiced in fourths (DeVeaux and Giddins 2009, p. 380). At 0:50 the horns take over the answer.
       - id: "half-step-bridge"
@@ -78,7 +78,7 @@ tracks:
         title: "The only change: a half step"
         concepts: ["bridge", "modal", "aaba"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where does the music move? Only here, at the bridge. Bass and horns lift the same riff a half step, from D Dorian to E-flat Dorian (DeVeaux and Giddins 2009, pp. 379–380). Eight bars later, at 1:19, everything drops back home for the last A.
       - id: "davis-leaves-room"
@@ -86,15 +86,15 @@ tracks:
         title: "Davis leaves room"
         concepts: ["space", "pulse"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          How does the first solo begin? Over a drum fill, Davis plays a few short phrases with silence around them (DeVeaux and Giddins 2009, p. 24). Bass and cymbal mark the downbeat with him (p. 18). For sixteen bars the scale stays the same.
+          How does the first solo begin? Over a drum fill, Davis plays a few short phrases with silence around them (DeVeaux and Giddins 2009, pp. 24, 380). Bass and cymbal mark the downbeat with him (p. 18). For sixteen bars the scale stays the same.
       - id: "davis-flags-bridge"
         t: 177.87
         title: "A clashing note flags the bridge"
         concepts: ["bridge", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How does Davis mark the move up in his second chorus? With a sudden, clashing note, about one beat before the band shifts (DeVeaux and Giddins 2009, pp. 40, 381). The band follows him a half step up for eight bars.
       - id: "coltrane-fills-it"
@@ -102,7 +102,7 @@ tracks:
         title: "Same form, many more notes"
         concepts: ["modal", "space"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What does the next player do with the same two scales? Coltrane starts in Davis's calm mood, then breaks into long runs of fast notes (DeVeaux and Giddins 2009, p. 381). Where Davis left gaps, Coltrane fills them (p. 40). The form underneath does not change.
       - id: "cobb-pushes"
@@ -110,15 +110,15 @@ tracks:
         title: "The drummer pushes back"
         concepts: ["rhythm-section", "pulse"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          What is the drummer doing on Coltrane's bridge? Cobb stops only keeping time and jabs at the snare, prodding the saxophone on (DeVeaux and Giddins 2009, p. 381). The beat no longer sits evenly on the cymbal here. Near 4:20 he adds a Latin cross-rhythm (p. 381).
+          What is the drummer doing on Coltrane's bridge? Cobb stops only keeping time and jabs at the snare, prodding the saxophone on (DeVeaux and Giddins 2009, p. 381). In the analysis the beat reads as unsteady here. Near 4:20 he adds a Latin cross-rhythm (p. 381).
       - id: "adderley-double"
         t: 316.64
         title: "Alto in double time"
         concepts: ["double-time", "modal"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How does the third soloist come in? Adderley picks up Coltrane's way, with lines twice as fast as the beat (DeVeaux and Giddins 2009, p. 381). Now and then he settles into the groove, then races again. The band's tempo under him stays where it was.
       - id: "horns-ask"
@@ -126,7 +126,7 @@ tracks:
         title: "Now the horns ask"
         concepts: ["call-and-response", "riff", "comping"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who plays the call now? The horns. Under Evans's one piano chorus they play the riff as the call, where they answered in the head, and Evans replies with dense, clashing chords (DeVeaux and Giddins 2009, p. 381). The roles of the theme have turned around.
       - id: "theme-comes-back-bare"
@@ -134,7 +134,7 @@ tracks:
         title: "The theme comes back bare"
         concepts: ["head", "call-and-response"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How does the theme return? Thinly at first. The bass calls and Evans answers alone, with no horns for eight bars (DeVeaux and Giddins 2009, p. 382). At 8:18 the horns join the answer again, as in the first chorus.
       - id: "fade-on-the-riff"
@@ -142,7 +142,7 @@ tracks:
         title: "Call and answer into silence"
         concepts: ["coda", "vamp", "call-and-response"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How does it end? Not on a final chord. The horns and drums drop away, and bass and piano keep trading the riff over D Dorian while the sound fades (DeVeaux and Giddins 2009, p. 382). The fade takes about twenty seconds.
   - title: "Freddie Freeloader"
@@ -172,23 +172,23 @@ tracks:
         title: "A blues, or a modal tune?"
         concepts: ["blues", "modal", "head"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Is this a modal piece like So What? Evans calls it a 12-bar blues, kept simple in melody and rhythm (Evans 1959). Writers disagree on whether the album's two blues count as modal at all (Barrett 2006, pp. 187–188). The band plays the theme twice, in B♭ (Wikipedia), at a steady pace near 130 beats a minute.
+          Is this a modal piece like So What? Evans calls it a 12-bar blues, kept simple in melody and rhythm (Evans 1959). Writers disagree on whether the album's two blues count as modal at all (Barrett 2006, pp. 187–188). The band plays the theme twice, at a steady pace near 130 beats a minute.
       - id: "last-two-bars"
         t: 18.78
         title: "The last two bars go elsewhere"
         concepts: ["blues", "turnaround"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Where does each chorus end? Not on the usual turnaround. Bars 11 and 12 sit on A♭7, a step below home, where a blues usually has B♭7 and F7 (Wikipedia). Every chorus of the track ends this way.
+          Where does each chorus end? Not on the usual turnaround. A reference page puts bars 11 and 12 on A♭7, a step below home, where a blues usually has B♭7 and F7. Every chorus of the track ends this way.
       - id: "kelly-one-tune"
         t: 44.9
         title: "A blues pianist for one tune"
         concepts: ["rhythm-section", "blues"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who takes the first solo? Wynton Kelly, on his only track of the album; Bill Evans plays piano on the rest (Rosenthal 1992, p. 144). Rosenthal credits Kelly's swing and his feel for the blues with the invitation (Rosenthal 1992, pp. 52–53). He plays four choruses, to about 2:14.
       - id: "davis-room"
@@ -196,7 +196,7 @@ tracks:
         title: "Davis leaves room"
         concepts: ["space", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How much does the trumpet play? Less than the saxophones after him. Davis takes six choruses, and the analysis finds about 50 notes per chorus in the horns, against about 80 under Coltrane and Adderley. Barrett hears Davis on this album making space with rests and held notes (Barrett 2006, p. 195).
       - id: "coltrane-fills"
@@ -204,7 +204,7 @@ tracks:
         title: "The tenor fills the bars"
         concepts: ["changes", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What changes when the tenor comes in? The line fills up: the analysis finds far more notes per chorus than under Davis. Rosenthal hears Coltrane on this album as flat and hard in sound, with arching arpeggios and fast runs of sixteenth notes (Rosenthal 1992, p. 145). He plays five choruses, to about 6:21.
       - id: "drums-step-back"
@@ -212,7 +212,7 @@ tracks:
         title: "The drums step back again"
         concepts: ["rhythm-section", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What happens under each new saxophone? As Adderley's alto comes in, the drum stem nearly vanishes for most of his first chorus, as it did when Coltrane came in at 4:30, and the beat's steadiness dips with it. The drums are back near 6:43. Adderley plays five choruses, to about 8:12.
       - id: "piano-under-alto"
@@ -220,7 +220,7 @@ tracks:
         title: "More piano under the alto"
         concepts: ["comping", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is behind Adderley? More piano than under the other horns. In the analysis the piano barely registers under Davis and Coltrane, and rises here from about 6:36. Rosenthal puts Adderley, Kelly and Cobb on the hard-cooking side of the band (Rosenthal 1992, p. 145).
       - id: "bass-forward"
@@ -228,15 +228,15 @@ tracks:
         title: "The bass steps forward"
         concepts: ["rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Who leads now? Paul Chambers on bass, for two choruses. The horns fade out and the drum stem stays low, so the bass sits in front with the piano behind it.
+          Who leads now? Paul Chambers on bass, for two choruses. The horns drop out after a few seconds and the drum stem stays low, leaving bass and piano as the active stems.
       - id: "horns-mark-turn"
         t: 510.54
         title: "The horns mark the turn"
         concepts: ["turnaround", "blues"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           When do the horns come back? At bar 11 of each bass chorus, the A♭7 bars: here at 8:31, and again at 8:53. In between, the piano fills the middle of the chorus. The second time, the horns run on into the theme.
       - id: "theme-out"
@@ -244,7 +244,7 @@ tracks:
         title: "The theme, twice more"
         concepts: ["head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does it end? As it began: the theme, twice through, with horns, piano and bass. The music stops near 9:41, at the close of the second chorus.
   - title: "Blue in Green"
@@ -274,7 +274,7 @@ tracks:
         title: "Four bars before the tune"
         concepts: ["introduction", "rhythm-section", "ballad"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who sets the mood? Bill Evans at the piano, with Chambers's bass under him, for four bars outside the tune (Evans 1959). The beat is very slow, near 56 to the minute. On the session tape it is Evans, not Davis, who counts this tune off (Kahn 2002).
       - id: "ten-bar-circle"
@@ -282,39 +282,39 @@ tracks:
         title: "A loop with no last bar"
         concepts: ["irregular-form", "chorus", "mute"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Where does the tune end? It doesn't, quite. The cycle is ten bars, and it slides back to its start with no clear ending (DeVeaux and Giddins 2009, p. 379). Davis, on muted trumpet (Wikipedia), goes round it twice. In the analysis the bass pattern repeats every ten bars, about 43 seconds.
+          Where does the tune end? It doesn't, quite: the ten-bar cycle slides back to its start with no clear ending (DeVeaux and Giddins 2009, p. 379). Davis, on muted trumpet by a reference page's account, goes round it twice. In the analysis the bass pattern repeats every ten bars, about 43 seconds.
       - id: "three-layers"
         t: 61.5
         title: "Three layers at once"
         concepts: ["rhythm-section", "modal"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          What is each player doing? Barrett (2006, p. 191) hears three layers. Chambers keeps to the roots of the chords. Evans moves his chords around in the middle register. The trumpet stays close to a single scale. Davis's second time round leaves room for all three.
+          What is each player doing? Barrett hears three layers on this track (Barrett 2006, p. 191). Chambers keeps to the roots, Evans moves his chords around in the middle register, and the trumpet stays close to a single scale.
       - id: "evans-twice-as-fast"
         t: 104.9
         title: "The loop goes twice as fast"
         concepts: ["diminution", "irregular-form", "ballad"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Has the tempo changed? No: the beat stays near 56. But the bass now moves to a new chord every two beats, not every four. The ten-bar loop passes twice in the time it took once. The liner notes call this diminution of time values (Evans 1959). Evans solos here, with the horn out.
+          Has the tempo changed? No: the beat stays near 56, but the bass now moves to a new chord every two beats, not every four. The ten-bar loop passes twice in the time it took once, what the liner notes call diminution of time values (Evans 1959). Evans solos here, with the horn out.
       - id: "coltrane-keeps-the-pace"
         t: 147.6
         title: "Coltrane takes the fast loop"
         concepts: ["diminution", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Does the horn bring the slow loop back? Not yet. Coltrane's tenor comes in and the bass keeps the doubled chord rate, so he too goes round the loop twice in about 42 seconds. It is his only solo on the track, the middle of a solo order that runs Davis, Evans, Coltrane, Evans, Davis (Wikipedia).
+          Does the horn bring the slow loop back? Not yet. Coltrane's tenor comes in and the bass keeps the doubled chord rate, so he too goes round the loop twice in about 42 seconds. A reference page gives the solo order as Davis, Evans, Coltrane, Evans, Davis, so this is his only solo on the track.
       - id: "evans-four-times"
         t: 189.7
         title: "Now four times as fast"
         concepts: ["diminution", "irregular-form"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How short can the loop get? Evans returns and the bass now changes chord on every beat. The whole ten-bar loop takes about ten seconds, and he plays it twice. The beat under it has not moved.
       - id: "davis-slow-again"
@@ -322,17 +322,17 @@ tracks:
         title: "Back to the slow loop"
         concepts: ["chorus", "space", "mute"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What happens when Davis comes back? The loop stretches out again to one chord per bar, about 43 seconds a time, and he goes round twice. His muted playing is mostly long-held notes (Wikipedia). After the fast passes, the slow rate is easy to hear.
+          What happens when Davis comes back? The loop stretches out again to one chord per bar, about 43 seconds a time, and he goes round twice. A reference page describes his muted playing as mostly long-held notes. After the fast passes, the slow rate is easy to hear.
       - id: "bowed-fade"
         t: 296.0
         title: "The beat lets go"
         concepts: ["coda", "rubato", "arco"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Where did the beat go? After Davis's last loop the steady pulse breaks up and the piano leads. Evans plays the theme once more, and the track fades over Chambers's bowed bass (Wikipedia).
+          Where did the beat go? After Davis's last loop the tempo reading breaks up and the piano leads. A reference page says Evans plays the theme once more and the track fades over Chambers's bowed bass.
   - title: "All Blues"
     id: "all-blues"
     file: "04. All Blues.mp3"
@@ -373,7 +373,7 @@ tracks:
         title: "A blues that sways in threes"
         concepts: ["jazz-waltz", "blues"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What kind of time is this? A 12-bar blues in 6/8, so each bar falls into two groups of three (Evans 1959). The band had worked the tune out in 4/4; Davis chose the waltz feel at the session itself (Kahn 2002). The beat analysis counts about 136 beats a minute, in threes.
       - id: "saxes-bring-vamp"
@@ -381,106 +381,106 @@ tracks:
         title: "The saxophones bring the vamp"
         concepts: ["vamp", "riff"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Who joins after the first four bars? The two saxophones, with the figure that comes back between choruses all through the track (Wikipedia). Barrett traces its rising and falling line to the title track of the album Milestones (Barrett 2006, p. 186). The analysis hears the new layer from about 0:11.
+          Who joins after the first four bars? The two saxophones, by a reference page's account, with the figure that comes back between choruses all through the track. Barrett traces its rising and falling line to the title track of the album Milestones (Barrett 2006, p. 186). The analysis hears the new layer from about 0:11.
       - id: "trumpet-over-brushes"
         t: 21.3
         title: "The trumpet enters over brushes"
         concepts: ["head", "brushes", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Where does the theme begin? After eight bars of vamp, Davis enters with the melody while Jimmy Cobb keeps time on brushes (Wikipedia). The theme is one 12-bar chorus. The band plays it twice, with four bars of vamp between, to about 1:35.
+          Where does the theme begin? After eight bars of vamp, Davis enters with the melody while Jimmy Cobb keeps time on brushes, as a reference page tells it. The theme is one 12-bar chorus. The band plays it twice, with four bars of vamp between, to about 1:35.
       - id: "bass-lets-go"
         t: 42.38
         title: "The bass line lets go"
         concepts: ["ostinato", "blues", "turnaround"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          What does the bass do all track long? Paul Chambers repeats one figure, and leaves it only in bars 9 and 10 of each chorus, for the V and flat-VI chords (Wikipedia). Here the bass stem moves to D, then E-flat, before the figure comes back. The same break returns in every chorus.
+          What does the bass do all track long? A reference page says Paul Chambers repeats one figure and leaves it only in bars 9 and 10 of each chorus, for the V and flat-VI chords. Here the bass stem moves to D, then E-flat, before the figure comes back. The same break returns in every chorus.
       - id: "sticks-for-the-solo"
         t: 106.04
         title: "Sticks under the first solo"
         concepts: ["rhythm-section", "brushes", "dynamics"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          What changes when Davis starts to improvise? The drums: Cobb switches from brushes to sticks (Wikipedia), and the drum stem jumps from about a fifth to two thirds of its range. The piano stem rises with it, as Evans comps behind the horns. Davis plays four choruses, to about 3:51.
+          What changes when Davis starts to improvise? The drums: a reference page has Cobb switch from brushes to sticks, and the drum stem jumps from about a fifth to two thirds of its range. The piano stem rises with it, as Evans comps behind the horns. Davis plays four choruses, to about 3:51.
       - id: "davis-leaves-room"
         t: 137.52
         title: "Davis leaves the bars open"
         concepts: ["space"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          How busy is the trumpet line? Sparse. The analysis finds about 1.5 notes a second under Davis, against 2 to 3 under Adderley after him. Wikipedia hears many altered ninths in his solo: notes that rub against the chord (Wikipedia).
+          How busy is the trumpet line? Sparse. The analysis finds about 1.5 notes a second under Davis, against 2 to 3 under Adderley after him. A reference page hears many altered ninths in his solo: notes that rub against the chord.
       - id: "piano-holds-vamp"
         t: 231.18
         title: "The piano holds the vamp"
         concepts: ["vamp", "comping"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Who fills the gap between soloists? Bill Evans, who plays the vamp between solos (Wikipedia). For four bars the horn stem drops out and the piano leads. The same handover comes before Coltrane and before Evans's own solo.
+          Who fills the gap between soloists? Bill Evans, who plays the vamp between solos by a reference page's account. For four bars the horn stem drops out and the piano leads. The same handover comes before Coltrane and before Evans's own solo.
       - id: "alto-comes-second"
         t: 241.48
         title: "The alto comes second"
         concepts: ["chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Who solos next? Cannonball Adderley on alto, ahead of Coltrane, unlike on the album's earlier tracks (Wikipedia). His line is busier than Davis's: about 2 to 3 notes a second in the analysis. He plays four choruses, to about 6:05.
+          Who solos next? Cannonball Adderley on alto, ahead of Coltrane, unlike on the album's earlier tracks, as a reference page notes. His line is busier than Davis's: about 2 to 3 notes a second in the analysis. He plays four choruses, to about 6:05.
       - id: "piano-steps-out"
         t: 300.0
         title: "The piano steps out"
         concepts: ["strolling", "comping"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          What goes missing in Adderley's third chorus? The piano. From about 5:00 to 5:19 the piano stem falls back, and the alto plays over the drums with little behind it. Then the piano returns for his last chorus.
+          What goes missing in Adderley's third chorus? The piano. From about 5:00 to 5:19 the piano stem falls back, and the alto plays over the drums with little behind it. The piano is back near 5:21, late in the same chorus.
       - id: "band-heats-up"
         t: 374.9
         title: "The band heats up"
         concepts: ["dynamics", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What changes under Coltrane? The whole band grows louder: the energy runs about a third higher than under Adderley, and the drum stem reaches its highest level of the track. Wikipedia hears him build lines from short chromatic cells (Wikipedia). He plays four choruses, to about 8:17.
+          What changes under Coltrane? The whole band grows louder: the energy runs about a third higher than under Adderley, and the drum stem reaches its highest level of the track. A reference page hears him build lines from short chromatic cells. He plays four choruses, to about 8:17.
       - id: "band-creeps-faster"
         t: 466.66
         title: "The band has crept faster"
         concepts: ["tempo-drift"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Has the tempo moved? A little. Each chorus of the theme lasts about 31.7 seconds; by Coltrane's last chorus, about 30.4. That is a slow drift of about four percent over seven minutes, not a new tempo. The theme at the end comes back near 31.2.
+          Has the tempo moved? A little: each chorus of the theme lasts about 31.7 seconds, and Coltrane's last chorus about 30.4. That is a slow drift of about four percent over seven minutes, not a new tempo. The theme at the end comes back near 31.2.
       - id: "evans-speaks-last"
         t: 507.36
         title: "Evans speaks last, and quietly"
         concepts: ["rhythm-section", "dynamics"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Who closes the solos? Evans, after comping behind every horn (Wikipedia). The horns fall silent, and the energy drops to the lowest of any solo. Wikipedia hears him play a sequence of fourths, mostly on the white keys (Wikipedia). He plays two choruses, to about 9:28.
+          Who closes the solos? Evans, who comps behind every horn and plays a sequence of fourths, mostly on the white keys, by a reference page's account. The horns fall silent, and the energy drops to the lowest of any solo. He plays two choruses, to about 9:28.
       - id: "theme-twice-more"
         t: 578.64
         title: "The theme, twice more"
         concepts: ["head", "brushes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          How does the band come home? With the theme, twice, four bars of vamp after each (Wikipedia). The analysis matches both choruses to the opening theme. The drum stem falls back to its level under the first theme, near a fifth of its range or less.
+          How does the band come home? With the theme, twice, four bars of vamp after each. The analysis matches both choruses to the opening theme. The drum stem falls back to its level under the first theme, near a fifth of its range or less.
       - id: "davis-delays-end"
         t: 661.84
         title: "Davis delays the ending"
         concepts: ["chorus", "space"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Is that the end? Not yet. Davis improvises one more chorus, echoing his solo (Wikipedia). The analysis hears it less like the theme than the two choruses before. The horn stops near 11:27, and the sound fades out by about 11:32.
+          Is that the end? Not yet: Davis improvises one more chorus, echoing his solo, as a reference page notes. The analysis hears it less like the theme than the two choruses before. The horn stops near 11:27, and the sound fades out by about 11:32.
   - title: "Flamenco Sketches"
     id: "flamenco-sketches"
     file: "05. Flamenco Sketches.mp3"
@@ -552,7 +552,7 @@ tracks:
         title: "A vamp, not a theme"
         concepts: ["vamp", "modal", "rhythm-section"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What comes before the first solo? No melody at all. The track has no written theme, only a slow bass pattern and a piano vamp (Kahn 2002). Piano, bass and drums hold the first scale for four bars, and the trumpet comes in at about 0:18.
       - id: "five-scales"
@@ -560,7 +560,7 @@ tracks:
         title: "Five scales, held at will"
         concepts: ["modal", "open-form", "irregular-form"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How long does each scale last? As long as the soloist wishes: the sketch is five scales in a row (Evans 1959). Davis plays four bars on each and eight on the fourth (Italian Piano, n.d.). His first pass runs 24 bars, to about 2:02.
       - id: "spanish-scale"
@@ -568,7 +568,7 @@ tracks:
         title: "The scale behind the title"
         concepts: ["modal", "phrygian"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Why is it called Flamenco Sketches? Listen to the fourth scale, from about 1:10. The D Phrygian scale is the one Spanish flamenco uses (Walsh, n.d.). Under Davis, Evans rocks between D major and E-flat chords (Barrett 2006, p. 190), and Davis stays eight bars here, twice as long as on the others.
       - id: "bass-moves-first"
@@ -576,7 +576,7 @@ tracks:
         title: "The bass moves on first"
         concepts: ["open-form", "rhythm-section"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who signals the next pass through the scales? Here the bass gets there first. At the end of Davis's solo, Chambers already plays the first chord of the new cycle while Evans holds G minor one bar longer (Italian Piano, n.d.). The slip shows that the changes come on cue, not from a written count.
       - id: "coltrane-runs"
@@ -584,7 +584,7 @@ tracks:
         title: "Same scales, a busier line"
         concepts: ["modal", "changes"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What changes when the tenor takes the cycle? The scales stay; the line changes. Barrett hears Coltrane build scalar runs aimed at goal tones, with short repeated ideas (Barrett 2006, p. 195). On the second scale he plays wide leaps of fourths, fifths and sevenths (Italian Piano, n.d.).
       - id: "coltrane-leaves-scale"
@@ -592,7 +592,7 @@ tracks:
         title: "Stepping outside the last scale"
         concepts: ["out", "dorian", "modal"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Does Coltrane keep to the scale he is given? Not on the last one. In his long closing phrase over G minor he also uses the melodic minor scale, with a note the Dorian scale does not have (Italian Piano, n.d.). By the same account, Davis never leaves the scales.
       - id: "adderley-bebop"
@@ -600,7 +600,7 @@ tracks:
         title: "Bebop habits over a scale"
         concepts: ["modal", "changes"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What does a bebop player do with a single scale? Adderley keeps his fluid, funky style and even implies chord changes inside one scale (Barrett 2006, p. 195). Walsh hears bebop ideas blended into the modes (Walsh, n.d.). He also holds the first scale for eight bars, twice as long as Davis or Coltrane.
       - id: "tempo-creeps-up"
@@ -608,7 +608,7 @@ tracks:
         title: "The slow tempo creeps up"
         concepts: ["tempo-drift", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Is the band still at the tempo it started with? Not quite. In the opening vamp a bar lasts about 4.4 seconds; here, about 3.9. The tempo column climbs from about 54 to about 61 beats a minute, then settles near 59 for Evans and Davis.
       - id: "evans-takes-cycle"
@@ -616,7 +616,7 @@ tracks:
         title: "The piano takes the cycle"
         concepts: ["piano-trio", "quartal-voicing"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who leads now? Evans, with the horns resting: the piano leads from about 5:53 to 7:46. Barrett hears sus chords, rich in fourths, in Evans's playing on this track (Barrett 2006, p. 191). The sound stays soft, the quietest stretch since the opening vamp.
       - id: "davis-same-plan"
@@ -624,7 +624,7 @@ tracks:
         title: "Davis keeps his plan"
         concepts: ["open-form", "space"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the last soloist pace the scales like the others? Davis repeats his first plan: four bars on each scale and eight on the Spanish one. Adderley and Evans stretched other scales to eight bars. Barrett hears Davis make space with rests and held notes (Barrett 2006, p. 195).
       - id: "ends-on-g-minor"
@@ -632,6 +632,6 @@ tracks:
         title: "Ending away from home"
         concepts: ["tonal-centre", "ritardando", "modal"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Where does the cycle stop? Not back on the first scale. The track ends on G minor, the last scale, as every pass does (Barrett 2006, p. 190). The tempo column slows from about 57 to 49 beats a minute between 9:10 and 9:16, and the sound is gone by about 9:20.
+          Where does the cycle stop? Not back on the first scale. The track ends on G minor, the last scale, as every pass does (Barrett 2006, p. 190). The tempo column slows from about 59 to 52 beats a minute as that scale begins, near 9:09, and the sound is gone by about 9:20.

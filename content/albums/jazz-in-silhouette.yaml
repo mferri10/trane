@@ -62,15 +62,15 @@ tracks:
         title: "A tune that keeps moving on"
         concepts: ["through-composed", "head"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Does this melody come back later? Szwed hears a piece that turns from strain to strain, through cha-cha, march and 4/4 swing, without repeating its melody (Szwed 1997, pp. 167–168). It opens on horns and drums, in loping figures he likens to a cartoon theme.
+          Does this melody come back later? Szwed hears a piece that turns from strain to strain, through cha-cha, march and 4/4 swing, without repeating its melody (Szwed 1997, pp. 167–168). It opens in loping figures he likens to a cartoon theme.
       - id: "bass-comes-in"
         t: 61.5
         title: "The bass comes in to stay"
         concepts: ["rhythm-section", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What firms up the beat at 1:02? The bass enters here and plays on for nearly a minute. Just before, the beat wavered; from about 1:06 it holds steady. The horns keep the lead above it.
       - id: "bass-drops-out"
@@ -78,7 +78,7 @@ tracks:
         title: "The horns hold it alone"
         concepts: ["rhythm-section", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who keeps the time at 1:58? Not the bass: it falls silent for about 15 seconds. The horns carry the line on their own, and the drums swell under them around 2:10.
       - id: "four-in-the-bar"
@@ -86,24 +86,24 @@ tracks:
         title: "Four beats in the same bar"
         concepts: ["two-beat", "swing-feel", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          How many beats fill each bar now? Four, where the opening marked two. The bar keeps its length, about 1.8 seconds; only the count inside it doubles. The bass is back and plays through every bar. Szwed names 4/4 swing among this piece's rhythms (Szwed 1997, pp. 167–168).
+          How many beats fill each bar now? Four, as since about 1:58, where the opening marked two; the bar keeps its length, about 1.8 seconds. The bass is back here and plays on for about 40 seconds. Szwed names 4/4 swing among this piece's rhythms (Szwed 1997, pp. 167–168).
       - id: "beat-loosens"
         t: 176.4
         title: "The beat loosens"
         concepts: ["pulse", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Is there still a steady beat at about 2:56? Barely. The band plays in short bursts with silences between them, and the beat stays loose for most of the next 40 seconds. This may be the rhapsodic theme Szwed describes (Szwed 1997, pp. 167–168).
+          Is there still a steady beat at about 2:56? Barely. The bass leads now, and the beat stays loose for most of the next 40 seconds, firming only briefly near 3:15.
       - id: "loud-no-bass"
         t: 217.7
         title: "Loud horns, no bass"
         concepts: ["dynamics", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What drops out at 3:38? The bass, again. The horns play loud, the drums hit in bursts, and by about 3:52 the steady beat has come apart.
       - id: "near-silence"
@@ -111,7 +111,7 @@ tracks:
         title: "Almost silence, then a restart"
         concepts: ["dynamics", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How quiet does it get at 3:56? Nearly silent, for a moment. Soft lines start again with no bass or drums under them. By about 4:12 bass and drums are back, and the beat is steady again.
       - id: "back-to-two"
@@ -119,10 +119,10 @@ tracks:
         title: "Back to two beats"
         concepts: ["two-beat", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          What changes at 4:27? Each bar carries two beats again, as at the start, while its length stays about 1.8 seconds. Szwed calls the piece a space march (Szwed 1997, pp. 167–168); this may be its march. The bass rests until about 4:41.
+          What changes at about 4:27? Each bar carries two beats again, as at the start, while its length stays about 1.8 seconds. Szwed calls the whole piece a space march (Szwed 1997, pp. 167–168). The bass rests until about 4:41.
   - title: "Saturn"
     id: "saturn"
     file: "02 Saturn.mp3"
@@ -152,16 +152,16 @@ tracks:
         title: "Waiting for the beat"
         concepts: ["pulse", "introduction"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          When does a steady beat arrive? For about seven seconds the pulse stays loose. Then a fast beat locks in and the drums join at about 10 s. The introduction plays one long phrase, then plays it again from about 19 s.
+          When does a steady beat arrive? The pulse stays loose for about 13 seconds; the drums join at about 10 s, and the beat is firm from about 22 s. The introduction plays one long phrase, then plays it again from about 19 s.
       - id: "riff-theme"
         t: 31.0
         title: "A riff tune, not the intro"
         concepts: ["aaba", "riff", "head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the theme grow out of the introduction? Here a fast 32-bar AABA tune starts: A sections at about 31, 38 and 52 s, the bridge at about 45 s. Litweiler finds no link between this riff theme and the introduction (Litweiler 1984, p. 142).
       - id: "gilmore-64"
@@ -169,7 +169,7 @@ tracks:
         title: "Two choruses of tenor"
         concepts: ["chorus", "changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How long does a solo last at this speed? John Gilmore plays 64 bars, two turns of the 32-bar form (Evensmo 2026, p. 6). At about 270 beats a minute, that takes under a minute: his solo ends at about 115 s.
       - id: "drums-out"
@@ -177,7 +177,7 @@ tracks:
         title: "The drums drop out"
         concepts: ["rhythm-section", "walking-bass"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           What happens to the rhythm after the tenor solo? From about 116 s the drums go quiet and the bass carries the time almost alone. The drums come back at about 128 s.
@@ -186,16 +186,16 @@ tracks:
         title: "Sun Ra's piano in front"
         concepts: ["chorus", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Who leads now? Sun Ra's piano comes forward for about 30 seconds, close to one 32-bar chorus. The horns fall back until about 155 s.
+          Who joins the bass now? Sun Ra's piano, in short stretches, for about 30 seconds, close to one 32-bar chorus. The bass stays in the lead under it.
       - id: "band-returns"
         t: 156.0
         title: "The band crashes back in"
         concepts: ["dynamics", "bridge"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Where does the full band come back? A hard drum accent at about 156 s brings the horns back, halfway through a chorus, where the bridge falls. They carry the music into the theme.
@@ -204,7 +204,7 @@ tracks:
         title: "The riff theme returns"
         concepts: ["head", "aaba"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Is this the opening theme again? Yes: its harmony lines up with the theme at 31 s, section by section, from about 170 s. Thirty-two bars, with the bridge at about 184 s.
       - id: "intro-as-coda"
@@ -212,7 +212,7 @@ tracks:
         title: "The intro becomes the ending"
         concepts: ["coda", "introduction"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           How does the piece close? The band plays the introduction's phrase again, from about 199 s, as a coda. It ends on a held chord at about 212 s, with no beat under it.
@@ -245,7 +245,7 @@ tracks:
         title: "Horns before the beat"
         concepts: ["rhythm-section", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who keeps time at the start? Nobody yet. The horns play alone for about eight bars, with no bass and no drums. The drums come in at 0:08, and the tune proper starts there.
       - id: "accents-against-beat"
@@ -253,7 +253,7 @@ tracks:
         title: "Accents that pull off balance"
         concepts: ["swing-feel", "rhythm-section", "pulse"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What holds steady under the theme? The beat: near 250 a minute, from here to the end. Wuethrich (2003) hears the horns push irregular accents against it. The steadiness curve stays low through the first half of the theme, then climbs at about 0:30 as the drums take over.
       - id: "gilmore-one-chorus"
@@ -261,7 +261,7 @@ tracks:
         title: "One horn steps out"
         concepts: ["chorus", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where does the band go? It thins out at 0:40, and one horn line carries on over bass and drums. Gilmore's solo on Velvet runs 32 bars (Evensmo 2026, p. 6): one pass through the tune, ending at about 1:11.
       - id: "eight-bar-blocks"
@@ -269,7 +269,7 @@ tracks:
         title: "Quiet, loud, quiet, loud"
         concepts: ["call-and-response", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What answers the lone line? The full horns, in eight-bar blocks. They stay back until about 1:19, play loud to 1:27, drop out again, and come back loud at 1:34.
       - id: "beat-goes-hiding"
@@ -277,15 +277,15 @@ tracks:
         title: "The beat goes into hiding"
         concepts: ["pulse", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Can you still feel the beat? The drums drop out at 1:43 for a few seconds, and the steadiness curve falls to zero until about 1:55. Then, halfway through the chorus at 1:57, the band swings steadily again.
+          Can you still feel the beat? The drums drop out at 1:43 for several seconds, and the steadiness curve falls to zero until about 1:55. Halfway through the chorus, at 1:57, the drums are back, and by about 2:02 the beat is steady again.
       - id: "sun-ra-piano"
         t: 132.56
         title: "Sun Ra at the piano"
         concepts: ["rhythm-section", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who has the floor now? The piano. The drums stop for a few beats at 2:13, and Sun Ra takes the chorus. Halfway through, at about 2:28, the horns come back in around him.
       - id: "theme-five-later"
@@ -293,7 +293,7 @@ tracks:
         title: "The theme, five choruses later"
         concepts: ["head", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Heard this before? The theme returns exactly five choruses after it began, 160 bars by the beat count. Planer (n.d.) hears in it a bent version of "Jeepers Creepers".
   - title: "Ancient Aiethopia"
@@ -325,7 +325,7 @@ tracks:
         title: "Bass and drums lay the ground"
         concepts: ["latin-feel", "timpani", "vamp"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What holds this piece up? A bass figure and drums, alone for the first quarter-minute. Szwed hears a single chord and a shifting Latin rhythm of bass, tom-toms and timpani under the whole track (Szwed 1997, p. 169). The horns come in at about 0:16.
       - id: "theme-one-chord"
@@ -333,7 +333,7 @@ tracks:
         title: "A melody that never changes chord"
         concepts: ["head", "vamp"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the harmony ever move under this melody? The horns state the theme over the same ground the bass set up. Szwed calls the structure a single chord (Szwed 1997, p. 169). The beat stays even and steady all through the theme.
       - id: "two-flutes"
@@ -341,16 +341,16 @@ tracks:
         title: "Two high lines at once"
         concepts: ["collective-improvisation"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
-          What replaces the melody? At about 1:04 the horns drop out and the drums carry on with the vamp. From about 1:20, two high lines float above them at the same time. Szwed hears two flutes improvising together here, neither one leading (Szwed 1997, p. 169).
+          What replaces the melody? At about 1:04 the horns drop out and the drums carry on with the vamp. From about 1:20, two high lines float above them at the same time. Szwed hears two flutes improvising together after the theme (Szwed 1997, p. 169).
       - id: "beat-dissolves"
         t: 166.0
         title: "The beat comes apart"
         concepts: ["pulse", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Can you still feel a steady beat here? At about 2:46 the even pulse of the opening breaks up. Piano and drums keep playing, but no common bar line holds them. For the next minute the beat returns only in short stretches.
       - id: "trumpet-long-tones"
@@ -358,7 +358,7 @@ tracks:
         title: "Long tones over a ringing bass"
         concepts: ["modal", "pedal-point"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What can a soloist do over one chord and no steady beat? At about 3:52 the drums fall back. A single horn holds long, sliding tones over a bass that keeps ringing underneath. This is most likely Dotson's trumpet solo, which Szwed hears using the harmonic freedom later called modality (Szwed 1997, p. 169).
       - id: "piano-steady"
@@ -366,15 +366,15 @@ tracks:
         title: "The piano brings the beat back"
         concepts: ["pulse", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Where does the steady beat return? At about 5:20 the piano comes forward, louder than anywhere else in the track. By about 5:26 the pulse is even again under it. Szwed lists a piano solo after the trumpet in the running order (Szwed 1997, p. 169).
+          Where does the steady beat return? At about 5:20 the piano comes forward. By about 5:26 the pulse is even again under it. Szwed lists a piano solo after the trumpet in the running order (Szwed 1997, p. 169).
       - id: "voices-note"
         t: 384.0
         title: "Soft voices over bare drums"
         concepts: ["counterpoint", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is left when the horns and piano stop? Since about 6:00 only the drums play. At about 6:24 voices come in, quiet and low, and stay until about 7:30. Szwed hears two singers intoning words so softly and independently that their parts cancel each other out (Szwed 1997, p. 169).
       - id: "band-returns"
@@ -382,15 +382,15 @@ tracks:
         title: "The whole band, a little faster"
         concepts: ["dynamics", "latin-feel"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          How does a one-chord piece build toward its end? At about 7:32 the horns come back together over the drums. The beat now runs quicker than in the theme. Around 8:08 the band reaches the loudest point of the whole track.
+          How does a one-chord piece build toward its end? At about 7:32 the horns come back together over the drums. The beat now runs quicker than in the theme. From about 8:08 to 8:20 the band plays at the loudest of the whole track.
       - id: "piano-bass-close"
         t: 514.0
         title: "Piano and bass close it"
         concepts: ["rhythm-section", "coda"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who is left at the very end? At about 8:34 the drums stop. Piano and bass play on, with a last horn phrase between them. The sound fades out by about 9:02.
   - title: "Hours After"
@@ -419,7 +419,7 @@ tracks:
         title: "Eight loud bars first"
         concepts: ["dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What comes before the tune? Eight bars of full band, the loudest stretch on the track. Their chord colours do not return later, so this is an intro, not the theme. The theme starts at about 0:17.
       - id: "two-beat-theme"
@@ -427,7 +427,7 @@ tracks:
         title: "A theme in two"
         concepts: ["two-beat", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How is the beat laid out? John Szwed hears a two-beat feel here, a nod to the Erskine Hawkins band's "After Hours" (Szwed 1997, p. 170). The beat holds steady at about 120 a minute. The tune comes round every 12 bars, about 25 seconds.
       - id: "theme-softer"
@@ -435,7 +435,7 @@ tracks:
         title: "The same theme, softer"
         concepts: ["dynamics", "head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What changes the second time through? After a short gap at about 0:39, the theme comes round again with the same chord colours. The volume drops to about half and stays low.
       - id: "theme-gives-way"
@@ -443,16 +443,16 @@ tracks:
         title: "The theme stops returning"
         concepts: ["chorus", "head"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Is this still the theme? From about 1:06 the chord colours no longer match the two theme choruses, so the solo choruses begin. The volume stays as low as before: the change is in the material, not the loudness.
+          Is this still the theme? From about 1:06 the chord colours match the two theme choruses less closely, so this may be where the solo choruses begin. The volume stays as low as before.
       - id: "horn-climbs"
         t: 99.5
         title: "One horn steps forward"
         concepts: ["rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Which line comes to the front at about 1:40? One horn takes the lead, louder than anything since the theme. The soloist a review names on this track is trumpeter Hobart Dotson (Wuethrich 2003). The tenor saxophone takes no solo here (Evensmo 2026, p. 6).
       - id: "band-leans-in"
@@ -460,7 +460,7 @@ tracks:
         title: "The band leans in"
         concepts: ["rhythm-section", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What changes under the solo at about 2:43? The drums and piano rise for a whole chorus. Before this, from about 1:44 to 2:06, the steadiness curve sank near zero; now it climbs back toward 1 and stays there into the theme.
       - id: "theme-home"
@@ -468,7 +468,7 @@ tracks:
         title: "The theme comes home"
         concepts: ["head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Do these bars sound familiar? At about 3:07 the theme's chord colours return, matching the opening choruses closely. The band plays it once, not twice as at the start.
       - id: "slow-stop"
@@ -476,9 +476,9 @@ tracks:
         title: "A slow last chord"
         concepts: ["coda", "ritardando"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          How does it end? Three short bars follow the theme, then one long held chord from about 3:38. The tempo eases from 120 to about 111 as the chord rings out. Silence comes at about 3:42.
+          How does it end? Three more bars follow the theme, then one long held chord from about 3:38, with no steady beat under it. Silence comes at about 3:42.
   - title: "Horoscope"
     id: "horoscope"
     file: "06 Horoscope.mp3"
@@ -506,7 +506,7 @@ tracks:
         title: "Piano first, no beat yet"
         concepts: ["rubato"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where is the beat at the start? There isn't one yet. Sun Ra's piano plays alone and out of time for about nine seconds, before the band arrives.
       - id: "band-at-speed"
@@ -514,7 +514,7 @@ tracks:
         title: "The band arrives at speed"
         concepts: ["head", "swing-feel"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How fast is this? At 0:10 horns and drums come in together, and by 0:16 the beat is steady at about 210 beats a minute. Evensmo marks the tempo fast-medium (Evensmo 2026, p. 6).
       - id: "drums-drop-out"
@@ -522,15 +522,15 @@ tracks:
         title: "The drums step out"
         concepts: ["rhythm-section", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What goes missing at 0:54? The drums stop and the sound thins. Piano comes back at about 1:12 and drums at about 1:23, and the beat firms up again. Evensmo counts 64 bars of tenor solo by John Gilmore (Evensmo 2026, p. 6); 64 bars of the tracked grid run from here to about 2:09.
+          What goes missing at 0:54? The drums stop and the sound thins. Piano comes back at about 1:12 and drums at about 1:23; the beat, loose from about 1:07, is steady again only near 2:00. Evensmo counts 64 bars of tenor solo by John Gilmore (Evensmo 2026, p. 6); 64 bars of the tracked grid run from here to about 2:09.
       - id: "second-voice"
         t: 129.0
         title: "Someone new takes over?"
         concepts: ["comping", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Does a new soloist start at about 2:09? The band eases off and the piano comes forward under the horn. A 1992 review hears Gilmore's tenor in exchange with Hobart Dotson's trumpet on this track (Sentinel 1992). No source says who solos here.
@@ -539,7 +539,7 @@ tracks:
         title: "The band speeds up"
         concepts: ["tempo-drift"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the tempo hold? Not quite. A bar lasts about 1.2 seconds at 1:20, about 1.1 seconds by 2:40, and about 1.0 second near 3:25. The band drifts from roughly 200 to over 230 beats a minute.
       - id: "burst-then-drums"
@@ -547,7 +547,7 @@ tracks:
         title: "One burst, then drums alone"
         concepts: ["break", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the band wind up? The horns come back hard for a few seconds at 3:24. Then they stop, and William Cochran's drums play alone for about eight seconds, with no steady beat.
       - id: "last-chord-note"
@@ -555,7 +555,7 @@ tracks:
         title: "One long last chord"
         concepts: ["coda", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does it end? The whole band holds one chord, the loudest moment of the track. It dies away by about 3:42.
   - title: "Images"
@@ -583,7 +583,7 @@ tracks:
         title: "Sun Ra alone, out of time"
         concepts: ["rubato", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the record open? With Sun Ra alone at the piano, before the band. The beat is loose: the pulse curve stays low for most of the first half-minute. Mitchell (2013) hears a shimmering cocktail piano that soon gives way to the band.
       - id: "band-enters"
@@ -591,7 +591,7 @@ tracks:
         title: "The whole band at once"
         concepts: ["head", "chorus", "changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where does the tune begin? At 0:42 drums and horns come in together, and the piano steps back. The theme runs 32 bars at near 190 beats a minute. Campbell (2026) hears it in the manner of Tadd Dameron; Coleman (2022, p. 228) notes how chromatic its chord changes are, in a later version.
       - id: "gilmore-chorus"
@@ -599,7 +599,7 @@ tracks:
         title: "Gilmore gets one chorus"
         concepts: ["chorus", "swing-feel"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who solos first? John Gilmore on tenor, for one 32-bar chorus (Evensmo 2026, p. 6). The dense sound of the full band thins to a single line over the drums. Evensmo (2026, p. 7) counts it among Gilmore's swinging solos on this session.
       - id: "second-solo"
@@ -607,7 +607,7 @@ tracks:
         title: "A second solo chorus"
         concepts: ["chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Does Gilmore keep going? The sources give him 32 bars (Evensmo 2026, p. 6), and at about 2:04 a new 32-bar chorus starts. One horn line still leads over the drums, but the sound turns thinner, and no source names the player. In one later concert a trumpeter takes the long solo (Coleman 2022, p. 319).
@@ -616,7 +616,7 @@ tracks:
         title: "The band takes it back"
         concepts: ["head", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           When does the full band return? At 2:43, for one last 32-bar chorus. The single solo line gives way to the dense ensemble sound of the opening. This is the loudest stretch of the track, near 3:06 to 3:24.
       - id: "held-chords"
@@ -624,7 +624,7 @@ tracks:
         title: "Held chords, then slowing"
         concepts: ["coda", "ritardando"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does it end? From 3:21 the horns hold long chords while the piano comes forward under them. The drums keep time until about 3:39. Then the beats spread out and slow, and the last chord dies away by 3:48.
   - title: "Blues At Midnight"
@@ -662,7 +662,7 @@ tracks:
         title: "A keyboard opens, out of time"
         concepts: ["introduction", "rubato"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the blues begin? With Sun Ra's keyboard, almost alone. The personnel puts him on celeste for this track (Campbell 2026). The beat stays loose until about 0:14, when it settles.
       - id: "bass-walks"
@@ -670,7 +670,7 @@ tracks:
         title: "The bass sets the walk"
         concepts: ["walking-bass", "pulse", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What holds the time now? Ronnie Boykins's bass, one note to each beat, with light drums. The beat sits near 150 a minute. Fleming (2022) hears Boykins's bass as the number's real driver.
       - id: "horns-in"
@@ -678,15 +678,15 @@ tracks:
         title: "The horns come in"
         concepts: ["blues", "chorus", "head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          When does the band arrive? At 0:35. A chorus here is one 12-bar blues, about 19 seconds. The horns fill two of them, to about 1:13. In the first, the bass drops back and leaves gaps; from about 0:50 it walks again.
+          When does the band arrive? At 0:35, for two 12-bar choruses of about 19 seconds each, to about 1:13. In the first, the bass drops back and leaves gaps; from about 0:50 it walks again.
       - id: "gilmore-twelve"
         t: 72.7
         title: "Twelve choruses of tenor"
         concepts: ["chorus", "blues"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How long is the first solo? John Gilmore plays twelve choruses of the blues on tenor (Evensmo 2026, p. 6). That is about three and a half minutes, to near 4:50. The tracked beats hold exactly twelve choruses from 1:13.
       - id: "ra-behind"
@@ -694,7 +694,7 @@ tracks:
         title: "The keyboard behind the tenor"
         concepts: ["comping", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who answers the soloist? Sun Ra's keyboard comes in behind Gilmore in short stretches, then drops out again. Here, from 3:00 to about 3:26, it stays. One reviewer hears Ra keeping up a running dialogue during the others' solos (Planer, n.d.).
       - id: "brighter-horn"
@@ -702,7 +702,7 @@ tracks:
         title: "A brighter horn takes over"
         concepts: ["chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Who follows Gilmore? A brighter horn, from about 4:46, a few bars before the tracked chorus line at 4:54. A reviewer names solos by Hobart Dotson on trumpet and a flautist (Walker, n.d.), so this is most likely Dotson. No source gives the order.
@@ -711,32 +711,32 @@ tracks:
         title: "The horns step aside"
         concepts: ["rhythm-section", "piano-trio"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What is left when the horns stop at 6:34? Keyboard, bass and drums, for a little over a minute. No source lists this solo. The personnel has Sun Ra on celeste here (Campbell 2026), and one reviewer hears his keyboard steering the piece (Planer, n.d.).
+          What is left when the horns stop at 6:34? Keyboard, bass and drums, for about 50 seconds, until a horn line returns near 7:24. No source lists this solo. The personnel has Sun Ra on celeste here (Campbell 2026), and one reviewer hears his keyboard steering the piece (Planer, n.d.).
       - id: "flute-high"
         t: 463.0
         title: "A high, light voice"
         concepts: ["chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Who plays the high line from about 7:43? A flute. A reviewer heard a flute solo here and guessed Marshall Allen (Walker, n.d.). Allen and James Spaulding both double on flute on this date (Campbell 2026).
+          Who plays the high line from about 7:48? Most likely a flute: a reviewer heard a flute solo on this track and guessed Marshall Allen (Walker, n.d.). Allen and James Spaulding both double on flute on this date (Campbell 2026).
       - id: "tempo-creeps"
         t: 530.0
         title: "The beat creeps faster"
         concepts: ["tempo-drift", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Is the band still at its opening speed? No. The beat ran near 150 a minute in the first choruses. In the flute solo it is near 160, and in the bass solo near 168. It slides up a little at a time, with no sudden change.
+          Is the band still at its opening speed? No: the beat ran near 150 a minute in the first choruses, near 160 in the flute solo and near 168 in the bass solo. It slides up a little at a time, with no sudden change.
       - id: "boykins-solo"
         t: 588.6
         title: "Boykins with the drums"
         concepts: ["walking-bass", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is left at 9:49? The bass, with drums only now and then. Boykins solos for about 55 seconds, to 10:44, at a steady beat. A reviewer names him among the soloists (Planer, n.d.).
       - id: "drums-alone"
@@ -744,7 +744,7 @@ tracks:
         title: "Drums alone"
         concepts: ["pulse", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who has the last solo? William Cochran, alone on drums, for about 40 seconds. The beat tracker loses the steady beat here, so the bar grid stops until the horns return.
       - id: "horns-close"
@@ -752,6 +752,6 @@ tracks:
         title: "The horns close it"
         concepts: ["head", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does it end? The horns come back at 11:25 and play to the end. Campbell (2026) names a theme statement here, and notes that the Impulse LP faded it out.

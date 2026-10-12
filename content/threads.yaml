@@ -5,9 +5,26 @@
   title: Who keeps time?
   concept: pulse
   intro: |
-    In 1956 the drummer keeps the beat and the form, even in a solo. Follow the drums across the
-    records, and listen for who holds the time when the drummer stops.
+    Who holds the beat, and the form? Follow the drums and the bass across the records, from
+    Ellington's band in 1940 to a London quartet in 2025, and listen for who keeps the time when
+    the drummer stops.
   clips:
+    - album: never-no-lament
+      track: jack-the-bear
+      start: 0.74
+      end: 31.84
+      label: "Jack the Bear: the bass is the soloist"
+      line: >-
+        Before the drummer, the bass. In 1940 Jimmie Blanton is the soloist, trading short phrases
+        with Ellington's band (Heyman 2019, p. 36). Near 0:09 the horns stop and the bass goes on alone.
+    - album: jazz-at-massey-hall
+      track: embraceable-you
+      start: 44.0
+      end: 98.0
+      label: "Embraceable You: piano and bass carry it"
+      line: >-
+        Toronto, 1953. Behind Powell's ballad the drums go nearly silent from 0:44, and piano and
+        bass carry the beat between them. It holds steady.
     - album: saxophone-colossus
       track: st-thomas
       start: 150
@@ -32,6 +49,14 @@
       line: >-
         Now the drummer steps out. At 2:22 Elvin Jones stops, the piano is already gone, and
         Neidlinger's bass alone holds the beat. It stays steady.
+    - album: kind-of-blue
+      track: so-what
+      start: 233.79
+      end: 316.64
+      label: "So What: Cobb prods Coltrane"
+      line: >-
+        The drummer keeps time and talks back. On Coltrane's bridge in 1959 Jimmy Cobb stops only
+        keeping time and jabs at the snare, prodding the saxophone on (DeVeaux and Giddins 2009, p. 381).
     - album: spiritual-unity
       track: ghosts-first-variation
       start: 40
@@ -40,6 +65,15 @@
       line: >-
         The drums are back, but nobody keeps time. Sunny Murray plays washes and flurries, with no
         ride pattern and no "1". You feel motion, and no tempo to tap.
+    - album: journey-in-satchidananda
+      track: stopover-bombay
+      start: 0.0
+      end: 44.0
+      label: "Stopover Bombay: the bass figure holds"
+      line: >-
+        In 1970 the time comes back, and the bass holds it. Cecil McBee repeats one short figure
+        under everything; Alice Coltrane built four of the album's five tracks on such a figure
+        (Berkman 2010, p. 73).
     - album: ahmed-play-monk
       track: friday-thirteenth
       start: 283
