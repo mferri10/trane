@@ -490,3 +490,199 @@
   - shuffle
   - free shuffle
   short: A swung beat with a long-short bounce on each beat, common in blues and in groove tunes.
+
+- id: shout-chorus
+  name: The shout chorus
+  aliases:
+  - shout chorus
+  - shout-chorus
+  - the shout
+  short: The last, loudest chorus of a big-band arrangement, where the whole band plays together.
+  body: 'Big-band arrangers often save the full band for the end. The shout chorus is that last chorus: brass and
+    saxophones together, loud, on short repeated figures. It works as the climax of a piece that has no improvised
+    solo to build one.'
+  listen: Hear the last chorus of Harlem Air-Shaft open quietly, then the whole band arrive for its last eight bars.
+  clip:
+    album: never-no-lament
+    track: harlem-air-shaft
+    start: 135.12
+    end: 178.0
+    label: 'Harlem Air-Shaft: from hush to shout'
+
+- id: plunger-mute
+  name: Plunger mute
+  tier: term
+  aliases:
+  - plunger mute
+  - plunger-muted
+  - muted plunger
+  - plunger
+  short: A rubber sink plunger held over the bell of a trumpet or trombone, opened and closed to make the horn sound
+    like a voice saying "wah".
+
+- id: modulation
+  name: Modulation
+  tier: term
+  aliases:
+  - modulation
+  - modulations
+  - modulates
+  - change of key
+  short: 'A move from one key to another inside a piece: the home note shifts, and the tune sounds as if it has
+    stepped onto new ground.'
+
+- id: pedal-point
+  name: Pedal point
+  aliases:
+  - pedal point
+  - pedal points
+  - pedal tone
+  - pedal tones
+  short: One low note held or repeated while the harmony above it moves or stands still.
+  body: A pedal point is a bass note that stays put. The chords above it may change, so they rub against it, or
+    the music may sit on one chord over it. Either way the ground stops moving, and the music waits over it. Intros,
+    endings and whole stretches of modal jazz sit on a pedal.
+  listen: 'Hear the low note under the opening bars: it does not move while the drums and horns work above it.'
+  clip:
+    album: never-no-lament
+    track: ko-ko
+    start: 0.73
+    end: 12.97
+    label: 'Ko-Ko: the intro over Carney''s pedal point'
+
+- id: call-and-response
+  name: Call and response
+  aliases:
+  - call and response
+  - call-and-response
+  - calls and answers
+  - answers the band
+  short: One voice states a phrase and another answers it, back and forth.
+  body: Call and response comes from work songs, church and the blues. In a big band a soloist calls and a section
+    answers, or the whole band calls and a single player answers in the gap. The form keeps counting under the exchange.
+    It differs from trading, where soloists take turns at equal length.
+  listen: Hear the band play a phrase and stop, and the bass alone fill the space, three times in one chorus.
+  clip:
+    album: never-no-lament
+    track: ko-ko
+    start: 103.48
+    end: 121.64
+    label: 'Ko-Ko: Blanton answers the band'
+
+- id: ritornello
+  name: Ritornello
+  tier: term
+  aliases:
+  - ritornello
+  - ritornellos
+  short: A short passage that returns between the larger sections of a piece and marks the joins between them.
+
+- id: aaba
+  name: AABA song form
+  tier: term
+  aliases:
+  - AABA
+  - 32-bar song form
+  - song form
+  short: 'A 32-bar chorus in four eight-bar parts: a melody, its repeat, a contrasting bridge, then the melody again.'
+
+- id: mute
+  name: Mute
+  tier: term
+  aliases:
+  - the mute
+  - a mute
+  - muted trumpet
+  short: A cup or plunger held in or over the bell of a trumpet or trombone. It makes the sound smaller, buzzier
+    or vocal.
+
+- id: soli
+  name: The soli
+  aliases:
+  - soli
+  - sax soli
+  - saxophone soli
+  - section soli
+  short: A whole section of a big band playing one melodic line in harmony, as if it were one soloist.
+  body: In a soli the saxophones, or the trumpets, move together in close harmony on a line shaped like an improvised
+    solo. One player leads; the others follow a step or two below. It sounds like a solo with five voices. Arrangers
+    use it to put a soloist's way of phrasing into the written part.
+  listen: Hear the five saxophones of Cotton Tail move as one, for a full 32-bar chorus.
+  clip:
+    album: never-no-lament
+    track: cotton-tail
+    start: 124.73
+    end: 156.04
+    label: 'Cotton Tail: the sax soli'
+
+- id: stride
+  name: Stride piano
+  tier: term
+  aliases:
+  - stride piano
+  - stride
+  short: A piano style where the left hand leaps between a low bass note and a chord in the middle, beat by beat,
+    while the right hand plays the line.
+
+- id: pizzicato
+  name: Pizzicato
+  tier: term
+  aliases:
+  - pizzicato
+  - plucked bass
+  short: Playing a string instrument by plucking the strings with the fingers instead of bowing them.
+
+- id: harmon-mute
+  name: Harmon mute
+  tier: term
+  aliases:
+  - Harmon mute
+  - Harmon-muted
+  short: A metal mute pushed into the bell of a trumpet. It makes the sound thin, buzzy and close.
+
+- id: unison
+  name: Unison
+  tier: term
+  aliases:
+  - in unison
+  - unison
+  short: Several instruments playing the same line together, with no harmony between them.
+
+- id: glissando
+  name: Glissando
+  tier: term
+  aliases:
+  - glissando
+  - glissandos
+  short: A slide from one pitch to another through all the pitches between, in place of a step.
+
+- id: coda
+  name: Coda
+  tier: term
+  aliases:
+  - coda
+  - the coda
+  short: A closing passage after the last chorus, added to end the piece.
+
+- id: dynamics
+  name: Dynamics
+  aliases:
+  - dynamics
+  - diminuendo
+  - crescendo
+  short: Loud and soft as a way to shape a performance.
+  body: 'Dynamics are the changes between loud and soft. A **diminuendo** gets gradually softer; a **crescendo**
+    gets gradually louder.
+
+
+    In a jazz performance the volume is often the clearest map of its shape: a drop marks a new section, a long
+    loud stretch builds to a peak, a fade signals the end. A solo drummer has no harmony and no melody line to mark
+    sections, so loud and soft carry much of the form.'
+  listen: 'Follow the waveform under the player: where it narrows, the music is getting softer; where it swells,
+    louder.'
+  clip:
+    album: jazz-at-massey-hall
+    track: drum-conversation
+    start: 108.0
+    end: 135.0
+    label: 'Drum Conversation: near silence, then full force'
