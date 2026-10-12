@@ -1011,3 +1011,74 @@
   aliases:
   - oud
   short: A short-necked, fretless lute with a round body, plucked with a pick. It is central to Arabic music.
+
+- id: minor-blues
+  name: minor blues
+  tier: term
+  aliases:
+  - minor blues
+  short: A twelve-bar blues in a minor key. The home chord is minor, and so is the chord it moves to in bar 5.
+
+- id: varilength-chorus
+  name: Choruses of varying length
+  aliases:
+  - varilength choruses
+  - choruses of varying length
+  short: The soloist keeps playing in choruses, but each chorus can be longer or shorter than the last.
+  body: Bebop solos run in choruses of a fixed length, set by the tune. Coleman kept the habit of the chorus but
+    let its length change from one to the next (Litweiler 1984, p. 37). With no chords set under the solo, the chorus
+    is marked by the soloist's phrases and the band's response, not by a bar count.
+  listen: On Peace, Coleman's solo swings at a steady tempo with no chords set; the chorus seams are not fixed in
+    length.
+  clip:
+    album: shape-of-jazz-to-come
+    track: peace
+    start: 89.0
+    end: 150.0
+    label: Coleman's solo on Peace
+
+- id: cell
+  name: Cell
+  tier: term
+  aliases:
+  - cell motive
+  - motivic cell
+  short: A tiny figure of two or three notes that a soloist repeats, turns and varies to build a whole solo.
+  why: 'Litweiler 1984, p. 38 names cell motives in Coleman''s Eventually, Free and Mind and Time: the idea returns
+    on Change of the Century and later Coleman records. Link it from note three-note-seed once it exists.'
+
+- id: coleman-theme
+  name: Coleman theme
+  aliases:
+  - Coleman theme
+  short: A theme built from contrasting passages in different rhythms and tempos, joined end to end.
+  body: 'Jost describes a type of Ornette Coleman composition built from contrasting ideas: a jumping off-beat line,
+    a slow lament, hectic fast runs. The theme''s form does not carry into the solos; the soloist chooses among
+    its moods (Jost 1974, pp. 57-58). Jost reports that musicians came to call this a Coleman theme, and that imitations
+    usually resemble Congeniality (Jost 1974, p. 57).'
+  listen: In Congeniality the fast lines break off into held notes, a slow passage and a pause, four times in under
+    a minute.
+  clip:
+    album: shape-of-jazz-to-come
+    track: congeniality
+    start: 0.0
+    end: 53.0
+    label: 'Congeniality: the theme'
+
+- id: vocal-tone
+  name: Vocal tone
+  aliases:
+  - vocal tone
+  - vocalized tone
+  - human vocal sound
+  short: A horn sound bent, overblown and shaded so that it speaks or cries like a voice.
+  body: 'Some players change the sound of a single note, not only its pitch: more breath, false fingerings, a loose
+    embouchure. Coleman called it giving his music a human vocal sound, against the clean tone of West Coast jazz
+    (Jost 1974, p. 53). For him the same note should sound different in a sad piece and a calm one (p. 53).'
+  listen: 'The start of Coleman''s solo on Chronology: rough edges, notes pushed and bent.'
+  clip:
+    album: shape-of-jazz-to-come
+    track: chronology
+    start: 162.75
+    end: 185.0
+    label: Coleman's solo opens

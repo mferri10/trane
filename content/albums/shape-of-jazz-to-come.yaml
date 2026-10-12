@@ -28,27 +28,528 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-- title: Lonely Woman
-  id: lonely-woman
-  file: 01 - Ornette Coleman - Lonely Woman.mp3
-  duration: 302.0
-- title: Eventually
-  id: eventually
-  file: 02 - Ornette Coleman - Eventually.mp3
-  duration: 262.7
-- title: Peace
-  id: peace
-  file: 03 - Ornette Coleman - Peace.mp3
-  duration: 544.4
-- title: Focus On Sanity
-  id: focus-on-sanity
-  file: 04 - Ornette Coleman - Focus On Sanity.mp3
-  duration: 412.1
-- title: Congeniality
-  id: congeniality
-  file: 05 - Ornette Coleman - Congeniality.mp3
-  duration: 408.1
-- title: Chronology
-  id: chronology
-  file: 06 - Ornette Coleman - Chronology.mp3
-  duration: 363.2
+  - title: "Lonely Woman"
+    id: "lonely-woman"
+    file: "01 - Ornette Coleman - Lonely Woman.mp3"
+    duration: 302.0
+    summary: "A slow, crying melody over a fast cymbal and slow bass double stops: two speeds at once, with most of the track given to the tune itself."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "literature", name: "Intro: bass double stops, fast cymbal", key: "D minor"}
+      - {id: "form-head", kind: "free", start: 18.0, source: "literature", name: "Theme (loose AABA: A 0:18, A 0:43, B 1:08, A 1:20)"}
+      - {id: "form-solo", kind: "free", start: 106.0, source: "literature", name: "Coleman (one chorus of indeterminate length, ABA': A 1:46, B 2:21, A 2:33)"}
+      - {id: "form-head-out", kind: "free", start: 174.0, source: "literature", name: "Theme out (A 2:54, A 3:17, B 3:41, A 3:53)"}
+      - {id: "form-coda", kind: "free", start: 259.0, source: "literature", name: "Coda"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Haden and Higgins", kind: "bass", source: "analysis"}
+      - {id: "head", start: 18.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "coleman", start: 106.0, label: "Coleman", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 174.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "coda", start: 259.0, label: "Coda", kind: "head", source: "analysis"}
+      - {id: "bass-out", start: 270.0, label: "Bass to the end", kind: "bass", source: "analysis"}
+    notes:
+      - id: "two-speeds"
+        t: 0.0
+        title: "Two speeds before the tune"
+        concepts: ["rhythm-section", "pulse", "pedal-point"]
+        source: "literature"
+        checked: false
+        text: |
+          How many speeds can one band play at once? Here, two. Haden plays slow double stops on bass, and at about 0:07 Higgins switches to a fast cymbal (DeVeaux and Giddins 2009, p. 414). Litweiler (1984, p. 37) hears the theme's mood come from this unsettled setting.
+      - id: "slow-tune-floats"
+        t: 18.0
+        title: "A slow tune floats on top"
+        concepts: ["head", "aaba", "rubato"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the melody put its beat? Not where the cymbal does. Coleman and Cherry play the slow theme in octaves, floating above the fast drums (DeVeaux and Giddins 2009, p. 414). The plan is a song form, AABA (Cogswell 1989, p. 47). The second A starts at about 0:43.
+      - id: "bridge-drums-forward"
+        t: 68.0
+        title: "The bridge pulls the drums forward"
+        concepts: ["bridge", "riff", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          What changes in the middle of the theme? The horn repeats a riff-like phrase while the line behind it creeps upward (DeVeaux and Giddins 2009, p. 414). The drums come forward: their stem stays loud from 1:08 to about 1:22, longer than anywhere else in the first theme. Vickery and James (2016, p. 55) hear horns and drums in different meters here.
+      - id: "solo-no-changes"
+        t: 106.0
+        title: "One horn, no chord changes"
+        concepts: ["changes", "chorus", "irregular-form"]
+        source: "literature"
+        checked: false
+        text: |
+          What does Coleman solo over? No chord progression. From 1:46 he plays alone in front, one chorus of no set length (DeVeaux and Giddins 2009, p. 414). The solo keeps its own A-B-A plan, not the theme's AABA (Cogswell 1989, p. 47). It sounds like a passage between two statements of the tune (DeVeaux and Giddins 2009, p. 413).
+      - id: "swing-in-reserve"
+        t: 128.0
+        title: "Swing with no bar lines"
+        concepts: ["swing-feel", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          Can music with no downbeats still swing? DeVeaux hears it swing most at 2:01 to 2:21. At about 2:08 Coleman pushes harder, and a band member shouts (DeVeaux and Giddins 2009, pp. 413-414). The pulse curve agrees: from about 2:12 to 2:22 the beat is among its steadiest in the track.
+      - id: "theme-again"
+        t: 174.0
+        title: "The tune returns, drums louder"
+        concepts: ["head", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          What is this track mostly made of? The tune. Both horns return to it in octaves at 2:54 (DeVeaux and Giddins 2009, p. 415). Most of the recording is the melody, not the solo (p. 413). This time Higgins stays in the foreground: the drum stem is loud under the A sections too, from 2:54 to about 3:28.
+      - id: "coda-bass-goes-on"
+        t: 259.0
+        title: "The bass keeps climbing"
+        concepts: ["pedal-point", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          How does a tune with no chord changes end? At 4:19 the horns wail together, then Coleman holds a long last note (DeVeaux and Giddins 2009, p. 415). Haden keeps his double stops going, climbing until the drums stop. The bass leads alone from about 4:40 to the end.
+  - title: "Eventually"
+    id: "eventually"
+    file: "02 - Ornette Coleman - Eventually.mp3"
+    duration: 262.7
+    summary: "A bebop-shaped theme at a breakneck tempo with an improvised bridge, whose rising three-note figure becomes the seed of Coleman's solo."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Theme: A A B A, the bridge improvised (each part about 6 s)"}
+      - {id: "form-solos", kind: "free", start: 23.4, source: "literature", name: "Solos: no chorus grid, phrasing free of 2- and 4-bar units"}
+      - {id: "form-theme-out", kind: "free", start: 233.3, source: "analysis", name: "Theme out: A A B A"}
+    sections:
+      - {id: "theme-in", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "coleman", start: 23.4, label: "Coleman", kind: "sax", source: "analysis"}
+      - {id: "cherry", start: 140.0, label: "Cherry", kind: "sax", source: "analysis"}
+      - {id: "theme-out", start: 233.3, label: "Theme", kind: "head", source: "analysis"}
+    notes:
+      - id: "no-piano-full-speed"
+        t: 0.0
+        title: "Bebop speed, no piano"
+        concepts: ["head", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What takes the piano's place? Nothing. The horns state the theme alone, and bass and drums join at about 0:03. The tempo is a fast bebop one (Rush 2012), and only bass and drums hold it.
+      - id: "made-up-bridge"
+        t: 11.8
+        title: "The bridge is made up"
+        concepts: ["bridge", "thematic-improvisation"]
+        source: "literature"
+        checked: false
+        text: |
+          Is all of the theme written? Not the middle. The tune runs A, A, bridge, A, and the bridge is improvised (Litweiler 1984, p. 38). Coleman fills it with a rising three-note figure, played ten times (p. 38). The horn sound thins here, then the last A comes back at about 0:17.
+      - id: "three-note-seed"
+        t: 23.4
+        title: "The solo grows from three notes"
+        concepts: ["thematic-improvisation", "bridge"]
+        source: "literature"
+        checked: false
+        text: |
+          Where do Coleman's phrases begin? Often on the figure from the bridge. Litweiler hears that rising three-note cell become the motive of the whole solo, most often at the start of a phrase (Litweiler 1984, p. 38). Later the three stabbing notes are turned downward (p. 38).
+      - id: "alto-alone"
+        t: 47.3
+        title: "Left alone at full speed"
+        concepts: ["rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens when the bass stops? For about six seconds Haden drops out and the drums go almost silent, so the alto plays on alone. Litweiler hears Haden's suspensions isolate the alto in this solo (Litweiler 1984, p. 38). The bass and drums return at about 0:53.
+      - id: "baton-passes"
+        t: 140.0
+        title: "The other horn takes over"
+        concepts: ["rhythm-section", "pocket-trumpet"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who has the solo now? The bass drops out at about 2:17, the drums keep time alone, and a horn comes back with a different sound. It is most likely Cherry on pocket trumpet, taking over from Coleman; no source times the hand-off. Haden returns at about 2:25.
+      - id: "theme-again"
+        t: 233.3
+        title: "The tune comes round again"
+        concepts: ["head", "bridge"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the theme return as it began? The plan is the same: A, A, bridge, A, each about six seconds long. This time Haden drops out for a moment in each of the first two A's, at about 3:54 and 4:00.
+      - id: "loose-ending"
+        t: 250.0
+        title: "Holding on to the end"
+        concepts: ["pulse", "swing-feel"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the band hold this tempo to the last bar? Only just. In the last A the beat loosens and the time wobbles. The horns cut off together at about 4:17.
+  - title: "Peace"
+    id: "peace"
+    file: "03 - Ornette Coleman - Peace.mp3"
+    duration: 544.4
+    summary: "A stop-start theme with a lone bass interlude for its bridge, then long solos by Coleman and Cherry over a relaxed swing with no chords set, then the theme again."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Peace (head)"}
+      - {id: "form-solos", kind: "free", start: 89.0, source: "analysis", name: "Solos (choruses of varying length, not anchored)"}
+      - {id: "form-head-out", kind: "free", start: 432.6, source: "analysis", name: "Peace (head out)"}
+    sections:
+      - {id: "head-in", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "haden-interlude", start: 51.0, label: "Haden alone (bowed)", kind: "bass", source: "analysis"}
+      - {id: "head-a3", start: 72.5, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "coleman", start: 89.0, label: "Coleman", kind: "sax", source: "analysis"}
+      - {id: "cherry", start: 255.0, label: "Cherry", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 432.6, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "haden-interlude-out", start: 481.5, label: "Haden alone", kind: "bass", source: "analysis"}
+      - {id: "head-last", start: 503.0, label: "Theme", kind: "head", source: "analysis"}
+    notes:
+      - id: "stop-start-theme"
+        t: 0.0
+        title: "A theme that stops and starts"
+        concepts: ["head", "irregular-form"]
+        source: "literature"
+        checked: false
+        text: |
+          Does the theme keep one speed? It swings for a few bars, then the horns slow into ballad bars with the drums out, then it swings again (Rush 2012). Fletcher (2024) hears these stop-start turns inside each A section of the tune.
+      - id: "haden-bridge"
+        t: 51.0
+        title: "Haden alone, with the bow"
+        concepts: ["arco", "bridge", "interlude"]
+        source: "literature"
+        checked: false
+        text: |
+          Where did the horns go? At 0:51 they stop, and Haden plays alone for about twenty seconds. Fletcher (2024) takes this bowed interlude as the tune's bridge, the B between the A sections. Rush (2012) hears it as closer to classical bowing than to other jazz bassists.
+      - id: "first-strain-returns"
+        t: 72.5
+        title: "The first strain comes back"
+        concepts: ["head", "aaba"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What follows the bass? At about 1:13 the horns bring back the strain heard from 0:24, swing a few bars, then slow down again. With the bass interlude as the bridge, the theme runs A A B A (Fletcher 2024).
+      - id: "choruses-no-chords"
+        t: 89.0
+        title: "Choruses, but no chords"
+        concepts: ["changes", "chorus", "varilength-chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          What holds Coleman's solo together with no chords set? A transcription of it, from 1:29 to 4:15, finds no chord changes (Jazzomat Research Project, n.d.). Bass and drums swing at about 125 beats a minute. Litweiler (1984, p. 37) still hears choruses here, each of a different length.
+      - id: "cymbals-drop"
+        t: 226.0
+        title: "The drums drop away"
+        concepts: ["space", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What is missing at about 3:46? For some ten seconds the drums go almost silent and the bass thins out under Coleman. Then Higgins comes back in, and the swing carries on.
+      - id: "cherry-in"
+        t: 255.0
+        title: "Cherry takes over"
+        concepts: ["pocket-trumpet", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          Who plays now? Coleman's solo ends at 4:15 (Jazzomat Research Project, n.d.), and Cherry follows on pocket trumpet. The bass and drums keep the same swing under him. Like Coleman, he can follow the theme's feeling instead of chords (Williams 1959).
+      - id: "drums-out-cherry"
+        t: 310.0
+        title: "Higgins lays out"
+        concepts: ["space", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who keeps the time when the drums stop? From about 5:10 Higgins plays almost nothing for fifteen seconds, and the bass grows thin. The beat loosens, then the bass steadies it before the drums return near 5:26.
+      - id: "off-the-beat"
+        t: 390.0
+        title: "Off the beat, then back"
+        concepts: ["rubato", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Does the band follow when the soloist leaves the beat? At about 6:30 the bass and drums nearly stop and the beat dissolves. This may be the passage Fletcher (2024) describes: Cherry offers to leave the pulse, and Haden brings the tempo back. The bass returns first, near 6:40, the drums at about 6:53.
+      - id: "theme-again"
+        t: 432.6
+        title: "The theme again"
+        concepts: ["head"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this the same theme? Its notes match the opening closely, so the head out starts at 7:13. A few seconds later the horns slow into the ballad bars without the drums, as at the start.
+      - id: "bass-alone-again"
+        t: 481.5
+        title: "The bass interlude returns"
+        concepts: ["bridge", "interlude"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the bridge this time? At 8:01 the horns stop again, and Haden plays alone for about twenty seconds. It falls in the same place in the theme as his interlude at 0:51.
+      - id: "last-strain"
+        t: 503.0
+        title: "The horns finish without bass"
+        concepts: ["head", "space"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How does it end? At about 8:23 the horns bring back the first strain once more. In the last seconds, from about 8:49, the bass stops, and the horns end over light drums.
+  - title: "Focus On Sanity"
+    id: "focus-on-sanity"
+    file: "04 - Ornette Coleman - Focus On Sanity.mp3"
+    duration: 412.1
+    summary: "A piece in changing tempos: a fast unison burst, Haden alone and then in an eight-bar groove, alto and cornet solos in two different grooves with composed interludes between, a drum solo, and a short ensemble ending."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Opening theme (fast unison)"}
+      - {id: "form-haden-free", kind: "free", start: 13.5, source: "analysis", name: "Haden alone, pulse without metre"}
+      - {id: "form-haden", kind: "chorus", start: 31.78, anchor: 31.78, anchorBy: "downbeat", source: "analysis", name: "Eight-bar cycle (Haden, then Higgins)", bars: 8, rows: [4, 4], beatsPerBar: 4}
+      - {id: "form-interlude1", kind: "free", start: 124.42, source: "analysis", name: "Interlude"}
+      - {id: "form-coleman", kind: "free", start: 148.4, source: "analysis", name: "Coleman"}
+      - {id: "form-interlude2", kind: "free", start: 208.5, source: "analysis", approx: true, name: "Interlude (probable)"}
+      - {id: "form-cherry", kind: "free", start: 223.5, source: "analysis", name: "Cherry"}
+      - {id: "form-interlude3", kind: "free", start: 316.0, source: "analysis", approx: true, name: "Interlude after Cherry"}
+      - {id: "form-higgins", kind: "free", start: 331.5, source: "analysis", name: "Higgins"}
+      - {id: "form-out", kind: "free", start: 394.5, source: "analysis", name: "Ending ensemble"}
+    sections:
+      - {id: "sec-intro", start: 0.0, label: "Unison opening", kind: "head", source: "analysis"}
+      - {id: "sec-haden", start: 13.5, label: "Haden", kind: "bass", source: "analysis"}
+      - {id: "sec-interlude1", start: 124.4, label: "Interlude", kind: "head", source: "analysis"}
+      - {id: "sec-coleman", start: 148.4, label: "Coleman", kind: "sax", source: "analysis"}
+      - {id: "sec-interlude2", start: 208.5, label: "Interlude", kind: "head", source: "analysis"}
+      - {id: "sec-cherry", start: 223.5, label: "Cherry", kind: "sax", source: "analysis"}
+      - {id: "sec-interlude3", start: 316.0, label: "Interlude", kind: "head", source: "analysis"}
+      - {id: "sec-higgins", start: 331.5, label: "Higgins", kind: "drums", source: "analysis"}
+      - {id: "sec-out", start: 394.5, label: "Ending", kind: "head", source: "analysis"}
+    notes:
+      - id: "unison-burst"
+        t: 2.0
+        title: "A bebop burst in unison"
+        concepts: ["head", "unison"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is this a theme or a burst? Alto and cornet race through short phrases together, with gaps between them, for about ten seconds. The beat never settles: the steadiness curve stays low. Fletcher hears Charlie Parker's "Koko" behind this opening (Fletcher 2023).
+      - id: "bass-alone"
+        t: 13.5
+        title: "Haden alone, no steady beat"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What holds the music together when only the bass plays? Haden is alone here, and the steadiness curve stays near zero for about 25 seconds. Fletcher hears a country-blues opening with a pulse but no metre (Fletcher 2023). Litweiler hears the piece's unrest begin in this bass solo (Litweiler 1984, p. 37).
+      - id: "higgins-joins"
+        t: 45.9
+        title: "The drums arrive on the cycle"
+        concepts: ["chorus", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          When does Higgins come in? Eight bars after Haden's beat settles. From about 0:32 the tracked beats run evenly, and Higgins enters 32 beats later, at the top of an eight-bar cycle. Fletcher hears the same entry, and an eight-bar form that holds through the bass, alto and cornet solos (Fletcher 2023).
+      - id: "horns-on-top"
+        t: 124.4
+        title: "The horns land on the top"
+        concepts: ["interlude", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where do the horns come back? Right where a new eight-bar cycle would start: six cycles after Higgins came in. They enter soft and out of time, then break into a loud, fast passage at about 2:19. Fletcher hears each interlude land at the top of the form (Fletcher 2023).
+      - id: "coleman-tempo"
+        t: 148.4
+        title: "Coleman, at twice the speed"
+        concepts: ["pulse", "double-time"]
+        source: "analysis"
+        checked: false
+        text: |
+          How fast is the beat now? Coleman's alto takes over, and the tracked beat jumps to about 300 a minute, twice the speed under Haden. The evidence cannot say whether the band doubles the tempo or plays a double-time feel over the old one. The steadiness curve rises and falls through the solo.
+      - id: "coleman-breaks"
+        t: 178.0
+        title: "A solo that keeps breaking off"
+        concepts: ["thematic-improvisation", "dynamics"]
+        source: "literature"
+        checked: false
+        text: |
+          Does this solo grow from one idea? Litweiler hears the opposite: here Coleman sets aside the development of a motif and chooses discontinuity (Litweiler 1984, p. 38). The evidence shows the swings: within half a minute, loudness jumps between about 0.3 and 0.5, and steadiness between near zero and 0.9.
+      - id: "cherry-groove"
+        t: 223.5
+        title: "Cherry finds a steadier groove"
+        concepts: ["pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the groove change with the soloist? After a short stop, Cherry's cornet takes over, and the beat settles: the steadiness curve stays above 0.75 for most of the next minute, at about 150 to 167 beats a minute. Rush hears the alto and trumpet solos in two different grooves (Rush 2012, p. 2).
+      - id: "silver-interlude"
+        t: 316.0
+        title: "A written passage after the cornet"
+        concepts: ["interlude"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What follows Cherry's solo? A composed interlude of about fifteen seconds, where the steadiness curve drops to near zero. Fletcher hears it as a passage that would fit a Horace Silver record of the same years, with a twist at its end (Fletcher 2023).
+      - id: "higgins-alone"
+        t: 331.5
+        title: "Higgins alone, out of time"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left when the bass stops? Only Higgins: from about 5:33 the bass drops out for a minute and the drums carry everything. No steady beat shows; the steadiness curve stays near zero. The You Will Hear It hosts single out this drum solo near the end (You Will Hear It 2026).
+      - id: "ending"
+        t: 394.5
+        title: "A short, loud ending"
+        concepts: ["head", "coda"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the piece close? The horns and bass come back together at about 6:34, loud, for about thirteen seconds. The last sound is one long held horn tone that fades by about 6:47.
+  - title: "Congeniality"
+    id: "congeniality"
+    file: "05 - Ornette Coleman - Congeniality.mp3"
+    duration: 408.1
+    summary: "A theme that keeps switching between fast lines and slow, held passages, then two swinging solos, Coleman's and Cherry's, with no chord changes under them."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", checked: false, name: "Theme: A-B1-A-B2 (Jost)"}
+      - {id: "form-solos", kind: "free", start: 53.0, source: "analysis", checked: false, name: "Solos: swing, no chorus"}
+      - {id: "form-headout", kind: "free", start: 344.0, source: "analysis", checked: false, name: "Theme"}
+    sections:
+      - {id: "head", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "coleman", start: 53.0, label: "Coleman", kind: "sax", source: "analysis"}
+      - {id: "cherry", start: 219.5, label: "Cherry", kind: "sax", source: "analysis"}
+      - {id: "headout", start: 344.0, label: "Theme", kind: "head", source: "analysis"}
+    notes:
+      - id: "moods"
+        t: 0.0
+        title: "One theme, several moods"
+        concepts: ["coleman-theme", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          How many moods can one theme hold? Jost hears a jumping off-beat line, then a slow lament in thirds with long notes, then hectic fast runs, one after the other (Jost 1974, p. 58). The soloists later choose among these moods.
+      - id: "lament"
+        t: 3.5
+        title: "The beat stops for a lament"
+        concepts: ["rubato", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the beat when the line slows down? The horns hold long notes over Haden's bass and the drums fall away. Then a pause, and the fast lines start again. The slow passage comes four times before the solo (Hallenbeck 2023, p. 117).
+      - id: "swing-no-chords"
+        t: 53.0
+        title: "Swing with no chords"
+        concepts: ["swing-feel", "changes", "thematic-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          What holds a solo together with no piano and no chord changes? Bass and drums settle into a steady swing near 230 beats a minute. Coleman follows the theme's feeling, pitch and rhythm, not a chord sequence (Williams 1959).
+      - id: "beat-off"
+        t: 183.0
+        title: "A phrase one beat off"
+        concepts: ["pulse", "swing-feel"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Can a phrase start on the wrong beat on purpose? About here, Schuller's transcription has Coleman begin a phrase one beat off from the bass and drums, and Schuller thought it might be deliberate (Hallenbeck 2023, p. 129). The beat steadiness falls soon after.
+      - id: "cherry-in"
+        t: 219.5
+        title: "Cherry takes over mid-phrase"
+        concepts: ["thematic-improvisation"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does one solo end and the next begin? Cherry comes in on a held note in the last bar of Coleman's solo, so the two overlap (Cogswell 1989, p. 59). Litweiler hears Cherry often starting from Coleman's final phrases (Litweiler 1984, p. 46).
+      - id: "drums-out"
+        t: 285.5
+        title: "Higgins steps out"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who keeps the time when the drums stop? For about six seconds Higgins drops out and Haden's bass carries the beat on its own. The beat stays steady, then the drums come back in.
+      - id: "theme-back"
+        t: 344.0
+        title: "The theme comes back whole"
+        concepts: ["head", "coleman-theme"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the theme come back the same? The fast lines, held notes, slow passages and pauses return in the same order and timing as at the start. Then, after the last pause, a short burst, and the track stops.
+  - title: "Chronology"
+    id: "chronology"
+    file: "06 - Ornette Coleman - Chronology.mp3"
+    duration: 363.2
+    summary: "A bebop-shaped AABA tune whose 32 bars keep counting under two solos with no chord changes, Cherry's and then Coleman's, while Haden's walking bass hints at rhythm changes."
+    form:
+      # evidence: chroma self-similarity (authoring session): the 0.3-30 s theme repeats at offset 324.8 (2 s windows 0-30 s all align at 322.5-326.9, best 324.8); first A at 0.3 matches the last A at 23.1, so A sections of about 7.6 s; drums lane out 15.2-20.5 = bridge at about 15.5 (digest rows 16-22 no drums). Jost 1974, p. 51 and Fletcher 2024: 32-bar AABA. barTimes are interpolated evenly (0.9525 s) between 0.3 and 30.8, not tracked.
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.3, anchorBy: "repeat", source: "analysis", approx: true, name: "Chronology theme (AABA)", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [0.3, 1.25, 2.21, 3.16, 4.11, 5.06, 6.01, 6.97, 7.92, 8.87, 9.83, 10.78, 11.73, 12.68, 13.64, 14.59, 15.54, 16.49, 17.45, 18.4, 19.35, 20.3, 21.26, 22.21, 23.16, 24.11, 25.07, 26.02, 26.97, 27.92, 28.88, 29.83]}
+      # evidence: bar 1 = end of the head-in repeat (30.7-30.8, curves boundary 30.0, digest row 30 drums only); librosa beat track on the bass+drums stems (start_bpm 233, tightness 400): 1151 beats from 30.8 to 325.1 = 8.99 choruses of 128 beats; beats per 20 s rise 76 -> 80 (about 229 -> 240 bpm); the 9th chorus ends at 325.5, 0.4 s from the head-out repeat at 325.1. Fletcher 2024: both solos follow a 32-bar structure; Jost 1974, p. 51: AABA kept as a metrical frame, no harmonic differentiation. Digest tempo column reads 231 throughout (beat_this, no drift).
+      - {id: "form-cherry", kind: "chorus", start: 30.8, anchor: 30.8, anchorBy: "repeat", source: "analysis", name: "Solos on the 32-bar AABA, no chord changes", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4, barTimes: [30.8, 31.85, 32.9, 33.95, 34.98, 36.05, 37.11, 38.1, 39.13, 40.19, 41.25, 42.31, 43.34, 44.4, 45.46, 46.49, 47.5, 48.47, 49.48, 50.54, 51.56, 52.6, 53.63, 54.66, 55.7, 56.74, 57.77, 58.83, 59.87, 60.91, 61.93, 62.95, 63.99, 65.03, 66.08, 67.14, 68.19, 69.25, 70.31, 71.34, 72.38, 73.41, 74.43, 75.46, 76.51, 77.55, 78.59, 79.61, 80.63, 81.68, 82.71, 83.73, 84.75, 85.8, 86.83, 87.85, 88.87, 89.91, 90.94, 91.97, 93.01, 94.05, 95.07, 96.11, 97.13, 98.15, 99.17, 100.22, 101.25, 102.3, 103.36, 104.4, 105.43, 106.46, 107.51, 108.54, 109.57, 110.61, 111.64, 112.69, 113.71, 114.74, 115.8, 116.82, 117.85, 118.87, 119.9, 120.92, 121.94, 122.96, 123.99, 125.02, 126.04, 127.07, 128.1, 129.13, 130.16, 131.18, 132.21, 133.25, 134.27, 135.3, 136.32, 137.35, 138.36, 139.38, 140.4, 141.41, 142.42, 143.41, 144.42, 145.43, 146.44, 147.45, 148.46, 149.47, 150.5, 151.51, 152.53, 153.55, 154.58, 155.6, 156.63, 157.65, 158.67, 159.7, 160.72, 161.75]}
+      # evidence: chorus 5 of the solo grid (4 x 128 beats after 30.8); horn-stem timbre (MFCC, centroid, flatness of other+guitar+vocals) has its strongest single change point at 161.75 (plateau 152-172); Fletcher 2024: Cherry first, then Coleman.
+      - {id: "form-coleman", kind: "chorus", start: 162.75, anchor: 162.75, anchorBy: "repeat", source: "analysis", barTimes: [162.75, 163.79, 164.84, 165.88, 166.93, 167.96, 169.01, 170.05, 171.1, 172.13, 173.19, 174.23, 175.26, 176.3, 177.34, 178.39, 179.42, 180.45, 181.49, 182.53, 183.57, 184.62, 185.67, 186.69, 187.73, 188.77, 189.79, 190.8, 191.82, 192.85, 193.88, 194.91, 195.93, 196.96, 197.98, 199.0, 200.02, 201.04, 202.06, 203.1, 204.12, 205.11, 206.14, 207.16, 208.17, 209.19, 210.2, 211.21, 212.23, 213.26, 214.3, 215.33, 216.35, 217.37, 218.4, 219.42, 220.42, 221.45, 222.47, 223.49, 224.5, 225.51, 226.52, 227.52, 228.52, 229.54, 230.56, 231.58, 232.61, 233.6, 234.59, 235.59, 236.6, 237.6, 238.61, 239.62, 240.63, 241.64, 242.65, 243.65, 244.65, 245.66, 246.65, 247.68, 248.69, 249.67, 250.68, 251.7, 252.73, 253.75, 254.77, 255.79, 256.78, 257.79, 258.82, 259.83, 260.84, 261.86, 262.88, 263.89, 264.92, 265.93, 266.94, 267.95, 268.96, 269.96, 270.99, 272.01, 273.02, 274.04, 275.04, 276.05, 277.05, 278.07, 279.09, 280.11, 281.16, 282.18, 283.2, 284.21, 285.22, 286.24, 287.24, 288.25, 289.26, 290.27, 291.27, 292.25, 293.24, 294.25, 295.25, 296.26, 297.27, 298.3, 299.31, 300.33, 301.33, 302.35, 303.35, 304.37, 305.38, 306.39, 307.37, 308.36, 309.34, 310.33, 311.36, 312.35, 313.34, 314.33, 315.34, 316.33, 317.34, 318.36, 319.38, 320.4, 321.42, 322.46, 323.48, 324.48]}
+      # evidence: chroma repeat of 0.3-30 s at 325.1 (template 0.3-16.9 best match 325.1, score 0.36; 8.6 s template matches 333.3); drums lane out 340.5-346.5 as on the head-in bridge (digest rows 340-346 no drums); barTimes = head-in barTimes + 324.8 (interpolated).
+      - {id: "form-head-out", kind: "chorus", start: 325.1, anchor: 325.1, anchorBy: "repeat", source: "analysis", name: "Chronology theme (AABA)", barTimes: [325.1, 326.05, 327.01, 327.96, 328.91, 329.86, 330.81, 331.77, 332.72, 333.67, 334.63, 335.58, 336.53, 337.48, 338.44, 339.39, 340.34, 341.29, 342.25, 343.2, 344.15, 345.1, 346.06, 347.01, 347.96, 348.91, 349.87, 350.82, 351.77, 352.72, 353.68, 354.63]}
+      # evidence: sheet 330-360: one sustained horn tone from about 355.3 to 360 with harmonics, bass lane off after 354; digest 356-360 energy 0.37 -> 0.19, tempo column blank from 358.
+      - {id: "form-end", kind: "rubato", start: 355.6, source: "analysis", name: "Last note held"}
+    sections:
+      - {id: "head", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "cherry", start: 30.8, label: "Cherry", kind: "sax", source: "analysis"}
+      - {id: "coleman", start: 162.75, label: "Coleman", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 325.1, label: "Theme", kind: "head", source: "analysis"}
+    notes:
+      - id: "bebop-on-paper"
+        t: 0.3
+        title: "A bebop tune, on paper"
+        concepts: ["head", "aaba", "unison"]
+        source: "literature"
+        checked: false
+        text: |
+          What makes this sound like bebop? Coleman and Cherry play a fast theme in unison, in a 32-bar AABA song form, and the title echoes Anthropology (Fletcher 2024). The same theme comes back at about 5:25.
+      - id: "bridge-gap"
+        t: 15.5
+        title: "Higgins steps out for the bridge"
+        concepts: ["bridge", "aaba", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the band mark the bridge? At about 0:15 the drums drop out for a few seconds, while the horns and the bass go on. The closing theme does the same at about 5:40.
+      - id: "cherry-alone"
+        t: 31.0
+        title: "Cherry starts nearly alone"
+        concepts: ["rhythm-section", "pocket-trumpet", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who keeps time when the first solo starts? Almost no one. Cherry solos first (Fletcher 2024), and from about 0:36 the bass is gone and the drums stay soft. For some twelve seconds the horn plays on its own.
+      - id: "haden-walks"
+        t: 48.5
+        title: "Haden walks back in"
+        concepts: ["walking-bass", "rhythm-changes", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          What is the bass walking through? Haden comes back at about 0:48 and walks on from there. Nobody plays the chord changes, but his line stays close to rhythm changes (Fletcher 2024). The changes are implied, not played.
+      - id: "bass-gap"
+        t: 96.5
+        title: "A hole at the top"
+        concepts: ["chorus", "walking-bass"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens as Cherry's third chorus begins? At about 1:36 Haden stops for a few seconds. He picks up the walk again at about 1:42.
+      - id: "coleman-tone"
+        t: 162.75
+        title: "Coleman's tone cracks open"
+        concepts: ["vocal-tone"]
+        source: "literature"
+        checked: false
+        text: |
+          What happens to the saxophone sound? Coleman takes over at about 2:43. Rush (2012, p. 2) hears in the start of this solo the sound later called free-jazz saxophone: overblown on purpose, natural intonation, angular, unpredictable phrases. Coleman plays five choruses to Cherry's four.
+      - id: "bridge-without-chords"
+        t: 195.9
+        title: "A bridge without chords"
+        concepts: ["tonal-centre", "bridge", "aaba"]
+        source: "literature"
+        checked: false
+        text: |
+          How can a bridge sound like a bridge with no chords? In Coleman's second chorus, from about 3:16, no eight-bar part moves through chords; each rests on a tonal centre (Jost 1974, p. 51). On the bridge, from about 3:32, he shifts to a secondary centre, apart from the A sections around it.
+      - id: "theme-returns"
+        t: 325.1
+        title: "Right back on the theme"
+        concepts: ["head", "aaba", "chorus"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the form come out after nine solo choruses? Right on the theme, at about 5:25. Both solos keep the 32-bar length (Fletcher 2024), so the head drops in on time. It ends on one long held note from about 5:55.
