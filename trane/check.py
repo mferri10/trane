@@ -44,6 +44,8 @@ def _items(track: dict) -> list:
 def _times(track: dict):
     for n in track["notes"]:
         yield f"note {n['id']} t", n.get("t")
+        for r in _motif_ranges(n):
+            yield f"note {n['id']} motif range", r[-1]
     for s in track["sections"]:
         yield f"section {s['id']} start", s.get("start")
         yield f"section {s['id']} end", s.get("end")
@@ -52,6 +54,34 @@ def _times(track: dict):
         yield f"form span {s['id']} anchor", s.get("anchor")
         for x in s.get("barTimes") or []:
             yield f"form span {s['id']} bar time", x
+
+
+def _motif_ranges(note: dict) -> list:
+    m = note.get("motif")
+    return [r for r in (m.get("ranges") or []) if isinstance(r, list) and len(r) == 2] if isinstance(m, dict) else []
+
+
+def check_motif(where: str, note: dict, out: list) -> None:
+    """A motif is {label, ranges}: one [start, end] pair per statement or return, in time order."""
+    m = note["motif"]
+    w = f"{where}: note {note['id']} motif"
+    if not isinstance(m, dict) or set(m) - {"label", "ranges"}:
+        out.append(f"{w}: must be a map with label and ranges only")
+        return
+    if not isinstance(m.get("label"), str) or not m["label"].strip():
+        out.append(f"{w}: needs a label")
+    rs = m.get("ranges")
+    if not isinstance(rs, list) or len(rs) < 2:
+        out.append(f"{w}: needs at least two ranges (the motif and one return)")
+        return
+    if len(_motif_ranges(note)) != len(rs) or not all(isinstance(x, (int, float)) for r in rs for x in r):
+        out.append(f"{w}: each range is [start, end] in seconds")
+        return
+    for a, b in rs:
+        if not 0 <= a < b:
+            out.append(f"{w}: range [{a}, {b}] does not run forward")
+    if any(q[0] < p[1] for p, q in zip(rs, rs[1:])):
+        out.append(f"{w}: ranges must be in time order and must not overlap")
 
 
 def check_form(where: str, spans: list, out: list) -> None:
@@ -109,6 +139,8 @@ def check_albums(albums, concept_ids, out):
                 out.append(f"{where}: duplicate item id {d!r} (notes, sections and form spans share one override key space)")
             check_form(where, t["form"], out)
             for n in t["notes"]:
+                if "motif" in n:
+                    check_motif(where, n, out)
                 for c in n.get("concepts", []):
                     if c not in concept_ids:
                         out.append(f"{where}: note {n['id']} names unknown concept {c!r}")

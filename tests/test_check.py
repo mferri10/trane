@@ -266,3 +266,30 @@ def test_thread_runs_in_recording_order(clean):
     edit(clean, "albums/beta.yaml", '    file: "01 only.mp3"\n', '    file: "01 only.mp3"\n    notes:\n      - {id: n, t: 5, title: N}\n')
     (clean / "content" / "threads.yaml").write_text(THREAD.replace("clips:\n", "clips:\n    - {album: beta, track: only, start: 0, end: 10, label: Later, line: First.}\n"))
     assert check.problems() == ["thread t: clip 2 (alpha, 1960) comes before the clip above it in time"]
+
+
+def test_motif_passes(clean):
+    edit(clean, "albums/alpha.yaml", "title: Late}", "title: Late, motif: {label: Cell, ranges: [[10, 11.5], [40, 41]]}}")
+    assert check.problems() == []
+
+
+@pytest.mark.parametrize(
+    "motif, expected",
+    [
+        ("{label: Cell, ranges: [[10, 11]]}", "needs at least two ranges (the motif and one return)"),
+        ("{ranges: [[10, 11], [20, 21]]}", "needs a label"),
+        ("{label: Cell, ranges: [[10, 11], [20, 21]], start: 3}", "must be a map with label and ranges only"),
+        ("{label: Cell, ranges: [[10, 11], [20]]}", "each range is [start, end] in seconds"),
+        ("{label: Cell, ranges: [[10, 11], [21, 20]]}", "range [21, 20] does not run forward"),
+        ("{label: Cell, ranges: [[20, 21], [10, 11]]}", "ranges must be in time order and must not overlap"),
+        ("{label: Cell, ranges: [[10, 21], [20, 22]]}", "ranges must be in time order and must not overlap"),
+    ],
+)
+def test_motif_problem(clean, motif, expected):
+    edit(clean, "albums/alpha.yaml", "title: Late}", f"title: Late, motif: {motif}}}")
+    assert f"alpha/side-one: note late motif: {expected}" in check.problems()
+
+
+def test_motif_range_outside_track(clean):
+    edit(clean, "albums/alpha.yaml", "title: Late}", "title: Late, motif: {label: Cell, ranges: [[10, 11], [90, 120]]}}")
+    assert "alpha/side-one: note late motif range 120 is outside the track (0–100.0 s)" in check.problems()
