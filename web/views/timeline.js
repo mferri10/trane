@@ -29,16 +29,20 @@ export function sequence(records, eras) {
   return [...marks, ...stops].sort((a, b) => a.year - b.year || (a.kind === "era" ? -1 : 1));
 }
 
+// The classic's cover and title are the one real link to the stop. The cell itself is not an anchor:
+// the canon text holds time links, and an <a> inside an <a> makes the parser split the cell into pieces.
 function recordCard(r, side, classic) {
   if (!r) return `<div class="tl-rec tl-none"><span>no cousin chosen yet</span></div>`;
   const off = r.state === "not_owned";
   const annotated = r.state && !["owned", "not_owned"].includes(r.state);
   const when = side === "avant" ? `${r.year} · ${gap(r.year - classic.year)}` : `${r.year}`;
+  const href = side === "classic" ? `#/stop/${classic.id}` : "";
+  const link = (html) => (href ? `<a class="tl-open" href="${href}">${html}</a>` : html);
   return `<div class="tl-rec${off ? " off" : ""}" data-side="${side}">
-    <img class="tl-cover" src="/api/cover/${r.id}" alt="" loading="lazy" title="${esc(`${r.artist}, ${r.title} (${r.year})`)}">
+    ${link(`<img class="tl-cover" src="/api/cover/${r.id}" alt="${esc(side === "classic" ? `${r.title}, ${r.year}` : "")}" loading="lazy" title="${esc(`${r.artist}, ${r.title} (${r.year})`)}">`)}
     <div class="tl-meta">
       <div class="tl-by">${esc(r.artist)}</div>
-      <div class="tl-title">${esc(r.title)}${r.heard ? ' <span class="tl-heard" title="Heard">●</span>' : ""}</div>
+      <div class="tl-title">${link(esc(r.title))}${r.heard ? ' <span class="tl-heard" title="Heard">●</span>' : ""}</div>
       <div class="tl-when num">${when}${annotated ? ' · <span class="tl-ann">annotated</span>' : ""}</div>
       ${r.canon ? `<p class="tl-canon">${inline(r.canon)}</p>` : ""}
       ${off ? `<p class="tl-why">${inline(r.why)}</p><p class="tl-folder">Not on the drive. Folder: <code>${esc(folderHint(r))}</code></p>` : ""}
@@ -48,11 +52,11 @@ function recordCard(r, side, classic) {
 
 function stopCell(s) {
   const c = s.classic;
-  return `<a class="tl-cell tl-stop" id="tl-${c.id}" data-at="${c.id}" href="#/stop/${c.id}" aria-label="${esc(`${c.title}, ${c.year}`)}">
+  return `<div class="tl-cell tl-stop" id="tl-${c.id}" data-at="${c.id}">
     ${recordCard(c, "classic", c)}
     <div class="tl-axis"><span class="num">${c.year}</span></div>
     ${recordCard(s.cousin, "avant", c)}
-  </a>`;
+  </div>`;
 }
 
 function listHTML(items) {
@@ -201,7 +205,11 @@ export async function timelineView() {
     }
     const stop = e.target.closest(".tl-stop");
     if (stop && mode === "map") { e.preventDefault(); return setMode("strip", stop.dataset.at); }
-    if (stop) remember(stop.dataset.at);
+    if (stop) {
+      remember(stop.dataset.at);
+      // A tap on the cell, outside its link and its play buttons, opens the stop too.
+      if (!e.target.closest("a, button")) location.hash = `#/stop/${stop.dataset.at}`;
+    }
   });
 
   return () => { clearTimeout(t); window.removeEventListener("resize", fit); if (mode === "strip") remember(); else save({ mode, at: prev?.at, y: window.scrollY }); };

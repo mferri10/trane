@@ -73,7 +73,10 @@ button { font: inherit; color: inherit; }
 /* strip mode: one stop per phone screen, the axis runs through the middle of every cell */
 .tl[data-mode="strip"] .tl-cell { height: max(520px, calc(100svh - var(--bar-h, 0px) - 64px)); padding: 12px 16px 16px;
   background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 2px no-repeat; }
-.tl[data-mode="strip"] .tl-stop { width: 100vw; display: grid; grid-template-rows: 1fr 0 1fr; row-gap: 22px; text-decoration: none; }
+.tl-stop { cursor: pointer; }
+.tl-open { color: inherit; text-decoration: none; }
+.tl-open:has(.tl-cover) { display: block; }
+.tl[data-mode="strip"] .tl-stop { width: 100vw; display: grid; grid-template-rows: 1fr 0 1fr; row-gap: 22px; }
 @media (min-width: 680px) { .tl[data-mode="strip"] .tl-stop { width: 400px; } }
 .tl-axis { display: flex; align-items: center; height: 0; }
 .tl-axis span { background: var(--bg); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; font-size: 15px; font-weight: 500; }
@@ -111,9 +114,9 @@ button { font: inherit; color: inherit; }
 .tl[data-mode="map"] .tl-strip { flex-wrap: wrap; overflow: visible; scroll-snap-type: none; gap: 14px 0; padding: 6px 16px 8px; align-items: flex-start; max-width: 1280px; margin: 0 auto; }
 .tl[data-mode="map"] .tl-stop { margin-right: 8px; }
 .tl[data-mode="map"] .tl-intro, .tl[data-mode="map"] .tl-end, .tl[data-mode="map"] .tl-meta, .tl[data-mode="map"] .tl-axis { display: none; }
-.tl[data-mode="map"] .tl-stop { width: var(--cov, 96px); display: grid; gap: 4px; text-decoration: none; }
+.tl[data-mode="map"] .tl-stop { width: var(--cov, 96px); display: grid; gap: 4px; }
 .tl[data-mode="map"] .tl-rec { display: block; }
-.tl[data-mode="map"] .tl-none { aspect-ratio: 1; min-height: 0; font-size: 0; }
+.tl[data-mode="map"] .tl-none { aspect-ratio: 1; min-height: 0; font-size: 9px; letter-spacing: .04em; text-align: center; padding: 4px; overflow: hidden; }
 .tl[data-mode="map"] .tl-stop:hover .tl-cover { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tl[data-mode="map"] .tl-era { width: 2px; align-self: stretch; background: var(--rule); margin: 0 14px 0 0; }
 .tl[data-mode="map"] .tl-era-in { display: none; }

@@ -368,6 +368,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 ### Timeline
 
 - `views/timeline.js` renders `#/` from `GET /api/timeline`. A stop is one classic. Its cousin sits under it, with its year and the gap in years. A classic without a cousin shows a dashed slot: "no cousin chosen yet". `also` records are not on the timeline.
+- A stop cell is a `<div>`, never an `<a>`: its canon text holds time links, and an anchor inside an anchor makes the parser split the cell into pieces (trane-a28). The classic's cover and title are the real link (`.tl-open`). In strip mode a tap anywhere else in the cell, outside a link or a play button, opens the stop too.
 - Eras sit before the first stop of their span. An era shows its years, title and `short`. "More" expands `body`, `places`, `people` and `sources` in place. A list item is a string, or an object with `name` (or `label`, `title`), `url` (or `link`) and `note`.
 - The intro cell sits before everything when `intro` is not empty. The question cell sits at the right end: "Why does this sound like this?", with a button that scrolls to the first stop.
 - Two modes on one DOM, set by `data-mode` on `.tl`:
