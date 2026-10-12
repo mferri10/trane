@@ -107,7 +107,9 @@ The first wave (trane-a10, 12 October 2026) gave every note a `confidence` (high
 
 The label does not predict a fix: a "high" note fails as often as a "mid" one. Asking for the label still helped, since notes written without it failed more often. So the checker reads every note, not only the low ones. A literature note fails less often than one built on the digest alone.
 
-The 61 fixes fall into five kinds. A fix can have more than one kind.
+Over the whole wave (eleven albums, 619 notes) the checker fixed 175 notes (28%). By label: high 51 of 158 (32%), mid 55 of 221 (25%), low 11 of 30 (37%), no label 58 of 210 (28%). The label still does not predict a fix.
+
+The 61 fixes on the first three albums fall into five kinds. A fix can have more than one kind.
 
 | Fault | About | Example |
 |---|---|---|
