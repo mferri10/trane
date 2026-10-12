@@ -192,7 +192,7 @@ Every quote in the app is found, verbatim, in a source text stored on this machi
 - `ingest <source-id> <file>`: a PDF (`pypdf`, with `[page N]` marks), an EPUB, an HTML or a text file.
 - The text goes to `data/sources/<id>.txt`, the origin to `<id>.json`.
 - `verify [file]` tests one file in `content/literature/`, or all of them (`intro` and `eras` too).
-- `find <source-id> <quote>` and `verify` match after normalisation: lower case, no accents, every run of non-word characters as one space, words joined across a line-end hyphen. `...` or `…` in a quote skips ahead in the text; the parts must appear in order.
+- `find <source-id> <quote>` and `verify` match after normalisation: lower case, no accents, no soft hyphens (U+00AD), every run of non-word characters as one space. Fallback passes join words across a line-end hyphen (`improvi-⏎sation`, `inten -⏎sity`) and drop the space a PDF puts after a ligature (`ﬁ rst`, `Th e`). The ligature fold applies to the quote and the text alike, so a real "Sufi poetry" still matches. `...` or `…` in a quote skips ahead in the text; the parts must appear in order. A quote never needs a soft hyphen.
 - A stored text is **thin** when it has under 50 words, or under 20 words per `[page N]` on average (a scan without a text layer, a login wall, an empty page). `ingest` and `fetch` refuse a thin text and exit 1; `--force` stores it anyway. A thin text counts as absent: its quotes are not tested, and `wanted` lists it with `(thin: N words)`.
 - `wanted` lists the sources without a usable stored text, with the ISBN or DOI of each that has one. It is the fetch list.
 

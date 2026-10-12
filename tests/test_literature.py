@@ -70,6 +70,36 @@ def test_find_joins_line_end_hyphens_and_accents():
     assert sources.find("thematic improvisation by André", "the- \nmatic improvi-\nsation by Andre") is not None
 
 
+def test_find_joins_a_spaced_line_end_hyphen():
+    assert sources.find("each chorus builds in intensity", "each chorus builds in inten -\nsity . Ko-Ko") is not None
+
+
+def test_find_drops_soft_hyphens():
+    text = "the recording, techni\u00adcally, is perfect, as im\u00ad\nprovised as ever"
+    assert sources.find("the recording, technically, is perfect", text) is not None
+    assert sources.find("as improvised as ever", text) is not None
+    assert sources.find("techni\u00adcally, is perfect", text) is not None
+
+
+@pytest.mark.parametrize("quote", ["The first chorus", "the first chorus"])
+def test_find_folds_ligature_splits(quote):
+    assert sources.find(quote, "Th e ﬁ rst chorus, then the fi nal one") is not None
+    assert sources.find("the final one", "Th e ﬁ rst chorus, then the fi nal one") is not None
+
+
+def test_find_folds_ligature_splits_beside_a_real_space():
+    assert sources.find("Sufi poetry and the first chorus", "Suﬁ poetry and the ﬁ rst chorus") is not None
+    assert sources.find("Sufi poetry", "Suﬁ poetry") is not None
+
+
+def test_find_folds_the_same_on_both_sides():
+    assert sources.find("for their support. The staff in the library", "for their support. Th e staff   in the\nlibrary") is not None
+
+
+def test_find_ligature_fold_still_rejects():
+    assert sources.find("the second chorus", "Th e ﬁ rst chorus") is None
+
+
 def test_find_keeps_a_real_hyphen_at_a_line_end():
     assert sources.find("a major-key calypso theme", "Ghosts, a major-\nkey calypso theme, was") is not None
 

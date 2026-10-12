@@ -101,23 +101,32 @@ def to_text(data: bytes, name: str = "") -> str:
 ELLIPSIS = re.compile(r"\s*(?:\.\s?\.\s?\.|…)\s*")
 
 
-def norm(s: str, join: bool = False) -> str:
-    """Lower case, no accents, every run of non-word characters as one space.
+SOFT_HYPHEN = re.compile("\u00ad\\s*")
+LIGATURE_SPLIT = re.compile(r"(?<=Th|ff|fi|fl)\s+(?=[a-z])")
+
+
+def norm(s: str, join: bool = False, fold: bool = False) -> str:
+    """Lower case, no accents, no soft hyphens, every run of non-word characters as one space.
 
     `join` joins words split by a hyphen at a line end ("improvi-\\nsation"). A real hyphen at a
     line end ("major-\\nkey") needs the plain form, so `find` tries both.
+    `fold` drops the space a PDF puts after a ligature ("ﬁ rst", "Th e"). It also joins a real
+    "Sufi poetry", so `find` tries it last, on the quote and the text alike.
     """
+    s = SOFT_HYPHEN.sub("", s)
     s = unicodedata.normalize("NFKD", s)
+    if fold:
+        s = LIGATURE_SPLIT.sub("", s)
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
     if join:
-        s = re.sub(r"(\w)-[ \t]*\n\s*(\w)", r"\1\2", s)
+        s = re.sub(r"(\w)(?:-[ \t]*| -)\n\s*(\w)", r"\1\2", s)
     s = re.sub(r"[^\w]+", " ", s)
     return s.strip()
 
 
-def _find_in(quote: str, hay: str):
+def _find_in(quote: str, hay: str, fold: bool):
     pos, first = 0, None
-    for part in (norm(p) for p in ELLIPSIS.split(quote)):
+    for part in (norm(p, fold=fold) for p in ELLIPSIS.split(quote)):
         if not part:
             continue
         i = hay.find(part, pos)
@@ -129,9 +138,9 @@ def _find_in(quote: str, hay: str):
 
 
 def _locate(quote: str, text: str):
-    for join in (False, True):
-        hay = norm(text, join)
-        i = _find_in(quote, hay)
+    for fold, join in ((False, False), (False, True), (True, False), (True, True)):
+        hay = norm(text, join, fold)
+        i = _find_in(quote, hay, fold)
         if i is not None:
             return i, hay
     return None, ""
