@@ -36,19 +36,12 @@ tracks:
     duration: 1525.0
     summary: "Twenty-five minutes of one tune: the band gallops, halves the time, drops out and slows to a medium blues while the rhythm changes come and go."
     form:
-      # evidence: digest 0.0–28.0: active horn only (piano lane 16–24), tempo empty 0–22, pulse 0.00–0.51; bass enters 30.0
       - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Horns alone"}
-      # evidence: nearest tracked downbeat to the bass entry (30.34); tempo 333 in 221 of 224 rows 30–476; bars from facts (32-bar AABA rhythm changes). Chorus check fails: 30.34→478.02 is 447.7 s = 19.43 choruses of 23.04 s; pulse below 0.4 in 169 of 224 rows, so the grid will drift
       - {id: "form-fast", kind: "chorus", start: 30.34, anchor: 30.34, anchorBy: "downbeat", source: "analysis", approx: true, name: "Oleo (rhythm changes)", key: "B-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
-      # evidence: tempo 333→167 at 498; 176/333 alternate 586–732; drums absent 712–896; bass lead 832–862; tempo 231 at 864–898; no stable chorus length
       - {id: "form-switch", kind: "free", start: 498.34, source: "analysis", name: "Half-time and fast in turn; drums out; bass alone"}
-      # evidence: lead drums 908–1024; drums the only active lane 920–962; pulse 0.95–1.00 only at 926–940; near-silence 1050–1064
       - {id: "form-drums", kind: "free", start: 908.18, source: "analysis", name: "Drum solo"}
-      # evidence: horns back 1078; tempo 300 under horn+bass 1100–1160 (drums out 1104–1158); tempo falls 1194–1276
       - {id: "form-return", kind: "free", start: 1078.72, source: "analysis", name: "Horns return; bass gallops, then the tempo comes apart"}
-      # evidence: tempo 120–125 every row 1280–1396, 100–107 every row 1400–1482; steady pulse only in patches (0.96–1.00 at 1292–1308, 1326–1332, 1360–1364, 1428–1436); a blues per Litweiler 1984 p. 127 and Nisenson 2000 p. 159, but no chorus length measured, so no grid
       - {id: "form-medium", kind: "free", start: 1278.0, source: "analysis", name: "Medium tempo (blues feel), then slower"}
-      # evidence: nearest tracked downbeat to the tempo jump (1486.26); tempo 333 at 1494–1508; only about one chorus (23 s) before the tempo breaks at 1510; whether this is the head is not shown
       - {id: "form-out", kind: "chorus", start: 1486.26, anchor: 1486.26, anchorBy: "downbeat", source: "analysis", approx: true, name: "Oleo (fast again)", key: "B-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
     sections:
       - {id: "intro", start: 0.0, label: "Horns alone", kind: "head", source: "analysis"}
@@ -468,3 +461,63 @@ tracks:
     id: "you-are-my-lucky-star"
     file: "04 You Are My Lucky Star.mp3"
     duration: 226.2
+    summary: "A short studio take: the horns play over a beat that comes and goes, the band thins to what is probably a bass solo and then a drum solo, and the horns return."
+    form:
+      # evidence: digest 8.0–22.0: pulse 0.00–0.02 in every row; horn active every row 12–28; facts give no form or bars, so no grid
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Horns, loose time"}
+      # evidence: nearest tracked downbeat 28.16; pulse 0.82–0.92 at 28–34, bass active every row 30–54; tempo column 214–231 throughout. Facts give no bars, so no chorus span. Tracked beats 30→66: 136, 66→104.5: 140 (about 34–35 bars of 4), a fit for 32-bar choruses but unanchored
+      - {id: "form-horns", kind: "free", start: 28.16, source: "analysis", name: "Horns over bass"}
+      # evidence: sheet 90–120: high partials vanish at about 104.5; horn lane holds 0–4 low notes per row 104–136 (A2–G3); pulse 1.00 every row 100–124; curve boundary 108.0; nearest downbeat 104.28; 132 tracked beats 104.28→140.48 (33 bars of 4)
+      - {id: "form-bass", kind: "free", start: 104.28, source: "analysis", approx: true, name: "Bass solo (probably)"}
+      # evidence: curve boundary 140.0, nearest downbeat 140.48; lead drums every row 142–170; drums the only active lane 140–146, 154–160, 164–170; tempo 231→120–125 by 158, pulse 0.14–0.17 at 164–168
+      - {id: "form-drums", kind: "free", start: 140.48, source: "analysis", name: "Drum solo"}
+      # evidence: curve boundary 172.0, nearest downbeat 171.32; lead horn every row 172–220; pulse below 0.5 every row 176–198; tempo column blank from 212; 124 tracked beats 172→208 (31 bars of 4)
+      - {id: "form-out", kind: "free", start: 171.32, source: "analysis", name: "Horns return"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Horns, loose time", kind: "head", source: "analysis"}
+      - {id: "horns", start: 28.0, label: "Horns + bass", kind: "sax", source: "analysis"}
+      - {id: "grimes", start: 104.0, label: "Bass solo?", kind: "bass", source: "analysis", approx: true}
+      - {id: "higgins", start: 140.0, label: "Higgins", kind: "drums", source: "analysis"}
+      - {id: "out", start: 172.0, label: "Horns return", kind: "head", source: "analysis"}
+    notes:
+      - id: "no-beat-yet"
+        t: 0.0
+        title: "No steady beat yet"
+        concepts: ["pulse", "rubato"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the beat at the start? From 0:08 to 0:23 the pulse column reads 0.00–0.02, so the tracker finds no steady beat. The horn lane is active in every row from 0:12 to 0:29. The bass lane is active only from 0:08 to 0:13.
+      - id: "time-arrives"
+        t: 28.0
+        title: "The bass brings a beat"
+        concepts: ["pulse", "rhythm-section", "out"]
+        source: "literature"
+        checked: false
+        text: |
+          When does the band find a beat? From 0:28 the pulse column reads 0.82–0.92 for four rows, and the bass lane is active in every row from 0:30 to 0:55. From 0:38 to 0:47 the pulse loosens again to 0.37–0.48. Nisenson (2000, p. 160) hears most solos on these three studio tracks nearly abandon the chord structure.
+      - id: "top-drops-away"
+        t: 104.0
+        title: "The high end drops away"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who has the floor at about 1:44? On the sheet the high frequencies fall away, and the horn lane shows at most four low notes per row, often none. That fits a bass solo filed in the horn lane, probably Henry Grimes, but the stems cannot confirm it. The pulse column reads 1.00 in every row from 1:40 to 2:05.
+      - id: "higgins-alone"
+        t: 140.0
+        title: "Higgins on his own"
+        concepts: ["melodic-drumming", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          Who plays now? The drum lane leads every row from 2:22 to 2:51, and it is the only active lane at 2:20–2:27, 2:34–2:41 and 2:44–2:51. The tempo column falls from 214–231 to 120–125 by 2:38, and the pulse column drops to 0.14–0.17 at 2:44–2:49. Nisenson (2000, p. 161) notes that Higgins solos on a couple of these studio pieces.
+      - id: "horns-return"
+        t: 172.0
+        title: "Loudest, but no steady beat"
+        concepts: ["dynamics", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Do the horns come back to a steady time? From 2:52 the horn lane leads again in every row. Energy climbs to 0.82 at 3:16–3:19, the highest on the track, yet the pulse column stays below 0.5 in every row from 2:56 to 3:19. Whether this is the theme again, the evidence cannot say.
