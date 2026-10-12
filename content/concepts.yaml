@@ -897,3 +897,91 @@
   - celesta
   short: A small keyboard whose hammers strike metal bars, giving a bell-like tone. Sun Ra plays it on several 1950s
     Saturn records.
+
+- id: drone
+  name: Drone
+  aliases:
+  - drone
+  - drones
+  - droning
+  short: One sound held under the whole piece, so the music never leaves its home note.
+  body: 'A drone is a sound that does not stop: one note, or a note and its fifth, sounded without a break under
+    everything else. Indian music uses the tamboura for it. In jazz a drone replaces the chord changes: the players
+    improvise over one unchanging tonal centre instead of moving through a sequence of chords. Modal jazz opened
+    the door to it (Berkman 2010, p. 53).'
+  listen: Hear the hum under the bass at the start of Journey in Satchidananda. It is still there when the harp
+    and the soprano play, and it is all that is left with the bass at the end.
+  clip:
+    album: journey-in-satchidananda
+    track: journey-in-satchidananda
+    start: 0.5
+    end: 31.0
+    label: 'Journey in Satchidananda: bass ostinato over the tamboura drone'
+
+- id: tamboura
+  name: Tamboura
+  tier: term
+  aliases:
+  - tamboura
+  - tanpura
+  short: An Indian string instrument, tuned in fifths and octaves, that sounds a drone under the music (Berkman
+    2010, p. 72).
+
+- id: ostinato
+  name: Ostinato
+  tier: term
+  aliases:
+  - ostinato
+  - ostinatos
+  short: A short musical phrase repeated without change, usually in the bass, under everything else.
+
+- id: jazz-waltz
+  name: The jazz waltz
+  aliases:
+  - jazz waltz
+  - waltz
+  - waltz time
+  - waltz feel
+  - in 6/8
+  - in 3/4
+  short: Jazz counted in threes instead of fours, in 3/4 or 6/8.
+  body: Most jazz swings in four beats to the bar. A jazz waltz counts in threes. In 3/4 each bar holds three beats;
+    in 6/8 a bar holds two groups of three. The swing stays, but the bass line and the cymbal turn over at a different
+    place, so the music rocks where four-beat jazz walks.
+  listen: 'Hear the opening of All Blues: the bass figure turns over in groups of three, two groups to each bar.'
+  clip:
+    album: kind-of-blue
+    track: all-blues
+    start: 0.46
+    end: 53.02
+    label: 'All Blues: the intro vamp and the first theme in 6/8'
+
+- id: open-form
+  name: Open form
+  aliases:
+  - open form
+  - on cue
+  - open-form
+  short: A form whose sections come in a fixed order but last as long as the soloist wants. The soloist cues each
+    change.
+  body: In a chorus form every section has a fixed length, and the band counts it. In an open form the order of
+    the sections is fixed, but not their length. The soloist stays on a section as long as he likes, then signals
+    the move to the next. The band listens for the cue instead of counting bars.
+  listen: At the end of Davis's first pass on Flamenco Sketches, the bass moves to the new cycle one bar before
+    the piano.
+  clip:
+    album: kind-of-blue
+    track: flamenco-sketches
+    start: 104.7
+    end: 126.42
+    label: 'Flamenco Sketches: the bass cues the next cycle'
+
+- id: phrygian
+  name: Phrygian mode
+  tier: term
+  aliases:
+  - Phrygian
+  - Phrygian mode
+  - Phrygian scale
+  short: 'A minor-sounding scale with a lowered second note: the white keys from E to E. Spanish flamenco leans
+    on it.'

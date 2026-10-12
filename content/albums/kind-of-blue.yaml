@@ -253,19 +253,12 @@ tracks:
     duration: 339.1
     summary: "A ten-bar loop with no clear last bar: Davis plays it slow, Evans and Coltrane run it twice and four times as fast over the same slow beat, and the beat lets go at the end."
     form:
-      # evidence: Tracked beats steady at 1.04–1.14 s (about 56 bpm) from 0.44; four bars of four beats end at 17.82, where the horn lane comes up (digest 16.0) and the bass stem starts the ten-bar pattern. Evans 1959: a 4-measure introduction. The tracker's own downbeats fall every 2 beats in places (meter 2), so the bars are explicit.
       - {id: "form", kind: "chorus", start: 0.0, anchor: 0.44, anchorBy: "downbeat", source: "analysis", name: "Introduction", bars: 4, rows: [4], beatsPerBar: 4, barTimes: [0.44, 4.8, 9.04, 13.44]}
-      # evidence: Bass-stem chroma, beat-synchronous over 17.8–104.9: self-similarity peaks at a lag of 40 tracked beats (0.84; whole track 0.70 against 0.4–0.56 at other lags) = 10 bars of 4. The bass root changes every 4 beats and the 10-root pattern restarts at 17.82 and 61.48 (both tracked downbeats). Horn lane up from digest 16.0 to 104; Davis first in the solo order (Wikipedia, after Kahn).
       - {id: "form-davis", kind: "chorus", start: 17.82, anchor: 17.82, anchorBy: "repeat", source: "analysis", name: "Blue in Green: ten-bar cycle", key: "D Dorian tonic (Barrett 2006, p. 191)", bars: 10, rows: [2, 4, 4], beatsPerBar: 4, chordsNote: "Ten bars that loop with no clear start or end (DeVeaux and Giddins 2009, p. 379). Barrett (2006, p. 193) hears the first two bars as an appendix to an eight-bar frame, with points of rest on bars 3, 5, 7 and 9. Here a chord lasts one bar of four beats.", barTimes: [17.82, 22.32, 26.66, 31.18, 35.46, 39.84, 44.2, 48.54, 52.84, 57.2, 61.48, 65.8, 70.08, 74.4, 78.76, 83.0, 87.36, 91.76, 96.02, 100.42]}
-      # evidence: Beat stays 1.04–1.10 s, but the bass-stem root now changes every 2 tracked beats: self-similarity over 104.9–189.7 peaks at a lag of 20 beats (0.86) instead of 40, and the cycle restarts at 104.88 and 126.28. Two cycles in 42 s. Evans 1959: soloists play the form in augmentation and diminution of time values. Digest 108–146: lead piano, horn off (except bleed rows 124–126).
       - {id: "form-evans", kind: "chorus", start: 104.88, anchor: 104.88, anchorBy: "repeat", source: "analysis", beatsPerBar: 2, barTimes: [104.88, 107.14, 109.28, 111.44, 113.56, 115.72, 117.86, 120.0, 122.08, 124.18, 126.28, 128.42, 130.56, 132.72, 134.82, 136.94, 139.06, 141.18, 143.28, 145.42]}
-      # evidence: Bass-stem roots every 2 tracked beats; the 20-beat cycle restarts at 147.56 and 168.74 (the first pass is blurred in the chroma, the second is clean). Digest 148–190: lead horn, horn active in every row. Coltrane third in the solo order (Wikipedia, after Kahn).
       - {id: "form-coltrane", kind: "chorus", start: 147.56, anchor: 147.56, anchorBy: "repeat", source: "analysis", beatsPerBar: 2, barTimes: [147.56, 149.64, 151.78, 153.84, 155.96, 158.1, 160.22, 162.34, 164.52, 166.6, 168.74, 170.84, 172.88, 174.98, 177.06, 179.14, 181.2, 183.38, 185.52, 187.62]}
-      # evidence: Bass-stem root changes on every tracked beat: self-similarity over 189.7–210.5 peaks at a lag of 10 beats (0.96); the ten-root pattern starts at 189.74 and 200.06. Two cycles in about 21 s, before Davis restarts the slow cycle at 210.52. Digest 192–210: lead piano, piano/bass/drums active, horn off.
       - {id: "form-evans2", kind: "chorus", start: 189.74, anchor: 189.74, anchorBy: "repeat", source: "analysis", beatsPerBar: 1, barTimes: [189.74, 190.78, 191.84, 192.88, 193.92, 194.96, 196.0, 197.02, 198.06, 199.08, 200.06, 201.08, 202.16, 203.22, 204.22, 205.28, 206.3, 207.34, 208.42, 209.46]}
-      # evidence: Bass roots back to one per 4 beats (the first root is held over 210.5–214.7); self-similarity over 210.5–296 peaks at 40 beats (0.91). Cycles start at 210.52 and 252.74; the last bar (291.20) ends at 295.74. Digest 212–298: lead horn.
       - {id: "form-davis2", kind: "chorus", start: 210.52, anchor: 210.52, anchorBy: "repeat", source: "analysis", beatsPerBar: 4, barTimes: [210.52, 214.76, 218.98, 223.26, 227.44, 231.64, 235.8, 240.0, 244.22, 248.52, 252.74, 256.98, 261.14, 265.46, 269.74, 273.96, 278.36, 282.62, 286.92, 291.2]}
-      # evidence: Tracked beat intervals break up after 295.74 (3.14 s gap, then 0.5–2.0 s); digest tempo column jumps 44–120 from 298; pulse 0.0–0.36. Lead piano 300–338, energy falls to 0 by 334. Wikipedia (after Kahn): the piece fades over bowed notes from Chambers.
       - {id: "form-coda", kind: "rubato", start: 295.74, source: "analysis"}
     sections:
       - {id: "intro", start: 0.0, label: "Evans intro", kind: "piano", source: "analysis"}
@@ -344,7 +337,301 @@ tracks:
     id: "all-blues"
     file: "04. All Blues.mp3"
     duration: 695.1
+    summary: "A 12-bar blues in 6/8 over one repeating bass figure, with four bars of vamp between choruses, as Davis, Adderley, Coltrane and Evans take turns and the band grows louder, then quieter."
+    form:
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 0.46, anchorBy: "downbeat", source: "analysis", name: "Intro vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [0.46, 3.12, 5.74, 8.34, 10.92, 13.5, 16.1, 18.68]}
+      - {id: "form-head-1", kind: "chorus", start: 21.3, anchor: 21.3, anchorBy: "downbeat", source: "analysis", name: "All Blues (theme)", key: "G", bars: 12, rows: [4, 4, 4], beatsPerBar: 6, chordsNote: "A 12-bar blues in 6/8 in G (Evans 1959). The bass repeats one figure except in bars 9 and 10, on the V and flat-VI chords, D7 and E-flat 7 (Wikipedia). No chord per bar: the other bars are not checked against a lead sheet.", barTimes: [21.3, 23.94, 26.56, 29.18, 31.84, 34.5, 37.12, 39.76, 42.38, 45.04, 47.7, 50.38]}
+      - {id: "form-vamp-1", kind: "vamp", start: 53.02, anchor: 53.02, anchorBy: "downbeat", source: "analysis", name: "Vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [53.02, 55.7, 58.34, 60.98]}
+      - {id: "form-head-2", kind: "chorus", start: 63.62, anchor: 63.62, anchorBy: "downbeat", source: "analysis", name: "All Blues (theme again)", beatsPerBar: 6, barTimes: [63.62, 66.26, 68.9, 71.52, 74.18, 76.82, 79.44, 82.08, 84.7, 87.38, 90.04, 92.76]}
+      - {id: "form-vamp-2", kind: "vamp", start: 95.38, anchor: 95.38, anchorBy: "downbeat", source: "analysis", name: "Vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [95.38, 98.06, 100.72, 103.38]}
+      - {id: "form-davis", kind: "chorus", start: 106.04, anchor: 106.04, anchorBy: "downbeat", source: "analysis", name: "Davis", beatsPerBar: 6, barTimes: [106.04, 108.68, 111.34, 114.0, 116.64, 119.3, 121.9, 124.5, 127.12, 129.76, 132.38, 134.96, 137.52, 140.12, 142.72, 145.32, 147.88, 150.52, 153.1, 155.7, 158.3, 160.92, 163.54, 166.2, 168.82, 171.44, 174.06, 176.66, 179.26, 181.88, 184.48, 187.1, 189.66, 192.28, 194.88, 197.44, 200.02, 202.66, 205.26, 207.86, 210.44, 213.04, 215.64, 218.2, 220.78, 223.42, 226.04, 228.6]}
+      - {id: "form-vamp-3", kind: "vamp", start: 231.18, anchor: 231.18, anchorBy: "downbeat", source: "analysis", name: "Vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [231.18, 233.76, 236.32, 238.9]}
+      - {id: "form-adderley", kind: "chorus", start: 241.48, anchor: 241.48, anchorBy: "downbeat", source: "analysis", name: "Adderley", beatsPerBar: 6, barTimes: [241.48, 244.08, 246.7, 249.28, 251.88, 254.48, 257.06, 259.66, 262.24, 264.82, 267.38, 269.96, 272.46, 274.96, 277.54, 280.1, 282.64, 285.24, 287.8, 290.36, 292.92, 295.52, 298.08, 300.64, 303.24, 305.82, 308.4, 310.96, 313.5, 316.08, 318.66, 321.2, 323.76, 326.32, 328.88, 331.44, 334.0, 336.56, 339.12, 341.68, 344.24, 346.78, 349.32, 351.86, 354.38, 356.92, 359.52, 362.1]}
+      - {id: "form-vamp-4", kind: "vamp", start: 364.68, anchor: 364.68, anchorBy: "downbeat", source: "analysis", name: "Vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [364.68, 367.26, 369.82, 372.36]}
+      - {id: "form-coltrane", kind: "chorus", start: 374.9, anchor: 374.9, anchorBy: "downbeat", source: "analysis", name: "Coltrane", beatsPerBar: 6, barTimes: [374.9, 377.48, 380.06, 382.64, 385.2, 387.8, 390.36, 392.9, 395.46, 398.0, 400.6, 403.14, 405.66, 408.22, 410.78, 413.32, 415.78, 418.34, 420.9, 423.46, 425.98, 428.54, 431.08, 433.62, 436.18, 438.74, 441.3, 443.84, 446.36, 448.9, 451.46, 454.02, 456.48, 459.02, 461.58, 464.12, 466.66, 469.2, 471.72, 474.26, 476.74, 479.3, 481.82, 484.34, 486.88, 489.4, 491.96, 494.52]}
+      - {id: "form-vamp-5", kind: "vamp", start: 497.08, anchor: 497.08, anchorBy: "downbeat", source: "analysis", name: "Vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [497.08, 499.64, 502.22, 504.78]}
+      - {id: "form-evans", kind: "chorus", start: 507.36, anchor: 507.36, anchorBy: "downbeat", source: "analysis", name: "Evans", beatsPerBar: 6, barTimes: [507.36, 509.92, 512.46, 515.04, 517.56, 520.12, 522.62, 525.16, 527.68, 530.18, 532.7, 535.18, 537.71, 540.24, 542.76, 545.3, 547.83, 550.36, 552.88, 555.44, 557.98, 560.58, 563.16, 565.72]}
+      - {id: "form-vamp-6", kind: "vamp", start: 568.28, anchor: 568.28, anchorBy: "downbeat", source: "analysis", name: "Vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [568.28, 570.88, 573.46, 576.04]}
+      - {id: "form-head-out-1", kind: "chorus", start: 578.64, anchor: 578.64, anchorBy: "downbeat", source: "analysis", name: "All Blues (theme out)", beatsPerBar: 6, barTimes: [578.64, 581.26, 583.84, 586.46, 589.04, 591.68, 594.28, 596.86, 599.44, 602.06, 604.62, 607.24]}
+      - {id: "form-vamp-7", kind: "vamp", start: 609.86, anchor: 609.86, anchorBy: "downbeat", source: "analysis", name: "Vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [609.86, 612.5, 615.08, 617.64]}
+      - {id: "form-head-out-2", kind: "chorus", start: 620.24, anchor: 620.24, anchorBy: "downbeat", source: "analysis", beatsPerBar: 6, barTimes: [620.24, 622.84, 625.44, 628.04, 630.66, 633.26, 635.86, 638.48, 641.02, 643.66, 646.24, 648.84]}
+      - {id: "form-vamp-8", kind: "vamp", start: 651.44, anchor: 651.44, anchorBy: "downbeat", source: "analysis", name: "Vamp", mode: "G Mixolydian (G7)", bars: 4, beatsPerBar: 6, barTimes: [651.44, 654.04, 656.64, 659.24]}
+      - {id: "form-last", kind: "chorus", start: 661.84, anchor: 661.84, anchorBy: "downbeat", source: "analysis", name: "Davis, last chorus", beatsPerBar: 6, barTimes: [661.84, 664.4, 666.96, 669.56, 672.16, 674.72, 677.28, 679.88, 682.48, 685.12, 687.76, 690.4]}
+    sections:
+      - {id: "head", start: 0.0, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "davis", start: 106.04, label: "Davis", kind: "sax", source: "analysis"}
+      - {id: "vamp-1", start: 231.18, label: "Vamp", kind: "piano", source: "analysis"}
+      - {id: "adderley", start: 241.48, label: "Adderley", kind: "sax", source: "analysis"}
+      - {id: "vamp-2", start: 364.68, label: "Vamp", kind: "piano", source: "analysis"}
+      - {id: "coltrane", start: 374.9, label: "Coltrane", kind: "sax", source: "analysis"}
+      - {id: "evans", start: 497.08, label: "Evans", kind: "piano", source: "analysis"}
+      - {id: "head-out", start: 578.64, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "davis-out", start: 661.84, label: "Davis, last word", kind: "sax", source: "analysis"}
+    notes:
+      - id: "blues-in-threes"
+        t: 0.46
+        title: "A blues that sways in threes"
+        concepts: ["jazz-waltz", "blues"]
+        source: "literature"
+        checked: false
+        text: |
+          What kind of time is this? A 12-bar blues in 6/8, so each bar falls into two groups of three (Evans 1959). The band had worked the tune out in 4/4; Davis chose the waltz feel at the session itself (Kahn 2002). The beat analysis counts about 136 beats a minute, in threes.
+      - id: "saxes-bring-vamp"
+        t: 10.92
+        title: "The saxophones bring the vamp"
+        concepts: ["vamp", "riff"]
+        source: "literature"
+        checked: false
+        text: |
+          Who joins after the first four bars? The two saxophones, with the figure that comes back between choruses all through the track (Wikipedia). Barrett traces its rising and falling line to the title track of the album Milestones (Barrett 2006, p. 186). The analysis hears the new layer from about 0:11.
+      - id: "trumpet-over-brushes"
+        t: 21.3
+        title: "The trumpet enters over brushes"
+        concepts: ["head", "brushes", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the theme begin? After eight bars of vamp, Davis enters with the melody while Jimmy Cobb keeps time on brushes (Wikipedia). The theme is one 12-bar chorus. The band plays it twice, with four bars of vamp between, to about 1:35.
+      - id: "bass-lets-go"
+        t: 42.38
+        title: "The bass line lets go"
+        concepts: ["ostinato", "blues", "turnaround"]
+        source: "literature"
+        checked: false
+        text: |
+          What does the bass do all track long? Paul Chambers repeats one figure, and leaves it only in bars 9 and 10 of each chorus, for the V and flat-VI chords (Wikipedia). Here the bass stem moves to D, then E-flat, before the figure comes back. The same break returns in every chorus.
+      - id: "sticks-for-the-solo"
+        t: 106.04
+        title: "Sticks under the first solo"
+        concepts: ["rhythm-section", "brushes", "dynamics"]
+        source: "literature"
+        checked: false
+        text: |
+          What changes when Davis starts to improvise? The drums: Cobb switches from brushes to sticks (Wikipedia), and the drum stem jumps from about a fifth to two thirds of its range. The piano stem rises with it, as Evans comps behind the horns. Davis plays four choruses, to about 3:51.
+      - id: "davis-leaves-room"
+        t: 137.52
+        title: "Davis leaves the bars open"
+        concepts: ["space"]
+        source: "analysis"
+        checked: false
+        text: |
+          How busy is the trumpet line? Sparse. The analysis finds about 1.5 notes a second under Davis, against 2 to 3 under Adderley after him. Wikipedia hears many altered ninths in his solo: notes that rub against the chord (Wikipedia).
+      - id: "piano-holds-vamp"
+        t: 231.18
+        title: "The piano holds the vamp"
+        concepts: ["vamp", "comping"]
+        source: "literature"
+        checked: false
+        text: |
+          Who fills the gap between soloists? Bill Evans, who plays the vamp between solos (Wikipedia). For four bars the horn stem drops out and the piano leads. The same handover comes before Coltrane and before Evans's own solo.
+      - id: "alto-comes-second"
+        t: 241.48
+        title: "The alto comes second"
+        concepts: ["chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          Who solos next? Cannonball Adderley on alto, ahead of Coltrane, unlike on the album's earlier tracks (Wikipedia). His line is busier than Davis's: about 2 to 3 notes a second in the analysis. He plays four choruses, to about 6:05.
+      - id: "piano-steps-out"
+        t: 300.0
+        title: "The piano steps out"
+        concepts: ["strolling", "comping"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          What goes missing in Adderley's third chorus? The piano. From about 5:00 to 5:19 the piano stem falls back, and the alto plays over the drums with little behind it. Then the piano returns for his last chorus.
+      - id: "band-heats-up"
+        t: 374.9
+        title: "The band heats up"
+        concepts: ["dynamics", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes under Coltrane? The whole band grows louder: the energy runs about a third higher than under Adderley, and the drum stem reaches its highest level of the track. Wikipedia hears him build lines from short chromatic cells (Wikipedia). He plays four choruses, to about 8:17.
+      - id: "band-creeps-faster"
+        t: 466.66
+        title: "The band has crept faster"
+        concepts: ["tempo-drift"]
+        source: "analysis"
+        checked: false
+        text: |
+          Has the tempo moved? A little. Each chorus of the theme lasts about 31.7 seconds; by Coltrane's last chorus, about 30.4. That is a slow drift of about four percent over seven minutes, not a new tempo. The theme at the end comes back near 31.2.
+      - id: "evans-speaks-last"
+        t: 507.36
+        title: "Evans speaks last, and quietly"
+        concepts: ["rhythm-section", "dynamics"]
+        source: "literature"
+        checked: false
+        text: |
+          Who closes the solos? Evans, after comping behind every horn (Wikipedia). The horns fall silent, and the energy drops to the lowest of any solo. Wikipedia hears him play a sequence of fourths, mostly on the white keys (Wikipedia). He plays two choruses, to about 9:28.
+      - id: "theme-twice-more"
+        t: 578.64
+        title: "The theme, twice more"
+        concepts: ["head", "brushes"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the band come home? With the theme, twice, four bars of vamp after each (Wikipedia). The analysis matches both choruses to the opening theme. The drum stem falls back to its level under the first theme, near a fifth of its range or less.
+      - id: "davis-delays-end"
+        t: 661.84
+        title: "Davis delays the ending"
+        concepts: ["chorus", "space"]
+        source: "literature"
+        checked: false
+        text: |
+          Is that the end? Not yet. Davis improvises one more chorus, echoing his solo (Wikipedia). The analysis hears it less like the theme than the two choruses before. The horn stops near 11:27, and the sound fades out by about 11:32.
   - title: "Flamenco Sketches"
     id: "flamenco-sketches"
     file: "05. Flamenco Sketches.mp3"
     duration: 567.2
+    summary: "No theme, just five scales over a slow vamp: hear each soloist move through them in blocks of four or eight bars, and every pass come to rest on the last one, G minor."
+    form:
+      # evidence: Tracked downbeats 1.58, 6.08, 10.54, 14.88 (4.34–4.5 s apart), next 19.22: 4 bars. Bass-stem chroma C on every beat; digest 0–16 lead piano, horn not active. Kahn 2002: bass pattern and piano vamp, no theme. Pickup beat at 0.44.
+      - {id: "form", kind: "vamp", start: 0.0, anchor: 1.58, anchorBy: "downbeat", source: "analysis", name: "Intro", mode: "C Ionian", bars: 4, beatsPerBar: 4}
+      # evidence: Horn active from row 18; downbeats 19.22–32.22; bass C until beat 34.34, E♭→A♭ at 35.40/36.50. 4 bars, as Italian Piano (n.d.) transcribes.
+      - {id: "form-davis-c", kind: "vamp", start: 19.22, anchor: 19.22, anchorBy: "downbeat", source: "analysis", name: "Davis: C", mode: "C Ionian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass-stem chroma A♭/E♭ (5–1) 36.50–52.34, piano chroma D♭ B♭ A♭ G♭; Bb at 53.42. 4 bars (Italian Piano, n.d.).
+      - {id: "form-davis-ab", kind: "vamp", start: 36.5, anchor: 36.5, anchorBy: "downbeat", source: "analysis", name: "Davis: A♭", mode: "A♭ Mixolydian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass B♭/F 53.42–68.38 (D enters on beat 69.36, a beat early); 4 bars (Italian Piano, n.d.).
+      - {id: "form-davis-bb", kind: "vamp", start: 53.42, anchor: 53.42, anchorBy: "downbeat", source: "analysis", name: "Davis: B♭", mode: "B♭ Ionian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass D with A on beat 4, 70.44–112.32; piano chroma F♯/G♭ + E♭ (D major against E♭, Barrett 2006, p. 190). 8 bars (Italian Piano, n.d.). Tracker adds false downbeats at 103.58, so barTimes are the 4-beat steps.
+      - {id: "form-davis-d", kind: "vamp", start: 70.44, anchor: 70.44, anchorBy: "downbeat", source: "analysis", name: "Davis: D (Spanish)", mode: "D Phrygian", bars: 8, beatsPerBar: 4, barTimes: [70.44, 74.82, 79.2, 83.44, 87.66, 91.84, 96.06, 100.28]}
+      # evidence: Piano chroma turns to G/B♭/D at 104.70 (scale templates tie B♭/G 0.82); bass holds D to 112.32, G at 113.42, C already at 117.78 while piano keeps B♭ to 122.10 (Italian Piano, n.d.: Chambers changes a bar before Evans at 1:58). Tracked downbeats 106.92–116.70 are half-bar errors; barTimes are 4-beat steps on the beat track.
+      - {id: "form-davis-g", kind: "vamp", start: 104.7, anchor: 104.7, anchorBy: "downbeat", source: "analysis", name: "Davis: G minor", mode: "G Dorian", bars: 4, beatsPerBar: 4, barTimes: [104.7, 109.1, 113.42, 117.78]}
+      # evidence: Piano chroma E G B C from 122.10 (bass C from 117.78); 4 bars to 139.00. Horn energy rises 0.15 → 0.43–0.69 at rows 122–124.
+      - {id: "form-coltrane-c", kind: "vamp", start: 122.1, anchor: 122.1, anchorBy: "downbeat", source: "analysis", name: "Coltrane: C", mode: "C Ionian", bars: 4, beatsPerBar: 4}
+      # evidence: Piano chroma D♭ B♭ G♭ A♭ from beat 140.12 (beat 2 of the bar at 139.00); bass E♭/D♭/A♭ 142–154; B♭ at 155.78. 4 bars.
+      - {id: "form-coltrane-ab", kind: "vamp", start: 139.0, anchor: 139.0, anchorBy: "downbeat", source: "analysis", name: "Coltrane: A♭", mode: "A♭ Mixolydian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass B♭/F 155.78–171.30, piano B♭ D F; bass D on the downbeat 172.32. 4 bars.
+      - {id: "form-coltrane-bb", kind: "vamp", start: 155.78, anchor: 155.78, anchorBy: "downbeat", source: "analysis", name: "Coltrane: B♭", mode: "B♭ Ionian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass D with A on beat 4 from 172.32; piano F♯/E♭ chroma to 203.86. 8 bars to 204.84 (G♭ in piano chroma again at 208.92–209.94 may be tenor bleed: Italian Piano names F♯ in his G-minor phrase).
+      - {id: "form-coltrane-d", kind: "vamp", start: 172.32, anchor: 172.32, anchorBy: "downbeat", source: "analysis", name: "Coltrane: D (Spanish)", mode: "D Phrygian", bars: 8, beatsPerBar: 4}
+      # evidence: Piano chroma D G B♭ (204.84) and E naturals (206.88, 212.00, 215.08); bass D pedal, G at 217.10 and 224.28 (beat 4), C at 225.36. Measures 5 bars, not 4: either the G section runs a bar long or the D section starts its G later.
+      - {id: "form-coltrane-g", kind: "vamp", start: 204.84, anchor: 204.84, anchorBy: "downbeat", source: "analysis", approx: true, name: "Coltrane: G minor", mode: "G Dorian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass and piano change to C together at 225.36; bass C to 255.60, E♭→A♭ at 256.60/257.64. 8 bars. Horn rows 222–226 not active, horn back from 228.
+      - {id: "form-adderley-c", kind: "vamp", start: 225.36, anchor: 225.36, anchorBy: "downbeat", source: "analysis", name: "Adderley: C", mode: "C Ionian", bars: 8, beatsPerBar: 4}
+      # evidence: Bass A♭/E♭/D♭ 257.64–272.72, piano A♭ template 0.85–0.88; B♭ on downbeat 273.72. 4 bars.
+      - {id: "form-adderley-ab", kind: "vamp", start: 257.64, anchor: 257.64, anchorBy: "downbeat", source: "analysis", name: "Adderley: A♭", mode: "A♭ Mixolydian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass B♭/F 273.72–302.76, A at 303.72–304.72 leading to D at 305.68. 8 bars.
+      - {id: "form-adderley-bb", kind: "vamp", start: 273.72, anchor: 273.72, anchorBy: "downbeat", source: "analysis", name: "Adderley: B♭", mode: "B♭ Ionian", bars: 8, beatsPerBar: 4}
+      # evidence: Bass D 305.68–347.16; piano G♭/E♭ chroma to 336.08, G minor from 337.12. 8 bars.
+      - {id: "form-adderley-d", kind: "vamp", start: 305.68, anchor: 305.68, anchorBy: "downbeat", source: "analysis", name: "Adderley: D (Spanish)", mode: "D Phrygian", bars: 8, beatsPerBar: 4}
+      # evidence: Piano chroma G B♭ D, E natural at 339.12–345.16; bass D pedal to 347.16, G 348.12–352.16, C at 353.18. 4 bars. Tracked downbeat 347.16 is a half-bar error; barTimes are 4-beat steps.
+      - {id: "form-adderley-g", kind: "vamp", start: 337.12, anchor: 337.12, anchorBy: "downbeat", source: "analysis", name: "Adderley: G minor", mode: "G Dorian", bars: 4, beatsPerBar: 4, barTimes: [337.12, 341.14, 345.16, 349.1]}
+      # evidence: Bass and piano C from 353.18 (piano template C 0.85–0.92) to 384.14; lead piano from row 352. 8 bars. Tracked downbeat 356.32 is an error; barTimes are 4-beat steps.
+      - {id: "form-evans-c", kind: "vamp", start: 353.18, anchor: 353.18, anchorBy: "downbeat", source: "analysis", name: "Evans: C", mode: "C Ionian", bars: 8, beatsPerBar: 4, barTimes: [353.18, 357.32, 361.44, 365.62, 369.76, 373.88, 377.92, 382.08]}
+      # evidence: Bass A♭/E♭ 386.20–400.36, piano A♭ template 0.88–0.93; F→B♭ at 401.36/402.36. 4 bars.
+      - {id: "form-evans-ab", kind: "vamp", start: 386.2, anchor: 386.2, anchorBy: "downbeat", source: "analysis", name: "Evans: A♭", mode: "A♭ Mixolydian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass B♭/F 402.36–432.64 (piano B♭ template 0.85–0.93), A at 433.64, D at 434.64. 8 bars.
+      - {id: "form-evans-bb", kind: "vamp", start: 402.36, anchor: 402.36, anchorBy: "downbeat", source: "analysis", name: "Evans: B♭", mode: "B♭ Ionian", bars: 8, beatsPerBar: 4}
+      # evidence: Bass D 434.64 on; piano G♭/E♭ chroma to 449.72; piano turns G minor (E natural, G template 0.90–0.93) at 450.76. 4 bars.
+      - {id: "form-evans-d", kind: "vamp", start: 434.64, anchor: 434.64, anchorBy: "downbeat", source: "analysis", name: "Evans: D (Spanish)", mode: "D Phrygian", bars: 4, beatsPerBar: 4}
+      # evidence: Piano G template 0.90–0.93 450.76–466.14 with E naturals; bass stays on D, G at 466.14 (beat 4), C at 467.14. 4 bars.
+      - {id: "form-evans-g", kind: "vamp", start: 450.76, anchor: 450.76, anchorBy: "downbeat", source: "analysis", name: "Evans: G minor", mode: "G Dorian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass and piano C from 467.14, lead horn from row 466; E♭→A♭ at 482.68/483.74. 4 bars.
+      - {id: "form-davis2-c", kind: "vamp", start: 467.14, anchor: 467.14, anchorBy: "downbeat", source: "analysis", name: "Davis: C", mode: "C Ionian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass A♭/E♭ 483.74–498.20, piano A♭ template 0.87–0.92; F→B♭ 499.22/500.22. 4 bars.
+      - {id: "form-davis2-ab", kind: "vamp", start: 483.74, anchor: 483.74, anchorBy: "downbeat", source: "analysis", name: "Davis: A♭", mode: "A♭ Mixolydian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass B♭/F 500.22–513.66, D from 515.74 (a beat early), downbeat 516.84. 4 bars.
+      - {id: "form-davis2-bb", kind: "vamp", start: 500.22, anchor: 500.22, anchorBy: "downbeat", source: "analysis", name: "Davis: B♭", mode: "B♭ Ionian", bars: 4, beatsPerBar: 4}
+      # evidence: Bass D with A on beat 4 516.84–548.32; piano G♭/E♭ chroma; piano E natural from 550.40. 8 bars, as in his first pass.
+      - {id: "form-davis2-d", kind: "vamp", start: 516.84, anchor: 516.84, anchorBy: "downbeat", source: "analysis", name: "Davis: D (Spanish)", mode: "D Phrygian", bars: 8, beatsPerBar: 4}
+      # evidence: Piano G template 0.89–0.91 from 549.38 (E, B♭, G, D, F); bass D to the end; tempo column 57 → 49 in rows 550–556, energy 0.00–0.01 from 560. Barrett 2006, p. 190: the track ends on G minor.
+      - {id: "form-davis2-g", kind: "vamp", start: 549.38, anchor: 549.38, anchorBy: "downbeat", source: "analysis", name: "Davis: G minor (ending)", mode: "G Dorian", bars: 4, beatsPerBar: 4}
+    sections:
+      - {id: "intro", start: 0.0, label: "Piano and bass vamp", kind: "piano", source: "analysis"}
+      - {id: "davis", start: 19.22, label: "Davis", kind: "sax", source: "analysis"}
+      - {id: "coltrane", start: 117.78, label: "Coltrane", kind: "sax", source: "analysis"}
+      - {id: "adderley", start: 225.36, label: "Adderley", kind: "sax", source: "analysis"}
+      - {id: "evans", start: 353.18, label: "Evans", kind: "piano", source: "analysis"}
+      - {id: "davis-2", start: 467.14, label: "Davis", kind: "sax", source: "analysis"}
+    notes:
+      - id: "vamp-not-theme"
+        t: 0.0
+        title: "A vamp, not a theme"
+        concepts: ["vamp", "modal", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          What comes before the first solo? No melody at all. The track has no written theme, only a slow bass pattern and a piano vamp (Kahn 2002). Piano, bass and drums hold the first scale for four bars, and the trumpet comes in at about 0:18.
+      - id: "five-scales"
+        t: 19.22
+        title: "Five scales, held at will"
+        concepts: ["modal", "open-form", "irregular-form"]
+        source: "literature"
+        checked: false
+        text: |
+          How long does each scale last? As long as the soloist wishes: the sketch is five scales in a row (Evans 1959). Davis plays four bars on each and eight on the fourth (Italian Piano, n.d.). His first pass runs 24 bars, to about 2:02.
+      - id: "spanish-scale"
+        t: 70.44
+        title: "The scale behind the title"
+        concepts: ["modal", "phrygian"]
+        source: "literature"
+        checked: false
+        text: |
+          Why is it called Flamenco Sketches? Listen to the fourth scale, from about 1:10. The D Phrygian scale is the one Spanish flamenco uses (Walsh, n.d.). Under Davis, Evans rocks between D major and E-flat chords (Barrett 2006, p. 190), and Davis stays eight bars here, twice as long as on the others.
+      - id: "bass-moves-first"
+        t: 117.78
+        title: "The bass moves on first"
+        concepts: ["open-form", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          Who signals the next pass through the scales? Here the bass gets there first. At the end of Davis's solo, Chambers already plays the first chord of the new cycle while Evans holds G minor one bar longer (Italian Piano, n.d.). The slip shows that the changes come on cue, not from a written count.
+      - id: "coltrane-runs"
+        t: 122.1
+        title: "Same scales, a busier line"
+        concepts: ["modal", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          What changes when the tenor takes the cycle? The scales stay; the line changes. Barrett hears Coltrane build scalar runs aimed at goal tones, with short repeated ideas (Barrett 2006, p. 195). On the second scale he plays wide leaps of fourths, fifths and sevenths (Italian Piano, n.d.).
+      - id: "coltrane-leaves-scale"
+        t: 204.84
+        title: "Stepping outside the last scale"
+        concepts: ["out", "dorian", "modal"]
+        source: "literature"
+        checked: false
+        text: |
+          Does Coltrane keep to the scale he is given? Not on the last one. In his long closing phrase over G minor he also uses the melodic minor scale, with a note the Dorian scale does not have (Italian Piano, n.d.). By the same account, Davis never leaves the scales.
+      - id: "adderley-bebop"
+        t: 225.36
+        title: "Bebop habits over a scale"
+        concepts: ["modal", "changes"]
+        source: "literature"
+        checked: false
+        text: |
+          What does a bebop player do with a single scale? Adderley keeps his fluid, funky style and even implies chord changes inside one scale (Barrett 2006, p. 195). Walsh hears bebop ideas blended into the modes (Walsh, n.d.). He also holds the first scale for eight bars, twice as long as Davis or Coltrane.
+      - id: "tempo-creeps-up"
+        t: 305.68
+        title: "The slow tempo creeps up"
+        concepts: ["tempo-drift", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is the band still at the tempo it started with? Not quite. In the opening vamp a bar lasts about 4.4 seconds; here, about 3.9. The tempo column climbs from about 54 to about 61 beats a minute, then settles near 59 for Evans and Davis.
+      - id: "evans-takes-cycle"
+        t: 353.18
+        title: "The piano takes the cycle"
+        concepts: ["piano-trio", "quartal-voicing"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who leads now? Evans, with the horns resting: the piano leads from about 5:53 to 7:46. Barrett hears sus chords, rich in fourths, in Evans's playing on this track (Barrett 2006, p. 191). The sound stays soft, the quietest stretch since the opening vamp.
+      - id: "davis-same-plan"
+        t: 467.14
+        title: "Davis keeps his plan"
+        concepts: ["open-form", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the last soloist pace the scales like the others? Davis repeats his first plan: four bars on each scale and eight on the Spanish one. Adderley and Evans stretched other scales to eight bars. Barrett hears Davis make space with rests and held notes (Barrett 2006, p. 195).
+      - id: "ends-on-g-minor"
+        t: 549.38
+        title: "Ending away from home"
+        concepts: ["tonal-centre", "ritardando", "modal"]
+        source: "literature"
+        checked: false
+        text: |
+          Where does the cycle stop? Not back on the first scale. The track ends on G minor, the last scale, as every pass does (Barrett 2006, p. 190). The tempo column slows from about 57 to 49 beats a minute between 9:10 and 9:16, and the sound is gone by about 9:20.
