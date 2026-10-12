@@ -77,7 +77,7 @@ tracks:
         title: "Band calls, bass answers"
         concepts: ["break", "rhythm-section"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who is the soloist here? The bass. Band and Blanton trade short phrases for eight bars, a frame the piece repeats at its close (Heyman 2019, p. 36). Near 0:09 the horns stop and the bass goes on without them.
       - id: "piano-and-band"
@@ -85,7 +85,7 @@ tracks:
         title: "Piano trades with the band"
         concepts: ["blues", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What form comes first? A 12-bar blues. Ellington's piano swaps phrases with the full band for one chorus, with Blanton driving underneath (Zirpolo 2023).
       - id: "four-bar-return"
@@ -93,7 +93,7 @@ tracks:
         title: "Four bars that keep returning"
         concepts: ["ritornello"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What ties the parts together? A four-bar passage that comes back between them. The saxes play a line and the bass doubles it, the only bass part here that Blanton did not make up himself (Heyman 2019, p. 36). It returns at about 1:28 (Zirpolo 2023).
       - id: "song-inside-blues"
@@ -101,7 +101,7 @@ tracks:
         title: "A pop song inside a blues"
         concepts: ["aaba", "bridge", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What changes at 0:38? The form. The blues gives way to a 32-bar song in four eight-bar parts, AABA (Gioia 2011, p. 174). Barney Bigard's clarinet takes the first eight bars over short brass chords (Zirpolo 2023).
       - id: "cootie-second-a"
@@ -109,7 +109,7 @@ tracks:
         title: "A plunger trumpet takes over"
         concepts: ["plunger-mute", "aaba"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Whose voice is the second A? Cootie Williams, trumpet with a plunger mute, over surging saxes (Zirpolo 2023). Bigard comes back for the bridge near 1:03 and for the last A near 1:15.
       - id: "back-to-blues"
@@ -117,7 +117,7 @@ tracks:
         title: "Back to the blues"
         concepts: ["blues", "comping"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where did the blues go? It returns after the four bars at 1:28. Harry Carney's baritone sax takes a 12-bar chorus, with Ellington's piano behind him (Zirpolo 2023).
       - id: "nanton-growl"
@@ -125,7 +125,7 @@ tracks:
         title: "A talking trombone"
         concepts: ["plunger-mute", "strolling"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who comes after Carney? Tricky Sam Nanton, trombone with a plunger mute, for one chorus. The saxes behind him start smooth and turn more rhythmic by its end (Zirpolo 2023). The piano drops out here.
       - id: "brass-and-reeds"
@@ -133,7 +133,7 @@ tracks:
         title: "Brass and reeds swap roles"
         concepts: ["chorus", "blues"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What happens when the solos stop? Two choruses for the full band. Open brass lead and the clarinet-led reeds answer, then the roles flip in the second chorus, near 2:30 (Zirpolo 2023). Sonny Greer plays back beats under both (Zirpolo 2023).
       - id: "band-answers-bass"
@@ -141,7 +141,7 @@ tracks:
         title: "The bass leads, the band replies"
         concepts: ["break", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the piece close? As it opened: Blanton leads and the band answers (Heyman 2019, p. 36). The band's replies come about every four bars, near 2:51, 2:58 and 3:04, with the bass alone between them.
       - id: "bass-has-last-word"
@@ -149,7 +149,7 @@ tracks:
         title: "Four bars of bass alone"
         concepts: ["tag"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           Who has the last word? Blanton, alone, for a four-bar coda (Heyman 2019, p. 36). The band joins him only for the final chord, at about 3:12.
@@ -184,7 +184,7 @@ tracks:
         title: "One low note holds still"
         concepts: ["pedal-point", "vamp"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What holds the opening together? A low note that does not move. Hasse's note hears tom-toms and Harry Carney's baritone saxophone holding a pedal point under the eight-bar introduction (Shipton 2010, p. 70). The chord stays on E♭ minor all the way through (JAAH n.d.).
       - id: "tizol-calls"
@@ -192,7 +192,7 @@ tracks:
         title: "Valve trombone calls, band answers"
         concepts: ["blues", "call-and-response", "chorus"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Where does the blues start? Here, at the first of seven 12-bar choruses in E♭ minor (Shipton 2010, p. 70; JAAH n.d.). Juan Tizol's valve trombone calls and the band answers (Shipton 2010, p. 70). In bar 5 the harmony moves to A♭ minor, in bar 9 to B♭7, then home (JAAH n.d.).
       - id: "nanton-mute"
@@ -200,7 +200,7 @@ tracks:
         title: "Nanton's mute almost speaks"
         concepts: ["plunger-mute", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How close can a trombone come to a voice? Tricky Sam Nanton takes the next two choruses, 24 bars (Nicholson 2021). He works his mute into wah-wah cries while the band and Ellington's piano cut in behind him (Shipton 2010, p. 70). The piano lane is up in most rows from 0:34 to 0:47.
       - id: "ellington-dissonance"
@@ -208,15 +208,15 @@ tracks:
         title: "Ellington's dissonant chorus"
         concepts: ["chorus", "blues"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
-          Who takes the fourth chorus? Ellington. The piano lane is up through all of it, and the lead hint turns to piano from 1:14 to 1:25. Hasse hears him striking dissonant chords (Shipton 2010, p. 70). Nicholson (2021) singles out this fourth chorus for its dissonance.
+          Who takes the fourth chorus? Ellington: the piano lane is up through all of it, and the lead hint turns to piano from 1:14 to 1:25. Hasse hears him striking dissonant chords (Shipton 2010, p. 70). Nicholson (2021) singles out this fourth chorus for its dissonance.
       - id: "band-takes-over"
         t: 85.26
         title: "The whole band takes over"
         concepts: ["chorus"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           What does the band sound like with nobody out front? The fifth chorus belongs to the ensemble (Shipton 2010, p. 70). The horn lane is up in every row, and the energy is higher than in any chorus before it. The full band comes in about a second after the chorus line.
       - id: "blanton-answers"
@@ -224,15 +224,15 @@ tracks:
         title: "Blanton answers the band"
         concepts: ["call-and-response", "break", "walking-bass"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
-          Who answers the band now? Jimmie Blanton's bass (Shipton 2010, p. 70). Three times the other parts stop and the bass plays alone, at about 1:48, 1:54 and 2:00. Heyman (2019) hears a decorated version of his four-beat line here, not a showpiece solo.
+          Who answers the band now? Jimmie Blanton's bass (Shipton 2010, p. 70). Three times the other parts stop and the bass plays alone, at about 1:48, 1:54 and 2:00. Heyman (2019, p. 39) hears a decorated version of his four-beat line here, not a showpiece solo.
       - id: "last-chorus-note"
         t: 121.64
         title: "The last chorus thickens"
         concepts: ["chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How does the band close the seven choruses? By adding weight. Hasse hears the harmony thicken and the volume rise in this last chorus (Shipton 2010, p. 70). The drums come in hard at about 2:02, just after Blanton's last answer, and stay up through the chorus.
       - id: "intro-returns"
@@ -240,9 +240,9 @@ tracks:
         title: "The opening comes back"
         concepts: ["pedal-point", "vamp"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
-          Where have we heard this before? At the start. After the seventh chorus the introduction returns, and a four-bar coda closes the piece (Shipton 2010, p. 70). The chord sits on E♭ minor again to the end (JAAH n.d.). The loudest moment of the track is its final chord, at about 2:38.
+          Where have we heard this before? At the start: after the seventh chorus the introduction returns, and a four-bar coda closes the piece (Shipton 2010, p. 70). The chord sits on E♭ minor again to the end (JAAH n.d.). The loudest moment of the track is its final chord, at about 2:38.
   - title: "Concerto For Cootie"
     id: "concerto-for-cootie"
     file: "1-07 Concerto For Cootie.mp3"
@@ -271,15 +271,15 @@ tracks:
         title: "An intro before the tune"
         concepts: ["rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Who has the melody at the start? Nobody yet. For eight bars the band plays an introduction, and the dataset names no chord in any of them (JAAH n.d.). The sound swells to its loudest near 0:12, then falls back. Heyman (2019, p. 40) says Blanton's bass doubles the baritone sax here.
+          What comes before the tune? Eight bars of introduction, and the dataset names no chord in any of them (JAAH n.d.). The sound swells to its loudest near 0:12, then falls back. Heyman (2019, p. 40) says Blanton's bass doubles the baritone sax here.
       - id: "ten-bar-a"
         t: 19.78
         title: "A phrase two bars too long"
         concepts: ["irregular-form", "head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where does the first phrase end? Two bars later than you expect. Each of the first two A sections runs ten bars, not the usual eight (JAAH n.d.), so the second one starts at 0:44. Williams carries the melody with a mute in his trumpet (Heyman 2019, p. 40).
       - id: "bridge-fills"
@@ -287,7 +287,7 @@ tracks:
         title: "The bridge keeps eight bars"
         concepts: ["bridge", "irregular-form"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Is the middle section ten bars too? No: the bridge keeps the usual eight, and it moves to B-flat in its third bar (JAAH n.d.). The sound is fuller here than in most of the second A, and the horns lead from start to end.
       - id: "a-thin-bass"
@@ -295,7 +295,7 @@ tracks:
         title: "The A returns, thinner"
         concepts: ["rhythm-section", "irregular-form"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is left when the horns pull back? The A theme returns, now eight bars long (JAAH n.d.), and the sound drops to its quietest so far. The bass lane leads here. Heyman (2019, p. 40) writes that Ellington composed Blanton's whole part, the first jazz composer to do so.
       - id: "four-bars-turn"
@@ -303,7 +303,7 @@ tracks:
         title: "Four extra bars change key"
         concepts: ["tag", "modulation"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where is the theme heading? Out of its key. Four bars follow the last A, and their last chords step down from F minor toward D-flat (JAAH n.d.). The band swells at their start, then thins before the new key arrives.
       - id: "mute-off"
@@ -311,15 +311,15 @@ tracks:
         title: "The mute comes off"
         concepts: ["mute", "modulation"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What changes in the trumpet's sound? Williams takes the mute off near 1:58 and plays open (Coyne 2021). The key moves to D-flat at the same bar (JAAH n.d.). Heyman (2019, p. 40) counts muted against open trumpet among the piece's contrasts. This part runs sixteen bars.
+          What changes in the trumpet's sound? Williams plays open from about 1:58, where a reader's comment on Coyne's post hears the mute come off (Coyne 2021). The key moves to D-flat at the same bar (JAAH n.d.). Heyman (2019, p. 40) counts muted against open trumpet among the piece's contrasts.
       - id: "home-with-gaps"
         t: 155.36
         title: "Home key, with holes in it"
         concepts: ["space", "irregular-form"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the piece get back to F? It opens on a loud bar, then leaves gaps. This last section runs ten bars, like the first A sections (JAAH n.d.). Twice the dataset marks a bar with no chord, near 2:38 and 2:50, and both times the sound drops.
       - id: "coda-turnaround"
@@ -327,7 +327,7 @@ tracks:
         title: "A peak, then a long fade"
         concepts: ["turnaround"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does it end? The coda's eight bars begin at the loudest point of the track and run through a chain of chords back to F (JAAH n.d.). The level falls through the second half, and the last F chord sounds near 3:16.
   - title: "Cotton Tail"
@@ -357,7 +357,7 @@ tracks:
         title: "Which song is underneath?"
         concepts: ["rhythm-changes", "contrafact", "head"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Which song is under this theme? The chords are those of Gershwin's "I Got Rhythm" in B-flat (Shipton 2010, p. 138; JAAH n.d.). Ellington's new melody sits on top. There is no introduction: trumpet, tenor and trombone start the theme together at once (Zirpolo 2018).
       - id: "cootie-bridge"
@@ -365,7 +365,7 @@ tracks:
         title: "Cootie takes the bridge"
         concepts: ["bridge", "rhythm-changes"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Who steps out of the unison? On the bridge, Cootie Williams plays alone on trumpet while the reeds push behind him (Zirpolo 2018). The chords now move in steps of two bars, D7, G7, C7, F7 (JAAH n.d.).
       - id: "short-last-a"
@@ -373,7 +373,7 @@ tracks:
         title: "A last phrase cut short"
         concepts: ["irregular-form", "turnaround"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           How long is the last phrase? Only four bars, half of the usual eight (JAAH n.d.). So the first chorus runs 28 bars, not 32, and its last bars turn the harmony toward Webster's entry.
       - id: "webster-enters"
@@ -381,7 +381,7 @@ tracks:
         title: "Webster's two choruses"
         concepts: ["chorus", "changes"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Whose sound does Webster carry? He takes two full choruses here, 64 bars (JAAH n.d.). A Down Beat reviewer in June 1940 heard Coleman Hawkins in the way he played (Barrelhouse Dan 1940, p. 12). Gunther Schuller hears long held notes, shakes and a rough tone among the fast lines (Rickert 2005).
       - id: "band-chorus"
@@ -389,15 +389,15 @@ tracks:
         title: "The band takes the chorus"
         concepts: ["chorus", "rhythm-section"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
-          What happens when the soloist stops? The whole band plays the next chorus as one block of rhythm (Zirpolo 2018). Halfway in, around 1:42, the beat tracker loses the pulse while the drums play on: the accents no longer fall as a plain four.
+          What happens when the soloist stops? The whole band plays a rhythmic ensemble passage (Zirpolo 2018). Halfway in, around 1:42, the pulse turns loose while the drums play on.
       - id: "carney-duke"
         t: 109.03
         title: "Baritone, then stride piano"
         concepts: ["rhythm-section", "bridge"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           Who is left when the brass stop? About here the band thins out. Harry Carney takes a short baritone spot, then Ellington plays stride piano (Barrelhouse Dan 1940, p. 12; Zirpolo 2018). The piano stem stays high to the end of the chorus.
@@ -406,7 +406,7 @@ tracks:
         title: "Five saxophones, one line"
         concepts: ["soli", "chorus"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Is this one player or five? Five: the whole sax section plays a single line in harmony for a full chorus (Barrelhouse Dan 1940, p. 12). Webster wrote it, and it moves like one of his solos set for the section (Zirpolo 2018).
       - id: "roar-and-stop"
@@ -414,7 +414,7 @@ tracks:
         title: "Roar, then stop dead"
         concepts: ["shout-chorus"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Can a big band stop on a dime? Mark Tucker said this one could (Zirpolo 2018). The last chorus is ensemble with brass bursts. Twice, around 2:48 and 2:58, the beat tracker loses the pulse, and from about 2:56 the bass stem falls away.
       - id: "theme-back"
@@ -422,7 +422,7 @@ tracks:
         title: "The theme comes home"
         concepts: ["head"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Have you heard this before? For about the last eight bars the opening theme returns, played as at the start (Zirpolo 2018). The drums drop out of the stems and the level falls: the track ends quieter than its climax.
@@ -451,15 +451,15 @@ tracks:
         title: "Twelve bars, three keys"
         concepts: ["chorus", "head"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          How many keys fit in twelve bars? Three. The intro is three short pieces of four bars, in A-flat, then C, then E (Green 2011, p. 28). The whole intro is over in about a quarter of a minute (p. 43). Green hears these pieces as chapter titles: each chorus that follows works out one of them.
+          How many keys fit in twelve bars? Three. The intro is three short pieces of four bars, in A-flat, then C, then E, over in about a quarter of a minute (Green 2011, pp. 28, 43). Green hears them as chapter titles that the first three choruses work out in turn (p. 28).
       - id: "home-key"
         t: 15.9
         title: "One key from here on"
         concepts: ["chorus", "bridge"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where does the music settle? In A-flat, and it stays there to the end: all four choruses are in that key (Green 2011, p. 28). Each chorus runs 32 bars in the shape AABA, a phrase of eight bars, the same again, a bridge, then the first phrase back (Zirpolo 2018). This first chorus works out the intro's first four bars.
       - id: "beat-falls-out"
@@ -467,15 +467,15 @@ tracks:
         title: "The beat keeps dropping out"
         concepts: ["break", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What happens to the beat in this chorus? It stops and starts. The saxophones set up breaks for Cootie Williams's open trumpet (Zirpolo 2018). The steadiness curve falls from about 0:59 to 1:15, recovers on the bridge, then falls again from 1:26 to 1:34. Green (2011, p. 42) hears the drums crash back in under the saxophones.
+          What happens to the beat in this chorus? It stops and starts: the saxophones set up breaks for an open trumpet, Cootie Williams on a broadcast a week later (Zirpolo 2018). The steadiness curve falls from about 0:59 to 1:15, recovers on the bridge, then falls again from about 1:24 to 1:34. Green (2011, p. 42) hears the drums crash back in under the saxophones.
       - id: "bread-and-butter"
         t: 95.92
         title: "The trombones' title comes back"
         concepts: ["quotation", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Which title returns now? The third: the trombone trio's passage from the intro, reshaped for A-flat (Green 2011, p. 34). In the new key Green hears a popular song hidden in it, "I Love Bread and Butter". The trio spars with Barney Bigard's clarinet (Zirpolo 2018), and the beat is steady again.
       - id: "quiet-last-chorus"
@@ -483,15 +483,15 @@ tracks:
         title: "The last chorus starts quietly"
         concepts: ["chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Why does the last chorus open so softly? The band drops to about half its loudness for some ten seconds. Green (2011, p. 42) hears a muted plunger trumpet here, playing the gossip of Ellington's story, floating down the air shaft. Zirpolo (2018) names the trumpeter: Cootie Williams.
+          Why does the last chorus open so softly? The band drops to about half its loudness for some ten seconds. Green (2011, p. 42) hears a muted plunger trumpet here, playing the gossip of Ellington's story, floating down the air shaft. On a broadcast a week later, Zirpolo (2018) names the trumpeter: Cootie Williams.
       - id: "clarinet-jitterbugs"
         t: 155.98
         title: "Clarinet runs break the hush"
         concepts: ["chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What breaks the quiet? Barney Bigard's clarinet, eighteen bars into the chorus, with fast scales and sudden jumps of register (Green 2011, p. 43). Green hears the jitterbug dancers of Ellington's story. The score had Bigard start seven bars later; the change came somewhere along the way (p. 43).
       - id: "shout"
@@ -499,9 +499,9 @@ tracks:
         title: "The whole band, eight bars"
         concepts: ["shout-chorus", "riff"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          How fast can a climax arrive? In eight bars. At 2:44, the last A of the shout chorus, the whole band comes in and the sound nearly doubles, peaking on the final chord at about 2:54. Nicholson (2021) points to how short a space this climax takes. Green (2011, p. 28) traces this chorus back to the first four bars of chorus one.
+          How fast can a climax arrive? At 2:44, the last eight bars of the shout chorus, the whole band comes in and the sound nearly doubles, peaking on the final chord at about 2:54. Nicholson (2021) points to how short a space this climax takes. Green (2011, p. 28) traces this chorus back to the first four bars of chorus one.
   - title: "Take the 'A' Train"
     id: "take-the-a-train"
     file: "2-07 Take the 'A' Train.mp3"
@@ -529,7 +529,7 @@ tracks:
         title: "Four bars of piano first"
         concepts: ["chorus", "aaba"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What comes before the tune? Four bars of Ellington's piano (JazzStandards.com n.d.). The band comes in at about 0:06, and the 32-bar song begins.
       - id: "saxes-carry-the-tune"
@@ -537,7 +537,7 @@ tracks:
         title: "Saxes carry the tune together"
         concepts: ["aaba", "bridge", "unison"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who has the melody? The saxophones in unison, while muted trumpets and open trombones take turns with accents behind them (Zirpolo 2016). On the bridge, near 0:29, the open trombones back the saxes. In the last eight bars, near 0:40, trumpets and trombones hit the accents together (Zirpolo 2016).
       - id: "nance-harmon"
@@ -545,7 +545,7 @@ tracks:
         title: "A trumpet behind a Harmon mute"
         concepts: ["harmon-mute", "mute", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who takes the second chorus? Ray Nance, trumpet, with a Harmon mute in the bell, for the full 32 bars (Zirpolo 2016). Harmonized saxophones play behind him (Zirpolo 2016). Just before he starts, near 0:48, Ellington's piano plays a short fill.
       - id: "brass-changes-key"
@@ -553,7 +553,7 @@ tracks:
         title: "Open brass change the key"
         concepts: ["modulation"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What shifts at 1:38? The key. Open brass play four bars in thick harmony that carry the tune into a new key (JazzStandards.com n.d.; Zirpolo 2016).
       - id: "saxes-hand-to-nance"
@@ -561,7 +561,7 @@ tracks:
         title: "Saxes hand over to open trumpet"
         concepts: ["chorus", "aaba"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who starts the third chorus? The saxophones, with a four-bar phrase in harmony, and then Nance, now without the mute, from about 1:49 (Zirpolo 2016; JazzStandards.com n.d.). Sonny Greer plays a back beat behind him (Zirpolo 2016).
       - id: "nance-slides"
@@ -569,7 +569,7 @@ tracks:
         title: "A slide through the notes"
         concepts: ["glissando"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           What happens near the end of Nance's first 16 open bars, at about 2:02? A glissando: he slides through the pitches instead of stepping from note to note (Zirpolo 2016). Then the bridge begins, and the trombones join the saxes behind him (Zirpolo 2016).
@@ -578,7 +578,7 @@ tracks:
         title: "The last eight, softer and softer"
         concepts: ["aaba", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How does it end? A two-bar descending figure, trumpets and trombones against the saxes, leads back to the theme (Zirpolo 2016). The saxes restate it over swaying brass chords, and the band repeats the last eight bars, softer each time, until the record fades (JazzStandards.com n.d.; Zirpolo 2016).
   - title: "Body and Soul"
@@ -605,7 +605,7 @@ tracks:
         title: "Ellington opens alone"
         concepts: ["ballad", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who plays first? Ellington, alone. The piano lane is up in every row, and the bass lane stays dark until about 0:12. The pulse column stays below 0.5: the piano opens without a steady beat.
       - id: "the-bow-takes-the-tune"
@@ -613,15 +613,15 @@ tracks:
         title: "The bow takes the tune"
         concepts: ["arco"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Who has the melody? Blanton, with the bow. At 0:13 the bass lane jumps. The horn lane lights up too, though no horn plays on this date: the stem splitter files the bowed bass's long tones as a horn. A 1941 reviewer heard this bowing as a ruin of the song (Dexter 1941, p. 14).
+          Who has the melody? Blanton, with the bow: at 0:13 the bass lane jumps. The horn lane lights up too, though no horn plays on this date: the stem splitter files the bowed bass's long tones as a horn. A 1941 reviewer heard this bowing as a ruin of the song (Dexter 1941, p. 14).
       - id: "the-beat-bends"
         t: 62.0
         title: "The beat bends with each phrase"
         concepts: ["ballad", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where is the beat? It stretches with each phrase. From 1:02 to 1:22 the pulse column stays below 0.15, while the tempo column hovers near 71. Heyman (2019, p. 44) hears this rubato in Blanton's phrasing and pulse as nearly without precedent on the bass.
       - id: "the-bass-steps-out"
@@ -629,7 +629,7 @@ tracks:
         title: "The bass steps out"
         concepts: ["ballad"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What does the piano do on its own? From about 1:58 Ellington plays alone, for some 13 seconds. The bass lane is empty, and the piano reaches its loudest stretch of the track.
       - id: "the-bass-comes-back-plucked"
@@ -637,15 +637,15 @@ tracks:
         title: "The bass comes back plucked"
         concepts: ["pizzicato", "arco"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Does the bass change its voice? At 2:11 Blanton returns with quick, sharp attacks: three to five a second, against about one under the bowed melody. That points to plucked notes. The tempo column jumps past 150, but it counts his fast notes. Heyman (2019, p. 44) says Blanton leads most of this duet.
+          Does the bass change its voice? At 2:11 Blanton returns with quick, sharp attacks, three to five a second against about one under the bowed melody: that points to plucked notes. The tempo column jumps past 150, but it counts his fast notes. Heyman (2019, p. 44) says Blanton leads most of this duet.
       - id: "one-note-left"
         t: 183.5
         title: "One bass note left ringing"
         concepts: ["ballad"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who has the last word? Blanton. The piano fades out by about 3:05. One held bass note rings on alone until about 3:08.
   - title: "Perdido"
@@ -676,7 +676,7 @@ tracks:
         title: "The piano starts alone"
         concepts: ["rhythm-section", "swing-feel"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who sets the tempo? Ellington, alone at the piano, for four bars. The band comes in near 0:08, at about 130 beats a minute.
       - id: "tune-of-short-phrases"
@@ -684,7 +684,7 @@ tracks:
         title: "A tune of short phrases"
         concepts: ["aaba", "riff", "head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is the band playing? Juan Tizol's tune, a 32-bar AABA song built from short phrases that repeat (JazzStandards.com n.d.). Horns lead over bass and drums. Each A section lasts about 15 seconds.
       - id: "bridge-goes-round"
@@ -692,7 +692,7 @@ tracks:
         title: "The bridge changes course"
         concepts: ["bridge", "rhythm-changes"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What changes at 0:38? The bridge. Its chords move round a circle of fifths, like the bridge of "I Got Rhythm" (JazzStandards.com n.d.). Near 0:47 the bass and drums almost drop out for about four bars.
       - id: "second-chorus-lighter"
@@ -700,7 +700,7 @@ tracks:
         title: "The drums step back"
         concepts: ["chorus", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What changes at 1:07? The second chorus begins, and the drums play lighter than before. The horns stay in front. Carney, Rex Stewart, Webster and Nance each have a moment on this record (JazzStandards.com n.d.); the evidence here cannot tell which bars are whose.
       - id: "piano-in-second-bridge"
@@ -708,7 +708,7 @@ tracks:
         title: "The piano breaks through"
         concepts: ["bridge", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who comes forward in the second bridge? Ellington's piano. Near 1:41 it rises above the band for about three bars. The horns take the last A back at 1:52.
       - id: "drums-push-last-chorus"
@@ -716,7 +716,7 @@ tracks:
         title: "The drums push harder"
         concepts: ["chorus", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the third chorus start? With a push. The horns re-enter near 2:05, a bar early. From 2:07 the drums play their loudest of the record, for about half a minute.
       - id: "drums-fall-silent"
@@ -724,7 +724,7 @@ tracks:
         title: "The drums fall silent"
         concepts: ["bridge", "aaba"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           What is missing in the last bridge? The drums. From about 2:35 to 2:50 they drop out, and the horns and bass carry the time on their own.
@@ -733,6 +733,6 @@ tracks:
         title: "Everyone for the last eight"
         concepts: ["aaba", "shout-chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where is the climax? In the last A. The horns pause near 2:50, then come back at full force: the loudest passage of the record. The drums return near 2:58, and the band stops at about 3:07, at the end of the third chorus.

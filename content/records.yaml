@@ -46,13 +46,6 @@
   why: Bebop at full speed. Has **"Wee"** (rhythm changes) and **"Perdido"**.
   question: 'Rhythm changes in 1953 and 1958: where does each soloist go at the bridge?'
   pairing: two-altos-at-the-bridge
-  history: 'Friday, 15 May 1953, at Massey Hall in Toronto. The five were names on a wish list of the city''s New
-    Jazz Society, together for the first and only time (Miller 2003). Powell had left a New York mental-health centre
-    two months before (Miller 2003). There was no rehearsal: "We just went onstage, and things began to happen," Gillespie
-    recalled, and they [opened with Perdido](#/album/jazz-at-massey-hall/perdido?t=0.38) (Ramsey 2013, p. 114; Brown
-    2009). Parker, billed as "Charlie Chan" because of his Verve contract, played a plastic alto (Bailey 2005; Litweiler
-    1984, p. 35). Little more than half the house was sold, and Mingus issued the tapes on Debut, his and Roach''s
-    label (Miller 2003; Bailey 2005).'
   personnel:
   - Charlie Parker — alto saxophone (quintet tracks)
   - Dizzy Gillespie — trumpet; vocal on Salt Peanuts (quintet tracks)
@@ -100,6 +93,13 @@
     url: https://www.pointofdeparture.org/archives/PoD-45/PoD45Roach.html
     kind: interview
   featured: wee
+  history: 'Friday, 15 May 1953, at Massey Hall in Toronto (Brown 2009). The five were names on a wish list of the
+    city''s New Jazz Society, together for the first and only time (Miller 2003). Powell had left a New York mental-health
+    centre two months before (Miller 2003). There was no rehearsal: "We just went onstage, and things began to happen,"
+    Gillespie recalled, and they [opened with Perdido](#/album/jazz-at-massey-hall/perdido?t=0.38) (Ramsey 2013, p.
+    114; Brown 2009). Parker, credited on the records as "Charlie Chan" because of his Verve contract, played a plastic
+    alto (Bailey 2005; Litweiler 1984, p. 35). Little more than half the house was sold, and Mingus issued the tapes
+    on Debut, his and Roach''s label (Miller 2003; Bailey 2005).'
 
 - id: saxophone-colossus
   title: Saxophone Colossus
@@ -322,13 +322,6 @@
     Gioia hears "a less radical departure from the jazz tradition than both its critics and supporters claimed at
     the time": 32- and 12-bar forms, and chords borrowed from "I Got Rhythm" and "Out of Nowhere" under the solos
     (Gioia 2011, p. 314).'
-  relation: 'Both records stand on the chords of "I Got Rhythm": Wee at Massey Hall, Chippie and Angel Voice here
-    (Owens 1974, p. 381; Gordon 1986). Parker [takes three choruses and two bars of Wee](#/album/jazz-at-massey-hall/wee?t=26.78)
-    on them (Owens 1974, p. 381). Coleman, on the same kind of English plastic alto (Litweiler 1984, p. 35), told
-    Ethan Iverson that the bridge of rhythm changes was how he first knew how to leave the home key. In [his first
-    solo on Angel Voice](#/album/something-else/angel-voice?t=37.86) he leaves it, and the usual bridge chords, for
-    the whole bridge; across the record Iverson hears him float over Norris''s chords "without accepting those changes
-    as authoritative" (Iverson 2010). Two answers to one question.'
   links:
   - label: Wikipedia
     url: https://en.wikipedia.org/wiki/Something_Else!!!!
@@ -349,6 +342,13 @@
     url: https://thejazztome.info/ornette-coleman-the-shape-of-jazz-to-come/
     kind: review
   featured: angel-voice
+  relation: 'Both records stand on the chords of "I Got Rhythm": Wee at Massey Hall, Chippie and Angel Voice here
+    (Owens 1974, p. 381; Gordon 1986). Parker [takes three choruses and two bars of Wee](#/album/jazz-at-massey-hall/wee?t=26.78)
+    on them (Owens 1974, p. 381). Coleman, on the same kind of English plastic alto (Litweiler 1984, p. 35), told
+    Ethan Iverson that the bridge of rhythm changes was how he first knew how to leave the home key (Iverson 2010).
+    In his first solo on Angel Voice, Iverson hears him leave it, and the usual bridge chords, for [the whole bridge](#/album/something-else/angel-voice?t=37.86);
+    across the record he hears him float over Norris''s chords "without accepting those changes as authoritative"
+    (Iverson 2010). Two answers to one question.'
 
 - id: reflections
   title: "Reflections: Steve Lacy Plays Thelonious Monk"

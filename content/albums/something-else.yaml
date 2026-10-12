@@ -52,7 +52,7 @@ tracks:
         title: "A theme that comes back"
         concepts: ["head", "aaba"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What shape does the theme have? The horns play it together over piano, bass and drums. It has four parts: a phrase, its repeat, a different middle and the phrase again. The same theme returns at about 3:35 to close the track.
       - id: "horn1-note"
@@ -60,15 +60,15 @@ tracks:
         title: "One horn goes on alone"
         concepts: ["chorus", "changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Who keeps going when the theme ends? One horn solos over piano, bass and drums. The band now cycles through the 32-bar form every 31 seconds or so, and this solo lasts about two and a half rounds.
+          Who keeps going when the theme ends? One horn solos over piano, bass and drums. The band now cycles through the 32-bar form every 31 seconds or so, and this solo lasts a little over two rounds.
       - id: "home-key"
         t: 47.3
         title: "Where is home?"
         concepts: ["changes", "aaba", "turnaround"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where is the home key? Gordon hears a deliberately vague centre in D-flat (Gordon 1986). At the end of each eight-bar A part, the piano and bass play C major, a half step below home (Iverson 2010). Here is the second of them.
       - id: "stroll"
@@ -76,7 +76,7 @@ tracks:
         title: "The piano steps out"
         concepts: ["strolling", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who drops out here? The piano stops playing behind the solo. For about five seconds only the horn, bass and drums are left, and the sound opens up.
       - id: "drums-note"
@@ -84,7 +84,7 @@ tracks:
         title: "Higgins alone"
         concepts: ["break", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is left when the others stop? Billy Higgins plays alone for about 12 seconds. Then horn, piano and bass come back in together.
       - id: "horn2-note"
@@ -92,7 +92,7 @@ tracks:
         title: "A brighter horn takes over"
         concepts: ["dynamics", "space"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Is this the same horn? The sound is brighter than in the first solo, so it is most likely the other horn of the band. Its first chorus is quiet and sparse. From about 2:33 it plays louder and busier.
       - id: "norris"
@@ -100,7 +100,7 @@ tracks:
         title: "The piano on its own"
         concepts: ["comping", "changes", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What do the chords sound like without the horns? Walter Norris takes one chorus with bass and drums. Iverson hears Norris's harmony as conservative and Coleman as floating over it (Iverson 2010). Here that harmony stands alone.
       - id: "theme-out"
@@ -108,7 +108,7 @@ tracks:
         title: "The theme again"
         concepts: ["head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does it sound the same as at the start? The horns bring back the theme from 0:00, part for part. At the very end they hold one long note, from about 4:07.
   - title: "the blessing"
@@ -136,7 +136,7 @@ tracks:
         title: "Three alike, one apart"
         concepts: ["head", "aaba", "bridge"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How many different phrases does the theme have? Two. The first 8-bar phrase comes three times, and the third slot holds a different one, the bridge: AABA, 32 bars. Jost (1974, p. 56) hears the theme as close to the tunes of the Art Farmer–Gigi Gryce quintet.
       - id: "piano-lays-out"
@@ -144,15 +144,15 @@ tracks:
         title: "The piano leaves Coleman alone"
         concepts: ["strolling", "comping", "space"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Where did the piano go? Coleman's alto takes the first solo, and for its first half-chorus only bass and drums stay under him. Norris comes back in at the bridge, at about 1:18, and comps to the end of the chorus.
+          Where did the piano go? The first horn solo, most likely Coleman's alto, has only bass and drums under it for its first half-chorus. Norris comes back in at the bridge, at about 1:18, and comps to the end of the chorus.
       - id: "cherry-muted"
         t: 110.36
         title: "A different horn, muted"
         concepts: ["harmon-mute", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           What changes in the horn sound at about 1:50? A new soloist comes in with a thinner, buzzier colour that the separation software files apart from the first horn. Gordon (1986) says Cherry plays this solo in Harmon mute, in a hard-bop vein.
@@ -161,7 +161,7 @@ tracks:
         title: "The piano takes a chorus"
         concepts: ["changes", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Whose chords are these? The horns stop and Norris plays one full chorus over bass and drums. Iverson (2010) suspects that Norris worked out most of the chord changes on this record.
       - id: "bass-half-chorus"
@@ -169,7 +169,7 @@ tracks:
         title: "Half a chorus, almost empty"
         concepts: ["rhythm-section", "space"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Who is left at about 3:28? The piano stops and the horns stay out. For 16 bars, half a chorus, the sound drops to its lowest level, with low notes and light drums: most likely Don Payne's bass alone. Then the theme comes back.
@@ -178,7 +178,7 @@ tracks:
         title: "The same theme, unchanged"
         concepts: ["head", "aaba"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the theme come back the same? Phrase for phrase, yes: the last 32 bars match the opening, AABA again. The grid starts over here, after four and a half choruses of theme and solos.
   - title: "jayne"
@@ -207,7 +207,7 @@ tracks:
         title: "The drums start alone"
         concepts: ["rhythm-section", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who sets the speed? Billy Higgins, alone on drums, for about three bars. The horns come in at 0:04, near 200 beats a minute.
       - id: "not-quite-nowhere"
@@ -215,7 +215,7 @@ tracks:
         title: "Whose tune is this?"
         concepts: ["contrafact", "head"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Is this melody new, or borrowed? Gordon (1986) says Jayne is based on Out of Nowhere. Iverson (2010) adds that the melody itself is not: its first eight bars never leave G major. The theme fills one 32-bar chorus.
       - id: "piano-waits"
@@ -223,7 +223,7 @@ tracks:
         title: "The piano waits its turn"
         concepts: ["strolling", "comping"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Where is the piano in the theme? It stays out for the first eight bars or so and comes in near 0:12. It waits the same way when the theme comes back at 6:38.
@@ -232,23 +232,23 @@ tracks:
         title: "Old chords under new lines"
         concepts: ["changes", "contrafact", "rhythm-section"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          What is under the horn solos? Piano and bass play the chords of Out of Nowhere (Iverson 2010). Coleman and Cherry both solo on this track (Chase, n.d.). Chase hears Coleman pass over the chromatic chords of bars 3 and 4, as if on one home chord. The solos run three choruses, to 2:38.
+          What is under the horn solos? Piano and bass play the chords of Out of Nowhere (Iverson 2010), for three choruses, to 2:38. Coleman and Cherry both solo here, and Chase (n.d.) hears Coleman pass over the chromatic chords of bars 3 and 4, as if on one home chord.
       - id: "piano-steps-back"
         t: 80.0
         title: "The piano steps back"
         concepts: ["strolling", "comping"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Does the piano always play behind the soloist? Not here. At 1:20, the top of the second solo chorus, it stops for about eight seconds and leaves horn, bass and drums. Jost (1974, p. 47) hears Jayne as the track where what Coleman wants and what the band allows pull apart most.
+          Does the piano always play behind the soloist? Not here. At 1:20, the top of the second solo chorus, it stops for about a dozen seconds and leaves horn, bass and drums. Jost (1974, p. 47) hears Jayne as the track where what Coleman wants and what the band allows pull apart most.
       - id: "norris-alone"
         t: 157.7
         title: "Norris on his own"
         concepts: ["rhythm-section", "changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What happens when the horns stop? Walter Norris takes two piano choruses with bass and drums, to about 3:58. Iverson (2010) hears Norris and Payne at ease when Coleman is not playing.
       - id: "payne-solo"
@@ -256,7 +256,7 @@ tracks:
         title: "The middle of the band empties"
         concepts: ["strolling", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where did the piano and horns go? Don Payne solos on bass for three choruses, to 6:00. The middle of the sound drops away. The piano lays out for the first chorus, comps quietly in the second, and stops again near 5:40.
       - id: "higgins-solo"
@@ -264,7 +264,7 @@ tracks:
         title: "Higgins alone, the count blurs"
         concepts: ["pulse", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Can you still feel the bar line? Higgins plays alone for about one chorus. Near 6:22 the steadiness curve dips and the beat tracker loses the count. The pulse firms up again before the horns return at 6:38.
       - id: "back-to-speed"
@@ -272,9 +272,9 @@ tracks:
         title: "Back to the first speed"
         concepts: ["head", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Is the theme as fast as at the start? Yes. The solos slowed from about 200 to about 186 beats a minute. The theme out returns near 199, close to the opening.
+          Is the theme as fast as at the start? Yes. From the piano solo on, the band settles from about 200 to about 188 beats a minute. The theme out returns at about 200, the opening speed.
   - title: "chippie"
     id: "chippie"
     file: "04-chippie.mp3"
@@ -303,7 +303,7 @@ tracks:
         title: "The drums wait"
         concepts: ["rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who is missing at the start? Piano and bass open the track, and the drums stay silent for the first six seconds. They come in, quietly, only when the theme starts at 0:07.
       - id: "theme"
@@ -311,7 +311,7 @@ tracks:
         title: "A bebop line on Rhythm"
         concepts: ["rhythm-changes", "aaba", "head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What tune sits under this theme? The form is close to rhythm changes: a 32-bar AABA chorus (Iverson 2010). Gordon (1986) hears strong hints of Anthropology in the theme. Horns and bass carry the first two eights; the piano stays mostly out.
       - id: "open-bridge"
@@ -319,7 +319,7 @@ tracks:
         title: "A bridge with no melody"
         concepts: ["bridge", "rhythm-changes"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What happens in the middle of the theme? On this tune the bridge has no written melody: it is improvised (Iverson 2010). Here it runs from 0:20 to 0:26, and the piano comes back in during it.
       - id: "piano-out"
@@ -327,7 +327,7 @@ tracks:
         title: "The piano lays out"
         concepts: ["strolling", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who keeps the time in the first solo? As a horn solo begins at 0:32, the piano drops out for more than a chorus. The bass plays only in bursts, and the beat turns loose: the analysis can barely track it.
       - id: "band-locks-in"
@@ -335,7 +335,7 @@ tracks:
         title: "The band locks in"
         concepts: ["rhythm-section", "comping", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           When does the rhythm section settle? The piano returns at 1:05, the bass comes in steadily from about 1:09, and by 1:14 the beat is steady. The solo now runs over the full band.
       - id: "second-horn"
@@ -343,7 +343,7 @@ tracks:
         title: "The piano steps away again"
         concepts: ["strolling", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Has the solo changed hands? After a short gap, a horn comes back loud at about 2:16, and the piano lays out again until about 2:39, as at the first solo. This looks like a second horn solo. Gordon (1986) says Don Cherry solos on this track.
       - id: "norris-solo"
@@ -351,7 +351,7 @@ tracks:
         title: "Norris alone with the chords"
         concepts: ["changes", "comping", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What does the piano do when it leads? Walter Norris takes two choruses, from 4:17 to 5:06. The horns are silent and the drums barely register. Gordon (1986) says the piano held the band to the chord changes on this record.
       - id: "theme-back"
@@ -359,7 +359,7 @@ tracks:
         title: "The theme comes back"
         concepts: ["head"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Is this the same theme as at the start? Yes: the two written eights return at 5:06, and the horn line matches the opening chorus.
       - id: "higgins-bridge-note"
@@ -367,7 +367,7 @@ tracks:
         title: "Higgins takes the bridge"
         concepts: ["bridge", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who fills the bridge this time? In the head out, the horns and piano stop for the eight-bar bridge, and Billy Higgins plays it on drums, from 5:18 to 5:24. On the way in, the same eight bars were improvised over (Iverson 2010).
       - id: "intro-returns"
@@ -375,7 +375,7 @@ tracks:
         title: "The opening comes back"
         concepts: ["coda"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the track end? The figure from its first seconds returns at 5:30, and again the drums sit out. The sound stops at about 5:37.
   - title: "the disguise"
@@ -400,7 +400,7 @@ tracks:
         title: "A blues with one bar more"
         concepts: ["irregular-form", "blues", "head"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How long is this theme? Thirteen bars, one more than a blues (Gordon 1986). The repeat starts 13 bars later, near 0:13, and the horns play the theme twice. Iverson (2010) still counts the tune among the blues.
       - id: "piano-steps-out"
@@ -408,7 +408,7 @@ tracks:
         title: "The piano steps out"
         concepts: ["strolling", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where does the piano go? It plays under the first theme, then stops at the repeat near 0:13. Horns, bass and drums carry on without it until about 0:36, a chorus into the solos.
       - id: "twelve-for-solos"
@@ -416,7 +416,7 @@ tracks:
         title: "Twelve bars for the solos"
         concepts: ["blues", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Do the solos keep the theme's odd length? No. From here the chorus repeats every 12 bars, a plain blues, near 270 beats a minute. A horn solo runs over bass and drums; the evidence cannot say which horn.
       - id: "norris-alone"
@@ -424,7 +424,7 @@ tracks:
         title: "The piano gets two choruses"
         concepts: ["chorus", "changes", "comping"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who takes over from the horns? Walter Norris, the record's pianist. The horns fall silent and the piano leads for two 12-bar choruses, to about 2:10. Iverson (2010) hears Norris's harmony as conservative behind Coleman; here it stands on its own.
       - id: "higgins-break"
@@ -432,7 +432,7 @@ tracks:
         title: "Drums alone before the theme"
         concepts: ["break", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What fills the gap before the theme comes back? Billy Higgins, alone on drums for about nine seconds. Piano and horns stop, and the beat tracker loses the bar line. The horns come back with the theme at 2:19.
       - id: "theme-out"
@@ -440,7 +440,7 @@ tracks:
         title: "The odd theme again"
         concepts: ["head", "irregular-form", "unison"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the theme come back the same? Yes: the same 13-bar shape, twice, from 2:19 to about 2:44. Ansell (2023) praises how closely alto and trumpet play together in the heads.
   - title: "angel voice"
@@ -470,7 +470,7 @@ tracks:
         title: "Same eight bars, twice"
         concepts: ["head", "aaba", "rhythm-changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How is the tune built? Eight bars, the same eight again, eight different bars, then the first eight once more: an AABA chorus of 32 bars. Gordon (1986) and Iverson (2010) hear it as a variation on rhythm changes.
       - id: "open-bridge"
@@ -478,7 +478,7 @@ tracks:
         title: "Who plays the bridge?"
         concepts: ["bridge", "rhythm-changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What happens in the middle eight bars? The theme stops. The piano is nearly alone for a few bars, and a horn comes back near 0:24. Iverson (2010) writes that The Sphinx is the only near-rhythm-changes tune on this record with a composed bridge.
       - id: "home-key-away"
@@ -486,15 +486,15 @@ tracks:
         title: "Home key, then away"
         concepts: ["bridge", "changes", "rhythm-changes"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          What does a soloist do at the bridge? The analysis cannot tell the alto from the pocket trumpet here. Iverson (2010) writes that in Coleman's first solo on this track he stays in the home key on the A sections and leaves it, with the usual bridge chords, for the whole bridge. In this chorus the bridge starts at about 0:56.
+          What does a soloist do at the bridge? Iverson (2010) writes that in Coleman's first solo on this track he stays in the home key on the A sections, then leaves both that key and the usual bridge chords behind for the whole bridge. In this chorus the bridge starts at about 0:56. The analysis cannot tell the alto from the pocket trumpet here.
       - id: "piano-lays-out"
         t: 47.04
         title: "The piano drops out"
         concepts: ["strolling", "comping"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Who is left behind the horn? From about 0:47 the piano stops, and the horn plays with bass and drums only, for about sixteen bars. The piano comes back near 1:04. Iverson (2010) hears Coleman float over Norris's chords on this record; here, for a while, no piano chords sound at all.
@@ -503,7 +503,7 @@ tracks:
         title: "Norris keeps to the chords"
         concepts: ["changes", "rhythm-section"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How does the piano solo sound after the horns? Walter Norris takes one chorus, and the horn stem falls nearly quiet. Layman (2011) hears this solo, and Payne's after it, as conventional bebop of the late 1950s.
       - id: "payne-solo"
@@ -511,7 +511,7 @@ tracks:
         title: "The bass steps forward"
         concepts: ["rhythm-section", "space", "strolling"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is left under the bass solo? Don Payne takes one chorus. The piano comes and goes, and the drums stop for a few bars near 2:28 and again near 2:40.
       - id: "last-horn"
@@ -519,7 +519,7 @@ tracks:
         title: "One more horn chorus"
         concepts: ["chorus", "strolling"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who takes the last solo? A horn comes back for one chorus over piano, bass and drums; the analysis cannot say which horn. Near 3:32 the piano drops out again, just before the theme returns.
       - id: "drums-take-bridge"
@@ -527,7 +527,7 @@ tracks:
         title: "The theme, drums on the bridge"
         concepts: ["head", "bridge", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who fills the bridge this time? The theme returns with the same A sections as the start. At about 3:54 the horns stop and the drums play almost alone for eight bars. The horns come back near 4:02 for the last eight bars.
   - title: "alpha"
@@ -550,7 +550,7 @@ tracks:
         title: "Two horns, no piano"
         concepts: ["blues", "head", "strolling"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who plays the theme? Two horns, with bass and drums. The piano stays out until the theme ends. The theme fills two choruses of a 12-bar blues, at a fast tempo of about 260 beats a minute.
       - id: "piano-comes-and-goes"
@@ -558,15 +558,15 @@ tracks:
         title: "The piano comes and goes"
         concepts: ["strolling", "comping"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What sits under the first horn solo? The piano comps for a few bars, then stops at about 0:30. For about fifteen seconds only bass and drums are left under the horn. The piano comes back near 0:48, then drops out again for a moment.
+          What sits under the first horn solo? The piano comps for a few bars, then stops at about 0:30. For about fifteen seconds only bass and drums are left under the horn. The piano comes back near 0:48, then drops out again from about 0:53 to 1:07.
       - id: "second-horn"
         t: 78.5
         title: "A second horn, in short phrases"
         concepts: ["space", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the solo change at 1:18? The horn gets quieter and darker, and its phrases now stop and start, with gaps between them. This is likely a new soloist. Layman (2011) hears a long Cherry solo on this track, and this solo runs ten choruses, almost two minutes.
       - id: "norris-alone"
@@ -574,7 +574,7 @@ tracks:
         title: "The horns step back"
         concepts: ["rhythm-section", "changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is left when the horns stop? From about 3:10, Walter Norris solos for three choruses with bass and drums. Iverson (2010) hears Norris's harmony as conservative next to Coleman's playing.
       - id: "theme-out-note"
@@ -582,7 +582,7 @@ tracks:
         title: "The theme, as at the start"
         concepts: ["head", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the track close? The two horns come back at 3:43 with the theme, again for two choruses. The piano mostly drops out, as it did at the start. The band stops together at about 4:05.
   - title: "when will the blues leave?"
@@ -610,7 +610,7 @@ tracks:
         title: "The horns state a blues"
         concepts: ["head", "blues", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who carries the tune? The horns play the theme over the full band. It is a 12-bar blues (Iverson 2010; Gordon 1986), and the band plays it twice before anyone solos.
       - id: "theme-gap"
@@ -618,33 +618,33 @@ tracks:
         title: "The theme stops for breath"
         concepts: ["head", "space"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Where does the line pause? At about 0:24, partway through the second chorus, the horns drop out for about a bar and the drums fill the hole. Listen for the same gap again in the closing theme.
+          Where does the line pause? At about 0:24, partway through the second chorus, the horns drop out for about a bar and the drums fill the hole. The same gap comes back in the closing theme.
       - id: "first-horn-solo"
         t: 31.3
         title: "One horn, eight choruses"
         concepts: ["chorus", "blues", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What changes at 0:31? One horn goes on alone over piano, bass and drums, and the drums drop back. The horn solos run eight blues choruses, to 2:35. The sources do not give the solo order. Litweiler (1984, p. 35) hears Parker's attack in Coleman's blues solos on this record.
+          What changes at 0:31? One horn goes on alone over piano, bass and drums, and the drums drop back. The horn solos run eight blues choruses, to 2:35. Litweiler (1984, p. 35) hears Parker's attack in Coleman's blues solos on this record.
       - id: "second-horn"
         t: 92.9
         title: "Does the solo change hands?"
         concepts: ["chorus", "space"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Is this still the same horn? At about 1:33 the line stops for a few seconds before the chorus line, then starts again with a darker sound. That may be the second horn taking over. The evidence cannot tell alto from trumpet here.
+          Is this still the same horn? From about 1:28 the line stops for some seven seconds, across the chorus line at 1:33, then starts again with a darker sound. That may be the second horn taking over. The evidence cannot tell alto from trumpet here.
       - id: "norris-solo"
         t: 154.6
         title: "The piano gets four choruses"
         concepts: ["changes", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who takes over at 2:35? After a drum fill, the horns stop and Walter Norris solos on piano for four choruses. Iverson (2010) hears Norris's harmony as conservative: he keeps to the bebop chords that Coleman floats over.
       - id: "payne-solo"
@@ -652,7 +652,7 @@ tracks:
         title: "The bass steps forward"
         concepts: ["rhythm-section", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is left when the piano stops? From 3:38 the piano fades out and Don Payne's bass carries the music almost alone. The drums only mark the chorus lines with short fills. He plays three choruses.
       - id: "theme-returns"
@@ -660,7 +660,7 @@ tracks:
         title: "The theme comes back loud"
         concepts: ["head", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the band come back? At 4:25 the horns and the drums return at once, and the theme plays twice, as at the start. The gap in the line returns too, at about 4:33 and 4:48.
       - id: "last-note"
@@ -668,10 +668,10 @@ tracks:
         title: "One held note to close"
         concepts: ["coda"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          How does it end? Right after the second chorus, at about 4:56, the horns hold one long note while the drums roll under it. The beat lets go, and the track stops at about 4:58.
+          How does it end? Right after the second chorus, at about 4:56, the band holds a last sound and the beat lets go. The track stops at about 4:58.
   - title: "the sphinx"
     id: "the-sphinx"
     file: "09-the sphinx.mp3"
@@ -707,7 +707,7 @@ tracks:
         title: "Rhythm changes, hard to hear"
         concepts: ["rhythm-changes", "head", "aaba"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Does this theme sound like rhythm changes? Not at the top. Iverson (2010) hears quick, off-kilter lines in plain G major, and the piano and bass circle the home chord under them. The opening phrase comes twice, then the bridge.
       - id: "rubato-bridge"
@@ -715,15 +715,15 @@ tracks:
         title: "The beat stops at the bridge"
         concepts: ["bridge", "pulse"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Where did the beat go? At the bridge the drums stop and the tempo floats: the horns play the written middle out of time. Iverson (2010) says this is the only rubato music on the record. One sharp band hit lands inside it, and the time starts again for the last phrase at about 0:36.
+          Where did the beat go? At the bridge the drums stop and the tempo floats: the horns play the written middle out of time. Iverson (2010) says this is the only rubato music on the record. The time starts again for the last phrase at about 0:36.
       - id: "solos-in-time"
         t: 42.62
         title: "Now the bridge keeps time"
         concepts: ["changes", "bridge", "chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What happens to the floating bridge when the solos start? It turns into chords and stays in tempo, so each 32-bar chorus runs straight through. Iverson (2010) says the bridge becomes a run of II–V chords for blowing. The time is fast here, near 300 beats a minute.
       - id: "piano-strolls"
@@ -731,7 +731,7 @@ tracks:
         title: "The piano drops out"
         concepts: ["strolling", "space"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           Who is left under the horn at about 1:07? The piano stops near the start of the second chorus, and only bass and drums stay. The piano comes back at about 1:20, at the bridge of that chorus.
@@ -740,16 +740,16 @@ tracks:
         title: "A darker horn colour"
         concepts: ["chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Does the horn sound change at about 1:33, as the third chorus starts? The analysis finds a darker tone and a higher register from here, which may be the second horn taking over. Coleman's alto and Cherry's pocket trumpet share one stem, so the record of who plays stays open.
+          Does the horn sound change at about 1:33, as the third chorus starts? The analysis finds a darker tone from here, which may be the second horn taking over. Coleman's alto and Cherry's pocket trumpet share one stem, so who plays stays open.
       - id: "norris-solo"
         t: 141.0
         title: "The piano takes two choruses"
         concepts: ["chorus", "changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What do the chords sound like on their own? At about 2:21 the horns stop and Norris solos over bass and drums for two choruses. Iverson (2010) says Norris's bridge chords begin on C-sharp half-diminished.
       - id: "higgins-alone"
@@ -757,7 +757,7 @@ tracks:
         title: "Drums alone, no grid"
         concepts: ["pulse", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Is there still a chorus under the drums? The evidence finds none. From about 3:10 Billy Higgins plays alone for some twenty seconds, and the beat tracker loses a steady pulse. Then the horns bring the theme back.
       - id: "theme-again"
@@ -765,6 +765,6 @@ tracks:
         title: "The same theme, bridge and all"
         concepts: ["head", "bridge"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Does the theme come back whole? Yes: the two quick phrases, the floating bridge from about 3:47, and the last phrase in time from about 4:06 to the end. Gordon (1986) hears abrupt tempo changes like these as typical of Coleman.
+          Does the theme come back whole? Yes: the two quick phrases, the floating bridge from about 3:47, and the last phrase with the full band from about 4:06 to the end. Gordon (1986) hears abrupt tempo changes like these as typical of Coleman.
