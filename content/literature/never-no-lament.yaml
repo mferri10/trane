@@ -332,3 +332,29 @@
   track: ko-ko
   quote: of Ellington’s Cotton Club years here become a deeper part of the musical structure
   why: Hasse hears the jungle effects of the Cotton Club years built into Ko-Ko's structure.
+- id: hasse-koko-recorded
+  source: shipton-2010-smithsonian
+  page: p. 69
+  quote: 'RECORDED:  March 6, 1940, in Chicago'
+  why: 'The Smithsonian booklet dates Ko-Ko: Chicago, 6 March 1940.'
+  track: ko-ko
+- id: hasse-victor-control
+  source: shipton-2010-smithsonian
+  page: p. 70
+  quote: control and choice of what material he would record
+  why: 'Hasse: the new Victor contract gave Ellington control over what he recorded.'
+- id: hasse-dancing
+  source: shipton-2010-smithsonian
+  page: p. 70
+  quote: less interested in establishing a good beat for dancing than in exploring his musical imagination
+  why: Hasse sets Ellington apart from the swing dance bands of the late 1930s.
+  track: ko-ko
+- id: hasse-koko-bolero
+  source: shipton-2010-smithsonian
+  page: p. 70
+  quote: as in a bolero, each successive blues chorus builds in inten­sity
+  why: Hasse hears each Ko-Ko chorus build on the last, like a bolero.
+  track: ko-ko
+  concepts:
+  - chorus
+  - blues

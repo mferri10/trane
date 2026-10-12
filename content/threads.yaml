@@ -4,27 +4,25 @@
 - id: who-keeps-time
   title: Who keeps time?
   concept: pulse
-  intro: |
-    Who holds the beat, and the form? Follow the drums and the bass across the records, from
-    Ellington's band in 1940 to a London quartet in 2025, and listen for who keeps the time when
-    the drummer stops.
+  intro: 'Who holds the beat, and the form? This thread follows the drums and the bass across the records,
+    from Ellington''s band in 1940 to a London quartet in 2025. On some of them the drummer stops: who keeps
+    the time then?'
   clips:
     - album: never-no-lament
       track: jack-the-bear
       start: 0.74
       end: 31.84
       label: "Jack the Bear: the bass is the soloist"
-      line: >-
-        Before the drummer, the bass. In 1940 Jimmie Blanton is the soloist, trading short phrases
-        with Ellington's band (Heyman 2019, p. 36). Near 0:09 the horns stop and the bass goes on alone.
+      line: Before the drummer, the bass. In 1940 Jimmie Blanton is the soloist, trading short phrases with
+        Ellington's band (Heyman 2019, p. 36). Near 0:09 the horns stop and the bass goes on without them.
     - album: jazz-at-massey-hall
       track: embraceable-you
       start: 44.0
       end: 98.0
       label: "Embraceable You: piano and bass carry it"
-      line: >-
-        Toronto, 1953. Behind Powell's ballad the drums go nearly silent from 0:44, and piano and
-        bass carry the beat between them. It holds steady.
+      line: 'Toronto, 1953. Behind Powell''s ballad the drums go nearly silent from 0:44, and piano and bass
+        carry the beat between them. The beat does not stop, but it slows: the tracked tempo falls from about
+        67 to about 61 a minute.'
     - album: saxophone-colossus
       track: st-thomas
       start: 150
@@ -54,9 +52,8 @@
       start: 233.79
       end: 316.64
       label: "So What: Cobb prods Coltrane"
-      line: >-
-        The drummer keeps time and talks back. On Coltrane's bridge in 1959 Jimmy Cobb stops only
-        keeping time and jabs at the snare, prodding the saxophone on (DeVeaux and Giddins 2009, p. 381).
+      line: The drummer does more than keep time. On Coltrane's bridge in 1959 Jimmy Cobb plays interactively
+        on the snare drum, prodding the saxophone to greater intensity (DeVeaux and Giddins 2009, p. 381).
     - album: spiritual-unity
       track: ghosts-first-variation
       start: 40
@@ -70,10 +67,9 @@
       start: 0.0
       end: 44.0
       label: "Stopover Bombay: the bass figure holds"
-      line: >-
-        In 1970 the time comes back, and the bass holds it. Cecil McBee repeats one short figure
-        under everything; Alice Coltrane built four of the album's five tracks on such a figure
-        (Berkman 2010, p. 73).
+      line: In 1970 the beat is steady again, with bass and drums both playing. Cecil McBee repeats one short
+        figure under the soloists; Alice Coltrane built four of the album's five tracks on such a figure (Berkman
+        2010, p. 73).
     - album: ahmed-play-monk
       track: friday-thirteenth
       start: 283

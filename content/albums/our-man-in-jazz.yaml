@@ -30,19 +30,441 @@ intro: |
   **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
   any that are off.
 tracks:
-- title: Oleo
-  id: oleo
-  file: 01 Oleo.mp3
-  duration: 1525.0
-- title: Dearly Beloved
-  id: dearly-beloved
-  file: 02 Dearly Beloved.mp3
-  duration: 495.8
-- title: Doxy
-  id: doxy
-  file: 03 Doxy.mp3
-  duration: 917.5
-- title: You Are My Lucky Star
-  id: you-are-my-lucky-star
-  file: 04 You Are My Lucky Star.mp3
-  duration: 226.2
+  - title: "Oleo"
+    id: "oleo"
+    file: "01 Oleo.mp3"
+    duration: 1525.0
+    summary: "Twenty-five minutes of one tune: the band gallops, halves the time, drops out and slows to a medium blues while the rhythm changes come and go."
+    form:
+      # evidence: digest 0.0–28.0: active horn only (piano lane 16–24), tempo empty 0–22, pulse 0.00–0.51; bass enters 30.0
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Horns alone"}
+      # evidence: nearest tracked downbeat to the bass entry (30.34); tempo 333 in 221 of 224 rows 30–476; bars from facts (32-bar AABA rhythm changes). Chorus check fails: 30.34→478.02 is 447.7 s = 19.43 choruses of 23.04 s; pulse below 0.4 in 169 of 224 rows, so the grid will drift
+      - {id: "form-fast", kind: "chorus", start: 30.34, anchor: 30.34, anchorBy: "downbeat", source: "analysis", approx: true, name: "Oleo (rhythm changes)", key: "B-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
+      # evidence: tempo 333→167 at 498; 176/333 alternate 586–732; drums absent 712–896; bass lead 832–862; tempo 231 at 864–898; no stable chorus length
+      - {id: "form-switch", kind: "free", start: 498.34, source: "analysis", name: "Half-time and fast in turn; drums out; bass alone"}
+      # evidence: lead drums 908–1024; drums the only active lane 920–962; pulse 0.95–1.00 only at 926–940; near-silence 1050–1064
+      - {id: "form-drums", kind: "free", start: 908.18, source: "analysis", name: "Drum solo"}
+      # evidence: horns back 1078; tempo 300 under horn+bass 1100–1160 (drums out 1104–1158); tempo falls 1194–1276
+      - {id: "form-return", kind: "free", start: 1078.72, source: "analysis", name: "Horns return; bass gallops, then the tempo comes apart"}
+      # evidence: tempo 120–125 every row 1280–1396, 100–107 every row 1400–1482; steady pulse only in patches (0.96–1.00 at 1292–1308, 1326–1332, 1360–1364, 1428–1436); a blues per Litweiler 1984 p. 127 and Nisenson 2000 p. 159, but no chorus length measured, so no grid
+      - {id: "form-medium", kind: "free", start: 1278.0, source: "analysis", name: "Medium tempo (blues feel), then slower"}
+      # evidence: nearest tracked downbeat to the tempo jump (1486.26); tempo 333 at 1494–1508; only about one chorus (23 s) before the tempo breaks at 1510; whether this is the head is not shown
+      - {id: "form-out", kind: "chorus", start: 1486.26, anchor: 1486.26, anchorBy: "downbeat", source: "analysis", approx: true, name: "Oleo (fast again)", key: "B-flat", bars: 32, rows: [8, 8, 8, 8], beatsPerBar: 4}
+    sections:
+      - {id: "intro", start: 0.0, label: "Horns alone", kind: "head", source: "analysis"}
+      - {id: "rollins", start: 30.0, label: "Rollins", kind: "sax", source: "analysis"}
+      - {id: "cherry", start: 478.0, label: "Cherry", kind: "sax", source: "analysis"}
+      - {id: "cherry-bass", start: 712.0, label: "Cherry + bass", kind: "sax", source: "analysis"}
+      - {id: "cranshaw", start: 832.0, label: "Cranshaw", kind: "bass", source: "analysis"}
+      - {id: "horn-bass", start: 864.0, label: "Horn + bass", kind: "sax", source: "analysis"}
+      - {id: "higgins", start: 908.0, label: "Higgins", kind: "drums", source: "analysis"}
+      - {id: "theme2", start: 1078.0, label: "Second theme?", kind: "head", source: "analysis"}
+      - {id: "rollins2", start: 1100.0, label: "Rollins + bass", kind: "sax", source: "analysis"}
+      - {id: "medium", start: 1278.0, label: "Medium tempo", kind: "sax", source: "analysis"}
+      - {id: "out", start: 1486.0, label: "Fast again", kind: "head", source: "analysis"}
+    notes:
+      - id: "horns-alone"
+        t: 0.0
+        title: "Two horns, no band"
+        concepts: ["head", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the beat? For the first half-minute only the horns play: the bass and drum lanes are quiet. The tempo column stays empty until 0:24. Freeman (2015) hears the theme stated at an angle, the two horns not quite together.
+      - id: "gallop"
+        t: 30.0
+        title: "The bass sets a gallop"
+        concepts: ["rhythm-changes", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          How fast is it? From 0:30 the bass is in, and the tempo column reads 333 in 221 of 224 rows up to 8:00. Drums settle in from about 1:18, under Rollins's long first solo. The tune is a rhythm changes in B-flat (Levy 2022, ch. 13).
+      - id: "second-voice"
+        t: 236.0
+        title: "A voice in the wrong lane"
+        concepts: ["collective-improvisation", "call-and-response"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Is Rollins alone up front? From about 3:56 to 5:14 the piano lane is active in 37 of 40 rows, and this band has no piano. Something else is filed there, perhaps the second horn. Litweiler (1984, p. 127) hears Cherry in passing duet with Rollins, or commenting on his lines.
+      - id: "loudest"
+        t: 396.0
+        title: "Loudest, and hardest to count"
+        concepts: ["dynamics", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the first solo peak? Energy climbs to 0.86 at 6:38, the highest value on the whole track. Across 6:26–6:40 the pulse column reads 0.00–0.04, so the beat is hard to track while the band is loudest. By 6:48 the pulse column reads 0.97 again.
+      - id: "cherry-turn"
+        t: 478.0
+        title: "Cherry's turn begins"
+        concepts: ["call-and-response", "space"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who leads now? By the session's solo order, Cherry solos after Rollins, and about here the texture changes. Energy jumps to 0.62 at 7:58 and the horn lane fills with notes. The tempo column still reads 333 until 8:16.
+      - id: "half-time"
+        t: 498.0
+        title: "Half the speed"
+        concepts: ["half-time", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens to the gallop? At 8:18 the tempo column drops from 333 to 167–176 and holds there to 8:54. The bass lane is quiet from 8:22 to 8:52, leaving horn and drums. Levy (2022, ch. 24) lists this Oleo's shifts from a brisk gallop to half-time.
+      - id: "fast-locks"
+        t: 542.0
+        title: "The fast time locks"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          When does the band agree hardest on the beat? From 9:02 to 9:42 the tempo column is back at 333 and the pulse column stays between 0.62 and 1.00. It is the longest steady stretch at 333 on the track. At 9:46 the tempo column halves again.
+      - id: "back-and-forth"
+        t: 652.0
+        title: "Fast, slow, fast again"
+        concepts: ["half-time", "double-time"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the band settle on one speed? At 10:52 the tempo column jumps back to 333. At 11:22 it halves to 176, and at 11:50 it doubles again. Litweiler (1984, p. 128) hears this rhythm section halve and double time on Oleo.
+      - id: "drums-out"
+        t: 712.0
+        title: "Higgins drops out"
+        concepts: ["rhythm-section", "space"]
+        source: "literature"
+        checked: false
+        text: |
+          Who drops out? From 11:52 the drum lane is quiet in every row for about three minutes, to 14:58. Nisenson (2000, p. 159) describes this moment: in the middle of Cherry's solo, Higgins stops and Cherry plays with only the bass.
+      - id: "cranshaw-note"
+        t: 832.0
+        title: "Cranshaw on his own"
+        concepts: ["rhythm-section", "walking-bass"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left? From 13:52 to 14:22 the bass lane leads in every row, and the horn lane is quiet in 11 of 16 rows. This is Bob Cranshaw, the only bassist on the date. The tempo column reads 86–91 for a while, then goes blank at 14:14.
+      - id: "higgins-note"
+        t: 908.0
+        title: "Higgins alone"
+        concepts: ["melodic-drumming", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          What holds the music now? From 15:08 the drum lane leads, and from 15:20 to 16:02 it is the only active lane. Inside that stretch the pulse column reads 0.95–1.00 from 15:26 to 15:40, with the tempo column at 143–150.
+      - id: "hole"
+        t: 1050.0
+        title: "A hole in the music"
+        concepts: ["space", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left when nobody plays? From 17:30 to 17:44 the energy column sits at 0.04–0.12, and no lane is active except in one drum row. Then the drums pick up again, and the horns come back at about 17:58.
+      - id: "second-theme"
+        t: 1078.0
+        title: "A second tune?"
+        concepts: ["blues", "head"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Is this a new tune? Rosenthal (1992, p. 153) hears a bluesy second theme in the middle of this Oleo, and it sets off another Rollins solo. Here the horns return after the drum solo, at a tempo column of 158–167. Whether this is that theme, the evidence cannot say.
+      - id: "bass-gallops"
+        t: 1104.0
+        title: "The bass keeps galloping"
+        concepts: ["blues", "pulse", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          Who keeps the fast time? From 18:24 to 19:18 the drum lane is quiet, the tempo column reads 300 in every row, and the bass sits under the horn in most rows. Nisenson (2000, p. 159) describes Rollins playing a medium blues midway through his solo while the rhythm section stays fast. The pulse column reaches 0.99–1.00 from 19:04 to 19:16.
+      - id: "floor-gives"
+        t: 1194.0
+        title: "The gallop comes apart"
+        concepts: ["half-time", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the gallop end? At 19:54 the tempo column falls from 333 to 167, and over the next minute it reads 143, then 65–69, 200 and 67. The drum lane is quiet from 20:04 to 21:12. The tempo column only settles at 120–125 from about 21:18.
+      - id: "band-follows"
+        t: 1278.0
+        title: "The band slows to meet him"
+        concepts: ["blues", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          When does the band follow? From 21:20 the tempo column reads 120–125 in every row to 23:16, and the drums are back in most rows from 21:22. The pulse column holds 0.96–1.00 from 21:32 to 21:48. Nisenson (2000, p. 159) hears the tension ease when the rhythm section finally slows to Rollins's tempo.
+      - id: "slower-still"
+        t: 1400.0
+        title: "Slower still"
+        concepts: ["pulse", "collective-improvisation"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Does the slowing stop at medium? At 23:20 the tempo column drops to 100–107 and stays there to 24:42. The bass is in every row, while the drums come and go. Rosenthal (1992, p. 153) hears the music ease into a loose duet between Rollins and Cherry's sad riffs.
+      - id: "gallop-again"
+        t: 1488.0
+        title: "Back to the gallop"
+        concepts: ["rhythm-changes", "head"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          How does it end? At 24:48 the tempo column climbs again and reads 333 from 24:54 to 25:08, with horn and bass in every row. Whether the horns play the theme here, the evidence cannot show. The track ends on the drums alone at about 25:18.
+  - title: "Dearly Beloved"
+    id: "dearly-beloved"
+    file: "02 Dearly Beloved.mp3"
+    duration: 495.8
+    summary: "Rollins and Cherry play Kern's song as a conversation over a beat that comes and goes, in an eight-minute cut of a performance about eighteen minutes long (Levy 2022, ch. 24)."
+    form:
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis"}
+      - {id: "form-free", kind: "free", start: 34.0, source: "analysis"}
+      - {id: "form-ending", kind: "rubato", start: 478.0, source: "analysis"}
+    sections:
+      - {id: "horns-open", start: 0.0, label: "Rollins + Cherry", kind: "sax", source: "analysis"}
+      - {id: "bass-solo", start: 207.0, label: "Cranshaw", kind: "bass", source: "analysis"}
+      - {id: "horns-back", start: 263.0, label: "Rollins + Cherry", kind: "sax", source: "analysis"}
+      - {id: "drums-gap", start: 293.5, label: "Higgins alone", kind: "drums", source: "analysis"}
+      - {id: "horns-again", start: 301.0, label: "Rollins + Cherry", kind: "sax", source: "analysis"}
+      - {id: "horns-alone", start: 426.0, label: "Horns alone", kind: "sax", source: "analysis"}
+      - {id: "all-in", start: 452.0, label: "Full band, ending", kind: "sax", source: "analysis"}
+    notes:
+      - id: "no-beat-yet"
+        t: 0.0
+        title: "Two horns, no beat yet"
+        concepts: ["rubato", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where is the beat? The horns start alone; the bass joins at about 0:06 and the drums come in and out from 0:10. The pulse reading stays below 0.6 until about 0:34. Then the band settles, and the tempo column reads 136 to 143 beats per minute through 0:52.
+      - id: "beat-comes-and-goes"
+        t: 54.0
+        title: "The beat dissolves, the band stays"
+        concepts: ["pulse", "collective-improvisation"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the band need a shared beat to keep going? From about 0:54 the pulse reading falls to between 0.00 and 0.22, yet horns, bass and drums stay active. At about 1:22 it climbs back and holds 0.78 to 1.00 until 1:45. Le Gendre hears the track as a mosaic of tempo and texture shifts (Le Gendre 2017).
+      - id: "bass-steps-out"
+        t: 112.0
+        title: "Cranshaw steps out"
+        concepts: ["rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          What changes when the bass stops? From about 1:52 to 2:07 only the horns and the drums are active. Without the bass the pulse reading stays between 0.00 and 0.48. Cranshaw is back at about 2:08.
+      - id: "two-horns-talk"
+        t: 132.0
+        title: "Two horns, one conversation"
+        concepts: ["collective-improvisation", "call-and-response"]
+        source: "literature"
+        checked: false
+        text: |
+          Who leads here, Rollins or Cherry? On this track, Nisenson writes, the two horns keep trading the roles of duet partner and backing voice (Nisenson 2000, p. 160). The horn lane cannot split them, but the beat under them is firm: the pulse reads 0.87 to 1.00 from 2:12 to 2:38, at 143 to 150 beats per minute.
+      - id: "cranshaw-alone"
+        t: 207.0
+        title: "The bass on its own"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          What does the bass do with the floor to itself? From about 3:27 Cranshaw plays for nearly a minute with the horns out. Higgins touches in only here and there: the drum lane is active in 9 of the 28 rows. The pulse reading wanders from 0.00 to 0.94.
+      - id: "horns-return"
+        t: 263.0
+        title: "The horns come back loose"
+        concepts: ["pulse", "rubato"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who picks up after the bass? At about 4:23 the horns return over the drums, and the bass joins again at 4:26. The time stays loose: the pulse reading is 0.55 or below until about 4:45.
+      - id: "drums-alone"
+        t: 293.5
+        title: "Higgins alone for a moment"
+        concepts: ["rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who keeps going when everyone else stops? At about 4:54 the horns and the bass fall silent, and only the drum lane is active for about eight seconds. The horns and the bass come back at about 5:01. The pulse reading then climbs to 0.77 at 5:02 and 1.00 at 5:04.
+      - id: "slower-beat"
+        t: 344.0
+        title: "A slower beat late on"
+        concepts: ["tempo-drift", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Has the band slowed down? In the steady stretch from about 5:44 the tempo column reads 130, where the steady stretches before 3:20 read 136 to 150. From 6:40 to 6:52 it reads 125, then 120, with the pulse at 0.85 to 1.00.
+      - id: "horns-unaccompanied"
+        t: 426.0
+        title: "Horns without a rhythm section"
+        concepts: ["rubato", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          What is left when bass and drums stop? From about 7:06 to 7:31 only the horn lane is active. The beat tracker finds no tempo from 7:08 to 7:23, and the pulse reading stays at 0.43 or below.
+      - id: "band-crashes-in"
+        t: 452.0
+        title: "The band crashes back in"
+        concepts: ["dynamics", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the band come back? At about 7:32 bass and drums return together, and at 7:34 the energy reading peaks at 0.81, its highest on the track. The pulse holds 0.74 to 0.94 for a few seconds, then stays below 0.15 from 7:44 to 7:58.
+      - id: "held-ending"
+        t: 482.0
+        title: "One held ending"
+        concepts: ["coda", "ritardando"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does it end? The tempo column drops to 75 and 70 at 7:58 and 8:00, then shows no tempo at all. From a hit at about 8:02 the band holds one long sound that fades out by about 8:14.
+  - title: "Doxy"
+    id: "doxy"
+    file: "03 Doxy.mp3"
+    duration: 917.5
+    summary: "A live Doxy where the theme comes apart early: two long horn solos that keep losing and finding the beat, a bass solo without drums, a very quiet drum solo, and the band back at its loudest."
+    form:
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis"}
+      - {id: "form-head", kind: "chorus", start: 8.8, anchor: 8.94, anchorBy: "downbeat", source: "analysis", approx: true, name: "Doxy (16 bars, changes like Ja-Da)", bars: 16, rows: [8, 8], beatsPerBar: 4}
+      - {id: "form-solo1", kind: "chorus", start: 54.0, anchor: 54.54, anchorBy: "downbeat", source: "analysis", approx: true}
+      - {id: "form-solo2", kind: "chorus", start: 266.0, anchor: 266.72, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-bass", kind: "free", start: 554.0, source: "analysis"}
+      - {id: "form-drums", kind: "free", start: 662.0, source: "analysis"}
+      - {id: "form-out", kind: "chorus", start: 744.0, anchor: 744.78, anchorBy: "downbeat", source: "analysis"}
+      - {id: "form-end", kind: "rubato", start: 895.0, source: "analysis", approx: true}
+    sections:
+      - {id: "intro", start: 0.0, label: "Horn alone", kind: "head", source: "analysis"}
+      - {id: "theme", start: 8.8, label: "Theme", kind: "head", source: "analysis"}
+      - {id: "solo1", start: 54.0, label: "First horn solo", kind: "sax", source: "analysis", approx: true}
+      - {id: "solo2", start: 266.0, label: "Second horn solo", kind: "sax", source: "analysis"}
+      - {id: "bass", start: 554.0, label: "Cranshaw", kind: "bass", source: "analysis"}
+      - {id: "drums", start: 662.0, label: "Higgins", kind: "drums", source: "analysis"}
+      - {id: "horns-back", start: 744.0, label: "Horns return", kind: "sax", source: "analysis"}
+      - {id: "ending", start: 895.0, label: "Last bars", kind: "sax", source: "analysis", approx: true}
+    notes:
+      - id: "one-horn-no-beat"
+        t: 0.0
+        title: "One horn, no beat yet"
+        concepts: ["pulse", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          How does the tune begin? With one horn alone and no steady beat under it. The pulse column stays at 0.52 or below until the bass comes in at about 0:09. From 0:12 it reads 1.00.
+      - id: "theme-taken-apart"
+        t: 10.0
+        title: "A theme taken apart"
+        concepts: ["head", "chorus"]
+        source: "literature"
+        checked: false
+        text: |
+          Is this the tune? It is Doxy, a 16-bar theme on changes like those of 'Ja-Da' (Levy 2022, ch. 13). Jost (1974, p. 139) names Doxy as a tune this band takes apart while still stating it, then drops, so it comes back only in fragments.
+      - id: "first-solo"
+        t: 54.0
+        title: "Into the first solo"
+        concepts: ["chorus", "space"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          When does the solo start? The digest shows no seam: from 0:40 to 1:20 the horn leads and the bass is active in every row. The energy dips to 0.35 at 0:52 and climbs back from 0:54, the likeliest turn. The stems file cornet and tenor together as 'horn', so they cannot name the soloist.
+      - id: "beat-wobbles"
+        t: 88.0
+        title: "The beat wobbles"
+        concepts: ["pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the band lose the beat? From 1:28 the pulse column falls from 0.70 to 0.25 at 1:36, while horn and bass stay active in every row. By 1:44 it reads 1.00 again.
+      - id: "zero-pulse-full-band"
+        t: 180.0
+        title: "Zero pulse, players still there"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does the beat stop when the pulse column reads zero? Not here. At 3:00 and 3:02 it reads 0.00, yet the bass is active in every row from 2:56 to 3:10 and the drums in all but one. What is gone is a steady, countable beat, not the players.
+      - id: "horn-steps-out"
+        t: 266.0
+        title: "The horn steps out"
+        concepts: ["space", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left at the seam? At 4:26 and 4:28 the horn leaves the active column and only bass and drums remain; at 4:32 the bass is alone. From 4:34 a horn is active in every row again, to 9:12, and a second solo seems to begin.
+      - id: "thirty-seconds-loose"
+        t: 426.0
+        title: "Thirty seconds without a steady beat"
+        concepts: ["pulse", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          How long can the time stay loose? From 7:06 to 7:34 the pulse column reads 0.02 or less, the longest such stretch in the track. Horn, bass and drums are active in every row of it. At 7:46 the pulse reads 0.94 again.
+      - id: "bass-alone"
+        t: 554.0
+        title: "Only the bass"
+        concepts: ["rhythm-section", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who is left at 9:14? Bob Cranshaw's bass: the lead column turns to bass at 9:16, and bass is the only active family at 9:14, 9:16, 9:20 and 9:22. The drums leave the active column from 9:04 to 10:22.
+      - id: "horn-drops-in"
+        t: 572.0
+        title: "A horn drops in"
+        concepts: ["space", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Does a horn come back? From 9:32 to 9:38 the lead column switches to horn, with horn and bass active and the pulse column at 0.13 or below. At 9:40 the bass is alone again.
+      - id: "four-gaps"
+        t: 630.0
+        title: "Gaps ten seconds apart"
+        concepts: ["space", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          What are these gaps? At 10:30, 10:40, 10:50 and 11:00 the energy falls to 0.09 or less, with louder rows between them. The digest cannot say whether they are planned breaks or something else.
+      - id: "higgins-alone"
+        t: 662.0
+        title: "Higgins alone"
+        concepts: ["melodic-drumming"]
+        source: "literature"
+        checked: false
+        text: |
+          Who solos now? The drums, alone: from 11:02 to 11:14 the active column shows drums only, and the lead column reads drums until 12:22. Baraka (1967) singles out Higgins's solo on this Doxy, next to his solo on Oleo.
+      - id: "drums-nearly-vanish"
+        t: 684.0
+        title: "The drums nearly vanish"
+        concepts: ["dynamics", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          How quiet can a drum solo get? From 11:24 to 11:58 the energy column stays at 0.14 or below, and the active column is empty in every row but one. The lead column still reads drums. From 12:00 the level climbs again, to 0.45 by 12:14.
+      - id: "band-back"
+        t: 744.0
+        title: "Everyone back at once"
+        concepts: ["rhythm-section", "dynamics"]
+        source: "analysis"
+        checked: false
+        text: |
+          Who brings the band back? The bass first: it is active with the drums at 12:18 and 12:22. At 12:24 the horn returns and the energy column reads 0.85, its highest value in the track.
+      - id: "slower-count"
+        t: 796.0
+        title: "A slower count"
+        concepts: ["tempo-drift", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Has the tempo eased? The tempo column reads 187 or 188 in most rows from 12:24 to 13:14, and 176 in all but one row from 13:16 to 14:50. That is about six percent slower, and no source says the band planned it.
+      - id: "last-bars"
+        t: 896.0
+        title: "One horn, then the end"
+        concepts: ["pulse", "space"]
+        source: "analysis"
+        checked: false
+        approx: true
+        text: |
+          Who plays the last bars? At 14:56 and 14:58 the horn is the only active family, with the pulse column at 0.23 or below. The bass returns at 15:00 and the drums at 15:02, but the pulse stays at 0.12 or below until the sound stops at about 15:12.
+  - title: "You Are My Lucky Star"
+    id: "you-are-my-lucky-star"
+    file: "04 You Are My Lucky Star.mp3"
+    duration: 226.2

@@ -1082,3 +1082,21 @@
     start: 162.75
     end: 185.0
     label: Coleman's solo opens
+
+- id: half-time
+  name: Half-time feel
+  aliases:
+  - half-time
+  - half time
+  - half-time feel
+  short: The band plays as if the beat were half as fast, while the tune keeps its place.
+  body: In half time the drums and bass mark every second beat, so the music seems to slow to half speed. The chords
+    and the form can stay where they were. It is the reverse of double time. Bands switch into it to let air into
+    a fast tune, then switch back.
+  listen: Hear the bass and cymbal suddenly mark fewer beats while the horn line keeps moving.
+  clip:
+    album: our-man-in-jazz
+    track: oleo
+    start: 496.0
+    end: 536.0
+    label: 'Oleo: the gallop drops to half-time'

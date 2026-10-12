@@ -627,3 +627,18 @@
   concepts:
   - modal
   - vamp
+- id: mehldau-endinitself
+  source: kahn-2002-jerryjazz
+  page: interview (Brad Mehldau's email)
+  quote: I’ve always felt that Evans’ and Miles’ approach on this record were a one-time affair, something that
+    was an end in itself.
+  why: Mehldau hears the record's approach as complete in itself, not a first step.
+  concepts:
+  - modal
+- id: barrett-overstates
+  source: barrett-2006-economy
+  page: p. 185
+  quote: Evans famously overstates the freedom afforded the players and the spontaneity of the sessions
+  why: Barrett warns that Evans's liner notes overstate the players' freedom.
+  concepts:
+  - modal

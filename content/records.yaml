@@ -33,7 +33,6 @@
   album: never-no-lament
   match: [ellington, lament]
   why: Swing-era composition. **"Cotton Tail" ↔ "Wee"** and **"Perdido" 1942 ↔ 1953** come for free.
-  question: 'Ellington and Sun Ra both start on tom-toms over a ground that holds: once the theme comes, does it move?'
   pairing: drums-over-one-ground
   history: In 1939 Ellington parted ways with Irving Mills and, around the same time, signed a five-year contract
     with Victor (Gioia 2011, p. 174). Jimmie Blanton, a bassist half Ellington's age, arrived in the fall of 1939,
@@ -99,6 +98,68 @@
     url: https://mtg.github.io/JAAH/data/ko-ko(ellington).html
     kind: dataset
   featured: ko-ko
+  essay: '**Two records, nineteen years apart.** Ellington''s band recorded Ko-Ko in Chicago on 6 March 1940 (Shipton
+    2010, p. 69). Sun Ra''s Arkestra recorded *Jazz in Silhouette* in Chicago on 6 March 1959, and the first pressing
+    dates from May 1959 (Campbell 2026).
+  
+  
+    **Ellington in the press, 1940–1945.** In May 1940 Barrelhouse Dan of Down Beat put Ko-Ko below Ellington''s standard:
+    built in the studio, and mostly ensemble (Barrelhouse Dan 1940, p. 12). A month later he wrote that Ellington
+    "has never before touched his present ... peak" (Barrelhouse Dan 1940, p. 12). To doubters of the rhythm section
+    he said: "Listen to each of these sides three times" (Barrelhouse Dan 1940, p. 12). Dave Dexter heard the bowed
+    Body and Soul "slashed and brutally butchered by Blanton’s bullish bass bowings" (Dexter 1941, p. 14). In Esquire''s
+    1945 tally of favourite records, Ko-Ko led the Ellington list (Miller 1945, p. 47).
+  
+  
+    **Sun Ra and the silence, 1959.** Saturn "purchased no advertising, gave out no promotional copies for review"
+    (Szwed 1997, p. 170). The record "didn''t get one single review in the jazz press" (Campbell 2026). The sleeve
+    spoke for itself: "forecasts of tomorrow disguised as jazz" (Szwed 1997, p. 167). Sun Ra called the Saturn releases
+    his avant-garde records; listeners might need "maybe twenty years, thirty years—to really hear it" (Szwed 1997,
+    p. 170). Sun Ra and Alton Abraham hoped it would make the Arkestra famous; it became "the great unknown jazz LP"
+    (Campbell 2026).
+  
+  
+    **What was written later about Ellington.** In 1959 Nat Hentoff heard in Ko-Ko ways, "harmonic especially", in
+    which Ellington "presaged a goodly portion of current “modern jazz” writing" (Hentoff 1959). Gunther Schuller,
+    quoted by Hasse, found the band''s best work from March 1940 marked by "an astonishing economy" (Shipton 2010,
+    p. 70). For Hasse, the jungle effects of the Cotton Club years "here become a deeper part of the musical structure"
+    (Shipton 2010, p. 70). For Matthias Heyman, Blanton''s Ko-Ko line is not the walking bass it seems: it is "somewhat
+    comparable to a series of tuned toms" (Heyman 2019, p. 39). Ted Gioia puts these Victor sides "on a par with Armstrong’s
+    Hot Fives and Hot Sevens or with the Charlie Parker Savoy and Dial sessions" (Gioia 2011, p. 175). Geoffrey O’Brien
+    sees the cost: a generation of listeners "made them a yardstick by which his subsequent work was sometimes found
+    wanting" (O’Brien 2010).
+  
+  
+    **What was written later about Sun Ra.** Campbell: "Its importance wasn''t understood until it was reissued by
+    Impulse 15 years later" (Campbell 2026). John Litweiler heard the Arkestra''s earliest albums as "very hard boppish",
+    but for a larger band (Litweiler 1984, p. 142). He admired Ancient Aiethopia''s textures, and regretted that they
+    end "with a conventional Latin riff" (Litweiler 1984, p. 142). John Szwed heard the piece, on a single chord,
+    "set free from the conventions of the pop song" (Szwed 1997, p. 169). Rodger Coleman calls the record "at once
+    totally typical of his output of the 1950s and also the most original and avant-garde manifestation of it" (Coleman
+    2022, p. 427).
+  
+  
+    **Where Ko-Ko sits.** The new Victor contract gave Ellington control and choice of what he recorded (Shipton 2010,
+    p. 70). Hasse finds Ellington "less interested in establishing a good beat for dancing than in exploring his musical
+    imagination" (Shipton 2010, p. 70). In 1993 Peter Keepnews called Ellington "the first jazz artist to inspire
+    the kind of serious study previously reserved for music in the European classical tradition" (Keepnews 1993).
+  
+  
+    **Where *Jazz in Silhouette* sits.** Campbell places the session between Coltrane''s meeting with Sun Ra in early
+    February and the second *Kind of Blue* session in April (Campbell 2026). Szwed hears Dotson''s trumpet use "the
+    harmonic freedom which in a few years would be called modality" (Szwed 1997, p. 169). On the same record, Hours
+    After alludes to the Erskine Hawkins band of more than a decade before (Szwed 1997, pp. 169–170). Campbell: it
+    "carefully balances the old and the new" (Campbell 2026). Among the sources of Sun Ra''s musical dreams Szwed
+    lists Ellington''s Pyramid and Dust in the Desert (Szwed 1997, p. 150).
+  
+  
+    **One question, two answers.** Strayhorn wrote of Ellington that "his real instrument is his band" (Strayhorn
+    1952, p. 4). Szwed compares Sun Ra''s way of composing to Ellington''s, "with the band serving as the leader''s
+    instrument" (Szwed 1997, p. 123). In Ko-Ko, Hasse hears each blues chorus build in intensity, "as in a bolero"
+    (Shipton 2010, p. 70). In Ancient Aiethopia the chord does not change, yet Szwed hears "an inexorable sense of
+    direction" (Szwed 1997, p. 169). The pairing is this app''s choice, not a fact of history. Ko-Ko is complete on
+    its own terms, and Sun Ra''s record is not its sequel.'
+  question: 'Both open on tom-toms over an unmoving ground: once the theme arrives, does the ground move?'
 
 - id: jazz-at-massey-hall
   title: Jazz at Massey Hall
@@ -166,6 +227,63 @@
     114; Brown 2009). Parker, credited on the records as "Charlie Chan" because of his Verve contract, played a plastic
     alto (Bailey 2005; Litweiler 1984, p. 35). Little more than half the house was sold, and Mingus issued the tapes
     on Debut, his and Roach''s label (Miller 2003; Bailey 2005).'
+  essay: '**Massey Hall in the reviews.** Debut issued the tapes in three volumes, on 10-inch LPs, from the autumn
+    of 1953 (Laver 2013). Down Beat heard more than exhibitionism: "there was tension even before that between Bud
+    and the horns" (Down Beat 1953, p. 14). In Toronto, Alex Barris wrote that "Dizzy and Parker were, on this concert,
+    not at their best" (Barris 1954). Barry Ulanov''s sleeve for the third volume heard Wee carried "on the alto’s
+    wings" (Ulanov 1954). In 1957 a review in Jazz Today opened: "This is music of conflict." (Ortiz de Urbina 2013).
+  
+  
+    **Something Else!!!! in the reviews.** In Down Beat, John Tynan compared Coleman''s playing to "the piano approach
+    of Thelonious Monk. There is in it the same reaching, striving feeling" (Tynan 1958, p. 25). Much of his rating,
+    he wrote, "is inspired by this excellent writing": the tunes, all Coleman''s own (Tynan 1958, p. 25). In the San
+    Francisco Chronicle in 1959, Ralph J. Gleason wrote that among the critics only Tynan had praised Coleman early
+    (The Jazz Tome 2025). Tynan had voted for him in the 1958 Critics Poll, for "more originality on his instrument
+    than ANY of the newer group of altoists on either coast or points between" (The Jazz Tome 2025).
+  
+  
+    **Massey Hall, later.** Glowing reviews came from American journals once the records circulated (Laver 2013).
+    For Mark Laver, "These reviews in authoritative journals were essentially responsible for mythologizing the Massey
+    Hall event" (Laver 2013). The word "greatest" came with the Prestige reissue of 1973 (Laver 2013). Reviewing that
+    reissue, Chris Albertson named Powell, in a "last burst of greatness, the star of this get-together" (Albertson
+    1973, p. 84). Krin Gabbard agrees: "Powell was the most inspired musician that evening" (Gabbard 2016, p. 51).
+    Thomas Owens names Hot House the quintet''s best performance (Owens 1995, p. 44). Mark Miller is drier: "the greatest
+    jazz concert ever recorded poorly and edited badly" (Miller 2003). A story grew too: a feud between Parker and
+    Gillespie on stage (Ortiz de Urbina 2013). Max Roach called it "totally fabricated by Ross Russell" (Chénard 2013).
+    Fernando Ortiz de Urbina finds no word of it in the early press and record reviews; he traces it to Russell''s
+    book *Bird Lives* (Ortiz de Urbina 2013).
+  
+  
+    **Something Else!!!!, later.** For Ekkehard Jost, the piano meant that "Coleman was forced to improvise by and
+    large on the given changes" (Jost 1974, p. 47). The result was "a weird mixture of bebop-oriented clichés and
+    explosive, hectic phrases" (Jost 1974, p. 47). Robert Gordon thinks the record "sounded like a slightly quirky
+    brand of bebop to the listeners of the day" (Gordon 1986). John Litweiler hears Coleman''s alto "shot through
+    with the adrenaline of Charlie Parker" (Litweiler 1984, pp. 34–35). Will Layman hears Norris and Payne "simply
+    playing bebop" (Layman 2011). Ethan Iverson blames the piano, and prefers the next record, *Tomorrow Is the Question*,
+    which has none (Iverson 2010).
+  
+  
+    **Where Massey Hall sits.** It was the only time the five played together (Ortiz de Urbina 2013). Ortiz de Urbina
+    notes that "those who''ve written about this event have elevated publicity catch-phrases to critical assessment"
+    (Ortiz de Urbina 2013). Erik Wiedemann, writing after Parker''s death, heard "a tribute to the past rather than
+    an overture to that neo-bop movement which started germinating shortly after this concert" (Wiedemann 1959). In
+    1964 Down Beat heard how "Gillespie and Parker had mellowed" since their first records together (DeMicheal and
+    Welding 1964, p. 24). For Gioia it is among the best of the later Powell, whose best work came "in the company
+    of other premier jazz players" (Gioia 2011, p. 220).
+  
+  
+    **Where Something Else!!!! sits.** Coleman came with Cherry and Higgins, and "a few established bebop musicians
+    suggested by the label" (DeVeaux and Giddins 2009, p. 411). His tunes were "usually blues or thirty-two-bar bop
+    themes with improvised bridges" (Litweiler 1984, p. 34). Gordon adds that Coleman never again used a piano on
+    his own records (Gordon 1986). Writers still disagree on where the record stands. Litweiler dates free jazz from
+    it; Gioia hears less of a break than its critics and supporters claimed (Litweiler 1984, p. 34; Gioia 2011, p.
+    314).
+  
+  
+    **One question, two answers.** Both records put an alto player on the chords of "I Got Rhythm" (Owens 1974, p.
+    381; Gioia 2011, p. 314). Wiedemann heard Massey Hall looking back; the critics still argue over how far Coleman''s
+    record looks forward. The pairing is this app''s choice, not a fact of history. Parker''s night is complete on
+    its own terms, and Coleman''s record is not its sequel.'
 
 - id: saxophone-colossus
   title: Saxophone Colossus
@@ -359,6 +477,62 @@
     url: https://en.wikipedia.org/wiki/Kind_of_Blue
     kind: reference
   featured: flamenco-sketches
+  essay: '**Two records, eleven years apart.** Davis''s sextet recorded *Kind of Blue* on 2 March and 22 April 1959,
+    with John Coltrane on tenor (Kahn 2002). Alice Coltrane recorded *Journey in Satchidananda* in November 1970 and
+    dedicated it to her guru, Swami Satchidananda (Berkman 2010, p. 72). Two members of John Coltrane''s former band,
+    Rashied Ali and Pharoah Sanders, play on it. Yet for Franya Berkman "the sound of the ensemble is markedly different"
+    (Berkman 2010, p. 72).
+  
+  
+    **What the players said at the time.** A few months before the sessions, Davis told Nat Hentoff what chords do
+    to a soloist: "When you''re based on chords, you know at the end of 32 bars that the chords have run out and there''s
+    nothing to do but repeat what you''ve just done—with variations" (Hentoff 1958, p. 12). Bill Evans''s liner notes
+    call the pieces "frameworks which are exquisite in their simplicity" (Evans 1959). In 1960 Coltrane recalled Davis
+    moving "to the use of fewer and fewer chord changes in songs". He added: "Miles'' music gave me plenty of freedom"
+    (Coltrane 1960, p. 27).
+  
+  
+    **The press in 1959.** Down Beat''s review opened: "This is a remarkable album." It also found that "Cannonball
+    seems to be under wraps on all the tracks except Freeloader" (Down Beat 1959, p. 28). Not every critic was won
+    over. Robert Palmer later recalled early reviews that called Davis''s playing "morose", "maudlin", even "sluggish
+    (!) and low in energy output" (Palmer 1997).
+  
+  
+    **Alice Coltrane in 1970.** Her liner note tells the listener how to hear the title piece: "Anyone listening to
+    this selection should try to envision himself floating on an ocean of Satchidanandaji’s love" (Berkman 2010, p.
+    72). The only review from its release on hand here comes second-hand. Jeremy McDonagh reports that Down Beat called
+    it "sacred jazz of the highest order" (McDonagh 2026).
+  
+  
+    ***Kind of Blue*, read later.** Palmer heard the record as "all melody--and atmosphere" (Palmer 1997). Samuel
+    Barrett reads the liner notes more coldly: "Evans famously overstates the freedom afforded the players and the
+    spontaneity of the sessions" (Barrett 2006, p. 185). Evans wrote that each scale of [Flamenco Sketches](#/album/kind-of-blue/flamenco-sketches?t=19.22)
+    lasts as long as the soloist wishes (Evans 1959). Barrett counts otherwise: "each soloist chooses standard patterns
+    of four or eight bars" (Barrett 2006, p. 195). Ted Gioia hears restraint as the price of the freedom. The approach
+    "demanded a degree of austerity unknown in bebop" (Gioia 2011, p. 273).
+  
+  
+    ***Journey*, read later.** Berkman finds a bass ostinato under four of its five tracks. Over it, Alice Coltrane
+    and Sanders play "largely pentatonic improvisations" (Berkman 2010, p. 73). Josephine Livingstone: "Nothing as
+    boring as chord progressions governs Journey." The melodies wander, she writes, but the orchestration "always
+    provides a stable and repetitive place of return" (Livingstone 2019). Jennifer Lucy Allan hears its Indian and
+    Western elements with "no visible joins" (Allan 2020).
+  
+  
+    **Where each record sits.** By the early 1960s, DeVeaux and Giddins write, "modal jazz was everywhere" (DeVeaux
+    and Giddins 2009, p. 380). The pianist Brad Mehldau, in an email Kahn quotes, heard Davis''s and Evans''s approach
+    on the record as "a one-time affair, something that was an end in itself" (Kahn 2002). Berkman draws a thread
+    to Alice Coltrane through her husband, whose theory of musical transcendence shaped her later career (Berkman
+    2010, p. 52). Of John Coltrane she writes: "The modal jazz forms that he had pioneered with the Miles Davis sextet
+    during the late 1950s allowed for the superimposition of non-Western music" (Berkman 2010, p. 53). On *Journey*
+    she still hears his influence, but India emerges as a dominant one (Berkman 2010, p. 73).
+  
+  
+    **One question, two answers.** On Flamenco Sketches the floor moves when the soloist chooses, even if, by Barrett''s
+    count, he chooses four or eight bars (Evans 1959; Barrett 2006, p. 195). On [the title track of *Journey*](#/album/journey-in-satchidananda/journey-in-satchidananda?t=31.0)
+    the floor does not move: a bass ostinato over the tamboura''s drone (Berkman 2010, pp. 72–73). The pairing is
+    this app''s choice, not a fact of history. Davis''s record is complete on its own terms, and Alice Coltrane''s
+    is not its sequel.'
 
 - id: mingus-ah-um
   title: Mingus Ah Um
@@ -441,14 +615,6 @@
     Latin rhythm, "the Arkestra is set free from the conventions of the pop song" (Szwed 1997, p. 169). Campbell hears
     a record that "carefully balances the old and the new", and DeVeaux and Giddins name it first among Sun Ra''s
     highlights (Campbell 2026; DeVeaux and Giddins 2009, p. 429).'
-  relation: Hasse hears Ko-Ko as reportedly depicting the ring dancing and drumming of slaves in New Orleans's Congo
-    Square, and Szwed hears Ancient Aiethopia call up "the spirit of Ellington's programmatic statements on Africa"
-    (Shipton 2010, p. 70; Szwed 1997, p. 169). [Ko-Ko starts on tom-toms over a pedal point](#/album/never-no-lament/ko-ko?t=0.73),
-    then moves into seven minor-blues choruses, with turns for Tizol, Nanton, Ellington and Blanton (Shipton 2010,
-    p. 70). [Ancient Aiethopia](#/album/jazz-in-silhouette/ancient-aiethopia?t=0.0) holds a single chord over bass,
-    tom-toms and timpani, and passes it from two flutes to Dotson's trumpet, the piano and two singers (Szwed 1997,
-    p. 169). For Jost, both leaders compose with their players, not only for them (Jost 1974, p. 190). Two answers
-    to one question.
   links:
   - label: 'Robert L. Campbell et al., From Sonny Blount to Sun Ra: The Chicago Years (session Sun57)'
     url: https://campber.people.clemson.edu/sunra.html
@@ -472,6 +638,14 @@
     url: https://dokumen.pub/blutopia-visions-of-the-future-and-revisions-of-the-past-in-the-work-of-sun-ra-duke-ellington-and-anthony-braxton-9780822378471.html
     kind: book
   featured: ancient-aiethopia
+  relation: Hasse hears Ko-Ko as reportedly depicting the ring dancing and drumming of slaves in New Orleans's Congo
+    Square, and Szwed hears Ancient Aiethopia call up "the spirit of Ellington's programmatic statements on Africa"
+    (Shipton 2010, p. 70; Szwed 1997, p. 169). [Ko-Ko starts on tom-toms over a pedal point](#/album/never-no-lament/ko-ko?t=0.73),
+    then moves into seven minor-blues choruses, with turns for Tizol, Nanton, Ellington and Blanton (Shipton 2010,
+    p. 70). [Ancient Aiethopia](#/album/jazz-in-silhouette/ancient-aiethopia?t=0.0) holds a single chord over bass,
+    tom-toms and timpani, and passes it from two flutes to Dotson's trumpet, the piano and two singers (Szwed 1997,
+    p. 169). For Jost, both leaders do not write for their bands but compose with them (Jost 1974, p. 190). Two answers
+    to one question.
 
 - id: something-else
   title: Something Else!!!!
@@ -687,13 +861,6 @@
     personal ones that followed, and from here the tamboura's drone became "a kind of musical signature for her" (Berkman
     2010, pp. 72–73). Andy Beta hears the title track announce her "as an artist in her own right", and finds little
     like it in jazz up to that time (Beta 2026).
-  relation: 'Both records improvise without a sequence of chords to follow. Berkman links them: the static harmony
-    of modal jazz, on Kind of Blue among other records, allowed for music built on a drone, "an unchanging tonal center"
-    (Berkman 2010, p. 53). On [Flamenco Sketches](#/album/kind-of-blue/flamenco-sketches?t=19.22) the floor still
-    moves: five scales over a slow bass pattern and a piano vamp, each held as long as the soloist wishes (Evans 1959;
-    Kahn 2002). On [Journey in Satchidananda](#/album/journey-in-satchidananda/journey-in-satchidananda?t=0.5) it
-    does not move: McBee''s bass ostinato over the tamboura (Berkman 2010, p. 73). Tulsi Reynolds hears the tamboura
-    set out "a field that everything else floats in" (Beta 2026). Two answers to one question.'
   links:
   - label: Credits and recording dates (AliceColtrane.com)
     url: https://www.alicecoltrane.com/journey-in-satchidananda
@@ -720,6 +887,12 @@
     url: https://en.wikipedia.org/wiki/Journey_in_Satchidananda
     kind: reference
   featured: journey-in-satchidananda
+  relation: 'Berkman links the two records: the static harmony of modal jazz, on Kind of Blue among other records,
+    allowed for music built on a drone, "an unchanging tonal center" (Berkman 2010, p. 53). On [Flamenco Sketches](#/album/kind-of-blue/flamenco-sketches?t=19.22)
+    the floor still moves: five scales over a slow bass pattern and a piano vamp, each held as long as the soloist
+    wishes (Evans 1959; Kahn 2002). On [Journey in Satchidananda](#/album/journey-in-satchidananda/journey-in-satchidananda?t=0.5)
+    it does not move: McBee''s bass ostinato over the tamboura (Berkman 2010, pp. 72–73). Tulsi Reynolds hears the
+    tamboura set out "a field that everything else floats in" (Beta 2026). Two answers to one question.'
 
 # --- Also hear ------------------------------------------------------------------------------
 

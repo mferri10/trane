@@ -58,7 +58,7 @@ tracks:
         title: "A new chord under every note"
         concepts: ["head", "changes", "coltrane-changes"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           How often does the harmony move under this melody? Almost every note gets its own chord, and most bars hold two. The chords jump between three keys, B, G and E-flat. The band plays the 16 bars twice.
       - id: "eleven-choruses"
@@ -66,7 +66,7 @@ tracks:
         title: "Eleven trips round sixteen bars"
         concepts: ["chorus", "changes"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Where does the tune end and the solo begin? The melody stops and Coltrane keeps going over the same sixteen bars. He goes round eleven times, to about 2:54. Piano and drums play under him most of the way.
       - id: "pattern-returns"
@@ -74,7 +74,7 @@ tracks:
         title: "The solo's opening comes back"
         concepts: ["chorus", "changes"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Does each chorus start fresh? This one opens with the pattern that began the solo at 0:28, then turns a new way. Coltrane returns to a few such patterns all through his eleven choruses.
       - id: "top-register"
@@ -82,7 +82,7 @@ tracks:
         title: "The solo's loudest stretch"
         concepts: ["chorus", "dynamics"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where does the first solo peak? This chorus stays up in the high register, and the music is at its loudest of the whole track from here to about 1:33.
       - id: "flanagan-gaps"
@@ -90,7 +90,7 @@ tracks:
         title: "Flanagan's line stops and starts"
         concepts: ["space", "changes"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           How does the piano handle the same chords? Flanagan's lines start and stop. When he reaches a chord he cannot place, the line breaks off and a gap opens. After Coltrane's crowded choruses, the gaps stand out.
       - id: "chords-only"
@@ -98,7 +98,7 @@ tracks:
         title: "Only the chords are left"
         concepts: ["comping", "changes"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What is left when the line runs out? In his last chorus Flanagan stops playing single-note lines. He plays the chords alone, bar after bar, until Coltrane comes back in.
       - id: "coltrane-returns"
@@ -106,7 +106,7 @@ tracks:
         title: "Coltrane picks up the thread"
         concepts: ["chorus"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Does the second solo start over? Coltrane comes back for two more choruses and takes up where his first solo left off. Early on he holds some notes long, a change from the running lines before.
       - id: "head-returns"
@@ -114,7 +114,7 @@ tracks:
         title: "The long notes come back"
         concepts: ["head", "chorus"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Does the melody sound different after four minutes of fast lines? It moves mostly in long notes over the same racing chords. The band plays it twice, as at the start.
       - id: "coda-run"
@@ -122,7 +122,7 @@ tracks:
         title: "One chord held, one last run"
         concepts: ["coda"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           How does a tune this restless stop? The band holds the last chord, and Coltrane runs down into his low register over it. A snare-drum roll covers his last note.
@@ -150,7 +150,7 @@ tracks:
         title: "A melody that keeps falling"
         concepts: ["head"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where does the tune go? Down, one small step at a time, with a turn on each step. A listener who wrote about it hears the title in that shape (Jarrett House North 2024). The fall starts again twice before the solos.
       - id: "long-a-sections"
@@ -158,7 +158,7 @@ tracks:
         title: "Long A sections, short bridge"
         concepts: ["aaba", "bridge", "irregular-form"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           How long is one chorus? About 44 bars. The falling line takes twelve bars, comes back for twelve more, gives way to an eight-bar bridge at about 0:31, then returns for a last twelve. Twelve-bar sections, not the usual eight.
@@ -167,15 +167,15 @@ tracks:
         title: "Two choruses of Coltrane"
         concepts: ["chorus", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          How long does the first solo run? Coltrane goes twice through the 44-bar form, about two minutes, with piano, bass and drums behind. A 1960 reviewer called this solo intense but not fierce (The Jazz Tome 2023).
+          How long does the first solo run? Coltrane goes twice through the 44-bar form, about two minutes, with the drums behind him most of the way and the piano coming and going. A 1960 reviewer called this solo intense but not fierce (The Jazz Tome 2023).
       - id: "flanagan-echo"
         t: 171.4
         title: "Flanagan answers, or echoes?"
         concepts: ["chorus"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Does the piano solo sound like a reply to the sax? Tommy Flanagan takes one chorus. In 1960 one reviewer heard him almost repeat Coltrane's solo; another heard a well-formed, lyrical one (The Jazz Tome 2023).
       - id: "chambers-bass"
@@ -183,7 +183,7 @@ tracks:
         title: "The piano steps back"
         concepts: ["rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is left when the piano drops out? Paul Chambers takes one chorus on bass, with light drums and only a few piano chords. It is the quietest stretch before the ending.
       - id: "head-out-note"
@@ -191,7 +191,7 @@ tracks:
         title: "The fall comes back, louder"
         concepts: ["head", "aaba"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Has the tune changed after the solos? The falling line returns at the top of the fifth chorus, at the loudest moment of the track. The same long A sections and short bridge follow.
       - id: "ending"
@@ -199,10 +199,10 @@ tracks:
         title: "The beat lets go"
         concepts: ["coda", "ritardando"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          How does it stop? After the last A section the steady beat loosens, the tempo slows a little, and the track ends on one long held note of about five seconds.
+          How does it stop? After the last A section the band leaves the bar grid, and the steadiness curve sits at zero. The track ends on one long held note of about five seconds.
   - title: "Syeeda's Song Flute"
     id: "syeeda-s-song-flute"
     file: "05 syeeda's song flute.mp3"
@@ -227,7 +227,7 @@ tracks:
         title: "The band hits once a bar"
         concepts: ["head", "rhythm-section"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where does the band land? At the start the rhythm section plays only on the second beat of each bar, later on the second and fourth (Jarrett House North 2024). The piano stays out until about 0:17, and these are the quietest bars of the theme.
       - id: "key-steps-down"
@@ -235,7 +235,7 @@ tracks:
         title: "The key steps down"
         concepts: ["modulation", "tonal-centre"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           What happens in the last four bars of the theme? The tune leaves G and moves down to E, then returns home for the next chorus (Jarrett House North 2024). On this grid those four bars run from about 0:47 to 0:52.
@@ -244,7 +244,7 @@ tracks:
         title: "Forty bars to a chorus"
         concepts: ["chorus", "changes"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How long is one trip through this tune? About 51 seconds: forty bars at about 188 beats a minute. Coltrane solos for two of them, from 0:52 to 2:33. Piano and drums play under him all the way, and the sound is fuller than in the theme.
       - id: "loudest-stretch"
@@ -252,7 +252,7 @@ tracks:
         title: "The solo's loudest stretch"
         concepts: ["dynamics", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where does Coltrane push hardest? Near 2:02, in his second chorus, the sound reaches its loudest point of the track. Right after, from about 2:06 to 2:13, the beat turns loose on the steadiness curve, though the tempo holds.
       - id: "handover-phrase"
@@ -260,7 +260,7 @@ tracks:
         title: "A last phrase before the piano"
         concepts: ["space"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           What does Coltrane leave as he hands over? In 1960 Ralph J. Gleason singled out the short phrase just before the piano solo (Jazz Tome 2023). Here the horn fades between about 2:32 and 2:36, around the chorus line at 2:33.
@@ -269,7 +269,7 @@ tracks:
         title: "Flanagan takes two choruses"
         concepts: ["changes", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who answers Coltrane? Tommy Flanagan, for two choruses, from about 2:35 to 4:16. The sound drops back from the tenor's peak, and the beat stays steady the whole way. Jarrett House North (2024) hears him move nimbly around the changes.
       - id: "chambers-note"
@@ -277,7 +277,7 @@ tracks:
         title: "The drums drop away"
         concepts: ["rhythm-section", "space"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What falls quiet when Paul Chambers starts? The drums almost vanish, and the piano only comments now and then. Chambers plays two full choruses, from about 4:16 to 5:59, his longest solo on the album (Yanow 2021).
       - id: "opening-returns"
@@ -285,9 +285,9 @@ tracks:
         title: "The opening comes back"
         concepts: ["head", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Is this new, or the start again? At 5:59 the quiet, sparse bars of the opening return, and the harmony lines up with the first twenty seconds. Jarrett House North (2024) hears Coltrane come back with one note on the downbeat of each bar. One held chord ends it at about 6:52.
+          Is this new, or the start again? At 5:59 the quiet, sparse bars of the opening return, and the harmony lines up with the first twenty seconds. Jarrett House North (2024) hears Coltrane come back with one note on the downbeat of each bar. The track ends out of tempo from about 6:52, and the sound fades by about 7:00.
   - title: "Naima"
     id: "naima"
     file: "06 naima.mp3"
@@ -310,7 +310,7 @@ tracks:
         title: "One bass note, moving chords"
         concepts: ["pedal-point", "ballad"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What stays still while the harmony moves? Under the opening sections Chambers holds one low note, E-flat, and the chords change above it (Hentoff 1960). The melody moves slowly, a few long notes to a bar. Each A section is only four slow bars (Hein 2019).
       - id: "bridge-bb"
@@ -318,7 +318,7 @@ tracks:
         title: "The ground drops to B-flat"
         concepts: ["bridge", "pedal-point", "aaba"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where does the tune turn? Here, at bar 9, the held bass note moves to B-flat and stays there. This bridge lasts eight bars, twice as long as each A section (Hein 2019). E-flat returns at about 1:06 for the last A.
       - id: "kelly-chorus"
@@ -326,24 +326,24 @@ tracks:
         title: "Kelly takes the whole tune"
         concepts: ["chorus", "aaba", "pedal-point"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Who carries the song now? Wynton Kelly's piano leads for one full chorus, over the same two bass notes: E-flat, B-flat for the bridge at about 1:56, E-flat again at about 2:30. The horn melody stays away until about 2:47.
+          Who carries the song now? Wynton Kelly's piano takes over after the first chorus (Jarrett House North 2024), over the same two bass notes: E-flat, B-flat for the bridge at about 1:56, E-flat again at about 2:30. The horn melody stays away until about 2:47.
       - id: "steady-beat"
         t: 102.0
         title: "The beat firms up"
         concepts: ["pulse", "ballad"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Does the time feel more settled under the piano? From about 1:42 to 1:50 the steadiness curve climbs above 0.8, its highest on the track. Over most of the horn passages it stays near zero: the slow beat floats.
+          Does the time feel more settled under the piano? Around 1:44 the steadiness curve reaches about 0.9, its highest on the track. Over most of the horn passages it stays below 0.3: the slow beat floats.
       - id: "head-out-bridge"
         t: 166.88
         title: "The melody returns mid-tune"
         concepts: ["head", "bridge"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where does Coltrane come back in? Not at the top of the tune, but at the bridge, over B-flat. The horn line matches the opening's bridge. Then the last A section returns over E-flat at about 3:21.
       - id: "tag-three"
@@ -351,15 +351,15 @@ tracks:
         title: "The last phrase, three times"
         concepts: ["tag", "coda"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Does the tune want to end? After the last A, the band plays its final two bars again, then starts them a third time, at about 3:38, 3:47 and 3:55. The bass stays on E-flat through all of it.
+          Does the tune want to end? After the last A, the band plays its final two bars twice more, at about 3:38 and 3:47, then starts them once more at about 3:55. The bass stays on E-flat through all of it.
       - id: "walk-up"
         t: 239.48
         title: "A slow climb to the end"
         concepts: ["coda", "ritardando", "pedal-point"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What happens under the final notes? The bass leaves E-flat at last. Hein (2019) describes the ending as a walk up the A-flat major scale, from E-flat to E-flat, over two alternating chords. The beat slows, and the sound fades out by about 4:20.
   - title: "Mr. P.C."
@@ -393,7 +393,7 @@ tracks:
         title: "Twelve bars, in a minor key"
         concepts: ["head", "blues", "minor-blues"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           How long is the tune? Twelve bars: a blues in C minor. The chords move to F minor in bar 5, and to A-flat and G in bars 9 and 10. The band plays the melody twice before Coltrane solos.
       - id: "sixteen-choruses"
@@ -401,7 +401,7 @@ tracks:
         title: "Sixteen trips round the blues"
         concepts: ["chorus", "changes"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Where does the melody end and the solo begin? At 0:23 Coltrane keeps going over the same twelve bars. Each trip takes about eleven seconds. He goes round sixteen times, to about 3:22.
       - id: "mr-pc-is-chambers"
@@ -409,7 +409,7 @@ tracks:
         title: "The tune's name is the bassist"
         concepts: ["rhythm-section"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who is Mr. P.C.? Paul Chambers, the bassist on this date (Hentoff 1960). He keeps an even pulse under every solo and takes no solo on the tune named for him (Jarrett House North 2024).
       - id: "solo-builds"
@@ -417,7 +417,7 @@ tracks:
         title: "The last choruses press harder"
         concepts: ["dynamics", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the solo stay at one level? From about 2:37, Coltrane's last four choruses carry the most energy of his solo. His first four carry the least. Piano and drums stay in under him to the end.
       - id: "piano-drops-down"
@@ -425,7 +425,7 @@ tracks:
         title: "The piano brings the level down"
         concepts: ["piano-trio", "rhythm-section"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           What changes when the piano takes over? The sound gets lighter. For the first fifteen seconds the energy falls well below Coltrane's, with the piano in front. Tommy Flanagan plays ten choruses, to about 5:10.
       - id: "fours-with-taylor"
@@ -433,7 +433,7 @@ tracks:
         title: "Coltrane and Taylor take turns"
         concepts: ["trading", "chorus"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           Who answers Coltrane now? The drums. Art Taylor plays four bars alone, then Coltrane plays four, then Taylor again. The swap runs for seven choruses, to about 6:26.
       - id: "trading-stops"
@@ -441,7 +441,7 @@ tracks:
         title: "The last chorus is Coltrane's"
         concepts: ["trading", "chorus"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the swap run to the end? No. For the last chorus before the melody, Coltrane plays all twelve bars. The drums no longer take a turn alone.
       - id: "head-once-ending"
@@ -449,6 +449,6 @@ tracks:
         title: "The melody once, then out"
         concepts: ["head", "coda"]
         source: "dataset"
-        checked: false
+        checked: true
         text: |
           How does it end? The melody comes back for one chorus, not two as at the start. A short ending follows from about 6:49. The sound stops at about 6:56.
