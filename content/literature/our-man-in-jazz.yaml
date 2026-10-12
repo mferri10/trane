@@ -450,3 +450,16 @@
   why: 'The textbook line: witty, long improvisations, a group that interacts.'
   concepts:
   - collective-improvisation
+- id: levy-half-ornette
+  source: levy-2022-colossus
+  page: ch. 24
+  quote: The Shape of Jazz to Come was a hit for Atlantic, though, and now Sonny had half of Ornette’s band.
+  why: 'Levy ties the band to Coleman''s record: Cherry and Higgins came from his quartet.'
+- id: levy-oleo-rhythm-changes
+  source: levy-2022-colossus
+  page: ch. 13
+  quote: Sonny’s “Oleo” is a B-flat rhythm changes with offbeat accents.
+  why: Oleo is built on rhythm changes in B-flat.
+  track: oleo
+  concepts:
+  - rhythm-changes

@@ -1159,3 +1159,19 @@
   - vibes
   short: A keyboard of metal bars struck with mallets, with motor-driven fans that make the notes shimmer; it can
     play chords like a piano.
+
+- id: synthetic-scale
+  name: synthetic scale
+  tier: term
+  aliases:
+  - synthetic scale
+  - synthetic scales
+  short: A scale built to the composer's own pattern of steps, not one of the standard major, minor or modal scales.
+    Dolphy wrote such scales into the parts of Out to Lunch and Gazzelloni.
+
+- id: metric-modulation
+  name: Metric modulation
+  tier: term
+  aliases:
+  - metric modulation
+  short: A switch to a new tempo built on a note value of the old one, so one beat becomes the other.

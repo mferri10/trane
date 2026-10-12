@@ -550,6 +550,89 @@
   album: giant-steps
   match: [coltrane, giant steps]
   why: Chord changes taken to the limit, which explains why Coltrane then dropped them.
+  question: 'A new chord every two beats, or no chords at all: what does each soloist follow?'
+  pairing: two-beats-or-none
+  history: 'In May 1959, two weeks after Davis''s sextet had completed Kind of Blue with him, Coltrane recorded Spiral
+    at Atlantic Studios, New York, on the 4th, and Giant Steps, Syeeda''s Song Flute and Mr. P.C. on the 5th, with
+    Tommy Flanagan, Paul Chambers and Art Taylor; Naima followed on 2 December, with Wynton Kelly and Jimmy Cobb (Litweiler
+    1984, p. 89; DeVeaux and Giddins 2009, p. 384; Rhino Records 1998). It was his first set made entirely of his
+    own tunes, which he started at the piano: "I sit there and run over chord progressions and sequences" (Hentoff
+    1960). He did not show [Giant Steps](#/album/giant-steps/giant-steps?t=1.32) to the band until the day of the
+    session (DeVeaux and Giddins 2009, p. 384).'
+  personnel:
+  - John Coltrane — tenor saxophone
+  - Tommy Flanagan — piano (all but Naima)
+  - Wynton Kelly — piano (Naima)
+  - Paul Chambers — bass
+  - Art Taylor — drums (all but Naima)
+  - Jimmy Cobb — drums (Naima)
+  reception: In Down Beat, Ralph J. Gleason gave it five stars and wrote that it should dispel the idea that Coltrane
+    was "a harsh-sounding player to whom it is difficult to listen" (The Jazz Tome 2023). In Jazz Monthly in 1961
+    Jack Cooke found his solos on Giant Steps, Countdown and parts of Syeeda "rather fragmentary", and in Metronome
+    Henry Woodfin heard "rhythmic stiffness and melodic tameness" on the title track (The Jazz Tome 2023; Woideck
+    n.d.).
+  importance: Gioia hears the title track as "the epitome of chord-based jazz material", and finds that no other saxophonist
+    of Coltrane's generation "could have put his personal stamp so completely on this music" (Gioia 2011, p. 276).
+    DeVeaux and Giddins call it one of Coltrane's most influential pieces, now "a test pattern for music students
+    attempting to master fast-moving harmonies", and Stuart Nicholson writes that Coltrane's "application of pattern
+    running techniques throughout this piece proved to be widely influential" (DeVeaux and Giddins 2009, p. 384; Nicholson
+    2021).
+  canon: 'This stop is here for what lies under a solo: on [Giant Steps](#/album/giant-steps/giant-steps?t=27.98)
+    a new chord comes every two beats, while on [Chronology](#/album/shape-of-jazz-to-come/chronology?t=162.75) Coleman
+    keeps the 32 bars with no chords inside them (DeVeaux and Giddins 2009, p. 384; Jost 1974, p. 51). It leaves out
+    the two tracks this copy lacks, Cousin Mary and Countdown (on Countdown Coltrane lays the Giant Steps sequence
+    over the chords of Tune Up), and an earlier session that spring at which he recorded Giant Steps and Naima with
+    Cedar Walton on piano (Hentoff 1960; Rhino Records 1998).'
+  returns:
+  - id: never-no-lament
+    why: 'A held bass note under moving chords returns: [Ko-Ko opens](#/album/never-no-lament/ko-ko?t=0.73) over Harry
+      Carney''s pedal point, and [Naima](#/album/giant-steps/naima?t=0.48) is built on suspended chords over an E-flat
+      pedal tone, with B-flat under the bridge (Shipton 2010, p. 70; Hentoff 1960).'
+  - id: jazz-at-massey-hall
+    why: 'Rhythm changes return twice: under the Chronology solos Haden''s walking bass stays close to them, implied
+      but not played, and Rollins''s Oleo, on Our Man in Jazz, is "a B-flat rhythm changes" (Fletcher 2024; Levy 2022,
+      ch. 13).'
+  - id: saxophone-colossus
+    why: 'Thematic improvisation returns: Jost calls Rollins "the recognized father of motivic improvisation in modern
+      jazz", and hears Coleman invent motives as he goes, independent of the theme; Giddins says of Rollins on Our
+      Man in Jazz: "He is playing melodically, he is playing thematically" (Jost 1974, p. 50; Giddins 2002).'
+  - id: brilliant-corners
+    why: 'The room without a piano returns: Joe Goldberg heard Coleman''s musicians take "harmonic advantage of the
+      absence of a piano", and in July 1962 Rollins dropped every chordal instrument from his band (The Jazz Tome
+      2025; Levy 2022, ch. 24).'
+  - id: kind-of-blue
+    why: Coltrane had finished Kind of Blue with Davis two weeks before most of Giant Steps was recorded, and DeVeaux
+      and Giddins hear the title tune as "a rejoinder to the scalar concepts of Kind of Blue" (Litweiler 1984, p.
+      89; DeVeaux and Giddins 2009, p. 384).
+  links:
+  - label: Nat Hentoff's 1960 liner notes
+    url: http://albumlinernotes.com/Giant_Steps.html
+    kind: liner notes
+  - label: 'The 1998 Rhino reissue: session credits and Hentoff''s new notes'
+    url: http://albumlinernotes.com/Giant_Steps__Expanded_.html
+    kind: liner notes
+  - label: The 1960–61 reviews, transcribed on The Jazz Tome
+    url: https://thejazztome.info/john-coltrane-giant-steps/
+    kind: review
+  - label: Carl Woideck on Giant Steps (Library of Congress, National Recording Registry)
+    url: https://www.loc.gov/static/programs/national-recording-preservation-board/documents/GiantSteps.pdf
+    kind: essay
+  - label: Coltrane on Coltrane (Down Beat, 1960)
+    url: https://downbeat.com/microsites/prestige/trane-interview.html
+    kind: interview
+  - label: Stuart Nicholson, How John Coltrane made Giant Steps (Jazzwise, 2021)
+    url: https://www.jazzwise.com/content/features/how-john-coltrane-made-giant-steps
+    kind: article
+  - label: Ravi Coltrane on Giant Steps (Wax Poetics, 2021)
+    url: https://magazine.waxpoetics.com/article/john-coltrane-evolutionary-jump-1960-masterpiece-giant-steps/
+    kind: interview
+  - label: Coltrane's Giant Steps solo, transcribed (Weimar Jazz Database)
+    url: https://jazzomat.hfm-weimar.de/dbformat/synopsis/solo222.html
+    kind: transcription
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Giant_Steps
+    kind: reference
+  featured: giant-steps
 
 - id: my-favorite-things
   title: My Favorite Things
@@ -763,6 +846,57 @@
   cousin_of: giant-steps
   match: [ornette, shape]
   why: '"Lonely Woman", "Peace": solos growing from the melody, no chord changes.'
+  history: Coleman's working quartet recorded the album on 22 May 1959; it was the first time he could record with
+    Don Cherry, Charlie Haden and Billy Higgins (Williams 1959; Gioia 2011, p. 314). Coleman had gone back to Los
+    Angeles in 1954 and lived on day jobs; in 1956 he met Cherry, who brought Higgins into the group (Williams 1959).
+    The tapes were edited that summer at the School of Jazz in Lenox, Massachusetts, where Coleman and Cherry were
+    students, with help from Gunther Schuller (Williams 1959).
+  personnel:
+  - Ornette Coleman — alto saxophone
+  - Don Cherry — cornet
+  - Charlie Haden — bass
+  - Billy Higgins — drums
+  reception: In Down Beat John S. Wilson gave it four stars and heard "creativity in strong, concentrated waves",
+    and in the New Yorker Whitney Balliett heard bass and drums "performing decorative-melodic rather than purely
+    percussive roles" (The Jazz Tome 2025). In the San Francisco Chronicle Ralph J. Gleason found "a hidden logic"
+    in Coleman's music but no pleasure in it, while Coltrane, for him, "is pure pleasure" (The Jazz Tome 2025).
+  importance: For Gioia the album stood out as "an especially important statement of the new music", the first Coleman
+    could record with his working quartet (Gioia 2011, p. 314). Francis Davis traces collective group improvisation
+    to "the partial liberation of bass and drums from chordal and timekeeping duties in the first Ornette Coleman
+    Quartet", and Ethan Iverson calls the record a "masterpiece" (Davis 1985; Iverson 2010).
+  relation: 'On [Giant Steps](#/album/giant-steps/giant-steps?t=1.32) almost every note of the melody gets a new chord,
+    and Coltrane wanted "more of a blueprint" than the ordinary chords (DeVeaux and Giddins 2009, p. 384; Hentoff
+    1960). Williams''s sleeve note gives Coleman''s basis the other way round: "if you put a conventional chord under
+    my note, you limit the number of choices I have for my next note" (Williams 1959). On [Chronology](#/album/shape-of-jazz-to-come/chronology?t=162.75)
+    the 32 bars still count, but each section rests on a tonal centre, not on chords (Jost 1974, p. 51). For Amiri
+    Baraka, "the prison of the changes" sent Coleman over the hump, while Coltrane tried "to play almost every note
+    of the chord separately" (Baraka 1963). Two answers to one question.'
+  links:
+  - label: Martin Williams's liner notes and the 1959–60 reviews, transcribed on The Jazz Tome
+    url: https://thejazztome.info/ornette-coleman-the-shape-of-jazz-to-come/
+    kind: liner notes
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/The_Shape_of_Jazz_to_Come
+    kind: reference
+  - label: Stephen Rush on the record (Library of Congress, National Recording Registry, 2012)
+    url: https://www.loc.gov/static/programs/national-recording-preservation-board/documents/ShapeOfJazzToCome.pdf
+    kind: essay
+  - label: Ethan Iverson, This Is Our Mystic, with a Charlie Haden interview (2010)
+    url: https://ethaniverson.com/rhythm-and-blues/this-is-our-mystic/
+    kind: interview
+  - label: 'Mike Fletcher, Listening Notes: Chronology (2024)'
+    url: https://silentform.substack.com/p/listening-notes-2-chronology
+    kind: article
+  - label: Coleman's Peace solo, transcribed (Weimar Jazz Database)
+    url: https://jazzomat.hfm-weimar.de/dbformat/synopsis/solo339.html
+    kind: transcription
+  - label: Francis Davis, Ornette's Permanent Revolution (The Atlantic, 1985)
+    url: https://www.theatlantic.com/past/docs/unbound/jazz/dornette.htm
+    kind: article
+  - label: George Hoefer on the quartet at the Five Spot (Down Beat, 7 January 1960)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/60/DB%201960-01-07.pdf
+    kind: review
+  featured: chronology
 
 - id: black-saint-and-the-sinner-lady
   title: The Black Saint and the Sinner Lady
@@ -930,6 +1064,54 @@
   album: our-man-in-jazz
   match: [rollins, our man]
   why: Rollins with Ornette's sidemen Don Cherry and Billy Higgins.
+  history: In July 1962, back in New York, Rollins dropped every chordal instrument from his band and parted with
+    Jim Hall; the new group was Bob Cranshaw on bass, with Don Cherry and Billy Higgins from Ornette Coleman's quartet
+    (Levy 2022, ch. 24). The Shape of Jazz to Come had been a hit for Atlantic, Levy notes, "and now Sonny had half
+    of Ornette's band" (Levy 2022, ch. 24). Rollins called the music "Logical Music", and RCA taped every set at the
+    Village Gate over four days at the end of July; [Oleo](#/album/our-man-in-jazz/oleo?t=0.0) is the first set of
+    27 July (Levy 2022, ch. 24). To fit the LP, Dearly Beloved was cut from eighteen minutes to eight (Levy 2022,
+    ch. 24).
+  personnel:
+  - Sonny Rollins — tenor saxophone
+  - Don Cherry — cornet
+  - Bob Cranshaw — bass (Oleo, Dearly Beloved, Doxy)
+  - Henry Grimes — bass (the 1963 studio tracks)
+  - Billy Higgins — drums
+  reception: 'Pete Welding gave it three stars in Down Beat, Rollins''s worst review in a decade: "Much of it is just
+    plain boring" (Levy 2022, ch. 24). Amiri Baraka heard a record that "finally begins to tell the whole story",
+    and beside its Oleo, he wrote, Blue 7 and other earlier Rollins pieces "seem like art school sketches" (Baraka
+    1967).'
+  importance: David Rosenthal finds the group "certainly rooted in hard bop", and its Oleo a sign of "how pointless
+    the bebop versus free-jazz controversy was essentially" (Rosenthal 1992, pp. 153–154). For John Litweiler what
+    grew from this quartet was "not Coleman-like Freedom but the free-association medley form" that Rollins went on
+    offering, and DeVeaux and Giddins call it "a surprisingly witty session" (Litweiler 1984, p. 128; DeVeaux and
+    Giddins 2009, p. 428).
+  relation: 'Oleo is "a B-flat rhythm changes", and here, Nisenson writes, "Sonny plays both within and without the
+    chord changes" (Levy 2022, ch. 13; Nisenson 2000, p. 159). Rollins put it this way: "we didn''t play, say, a chord
+    progression like C, F, G, C. What we played was phrases. Within those phrases there was the essence of the chord"
+    (Nisenson 2000, p. 158). Jost sets him against Coleman, who dropped the chords but kept theme, solos and theme
+    at one tempo: "Rollins takes the opposite path", and the band [halves the time](#/album/our-man-in-jazz/oleo?t=498.0)
+    or drops out (Jost 1974, p. 139; Litweiler 1984, p. 128). Three answers to one question.'
+  links:
+  - label: 'Discogs: the six-track RCA CD (France, 1994)'
+    url: https://www.discogs.com/release/4529095-Sonny-Rollins-Our-Man-In-Jazz
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Our_Man_in_Jazz
+    kind: reference
+  - label: Gary Giddins on Sonny Rollins (Jerry Jazz Musician, 2002)
+    url: https://www.jerryjazzmusician.com/gary-giddins-conversation-on-sonny-rollins/
+    kind: interview
+  - label: Phil Freeman on the complete Village Gate tapes (Burning Ambulance, 2015)
+    url: https://burningambulance.com/2015/06/02/sonny-rollins-2/
+    kind: review
+  - label: Brian Priestley on the complete Village Gate tapes (Jazzwise, 2015)
+    url: https://www.jazzwise.com/reviews/sonny-rollins-quartet-with-don-cherry-complete-live-at-the-village-gate-1962
+    kind: review
+  - label: Kevin Le Gendre on the reissue (Jazzwise, 2017)
+    url: https://www.jazzwise.com/reviews/sonny-rollins-our-man-in-jazz
+    kind: review
+  featured: oleo
 
 - id: let-freedom-ring
   title: Let Freedom Ring

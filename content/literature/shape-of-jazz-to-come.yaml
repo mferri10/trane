@@ -583,3 +583,27 @@
   quote: Coleman never counted off his pieces, and yet – as George Russell marvels in Made in America – ‘everybody
     would instinctively or intuitively come in at the same time and you didn’t nod your head. How did that work?’
   why: The quartet started pieces together without a count-off.
+- id: wilson-waves
+  source: jazztome-2025-shape
+  page: Down Beat review, John S. Wilson, 10 December 1959
+  quote: That is the element that pours out of this disc—creativity in strong, concentrated waves.
+  why: Down Beat's four-star review in 1959 heard creativity pouring out of the record.
+- id: gleason-pure-pleasure
+  source: jazztome-2025-shape
+  page: San Francisco Chronicle, Ralph J. Gleason, 17 December 1959
+  quote: This listener, however, does not derive any pleasure from Ornette’s music nor from that of Cecil Taylor,
+    to be frank. John Coltrane on the other hand, far removed though he may be from the tenor sound of Lester Young,
+    is pure pleasure.
+  why: Gleason in 1959 takes no pleasure in Coleman but calls Coltrane pure pleasure.
+- id: gioia-important-statement
+  source: gioia-2011-history
+  page: p. 314
+  quote: The Atlantic release stood out as an especially important statement of the new music.
+  why: Gioia sets this record above Coleman's Contemporary album of the same year.
+- id: jost-rollins-father
+  source: jost-1974-freejazz
+  page: p. 50
+  quote: The recognized father of motivic improvisation in modern jazz is Sonny Rollins
+  why: Jost names Rollins before setting Coleman's own way of developing motives against his.
+  concepts:
+  - thematic-improvisation

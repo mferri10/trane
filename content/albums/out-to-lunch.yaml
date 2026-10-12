@@ -35,11 +35,8 @@ tracks:
     duration: 504.9
     summary: "A Monk tribute in nine beats to the bar where the bass figure is the tune; after the theme the beat loosens and tightens under bass clarinet, trumpet and the rhythm section, and the theme comes back faster."
     form:
-      # evidence: Bass stem chroma self-similarity over 1.4-18 and 18-47 peaks at 3.8-3.9 s; tracked beats there are 0.42-0.43 s apart (median 143 bpm, tempo column 136-143), so one cycle is 9 beats, as Dolphy's 9/4 and Bishop's transcription say. Anchor 1.44 = bass entry and a tracked downbeat. 9-beat groups of tracked beats give the barTimes; the horn stabs (horn lane up at 5.2 and 13.0) land on bars 2 and 4, and the vibes/horn entry at 48.0 on bar 13. Rows: 12 bars of ostinato with stabs and bass-clarinet unison (Grasse 2024), 4 bars of the new phrase 'repeated four times' (Grasse 2024; 48.0-64.0), 5 bars of the returning theme to the solo at 83.0. The bar at 59.8 spans 4.22 s (about 10 beats): a tracker gap at 59.8/59.98 or Bishop's added beat in the B part, so bars 17-21 may sit a beat off.
       - {id: "form", kind: "chorus", start: 0.0, anchor: 1.44, anchorBy: "repeat", source: "analysis", approx: true, name: "Hat and Beard (theme, 9/4)", bars: 21, rows: [12, 4, 5], beatsPerBar: 9, barTimes: [1.44, 5.28, 9.1, 12.88, 16.7, 20.58, 24.46, 28.4, 32.36, 36.26, 40.16, 44.12, 48.0, 51.94, 55.88, 59.8, 64.02, 67.82, 71.58, 75.42, 79.22]}
-      # evidence: Solo starts at 83.0 (vibes lane drops at 83.5, horn notes widen from 84). Pulse swings 0.00-1.00 and the tempo column runs 128-375 over 84-442 with no bar repeat to anchor; Kelley 1999 (p. 160) says the piece evolves into a more free-form rhythm. No grid.
       - {id: "form-open", kind: "free", start: 83.02, source: "analysis", name: "Open time: solos and rhythm-section passage"}
-      # evidence: Horn lane rises at 443.4 (tracked downbeat 443.42). Tracked beats 0.34-0.36 s (median IOI 0.36 s = 167 bpm; tempo column 167-176); bass-stem chroma repeat 3.2 s over 444-478 and 3.3 s over 478-500 = 9 beats. barTimes are 9-beat groups from 443.42. The phase (which beat is bar 1) is not checked against the head in; the reprise is 11 bars to 478.2, then the bass figure alone to the fade.
       - {id: "form-head-out", kind: "vamp", start: 443.42, anchor: 443.42, anchorBy: "downbeat", source: "analysis", approx: true, name: "Theme out over the ostinato", mode: "Kelley hears the theme outline a G7(#5) vamp with a whole-tone feel (Kelley 1999, p. 161)", bars: 1, beatsPerBar: 9, barTimes: [443.42, 446.4, 449.42, 452.5, 455.84, 458.98, 462.08, 465.3, 468.54, 471.76, 474.92, 478.2, 481.5, 484.78, 488.1, 491.48, 494.8, 498.04]}
     sections:
       - {id: "theme-in", start: 0.0, label: "Theme in 9/4", kind: "head", source: "analysis"}
@@ -313,7 +310,236 @@ tracks:
     id: "out-to-lunch"
     file: "Eric Dolphy - Out To Lunch - 04 - Out to Lunch.mp3"
     duration: 729.3
+    summary: "A nine-bar theme with one five-beat bar opens and closes the track, and between the two the band keeps losing the beat and finding it again."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.68, anchorBy: "downbeat", source: "analysis", name: "Snare intro", bars: 4, rows: [4], beatsPerBar: 4, barTimes: [0.68, 2.6, 4.54, 6.46]}
+      - {id: "form-head", kind: "chorus", start: 8.1, anchor: 8.34, anchorBy: "repeat", source: "analysis", name: "Out to Lunch", bars: 9, rows: [5, 4], beatsPerBar: 4, barTimes: [8.34, 10.3, 12.68, 14.58, 16.44, 18.32, 20.2, 22.12, 24.02, 25.92, 27.84, 30.24, 32.14, 34.04, 35.94, 37.84, 39.74, 41.66]}
+      - {id: "form-open", kind: "free", start: 43.54, source: "analysis", name: "Open solos (no fixed form)"}
+      - {id: "form-out", kind: "chorus", start: 687.4, anchor: 687.72, anchorBy: "repeat", source: "analysis", name: "Out to Lunch (out)", bars: 9, rows: [5, 4], beatsPerBar: 4, barTimes: [687.72, 689.52, 691.74, 693.54, 695.34, 697.12, 698.9, 700.7, 702.5, 704.28, 706.1, 708.3, 710.06, 711.86, 713.64, 715.4, 717.2, 719.0]}
+    sections:
+      - {id: "intro", start: 0.0, label: "Williams: snare march", kind: "drums", source: "analysis"}
+      - {id: "head", start: 8.1, label: "Theme, twice", kind: "head", source: "analysis"}
+      - {id: "dolphy", start: 43.54, label: "Dolphy (alto)", kind: "sax", source: "analysis"}
+      - {id: "hubbard", start: 191.0, label: "Hubbard", kind: "sax", source: "literature"}
+      - {id: "hutcherson", start: 340.0, label: "Hutcherson", kind: "piano", source: "analysis", approx: true}
+      - {id: "davis", start: 496.0, label: "Davis alone", kind: "bass", source: "literature"}
+      - {id: "trade", start: 600.0, label: "Dolphy and Hubbard with Williams", kind: "sax", source: "analysis"}
+      - {id: "williams", start: 670.0, label: "Williams", kind: "drums", source: "analysis"}
+      - {id: "head-out", start: 687.4, label: "Theme out, twice", kind: "head", source: "analysis"}
+    notes:
+      - id: "snare-march"
+        t: 0.0
+        title: "A march on the snare"
+        concepts: ["introduction", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          Is this a march? Tony Williams opens alone on the snare drum, four bars in march style, with the hi-hat on all four beats (DiPiero 2022, p. 37). The beat sits near 125 a minute.
+      - id: "nine-bars"
+        t: 8.34
+        title: "Nine bars, one of them long"
+        concepts: ["irregular-form", "head", "unison"]
+        source: "literature"
+        checked: false
+        text: |
+          How long is the theme? Nine bars, in two parts of five and four, and the second bar has five beats instead of four (DiPiero 2022, pp. 37–38). Alto and trumpet play it in unison (p. 37). The band plays it twice, and the second time starts at 0:26 (p. 38).
+      - id: "vibes-repeat"
+        t: 25.92
+        title: "The vibes keep one figure"
+        concepts: ["ostinato", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          What do the vibes do under the theme? Bobby Hutcherson repeats one figure of thirds all through the melody, on beats one, two, three and the 'and' of four (DiPiero 2022, p. 39). The bass repeats its own part too, and the parts do not add up to one picture (pp. 38–41).
+      - id: "dolphy-leaps"
+        t: 43.54
+        title: "Dolphy breaks the groove"
+        concepts: ["pulse", "walking-bass"]
+        source: "literature"
+        checked: false
+        text: |
+          What happens when the solo starts? Dolphy's first phrase runs from a high C down to a D nearly three octaves lower (DiPiero 2022, p. 42). At the same moment Davis stops walking (p. 42). The pulse column falls from 0.89 at 0:44 to 0.03 at 0:52.
+      - id: "time-breaks"
+        t: 136.0
+        title: "The band lets go of time"
+        concepts: ["pulse", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          Who breaks up the time? Litweiler (1984, p. 75) hears Dolphy's broken phrasing on alto as the cause: the rhythm section grows more independent as he goes. Here the pulse column reads 0.00 to 0.03 in every row from 2:16 to 2:38.
+      - id: "hubbard-scale"
+        t: 191.0
+        title: "Hubbard ignores the written scale"
+        concepts: ["synthetic-scale", "whole-tone-scale"]
+        source: "literature"
+        checked: false
+        text: |
+          Does Hubbard play the scale Dolphy wrote? The trumpet and bass parts both carry a scale on B, and the bass part says to leave out E-flat in this solo (Hannaford 2025, paras. 4.6–4.7). Hubbard opens with D-flat, E-flat and F, notes that do not seem to come from that scale (para. 4.6). Davis uses some of the scale and drops the rest (para. 4.7).
+      - id: "ten-seconds-swing"
+        t: 255.0
+        title: "Ten seconds of swing"
+        concepts: ["swing-feel", "walking-bass", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          When do bass and drums swing together? Only here, from 4:15 to 4:25, says DiPiero (2022, p. 42). The pulse column rises to 0.86 at 4:18 and is down to 0.24 by 4:22.
+      - id: "room-for-vibes"
+        t: 340.0
+        title: "Room for the vibes"
+        concepts: ["rhythm-section", "space"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          What happens after the trumpet solo? DiPiero (2022, p. 43) hears the band come apart, which leaves room for Hutcherson's vibraphone solo. From about 5:40 the energy column drops to 0.27–0.46, from 0.41–0.62 just before.
+      - id: "pulse-lost"
+        t: 450.0
+        title: "No beat left to hold"
+        concepts: ["pulse", "collective-improvisation"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Is there still a beat? DiPiero (2022, p. 43) hears any steady pulse lost from about 7:30 to 8:15. The pulse column agrees: it stays at or below 0.31 from 7:32 to 8:04, while the tempo column jumps between 136 and 231.
+      - id: "davis-walks"
+        t: 496.0
+        title: "Davis brings the walk back"
+        concepts: ["walking-bass", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          Who brings the beat back? Davis does. At the end of the vibes solo he picks up Hutcherson's falling fourths and starts to walk, then plays his own solo alone (DiPiero 2022, p. 43). The drums stay out of the active column until 10:02.
+      - id: "almost-fours"
+        t: 600.0
+        title: "Trading, but not quite"
+        concepts: ["trading", "collective-improvisation"]
+        source: "literature"
+        checked: false
+        text: |
+          Is this trading fours? Dolphy and Hubbard swap phrases with Williams, but Davis keeps playing for a while, so it sits between trading and playing all at once (DiPiero 2022, p. 43). The energy column jumps to 0.65 at 10:00, and the drums are back from 10:02.
+      - id: "williams-alone"
+        t: 671.0
+        title: "Williams sets up the return"
+        concepts: ["pulse", "introduction"]
+        source: "literature"
+        checked: false
+        text: |
+          Who leads back to the theme? Williams, alone: the active column shows drums only from 11:12 to 11:26. DiPiero (2022, p. 43) hears this solo prepare the head out. By 11:22 the pulse column reads 0.89 and the tempo column 136, the speed of the theme to come.
+      - id: "theme-faster"
+        t: 687.72
+        title: "The same theme, faster"
+        concepts: ["head", "irregular-form", "pulse"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is it the same theme? Yes: the same nine bars, played twice, but faster. The tempo column reads near 125 in the opening theme and 136 here. The pulse column reads 1.00 in every row to 12:00.
   - title: "Straight Up and Down"
     id: "straight-up-and-down"
     file: "Eric Dolphy - Out To Lunch - 05 - Straight Up and Down.mp3"
     duration: 499.0
+    summary: "A theme that staggers, stops and starts, played twice, then alto, trumpet and vibes over a rhythm section that sets a beat, breaks it and sets another, until a cut-down tag of the theme ends it."
+    form:
+      # evidence: chroma self-similarity of the full mix (0.1 s hops, cosine): the 0.5-12 s phrase recurs at 12.3 (0.85), 31.5 (0.95) and 43.3 (0.93) against a 0.64 baseline; the 24.3-31.3 closing phrase recurs at 55.3 (0.93). One statement = 31 s (A 11.8 + A 11.8 + B 7.2). pulse column 0.00-0.04 over 0-28 and 0.00-0.03 over 52-62; no bar count in any source, so no grid. Grasse 2024: the head's repeat takes it to the minute mark.
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "Stop-start theme: two equal phrases and a short closing one (A A B), played twice"}
+      # evidence: second B phrase ends about 62.5 (55.3 + 7.2); horn notes widen from 62 (10 notes in the row). pulse swings 0.00-1.00 over 62-450 and the tempo column runs 77-273 with no repeat to anchor a bar; Gregor 2019 maps the solos as 'free improvisation, no specified form or tempo'.
+      - {id: "form-solos", kind: "free", start: 62.5, source: "analysis", name: "Open solos: alto, trumpet, vibes over a pulse that comes and goes"}
+      # evidence: sheet 440-470: horns enter at 452.3 with a held tone to 458.6, drums and bass back at 458.8; chroma self-similarity of the full mix (0.1 s hops, cosine): opening phrase at 459.0 (0.95) and 471.0 (0.94), closing phrase at 483.0 (0.94); energy 0.02 at 496. Grasse 2024: a truncated tag ending of the theme.
+      - {id: "form-tag", kind: "rubato", start: 452.3, source: "analysis", name: "Tag: the theme cut short (horn crash, A, A, closing phrase)"}
+    sections:
+      - {id: "theme-in", start: 0.0, label: "Theme, twice", kind: "head", source: "analysis"}
+      - {id: "dolphy", start: 62.5, label: "Dolphy, alto", kind: "sax", source: "analysis"}
+      - {id: "hubbard", start: 196.0, label: "Hubbard, trumpet", kind: "sax", source: "analysis", approx: true}
+      - {id: "hutcherson", start: 352.0, label: "Hutcherson, vibes", kind: "piano", source: "analysis", approx: true}
+      - {id: "bass-alone", start: 441.2, label: "Bass alone", kind: "bass", source: "analysis"}
+      - {id: "theme-out", start: 452.3, label: "Theme tag", kind: "head", source: "analysis"}
+    notes:
+      - id: "drunk-walking"
+        t: 0.5
+        title: "A tune that staggers"
+        concepts: ["head", "pulse"]
+        source: "literature"
+        checked: false
+        text: |
+          Can a tune stagger? Dolphy said this one reminds him of a drunk walking (Grasse 2024). Litweiler calls it a stop-start theme (Litweiler 1984, p. 75). The pulse column stays at 0.00 to 0.04 from 0 to 28 seconds: no beat settles.
+      - id: "theme-twice"
+        t: 31.5
+        title: "The theme starts over"
+        concepts: ["head", "irregular-form"]
+        source: "analysis"
+        checked: false
+        text: |
+          Where does the theme begin again? Its opening phrase comes back at 12, 31 and 43 seconds, about 12 seconds each time. So the theme is two equal phrases and a short closing one, and the band plays it twice. Grasse says the repeat takes the head to the minute mark (Grasse 2024).
+      - id: "two-grooves"
+        t: 56.0
+        title: "Two grooves at once"
+        concepts: ["swing-feel", "pulse", "rhythm-section"]
+        source: "literature"
+        checked: false
+        text: |
+          Do drums and bass agree on the beat? DiPiero hears Williams switch to a swing tempo built on a dotted eighth of the old beat, a metric modulation, while Davis starts a repeated groove in the old tempo (DiPiero 2022, p. 204). Williams soon goes back to Davis's tempo. The pulse column reads 0.00 from 52 to 62 seconds.
+      - id: "dolphy-fragments"
+        t: 62.5
+        title: "Fragments and broken tones"
+        concepts: ["vocal-tone", "space"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the alto answer a staggering theme? Dolphy's solo starts here. Litweiler hears few very fast phrases, many fragments and broken tones, and upward slurs pushed into overtones (Litweiler 1984, p. 75). The horn notes come in bursts of 10 to 14 per row at 62, 72 and 84 seconds, with sparse rows between.
+      - id: "davis-walks"
+        t: 118.0
+        title: "The bass walks, for a while"
+        concepts: ["walking-bass", "pulse", "dorian"]
+        source: "literature"
+        checked: false
+        text: |
+          Does the bass ever just walk? Here it does: Gregor hears Davis walk in D Dorian at about 115 beats a minute (Gregor 2019). The pulse column holds at 0.99 to 1.00 from 118 to 126 seconds, tempo 113 to 115. By 146 seconds it is back at 0.00.
+      - id: "hubbard-ostinato"
+        t: 196.0
+        title: "Trumpet over a repeated pattern"
+        concepts: ["ostinato", "odd-meter", "rhythm-section"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Who takes over from the alto? Hubbard's trumpet is next in the solo order, and the change falls about here (Grasse 2024). Gregor hears Davis settle into a repeated pattern near 125 beats a minute that hints at five beats (Gregor 2019). The pulse column climbs to 0.82 to 0.89 from 200 to 204 seconds.
+      - id: "no-beat"
+        t: 296.0
+        title: "No beat at all"
+        concepts: ["pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        text: |
+          Is there any beat here? The pulse column stays at 0.00 to 0.03 from 294 to 320 seconds, the longest such stretch in the solos. Gregor hears Davis break his earlier riff into fragments and repeated high notes (Gregor 2019).
+      - id: "time-locks-in"
+        t: 328.0
+        title: "The time locks in"
+        concepts: ["walking-bass", "swing-feel"]
+        source: "literature"
+        checked: false
+        text: |
+          What comes after no beat at all? From 328 to 342 seconds the pulse column reads 0.94 to 1.00, with tempo 130 to 136. Gregor hears Davis walk in D Dorian in this stretch, with drums and vibes locking in (Gregor 2019).
+      - id: "vibes-last"
+        t: 352.0
+        title: "Vibes take the last solo"
+        concepts: ["vibraphone"]
+        source: "literature"
+        checked: false
+        approx: true
+        text: |
+          Who has the last solo? Hutcherson's vibes follow the trumpet, about here (Grasse 2024). The horn lane keeps firing, but its notes turn into short, high tones; the vibes most likely bleed into it. Grasse hears fast, glassy runs up and down the scale.
+      - id: "band-drops"
+        t: 388.0
+        title: "The band drops away"
+        concepts: ["dynamics", "space"]
+        source: "analysis"
+        checked: false
+        text: |
+          What happens when the band thins out? At 390 seconds the energy column falls from 0.53 to between 0.30 and 0.37. From 392 to 398 seconds only the bass lane stays above half its range. The tempo column reads 77 to 86 here, against 130 to 143 just before.
+      - id: "bang-and-tag"
+        t: 442.0
+        title: "A fade, a crash, the tag"
+        concepts: ["tag", "dynamics", "head"]
+        source: "literature"
+        checked: false
+        text: |
+          How does the band find the end? From 442 to 450 seconds only the bass is active, and the energy column falls to 0.14 to 0.30. Grasse hears the fade as a cue, and a loud bang brings back a cut-down tag of the theme (Grasse 2024). The horns crash in at 452 seconds, and the opening phrase returns at 459 and 471.

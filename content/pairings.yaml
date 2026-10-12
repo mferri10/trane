@@ -201,3 +201,32 @@
   
   
     In clip A, who decides when the floor moves? In clip B, does it ever?'
+
+- id: two-beats-or-none
+  title: Chords every two beats, or none
+  concept: changes
+  years: 1959 → 1959
+  question: 'A new chord every two beats, or no chords at all: what does each soloist follow?'
+  a:
+    album: giant-steps
+    track: giant-steps
+    start: 27.98
+    end: 80.83
+    label: John Coltrane, Giant Steps
+  b:
+    album: shape-of-jazz-to-come
+    track: chronology
+    start: 162.75
+    end: 195.9
+    label: Ornette Coleman, Chronology
+  text: 'Clip A is the start of Coltrane''s solo on Giant Steps, about four choruses. The tune moves mostly in half
+    notes, so the chord changes every two beats; his solo "contains many repeated patterns" (DeVeaux and Giddins
+    2009, p. 384). At 0:54 the pattern that opened the solo at 0:28 returns (DeVeaux and Giddins 2009, p. 385).
+
+
+    Clip B is Coleman''s first chorus on Chronology. The 32-bar form keeps counting, but Jost finds no eight-bar
+    section of his solo that moves through chords: each rests on a tonal centre (Jost 1974, p. 51). Haden''s walking
+    bass implies rhythm changes that nobody plays (Fletcher 2024).
+
+
+    What is each soloist holding on to?'

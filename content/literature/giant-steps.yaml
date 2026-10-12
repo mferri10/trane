@@ -562,3 +562,37 @@
   concepts:
   - modal
   - changes
+- id: deveaux-repeated-patterns
+  source: deveaux-2009-jazz
+  page: p. 384
+  quote: the challenge was thorny, and his solo contains many repeated patterns.
+  why: Even for Coltrane, the changes every two beats were thorny; his solo leans on repeated patterns.
+  track: giant-steps
+  concepts:
+  - changes
+  - chorus
+- id: deveaux-test-pattern
+  source: deveaux-2009-jazz
+  page: p. 384
+  quote: it has become a test pattern for music students attempting to master fast-moving harmonies
+  why: The tune became a test piece for students learning fast-moving harmony.
+  track: giant-steps
+  concepts:
+  - changes
+- id: deveaux-rejoinder
+  source: deveaux-2009-jazz
+  page: p. 384
+  quote: it may be seen as a rejoinder to the scalar concepts of Kind of Blue.
+  why: DeVeaux and Giddins set Giant Steps against the scales of Kind of Blue, recorded weeks before.
+  track: giant-steps
+  concepts:
+  - changes
+  - modal
+- id: nicholson-pattern-running
+  source: nicholson-2021-giantsteps
+  quote: Coltrane’s masterful application of pattern running techniques throughout this piece proved to be widely
+    influential.
+  why: Nicholson on the influence of the patterns Coltrane runs through the title tune.
+  track: giant-steps
+  concepts:
+  - changes

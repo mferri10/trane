@@ -57,7 +57,7 @@ tracks:
         title: "A spiritual from a songbook"
         concepts: ["head", "tonal-centre"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where does this melody come from? Lewis Porter found it in James Weldon Johnson's book of spirituals: a rare version of "Nobody Knows De Trouble I See" (Porter 1998, p. 206). Coltrane kept the book's key, C minor, and its first two strains (p. 206).
       - id: "no-beat-under-the-theme"
@@ -65,7 +65,7 @@ tracks:
         title: "No beat under the theme"
         concepts: ["rubato", "introduction"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Is there a beat under the theme yet? Not a steady one: the pulse column stays under 0.4 in most rows until about 1:26, and never passes 0.55. The lead sheet in Porter's book marks the opening rubato (Porter 1998, p. 208).
       - id: "the-solo-grows-from-the-theme"
@@ -73,7 +73,7 @@ tracks:
         title: "The solo grows from the theme"
         concepts: ["thematic-improvisation", "head"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           Where does the theme stop and the solo start? There is no clean seam. Hentoff heard Coltrane state the theme, then expand on that same line (Hentoff 1962). The horn stays in the active column in every row from 0:02 to about 1:28.
@@ -82,15 +82,15 @@ tracks:
         title: "The waltz settles in"
         concepts: ["jazz-waltz", "vamp", "modal"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          When does the beat lock in? The pulse column climbs from 0.52 at 1:26 and reads 0.98 or more from 1:42 to 2:00, with the tempo column at 107 to 111. The beat tracker counts three beats to a bar. Porter's lead sheet calls the solos a relaxed jazz waltz over two chords, Cm7 and F9 (Porter 1998, p. 208).
+          When does the beat lock in? The pulse column climbs from 0.35 at 1:26 to 0.72 at 1:27 and reads 0.99 or more from 1:42 to 2:00, with the tempo column at 107 to 111. The beat tracker counts three beats to a bar. Porter's lead sheet calls the solos a relaxed jazz waltz over two chords, Cm7 and F9 (Porter 1998, p. 208).
       - id: "tenor-or-soprano"
         t: 150.0
         title: "Tenor or soprano?"
         concepts: ["vocal-tone"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Which saxophone is this? Hentoff's notes put Coltrane on soprano, and Ira Gitler heard this opening solo as a soprano that sounds much like a tenor (Hentoff 1962; Jazz Tome 2023). In 1966 Coltrane told Frank Kofsky he played both horns on Spiritual, the only time he did (Kofsky 1966). The stems cannot tell the two saxophones apart.
       - id: "the-band-pushes"
@@ -98,7 +98,7 @@ tracks:
         title: "The band pushes"
         concepts: ["rhythm-section", "tempo-drift"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Does the band push here? From 3:28 to 4:02 the drums are in the active column in every row; before, they came and went. The tempo column steps from 111 to 115 at 3:30 and reaches 130 at 3:48.
       - id: "dolphy-on-bass-clarinet"
@@ -106,25 +106,25 @@ tracks:
         title: "Dolphy on bass clarinet"
         concepts: ["vocal-tone", "bass-clarinet"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Who takes over? By the order in Hentoff's notes, Eric Dolphy follows Coltrane on bass clarinet, in a solo Hentoff calls speech-like (Hentoff 1962). The stems put both horns in one lane, so the handover time here is only about 5:24. From about 5:40 the horn stem sits low, with most of its energy below 230 Hz.
+          Who takes over? By the order in Hentoff's notes, Eric Dolphy follows Coltrane on bass clarinet, in a solo Hentoff calls speech-like (Hentoff 1962). The stems put both horns in one lane, so the handover time here is only about 5:24. For about ten seconds from 5:40, most of the horn stem's energy sits below 230 Hz, which happens nowhere earlier in the track.
       - id: "two-critics-on-dolphy"
         t: 400.0
         title: "Two critics on Dolphy"
         concepts: ["bass-clarinet"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
-          How does Dolphy's solo end? In 1962 Joe Goldberg heard him turn lyrical in his last few bars, while Pete Welding found the solo short and tame after Coltrane's (Jazz Tome 2023). The horn stem sits low again from about 6:40. The horn leaves the active column at about 6:56.
+          How does Dolphy's solo end? In 1962 Joe Goldberg heard him turn lyrical in his last few bars, while Pete Welding found the solo short and tame after Coltrane's (Jazz Tome 2023). For a few seconds at about 6:40 the horn stem's energy sits low again. The horn leaves the active column at about 6:56.
       - id: "tyner-takes-the-lead"
         t: 416.0
         title: "Tyner takes the lead"
         concepts: ["piano-trio", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Who leads now? The piano takes the lead at about 6:56, and McCoy Tyner solos to about 10:09. From 7:08 to 7:20 the horn lane wakes again, but the bass drops out of the active column at the same moment. That looks like the bass leaking into another stem, not a horn.
       - id: "drums-hold-back-then-build"
@@ -132,7 +132,7 @@ tracks:
         title: "Drums hold back, then build"
         concepts: ["dynamics", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How does the piano solo build? From 7:22 to 8:32 the drum stem is too quiet to count as active in most rows. From 9:10 to 10:08 the drums are active in every row.
       - id: "back-high-on-soprano"
@@ -140,7 +140,7 @@ tracks:
         title: "Back high on the soprano"
         concepts: ["dynamics", "soprano-saxophone"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What changes when Coltrane comes back? The horn returns at about 10:09 and leads almost to the end. Ira Gitler heard this re-entry in the soprano's upper register (Jazz Tome 2023). The energy column reads 0.79 at 10:10, its highest so far.
       - id: "the-piano-lays-out"
@@ -148,7 +148,7 @@ tracks:
         title: "The piano lays out"
         concepts: ["strolling", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           What is under the soprano now? From 11:12 to 11:42 the piano is missing from every row of the active column, and its stem is near silent from 11:15 to 11:35. The bass leaves the active column for part of it, but its sound may be leaking into another stem.
       - id: "the-theme-comes-back"
@@ -156,16 +156,16 @@ tracks:
         title: "The theme comes back"
         concepts: ["head", "rubato"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Does the opening come back? The horn's chroma from about 11:42 matches the first minute of the track, in the same order. The beat loosens with it: the pulse column reads 0.19 or less from 11:44 to 11:58, and the tempo column is blank from 11:48 to 11:56.
+          Does the opening come back? From about 11:42 the horn stem's pitch content resembles the first minute of the track. The beat loosens with it: the pulse column reads 0.19 or less from 11:42 to 11:58, and the tempo column is blank from 11:48 to 11:56.
       - id: "a-suspended-ending"
         t: 804.0
         title: "A suspended ending"
         concepts: ["coda", "dynamics"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           How does the piece close? Gitler heard a suspended ending (Jazz Tome 2023). The energy column falls from 0.34 at 13:24 to 0.07 at 13:32. After about 13:34 the drum stem leads, which may be the room's applause, not the band.
@@ -187,7 +187,7 @@ tracks:
         title: "The piano opens, not the tune"
         concepts: ["rhythm-section", "head"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who has the first word? McCoy Tyner's piano, with Reggie Workman's bass under it. No one plays the melody first: Tyner opens with his solo (Hentoff 1962).
       - id: "aaba-grid"
@@ -195,24 +195,24 @@ tracks:
         title: "Thirty-two bars: A, A, bridge, A"
         concepts: ["aaba", "chorus", "bridge"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Where does a chorus begin? About here, by the grid. The song runs 32 bars in four parts of eight: a minor-key A, the A again, a bridge in the relative major, then A. Under the piano, one chorus lasts about 38 seconds.
+          Where does a chorus begin? About here, by the grid. The song runs 32 bars in four parts of eight: a minor-key A, the A again, a bridge in the relative major, then A (JazzStandards.com n.d.; Standard Repertoire n.d.). Under the piano, one chorus lasts about 38 seconds.
       - id: "brushes-under-piano"
         t: 43.1
         title: "Brushes under the piano"
         concepts: ["brushes", "swing-feel", "rhythm-section"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
-          Where is the drummer? Elvin Jones plays brushes behind Tyner; Ira Gitler heard them in 1962 (Jazz Tome 2023). The drums stay low in the mix through the whole piano solo, and piano and bass carry the sound.
+          Where is the drummer? Elvin Jones plays brushes behind Tyner; Ira Gitler heard them in 1962 (Jazz Tome 2023). The drum stem reaches the active column in fewer than one row in ten during the piano solo, while piano and bass are active in most rows.
       - id: "soprano-enters"
         t: 184.5
         title: "The soprano slips in early"
         concepts: ["chorus", "aaba"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           When does Coltrane take over? At about 3:05, before Tyner's fifth chorus ends: by the grid, the soprano enters for its last eight bars. The piano keeps playing under him at first. Coltrane's own first chorus starts at about 3:14.
@@ -221,7 +221,7 @@ tracks:
         title: "Sticks raise the heat"
         concepts: ["rhythm-section", "dynamics"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What changes behind the soprano? Jones moves from brushes to sticks for Coltrane, as Ira Gitler noted (Jazz Tome 2023). From here the drums stay up front to the end of the solo. The band's energy roughly doubles.
       - id: "tempo-creeps"
@@ -229,7 +229,7 @@ tracks:
         title: "The band has sped up"
         concepts: ["tempo-drift"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Is this still Tyner's tempo? The beat tracker reads 200 bpm through most of the piano solo and mostly 214 under the soprano. The choruses shrink as well: about 38.5 seconds at the start, about 36.5 by Coltrane's last.
       - id: "thematic-variations"
@@ -237,7 +237,7 @@ tracks:
         title: "Variations on the song"
         concepts: ["thematic-improvisation"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           What is Coltrane building on? Nat Hentoff heard the soprano solo as a series of variations on the theme (Hentoff 1962). By the grid, his third chorus starts here, just after the loudest moment of the track.
@@ -246,7 +246,7 @@ tracks:
         title: "The beat sits hardest here"
         concepts: ["swing-feel", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           Where does the swing feel most settled? From about 5:24 to 5:37 the beat tracker finds its longest steady stretch of the soprano solo. Coltrane picked this take partly for Jones's swing (Hentoff 1962).
       - id: "ending"
@@ -254,7 +254,7 @@ tracks:
         title: "A short ending, then the room"
         concepts: ["coda"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
           How does it end? Coltrane's fifth chorus closes at about 6:18, and the band stops a few seconds later. After about 6:24 only the club is left, most likely applause, until the track cuts off.
@@ -277,7 +277,7 @@ tracks:
         title: "No theme, straight in"
         concepts: ["head", "blues"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Where is the tune? There is none. Coltrane said the melody was not even conceived before they played: they set the tempo and went in (Hentoff 1962). Kahn (2021) calls it an impromptu blues with no theme and no opening statement.
       - id: "no-piano"
@@ -285,7 +285,7 @@ tracks:
         title: "Tenor, bass and drums only"
         concepts: ["rhythm-section", "melodic-drumming"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           Who is missing? The piano. Coltrane asked McCoy Tyner not to play, so the main drama is between Coltrane and the drummer, Elvin Jones (DeVeaux and Giddins 2009, p. 389). The bassist, Jimmy Garrison, was playing with the group for the first time (Kahn 2021).
       - id: "twelve-second-chorus"
@@ -293,7 +293,7 @@ tracks:
         title: "A twelve-second chorus"
         concepts: ["chorus", "blues", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
           How long is one trip through the blues here? About 12 seconds: twelve bars of four beats, with the tempo near 231 beats a minute. From 0:22 to 1:15 the beat's measured steadiness stays between 0.79 and 1.00. Coltrane runs through some eighty of these choruses (DeVeaux and Giddins 2009, p. 389).
       - id: "past-the-bar-lines"
@@ -301,33 +301,33 @@ tracks:
         title: "Pushing past the bar lines"
         concepts: ["chorus", "pulse", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Does the beat stay easy to follow? From about 1:54 its measured steadiness falls: 25 of the 30 readings from 2:00 to 3:00 are below 0.4. DeVeaux and Giddins (2009, p. 389) hear Coltrane trying to knock down the bar lines, while Jones and Garrison pull him back by marking the end of each chorus.
+          Does the beat stay easy to follow? From about 1:54 its measured steadiness falls: from 2:00 to 3:00, about five readings in six are below 0.4. DeVeaux and Giddins (2009, p. 389) hear Coltrane trying to knock down the bar lines, while Jones and Garrison pull him back by marking the end of each chorus.
       - id: "tempo-creeps-up"
         t: 280.0
         title: "The tempo creeps up"
         concepts: ["tempo-drift", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Is the speed fixed? Not quite: the tempo drifts up. Over the first four minutes the tracked beats run about 234 to 240 a minute; from 4:40 the tempo reading is 250 in every row, and after 10:00 the beats run about 251 to 254. It is a slow climb, not a sudden switch.
+          Is the speed fixed? Not quite: the tempo drifts up. Over the first four minutes the tracked beats run about 234 to 240 a minute; from 4:40 the tempo column reads 250 in almost every row, and after 10:00 the beats run about 251 to 254. It is a slow climb, not a sudden switch.
       - id: "jones-forward"
         t: 300.0
         title: "Jones comes forward"
         concepts: ["melodic-drumming", "rhythm-section"]
         source: "analysis"
-        checked: false
+        checked: true
         approx: true
         text: |
-          Who answers Coltrane? Elvin Jones. From 5:00 to 6:00 the drum part is active in 26 of 30 readings, more than in any minute before. Rosenthal (1992, p. 149) hears the track as a duet with Jones, his drumming swirling around and behind the beat.
+          Who answers Coltrane? Elvin Jones. From 5:00 to 6:00 the drum part is active in 53 of 61 readings, more than in any minute before. Rosenthal (1992, p. 149) hears the track as a duet with Jones, his drumming swirling around and behind the beat.
       - id: "more-than-notes"
         t: 348.0
         title: "Sounds beyond single notes"
         concepts: ["vocal-tone", "multiphonics"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           What sounds does the tenor make besides plain notes? DeVeaux and Giddins (2009, p. 389) list multiphonics, split tones, cries and squeals across the eighty choruses. Archie Shepp heard Coltrane play above the horn's normal range, with freak notes and overtones (Kahn 2021).
@@ -336,15 +336,15 @@ tracks:
         title: "The first big swell"
         concepts: ["dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Where does the solo boil over first? From 7:32 the loudness climbs: most readings up to 8:00 sit between 0.68 and 0.88. Before 7:30 it never passes 0.78.
+          Where does the solo boil over first? From 7:32 the loudness climbs: most readings up to 8:00 sit between 0.68 and 0.88, and at 7:49 it touches 1.00, the highest reading in the track. Before 7:30 it passes 0.8 only in a few single rows.
       - id: "phrases-turned"
         t: 600.0
         title: "Short phrases, turned over"
         concepts: ["cell", "thematic-improvisation"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           What does Coltrane do with a short phrase? He keeps working on it. Rosenthal (1992, p. 149) hears him take basic phrases and turn them upside down, transposing and breaking them up. Joe Goldberg heard short field-holler phrases like Ornette Coleman's (Jazz Tome 2023).
@@ -353,15 +353,15 @@ tracks:
         title: "The loudest stretch"
         concepts: ["dynamics", "pulse"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          Where is the loudest point? Between 10:54 and 11:28 the loudness reaches 0.88 to 0.90, the highest in the track. In the middle of it, from 10:58 to 11:12, the beat's steadiness reads 0.87 to 1.00.
+          Where is the loudest stretch? Between 10:54 and 11:28 the loudness keeps returning to 0.85 to 0.93, and no other half-minute of the track is louder on average. In the middle of it, from 10:58 to 11:12, the beat's steadiness reads 0.95 to 1.00.
       - id: "two-critics"
         t: 720.0
         title: "Two critics, two hearings"
         concepts: ["vocal-tone"]
         source: "literature"
-        checked: false
+        checked: true
         text: |
           What did the first reviewers hear in these long minutes? In Down Beat in 1962, Ira Gitler heard squawks and endlessly repeated runs, and found Jones's drumming the most arresting thing on the track (Jazz Tome 2023). Pete Welding heard raw passion that reaches no conclusion, closer to an exorcism (Jazz Tome 2023).
       - id: "quieter-steady"
@@ -369,15 +369,15 @@ tracks:
         title: "Quieter, back on the beat"
         concepts: ["pulse", "dynamics"]
         source: "analysis"
-        checked: false
+        checked: true
         text: |
-          What changes near the end? From 14:02 to 14:24 the beat's steadiness stays between 0.82 and 0.99, one of the two longest steady stretches after the first minute. The loudness drops too: from 14:00 to 15:00 it averages about 0.5, against about 0.65 from 8:00 to 11:30.
+          What changes near the end? From 14:02 to 14:24 the beat's steadiness stays between 0.82 and 1.00, one of the two longest steady stretches after the first minute. The loudness drops too: from 14:00 to 15:00 it averages about 0.5, against about 0.65 from 8:00 to 11:30.
       - id: "it-stops"
         t: 948.0
         title: "It stops rather than ends"
         concepts: ["chorus", "head"]
         source: "literature"
-        checked: false
+        checked: true
         approx: true
         text: |
           How does it close? There is no theme to come back to. DeVeaux and Giddins (2009, p. 389) write that the piece does not really end; it stops. The music stops at about 15:52: the loudness falls from 0.47 at 15:48 to 0.15 at 15:54.
