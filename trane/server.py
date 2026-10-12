@@ -1,17 +1,21 @@
 """Tiny Starlette app: JSON API over the content, audio streaming, static frontend."""
 
+import asyncio
 import datetime
 import json
 import os
+import time
+import uuid
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
-from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Response
+from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from trane import covers
+from trane.ask import agent as ask_agent, index as ask_index
 from trane.analyze import OUT as ANALYSIS
 from trane.evidence.core import EVIDENCE, slim
 from trane.content import (
@@ -179,6 +183,77 @@ async def cover(request):
     return Response(data, media_type=kind, headers={"Cache-Control": "max-age=86400"})
 
 
+# Ask runs live in memory: id -> {events, done, wake, at, task}. A run is one question and one answer.
+ASK_RUNS: dict = {}
+ASK_KEEP_S = 900
+ASK_MAX_CHARS = 500
+
+
+def _ask_model() -> str:
+    return os.environ.get("TRANE_ASK_MODEL") or ask_agent.DEFAULT_MODEL
+
+
+async def ask(request):
+    """Start a run. Body: {question, context}. Returns {run}. The steps and the answer stream from GET /api/ask/{run}."""
+    try:
+        body = await request.json()
+    except ValueError:
+        raise HTTPException(400, "body must be JSON")
+    question = (body.get("question") or "").strip() if isinstance(body, dict) else ""
+    if not question or len(question) > ASK_MAX_CHARS:
+        raise HTTPException(400, f"question must be 1 to {ASK_MAX_CHARS} characters")
+    if not ask_index.INDEX.exists():
+        raise HTTPException(503, "the literature index is not built: run `uv run python -m trane.ask index`")
+    now = time.monotonic()
+    for k in [k for k, r in ASK_RUNS.items() if r["done"] and now - r["at"] > ASK_KEEP_S]:
+        del ASK_RUNS[k]
+    run_id = uuid.uuid4().hex[:12]
+    live = {"events": [], "done": False, "wake": asyncio.Event(), "at": now}
+
+    def emit(ev):
+        live["events"].append(ev)
+        live["wake"].set()
+
+    async def go():
+        try:
+            await ask_agent.run(question, body.get("context") or {}, emit, _ask_model())
+        except Exception as e:  # noqa: BLE001 - the listener sees a plain line, the log keeps the rest
+            emit({"type": "error", "message": f"the run failed: {e}", "cost": 0})
+        finally:
+            live["done"] = True
+            live["at"] = time.monotonic()
+            live["wake"].set()
+
+    live["task"] = asyncio.create_task(go())
+    ASK_RUNS[run_id] = live
+    return JSONResponse({"run": run_id})
+
+
+async def ask_stream(request):
+    """Server-sent events: one `data:` line per step, then the answer or the error. Replays from the start."""
+    live = ASK_RUNS.get(request.path_params["run"])
+    if live is None:
+        raise HTTPException(404)
+
+    async def events():
+        i = 0
+        while True:
+            # Clear before reading: an event that lands after the read sets the flag again.
+            live["wake"].clear()
+            while i < len(live["events"]):
+                yield f"data: {json.dumps(live['events'][i], ensure_ascii=False)}\n\n"
+                i += 1
+            if live["done"]:
+                yield "event: end\ndata: {}\n\n"
+                return
+            try:
+                await asyncio.wait_for(live["wake"].wait(), timeout=15)
+            except asyncio.TimeoutError:
+                yield ": keep-alive\n\n"
+
+    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
 async def downloads(request):
     return RedirectResponse("/#/", status_code=301)
 
@@ -201,6 +276,8 @@ app = Starlette(
         Route("/api/heard/{album}/{track}", heard, methods=["POST"]),
         Route("/api/trace", trace),
         Route("/api/concept/{concept}", concept),
+        Route("/api/ask", ask, methods=["POST"]),
+        Route("/api/ask/{run}", ask_stream),
         Route("/audio/{album}/{track}", audio),
         Route("/downloads", downloads),
         Mount("/static", StaticFiles(directory=ROOT / "web")),

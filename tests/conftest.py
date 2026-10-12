@@ -11,6 +11,9 @@ import trane.covers as covers
 import trane.evidence.core as evidence
 import trane.server as server
 import trane.sources as sources
+import trane.ask.agent as ask_agent
+import trane.ask.index as ask_index
+import trane.ask.model as ask_model
 
 ALPHA = """\
 title: Alpha
@@ -106,6 +109,9 @@ def library(tmp_path, monkeypatch):
     monkeypatch.setattr(sources, "SOURCES", tmp_path / "data" / "sources")
     monkeypatch.setattr(sources, "_oxylabs", offline)
     monkeypatch.setattr(sources, "_direct", lambda url, follow=True: offline(url))
+    monkeypatch.setattr(ask_index, "INDEX", tmp_path / "data" / "ask" / "index.sqlite")
+    monkeypatch.setattr(ask_agent, "LOG", tmp_path / "data" / "ask" / "runs.jsonl")
+    monkeypatch.setattr(ask_model, "_post", lambda body: offline("openrouter"))
     return tmp_path
 
 

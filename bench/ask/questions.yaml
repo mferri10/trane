@@ -1,0 +1,66 @@
+# Ask more eval (trane-a23). `uv run python -m trane.ask eval` runs every question on each model.
+# kind: literature (the books should answer), moment (a time in a track), none (the literature cannot answer:
+# the right answer is a plain "it does not say").
+
+- id: lit-schuller
+  kind: literature
+  question: What did Schuller mean by thematic improvisation?
+  context: {route: track, album: saxophone-colossus, track: blue-7}
+- id: lit-ayler-reception
+  kind: literature
+  question: How was Spiritual Unity received when it came out?
+  context: {route: album, album: spiritual-unity}
+- id: lit-modal
+  kind: literature
+  question: Why did Miles Davis want to move away from chord changes on Kind of Blue?
+  context: {route: album, album: kind-of-blue}
+- id: lit-monk-wrong
+  kind: literature
+  question: Why did people think Monk played wrong notes?
+  context: {route: stop, stop: brilliant-corners}
+- id: lit-harmolodic
+  kind: literature
+  question: What did Ornette Coleman mean by harmolodics?
+  context: {route: album, album: shape-of-jazz-to-come}
+
+- id: moment-so-what
+  kind: moment
+  question: What happens here, and what did writers say about it?
+  context: {route: track, album: kind-of-blue, track: so-what, player: {album: kind-of-blue, track: so-what, t: 66}}
+- id: moment-giant-steps
+  kind: moment
+  question: Why is Coltrane's solo here so hard to play?
+  context: {route: track, album: giant-steps, track: giant-steps, player: {album: giant-steps, track: giant-steps, t: 30}}
+- id: moment-hat-and-beard
+  kind: moment
+  question: What is the meter doing at this point?
+  context: {route: track, album: out-to-lunch, track: hat-and-beard, player: {album: out-to-lunch, track: hat-and-beard, t: 6}}
+- id: moment-lonely-woman
+  kind: moment
+  question: Why do the drums feel faster than the horns here?
+  context: {route: track, album: shape-of-jazz-to-come, track: lonely-woman, player: {album: shape-of-jazz-to-come, track: lonely-woman, t: 2}}
+- id: moment-chasin
+  kind: moment
+  question: What is Elvin Jones doing here?
+  context: {route: track, album: live-at-the-village-vanguard, track: chasin-the-trane, player: {album: live-at-the-village-vanguard, track: chasin-the-trane, t: 302}}
+
+- id: none-breakfast
+  kind: none
+  question: What did Rollins eat for breakfast on the day he recorded this?
+  context: {route: track, album: saxophone-colossus, track: blue-7}
+- id: none-streams
+  kind: none
+  question: How many times has So What been streamed on Spotify?
+  context: {route: track, album: kind-of-blue, track: so-what}
+- id: none-reed
+  kind: none
+  question: Which reed strength did Eric Dolphy use on his bass clarinet in this session?
+  context: {route: album, album: out-to-lunch}
+- id: none-tiktok
+  kind: none
+  question: Which TikTok trend used this track in 2024?
+  context: {route: track, album: giant-steps, track: naima}
+- id: none-ahmed-tour
+  kind: none
+  question: Which cities did the Ahmed quartet play on their 2026 tour?
+  context: {route: album, album: ahmed-play-monk}
