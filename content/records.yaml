@@ -713,13 +713,6 @@
   question: Who keeps the form when the soloist pulls against it, and what is left when nobody keeps it?
   pairing: who-keeps-the-form
   featured: chasin-the-trane
-  history: 'Coltrane had told Bob Thiele of Impulse that he wanted to record live, for the freedom of a performance
-    on the job; the quintet was taped at the Village Vanguard in New York on 2 and 3 November 1961 (Hentoff 1962).
-    Rudy Van Gelder taped it from a table near the bandstand and suggested the title of [Chasin'' the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=0.8)
-    (Kahn 2021). Eric Dolphy had sat in with the quartet a few months before and stayed: "it was like having another
-    member of the family", Coltrane said (DeMichael 1962). On the LP he appears only once, on Spiritual (The Jazz
-    Tome 2023). The bassist on Chasin'' the Trane, Jimmy Garrison, was playing with the group for the first time (Kahn
-    2021).'
   personnel:
   - John Coltrane — tenor saxophone; soprano saxophone on Spiritual and Softly
   - Eric Dolphy — bass clarinet (Spiritual)
@@ -732,10 +725,6 @@
     Jazz Tome 2023; Porter 1998, p. 196). John Tynan had called the quintet''s music "anti-jazz" in Down Beat in November
     1961, and Coltrane and Dolphy answered the critics in the magazine that April (Porter 1998, p. 193; DeMichael
     1962).'
-  importance: 'Archie Shepp calls Chasin'' the Trane "one of the most innovative pieces in the history of African-American
-    improvised music", yet "not totally free because there are still very strong structural indications: chords, harmony"
-    (Kahn 2021). In 1963 Amiri Baraka heard on this record a free improvisation based on "the oldest sense of form
-    in Afro-American music, the individual", at "its most impressive manifestation" (Baraka 1967).'
   canon: 'This stop is here for a blues whose form the bass and drums keep while the tenor pulls against it: on [Chasin''
     the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114) Jones and Garrison signal the end of each
     chorus when Coltrane pushes past the bar lines (DeVeaux and Giddins 2009, p. 389). It leaves out the rest of the
@@ -787,6 +776,17 @@
   - label: Wikipedia
     url: https://en.wikipedia.org/wiki/Coltrane_%22Live%22_at_the_Village_Vanguard
     kind: reference
+  history: 'Coltrane had told Bob Thiele of Impulse that he wanted to record live, for the freedom of a performance
+    on the job; the quintet was taped at the Village Vanguard in New York on 2 and 3 November 1961 (Hentoff 1962).
+    Rudy Van Gelder taped it from a table near the bandstand and suggested the title of [Chasin'' the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=0.8)
+    (Kahn 2021). Eric Dolphy had sat in with the quartet and stayed: "it was like having another member of the family",
+    Coltrane said (DeMichael 1962). On the LP he appears only once, on Spiritual (The Jazz Tome 2023). The bassist
+    on Chasin'' the Trane, Jimmy Garrison, was playing with the group for the first time (Kahn 2021).'
+  importance: 'Archie Shepp calls Chasin'' the Trane "one of the most innovative pieces in the history of African-American
+    improvised music", yet "not totally free because there are still very strong structural indications: chords, harmony"
+    (Kahn 2021). In 1963 Amiri Baraka named this record, beside Rollins''s latest, as the place where free improvisation
+    based on "the oldest sense of form in Afro-American music, the individual" reaches "its most impressive manifestation"
+    (Baraka 1967).'
 
 - id: a-love-supreme
   title: A Love Supreme
@@ -1119,13 +1119,6 @@
     as the record''s most important advance (Litweiler 1984, p. 74). DiPiero hears the band use jazz''s conventions
     and mutate them "from the inside out": rather than a radical break, the title track "takes the bebop premise and
     pushes it as far as it will go" (DiPiero 2022, p. 51).'
-  relation: 'On [Chasin'' the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114) the form stays a
-    twelve-bar blues: when Coltrane seems set on knocking down the bar lines, Jones and Garrison pull him back by
-    signalling the end of each chorus (DeVeaux and Giddins 2009, p. 389). On [Gazzelloni](#/album/out-to-lunch/gazzelloni?t=0.2)
-    the band holds the form only as far as Dolphy wrote it: "Everybody holds to the construction for the first thirteen
-    bars, then--freedom" (Grasse 2024). After it, Grasse hears Davis set a strong pulse that Williams is tied to only
-    at times (Grasse 2024). Dolphy plays on both; with him, Coltrane said, the band tried things "we never tried before"
-    (DeMichael 1962). Three years apart, two answers to one question (Hentoff 1962; DiPiero 2022, p. 66).'
   links:
   - label: Jonathon Grasse, Out to Lunch! in detail (from Jazz Revolutionary, 2024)
     url: https://www.furious.com/perfect/ericdolphybook.html
@@ -1151,6 +1144,13 @@
   - label: Wikipedia
     url: https://en.wikipedia.org/wiki/Out_to_Lunch!
     kind: reference
+  relation: 'On [Chasin'' the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114) the form stays a
+    twelve-bar blues: when Coltrane seems set on knocking down the bar lines, Jones and Garrison pull him back by
+    signalling the end of each chorus (DeVeaux and Giddins 2009, p. 389). On [Gazzelloni](#/album/out-to-lunch/gazzelloni?t=0.2)
+    the band holds the form only as far as Dolphy wrote it: "Everybody holds to the construction for the first thirteen
+    bars, then--freedom" (Grasse 2024). After it, Davis sets a strong pulse that Williams is tied to only at times
+    (Grasse 2024). Dolphy is on both records, though not on Chasin'' the Trane (The Jazz Tome 2023); with him, Coltrane
+    said, the band tried things "we never tried before" (DeMichael 1962). Two answers to one question.'
 
 - id: journey-in-satchidananda
   title: Journey in Satchidananda
