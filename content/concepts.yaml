@@ -777,3 +777,34 @@
   - interludes
   short: A composed passage between two parts of a performance, outside the tune's chorus, such as the bars that
     link the theme to the first solo.
+
+- id: pocket-trumpet
+  name: pocket trumpet
+  tier: term
+  aliases:
+  - pocket trumpet
+  short: A trumpet with its tubing wound tightly into a small body. It plays in the same range as an ordinary trumpet.
+
+- id: tonal-centre
+  name: Tonal centre
+  tier: term
+  aliases:
+  - tonal centre
+  - home key
+  short: 'The note and key a piece keeps coming back to and feels at rest on: its home.'
+
+- id: tempo-drift
+  name: Tempo drift
+  tier: term
+  aliases:
+  - tempo drift
+  - the tempo drifts
+  short: A band's speed sliding slowly up or down over a performance, with no planned change.
+
+- id: rubato
+  name: Rubato
+  tier: term
+  aliases:
+  - out of tempo
+  - out of time
+  short: 'Playing with no steady beat: the tempo stretches and holds, and the band follows the lead line.'
