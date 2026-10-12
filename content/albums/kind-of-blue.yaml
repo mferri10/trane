@@ -103,8 +103,13 @@ tracks:
         concepts: ["modal", "space"]
         source: "literature"
         checked: true
+        motif:
+          label: "A turn around D: C♯–D–E–C♯–D"
+          ranges: [[253.2, 254.0], [256.6, 257.2], [258.4, 259.0], [274.7, 275.3], [308.5, 309.1], [380.5, 381.2]]
         text: |
           What does the next player do with the same two scales? Coltrane starts in Davis's calm mood, then breaks into long runs of fast notes (DeVeaux and Giddins 2009, p. 381). Where Davis left gaps, Coltrane fills them (p. 40). The form underneath does not change.
+
+          Inside the runs, one turn keeps coming back: C♯–D–E–C♯–D, around D, the home note of the scale. The note lane lights it five times in Coltrane's solo, three of them inside ten seconds from 4:13. The same five notes turn up once more, in Adderley's solo at 6:20.
       - id: "cobb-pushes"
         t: 233.79
         title: "The drummer pushes back"

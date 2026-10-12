@@ -63,10 +63,16 @@ tracks:
         t: 90.5
         title: Rollins starts with almost nothing
         concepts: [space, thematic-improvisation]
+        motif:
+          label: "Four notes: G–D–G–C"
+          ranges: [[58.8, 60.0], [62.7, 64.6], [71.7, 73.8], [76.6, 77.3], [90.4, 91.2]]
         text: |
           Listen to how little he plays at first: short, percussive figures with rests
           between them, more rhythm than melody. Bebop soloists usually came in at full
           throttle. This is the opposite.
+
+          Many of those figures are the same four notes, G–D–G–C. The note lane lights
+          each one from 0:58, mostly in pairs, and the last one here.
       - id: roach-solo
         t: 150
         title: Roach solos and keeps the form
@@ -295,12 +301,19 @@ tracks:
         t: 70
         title: Listen to him work the motif
         concepts: [thematic-improvisation, space]
+        motif:
+          label: "The theme's turn: E–F–G–A♭, back down to E"
+          ranges: [[47.1, 49.1], [54.3, 56.3], [119.7, 121.4], [427.6, 429.6]]
         text: |
           This is what Schuller's essay is about. Instead of running the chords, Rollins
           keeps going back to fragments of the theme: repeating them, moving them to a
           different spot in the bar, turning them around, leaving gaps. Compare it in your
           head to Parker at Massey Hall, where the line *is* the harmony. Here the line is
           the theme.
+
+          The note lane lights one fragment: the theme's turn, E–F–G–A♭ and back down
+          to E. The theme states it twice. Rollins brings it back an octave up in his
+          first solo (2:00), and at the theme's own pitch in his second (7:07).
       - id: flanagan
         t: 173.8
         title: Flanagan, the contrast
@@ -308,6 +321,18 @@ tracks:
         text: |
           The piano solo is fine conventional bebop: lines that follow the changes. Hearing it
           right after Rollins makes Rollins's method stand out.
+      - id: drum-frame
+        t: 238.6
+        title: Four bars around the drum solo
+        concepts: [thematic-improvisation]
+        motif:
+          label: "The frame: E–F–D–D♭, played twice"
+          ranges: [[240.4, 242.2], [384.6, 386.1]]
+        text: |
+          Rollins comes in for four bars just before Roach's solo. He plays a new figure,
+          E–F–D–D♭, twice. When Roach finishes, Rollins plays it twice again, in the
+          second bar of his second solo. Schuller calls this a frame around the drum
+          solo. The note lane lights both halves of the frame.
       - id: roach
         t: 245
         title: Roach, composing on drums
@@ -322,10 +347,17 @@ tracks:
         t: 385.4
         title: Back to the material
         concepts: [thematic-improvisation]
+        motif:
+          label: "A small cell: A♭–B♭–A♭–F–A♭"
+          ranges: [[98.0, 98.9], [400.0, 401.0], [607.5, 608.5], [623.7, 624.7]]
         text: |
           Schuller's larger point: the second solo goes back to the theme's ideas, so the
           whole eleven minutes hangs together like a composition rather than a string of
           solos.
+
+          The note lane follows one small cell, A♭–B♭–A♭–F–A♭. Rollins plays it in his
+          first solo, again in the second, and twice in the third, an octave lower and
+          then at the first pitch.
       - id: watkins
         t: 492.4
         title: Bass solo

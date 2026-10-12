@@ -75,8 +75,13 @@ tracks:
         concepts: ["chorus", "changes"]
         source: "literature"
         checked: true
+        motif:
+          label: "The opening pattern: D–E–F♯–A–G"
+          ranges: [[28.4, 29.0], [49.4, 50.0], [54.8, 55.3], [68.0, 68.6], [94.7, 95.3], [108.0, 108.6], [142.6, 143.2], [148.0, 148.5], [238.3, 238.9]]
         text: |
           Does each chorus start fresh? This one opens with the pattern that began the solo at 0:28, then turns a new way. Coltrane returns to a few such patterns all through his eleven choruses.
+
+          The note lane lights the opening pattern, D–E–F♯–A–G, each time it comes back at the same pitch. Most times it starts a chorus, on the third beat of bar 1. It returns once more in the second solo, at 3:58.
       - id: "top-register"
         t: 80.83
         title: "The solo's loudest stretch"
@@ -404,6 +409,17 @@ tracks:
         checked: true
         text: |
           Where does the melody end and the solo begin? At 0:23 Coltrane keeps going over the same twelve bars. Each trip takes about eleven seconds. He goes round sixteen times, to about 3:22.
+      - id: "same-run"
+        t: 39.83
+        title: "One run, chorus after chorus"
+        concepts: ["chorus", "changes"]
+        source: "dataset"
+        checked: true
+        motif:
+          label: "A C-minor run: A–B–D–C–D–E♭"
+          ranges: [[39.8, 40.6], [62.0, 62.8], [73.1, 73.9], [103.0, 103.7], [125.0, 125.7], [140.3, 141.2], [188.5, 189.5]]
+        text: |
+          Does Coltrane invent every chorus from scratch? Not quite. One short run, A–B–D–C–D–E♭, turns up seven times in his solo. The note lane lights each one. Four times it falls in bar 7, where the blues is back on C minor.
       - id: "mr-pc-is-chambers"
         t: 89.76
         title: "The tune's name is the bassist"

@@ -164,6 +164,15 @@
   track: blue-7
   concepts: [thematic-improvisation]
 
+- id: schuller-frame
+  source: schuller-1958-rollins
+  page: p. 3
+  quote: "This occurs four bars before Max Roach’s extended solo. A partial repetition of these bars after Max has finished serves to build a kind of frame around the drum solo."
+  why: Schuller hears Rollins's four bars before the drum solo come back after it, as a frame.
+  track: blue-7
+  t: 238.6
+  concepts: [thematic-improvisation]
+
 - id: schuller-unity
   source: schuller-1958-rollins
   page: p. 6

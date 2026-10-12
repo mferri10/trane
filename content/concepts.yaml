@@ -81,6 +81,21 @@
   listen: When you hear a short figure come back changed (higher, lower, displaced, chopped), that's the technique.
   later: Ornette's solos on The Shape of Jazz to Come grow out of the melody with no chord sequence underneath.
 
+- id: motif
+  name: Motif
+  tier: term
+  aliases: [motif, motifs]
+  clip: {album: saxophone-colossus, track: blue-7, start: 44.2, end: 58.6, label: "Blue 7: the theme's first eight bars, with its turn twice"}
+  short: A short figure of a few notes that comes back, often changed.
+  body: |
+    A motif is a handful of notes with a shape you can recognise: a leap, a turn, a rhythm.
+    A player states it, then brings it back: at another pitch, in another place in the bar,
+    shortened or stretched. Each return links the moment to the first statement.
+
+    On a track with a motif, the note lane lights every return, so you can see the shape
+    come back while you hear it.
+  listen: Catch the shape once, then wait for it. A return counts even when it starts on another note.
+
 - id: swing-feel
   name: Swing feel
   tier: concept
