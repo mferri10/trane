@@ -462,3 +462,16 @@
   page: transcript
   quote: It still sounds fresh, but it doesn't sound nearly so "out." The world has turned a few times since 1964.
   why: 'The liner-note writer in 2001: the record is still fresh, but less shocking.'
+- id: spellman-controversial
+  source: npr-2001-outtolunch
+  page: transcript
+  quote: It may be hard for you to believe, but that was very controversial music when it was recorded in 1964.
+  why: The liner-note writer recalls how controversial the record was in 1964.
+- id: litweiler-counterpoint
+  source: litweiler-1984-freedom
+  page: p. 74
+  quote: This rhythm section provides a sharp counterpoint of broken, disjunct, often arhythmic line in place of
+    a standard rhythm section’s function for Dolphy and trumpeter Freddie Hubbard.
+  why: 'Litweiler: the rhythm section plays broken counterpoint, not the usual accompaniment.'
+  concepts:
+  - rhythm-section

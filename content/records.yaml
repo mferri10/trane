@@ -710,6 +710,83 @@
   match: [coltrane, vanguard]
   also_hear: [point-of-departure]
   why: 'For **"Chasin'' the Trane"**: 16 minutes of blues with no piano. Free jazz is close.'
+  question: Who keeps the form when the soloist pulls against it, and what is left when nobody keeps it?
+  pairing: who-keeps-the-form
+  featured: chasin-the-trane
+  history: 'Coltrane had told Bob Thiele of Impulse that he wanted to record live, for the freedom of a performance
+    on the job; the quintet was taped at the Village Vanguard in New York on 2 and 3 November 1961 (Hentoff 1962).
+    Rudy Van Gelder taped it from a table near the bandstand and suggested the title of [Chasin'' the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=0.8)
+    (Kahn 2021). Eric Dolphy had sat in with the quartet a few months before and stayed: "it was like having another
+    member of the family", Coltrane said (DeMichael 1962). On the LP he appears only once, on Spiritual (The Jazz
+    Tome 2023). The bassist on Chasin'' the Trane, Jimmy Garrison, was playing with the group for the first time (Kahn
+    2021).'
+  personnel:
+  - John Coltrane — tenor saxophone; soprano saxophone on Spiritual and Softly
+  - Eric Dolphy — bass clarinet (Spiritual)
+  - McCoy Tyner — piano (Spiritual, Softly)
+  - Reggie Workman — bass (Spiritual, Softly)
+  - Jimmy Garrison — bass (Chasin' the Trane; not credited on the LP)
+  - Elvin Jones — drums
+  reception: 'In Down Beat of 26 April 1962 two reviewers split over Chasin'' the Trane: Ira Gitler wrote that it
+    "should be confined to the woodshed", and Pete Welding called it "one of the noblest failures on record" (The
+    Jazz Tome 2023; Porter 1998, p. 196). John Tynan had called the quintet''s music "anti-jazz" in Down Beat in November
+    1961, and Coltrane and Dolphy answered the critics in the magazine that April (Porter 1998, p. 193; DeMichael
+    1962).'
+  importance: 'Archie Shepp calls Chasin'' the Trane "one of the most innovative pieces in the history of African-American
+    improvised music", yet "not totally free because there are still very strong structural indications: chords, harmony"
+    (Kahn 2021). In 1963 Amiri Baraka heard on this record a free improvisation based on "the oldest sense of form
+    in Afro-American music, the individual", at "its most impressive manifestation" (Baraka 1967).'
+  canon: 'This stop is here for a blues whose form the bass and drums keep while the tenor pulls against it: on [Chasin''
+    the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114) Jones and Garrison signal the end of each
+    chorus when Coltrane pushes past the bar lines (DeVeaux and Giddins 2009, p. 389). It leaves out the rest of the
+    week: Litweiler counts seventeen pieces released from the November 1961 Vanguard sets, and Chinen notes that Dolphy,
+    all over those tapes, seems muted on this LP (Litweiler 1984, p. 93; Chinen 2011).'
+  returns:
+  - id: never-no-lament
+    why: 'The blues chorus returns: Ko-Ko is a minor blues of seven choruses after an eight-bar introduction, and
+      Chasin'' the Trane runs some eighty choruses of a twelve-bar blues with no theme (Shipton 2010, p. 70; DeVeaux
+      and Giddins 2009, p. 389; Kahn 2021).'
+  - id: saxophone-colossus
+    why: 'Thematic improvisation returns: Rosenthal hears Coltrane [take elemental phrases](#/album/live-at-the-village-vanguard/chasin-the-trane?t=600)
+      and turn them upside down, transposing and fragmenting them, and Hentoff hears his soprano solo on Softly as
+      "thematic variations" (Rosenthal 1992, p. 149; Hentoff 1962).'
+  - id: brilliant-corners
+    why: 'The room without the piano returns: Coltrane asked McCoy Tyner not to play on Chasin'' the Trane, so that
+      the drama is between Coltrane and Jones (DeVeaux and Giddins 2009, p. 389).'
+  - id: kind-of-blue
+    why: 'The floor that stops moving returns: on [Spiritual](#/album/live-at-the-village-vanguard/spiritual?t=102)
+      the solos run as a relaxed jazz waltz over two chords, Cm7 and F9, and Joe Goldberg heard "the irreducible minimum
+      of one" (Porter 1998, p. 208; The Jazz Tome 2023).'
+  - id: giant-steps
+    why: 'Coltrane''s own earlier answer returns: Shepp recalls Coltrane calling Giant Steps the end of a phase in
+      which he had exhausted the permutations of chords, and DeVeaux and Giddins hear Chasin'' the Trane join the
+      attack of Giant Steps to the harmonic simplicity of the modal pieces (Kahn 2021; DeVeaux and Giddins 2009, p.
+      389).'
+  links:
+  - label: Nat Hentoff's liner notes and the 1962 reviews, transcribed on The Jazz Tome
+    url: https://thejazztome.info/john-coltrane-live-at-the-village-vanguard/
+    kind: review
+  - label: Ashley Kahn and Archie Shepp on Chasin' the Trane (Mosaic Records, 2021)
+    url: https://www.mosaicrecords.com/john-coltrane-best-jazz-songs-chasin-the-trane/
+    kind: article
+  - label: John Coltrane and Eric Dolphy Answer the Jazz Critics (Down Beat, 1962)
+    url: https://downbeat.com/microsites/prestige/dolphy-interview.html
+    kind: interview
+  - label: Frank Kofsky's interview with John Coltrane (1966)
+    url: https://www.geocities.ws/a_habib/Jazz/coltrane.html
+    kind: interview
+  - label: Nate Chinen, Still Searching, Still Chasin' (JazzTimes, 2011)
+    url: https://jazztimes.com/features/columns/still-searching-still-chasin-john-coltranes-village-vanguard-recordings/
+    kind: article
+  - label: Evan Parker on John Coltrane (Point of Departure)
+    url: https://www.pointofdeparture.org/PoD9/PoD9EvanParker2.html
+    kind: interview
+  - label: 'Lewis Porter, Coltrane: The Origin of "Spiritual" (2022)'
+    url: https://lewisporter.substack.com/p/coltrane-origin-of-spiritual
+    kind: article
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Coltrane_%22Live%22_at_the_Village_Vanguard
+    kind: reference
 
 - id: a-love-supreme
   title: A Love Supreme
@@ -1020,6 +1097,60 @@
   cousin_of: live-at-the-village-vanguard
   match: [dolphy, lunch]
   why: Bebop technique, but the structure has fallen apart. Dolphy also plays on the Vanguard set.
+  featured: gazzelloni
+  history: One session at Rudy Van Gelder's studio in Englewood Cliffs, New Jersey, on 25 February 1964, just after
+    Dolphy had signed with Blue Note (DiPiero 2022, p. 66). Tony Williams, barely eighteen, came with Richard Davis,
+    Bobby Hutcherson and Freddie Hubbard (Grasse 2024). Four takes of [Gazzelloni](#/album/out-to-lunch/gazzelloni?t=0.2)
+    and six of Hat and Beard filled one tape reel (Grasse 2024). In the liner notes Dolphy says he is moving to Europe
+    "because if you try to do anything different in this country, people put you down for it" (Litweiler 1984, p.
+    76). He left on a tour from which he did not return, and died 125 days after the session (DiPiero 2022, p. 66).
+  personnel:
+  - Eric Dolphy — bass clarinet (Hat and Beard, Something Sweet); flute (Gazzelloni); alto saxophone (Out to Lunch,
+    Straight Up and Down)
+  - Freddie Hubbard — trumpet
+  - Bobby Hutcherson — vibraphone
+  - Richard Davis — bass
+  - Tony Williams — drums
+  reception: A. B. Spellman, who wrote the liner notes, said in 2001 that it "was very controversial music when it
+    was recorded in 1964", and that it "still sounds fresh" (Spellman and Horwitz 2001). Richard Cook writes that
+    "flawed though it is, it remains a thrilling document of the new American jazz" (Cook 2005).
+  importance: 'Litweiler hears the rhythm section give "a sharp counterpoint of broken, disjunct, often arhythmic
+    line in place of a standard rhythm section’s function", and names Dolphy''s conception of the whole performance
+    as the record''s most important advance (Litweiler 1984, p. 74). DiPiero hears the band use jazz''s conventions
+    and mutate them "from the inside out": rather than a radical break, the title track "takes the bebop premise and
+    pushes it as far as it will go" (DiPiero 2022, p. 51).'
+  relation: 'On [Chasin'' the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114) the form stays a
+    twelve-bar blues: when Coltrane seems set on knocking down the bar lines, Jones and Garrison pull him back by
+    signalling the end of each chorus (DeVeaux and Giddins 2009, p. 389). On [Gazzelloni](#/album/out-to-lunch/gazzelloni?t=0.2)
+    the band holds the form only as far as Dolphy wrote it: "Everybody holds to the construction for the first thirteen
+    bars, then--freedom" (Grasse 2024). After it, Grasse hears Davis set a strong pulse that Williams is tied to only
+    at times (Grasse 2024). Dolphy plays on both; with him, Coltrane said, the band tried things "we never tried before"
+    (DeMichael 1962). Three years apart, two answers to one question (Hentoff 1962; DiPiero 2022, p. 66).'
+  links:
+  - label: Jonathon Grasse, Out to Lunch! in detail (from Jazz Revolutionary, 2024)
+    url: https://www.furious.com/perfect/ericdolphybook.html
+    kind: book
+  - label: 'Dan DiPiero, Contingent Encounters (2022), open access: chapter 2 on Out to Lunch'
+    url: https://hdl.handle.net/2144/51510
+    kind: book
+  - label: Marc E. Hannaford on Dolphy's written parts (Music Theory Online, 2025)
+    url: https://www.mtosmt.org/issues/mto.25.31.2/mto.25.31.2.hannaford.html
+    kind: article
+  - label: A. B. Spellman and Murray Horwitz on Out to Lunch (NPR, 2001)
+    url: https://www.npr.org/2011/06/17/4555368/eric-dolphy-out-to-lunch
+    kind: interview
+  - label: Michiel de Ruyter's interview with Dolphy, April 1964
+    url: http://adale.org/Discographies/deRuyter.html
+    kind: interview
+  - label: Thomas Cunniffe's review (Jazz History Online)
+    url: https://jazzhistoryonline.com/eric-dolphy-out-to-lunch/
+    kind: review
+  - label: 'Discogs: the first pressing (Blue Note BLP 4163)'
+    url: https://www.discogs.com/release/662848-Eric-Dolphy-Out-To-Lunch
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Out_to_Lunch!
+    kind: reference
 
 - id: journey-in-satchidananda
   title: Journey in Satchidananda

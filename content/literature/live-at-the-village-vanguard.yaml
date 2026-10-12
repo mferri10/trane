@@ -439,3 +439,27 @@
   quote: Dolphy appears all over the Vanguard recordings, though his presence would seem muted when Live at the
     Village Vanguard was later released.
   why: Dolphy is all over the Vanguard tapes, but his presence seemed muted on the released LP.
+- id: deveaux-giant-steps-modal
+  source: deveaux-2009-jazz
+  page: p. 389
+  quote: it combines the vigorous attack of “Giant Steps” with the harmonic simplicity of the modal pieces.
+  why: DeVeaux and Giddins hear Chasin' join the attack of Giant Steps to the plain harmony of the modal pieces.
+  track: chasin-the-trane
+- id: shepp-most-innovative
+  source: mosaic-2021-chasin
+  page: Archie Shepp, from The House That Trane Built
+  quote: I think it’s one of the most innovative pieces in the history of African-American improvised music
+  why: Shepp ranks Chasin' among the most innovative pieces of African-American improvised music.
+  track: chasin-the-trane
+- id: shepp-giant-steps-end
+  source: mosaic-2021-chasin
+  page: Archie Shepp, from The House That Trane Built
+  quote: Trane said that ‘Giant Steps‘ was sort of the end of one phase where he had exhausted all of the permutations
+    of chords.
+  why: Shepp recalls Coltrane calling Giant Steps the end of his chord-permutation phase.
+  track: chasin-the-trane
+- id: demichael-never-tried
+  source: demichael-1962-answer
+  page: DownBeat, 12 April 1962
+  quote: There are a lot of things we try now that we never tried before.
+  why: Coltrane on what Dolphy brought to the band.
