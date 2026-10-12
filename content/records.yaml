@@ -853,7 +853,6 @@
   year: 1964
   role: classic
   match: [coltrane, love supreme]
-  also_hear: [live-at-birdland]
   why: The four-note motif and the modal frame. You know it, but now you'll see how it's built.
 
 # --- Avant cousins --------------------------------------------------------------------------
@@ -1276,6 +1275,45 @@
     it does not move: McBee''s bass ostinato over the tamboura (Berkman 2010, pp. 72–73). Tulsi Reynolds hears the
     tamboura set out "a field that everything else floats in" (Beta 2026). Two answers to one question.'
 
+- id: urban-bushmen
+  title: Urban Bushmen
+  artist: Art Ensemble of Chicago
+  year: 1980
+  role: avant
+  cousin_of: hot-fives-and-sevens
+  match: [art ensemble, urban bushmen]
+  why: The Chicago collective live, with "little instruments" next to the horns.
+
+- id: dolphy-in-europe
+  title: In Europe, Vol. 1
+  artist: Eric Dolphy
+  year: 1961
+  role: avant
+  cousin_of: body-and-soul
+  mbid: 0ac2d495-b3d8-312a-b47a-d3ec1b602669
+  match: [dolphy, europe]
+  why: '"God Bless the Child" on bass clarinet alone: a ballad taken apart by one horn, as Hawkins did in 1939.'
+
+- id: karma
+  title: Karma
+  artist: Pharoah Sanders
+  year: 1969
+  role: avant
+  cousin_of: my-favorite-things
+  mbid: 22f978cb-26e6-3757-a13a-347970574eec
+  match: [sanders, karma]
+  why: A modal vamp stretched to a whole album side, by the tenor player of Coltrane's last band.
+
+- id: spirits-rejoice
+  title: Spirits Rejoice
+  artist: Albert Ayler
+  year: 1965
+  role: avant
+  cousin_of: a-love-supreme
+  mbid: 08842066-6bb8-3146-bf1c-fea470990daf
+  match: [ayler, spirits]
+  why: Ayler's spiritual music one year after *A Love Supreme*, built from hymns and marches.
+
 # --- Also hear ------------------------------------------------------------------------------
 
 - id: jazz-advance
@@ -1374,6 +1412,7 @@
   artist: John Coltrane
   year: 1963
   role: also
+  stop_of: a-love-supreme
   mbid: 74cd52d0-d51e-3915-991b-56ea216ca79c
   match: [coltrane, birdland|crescent]
   why: "Elvin Jones's polyrhythm: the step between Max Roach and Sunny Murray."
@@ -1393,14 +1432,6 @@
   role: also
   match: [braxton, for alto]
   why: A whole double album of solo alto saxophone, with no band at all.
-
-- id: urban-bushmen
-  title: Urban Bushmen
-  artist: Art Ensemble of Chicago
-  year: 1980
-  role: also
-  match: [art ensemble, urban bushmen]
-  why: The Chicago collective live, with "little instruments" next to the horns.
 
 - id: ahmed-play-monk
   title: Play Monk
