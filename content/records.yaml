@@ -33,6 +33,72 @@
   album: never-no-lament
   match: [ellington, lament]
   why: Swing-era composition. **"Cotton Tail" ↔ "Wee"** and **"Perdido" 1942 ↔ 1953** come for free.
+  question: 'Ellington and Sun Ra both start on tom-toms over a ground that holds: once the theme comes, does it move?'
+  pairing: drums-over-one-ground
+  history: In 1939 Ellington parted ways with Irving Mills and, around the same time, signed a five-year contract
+    with Victor (Gioia 2011, p. 174). Jimmie Blanton, a bassist half Ellington's age, arrived in the fall of 1939,
+    and Ben Webster joined on a regular basis in 1940 (Gioia 2011, pp. 172–174). The new contract gave Ellington control
+    and choice of what he recorded, and on 6 March 1940, in Chicago, the band made [Ko-Ko](#/album/never-no-lament/ko-ko?t=0.73)
+    (Shipton 2010, pp. 69–70). Cootie Williams left for Benny Goodman in November 1940, and Blanton left in November
+    1941 because of poor health (Gioia 2011, pp. 173, 176).
+  personnel:
+  - Duke Ellington — piano
+  - Wallace Jones — trumpet
+  - Cootie Williams — trumpet (1940 sides)
+  - Ray Nance — trumpet (Take the 'A' Train, Perdido)
+  - Rex Stewart — cornet
+  - Lawrence Brown, Joe "Tricky Sam" Nanton — trombones
+  - Juan Tizol — valve trombone
+  - Barney Bigard — clarinet, tenor saxophone
+  - Johnny Hodges, Otto Hardwick — alto saxophones
+  - Ben Webster — tenor saxophone
+  - Harry Carney — baritone saxophone
+  - Fred Guy — guitar
+  - Jimmie Blanton — bass (all but Perdido)
+  - Junior Raglin — bass (Perdido)
+  - Sonny Greer — drums
+  reception: In June 1940 Down Beat's Barrelhouse Dan wrote that since the new Victor contract Ellington's output
+    had been "of unbelievably high standard", though a month before he had heard Ko-Ko as built in the studio and
+    "mostly ensemble" (Barrelhouse Dan 1940, p. 12). In Esquire's 1945 tally of favourite records, Ko-Ko led the Ellington
+    list, ahead of Cotton Tail (Miller 1945, p. 47).
+  importance: Gioia ranks these Victor sides "on a par with Armstrong’s Hot Fives and Hot Sevens or with the Charlie
+    Parker Savoy and Dial sessions", and finds it hard to think of any other body of jazz recordings with "such an
+    ideal balance between composition, orchestration, and improvisation" (Gioia 2011, pp. 175–176). For Hasse, the
+    jungle effects of Ellington's Cotton Club years "here become a deeper part of the musical structure" in Ko-Ko,
+    and Geoffrey O’Brien writes that a generation of listeners "made them a yardstick by which his subsequent work
+    was sometimes found wanting" (Shipton 2010, p. 70; O’Brien 2010).
+  canon: 'This stop is here for Ellington''s writing for his own players, a band that was, in Strayhorn''s words,
+    "his real instrument", and for [Ko-Ko''s tom-toms over a pedal point](#/album/never-no-lament/ko-ko?t=0.73), which
+    the app sets beside Sun Ra''s Ancient Aiethopia (Strayhorn 1952, p. 4; Shipton 2010, p. 70). This copy keeps eight
+    sides: it leaves out the rest of the band''s Victor sides, the Ellington Africa pieces such as Pyramid and Menelik
+    that Szwed hears behind Ancient Aiethopia, and the live recording of 7 November 1940 at Fargo, North Dakota, which
+    Gioia calls "a neglected masterpiece" (Szwed 1997, p. 169; Gioia 2011, p. 175).'
+  links:
+  - label: 'Ellingtonia: session discography 1940–1949 (after the New DESOR)'
+    url: https://ellingtonia.com/discography/1940-1949/
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Never_No_Lament:_The_Blanton%E2%80%93Webster_Band
+    kind: reference
+  - label: Barrelhouse Dan on Ko-Ko, Down Beat (15 May 1940)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/40/Down-Beat-1940-05-15-7-10.pdf
+    kind: review
+  - label: Barrelhouse Dan, Ellington Hits All-Time New High on 'Cotton Tail' Disc, Down Beat (15 June 1940)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/40/Down-Beat-1940-06-15-7-12.pdf
+    kind: review
+  - label: 'John Edward Hasse on Ko-Ko, Jazz: The Smithsonian Anthology booklet (2010)'
+    url: https://folkways-media.si.edu/docs/folkways/artwork/SFW40820.pdf
+    kind: liner notes
+  - label: Esquire's 1945 Jazz Book
+    url: https://www.worldradiohistory.com/Archive-All-Music/Music-Miscellaneous/Esquire-Jazz-Book-1945.pdf
+    kind: book
+  - label: Matthias Heyman, Ellington's writing for the string bass, 1925–1941 (2019)
+    url: https://repository.uantwerpen.be/docman/irua/b3059a/163660_2020_11_01.pdf
+    kind: article
+  - label: 'Ko-Ko: the chords, aligned to the record (JAAH dataset)'
+    url: https://mtg.github.io/JAAH/data/ko-ko(ellington).html
+    kind: dataset
+  featured: ko-ko
 
 - id: jazz-at-massey-hall
   title: Jazz at Massey Hall
@@ -233,6 +299,66 @@
   album: kind-of-blue
   match: [davis, kind of blue]
   why: 'Modal jazz: scales instead of chord changes.'
+  question: When the chords stop changing, what holds the music in place under the soloist?
+  pairing: floor-under-the-soloist
+  history: Davis's band recorded it in a few hours on 2 March and 22 April 1959, in Columbia's 30th Street Studio,
+    a converted church in New York (Kahn 2002). A few months earlier, Davis had told Nat Hentoff of a movement in
+    jazz beginning "away from the conventional string of chords" (Hentoff 1958, p. 12). He planned the album around
+    Bill Evans's piano (Kahn 2002). Evans was already on his way out of the band, and his replacement, Wynton Kelly,
+    plays only on Freddie Freeloader (Rosenthal 1992, p. 144). Evans wrote that Davis conceived the settings only
+    hours before and brought sketches of what to play (Evans 1959). Only Flamenco Sketches has a second complete take
+    (Kahn 2002).
+  personnel:
+  - Miles Davis — trumpet
+  - Julian "Cannonball" Adderley — alto saxophone (not on Blue in Green)
+  - John Coltrane — tenor saxophone
+  - Bill Evans — piano (all but Freddie Freeloader)
+  - Wynton Kelly — piano (Freddie Freeloader)
+  - Paul Chambers — bass
+  - Jimmy Cobb — drums
+  reception: 'Down Beat''s review of October 1959 opened: "This is a remarkable album" (Down Beat 1959, p. 28). Ashley
+    Kahn reports that the first reviews were almost all positive, and that only Metronome objected, finding the album
+    too simple (Kahn 2002).'
+  importance: Ted Gioia hears Davis's modal conception as "a minimalist response to the maximalist tendencies of postwar
+    jazz" (Gioia 2011, p. 273). Within a year of its release, Kahn writes, So What and All Blues were the tunes on
+    which players of every kind first jammed together, and by the early 1960s, in DeVeaux and Giddins's words, "modal
+    jazz was everywhere" (Kahn 2002; DeVeaux and Giddins 2009, p. 380).
+  canon: 'This stop is here for the floor under a soloist when the chords stop changing: on [Flamenco Sketches](#/album/kind-of-blue/flamenco-sketches?t=19.22)
+    each player stays on each of five scales as long as he wishes, over a slow bass pattern and a piano vamp (Evans
+    1959; Kahn 2002). It leaves out the records around it: Davis''s Milestones of 1958, which Berkman names beside
+    it for its static harmony, and Evans''s Peace Piece, which Kahn traces in the structure of Flamenco Sketches (Berkman
+    2010, p. 53; Kahn 2002).'
+  returns:
+  - id: never-no-lament
+    why: 'A low note that holds the music still comes back: [Ko-Ko opens](#/album/never-no-lament/ko-ko?t=0.73) over
+      Harry Carney''s pedal point on the baritone saxophone, and Berkman names tonic pedals among what defined modal
+      jazz (Shipton 2010, p. 70; Berkman 2010, p. 53).'
+  links:
+  - label: 'Bill Evans, Improvisation in Jazz: the 1959 liner notes, with Robert Palmer''s 1997 essay'
+    url: http://albumlinernotes.com/Kind_of_Blue.html
+    kind: essay
+  - label: Nat Hentoff, An Afternoon with Miles Davis (The Jazz Review, December 1958)
+    url: https://www.jazzstudiesonline.org/resource/jazz-review-vol1-no2-dec-1958
+    kind: interview
+  - label: Down Beat's review (1 October 1959)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/59/Down-Beat-1959-10-01-26-20.pdf
+    kind: review
+  - label: Ashley Kahn on the making of Kind of Blue (Jerry Jazz Musician, 2002)
+    url: https://www.jerryjazzmusician.com/kind-of-blue-the-making-of-the-miles-davis-masterpiece-author-ashley-kahn/
+    kind: interview
+  - label: Coltrane on Coltrane (Down Beat, 1960)
+    url: https://downbeat.com/microsites/prestige/trane-interview.html
+    kind: interview
+  - label: Samuel Barrett, Kind of Blue and the economy of modal jazz (2006)
+    url: https://www.repository.cam.ac.uk/bitstreams/7fb53866-ccef-44ec-9046-7bc172cc191b/download
+    kind: article
+  - label: 'Miles Davis discography: the two sessions (jazzdisco.org)'
+    url: https://www.jazzdisco.org/miles-davis/discography/
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Kind_of_Blue
+    kind: reference
+  featured: flamenco-sketches
 
 - id: mingus-ah-um
   title: Mingus Ah Um
@@ -290,6 +416,62 @@
   cousin_of: never-no-lament
   match: [sun ra, silhouette]
   why: An Ellington-style big band halfway to outer space.
+  history: 'Chicago, 6 March 1959: older books give 1958, but the date is on the original tape box (Campbell 2026).
+    It was a marathon session for Saturn, which issued the record in May 1959 (Campbell 2026). After the war Sun Ra
+    had spent a year as Fletcher Henderson''s pianist, which "grounded him in the big-band tradition" (DeVeaux and
+    Giddins 2009, p. 428). Years earlier, when Ellington was in town, Sun Ra had taken his book of arrangements backstage
+    to show him, and they talked for over an hour (Szwed 1997, p. 35). Hobart Dotson''s trumpet "immediately brightened
+    the ensemble sound", and soon after Dotson left on a road trip with B. B. King (Szwed 1997, p. 167; Campbell 2026).'
+  personnel:
+  - Sun Ra — piano; celeste on Blues at Midnight
+  - Hobart Dotson — trumpet
+  - Bo Bailey — trombone (Enlightenment, Velvet, Hours After, Horoscope)
+  - James Spaulding — alto saxophone, flute
+  - Marshall Allen — alto saxophone, flute
+  - John Gilmore — tenor saxophone
+  - Pat Patrick — baritone saxophone, flute
+  - Charles Davis — baritone saxophone
+  - Ronnie Boykins — bass
+  - William Cochran — drums
+  reception: Saturn bought no advertising and sent out no copies for review, and the record "didn't get one single
+    review in the jazz press" (Szwed 1997, p. 170; Campbell 2026). Campbell writes that its importance "wasn't understood
+    until it was reissued by Impulse 15 years later", and in 2003 Matthew Wuethrich heard "intricate big band charts
+    worthy of Ellington" (Campbell 2026; Wuethrich 2003).
+  importance: 'For Szwed, Ancient Aiethopia did something unprecedented in jazz: with a single chord and a shifting
+    Latin rhythm, "the Arkestra is set free from the conventions of the pop song" (Szwed 1997, p. 169). Campbell hears
+    a record that "carefully balances the old and the new", and DeVeaux and Giddins name it first among Sun Ra''s
+    highlights (Campbell 2026; DeVeaux and Giddins 2009, p. 429).'
+  relation: Hasse hears Ko-Ko as reportedly depicting the ring dancing and drumming of slaves in New Orleans's Congo
+    Square, and Szwed hears Ancient Aiethopia call up "the spirit of Ellington's programmatic statements on Africa"
+    (Shipton 2010, p. 70; Szwed 1997, p. 169). [Ko-Ko starts on tom-toms over a pedal point](#/album/never-no-lament/ko-ko?t=0.73),
+    then moves into seven minor-blues choruses, with turns for Tizol, Nanton, Ellington and Blanton (Shipton 2010,
+    p. 70). [Ancient Aiethopia](#/album/jazz-in-silhouette/ancient-aiethopia?t=0.0) holds a single chord over bass,
+    tom-toms and timpani, and passes it from two flutes to Dotson's trumpet, the piano and two singers (Szwed 1997,
+    p. 169). For Jost, both leaders compose with their players, not only for them (Jost 1974, p. 190). Two answers
+    to one question.
+  links:
+  - label: 'Robert L. Campbell et al., From Sonny Blount to Sun Ra: The Chicago Years (session Sun57)'
+    url: https://campber.people.clemson.edu/sunra.html
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Jazz_in_Silhouette
+    kind: reference
+  - label: 'John F. Szwed, Space Is the Place: The Lives and Times of Sun Ra (1997)'
+    url: https://monoskop.org/images/a/a2/Szwed_John_F_Space_Is_The_Place_The_Lives_And_Times_of_Sun_Ra.pdf
+    kind: book
+  - label: Matthew Wuethrich, All About Jazz (2003)
+    url: https://www.allaboutjazz.com/jazz-in-silhouette-sun-ra-evidence-music-review-by-matthew-wuethrich
+    kind: review
+  - label: Peter Gamble, Jazz Journal (2022)
+    url: https://jazzjournal.co.uk/2022/09/30/sun-ra-and-his-arkestra-jazz-in-silhouette/
+    kind: review
+  - label: Jan Evensmo, The Tenorsax of John Gilmore (solography)
+    url: http://www.jazzarcheology.com/artists/john_gilmore.pdf
+    kind: discography
+  - label: 'Graham Lock, Blutopia: Sun Ra, Duke Ellington and Anthony Braxton (1999)'
+    url: https://dokumen.pub/blutopia-visions-of-the-future-and-revisions-of-the-past-in-the-work-of-sun-ra-duke-ellington-and-anthony-braxton-9780822378471.html
+    kind: book
+  featured: ancient-aiethopia
 
 - id: something-else
   title: Something Else!!!!
@@ -482,6 +664,62 @@
   cousin_of: kind-of-blue
   match: [alice coltrane, satchidananda]
   why: Modal drones and Indian devotional music, eleven years after *Kind of Blue*.
+  history: Recorded on 8 November 1970 at Dix Hills, New York; Isis and Osiris comes from a concert at the Village
+    Gate on 4 July (AliceColtrane.com 2026). The Coltrane home there had a professionally built studio in the basement
+    (Beta 2026). The bassist Vishnu Wood introduced her to Swami Satchidananda while she was still grieving John Coltrane's
+    death; by early 1970 she visited the swami regularly for guidance, and she dedicated the album to him (Berkman
+    2010, p. 72). It was her fourth album for Impulse! and her first with the tamboura (Berkman 2010, p. 72). Its
+    player, Tulsi Reynolds, recalled very little rehearsal; Cecil McBee recalled low lights, incense and little talk
+    about what was to be played (Beta 2026).
+  personnel:
+  - Alice Coltrane — harp; piano on Stopover Bombay and Something About John Coltrane
+  - Pharoah Sanders — soprano saxophone, percussion
+  - Cecil McBee — bass (first four tracks)
+  - Charlie Haden — bass (Isis and Osiris)
+  - Rashied Ali — drums
+  - Tulsi — tamboura (first four tracks)
+  - Majid Shabazz — bells, tambourine (first four tracks)
+  - Vishnu Wood — oud (Isis and Osiris)
+  reception: On its release, Jeremy McDonagh reports, Down Beat called it "sacred jazz of the highest order" (McDonagh
+    2026). Andy Beta lists the words critics had used against her music, among them "delicate", "wispy" and "going
+    nowhere", and hears this record turn them into strengths (Beta 2026).
+  importance: For Franya Berkman it is a transitional album between her first three Impulse! records and the more
+    personal ones that followed, and from here the tamboura's drone became "a kind of musical signature for her" (Berkman
+    2010, pp. 72–73). Andy Beta hears the title track announce her "as an artist in her own right", and finds little
+    like it in jazz up to that time (Beta 2026).
+  relation: 'Both records improvise without a sequence of chords to follow. Berkman links them: the static harmony
+    of modal jazz, on Kind of Blue among other records, allowed for music built on a drone, "an unchanging tonal center"
+    (Berkman 2010, p. 53). On [Flamenco Sketches](#/album/kind-of-blue/flamenco-sketches?t=19.22) the floor still
+    moves: five scales over a slow bass pattern and a piano vamp, each held as long as the soloist wishes (Evans 1959;
+    Kahn 2002). On [Journey in Satchidananda](#/album/journey-in-satchidananda/journey-in-satchidananda?t=0.5) it
+    does not move: McBee''s bass ostinato over the tamboura (Berkman 2010, p. 73). Tulsi Reynolds hears the tamboura
+    set out "a field that everything else floats in" (Beta 2026). Two answers to one question.'
+  links:
+  - label: Credits and recording dates (AliceColtrane.com)
+    url: https://www.alicecoltrane.com/journey-in-satchidananda
+    kind: discography
+  - label: 'Discogs: the original Impulse! LP (AS 9203, 1971)'
+    url: https://www.discogs.com/release/549847-Alice-Coltrane-Featuring-Pharoah-Sanders-Journey-In-Satchidananda
+    kind: discography
+  - label: Andy Beta, the making of the album, from Cosmic Music (Rolling Stone, 2026)
+    url: https://www.rollingstone.com/music/music-features/alice-coltrane-journey-in-satchidananda-book-1235522140/
+    kind: book
+  - label: Sydnee Monday, with Tulsi Reynolds and Courtney Bryan (NPR, 2018)
+    url: https://www.npr.org/2018/02/06/582178492/meditating-on-the-healing-power-of-alice-coltranes-journey-in-satchidananda
+    kind: article
+  - label: Josephine Livingstone's review (Pitchfork, 2019)
+    url: https://pitchfork.com/reviews/albums/alice-coltrane-journey-in-satchidananda/
+    kind: review
+  - label: Emma Bauchner, track by track (Treble, 2021)
+    url: https://www.treblezine.com/alice-coltrane-journey-satchidananda-grief-self-discovery/
+    kind: review
+  - label: Later versions of McBee's bass line (Aquarium Drunkard, 2020)
+    url: https://aquariumdrunkard.com/2020/04/28/journeys-in-satchidananda-versions/
+    kind: article
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Journey_in_Satchidananda
+    kind: reference
+  featured: journey-in-satchidananda
 
 # --- Also hear ------------------------------------------------------------------------------
 

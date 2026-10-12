@@ -302,3 +302,23 @@
   quote: This is the album on which Alice Coltrane successfully manages to extend the John Coltrane musical legacy
     and simultaneously mark out her own directions.
   why: Kalamu ya Salaam hears both John Coltrane's legacy and her own direction here.
+- id: berkman-signature
+  source: berkman-2010-monument
+  page: p. 73
+  quote: droning reverberations of the tamboura would become a kind of musical signature for her, invoking the classical
+    and folk music of South Asia as well as the spirituality that the West had come to associate with Indian musical
+    traditions.
+  why: From this album on, the tamboura's drone becomes her signature.
+  concepts:
+  - drone
+  - tamboura
+- id: beta-own-right
+  source: rollingstone-2026-satchidananda
+  quote: This new composition announced Alice Coltrane as an artist in her own right
+  why: Beta hears the title track announce her as an artist in her own right.
+  track: journey-in-satchidananda
+- id: beta-critics
+  source: rollingstone-2026-satchidananda
+  quote: The negatives that critics saddled Alice’s music with — “delicate,” “lacking muscle,” “wispy,” “subdued,”
+    “content,” “pretty,” “going nowhere” — all became strengths in this new environment she created.
+  why: Beta lists the words critics used against her music and hears this record turn them into strengths.
