@@ -5,7 +5,8 @@ beats   beat_this beats and downbeats (ML venv), plus tempo and meter.
 curves  librosa on the mix: waveform peaks, energy, pulse clarity, local tempo, percussive share.
 lanes   who plays: activity 0..1 per stem family in 0.5 s steps, and a leader hint.
 notes   basic-pitch on the horn stem, one line. Approximate.
-truth   imported dataset truth for the few tracks a dataset covers (bench/truth).
+truth   imported dataset truth for the few tracks a dataset covers (bench/truth), with the
+        hand-transcribed solo notes (WJazzD), aligned to our audio.
 phase   candidate bar-1 phases per span from a known chord chart. See phase.py.
 """
 
@@ -244,10 +245,11 @@ def bench_id(t: Track) -> str | None:
     return None
 
 
-TRUTH_KEYS = ["sources", "beats", "downbeats", "chorus_starts", "sections", "solos", "bars", "disputed", "downbeat_uncertain"]
+TRUTH_KEYS = ["sources", "beats", "downbeats", "chorus_starts", "sections", "solos", "solo_notes", "bars", "disputed",
+              "downbeat_uncertain"]
 
 
-@stage("truth", 1)
+@stage("truth", 2)
 def truth(t: Track) -> dict:
     bid = bench_id(t)
     if not bid:

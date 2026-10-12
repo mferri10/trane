@@ -145,7 +145,7 @@ def run(t: Track, names=None, force: bool = False, log=lambda m: print(m, flush=
 
 
 def slim(d: Path) -> dict | None:
-    """What the browser gets: the lanes, the beats and the bar lines. None when nothing ran."""
+    """What the browser gets: the lanes, the beats, the bar lines and the solo lane. None when nothing ran."""
     def get(name):
         p = d / f"{name}.json"
         return json.loads(p.read_text()) if p.exists() else None
@@ -160,4 +160,18 @@ def slim(d: Path) -> dict | None:
     if truth.get("covered"):
         out["truth"] = {"source": "dataset", "sources": truth["sources"],
                         "chorusStarts": truth["chorus_starts"], "sections": truth["sections"]}
+    out["notes"] = note_lane(get("notes"), truth)
     return out
+
+
+def note_lane(machine: dict | None, truth: dict) -> dict | None:
+    """The solo lane: dataset notes inside the dataset's transcribed solos, machine notes everywhere else.
+    Each item is [t, dur, pitch, dataset (1) or machine (0)]."""
+    solos = [{k: s[k] for k in ("start", "end", "performer", "instrument")} for s in truth.get("solos") or []] \
+        if truth.get("solo_notes") else []
+    inside = lambda t: any(s["start"] <= t < s["end"] for s in solos)  # noqa: E731
+    items = [[n["t"], n["dur"], n["pitch"], 1] for n in truth.get("solo_notes") or []]
+    items += [[n["t"], n["dur"], n["pitch"], 0] for n in (machine or {}).get("notes", []) if not inside(n["t"])]
+    if not items:
+        return None
+    return {"items": sorted(items), "solos": solos, "machine": (machine or {}).get("source")}

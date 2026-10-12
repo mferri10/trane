@@ -228,3 +228,27 @@ def test_spans_cli_report_and_propose(capsys):
     out = sp_cli.propose(t)
     assert "- {id: form, kind: chorus, start: 0, bars: 12, perRow: 4, beatsPerBar: 4}   # section: Head" in out
     assert "- {id: form-solo, kind: chorus, start: 30}   # section: Solo" in out
+
+
+def test_note_lane_dataset_inside_solos_machine_elsewhere():
+    machine = {"source": "basic-pitch", "notes": [{"t": 1.0, "dur": 0.2, "pitch": 60}, {"t": 11.0, "dur": 0.2, "pitch": 61},
+                                                  {"t": 30.0, "dur": 0.2, "pitch": 62}]}
+    truth = {"covered": True, "solos": [{"melid": 1, "performer": "A", "instrument": "ts", "start": 10.0, "end": 20.0}],
+             "solo_notes": [{"t": 10.5, "dur": 0.3, "pitch": 70}, {"t": 12.0, "dur": 0.3, "pitch": 72}]}
+    lane = core.note_lane(machine, truth)
+    assert lane["items"] == [[1.0, 0.2, 60, 0], [10.5, 0.3, 70, 1], [12.0, 0.3, 72, 1], [30.0, 0.2, 62, 0]]
+    assert lane["solos"] == [{"start": 10.0, "end": 20.0, "performer": "A", "instrument": "ts"}]
+    assert lane["machine"] == "basic-pitch"
+
+
+def test_note_lane_without_dataset_notes_keeps_machine_notes():
+    machine = {"source": "basic-pitch", "notes": [{"t": 11.0, "dur": 0.2, "pitch": 61}]}
+    old = {"covered": True, "solos": [{"performer": "A", "instrument": "ts", "start": 10.0, "end": 20.0}]}  # truth v1
+    assert core.note_lane(machine, old) == {"items": [[11.0, 0.2, 61, 0]], "solos": [], "machine": "basic-pitch"}
+    assert core.note_lane(None, {"covered": False}) is None
+
+
+def test_evidence_endpoint_notes(client):
+    sample(core.track("alpha", "side-one"))
+    d = client.get("/api/evidence/alpha/side-one").json()
+    assert d["notes"] == {"items": [[31.0, 0.2, 60, 0], [31.5, 0.2, 67, 0]], "solos": [], "machine": None}
