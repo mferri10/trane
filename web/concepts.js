@@ -37,6 +37,7 @@ export async function openConcept(id) {
     <h2 id="sheet-title">${esc(c.name)}</h2>
     <p class="short">${inline(c.short)}</p>
     <a class="sheet-page" href="#/concept/${c.id}" data-close>Open the page →</a>
+    <button type="button" class="sheet-page sheet-ask" data-ask-concept="${c.id}">Ask more →</button>
     ${hearHTML(c)}
     <div class="md">${md(c.body, { skip: id })}</div>
     ${c.listen ? `<div class="box"><div class="caps">Listen for</div><div>${gloss(inline(c.listen), id)}</div></div>` : ""}

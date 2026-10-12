@@ -396,3 +396,31 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .tclip-bar { height: 3px; background: var(--rule); margin-top: 12px; border-radius: 2px; overflow: hidden; }
 .tclip-bar i { display: block; height: 100%; width: 0; background: var(--accent); }
 .tclip-line { margin-top: 10px; }
+
+/* ---------- ask more ---------- */
+.askbtn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 45; border: 0; border-radius: 999px;
+  padding: 11px 18px; min-height: 44px; background: var(--ink); color: var(--bg); cursor: pointer;
+  font: 500 13px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.askbtn[hidden], body:has(.blind) .askbtn { display: none; }
+.sheet .sheet-ask { border: 0; background: none; cursor: pointer; margin-left: 18px; }
+.ask-form textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink);
+  padding: 10px 12px; font: 400 17px/1.4 "Newsreader", Georgia, serif; resize: vertical; }
+.ask-sugg { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.ask-sugg .chip { text-align: left; }
+.ask-go { margin-top: 6px; border: 0; border-radius: 999px; padding: 10px 20px; min-height: 44px; background: var(--accent); color: var(--accent-ink);
+  cursor: pointer; font: 500 13px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.ask-go:disabled { opacity: .6; cursor: default; }
+.ask-steps { list-style: none; padding: 0; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.ask-steps li { padding: 2px 0; overflow-wrap: anywhere; }
+.ask-steps li span { font-style: italic; }
+.ask-steps li.bad { text-decoration: line-through; }
+.ask-answer { margin-top: 14px; }
+.ask-answer .md p { font-size: 18px; line-height: 1.5; margin: 0 0 12px; }
+.ask-answer .ask-none p { color: var(--muted); }
+.ask-n { color: var(--accent); font: 500 12px "Oswald", sans-serif; }
+sup.ask-n { padding: 0 1px; }
+.ask-cites { list-style: none; padding: 10px 0 0; margin: 6px 0 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+.ask-cites li { padding: 3px 0; overflow-wrap: anywhere; }
+.ask-cites a { color: var(--accent); text-decoration: none; }
+.ask-foot { margin-top: 12px; }
+.ask-error { color: var(--muted); font-style: italic; }

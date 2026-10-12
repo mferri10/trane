@@ -13,6 +13,7 @@ import { threadView } from "./views/thread.js";
 import { conceptView } from "./views/concept.js";
 import { restore, play } from "./player.js";
 import "./bar.js";
+import "./ask.js";
 
 let cleanup = null;
 
