@@ -90,3 +90,37 @@ Lessons from the pilot:
 - Brief every agent on the album's traps. On *Reflections*, Demucs filed the piano under the horn stems; on *Play Monk*, the beat tracker read half and double counts.
 - A long free track needs few notes but a long form analysis: the form analyst measures cycles from the piano stem's chroma.
 - The checker finds the same faults each time: times a few seconds off, claims of who plays from one row, pitch claims from approximate notes, and history without a citation. Brief the note-writer on them.
+
+## Checker rejections against confidence
+
+The first wave (trane-a10, 12 October 2026) gave every note a `confidence` (high, mid, low) from the writer, then ran the checker over all notes. The first three albums checked, *Never No Lament*, *Jazz at Massey Hall* and *Something Else!!!!*, hold 234 notes on 31 tracks. The checker fixed 61 of them (26%) and dropped none.
+
+| Writer's label | Notes | Fixed | Share |
+|---|---|---|---|
+| high | 54 | 12 | 22% |
+| mid | 77 | 16 | 21% |
+| low | 5 | 1 | 20% |
+| none (briefs before the label) | 98 | 32 | 33% |
+| `source: analysis` | 160 | 46 | 29% |
+| `source: literature` | 62 | 11 | 18% |
+| `source: dataset` | 12 | 4 | 33% |
+
+The label does not predict a fix: a "high" note fails as often as a "mid" one. Asking for the label still helped, since notes written without it failed more often. So the checker reads every note, not only the low ones. A literature note fails less often than one built on the digest alone.
+
+The 61 fixes fall into five kinds. A fix can have more than one kind.
+
+| Fault | About | Example |
+|---|---|---|
+| Five sentences or more | 15 | Most of the *Never No Lament* fixes |
+| The beat or tempo overstated | 14 | "The beat holds at 188" when the `tempo` column reads 200 in places, or "steady" over rows where `pulse` drops below 0.4 |
+| Who plays, read from bleeding stems | 12 | "All four groups" when the bass lane carries the drums; "the bass is faint" when `active` shows bass in every row |
+| A source misread or misplaced | 15 | A quintet remark cited for a trio track; a page off by the book's offset; a word the source does not use |
+| A time or a length off | 5 | "Two and a half choruses" for two and a third |
+
+Lessons for the next waves:
+
+- The writer counts sentences before returning. Four is the limit, and a fifth sentence is the most common fault.
+- A claim about the beat covers every row it spans. One steady stretch is not "the beat holds". Quote the `tempo` value the column shows, not the header's.
+- A claim that a stem is silent or loud needs the `active` column over the whole stretch, read against the album's known stem traps (a drum kit in the bass lane, piano in the horn lane).
+- A citation names the passage that says the claim, about this track and this take, at the printed page.
+- A stop text's link label says no more than the note it points to. If the note leaves the soloist open, so does the label.
