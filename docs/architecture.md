@@ -52,7 +52,7 @@ Environment variables:
 | `docs/annotation-guide.md` | The rules every annotation obeys: voice, note density, the evidence rule, the stop texts, the cost baseline |
 | `data/covers/` | Cached covers. Git ignores it |
 | `data/trace.json` | The trace: `records` (record id → the date it was first heard) and `tracks` (`<album>/<track>` → the same). Git ignores it |
-| `web/index.html`, `web/*.js`, `web/views/*.js`, `web/app.css` | The single-page app. Vanilla ES modules, hash routing, no build step. See Frontend |
+| `web/index.html`, `web/*.js`, `web/views/*.js`, `web/app.css` | The single-page app. Vanilla ES modules, hash routing, no build step. See Frontend. Rewrite in progress: Angular, see trane-p3 |
 | `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md` |
 | `docs/pedagogy.md`, `docs/ux-map.md` | The learning charter, the route map and the stop template. Every screen obeys them |
 | `docs/listening-review.md` | Measured accuracy of each way to map a track, and the recommended stack |
@@ -274,6 +274,8 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 - `--propose`: one chorus span per section start, ids `form` and `form-<section>`. The author merges spans the form runs through and marks breaks, vamps and free time.
 
 ## Frontend
+
+> Rewrite in progress: Angular, see trane-p3. This section describes the app that serves today. The target map is `docs/ux-map.md`.
 
 `index.html` loads `router.js`. The modules import each other directly; there is no bundler.
 
