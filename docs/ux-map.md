@@ -23,8 +23,8 @@ Every route and every focus state is an entry (8). The sticky player and the glo
 
 | Route | Name | Data | Player | Status |
 |---|---|---|---|---|
-| `#/` | Landing | `content/landing.md` via `GET /api/landing`; one pairing, one strip, one thread from the library | The four pictures play | Not built (trane-a47). Interim: a plain index of every record in time order (`timeline.json` and the trace), the threads, the pairings and the concepts, one line each |
-| `#/board?z=<level>&at=<id>&p=<panes>` | Board | The content bundle (trane-a50, shapes in `docs/architecture.md`): `timeline.json` for the whole board; `stop/<id>.json`, `record/<id>.json`, the evidence and the analysis on focus only | Keeps playing across every zoom and pan | Not built (trane-a45, trane-a46). The bundle is built |
+| `#/` | Landing | `content/landing.md` via `GET /api/landing`; one pairing, one strip, one thread from the library | The four pictures play | Not built (trane-a47). Interim: `#/` redirects to the board |
+| `#/board?z=<level>&at=<id>&p=<panes>` | Board | The content bundle (trane-a50, shapes in `docs/architecture.md`): `timeline.json` for the whole board; `stop/<id>.json`, `record/<id>.json`, the evidence and the analysis on focus only | Keeps playing across every zoom and pan | Built (trane-a45): the surface, the four zoom levels, the threads, the focus line, the era and intro text panes in a docked stub. The panel (trane-a46) is not built: a stop cell's "The stop →" opens the interim stop page. `at` is a record id, `<record>:<track>`, an era id or `intro` |
 | `#/album/<id>` | Album | `record/<id>.json` (with its `literature` and `stop`), `GET /api/trace` | Keeps playing | Built in Angular (trane-a44). The same component as the board's record zoom. Heard tracks carry a dot. "Around this record" links its stop, pairings and threads (4). "What was written" lists the album's excerpts, each with its citation and a link out (7, 8) |
 | `#/album/<id>/<track>?t=<s>` | Track | `record/<id>.json`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built in Angular (trane-a44): the strip and the note roll are SVG. The same component as the board's track zoom. A time link opens this page. The sticky bar hides here while this track is loaded. The note lane shows the solo line and lights each return of a marked motif (5, 7) |
 | `#/pair/<id>` | Pairing | `content/pairings.yaml` via `library.json` | Clip A or clip B, with start and end bounds, through the one player | Built in Angular (trane-a44). For pairings that belong to no stop, and for links in content. A stop's own pairing has no door: its clips are the stop pane's layer 0 |
@@ -39,14 +39,16 @@ The old timeline (`#/`, strip and map modes) and its index of pairings, threads 
 
 | Zoom (`z`) | Cell | One line of text | Status |
 |---|---|---|---|
-| `decade` | A cover with its year and its heard mark. Era bands | The era's `short` | Not built |
-| `stop` | The classic's question and the two clip buttons of its pairing. The cousin under it, each further answer beside it | The relation, one line each | Not built |
-| `record` | Cover, title, personnel. The featured track as a listening strip. The track list | The track title | Not built |
-| `track` | The listening strip, the form panel, the note roll: the track page's component | The current note | Not built |
+| `decade` | A cover with its year and its heard mark. Era bands | The era's `short` | Built (trane-a45) |
+| `stop` | The classic's question and the two clip buttons of its pairing. The cousin under it, each further answer beside it | The record's `why`, one line each | Built (trane-a45) |
+| `record` | Cover, title, personnel. The featured track as a listening strip (on the focused record). The track list | The track title | Built (trane-a45). `→` opens the album page for the long parts |
+| `track` | The listening strip, the transport, the note roll and the form panel of the focused record's track; every other record shows its record cell | The current note | Built (trane-a45). The notes and Edit mode stay on the track page, `→` opens it |
 
-- Pan and zoom by wheel, drag and pinch (d3-zoom). The URL carries `z` and `at`, so every position is an entry (8).
-- A tap on a cell focuses it. Focus at the `stop` level opens the stop pane. Focus on an era band or on the intro cell opens its text pane.
-- A thread is a line through its clips in time order. A tap on the line plays the thread from that clip (3).
+- Pan and zoom by wheel, drag and pinch (d3-zoom). A plain wheel pans, ctrl + wheel (a trackpad pinch) zooms. The URL carries `z` and `at`, so every position is an entry (8): a tap pushes one, a pan or a pinch rewrites the current one with the level and the node under the centre.
+- Time runs along x in rank order: one column per stop, in recording order. A gap of years widens the gutter, capped at two columns, and the gutter carries a tick per skipped year with the decades labelled. Records of no stop sit in a third row under the stop of their years.
+- Each level's cell is laid out at that level's scale (1, 3, 5, 7) and follows the zoom between them; it never grows. On a phone a cell's content is no wider than the screen.
+- A tap on a cell at `decade` zooms one step in; at `stop` the cousin and the answers zoom to `record`, the classic's "The stop →" opens the stop pane; at `record` a track line zooms to `track`. A tap on an era band or on the intro cell opens its text pane.
+- A thread is a line along the top of the cells of its clips, in time order, with a knot per record. A tap on a knot plays the thread from that clip (3); at `decade` the knots are not tappable.
 - A phone shows the same board. The panel docks under it as a bottom sheet.
 - The board is DOM, not canvas. About 30 records and 12 eras.
 

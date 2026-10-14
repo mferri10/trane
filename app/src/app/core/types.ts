@@ -195,6 +195,8 @@ export interface TimelineRecord {
   cousin: string | null;
   others: string[];
   state: string;
+  /** One line: why the record is here. */
+  why: string;
   question: string;
   pairing: string | null;
   featured: string | null;

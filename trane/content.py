@@ -426,7 +426,7 @@ def records_index(albums: dict | None = None) -> list:
 
 
 # What the timeline index carries per record and per era: ids, one-line fields, nothing longer.
-TIMELINE_RECORD = ("id", "title", "artist", "year", "role", "album", "cousin", "others", "state", "question", "pairing", "featured")
+TIMELINE_RECORD = ("id", "title", "artist", "year", "role", "album", "cousin", "others", "state", "why", "question", "pairing", "featured")
 TIMELINE_ERA = ("id", "from", "to", "title", "short")
 
 

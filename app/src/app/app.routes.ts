@@ -1,15 +1,16 @@
 import { Routes } from '@angular/router';
+import { BoardComponent } from './board/board';
 import { AlbumComponent } from './views/album';
 import { ConceptComponent } from './views/concept';
-import { IndexComponent } from './views/index';
 import { PairComponent } from './views/pair';
 import { StopComponent } from './views/stop';
 import { ThreadComponent } from './views/thread';
 import { TrackComponent } from './views/track';
 
-// The routes of docs/ux-map.md. `#/` and `#/stop/<id>` are interim until the board and the panel land.
+// The routes of docs/ux-map.md. `#/` goes to the board until the landing (trane-a47); `#/stop/<id>` is interim until the panel (trane-a46).
 export const routes: Routes = [
-  { path: '', component: IndexComponent },
+  { path: '', redirectTo: 'board', pathMatch: 'full' },
+  { path: 'board', component: BoardComponent },
   { path: 'album/:album/:track', component: TrackComponent },
   { path: 'album/:album', component: AlbumComponent },
   { path: 'pair/:id', component: PairComponent },
