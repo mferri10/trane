@@ -23,15 +23,15 @@ Every route and every focus state is an entry (8). The sticky player and the glo
 
 | Route | Name | Data | Player | Status |
 |---|---|---|---|---|
-| `#/` | Landing | `content/landing.md` via `GET /api/landing`; one pairing, one strip, one thread from the library | The four pictures play | Not built (trane-a47). Interim: a plain index of every record in time order, the threads, the pairings and the concepts, one line each |
-| `#/board?z=<level>&at=<id>&p=<panes>` | Board | The content bundle: `timeline.json` for the whole board; a stop, a record, the evidence and the analysis on focus only | Keeps playing across every zoom and pan | Not built (trane-a45, trane-a46) |
-| `#/album/<id>` | Album | `GET /api/album/<id>` (with its `literature` and `stop`), `GET /api/trace` | Keeps playing | Built in Angular (trane-a44). The same component as the board's record zoom. Heard tracks carry a dot. "Around this record" links its stop, pairings and threads (4). "What was written" lists the album's excerpts, each with its citation and a link out (7, 8) |
-| `#/album/<id>/<track>?t=<s>` | Track | `GET /api/album/<id>`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built in Angular (trane-a44): the strip and the note roll are SVG. The same component as the board's track zoom. A time link opens this page. The sticky bar hides here while this track is loaded. The note lane shows the solo line and lights each return of a marked motif (5, 7) |
-| `#/pair/<id>` | Pairing | `content/pairings.yaml` via `GET /api/library` | Clip A or clip B, with start and end bounds, through the one player | Built in Angular (trane-a44). For pairings that belong to no stop, and for links in content. A stop's own pairing has no door: its clips are the stop pane's layer 0 |
-| `#/thread/<id>` | Thread | `content/threads.yaml` via `GET /api/library` | Plays the thread's clips in order, or from any clip on | Built in Angular (trane-a44). One clip per card with its line: what changed since the clip before (3, 4). The board draws the same thread as a line |
-| `#/concept/<id>` | Concept | `GET /api/concept/<id>` | The concept's clip on tap; every note plays its moment in place | Built as a page in Angular (trane-a44). Target: redirects to the board with the concept pane open |
-| `#/stop/<id>` | Stop | — | — | Interim page (trane-a44): the question and its two clips, the records with their album links, the links on. No record cards, no featured strips. Target: redirects to `#/board?z=stop&at=<id>&p=stop` |
-| `#/stop/<id>/theory` | Theory | — | — | Interim page (trane-a44): the essay and its sources. Target: redirects to `#/board?z=stop&at=<id>&p=stop,theory` |
+| `#/` | Landing | `content/landing.md` via `GET /api/landing`; one pairing, one strip, one thread from the library | The four pictures play | Not built (trane-a47). Interim: a plain index of every record in time order (`timeline.json` and the trace), the threads, the pairings and the concepts, one line each |
+| `#/board?z=<level>&at=<id>&p=<panes>` | Board | The content bundle (trane-a50, shapes in `docs/architecture.md`): `timeline.json` for the whole board; `stop/<id>.json`, `record/<id>.json`, the evidence and the analysis on focus only | Keeps playing across every zoom and pan | Not built (trane-a45, trane-a46). The bundle is built |
+| `#/album/<id>` | Album | `record/<id>.json` (with its `literature` and `stop`), `GET /api/trace` | Keeps playing | Built in Angular (trane-a44). The same component as the board's record zoom. Heard tracks carry a dot. "Around this record" links its stop, pairings and threads (4). "What was written" lists the album's excerpts, each with its citation and a link out (7, 8) |
+| `#/album/<id>/<track>?t=<s>` | Track | `record/<id>.json`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built in Angular (trane-a44): the strip and the note roll are SVG. The same component as the board's track zoom. A time link opens this page. The sticky bar hides here while this track is loaded. The note lane shows the solo line and lights each return of a marked motif (5, 7) |
+| `#/pair/<id>` | Pairing | `content/pairings.yaml` via `library.json` | Clip A or clip B, with start and end bounds, through the one player | Built in Angular (trane-a44). For pairings that belong to no stop, and for links in content. A stop's own pairing has no door: its clips are the stop pane's layer 0 |
+| `#/thread/<id>` | Thread | `content/threads.yaml` via `library.json` | Plays the thread's clips in order, or from any clip on | Built in Angular (trane-a44). One clip per card with its line: what changed since the clip before (3, 4). The board draws the same thread as a line |
+| `#/concept/<id>` | Concept | `concept/<id>.json` | The concept's clip on tap; every note plays its moment in place | Built as a page in Angular (trane-a44). Target: redirects to the board with the concept pane open |
+| `#/stop/<id>` | Stop | `stop/<id>.json` | — | Interim page (trane-a44, on the bundle since trane-a50): the question and its two clips, the records with their album links, the links on. No record cards, no featured strips. Target: redirects to `#/board?z=stop&at=<id>&p=stop` |
+| `#/stop/<id>/theory` | Theory | `stop/<id>.json` | — | Interim page (trane-a44, on the bundle since trane-a50): the essay and its sources. Target: redirects to `#/board?z=stop&at=<id>&p=stop,theory` |
 
 The old timeline (`#/`, strip and map modes) and its index of pairings, threads and concepts are gone. The board replaces them.
 
@@ -60,7 +60,7 @@ The panel is docked on the right on a desktop, a third of the width. On a phone 
 | `theory` | The classic's `essay` with its refs, and the `literature` of both albums (7) | The stop pane |
 | `excerpt:<id>` | One quote, its citation, its link out, a play button when it has a time (7, 8) | A ref in the theory pane, or "What was written" |
 | `concept:<id>` | The concept: definition, clip, every note and excerpt that names it, its threads and pairings | A second tap on a glossary term, or the `#/concept/<id>` redirect |
-| `text:<id>` | An era paragraph or the intro | An era band, the intro cell |
+| `text:<id>` | An era paragraph or the intro, from `text/<id>.json` | An era band, the intro cell |
 | `ask` | Ask more: chips, the stream, the cites | The Ask button on a focused node |
 
 - The stack is in the URL: `p=stop,theory,excerpt:lit-42`. Back pops one pane. Every stack is an entry (8).

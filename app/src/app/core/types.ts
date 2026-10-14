@@ -1,4 +1,5 @@
-// The shapes the API serves. Fields the app reads; the YAML carries more.
+// The shapes the content bundle (`/content/*.json`, written by `trane.build`) and the live API serve.
+// Fields the app reads; the YAML carries more. `docs/architecture.md` lists the bundle files.
 
 export interface Note {
   id: string;
@@ -183,40 +184,84 @@ export interface Trace {
   tracks: Record<string, string>;
 }
 
+/** One line per record: `timeline.json`. The heard mark comes from the trace, not from here. */
 export interface TimelineRecord {
   id: string;
   title: string;
   artist: string;
   year: number;
   role: 'classic' | 'avant' | 'also';
-  album?: string;
-  cousin?: string;
+  album: string | null;
+  cousin: string | null;
   others: string[];
-  state?: string;
-  heard?: boolean;
-  question?: string;
-  pairing?: string;
-  featured?: string;
-  canon?: string;
-  why?: string;
-  essay?: string;
-  refs?: string[];
-  relation?: string;
+  state: string;
+  question: string;
+  pairing: string | null;
+  featured: string | null;
 }
 
 export interface Era {
   id: string;
   from: number;
-  to?: number;
+  to: number | null;
   title: string;
-  short?: string;
+  short: string;
 }
 
 export interface Timeline {
   records: TimelineRecord[];
   eras: Era[];
-  intro?: string;
-  sources: Record<string, { cite: string; href?: string }>;
+}
+
+/** A record with every stop field, as `stop/<id>.json` carries it. */
+export interface StopRecord extends TimelineRecord {
+  history: string;
+  reception: string;
+  importance: string;
+  relation: string;
+  essay: string;
+  canon: string;
+  why: string;
+  personnel: string[];
+  also_hear: { id: string; why: string }[];
+  links: { label?: string; url?: string; kind?: string }[];
+  returns: string[];
+  refs: string[];
+  essay_refs: string[];
+}
+
+export interface StopAlbum {
+  id: string;
+  title: string;
+  artist: string;
+  year: number;
+  record: string | null;
+  tracks: { id: string; title: string }[];
+}
+
+/** One stop: `stop/<classic-id>.json`. */
+export interface Stop {
+  id: string;
+  classic: StopRecord;
+  cousin: StopRecord | null;
+  others: StopRecord[];
+  pairing: Pairing | null;
+  albums: Record<string, StopAlbum>;
+  sources: Record<string, { cite: string; href: string }>;
+}
+
+/** The intro or one era in full: `text/<id>.json`. */
+export interface TextPane {
+  id: string;
+  kind: 'intro' | 'era';
+  title: string;
+  body: string;
+  from?: number;
+  to?: number | null;
+  short?: string;
+  places?: { name: string; url?: string; note?: string }[];
+  people?: { name: string; url?: string; note?: string }[];
+  sources?: string[];
 }
 
 export interface UseNote {

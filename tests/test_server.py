@@ -7,7 +7,7 @@ from trane import content, server
 
 
 def test_library(client):
-    body = client.get("/api/library").json()
+    body = client.get("/content/library.json").json()
     assert [a["id"] for a in body["albums"]] == ["alpha", "beta"]
     alpha = body["albums"][0]
     assert alpha["tracks"] == [
@@ -20,20 +20,20 @@ def test_library(client):
     assert body["pairings"] == [{"id": "pair", "title": "A pair"}]
 
 
-def test_album(client):
-    body = client.get("/api/album/alpha").json()
+def test_record(client):
+    body = client.get("/content/record/alpha.json").json()
     assert body["title"] == "Alpha"
     assert "allTracks" not in body
     assert body["tracks"][0]["notes"][0]["id"] == "early"
     assert body["stop"] == "alpha"
-    assert client.get("/api/album/beta").json()["stop"] == "alpha"
+    assert client.get("/content/record/beta.json").json()["stop"] == "alpha"
 
 
 def test_library_threads(client, library):
-    assert client.get("/api/library").json()["threads"] == []
+    assert client.get("/content/library.json").json()["threads"] == []
     (library / "content" / "threads.yaml").write_text(
         "- {id: t, title: T, concept: chorus, clips: [{album: alpha, track: side-one, start: 0, end: 10}]}\n")
-    th = client.get("/api/library").json()["threads"][0]
+    th = client.get("/content/library.json").json()["threads"][0]
     assert th["intro"] == "" and th["clips"][0]["line"] == "" and th["clips"][0]["label"] == ""
 
 
@@ -43,17 +43,17 @@ def test_concept_page(client, library):
     (library / "content" / "literature").mkdir()
     (library / "content" / "literature" / "alpha.yaml").write_text(
         "- {id: q, source: s, quote: A quote, why: Why, track: side-one, concepts: [chorus]}\n- {id: r, source: s, quote: Other, why: W}\n")
-    body = client.get("/api/concept/chorus").json()
+    body = client.get("/content/concept/chorus.json").json()
     assert body["concept"]["name"] == "The chorus"
     assert [(n["album"], n["track"], n["id"], n["t"], n["trackTitle"], n["year"]) for n in body["notes"]] == [("alpha", "side-one", "late", 50, "Side One!", 1960)]
     assert [(e["id"], e["album"], e["trackTitle"]) for e in body["excerpts"]] == [("q", "alpha", "Side One!")]
-    assert client.get("/api/concept/nope").status_code == 404
+    assert client.get("/content/concept/nope.json").status_code == 404
 
 
 @pytest.mark.parametrize(
     "path",
     [
-        "/api/album/nope",
+        "/content/record/nope.json",
         "/api/edit/nope/side-one/early",
         "/api/edit/alpha/nope/early",
         "/api/edit/alpha/side-one/nope",
@@ -92,7 +92,8 @@ def test_edit_saves_only_editable_fields(client):
 def test_edit_form_and_section_round_trip(client):
     assert client.post("/api/edit/alpha/side-one/form", json={"anchor": 2.5}).status_code == 200
     assert client.post("/api/edit/alpha/side-one/solo", json={"start": 31}).status_code == 200
-    track = client.get("/api/album/alpha").json()["tracks"][0]
+    # The save rewrote the record file in place; the bundle's timeline did not move.
+    track = client.get("/content/record/alpha.json").json()["tracks"][0]
     assert track["form"][0]["anchor"] == 2.5 and track["form"][0]["edited"] is True
     solo = next(s for s in track["sections"] if s["id"] == "solo")
     assert solo["start"] == 31.0 and solo["edited"] is True
@@ -126,7 +127,7 @@ def test_audio_type_follows_extension(library, client, ext, kind):
 def test_provenance_passes_through(library, client):
     alpha = library / "content" / "albums" / "alpha.yaml"
     alpha.write_text(alpha.read_text().replace("title: Late}", "title: Late, source: dataset, checked: true}"))
-    late = client.get("/api/album/alpha").json()["tracks"][0]["notes"][1]
+    late = client.get("/content/record/alpha.json").json()["tracks"][0]["notes"][1]
     assert late["source"] == "dataset" and late["checked"] is True
 
 
@@ -187,11 +188,11 @@ BLURB = "x" * 3000
 def test_api_json_is_gzipped(client, library):
     alpha = library / "content" / "albums" / "alpha.yaml"
     alpha.write_text(alpha.read_text().replace("blurb: The first album.", f"blurb: {BLURB}"))
-    r = client.get("/api/library", headers={"Accept-Encoding": "gzip"})
+    r = client.get("/content/library.json", headers={"Accept-Encoding": "gzip"})
     assert r.status_code == 200
     assert r.headers["content-encoding"] == "gzip"
     assert r.json()["albums"][0]["blurb"] == BLURB
-    plain = client.get("/api/library", headers={"Accept-Encoding": "identity"})
+    plain = client.get("/content/library.json", headers={"Accept-Encoding": "identity"})
     assert "content-encoding" not in plain.headers
 
 
@@ -214,3 +215,18 @@ def test_ask_stream_is_not_gzipped(client, monkeypatch):
         assert "content-encoding" not in r.headers
         body = b"".join(r.iter_bytes())
     assert body.endswith(b"event: end\ndata: {}\n\n")
+
+
+def test_content_file_revalidates(client):
+    r = client.get("/content/timeline.json")
+    assert r.status_code == 200
+    assert r.headers["cache-control"] == "no-cache" and r.headers["content-type"].startswith("application/json")
+    etag = r.headers["etag"]
+    again = client.get("/content/timeline.json", headers={"If-None-Match": etag})
+    assert again.status_code == 304 and again.headers["etag"] == etag and again.content == b""
+
+
+def test_content_path_outside_bundle_404(client):
+    client.get("/content/timeline.json")
+    assert client.get("/content/%2E%2E/trace.json").status_code == 404
+    assert client.get("/content/").status_code == 404

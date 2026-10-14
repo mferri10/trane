@@ -16,13 +16,13 @@ def test_missing_records_and_eras_files_are_empty(library):
     (library / "content" / "records.yaml").unlink()
     (library / "content" / "eras.yaml").unlink()
     assert content.load_records() == [] and content.load_eras() == []
-    assert content.timeline() == {"records": [], "eras": [], "intro": "", "sources": {}}
+    assert content.timeline() == {"records": [], "eras": []}
 
 
 def test_intro(library, client):
-    assert client.get("/api/timeline").json()["intro"] == ""
+    assert client.get("/content/text/intro.json").json() == {"id": "intro", "kind": "intro", "title": "Before the first record", "body": ""}
     (library / "content" / "intro.md").write_text("Before the first record.\n")
-    assert client.get("/api/timeline").json()["intro"] == "Before the first record.\n"
+    assert client.get("/content/text/intro.json").json()["body"] == "Before the first record.\n"
 
 
 def test_norm_and_matches():
@@ -44,30 +44,37 @@ def test_album_status_defaults_to_draft():
     assert content.load_albums()["alpha"]["status"] == "draft"
 
 
-def test_timeline(client):
-    body = client.get("/api/timeline").json()
-    rows = [(r["id"], r["year"], r["state"], r["cousin"], r["folder"]) for r in body["records"]]
+def test_records_index():
+    rows = [(r["id"], r["year"], r["state"], r["cousin"], r["folder"]) for r in content.records_index()]
     assert rows == [
         ("gamma", 1958, "owned", None, "Other__Folder"),
         ("alpha", 1960, "draft", "beta", "Tester__1960__Alpha"),
         ("delta", 1962, "not_owned", None, None),
         ("beta", 1964, "draft", "alpha", None),
     ]
+
+
+def test_timeline(client):
+    body = client.get("/content/timeline.json").json()
+    assert [(r["id"], r["year"], r["state"], r["cousin"]) for r in body["records"]] == [
+        ("gamma", 1958, "owned", None), ("alpha", 1960, "draft", "beta"), ("delta", 1962, "not_owned", None), ("beta", 1964, "draft", "alpha")]
+    # One line per record: no texts, no refs, no folder, no heard mark.
+    assert set(body["records"][1]) == set(content.TIMELINE_RECORD)
     assert [e["id"] for e in body["eras"]] == ["early", "late"]
-    assert body["eras"][1]["to"] is None
+    assert body["eras"][1]["to"] is None and set(body["eras"][1]) == set(content.TIMELINE_ERA)
 
 
 def test_stop_of_puts_a_record_on_the_stop(library, client):
     records = library / "content" / "records.yaml"
     records.write_text(records.read_text().replace("role: also,", "role: also, stop_of: alpha,"))
-    others = {r["id"]: r["others"] for r in client.get("/api/timeline").json()["records"]}
+    others = {r["id"]: r["others"] for r in client.get("/content/timeline.json").json()["records"]}
     assert others == {"gamma": [], "alpha": ["gamma"], "delta": [], "beta": []}
 
 
 def test_timeline_checked_state(library, client):
     alpha = library / "content" / "albums" / "alpha.yaml"
     alpha.write_text(alpha.read_text().replace("dir:", "status: checked\ndir:"))
-    states = {r["id"]: r["state"] for r in client.get("/api/timeline").json()["records"]}
+    states = {r["id"]: r["state"] for r in client.get("/content/timeline.json").json()["records"]}
     assert states["alpha"] == "checked"
 
 
@@ -89,18 +96,16 @@ def test_album_carries_its_record_id(library):
 
 
 def test_heard_marks_the_album_record(client):
-    assert {r["id"]: r["heard"] for r in client.get("/api/timeline").json()["records"]}["alpha"] is None
+    assert client.get("/api/trace").json()["records"] == {}
     r = client.post("/api/heard/alpha")
     assert r.status_code == 200 and r.json()["record"] == "alpha"
-    assert {r["id"]: r["heard"] for r in client.get("/api/timeline").json()["records"]}["alpha"] == r.json()["heard"]
+    assert client.get("/api/trace").json()["records"] == {"alpha": r.json()["heard"]}
 
 
 def test_heard_keeps_the_first_date(library):
     content.mark_heard("alpha", "2026-01-01")
     content.mark_heard("alpha", "2026-02-02")
     assert content.load_trace() == {"records": {"alpha": "2026-01-01"}, "tracks": {}}
-    heard = {r["id"]: r["heard"] for r in content.timeline()["records"]}
-    assert heard == {"alpha": "2026-01-01", "beta": None, "gamma": None, "delta": None}
 
 
 def test_heard_unknown_album_404(client):
@@ -113,7 +118,6 @@ def test_old_flat_trace_loads_as_records(library):
     assert content.load_trace() == {"records": {"alpha": "2026-01-01"}, "tracks": {}}
     content.mark_heard("beta", "2026-03-03", "beta/only")
     assert json.loads(content.TRACE.read_text()) == {"records": {"alpha": "2026-01-01", "beta": "2026-03-03"}, "tracks": {"beta/only": "2026-03-03"}}
-    assert {r["id"]: r["heard"] for r in content.timeline()["records"]}["alpha"] == "2026-01-01"
 
 
 def test_heard_track_marks_track_and_record(client):
@@ -163,15 +167,16 @@ def test_resolve_cites():
     assert missing == ["Nobody 1999"]
 
 
-def test_timeline_carries_references(library, client):
+def test_stop_carries_references(library, client):
     (library / "content" / "sources.yaml").write_text(
         "- {id: levy, author: Aidan Levy, title: Colossus, year: 2022, kind: book}\n"
         "- {id: jost, author: Ekkehard Jost, title: Free Jazz, year: 1974, kind: book, url: 'https://x.org'}\n"
         "- {id: unused, author: No One, title: Unused, year: 2000, kind: book}\n")
     records = library / "content" / "records.yaml"
     records.write_text(records.read_text().replace("also_hear: [gamma]}", "also_hear: [gamma], history: 'A day (Levy 2022, ch. 1).', essay: 'Jost (Jost 1974, p. 3).'}"))
-    body = client.get("/api/timeline").json()
-    alpha = next(r for r in body["records"] if r["id"] == "alpha")
+    body = client.get("/content/stop/alpha.json").json()
+    alpha = body["classic"]
     assert alpha["refs"] == ["levy"] and alpha["essay_refs"] == ["jost"] and alpha["pairing"] is None
     assert body["sources"] == {"jost": {"cite": "Ekkehard Jost, *Free Jazz*, 1974", "href": "https://x.org"},
                                "levy": {"cite": "Aidan Levy, *Colossus*, 2022", "href": ""}}
+    assert "refs" not in client.get("/content/timeline.json").json()["records"][0]

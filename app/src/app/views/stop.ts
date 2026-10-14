@@ -8,7 +8,7 @@ import { DataService } from '../core/data.service';
 import { PlayerService, type PlayReq } from '../core/player.service';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
-import type { TimelineRecord } from '../core/types';
+import type { StopRecord } from '../core/types';
 
 const ROLE: Record<string, string> = { classic: 'Classic', avant: 'Avant cousin', also: 'Another answer' };
 
@@ -20,8 +20,8 @@ const ROLE: Record<string, string> = { classic: 'Classic', avant: 'Avant cousin'
       <section class="q0">
         <div class="topbar"><a class="back" href="#/">← Trane</a></div>
         <div class="q0-in">
-          <div class="caps muted">{{ v.c.year }}@if (v.cousin) { · {{ v.cousin.year }}}</div>
-          @if (v.c.question) {<p class="question" [innerHTML]="v.c.question | inline"></p>} @else {<h1>{{ v.c.title }}</h1>}
+          <div class="caps muted">{{ v.classic.year }}@if (v.cousin) { · {{ v.cousin.year }}}</div>
+          @if (v.classic.question) {<p class="question" [innerHTML]="v.classic.question | inline"></p>} @else {<h1>{{ v.classic.title }}</h1>}
           @if (sides(); as sides) {
             <div class="q-clips">
               @for (s of sides; track $index; let i = $index) {
@@ -31,7 +31,7 @@ const ROLE: Record<string, string> = { classic: 'Classic', avant: 'Avant cousin'
                 </button>
               }
             </div>
-          } @else if (v.c.question && !v.c.album) {<p class="muted">Not on the drive. The clips cannot play.</p>}
+          } @else if (v.classic.question && !v.classic.album) {<p class="muted">Not on the drive. The clips cannot play.</p>}
         </div>
       </section>
       <p class="muted" style="font-size:14px">An interim stop page.</p>
@@ -48,14 +48,14 @@ const ROLE: Record<string, string> = { classic: 'Classic', avant: 'Avant cousin'
       }
       @if (theory()) {
         <div class="h2">What was written</div>
-        @if (v.c.essay) {<app-md [text]="v.c.essay"/>} @else {<p class="muted">No essay for this stop yet.</p>}
+        @if (v.classic.essay) {<app-md [text]="v.classic.essay"/>} @else {<p class="muted">No essay for this stop yet.</p>}
         @if (refs().length) {
           <details class="refs" open><summary class="caps">Sources</summary>
             <ol>@for (s of refs(); track $index) {<li><span [innerHTML]="s.cite | inline"></span>@if (s.href) { · <a [href]="s.href" target="_blank" rel="noopener">Source ↗</a>}</li>}</ol>
           </details>
         }
       }
-      @if (v.c.canon) {<app-md class="canon" [text]="v.c.canon"/>}
+      @if (v.classic.canon) {<app-md class="canon" [text]="v.classic.canon"/>}
       <div style="height:64px"></div>
     </div>
   } @else if (load.error(); as err) {
@@ -75,26 +75,18 @@ export class StopComponent {
   /** The loaded data, or undefined while loading and on an error. */
   readonly page = computed(() => (this.load.hasValue() ? this.load.value() : undefined));
 
-  readonly load = resource({
-    params: () => this.id(),
-    loader: async ({ params: id }) => {
-      const T = await this.data.timeline();
-      const c = T.records.find((r) => r.id === id && r.role === 'classic');
-      if (!c) throw new Error(`no stop ${id}`);
-      const byId = Object.fromEntries(T.records.map((r) => [r.id, r]));
-      return { T, c, cousin: (c.cousin && byId[c.cousin]) || null, others: c.others.map((x) => byId[x]).filter(Boolean) };
-    },
-  });
+  // One file answers the whole stop: `stop/<id>.json`.
+  readonly load = resource({ params: () => this.id(), loader: ({ params: id }) => this.data.stop(id) });
 
-  readonly records = computed(() => { const v = this.page(); return v ? [v.c, v.cousin, ...v.others].filter((r): r is TimelineRecord => !!r) : []; });
-  readonly p = computed(() => { const v = this.page(); return (v && this.data.lib()?.pairings.find((x) => x.id === v.c.pairing)) || null; });
-  readonly sides = computed(() => { const p = this.p(), v = this.page(); return p?.a && p.b && v?.c.album ? [p.a, p.b] : null; });
+  readonly records = computed(() => { const v = this.page(); return v ? [v.classic, v.cousin, ...v.others].filter((r): r is StopRecord => !!r) : []; });
+  readonly p = computed(() => this.page()?.pairing ?? null);
+  readonly sides = computed(() => { const p = this.p(), v = this.page(); return p?.a && p.b && v?.classic.album ? [p.a, p.b] : null; });
   readonly links = computed(() => {
     const v = this.page(), lib = this.data.lib(), p = this.p();
     if (!v || !lib) return [];
-    const albums = new Set(this.records().map((r) => r.album).filter(Boolean));
+    const albums = new Set<string | null | undefined>(this.records().map((r) => r.album));
     const out: { href: string; label: string }[] = [];
-    if (!this.theory() && (v.c.essay || v.c.refs?.length)) out.push({ href: `#/stop/${v.c.id}/theory`, label: 'Theory: what was written' });
+    if (!this.theory() && (v.classic.essay || v.classic.refs.length)) out.push({ href: `#/stop/${v.classic.id}/theory`, label: 'Theory: what was written' });
     if (p) out.push({ href: `#/pair/${p.id}`, label: `Pairing: ${p.title}` });
     for (const x of lib.pairings) if (x !== p && (albums.has(x.a?.album) || albums.has(x.b?.album))) out.push({ href: `#/pair/${x.id}`, label: `Pairing: ${x.title}` });
     for (const t of lib.threads || []) if (t.clips.some((c) => albums.has(c.album))) out.push({ href: `#/thread/${t.id}`, label: `Thread: ${t.title}` });
@@ -103,11 +95,11 @@ export class StopComponent {
   readonly refs = computed(() => {
     const v = this.page();
     if (!v) return [];
-    const ids = [...new Set(this.records().flatMap((r) => r.refs || []))];
-    return ids.map((i) => v.T.sources[i]).filter(Boolean);
+    const ids = [...new Set(this.records().flatMap((r) => [...r.refs, ...r.essay_refs]))];
+    return ids.map((i) => v.sources[i]).filter(Boolean);
   });
 
-  role(r: TimelineRecord): string { return ROLE[r.role] || r.role; }
+  role(r: StopRecord): string { return ROLE[r.role] || r.role; }
 
   // Layer 0: each clip plays through the one player. The key matches the pairing view's.
   private clipOf(i: number): PlayReq {
@@ -119,7 +111,7 @@ export class StopComponent {
   toggle(i: number): void { this.active() === i ? this.player.toggle() : void this.player.play(this.clipOf(i)); }
 
   constructor() {
-    effect(() => { const v = this.page(); if (v) this.title.setTitle(`${v.c.title} · Trane`); });
+    effect(() => { const v = this.page(); if (v) this.title.setTitle(`${v.classic.title} · Trane`); });
     effect(() => { if (this.load.error()) void this.router.navigateByUrl('/'); });
   }
 }

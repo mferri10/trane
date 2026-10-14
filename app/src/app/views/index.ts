@@ -24,7 +24,7 @@ const ROLE: Record<string, string> = { classic: 'Classic', avant: 'Avant cousin'
             <img class="tl-cover" [src]="'/api/cover/' + r.id" alt="" loading="lazy">
             <div>
               <div class="tl-by">{{ r.artist }}</div>
-              <div class="tl-title">@if (linkOf(r); as href) {<a [href]="href">{{ r.title }}</a>} @else {{{ r.title }}}<app-heard [on]="r.heard"/></div>
+              <div class="tl-title">@if (linkOf(r); as href) {<a [href]="href">{{ r.title }}</a>} @else {{{ r.title }}}<app-heard [on]="T.heard.records[r.id]"/></div>
               <div class="tl-when num">{{ r.year }} · {{ role(r) }}@if (r.state === 'not_owned') { · not on the drive}</div>
             </div>
           </li>
@@ -66,7 +66,8 @@ export class IndexComponent {
   readonly lib = this.data.lib;
   /** The loaded data, or undefined while loading and on an error. */
   readonly page = computed(() => (this.load.hasValue() ? this.load.value() : undefined));
-  readonly load = resource({ loader: () => this.data.timeline() });
+  // The index is one line per record; the heard marks come from the trace beside it.
+  readonly load = resource({ loader: async () => { const [T, heard] = await Promise.all([this.data.timeline(), this.data.trace()]); return { ...T, heard }; } });
 
   /** Records in time order; the classic first within a year. */
   readonly records = computed(() => [...(this.page()?.records || [])].sort((a, b) => a.year - b.year || (a.role === 'classic' ? -1 : 1)));

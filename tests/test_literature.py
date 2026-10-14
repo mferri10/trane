@@ -176,11 +176,11 @@ def test_load_literature_cites_and_links(lit):
 
 
 def test_album_without_literature(client):
-    assert client.get("/api/album/beta").json()["literature"] == []
+    assert client.get("/content/record/beta.json").json()["literature"] == []
 
 
 def test_album_api_carries_literature_and_timed_notes(lit, client):
-    a = client.get("/api/album/alpha").json()
+    a = client.get("/content/record/alpha.json").json()
     assert [e["id"] for e in a["literature"]] == ["motif", "whole"]
     notes = a["tracks"][0]["notes"]
     assert [n["id"] for n in notes] == ["early", "lit-motif", "late"]
@@ -339,7 +339,7 @@ def test_album_id_intro_is_reserved(extra_lit):
 
 def test_album_page_skips_non_album_files(extra_lit, client):
     assert content.load_literature("intro") == [] and content.load_literature("eras") == []
-    a = client.get("/api/album/alpha").json()
+    a = client.get("/content/record/alpha.json").json()
     assert [e["id"] for e in a["literature"]] == ["motif", "whole"]
     assert [n["id"] for n in a["tracks"][0]["notes"] if n.get("kind") == "literature"] == ["lit-motif"]
 

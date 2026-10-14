@@ -26,9 +26,9 @@ async function call(path, headers = {}) {
   return { status: r.status, ms: t, raw: body.length, wire, gzip: r.headers.get('content-encoding') === 'gzip' };
 }
 
-const lib = await (await fetch(H + '/api/library')).json();
+const lib = await (await fetch(H + '/content/library.json')).json();
 const thread = lib.threads?.[0]?.id;
-const timeline = await (await fetch(H + '/api/timeline')).json();
+const timeline = await (await fetch(H + '/content/timeline.json')).json();
 const records = timeline.records.map((r) => r.id);
 
 // 1. Warm latency per API call: the second of two calls. Wire bytes are the gzip body when the server compresses.
@@ -36,8 +36,8 @@ console.log(`\n## API calls, warm (${H})\n`);
 row('Call', 'ms', 'raw KB', 'wire KB', 'gzip');
 row('---', '---:', '---:', '---:', '---');
 const calls = [
-  '/api/library', '/api/timeline', `/api/album/${ALBUM}`, `/api/analysis/${ALBUM}/${TRACK}`, `/api/evidence/${ALBUM}/${TRACK}`,
-  `/api/concept/${CONCEPT}`, `/api/cover/${ALBUM}`, '/api/trace', '/api/owned',
+  '/content/library.json', '/content/timeline.json', `/content/stop/${ALBUM}.json`, `/content/record/${ALBUM}.json`, `/api/analysis/${ALBUM}/${TRACK}`,
+  `/api/evidence/${ALBUM}/${TRACK}`, `/content/concept/${CONCEPT}.json`, `/api/cover/${ALBUM}`, '/api/trace', '/api/owned',
 ];
 const warm = {};
 for (const c of calls) {
@@ -59,7 +59,7 @@ console.log(`\nSlowest warm call: ${ms(worst)} ms.`);
 console.log('\n## Parallel calls\n');
 row('Set', 'calls', 'wall ms');
 row('---', '---:', '---:');
-const stopShape = ['/api/timeline', '/api/library', `/api/album/${ALBUM}`, `/api/album/${OTHER}`, `/api/evidence/${ALBUM}/${TRACK}`, `/api/concept/${CONCEPT}`];
+const stopShape = ['/content/timeline.json', '/content/library.json', `/content/stop/${ALBUM}.json`, `/content/record/${ALBUM}.json`, `/content/record/${OTHER}.json`, `/api/evidence/${ALBUM}/${TRACK}`];
 for (const [name, set] of [['stop page shape', stopShape], ['three stop pages', [...stopShape, ...stopShape, ...stopShape]], ['all covers', records.map((r) => `/api/cover/${r}`)]]) {
   const t0 = performance.now();
   await Promise.all(set.map((p) => call(p)));

@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 data/analysis/
+data/build/
 data/evidence/
 data/trace.json
 *.log

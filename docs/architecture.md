@@ -62,10 +62,10 @@ Environment variables:
 1. An author runs `uv run python -m trane.scaffold <folder>`. It writes `content/albums/<id>.yaml` from the folder and its audio tags, and never overwrites a file. `--stdout` prints instead. The author keeps only the tracks to annotate.
 2. `uv run python -m trane.analyze` reads each track's audio. It writes `data/analysis/<album>/<track>.json`. `uv run python -m trane.evidence` writes the fuller evidence the model reads (see Evidence).
 3. `uv run python -m trane.check` validates the content. It prints one line per problem and exits 1 if there is any.
-4. The server parses each YAML file once and keeps the result in memory. It checks the file's mtime and size on every request, so a content change shows on the next request. No restart.
+4. `uv run python -m trane.build` compiles the content into the bundle: one JSON file per view under `data/build/` (see Content bundle). The deploy runs it. The server also keeps the bundle current by itself: a changed content file rebuilds it before the next read. No restart.
 5. `content.load_albums()` applies `data/overrides.json` on top of the YAML. An overridden item carries `edited: true`.
-6. The browser fetches the library, the album, and the track analysis. It draws the views from that JSON.
-7. In Edit mode, the browser posts timing changes. The server writes them to `data/overrides.json`.
+6. The browser fetches the bundle files (`/content/…`), the track analysis and the evidence. It draws the views from that JSON.
+7. In Edit mode, the browser posts timing changes. The server writes them to `data/overrides.json` and rewrites the record and stop files of the bundle.
 
 An album appears in the app only when it has a YAML file. Folders in the library without YAML stay hidden.
 
@@ -126,18 +126,35 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`. Overrides ap
 
 `trane.check` tests the spans: a known kind, starts that rise, an anchor inside its span, `bars` on a chorus span, `rows` that add up to `bars`, one chord per bar, `firstBar` within the chorus, rising `barTimes` inside the span, a known `anchorBy`, and no grid fields on a `break`, `free` or `rubato` span.
 
+## Content bundle
+
+`trane/build.py` compiles the content into `data/build/` (gitignored): one JSON file per view. YAML stays the authoring format, in git; the bundle is a build artifact like `app/dist`. The files are the Angular app's data contract. A shape change is an action.
+
+| File | Shape |
+|---|---|
+| `timeline.json` | `{records, eras}`. One line per record: `id, title, artist, year, role, album, cousin, others, state, question, pairing, featured`; records sorted by year, then classic, avant, also. One line per era: `id, from, to, title, short`. No texts, no refs, no heard marks (the trace is live, `GET /api/trace`). About 9 KB |
+| `stop/<classic-id>.json` | `{id, classic, cousin, others, pairing, albums, sources}`. `classic`, `cousin` (or null) and each of `others` carry every record field (`history`, `reception`, `importance`, `relation`, `essay`, `canon`, `returns`, `links`, `also_hear`, `personnel`, `why`, `state`, `cousin`, `others`) plus `refs` (source ids cited in the card texts and `also_hear` lines) and `essay_refs`; never `match`, `folder` or `mbid`. `pairing` is the stop's pairing from `pairings.yaml`, or null. `albums` maps each album id of the stop to `{id, title, artist, year, record, tracks: [{id, title}]}`. `sources` is `{id: {cite, href}}` for every ref. One file answers the whole stop pane |
+| `record/<album-id>.json` | The album in full with overrides applied. `literature` holds its excerpts. A timed excerpt also appears in its track's `notes`. `stop` is the classic whose stop holds the album's record, or null |
+| `concept/<id>.json` | `{concept, notes, excerpts}`: the concept, every note that names it (with album and track titles and the album year) and every excerpt that names it. Albums by year, then by their order in `records.yaml` |
+| `library.json` | Album summaries (with `record`), the concepts in full, the pairings, the threads. The app loads it once |
+| `text/<era-id>.json`, `text/intro.json` | An era in full (`kind: era`, `title, from, to, short, body, places, people, sources`), or the intro (`kind: intro`, `title`, `body`: the text of `content/intro.md`). The panel's text pane |
+| `manifest.json` | `built` (UTC), `commit`, the `content` and `overrides` stamps the bundle was built from, `files` (path → bytes) |
+
+The build: `uv run python -m trane.build [--out DIR] [--no-check]` runs `trane.check` first; a red check writes nothing and exits 1. The files go to a temp dir next to the target and one rename makes them live, so a reader never sees a half bundle. A full build takes about 0.2 s (134 files, 2.4 MB) after the loaders are warm; the check itself takes about 40 s on the live content. The build records two stamps in the manifest: a digest of every file under `content/` (name, mtime, size) and one of `data/overrides.json`.
+
+The server keeps the bundle current without the check (`build.ensure()`, called at startup and before every `/content/` read): when the content stamp moved it rebuilds everything; when only the overrides stamp moved (an Edit-mode save) it rewrites the record and stop files in place; when nothing moved it does nothing (one stat per content file, about a millisecond). A YAML edit therefore still shows on the next request, with no restart and no manual build. The deploy still runs `trane.build` after a merge, so a red check is seen before the restart.
+
+The bundle is served at `/content/<path>` with `Cache-Control: no-cache` and an ETag; a browser revalidates every read and gets a 304 when the file did not change. Large files go out gzipped.
+
 ## HTTP routes
 
 | Route | Response |
 |---|---|
-| `GET /api/library` | Album summaries (with `record`), concepts, pairings, threads |
-| `GET /api/album/{album}` | Full album with overrides applied. `literature` holds its excerpts. A timed excerpt also appears in its track's `notes`. `stop` is the classic whose stop holds the album's record, or null |
-| `GET /api/concept/{concept}` | The concept, `notes` (every note that names it, with album and track titles and the album year) and `excerpts` (every excerpt that names it). Albums by year, then by their order in `records.yaml`. 404 for an unknown concept |
+| `GET /content/{path}` | One file of the bundle (above), after `build.ensure()`. `application/json`, `Cache-Control: no-cache`, ETag; 304 on a matching `If-None-Match`. 404 for a missing file or a path outside the bundle |
 | `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
 | `GET /api/evidence/{album}/{track}` | Slim evidence: `lanes` (`step`, `source`, one 0..1 list per `horn`, `piano`, `bass`, `drums`), `beats` (`beats`, `downbeats`, `tempo`, `meter`, `source`), `truth` (`chorusStarts`, `sections`) for a dataset-covered track, and `notes`, the solo lane: `items` (`[t, dur, pitch, dataset]`, sorted; `dataset` is 1 for a hand-transcribed note, 0 for a machine note), `solos` (`start`, `end`, `performer`, `instrument` of each transcribed solo) and `machine` (the machine source, or null). Dataset notes fill the transcribed solos; machine notes fill the rest. A missing stage is `null`. 404 when no lanes or beats exist |
-| `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item |
+| `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item, then rewrites the bundle's record and stop files |
 | `GET /api/owned` | Folder names in the music library |
-| `GET /api/timeline` | Records sorted by year, then classic, avant, also. Each carries `state`, `folder`, `cousin`, `heard`, `refs` (source ids cited in its card texts and `also_hear` lines) and `essay_refs` (source ids cited in its `essay`). Plus the eras, `intro` (the text of `content/intro.md`, or `""`) and `sources` (`{id: {cite, href}}` for every cited source) |
 | `POST /api/heard/{album}/{track}` | Marks the track and the album's record as heard today. Each keeps its first date. 404 for an unknown album or track |
 | `POST /api/heard/{album}` | Marks the album's record only. An older page still posts it. 404 when no record points to the album |
 | `GET /api/trace` | `{records, tracks}`: what was heard, each with its first date |
@@ -148,19 +165,25 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`. Overrides ap
 | `GET /downloads` | 301 to `/#/` |
 | any other path | A file of the build (`app/dist/browser/<path>`) when one exists, else `index.html` with `Cache-Control: no-cache`, so the hash router gets every route and a new build is picked up on the next load. 503 with a one-line message when the build is missing |
 
-The edit endpoint has no authentication. Access control is the tailnet.
+The edit endpoint has no authentication. Access control is the tailnet. The old read API (`/api/library`, `/api/timeline`, `/api/album`, `/api/concept`) is gone: its payloads are bundle files. An unknown `/api/…` path falls through to the app shell.
 
 ## Request path
 
-Three facts decide how fast a request answers.
+Four facts decide how fast a request answers.
 
-**The content cache.** `content.py` keeps every parsed file in one in-process dict, `_CACHE`, keyed by the file's resolved path and stamped with its mtime and size. `load_yaml`, `load_overrides`, `load_literature`, `music_folders` and `load_albums` go through it (`load_albums` stamps every album file, `records.yaml` and the overrides together). A loader hands out a deep copy (4 ms for the whole album tree), because `timeline()` and the handlers write into the records. One re-entrant lock guards the cache: two threads never parse the same file at once. YAML parses with `yaml.CSafeLoader` (libyaml), six times faster than the pure-Python loader; `SafeLoader` is the fallback. A file younger than 0.1 s never counts as a hit: file clocks tick every few milliseconds, so two writes of the same size inside one tick would share a stamp. The in-process writers (`save_override`, `mark_heard`) hold a write lock and `save_override` drops the whole cache. `warm()` parses everything once at startup (the app's lifespan), so the first request after a restart is as fast as the rest.
+**The bundle.** Content is never parsed at request time: `/content/` reads are files (Content bundle, above). The loaders below serve the build, the live handlers (`heard`, `cover`, `audio`, `edit`) and the CLIs.
+
+**The content cache.** `content.py` keeps every parsed file in one in-process dict, `_CACHE`, keyed by the file's resolved path and stamped with its mtime and size. `load_yaml`, `load_overrides`, `load_literature`, `music_folders` and `load_albums` go through it (`load_albums` stamps every album file, `records.yaml` and the overrides together). A loader hands out a deep copy (4 ms for the whole album tree), because `records_index()` and the handlers write into the records. One re-entrant lock guards the cache: two threads never parse the same file at once. YAML parses with `yaml.CSafeLoader` (libyaml), six times faster than the pure-Python loader; `SafeLoader` is the fallback. A file younger than 0.1 s never counts as a hit: file clocks tick every few milliseconds, so two writes of the same size inside one tick would share a stamp. The in-process writers (`save_override`, `mark_heard`) hold a write lock and `save_override` drops the whole cache. `warm()` parses everything once at startup (the app's lifespan), so the first request after a restart is as fast as the rest.
 
 **The threadpool.** Every handler that reads the content tree is a plain `def`. Starlette runs it in its threadpool, so a parse never holds the event loop and requests run side by side. `edit` reads its body on the loop and does the rest in the pool. Only the Ask routes and the app shell stay `async def`.
 
 **Compression.** `GZipMiddleware(minimum_size=1024, compresslevel=6)` wraps the app. Starlette skips audio, images and the Ask event stream by content type. The timeline goes from 172 KB to 56 KB on the wire.
 
-`scripts/perf.mjs` measures a running server: `node scripts/perf.mjs [base-url] [--api-only]` (Playwright from the npx cache, see the deploy notes). It prints the warm latency and the wire bytes of every API call, three sets of parallel calls, the app's routes on a phone with a cold cache, the desktop index's covers and the seek latency. Measured on localhost, trane-a49, before (953faa3) and after:
+`scripts/perf.mjs` measures a running server: `node scripts/perf.mjs [base-url] [--api-only]` (Playwright from the npx cache, see the deploy notes). It prints the warm latency and the wire bytes of every bundle and API call, three sets of parallel calls, the app's routes on a phone with a cold cache, the desktop index's covers and the seek latency.
+
+With the bundle (trane-a50, worktree server, `--api-only`): the slowest warm call is the evidence at 16 ms (a49: 30 ms, the timeline); `timeline.json` is 9 KB raw and 2 KB on the wire (a49: 172 → 56 KB); the six calls of a stop page take 35 ms wall (a49: 91), eighteen take 78 ms (a49: 312). A full rebuild after a YAML change adds about 90 ms to the first read.
+
+Measured on localhost, trane-a49, before (953faa3) and after:
 
 | Call, warm | before ms | after ms | wire KB before → after |
 |---|---:|---:|---|
@@ -191,7 +214,7 @@ The desktop index's 21 visible covers all answer by 327 ms (before: 25 s for the
 
 `heard` is the record's date in `data/trace.json`, or null. The player posts `POST /api/heard/<album>/<track>` when a full track ends. A clip never counts. The trace is a plain mark, never a count (`docs/pedagogy.md`, rule 11). A trace file from before tracks were kept is a flat map of record ids. It loads as `records`, and the next mark writes the new shape.
 
-A record's `state` is `draft` or `checked` when it has an album YAML (the album `status`). Otherwise it is `owned` when a library folder matches it, else `not_owned`. `cousin` is `cousin_of` for an avant record, and the avant record that names it for a classic.
+A record's `state` is `draft` or `checked` when it has an album YAML (the album `status`). Otherwise it is `owned` when a library folder matches it, else `not_owned`. `cousin` is `cousin_of` for an avant record, and the avant record that names it for a classic. `content.records_index()` computes these for every record; `content.timeline()` keeps the one-line fields of it.
 
 ## Covers
 
@@ -320,8 +343,8 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | Path (under `app/src/app/`) | Role |
 |---|---|
 | `app.ts`, `app.config.ts`, `app.routes.ts` | The shell: the player bar, the routed view, the sheet, the tooltip, the Ask button. Document-level clicks on rendered content: a time link (`[data-play]`) plays in place, a note marker (`[data-fn]`) scrolls in place, a glossary term (`dfn[data-term]`) shows the tip or opens the sheet. The app initializer loads the library before the first route, then restores the player. Routes: `#/`, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`, `#/thread/<id>`, `#/concept/<id>`, `#/stop/<id>`, `#/stop/<id>/theory`; any other path goes to `#/`. Route params and the `t` query bind to component inputs |
-| `core/types.ts` | The shapes the API serves |
-| `core/data.service.ts` | The library (a signal, set before the first route), album, analysis, evidence and concept fetches, cached as promises (a missing evidence is `null`). Timeline and trace are not cached, so the trace stays fresh. Edit-mode saves, debounced per item |
+| `core/types.ts` | The shapes the bundle and the live API serve: `Timeline`, `Stop`, `Album`, `ConceptUses`, `Library`, `TextPane`, `Analysis`, `Evidence`, `Trace` |
+| `core/data.service.ts` | The library (a signal, set before the first route), the timeline, stops, records (albums), concepts and texts from `/content/`, the analysis and the evidence from `/api/`, cached as promises (a missing evidence is `null`). The trace is not cached, so it stays fresh. Edit-mode saves, debounced per item; a save drops the album and every stop from the cache |
 | `core/player.service.ts` | The one player. See below |
 | `core/viz.ts` | Pure maths, tested: `vizLayout`, the tempo curve, bar starts per span (`barStarts`, `spanBars`, `spanAt`, `gridPos`, `chorusLines`, `choruses`), and the SVG geometry of the strip (wave columns and paths, lane paths, tempo and pulse paths) |
 | `core/roll.ts` | Pure maths of the note lane, tested: the pitch range, the motifs and their captions |
@@ -371,7 +394,7 @@ Rendered markdown reaches the DOM through `[innerHTML]`. Its rules (`.md`, `.at-
 - A concept's own sheet and page never underline that concept. Track summaries sit inside links and are not glossed.
 - Touch: the first tap shows a tooltip (`short`, "Hear it" when the entry has a clip, "More"). A second tap on the term opens the bottom sheet. Mouse: hover shows the tooltip; a click opens the sheet.
 - "Hear it" plays the entry's clip through the player.
-- The sheet shows the concept's `short`, "Open the page", "Ask more", "Hear it", the body, "Listen for", "Where it goes next" and "In the notes": its pairings, then every note that names it, from `GET /api/concept/<id>`.
+- The sheet shows the concept's `short`, "Open the page", "Ask more", "Hear it", the body, "Listen for", "Where it goes next" and "In the notes": its pairings, then every note that names it, from `concept/<id>.json`.
 
 ### Album view
 
@@ -379,7 +402,7 @@ Rendered markdown reaches the DOM through `[innerHTML]`. Its rules (`.md`, `.at-
 
 ### Concept page
 
-- `views/concept.ts` renders `#/concept/<id>` from the library and `GET /api/concept/<id>`. From the top: tier, name, `short`, "Hear it" (the concept's clip), `body`, "Listen for", "Where it goes next".
+- `views/concept.ts` renders `#/concept/<id>` from the library and `concept/<id>.json`. From the top: tier, name, `short`, "Hear it" (the concept's clip), `body`, "Listen for", "Where it goes next".
 - Then the threads and the pairings that name the concept, and "In the music": every note that names it, grouped by album. Each note is a time link: its title plays the full track from the note in place, and the track name opens the track view there.
 - Then "What was written": every excerpt that names the concept, with its citation, its source link and a link to its moment, track or album.
 - The tooltip and the bottom sheet stay for quick looks. The sheet has an "Open the page" link. The concepts in the index link to the pages.
@@ -415,13 +438,14 @@ Rendered markdown reaches the DOM through `[innerHTML]`. Its rules (`.md`, `.at-
 
 Until the board (trane-a45), the panel (trane-a46) and the landing (trane-a47) land, two routes are interim:
 
-- `views/index.ts` renders `#/` from `GET /api/timeline` and the library: every record in time order (cover, artist, title, year, role, the heard mark; a classic links to its stop, a cousin or further answer to its album), then the threads, the pairings and the concepts. The old timeline, its strip and map modes and its index are gone.
-- `views/stop.ts` renders `#/stop/<id>` and `#/stop/<id>/theory` from `GET /api/timeline` and the library: the question with the two clips of the stop's pairing (the pairing's clip keys), the records of the stop with their album links and relations, "Go on" (the theory page, the pairings and the threads of its albums), on the theory page the `essay` and its sources, and the canon line. The record cards, the featured strips, "Also hear", "Heard before" and "Find more" of the old stop page are not served; they come back in the stop pane.
+- `views/index.ts` renders `#/` from `timeline.json`, the trace and the library: every record in time order (cover, artist, title, year, role, the heard mark from the trace; a classic links to its stop, a cousin or further answer to its album), then the threads, the pairings and the concepts. The old timeline, its strip and map modes and its index are gone.
+- `views/stop.ts` renders `#/stop/<id>` and `#/stop/<id>/theory` from `stop/<id>.json` and the library: the question with the two clips of the stop's pairing (the pairing's clip keys), the records of the stop with their album links and relations, "Go on" (the theory page, the pairings and the threads of its albums), on the theory page the `essay` and its sources, and the canon line. The record cards, the featured strips, "Also hear", "Heard before" and "Find more" of the old stop page are not served; they come back in the stop pane.
 
 ## Operations
 
 - Python change: `systemctl --user restart trane`.
-- YAML change: no restart. `app/` change: `cd app && npm run build`, no restart.
+- YAML change: no restart, no build: the server rebuilds the bundle before the next read. The deploy still runs `uv run python -m trane.build` after a merge, so the check runs once. `app/` change: `cd app && npm run build`, no restart.
+- `uv run python -m trane.build` prints the file count and size, or the check's problems and exits 1.
 - Logs: `journalctl --user -u trane`.
 - A second instance for testing: `TRANE_PORT=<free port> uv run python -m trane.server`.
 - Speed: `node scripts/perf.mjs http://localhost:<port>` prints the tables of the Request path section for a running server.
@@ -431,14 +455,15 @@ Until the board (trane-a45), the panel (trane-a46) and the landing (trane-a47) l
 
 Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group (`pytest`, `httpx2`).
 
-- `tests/conftest.py` builds a synthetic library in `tmp_path`: two albums, `concepts.yaml`, `pairings.yaml`, `records.yaml`, `eras.yaml`, a fake mp3 and one analysis file. An autouse fixture points every path there.
+- `tests/conftest.py` builds a synthetic library in `tmp_path`: two albums, `concepts.yaml`, `pairings.yaml`, `records.yaml`, `eras.yaml`, a fake mp3 and one analysis file. An autouse fixture points every path there, `build.BUILD` included: the bundle builds into `tmp_path` on the first `/content/` read of each test (the test client does not run the lifespan).
 - `server.py` copies `MUSIC_ROOT`, the analysis directory and the evidence directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT`, `trane.server.ANALYSIS`, `trane.server.EVIDENCE`, `trane.check.ANALYSIS` and `trane.covers.COVERS` as well as the `trane.content` paths. It points `trane.evidence.core.EVIDENCE` into `tmp_path` and `ML_PYTHON` at a missing file, so no test runs torch.
 - The fixture replaces `covers._get`, so a test that reaches the network fails. Cover tests fake it.
 - No test reads the real `content/`, `data/` or the music library. The `dist` fixture writes a fake build into `tmp_path` and points `server.DIST` at it; no test needs `ng build`.
 - The frontend has its own specs: `cd app && npm test` runs Vitest over the pure modules (`core/viz.ts`, `core/md.ts`, `core/roll.ts`). No component tests; the phone smoke in the deploy notes covers the shell.
 - `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag, the atomic save, and the cache: a copy per call, invalidation on a changed file, a new album file and an override save, libyaml and the pure loader agree, a settled file parses once while a fresh one parses every time, `warm()`.
-- `test_server.py` covers every route (with the threads in the library, the album's `stop` and the concept payload), the 404 paths, the audio types, the provenance pass-through, the editable-field filter of `POST /api/edit`, gzip on the JSON API and none on audio or the Ask stream, and the app: the index fallback, a built file, a path outside the build, the missing build.
-- `test_timeline.py` covers the records and eras loaders, the intro, folder matching, states, cousins, the sort order, the trace (records, tracks, the old flat file, the track route), the citation reader and resolver, and the references in the timeline payload.
+- `test_build.py` covers the bundle: every file from the fixture tree, the manifest and its stamps, the stop file (cousin, others, pairing, albums, no `match` or `folder`), the text files, a red check that writes nothing (the fixture lacks Beta's music file), a rebuild that replaces the old directory whole, the CLI, the server's rebuild on a changed YAML, an edit that rewrites the record and stop files but not the timeline, `ensure()` as a no-op and reading an existing manifest.
+- `test_server.py` covers every route (the bundle files with the threads in the library, the record's `stop` and the concept payload; the ETag and the 304; a path outside the bundle), the 404 paths, the audio types, the provenance pass-through, the editable-field filter of `POST /api/edit`, gzip on the bundle and none on audio or the Ask stream, and the app: the index fallback, a built file, a path outside the build, the missing build.
+- `test_timeline.py` covers the records index and the one-line timeline, the eras, the intro text file, folder matching, states, cousins, the sort order, the trace (records, tracks, the old flat file, the track route), the citation reader and resolver, and the references in the stop file.
 - `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
 - `test_scaffold.py` covers the skeleton from file names, multi-disc sets, duplicate titles, the record id, and no overwrite.

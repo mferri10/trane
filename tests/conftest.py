@@ -5,6 +5,7 @@ import json
 import pytest
 from starlette.testclient import TestClient
 
+import trane.build as build
 import trane.check as check
 import trane.content as content
 import trane.covers as covers
@@ -101,6 +102,9 @@ def library(tmp_path, monkeypatch):
     monkeypatch.setattr(server, "EVIDENCE", tmp_path / "data" / "evidence")
     monkeypatch.setattr(evidence, "ML_PYTHON", tmp_path / "no-ml-venv" / "python")
     monkeypatch.setattr(covers, "COVERS", tmp_path / "data" / "covers")
+    # The bundle builds into tmp on the first `/content/` read. No stamp carries over from another test.
+    monkeypatch.setattr(build, "BUILD", tmp_path / "data" / "build")
+    monkeypatch.setattr(build, "_BUILT", {"out": None, "content": None, "overrides": None})
 
     def offline(url):
         raise AssertionError(f"network call in a test: {url}")

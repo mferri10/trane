@@ -403,12 +403,11 @@ def record_folder(record: dict, folders: list):
     return next((f for f in folders if matches(record, f)), None)
 
 
-def timeline() -> dict:
-    """Records by recording year, each with its state and its cousin, plus the eras and the intro."""
-    albums = load_albums()
+def records_index(albums: dict | None = None) -> list:
+    """Every record in time order, with its `state`, `folder`, `cousin` and `others`. All its fields, no cites."""
+    albums = load_albums() if albums is None else albums
     records = load_records()
     folders = music_folders()
-    heard = load_trace()["records"]
     cousins = {r["cousin_of"]: r["id"] for r in records if r["role"] == "avant" and r["cousin_of"]}
     others = {}
     for r in records:
@@ -422,17 +421,25 @@ def timeline() -> dict:
             r["state"] = "owned" if r["folder"] else "not_owned"
         r["cousin"] = r["cousin_of"] if r["role"] == "avant" else cousins.get(r["id"])
         r["others"] = others.get(r["id"], [])
-        r["heard"] = heard.get(r["id"])
     records.sort(key=lambda r: (r["year"], ROLES.index(r["role"]) if r["role"] in ROLES else 9, r["title"]))
-    sources = load_sources()
-    used = set()
-    for r in records:
-        r["refs"] = resolve_cites(record_texts(r), sources)[0]
-        r["essay_refs"] = resolve_cites([r["essay"]], sources)[0]
-        used.update(r["refs"], r["essay_refs"])
-    refs = {i: {"cite": citation(sources[i]), "href": sources[i]["url"]} for i in sorted(used)}
+    return records
+
+
+# What the timeline index carries per record and per era: ids, one-line fields, nothing longer.
+TIMELINE_RECORD = ("id", "title", "artist", "year", "role", "album", "cousin", "others", "state", "question", "pairing", "featured")
+TIMELINE_ERA = ("id", "from", "to", "title", "short")
+
+
+def timeline(albums: dict | None = None) -> dict:
+    """The board's index: every record and every era, one line each. No texts, no refs, no heard marks."""
+    records = [{k: r[k] for k in TIMELINE_RECORD} for r in records_index(albums)]
+    eras = [{k: e[k] for k in TIMELINE_ERA} for e in load_eras()]
+    return {"records": records, "eras": eras}
+
+
+def intro_text() -> str:
     intro = CONTENT / "intro.md"
-    return {"records": records, "eras": load_eras(), "intro": intro.read_text() if intro.exists() else "", "sources": refs}
+    return intro.read_text() if intro.exists() else ""
 
 
 def stop_id(record: dict, records: list):

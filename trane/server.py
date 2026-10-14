@@ -1,5 +1,6 @@
-"""Tiny Starlette app: JSON API over the content, audio streaming, static frontend.
+"""Tiny Starlette app: the content bundle, the live API (audio, covers, analysis, evidence, trace, edits, Ask), the app.
 
+The content itself is served from the bundle `trane.build` writes (`/content/`), never parsed at request time.
 A handler that reads the content tree is a plain `def`: Starlette runs it in its threadpool, so one parse never
 holds the event loop and requests run side by side. Only the Ask routes and the app shell stay `async def`.
 """
@@ -7,6 +8,7 @@ holds the event loop and requests run side by side. Only the Ask routes and the 
 import asyncio
 import contextlib
 import datetime
+import hashlib
 import json
 import os
 import time
@@ -20,27 +22,20 @@ from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from trane import content, covers
+from trane import build, content, covers
 from trane.ask import agent as ask_agent, index as ask_index
 from trane.analyze import OUT as ANALYSIS
 from trane.evidence.core import EVIDENCE, slim
 from trane.content import (
     MUSIC_ROOT,
     ROOT,
-    concept_uses,
-    literature_notes,
     load_albums,
-    load_literature,
     load_records,
-    load_threads,
     load_trace,
-    load_yaml,
     mark_heard,
     music_folders,
     record_folder,
     save_override,
-    stop_id,
-    timeline,
 )
 
 EDITABLE = {"t", "start", "anchor", "beatsPerBar"}
@@ -70,32 +65,21 @@ def _track(album, track_id):
     raise HTTPException(404)
 
 
-def library(request):
-    albums = [
-        {k: a[k] for k in ("id", "title", "artist", "year", "companion", "blurb", "record") if k in a}
-        | {"tracks": [{"id": t["id"], "title": t["title"]} for t in a["tracks"]]}
-        for a in load_albums().values()
-    ]
-    return JSONResponse(
-        {
-            "albums": albums,
-            "concepts": load_yaml("concepts.yaml"),
-            "pairings": load_yaml("pairings.yaml"),
-            "threads": load_threads(),
-        }
-    )
+def content_file(request):
+    """One file of the bundle. The bundle follows the content: a changed YAML rebuilds it before the read.
 
-
-def album(request):
-    a = _album(request.path_params["album"])
-    a.pop("allTracks", None)
-    a["literature"] = load_literature(a["id"])
-    records = load_records()
-    record = next((r for r in records if r["id"] == a["record"]), None)
-    a["stop"] = stop_id(record, records) if record else None
-    for t in a["tracks"]:
-        t["notes"] = sorted(t["notes"] + literature_notes(a["literature"], t["id"]), key=lambda n: (n.get("t", 0), n.get("kind") == "literature"))
-    return JSONResponse(a)
+    `Cache-Control: no-cache` makes every browser read a revalidation; the ETag turns most of them into a 304.
+    """
+    build.ensure()
+    f = (build.BUILD / request.path_params["path"]).resolve()
+    if not f.is_relative_to(build.BUILD.resolve()) or not f.is_file():
+        raise HTTPException(404)
+    st = f.stat()
+    etag = '"' + hashlib.md5(f"{st.st_mtime_ns}-{st.st_size}".encode(), usedforsecurity=False).hexdigest() + '"'
+    headers = {"Cache-Control": "no-cache", "ETag": etag}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return FileResponse(f, media_type="application/json", headers=headers)
 
 
 def analysis(request):
@@ -135,15 +119,13 @@ def _edit(params, body):
         raise HTTPException(404)
     fields = {k: float(v) for k, v in body.items() if k in EDITABLE}
     save_override(f"{a['id']}/{t['id']}/{item_id}", fields)
+    # The saved times show in the bundle at once: the record and stop files are rewritten in place.
+    build.ensure()
     return JSONResponse({"ok": True, "saved": fields})
 
 
 def owned(request):
     return JSONResponse({"folders": music_folders()})
-
-
-def timeline_(request):
-    return JSONResponse(timeline())
 
 
 def heard(request):
@@ -166,14 +148,6 @@ def heard(request):
 
 def trace(request):
     return JSONResponse(load_trace())
-
-
-def concept(request):
-    concepts = load_yaml("concepts.yaml", []) or []
-    c = next((x for x in concepts if x["id"] == request.path_params["concept"]), None)
-    if c is None:
-        raise HTTPException(404)
-    return JSONResponse({"concept": c} | concept_uses(c["id"]))
 
 
 def cover(request):
@@ -289,7 +263,10 @@ async def index(request):
 
 @contextlib.asynccontextmanager
 async def lifespan(app):
+    # Parse everything once, then make sure the bundle is there and current: a deploy that forgot the build step
+    # costs a couple of seconds here, not a 404 at `/content/`.
     await run_in_threadpool(content.warm)
+    await run_in_threadpool(build.ensure)
     yield
 
 
@@ -299,18 +276,15 @@ app = Starlette(
     lifespan=lifespan,
     middleware=[Middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)],
     routes=[
-        Route("/api/library", library),
-        Route("/api/album/{album}", album),
+        Route("/content/{path:path}", content_file),
         Route("/api/analysis/{album}/{track}", analysis),
         Route("/api/evidence/{album}/{track}", evidence),
         Route("/api/edit/{album}/{track}/{item}", edit, methods=["POST"]),
         Route("/api/owned", owned),
-        Route("/api/timeline", timeline_),
         Route("/api/cover/{record}", cover),
         Route("/api/heard/{album}", heard, methods=["POST"]),
         Route("/api/heard/{album}/{track}", heard, methods=["POST"]),
         Route("/api/trace", trace),
-        Route("/api/concept/{concept}", concept),
         Route("/api/ask", ask, methods=["POST"]),
         Route("/api/ask/{run}", ask_stream),
         Route("/audio/{album}/{track}", audio),
