@@ -137,3 +137,60 @@ def test_span_override_by_id_before_inheritance():
 def test_form_spans_do_not_touch_the_input():
     content.form_spans(SPANS)
     assert "end" not in SPANS[0] and "kind" not in SPANS[0]
+
+
+def test_cache_returns_a_copy_until_the_file_changes(library):
+    first = content.load_yaml("concepts.yaml")
+    second = content.load_yaml("concepts.yaml")
+    assert first == second and first is not second
+    first[0]["name"] = "scribbled"
+    assert content.load_yaml("concepts.yaml")[0]["name"] == "The chorus"
+    path = library / "content" / "concepts.yaml"
+    path.write_text("- {id: chorus, name: Renamed}\n")
+    assert content.load_yaml("concepts.yaml") == [{"id": "chorus", "name": "Renamed"}]
+
+
+def test_albums_cache_sees_new_file_and_override_save(library):
+    assert list(content.load_albums()) == ["alpha", "beta"]
+    (library / "content" / "albums" / "gamma.yaml").write_text("title: Gamma\nartist: T\nyear: 1970\ndir: x\ntracks: [{title: One, file: a.mp3}]\n")
+    assert list(content.load_albums()) == ["alpha", "beta", "gamma"]
+    assert content.load_albums()["alpha"]["tracks"][0]["notes"][0]["edited"] is False
+    content.save_override("alpha/side-one/early", {"t": 7.0})
+    note = content.load_albums()["alpha"]["tracks"][0]["notes"][0]
+    assert note["t"] == 7.0 and note["edited"] is True
+
+
+def test_c_loader_and_pure_loader_agree(library):
+    import yaml
+
+    text = (library / "content" / "albums" / "alpha.yaml").read_text()
+    assert content.LOADER is getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    assert yaml.load(text, Loader=yaml.CSafeLoader) == yaml.load(text, Loader=yaml.SafeLoader) == content.parse_yaml(text)
+
+
+def test_warm_fills_the_cache(library):
+    content.forget()
+    content.warm()
+    keys = {k[0] for k in content._CACHE}
+    assert {"albums", "yaml"} <= keys
+
+
+def test_settled_file_is_parsed_once_and_a_fresh_one_every_time(library, monkeypatch):
+    import os
+    import time
+
+    calls = []
+    real = content.parse_yaml
+    monkeypatch.setattr(content, "parse_yaml", lambda text: calls.append(1) or real(text))
+    path = library / "content" / "concepts.yaml"
+    content.load_yaml("concepts.yaml")
+    content.load_yaml("concepts.yaml")
+    assert len(calls) == 2  # just written: the file clock may not have moved yet
+    old = time.time() - 10
+    os.utime(path, (old, old))
+    content.load_yaml("concepts.yaml")
+    content.load_yaml("concepts.yaml")
+    assert len(calls) == 3  # settled: one parse, then hits
+    path.write_text("- {id: chorus, name: Renamed}\n")
+    assert content.load_yaml("concepts.yaml")[0]["name"] == "Renamed"
+    assert len(calls) == 4

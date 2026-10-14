@@ -1,8 +1,17 @@
-"""Load authored content (YAML) and merge in edits made from the browser."""
+"""Load authored content (YAML) and merge in edits made from the browser.
 
+Every loader keeps its parsed result in one in-process cache, keyed by the file's resolved path and stamped with
+its mtime and size. A changed file shows on the next call; no restart. A loader hands out a deep copy, because
+callers write into the records. One lock guards the cache: two threads never parse the same file at once.
+"""
+
+import copy
+import functools
 import json
 import os
 import re
+import threading
+import time
 import unicodedata
 from pathlib import Path
 
@@ -14,24 +23,71 @@ OVERRIDES = ROOT / "data" / "overrides.json"
 TRACE = ROOT / "data" / "trace.json"
 MUSIC_ROOT = Path(os.environ.get("TRANE_MUSIC", "/mnt/media1/Music"))
 
+# libyaml parses the same files six times faster than the pure-Python loader. Both return equal dicts.
+LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+_CACHE: dict = {}  # key -> (stamp, value)
+_LOCK = threading.RLock()  # re-entrant: load_albums() builds through load_records() and load_overrides()
+_WRITE = threading.Lock()  # one read-modify-write of a data file at a time
+FRESH_NS = 100_000_000  # 0.1 s
+
+
+def _stamp(path: Path):
+    """What a file is now: (mtime, size), or None when it does not exist.
+
+    File clocks tick every few milliseconds. A file written twice inside one tick, at the same size, has one stamp.
+    So a file younger than FRESH_NS gets a stamp that never matches: it is parsed again until it settles.
+    """
+    try:
+        st = path.stat()
+    except FileNotFoundError:
+        return None
+    if time.time_ns() - st.st_mtime_ns < FRESH_NS:
+        return st.st_mtime_ns, st.st_size, time.monotonic_ns()
+    return st.st_mtime_ns, st.st_size
+
+
+def _cached(key, stamp, build):
+    """A deep copy of `build()`, kept while `stamp` stays the same."""
+    with _LOCK:
+        hit = _CACHE.get(key)
+        if hit is None or hit[0] != stamp:
+            hit = (stamp, build())
+            _CACHE[key] = hit
+        return copy.deepcopy(hit[1])
+
+
+def forget() -> None:
+    """Drop every cached result. The in-process writers call it: a write and a read can share one mtime tick."""
+    with _LOCK:
+        _CACHE.clear()
+
+
+def parse_yaml(text: str):
+    return yaml.load(text, Loader=LOADER)
+
 
 def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
 def load_overrides() -> dict:
-    if OVERRIDES.exists():
-        return json.loads(OVERRIDES.read_text())
-    return {}
+    path = OVERRIDES.resolve()
+    stamp = _stamp(path)
+    if stamp is None:
+        return {}
+    return _cached(("overrides", path), stamp, lambda: json.loads(path.read_text()))
 
 
 def save_override(key: str, fields: dict) -> None:
-    data = load_overrides()
-    data.setdefault(key, {}).update(fields)
-    OVERRIDES.parent.mkdir(parents=True, exist_ok=True)
-    tmp = OVERRIDES.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
-    tmp.replace(OVERRIDES)
+    with _WRITE:
+        data = load_overrides()
+        data.setdefault(key, {}).update(fields)
+        OVERRIDES.parent.mkdir(parents=True, exist_ok=True)
+        tmp = OVERRIDES.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
+        tmp.replace(OVERRIDES)
+        forget()
 
 
 def load_trace() -> dict:
@@ -49,17 +105,18 @@ def load_trace() -> dict:
 
 def mark_heard(record_id: str | None, day: str, track_key: str | None = None) -> dict:
     """Mark a record and a track as heard on `day`. Each keeps its first date."""
-    data = load_trace()
-    changed = False
-    for part, key in (("records", record_id), ("tracks", track_key)):
-        if key and key not in data[part]:
-            data[part][key] = day
-            changed = True
-    if changed:
-        TRACE.parent.mkdir(parents=True, exist_ok=True)
-        tmp = TRACE.with_suffix(".tmp")
-        tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
-        tmp.replace(TRACE)
+    with _WRITE:
+        data = load_trace()
+        changed = False
+        for part, key in (("records", record_id), ("tracks", track_key)):
+            if key and key not in data[part]:
+                data[part][key] = day
+                changed = True
+        if changed:
+            TRACE.parent.mkdir(parents=True, exist_ok=True)
+            tmp = TRACE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
+            tmp.replace(TRACE)
     return data
 
 
@@ -112,10 +169,22 @@ def form_spans(form, overrides: dict | None = None, prefix: str = "") -> list:
 
 
 def load_albums() -> dict:
+    """Every album, prepared: ids, defaults, overrides applied, form spans, records attached.
+
+    The cache stamp covers every album file, the overrides and records.yaml, so a new album file, an Edit-mode
+    save and a records edit all show on the next call.
+    """
+    folder = (CONTENT / "albums").resolve()
+    paths = sorted(folder.glob("*.yaml"))
+    stamp = (tuple((p.name, _stamp(p)) for p in paths), _stamp(OVERRIDES.resolve()), _stamp((CONTENT / "records.yaml").resolve()))
+    return _cached(("albums", folder), stamp, lambda: _build_albums(paths))
+
+
+def _build_albums(paths: list) -> dict:
     overrides = load_overrides()
     albums = {}
-    for path in sorted((CONTENT / "albums").glob("*.yaml")):
-        album = yaml.safe_load(path.read_text())
+    for path in paths:
+        album = parse_yaml(path.read_text())
         album["id"] = path.stem
         album.setdefault("companion", False)
         album.setdefault("status", "draft")
@@ -145,10 +214,11 @@ _MISSING = object()
 
 
 def load_yaml(name: str, default=_MISSING):
-    path = CONTENT / name
-    if default is not _MISSING and not path.exists():
+    path = (CONTENT / name).resolve()
+    stamp = _stamp(path)
+    if default is not _MISSING and stamp is None:
         return default
-    return yaml.safe_load(path.read_text())
+    return _cached(("yaml", path), stamp, lambda: parse_yaml(path.read_text()))
 
 
 ROLES = ("classic", "avant", "also")
@@ -156,8 +226,12 @@ RECORD_TEXT = ("question", "history", "reception", "importance", "relation", "es
 RECORD_LISTS = ("personnel", "also_hear", "links", "returns", "match")
 
 
+@functools.lru_cache(maxsize=4096)
 def norm(s: str) -> str:
-    """Lower case, no accents, `_` and `-` as spaces. Folder names and match terms meet here."""
+    """Lower case, no accents, `_` and `-` as spaces. Folder names and match terms meet here.
+
+    Memoized: the timeline matches every record against every library folder (455 folders on the shelf).
+    """
     s = unicodedata.normalize("NFD", s.lower())
     s = "".join(c for c in s if not unicodedata.combining(c))
     return re.sub(r"[_\-]+", " ", s)
@@ -281,6 +355,12 @@ def load_literature(album_id: str) -> list:
     """Excerpts in content/literature/<album>.yaml, each with its citation and link out."""
     if album_id in LITERATURE_EXTRA:
         return []
+    path = (CONTENT / "literature" / f"{album_id}.yaml").resolve()
+    stamp = (_stamp(path), _stamp((CONTENT / "sources.yaml").resolve()))
+    return _cached(("literature", path), stamp, lambda: _build_literature(album_id))
+
+
+def _build_literature(album_id: str) -> list:
     excerpts = load_yaml(f"literature/{album_id}.yaml", []) or []
     sources = load_sources()
     for e in excerpts:
@@ -314,7 +394,9 @@ def literature_notes(excerpts: list, track_id: str) -> list:
 
 
 def music_folders() -> list:
-    return sorted(p.name for p in MUSIC_ROOT.iterdir() if p.is_dir())
+    """The folder names on the shelf. Cached on the root's own mtime: it changes when a folder comes or goes."""
+    root = MUSIC_ROOT.resolve()
+    return _cached(("folders", root), _stamp(root), lambda: sorted(p.name for p in root.iterdir() if p.is_dir()))
 
 
 def record_folder(record: dict, folders: list):
@@ -394,3 +476,14 @@ def concept_uses(concept_id: str) -> dict:
             if concept_id in e["concepts"]:
                 excerpts.append(head | {"trackTitle": titles.get(e["track"], "")} | e)
     return {"notes": notes, "excerpts": excerpts}
+
+
+def warm() -> None:
+    """Parse everything once, so the first request after a start is as fast as the rest."""
+    for album_id in load_albums():
+        load_literature(album_id)
+    load_sources()
+    load_eras()
+    load_threads()
+    load_yaml("concepts.yaml", [])
+    load_yaml("pairings.yaml", [])

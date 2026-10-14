@@ -179,3 +179,38 @@ def test_missing_build_is_503(client, monkeypatch, tmp_path, path):
     r = client.get(path)
     assert r.status_code == 503
     assert "npm run build" in r.text
+
+
+BLURB = "x" * 3000
+
+
+def test_api_json_is_gzipped(client, library):
+    alpha = library / "content" / "albums" / "alpha.yaml"
+    alpha.write_text(alpha.read_text().replace("blurb: The first album.", f"blurb: {BLURB}"))
+    r = client.get("/api/library", headers={"Accept-Encoding": "gzip"})
+    assert r.status_code == 200
+    assert r.headers["content-encoding"] == "gzip"
+    assert r.json()["albums"][0]["blurb"] == BLURB
+    plain = client.get("/api/library", headers={"Accept-Encoding": "identity"})
+    assert "content-encoding" not in plain.headers
+
+
+def test_audio_is_not_gzipped(client, library):
+    (library / "music" / "Tester__1960__Alpha" / "01 side one.mp3").write_bytes(b"ID3" + b"\0" * 4000)
+    r = client.get("/audio/alpha/side-one", headers={"Accept-Encoding": "gzip"})
+    assert r.status_code == 200
+    assert "content-encoding" not in r.headers
+    assert len(r.content) == 4003
+
+
+def test_ask_stream_is_not_gzipped(client, monkeypatch):
+    import asyncio
+
+    live = {"events": [{"type": "step", "text": "y" * 2000}], "done": True, "wake": asyncio.Event(), "at": 0}
+    monkeypatch.setitem(server.ASK_RUNS, "fake", live)
+    with client.stream("GET", "/api/ask/fake", headers={"Accept-Encoding": "gzip"}) as r:
+        assert r.status_code == 200
+        assert r.headers["content-type"].startswith("text/event-stream")
+        assert "content-encoding" not in r.headers
+        body = b"".join(r.iter_bytes())
+    assert body.endswith(b"event: end\ndata: {}\n\n")

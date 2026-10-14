@@ -8,7 +8,7 @@ It shows annotations in time with the music. The phone is the primary screen.
 - One Python process serves everything. It is a Starlette app run by uvicorn.
 - A systemd user service (`trane.service`) runs it from this checkout. The checkout is production.
 - The default port is 7070. The tailnet URL is `http://jellyfin:7070`.
-- There is no database, no container, and no build step.
+- There is no database and no container. The only build is the Angular app's (`cd app && npm run build`).
 
 Environment variables:
 
@@ -23,8 +23,8 @@ Environment variables:
 
 | Path | Role |
 |---|---|
-| `trane/server.py` | HTTP routes: JSON API, audio streaming, static files |
-| `trane/content.py` | Loads the YAML content. Merges browser edits from `data/overrides.json` |
+| `trane/server.py` | HTTP routes: JSON API, audio streaming, the app shell. Content handlers run in the threadpool; JSON goes out gzipped. See Request path |
+| `trane/content.py` | Loads the YAML content through one mtime-stamped cache. Merges browser edits from `data/overrides.json` |
 | `trane/analyze.py` | Packs the evidence stages `beats` and `curves` into the analysis JSON the browser draws. One file per track |
 | `trane/evidence/` | The evidence stages, their cache and the batch CLI. See Evidence |
 | `trane/listen.py` | The text digest and picture sheets the model reads before it writes a note. See Evidence |
@@ -62,7 +62,7 @@ Environment variables:
 1. An author runs `uv run python -m trane.scaffold <folder>`. It writes `content/albums/<id>.yaml` from the folder and its audio tags, and never overwrites a file. `--stdout` prints instead. The author keeps only the tracks to annotate.
 2. `uv run python -m trane.analyze` reads each track's audio. It writes `data/analysis/<album>/<track>.json`. `uv run python -m trane.evidence` writes the fuller evidence the model reads (see Evidence).
 3. `uv run python -m trane.check` validates the content. It prints one line per problem and exits 1 if there is any.
-4. The server reads the YAML on every request. A content change needs no restart.
+4. The server parses each YAML file once and keeps the result in memory. It checks the file's mtime and size on every request, so a content change shows on the next request. No restart.
 5. `content.load_albums()` applies `data/overrides.json` on top of the YAML. An overridden item carries `edited: true`.
 6. The browser fetches the library, the album, and the track analysis. It draws the views from that JSON.
 7. In Edit mode, the browser posts timing changes. The server writes them to `data/overrides.json`.
@@ -149,6 +149,45 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`. Overrides ap
 | any other path | A file of the build (`app/dist/browser/<path>`) when one exists, else `index.html` with `Cache-Control: no-cache`, so the hash router gets every route and a new build is picked up on the next load. 503 with a one-line message when the build is missing |
 
 The edit endpoint has no authentication. Access control is the tailnet.
+
+## Request path
+
+Three facts decide how fast a request answers.
+
+**The content cache.** `content.py` keeps every parsed file in one in-process dict, `_CACHE`, keyed by the file's resolved path and stamped with its mtime and size. `load_yaml`, `load_overrides`, `load_literature`, `music_folders` and `load_albums` go through it (`load_albums` stamps every album file, `records.yaml` and the overrides together). A loader hands out a deep copy (4 ms for the whole album tree), because `timeline()` and the handlers write into the records. One re-entrant lock guards the cache: two threads never parse the same file at once. YAML parses with `yaml.CSafeLoader` (libyaml), six times faster than the pure-Python loader; `SafeLoader` is the fallback. A file younger than 0.1 s never counts as a hit: file clocks tick every few milliseconds, so two writes of the same size inside one tick would share a stamp. The in-process writers (`save_override`, `mark_heard`) hold a write lock and `save_override` drops the whole cache. `warm()` parses everything once at startup (the app's lifespan), so the first request after a restart is as fast as the rest.
+
+**The threadpool.** Every handler that reads the content tree is a plain `def`. Starlette runs it in its threadpool, so a parse never holds the event loop and requests run side by side. `edit` reads its body on the loop and does the rest in the pool. Only the Ask routes and the app shell stay `async def`.
+
+**Compression.** `GZipMiddleware(minimum_size=1024, compresslevel=6)` wraps the app. Starlette skips audio, images and the Ask event stream by content type. The timeline goes from 172 KB to 56 KB on the wire.
+
+`scripts/perf.mjs` measures a running server: `node scripts/perf.mjs [base-url] [--api-only]` (Playwright from the npx cache, see the deploy notes). It prints the warm latency and the wire bytes of every API call, three sets of parallel calls, the app's routes on a phone with a cold cache, the desktop index's covers and the seek latency. Measured on localhost, trane-a49, before (953faa3) and after:
+
+| Call, warm | before ms | after ms | wire KB before → after |
+|---|---:|---:|---|
+| `/api/library` | 758 | 13 | 66 → 22 |
+| `/api/timeline` | 902 | 30 | 172 → 56 |
+| `/api/album/kind-of-blue` | 868 | 13 | 98 → 24 |
+| `/api/evidence/kind-of-blue/so-what` | 718 | 28 | 112 → 22 |
+| `/api/concept/chorus` | 2465 | 15 | 67 → 14 |
+| `/api/cover/kind-of-blue` | 768 | 7 | 62 → 62 |
+| `/audio` range request, 1 KB | 712 | 14 | 1 → 1 |
+
+| Parallel calls | before ms | after ms |
+|---|---:|---:|
+| six, the shape of a stop page | 6606 | 91 |
+| eighteen, three stop pages | 19684 | 312 |
+| 33 covers | 25837 | 312 |
+
+| Route on a phone, cold | content before → after ms | network idle before → after ms |
+|---|---|---|
+| `#/` | 1786 → 171 | 17860 → 873 |
+| `#/stop/kind-of-blue` | 1778 → 160 | 2289 → 673 |
+| `#/album/kind-of-blue` | 1778 → 158 | 2288 → 669 |
+| `#/album/kind-of-blue/so-what` | 2487 → 161 | 2964 → 633 |
+| `#/concept/chorus` | 846 → 121 | 3797 → 637 |
+| `#/thread/who-keeps-time` | 848 → 116 | 1312 → 585 |
+
+The desktop index's 21 visible covers all answer by 327 ms (before: 25 s for the lot). A seek to an unbuffered point moves the music in 225 ms (before: 2571 ms). The bytes per route did not drop much: the app bundles and the covers dominate; the content bundle and the wire steps of plan trane-p4 address them.
 
 `heard` is the record's date in `data/trace.json`, or null. The player posts `POST /api/heard/<album>/<track>` when a full track ends. A clip never counts. The trace is a plain mark, never a count (`docs/pedagogy.md`, rule 11). A trace file from before tracks were kept is a flat map of record ids. It loads as `records`, and the next mark writes the new shape.
 
@@ -385,6 +424,7 @@ Until the board (trane-a45), the panel (trane-a46) and the landing (trane-a47) l
 - YAML change: no restart. `app/` change: `cd app && npm run build`, no restart.
 - Logs: `journalctl --user -u trane`.
 - A second instance for testing: `TRANE_PORT=<free port> uv run python -m trane.server`.
+- Speed: `node scripts/perf.mjs http://localhost:<port>` prints the tables of the Request path section for a running server.
 - After a harvest adds or changes texts in `data/sources/`: `uv run python -m trane.ask index`. No restart.
 
 ## Tests
@@ -396,8 +436,8 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - The fixture replaces `covers._get`, so a test that reaches the network fails. Cover tests fake it.
 - No test reads the real `content/`, `data/` or the music library. The `dist` fixture writes a fake build into `tmp_path` and points `server.DIST` at it; no test needs `ng build`.
 - The frontend has its own specs: `cd app && npm test` runs Vitest over the pure modules (`core/viz.ts`, `core/md.ts`, `core/roll.ts`). No component tests; the phone smoke in the deploy notes covers the shell.
-- `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag and the atomic save.
-- `test_server.py` covers every route (with the threads in the library, the album's `stop` and the concept payload), the 404 paths, the audio types, the provenance pass-through, the editable-field filter of `POST /api/edit`, and the app: the index fallback, a built file, a path outside the build, the missing build.
+- `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag, the atomic save, and the cache: a copy per call, invalidation on a changed file, a new album file and an override save, libyaml and the pure loader agree, a settled file parses once while a fresh one parses every time, `warm()`.
+- `test_server.py` covers every route (with the threads in the library, the album's `stop` and the concept payload), the 404 paths, the audio types, the provenance pass-through, the editable-field filter of `POST /api/edit`, gzip on the JSON API and none on audio or the Ask stream, and the app: the index fallback, a built file, a path outside the build, the missing build.
 - `test_timeline.py` covers the records and eras loaders, the intro, folder matching, states, cousins, the sort order, the trace (records, tracks, the old flat file, the track route), the citation reader and resolver, and the references in the timeline payload.
 - `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.

@@ -1,6 +1,11 @@
-"""Tiny Starlette app: JSON API over the content, audio streaming, static frontend."""
+"""Tiny Starlette app: JSON API over the content, audio streaming, static frontend.
+
+A handler that reads the content tree is a plain `def`: Starlette runs it in its threadpool, so one parse never
+holds the event loop and requests run side by side. Only the Ask routes and the app shell stay `async def`.
+"""
 
 import asyncio
+import contextlib
 import datetime
 import json
 import os
@@ -10,10 +15,12 @@ import uuid
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
+from starlette.middleware import Middleware
+from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from trane import covers
+from trane import content, covers
 from trane.ask import agent as ask_agent, index as ask_index
 from trane.analyze import OUT as ANALYSIS
 from trane.evidence.core import EVIDENCE, slim
@@ -63,7 +70,7 @@ def _track(album, track_id):
     raise HTTPException(404)
 
 
-async def library(request):
+def library(request):
     albums = [
         {k: a[k] for k in ("id", "title", "artist", "year", "companion", "blurb", "record") if k in a}
         | {"tracks": [{"id": t["id"], "title": t["title"]} for t in a["tracks"]]}
@@ -79,7 +86,7 @@ async def library(request):
     )
 
 
-async def album(request):
+def album(request):
     a = _album(request.path_params["album"])
     a.pop("allTracks", None)
     a["literature"] = load_literature(a["id"])
@@ -91,14 +98,14 @@ async def album(request):
     return JSONResponse(a)
 
 
-async def analysis(request):
+def analysis(request):
     p = ANALYSIS / request.path_params["album"] / f"{request.path_params['track']}.json"
     if not p.exists():
         raise HTTPException(404, "not analyzed yet — run `uv run python -m trane.analyze`")
     return FileResponse(p, media_type="application/json")
 
 
-async def evidence(request):
+def evidence(request):
     a = _album(request.path_params["album"])
     t = _track(a, request.path_params["track"])
     data = slim(EVIDENCE / a["id"] / t["id"])
@@ -107,7 +114,7 @@ async def evidence(request):
     return JSONResponse(data)
 
 
-async def audio(request):
+def audio(request):
     a = _album(request.path_params["album"])
     t = _track(a, request.path_params["track"])
     path = MUSIC_ROOT / a["dir"] / t["file"]
@@ -116,9 +123,13 @@ async def audio(request):
 
 async def edit(request):
     body = await request.json()
-    a = _album(request.path_params["album"])
-    t = _track(a, request.path_params["track"])
-    item_id = request.path_params["item"]
+    return await run_in_threadpool(_edit, request.path_params, body)
+
+
+def _edit(params, body):
+    a = _album(params["album"])
+    t = _track(a, params["track"])
+    item_id = params["item"]
     items = t["notes"] + t["sections"] + t["form"]
     if not any(i["id"] == item_id for i in items):
         raise HTTPException(404)
@@ -127,15 +138,15 @@ async def edit(request):
     return JSONResponse({"ok": True, "saved": fields})
 
 
-async def owned(request):
+def owned(request):
     return JSONResponse({"folders": music_folders()})
 
 
-async def timeline_(request):
+def timeline_(request):
     return JSONResponse(timeline())
 
 
-async def heard(request):
+def heard(request):
     """The player calls this when a full track ends. It marks the track and its album's record. The trace keeps the first date.
 
     The path without a track marks the record only. A browser that still runs an older page posts it.
@@ -153,11 +164,11 @@ async def heard(request):
                          "track": key, "trackHeard": data["tracks"].get(key) if key else None})
 
 
-async def trace(request):
+def trace(request):
     return JSONResponse(load_trace())
 
 
-async def concept(request):
+def concept(request):
     concepts = load_yaml("concepts.yaml", []) or []
     c = next((x for x in concepts if x["id"] == request.path_params["concept"]), None)
     if c is None:
@@ -165,7 +176,7 @@ async def concept(request):
     return JSONResponse({"concept": c} | concept_uses(c["id"]))
 
 
-async def cover(request):
+def cover(request):
     record = next((r for r in load_records() if r["id"] == request.path_params["record"]), None)
     if record is None:
         raise HTTPException(404)
@@ -175,7 +186,7 @@ async def cover(request):
     else:
         name = record_folder(record, music_folders())
         folder = MUSIC_ROOT / name if name else None
-    found = await run_in_threadpool(covers.cover, record, folder)
+    found = covers.cover(record, folder)
     if found is None:
         return Response(covers.placeholder(record), media_type="image/svg+xml", headers={"Cache-Control": "no-cache"})
     data, kind = found
@@ -276,7 +287,17 @@ async def index(request):
     return FileResponse(page, headers={"Cache-Control": "no-cache"})
 
 
+@contextlib.asynccontextmanager
+async def lifespan(app):
+    await run_in_threadpool(content.warm)
+    yield
+
+
+# Responses of 1 KB and more go out gzipped. Starlette skips audio, images and the Ask event stream by itself.
+# Level 6 packs the timeline as tightly as level 9 in two thirds of the time.
 app = Starlette(
+    lifespan=lifespan,
+    middleware=[Middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)],
     routes=[
         Route("/api/library", library),
         Route("/api/album/{album}", album),
