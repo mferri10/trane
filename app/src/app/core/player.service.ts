@@ -1,0 +1,307 @@
+// The one player. It owns the only <audio> element, the Media Session, the click track
+// and the now-playing state, as signals. Views ask it to play; they never create their own Audio.
+
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { DataService } from './data.service';
+import { GRID_KINDS, gridPos, spanAt, spanBars, type GridSpan } from './viz';
+import { key, store, upperBound } from './util';
+import type { Album, Span, Track } from './types';
+
+export interface Clip { key: string; start: number; end: number; label: string }
+
+/** A request to play: a track, from `at` or from the clip's start. `queue` holds clips still to play after. */
+export interface PlayReq {
+  album: string;
+  track: string;
+  at?: number | null;
+  clip?: Clip | null;
+  queue?: PlayReq[];
+  from?: string | null;
+}
+
+interface Grid { spans: Span[]; grids: GridSpan[]; beats: number[]; downbeats: number[]; meter: number | null }
+
+const src = (albumId: string, trackId: string) => `/audio/${albumId}/${trackId}`;
+
+@Injectable({ providedIn: 'root' })
+export class PlayerService {
+  private readonly data = inject(DataService);
+  private readonly audio = new Audio();
+
+  readonly album = signal<string | null>(null);
+  readonly track = signal<string | null>(null);
+  readonly a = signal<Album | null>(null);
+  readonly t = signal<Track | null>(null);
+  readonly clip = signal<Clip | null>(null);
+  /** "<album>/<track>" when the player moved on from that track by itself or by a track button, so the
+   * track view of that track can follow. Any other load clears it. */
+  readonly from = signal<string | null>(null);
+  readonly time = signal(0);
+  readonly duration = signal(0);
+  readonly paused = signal(true);
+  readonly clickOn = signal(store.get('trane-click') === '1');
+  readonly loaded = computed(() => (this.album() && this.track() ? key(this.album()!, this.track()!) : null));
+
+  private queue: PlayReq[] = [];
+  private positions: Record<string, number> = {};
+  private lastSave = 0;
+  private grid: Grid | null = null;
+  private lastPos: string | null = null;
+  private audioCtx: AudioContext | null = null;
+
+  constructor() {
+    const au = this.audio;
+    au.preload = 'metadata';
+    // In the document, so devtools and smokes can read it. No controls: nothing shows.
+    au.hidden = true;
+    document.body.appendChild(au);
+    try { this.positions = JSON.parse(store.get('trane-pos') || '{}') || {}; } catch { /* fresh */ }
+    au.addEventListener('play', () => { this.paused.set(false); this.setPlaybackState(); });
+    au.addEventListener('pause', () => { this.savePos(true); this.paused.set(true); this.setPlaybackState(); });
+    au.addEventListener('timeupdate', () => { this.savePos(false); if (au.paused) this.time.set(au.currentTime); });
+    au.addEventListener('seeking', () => { this.lastPos = null; this.time.set(au.currentTime); });
+    au.addEventListener('loadedmetadata', () => this.duration.set(au.duration || this.t()?.duration || 0));
+    au.addEventListener('durationchange', () => this.duration.set(au.duration || this.t()?.duration || 0));
+    au.addEventListener('ended', () => { this.savePos(true); this.markHeard(); this.next(); });
+    requestAnimationFrame(this.frame);
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.setActionHandler('play', () => this.play());
+      navigator.mediaSession.setActionHandler('pause', () => this.pause());
+      // The lock screen moves by track, through the album.
+      navigator.mediaSession.setActionHandler('previoustrack', () => this.prevTrack());
+      navigator.mediaSession.setActionHandler('nexttrack', () => this.nextTrack());
+      try { navigator.mediaSession.setActionHandler('seekto', (d) => this.seek(d.seekTime ?? 0)); } catch { /* unsupported */ }
+    }
+  }
+
+  isLoaded(albumId: string, trackId: string): boolean { return this.album() === albumId && this.track() === trackId; }
+
+  /* ---------------- resume ---------------- */
+
+  private savePos(force: boolean): void {
+    const albumId = this.album(), trackId = this.track();
+    if (!trackId || !albumId || (!force && Date.now() - this.lastSave < 2000)) return;
+    this.lastSave = Date.now();
+    const d = this.audio.duration || this.t()?.duration || 0;
+    const t = this.audio.currentTime;
+    this.positions[key(albumId, trackId)] = d && t > d - 5 ? 0 : Math.round(t * 10) / 10;
+    store.set('trane-pos', JSON.stringify(this.positions));
+    store.set('trane-last', key(albumId, trackId));
+  }
+
+  /** Last saved position of a track, in seconds. 0 when none. */
+  savedPos(albumId: string, trackId: string): number { return this.positions[key(albumId, trackId)] || 0; }
+
+  /* ---------------- click track ---------------- */
+
+  blip(accent: boolean): void {
+    this.audioCtx ??= new AudioContext();
+    const c = this.audioCtx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+    o.frequency.value = accent ? 1760 : 1175;
+    g.gain.setValueAtTime(accent ? 0.35 : 0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o.connect(g).connect(c.destination);
+    o.start(t);
+    o.stop(t + 0.07);
+  }
+
+  setClick(on: boolean): void {
+    this.clickOn.set(on);
+    store.set('trane-click', on ? '1' : '0');
+    if (on) this.blip(true);
+  }
+
+  /** Recompute bar starts after Edit mode moves a span's anchor or beats per bar. The spans are the album's
+   * own objects, so the edit is already in them. */
+  regrid(): void {
+    if (this.grid) this.grid.grids = spanBars(this.grid.spans, this.grid.beats, this.grid.downbeats, this.grid.meter);
+    this.lastPos = null;
+  }
+
+  private async loadGrid(albumId: string, trackId: string, t: Track): Promise<void> {
+    this.grid = null;
+    if (!t.form?.length) return;
+    try {
+      const an = await this.data.analysis(albumId, trackId);
+      if (this.isLoaded(albumId, trackId)) {
+        this.grid = { spans: t.form, grids: [], beats: an.beats, downbeats: an.downbeats ?? [], meter: an.meter ?? null };
+        this.regrid();
+      }
+    } catch { /* no analysis: no click */ }
+  }
+
+  /** Where the click is at time t: "<span>:<bar>:<beat>" with an accent on bar 1, a plain beat in a break, or
+   * null (before the form, free time, rubato). */
+  private clickAt(t: number): { key: string; accent: boolean } | null {
+    const grid = this.grid!;
+    const s = spanAt(grid.spans, t);
+    if (!s || t < s.start) return null;
+    if (GRID_KINDS.includes(s.kind)) {
+      const g = grid.grids.find((x) => x.span === s);
+      const pos = g && gridPos(g.starts, s, t);
+      return pos ? { key: `${s.id}:${pos.bar}:${pos.beat}`, accent: pos.beat === 0 } : null;
+    }
+    if (s.kind === 'break') return { key: `${s.id}:${upperBound(grid.beats, t)}`, accent: false };
+    return null;
+  }
+
+  /* ---------------- loading and playing ---------------- */
+
+  private async load(albumId: string, trackId: string, at: number | null): Promise<void> {
+    const au = this.audio;
+    const same = this.isLoaded(albumId, trackId) && au.src.endsWith(src(albumId, trackId));
+    if (!same) {
+      this.savePos(true);
+      const a = await this.data.album(albumId);
+      const t = a.tracks.find((x) => x.id === trackId);
+      if (!t) return;
+      this.album.set(albumId); this.track.set(trackId); this.a.set(a); this.t.set(t);
+      this.duration.set(t.duration || 0);
+      au.src = src(albumId, trackId);
+      this.lastPos = null;
+      void this.loadGrid(albumId, trackId, t);
+      this.setMeta();
+      store.set('trane-last', key(albumId, trackId));
+    }
+    if (at != null) {
+      if (au.readyState >= 1) au.currentTime = at;
+      else await new Promise<void>((res) => {
+        au.addEventListener('loadedmetadata', () => { au.currentTime = at; res(); }, { once: true });
+        au.addEventListener('error', () => res(), { once: true });
+      });
+      this.time.set(at);
+    }
+  }
+
+  /**
+   * Play a track. With no request, resume what is loaded.
+   * A clip plays from its start and stops at its end. Without a clip, the full track plays.
+   */
+  async play(opts?: PlayReq): Promise<void> {
+    if (opts?.album) {
+      this.from.set(opts.from || null);
+      this.clip.set(opts.clip || null);
+      this.queue = opts.queue || [];
+      await this.load(opts.album, opts.track, opts.at ?? opts.clip?.start ?? null);
+    }
+    if (!this.track()) return;
+    this.audio.play().catch(() => { /* blocked autoplay */ });
+  }
+
+  /** Play clips one after another. */
+  chain(items: PlayReq[]): Promise<void> {
+    const [first, ...rest] = items;
+    return this.play({ ...first, queue: rest });
+  }
+
+  pause(): void { this.audio.pause(); }
+  toggle(): void { this.audio.paused ? void this.play() : this.pause(); }
+  stop(): void { this.queue = []; this.audio.pause(); }
+
+  /** Seek within the loaded track. The clip, if any, stays. */
+  seek(t: number): void {
+    if (!this.track()) return;
+    const au = this.audio;
+    au.currentTime = Math.max(0, Math.min((au.duration || Infinity) - 0.1, t));
+    this.time.set(au.currentTime);
+    this.lastPos = null;
+  }
+
+  /** Seek a track that may not be loaded: load it, keep play or pause as it was. */
+  async cue(albumId: string, trackId: string, at: number): Promise<void> {
+    const wasPlaying = !this.audio.paused;
+    this.clip.set(null); this.queue = []; this.from.set(null);
+    await this.load(albumId, trackId, at);
+    if (wasPlaying) this.audio.play().catch(() => { /* blocked */ });
+  }
+
+  // The trace: a full track that plays to its end marks the track and its record as heard. A clip never does.
+  private markHeard(): void {
+    if (this.clip() || !this.track()) return;
+    fetch(`/api/heard/${this.album()}/${this.track()}`, { method: 'POST' }).catch(() => null);
+  }
+
+  // After a clip: the next queued clip, else stop. After a full track: the next track of the album.
+  private next(): void {
+    const n = this.queue.shift();
+    if (n) void this.play({ ...n, queue: this.queue });
+    else if (!this.clip() && this.neighbour(1)) this.step(1, true);
+    else { this.clip.set(null); this.audio.pause(); }
+  }
+
+  /* ---------------- album flow ---------------- */
+
+  private neighbour(d: number): Track | null {
+    const ts = this.a()?.tracks || [];
+    return ts[ts.findIndex((x) => x.id === this.track()) + d] || null;
+  }
+
+  // Load the track d places away in the album at 0:00. It plays when the player played (or when `go`).
+  private step(d: number, go = false): void {
+    const n = this.neighbour(d);
+    if (!n) return;
+    const playing = go || !this.audio.paused;
+    const from = key(this.album()!, this.track()!);
+    if (playing) void this.play({ album: this.album()!, track: n.id, at: 0, from });
+    else void this.cue(this.album()!, n.id, 0).then(() => this.from.set(from));
+  }
+
+  /** The next track of the album. */
+  nextTrack(): void { this.step(1); }
+
+  /** Back to 0:00 when more than 3 s in, else the previous track of the album. */
+  prevTrack(): void {
+    if (this.audio.currentTime > 3 || !this.neighbour(-1)) this.seek(0);
+    else this.step(-1);
+  }
+
+  hasTrack(d: number): boolean { return !!this.neighbour(d); }
+
+  /* ---------------- per-frame: time, clip end and click ---------------- */
+
+  private readonly frame = (): void => {
+    const au = this.audio;
+    if (!au.paused) {
+      const t = au.currentTime;
+      this.time.set(t);
+      const clip = this.clip();
+      if (clip && t >= clip.end) this.next();
+      if (this.grid) {
+        const c = this.clickAt(t);
+        const k = c ? c.key : 'idle';
+        if (k !== this.lastPos) {
+          if (this.clickOn() && c && this.lastPos && this.lastPos !== 'idle') this.blip(c.accent);
+          this.lastPos = k;
+        }
+      }
+    }
+    requestAnimationFrame(this.frame);
+  };
+
+  /* ---------------- Media Session ---------------- */
+
+  private setMeta(): void {
+    const a = this.a(), t = this.t();
+    if (!('mediaSession' in navigator) || !a || !t) return;
+    const artwork = a.record ? [{ src: `/api/cover/${a.record}`, sizes: '500x500' }] : [];
+    navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: a.artist, album: a.title, artwork });
+  }
+
+  private setPlaybackState(): void {
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = this.audio.paused ? 'paused' : 'playing';
+  }
+
+  /* ---------------- restore after reload ---------------- */
+
+  /** Load the last track at its saved position, paused. Browsers block autoplay. */
+  async restore(): Promise<void> {
+    const last = store.get('trane-last');
+    if (!last || this.track()) return;
+    const [albumId, trackId] = last.split('/');
+    try {
+      const a = await this.data.album(albumId);
+      if (!a.tracks.some((x) => x.id === trackId)) return;
+      await this.load(albumId, trackId, this.savedPos(albumId, trackId));
+    } catch { /* the track is gone */ }
+  }
+}

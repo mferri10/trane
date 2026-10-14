@@ -175,14 +175,3 @@ def test_timeline_carries_references(library, client):
     assert alpha["refs"] == ["levy"] and alpha["essay_refs"] == ["jost"] and alpha["pairing"] is None
     assert body["sources"] == {"jost": {"cite": "Ekkehard Jost, *Free Jazz*, 1974", "href": "https://x.org"},
                                "levy": {"cite": "Aidan Levy, *Colossus*, 2022", "href": ""}}
-
-
-def test_stop_cell_is_not_an_anchor():
-    """A timeline stop holds the canon text, and the canon text holds time links, which render as <a>.
-    An <a> inside an <a> makes the browser parser split the stop into several cells (trane-a28).
-    The stop cell must stay a <div>; the real link to the stop is `.tl-open` on the classic's cover and title."""
-    src = (content.ROOT / "web" / "views" / "timeline.js").read_text()
-    body = src.split("function stopCell(")[1].split("\n}\n")[0]
-    assert '<div class="tl-cell tl-stop"' in body
-    assert "<a " not in body
-    assert 'class="tl-open" href="${href}"' in src

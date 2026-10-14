@@ -4,7 +4,7 @@
   Downbeats and chorus starts use the shared grid rule (candidates/grid.py): one anchor, 4 beats
   per bar, the known form length.
 - current: what the app shows today. The YAML form anchor plus the analysis beats give the bar
-  grid (the same rule as barStarts in web/app.js). Sections come from the YAML.
+  grid (the same rule as barStarts in app/src/app/core/viz.ts). Sections come from the YAML.
   Only tracks with YAML markers get a 'current' prediction.
 
 Run from bench/: uv run python candidates/baseline.py

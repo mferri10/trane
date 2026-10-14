@@ -27,7 +27,7 @@ def note_name(midi: int) -> str:
 
 
 def bar_starts(form: dict, beats: list, downbeats: list, meter: int | None) -> list[float]:
-    """The same rule as barStarts() in web/viz.js."""
+    """The same rule as barStarts() in app/src/app/core/viz.ts."""
     beats = np.asarray(beats)
     if not form or not len(beats):
         return []
@@ -44,7 +44,7 @@ def bar_starts(form: dict, beats: list, downbeats: list, meter: int | None) -> l
 
 
 def span_bars(spans: list, beats: list, downbeats: list, meter: int | None) -> list[tuple[dict, list[float]]]:
-    """Bar starts per grid span, cut at the span's end. The same rule as spanBars() in web/viz.js.
+    """Bar starts per grid span, cut at the span's end. The same rule as spanBars() in app/src/app/core/viz.ts.
 
     Explicit `barTimes` win over the tracked beats. Spans without a grid (`break`, `free`, `rubato`) have no bars.
     """

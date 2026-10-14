@@ -141,20 +141,41 @@ def test_downloads_redirects_to_timeline(client):
     assert r.headers["location"] == "/#/"
 
 
-@pytest.mark.parametrize("path", ["/", "/album/alpha/side-one"])
-def test_index_catch_all(client, path):
+@pytest.fixture
+def dist(tmp_path, monkeypatch):
+    """A fake Angular build, so no test needs `ng build`."""
+    d = tmp_path / "dist" / "browser"
+    d.mkdir(parents=True)
+    (d / "index.html").write_text("<app-root></app-root>")
+    (d / "main-abc.js").write_text("console.log(1)")
+    monkeypatch.setattr(server, "DIST", d)
+    return d
+
+
+@pytest.mark.parametrize("path", ["/", "/album/alpha/side-one", "/stop/alpha", "/static/app.css"])
+def test_index_catch_all(client, dist, path):
     r = client.get(path)
     assert r.status_code == 200
-    assert r.text == (content.ROOT / "web" / "index.html").read_text()
+    assert r.text == "<app-root></app-root>"
+    assert r.headers["cache-control"] == "no-cache"
 
 
-def test_static(client):
-    r = client.get("/static/app.css")
+def test_built_file_is_served(client, dist):
+    r = client.get("/main-abc.js")
     assert r.status_code == 200
-    assert r.text == (content.ROOT / "web" / "app.css").read_text()
+    assert r.text == "console.log(1)"
 
 
-def test_static_strip_module(client):
-    r = client.get("/static/strip.js")
+def test_path_outside_dist_falls_back_to_index(client, dist, tmp_path):
+    (tmp_path / "secret.txt").write_text("no")
+    r = client.get("/%2E%2E/%2E%2E/secret.txt")
     assert r.status_code == 200
-    assert "listeningStrip" in r.text
+    assert r.text == "<app-root></app-root>"
+
+
+@pytest.mark.parametrize("path", ["/", "/album/alpha"])
+def test_missing_build_is_503(client, monkeypatch, tmp_path, path):
+    monkeypatch.setattr(server, "DIST", tmp_path / "nope")
+    r = client.get(path)
+    assert r.status_code == 503
+    assert "npm run build" in r.text

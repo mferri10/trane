@@ -53,10 +53,11 @@ data/
   covers/         cached covers, gitignored
   trace.json      records and tracks heard (first date), gitignored
   sources/        source texts the quotes are verified against, gitignored
-web/
-  index.html, app.css           the app shell: sticky player bar, sheet
-  router.js, player.js, …       vanilla ES modules, hash routing, no build step
-  views/*.js                    one module per route
+app/
+  src/app/core/      services (data, player, glossary, Ask) and pure modules (viz, roll, md), with their tests
+  src/app/shared/    the strip, the note roll, the form panel, the player bar, the sheet, markdown
+  src/app/views/     one component per route
+  dist/browser/      the build (`npm run build`), gitignored; the server serves it at `/`
 ```
 
 Music lives in `/mnt/media1/Music`, one folder per album named `Artist__Year__Album`, mixed

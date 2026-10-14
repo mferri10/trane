@@ -10,9 +10,8 @@ import uuid
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
-from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
-from starlette.routing import Mount, Route
-from starlette.staticfiles import StaticFiles
+from starlette.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
+from starlette.routing import Route
 
 from trane import covers
 from trane.ask import agent as ask_agent, index as ask_index
@@ -258,8 +257,23 @@ async def downloads(request):
     return RedirectResponse("/#/", status_code=301)
 
 
+# The Angular build. `ng build` writes it; the deploy runs the build before the restart.
+DIST = ROOT / "app" / "dist" / "browser"
+NO_BUILD = "The app is not built. Run: cd app && npm ci && npm run build\n"
+
+
 async def index(request):
-    return FileResponse(ROOT / "web" / "index.html")
+    """The app: a built file when the path names one, else index.html for the hash router."""
+    rel = request.path_params.get("path", "")
+    if rel:
+        f = (DIST / rel).resolve()
+        if f.is_relative_to(DIST.resolve()) and f.is_file():
+            return FileResponse(f)
+    page = DIST / "index.html"
+    if not page.is_file():
+        return PlainTextResponse(NO_BUILD, status_code=503)
+    # The shell is never cached: a new build's hashed files are picked up on the next load.
+    return FileResponse(page, headers={"Cache-Control": "no-cache"})
 
 
 app = Starlette(
@@ -280,7 +294,6 @@ app = Starlette(
         Route("/api/ask/{run}", ask_stream),
         Route("/audio/{album}/{track}", audio),
         Route("/downloads", downloads),
-        Mount("/static", StaticFiles(directory=ROOT / "web")),
         Route("/{path:path}", index),
     ]
 )

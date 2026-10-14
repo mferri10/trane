@@ -52,7 +52,7 @@ Environment variables:
 | `docs/annotation-guide.md` | The rules every annotation obeys: voice, note density, the evidence rule, the stop texts, the cost baseline |
 | `data/covers/` | Cached covers. Git ignores it |
 | `data/trace.json` | The trace: `records` (record id → the date it was first heard) and `tracks` (`<album>/<track>` → the same). Git ignores it |
-| `web/index.html`, `web/*.js`, `web/views/*.js`, `web/app.css` | The single-page app. Vanilla ES modules, hash routing, no build step. See Frontend. Rewrite in progress: Angular, see trane-p3 |
+| `app/` | The Angular app: `src/app/core` (services, pure modules and their specs), `src/app/shared` (components), `src/app/views` (one per route), `src/styles.css`. `npm run build` writes `app/dist/browser/`, which git ignores. See Frontend |
 | `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md` |
 | `docs/pedagogy.md`, `docs/ux-map.md` | The learning charter, the route map and the stop template. Every screen obeys them |
 | `docs/listening-review.md` | Measured accuracy of each way to map a track, and the recommended stack |
@@ -145,9 +145,8 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`. Overrides ap
 | `GET /audio/{album}/{track}` | The audio file, with its type from the extension (mp3, flac, m4a, ogg, wav, aiff). Range requests work |
 | `POST /api/ask` | Starts an Ask run for `{question, context}`. Returns `{run}`. 400 for an empty or too long question, 503 without the index. See `docs/ask.md` |
 | `GET /api/ask/{run}` | Server-sent events: the run's steps, then the answer or the error, then `event: end`. 404 for an unknown run |
-| `GET /downloads` | 301 to `/#/`. The timeline replaces the old checklist |
-| `/static/*` | Files in `web/` |
-| any other path | `web/index.html` |
+| `GET /downloads` | 301 to `/#/` |
+| any other path | A file of the build (`app/dist/browser/<path>`) when one exists, else `index.html` with `Cache-Control: no-cache`, so the hash router gets every route and a new build is picked up on the next load. 503 with a one-line message when the build is missing |
 
 The edit endpoint has no authentication. Access control is the tailnet.
 
@@ -266,7 +265,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 - The digest: one row per bar of each grid span (`listen.span_bars`), and 2 s rows elsewhere, labelled with the span kind (`break`, `free`, `rubato`) or `-`. The header lists the spans. Columns: time, bar as `c<chorus>.<bar>` (`v.<bar>` in a vamp), counted from each span's anchor, the leader hint, the active families (above 0.5), energy, pulse, local tempo, horn notes (count and range), and marks: `S:` content section starts, `D:` dataset chorus starts and sections. The header names each source and its limits.
 - `--sheet` writes one PNG per window to `sheets/`: spectrogram to 4 kHz with horn notes and the bass-stem pitch, one lane per family, beat lines, downbeat lines, and bar 1 of each chorus. It prints the paths. The model opens them as images.
-- Bars use the same rule as `barStarts()` and `spanBars()` in `web/viz.js` (`listen.bar_starts`, `listen.span_bars`).
+- Bars use the same rule as `barStarts()` and `spanBars()` in `app/src/app/core/viz.ts` (`listen.bar_starts`, `listen.span_bars`).
 
 `uv run python -m trane.spans <album>/<track> [--propose]` proposes form spans without an ear. It prints YAML and writes nothing.
 
@@ -275,60 +274,65 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 ## Frontend
 
-> Rewrite in progress: Angular, see trane-p3. This section describes the app that serves today. The target map is `docs/ux-map.md`.
+> Rewrite in progress: the board, the panel and the landing (trane-p3) are not built. The target map is `docs/ux-map.md`; its Status column says what serves today.
 
-`index.html` loads `router.js`. The modules import each other directly; there is no bundler.
+`app/` is an Angular 22 workspace: standalone components, signals, no zone, hash routing (`withHashLocation`), TypeScript. Node 24 and npm 11. `npm ci && npm run build` writes `app/dist/browser/`; the server serves it at `/`. `npm test` runs the Vitest specs. `app/node_modules`, `app/dist` and `app/.angular` are not in git.
 
-| Module | Role |
+| Path (under `app/src/app/`) | Role |
 |---|---|
-| `router.js` | Routes on the URL hash: the timeline (`#/`), `#/stop/<id>`, `#/stop/<id>/theory`, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`, `#/thread/<id>`, `#/concept/<id>`. Runs the cleanup of the previous view. Plays a time link (`[data-play]`) in place |
-| `player.js` | The one player. See below |
-| `bar.js` | The sticky now-playing bar |
-| `concepts.js` | Concept chips, the glossary tooltip, the concept bottom sheet |
-| `md.js` | Light markdown, time links and the glossary pass |
-| `viz.js` | The canvas drawing (`drawViz`: section strip, waveform, note markers, instrument lanes, tempo lane or pulse curve), the tempo curve (`tempoCurve`), bar-start maths per span (`barStarts`, `spanBars`, `spanAt`), the grid of one span (`gridHTML`, `gridPainter`) and the form panel (`formPanel`). The pairing view calls `drawViz` with the pulse curve |
-| `roll.js` | The note lane (`noteRoll`): a piano roll that scrolls past a fixed playhead, the pitch range, the motif lookup and its caption (`motifsOf`, `motifAt`, `motifLine`) |
-| `strip.js` | The listening strip: one canvas with its touch handling (scrub, tap a marker, double-tap or pinch to zoom). The track view and the stop's featured tracks use it |
-| `data.js` | Library, album, analysis, evidence and concept fetches, cached (a missing evidence is `null`). The timeline and trace fetches are not cached, so the trace stays fresh. Edit-mode saves |
-| `util.js` | Escaping, time format, `localStorage` wrapper, icons |
-| `views/*.js` | One module per route. A view renders into `#app` and returns its cleanup function |
+| `app.ts`, `app.config.ts`, `app.routes.ts` | The shell: the player bar, the routed view, the sheet, the tooltip, the Ask button. Document-level clicks on rendered content: a time link (`[data-play]`) plays in place, a note marker (`[data-fn]`) scrolls in place, a glossary term (`dfn[data-term]`) shows the tip or opens the sheet. The app initializer loads the library before the first route, then restores the player. Routes: `#/`, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`, `#/pair/<id>`, `#/thread/<id>`, `#/concept/<id>`, `#/stop/<id>`, `#/stop/<id>/theory`; any other path goes to `#/`. Route params and the `t` query bind to component inputs |
+| `core/types.ts` | The shapes the API serves |
+| `core/data.service.ts` | The library (a signal, set before the first route), album, analysis, evidence and concept fetches, cached as promises (a missing evidence is `null`). Timeline and trace are not cached, so the trace stays fresh. Edit-mode saves, debounced per item |
+| `core/player.service.ts` | The one player. See below |
+| `core/viz.ts` | Pure maths, tested: `vizLayout`, the tempo curve, bar starts per span (`barStarts`, `spanBars`, `spanAt`, `gridPos`, `chorusLines`, `choruses`), and the SVG geometry of the strip (wave columns and paths, lane paths, tempo and pulse paths) |
+| `core/roll.ts` | Pure maths of the note lane, tested: the pitch range, the motifs and their captions |
+| `core/md.ts` | Light markdown, time links, note markers and the glossary pass, as functions on strings. Tested |
+| `core/glossary.service.ts`, `sheet.service.ts`, `ask.service.ts`, `prefs.service.ts`, `route.service.ts` | The glossary matcher and the tooltip state; the sheet state; Ask's screen context and suggestions; the Listen blind and Edit toggles; the current URL as a signal |
+| `shared/strip.ts` | `ListeningStripComponent`: one SVG (section strip, waveform, note markers, lanes, tempo lane or pulse curve, playhead) with the touch handling (scrub, tap a marker, double-tap or pinch to zoom). Every input is a signal; the SVG follows by binding, there is no draw loop. A pairing card passes a fixed `range` and no tempo |
+| `shared/roll.ts` | `NoteRollComponent`: the piano roll as SVG, drag to scrub |
+| `shared/form-panel.ts` | The form panel: the span that holds the playhead, its grid lit at the bar and beat, Edit mode's anchor and beats per bar |
+| `shared/bar.ts`, `sheet.ts`, `tip.ts`, `ask.ts`, `nudge.ts`, `chips.ts`, `md.ts`, `icon.ts` | The sticky bar; the sheet and its concept pane; the tooltip; Ask more and its button; the nudge bar; chips, "hear it", the heard mark, the track list, "what was written"; the markdown host (`<app-md>`) and the `inline`, `gloss` and `fmt` pipes; the icon |
+| `views/*.ts` | One component per route. A view loads its data with a `resource` keyed on its route inputs and renders from signals. What the old views did per frame is now computed from the player's `time` signal |
+
+Rendered markdown reaches the DOM through `[innerHTML]`. Its rules (`.md`, `.at-play`, `dfn.term`, `.hear`) and the shared blocks are global in `app/src/styles.css`, with the colour tokens (light and dark). A rule that belongs to one component sits in that component. Fonts come from Google Fonts in `index.html`.
 
 ### The player
 
-- `player.js` owns the only `<audio>` element. No view creates `Audio`. Navigation never stops the music.
+- `PlayerService` owns the only `<audio>` element (in the document, hidden). No view creates `Audio`. Navigation never stops the music. Its state is signals: `album`, `track`, `a`, `t`, `clip`, `from`, `time`, `duration`, `paused`, `clickOn`, `loaded` (`<album>/<track>`). `time` moves every animation frame while the track plays, and on every seek.
 - A view calls `player.play({album, track, at, clip})`. A `clip` is `{key, start, end, label}`. The player stops at `end`, or starts the next clip of a `chain([...])`. Without a clip, the full track plays.
 - The player runs the click track. It recomputes bar starts per span from the loaded track's form and beats. Edit mode calls `regrid()` after a change; the spans are the album's own objects, so the edit is already in them.
 - When a full track ends, the next track of the album plays from 0:00. This holds on every route. After the last track, the player stops. A clip never moves on to a track.
 - `nextTrack()` and `prevTrack()` move through the album. `prevTrack()` goes back to 0:00 when more than 3 s have played. A paused player stays paused on the new track.
-- When the player moves on from a track by itself or by a track button, `now().from` names that track (`<album>/<track>`). Any other load clears it.
+- When the player moves on from a track by itself or by a track button, `from()` names that track (`<album>/<track>`). Any other load clears it.
 - Media Session: metadata with the record cover, play, pause, seek, and previous and next track.
 - `localStorage` holds the last position per track (`trane-pos`) and the last track (`trane-last`). On load, `restore()` cues the last track at its position, paused. Browsers block autoplay.
 - The track view follows the player while the player holds its track. Otherwise it keeps its own position (from `?t=`, else the saved position), and Play loads the track there. When `from` names the view's track, the view opens the track the player moved to.
 - The pairing view plays each side as a clip. "Play A, then B" is a chain of two clips.
-- The stop's question clips use the pairing's clip keys (`pair:<id>:<0|1>`), so the pairing view shows the same clip as loaded. A listening strip on the stop follows the player while the player holds its track, like the track view.
+- The stop's question clips use the pairing's clip keys (`pair:<id>:<0|1>`), so the pairing view shows the same clip as loaded.
 - A time link plays its track from its time, as a full track, not a clip.
 
 ### The sticky bar
 
 - Fixed at the top of every route: cover, title, artist and album (or the clip label), play and pause, time, a thin scrubber. A clip scrubs within its bounds.
 - The title links back to the loaded track's view. The bar hides on that view, which has its own transport, and until something is loaded.
-- The bar height sets `--bar-h`. The body and the track view's sticky header sit below it.
+- The bar measures its height after render and sets `--bar-h`. The body and the track view's sticky header sit below it.
 
 ### Light markdown
 
-- `md()` renders paragraphs, `- ` bullet lists, `**bold**`, `*italic*`, links and notes. `inline()` renders one line: the same, without blocks and without notes.
+- `md()` renders paragraphs, `- ` bullet lists, `**bold**`, `*italic*`, links and notes; `<app-md [text]>` is its host. `inline()` renders one line: the same, without blocks and without notes; the `inline` pipe is its host, the `gloss` pipe adds the glossary pass to a line.
 - `[label](url)` is a link that opens in a new tab. Only `http` and `https` URLs become links. Any other URL stays text.
 - `[^n]` is a note marker. A block that starts with `[^n]: text` defines the note. A line in that block that is not a definition continues the note above it. `md()` removes the definition blocks and renders a numbered "Notes" list at the end of the text. Markers render as superscript numbers in order of first reference. Each referenced note has a back link (↩). A marker without a definition stays text.
-- Note ids carry a prefix per `md()` call, so two texts on one page never share an id. A click on a marker or a back link scrolls in place (`router.js`). The `#` link never reaches the router.
+- Note ids carry a prefix per `md()` call, so two texts on one page never share an id. A click on a marker or a back link scrolls in place (`app.ts`). The `#` link never reaches the router.
 - `[label](#/album/<album>/<track>?t=<s>)` is a time link: a button that plays the moment (`data-play`), the time, and an arrow link to the track view.
-- Texts in light markdown: the intro, era bodies, album intros, notes, pairing texts, concept bodies, and on the stop the record texts, `also_hear` lines, the canon line and the essay. Other one-line texts go through `inline()`: links and time links work there, notes do not.
+- Texts in light markdown: album intros, notes, pairing texts, thread lines, concept bodies, and on the stop the relations, the canon line and the essay. Other one-line texts go through `inline()`: links and time links work there, notes do not.
 
 ### The glossary
 
 - `md()` runs the glossary pass on each paragraph and list item. The first match of each entry's aliases per block becomes `<dfn data-term>`. Matching is case-insensitive, whole-word, longest alias first. Text inside links, note markers (`sup`), buttons, code, headings and other `dfn` is skipped.
-- Texts that pass through `md()`: the intro, era bodies, album intros, notes, pairing texts, concept bodies, the stop texts and the essay. A concept's own sheet never underlines that concept. Card blurbs and track summaries sit inside links and are not glossed.
+- A concept's own sheet and page never underline that concept. Track summaries sit inside links and are not glossed.
 - Touch: the first tap shows a tooltip (`short`, "Hear it" when the entry has a clip, "More"). A second tap on the term opens the bottom sheet. Mouse: hover shows the tooltip; a click opens the sheet.
 - "Hear it" plays the entry's clip through the player.
+- The sheet shows the concept's `short`, "Open the page", "Ask more", "Hear it", the body, "Listen for", "Where it goes next" and "In the notes": its pairings, then every note that names it, from `GET /api/concept/<id>`.
 
 ### Album view
 
@@ -336,23 +340,23 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 ### Concept page
 
-- `views/concept.js` renders `#/concept/<id>` from the library and `GET /api/concept/<id>`. From the top: tier, name, `short`, "Hear it" (the concept's clip), `body`, "Listen for", "Where it goes next".
+- `views/concept.ts` renders `#/concept/<id>` from the library and `GET /api/concept/<id>`. From the top: tier, name, `short`, "Hear it" (the concept's clip), `body`, "Listen for", "Where it goes next".
 - Then the threads and the pairings that name the concept, and "In the music": every note that names it, grouped by album. Each note is a time link: its title plays the full track from the note in place, and the track name opens the track view there.
 - Then "What was written": every excerpt that names the concept, with its citation, its source link and a link to its moment, track or album.
-- The tooltip and the bottom sheet stay for quick looks. The sheet has an "Open the page" link. The concepts in the timeline index link to the pages.
+- The tooltip and the bottom sheet stay for quick looks. The sheet has an "Open the page" link. The concepts in the index link to the pages.
 
 ### Thread view
 
-- `views/thread.js` renders `#/thread/<id>` from the library. The `intro`, then "Play the thread", then one card per clip: the album year, the clip bounds, a play button, the label, a link to the track at the clip start, a bar for the clip's progress, and the `line`.
+- `views/thread.ts` renders `#/thread/<id>` from the library. The `intro`, then "Play the thread", then one card per clip: the album year, the clip bounds, a play button, the label, a link to the track at the clip start, a bar for the clip's progress, and the `line`.
 - Each clip plays as a clip on the one player (`thread:<id>:<i>`). "Play the thread" chains every clip. A card's play button chains the thread from that clip on; on the loaded clip it plays or pauses.
-- The album page and the stop list the threads that pass through their albums.
+- The album page and the stop page list the threads that pass through their albums.
 
 ### Track view
 
-- The track view draws one listening strip (`strip.js`). From the top: the section strip, the waveform with a line at bar 1 of each chorus, the note markers, the instrument lanes, and the tempo lane.
+- The track view (`views/track.ts`) draws one listening strip (`ListeningStripComponent`). From the top: the section strip, the waveform with a line at bar 1 of each chorus, the note markers, the instrument lanes, and the tempo lane.
 - Note markers: a triangle per authored note, solid when `checked` is true, hollow otherwise. A timed quote is a small diamond. A tap on a marker plays from that note. The note card and each form span name their source: "From the analysis · not checked", "From a dataset", "From the literature · quote verified in the source text".
 - Instrument lanes: one heat row each for horn, piano, bass and drums, from `GET /api/evidence` (`lanes`). A row is dark where the family plays; values under 0.15 are blank. The span of the current note is lit behind the rows. A track without evidence has no lanes, and the legend says so.
-- Note lane (`roll.js`): under the strip when the evidence has `notes`. Time runs left to right, 10 s on screen, past a fixed playhead at 35 % of the width. Pitch runs bottom to top, concert pitch, with a C label each octave. The rows cover the middle 96 % of the track's notes, at least two octaves. Bar lines come from the form panel; chorus lines are darker. Dataset notes are solid on a lighter ground; machine notes are pale. The note under the playhead is drawn in ink. A line under the lane names the source: "hand transcription (WJazzD) · <performer>", or "machine transcription · approximate". A drag moves the time.
+- Note lane (`NoteRollComponent`): under the strip when the evidence has `notes`. Time runs left to right, 10 s on screen, past a fixed playhead at 35 % of the width. Pitch runs bottom to top, concert pitch, with a C label each octave. The rows cover the middle 96 % of the track's notes, at least two octaves. Bar lines come from the form panel; chorus lines are darker. Dataset notes are solid on a lighter ground; machine notes are pale. The note under the playhead is drawn in ink. A line under the lane names the source: "hand transcription (WJazzD) · <performer>", or "machine transcription · approximate". A drag moves the time.
 - Motifs: every range of every `motif` is a faint band behind the notes. The current motif is the one whose range holds the playhead, else the current note's. Its bands are stronger, numbered (M for the first statement), and the band under the playhead is strongest. A line names it: "first statement", "return 3 of 8", "the return" when there is one, or "8 returns marked" between ranges.
 - Tempo lane (`tempoCurve`): the local tempo of the tracked beats (6 s windows, one point per second) against the track's median tempo, the dotted middle line. Higher is faster, on a log scale. The line breaks where there is no steady beat: fewer than 3 beats in the window, or `pulse` under 0.2. A run of at least 8 s above 1.7× or under 0.6× the median is drawn in the drums colour and labelled "×2" or "½". The legend gives the median in beats a minute.
 - Zoom: a double-tap, or a pinch out, zooms the strip to the chorus under the finger (bar 1 to the next bar 1, at most 120 s). Outside a chorus it shows 60 s. A zoomed strip moves on with the playhead, chorus by chorus. A second double-tap, or a pinch in, zooms out.
@@ -361,41 +365,24 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 - A heard track carries a plain dot after its title.
 - The transport: previous track, previous note, play, next note, next track. On the loaded track the track buttons call the player; otherwise they open the neighbour track's view.
 - A note of kind `literature` carries a "Written" mark in the list, "What was written" in its header, and a "Source ↗" link. Edit mode shows no nudge bar for it.
-- The form panel shows the span that holds the playhead (before the first span: the first span). It swaps the grid when the span changes. Its head names the span (name and key, "Vamp · mode", or the kind), and "Chorus n · bar m" ("Phrase" in a vamp), counted from the span's anchor and `firstBar`. A `break`, `free` or `rubato` span shows a card in place of the grid. `rows` draw one line per row. The canvas draws a line at bar 1 of every chorus of every span.
+- The form panel shows the span that holds the playhead (before the first span: the first span). It swaps the grid when the span changes. Its head names the span (name and key, "Vamp · mode", or the kind), and "Chorus n · bar m" ("Phrase" in a vamp), counted from the span's anchor and `firstBar`. A `break`, `free` or `rubato` span shows a card in place of the grid. `rows` draw one line per row. The strip draws a line at bar 1 of every chorus of every span.
 - Bar starts of a span begin at `anchor` and stop at the span's end. `barTimes`, when set, are the bars. When `beatsPerBar` equals the tracked `meter`, the tracked downbeats after it are the bars, each moved by the anchor's offset in beats from its nearest downbeat. So an anchor one beat after the tracked phase keeps its own phase, and the tracked bar lengths still hold. Otherwise every `beatsPerBar`-th beat after the beat closest to `anchor` starts a bar.
 - The click track uses the Web Audio API. In a grid span it plays on each beat, with an accent on bar 1. In a `break` it plays the tracked beats without an accent. It is silent in `free` and `rubato` spans and before the first span. It keeps playing after the listener leaves the view.
 - Edit mode moves `anchor` and `beatsPerBar` of the span that holds the playhead, and saves them under that span's id. The anchor stays inside the span. The label names `anchorBy`. No span field needs the listener's ear.
-- `localStorage` also holds the Edit, Click and Listen blind toggles.
+- `localStorage` also holds the Edit, Click and Listen blind toggles (`trane-edit`, `trane-click`, `trane-blind`).
+- Edit mode: a nudge bar under each authored note, under each section ("Sections"), and in the form panel. A nudge writes the album's own object, bumps the view's edit counter so every computed re-reads it, calls `regrid()` on the player when it holds the track, and saves after half a second. "Saved" flashes when the server has it.
 
-### Timeline
+### The index and the stop pages (interim)
 
-- `views/timeline.js` renders `#/` from `GET /api/timeline`. A stop is one classic. Its cousin sits under it, with its year and the gap in years. A classic without a cousin shows a dashed slot: "no cousin chosen yet". `also` records are not on the timeline.
-- A stop cell is a `<div>`, never an `<a>`: its canon text holds time links, and an anchor inside an anchor makes the parser split the cell into pieces (trane-a28). The classic's cover and title are the real link (`.tl-open`). In strip mode a tap anywhere else in the cell, outside a link or a play button, opens the stop too.
-- Eras sit before the first stop of their span. An era shows its years, title and `short`. "More" expands `body`, `places`, `people` and `sources` in place. A list item is a string, or an object with `name` (or `label`, `title`), `url` (or `link`) and `note`.
-- The intro cell sits before everything when `intro` is not empty. The question cell sits at the right end: "Why does this sound like this?", with a button that scrolls to the first stop.
-- Two modes on one DOM, set by `data-mode` on `.tl`:
-  - `strip`: a horizontal CSS scroll-snap carousel. One stop per screen on a phone. The axis runs through the middle of each stop cell. No custom touch handlers. The default on a phone; it opens at the right end, on the question.
-  - `map`: every cover on one screen, no text. `fit()` picks the largest cover size that fits. Hover on an era divider shows its `short`. A tap on a stop switches to `strip` at that stop. The default on a wide screen with a mouse.
-- `sessionStorage` (`trane-tl`) holds the mode, the stop at the left edge and the page scroll. Coming back to `#/` restores them.
-- A record that is not on disk shows a grey cover, its `why` line and the folder name the matcher expects. An annotated record (`draft` or `checked`) carries "annotated". A heard record carries a plain dot.
-- Under the timeline sits a plain index: pairings, threads, concepts. No album list: the cousins are on the map (trane-a29 dropped the Companions list).
-### The stop
+Until the board (trane-a45), the panel (trane-a46) and the landing (trane-a47) land, two routes are interim:
 
-`views/stop.js` renders `#/stop/<id>` from `GET /api/timeline`, `GET /api/album/<id>` for both albums, and the analysis of both featured tracks. It reads top to bottom (`docs/ux-map.md`). An empty field hides its section; no placeholder sentence shows.
-
-- Layer 0: the classic's `question` and the two clips of its `pairing`, as two play buttons. It fills the first screen under the sticky bar. "Read on" scrolls to layer 1. A stop without a question shows its title and no full screen.
-- Layers 1 and 2: a card per record: the classic, the cousin, then each record whose `stop_of` names the classic ("Another answer", with its gap in years and its `relation` as "The records together"). Cover, label and year, title, artist, personnel (the record's, else the album's), `history`, `reception` ("At the time"), `importance` ("Why it matters"). A record with none of these texts shows its `why` line. The featured track is a listening strip: the same strip as the track view (lanes, tempo lane, zoom; no Listen blind), play and pause, the section, the chorus grid with the click toggle, the current note, and "Open the track". The cousin card has the gap in years above it, `relation` ("The two records") under it, then "Also hear".
-- Under the cards: the `canon` line, then `returns` ("Heard before").
-- Layer 3: two doors. *Theory* (`#/stop/<id>/theory`) shows when the classic has an `essay` or either album has literature. *Pairing* opens the stop's pairing. The other pairings of both albums, and the threads that pass through them, list under the doors.
-- Layer 4: the albums of the stop, each with its track list (the album view's `tracksHTML`, with the heard dots).
-- At the end: the `links` of all the stop's records ("Find more") and the sources cited in the card texts, folded.
-- A record without an album YAML has no strip and says "Not on the drive." or "On the drive. Not annotated yet.". Without a classic album, layer 0 has no play buttons and says so.
-- `views/theory.js` renders `#/stop/<id>/theory`: the `essay`, its sources (open), and "What was written" for each album of the stop (the album view's `writtenHTML`). The back link opens the stop at its branch (`?at=branch`).
+- `views/index.ts` renders `#/` from `GET /api/timeline` and the library: every record in time order (cover, artist, title, year, role, the heard mark; a classic links to its stop, a cousin or further answer to its album), then the threads, the pairings and the concepts. The old timeline, its strip and map modes and its index are gone.
+- `views/stop.ts` renders `#/stop/<id>` and `#/stop/<id>/theory` from `GET /api/timeline` and the library: the question with the two clips of the stop's pairing (the pairing's clip keys), the records of the stop with their album links and relations, "Go on" (the theory page, the pairings and the threads of its albums), on the theory page the `essay` and its sources, and the canon line. The record cards, the featured strips, "Also hear", "Heard before" and "Find more" of the old stop page are not served; they come back in the stop pane.
 
 ## Operations
 
 - Python change: `systemctl --user restart trane`.
-- YAML or `web/` change: no restart.
+- YAML change: no restart. `app/` change: `cd app && npm run build`, no restart.
 - Logs: `journalctl --user -u trane`.
 - A second instance for testing: `TRANE_PORT=<free port> uv run python -m trane.server`.
 - After a harvest adds or changes texts in `data/sources/`: `uv run python -m trane.ask index`. No restart.
@@ -407,9 +394,10 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `tests/conftest.py` builds a synthetic library in `tmp_path`: two albums, `concepts.yaml`, `pairings.yaml`, `records.yaml`, `eras.yaml`, a fake mp3 and one analysis file. An autouse fixture points every path there.
 - `server.py` copies `MUSIC_ROOT`, the analysis directory and the evidence directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT`, `trane.server.ANALYSIS`, `trane.server.EVIDENCE`, `trane.check.ANALYSIS` and `trane.covers.COVERS` as well as the `trane.content` paths. It points `trane.evidence.core.EVIDENCE` into `tmp_path` and `ML_PYTHON` at a missing file, so no test runs torch.
 - The fixture replaces `covers._get`, so a test that reaches the network fails. Cover tests fake it.
-- No test reads the real `content/`, `data/` or the music library. `/` and `/static` read the real `web/` files.
+- No test reads the real `content/`, `data/` or the music library. The `dist` fixture writes a fake build into `tmp_path` and points `server.DIST` at it; no test needs `ng build`.
+- The frontend has its own specs: `cd app && npm test` runs Vitest over the pure modules (`core/viz.ts`, `core/md.ts`, `core/roll.ts`). No component tests; the phone smoke in the deploy notes covers the shell.
 - `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag and the atomic save.
-- `test_server.py` covers every route (with the threads in the library, the album's `stop` and the concept payload), the 404 paths, the audio types, the provenance pass-through and the editable-field filter of `POST /api/edit`.
+- `test_server.py` covers every route (with the threads in the library, the album's `stop` and the concept payload), the 404 paths, the audio types, the provenance pass-through, the editable-field filter of `POST /api/edit`, and the app: the index fallback, a built file, a path outside the build, the missing build.
 - `test_timeline.py` covers the records and eras loaders, the intro, folder matching, states, cousins, the sort order, the trace (records, tracks, the old flat file, the track route), the citation reader and resolver, and the references in the timeline payload.
 - `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
