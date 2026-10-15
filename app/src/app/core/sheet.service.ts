@@ -1,21 +1,33 @@
 // The one bottom sheet: a concept, or Ask more. One open at a time; a route change closes it.
+// On the board both are panes of the focus panel instead, so nothing covers the board.
 
 import { Injectable, inject, signal } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
+import { PanelService } from '../panel/panel.service';
 import type { AskContext } from './types';
 
 export type SheetState = { kind: 'concept'; id: string } | { kind: 'ask'; ctx: AskContext };
 
 @Injectable({ providedIn: 'root' })
 export class SheetService {
+  private readonly router = inject(Router);
+  private readonly panel = inject(PanelService);
   readonly state = signal<SheetState | null>(null);
 
   constructor() {
-    inject(Router).events.subscribe((e) => { if (e instanceof NavigationStart) this.close(); });
+    this.router.events.subscribe((e) => { if (e instanceof NavigationStart) this.close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.close(); });
   }
 
-  openConcept(id: string): void { this.state.set({ kind: 'concept', id }); }
-  openAsk(ctx: AskContext): void { this.state.set({ kind: 'ask', ctx }); }
+  private onBoard(): boolean { return this.router.url.startsWith('/board'); }
+
+  openConcept(id: string): void {
+    if (this.onBoard()) this.panel.open({ kind: 'concept', id });
+    else this.state.set({ kind: 'concept', id });
+  }
+  openAsk(ctx: AskContext): void {
+    if (this.onBoard()) this.panel.open({ kind: 'ask' });
+    else this.state.set({ kind: 'ask', ctx });
+  }
   close(): void { this.state.set(null); }
 }

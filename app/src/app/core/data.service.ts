@@ -22,9 +22,12 @@ export class DataService {
     return this.lib()!;
   }
 
+  /** The timeline once it is loaded, for the parts of the shell that read the board's focus (Ask more). */
+  readonly tl = signal<Timeline | null>(null);
+
   /** The board's index: every record and era, one line each. */
   timeline(): Promise<Timeline> {
-    return this.cached(this.index, 'timeline', () => getJSON<Timeline>('/content/timeline.json'));
+    return this.cached(this.index, 'timeline', async () => { const T = await getJSON<Timeline>('/content/timeline.json'); this.tl.set(T); return T; });
   }
 
   /** One stop in full: the classic, its cousin, its further answers, the pairing, the albums' tracks, the sources. */

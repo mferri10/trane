@@ -5,9 +5,11 @@ import { DataService } from './data.service';
 import { PlayerService } from './player.service';
 import { RouteService } from './route.service';
 import { fmt } from './util';
+import { splitAt } from '../board/view';
+import { parsePanes } from '../panel/panel.service';
 import type { AskContext } from './types';
 
-const ROUTES = new Set(['album', 'stop', 'thread', 'concept']);
+const ROUTES = new Set(['album', 'board']);
 const quoted = (s: string) => `“${s}”`;
 
 @Injectable({ providedIn: 'root' })
@@ -19,18 +21,37 @@ export class AskService {
   /** What is on screen, from the route and the player. Null on routes without a subject. */
   readonly screen = computed<AskContext | null>(() => {
     const { parts: p, query } = this.route.parts();
-    if (!ROUTES.has(p[0]) || !p[1]) return null;
+    if (!ROUTES.has(p[0])) return null;
+    if (p[0] === 'board') return this.board(query);
+    if (!p[1]) return null;
     const ctx: AskContext = { route: 'album', player: this.playing() };
     if (p[0] === 'album' && p[2]) {
       ctx.route = 'track'; ctx.album = p[1]; ctx.track = p[2];
       const t = parseFloat(query.get('t') ?? '');
       if (!Number.isNaN(t)) ctx.t = t;
     } else if (p[0] === 'album') { ctx.route = 'album'; ctx.album = p[1]; }
-    else if (p[0] === 'stop') { ctx.route = p[2] === 'theory' ? 'theory' : 'stop'; ctx.stop = p[1]; }
-    else if (p[0] === 'thread') { ctx.route = 'thread'; ctx.thread = p[1]; }
-    else if (p[0] === 'concept') { ctx.route = 'concept'; ctx.concept = p[1]; }
     return ctx;
   });
+
+  /** The board's subject: the top pane that has one (not Ask, not an era), else the focused node at its level. */
+  private board(query: URLSearchParams): AskContext | null {
+    const lib = this.data.lib(), player = this.playing();
+    const top = [...parsePanes((query.get('p') || '').split(',').filter(Boolean))].reverse().find((x) => x.kind !== 'ask' && x.kind !== 'text');
+    if (top?.id) {
+      if (top.kind === 'concept') return { route: 'concept', concept: top.id, player };
+      if (top.kind === 'thread') return { route: 'thread', thread: top.id, player };
+      if (top.kind === 'stop' || top.kind === 'theory') return { route: top.kind, stop: top.id, player };
+      if (top.kind === 'excerpt') return { route: 'album', album: top.id.split(':')[0], player };
+      if (top.kind === 'pair') { const x = lib?.pairings.find((q) => q.id === top.id); return x?.a ? { route: 'album', album: x.a.album, player } : null; }
+    }
+    const { record, track } = splitAt(query.get('at'));
+    if (!record || !lib) return null;
+    const z = query.get('z'), album = lib.albums.find((a) => a.record === record);
+    if (z === 'track' && album && track) return { route: 'track', album: album.id, track, player };
+    if (z === 'record' && album) return { route: 'album', album: album.id, player };
+    if (this.data.tl()?.records.find((r) => r.id === record)?.role === 'classic') return { route: 'stop', stop: record, player };
+    return album ? { route: 'album', album: album.id, player } : null;
+  }
 
   playing(): AskContext['player'] {
     const album = this.player.album(), track = this.player.track();

@@ -1,22 +1,25 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { BoardComponent } from './board/board';
 import { AlbumComponent } from './views/album';
-import { ConceptComponent } from './views/concept';
-import { PairComponent } from './views/pair';
-import { StopComponent } from './views/stop';
-import { ThreadComponent } from './views/thread';
 import { TrackComponent } from './views/track';
 
-// The routes of docs/ux-map.md. `#/` goes to the board until the landing (trane-a47); `#/stop/<id>` is interim until the panel (trane-a46).
+/** An old route into the board with its pane stack open, so links in content and in old Ask answers still work. */
+const toBoard = (panes: (id: string) => string, zoom = false) => ({ params }: { params: Record<string, string> }) => {
+  const id = params['id'];
+  return inject(Router).createUrlTree(['/board'], { queryParams: { ...(zoom ? { z: 'stop', at: id } : {}), p: panes(id) } });
+};
+
+// The routes of docs/ux-map.md. `#/` goes to the board until the landing (trane-a47).
 export const routes: Routes = [
   { path: '', redirectTo: 'board', pathMatch: 'full' },
   { path: 'board', component: BoardComponent },
   { path: 'album/:album/:track', component: TrackComponent },
   { path: 'album/:album', component: AlbumComponent },
-  { path: 'pair/:id', component: PairComponent },
-  { path: 'thread/:id', component: ThreadComponent },
-  { path: 'concept/:id', component: ConceptComponent },
-  { path: 'stop/:id/theory', component: StopComponent, data: { theory: true } },
-  { path: 'stop/:id', component: StopComponent },
+  { path: 'pair/:id', redirectTo: toBoard((id) => `pair:${id}`) },
+  { path: 'thread/:id', redirectTo: toBoard((id) => `thread:${id}`) },
+  { path: 'concept/:id', redirectTo: toBoard((id) => `concept:${id}`) },
+  { path: 'stop/:id/theory', redirectTo: toBoard((id) => `stop:${id},theory:${id}`, true) },
+  { path: 'stop/:id', redirectTo: toBoard((id) => `stop:${id}`, true) },
   { path: '**', redirectTo: '' },
 ];

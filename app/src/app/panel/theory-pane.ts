@@ -1,0 +1,55 @@
+// The theory pane: the classic's essay on both records with its sources, then what was written about each album of
+// the stop, one line per excerpt. A line opens the excerpt pane.
+
+import { Component, computed, effect, inject, input, resource } from '@angular/core';
+import { DataService } from '../core/data.service';
+import { InlinePipe, MdComponent } from '../shared/md';
+import { ExcerptListComponent } from './excerpt-pane';
+import { PanelService } from './panel.service';
+import type { Album } from '../core/types';
+
+@Component({
+  selector: 'app-theory-pane',
+  imports: [MdComponent, InlinePipe, ExcerptListComponent],
+  template: `@if (v(); as v) {
+    <div class="caps muted small">Theory · {{ v.s.classic.title }}@if (v.s.cousin) { and {{ v.s.cousin.title }}}</div>
+    <h2>What was written</h2>
+    @if (v.s.classic.essay) {
+      <app-md class="essay" [text]="v.s.classic.essay"/>
+      @if (refs().length) {
+        <details class="refs" open><summary class="caps">Sources</summary>
+          <ol>@for (s of refs(); track $index) {<li><span [innerHTML]="s.cite | inline"></span>@if (s.href) { · <a [href]="s.href" target="_blank" rel="noopener">Source ↗</a>}</li>}</ol>
+        </details>
+      }
+    } @else {<p class="muted">No essay for this stop yet.</p>}
+    @for (a of v.albums; track a.id) {
+      <app-excerpt-list [items]="a.literature || []" [album]="a.id" [heading]="'What was written · ' + a.title"/>
+    }
+  } @else if (load.error(); as err) {<div class="loading">Something went wrong: {{ err }}</div>} @else {<div class="loading caps">Loading…</div>}`,
+  styles: `
+    .small { font-size: 12px; }
+    h2 { font: 600 30px/1.05 "Oswald", sans-serif; text-transform: uppercase; margin: 2px 0 14px; }
+    .essay { font-size: 17px; }
+  `,
+})
+export class TheoryPaneComponent {
+  private readonly data = inject(DataService);
+  private readonly panel = inject(PanelService);
+  readonly id = input.required<string>();
+
+  readonly load = resource({
+    params: () => this.id(),
+    loader: async ({ params: id }) => {
+      const s = await this.data.stop(id);
+      const ids = [s.classic, s.cousin, ...s.others].map((r) => r?.album).filter((x): x is string => !!x);
+      const albums = (await Promise.all(ids.map((a) => this.data.album(a).catch(() => null)))).filter((a): a is Album => !!a);
+      return { s, albums };
+    },
+  });
+  readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
+  readonly refs = computed(() => { const v = this.v(); return v ? v.s.classic.essay_refs.map((i) => v.s.sources[i]).filter(Boolean) : []; });
+
+  constructor() {
+    effect(() => { if (this.v()) this.panel.setLabel({ kind: 'theory', id: this.id() }, 'Theory'); });
+  }
+}

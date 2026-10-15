@@ -11,52 +11,21 @@ import 'd3-transition';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import { DataService } from '../core/data.service';
 import { PlayerService } from '../core/player.service';
-import { MdComponent } from '../shared/md';
 import { DecadeCellComponent, RecordCellComponent, StopCellComponent, TrackCellComponent } from './cells';
 import { TOP, UNIT, layout, nearest, threadLines, type Line, type Node } from './layout';
-import { PanelService, formatPane, parsePanes, type Pane } from './panel.service';
+import { paneCrumbs } from '../panel/focus';
+import { PanelComponent } from '../panel/panel';
+import { PanelService, formatPanes, parsePane, parsePanes, type Pane } from '../panel/panel.service';
 import { K, LEVELS, SCALE_EXTENT, atOf, centreOf, centreOn, fitScale, focusPoint, isLevel, levelOf, splitAt, type Level, type Transform } from './view';
 
-interface Crumb { label: string; go: string; on: boolean }
-
-/** Until the panel (trane-a46): the text panes in a docked box, and a stop opens its page. */
-@Component({
-  selector: 'app-panel-stub',
-  imports: [MdComponent],
-  template: `@if (text(); as t) {
-    <div class="pane">
-      <button type="button" class="close" (click)="panel.pop()" aria-label="Close">×</button>
-      <div class="caps muted">@if (t.kind === 'era') {{{ t.from }}@if (t.to) {–{{ t.to }}} @else {–}} @else {Before the first record}</div>
-      <h2>{{ t.title }}</h2>
-      @if (t.short) {<p class="short">{{ t.short }}</p>}
-      <app-md [text]="t.body"/>
-    </div>
-  }`,
-  styles: `
-    :host { display: block; background: var(--bg); border-left: 1px solid var(--rule); overflow: auto; }
-    :host([hidden]) { display: none; }
-    .pane { padding: 22px 20px 40px; position: relative; }
-    .close { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; cursor: pointer; color: var(--muted); }
-    h2 { font: 600 28px/1.05 "Oswald", sans-serif; text-transform: uppercase; margin: 2px 40px 6px 0; }
-    .short { font-style: italic; color: var(--muted); margin: 0 0 14px; }
-    .caps { font-size: 12px; }
-  `,
-  host: { '[hidden]': '!text()' },
-})
-export class PanelStubComponent {
-  private readonly data = inject(DataService);
-  readonly panel = inject(PanelService);
-  private readonly top = computed(() => { const s = this.panel.stack(); const t = s[s.length - 1]; return t?.kind === 'text' && t.id ? t.id : null; });
-  private readonly load = resource({ params: () => this.top() ?? undefined, loader: ({ params: id }) => this.data.text(id).catch(() => null) });
-  readonly text = computed(() => (this.top() && this.load.hasValue() ? this.load.value() : null));
-}
+interface Crumb { label: string; go?: string; pop?: number; on: boolean }
 
 @Component({
   selector: 'app-board',
-  imports: [DecadeCellComponent, StopCellComponent, RecordCellComponent, TrackCellComponent, PanelStubComponent],
+  imports: [DecadeCellComponent, StopCellComponent, RecordCellComponent, TrackCellComponent, PanelComponent],
   template: `
     <div class="focus-line">
-      <div class="crumbs">@for (c of crumbs(); track c.go) {@if (!$first) {<span class="sep">·</span>}<button type="button" [class.on]="c.on" [attr.data-go]="c.go">{{ c.label }}</button>}</div>
+      <div class="crumbs">@for (c of crumbs(); track c.go) {@if (!$first) {<span class="sep">·</span>}<button type="button" [class.on]="c.on" [attr.data-go]="c.go" [attr.data-pop]="c.pop">{{ c.label }}</button>}</div>
       <div class="levels">@for (l of LEVELS; track l) {<button type="button" [attr.aria-pressed]="level() === l" [attr.data-go]="l + ':' + atFor(l)">{{ l }}</button>}</div>
     </div>
     <div class="board" #board (wheel)="onWheel($event)">
@@ -100,10 +69,12 @@ export class PanelStubComponent {
         <div class="loading caps">Loading…</div>
       }
     </div>
-    <app-panel-stub/>
+    <app-panel/>
   `,
   styles: `
-    :host { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); height: calc(100dvh - var(--bar-h, 0px)); overflow: hidden; }
+    :host { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) 0; height: calc(100dvh - var(--bar-h, 0px)); overflow: hidden; }
+    :host(.panel-open) { grid-template-columns: minmax(0, 1fr) var(--panel-w, 33%); }
+    .focus-line { grid-column: 1 / -1; }
     .focus-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--rule); background: var(--surface); min-height: 44px; min-width: 0; }
     .crumbs { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
     .crumbs button { border: 0; background: none; padding: 6px 2px; cursor: pointer; font: 500 13px "Oswald", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -135,14 +106,16 @@ export class PanelStubComponent {
     .knot { fill: var(--bg); stroke: var(--accent); }
     .knot.tap { pointer-events: all; cursor: pointer; }
     .knot.on { fill: var(--accent); }
-    app-panel-stub { position: absolute; right: 0; top: 44px; bottom: 0; width: min(420px, 34%); z-index: 3; }
+    app-panel { grid-row: 2; grid-column: 2; }
     @media (max-width: 679px) {
-      app-panel-stub { left: 0; right: 0; top: auto; width: auto; height: 50%; border-left: 0; border-top: 1px solid var(--rule); border-radius: 14px 14px 0 0; }
+      :host, :host(.panel-open) { grid-template-columns: minmax(0, 1fr) 0; }
       .levels button { padding: 4px 7px; }
+      /* A phone shows the last two segments only: the one before and the one on. */
+      .crumbs > :nth-last-child(n+4) { display: none; }
     }
     .loading { padding: 80px 16px; text-align: center; color: var(--muted); }
   `,
-  host: { '(click)': 'onClick($event)' },
+  host: { '(click)': 'onClick($event)', '[class.panel-open]': 'panel.isOpen()', '[style.--panel-w.px]': 'panel.width()' },
 })
 export class BoardComponent {
   private readonly data = inject(DataService);
@@ -178,6 +151,8 @@ export class BoardComponent {
   readonly counter = computed(() => `scale(${1 / this.k()})`);
   readonly vw = signal(0);
   readonly vh = signal(0);
+  /** True once the board is measured. A later resize keeps the transform as it is. */
+  private readonly measured = computed(() => this.vw() > 0 && this.vh() > 0);
   /** True once the board is measured and d3-zoom is attached. */
   private readonly ready = signal(false);
 
@@ -197,21 +172,32 @@ export class BoardComponent {
     const L = this.L(), id = this.focusId(), n = id ? L?.byId.get(id) : null, era = this.focusEra(), z = this.level();
     const out: Crumb[] = [];
     if (era) { const e = L!.bands.find((b) => b.era.id === era)!.era; out.push({ label: e.title, go: `decade:${era}`, on: !n && z === 'decade' }); }
-    if (!n) { if (!era) out.push({ label: 'Trane', go: 'decade:intro', on: true }); return out; }
-    if (n.kind === 'intro') { out.push({ label: 'Start here', go: `stop:intro`, on: true }); return out; }
-    const r = n.r!;
-    if (String(r.year) !== out[0]?.label) out.push({ label: String(r.year), go: `decade:${r.id}`, on: z === 'decade' });
-    out.push({ label: r.title, go: `${z === 'decade' ? 'stop' : z === 'track' ? 'record' : z}:${r.id}`, on: z === 'stop' || z === 'record' });
-    const tr = this.trackOf(n);
-    if (z === 'track' && tr) out.push({ label: this.data.lib()?.albums.find((a) => a.id === r.album)?.tracks.find((t) => t.id === tr)?.title || tr, go: `track:${atOf(r.id, tr)}`, on: true });
-    return out;
+    if (!n) { if (!era) out.push({ label: 'Trane', go: 'decade:intro', on: true }); }
+    else if (n.kind === 'intro') out.push({ label: 'Start here', go: `stop:intro`, on: true });
+    else {
+      const r = n.r!;
+      if (String(r.year) !== out[0]?.label) out.push({ label: String(r.year), go: `decade:${r.id}`, on: z === 'decade' });
+      out.push({ label: r.title, go: `${z === 'decade' ? 'stop' : z === 'track' ? 'record' : z}:${r.id}`, on: z === 'stop' || z === 'record' });
+      const tr = this.trackOf(n);
+      if (z === 'track' && tr) out.push({ label: this.data.lib()?.albums.find((a) => a.id === r.album)?.tracks.find((t) => t.id === tr)?.title || tr, go: `track:${atOf(r.id, tr)}`, on: true });
+    }
+    // Then the panel: one segment per pane; a tap pops the stack back to it.
+    const panes = paneCrumbs(this.panel.stack(), this.panel.labels(), id);
+    if (panes.length) for (const c of out) c.on = false;
+    return [...out, ...panes.map((c) => ({ label: c.label, pop: c.i, on: c.on }))];
   });
 
   private zoomB!: ZoomBehavior<HTMLElement, unknown>;
   /** The view this board wrote to the URL itself, so the URL effect does not animate back to it. */
   private written: string | null = null;
+  /** The pane stack `go()` wrote with the view, so the pane effect does not write it again (two navigations in one tick race). */
+  private writtenP: string | null = null;
   private settled: ReturnType<typeof setTimeout> | null = null;
   private first = true;
+  /** Animations in flight: an interrupted one ends too, and that end must not settle a half-way view. */
+  private moving = 0;
+  /** Whether the panel was open at the last check; null before the first. */
+  private wasOpen: boolean | null = null;
 
   constructor() {
     afterNextRender(() => {
@@ -232,7 +218,7 @@ export class BoardComponent {
     // A later resize keeps the transform as it is.
     effect(() => {
       const L = this.L(), z = this.z(), at = this.at(), ready = this.ready();
-      if (!L || !ready || !this.vw() || !this.vh()) return;
+      if (!L || !ready || !this.measured()) return;
       untracked(() => {
         const key = `${z}|${at}`;
         if (this.written === key) { this.written = null; return; }
@@ -243,11 +229,24 @@ export class BoardComponent {
     // The pane stack and the `p` query stay in step, both ways.
     effect(() => {
       const p = this.p() || '';
-      untracked(() => { if (this.panel.stack().map(formatPane).join(',') !== p) this.panel.stack.set(parsePanes(p.split(',').filter(Boolean))); });
+      untracked(() => { this.writtenP = null; if (formatPanes(this.panel.stack()) !== p) this.panel.stack.set(parsePanes(p.split(',').filter(Boolean))); });
     });
     effect(() => {
-      const s = this.panel.stack().map(formatPane).join(',');
-      untracked(() => { if ((this.p() || '') !== s) void this.router.navigate([], { relativeTo: this.route, queryParams: { p: s || null }, queryParamsHandling: 'merge' }); });
+      const s = formatPanes(this.panel.stack());
+      untracked(() => { if ((this.p() || '') !== s && s !== this.writtenP) void this.router.navigate([], { relativeTo: this.route, queryParams: { p: s || null }, queryParamsHandling: 'merge' }); });
+    });
+    // The panel opens or closes: on a desktop the board column changes width, so the focus is re-centred in it;
+    // on a phone the sheet covers the lower half, so the board shifts up by a quarter while it is open.
+    effect(() => {
+      const open = this.panel.isOpen(), ready = this.ready();
+      untracked(() => {
+        if (!ready || !this.measured() || open === this.wasOpen) return;
+        const was = this.wasOpen;
+        this.wasOpen = open;
+        if (was === null) return;
+        if (this.panel.narrow()) { const dy = (this.vh() / 4) * (open ? -1 : 1) / this.k(); select(this.boardEl().nativeElement).transition().duration(300).call(this.zoomB.translateBy, 0, dy); }
+        else requestAnimationFrame(() => { const z = this.z(), at = this.at(); if (at) this.goTo(isLevel(z) ? z : 'decade', at, true); });
+      });
     });
     effect(() => {
       const c = this.crumbs();
@@ -318,23 +317,20 @@ export class BoardComponent {
   /* ---------------- taps ---------------- */
 
   onClick(e: MouseEvent): void {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-go],[data-pane],a,button,.nozoom');
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-go],[data-pane],[data-pop],a,button,.nozoom');
     if (!el || el.tagName === 'A' || el.classList.contains('nozoom')) return;
-    const go = el.dataset['go'], pane = el.dataset['pane'];
-    if (go) { const i = go.indexOf(':'); this.go(go.slice(0, i) as Level, go.slice(i + 1)); }
-    else if (pane) { const [kind, id] = pane.split(':'); this.openPane({ kind: kind as Pane['kind'], id }); }
+    const go = el.dataset['go'], pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'];
+    // A return in the stop pane carries both: it refocuses the board and pushes the earlier stop's pane, in one entry.
+    if (go) { const i = go.indexOf(':'); this.go(go.slice(0, i) as Level, go.slice(i + 1), pane ? [...this.panel.stack(), pane] : undefined); }
+    else if (pane) this.panel.open(pane);
+    else if (pop != null) this.panel.popTo(+pop);
   }
 
-  /** A pane: the text panes show in the stub; a stop opens its page until the panel lands. */
-  openPane(pane: Pane): void {
-    if (pane.kind === 'stop') { void this.router.navigateByUrl(`/stop/${pane.id}`); return; }
-    this.panel.open(pane);
-  }
-
-  /** Focus a node at a level: an entry in the history, and the move. */
-  go(z: Level, at: string): void {
+  /** Focus a node at a level: an entry in the history, and the move. With `panes`, the stack goes in the same entry. */
+  go(z: Level, at: string, panes?: Pane[]): void {
     this.written = `${z}|${at}`;
-    void this.router.navigate([], { relativeTo: this.route, queryParams: { z, at }, queryParamsHandling: 'merge' });
+    if (panes) { this.panel.stack.set(panes); this.writtenP = formatPanes(panes); }
+    void this.router.navigate([], { relativeTo: this.route, queryParams: { z, at, ...(panes ? { p: formatPanes(panes) || null } : {}) }, queryParamsHandling: 'merge' });
     this.goTo(z, at, true);
   }
 
@@ -348,7 +344,7 @@ export class BoardComponent {
     else if (band) target = centreOn(band.x + band.w / 2, L.height / 2 + TOP, Math.min(K[z], fitScale(band.w + 1, L.height, vw, vh, 0.6)), vw, vh);
     else { const k = fitScale(L.width, L.height, vw, vh); target = centreOn(L.width / 2, L.height / 2 + TOP, k, vw, vh); }
     const sel = select(this.boardEl().nativeElement), tr = zoomIdentity.translate(target.x, target.y).scale(target.k);
-    if (animate) sel.transition().duration(500).call(this.zoomB.transform, tr);
+    if (animate) { this.moving++; sel.transition().duration(500).on('end interrupt', () => this.moving--).call(this.zoomB.transform, tr); }
     else this.zoomB.transform(sel, tr);
   }
 
@@ -357,7 +353,7 @@ export class BoardComponent {
     if (this.settled) clearTimeout(this.settled);
     this.settled = setTimeout(() => {
       const L = this.L();
-      if (!L) return;
+      if (!L || this.moving) return;
       const z = this.level(), c = centreOf(this.t(), this.vw(), this.vh());
       // An era stays the focus while its band holds the centre at the decade level.
       const band = z === 'decade' && this.z() === 'decade' ? L.bands.find((b) => b.era.id === this.at()) : null;
