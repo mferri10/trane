@@ -19,13 +19,13 @@ The **Status** column describes the app as it is. "Built" means the route works 
 
 Every route and every focus state is an entry (8). The sticky player and the glossary work everywhere.
 
-Status of the map after trane-a46: the board, the panel and the focus line are built; the album and track pages stay as pages; the landing is trane-a47.
+Status of the map after trane-a47: the landing, the board, the panel and the focus line are built; the album and track pages stay as pages until trane-a48.
 
 ## Routes
 
 | Route | Name | Data | Player | Status |
 |---|---|---|---|---|
-| `#/` | Landing | `content/landing.md` via `GET /api/landing`; one pairing, one strip, one thread from the library | The four pictures play | Not built (trane-a47). Interim: `#/` redirects to the board |
+| `#/` | Landing | `content/landing.md` as `landing.json` in the bundle: a lead and four `## ` sections, at most 120 words in all (`trane.check` enforces it); its front matter names the pairing, the track and note, and the thread the pictures use. `timeline.json` for the board miniature | The four pictures play, with the board's clip keys | Built (trane-a47). Shows on every visit of `#/`; a link into `#/board…` does not pass through it. The pictures: the pairing's two covers and clips, one strip on the window of one lit note, the thread as a row of covers with a knot per clip, and the whole board at the decade zoom as one SVG from the board's own geometry (a tap on a cell opens the board on that record). One button, "Open the board". No Ask button |
 | `#/board?z=<level>&at=<id>&p=<panes>` | Board | The content bundle (trane-a50, shapes in `docs/architecture.md`): `timeline.json` for the whole board; `stop/<id>.json`, `record/<id>.json`, the evidence and the analysis on focus only | Keeps playing across every zoom and pan | Built (trane-a45 the surface, the four zoom levels, the threads, the focus line; trane-a46 the focus panel and its panes). `at` is a record id, `<record>:<track>`, an era id or `intro`; `p` is the pane stack, below |
 | `#/album/<id>` | Album | `record/<id>.json` (with its `literature` and `stop`), `GET /api/trace` | Keeps playing | Built in Angular (trane-a44). The same component as the board's record zoom. Heard tracks carry a dot. "Around this record" links its stop, pairings and threads (4). "What was written" lists the album's excerpts, each with its citation and a link out (7, 8) |
 | `#/album/<id>/<track>?t=<s>` | Track | `record/<id>.json`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built in Angular (trane-a44): the strip and the note roll are SVG. The same component as the board's track zoom. A time link opens this page. The sticky bar hides here while this track is loaded. The note lane shows the solo line and lights each return of a marked motif (5, 7) |

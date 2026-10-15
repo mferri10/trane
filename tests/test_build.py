@@ -17,7 +17,7 @@ def test_build_writes_every_view(library):
     out = library / "data" / "build"
     written = build.build(out, check=False)
     assert files(out) == [
-        "concept/chorus.json", "library.json", "manifest.json",
+        "concept/chorus.json", "landing.json", "library.json", "manifest.json",
         "record/alpha.json", "record/beta.json",
         "stop/alpha.json", "stop/delta.json",
         "text/early.json", "text/intro.json", "text/late.json",
@@ -58,6 +58,46 @@ def test_text_files(library):
     assert late["body"] == "" and late["places"] == []
 
 
+LANDING = """\
+---
+pairing: pair
+strip: {album: alpha, track: side-one, note: early}
+thread: t
+---
+One lead.
+
+## One
+Body one.
+
+## Two
+Body **two**.
+
+## Three
+Body three.
+
+## Four
+Body four.
+"""
+
+
+def test_landing_file(library):
+    out = library / "data" / "build"
+    (library / "content" / "landing.md").write_text(LANDING)
+    build.build(out, check=False)
+    landing = json.loads((out / "landing.json").read_text())
+    assert landing["pairing"] == "pair" and landing["thread"] == "t"
+    assert landing["strip"] == {"album": "alpha", "track": "side-one", "note": "early"}
+    assert landing["lead"] == "One lead." and landing["words"] == 10
+    assert [p["id"] for p in landing["panes"]] == ["pairing", "strip", "thread", "board"]
+    assert landing["panes"][1] == {"id": "strip", "title": "Two", "body": "Body **two**."}
+
+
+def test_landing_missing_is_empty(library):
+    out = library / "data" / "build"
+    build.build(out, check=False)
+    assert json.loads((out / "landing.json").read_text()) == {"pairing": None, "strip": None, "thread": None, "lead": "", "panes": [], "words": 0}
+
+
 def test_red_check_writes_nothing(library, capsys):
     out = library / "data" / "build"
     # The fixture has no music file for Beta's track, so the check is red.
@@ -81,7 +121,7 @@ def test_build_replaces_the_old_bundle_whole(library):
 def test_main_prints_the_count(library, capsys):
     out = library / "data" / "build"
     build.main(["--out", str(out), "--no-check"])
-    assert capsys.readouterr().out.startswith("10 files, ")
+    assert capsys.readouterr().out.startswith("11 files, ")
 
 
 def _age(path, seconds=2):

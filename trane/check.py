@@ -18,6 +18,7 @@ TIERS = ("concept", "term")
 SOURCES = ("analysis", "dataset", "literature")
 ANCHOR_BY = ("dataset", "chart", "downbeat", "repeat")
 QUOTE_WORDS = 80
+LANDING_WORDS = 120
 # A time link in a text: [label](#/album/<album>/<track>?t=<seconds>). See docs/architecture.md.
 TIME_LINK = re.compile(r"\]\(#/album/([\w-]+)/([\w-]+)\?t=([\d.]+)\)")
 
@@ -462,6 +463,31 @@ def check_literature(albums, srcs, concept_ids, durations, era_ids, out, unverif
                     unverified.append(f"{file_id}/{e.get('id')}")
 
 
+def check_landing(landing, albums, pairings, threads, out):
+    """The landing: one section per pane, the ids its pictures use, and at most LANDING_WORDS words on the screen."""
+    if landing is None:
+        return
+    n, want = len(landing["panes"]), len(content.LANDING_PANES)
+    if n != want:
+        out.append(f"landing: {n} sections; the landing has {want} panes ({', '.join(content.LANDING_PANES)})")
+    if landing["words"] > LANDING_WORDS:
+        out.append(f"landing: {landing['words']} words; keep the whole screen within {LANDING_WORDS}")
+    if landing["pairing"] not in {p.get("id") for p in pairings}:
+        out.append(f"landing: unknown pairing {landing['pairing']!r}")
+    if landing["thread"] not in {th.get("id") for th in threads}:
+        out.append(f"landing: unknown thread {landing['thread']!r}")
+    s = landing["strip"]
+    if not isinstance(s, dict) or not all(s.get(k) for k in ("album", "track", "note")):
+        out.append("landing: strip needs album, track and note")
+        return
+    a = albums.get(s["album"])
+    track = next((t for t in a["tracks"] if t["id"] == s["track"]), None) if a else None
+    if track is None:
+        out.append(f"landing: strip names missing track {s['album']}/{s['track']}")
+    elif not any(x.get("id") == s["note"] for x in track["notes"]):
+        out.append(f"landing: strip names missing note {s['album']}/{s['track']}/{s['note']}")
+
+
 def problems(unverified=None) -> list:
     out = []
     albums = content.load_albums()
@@ -473,7 +499,9 @@ def problems(unverified=None) -> list:
     durations = check_albums(albums, concept_ids, out)
     check_concepts(concepts, albums, durations, out)
     check_pairings(pairings, albums, concept_ids, durations, out)
-    check_threads(content.load_threads(), albums, concept_ids, durations, out)
+    threads = content.load_threads()
+    check_threads(threads, albums, concept_ids, durations, out)
+    check_landing(content.load_landing(), albums, pairings, threads, out)
     srcs = content.load_sources()
     check_records(records, eras, albums, content.music_folders(), out, pairings, srcs)
     check_eras(eras, out)

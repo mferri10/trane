@@ -47,6 +47,7 @@ content/
   sources.yaml    bibliographic records of the literature
   literature/*.yaml  per album: short verified quotes, each with a source and a target
   intro.md        optional: the text before the first stop
+  landing.md      the landing's words: a front matter with the ids its pictures use, a lead, four sections, 120 words at most
 data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)

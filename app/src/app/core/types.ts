@@ -266,6 +266,22 @@ export interface TextPane {
   sources?: string[];
 }
 
+/** The landing: `landing.json`, from `content/landing.md`. One pane per `## ` section, in file order. */
+export interface LandingPane {
+  id: 'pairing' | 'strip' | 'thread' | 'board' | string;
+  title: string;
+  body: string;
+}
+
+export interface Landing {
+  pairing: string | null;
+  strip: { album: string; track: string; note: string } | null;
+  thread: string | null;
+  lead: string;
+  panes: LandingPane[];
+  words: number;
+}
+
 export interface UseNote {
   album: string;
   albumTitle: string;

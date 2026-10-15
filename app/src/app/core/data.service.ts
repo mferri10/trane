@@ -2,7 +2,7 @@
 
 import { Injectable, signal } from '@angular/core';
 import { getJSON, key } from './util';
-import type { Album, Analysis, Concept, ConceptUses, Evidence, Library, Stop, TextPane, Timeline, Trace } from './types';
+import type { Album, Analysis, Concept, ConceptUses, Evidence, Landing, Library, Stop, TextPane, Timeline, Trace } from './types';
 
 @Injectable({ providedIn: 'root' })
 export class DataService {
@@ -16,6 +16,7 @@ export class DataService {
   private readonly evidences = new Map<string, Promise<Evidence | null>>();
   private readonly uses = new Map<string, Promise<ConceptUses>>();
   private readonly index = new Map<string, Promise<Timeline>>();
+  private readonly landings = new Map<string, Promise<Landing>>();
 
   async loadLibrary(): Promise<Library> {
     if (!this.lib()) this.lib.set(await getJSON<Library>('/content/library.json'));
@@ -37,6 +38,11 @@ export class DataService {
 
   album(id: string): Promise<Album> {
     return this.cached(this.albums, id, () => getJSON<Album>(`/content/record/${id}.json`));
+  }
+
+  /** The landing's text and the ids its pictures use. */
+  landing(): Promise<Landing> {
+    return this.cached(this.landings, 'landing', () => getJSON<Landing>('/content/landing.json'));
   }
 
   /** The intro or an era in full. */

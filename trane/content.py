@@ -442,6 +442,42 @@ def intro_text() -> str:
     return intro.read_text() if intro.exists() else ""
 
 
+# The landing's four panes, in the order of the `## ` sections of content/landing.md.
+LANDING_PANES = ("pairing", "strip", "thread", "board")
+EMPTY_LANDING = {"pairing": None, "strip": None, "thread": None, "lead": "", "panes": [], "words": 0}
+_FRONT = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
+
+
+def parse_landing(text: str) -> dict:
+    """The landing text: a front matter with the ids its pictures use, a lead, one `## ` section per pane.
+
+    `words` counts the lead and the bodies: every word on the screen that the file puts there."""
+    front = {}
+    m = _FRONT.match(text)
+    if m:
+        front = parse_yaml(m.group(1)) or {}
+        text = text[m.end():]
+    parts = re.split(r"^## +", text, flags=re.M)
+    lead = parts[0].strip()
+    panes = []
+    for i, part in enumerate(parts[1:]):
+        title, _, body = part.partition("\n")
+        pid = LANDING_PANES[i] if i < len(LANDING_PANES) else f"pane{i + 1}"
+        panes.append({"id": pid, "title": title.strip(), "body": body.strip()})
+    words = len(" ".join([lead, *(p["body"] for p in panes)]).split())
+    return {"pairing": front.get("pairing"), "strip": front.get("strip"), "thread": front.get("thread"),
+            "lead": lead, "panes": panes, "words": words}
+
+
+def load_landing() -> dict | None:
+    """The landing from content/landing.md, or None when there is no file."""
+    path = CONTENT / "landing.md"
+    stamp = _stamp(path)
+    if stamp is None:
+        return None
+    return _cached(("landing", path), stamp, lambda: parse_landing(path.read_text()))
+
+
 def stop_id(record: dict, records: list):
     """The classic whose stop a record belongs to: itself, the classic of its cousin, or its `stop_of`."""
     if record["role"] == "classic":

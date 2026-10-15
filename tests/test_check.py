@@ -293,3 +293,58 @@ def test_motif_problem(clean, motif, expected):
 def test_motif_range_outside_track(clean):
     edit(clean, "albums/alpha.yaml", "title: Late}", "title: Late, motif: {label: Cell, ranges: [[10, 11], [90, 120]]}}")
     assert "alpha/side-one: note late motif range 120 is outside the track (0–100.0 s)" in check.problems()
+
+
+LANDING = """\
+---
+pairing: pair
+strip: {album: alpha, track: side-one, note: early}
+thread: t
+---
+One lead.
+
+## One
+Body one.
+
+## Two
+Body two.
+
+## Three
+Body three.
+
+## Four
+Body four.
+"""
+LANDING_PAIR = "- {id: pair, title: A pair, a: {album: alpha, track: side-one, start: 0, end: 10}, b: {album: beta, track: only, start: 0, end: 10}}\n"
+
+
+@pytest.fixture
+def landed(clean):
+    """A clean library with a pairing, a thread and the landing that names them."""
+    (clean / "content" / "pairings.yaml").write_text(LANDING_PAIR)
+    (clean / "content" / "threads.yaml").write_text(THREAD)
+    (clean / "content" / "landing.md").write_text(LANDING)
+    return clean
+
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        (None, None, None),
+        ("\n## Four\nBody four.\n", "\n", "landing: 3 sections; the landing has 4 panes (pairing, strip, thread, board)"),
+        ("Body one.", " ".join(["w"] * 115), "landing: 123 words; keep the whole screen within 120"),
+        ("pairing: pair", "pairing: nope", "landing: unknown pairing 'nope'"),
+        ("thread: t", "thread: nope", "landing: unknown thread 'nope'"),
+        ("note: early", "note: nope", "landing: strip names missing note alpha/side-one/nope"),
+        ("track: side-one", "track: gone", "landing: strip names missing track alpha/gone"),
+        ("strip: {album: alpha, track: side-one, note: early}", "strip: {album: alpha}", "landing: strip needs album, track and note"),
+    ],
+)
+def test_landing(landed, old, new, expected):
+    if old is not None:
+        edit(landed, "landing.md", old, new)
+    assert check.problems() == ([] if expected is None else [expected])
+
+
+def test_landing_without_a_file_is_no_problem(clean):
+    assert check.problems() == []

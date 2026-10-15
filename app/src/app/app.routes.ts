@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { BoardComponent } from './board/board';
+import { LandingComponent } from './landing/landing';
 import { AlbumComponent } from './views/album';
 import { TrackComponent } from './views/track';
 
@@ -10,9 +11,9 @@ const toBoard = (panes: (id: string) => string, zoom = false) => ({ params }: { 
   return inject(Router).createUrlTree(['/board'], { queryParams: { ...(zoom ? { z: 'stop', at: id } : {}), p: panes(id) } });
 };
 
-// The routes of docs/ux-map.md. `#/` goes to the board until the landing (trane-a47).
+// The routes of docs/ux-map.md. `#/` is the landing, on every visit; the board is one tap away.
 export const routes: Routes = [
-  { path: '', redirectTo: 'board', pathMatch: 'full' },
+  { path: '', component: LandingComponent, pathMatch: 'full' },
   { path: 'board', component: BoardComponent },
   { path: 'album/:album/:track', component: TrackComponent },
   { path: 'album/:album', component: AlbumComponent },
