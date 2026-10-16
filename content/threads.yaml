@@ -54,6 +54,22 @@
       label: "So What: Cobb prods Coltrane"
       line: The drummer does more than keep time. On Coltrane's bridge in 1959 Jimmy Cobb plays interactively
         on the snare drum, prodding the saxophone to greater intensity (DeVeaux and Giddins 2009, p. 381).
+    - album: mingus-ah-um
+      track: fables-of-faubus
+      start: 362.48
+      end: 425.6
+      label: "Fables of Faubus: Mingus, drums quiet"
+      line: Two months later, the bassist takes the floor. In Mingus's solo on Fables of Faubus the horns and
+        piano drop out, and the drums lane stays below its range in all but one row, so the bass carries much of
+        the time.
+    - album: black-saint-and-the-sinner-lady
+      track: modes-d-e-f
+      start: 718.0
+      end: 806.0
+      label: "Modes D–F: an accelerando and back"
+      line: Nearly four years on, the beat itself moves. In the suite's last track the tempo column climbs from about
+        58 to 231 in under a minute and a half, then drops straight back. Jost describes Mingus driving such an
+        accelerando and pulling it back after a roll from Richmond (Jost 1974, p. 40).
     - album: spiritual-unity
       track: ghosts-first-variation
       start: 40

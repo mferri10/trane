@@ -693,3 +693,47 @@
   concepts:
   - rhythm-section
   - pulse
+
+- id: saul-better-git-claps
+  source: saul-2003-freedom
+  page: p. 165
+  quote: When his band starts clapping over the 6/4 beat in the middle of the piece—on beats two and ... staggering
+    the straight time by one beat—it is announcing that the scene of jazz has been transformed
+  why: Saul hears the handclaps fall on beats two and five of the six, one beat off the straight time.
+  track: better-git-it-in-your-soul
+  t: 216.66
+  concepts:
+  - rhythm-section
+  - pulse
+
+- id: saul-better-git-tempo
+  source: saul-2003-freedom
+  page: p. 165
+  quote: Mingus took the traditional gospel rhythm and, by accelerating the overall tempo, brought out the swinging
+    cross-rhythms that had been hidden in the loping advance of earlier recordings.
+  why: Saul hears the fast tempo bring out cross-rhythms in the gospel six.
+  track: better-git-it-in-your-soul
+  concepts:
+  - pulse
+
+- id: saul-faubus-wry
+  source: saul-2003-freedom
+  page: p. 202
+  quote: Mingus was forced to excise the lyrics attacking Faubus, and the ... piece is decorously witty, even wry.
+  why: Without its lyrics, Saul hears the 1959 Fables as witty and wry rather than biting.
+  track: fables-of-faubus
+
+- id: saul-bass-servant
+  source: saul-2003-freedom
+  page: p. 166
+  quote: Mingus helped free the bass from its time-keeping, servant role in the rhythm section.
+  why: Saul says Mingus played the bass as a voice, not only as the time keeper.
+  concepts:
+  - rhythm-section
+  - walking-bass
+
+- id: santoro-knepper-no-music
+  source: santoro-2000-myself
+  page: p. 154
+  quote: He never had music for the band. And we never rehearsed before recording.
+  why: 'Jimmy Knepper recalls the Ah Um sessions: no written parts and no rehearsal before the date.'

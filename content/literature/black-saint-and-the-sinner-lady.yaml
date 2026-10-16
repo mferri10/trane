@@ -654,3 +654,34 @@
     flourishes on Track B from Black Saint.
   why: Iverson points to Byard's Ellington-style piano in Track B.
   track: duet-solo-dancers
+
+- id: saul-blacksaint-three-accelerations
+  source: saul-2003-freedom
+  page: p. 200
+  quote: in the twelfth through seventeenth minutes of the fourth movement, where the Workshop accelerates three
+    times at a breakneck pace away from an original tempo, then throws itself back.
+  why: Saul hears three accelerations in a row, each one dropping back to the starting tempo.
+  track: modes-d-e-f
+  t: 718.0
+  concepts:
+  - accelerando
+
+- id: saul-blacksaint-mercy
+  source: saul-2003-freedom
+  page: p. 198
+  quote: Less than soloists in other Mingus works, Mariano’s sax does not direct the instrumental background; rather,
+    he seems at the mercy of the Workshop’s design
+  why: Saul hears the overdubbed alto follow the band's design rather than lead it.
+
+- id: saul-blacksaint-synthesis
+  source: saul-2003-freedom
+  page: p. 193
+  quote: In his 1963 opus The Black Saint and the Sinner Lady, Mingus achieved his most ambitious synthesis of the
+    two musical strains that he had separated and pitted against each other in “Pithecanthropus Erectus.”
+  why: Saul hears the suite join two strains that Mingus had set against each other in 1956.
+
+- id: santoro-blacksaint-studio
+  source: santoro-2000-myself
+  page: p. 210
+  quote: For Mingus, the studio was another instrument.
+  why: 'Santoro on the editing and overdubbing of the suite: the studio as part of the music.'

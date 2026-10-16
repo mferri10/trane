@@ -48,14 +48,14 @@ tracks:
       - {id: "form-d", kind: "chorus", start: 253.32, anchor: 253.32, anchorBy: "downbeat", source: "analysis", name: "D · B-flat minor blues (Garton)", key: "B-flat minor", bars: 12, rows: [4, 4, 4], beatsPerBar: 8}
       - {id: "form-coda", kind: "rubato", start: 388.0, source: "analysis", name: "Out-of-tempo end"}
     sections:
-      - {id: "sec-a", start: 0.0, label: "A · polyrhythmic drum intro", kind: "drums", source: "analysis"}
-      - {id: "sec-b1", start: 8.0, label: "B1 · figure 1, alto lead", kind: "head", source: "analysis"}
-      - {id: "sec-b2", start: 46.0, label: "B2 · figure 2, baritone lead", kind: "head", source: "analysis"}
-      - {id: "sec-c", start: 150.0, label: "C · ballad, alto lead", kind: "head", source: "analysis"}
-      - {id: "sec-b3", start: 198.0, label: "B3 · figure 1 returns, alto and trumpet, new material", kind: "head", source: "analysis"}
-      - {id: "sec-d", start: 248.0, label: "D · soprano solo with rhythm", kind: "sax", source: "analysis"}
-      - {id: "sec-d-ensemble", start: 338.0, label: "D · ensemble returns over the blues", kind: "head", source: "analysis"}
-      - {id: "sec-coda", start: 388.0, label: "D · out-of-tempo end", kind: "head", source: "analysis"}
+      - {id: "sec-a", start: 0.0, label: "A · drums", kind: "drums", source: "analysis"}
+      - {id: "sec-b1", start: 8.0, label: "B1 · figure 1", kind: "head", source: "analysis"}
+      - {id: "sec-b2", start: 46.0, label: "B2 · figure 2", kind: "head", source: "analysis"}
+      - {id: "sec-c", start: 150.0, label: "C · ballad", kind: "head", source: "analysis"}
+      - {id: "sec-b3", start: 198.0, label: "B3 · figure 1", kind: "head", source: "analysis"}
+      - {id: "sec-d", start: 248.0, label: "D · soprano blues", kind: "sax", source: "analysis"}
+      - {id: "sec-d-ensemble", start: 338.0, label: "D · ensemble", kind: "head", source: "analysis"}
+      - {id: "sec-coda", start: 388.0, label: "Ending", kind: "head", source: "analysis"}
     notes:
       - id: "drum-figure"
         t: 0.0
@@ -127,18 +127,18 @@ tracks:
       - {id: "form-b3", kind: "free", start: 357.0, source: "analysis", name: "B3 · Track A excerpt"}
       - {id: "form-f2", kind: "rubato", start: 370.2, source: "analysis", name: "F · ballad, second half", key: "D-flat major"}
     sections:
-      - {id: "e-piano", start: 0.0, label: "E · piano intro (Byard)", kind: "piano", source: "analysis"}
-      - {id: "e-ensemble", start: 53.2, label: "E · ensemble backing enters", kind: "head", source: "analysis"}
-      - {id: "f-ballad", start: 77.6, label: "F · new ballad, alto lead (Mariano)", kind: "sax", source: "analysis"}
-      - {id: "g1-bass-link", start: 121.2, label: "G1 · figure 3 begins, bass leads in", kind: "bass", source: "analysis"}
-      - {id: "g1-figure3", start: 130.2, label: "G1 · figure 3, muted trumpet and trombone, accelerando", kind: "head", source: "analysis"}
-      - {id: "g2-longer-take", start: 189.3, label: "G2 · figure 3 again, the 'longer take' (splice)", kind: "head", source: "analysis"}
-      - {id: "g2-duo", start: 254.0, label: "G2 · trombone and drums duo, out of tempo (Jackson, Richmond)", kind: "drums", source: "analysis"}
-      - {id: "b4-figure1", start: 286.1, label: "B4 · figure 1, plunger trombone (muted, then open)", kind: "head", source: "analysis"}
-      - {id: "c-excerpt", start: 349.2, label: "C · spliced excerpt of the Track A ballad", kind: "sax", source: "analysis"}
-      - {id: "b3-excerpt", start: 357.0, label: "B3 · spliced excerpt of Track A B3", kind: "piano", source: "analysis"}
-      - {id: "f-return", start: 370.2, label: "F · second half of the ballad, alto lead", kind: "sax", source: "analysis"}
-      - {id: "tail", start: 398.0, label: "Ending · bass, decay", kind: "bass", source: "analysis"}
+      - {id: "e-piano", start: 0.0, label: "E · piano intro", kind: "piano", source: "analysis"}
+      - {id: "e-ensemble", start: 53.2, label: "E · ensemble", kind: "head", source: "analysis"}
+      - {id: "f-ballad", start: 77.6, label: "F · ballad", kind: "sax", source: "analysis"}
+      - {id: "g1-bass-link", start: 121.2, label: "G1 · bass", kind: "bass", source: "analysis"}
+      - {id: "g1-figure3", start: 130.2, label: "G1 · figure 3", kind: "head", source: "analysis"}
+      - {id: "g2-longer-take", start: 189.3, label: "G2 · figure 3", kind: "head", source: "analysis"}
+      - {id: "g2-duo", start: 254.0, label: "G2 · drums, out of tempo", kind: "drums", source: "analysis"}
+      - {id: "b4-figure1", start: 286.1, label: "B4 · figure 1", kind: "head", source: "analysis"}
+      - {id: "c-excerpt", start: 349.2, label: "C · excerpt", kind: "sax", source: "analysis"}
+      - {id: "b3-excerpt", start: 357.0, label: "B3 · excerpt", kind: "piano", source: "analysis"}
+      - {id: "f-return", start: 370.2, label: "F · ballad", kind: "sax", source: "analysis"}
+      - {id: "tail", start: 398.0, label: "Ending", kind: "bass", source: "analysis"}
     notes:
       - id: "byard-opens"
         t: 0.0
@@ -220,17 +220,17 @@ tracks:
       - {id: "form-m", kind: "free", start: 274.5, source: "analysis", name: "M · ensemble figures, accelerando", key: "B-flat minor"}
       - {id: "form-end", kind: "rubato", start: 420.5, source: "analysis", name: "(O) · alto alone", key: "F7b5"}
     sections:
-      - {id: "h1", start: 0.0, label: "H1 · Mingus piano, out of tempo", kind: "piano", source: "analysis"}
-      - {id: "j", start: 38.5, label: "J · piano with ensemble chords", kind: "piano", source: "analysis"}
-      - {id: "h2", start: 53.0, label: "H2 · Mingus piano, out of tempo", kind: "piano", source: "analysis"}
+      - {id: "h1", start: 0.0, label: "H1 · Mingus, piano", kind: "piano", source: "analysis"}
+      - {id: "j", start: 38.5, label: "J · piano, ensemble", kind: "piano", source: "analysis"}
+      - {id: "h2", start: 53.0, label: "H2 · Mingus, piano", kind: "piano", source: "analysis"}
       - {id: "k1", start: 95.5, label: "K · flute theme", kind: "head", source: "analysis"}
-      - {id: "h3", start: 112.5, label: "H3 · piano out of tempo (Byard)", kind: "piano", source: "analysis"}
-      - {id: "k2", start: 157.5, label: "K · flute theme (return)", kind: "head", source: "analysis"}
-      - {id: "l1-intro", start: 173.0, label: "L1 · intro (F7), Mariano overdub begins", kind: "head", source: "analysis"}
-      - {id: "l1-guitar", start: 200.5, label: "L1 · Berliner guitar over the F7 vamp, overdubbed alto", kind: "sax", source: "analysis"}
-      - {id: "l1-collective", start: 252.0, label: "L1 · collective improvisation", kind: "head", source: "analysis", approx: true}
-      - {id: "m", start: 274.5, label: "M · ensemble figures, long accelerando", kind: "head", source: "analysis"}
-      - {id: "end", start: 420.5, label: "(O) · Mariano alto alone, out of tempo (F7b5)", kind: "sax", source: "analysis"}
+      - {id: "h3", start: 112.5, label: "H3 · piano", kind: "piano", source: "analysis"}
+      - {id: "k2", start: 157.5, label: "K · flute theme", kind: "head", source: "analysis"}
+      - {id: "l1-intro", start: 173.0, label: "L1 · intro", kind: "head", source: "analysis"}
+      - {id: "l1-guitar", start: 200.5, label: "L1 · guitar", kind: "sax", source: "analysis"}
+      - {id: "l1-collective", start: 252.0, label: "L1 · collective", kind: "head", source: "analysis", approx: true}
+      - {id: "m", start: 274.5, label: "M · accelerando", kind: "head", source: "analysis"}
+      - {id: "end", start: 420.5, label: "Alto alone", kind: "sax", source: "analysis"}
     notes:
       - id: "mingus-at-the-piano"
         t: 0.0
@@ -286,7 +286,7 @@ tracks:
         confidence: "high"
         text: |
           What is left when the band stops? The bass lane drops out at about 7:00 and the drums by 7:02; only the horn lane stays lit, to about 7:14. Priestley calls this the out-of-tempo end of the alto overdub (Priestley 1982, p. 246), so it is most likely Mariano alone. The tempo column is empty from about 7:08.
-  - title: "Mode D – Trio and Group Dancers / Mode E – Single Solos and Group Dance / Mode F – Group and Solo Dance"
+  - title: "Mode D / Mode E / Mode F"
     id: "modes-d-e-f"
     file: "04 - 04-Mode D - Trio and Group Dancers + Mode E - Single Solos and Group Dance + Mode F - Group & Solo Dance.mp3"
     duration: 1118.5
@@ -312,30 +312,30 @@ tracks:
       - {id: "form-track-a", kind: "free", start: 1028.5, source: "analysis", name: "Track A's first figure returns (B1(O))"}
       - {id: "form-ending", kind: "rubato", start: 1080.0, source: "analysis", name: "Slows and stops; alto alone (F7b5)", approx: true}
     sections:
-      - {id: "s-j-open", start: 0.0, label: "Piano with ensemble chords (J)", kind: "piano", source: "analysis"}
-      - {id: "s-bass-intro", start: 14.5, label: "Mingus, bass alone (N)", kind: "bass", source: "analysis"}
-      - {id: "s-ballad-3", start: 24.0, label: "Third ballad, trombone lead (P)", kind: "head", source: "analysis"}
-      - {id: "s-guitar", start: 102.0, label: "Berliner, guitar alone (L2, F7)", kind: "piano", source: "analysis"}
-      - {id: "s-q-ensemble", start: 178.0, label: "Ensemble enters on A-flat 7 (Q)", kind: "head", source: "analysis"}
-      - {id: "s-trumpets", start: 204.0, label: "Two trumpets over the loop", kind: "sax", source: "analysis"}
-      - {id: "s-j-return", start: 258.0, label: "Loop breaks, piano and ensemble chords (J)", kind: "piano", source: "analysis", approx: true}
-      - {id: "s-h4", start: 272.0, label: "Piano out of tempo (H4)", kind: "piano", source: "analysis"}
-      - {id: "s-flute-1", start: 298.0, label: "Flute theme (K)", kind: "head", source: "analysis"}
-      - {id: "s-h5", start: 313.0, label: "Piano out of tempo (H5)", kind: "piano", source: "analysis"}
-      - {id: "s-flute-2", start: 350.0, label: "Flute theme again (K)", kind: "head", source: "analysis"}
-      - {id: "s-h6", start: 364.0, label: "Piano out of tempo (H6)", kind: "piano", source: "analysis"}
-      - {id: "s-ballad-4", start: 392.0, label: "Fourth ballad, alto lead (R)", kind: "sax", source: "analysis"}
-      - {id: "s-ballad-3-alto", start: 421.0, label: "Third ballad again, overdubbed alto (P(O))", kind: "head", source: "analysis"}
-      - {id: "s-guitar-alto", start: 499.5, label: "Guitar with overdubbed alto and marimba (L2(O))", kind: "sax", source: "analysis"}
-      - {id: "s-alto-ab7", start: 574.0, label: "Alto overdub continues over A-flat 7", kind: "sax", source: "analysis"}
-      - {id: "s-q-alto", start: 594.0, label: "Ensemble with overdubbed alto (Q(O))", kind: "head", source: "analysis"}
-      - {id: "s-loop-alto", start: 620.0, label: "Trumpet and trombone loop, alto on top", kind: "sax", source: "analysis"}
-      - {id: "s-ballad-4-again", start: 689.0, label: "Fourth ballad again (R)", kind: "sax", source: "analysis"}
-      - {id: "s-accel-1", start: 718.0, label: "E-flat figure, muted trombone: first accelerando (S1)", kind: "head", source: "analysis"}
-      - {id: "s-accel-2", start: 810.0, label: "Second accelerando (S2)", kind: "head", source: "analysis"}
-      - {id: "s-accel-3", start: 914.5, label: "Third accelerando, overdubbed alto (S1(O))", kind: "head", source: "analysis"}
-      - {id: "s-track-a", start: 1028.5, label: "Track A's first figure returns, alto over it (B1(O))", kind: "head", source: "analysis"}
-      - {id: "s-alto-alone", start: 1098.0, label: "Alto alone, out of tempo (F7b5)", kind: "sax", source: "analysis"}
+      - {id: "s-j-open", start: 0.0, label: "J · piano, ensemble", kind: "piano", source: "analysis"}
+      - {id: "s-bass-intro", start: 14.5, label: "N · bass", kind: "bass", source: "analysis"}
+      - {id: "s-ballad-3", start: 24.0, label: "P · ballad", kind: "head", source: "analysis"}
+      - {id: "s-guitar", start: 102.0, label: "L2 · guitar", kind: "piano", source: "analysis"}
+      - {id: "s-q-ensemble", start: 178.0, label: "Q · ensemble", kind: "head", source: "analysis"}
+      - {id: "s-trumpets", start: 204.0, label: "Q · trumpets", kind: "sax", source: "analysis"}
+      - {id: "s-j-return", start: 258.0, label: "J · piano, ensemble", kind: "piano", source: "analysis", approx: true}
+      - {id: "s-h4", start: 272.0, label: "H4 · piano", kind: "piano", source: "analysis"}
+      - {id: "s-flute-1", start: 298.0, label: "K · flute theme", kind: "head", source: "analysis"}
+      - {id: "s-h5", start: 313.0, label: "H5 · piano", kind: "piano", source: "analysis"}
+      - {id: "s-flute-2", start: 350.0, label: "K · flute theme", kind: "head", source: "analysis"}
+      - {id: "s-h6", start: 364.0, label: "H6 · piano", kind: "piano", source: "analysis"}
+      - {id: "s-ballad-4", start: 392.0, label: "R · ballad", kind: "sax", source: "analysis"}
+      - {id: "s-ballad-3-alto", start: 421.0, label: "P · ballad, alto", kind: "head", source: "analysis"}
+      - {id: "s-guitar-alto", start: 499.5, label: "L2 · guitar, alto", kind: "sax", source: "analysis"}
+      - {id: "s-alto-ab7", start: 574.0, label: "Alto", kind: "sax", source: "analysis"}
+      - {id: "s-q-alto", start: 594.0, label: "Q · ensemble, alto", kind: "head", source: "analysis"}
+      - {id: "s-loop-alto", start: 620.0, label: "Q · loop, alto", kind: "sax", source: "analysis"}
+      - {id: "s-ballad-4-again", start: 689.0, label: "R · ballad", kind: "sax", source: "analysis"}
+      - {id: "s-accel-1", start: 718.0, label: "S1 · accelerando", kind: "head", source: "analysis"}
+      - {id: "s-accel-2", start: 810.0, label: "S2 · accelerando", kind: "head", source: "analysis"}
+      - {id: "s-accel-3", start: 914.5, label: "S1 · accelerando, alto", kind: "head", source: "analysis"}
+      - {id: "s-track-a", start: 1028.5, label: "B1 · figure 1, alto", kind: "head", source: "analysis"}
+      - {id: "s-alto-alone", start: 1098.0, label: "Alto alone", kind: "sax", source: "analysis"}
     notes:
       - id: "modes-run-together"
         t: 0.0
