@@ -25,8 +25,9 @@ def test_build_writes_every_view(library):
     ]
     assert set(written) == set(files(out)) - {"manifest.json"}
     m = json.loads((out / "manifest.json").read_text())
-    assert set(m) == {"built", "commit", "content", "overrides", "files"} and m["files"] == written
-    assert build.stamps() == {"content": m["content"], "overrides": m["overrides"]}
+    assert set(m) == {"built", "commit", "content", "overrides", "covers", "files"} and m["files"] == written
+    assert build.stamps() == {"content": m["content"], "overrides": m["overrides"], "covers": m["covers"]}
+    assert json.loads((out / "library.json").read_text())["covers"] == {}
 
 
 def test_stop_file(library):
@@ -121,7 +122,7 @@ def test_build_replaces_the_old_bundle_whole(library):
 def test_main_prints_the_count(library, capsys):
     out = library / "data" / "build"
     build.main(["--out", str(out), "--no-check"])
-    assert capsys.readouterr().out.startswith("11 files, ")
+    assert capsys.readouterr().out.startswith("11 files (0 covers), ")
 
 
 def _age(path, seconds=2):
@@ -178,3 +179,97 @@ def test_record_view_matches_the_album_loader(library):
     rec = json.loads((out / "record" / "alpha.json").read_text())
     assert rec["tracks"][0]["form"][0]["bars"] == 12 and rec["literature"] == [] and rec["stop"] == "alpha"
     assert "allTracks" not in rec and content.load_albums()["alpha"]["allTracks"]
+
+
+# ---------------------------------------------------------------- precompression
+
+
+def test_large_files_get_br_and_gz_twins(library):
+    alpha = library / "content" / "albums" / "alpha.yaml"
+    alpha.write_text(alpha.read_text().replace("blurb: The first album.", "blurb: " + "x" * 3000))
+    out = library / "data" / "build"
+    build.build(out, check=False)
+    import brotli
+    import gzip
+
+    body = (out / "library.json").read_bytes()
+    assert brotli.decompress((out / "library.json.br").read_bytes()) == body
+    assert gzip.decompress((out / "library.json.gz").read_bytes()) == body
+    # Under 1 KB: no twins. The intro text is empty here.
+    assert (out / "text" / "intro.json").stat().st_size < 1024
+    assert not (out / "text" / "intro.json.br").exists() and not (out / "text" / "intro.json.gz").exists()
+    # A rewrite in place that shrinks the file below the floor removes stale twins.
+    alpha.write_text(alpha.read_text().replace("x" * 3000, "short"))
+    build.build(out, check=False)
+    assert not (out / "library.json.br").exists()
+
+
+# ---------------------------------------------------------------- covers
+
+
+def cover_png(path, size=900, color=(200, 40, 40)):
+    from PIL import Image
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (size, size), color).save(path, "PNG")
+
+
+def test_covers_in_three_sizes_with_a_hash(library):
+    from PIL import Image
+
+    cover_png(library / "data" / "covers" / "alpha.png")
+    out = library / "data" / "build"
+    files = build.build(out, check=False)
+    lib = json.loads((out / "library.json").read_text())
+    assert set(lib["covers"]) == {"alpha"}
+    names = lib["covers"]["alpha"]
+    assert set(names) == {"160", "320", "640"}
+    for size, name in names.items():
+        assert name.startswith(f"cover/alpha-{size}.") and name.endswith(".webp") and files[name] == (out / name).stat().st_size
+        with Image.open(out / name) as im:
+            assert im.format == "WEBP" and im.size == (int(size), int(size))
+    digest = names["160"].split(".")[1]
+    assert len(digest) == 8 and all(n.split(".")[1] == digest for n in names.values())
+    m = json.loads((out / "manifest.json").read_text())
+    assert set(names.values()) <= set(m["files"])
+    # No twins for an image.
+    assert not (out / (names["640"] + ".br")).exists()
+
+
+def test_cover_reuse_and_change(library, monkeypatch):
+    cover_png(library / "data" / "covers" / "alpha.png")
+    out = library / "data" / "build"
+    build.build(out, check=False)
+    name = json.loads((out / "library.json").read_text())["covers"]["alpha"]["320"]
+    first = (out / name).stat().st_ino
+    encode, calls = build._encode, []
+    monkeypatch.setattr(build, "_encode", lambda src: calls.append(src) or encode(src))
+    build.build(out, check=False)
+    assert calls == [] and (out / name).stat().st_ino == first  # the same inode: hard-linked, not encoded again
+    # A new picture is a new name; the old one is gone from the bundle.
+    cover_png(library / "data" / "covers" / "alpha.png", color=(40, 40, 200))
+    build.build(out, check=False)
+    assert len(calls) == 1
+    new = json.loads((out / "library.json").read_text())["covers"]["alpha"]["320"]
+    assert new != name and (out / new).exists() and not (out / name).exists()
+
+
+def test_unreadable_cover_is_skipped(library):
+    (library / "data" / "covers").mkdir(parents=True)
+    (library / "data" / "covers" / "alpha.jpg").write_bytes(b"\xff\xd8\xfffake")
+    out = library / "data" / "build"
+    build.build(out, check=False)
+    assert json.loads((out / "library.json").read_text())["covers"] == {}
+    assert not (out / "cover").exists() or not list((out / "cover").iterdir())
+
+
+def test_new_cover_rebuilds_on_ensure(library):
+    out = library / "data" / "build"
+    build.ensure(out)
+    assert json.loads((out / "library.json").read_text())["covers"] == {}
+    cover_png(library / "data" / "covers" / "beta.png")
+    build.ensure(out)
+    assert set(json.loads((out / "library.json").read_text())["covers"]) == {"beta"}
+    built = (out / "manifest.json").stat().st_mtime_ns
+    build.ensure(out)
+    assert (out / "manifest.json").stat().st_mtime_ns == built  # nothing moved: no rebuild

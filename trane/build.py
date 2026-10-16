@@ -4,6 +4,10 @@
 `trane.check`, and writes the bundle. A red check writes nothing and exits 1. The writes go to a temp dir next to
 the target and one rename makes them live, so a reader never sees a half bundle.
 
+Every JSON file of 1 KB and more gets a `.br` and a `.gz` twin, so the server sends a compressed file instead of
+compressing on every request. The covers cached in `data/covers/` go in as WebP at three widths under `cover/`,
+with a content hash in the name; an output that exists already is hard-linked, never encoded again.
+
 The server serves the bundle at `/content/` and keeps it fresh by itself: `ensure()` compares the content tree
 with the stamp the bundle was built from and rebuilds when a file moved. The shapes are the Angular app's data
 contract; `docs/architecture.md` lists them.
@@ -12,7 +16,9 @@ contract; `docs/architecture.md` lists them.
 import argparse
 import copy
 import datetime
+import gzip
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -22,7 +28,10 @@ import tempfile
 import threading
 from pathlib import Path
 
-from trane import content
+import brotli
+from PIL import Image
+
+from trane import content, covers
 from trane.content import (
     ROOT,
     citation,
@@ -45,10 +54,19 @@ BUILD = ROOT / "data" / "build"
 MANIFEST = "manifest.json"
 # Record fields that stay in the YAML's own world: the folder matcher and the cover pin.
 RECORD_PRIVATE = ("match", "folder", "mbid")
+# The cover widths in the bundle. 160 fills a board cell on a desktop, 320 the same cell on a phone, 640 the stop
+# pane's picture and the media session artwork.
+COVER_SIZES = (160, 320, 640)
+COVER_QUALITY = 80
+# Files under this size go out as they are; the same floor as the server's GZip middleware.
+COMPRESS_MIN = 1024
+# Brotli: the CLI build spends 11 once per deploy; a rebuild inside a request takes 7 (one twentieth of the time,
+# about one tenth more bytes).
+BR_DEPLOY, BR_LIVE = 11, 7
 
 _LOCK = threading.RLock()  # re-entrant: ensure() holds it while build() takes it again
 # The stamps of the bundle on disk, read from its manifest once, then kept by every build in this process.
-_BUILT: dict = {"out": None, "content": None, "overrides": None}
+_BUILT: dict = {"out": None, "content": None, "overrides": None, "covers": None}
 
 
 class BuildError(Exception):
@@ -58,8 +76,8 @@ class BuildError(Exception):
 # ---------------------------------------------------------------- views
 
 
-def library_view(albums: dict) -> dict:
-    """Album summaries (with `record`), the concepts, the pairings, the threads. The app loads it once."""
+def library_view(albums: dict, cover_map: dict | None = None) -> dict:
+    """Album summaries (with `record`), the concepts, the pairings, the threads, the covers. The app loads it once."""
     return {
         "albums": [
             {k: a[k] for k in ("id", "title", "artist", "year", "companion", "blurb", "record") if k in a}
@@ -69,6 +87,7 @@ def library_view(albums: dict) -> dict:
         "concepts": load_yaml("concepts.yaml", []) or [],
         "pairings": load_yaml("pairings.yaml", []) or [],
         "threads": load_threads(),
+        "covers": cover_map or {},
     }
 
 
@@ -147,12 +166,12 @@ def text_views() -> dict:
     return out
 
 
-def views() -> dict:
-    """Every file of the bundle: path -> data."""
+def views(cover_map: dict | None = None) -> dict:
+    """Every JSON file of the bundle: path -> data."""
     albums = load_albums()
     records = records_index(albums)
     sources = load_sources()
-    out = {"timeline.json": content.timeline(albums), "library.json": library_view(albums)}
+    out = {"timeline.json": content.timeline(albums), "library.json": library_view(albums, cover_map)}
     for cid, data in concept_views(albums, records).items():
         out[f"concept/{cid}.json"] = data
     for tid, data in text_views().items():
@@ -173,6 +192,64 @@ def record_and_stop_views(albums: dict, records: list, sources: dict) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- covers
+
+
+def cover_name(record_id: str, size: int, digest: str) -> str:
+    return f"cover/{record_id}-{size}.{digest}.webp"
+
+
+def _encode(src: Path) -> dict[int, bytes] | None:
+    """The WebP of a cached cover at every width, or None when the file is not an image Pillow reads."""
+    try:
+        with Image.open(src) as im:
+            im.load()
+            if im.mode not in ("RGB", "L"):
+                im = im.convert("RGB")
+            out = {}
+            for size in COVER_SIZES:
+                c = im.copy()
+                c.thumbnail((size, size), Image.LANCZOS)
+                buf = io.BytesIO()
+                c.save(buf, "WEBP", quality=COVER_QUALITY, method=4)
+                out[size] = buf.getvalue()
+            return out
+    except (OSError, ValueError):
+        return None
+
+
+def write_covers(tmp: Path, current: Path, records: list) -> tuple[dict, dict]:
+    """The cover files of the bundle: `{record_id: {"160": path, ...}}` and `{path: bytes}`.
+
+    The source is `data/covers/<id>.jpg|png`, the cache `covers.cover()` fills. The name carries a hash of the
+    source, so a file that exists in the current bundle is hard-linked into the new one and never encoded twice.
+    A record without a cached cover is absent from the map: the app asks `/api/cover/<id>` for it.
+    """
+    cover_map, files = {}, {}
+    for r in records:
+        src = covers._cached(r["id"])
+        if src is None:
+            continue
+        digest = hashlib.sha1(src.read_bytes()).hexdigest()[:8]
+        names = {size: cover_name(r["id"], size, digest) for size in COVER_SIZES}
+        encoded = None
+        for size, name in names.items():
+            have = current / name
+            (tmp / name).parent.mkdir(parents=True, exist_ok=True)
+            if have.is_file():
+                os.link(have, tmp / name)
+            else:
+                if encoded is None:
+                    encoded = _encode(src)
+                    if encoded is None:
+                        break
+                (tmp / name).write_bytes(encoded[size])
+            files[name] = (tmp / name).stat().st_size
+        else:
+            cover_map[r["id"]] = {str(size): name for size, name in names.items()}
+    return cover_map, files
+
+
 # ---------------------------------------------------------------- stamps
 
 
@@ -188,8 +265,12 @@ def _digest(paths) -> str:
 
 
 def stamps() -> dict:
-    """What the content is now: one digest for the tree, one for the overrides. The build records them."""
-    return {"content": _digest(p for p in content.CONTENT.rglob("*") if p.is_file()), "overrides": _digest([content.OVERRIDES])}
+    """What the content is now: one digest for the tree, one for the overrides, one for the cached covers. The build records them."""
+    return {
+        "content": _digest(p for p in content.CONTENT.rglob("*") if p.is_file()),
+        "overrides": _digest([content.OVERRIDES]),
+        "covers": _digest(covers.COVERS.glob("*") if covers.COVERS.is_dir() else []),
+    }
 
 
 def _commit() -> str:
@@ -199,11 +280,18 @@ def _commit() -> str:
         return ""
 
 
-def _dump(path: Path, data) -> int:
+def _dump(path: Path, data, br: int = BR_LIVE) -> int:
+    """Write one JSON file and, from 1 KB up, its `.br` and `.gz` twins. Returns the plain size."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    path.write_text(body)
-    return len(body.encode())
+    body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+    path.write_bytes(body)
+    if len(body) >= COMPRESS_MIN:
+        path.with_name(path.name + ".br").write_bytes(brotli.compress(body, quality=br))
+        path.with_name(path.name + ".gz").write_bytes(gzip.compress(body, compresslevel=6, mtime=0))
+    else:
+        for twin in (".br", ".gz"):
+            path.with_name(path.name + twin).unlink(missing_ok=True)
+    return len(body)
 
 
 def _manifest(out: Path, files: dict, stamp: dict) -> None:
@@ -215,7 +303,10 @@ def _manifest(out: Path, files: dict, stamp: dict) -> None:
 
 
 def build(out: Path | None = None, check: bool = True) -> dict:
-    """Write the whole bundle. With `check`, a red `trane.check` raises BuildError and writes nothing."""
+    """Write the whole bundle. With `check`, a red `trane.check` raises BuildError and writes nothing.
+
+    The checked build is the deploy's: it spends the slow brotli quality. An unchecked build runs inside a request.
+    """
     out = out or BUILD
     with _LOCK:
         stamp = stamps()
@@ -225,11 +316,13 @@ def build(out: Path | None = None, check: bool = True) -> dict:
             found = checker.problems()
             if found:
                 raise BuildError("\n".join(found))
-        data = views()
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = Path(tempfile.mkdtemp(prefix=".build-", dir=out.parent))
         try:
-            files = {path: _dump(tmp / path, body) for path, body in data.items()}
+            cover_map, files = write_covers(tmp, out, records_index(load_albums()))
+            data = views(cover_map)
+            br = BR_DEPLOY if check else BR_LIVE
+            files.update({path: _dump(tmp / path, body, br) for path, body in data.items()})
             _manifest(tmp, files, stamp)
             old = out.with_name(out.name + ".old")
             if old.exists():
@@ -262,24 +355,24 @@ def rebuild_records(out: Path | None = None) -> None:
 
 def _built(out: Path) -> dict:
     if _BUILT["out"] != out:
-        _BUILT.update(out=out, content=None, overrides=None)
+        _BUILT.update(out=out, content=None, overrides=None, covers=None)
         manifest = out / MANIFEST
         if manifest.exists():
             try:
                 m = json.loads(manifest.read_text())
-                _BUILT.update(content=m.get("content"), overrides=m.get("overrides"))
+                _BUILT.update(content=m.get("content"), overrides=m.get("overrides"), covers=m.get("covers"))
             except ValueError:
                 pass
     return _BUILT
 
 
 def ensure(out: Path | None = None) -> None:
-    """Keep the bundle in step with the content. A changed YAML rebuilds everything; a changed override rebuilds
-    the records and the stops. Nothing happens when the stamps match. The check never runs here."""
+    """Keep the bundle in step with the content. A changed YAML or a new cached cover rebuilds everything; a changed
+    override rebuilds the records and the stops. Nothing happens when the stamps match. The check never runs here."""
     out = out or BUILD  # read at call time: the tests point BUILD at tmp
     with _LOCK:
         built, now = _built(out), stamps()
-        if built["content"] != now["content"] or not (out / MANIFEST).exists():
+        if built["content"] != now["content"] or built["covers"] != now["covers"] or not (out / MANIFEST).exists():
             build(out, check=False)
         elif built["overrides"] != now["overrides"]:
             rebuild_records(out)
@@ -298,7 +391,8 @@ def main(argv=None) -> None:
         print(f"{len(str(e).splitlines())} problem(s): nothing written", file=sys.stderr)
         sys.exit(1)
     total = sum(files.values())
-    print(f"{len(files)} files, {total / 1024:.0f} KB, in {os.path.relpath(out, ROOT)}")
+    ncov = sum(1 for f in files if f.startswith("cover/"))
+    print(f"{len(files)} files ({ncov} covers), {total / 1024:.0f} KB, in {os.path.relpath(out, ROOT)}")
 
 
 if __name__ == "__main__":

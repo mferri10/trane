@@ -165,6 +165,16 @@ def test_built_file_is_served(client, dist):
     r = client.get("/main-abc.js")
     assert r.status_code == 200
     assert r.text == "console.log(1)"
+    assert r.headers["cache-control"] == "no-cache"  # no builder hash in the name
+
+
+def test_hashed_build_files_are_immutable(client, dist):
+    (dist / "media").mkdir()
+    (dist / "media" / "oswald-latin-ABCD1234.woff2").write_bytes(b"wOF2")
+    (dist / "main-POI4WLSP.js").write_text("1")
+    for path in ("/media/oswald-latin-ABCD1234.woff2", "/main-POI4WLSP.js"):
+        assert client.get(path).headers["cache-control"] == "max-age=31536000, immutable"
+    assert client.get("/favicon.ico").headers["cache-control"] == "no-cache"
 
 
 def test_path_outside_dist_falls_back_to_index(client, dist, tmp_path):
@@ -230,3 +240,44 @@ def test_content_path_outside_bundle_404(client):
     client.get("/content/timeline.json")
     assert client.get("/content/%2E%2E/trace.json").status_code == 404
     assert client.get("/content/").status_code == 404
+    assert client.get("/content/manifest.json.br").status_code == 404  # the twins are never addressed by name
+
+
+def big_blurb(library):
+    alpha = library / "content" / "albums" / "alpha.yaml"
+    alpha.write_text(alpha.read_text().replace("blurb: The first album.", f"blurb: {BLURB}"))
+
+
+def test_content_file_is_precompressed(client, library):
+    import brotli
+
+    big_blurb(library)
+    br = client.get("/content/library.json", headers={"Accept-Encoding": "gzip, deflate, br, zstd"})
+    assert br.status_code == 200 and br.headers["content-encoding"] == "br" and br.headers["vary"] == "Accept-Encoding"
+    assert br.headers["content-type"].startswith("application/json") and br.headers["cache-control"] == "no-cache"
+    assert int(br.headers["content-length"]) < 1000
+    gz = client.get("/content/library.json", headers={"Accept-Encoding": "gzip"})
+    assert gz.headers["content-encoding"] == "gzip" and gz.json()["albums"][0]["blurb"] == BLURB
+    plain = client.get("/content/library.json", headers={"Accept-Encoding": "identity"})
+    assert "content-encoding" not in plain.headers and plain.json()["albums"][0]["blurb"] == BLURB
+    # The precompressed file is the build's, byte for byte, and each representation has its own ETag.
+    assert brotli.decompress((server.build.BUILD / "library.json.br").read_bytes()) == plain.content
+    assert br.headers["etag"] != gz.headers["etag"] != plain.headers["etag"]
+    again = client.get("/content/library.json", headers={"Accept-Encoding": "br", "If-None-Match": br.headers["etag"]})
+    assert again.status_code == 304 and again.headers["content-encoding"] == "br"
+
+
+def test_small_content_file_goes_plain(client):
+    r = client.get("/content/text/intro.json", headers={"Accept-Encoding": "br, gzip"})
+    assert r.status_code == 200 and "content-encoding" not in r.headers and r.headers["vary"] == "Accept-Encoding"
+
+
+def test_bundle_cover_is_immutable_webp(client, library):
+    from tests.test_build import cover_png
+
+    cover_png(library / "data" / "covers" / "alpha.png")
+    name = client.get("/content/library.json").json()["covers"]["alpha"]["160"]
+    r = client.get("/content/" + name, headers={"Accept-Encoding": "br, gzip"})
+    assert r.status_code == 200 and r.headers["content-type"] == "image/webp"
+    assert r.headers["cache-control"] == "max-age=31536000, immutable" and "content-encoding" not in r.headers
+    assert r.content[:4] == b"RIFF" and r.content[8:12] == b"WEBP"

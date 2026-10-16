@@ -11,6 +11,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import time
 import uuid
 
@@ -65,21 +66,40 @@ def _track(album, track_id):
     raise HTTPException(404)
 
 
+IMMUTABLE = "max-age=31536000, immutable"
+# A file of the app build with the builder's hash in its name: `main-POI4WLSP.js`, `media/oswald-latin-ABCD1234.woff2`.
+HASHED = re.compile(r"-[A-Z0-9]{8}\.[a-z0-9]+$")
+CONTENT_TYPES = {".json": "application/json", ".webp": "image/webp"}
+
+
+def _accepts(request, coding: str) -> bool:
+    return coding in {c.split(";")[0].strip() for c in request.headers.get("accept-encoding", "").split(",")}
+
+
 def content_file(request):
     """One file of the bundle. The bundle follows the content: a changed YAML rebuilds it before the read.
 
-    `Cache-Control: no-cache` makes every browser read a revalidation; the ETag turns most of them into a 304.
+    A JSON file goes out as its `.br` or `.gz` twin when the client accepts the coding, with `Cache-Control:
+    no-cache`: every browser read is a revalidation and the ETag turns most of them into a 304. A cover carries a
+    content hash in its name and is immutable for a year.
     """
     build.ensure()
     f = (build.BUILD / request.path_params["path"]).resolve()
-    if not f.is_relative_to(build.BUILD.resolve()) or not f.is_file():
+    if not f.is_relative_to(build.BUILD.resolve()) or not f.is_file() or f.suffix not in CONTENT_TYPES:
         raise HTTPException(404)
-    st = f.stat()
+    media_type = CONTENT_TYPES[f.suffix]
+    if f.suffix == ".webp":
+        return FileResponse(f, media_type=media_type, headers={"Cache-Control": IMMUTABLE})
+    coding = next((c for c in ("br", "gzip") if _accepts(request, c) and f.with_name(f.name + {"br": ".br", "gzip": ".gz"}[c]).is_file()), None)
+    sent = f.with_name(f.name + {"br": ".br", "gzip": ".gz"}[coding]) if coding else f
+    st = sent.stat()
     etag = '"' + hashlib.md5(f"{st.st_mtime_ns}-{st.st_size}".encode(), usedforsecurity=False).hexdigest() + '"'
-    headers = {"Cache-Control": "no-cache", "ETag": etag}
+    headers = {"Cache-Control": "no-cache", "ETag": etag, "Vary": "Accept-Encoding"}
+    if coding:
+        headers["Content-Encoding"] = coding
     if request.headers.get("if-none-match") == etag:
         return Response(status_code=304, headers=headers)
-    return FileResponse(f, media_type="application/json", headers=headers)
+    return FileResponse(sent, media_type=media_type, headers=headers)
 
 
 def analysis(request):
@@ -248,12 +268,16 @@ NO_BUILD = "The app is not built. Run: cd app && npm ci && npm run build\n"
 
 
 async def index(request):
-    """The app: a built file when the path names one, else index.html for the hash router."""
+    """The app: a built file when the path names one, else index.html for the hash router.
+
+    A file with the builder's hash in its name never changes: it is immutable for a year. The rest (the favicon) is
+    revalidated like the shell.
+    """
     rel = request.path_params.get("path", "")
     if rel:
         f = (DIST / rel).resolve()
         if f.is_relative_to(DIST.resolve()) and f.is_file():
-            return FileResponse(f)
+            return FileResponse(f, headers={"Cache-Control": IMMUTABLE if HASHED.search(f.name) else "no-cache"})
     page = DIST / "index.html"
     if not page.is_file():
         return PlainTextResponse(NO_BUILD, status_code=503)
