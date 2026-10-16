@@ -1,0 +1,656 @@
+# Excerpts about The Black Saint and the Sinner Lady. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-16 (trane-a32); checked by the literature-checker.
+
+- id: mingus-1963-beat-core
+  source: mingus-1963-blacksaint
+  quote: you don't play the beat where it is. You draw a picture away from the beat right up to its core with different
+    notes of different sounds of the drum instruments so continuously that the core is always there for an open
+    mind.
+  why: 'Mingus in 1963: Richmond plays around the beat, not on it. This bears on who keeps time.'
+  concepts:
+  - pulse
+
+- id: mingus-1963-tease
+  source: mingus-1963-blacksaint
+  quote: The top, the bottom, the sides, the back are where my favorite drummers, Dannie and Elvin, play, though
+    differently. They tease the mind by not telling you exactly what everyone knows – where one, two, three, and
+    four are.
+  why: Mingus says his favourite drummers, Richmond and Elvin Jones, do not spell out where one, two, three and
+    four fall.
+  concepts:
+  - pulse
+  - rhythm-section
+
+- id: gabbard-almighty-three-tempi
+  source: gabbard-2016-mingus
+  page: p. 207
+  quote: Mingus had tampered with tempi before, but together Mingus, Richmond, and Byard could slow down and speed
+    up the music as if the entire band were a single mechanism.
+  why: With Byard in the band from 1962, Mingus, Richmond and Byard could speed up and slow down the whole band
+    as if it were one mechanism.
+  concepts:
+  - accelerando
+  - ritardando
+  - tempo-drift
+
+- id: priestley-blacksaint-approaches
+  source: priestley-1982-mingus
+  page: p. 145
+  quote: The Black Saint and the Sinner Lady is not only the most monumental of Mingus’s works but the one which
+    most nearly combines his various compositional approaches in a convincing whole. It is also at the same time
+    his most Ellingtonian piece and his least Ellingtonian.
+  why: Priestley calls the suite the work that most nearly combines Mingus's compositional approaches in one convincing
+    whole, and both his most and least Ellingtonian piece.
+
+- id: gioia-blacksaint
+  source: gioia-2011-history
+  page: p. 301
+  quote: His 1963 The Black Saint and the Sinner Lady stands out as his strongest and most structured extended piece.
+  why: 'Gioia''s view of the paired 1963 record: Mingus''s most structured long work.'
+
+- id: mingus-blacksaint-three-tempos
+  source: mingus-1963-blacksaint
+  quote: Dannie Richmond opens with a written repeated rhythmatic bass drum to snare drum to sock cymbal figure
+    that suggests two tempos along with its own tempo. These three tempos are alternately used throughout the entire
+    composition along with accelerandos, retards, and rubatos.
+  why: Mingus says the drum opening holds three tempos at once, and the suite keeps switching between them.
+  track: solo-dancer
+  concepts:
+  - pulse
+  - accelerando
+  - ritardando
+  - rubato
+  - tempo-drift
+
+- id: mingus-blacksaint-v-balance
+  source: mingus-1963-blacksaint
+  quote: The three reeds, baritone - Jerome Richardson, tenor - Richard Hafer, and alto - Charles Mariano, were
+    placed in what I called a V balance with the tenor sax at the V's bottom and the baritone and alto closer to
+    the mike.
+  why: 'Mingus placed the saxes in a V: tenor at the bottom, further from the microphone, with baritone and alto
+    closer to it.'
+
+- id: mingus-blacksaint-living-epitaph
+  source: mingus-1963-blacksaint
+  quote: I wrote the music for dancing and listening. It is true music with much and many of my meanings. It is
+    my living epitaph from birth til the day I first heard of Bird and Diz.
+  why: Mingus calls the suite dance music and a self-portrait of his life before bebop.
+
+- id: mingus-blacksaint-editing-freedom
+  source: mingus-1963-blacksaint
+  quote: Impulse went to great expense and patience to give me complete freedom, along with engineer Bob Simpson,
+    for balance and editing.
+  why: Mingus thanks the label for giving him control over balance and editing.
+
+- id: mingus-blacksaint-track-c-piano
+  source: mingus-1963-blacksaint
+  quote: The first and second piano solos on the third track, the third mode on the A side incidentally, is Mingus
+    playing.
+  why: The two opening piano solos of Track C are Mingus, not Jaki Byard.
+  track: group-dancers
+
+- id: mingus-blacksaint-jackson-plunger
+  source: mingus-1963-blacksaint
+  quote: Thanks, Mr. B., for preaching and playing my music, our music, the way I've always heard it in my mind's
+    ear. Also for helping to show that modern music is not owned by adolescents who can't or won't play plunger
+    or bend a brass instrument to sound other than what it sounded like in parade bands.
+  why: Mingus thanks Quentin Jackson for playing the music as Mingus heard it, and for showing that modern players
+    can still use the plunger and bend a brass sound.
+  concepts:
+  - plunger-mute
+
+- id: mingus-blacksaint-butterfield-pedal
+  source: mingus-1963-blacksaint
+  quote: Don Butterfield opens on contrabass trombone with pedal point blast.
+  why: The low blast at the start is Butterfield on contrabass trombone, holding a pedal point.
+  track: solo-dancer
+  concepts:
+  - pedal-point
+
+- id: mingus-blacksaint-guitar-solo
+  source: mingus-1963-blacksaint
+  quote: I wrote the guitar solo; Bob Hammer wrote the one bar modulation going into and the two bars leading out
+    of the guitar solo on the B side from a Spanish piece I'd written some time before.
+  why: Mingus wrote out Jay Berliner's guitar solo on side two, so it is composed, not improvised.
+  track: modes-d-e-f
+  concepts:
+  - through-composed
+
+- id: mingus-blacksaint-track-b-ballad
+  source: mingus-1963-blacksaint
+  quote: A slow ballad opens the second track that soon develops to the second alto theme after the piano interlude
+    and solo.
+  why: 'Mingus''s map of Track B: a ballad, then a piano interlude, then the second alto theme.'
+  track: duet-solo-dancers
+  concepts:
+  - ballad
+  - interlude
+
+- id: pollock-blacksaint-alto-alone
+  source: pollock-1963-blacksaint
+  quote: In the first track of Side I there is heard a solo voice expressed by the alto saxophone - a voice calling
+    to others and saying "I am alone, please, please join me!"
+  why: Mingus's psychologist hears the alto in Track A as one voice calling to the others.
+  track: solo-dancer
+  concepts:
+  - call-and-response
+
+- id: pollock-blacksaint-trombone-cries
+  source: pollock-1963-blacksaint
+  quote: This is climaxed by the piercing cries of the trombone and answering saxophones as if saying the "I" of
+    personal identity must be achieved and accepted
+  why: In Track B, Pollock hears the trombone cry out and the saxophones answer.
+  track: duet-solo-dancers
+  concepts:
+  - call-and-response
+
+- id: pollock-blacksaint-spanish-guitar
+  source: pollock-1963-blacksaint
+  quote: He told me his use of the Spanish guitar was meant to mirror the period of the Spanish Inquisition and
+    El Greco’s mood of oppressive poverty and death
+  why: Pollock reports what Mingus told him the Spanish guitar was meant to suggest.
+  track: group-dancers
+
+- id: pollock-blacksaint-side-two
+  source: pollock-1963-blacksaint
+  quote: Side II develops all these themes in a very carefully worked out musical composition in concert style,
+    repeating and integrating harmony and disharmony, peace and disquiet, and love and hate. The ending seem unfinished
+    but one is left with a feeling of hope and even a promise of future joy
+  why: Pollock hears side two working through the side-one themes again, with an ending that sounds unfinished.
+  track: modes-d-e-f
+
+- id: pollock-blacksaint-no-technical-background
+  source: pollock-1963-blacksaint
+  quote: I said I thought I was competent enough as a psychologist but that my interest in music was only average
+    and without any technical background. Mr. Mingus laughed and said he didn't care, that if I heard his music
+    I'd understand.
+  why: Mingus chose a listener with no technical training to write about the record.
+
+- id: mathieu-blacksaint-new-criticism
+  source: mathieu-1963-blacksaint
+  page: '32'
+  quote: If there is to be a new music, then there is to be a new music criticism. The music must dictate the rules
+    to the critic.
+  why: DownBeat's 1963 reviewer says a new music needs a new criticism, one where the music sets the rules for the
+    critic.
+
+- id: mathieu-blacksaint-blackness
+  source: mathieu-1963-blacksaint
+  page: '32'
+  quote: There is no doubt in my mind that Mingus has a vision that is powerful, transcendent, and can make us discover
+    greater power and love in ourselves if only we can meet him on his own terms. But his terms often reveal a blackness
+    in the pit of his mind that I, for one, do not choose to enter.
+  why: The 1963 DownBeat review admires the record's vision but refuses to go along with it.
+
+- id: mathieu-blacksaint-liked
+  source: mathieu-1963-blacksaint
+  page: '32'
+  quote: As for the music itself, I liked Richardson’s soprano saxophone playing, the conversation between Berliner
+    and Mariano, Mariano’s saxophone playing, and the musical development (in my white, European terms) of Group.
+  why: 'The reviewer names the moments he liked: Richardson''s soprano, the guitar and alto exchange, Group Dancers.'
+  concepts:
+  - call-and-response
+
+- id: mathieu-blacksaint-duet-jackson
+  source: mathieu-1963-blacksaint
+  page: '32'
+  quote: Duet is such an accurate tale of the orgasm that it is funny. I like the way trombonist Jackson speaks
+    the truth.
+  why: The 1963 reviewer hears Duet as a tale so accurate it is funny, and praises the way Quentin Jackson's trombone
+    'speaks the truth'.
+  track: duet-solo-dancers
+  concepts:
+  - plunger-mute
+
+- id: mathieu-blacksaint-liner-insult
+  source: mathieu-1963-blacksaint
+  page: '32'
+  quote: In his liner notes he is genuinely insulting to critics, among others. I wish he had more faith in his
+    music, so it could speak for him unmolested.
+  why: DownBeat answers Mingus's attack on critics in his own liner notes.
+
+- id: wilson-blacksaint-thin-line
+  source: wilson-1963-maturing
+  quote: The thin line that separates Mingus in brilliant form from Mingus missing the mark can be heard on the
+    two contrasting sides of The Black Saint and the Sinner Lady
+  why: The New York Times in 1963 heard one side succeed and the other fail.
+
+- id: wilson-blacksaint-side-one
+  source: wilson-1963-maturing
+  quote: The three parts that make up side one are magnificiently realized examples of the furiously emotional lyricism
+    that is basic to Mr. Mingus's work.
+  why: Wilson praised Tracks A, B and C, the three parts of side one.
+
+- id: wilson-blacksaint-side-two
+  source: wilson-1963-maturing
+  quote: The second side of the disk is a reworking into one long piece of themes introduced on side one, The elements
+    are the same, but this time Mr. Mingus gets bogged down in shouts, brass bleats and tempo accelerations that
+    seem to go nowhere.
+  why: Wilson heard side two's tempo speed-ups as aimless; a listener can test that claim.
+  track: modes-d-e-f
+  concepts:
+  - accelerando
+  - tempo-drift
+
+- id: wilson-blacksaint-ellington
+  source: wilson-1963-maturing
+  quote: The rich and exotic harmonies, the handsome melodies and the perceptive use of growling brass that have
+    become hallmarks of an Ellington performance are woven into a colorful fabric that also flares with a nervous
+    tension that is completely Mingus.
+  why: In 1963 Wilson heard Ellington's growling brass in the suite, with a tension that was Mingus's own.
+  concepts:
+  - plunger-mute
+
+- id: wilson-blacksaint-richardson-bottom
+  source: wilson-1963-maturing
+  quote: Jerome Richardson, playing baritone saxophone, gives the group a rugged and propulsive bottom that is essential
+    to its success.
+  why: Wilson hears Jerome Richardson's baritone saxophone giving the band a rugged, propulsive bottom.
+  concepts:
+  - rhythm-section
+
+- id: voce-blacksaint-tempo
+  source: jazzjournal-1964-blacksaint
+  quote: Strange variations in tempo are at first disconcerting, but I’ve learnt to live with them. As usual, Mingus,
+    speaking through his group, hounds his material like a pack of wolves.
+  why: A 1964 British reviewer found the shifting tempos disconcerting at first.
+  concepts:
+  - tempo-drift
+
+- id: voce-blacksaint-mariano-hodges
+  source: jazzjournal-1964-blacksaint
+  quote: Mariano has a prominent part to play, for this music is largely Ellingtonian, and his role is that of Hodges.
+  why: Voce hears Mariano's alto filling Johnny Hodges's role in an Ellington-style band.
+
+- id: voce-blacksaint-richmond-alter-ego
+  source: jazzjournal-1964-blacksaint
+  quote: Jay Berliner plays brooding acoustic guitar in sharp contrast to the general turbulence, and Dannie Richmond
+    spins the band in his usual role of Charlie’s alter ego.
+  why: Voce hears Richmond, Mingus's alter ego, steering the band.
+  concepts:
+  - rhythm-section
+
+- id: voce-blacksaint-jackson-duet
+  source: jazzjournal-1964-blacksaint
+  quote: His jungle sounds add immense quantities of colour to the group and at one point in the second track his
+    fierce duet with, I suspect, Rolf Ericson (also muted) erupts into one of those Mingusian consummations which
+    have a quality almost to be described as consecrated.
+  why: Voce points to a muted trombone and trumpet duet in Track B.
+  track: duet-solo-dancers
+  concepts:
+  - plunger-mute
+
+- id: voce-blacksaint-bowed-bass
+  source: jazzjournal-1964-blacksaint
+  quote: Mingus plays with his usual richness – listen to his bowed section during an orchestral passage on the
+    third track of the first side – and also bends a hole in the piano.
+  why: Voce tells the listener to find Mingus's bowed bass inside an ensemble passage of Track C.
+  track: group-dancers
+
+- id: hentoff-volcano-mental-score
+  source: hentoff-1964-volcano
+  page: '54'
+  quote: I write compositions on mental score paper. Then I lay out the composition part by part to the musicians.
+    I play them the 'framework' on the piano so that they are all familiar with my interpretation and feeling and
+    with the scale and chord progressions to be used.
+  why: 'Mingus in 1964: he taught his pieces from the piano, not from written parts.'
+
+- id: hentoff-volcano-each-mans-style
+  source: hentoff-1964-volcano
+  page: '54'
+  quote: Each man's particular style is taken into consideration. They are given different rows of notes to use
+    against each chord, but they choose their own notes and play them in their own style, from scales as well as
+    chords, except where a particular mood is indicated. In this way I can keep my own compositional flavor in the
+    pieces and yet allow the musicians more individual freedom in the creation of their group lines and solos.
+  why: Mingus explains writing for each player's style while they choose their own notes.
+  concepts:
+  - collective-improvisation
+
+- id: hentoff-volcano-pulse
+  source: hentoff-1964-volcano
+  page: '55'
+  quote: He was also one of the first jazzmen to experiment seriously with shifting time signatures and with a rhythmic
+    pulse that slowed down and accelerated according to the emotional changes in a piece.
+  why: 'Hentoff in 1964 on a Mingus habit: the pulse speeds up and slows with the mood.'
+  concepts:
+  - pulse
+  - accelerando
+  - ritardando
+  - tempo-drift
+
+- id: hentoff-volcano-organic-unity
+  source: hentoff-1964-volcano
+  page: '55'
+  quote: Mingus' presence serves as a stimulus to his colleagues, and the result is an impassioned, mutual testing
+    of wills and ideas that-when the collective spirit takes fire-spirals into a remarkable organic unity.
+  why: Hentoff describes a Mingus band at its best as a collective that becomes one thing.
+  concepts:
+  - collective-improvisation
+
+- id: priestley-locke-full-lp
+  source: priestley-1982-mingus
+  page: p. 146
+  quote: 'here I think Mingus has achieved, at what appears to be first attempt, something which Ellington has scarcely
+    even tried: a coherent and unified work of full LP length.'
+  why: Don Locke (Jazz Monthly, 1965) says Mingus made a coherent, unified work of full LP length, something Ellington
+    had scarcely even tried.
+  concepts:
+  - through-composed
+
+- id: priestley-locke-dovetailed
+  source: priestley-1982-mingus
+  page: p. 146
+  quote: Mingus manages to avoid this trap - the main difficulty he has to face - by the skilful way in which the
+    parts are dove-tailed together.
+  why: Locke in 1965 credits the joins between sections for the suite holding together.
+
+- id: priestley-ethnic-folk-dance
+  source: priestley-1982-mingus
+  page: p. 144
+  quote: instead of carrying the usual legend ‘The new wave of jazz is on Impulse!’ - announced that ‘The new wave
+    of folk is on Impulse! Ethnic Folk-Dance Music’.
+  why: The original sleeve called the record folk-dance music, not jazz.
+
+- id: gabbard-blacksaint-registers
+  source: gabbard-2016-mingus
+  page: p. 4
+  quote: As Mingus magisterially drove the band with his bass, saxophones howled in the upper register while rumbling
+    brass instruments growled at the lower end.
+  why: 'Gabbard''s first hearing: saxophones howling on top and brass growling underneath, with Mingus''s bass driving
+    the band.'
+
+- id: gabbard-blacksaint-tempo
+  source: gabbard-2016-mingus
+  page: p. 4
+  quote: The tempo would speed up, then slow down, giving the music an exhilarating, nervous edge, as if it were
+    searching for a direction.
+  why: The tempo speeds up and slows down, which gives the suite its nervous edge.
+  concepts:
+  - tempo-drift
+  - accelerando
+  - ritardando
+
+- id: gabbard-blacksaint-one-day
+  source: gabbard-2016-mingus
+  page: p. 75
+  quote: On that single day, Mingus and ten sidemen recorded all of The Black Saint and the Sinner Lady and a bit
+    of what would become Mingus Mingus Mingus Mingus Mingus.
+  why: Mingus and ten sidemen recorded the whole suite in a single day.
+
+- id: gabbard-blacksaint-ellington-sound
+  source: gabbard-2016-mingus
+  page: p. 175
+  quote: The impulse! LPs feature growling trombone solos by Quentin Jackson, several alto solos by Mariano designed
+    to recall Hodges, and an arrangement of saxophones that put the baritone sax and the lead alto closer to the
+    microphone, replicating the many years when Hodges and baritone saxophonist Carney dominated the Ellington reed
+    section.
+  why: 'Gabbard lists the Ellington sounds to listen for: Jackson''s growl, Mariano as Hodges, and the baritone
+    and alto miked close.'
+
+- id: gabbard-blacksaint-not-ellington
+  source: gabbard-2016-mingus
+  page: p. 175
+  quote: And yet the solos were in the modal style that Mingus had developed in the 1950s; tempos would change within
+    a single phrase; and the solos of Mariano were dubbed in a week after the original recording date.
+  why: 'What is not Ellington: modal solos, tempo changes inside a phrase, and Mariano''s alto overdubbed a week
+    later.'
+  concepts:
+  - tempo-drift
+
+- id: gabbard-pollack-mariano
+  source: gabbard-2016-mingus
+  page: p. 76
+  quote: In the keening alto saxophone solo of Charlie Mariano, Pollack heard a voice crying, “I am alone, please,
+    please join me!”
+  why: Gabbard reports that Pollock, who wrote the liner notes, heard in Mariano's keening alto a voice crying to
+    be joined.
+
+- id: gabbard-blacksaint-sales
+  source: gabbard-2016-mingus
+  page: p. 76
+  quote: At least at first, The Black Saint and the Sinner Lady did not sell well.
+  why: 'Gabbard: at least at first, the record did not sell well.'
+
+- id: priestley-most-least-ellingtonian
+  source: priestley-1982-mingus
+  page: p. 145
+  quote: It is also at the same time his most Ellingtonian piece and his least Ellingtonian. Certainly the Ellington
+    references abound, in for instance Byard’s introduction to the second movement, in Mariano’s various melody
+    statements recalling Johnny Hodges, and in the ‘jungle-style’ plunger work of Jackson
+  why: 'Priestley''s Ellington clues: Byard''s opening to Track B, Mariano''s Hodges-like melodies, and Jackson''s
+    plunger.'
+  concepts:
+  - plunger-mute
+
+- id: priestley-continuous-piece
+  source: priestley-1982-mingus
+  page: p. 146
+  quote: Mingus himself confirmed that Black Saint ‘was conceived first of all as a continuous piece, but I was
+    urged to make it into several pieces for marketing reasons’
+  why: Mingus said he wrote one continuous piece and that the track divisions were for marketing.
+  concepts:
+  - through-composed
+
+- id: priestley-editing-repetitions
+  source: priestley-1982-mingus
+  page: p. 146
+  quote: the idea of editing in order to create previously nonexistent repetitions was practically unknown at the
+    time
+  why: 'Priestley: in 1963, editing tape to create repetitions that were never played was practically unknown.'
+
+- id: priestley-overdub-editing-first
+  source: priestley-1982-mingus
+  page: p. 147
+  quote: The Black Saint marks the first occasion in any field where the combination of overdubbing with creative
+    editing actually determined the nature of the product.
+  why: 'Priestley''s claim: here, overdubbing and editing together gave the work its final shape.'
+
+- id: priestley-mariano-point-wave
+  source: priestley-1982-mingus
+  page: p. 147
+  quote: He said “OK, when I point to you, start playing and, when I wave at you, stop. And, when I point, start
+    again.’’And that’s how the whole last thing was made. Because there wasn’t any alto jazz written in that thing
+    at all, it was all dubbed in a week later.
+  why: 'Mariano: Mingus cued the overdubbed alto by pointing and waving, and none of it was written.'
+  track: modes-d-e-f
+
+- id: priestley-overdub-elsewhere
+  source: priestley-1982-mingus
+  page: p. 147
+  quote: whereas Mariano appeared to refer to merely the last part of the last movement, there is overdubbing in
+    other sections where he can be heard playing with the ensemble as well as soloing over the top.
+  why: 'The overdubbed alto is not only at the end: it plays with the ensemble in other sections too.'
+
+- id: priestley-fifty-splices
+  source: priestley-1982-mingus
+  page: p. 147
+  quote: According to Thiele, ‘There were literally fifty splices to be made after the date - all in Charlie’s head.’
+  why: The producer remembered fifty splices after the session, all planned in Mingus's head.
+
+- id: priestley-locke-three-accelerandi
+  source: priestley-1982-mingus
+  page: p. 151
+  quote: Presumably the idea was that three accelerandi one after another would produce the climax to end all climaxes
+  why: Don Locke reads the three accelerandi in a row near the end as meant to build one final climax, and doubts
+    the musicians still had it in them for the third.
+  track: modes-d-e-f
+  concepts:
+  - accelerando
+
+- id: priestley-almighty-three
+  source: priestley-1982-mingus
+  page: p. 143
+  quote: Byard was particularly fascinated by the Dynamic Duo of Mingus and Dannie Richmond which, as he has modestly
+    pointed out, now became the Almighty Three.
+  why: Mingus and Richmond were a pair inside the band, and Byard joined them as a third.
+  concepts:
+  - rhythm-section
+
+- id: priestley-no-drummer-but-dannie
+  source: priestley-1982-mingus
+  page: p. 148
+  quote: Mingus had often said, ‘I’d rather not use a drummer if [Dannie] weren’t available,’
+  why: Mingus would sooner play with no drummer than with a drummer other than Richmond.
+  concepts:
+  - rhythm-section
+
+- id: jost-richmond-roll
+  source: jost-1974-freejazz
+  page: p. 40
+  quote: Just as often, however, Mingus will drive the tempo forward with an accelerando until — preceded by a roll
+    from Dannie Richmond — he suddenly pulls it back.
+  why: Mingus pushes the accelerando, Richmond's roll signals the change, and then the tempo drops back.
+  concepts:
+  - accelerando
+  - tempo-drift
+
+- id: jost-cadenzas-ballad-march
+  source: jost-1974-freejazz
+  page: pp. 40–41
+  quote: in Black Saint and Sinner Lady rhythmically free, late-Romantic-flavoured piano cadenzas are followed by
+    an Ellington-inspired ballad on a steady beat, ... while later an alto saxophone-guitar duet (again rhythmically
+    free) leads to the rhythm of a Spanish march
+  why: Free-time piano cadenzas give way to a steady ballad; later a free alto-guitar duet leads into a march.
+  concepts:
+  - cadenza
+  - rubato
+  - ballad
+
+- id: jost-instrumentation-units
+  source: jost-1974-freejazz
+  page: p. 40
+  quote: Particularly in large formations, like the one that recorded Black Saint and Sinner Lady, passages with
+    the most diverse instrumentation follow one another, producing — by alteration of tone colour and dynamics —
+    formal units which signify much more than just a change from one soloist to the next.
+  why: Changes in tone colour and dynamics mark the sections, not just a change of soloist.
+  concepts:
+  - dynamics
+
+- id: kahn-ellington-approach
+  source: kahn-2006-impulse
+  page: p. 115
+  quote: Mingus’s reliance on the musi¬cal signatures of his sidemen brings to mind Ellington’s approach to his
+    own orchestra.
+  why: Like Ellington, Mingus wrote for the sound of each particular player.
+
+- id: kahn-thiele-almost-improvised
+  source: kahn-2006-impulse
+  page: p. 115
+  quote: He had a lot of basic stuff written down but a lot of his arranging was actually almost improvised on the
+    session. There were things that weren’t written down but they sound as though they were written down.
+  why: 'Thiele: some parts that sound written were in fact arranged on the spot at the session.'
+
+- id: gioia-splices-overdubs
+  source: gioia-2011-history
+  page: p. 301
+  quote: With The Black Saint and the Sinner Lady, Mingus was able to fine-tune the composition after it was recorded,
+    using splices and overdubs, to create a more unified artistic statement.
+  why: 'Gioia: splices and overdubs after the session made the suite more unified.'
+
+- id: deveaux-richmond-second
+  source: deveaux-2009-jazz
+  page: p. 356
+  quote: especially Dannie Richmond, formerly a rhythm and blues tenor saxophonist who switched to drums under Mingus’s
+    tutelage and became his second in command.
+  why: Richmond came to drums from R&B tenor saxophone and became Mingus's second in command.
+  concepts:
+  - rhythm-section
+
+- id: garton-loops-58
+  source: garton-nd-blacksaint
+  quote: the majority (58%) of the performance of the work is made up of repeated “loop” sections.
+  why: 'Garton''s count: more than half the suite is short repeated loops.'
+  concepts:
+  - ostinato
+  - vamp
+
+- id: garton-ballads-linear
+  source: garton-nd-blacksaint
+  quote: The four ballad sections of “The Black Saint and the Sinner Lady” have relatively slow tempos and are composed
+    in a linear (i.e. not repeating) way.
+  why: The four ballad sections are slow and do not repeat, unlike the loops around them.
+  concepts:
+  - ballad
+
+- id: garton-bass-steers-tempo
+  source: garton-nd-blacksaint
+  quote: It is also apparent that Mingus was able to guide and control the sudden changes in tempo and dramatically
+    shape the performance from his role as bass player
+  why: 'Garton: Mingus steered the sudden tempo changes from the bass.'
+  concepts:
+  - tempo-drift
+  - rhythm-section
+
+- id: ainsley-refrains
+  source: ainsley-2021-blacksaint
+  quote: Repeated key moments function as The Black Saint And The Sinner Lady’s choruses – both in the musical and
+    theatrical device sense. These include the iconic contrabass trombone rasp, the twittering flute ostinato, the
+    dissonant two chord vamp, and the manically-strummed nylon guitar part.
+  why: 'Ainsley names the refrains that come back: low brass rasp, flute ostinato, two-chord vamp, strummed guitar.'
+  concepts:
+  - ostinato
+  - vamp
+
+- id: ainsley-trackc-piano
+  source: ainsley-2021-blacksaint
+  quote: At the start of ‘Track C’ the piano plays a gorgeous set of chords before interrupting itself, running
+    through random notes and teasing the imminent flute piece (a kind of sonic world-building) before the player
+    slams his hand down, mashing bottom keys with a jarring cronk.
+  why: Track C opens on solo piano that interrupts itself and ends on a slammed bass cluster.
+  track: group-dancers
+  concepts:
+  - rubato
+
+- id: ainsley-trackb-argument
+  source: ainsley-2021-blacksaint
+  quote: the culmination of ‘Track B’ is an argument (the panning is pretty mental on this record btw) – in the
+    left can, bass and drums exchange barbs with saxes, while in the right, trumpets bicker and moan. The half-speed
+    rhythm that starts to speed up is like the building of an argument
+  why: 'At the end of Track B: bass, drums and saxes on the left, trumpets on the right, the tempo speeding up.'
+  track: duet-solo-dancers
+  concepts:
+  - call-and-response
+  - accelerando
+
+- id: waring-collective-new-orleans
+  source: udiscover-nd-blacksaint
+  quote: passages of loose collective improvisation conjure the spirit of the 1920s New Orleans jazz sound associated
+    with Louis Armstrong and Jelly Roll Morton.
+  why: Waring hears 1920s New Orleans in the loose collective improvisation.
+  concepts:
+  - collective-improvisation
+
+- id: neff-tracka-richmond
+  source: vinyldistrict-2025-blacksaint
+  quote: '“Track A – Solo Dancer” (subtitle: “Stop! Look! And Listen, Sinner Jim Whitney!”) opens with the deft
+    wrists of Richmond.'
+  why: The suite begins with Richmond's drums alone.
+  track: solo-dancer
+
+- id: neff-trackb-pace
+  source: vinyldistrict-2025-blacksaint
+  quote: The pace quickens, slows, and then speeds back up, and as the woodwinds join the fray the setting is transformed;
+    we’re momentarily in a celebratory Saturday night jook-joint.
+  why: In Track B the tempo quickens, slows and speeds up again, and as the woodwinds join, Neff hears a Saturday-night
+    jook joint.
+  track: duet-solo-dancers
+  concepts:
+  - accelerando
+  - ritardando
+  - tempo-drift
+
+- id: neff-modef-richmond
+  source: vinyldistrict-2025-blacksaint
+  quote: Then, a balladic restatement alternates seamlessly with gutbucket grooves expertly deepened by Richmond’s
+    R&B-sourced rhythmic bravado.
+  why: Near the end, ballad passages alternate with grooves that Richmond drives with an R&B feel.
+  track: modes-d-e-f
+  concepts:
+  - ballad
+
+- id: iverson-byard-trackb
+  source: iverson-nd-byard
+  quote: Perhaps the first time the larger general jazz audience took note of Byard was during the Ellingtonian
+    flourishes on Track B from Black Saint.
+  why: Iverson points to Byard's Ellington-style piano in Track B.
+  track: duet-solo-dancers

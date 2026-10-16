@@ -1,0 +1,465 @@
+title: "The Black Saint and the Sinner Lady"
+artist: "Charles Mingus"
+year: 1963
+dir: "Charles_Mingus__1963__The_black_saint_and_the_sinner_lady"
+status: "draft"
+blurb: "Four years after Ah Um: one suite for eleven players, cut and overdubbed on tape, with the tempo always on the move."
+personnel:
+  - "Charles Mingus — bass; piano on the first two piano solos of Track C"
+  - "Rolf Ericson — trumpet"
+  - "Richard Williams — trumpet"
+  - "Quentin Jackson — trombone"
+  - "Don Butterfield — tuba, contrabass trombone"
+  - "Jerome Richardson — baritone and soprano saxophone, flute"
+  - "Charlie Mariano — alto saxophone (with parts overdubbed about a week later)"
+  - "Dick Hafer — tenor saxophone, flute"
+  - "Jaki Byard — piano"
+  - "Jay Berliner — classical guitar"
+  - "Dannie Richmond — drums"
+recorded: "January 20, 1963 · RCA Studios, New York · Impulse! A-35"
+intro: |
+  One session in New York in January 1963: Mingus and ten sidemen recorded the whole suite in a single day
+  (Gabbard 2016, p. 75). Charlie Mariano added alto parts about a week later, cued by Mingus pointing and waving
+  (Priestley 1982, p. 147).
+  
+  Mingus said he conceived the work as one continuous piece and was urged to cut it into several for marketing
+  (Priestley 1982, p. 146). The producer, Bob Thiele, remembered "literally fifty splices" after the date (Priestley
+  1982, p. 147). Some passages come back because the tape was cut, not because the band played them twice
+  (Priestley 1982, p. 146).
+  
+  The files hold four tracks. The last carries Modes D, E and F in one piece; Bayley writes that without a score
+  it is hard to tell where the second and third begin (Bayley 2016, p. 291).
+  
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+  - title: "Track A – Solo Dancer"
+    id: "solo-dancer"
+    file: "01 - 01-Track A - Solo Dancer.mp3"
+    duration: 399.4
+    summary: "Hear Richmond's drum figure set three tempos going at once, then follow the band through two ensemble figures, a ballad with no steady beat, a speed-up and a soprano blues, to an ending with no beat at all."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "A · written drum figure, compound metre"}
+      - {id: "form-b1", kind: "free", start: 8.0, source: "analysis", name: "B1 · figure 1"}
+      - {id: "form-b2", kind: "free", start: 46.0, source: "analysis", name: "B2 · figure 2"}
+      - {id: "form-c", kind: "rubato", start: 150.0, source: "analysis", name: "C · ballad"}
+      - {id: "form-b3", kind: "free", start: 198.0, source: "analysis", name: "B3 · figure 1 returns"}
+      - {id: "form-d-in", kind: "free", start: 248.0, source: "analysis", name: "D · rhythm lead-in", approx: true}
+      - {id: "form-d", kind: "chorus", start: 253.32, anchor: 253.32, anchorBy: "downbeat", source: "analysis", name: "D · B-flat minor blues (Garton)", key: "B-flat minor", bars: 12, rows: [4, 4, 4], beatsPerBar: 8}
+      - {id: "form-coda", kind: "rubato", start: 388.0, source: "analysis", name: "Out-of-tempo end"}
+    sections:
+      - {id: "sec-a", start: 0.0, label: "A · polyrhythmic drum intro", kind: "drums", source: "analysis"}
+      - {id: "sec-b1", start: 8.0, label: "B1 · figure 1, alto lead", kind: "head", source: "analysis"}
+      - {id: "sec-b2", start: 46.0, label: "B2 · figure 2, baritone lead", kind: "head", source: "analysis"}
+      - {id: "sec-c", start: 150.0, label: "C · ballad, alto lead", kind: "head", source: "analysis"}
+      - {id: "sec-b3", start: 198.0, label: "B3 · figure 1 returns, alto and trumpet, new material", kind: "head", source: "analysis"}
+      - {id: "sec-d", start: 248.0, label: "D · soprano solo with rhythm", kind: "sax", source: "analysis"}
+      - {id: "sec-d-ensemble", start: 338.0, label: "D · ensemble returns over the blues", kind: "head", source: "analysis"}
+      - {id: "sec-coda", start: 388.0, label: "D · out-of-tempo end", kind: "head", source: "analysis"}
+    notes:
+      - id: "drum-figure"
+        t: 0.0
+        title: "Three tempos from one drummer"
+        concepts: ["pulse", "introduction", "pedal-point"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where is the beat when only the drums play? Mingus writes that Richmond's figure suggests two tempos besides its own, and that Butterfield opens with a pedal-point blast on contrabass trombone (Mingus 1963). The band enters at about 0:07. The tracker then climbs from 71 to 103 by 0:14 and is back at 71 by 0:18, perhaps the figure's tempos rather than real changes.
+      - id: "figure-two"
+        t: 46.0
+        title: "The rhythm section settles the tempo"
+        concepts: ["rhythm-section", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What changes at figure 2? From 0:48 the piano, bass and drums lanes sound together, and the tempo column reads 98–103 through 1:26, though the pulse column stays near 0 until about 1:04. At 1:28 it reads 200, most likely the same pulse counted double. Priestley gives this figure a baritone lead, most likely Richardson; the stems cannot tell the saxophones apart (Priestley 1982, p. 245).
+      - id: "ballad"
+        t: 150.0
+        title: "The beat lets go"
+        concepts: ["ballad", "ritardando", "rubato"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          What happens to the pulse here? The band slows into a ballad: the tracker reads 67, then 58–64, and there is almost no steady beat from 2:30 to 2:48. Priestley gives it an alto lead, most likely Mariano (Priestley 1982, p. 245). Pollock, the psychologist who wrote one of the liner notes, hears the alto in this track as a lone voice calling the others to join it (Pollock 1963).
+      - id: "figure-one-returns"
+        t: 198.0
+        title: "Speeding back into figure 1"
+        concepts: ["accelerando", "tempo-drift"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          How does the band leave the ballad? It speeds up: the tracker reads 70, then 83, then 100 by 3:28, and the pulse column rises to about 0.9 by 3:22. Priestley hears figure 1 return here with alto, trumpet and new material (Priestley 1982, p. 245). From about 3:56 the tracker climbs to 200, most likely a double count of the same pulse, not a real doubling.
+      - id: "soprano-blues"
+        t: 248.0
+        title: "A minor blues under the soprano"
+        concepts: ["minor-blues", "soprano-saxophone", "chorus"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What is left when the horns drop out? Piano, bass and drums take over at 4:08. From 4:13 Garton places a soprano saxophone solo over a B-flat minor blues (Garton n.d.); Richardson is the only soprano player listed. The full ensemble returns over the same blues at about 5:38, after about three 12-bar choruses.
+      - id: "out-of-tempo-end"
+        t: 388.0
+        title: "The time dissolves"
+        concepts: ["rubato", "coda"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          How does a dance end without a last beat? The ensemble's second chorus over the blues breaks off before its end, and from 6:30 the tracker finds no tempo. Energy falls away and the track is silent by 6:36.
+  - title: "Track B – Duet Solo Dancers"
+    id: "duet-solo-dancers"
+    file: "02 - 02-Track B - Duet Solo Dancers.mp3"
+    duration: 406.9
+    summary: "One continuous movement that keeps changing: Byard's piano opening, a floating alto ballad, two spliced accelerandos under muted brass, trombone and drums out of time, Track A's figure 1 led by trombone, then spliced pieces of Track A before the ballad closes."
+    form:
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "E · piano intro with ensemble", key: "D-flat major"}
+      - {id: "form-f", kind: "rubato", start: 77.6, source: "analysis", name: "F · ballad", key: "D-flat major"}
+      - {id: "form-g1", kind: "free", start: 121.2, source: "analysis", name: "G1 · figure 3, accelerando"}
+      - {id: "form-g2", kind: "free", start: 189.3, source: "analysis", name: "G2 · figure 3, longer take, accelerando"}
+      - {id: "form-duo", kind: "free", start: 256.6, source: "analysis", name: "G2 · trombone and drums out of tempo"}
+      - {id: "form-b4", kind: "free", start: 286.1, source: "analysis", name: "B4 · figure 1", key: "B-flat minor"}
+      - {id: "form-c", kind: "rubato", start: 349.2, source: "analysis", name: "C · Track A ballad excerpt"}
+      - {id: "form-b3", kind: "free", start: 357.0, source: "analysis", name: "B3 · Track A excerpt"}
+      - {id: "form-f2", kind: "rubato", start: 370.2, source: "analysis", name: "F · ballad, second half", key: "D-flat major"}
+    sections:
+      - {id: "e-piano", start: 0.0, label: "E · piano intro (Byard)", kind: "piano", source: "analysis"}
+      - {id: "e-ensemble", start: 53.2, label: "E · ensemble backing enters", kind: "head", source: "analysis"}
+      - {id: "f-ballad", start: 77.6, label: "F · new ballad, alto lead (Mariano)", kind: "sax", source: "analysis"}
+      - {id: "g1-bass-link", start: 121.2, label: "G1 · figure 3 begins, bass leads in", kind: "bass", source: "analysis"}
+      - {id: "g1-figure3", start: 130.2, label: "G1 · figure 3, muted trumpet and trombone, accelerando", kind: "head", source: "analysis"}
+      - {id: "g2-longer-take", start: 189.3, label: "G2 · figure 3 again, the 'longer take' (splice)", kind: "head", source: "analysis"}
+      - {id: "g2-duo", start: 254.0, label: "G2 · trombone and drums duo, out of tempo (Jackson, Richmond)", kind: "drums", source: "analysis"}
+      - {id: "b4-figure1", start: 286.1, label: "B4 · figure 1, plunger trombone (muted, then open)", kind: "head", source: "analysis"}
+      - {id: "c-excerpt", start: 349.2, label: "C · spliced excerpt of the Track A ballad", kind: "sax", source: "analysis"}
+      - {id: "b3-excerpt", start: 357.0, label: "B3 · spliced excerpt of Track A B3", kind: "piano", source: "analysis"}
+      - {id: "f-return", start: 370.2, label: "F · second half of the ballad, alto lead", kind: "sax", source: "analysis"}
+      - {id: "tail", start: 398.0, label: "Ending · bass, decay", kind: "bass", source: "analysis"}
+    notes:
+      - id: "byard-opens"
+        t: 0.0
+        title: "Byard opens in loose time"
+        concepts: ["introduction", "rubato"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          How does the second movement open? Byard starts alone at the piano, and the beat comes and goes. Priestley names this introduction as one of the suite's Ellington touches (Priestley 1982, p. 145). After a dip at about 0:50, the horns enter at about 0:53.
+      - id: "alto-ballad"
+        t: 77.6
+        title: "A new ballad, alto on top"
+        concepts: ["ballad", "rubato"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who carries the tune now? Priestley gives this new ballad an alto lead, most likely Mariano; the stems cannot split the alto from the other horns (Priestley 1982, p. 245). The pulse column stays at 0.20 or below until 1:54, so the band floats with the melody. The drums touch in only now and then.
+      - id: "muted-climb"
+        t: 130.2
+        title: "Muted brass, and the speed climbs"
+        concepts: ["accelerando", "mute"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Does the band hold its speed? The tempo column climbs from 62 at 2:12 to 200 at 3:04, in steps rather than a smooth line. Priestley marks this ensemble figure as an accelerando with muted trumpet and trombone (Priestley 1982, p. 245). Voce hears Jackson in a fierce duet with a muted trumpet somewhere in this track (Voce 1964).
+      - id: "splice-restart"
+        t: 189.3
+        title: "A splice, and the climb restarts"
+        concepts: ["splice", "accelerando"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What happens at 3:09? The tempo column drops from 200 to 103 and the pulse column falls to near 0; Priestley lists a second, longer take here (Priestley 1982, p. 245). Then the climb starts over: 130 at 3:20, then 214–231 from 3:28, most likely a double count of about 107–115. Neff hears the pace quicken, slow and speed up again (Neff 2025).
+      - id: "duo-out-of-time"
+        t: 254.0
+        title: "Trombone and drums, out of time"
+        concepts: ["pulse", "dynamics"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What is left once the piano and bass lanes go quiet by 4:16? The drums lane is active in every row to 4:40, with only scattered horn notes, and the pulse column stays at 0.13 or below. Priestley's table names the horn as trombone, so most likely Jackson (Priestley 1982, p. 245); Neff hears a trumpet (Neff 2025). The sound thins almost to silence by 4:42.
+      - id: "figure-one-trombone"
+        t: 286.1
+        title: "Track A's figure, now trombone-led"
+        concepts: ["mute", "plunger-mute"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where have we heard this figure? Priestley calls it figure 1 from Track A, where the alto led; here the trombone leads, most likely Jackson, muted and then open (Priestley 1982, p. 245). The tempo column holds at 109–113 from 4:46 to 5:32, though the pulse column dips near 5:24. Mathieu, reviewing the record, liked the way Jackson 'speaks the truth' (Mathieu 1963, p. 32).
+      - id: "track-a-returns"
+        t: 349.2
+        title: "Track A returns, cut in"
+        concepts: ["splice", "ballad"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Why does the slow music come back at 5:49? The tempo column drops from 107 to 63 and the drums lane goes quiet. Priestley places two short excerpts of Track A here, its ballad and then figure 1, before the second half of this track's ballad from about 6:10 (Priestley 1982, p. 245). He notes that editing to create repetitions was almost unknown then (Priestley 1982, p. 146).
+  - title: "Track C – Group Dancers"
+    id: "group-dancers"
+    file: "03 - 03-Track C - Group Dancers.mp3"
+    duration: 443.4
+    summary: "Out-of-tempo piano solos, the first two by Mingus himself, give way to a flute theme, a Spanish guitar vamp under an overdubbed alto, and a long ensemble speed-up that ends on the alto alone."
+    form:
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "H1 · piano out of tempo", key: "B-flat minor"}
+      - {id: "form-j", kind: "rubato", start: 38.5, source: "analysis", name: "J · piano with ensemble chords", key: "B-flat minor"}
+      - {id: "form-h2", kind: "rubato", start: 53.0, source: "analysis", name: "H2 · piano out of tempo", key: "B-flat minor"}
+      - {id: "form-k1", kind: "rubato", start: 95.5, source: "analysis", name: "K · flute theme", key: "B-flat minor"}
+      - {id: "form-h3", kind: "rubato", start: 112.5, source: "analysis", name: "H3 · piano out of tempo", key: "B-flat minor"}
+      - {id: "form-k2", kind: "rubato", start: 157.5, source: "analysis", name: "K · flute theme", key: "B-flat minor"}
+      - {id: "form-l1-intro", kind: "rubato", start: 173.0, source: "analysis", name: "L1 · intro", key: "F7"}
+      - {id: "form-l1-vamp", kind: "free", start: 200.5, source: "analysis", name: "L1 · guitar vamp and collective improvisation", key: "F7"}
+      - {id: "form-m", kind: "free", start: 274.5, source: "analysis", name: "M · ensemble figures, accelerando", key: "B-flat minor"}
+      - {id: "form-end", kind: "rubato", start: 420.5, source: "analysis", name: "(O) · alto alone", key: "F7b5"}
+    sections:
+      - {id: "h1", start: 0.0, label: "H1 · Mingus piano, out of tempo", kind: "piano", source: "analysis"}
+      - {id: "j", start: 38.5, label: "J · piano with ensemble chords", kind: "piano", source: "analysis"}
+      - {id: "h2", start: 53.0, label: "H2 · Mingus piano, out of tempo", kind: "piano", source: "analysis"}
+      - {id: "k1", start: 95.5, label: "K · flute theme", kind: "head", source: "analysis"}
+      - {id: "h3", start: 112.5, label: "H3 · piano out of tempo (Byard)", kind: "piano", source: "analysis"}
+      - {id: "k2", start: 157.5, label: "K · flute theme (return)", kind: "head", source: "analysis"}
+      - {id: "l1-intro", start: 173.0, label: "L1 · intro (F7), Mariano overdub begins", kind: "head", source: "analysis"}
+      - {id: "l1-guitar", start: 200.5, label: "L1 · Berliner guitar over the F7 vamp, overdubbed alto", kind: "sax", source: "analysis"}
+      - {id: "l1-collective", start: 252.0, label: "L1 · collective improvisation", kind: "head", source: "analysis", approx: true}
+      - {id: "m", start: 274.5, label: "M · ensemble figures, long accelerando", kind: "head", source: "analysis"}
+      - {id: "end", start: 420.5, label: "(O) · Mariano alto alone, out of tempo (F7b5)", kind: "sax", source: "analysis"}
+    notes:
+      - id: "mingus-at-the-piano"
+        t: 0.0
+        title: "Mingus at the piano"
+        concepts: ["rubato"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          Who is at the piano? Mingus himself plays the first two piano solos of this track (Mingus 1963), here and again from about 0:53. Neither keeps time: the pulse column stays mostly under 0.5. Between them, at about 0:38, Priestley's table lists the piano with ensemble chords (Priestley 1982, p. 245).
+      - id: "flute-theme-cuts-in"
+        t: 95.5
+        title: "A flute theme cuts in"
+        concepts: ["rubato", "through-composed"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What breaks into the piano reverie? A theme Priestley lists for flute enters with drums (Priestley 1982, p. 246), and the energy column jumps from 0.09 to 0.58. It never settles into time: the tempo column slides from 214 to 118 and the pulse stays at or under 0.5. The piano back at about 1:52 is most likely Byard, since Mingus claims only the first two solos (Mingus 1963).
+      - id: "spanish-guitar-after-silence"
+        t: 200.5
+        title: "A Spanish guitar after silence"
+        concepts: ["vamp", "overdub"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          What comes out of the silence? Every lane goes quiet for about four seconds, then the guitar of Priestley's table enters, with bass and drums by about 3:26. Mingus told Pollock the Spanish guitar was meant to mirror the period of the Spanish Inquisition (Pollock 1963). Priestley marks the alto as overdubbed from the intro at about 2:53 to the end of the track (Priestley 1982, p. 246).
+      - id: "slow-pulse-under-ensemble"
+        t: 274.5
+        title: "A slow pulse returns"
+        concepts: ["pulse", "tempo-drift"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where is the beat now? The tempo column reads 64 to 71 from here to about 5:41, perhaps a half count of about 130. The pulse column drops near zero between about 5:02 and 5:29, so the count loosens there. The piano lane lights again until about 5:23, while the bass and drum lanes stay lit nearly throughout.
+      - id: "how-far-the-speed-up-goes"
+        t: 342.0
+        title: "How far the speed-up goes"
+        concepts: ["accelerando", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          How fast does it get? From about 5:42 the tempo column climbs from 71 to 111 by 6:10, then holds near 107. At about 6:26 it jumps to 158, either the rise going on or the tracker counting a different beat; the 286 to 333 readings from 6:32 to 6:44 are most likely a double count. It peaks near 167 from about 6:46, the loudest stretch of the track.
+      - id: "alto-alone-out-of-time"
+        t: 420.5
+        title: "The alto is left alone"
+        concepts: ["rubato", "coda", "overdub"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What is left when the band stops? The bass lane drops out at about 7:00 and the drums by 7:02; only the horn lane stays lit, to about 7:14. Priestley calls this the out-of-tempo end of the alto overdub (Priestley 1982, p. 246), so it is most likely Mariano alone. The tempo column is empty from about 7:08.
+  - title: "Mode D – Trio and Group Dancers / Mode E – Single Solos and Group Dance / Mode F – Group and Solo Dance"
+    id: "modes-d-e-f"
+    file: "04 - 04-Mode D - Trio and Group Dancers + Mode E - Single Solos and Group Dance + Mode F - Group & Solo Dance.mp3"
+    duration: 1118.5
+    summary: "Ballads, a written guitar solo and piano interludes come round again, some under Mariano's overdubbed alto, then three E-flat accelerandos climb from the same slow start and break off before Track A's first figure returns."
+    form:
+      - {id: "form", kind: "rubato", start: 0.0, source: "analysis", name: "Piano chords, then bass alone (J, N)"}
+      - {id: "form-ballad-3", kind: "rubato", start: 24.0, source: "analysis", name: "Third ballad (P): slow, loose pulse about 68–73"}
+      - {id: "form-guitar", kind: "rubato", start: 102.0, source: "analysis", name: "Guitar alone on F7 (L2)"}
+      - {id: "form-q", kind: "rubato", start: 178.0, source: "analysis", name: "Ensemble on A-flat 7 (Q), not yet in steady time"}
+      - {id: "form-q-loop", kind: "free", start: 204.0, source: "analysis", name: "Trumpet loop (Q)", key: "A-flat 7"}
+      - {id: "form-interludes", kind: "rubato", start: 254.0, source: "analysis", name: "Loop breaks; piano out of tempo (H4–H6) with two flute themes (K)"}
+      - {id: "form-ballad-4", kind: "rubato", start: 392.0, source: "analysis", name: "Fourth ballad (R)"}
+      - {id: "form-ballad-3-alto", kind: "rubato", start: 421.0, source: "analysis", name: "Third ballad again, overdubbed alto (P(O))"}
+      - {id: "form-guitar-alto", kind: "rubato", start: 499.5, source: "analysis", name: "Guitar and overdubbed alto on F7 (L2(O))"}
+      - {id: "form-q-alto", kind: "rubato", start: 574.0, source: "analysis", name: "Alto over A-flat 7, then the ensemble returns (O, Q(O))"}
+      - {id: "form-q-alto-loop", kind: "free", start: 620.0, source: "analysis", name: "Trumpet and trombone loop, overdubbed alto (Q(O))", key: "A-flat 7"}
+      - {id: "form-break-r", kind: "rubato", start: 668.0, source: "analysis", name: "Loop breaks; fourth ballad again (R)"}
+      - {id: "form-accel-1", kind: "free", start: 718.0, source: "analysis", name: "First accelerando (S1)", key: "E-flat"}
+      - {id: "form-accel-2", kind: "free", start: 810.0, source: "analysis", name: "Second accelerando (S2)", key: "E-flat"}
+      - {id: "form-accel-2-end", kind: "rubato", start: 892.0, source: "analysis", name: "Out-of-tempo end of the second accelerando"}
+      - {id: "form-accel-3", kind: "free", start: 914.5, source: "analysis", name: "Third accelerando, overdubbed alto (S1(O))", key: "E-flat"}
+      - {id: "form-accel-3-end", kind: "rubato", start: 1013.0, source: "analysis", name: "Out-of-tempo end of the third accelerando"}
+      - {id: "form-track-a", kind: "free", start: 1028.5, source: "analysis", name: "Track A's first figure returns (B1(O))"}
+      - {id: "form-ending", kind: "rubato", start: 1080.0, source: "analysis", name: "Slows and stops; alto alone (F7b5)", approx: true}
+    sections:
+      - {id: "s-j-open", start: 0.0, label: "Piano with ensemble chords (J)", kind: "piano", source: "analysis"}
+      - {id: "s-bass-intro", start: 14.5, label: "Mingus, bass alone (N)", kind: "bass", source: "analysis"}
+      - {id: "s-ballad-3", start: 24.0, label: "Third ballad, trombone lead (P)", kind: "head", source: "analysis"}
+      - {id: "s-guitar", start: 102.0, label: "Berliner, guitar alone (L2, F7)", kind: "piano", source: "analysis"}
+      - {id: "s-q-ensemble", start: 178.0, label: "Ensemble enters on A-flat 7 (Q)", kind: "head", source: "analysis"}
+      - {id: "s-trumpets", start: 204.0, label: "Two trumpets over the loop", kind: "sax", source: "analysis"}
+      - {id: "s-j-return", start: 258.0, label: "Loop breaks, piano and ensemble chords (J)", kind: "piano", source: "analysis", approx: true}
+      - {id: "s-h4", start: 272.0, label: "Piano out of tempo (H4)", kind: "piano", source: "analysis"}
+      - {id: "s-flute-1", start: 298.0, label: "Flute theme (K)", kind: "head", source: "analysis"}
+      - {id: "s-h5", start: 313.0, label: "Piano out of tempo (H5)", kind: "piano", source: "analysis"}
+      - {id: "s-flute-2", start: 350.0, label: "Flute theme again (K)", kind: "head", source: "analysis"}
+      - {id: "s-h6", start: 364.0, label: "Piano out of tempo (H6)", kind: "piano", source: "analysis"}
+      - {id: "s-ballad-4", start: 392.0, label: "Fourth ballad, alto lead (R)", kind: "sax", source: "analysis"}
+      - {id: "s-ballad-3-alto", start: 421.0, label: "Third ballad again, overdubbed alto (P(O))", kind: "head", source: "analysis"}
+      - {id: "s-guitar-alto", start: 499.5, label: "Guitar with overdubbed alto and marimba (L2(O))", kind: "sax", source: "analysis"}
+      - {id: "s-alto-ab7", start: 574.0, label: "Alto overdub continues over A-flat 7", kind: "sax", source: "analysis"}
+      - {id: "s-q-alto", start: 594.0, label: "Ensemble with overdubbed alto (Q(O))", kind: "head", source: "analysis"}
+      - {id: "s-loop-alto", start: 620.0, label: "Trumpet and trombone loop, alto on top", kind: "sax", source: "analysis"}
+      - {id: "s-ballad-4-again", start: 689.0, label: "Fourth ballad again (R)", kind: "sax", source: "analysis"}
+      - {id: "s-accel-1", start: 718.0, label: "E-flat figure, muted trombone: first accelerando (S1)", kind: "head", source: "analysis"}
+      - {id: "s-accel-2", start: 810.0, label: "Second accelerando (S2)", kind: "head", source: "analysis"}
+      - {id: "s-accel-3", start: 914.5, label: "Third accelerando, overdubbed alto (S1(O))", kind: "head", source: "analysis"}
+      - {id: "s-track-a", start: 1028.5, label: "Track A's first figure returns, alto over it (B1(O))", kind: "head", source: "analysis"}
+      - {id: "s-alto-alone", start: 1098.0, label: "Alto alone, out of tempo (F7b5)", kind: "sax", source: "analysis"}
+    notes:
+      - id: "modes-run-together"
+        t: 0.0
+        title: "Three modes, no seams shown"
+        concepts: ["through-composed", "introduction"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          Where does Mode D become Mode E? This side is one track, and no source places the joins: Bayley writes that without a score it is hard to tell where the second and third modes begin (Bayley 2016, p. 291). It opens on piano with ensemble chords, then Mingus's bass alone from 0:14, the bass intro in Priestley's table (Priestley 1982, p. 246).
+      - id: "third-ballad"
+        t: 24.0
+        title: "A ballad with a loose beat"
+        concepts: ["ballad", "rubato", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Is there a beat under this ballad? Horns, bass and drums enter together at 0:24 and the tempo column reads a slow 65–75, but the pulse column swings from 0 to 0.89, above 0.8 only around 1:14–1:16. Priestley lists a trombone lead, then trumpet (Priestley 1982, p. 246); the stems put both in one lane, so the handover cannot be placed.
+      - id: "guitar-alone"
+        t: 102.0
+        title: "The guitar, written out"
+        concepts: ["through-composed"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What is left when the band falls away? From 1:58 to 2:56 only the horn lane is active, and Priestley lists the guitar unaccompanied here (Priestley 1982, p. 246): the stems file Berliner's guitar with the horns. Mingus says he wrote the guitar solo on side two, and that Bob Hammer wrote the bars leading in and out (Mingus 1963).
+      - id: "trumpet-loop"
+        t: 178.0
+        title: "The band finds a beat"
+        concepts: ["vamp", "accelerando", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          When does the band find a beat? It enters at 2:58 on A-flat 7 (Priestley 1982, p. 246), the tempo column creeping from 71 to 91, the pulse at most 0.31. From 3:26 the pulse rises to 0.53–1.00 and the column reads 167–214: most likely a double count of a loop near 90 that speeds up. Priestley lists two trumpets; the stems cannot split them.
+      - id: "piano-interludes"
+        t: 272.0
+        title: "Piano out of time, flute in"
+        concepts: ["interlude", "rubato"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What happens to the time when the piano takes over? From 4:32 the piano leads, out of tempo in Priestley's table (Priestley 1982, p. 246), with the pulse column mostly below 0.4. Twice, at about 5:00 and 5:50, bass and drums come in under a short theme Priestley lists as a flute theme, and the tempo column holds near 107–120 for about ten seconds each.
+      - id: "fourth-ballad"
+        t: 392.0
+        title: "A new ballad for alto"
+        concepts: ["ballad", "rubato"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who carries this new ballad? Priestley lists a fourth ballad with alto lead and marks no overdub here (Priestley 1982, p. 246), so the lead is most likely Mariano playing with the band. The stems keep all the reeds in one lane. The tempo column reads 61–67, with the pulse between 0.00 and 0.67.
+      - id: "guitar-returns"
+        t: 499.5
+        title: "The guitar comes round again"
+        concepts: ["splice", "overdub"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Haven't we heard this guitar before? The lanes follow the passage from 1:42 closely, and the third ballad from 0:24 more loosely at about 7:01. Priestley writes that the work's dovetailing came largely from overdubbing and editing, including editing that created repetitions the band never played (Priestley 1982, p. 146); the lanes cannot say whether this is the same take.
+      - id: "alto-overdub"
+        t: 574.0
+        title: "An alto added a week later"
+        concepts: ["overdub"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where does this alto come from? From 9:34 to 9:52 only the horn lane is active, and Priestley lists a continuation of the alto overdub on A-flat 7 here (Priestley 1982, p. 246). Mariano recalled that Mingus pointed to start him and waved to stop him, and that it was all dubbed in a week later (Priestley 1982, p. 147). The stems cannot separate the overdubbed alto.
+      - id: "loop-returns"
+        t: 620.0
+        title: "The A-flat loop speeds up again"
+        concepts: ["vamp", "accelerando"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Does the loop do the same thing twice? From 10:20 the A-flat 7 loop climbs on the tempo column from 88 through 100 to 120–130, apart from a double reading of 171–176 at 10:38, as the loop at 3:26 sped up. Priestley lists alto and marimba overdubbed here (Priestley 1982, p. 246); the stems cannot show either.
+      - id: "accel-one"
+        t: 718.0
+        title: "First climb, then a drop"
+        concepts: ["accelerando", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          How far does the first climb go? The tempo column holds 58–60 from 11:58 to 12:20, rises from about 12:22 and peaks at 231 around 13:16–13:24, then drops straight back to 60–65. Jost gives 56 to 288 for the work's accelerations (Jost 1974, p. 40), so the slow count need not be halved. He describes Mingus pulling an accelerando back after a roll from Richmond; the stems cannot show it.
+      - id: "accel-two"
+        t: 810.0
+        title: "Second climb, same start"
+        concepts: ["accelerando", "rubato"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          Does the second climb start from the same place? The tempo column reads 58–63 from 13:30, as at 11:58; at 13:52 it jumps to 120, most likely a double count, so the climb to 250 at 14:44–14:50 may read high. From 14:52 the pulse column stays below 0.45, an out-of-tempo end in Priestley's table (Priestley 1982, p. 246).
+      - id: "accel-three"
+        t: 914.5
+        title: "Third climb goes highest"
+        concepts: ["accelerando", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Does the third climb go further? From the same 58–62 it climbs from about 15:40 to 333 on the tempo column at 16:48; the 375 and 462 after it are most likely double counts. From 16:56 to 17:06 the column is blank while the energy stays high. Wilson heard these accelerations as going nowhere (Wilson 1963); Locke heard three in a row meant as one climax (Priestley 1982, p. 151).
+      - id: "track-a-returns"
+        t: 1028.5
+        title: "Track A's figure comes back"
+        concepts: ["overdub", "ritornello"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          What comes back after the third climb? Priestley lists Track A's first ensemble figure here, with alto overdubbed (Priestley 1982, p. 246); Bayley hears Mariano improvising over it (Bayley 2016, p. 291). The tempo column sits mostly at 75–85 for the next 50 s, but the pulse column stays mostly below 0.5. The stems cannot separate the overdubbed alto.
+      - id: "alto-alone"
+        t: 1098.0
+        title: "One alto ends the side"
+        concepts: ["overdub", "coda", "rubato"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          How does an eighteen-minute side end? From 18:18 only the horn lane is active, with no pulse, and the sound dies away by about 18:32. Priestley lists the out-of-tempo end of the alto overdub here, on F7b5 (Priestley 1982, p. 246), and Bayley hears Mariano make the final statement alone (Bayley 2016, p. 291). Pollock heard the ending as unfinished (Pollock 1963).
