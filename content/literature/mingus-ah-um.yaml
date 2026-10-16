@@ -1,0 +1,695 @@
+# Excerpts about Mingus Ah Um. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-16 (trane-a32); checked by the literature-checker.
+
+- id: dorrdorynek-1959-parlan-line
+  source: dorrdorynek-1959-ahum
+  page: back cover
+  quote: On Better Git It in Your Soul Mingus took a moaning repetitive churchlike line from one of Horace’s solos
+    and added it to the piece.
+  why: One line of the tune began as a moaning, repeated figure in Parlan's piano solo.
+  track: better-git-it-in-your-soul
+  concepts:
+  - riff
+
+- id: dorrdorynek-1959-holiness
+  source: dorrdorynek-1959-ahum
+  page: back cover
+  quote: His step-mother took him to the Holiness Church where there were trombone, tambourines, bass and a bass
+    drum, and the music was filled with blues, moaning and riffs set by the preacher.
+  why: 'Names the church band Mingus heard as a child: trombone, tambourines, bass, bass drum, riffs.'
+  track: better-git-it-in-your-soul
+  concepts:
+  - riff
+  - blues
+
+- id: dorrdorynek-1959-time-keeper
+  source: dorrdorynek-1959-ahum
+  page: back cover
+  quote: Mingus believes the drummer is the most important member of the group and says he’d rather have no drummer
+    at all if Dannie weren’t available. “He’s a musician, not just a time keeper, one of the most versatile and
+    creative drummers I’ve ever heard.”
+  why: 'Mingus, in 1959, says Richmond is more than a time keeper: a starting point for the time question.'
+  concepts:
+  - rhythm-section
+  - pulse
+
+- id: dorrdorynek-1959-framework
+  source: dorrdorynek-1959-ahum
+  page: back cover
+  quote: I play them the ‘framework’ on piano so that they are all familiar with my interpretation and feeling and
+    with the scale and chord progressions to be used. Each man’s particular style is taken into consideration. They
+    are given different rows of notes to use against each chord but they choose their own notes and play them in
+    their own style, from scales as well as chords, except where a particular mood is indicated.
+  why: 'Mingus explains his method: he played the players the framework at the piano, then let them choose their
+    own notes and style inside it.'
+  concepts:
+  - changes
+
+- id: dorrdorynek-1959-shadows
+  source: dorrdorynek-1959-ahum
+  page: back cover
+  quote: The theme song from Shadows, retitled Self-Portrait in Three Colors, is recorded in this album.
+  why: The ballad began as the theme song for the film Shadows.
+  track: self-portrait-in-three-colors
+
+- id: feather-1959-master
+  source: feather-1959-ahum
+  page: '53'
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/59/Down-Beat-1959-11-26-26-24.pdf
+  quote: Though Mingus still makes frequent use of the blues and of certain basic harmonic and structural patterns,
+    he is their master, never their servant, just as the composition and over-all form are more the essence of each
+    work than any one solo.
+  why: 'The 1959 Down Beat review: listen for the composition, not for any single solo.'
+  concepts:
+  - blues
+
+- id: feather-1959-dukish
+  source: feather-1959-ahum
+  page: '53'
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/59/Down-Beat-1959-11-26-26-24.pdf
+  quote: They are sometimes Dukish – strangely, there is more of Ellington in the up, minor Shuffle than Open Letter
+    to Duke, which to me spoke more of early Stan Kenton and actually resembles some old Pete Rugolo piece.
+  why: Says Boogie Stop Shuffle sounds more like Ellington than the Ellington tribute does. Compare the two.
+  track: boogie-stop-shuffle
+
+- id: feather-1959-jelly-roll
+  source: feather-1959-ahum
+  page: '53'
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/59/Down-Beat-1959-11-26-26-24.pdf
+  quote: I’m afraid Jelly Roll will bring no joy to Martin Williams, its kidding of the early Morton corn being
+    dangerously honest in its closeness to the truth.
+  why: Hears Jelly Roll as a parody of early Morton that is also close to the real style.
+  track: jelly-roll
+
+- id: feather-1959-sanctified
+  source: feather-1959-ahum
+  page: '53'
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/59/Down-Beat-1959-11-26-26-24.pdf
+  quote: They are sanctified like Soul, touchingly emotional like Pork Pie (a moving tribute to Lester Young), sarcastic
+    like Faubus (a witty and unforgettable little main strain).
+  why: 'A 1959 critic gives three pieces their moods: sanctified Soul, moving Pork Pie, sarcastic Faubus.'
+
+- id: goldberg-1960-source
+  source: goldberg-1960-ahum
+  quote: Too many of the young musicians attempting this style satisfy themselves with a mere aping of the harmonic
+    devices of the music, along with such gospel conventions as 3/4 time. ... Mingus has revitalized himself from
+    this same source, but has gone directly to the essence of it, added his own energy
+  why: A 1960 critic sets Soul apart from the copied church effects of other funky records.
+  track: better-git-it-in-your-soul
+
+- id: goldberg-1960-faubus
+  source: goldberg-1960-ahum
+  quote: Half of it sounds like Mingus musical portrait of a bigot’s portrait of a Negro (with Horace Parlan’s apt
+    quotation of Walk All Over God’s Heaven), and the other half sounds like his anger at this.
+  why: Hears two halves in Faubus and points to Parlan's quotation of Walk All Over God's Heaven.
+  track: fables-of-faubus
+  concepts:
+  - quotation
+
+- id: goldberg-1960-liberian
+  source: goldberg-1960-ahum
+  quote: the last section of this piece is particularly exciting, using the same rhythms that Ellington employed
+    in sections of Liberian Suite.
+  why: Points to the last section of Open Letter to Duke and links its rhythms to Ellington's Liberian Suite.
+  track: open-letter-to-duke
+
+- id: goldberg-1960-pussy-cat
+  source: goldberg-1960-ahum
+  quote: A blues which owes much to Ellington (as does Mingus’ work in general). In harmony, voicing and instrumentation,
+    this is reminiscent of Before My Time in Ellington’s Controversial Suite.
+  why: Names an Ellington piece that you can play next to Pussy Cat Dues.
+  track: pussy-cat-dues
+  concepts:
+  - blues
+
+- id: goldberg-1960-bird-calls
+  source: goldberg-1960-ahum
+  quote: A tribute to Charlie Parker, and once again Mingus gets to the essence of the matter, particularly of the
+    Ko-Ko period. Unfortunately, Mingus does not always trust his achievement, and again uses extraneous effects.
+  why: Links Bird Calls to Parker's Ko-Ko period but objects to the effects.
+  track: bird-calls
+
+- id: robertson-1959-shout
+  source: robertson-1959-ahum
+  quote: Those Ellington devotees who feel their mentor became too refined in later years will find his early spirit
+    surpassed on Better Git it in Your Soul, an invigorating gospel shout which drummer Dannie Richmond lifts to
+    soaring heights.
+  why: A 1959 reviewer gives the lift of the gospel shout to the drummer, Richmond.
+  track: better-git-it-in-your-soul
+  concepts:
+  - rhythm-section
+
+- id: robertson-1959-bass-roles
+  source: robertson-1959-ahum
+  quote: Soloing less than usual on bass, Mingus uses his instrument to deflate pomposity on Fables of Faubus; to
+    depict the humorous antics of his household pets on Pussy Cat Dues; and to inject rhythmic surprises on Jelly
+    Roll.
+  why: 'Tells you where to follow the bass: Faubus, Pussy Cat Dues, and the rhythmic surprises on Jelly Roll.'
+  concepts:
+  - walking-bass
+
+- id: mclellan-1959-ten-bar
+  source: mclellan-1959-ahum
+  quote: The feeling is that of the gospel song. But the form, though of AABA pattern, has a 10-bar A part. Just
+    when you feel the cadence should end at the normal eight bars, the music slips on harmonic ice and ends up two
+    bars further on.
+  why: 'A form claim you can count: AABA with ten-bar A sections, not eight.'
+  track: better-git-it-in-your-soul
+  concepts:
+  - head
+
+- id: mclellan-1959-chirps
+  source: mclellan-1959-ahum
+  quote: It sounds like the tortured dreams of a saxophone player plagued by some of Charlie Parker’s wilder melodic
+    fragments. The whole thing disintegrates at the end into a series of chirps and squeaks, probably effected by
+    the sax player using only the mouthpieces of their horns.
+  why: 'Tells you to listen to the ending of Bird Calls: chirps, squeaks, perhaps mouthpieces only.'
+  track: bird-calls
+
+- id: mclellan-1959-storyville
+  source: mclellan-1959-ahum
+  quote: 'One time at Storyville, Mingus told me: “Someday they’ll play my music as easily as they do Bird’s now.”'
+  why: Mingus once told a Boston critic he expected his music to become as familiar as Parker's.
+
+- id: frayn-1959-half-note
+  source: frayn-1959-birdland
+  quote: particularly a moment in a number called You’ve got to get a bit of this inside your soul, when Mr. Mingus
+    gave up playing his own bass, leaned over his pianist’s shoulder, and bashed out the rhythm on the keys with
+    the flat of his hand.
+  why: 'A witness at the Half Note: in a live Better Git It, Mingus stopped playing bass and bashed out the rhythm
+    on the piano keys.'
+  concepts:
+  - rhythm-section
+
+- id: garrigues-1960-notation
+  source: garrigues-1960-mingus
+  quote: But since jazz can only be partially written (the notes can be written, the dynamics indicated, but there
+    is no known notation for subtleties of inflection, of placement of accent, of rhythm, of the reorganization
+    of the time span), the task of writing, as it confronts Mingus, involves not only the production of a written
+    score, but the communication – endlessly over and over – to the musicians of the intent of the score.
+  why: A 1960 critic says jazz can only partly be written down (inflection, accent, rhythm), so Mingus had to communicate
+    the intent to his musicians over and over.
+
+- id: garrigues-1960-shouts
+  source: garrigues-1960-mingus
+  quote: Mingus has tended increasingly in the last year, to fall back upon the use of vocal shouts and grunts as
+    an essential part of the score, as well as the use of weird tremolos or “shakes” by the horns
+  why: 'A dissenting 1960 voice: he hears Mingus falling back on vocal shouts, grunts and horn shakes.'
+
+- id: garrigues-1960-forward
+  source: garrigues-1960-mingus
+  quote: 'Their view of the problem may be based upon a misconception: the idea that jazz must always be “going
+    forward,” “advancing” into new areas, I am not sure this must be'
+  why: A 1960 critic doubts that jazz must always move forward.
+
+- id: cashbox-1959-virtuosity
+  source: cashbox-1959-ahum
+  quote: very effectively performed by John Handy, Booker Ervin, Horace Parlan, Willie Dennis, Jimmy Knepper, Shafi
+    Hadi and a drummer of amazing virtuosity, Dannie Richmond. The gospel-based Better Git It in Your Soul is a
+    prime example of a successful Mingus experiment.
+  why: The trade press in October 1959 picks out Richmond's drumming and the gospel opener.
+
+- id: feather-1960-coleman-bird-calls
+  source: feather-1960-coleman
+  page: '40'
+  quote: If a person’s going to play an improvised solo without striving to have a beat, then it shouldn’t have
+    anything to do with the previous tune that’s written; and if he’s going to play with an improvised solo with
+    a beat, with the tune that’s written, then I believe that’s what he should do. But I don’t believe it should
+    be a cross between free improvising and a beat at the same time, because they just don’t go together.
+  why: Ornette Coleman hears Bird Calls blind and objects to a mix of free playing and a beat.
+  track: bird-calls
+  concepts:
+  - pulse
+
+- id: feather-1960-braff-duke
+  source: feather-1960-braff
+  page: '37'
+  quote: I’d say that whoever did the writing for that, or put it together, was very influenced by Duke—and to me
+    that automatically makes it a serious enough thing to discuss, you know?
+  why: Ruby Braff hears Boogie Stop Shuffle blind and names Ellington at once.
+  track: boogie-stop-shuffle
+
+- id: feather-1960-braff-ending
+  source: feather-1960-braff
+  page: '37'
+  quote: Of course Duke would never have ended anything that way — he never would have let it get out of hand—but
+    I’m nuts about the arrangement.
+  why: Braff says the ending of Boogie Stop Shuffle gets out of hand. Listen to the last bars.
+  track: boogie-stop-shuffle
+
+- id: feather-1960-braff-piano
+  source: feather-1960-braff
+  page: '37'
+  quote: Like the piano player, when he started playing it got very unsettled and very weak —very confused —but
+    the bass player sounded wonderful.
+  why: A blind listener in 1960 hears the piano solo as weak and the bass as wonderful.
+  track: boogie-stop-shuffle
+
+- id: hentoff-1961-pattern-book
+  source: hentoff-1961-jazz
+  page: '166'
+  quote: One of his works snaps derisively at Governor Faubus; others pay critical tribute to Duke Ellington and
+    Lester Young; several plunge into a re-examination of the gospel roots of some modern jazz with a ferociously
+    individualistic remembrance of time past that makes most of the other neo-gospel tunes sound as if they'd been
+    cut out of a pattern book.
+  why: Hentoff in 1961 names the Faubus, Ellington and Lester Young pieces, and sets Mingus's gospel pieces against
+    the pattern-book neo-gospel tunes of the time.
+
+- id: hentoff-1961-holiness
+  source: hentoff-1961-jazz
+  page: '161'
+  quote: The blues was in the Holiness churches—moaning and riffs and that sort of thing between the audience and
+    the preacher.
+  why: Mingus traces the moans and riffs to the exchange between preacher and congregation.
+  track: better-git-it-in-your-soul
+  concepts:
+  - call-and-response
+  - riff
+  - blues
+
+- id: gabbard-ahum-sessions
+  source: gabbard-2016-mingus
+  page: p. 63
+  quote: Mingus Ah Um was recorded in two sessions with seven players, one of the many small big bands with which
+    Mingus made wonderful music.
+  why: 'Seven players: listen for how big a band Mingus gets from so few.'
+
+- id: gabbard-better-git-cry
+  source: gabbard-2016-mingus
+  page: p. 64
+  quote: Mingus cried out loud on the rousing “Better Git It in Your Soul,” which in a 1963 recording became slightly
+    different as “Better Get Hit in Yo’ Soul.”
+  why: The shouts on the record are Mingus's own voice; a 1963 remake exists to compare.
+  track: better-git-it-in-your-soul
+  concepts:
+  - call-and-response
+
+- id: gabbard-better-git-souljazz
+  source: gabbard-2016-mingus
+  page: p. 181
+  quote: there is no question that the key components of soul jazz were already in place in “Haitian Fight Song,”
+    which he recorded in 1957, not to mention “Better Git It in Your Soul” and “Wednesday Night Prayer Meeting,”
+    both from 1959.
+  why: Gabbard hears soul jazz's ingredients already present in this 1959 gospel piece.
+  track: better-git-it-in-your-soul
+
+- id: priestley-better-git-gospel-64
+  source: priestley-1982-mingus
+  page: p. 87
+  quote: Together with its contemporary Wednesday Night Prayer Meeting (first recorded, very briefly, in March 1958),
+    Better Git It represents Mingus’s first combination of the melodic idiom of gospel music with an entire performance
+    in 6/4.
+  why: 'Gospel melody plus a whole performance in 6/4: count six, not four.'
+  track: better-git-it-in-your-soul
+  concepts:
+  - pulse
+
+- id: priestley-better-git-bandstand
+  source: priestley-1982-mingus
+  page: p. 87
+  quote: Better Git It was written on the bandstand. Not quickly, but over a period of time.
+  why: Mingus says the piece grew in live playing, not at a desk.
+  track: better-git-it-in-your-soul
+
+- id: priestley-better-git-form
+  source: priestley-1982-mingus
+  page: p. 102
+  quote: The fact that it has a thirty-eight-bar chorus melody before getting down to the twelve-bar blues makes
+    the whole somewhat more diffuse, as does the absence of editing on this track.
+  why: 'Gives the form: a 38-bar chorus melody first, then the twelve-bar blues.'
+  track: better-git-it-in-your-soul
+  concepts:
+  - head
+  - blues
+  - chorus
+
+- id: priestley-better-git-feel
+  source: priestley-1982-mingus
+  page: p. 102
+  quote: the straight 6/4 feel tends to win out over polymetric ambiguity, an impression emphasized by the recording
+    balance. Perhaps because of this, it became quite a hit
+  why: Priestley hears a plain six-beat feel here, and links it to the track's success.
+  track: better-git-it-in-your-soul
+  concepts:
+  - pulse
+  - riff
+
+- id: priestley-ahum-approaches
+  source: priestley-1982-mingus
+  page: p. 102
+  quote: The first album for Columbia, Mingus Ah Um ... was perhaps the first deliberate attempt to show off Mingus’s
+    many and varied compositional approaches on one record
+  why: Hear the record as a sampler of Mingus's many ways of composing.
+
+- id: gioia-ahum-opposites
+  source: gioia-2011-history
+  page: p. 300
+  quote: a stately melody is bent out of shape by sassy counterpoint lines; a lilting 6/8 rhythm is juxtaposed against
+    a roller-coaster double-time 4/4; the twelve-bar blues degenerates into semi-anarchy; tempos and moods shift,
+    sometimes violently.
+  why: 'A checklist of late-1950s Mingus: counterpoint, clashing meters, double time, sudden tempo shifts.'
+  concepts:
+  - counterpoint
+  - double-time
+  - tempo-drift
+
+- id: gioia-ahum-church
+  source: gioia-2011-history
+  page: p. 300
+  quote: Mingus’s music was an aural equivalent of the sanctified church, delighting in a loosely structured give-and-take,
+    electrified with evangelical zeal. This was a musical speaking in tongues, accompanied by hand clapping, shouts,
+    exhortations, improvised narrative, and other spontaneous outbursts.
+  why: 'Listen for church practice: clapping, shouts, give-and-take between voices.'
+  concepts:
+  - call-and-response
+
+- id: gioia-blues-compositions
+  source: gioia-2011-history
+  page: p. 300
+  quote: While most jazz musicians typically treat the blues form as a generic set of blowing changes, Mingus transformed
+    the twelve-bar choruses into true compositions.
+  why: Mingus wrote his blues as compositions, not just as chords for soloing.
+  concepts:
+  - blues
+  - changes
+  - chorus
+
+- id: gioia-porkpie-pussycat
+  source: gioia-2011-history
+  page: p. 300
+  quote: “Pussy Cat Dues” and “Goodbye Pork Pie Hat” from Mingus Ah Um standing out as especially brilliant examples,
+    the latter following a twelve-bar form that evokes a minor blues while deviating far from the standard progressions.
+  why: Pork Pie Hat is twelve bars and sounds like a minor blues, but the chords are not standard.
+  track: goodbye-pork-pie-hat
+  concepts:
+  - blues
+  - minor-blues
+  - changes
+
+- id: priestley-porkpie-origin
+  source: priestley-1982-mingus
+  page: p. 103
+  quote: They were playing a very slow, minor blues and, in the middle of the tune, a man came in and whispered
+    to Charles that Lester Young had died. And his response was, immediately, to start fashioning what became Goodbye
+    Pork Pie Hat, and, by the time they were finished, the germ of it was there.
+  why: 'John Handy''s account: the elegy began on the bandstand the night Lester Young died.'
+  track: goodbye-pork-pie-hat
+  concepts:
+  - minor-blues
+
+- id: priestley-porkpie-changes
+  source: priestley-1982-mingus
+  page: p. 103
+  quote: the simple, blues-ballad melody had been reworked with a heavily disguised but haunting twelve-bar chord-sequence.
+  why: Simple melody over a twelve-bar sequence whose blues roots are disguised.
+  track: goodbye-pork-pie-hat
+  concepts:
+  - blues
+  - ballad
+  - changes
+
+- id: gabbard-porkpie-handy-trill
+  source: gabbard-2016-mingus
+  page: p. 202
+  quote: After taking one blues chorus, Handy begins his second chorus by trilling a series of notes with a single
+    key on his tenor saxophone. Handy only creates this effect for two measures, but it is so memorable that several
+    musicians have attempted it in their own way
+  why: Listen for Handy's two-bar trill as his second tenor chorus begins.
+  track: goodbye-pork-pie-hat
+  concepts:
+  - chorus
+
+- id: deveaux-tributes
+  source: deveaux-2009-jazz
+  page: p. 355
+  quote: Mingus was the first composer of his generation to pay indelible tributes to great figures of the past,
+    including Lester Young, the subject of his famous threnody (perhaps the best known of his tunes) “Goodbye Pork
+    Pie Hat,” and Jelly Roll Morton, in the affectionate parody “Jelly Roll.”
+  why: 'Two tributes on this record: an elegy for Lester Young and a fond Morton parody.'
+
+- id: deveaux-boogie-momentum
+  source: deveaux-2009-jazz
+  page: p. 356
+  quote: Mingus generates express-train momentum with “Boogie Stop Shuffle,” a twelve-bar blues that builds vibrantly
+    on the eight-to-the-bar rhythms of boogie-woogie.
+  why: Twelve-bar blues on a boogie-woogie eight-to-the-bar beat.
+  track: boogie-stop-shuffle
+  concepts:
+  - blues
+  - shuffle
+
+- id: deveaux-boogie-organized
+  source: deveaux-2009-jazz
+  page: p. 356
+  quote: the main impression is of a tightly organized work in which the improvisations serve to elaborate on the
+    composer’s vision.
+  why: The solos serve the composition here; they do not stand apart from it.
+  track: boogie-stop-shuffle
+
+- id: deveaux-boogie-0000
+  source: deveaux-2009-jazz
+  page: p. 357
+  quote: The piece opens with an ostinato riff played by the tenor saxophones, piano, and bass, in a rhythm reminiscent
+    of a boogie-woogie left hand.
+  why: The repeated figure at the start sounds like a boogie-woogie pianist's left hand.
+  track: boogie-stop-shuffle
+  t: 0.0
+  concepts:
+  - ostinato
+  - riff
+
+- id: deveaux-boogie-0011
+  source: deveaux-2009-jazz
+  page: p. 357
+  quote: Parlan (piano) and Mingus (bass) continue the ostinato. Above it, the horns (three saxophones and trombone)
+    mark the end of the ostinato’s phrases with sharp, dissonant chords.
+  why: 'Second chorus: sharp, dissonant horn chords on top of the ostinato.'
+  track: boogie-stop-shuffle
+  t: 11.0
+  concepts:
+  - ostinato
+  - chorus
+
+- id: deveaux-boogie-0019
+  source: deveaux-2009-jazz
+  page: p. 357
+  quote: By controlling their volume and bending pitches, the saxophones manage to match their sound to that of
+    the trombone with a plunger mute.
+  why: Saxophones bend pitch to sound like a trombone with a plunger mute.
+  track: boogie-stop-shuffle
+  t: 19.0
+  concepts:
+  - plunger-mute
+
+- id: deveaux-boogie-0034
+  source: deveaux-2009-jazz
+  page: p. 357
+  quote: Suddenly the horns switch to a bebop-style line, played in unison. The bass ostinato continues underneath.
+  why: A bebop line in unison while the boogie ostinato keeps going underneath.
+  track: boogie-stop-shuffle
+  t: 34.0
+  concepts:
+  - ostinato
+
+- id: deveaux-boogie-0045
+  source: deveaux-2009-jazz
+  page: p. 357
+  quote: 'the groove changes to a more standard bebop feeling: Mingus switches to a more conventional walking-bass
+    line, while Parlan begins to comp.'
+  why: The bass leaves the ostinato for a walking line, and the groove becomes bebop swing.
+  track: boogie-stop-shuffle
+  t: 45.0
+  concepts:
+  - walking-bass
+  - swing-feel
+  - rhythm-section
+
+- id: gabbard-selfportrait-composed
+  source: gabbard-2016-mingus
+  page: p. 148
+  quote: “Self-Portrait in Three Colors,” first released on the 1959 Columbia LP Mingus Ah Um, is so tightly composed
+    that there is no need for the musicians to improvise after a brief piano introduction.
+  why: 'No solos here: after the piano introduction, everything is written.'
+  track: self-portrait-in-three-colors
+  concepts:
+  - through-composed
+
+- id: gabbard-selfportrait-three-lines
+  source: gabbard-2016-mingus
+  page: p. 148
+  quote: The composed portion begins with saxophonists Shafi Hadi (Curtis Porter) and John Handy playing a lilting
+    line for fifteen bars. They repeat the line as Willie Dennis adds a new melody underneath with his trombone.
+    On the third time through, Booker Ervin’s tenor saxophone adds still another voice while the other horns repeat
+    what they had just played.
+  why: 'Follow the layers: one line, then a trombone line under it, then a third voice.'
+  track: self-portrait-in-three-colors
+  concepts:
+  - counterpoint
+  - through-composed
+  - ballad
+
+- id: gabbard-selfportrait-dissonance
+  source: gabbard-2016-mingus
+  page: p. 148
+  quote: At moments the three voices mesh well within the chord changes. At other points, the lines seem to be going
+    off in different directions, creating dissonant harmonies.
+  why: Listen for the moments where the three lines clash instead of blending.
+  track: self-portrait-in-three-colors
+  concepts:
+  - counterpoint
+  - changes
+
+- id: gabbard-openletter-mexican
+  source: gabbard-2016-mingus
+  page: p. 174
+  quote: In the 1959 recording of “Open Letter to Duke,” the same beautiful melody is followed by a new theme that
+    picks up the tempo with a Mexican flavor.
+  why: After the ballad melody, listen for a faster new theme with a Mexican feel.
+  track: open-letter-to-duke
+
+- id: gabbard-openletter-ending
+  source: gabbard-2016-mingus
+  page: p. 175
+  quote: Mingus’s “Open Letter,” by contrast, has a strangely abrupt, low-energy ending.
+  why: This tribute ends abruptly and with low energy.
+  track: open-letter-to-duke
+
+- id: gabbard-ellington-homages
+  source: gabbard-2016-mingus
+  page: p. 175
+  quote: many of Mingus’s overt references to Ellington’s work can be considered contested homages.
+  why: Mingus's Ellington tributes honor Duke and argue with him in the same piece.
+  track: open-letter-to-duke
+
+- id: priestley-openletter-nouroog
+  source: priestley-1982-mingus
+  page: p. 102
+  quote: Open Letter to Duke, turns out to be a six-minute compression of the entire Nouroog ‘suite’.
+  why: The tribute compresses an earlier Mingus suite, Nouroog, into six minutes.
+  track: open-letter-to-duke
+
+- id: priestley-birdcalls-ending
+  source: priestley-1982-mingus
+  page: p. 102
+  quote: The tribute to Parker, Bird Calls, ends with some high-register effects (saxophone squeaks and bass bowed
+    below the bridge), which, unlike the violence of Pithecanthropus, are made to sound gently ethereal - a point
+    not lost on the avant-garde of the 1960s.
+  why: 'Listen to the ending: saxophone squeaks and bass bowed below the bridge, played softly.'
+  track: bird-calls
+
+- id: broomer-birdcalls
+  source: broomer-2009-ahum
+  quote: the expressionist "Bird Calls," which looks ahead to free jazz as much as it pays tribute to Charlie Parker.
+  why: One critic hears a Parker tribute that also, in his words, looks ahead to free jazz.
+  track: bird-calls
+
+- id: gabbard-faubus-debut
+  source: gabbard-2016-mingus
+  page: p. 64
+  quote: “Fables of Faubus” made an inauspicious debut. Columbia would not allow Mingus to recite the words to his
+    attack on Orval Faubus, the governor of Arkansas who refused to integrate the Little Rock public schools.
+  why: This version has no words because Columbia refused them; the protest lives only in the tune.
+  track: fables-of-faubus
+
+- id: deveaux-faubus-satire
+  source: deveaux-2009-jazz
+  page: p. 355
+  quote: In 1959, Mingus recorded “Fables of Faubus,” a piece that satirizes Governor Faubus with its melodically
+    whimsical theme. Columbia Records, however, refused to let him sing his lyric, which he recorded for a smaller
+    label (Candid) the following year, proclaiming Faubus “ridiculous” and “a fool.”
+  why: Without words, the satire is in the whimsical melody; Candid's 1960 version has the lyric.
+  track: fables-of-faubus
+  concepts:
+  - head
+
+- id: gabbard-faubus-title
+  source: gabbard-2016-mingus
+  page: p. 207
+  quote: The Mingus band was working on an as yet unnamed tune when Mingus cried out, “Tell me someone who’s ridiculous.”
+    Richmond shouted out, “Governor Faubus.”
+  why: The title came from a call and response between Mingus and Richmond on the bandstand.
+  track: fables-of-faubus
+  concepts:
+  - call-and-response
+
+- id: priestley-faubus-richmond
+  source: priestley-1982-mingus
+  page: p. 87
+  quote: At that time, Mingus and I had a thing where if something of musical importance happened on the bandstand,
+    we’d leave it in.
+  why: 'Richmond: if something good happened on the bandstand, it stayed in the piece.'
+  track: fables-of-faubus
+
+- id: priestley-pussycat-form
+  source: priestley-1982-mingus
+  page: p. 103
+  quote: Pussy Cat Dues is a D major blues ... with John Handy on clarinet, Knepper contributes another ... improvised
+    counter-melody.
+  why: A D major blues; with Handy on clarinet, Knepper adds an improvised trombone counter-melody.
+  track: pussy-cat-dues
+  concepts:
+  - blues
+  - counterpoint
+
+- id: priestley-jellyroll-upside-down
+  source: priestley-1982-mingus
+  page: p. 102
+  quote: over the same fourteen-bar sequence and with an improvised trombone countermelody, the saxophone phrases
+    are of the same length and rhythm, but melodically upside down!
+  why: Over the same 14 bars, the saxophone phrases keep their length and rhythm but are turned melodically upside
+    down, with an improvised trombone countermelody.
+  track: jelly-roll
+  concepts:
+  - counterpoint
+
+- id: broomer-jellyroll
+  source: broomer-2009-ahum
+  quote: the skipping two-beat syncopation of "Jelly Roll" that suggests Morton
+  why: Listen for the older two-beat feel that points back to Jelly Roll Morton.
+  track: jelly-roll
+  concepts:
+  - pulse
+
+- id: broomer-ahum-energy
+  source: broomer-2009-ahum
+  quote: from the stunning range of textures and moods that Mingus can summon from a small group—just seven players
+    on the Ah Um sessions—to the tumultuous energy that he and drummer Dannie Richmond can generate.
+  why: Points the ear at the bass and drums as the record's engine.
+  concepts:
+  - rhythm-section
+
+- id: broomer-legacy-restored
+  source: broomer-2009-ahum
+  quote: It restores portions that were edited out on the original LPs in the interests of length
+  why: The original LP was edited; reissues restore the cuts, so track lengths differ between versions.
+
+- id: gabbard-richmond-look
+  source: gabbard-2016-mingus
+  page: p. 205
+  quote: He would later tell John F. Goodman that from the outset Richmond somehow knew exactly what tempo Mingus
+    wanted just by the way Mingus looked at him.
+  why: 'Who keeps time: Mingus said Richmond read the tempo from his face.'
+  concepts:
+  - tempo-drift
+  - rhythm-section
+
+- id: gabbard-richmond-lay-back
+  source: gabbard-2016-mingus
+  page: p. 207
+  quote: According to Richmond, Mingus had a tendency to play “on top,” propelling the music forward so intensely
+    that there was a tendency to rush. Richmond compensated by laying back a little.
+  why: 'Richmond''s account: Mingus played on top and tended to rush, so Richmond laid back a little.'
+  concepts:
+  - rhythm-section
+  - pulse
+
+- id: priestley-richmond-six-four
+  source: priestley-1982-mingus
+  page: p. 85
+  quote: let my stroke be on the same downbeat as his, but just a fraction behind it ... And I think it was when
+    we first started to play something in 6 that we knew the magic was there, and that we could within a second
+    be out of the 6 into a smashing 4/4 and not lose any of the dynamic level that had preceded it.
+  why: 'Richmond in his own words: just behind Mingus''s beat, switching between six and four.'
+  concepts:
+  - rhythm-section
+  - pulse

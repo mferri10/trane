@@ -1190,3 +1190,27 @@
   aliases:
   - metric modulation
   short: A switch to a new tempo built on a note value of the old one, so one beat becomes the other.
+
+- id: overdub
+  name: Overdub
+  tier: term
+  aliases: [overdub, overdubbed, overdubbing]
+  short: A part recorded later on top of a finished take, so that one player can join a band after the session.
+
+- id: flutter-tonguing
+  name: Flutter-tonguing
+  tier: term
+  aliases: [flutter-tongue, flutter tongue, flutter-tongued]
+  short: Rolling the tongue or throat while blowing, so a held note buzzes with a fast flutter.
+
+- id: stop-time
+  name: Stop time
+  tier: term
+  aliases: [stop time, stop-time, stoptime]
+  short: The rhythm section stops keeping a steady beat and plays short shared accents, often one hit every bar or two, while the melody or a soloist goes on through the gaps.
+
+- id: inversion
+  name: Inversion
+  tier: term
+  aliases: [inversion, inverted melody, upside down]
+  short: A melody turned upside down. Where the original goes up, the new line goes down by the same steps, in the same rhythm.

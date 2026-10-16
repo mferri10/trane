@@ -1,0 +1,863 @@
+title: "Mingus Ah Um"
+artist: "Charles Mingus"
+year: 1959
+dir: "Charles_Mingus__1959__Mingus_Ah_Um"
+status: "draft"
+blurb: "Mingus's first record for Columbia: gospel, blues and tributes to Ellington, Parker, Lester Young and Morton, from a band of seven."
+personnel:
+  - "Charles Mingus — bass"
+  - "John Handy — alto saxophone; clarinet on Pussy Cat Dues; tenor saxophone on Goodbye Pork Pie Hat"
+  - "Booker Ervin — tenor saxophone"
+  - "Shafi Hadi — tenor saxophone; alto saxophone on Bird Calls, Jelly Roll and Open Letter to Duke; out on Goodbye Pork Pie Hat and Pussy Cat Dues"
+  - "Jimmy Knepper — trombone (5 May: Better Git It in Your Soul, Fables of Faubus, Pussy Cat Dues, Jelly Roll)"
+  - "Willie Dennis — trombone (12 May: Open Letter to Duke, Boogie Stop Shuffle, Self-Portrait in Three Colors)"
+  - "Horace Parlan — piano"
+  - "Dannie Richmond — drums"
+recorded: "May 5 and 12, 1959 · Columbia 30th Street Studio, New York · Columbia CL 1370 / CS 8171"
+intro: |
+  Two sessions at Columbia's 30th Street Studio in New York, in May 1959 (Mueller 2024, p. 230), with seven
+  players (Gabbard 2016, p. 63). Jimmy Knepper plays trombone on the first date and Willie Dennis on the second
+  (Mosaic Records 2021).
+  
+  Priestley hears the record as perhaps the first deliberate attempt to show Mingus's many ways of composing on one
+  disc (Priestley 1982, p. 102). There is a gospel romp (Jazz Journal 2026), a slow blues for Lester Young (Priestley
+  1982, p. 103), tributes to Ellington, Parker and Jelly Roll Morton (Mueller 2024, p. 252), and a satire of Governor
+  Orval Faubus without its words: Columbia would not let Mingus recite them (Gabbard 2016, p. 64).
+  
+  The LP is edited. At least seventeen splices across six of the nine tracks removed over eleven minutes of music
+  (Mueller 2024, p. 231). These files are the LP issue; later reissues restore the cuts (DeVeaux and Giddins 2009,
+  p. 356).
+  
+  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
+  any that are off.
+tracks:
+  - title: "Better Git It in Your Soul"
+    id: "better-git-it-in-your-soul"
+    file: "01 - Better Git It in Your Soul.mp3"
+    duration: 443.3
+    summary: "Hear a gospel shout in six: a 38-bar AABA theme with ten-bar A sections, blues choruses at a pushed tempo, handclaps keeping time when bass and drums stop, and Richmond's drum choruses answered by the band."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Intro: bass figure, piano joins"}
+      - {id: "form-head", kind: "chorus", start: 14.64, anchor: 14.64, anchorBy: "downbeat", source: "analysis", name: "Better Git It in Your Soul", key: "F", bars: 38, rows: [10, 10, 8, 10], beatsPerBar: 6, barTimes: [14.64, 16.02, 17.38, 18.78, 20.18, 21.56, 22.92, 24.32, 25.72, 27.1, 28.48, 29.84, 31.2, 32.6, 33.98, 35.36, 36.76, 38.16, 39.56, 40.94, 42.32, 43.7, 45.1, 46.52, 47.92, 49.32, 50.7, 52.12, 53.5, 54.92, 56.32, 57.72, 59.1, 60.5, 61.88, 63.28, 64.7, 66.08]}
+      - {id: "form-tag", kind: "free", start: 67.46, source: "analysis", approx: true}
+      - {id: "form-solos", kind: "chorus", start: 70.68, anchor: 70.68, anchorBy: "downbeat", source: "analysis", name: "Blues in F (solos)", key: "F", bars: 12, rows: [4, 4, 4], beatsPerBar: 6, barTimes: [70.68, 72.08, 73.48, 74.84, 76.2, 77.58, 78.96, 80.34, 81.74, 83.12, 84.48, 85.84, 87.2, 88.58, 89.92, 91.3, 92.68, 94.04, 95.42, 96.8, 98.16, 99.54, 100.92, 102.28, 103.66, 105.02, 106.38, 107.72, 109.04, 110.38, 111.7, 113.02, 114.34, 115.66, 117.0, 118.3, 119.62, 120.98, 122.34, 123.7, 125.08, 126.44, 127.8, 129.18, 130.56, 131.92, 133.28, 134.62, 136.0, 137.36, 138.72, 140.08, 141.46, 142.82, 144.2, 145.56, 146.92, 148.28, 149.66, 151.02, 152.36, 153.7, 155.06, 156.42, 157.78, 159.12, 160.48, 161.82, 163.16, 164.52, 165.86, 167.2, 168.54, 169.9, 171.24, 172.58, 173.94, 175.26, 176.6, 177.92, 179.22, 180.56, 181.88, 183.2, 184.5, 185.86, 187.22, 188.6, 189.96, 191.32, 192.68, 194.02, 195.34, 196.68, 198.04, 199.38, 200.7, 202.04, 203.4, 204.72, 206.08, 207.4, 208.7, 210.02, 211.34, 212.68, 213.98, 215.32, 216.66, 218.04, 219.4, 220.76, 222.12, 223.48, 224.82, 226.16, 227.5, 228.83, 230.19, 231.49, 232.84, 234.19, 235.56, 236.89, 238.22, 239.56, 240.9, 242.2, 243.56, 244.9, 246.24, 247.58, 248.92, 250.24, 251.54, 252.86, 254.16, 255.46, 256.78, 258.08, 259.38, 260.7, 262.0, 263.3, 264.58, 265.9, 267.2, 268.5, 269.78, 271.08, 272.36, 273.64, 274.94, 276.24, 277.54, 278.8]}
+      - {id: "form-trades", kind: "chorus", start: 280.08, anchor: 280.08, anchorBy: "downbeat", source: "analysis", bars: 12, rows: [4, 4, 4], beatsPerBar: 6, barTimes: [280.08, 281.38, 282.68, 283.98, 285.28, 286.57, 287.87, 289.17, 290.47, 291.77, 293.07, 294.37, 295.67, 296.97, 298.26, 299.56, 300.86, 302.16, 303.46, 304.76, 306.06, 307.36, 308.66, 309.95, 311.25, 312.55, 313.85, 315.15, 316.45, 317.75, 319.05, 320.35, 321.64, 322.94, 324.24, 325.54, 326.84, 328.14, 329.44, 330.74, 332.04, 333.33, 334.63, 335.93, 337.23, 338.53, 339.83, 341.13, 342.43, 343.73, 345.02, 346.32, 347.62, 348.92, 350.22, 351.52, 352.82, 354.12, 355.42, 356.71, 358.01, 359.31, 360.61, 361.91, 363.21, 364.51, 365.81, 367.11, 368.4, 369.7, 371.0, 372.3]}
+      - {id: "form-headout", kind: "chorus", start: 373.6, anchor: 373.6, anchorBy: "downbeat", source: "analysis", name: "Better Git It in Your Soul", key: "F", bars: 38, rows: [10, 10, 8, 10], beatsPerBar: 6, barTimes: [373.6, 375.0, 376.34, 377.72, 379.1, 380.5, 381.88, 383.26, 384.64, 386.0, 387.36, 388.76, 390.12, 391.52, 392.9, 394.28, 395.68, 397.06, 398.44, 399.82, 401.2, 402.64, 404.06, 405.46, 406.82, 408.22, 409.6, 411.0, 412.4, 413.84, 415.22, 416.6, 417.98, 419.38, 420.84, 422.22, 423.6]}
+      - {id: "form-coda", kind: "rubato", start: 425.0, source: "analysis"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro: bass figure, piano joins", kind: "bass", source: "analysis"}
+      - {id: "head", start: 14.64, label: "Head (AABA, 38 bars)", kind: "head", source: "analysis"}
+      - {id: "solo1", start: 70.68, label: "Tenor solo (Hadi per Biscoe)", kind: "sax", source: "analysis"}
+      - {id: "piano1", start: 119.62, label: "Piano (Parlan)", kind: "piano", source: "analysis"}
+      - {id: "solo2", start: 152.36, label: "Horn solo, higher register (alto? Handy)", kind: "sax", source: "analysis", approx: true}
+      - {id: "rhythm1", start: 200.7, label: "Rhythm section, horns out", kind: "piano", source: "analysis"}
+      - {id: "claps", start: 216.66, label: "Tenor over handclaps (Ervin per Jazz Journal)", kind: "sax", source: "analysis"}
+      - {id: "solo3", start: 248.92, label: "Horn solo, high register (alto? Handy)", kind: "sax", source: "analysis", approx: true}
+      - {id: "rhythm2", start: 270.0, label: "Rhythm section, horns out", kind: "piano", source: "analysis", approx: true}
+      - {id: "drums1", start: 280.1, label: "Drum chorus (Richmond)", kind: "drums", source: "analysis"}
+      - {id: "shout1", start: 294.9, label: "Ensemble shout choruses", kind: "head", source: "analysis"}
+      - {id: "drums2", start: 327.5, label: "Drum chorus (Richmond)", kind: "drums", source: "analysis"}
+      - {id: "shout2", start: 342.3, label: "Ensemble shout, no bass", kind: "head", source: "analysis"}
+      - {id: "drums3", start: 359.4, label: "Drum chorus (Richmond)", kind: "drums", source: "analysis"}
+      - {id: "headout", start: 373.6, label: "Head out", kind: "head", source: "analysis"}
+      - {id: "coda", start: 425.0, label: "Coda: held chord, bass and piano", kind: "head", source: "analysis"}
+    notes:
+      - id: "bgis-intro"
+        t: 0.0
+        title: "A low figure starts alone"
+        concepts: ["introduction", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who sets up the groove before the theme? A low figure plays alone, and the piano joins at about 6 s. The bass lane stays below its range here, so the stems do not name the instrument. Priestley hears a straight 6/4 feel win out over polymetric ambiguity on this track (Priestley 1982, p. 102).
+      - id: "bgis-head"
+        t: 14.64
+        title: "Ten bars where eight are expected"
+        concepts: ["aaba", "irregular-form", "head"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          Where does each A section end? Not after eight bars: McLellan heard the music slip 'on harmonic ice' and end two bars further on, in an AABA theme with ten-bar A sections (McLellan 1959). The whole theme runs 38 bars before the band gets down to the twelve-bar blues (Priestley 1982, p. 102).
+      - id: "bgis-solo1"
+        t: 70.68
+        title: "A single horn takes over"
+        concepts: ["chorus", "blues"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who solos first? A single horn line runs for three twelve-bar choruses, but the stems hold every horn in one lane. The sources disagree on the player: Feather gave the tenor solo on this track to Handy and solos to Knepper (Feather 1959), so the name stays open here.
+      - id: "bgis-piano"
+        t: 119.62
+        title: "The piano's turn, under cover"
+        concepts: ["rhythm-section", "riff"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who takes over from the horn? Most likely Horace Parlan, for two choruses: Goldberg heard a powerful, rhythmic piano solo from him on this track (Goldberg 1960). The stems file this piano in the horn lane, so the digest cannot tell it from a horn. In the second chorus, from about 136 s, a low repeated figure sounds and the pulse column reads steady; the lanes cannot say which instrument plays it.
+      - id: "bgis-solo2"
+        t: 152.36
+        title: "A new horn, name unknown"
+        concepts: ["chorus"]
+        source: "analysis"
+        checked: false
+        approx: true
+        confidence: "low"
+        text: |
+          Who comes in at about 152 s? A new solo, but the stems hold every horn in one lane, with the piano filed there too, so they cannot name the player. The sources disagree on who solos on this track (Feather 1959), so the name stays open here.
+      - id: "bgis-claps"
+        t: 216.66
+        title: "Handclaps keep the time"
+        concepts: ["stop-time", "pulse", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          Who keeps time when the bass and drums stop? Handclaps: the bass and drum lanes stay off from here to about 237 s, yet the pulse column reads steady from about 223 s. Jazz Journal names Booker Ervin for these two choruses, 'audibly encouraged' by Mingus over the clapping (Jazz Journal 2026). The bass is back at about 242 s.
+      - id: "bgis-drums"
+        t: 280.1
+        title: "Richmond holds the form alone"
+        concepts: ["trading", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          Who holds the form now? Dannie Richmond: from about 281 s only the drum lane is active, until the bass lane comes back at about 290 s. Three drum choruses alternate with ensemble choruses before the theme returns. Robertson heard Richmond lift this gospel shout 'to soaring heights' (Robertson 1959).
+      - id: "bgis-shout"
+        t: 294.9
+        title: "The band answers the drums"
+        concepts: ["shout-chorus", "riff", "call-and-response"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What answers Richmond's drum chorus? The horn lane comes back with notes that stay on one low pitch row after row, rather than a solo line, and the pulse column reads steady from about 302 to 325 s. Mingus cried out loud on this track (Gabbard 2016, p. 64), but the stems file his voice with the horns, so the digest cannot place it.
+      - id: "bgis-shout-nobass"
+        t: 342.3
+        title: "Horns and drums, no bass"
+        concepts: ["rhythm-section", "shout-chorus"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What is missing from this ensemble chorus? The bass: its lane drops out from about 348 s, and horns and drums carry the chorus on their own. At about 359 s Richmond takes his third chorus alone.
+      - id: "bgis-headout"
+        t: 373.6
+        title: "Back to the opening speed"
+        concepts: ["head", "accelerando"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Is the theme back at its first speed? The tempo column reads 250 in every row of the theme out up to about 417 s, as in most rows of the theme in. Across the solos it read 273 in most rows, and up to 300 in the drum choruses. Readings of 130 to 143 along the way are the tracker counting every other beat.
+      - id: "bgis-coda"
+        t: 425.0
+        title: "The beat lets go"
+        concepts: ["coda", "rubato"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          How does the shout end? After a last hit at about 425 s the beat stops: the horns hold a chord while bass and piano add short fills. The sound is gone by about 442 s.
+  - title: "Goodbye Pork Pie Hat"
+    id: "goodbye-pork-pie-hat"
+    file: "02 - Goodbye Pork Pie Hat.mp3"
+    duration: 287.3
+    summary: "Hear a very slow, disguised blues: two tenors in unison, Handy's two-chorus solo with its trill, and the melody back in octaves before the chords sink away."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.84, anchorBy: "downbeat", source: "analysis", name: "Goodbye Pork Pie Hat (disguised 12-bar blues)", bars: 12, rows: [4, 4, 4], beatsPerBar: 4}
+      - {id: "form-solo-1", kind: "chorus", start: 54.88, anchor: 54.88, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-solo-2", kind: "chorus", start: 107.56, anchor: 107.56, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-head-out", kind: "chorus", start: 158.88, anchor: 158.88, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-coda", kind: "rubato", start: 265.3, source: "analysis"}
+    sections:
+      - {id: "head-in", start: 0.0, label: "Melody", kind: "head", source: "analysis"}
+      - {id: "handy", start: 54.88, label: "Handy", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 158.88, label: "Melody", kind: "head", source: "analysis"}
+      - {id: "descent", start: 265.3, label: "Final descent", kind: "head", source: "analysis"}
+    notes:
+      - id: "pph-melody"
+        t: 0.0
+        title: "A blues in slow disguise"
+        concepts: ["blues", "unison", "changes"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          How slow can a blues go? Two tenor saxophones play the melody in unison (Mueller 2024, Table 6.2), at 52 to 56 beats a minute. Under it runs a twelve-bar blues sequence, heavily disguised (Priestley 1982, p. 103).
+      - id: "pph-handy-splice"
+        t: 54.88
+        title: "Straight from melody to Handy"
+        concepts: ["splice", "head", "chorus"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where did the second melody chorus go? The 1959 LP cuts it with one splice, so Handy's tenor solo follows the first chorus directly (Mueller 2024, p. 258). The lost chorus is the one where the two tenors split into octaves.
+      - id: "pph-trill"
+        t: 107.56
+        title: "Handy's trill opens chorus two"
+        concepts: ["chorus", "flutter-tonguing"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          How does Handy open his second chorus? He trills a series of notes on a single key (Gabbard 2016, p. 202), which Priestley hears as eerie flutter-tonguing (Priestley 1982, p. 103). Gabbard gives the effect two bars, Mueller's table four (Mueller 2024, Table 6.2).
+      - id: "pph-head-out"
+        t: 158.88
+        title: "The melody returns for Lester"
+        concepts: ["head", "minor-blues", "ballad"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          Who is this melody for? In Handy's account, the band was playing a very slow minor blues when word came that Lester Young had died, and Mingus began shaping this tune at once (Priestley 1982, p. 103). Now the two tenors bring the melody back in unison (Mueller 2024, Table 6.2).
+      - id: "pph-octaves"
+        t: 214.54
+        title: "The tenors split into octaves"
+        concepts: ["unison", "head"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          What changes in the last melody chorus? The two tenors split into octaves, the figure the edit saved from the opening (Mueller 2024, p. 258). From here the horn, piano and bass lanes stay up together for about half a minute.
+      - id: "pph-descent"
+        t: 265.3
+        title: "The time breaks up"
+        concepts: ["coda", "rubato", "arco"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          How does the elegy end? Over a held chord in the horns, Mingus bows and the chords beneath move from E-flat minor to E major and back (Mueller 2024, Table 6.2). The tempo column goes blank from about 273 s. The last sound is air blown through a saxophone (Mueller 2024, Table 6.2).
+  - title: "Boogie Stop Shuffle"
+    id: "boogie-stop-shuffle"
+    file: "03 - Boogie Stop Shuffle.mp3"
+    duration: 224.0
+    summary: "A fast minor blues on a boogie riff, cut down by two splices: hear the riff return before each solo, and Richmond carry the form alone."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 11.54, anchorBy: "downbeat", source: "analysis", name: "Boogie Stop Shuffle (12-bar minor blues)", key: "B-flat minor", bars: 12, rows: [4, 4, 4], beatsPerBar: 4}
+      - {id: "form-ervin", kind: "chorus", start: 55.0, anchor: 56.08, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-bends", kind: "chorus", start: 123.0, anchor: 123.02, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4, approx: true}
+      - {id: "form-drums", kind: "break", start: 135.5, source: "analysis"}
+      - {id: "form-out", kind: "chorus", start: 156.1, anchor: 156.1, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-coda", kind: "rubato", start: 204.8, source: "analysis"}
+    sections:
+      - {id: "sec-head-in", start: 0.0, label: "Ensemble: the four themes over the boogie ostinato", kind: "head", source: "analysis"}
+      - {id: "sec-ervin", start: 55.0, label: "Ervin (his choruses 3–4, after the 0:55 splice)", kind: "sax", source: "analysis"}
+      - {id: "sec-boogie-return", start: 78.36, label: "Boogie ensemble chorus returns", kind: "head", source: "analysis"}
+      - {id: "sec-parlan", start: 100.68, label: "Parlan", kind: "piano", source: "analysis"}
+      - {id: "sec-ensemble-bends", start: 123.0, label: "Ensemble: bent horn chords (after the 2:03 splice)", kind: "head", source: "analysis"}
+      - {id: "sec-richmond", start: 135.5, label: "Richmond drum break", kind: "drums", source: "analysis"}
+      - {id: "sec-head-out", start: 156.1, label: "Ensemble: the themes again, ending", kind: "head", source: "analysis"}
+    notes:
+      - id: "boogie-riff"
+        t: 0.0
+        title: "A boogie left hand for band"
+        concepts: ["ostinato", "riff", "minor-blues"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What keeps this blues moving? A repeated riff in the tenor saxophones, piano and bass, in the rhythm of a boogie-woogie left hand (DeVeaux and Giddins 2009, p. 357). It is a fast twelve-bar blues in B-flat minor (Priestley 1982, p. 103). The tempo column reads 250 to 273 through the opening choruses, and each chorus lasts about eleven seconds (DeVeaux and Giddins 2009, p. 356).
+      - id: "walk-or-stop"
+        t: 45.0
+        title: "Under the bebop line, which bass?"
+        concepts: ["walking-bass", "pulse", "stop-time"]
+        source: "literature"
+        checked: false
+        confidence: "low"
+        text: |
+          What does the bass do under the repeated bebop line? DeVeaux and Giddins hear Mingus leave the ostinato for a walking line here (2009, p. 357). The stems cannot confirm it: from about 0:36 the bass lane stays below its ostinato level. The tracker's steadiness sits at 0.17 to 0.40 from 0:39 to 0:58.
+      - id: "ervin-midsolo"
+        t: 55.0
+        title: "Ervin starts in the middle"
+        concepts: ["splice", "riff"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where does the tenor solo begin? On the LP, in its middle: a splice at 0:55 removes Ervin's first two choruses, and his third opens with upward rips over riffing horns (DeVeaux and Giddins 2009, p. 357). The horn lane leads every row from here to 1:18. The tracker's steadiness, low across the seam, is back to 1.0 by about 1:02.
+      - id: "boogie-returns"
+        t: 78.36
+        title: "The boogie chorus comes back"
+        concepts: ["riff", "ostinato", "chorus"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          What marks the start of the next solo? The opening boogie chorus, which recurs at the start of each solo (Priestley 1982, p. 103). DeVeaux and Giddins hear horns and bass back on the riff, with Parlan moving between three piano chords (2009, p. 358). The drums lane stays down from 1:18 to 1:40, and the tracker's steadiness holds at 1.0.
+      - id: "parlan-walk"
+        t: 100.68
+        title: "The bass starts to walk"
+        concepts: ["walking-bass", "rhythm-section", "shuffle"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          What changes under the piano at 1:41? The piano lane rises with the drums, and DeVeaux and Giddins hear the bass switch to a walking line as Parlan starts to improvise (2009, p. 358). The bass lane is up on most rows from 1:45 to 1:57. A blindfolded Ruby Braff heard the piano solo as unsettled and the bass as wonderful (Feather 1960, p. 37).
+      - id: "second-splice"
+        t: 123.0
+        title: "A second splice, a slow line"
+        concepts: ["splice", "ostinato", "pulse"]
+        source: "literature"
+        checked: false
+        approx: true
+        confidence: "mid"
+        text: |
+          What changes at about 2:03? Another splice cuts about five choruses (DeVeaux and Giddins 2009, p. 358). They hear the ostinato back in the bass under a slow alto countermelody, with Richmond pushing harder. At the seam the tempo column dips to 171, and the tracker's steadiness falls from 1.0 to 0 by about 2:13.
+      - id: "richmond-alone"
+        t: 135.5
+        title: "Richmond keeps the form alone"
+        concepts: ["break", "pulse"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          Who holds the form when the band drops out? Richmond alone: from about 2:15 to 2:35 the drums lane is the only one up. The tracker finds no steady beat here, with steadiness at 0.00–0.10. Yet DeVeaux and Giddins hear his first phrase fit the first four bars of the blues, and count two choruses (2009, p. 358).
+      - id: "themes-again"
+        t: 156.1
+        title: "The themes come back in order"
+        concepts: ["head", "ostinato", "chorus"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          What returns after the drums? The opening themes, in order: the ostinato with the horn chords of chorus 2, then repeats of choruses 3, 4 and 5 (DeVeaux and Giddins 2009, p. 358). The horn lane leads every row. The tracker's steadiness is back to 1.0 by 2:41, then falls below 0.3 from about 3:13.
+      - id: "ending-unravels"
+        t: 204.8
+        title: "The last chord comes apart"
+        concepts: ["coda", "ritardando", "collective-improvisation"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          How does this piece stop? DeVeaux and Giddins hear the rhythm halt under a held chord at 3:18, an alto squeal at 3:21 and polyphonic chaos from 3:24 (2009, p. 358). The tempo column falls from 188 to 73 by 3:29; then the drums lane plays alone until the sound dies near 3:39. Ruby Braff said Ellington would never have ended a piece that way (Feather 1960, p. 37).
+  - title: "Self-Portrait in Three Colors"
+    id: "self-portrait-in-three-colors"
+    file: "04 - Self-Portrait in Three Colors.mp3"
+    duration: 186.4
+    summary: "One written line played three times, each pass adding a voice: two saxophones, then a trombone under them, then a third saxophone."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 8.86, anchorBy: "downbeat", source: "analysis", name: "Self-Portrait line: A 5½ + B 9 bars of 4/4 (Priestley), gridded as 29 two-beat bars", bars: 29, rows: [11, 18], beatsPerBar: 2}
+      - {id: "form-pass-2", kind: "chorus", start: 65.74, anchor: 65.74, anchorBy: "repeat", source: "analysis", beatsPerBar: 2}
+      - {id: "form-pass-3", kind: "chorus", start: 123.22, anchor: 123.22, anchorBy: "repeat", source: "analysis", beatsPerBar: 2}
+    sections:
+      - {id: "intro", start: 0.0, label: "Parlan's piano introduction", kind: "piano", source: "analysis"}
+      - {id: "line-1", start: 8.86, label: "The line: Hadi and Handy", kind: "head", source: "analysis"}
+      - {id: "line-2", start: 65.74, label: "Line again, Dennis's trombone counterline", kind: "head", source: "analysis"}
+      - {id: "line-3", start: 123.22, label: "Third pass, Ervin's tenor added", kind: "head", source: "analysis"}
+    notes:
+      - id: "piano-intro"
+        t: 0.0
+        title: "The piano sets the mood"
+        concepts: ["introduction", "ballad"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What comes before the horns? Horace Parlan's piano leads for about nine seconds. Gabbard writes that after this brief piano introduction the piece is so tightly composed that no one needs to improvise (Gabbard 2016, p. 148).
+      - id: "the-line"
+        t: 8.86
+        title: "Two saxophones, one long line"
+        concepts: ["ballad", "irregular-form"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          How long is the line? Shafi Hadi and John Handy play it; Gabbard counts fifteen bars (Gabbard 2016, p. 148), Priestley five and a half plus nine (Priestley 1982, p. 243). Here one pass lasts about 57 seconds. The tempo column reads 59 to 62 a minute, apart from a jump to 91 and 74 near 0:50.
+      - id: "trombone-under"
+        t: 65.74
+        title: "A new melody underneath"
+        concepts: ["counterpoint"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What changes the second time? The saxophones start the same line again, and Gabbard hears Willie Dennis add a new melody under it on trombone (Gabbard 2016, p. 148). Just before, from about 0:50, the piano lane leads.
+      - id: "third-voice"
+        t: 123.22
+        title: "Ervin adds a third voice"
+        concepts: ["counterpoint"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What does the third pass add? Gabbard hears Booker Ervin's tenor add another voice while the others repeat what they just played (Gabbard 2016, p. 148). He hears the lines mesh at moments and pull apart into dissonant harmonies at others (p. 148).
+  - title: "Open Letter to Duke"
+    id: "open-letter-to-duke"
+    file: "05 - Open Letter to Duke.mp3"
+    duration: 296.4
+    summary: "A tribute in three moods: up-tempo blowing, a slow ballad for alto after a sudden drop in tempo, then a short Latin vamp that stops abruptly."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis"}
+      - {id: "form-ballad", kind: "rubato", start: 55.5, source: "analysis"}
+      - {id: "form-nouroog", kind: "free", start: 200.3, source: "analysis"}
+      - {id: "form-latin", kind: "free", start: 254.0, source: "analysis", key: "B-flat", approx: true}
+    sections:
+      - {id: "up", start: 0.0, label: "Up-tempo blowing", kind: "sax", source: "analysis"}
+      - {id: "ballad", start: 55.5, label: "Tempo change, Duke's Choice", kind: "head", source: "analysis"}
+      - {id: "piano", start: 107.5, label: "Piano between horn phrases", kind: "piano", source: "analysis"}
+      - {id: "alto", start: 123.8, label: "Handy, alto ballad", kind: "sax", source: "analysis"}
+      - {id: "nouroog", start: 200.3, label: "Nouroog melody, faster", kind: "head", source: "analysis"}
+      - {id: "latin", start: 254.0, label: "Latin vamp in B-flat", kind: "head", source: "analysis"}
+    notes:
+      - id: "blowing"
+        t: 0.0
+        title: "Blowing from the first second"
+        concepts: ["changes", "splice"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where is the theme? The horn starts at once, drums in by 2 s: a tenor, most likely Booker Ervin, blowing over the Nouroog chords at double tempo (Priestley 1982, pp. 102–103). The tempo column reads 273 to 300, perhaps a double count of the beat. On this LP issue Handy's up-tempo alto solo is cut whole (Mueller 2024, p. 253).
+      - id: "tempo-drop"
+        t: 55.5
+        title: "The tempo falls away"
+        concepts: ["ballad", "rubato"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          What happens to the speed? Under the drums, the tempo column falls from 300 at 56 s to 150 at 60 s. At 62 s the horn lane returns: the slow Duke's Choice (Priestley 1982, p. 103). The column then reads 140 to 120, and about 60 after 90 s, most likely one slow beat counted double, then single.
+      - id: "piano-gap"
+        t: 107.5
+        title: "Piano between the horn phrases"
+        concepts: ["ballad", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who holds the slow time here? The piano lane leads from 108 to 122 s, and the drums lane is quiet after 108 s. The pulse rises from 0.46 to 0.73 at 116 s, then falls to 0.08 by 122 s: the beat breathes rather than ticks.
+      - id: "alto-ballad"
+        t: 123.8
+        title: "The alto sings the ballad"
+        concepts: ["ballad", "glissando"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Whose voice carries the slow melody? The horn lane leads from 124 to 200 s, and Priestley has Handy's alto featured on the slow Duke's Choice (Priestley 1982, p. 103). Jazz Journal hears a Johnny Hodges-style ballad with glissandos from Handy (Jazz Journal 2026). The pulse stays under 0.5 in most of these rows: the time floats.
+      - id: "nouroog-melody"
+        t: 200.3
+        title: "The ballad picks up speed"
+        concepts: ["counterpoint"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Does the slow time end here? The tempo column climbs from 65 at 198 s to 85, then 107 and 111 by 204 s, and stays at 107 to 111 until 254 s. Priestley says Duke's Choice leads directly into the Nouroog melody, with new countermelodies (Priestley 1982, p. 103). The pulse reaches 0.90 to 0.96 over 220 to 228 s, with all four lanes up from 224 s.
+      - id: "latin-vamp"
+        t: 254.0
+        title: "A Latin vamp to close"
+        concepts: ["latin-feel", "vamp", "coda"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          What rhythm takes over? The drums play alone from 254 to 262 s, then the horn lane returns. Priestley calls it a brief Latin vamp in B-flat (Priestley 1982, p. 103); Gabbard hears a new theme with a Mexican flavor (Gabbard 2016, p. 174). The tempo column jumps to 200–231, possibly the same 107 beat counted twice.
+      - id: "abrupt-end"
+        t: 290.0
+        title: "An abrupt, quiet ending"
+        concepts: ["coda", "dynamics"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          How does a tribute to Ellington end? Gabbard hears a strangely abrupt, low-energy ending, where Ellington's 1940s records often ended with driving crescendos (Gabbard 2016, pp. 174–175). Here the pulse falls from 1.00 at 288 s to 0.23 at 294 s, and the energy drops from 0.57 to 0.03.
+  - title: "Bird Calls"
+    id: "bird-calls"
+    file: "06 - Bird Calls.mp3"
+    duration: 193.8
+    summary: "A fast Parker tribute on an 18-bar theme, cut to half its length for the LP, between a free opening and an ending of squeaks and bowed bass."
+    form:
+      - {id: "form", kind: "free", start: 0.0, source: "analysis", name: "Free intro"}
+      - {id: "form-theme", kind: "chorus", start: 11.56, anchor: 11.56, anchorBy: "downbeat", source: "analysis", name: "Bird Calls · 18 bars (8, 8+2)", bars: 18, rows: [8, 10], beatsPerBar: 4}
+      - {id: "form-short", kind: "chorus", start: 140.42, anchor: 140.6, anchorBy: "downbeat", source: "analysis", name: "Theme · 16-bar statement", bars: 16, rows: [8, 8], beatsPerBar: 4, approx: true}
+      - {id: "form-last", kind: "chorus", start: 153.2, anchor: 153.42, anchorBy: "downbeat", source: "analysis", name: "Theme · last statement", bars: 18, rows: [8, 10], beatsPerBar: 4, approx: true}
+      - {id: "form-outro", kind: "free", start: 168.0, source: "analysis", name: "Aleatoric outro"}
+    sections:
+      - {id: "intro", start: 0.0, label: "Free intro", kind: "head", source: "analysis"}
+      - {id: "theme-in", start: 11.6, label: "Theme, one statement on the LP", kind: "head", source: "analysis"}
+      - {id: "ervin", start: 26.76, label: "Ervin, tenor (3 choruses on the LP)", kind: "sax", source: "analysis"}
+      - {id: "parlan", start: 69.36, label: "Parlan, piano (1 chorus)", kind: "piano", source: "analysis"}
+      - {id: "handy", start: 83.52, label: "Handy, alto (3 choruses on the LP)", kind: "sax", source: "analysis"}
+      - {id: "theme-out", start: 126.12, label: "Melodies return at the splice", kind: "head", source: "analysis"}
+      - {id: "outro", start: 168.0, label: "Aleatoric outro: squeaks, bowed bass", kind: "head", source: "analysis"}
+    notes:
+      - id: "free-start"
+        t: 0.0
+        title: "Free playing before the beat"
+        concepts: ["introduction", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Is there a beat yet? Not for about the first eleven seconds: the beat tracker finds no steady pulse while horns and piano play loose figures. Then the band locks into very fast time. Ornette Coleman, hearing the record blind, objected to this cross of free improvising and a beat (Feather 1960, p. 40).
+      - id: "theme-form"
+        t: 11.6
+        title: "Eight, then eight plus two"
+        concepts: ["irregular-form", "tag", "pedal-point"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          How long is the theme? Eighteen bars: eight, then eight plus two, with a pedal point at the tag (Mueller 2024, p. 260). The beat tracker reads 300 beats a minute, four to the bar; a listener may count the same bar as 150 in two. One statement lasts about 14 seconds.
+      - id: "ervin-tenor"
+        t: 26.76
+        title: "Tenor first, three choruses"
+        concepts: ["chorus", "splice"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who takes the first solo? A tenor saxophone, most likely Booker Ervin. On the LP he gets three choruses of the 18-bar form, about 43 seconds; the full take runs six (Mueller 2024, pp. 231, 260).
+      - id: "parlan-piano"
+        t: 69.36
+        title: "Parlan gets one chorus"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What drops away when the piano takes over? The saxophones: for about eight seconds Horace Parlan plays with only the rhythm section. On the LP his solo is one chorus, about 14 seconds; the full take runs three (Mueller 2024, pp. 258, 260).
+      - id: "handy-alto"
+        t: 83.52
+        title: "An alto takes over"
+        concepts: ["chorus", "splice"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Which saxophone comes in now? An alto, most likely John Handy. He gets three choruses on the LP, about 43 seconds. The back half of his solo and all of Dannie Richmond's drum solo are missing from the LP (Mueller 2024, p. 255).
+      - id: "theme-splice"
+        t: 126.12
+        title: "The theme returns at a splice"
+        concepts: ["splice", "head"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where does the alto solo end? At a tape edit: Mueller marks a faint splice at 2:06, where the melodies come back (Mueller 2024, p. 260). From here to 2:48 the theme comes round about three times.
+      - id: "squeaks-arco"
+        t: 168.0
+        title: "Squeaks and a bowed bass"
+        concepts: ["arco", "coda"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          What is left when the beat goes? High effects: saxophone squeaks and a bass bowed below the bridge (Priestley 1982, p. 102). McLellan heard chirps and squeaks, probably made on the mouthpieces alone (McLellan 1959). The sound fades to near silence by about 3:10.
+  - title: "Fables of Faubus"
+    id: "fables-of-faubus"
+    file: "07 - Fables of Faubus.mp3"
+    duration: 494.1
+    summary: "A satire with its words withheld: a 71-bar theme of uneven A sections, then two solo choruses where horns, piano, drums and bass take turns holding the time, and the theme back in from its bridge."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 8.84, anchorBy: "repeat", source: "analysis", name: "Fables of Faubus", bars: 71, rows: [19, 18, 16, 18], beatsPerBar: 4, barTimes: [8.84, 10.78, 12.8, 14.84, 16.82, 18.9, 20.92, 22.94, 24.94, 26.96, 28.96, 30.94, 32.94, 34.9, 36.9, 38.92, 40.92, 42.88, 44.86, 46.84, 48.84, 50.76, 52.84, 54.88, 56.98, 59.0, 61.06, 63.1, 65.16, 67.18, 69.2, 71.22, 73.22, 75.24, 77.26, 79.26, 81.24, 83.22, 85.18, 87.16, 89.14, 91.12, 93.14, 95.12, 97.12, 99.14, 101.14, 103.12, 105.06, 107.02, 108.92, 111.06, 113.2, 114.64, 116.54, 118.48, 120.44, 122.48, 124.56, 126.56, 128.58, 130.6, 132.64, 134.64, 136.62, 138.62, 140.58, 142.54, 144.5, 146.46, 148.4]}
+      - {id: "form-solos", kind: "chorus", start: 150.32, anchor: 150.32, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4, firstBar: 1, barTimes: [150.32, 152.26, 154.24, 156.2, 158.18, 160.4, 161.82, 163.74, 165.68, 167.54, 169.42, 171.32, 173.46, 175.38, 177.3, 179.2, 181.14, 183.06, 184.98, 186.92, 188.84, 190.74, 192.64, 194.54, 196.42, 198.48, 200.36, 202.22, 204.1, 206.0, 207.86, 210.04, 211.96, 213.88, 215.8, 217.72, 219.62, 221.56, 223.5, 225.42, 227.38, 229.36, 231.3, 233.18, 235.02, 236.86, 238.76, 240.64, 242.46, 244.36, 246.28, 248.2, 250.1, 252.02, 253.98, 255.94, 257.9, 259.9, 261.84, 263.4, 265.24, 267.06, 268.68, 270.48, 272.36, 274.22, 276.12, 278.0, 279.9, 281.8, 283.66, 285.52, 287.42, 289.34, 291.26, 293.2, 295.12, 297.02, 298.62, 300.46, 302.26, 304.12, 306.18, 307.98, 309.84, 311.68, 313.54, 315.42, 317.3, 319.18, 321.08, 323.0, 324.84, 326.72, 328.26, 330.2, 332.02, 333.88, 335.72, 337.6, 339.46, 341.32, 343.46, 345.36, 347.26, 349.18, 351.08, 352.98, 354.86, 356.76, 358.68, 360.58, 362.48, 364.36, 366.22, 368.06, 369.86, 371.8, 373.7, 375.52, 377.34, 379.24, 381.12, 383.02, 384.88, 386.78, 388.66, 390.54, 392.44, 394.14, 396.08, 397.44, 398.7, 400.08, 401.92, 403.0, 404.88, 406.7, 408.58, 410.42, 412.3, 414.2]}
+      - {id: "form-out", kind: "chorus", start: 416.52, anchor: 416.52, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4, firstBar: 38}
+      - {id: "form-coda", kind: "rubato", start: 482.2, source: "analysis", approx: true}
+    sections:
+      - {id: "head", start: 0.0, label: "Theme: 4-bar intro, then A A B A (71 bars)", kind: "head", source: "analysis"}
+      - {id: "sax-1", start: 150.32, label: "Horn solo 1 (tenor or alto: the family cannot tell Ervin from Handy)", kind: "sax", source: "analysis"}
+      - {id: "drums-1", start: 221.56, label: "Bridge of solo chorus 1: drums, horn out", kind: "drums", source: "analysis", approx: true}
+      - {id: "bass-1", start: 229.36, label: "Bridge bars 5–12: bass and drums alone", kind: "bass", source: "analysis"}
+      - {id: "piano", start: 245.0, label: "Parlan", kind: "piano", source: "analysis"}
+      - {id: "drums-2", start: 285.52, label: "Drums alone, top of solo chorus 2 (bars 1–4)", kind: "drums", source: "analysis"}
+      - {id: "sax-2", start: 293.2, label: "Horn solo 2 (the other saxophone)", kind: "sax", source: "analysis"}
+      - {id: "bass-2", start: 362.48, label: "Mingus", kind: "bass", source: "analysis"}
+      - {id: "head-out", start: 425.6, label: "Theme out, from the bridge", kind: "head", source: "analysis"}
+    notes:
+      - id: "ff-intro"
+        t: 0.0
+        title: "The figure comes before bar one"
+        concepts: ["introduction", "irregular-form", "aaba"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Where does the tune begin? The opening seconds play a figure that starts over at about 0:09. The analysis reads them as a four-bar introduction, from that repeat alone. After it, the A sections run 19, 18 and 18 bars around a 16-bar bridge: 71 bars in all.
+      - id: "ff-no-words"
+        t: 8.84
+        title: "A satire with its words withheld"
+        concepts: ["head"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          Where is the protest against Governor Faubus? Columbia would not let Mingus recite his words on this record (Gabbard 2016, p. 64). So the satire sits in the whimsical melody itself (DeVeaux and Giddins 2009, p. 355). Mingus recorded the lyric for Candid the next year (DeVeaux and Giddins 2009, p. 355).
+      - id: "ff-bridge-double"
+        t: 95.12
+        title: "The bridge blurs, the bars hold"
+        concepts: ["bridge", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Does the band speed up in the bridge? From about 1:33 to 1:45 the pulse column drops to 0.22–0.30, while the tempo column stays at 120 in every row. The bars keep their length, about two seconds each. So the beat grows harder to follow, but the tempo does not change.
+      - id: "ff-horn-1"
+        t: 150.32
+        title: "A horn, but which one?"
+        concepts: ["tempo-drift", "chorus"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who takes the first solo? A horn, but the stems hold every horn in one lane, so they cannot name the player. The bars are shorter now: about 1.9 seconds against about 2.0 in the theme. The tempo column reads 120–130, mostly 125, where the theme read mostly 120; the tracker on these records may count half or double the felt beat.
+      - id: "ff-rhythm-alone"
+        t: 221.56
+        title: "Drums, then bass, hold the form"
+        concepts: ["rhythm-section", "break", "pulse"]
+        source: "analysis"
+        checked: false
+        approx: true
+        confidence: "mid"
+        text: |
+          Who keeps time when the soloist stops? From about 3:42 the drums lead alone for about four bars; the horn lane shows only in single rows. From about 3:49 the bass leads for about eight bars, the piano silent and the drums only in some rows. No source says whether this is arranged or the players laying out.
+      - id: "ff-parlan"
+        t: 245.0
+        title: "Parlan and an apt quotation"
+        concepts: ["quotation"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What does the piano bring in? Parlan leads from about 4:05 to 4:42, with bass and drums under him. Goldberg heard him quote Walk All Over God's Heaven, in a piece he heard in two halves: a bigot's portrait of a Black man, and Mingus's anger at it (Goldberg 1960). The digest cannot show where the quotation falls.
+      - id: "ff-drums-alone"
+        t: 285.52
+        title: "Four bars of drums alone"
+        concepts: ["break", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who holds the top of the second chorus? For four bars, from about 4:46 to 4:53, the drums play alone: every row shows the drums lane only. Richmond is also the one who named the tune, shouting "Governor Faubus" when Mingus asked for someone ridiculous (Gabbard 2016, p. 207).
+      - id: "ff-horn-2"
+        t: 293.2
+        title: "A horn arrives late"
+        concepts: ["chorus", "space"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who solos after the drums? The lead hint stays with the drums until about 5:41, with the horn lane in only a few rows and the piano in several. From about 5:41 to 5:55 the horn lane holds in nearly every row. The stems hold every horn in one lane, so they cannot name the player.
+      - id: "ff-mingus"
+        t: 362.48
+        title: "Bass solo with the drums quiet"
+        concepts: ["rhythm-section", "dynamics"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who keeps time when Mingus solos? From about 6:02 the horn falls away, the bass lane is active in nearly every row, and the piano stem stays near silent. The drums lane stays below its range in all but one row, though the lead hint stays with the drums until about 6:29. Robertson heard Mingus use his bass on this track to deflate pomposity (Robertson 1959).
+      - id: "ff-head-out"
+        t: 425.6
+        title: "The theme returns at the bridge"
+        concepts: ["head", "bridge"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          Where does the theme come back? Not at the top: the horns return inside the bridge at about 7:06, after the bass carries its first bars. From about 7:08 to 7:17 the pulse column falls to 0.00–0.16 while the tempo column stays at 125. The last A starts at about 7:27, and held hits close the track near 8:08.
+  - title: "Pussy Cat Dues"
+    id: "pussy-cat-dues"
+    file: "08 - Pussy Cat Dues.mp3"
+    duration: 389.4
+    summary: "A slow D major blues in its 1959 LP edit, where the lead passes from trombone to piano, clarinet, bass and tenor, and one chorus is cut from the melody and from three of the solos."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.88, anchorBy: "downbeat", source: "analysis", name: "Pussy Cat Dues: 4-bar intro", key: "D major", bars: 4, rows: [4], beatsPerBar: 4}
+      - {id: "form-melody", kind: "chorus", start: 14.32, anchor: 14.32, anchorBy: "downbeat", source: "analysis", name: "Pussy Cat Dues (12-bar altered blues)", key: "D major (bar 10 turns toward E-flat)", bars: 12, rows: [4, 4, 4], beatsPerBar: 4}
+      - {id: "form-knepper", kind: "chorus", start: 55.88, anchor: 55.88, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-parlan", kind: "chorus", start: 140.98, anchor: 140.98, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-handy", kind: "chorus", start: 183.54, anchor: 183.54, anchorBy: "downbeat", source: "analysis", beatsPerBar: 6, approx: true}
+      - {id: "form-mingus", kind: "chorus", start: 221.06, anchor: 221.06, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-ervin", kind: "chorus", start: 299.66, anchor: 299.66, anchorBy: "downbeat", source: "analysis", beatsPerBar: 6, approx: true}
+      - {id: "form-ervin-b5", kind: "chorus", start: 312.4, anchor: 313.24, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4, firstBar: 5, approx: true}
+      - {id: "form-out", kind: "chorus", start: 338.4, anchor: 338.4, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+      - {id: "form-coda", kind: "rubato", start: 379.7, source: "analysis", approx: true}
+    sections:
+      - {id: "intro", start: 0.0, label: "Intro", kind: "head", source: "analysis"}
+      - {id: "head-in", start: 14.32, label: "Melody", kind: "head", source: "analysis"}
+      - {id: "knepper", start: 55.88, label: "Knepper", kind: "sax", source: "analysis"}
+      - {id: "parlan", start: 140.98, label: "Parlan", kind: "piano", source: "analysis"}
+      - {id: "handy", start: 183.54, label: "Handy (clarinet), after the splice", kind: "sax", source: "analysis"}
+      - {id: "mingus", start: 221.06, label: "Mingus", kind: "bass", source: "analysis"}
+      - {id: "ervin", start: 299.66, label: "Ervin (his second chorus, after the splice)", kind: "sax", source: "analysis"}
+      - {id: "head-out", start: 338.4, label: "Melody", kind: "head", source: "analysis"}
+      - {id: "ending", start: 379.7, label: "Ending", kind: "head", source: "analysis", approx: true}
+    notes:
+      - id: "n-intro"
+        t: 0.0
+        title: "Four bars before the blues"
+        concepts: ["introduction", "blues"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          Where does the tune begin? Four bars of introduction come first, and the 12-bar melody starts at about 0:14. Goldberg heard Ellington in this blues: in its harmony, voicing and instrumentation (Goldberg 1960).
+      - id: "n-head-in"
+        t: 14.32
+        title: "A clarinet and a counter-melody"
+        concepts: ["counterpoint", "head"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          How many lines move at once? Priestley hears Handy on clarinet on this D major blues, with an improvised counter-melody from Knepper (Priestley 1982, p. 103). The horn stem holds every wind player together, so the digest cannot show where the two lines run. The LP drops one chorus of this opening melody (Mueller 2024, p. 261).
+      - id: "n-knepper"
+        t: 55.88
+        title: "The trombone comes and goes"
+        concepts: ["space", "comping"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who has the lead after the melody? Most likely Knepper's trombone, for two choruses (Mueller 2024, p. 261). His first chorus has no backgrounds, and the horn lane is weak through most of it. From about 1:38 the other horns add backgrounds (Mueller 2024, p. 261).
+      - id: "n-parlan"
+        t: 140.98
+        title: "The horns step out"
+        concepts: ["rhythm-section", "chorus"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          What is left when the winds stop? Through Parlan's piano chorus the horn lane stays low in every row and the piano leads. The LP drops one chorus of his solo (Mueller 2024, p. 261).
+      - id: "n-handy-splice"
+        t: 183.54
+        title: "A cut, then a quicker chorus"
+        concepts: ["splice", "tempo-drift"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Does the band sound faster all of a sudden? The LP cuts from Parlan's first chorus straight to Handy's second clarinet chorus (Mueller 2024, p. 231). Handy's chorus lasts about 37 seconds; Parlan's lasted about 43. The tempo column reads 111–115 from about 3:02 to 3:30, but that is the tracker counting about three beats for every two.
+      - id: "n-mingus"
+        t: 221.06
+        title: "Bass with the drums out"
+        concepts: ["space", "rhythm-section"]
+        source: "analysis"
+        checked: false
+        confidence: "high"
+        text: |
+          What does the bass do with all this room? Through Mingus's two choruses the drums lane stays low in every row, and the bass leads. Robertson heard Mingus's bass on this track depicting the antics of his household pets (Robertson 1959).
+      - id: "n-ervin"
+        t: 299.66
+        title: "Four bars in double time"
+        concepts: ["double-time", "splice"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          Does the tenor jump ahead of the band? The LP opens Ervin's solo on his second chorus, whose first four bars are in double time (Mueller 2024, pp. 231, 261). The tempo column reads 115–120 from about 4:58 to 5:12, then 68–72 to about 5:38: not a clean doubling. The piano lane stays low until about 5:18.
+      - id: "n-head-out"
+        t: 338.4
+        title: "The melody loosens at the end"
+        concepts: ["head", "pulse"]
+        source: "analysis"
+        checked: false
+        confidence: "mid"
+        text: |
+          What happens to the beat in the last four bars? Mueller hears an implied double time there, then an ending that recalls the opening (Mueller 2024, p. 261). From about 6:06 the pulse column drops below 0.4 as the tracker loses its steady count.
+      - id: "n-ending"
+        t: 379.7
+        title: "Horns and drums close it"
+        concepts: ["coda"]
+        source: "analysis"
+        checked: false
+        approx: true
+        confidence: "low"
+        text: |
+          How does it end? From about 6:16 the piano lane is low, and horns and drums carry on. From about 6:20 the tempo column is blank, and the sound fades by about 6:26.
+  - title: "Jelly Roll"
+    id: "jelly-roll"
+    file: "09 - Jelly Roll.mp3"
+    duration: 242.4
+    summary: "Mingus turns his own Morton-style melody upside down, the solos swing from two-beat into four, and a tape splice shows where the bass solo was cut."
+    form:
+      - {id: "form", kind: "chorus", start: 0.0, anchor: 0.56, anchorBy: "downbeat", source: "analysis", name: "Jelly Roll (14-bar sequence)", bars: 14, beatsPerBar: 4}
+      - {id: "form-melody-out", kind: "chorus", start: 158.76, anchor: 158.76, anchorBy: "downbeat", source: "analysis", beatsPerBar: 4}
+    sections:
+      - {id: "intro", start: 0.0, label: "Knepper intro", kind: "head", source: "analysis"}
+      - {id: "melody", start: 25.9, label: "Melody", kind: "head", source: "analysis"}
+      - {id: "handy", start: 52.14, label: "Handy", kind: "sax", source: "analysis"}
+      - {id: "parlan", start: 104.72, label: "Parlan", kind: "piano", source: "analysis"}
+      - {id: "ervin", start: 131.46, label: "Ervin", kind: "sax", source: "analysis"}
+      - {id: "melody-out", start: 158.76, label: "Melody (after the splice)", kind: "head", source: "analysis"}
+      - {id: "tag", start: 213.9, label: "Call-and-response tag", kind: "head", source: "analysis"}
+    notes:
+      - id: "jr-intro"
+        t: 0.0
+        title: "Trombone first, in two"
+        concepts: ["two-beat", "introduction"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          How old does the beat sound? Jimmy Knepper's trombone opens the track with one chorus in a New Orleans two-beat style (Mueller 2024, p. 262). Broomer hears the skipping two-beat syncopation as a pointer back to Jelly Roll Morton (Broomer 2009).
+      - id: "jr-melody"
+        t: 25.9
+        title: "His own melody, upside down"
+        concepts: ["counterpoint", "head", "inversion"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          Which way do the saxophones move? Mingus turned the melody of his My Jelly Roll Soul upside down, over the same fourteen-bar sequence, against an improvised trombone countermelody (Priestley 1982, p. 102). The saxophones descend while the trombone climbs (Mueller 2024, p. 262). The LP keeps one melody chorus; the second was cut (Mueller 2024, p. 262).
+      - id: "jr-handy"
+        t: 52.14
+        title: "Handy solos over two-beat"
+        concepts: ["two-beat", "rhythm-section"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What does the band do under the first solo? John Handy's alto starts while the rhythm section keeps the New Orleans two-beat (Mueller 2024, p. 262). The drums lane stays low through most of his first chorus.
+      - id: "jr-four"
+        t: 77.98
+        title: "The band swings in four"
+        concepts: ["two-beat", "swing-feel", "walking-bass"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Does the beat change here? With Handy's second chorus the band starts to swing in four (Mueller 2024, p. 262). The tempo column reads 130 just before and 125 after, so the feel changes, not the speed.
+      - id: "jr-parlan"
+        t: 104.72
+        title: "Parlan opens with another blues"
+        concepts: ["quotation", "splice"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          What tune does the piano start with? Horace Parlan opens his solo by quoting Sonnymoon for Two, another blues (Mueller 2024, p. 262). The LP keeps one chorus of his solo; a splice took out the other (Mueller 2024, p. 258).
+      - id: "jr-ervin"
+        t: 131.46
+        title: "Ervin gets a single chorus"
+        concepts: ["chorus", "splice"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          How long does the tenor get? On the LP Booker Ervin plays one chorus, the second of the two he recorded (Mueller 2024, p. 262). The piano drops out for about ten seconds as he comes in.
+      - id: "jr-splice"
+        t: 158.76
+        title: "A splice clips Ervin's last note"
+        concepts: ["splice", "head", "two-beat"]
+        source: "literature"
+        checked: false
+        confidence: "high"
+        text: |
+          Where does Ervin's last note go? A tape splice at 2:39 cuts the end of his descending double-time line, and the melody returns at once (Mueller 2024, p. 231). In all, the LP leaves out over two minutes of this take, Mingus's bass solo among them (p. 231). The melody comes back in the same two-beat style as the opening (Mueller 2024, p. 262).
+      - id: "jr-tag"
+        t: 213.9
+        title: "Mingus calls, the band answers"
+        concepts: ["call-and-response", "tag"]
+        source: "literature"
+        checked: false
+        confidence: "mid"
+        text: |
+          Who answers Mingus at the end? He calls out with his voice, and each call gets a musical answer (Mueller 2024, p. 262). Bass and drums trade fills between them. The beat loosens in the last bars and the track stops at about 4:00.
