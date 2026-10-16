@@ -129,7 +129,7 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`. Overrides ap
 
 ## Content bundle
 
-`trane/build.py` compiles the content into `data/build/` (gitignored): one JSON file per view. YAML stays the authoring format, in git; the bundle is a build artifact like `app/dist`. The files are the Angular app's data contract. A shape change is an action.
+`trane/build.py` compiles the content into `data/build/` (gitignored): one JSON file per view, plus the covers as WebP. YAML stays the authoring format, in git; the bundle is a build artifact like `app/dist`. The files are the Angular app's data contract. A shape change is an action.
 
 | File | Shape |
 |---|---|
@@ -137,22 +137,27 @@ Edit mode can change only `t`, `start`, `anchor` and `beatsPerBar`. Overrides ap
 | `stop/<classic-id>.json` | `{id, classic, cousin, others, pairing, albums, sources}`. `classic`, `cousin` (or null) and each of `others` carry every record field (`history`, `reception`, `importance`, `relation`, `essay`, `canon`, `returns`, `links`, `also_hear`, `personnel`, `why`, `state`, `cousin`, `others`) plus `refs` (source ids cited in the card texts and `also_hear` lines) and `essay_refs`; never `match`, `folder` or `mbid`. `pairing` is the stop's pairing from `pairings.yaml`, or null. `albums` maps each album id of the stop to `{id, title, artist, year, record, tracks: [{id, title}]}`. `sources` is `{id: {cite, href}}` for every ref. One file answers the whole stop pane |
 | `record/<album-id>.json` | The album in full with overrides applied. `literature` holds its excerpts. A timed excerpt also appears in its track's `notes`. `stop` is the classic whose stop holds the album's record, or null |
 | `concept/<id>.json` | `{concept, notes, excerpts}`: the concept, every note that names it (with album and track titles and the album year) and every excerpt that names it. Albums by year, then by their order in `records.yaml` |
-| `library.json` | Album summaries (with `record`), the concepts in full, the pairings, the threads. The app loads it once |
+| `library.json` | Album summaries (with `record`), the concepts in full, the pairings, the threads, and `covers`: record id → `{"160": path, "320": path, "640": path}` for every record with a cached cover (the paths below). The app loads it once |
 | `text/<era-id>.json`, `text/intro.json` | An era in full (`kind: era`, `title, from, to, short, body, places, people, sources`), or the intro (`kind: intro`, `title`, `body`: the text of `content/intro.md`). The panel's text pane |
 | `landing.json` | `{pairing, strip, thread, lead, panes, words}` from `content/landing.md`: the three ids, the lead, one `{id, title, body}` per section (`id` by position: `pairing`, `strip`, `thread`, `board`), and the word count the check reads. Without the file: nulls, an empty lead, no panes |
-| `manifest.json` | `built` (UTC), `commit`, the `content` and `overrides` stamps the bundle was built from, `files` (path → bytes) |
+| `cover/<record-id>-<width>.<hash>.webp` | The record's cover at 160, 320 and 640 px (the long side), WebP quality 80, from the cached original in `data/covers/`. `hash` is the first 8 hex of the original's SHA-1, so a new picture is a new name. 160 fills a board cell on a desktop and the phone's board at its fitted scale, 320 the stop pane's picture on a phone, 640 the media session artwork. About 5, 14 and 32 KB each |
+| `manifest.json` | `built` (UTC), `commit`, the `content`, `overrides` and `covers` stamps the bundle was built from, `files` (path → bytes, covers included) |
 
-The build: `uv run python -m trane.build [--out DIR] [--no-check]` runs `trane.check` first; a red check writes nothing and exits 1. The files go to a temp dir next to the target and one rename makes them live, so a reader never sees a half bundle. A full build takes about 0.2 s (134 files, 2.4 MB) after the loaders are warm; the check itself takes about 40 s on the live content. The build records two stamps in the manifest: a digest of every file under `content/` (name, mtime, size) and one of `data/overrides.json`.
+The build: `uv run python -m trane.build [--out DIR] [--no-check]` runs `trane.check` first; a red check writes nothing and exits 1. The files go to a temp dir next to the target and one rename makes them live, so a reader never sees a half bundle. A full build takes about 0.25 s (234 files, 99 of them covers, 4 MB) after the loaders are warm; the check itself takes about 40 s on the live content. The build records three stamps in the manifest: a digest of every file under `content/` (name, mtime, size), one of `data/overrides.json` and one of `data/covers/`.
 
-The server keeps the bundle current without the check (`build.ensure()`, called at startup and before every `/content/` read): when the content stamp moved it rebuilds everything; when only the overrides stamp moved (an Edit-mode save) it rewrites the record and stop files in place; when nothing moved it does nothing (one stat per content file, about a millisecond). A YAML edit therefore still shows on the next request, with no restart and no manual build. The deploy still runs `trane.build` after a merge, so a red check is seen before the restart.
+Every JSON file of 1 KB and more gets a `.br` and a `.gz` twin next to it, written by the build (`brotli`, `gzip` level 6), so the server sends a file instead of compressing on each request. The checked build, the deploy's, spends brotli quality 11 (about 2.5 s for the whole bundle, 548 KB); a build inside a request takes quality 7 (50 ms, about 12 % more bytes). The covers are never compressed twice.
 
-The bundle is served at `/content/<path>` with `Cache-Control: no-cache` and an ETag; a browser revalidates every read and gets a 304 when the file did not change. Large files go out gzipped.
+The cover step is incremental and never touches the network: it reads only `data/covers/`, the cache `covers.cover()` fills (Covers, below). A cover file whose name exists in the current bundle is hard-linked into the new one; only a new or changed original is decoded and encoded (about 60 ms per cover; the first build after a fresh clone encodes every cover once, about 2 s). An original Pillow cannot read is skipped. A record with no cached cover is absent from `covers` in `library.json`; the app asks `/api/cover/<id>` for it, that call caches the original, and the covers stamp moves, so the next `/content/` read rebuilds the bundle with it.
+
+The server keeps the bundle current without the check (`build.ensure()`, called at startup and before every `/content/` read): when the content stamp or the covers stamp moved it rebuilds everything; when only the overrides stamp moved (an Edit-mode save) it rewrites the record and stop files in place; when nothing moved it does nothing (one stat per content file, about a millisecond). A YAML edit therefore still shows on the next request, with no restart and no manual build. The deploy still runs `trane.build` after a merge, so a red check is seen before the restart.
+
+The bundle is served at `/content/<path>`. A JSON file goes with `Cache-Control: no-cache`, an ETag and `Vary: Accept-Encoding`; the server sends the `.br` twin when the client accepts `br`, else the `.gz`, else the plain file, each with its own ETag; a browser revalidates every read and gets a 304 when the file did not change. The twins are never addressed by name (404). A cover goes as `image/webp` with `Cache-Control: max-age=31536000, immutable`: its name carries the hash, so it never changes.
 
 ## HTTP routes
 
 | Route | Response |
 |---|---|
-| `GET /content/{path}` | One file of the bundle (above), after `build.ensure()`. `application/json`, `Cache-Control: no-cache`, ETag; 304 on a matching `If-None-Match`. 404 for a missing file or a path outside the bundle |
+| `GET /content/{path}` | One file of the bundle (above), after `build.ensure()`. A `.json`: `application/json`, `Cache-Control: no-cache`, ETag, `Vary: Accept-Encoding`, sent as its `.br` or `.gz` twin with `Content-Encoding` when the client accepts it; 304 on a matching `If-None-Match`. A `.webp` cover: `image/webp`, `Cache-Control: max-age=31536000, immutable`. 404 for a missing file, a path outside the bundle, a twin by name or any other suffix |
 | `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
 | `GET /api/evidence/{album}/{track}` | Slim evidence: `lanes` (`step`, `source`, one 0..1 list per `horn`, `piano`, `bass`, `drums`), `beats` (`beats`, `downbeats`, `tempo`, `meter`, `source`), `truth` (`chorusStarts`, `sections`) for a dataset-covered track, and `notes`, the solo lane: `items` (`[t, dur, pitch, dataset]`, sorted; `dataset` is 1 for a hand-transcribed note, 0 for a machine note), `solos` (`start`, `end`, `performer`, `instrument` of each transcribed solo) and `machine` (the machine source, or null). Dataset notes fill the transcribed solos; machine notes fill the rest. A missing stage is `null`. 404 when no lanes or beats exist |
 | `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item, then rewrites the bundle's record and stop files |
@@ -179,9 +184,23 @@ Four facts decide how fast a request answers.
 
 **The threadpool.** Every handler that reads the content tree is a plain `def`. Starlette runs it in its threadpool, so a parse never holds the event loop and requests run side by side. `edit` reads its body on the loop and does the rest in the pool. Only the Ask routes and the app shell stay `async def`.
 
-**Compression.** `GZipMiddleware(minimum_size=1024, compresslevel=6)` wraps the app. Starlette skips audio, images and the Ask event stream by content type. The timeline goes from 172 KB to 56 KB on the wire.
+**Compression.** The bundle's JSON is precompressed at build time (Content bundle, above): a `/content/` read sends the `.br` or `.gz` file with a Content-Length. `GZipMiddleware(minimum_size=1024, compresslevel=6)` still wraps the app for the live API and the app build; it leaves a response that already carries `Content-Encoding` alone. Starlette skips audio, images and the Ask event stream by content type. The library is 71 KB raw and 22 KB as brotli.
 
-`scripts/perf.mjs` measures a running server: `node scripts/perf.mjs [base-url] [--api-only]` (Playwright from the npx cache, see the deploy notes). It prints the warm latency and the wire bytes of every bundle and API call, three sets of parallel calls, the app's routes on a phone with a cold cache, the desktop index's covers and the seek latency.
+**Caching.** `index.html` and the bundle's JSON: `no-cache` with an ETag, so an edit or a new build shows on the next load. Everything whose name carries a hash never changes and is cached for a year (`max-age=31536000, immutable`): the app build's `main-*.js`, `styles-*.css` and `media/*` (the fonts), and the bundle's covers. The favicon has no hash and is revalidated.
+
+`scripts/perf.mjs` measures a running server: `node scripts/perf.mjs [base-url] [--api-only] [--no-throttle]` (Playwright from the npx cache, see the deploy notes). It prints the warm latency, the bytes on the wire and the encoding of every bundle and API call, four sets of parallel calls with their wire bytes, the app's routes on a Pixel 7 with a cold cache and the network throttled to 4 Mbit/s and 60 ms (bytes as the browser counted them), the desktop board cold with its covers, and the seek latency.
+
+Measured for trane-a51 (worktree server, before = the a50 server on the same machine):
+
+| Cold route | before wire KB | after wire KB | before idle ms | after idle ms |
+|---|---:|---:|---:|---:|
+| phone `#/` (the landing) | 6300 | 592 | 13895 | 2339 |
+| phone `#/board` | 6209 | 481 | 13704 | 2076 |
+| phone `#/board?z=stop&at=kind-of-blue` | 2242 | 519 | 5548 | 2062 |
+| phone `#/album/kind-of-blue` (no covers) | 410 | 408 | 1786 | 1816 |
+| desktop `#/board`, no throttle | 6209 | 481 | last cover at 13239 | last cover at 1584 |
+
+What is left on the wire for a cold board, about 480 KB: the app build (128 KB gzipped), the two faces (the Latin files: Oswald 21 KB, Newsreader 132 KB upright and 63 KB italic, the same files Google served before), the shell and the JSON (about 40 KB as brotli), and 33 covers at 160 px (about 5 KB each). A warm visit sends the JSON revalidations only. Warm calls: `library.json` 22 KB as brotli in 6 ms, a 160 cover 5 KB in 2 ms, all 33 covers at 160 in 94 ms wall (a50: 33 originals, 5.9 MB, 300 ms).
 
 With the bundle (trane-a50, worktree server, `--api-only`): the slowest warm call is the evidence at 16 ms (a49: 30 ms, the timeline); `timeline.json` is 9 KB raw and 2 KB on the wire (a49: 172 → 56 KB); the six calls of a stop page take 35 ms wall (a49: 91), eighteen take 78 ms (a49: 312). A full rebuild after a YAML change adds about 90 ms to the first read.
 
@@ -228,6 +247,8 @@ A record's `state` is `draft` or `checked` when it has an album YAML (the album 
 4. The Cover Art Archive. The release group is `mbid`, or the best three MusicBrainz search hits for title and artist. MusicBrainz gets at most one request per second. Each group tries `front-500`, `front-250`, then `front`.
 
 A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A network failure leaves nothing and is retried on the next request. archive.org fails often, so some covers take a few requests to arrive.
+
+The app shows the bundle's WebP copies of the cache (Content bundle, above): `shared/cover.ts` puts the three widths in a `srcset`, with the drawn width as `sizes`, so each screen takes its size. `GET /api/cover/<id>` is the fetcher and the fallback: the app calls it only for a record the bundle has no cover for, and that call fills the cache for the next build.
 
 ## Content check
 
@@ -345,8 +366,8 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | Path (under `app/src/app/`) | Role |
 |---|---|
 | `app.ts`, `app.config.ts`, `app.routes.ts` | The shell: the player bar, the routed view, the sheet, the tooltip, the Ask button. Document-level clicks on rendered content: a time link (`[data-play]`) plays in place, a note marker (`[data-fn]`) scrolls in place, a glossary term (`dfn[data-term]`) shows the tip or opens the concept (a pane on the board, the sheet elsewhere). The app initializer loads the library before the first route, then restores the player. Routes: `#/` (the landing), `#/board`, `#/album/<id>`, `#/album/<id>/<track>?t=<s>`; `#/pair/<id>`, `#/thread/<id>`, `#/concept/<id>`, `#/stop/<id>` and `#/stop/<id>/theory` redirect into the board with the matching pane stack (a `redirectTo` function builds the URL tree); any other path goes to `#/`. Route params and the `t` query bind to component inputs |
-| `core/types.ts` | The shapes the bundle and the live API serve: `Timeline`, `Stop`, `Album`, `ConceptUses`, `Library`, `TextPane`, `Analysis`, `Evidence`, `Trace` |
-| `core/data.service.ts` | The library (a signal, set before the first route), the timeline, stops, records (albums), concepts and texts from `/content/`, the analysis and the evidence from `/api/`, cached as promises (a missing evidence is `null`). The trace is not cached, so it stays fresh. Edit-mode saves, debounced per item; a save drops the album and every stop from the cache |
+| `core/types.ts` | The shapes the bundle and the live API serve: `Timeline`, `Stop`, `Album`, `ConceptUses`, `Library` (with `covers`), `TextPane`, `Analysis`, `Evidence`, `Trace` |
+| `core/data.service.ts` | The library (a signal, set before the first route), the timeline, stops, records (albums), concepts and texts from `/content/`, the analysis and the evidence from `/api/`, cached as promises (a missing evidence is `null`). The trace is not cached, so it stays fresh. `coverUrl(record, width)` and `coverSet(record)` read the library's `covers` map, with `/api/cover/<id>` as the fallback. Edit-mode saves, debounced per item; a save drops the album and every stop from the cache |
 | `core/player.service.ts` | The one player. See below |
 | `core/viz.ts` | Pure maths, tested: `vizLayout`, the tempo curve, bar starts per span (`barStarts`, `spanBars`, `spanAt`, `gridPos`, `chorusLines`, `choruses`), and the SVG geometry of the strip (wave columns and paths, lane paths, tempo and pulse paths) |
 | `core/roll.ts` | Pure maths of the note lane, tested: the pitch range, the motifs and their captions |
@@ -355,6 +376,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | `shared/strip.ts` | `ListeningStripComponent`: one SVG (section strip, waveform, note markers, lanes, tempo lane or pulse curve, playhead) with the touch handling (scrub, tap a marker, double-tap or pinch to zoom). Every input is a signal; the SVG follows by binding, there is no draw loop. A pairing card passes a fixed `range` and no tempo |
 | `shared/roll.ts` | `NoteRollComponent`: the piano roll as SVG, drag to scrub |
 | `shared/form-panel.ts` | The form panel: the span that holds the playhead, its grid lit at the bar and beat, Edit mode's anchor and beats per bar |
+| `shared/cover.ts` | `CoverDirective` (`<img [appCover]="id" [size]="84">`): `src`, `srcset` (the bundle's 160, 320 and 640) and `sizes` from the library's covers map; the live route when the record has no bundled cover. `size` is the drawn CSS width, or a `sizes` string with media queries (the decade cell: 44 px on a phone, 108 on a desktop) |
 | `shared/bar.ts`, `sheet.ts`, `tip.ts`, `ask.ts`, `nudge.ts`, `chips.ts`, `md.ts`, `icon.ts` | The sticky bar; the sheet and its concept pane; the tooltip; Ask more and its button; the nudge bar; chips, "hear it", the heard mark, the track list, "what was written"; the markdown host (`<app-md>`) and the `inline`, `gloss` and `fmt` pipes; the icon |
 | `landing/landing.ts` | `LandingComponent` at `#/`: the brand, the lead, the four panes (each a picture, a title and a body from `landing.json`), "Open the board". One screen on a desktop (a 2 × 2 grid), one scroll on a phone. It shows on every visit: no flag, no skip. It loads `landing.json` and `timeline.json`; the library is already in |
 | `landing/pictures.ts` | The three playing pictures, each the real thing in miniature on the one player: `LandingPairComponent` (two covers, the question, a play button each, the stop cell's clip keys `pair:<id>:<i>`), `LandingStripComponent` (one `ListeningStripComponent` on the window of one note, that note lit; a tap plays the track from the note's time as a time link does; its `record/<album>.json` and analysis load with the page), `LandingThreadComponent` (the thread's clips as a row of covers joined by a line, a knot per clip; a tap chains the thread from there with the board's keys `thread:<id>:<i>`) |
@@ -369,7 +391,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | `panel/stop-pane.ts`, `theory-pane.ts`, `excerpt-pane.ts`, `concept-pane.ts`, `thread-pane.ts`, `pair-pane.ts`, `text-pane.ts`, `ask-pane.ts` | One component per pane kind. `excerpt-pane.ts` also holds `ExcerptListComponent`, the one-line list that opens an excerpt |
 | `panel/focus.ts` | Pure, tested: the pane segments of the focus line (`paneCrumbs`), `shortCite` ("Gioia 2011" from a citation), `gapLabel` ("11 years later") |
 
-Rendered markdown reaches the DOM through `[innerHTML]`. Its rules (`.md`, `.at-play`, `dfn.term`, `.hear`) and the shared blocks are global in `app/src/styles.css`, with the colour tokens (light and dark). A rule that belongs to one component sits in that component. Fonts come from Google Fonts in `index.html`.
+Rendered markdown reaches the DOM through `[innerHTML]`. Its rules (`.md`, `.at-play`, `dfn.term`, `.hear`) and the shared blocks are global in `app/src/styles.css`, with the colour tokens (light and dark). A rule that belongs to one component sits in that component. The two faces, Oswald and Newsreader, are self-hosted: variable WOFF2 files in `app/src/assets/fonts/` (the Latin and Latin Extended subsets Google serves, with their OFL licences), declared with `@font-face` and `font-display: swap` at the top of `styles.css`; the builder emits them hashed under `media/`. Nothing loads from Google.
 
 ### The board
 
@@ -476,7 +498,7 @@ Reading never happens inside the board (`docs/ux-map.md`, "The focus panel"). `P
 
 - Python change: `systemctl --user restart trane`.
 - YAML change: no restart, no build: the server rebuilds the bundle before the next read. The deploy still runs `uv run python -m trane.build` after a merge, so the check runs once. `app/` change: `cd app && npm run build`, no restart.
-- `uv run python -m trane.build` prints the file count and size, or the check's problems and exits 1.
+- `uv run python -m trane.build` prints the file and cover counts and the size (`234 files (99 covers), 4075 KB`), or the check's problems and exits 1.
 - Logs: `journalctl --user -u trane`.
 - A second instance for testing: `TRANE_PORT=<free port> uv run python -m trane.server`.
 - Speed: `node scripts/perf.mjs http://localhost:<port>` prints the tables of the Request path section for a running server.
@@ -492,8 +514,8 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - No test reads the real `content/`, `data/` or the music library. The `dist` fixture writes a fake build into `tmp_path` and points `server.DIST` at it; no test needs `ng build`.
 - The frontend has its own specs: `cd app && npm test` runs Vitest over the pure modules (`core/viz.ts`, `core/md.ts`, `core/roll.ts`, `board/layout.ts`, `board/view.ts`, `panel/focus.ts`, `landing/pure.ts`). No component tests; the phone smoke in the deploy notes covers the shell and the board.
 - `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag, the atomic save, and the cache: a copy per call, invalidation on a changed file, a new album file and an override save, libyaml and the pure loader agree, a settled file parses once while a fresh one parses every time, `warm()`.
-- `test_build.py` covers the bundle: every file from the fixture tree, the manifest and its stamps, the stop file (cousin, others, pairing, albums, no `match` or `folder`), the text files, a red check that writes nothing (the fixture lacks Beta's music file), a rebuild that replaces the old directory whole, the CLI, the server's rebuild on a changed YAML, an edit that rewrites the record and stop files but not the timeline, `ensure()` as a no-op and reading an existing manifest.
-- `test_server.py` covers every route (the bundle files with the threads in the library, the record's `stop` and the concept payload; the ETag and the 304; a path outside the bundle), the 404 paths, the audio types, the provenance pass-through, the editable-field filter of `POST /api/edit`, gzip on the bundle and none on audio or the Ask stream, and the app: the index fallback, a built file, a path outside the build, the missing build.
+- `test_build.py` covers the bundle: every file from the fixture tree, the manifest and its stamps, the `.br` and `.gz` twins (from 1 KB, removed when a file shrinks), the covers (three sizes, one hash, hard-linked on a rebuild, a new name for a new picture, an unreadable original skipped, a new cached cover rebuilds on `ensure()`), the stop file (cousin, others, pairing, albums, no `match` or `folder`), the text files, a red check that writes nothing (the fixture lacks Beta's music file), a rebuild that replaces the old directory whole, the CLI, the server's rebuild on a changed YAML, an edit that rewrites the record and stop files but not the timeline, `ensure()` as a no-op and reading an existing manifest.
+- `test_server.py` covers every route (the bundle files with the threads in the library, the record's `stop` and the concept payload; the ETag and the 304; the `.br` and `.gz` twins by `Accept-Encoding` with their own ETags, a small file sent plain, a twin by name 404, a cover as immutable WebP; a path outside the bundle; the immutable hashed build files), the 404 paths, the audio types, the provenance pass-through, the editable-field filter of `POST /api/edit`, gzip on the bundle and none on audio or the Ask stream, and the app: the index fallback, a built file, a path outside the build, the missing build.
 - `test_timeline.py` covers the records index and the one-line timeline, the eras, the intro text file, folder matching, states, cousins, the sort order, the trace (records, tracks, the old flat file, the track route), the citation reader and resolver, and the references in the stop file.
 - `test_check.py` sets up a clean library, then breaks one thing per case and expects its line.
 - `test_covers.py` covers each cover source, the cache, the miss file and its retry, and transient failures.
