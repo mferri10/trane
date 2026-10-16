@@ -8,6 +8,7 @@ import { DataService } from '../core/data.service';
 import { PlayerService, type PlayReq } from '../core/player.service';
 import { key } from '../core/util';
 import { HeardComponent } from '../shared/chips';
+import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
 import { gapLabel } from './focus';
@@ -20,10 +21,10 @@ const offDrive = (r: StopRecord) => (r.state === 'not_owned' ? 'Not on the drive
 /** One record of the stop: cover, title, personnel, history, reception, importance, the featured track's play button. */
 @Component({
   selector: 'app-stop-card',
-  imports: [HeardComponent, IconComponent, MdComponent],
+  imports: [HeardComponent, IconComponent, MdComponent, CoverDirective],
   template: `@if (r(); as r) {
     <div class="card-head">
-      <img class="cover" [src]="'/api/cover/' + r.id" alt="" loading="lazy">
+      <img class="cover" [appCover]="r.id" [size]="84" alt="" loading="lazy">
       <div class="head-text">
         <div class="by caps">{{ label() }} · <span class="num">{{ r.year }}</span></div>
         <h3>{{ r.title }}<app-heard [on]="heard()?.records?.[r.id]"/></h3>

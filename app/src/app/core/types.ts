@@ -172,11 +172,15 @@ export interface LibraryAlbum {
   tracks: { id: string; title: string }[];
 }
 
+export type CoverWidth = '160' | '320' | '640';
+
 export interface Library {
   albums: LibraryAlbum[];
   concepts: Concept[];
   pairings: Pairing[];
   threads: Thread[];
+  /** Record id → the bundle's WebP cover at each width (`cover/<id>-<w>.<hash>.webp`). Absent: not cached yet. */
+  covers: Record<string, Record<CoverWidth, string>>;
 }
 
 export interface Trace {

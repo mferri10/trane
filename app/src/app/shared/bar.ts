@@ -5,14 +5,15 @@ import { Component, ElementRef, afterRenderEffect, computed, inject } from '@ang
 import { PlayerService } from '../core/player.service';
 import { RouteService } from '../core/route.service';
 import { FmtPipe } from './md';
+import { CoverDirective } from './cover';
 import { IconComponent } from './icon';
 
 @Component({
   selector: 'app-player-bar',
-  imports: [IconComponent, FmtPipe],
+  imports: [IconComponent, FmtPipe, CoverDirective],
   template: `@if (visible()) {
     <a class="pbar-link" [href]="'#/album/' + player.album() + '/' + player.track()" [attr.aria-label]="'Back to the music: ' + player.t()?.title">
-      @if (player.a()?.record; as rec) {<img class="pbar-cover" [src]="'/api/cover/' + rec" alt="">}
+      @if (player.a()?.record; as rec) {<img class="pbar-cover" [appCover]="rec" [size]="40" alt="">}
       <span class="pbar-text">
         <span class="pbar-title">{{ player.t()?.title }}</span>
         <span class="pbar-sub">@if (player.clip(); as clip) {<b>Clip</b> · {{ clip.label }}} @else {{{ player.a()?.artist }} · {{ player.a()?.title }}}</span>

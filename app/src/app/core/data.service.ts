@@ -2,7 +2,7 @@
 
 import { Injectable, signal } from '@angular/core';
 import { getJSON, key } from './util';
-import type { Album, Analysis, Concept, ConceptUses, Evidence, Landing, Library, Stop, TextPane, Timeline, Trace } from './types';
+import type { Album, Analysis, Concept, ConceptUses, CoverWidth, Evidence, Landing, Library, Stop, TextPane, Timeline, Trace } from './types';
 
 @Injectable({ providedIn: 'root' })
 export class DataService {
@@ -67,6 +67,18 @@ export class DataService {
 
   concept(id: string | null | undefined): Concept | null {
     return (id && this.lib()?.concepts.find((c) => c.id === id)) || null;
+  }
+
+  /** The bundle's cover at one width, or the live route when the record has no bundled cover yet. */
+  coverUrl(record: string, width: CoverWidth = '320'): string {
+    const c = this.lib()?.covers?.[record];
+    return c ? `/content/${c[width]}` : `/api/cover/${record}`;
+  }
+
+  /** The three widths as a `srcset`, or null without a bundled cover. */
+  coverSet(record: string): string | null {
+    const c = this.lib()?.covers?.[record];
+    return c ? Object.entries(c).map(([w, p]) => `/content/${p} ${w}w`).join(', ') : null;
   }
 
   /** What was heard: {records: {id: date}, tracks: {"<album>/<track>": date}}. Not cached: it changes while the app is open. */

@@ -2,7 +2,8 @@
 // to its box; sizes are in board units, so the picture is a map, not a counter-scaled board. The era bands, every
 // cover in its column, the thread line. Not the BoardComponent: that one owns gestures and writes the URL. A tap on a cell opens the board on that record; a tap on a band, on that era.
 
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { DataService } from '../core/data.service';
 import { TOP, UNIT, layout, threadLines, type Line, type Node } from '../board/layout';
 import type { Thread, Timeline } from '../core/types';
 
@@ -21,7 +22,7 @@ import type { Thread, Timeline } from '../core/types';
         <a [attr.href]="hrefOf(n)">
           <rect class="cell" [class.intro]="n.kind === 'intro'" [class.avant]="n.r?.role === 'avant'" [attr.x]="n.x * U" [attr.y]="n.y * U" [attr.width]="n.w * U" [attr.height]="n.h * U" [attr.rx]="6" stroke-width="1"/>
           @if (n.r) {
-            @if (covers()) {<image [attr.href]="'/api/cover/' + n.id" [attr.x]="n.x * U + 6" [attr.y]="n.y * U + 6" [attr.width]="n.w * U - 12" [attr.height]="n.w * U - 12" preserveAspectRatio="xMidYMid slice"/>}
+            @if (covers()) {<image [attr.href]="data.coverUrl(n.id, '160')" [attr.x]="n.x * U + 6" [attr.y]="n.y * U + 6" [attr.width]="n.w * U - 12" [attr.height]="n.w * U - 12" preserveAspectRatio="xMidYMid slice"/>}
             @else {<rect class="box" [class.classic]="n.r.role === 'classic'" [attr.x]="n.x * U + 6" [attr.y]="n.y * U + 6" [attr.width]="n.w * U - 12" [attr.height]="n.w * U - 12" rx="3"/>}
             <text class="year" [attr.x]="n.x * U + 6" [attr.y]="(n.y + n.w) * U + 14" font-size="13">{{ n.r.year }}</text>
           } @else {
@@ -55,6 +56,7 @@ import type { Thread, Timeline } from '../core/types';
   `,
 })
 export class BoardMiniComponent {
+  readonly data = inject(DataService);
   readonly T = input.required<Timeline>();
   readonly threads = input<Thread[]>([]);
   /** Real covers, or plain boxes. */

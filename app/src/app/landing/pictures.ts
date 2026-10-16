@@ -5,6 +5,7 @@ import { Component, computed, effect, inject, input, resource, signal, untracked
 import { DataService } from '../core/data.service';
 import { PlayerService, type PlayReq } from '../core/player.service';
 import { fmt, key } from '../core/util';
+import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe } from '../shared/md';
 import { ListeningStripComponent, type Seek } from '../shared/strip';
@@ -14,12 +15,12 @@ import type { ClipSrc, LibraryAlbum } from '../core/types';
 /** A pairing: two covers, the question, a play button each. The clips are the stop cell's (`pair:<id>:<i>`). */
 @Component({
   selector: 'app-landing-pair',
-  imports: [IconComponent, FmtPipe, InlinePipe],
+  imports: [IconComponent, FmtPipe, InlinePipe, CoverDirective],
   template: `@if (p(); as p) {
     <div class="sides">
       @for (s of sides(); track $index; let i = $index) {
         <button type="button" class="side" [class.playing]="on(i)" (click)="toggle(i)" [attr.aria-label]="'Play ' + 'AB'[i] + ': ' + s.label">
-          @if (s.record) {<img class="cover" [src]="'/api/cover/' + s.record" alt="" loading="lazy">} @else {<span class="cover"></span>}
+          @if (s.record) {<img class="cover" [appCover]="s.record" [size]="72" alt="" loading="lazy">} @else {<span class="cover"></span>}
           <span class="letter">{{ 'AB'[i] }}</span>
           <span class="tbtn play sm"><app-icon [name]="on(i) ? 'pause' : 'play'"/></span>
           <span class="text"><b>{{ s.label }}</b><small>{{ s.album?.title }} ({{ s.album?.year }}) · {{ s.clip.start | fmt }}–{{ s.clip.end | fmt }}</small></span>
@@ -135,12 +136,12 @@ export class LandingStripComponent {
 /** A thread as a row of covers joined by a line, one knot per clip; a tap plays the thread from there (`thread:<id>:<i>`). */
 @Component({
   selector: 'app-landing-thread',
-  imports: [IconComponent],
+  imports: [IconComponent, CoverDirective],
   template: `@if (th(); as th) {
     <div class="row" [class.many]="clips().length > 6">
       @for (m of clips(); track $index; let i = $index) {
         <button type="button" class="clip" [class.on]="on(i)" [class.lit]="active() === i" (click)="toggle(i)" [attr.aria-label]="'Play the thread from ' + (m.c.label || m.album?.title)">
-          @if (m.record) {<img class="cover" [src]="'/api/cover/' + m.record" alt="" loading="lazy">} @else {<span class="cover"></span>}
+          @if (m.record) {<img class="cover" [appCover]="m.record" [size]="56" alt="" loading="lazy">} @else {<span class="cover"></span>}
           <span class="knot"><app-icon [name]="on(i) ? 'pause' : 'play'"/></span>
           <span class="year num">{{ m.album?.year || '' }}</span>
         </button>

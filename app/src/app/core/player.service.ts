@@ -283,7 +283,7 @@ export class PlayerService {
   private setMeta(): void {
     const a = this.a(), t = this.t();
     if (!('mediaSession' in navigator) || !a || !t) return;
-    const artwork = a.record ? [{ src: `/api/cover/${a.record}`, sizes: '500x500' }] : [];
+    const artwork = a.record ? [{ src: this.data.coverUrl(a.record, '640'), sizes: '640x640' }] : [];
     navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: a.artist, album: a.title, artwork });
   }
 

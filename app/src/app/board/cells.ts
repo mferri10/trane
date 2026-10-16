@@ -10,6 +10,7 @@ import { motifAt, motifLine, motifsOf } from '../core/roll';
 import { LANES, chorusLines, sectionAt, spanBars } from '../core/viz';
 import { fmt, key } from '../core/util';
 import { HeardComponent } from '../shared/chips';
+import { CoverDirective } from '../shared/cover';
 import { FormPanelComponent } from '../shared/form-panel';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe } from '../shared/md';
@@ -21,12 +22,13 @@ import { atOf } from './view';
 
 export const ROLE: Record<string, string> = { classic: 'Classic', avant: 'Avant cousin', also: 'Another answer' };
 
-/** The decade cell: the cover, the year, the heard mark. The intro cell is the brand and "start here". */
+/** The decade cell: the cover, the year, the heard mark. The intro cell is the brand and "start here". The board
+ * fits a phone's width at about 0.4 of the authored scale, so the cover's `sizes` says 44 px there: the 160 file. */
 @Component({
   selector: 'app-cell-decade',
-  imports: [HeardComponent],
+  imports: [HeardComponent, CoverDirective],
   template: `@if (n().r; as r) {
-    <img class="cover" [src]="'/api/cover/' + r.id" [alt]="r.title" [title]="r.artist + ' · ' + r.title" loading="lazy">
+    <img class="cover" [appCover]="r.id" size="(max-width: 700px) 44px, 108px" [alt]="r.title" [title]="r.artist + ' · ' + r.title" loading="lazy">
     <div class="line num">{{ r.year }}<app-heard [on]="heard()?.records?.[r.id]"/></div>
   } @else {
     <div class="brand">Tra<span>ne</span></div>
@@ -49,10 +51,10 @@ export class DecadeCellComponent {
  * the cover, the title and one line on why it is here. */
 @Component({
   selector: 'app-cell-stop',
-  imports: [HeardComponent, IconComponent, FmtPipe, InlinePipe],
+  imports: [HeardComponent, IconComponent, FmtPipe, InlinePipe, CoverDirective],
   template: `@if (n().r; as r) {
     <div class="head">
-      <img class="cover" [src]="'/api/cover/' + r.id" alt="" loading="lazy">
+      <img class="cover" [appCover]="r.id" [size]="64" alt="" loading="lazy">
       <div class="head-text">
         <div class="by caps">{{ r.year }} · {{ role(r) }}</div>
         <div class="title">{{ r.title }}<app-heard [on]="heard()?.records?.[r.id]"/></div>
@@ -130,10 +132,10 @@ export class StopCellComponent {
  * line per track. A track line zooms to the track. */
 @Component({
   selector: 'app-cell-record',
-  imports: [HeardComponent, IconComponent, ListeningStripComponent],
+  imports: [HeardComponent, IconComponent, ListeningStripComponent, CoverDirective],
   template: `@if (n().r; as r) {
     <div class="head">
-      <img class="cover" [src]="'/api/cover/' + r.id" alt="" loading="lazy">
+      <img class="cover" [appCover]="r.id" [size]="128" alt="" loading="lazy">
       <div class="head-text">
         <div class="by caps">{{ r.artist }} · {{ r.year }} · {{ role(r) }}</div>
         <div class="title">{{ r.title }}<app-heard [on]="heard()?.records?.[r.id]"/></div>
