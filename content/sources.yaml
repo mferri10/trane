@@ -26,6 +26,10 @@
    url: "http://www.paristransatlantic.com/magazine/interviews/murray.html", note: "3 November 2000."}
 - {id: chase-2019-freejazz, author: Allan Chase, title: "Free Jazz CD Listening Notes", kind: web,
    url: "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf", note: "Teaching notes. The PDF was uploaded in 2019; the writing date is unknown."}
+- {id: priestley-1970-ayler, author: Brian Priestley, title: "Spiritual Unity", in: Jazz Monthly, year: 1970, kind: review,
+   url: "http://www.ayler.co.uk/html/record1a.html", note: "No. 179, January 1970. Review of the Fontana reissue (SFJL 933). Transcribed on ayler.co.uk."}
+- {id: nicholson-2000-essential, author: Stuart Nicholson, title: "407 Spiritual Unity", in: "The Essential Jazz Records, Vol. 2: Modernism to Postmodernism", publisher: Continuum, year: 2000, kind: chapter,
+   url: "http://www.ayler.co.uk/html/record1a.html", note: "By Max Harrison, Charles Fox, Eric Thacker and Stuart Nicholson. Entry transcribed on ayler.co.uk."}
 
 # --- Saxophone Colossus (Sonny Rollins, 1956) ---
 - {id: downbeat-1957-colossus, author: Ralph J. Gleason, title: "Sonny Rollins, Saxophone Colossus", in: Down Beat, year: 1957, kind: review,

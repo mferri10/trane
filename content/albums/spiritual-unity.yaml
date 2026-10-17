@@ -57,3 +57,230 @@ tracks:
         text: |
           The shell is still head-solos-head, the same container as Colossus. Ayler kept the
           frame and changed everything inside it.
+  - title: The Wizard
+    id: the-wizard
+    file: "02 - The Wizard.mp3"
+    summary: "A terse, repeated phrase sets off a long free solo, the trio finds a common beat only twice for a few seconds, and Murray drops out under Peacock's solo."
+    notes:
+      - id: theme
+        t: 0.0
+        title: "One phrase, spat out again"
+        concepts: [head, riff]
+        source: literature
+        checked: false
+        text: |
+          How often does the opening phrase come round? Broomer hears a terse phrase spat out four times, then
+          a simple resolution (Broomer 1965). Schwartz puts it with Ayler's one- or two-bar themes, played
+          very fast and repeated to set off the improvising (Schwartz 1992, ch. 2).
+      - id: ghosts-kin
+        t: 37.0
+        title: "A more agitated Ghosts"
+        concepts: [thematic-improvisation, motif]
+        source: literature
+        checked: false
+        approx: true
+        text: |
+          Does anything of Ghosts survive here? Nicholson hears The Wizard as a more agitated variation of
+          Ghosts: Ayler touches its motif briefly, then breaks the line into fragments (Nicholson 2000). From
+          about 0:40 the horn leads, and it keeps the lead for almost five minutes.
+      - id: climb
+        t: 78.0
+        title: "Louder, and higher"
+        concepts: [dynamics]
+        source: analysis
+        checked: false
+        text: |
+          Where does the horn go when the trio gets loud? At 1:18 the track reaches its first peak and holds
+          it to about 1:26, and the horn's notes leave the low band of the theme. Over the next two minutes
+          the horn climbs further. Its highest notes on the track come around 3:00.
+      - id: three-way
+        t: 130.0
+        title: "Three voices in conversation"
+        concepts: [collective-improvisation, rhythm-section]
+        source: literature
+        checked: false
+        text: |
+          Is anyone accompanying anyone? From 2:10 to about 2:56, horn, bass and drums are all active through
+          most of the stretch, with no steady beat under them. Schwartz hears three-way conversation prevail
+          on The Wizard. He also writes that it is the only track where Murray's snare drum can be heard
+          (Schwartz 1992, ch. 2).
+      - id: brief-beat
+        t: 184.0
+        title: "A shared beat, for seconds"
+        concepts: [pulse]
+        source: analysis
+        checked: false
+        text: |
+          Can the trio find a common beat? From 3:04 the steadiness curve jumps above 0.8 for about four
+          seconds, then falls away by 3:12. From 3:32 it locks again for about eight seconds at one fast
+          tempo, while the horn thins out and bass and drums carry it. Nowhere else on the track does the
+          curve pass 0.8.
+      - id: peacock-alone
+        t: 328.0
+        title: "Murray steps out"
+        concepts: [rhythm-section, space]
+        source: analysis
+        checked: false
+        text: |
+          What is left when Ayler stops? At 5:28 the horn falls silent and Peacock plays alone for over a
+          minute. Murray drops out almost entirely, with only brief touches of drums. It is the quietest
+          passage on the track.
+      - id: theme-back
+        t: 399.0
+        title: "Back to the low band"
+        concepts: [head]
+        source: analysis
+        checked: false
+        text: |
+          Is this where it began? From 6:39 the horn comes back in the same low, narrow band as the opening,
+          and from 6:46 it leads again. A last burst at 7:14 is the loudest moment of the track. Then the horn
+          stops at about 7:17 and the bass rings on.
+    form:
+      # No grid: the beat tracker's pulse stays low, with two short steady patches (184 s, 210 s).
+      - {id: form, kind: free, start: 0}
+    sections:
+      - {id: theme-in, start: 0, end: 37, label: Theme, kind: head, approx: true}
+      - {id: ayler, start: 37, end: 328, label: Ayler, kind: sax}
+      - {id: peacock-solo, start: 328, end: 399, label: Peacock, kind: bass}
+      - {id: theme-out, start: 399, end: 443, label: Theme, kind: head}
+  - title: Spirits
+    id: spirits
+    file: "03 - Spirits.mp3"
+    summary: "A slow, free dirge with no steady beat: Ayler's wide vibrato, three players talking at once, then Peacock's bass in front, and a last high note that fades over the bass."
+    notes:
+      - id: alone-wide-vibrato
+        t: 0.0
+        title: "One horn, a very wide vibrato"
+        concepts: [vibrato, rubato, head]
+        source: literature
+        checked: false
+        text: |
+          Who starts, and how does each held note shake? Ayler opens alone. The bass comes in at 4 s and the
+          drums at 8 s. Schwartz writes that no jazz player had used a vibrato as wide as Ayler's (Schwartz
+          1992, ch. 2), and Nicholson calls this piece a slow dirge (Nicholson 2000).
+      - id: three-voices-talk
+        t: 32.0
+        title: "Three voices, nobody accompanying"
+        concepts: [collective-improvisation, call-and-response, pulse]
+        source: literature
+        checked: false
+        approx: true
+        text: |
+          Who is following whom? From about 32 s the opening phrases give way to Ayler's solo, and the bass
+          stays active beside him. From about 100 s the drums are active almost all the time too. Schwartz
+          hears a group conversation in this piece, sometimes close to call and response (Schwartz 1992, ch.
+          2).
+      - id: peacock-in-front
+        t: 242.0
+        title: "The tenor stops, the bass leads"
+        concepts: [rhythm-section, dynamics]
+        source: analysis
+        checked: false
+        text: |
+          What is left when the tenor stops? At 242 s the horn drops out, and from 252 s Peacock's bass leads.
+          Murray's drums come and go, active in about a third of this stretch. The energy falls and stays low.
+      - id: vibrato-returns
+        t: 354.0
+        title: "The tenor comes back"
+        concepts: [head]
+        source: analysis
+        checked: false
+        approx: true
+        text: |
+          Is this the theme returning, or Ayler closing? At about 354 s the tenor comes back over the bass.
+          The evidence does not settle which it is. The drums sit out most of this stretch, and there are
+          near-silences at about 360 s and 378 s.
+      - id: high-note-fades
+        t: 388.0
+        title: "A high note falls away"
+        concepts: [coda, dynamics]
+        source: analysis
+        checked: false
+        text: |
+          How does the piece end? From 388 s Ayler holds a long note near the top of his range while the
+          energy fades. By 400 s the horn is gone, and the bass rings on alone to the end.
+    form:
+      # The 6:46 take of ESP 1002B. No grid: the pulse never holds.
+      - {id: form, kind: free, start: 0}
+    sections:
+      - {id: theme-in, start: 0, end: 32, label: Theme, kind: head, approx: true}
+      - {id: ayler, start: 32, end: 242, label: Ayler, kind: sax}
+      - {id: peacock-solo, start: 242, end: 354, label: Peacock, kind: bass}
+      - {id: theme-out, start: 354, end: 407.6, label: Theme, kind: head, approx: true}
+  - title: "Ghosts: Second Variation"
+    id: ghosts-second-variation
+    file: "04 - Ghosts Second Variation.mp3"
+    summary: "The First Variation's theme again, ornamented, in a shell nearly twice as long: Ayler, a bass solo, then Ayler a second time."
+    notes:
+      - id: theme-again
+        t: 0.0
+        title: "The same theme, ornamented"
+        concepts: [head]
+        source: literature
+        checked: false
+        text: |
+          Is this [the First Variation's theme](#/album/spiritual-unity/ghosts-first-variation?t=0) again?
+          Schwartz hears it as the same theme: Ayler tears into it and ornaments it heavily (Schwartz 1992,
+          ch. 2). It runs to about 54 seconds here, against about 40 the first time.
+      - id: leaves-theme
+        t: 54.0
+        title: "The solo leaves the theme"
+        concepts: [thematic-improvisation]
+        source: literature
+        checked: false
+        approx: true
+        text: |
+          Where does the theme end? At about 54 seconds the narrow middle band of its last phrase breaks off,
+          and the line drops low and gets louder. From here Ayler solos without regard for the theme (Schwartz
+          1992, ch. 2).
+      - id: solo-peak
+        t: 234.0
+        title: "The solo's highest, loudest point"
+        concepts: [dynamics]
+        source: analysis
+        checked: false
+        text: |
+          How far does this solo climb? Ayler's first stretch runs about five minutes, more than twice his
+          solo on the First Variation. From about 3:54 his line stays near the top of its range, and at 3:58
+          the energy curve hits its peak for the whole track.
+      - id: peacock-lower
+        t: 362.0
+        title: "Peacock alone, in Ayler's frenzy"
+        concepts: [rhythm-section]
+        source: literature
+        checked: false
+        text: |
+          What changes when Ayler stops? The energy falls by more than half, and the bass leads for about a
+          minute and a half, with the drums mostly quiet. Schwartz writes that behind Ayler, Peacock plays
+          much the same accompaniment as on [the First Variation](#/album/spiritual-unity/ghosts-first-
+          variation?t=40), an octave lower, and that his solo is full of Ayler's frenzy (Schwartz 1992, ch.
+          2).
+      - id: ayler-again
+        t: 454.0
+        title: "Ayler comes back"
+        concepts: [thematic-improvisation]
+        source: analysis
+        checked: false
+        text: |
+          Is that the end of the solos? On the First Variation the theme came back after the bass. Here Ayler
+          returns for about a minute and a half more, and the drums return with him. His line ranges from low
+          to high.
+      - id: theme-shape-returns
+        t: 542.0
+        title: "A narrow band at the end"
+        concepts: [head]
+        source: analysis
+        checked: false
+        text: |
+          Does the theme come back at the end? No source says so. Just after nine minutes the horn settles
+          into a narrow middle band, as in the opening's last phrases, and at 9:16 the beat steadies for a
+          moment, as it did at 0:18.
+    form:
+      # No grid: the pulse rises above 0.6 only for a few seconds at a time.
+      - {id: form, kind: free, start: 0}
+    sections:
+      - {id: theme-in, start: 0, end: 54, label: Theme, kind: head}
+      - {id: ayler, start: 54, end: 362, label: Ayler, kind: sax, approx: true}
+      - {id: peacock-solo, start: 362, end: 454, label: Peacock, kind: bass}
+      - {id: ayler-2, start: 454, end: 542, label: Ayler, kind: sax}
+      - {id: theme-out, start: 542, end: 601, label: Theme, kind: head}

@@ -167,3 +167,230 @@
   quote: "Ayler sounded a little like Sonny Rollins, but already the unmistakable stamp of his personality was showing through."
   why: On Ayler's first record, made in Stockholm in October 1962, he sounded a little like Rollins, with his own stamp already showing.
   concepts: []
+
+# The Wizard, Spirits and Ghosts: Second Variation. Harvested 2026-10-17 (trane-a33) from stored texts.
+# Spirits on this file is the 6:46 take of ESP 1002B (Koloda 2022, ch. 9). 1965–66 claims about Spirits may describe
+# the 7:49 first-pressing take, so none is kept here.
+
+- id: schwartz-wizard-family
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "This becomes more obvious in the next piece, \"The Wizard,\" which is part of a family of Ayler songs including \"Holy Holy,\" \"Holy Ghost,\" \"Prophet,\" and \"D.C.\" that are one or two bar phrases played extremely quickly, and repeated in order to set off frenzied improvisation."
+  why: The theme is a one- or two-bar phrase, played very fast and repeated to start the improvising.
+  track: the-wizard
+  t: 0
+  concepts: [head, motif]
+
+- id: broomer-wizard-four-times
+  source: broomer-1965-ayler
+  quote: "The Wizard is a terse phrase which Ayler spits out four times, but at the end he tacks on a simple resolution that is hilariously effective when coupled with the rhythmic figure which he plays."
+  why: Count the theme. The phrase comes four times, then a simple resolution closes it.
+  track: the-wizard
+  t: 0
+  concepts: [head, motif]
+
+- id: jost-wizzard-riff
+  source: jost-1974-freejazz
+  page: p. 128
+  quote: "The third type of Ayler composition (and relatively neutral in emotion) is shown in themes like Holy Holy and The Wizzard, which consist primarily of riff-like motives of great kinetic density."
+  why: Jost files The Wizard with Holy Holy, as a theme made of dense, riff-like motives.
+  track: the-wizard
+  concepts: [motif, head]
+
+- id: nicholson-wizard-agitated
+  source: nicholson-2000-essential
+  quote: "The Wizard, a more agitated variation of Ghosts, uses the repeating four-bar harmonic base, but Ayler's approach, briefly alluding to the Ghost motif, almost immediately disappears into disjunction and distortion that goes beyond conventional phrasing and phrase lengths"
+  why: A more agitated Ghosts. The solo nods briefly to the motif, then breaks into fragments.
+  track: the-wizard
+  t: 37
+  concepts: [motif, thematic-improvisation]
+
+- id: schwartz-wizard-snare
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "In this performance, Ayler again uses the parodic techniques of \"Ghosts (First Variation).\" More important however, is the prevalence of 3-way conversation, this being the only song on which Murray's snare drum can be heard."
+  why: Schwartz hears three-way conversation prevail here, and the only audible snare drum on the record.
+  track: the-wizard
+  t: 130
+  concepts: [collective-improvisation, melodic-drumming]
+
+- id: maizlish-wizard-sentence
+  source: koloda-2022-holyghost
+  page: chapter 9
+  quote: "'The Wizard' is based on a pretty simple line that sounds like a spoken sentence: duh DA duh duh duh DAH DAH DUddlelah—Ayler shouts it to you from his pulpit, but he doesn't just repeat it."
+  why: Mort Maizlish (1966, quoted by Koloda) hears the theme as a spoken sentence that Ayler varies.
+  track: the-wizard
+  concepts: [head, thematic-improvisation]
+
+- id: maizlish-wizard-peak
+  source: koloda-2022-holyghost
+  page: chapter 9
+  quote: "Ayler works 'The Wizard' in and out and finds some fantastic possibilities in it, and at the same time brings it to a hair-raising emotional peak."
+  why: Maizlish (1966, quoted by Koloda) hears Ayler work the theme in and out on the way to a peak.
+  track: the-wizard
+  concepts: [thematic-improvisation]
+
+- id: broomer-wizard-intensity
+  source: broomer-1965-ayler
+  quote: "The Wizard is notable for its sustained intensity."
+  why: A 1965 critic names the one thing that marks this track.
+  track: the-wizard
+  concepts: [dynamics]
+
+- id: dorham-wizard-angry
+  source: dorham-1965-ayler
+  page: "pp. 29–31"
+  quote: "The Wizard is angry tonight, and from all indications he has the rest of the group boxed in."
+  why: The trumpeter Kenny Dorham, in 1965, heard an angry Wizard who boxes in the group.
+  track: the-wizard
+  concepts: []
+
+- id: broomer67-wizard-energizing
+  source: broomer-1967-free
+  quote: "Ayler's music is most successful when the compositional nature is purely energizing, without imposing specific materials on the music (\"Holy, Holy\", \"Holy Ghost\", \"The Prophet\" on \"Spirits Rejoice\", \"The Wizard\" on \"Spiritual Unity\")."
+  why: Broomer counts The Wizard among the themes that give energy and fix no material for the solo.
+  track: the-wizard
+  concepts: []
+
+- id: koloda-spirits-pressings
+  source: koloda-2022-holyghost
+  page: chapter 9
+  quote: "An alternate pressing (ESP-1002B) was also made, and became the common release, with a different 6:46 take of 'Spirits (called 'Saints' on Witches & Devils) in place of the initial 7:49 version—which was subsequently retitled 'Vibrations' on the album of that name"
+  why: Two takes of Spirits exist. The first pressing had a 7:49 take, the common pressing a 6:46 take.
+  track: spirits
+  concepts: []
+
+- id: broomer67-two-spirits
+  source: broomer-1967-free
+  quote: "Later editions of \"Spiritual Unity\" include a similar pentatonically based composition that is structured in units of three notes rather than four, which can also be heard on \"Spirits\" as Saints."
+  why: The later Spirits, the one here, has a pentatonic theme built in three-note units.
+  track: spirits
+  concepts: [head, motif]
+
+- id: schwartz-saints-rubato
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "The pressing of this album that I have contains the song \"Saints\" next and it is a rubato ballad, with more group conversation, verging on call-and-response in some parts and featuring Ayler's vibrato."
+  why: A rubato ballad, with call-and-response among the three and Ayler's wide vibrato.
+  track: spirits
+  t: 32
+  concepts: [rubato, collective-improvisation, vocal-tone]
+
+- id: schwartz-widest-vibrato
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "No jazz player had ever used a vibrato as wide as Ayler's and it is primarily the melodrama of this sound that led critics to describe him as primitive."
+  why: Schwartz says no jazz player before Ayler had used so wide a vibrato.
+  track: spirits
+  t: 0
+  concepts: [vocal-tone]
+
+- id: nicholson-spirits-dirge
+  source: nicholson-2000-essential
+  quote: "Spirits, a slow dirge played with Ayler's characteristically broad vibrato, allowed his improvisational freedom to shape its form, his legato phrasing swirling through seemingly unbroken ascending and descending ribbons of indeterminate note choices."
+  why: A slow dirge with broad vibrato. Long legato lines rise and fall, and the improvising shapes the form.
+  track: spirits
+  t: 0
+  concepts: [vocal-tone, rubato, open-form]
+
+- id: schwartz-ghosts2-tears
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "Ayler tears into the theme of the second version of \"Ghosts\" with a ferocious swing that seems like spiritual ecstasy. He elaborately ornaments the theme, as if he cannot wait to begin improvising, and then solos without regard for the theme, creating in and of the moment."
+  why: Here the theme comes with a ferocious swing and heavy ornament, and the solo then leaves it behind.
+  track: ghosts-second-variation
+  t: 0
+  concepts: [head, thematic-improvisation]
+
+- id: schwartz-ghosts2-octave
+  source: schwartz-1992-ayler
+  page: chapter 2
+  quote: "Peacock plays much the same accompaniment that he did on the first version, but an octave lower, in a more traditional bass range. His solo is also full of Ayler's frenzy."
+  why: Peacock plays the same figures as on the First Variation, an octave lower.
+  track: ghosts-second-variation
+  t: 362
+  concepts: [rhythm-section]
+
+- id: mcrae-ghosts2-extended
+  source: koloda-2022-holyghost
+  page: chapter 9
+  quote: "Barry McRae noting how ideas that are thrown out in 'First Variation' become extended in 'Second Variation': This latter piece is a superb example of fleet saxophone playing in its own right, but it is the way which he improvises at such a crippling tempo that is really impressive."
+  why: McRae (quoted by Koloda) hears ideas from the First Variation extended here, at a punishing speed.
+  track: ghosts-second-variation
+  concepts: [thematic-improvisation]
+
+- id: nicholson-ghosts2-agitated
+  source: nicholson-2000-essential
+  quote: "The second variation of Ghosts is in the agitated manner of The Wizard, and is perhaps the most intense version, with complexity and speed key elements of Ayler's solos that, with his fondness for arbitrary overstatement, meant individual notes lost their identity."
+  why: The Wizard's agitated manner, at a speed where single notes lose their identity.
+  track: ghosts-second-variation
+  concepts: []
+
+- id: litweiler-ghosts2-shattering
+  source: litweiler-1984-freedom
+  page: p. 160
+  quote: "The ESP 1002 \"Ghosts: Second Variation\" has Ayler's dark shattering of the theme and central passages in a welter of \"unknown\" pitches, booms, cruel rising phrases."
+  why: Litweiler hears the theme shattered, and a middle full of booms and rising phrases.
+  track: ghosts-second-variation
+  concepts: [head, thematic-improvisation]
+
+- id: baldwin-ghosts2-climax
+  source: koloda-2022-holyghost
+  page: chapter 9
+  quote: "'Ghosts (Second Variation),' which 'builds up to a tremendous sustained climax of shifting emotions held together by the almost inexorable logic of the development.'"
+  why: W. A. Baldwin (quoted by Koloda) hears one long build to a climax, held together by its development.
+  track: ghosts-second-variation
+  concepts: [dynamics, thematic-improvisation]
+
+- id: baldwin-linear-compare
+  source: koloda-2022-holyghost
+  page: chapter 9
+  quote: "the linear development in 'Ghosts' sees each phrase relate back to the preceding phrase—this is most clear in the second variation; the first variation of 'Ghosts' suffers a little as the development is broken by the insertion of unrelated material."
+  why: Koloda, following Baldwin, hears each phrase grow from the last, most clearly in this variation.
+  track: ghosts-second-variation
+  concepts: [thematic-improvisation]
+
+- id: maizlish-ghosts2-duet
+  source: koloda-2022-holyghost
+  page: chapter 9
+  quote: "That wide tone is always there at the bottom while Ayler climbs and screams his strings of high notes, as if he started at point zero and is playing a duet with himself, going up and down at the same time."
+  why: Maizlish (1966, quoted by Koloda) hears a low tone under high screams, like a duet with himself.
+  track: ghosts-second-variation
+  concepts: [vocal-tone]
+
+- id: mathieu-ghosts2-shepp
+  source: mathieu-1965-ayler
+  page: "pp. 29–31"
+  quote: "The second variation of Ghosts contains a solo that has no counterpart in intensity except maybe in the best of Archie Shepp."
+  why: Bill Mathieu, in 1965, compares this solo only with the best of Archie Shepp.
+  track: ghosts-second-variation
+  concepts: []
+
+- id: dorham-ghosts2-same
+  source: dorham-1965-ayler
+  page: "pp. 29–31"
+  quote: "Ghosts: Second Variation is about the same as Variation No. 1. Ayler is really stretching out here, and I'm convinced he doesn't know or care anything about conventional music."
+  why: Dorham, in 1965, heard little difference from the First Variation, only a longer stretch.
+  track: ghosts-second-variation
+  concepts: []
+
+- id: priestley-cross-quotes
+  source: priestley-1970-ayler
+  quote: "the lack of variety or — shall we say — singlemindedness which causes him to quote from Ghosts during Spirits and from The wizard during Ghosts 2, limits him emotionally."
+  why: Priestley hears The Wizard quoted inside this track, and holds it against Ayler.
+  track: ghosts-second-variation
+  concepts: [quotation]
+
+- id: jost-period-construction
+  source: jost-1974-freejazz
+  page: p. 125
+  quote: "If, however, one listens to pieces like The Wizzard, Spirits or Ghosts (all on Spiritual Unity) repeatedly and with unwavering attention, one will almost necessarily arrive at the conclusion that in the seemingly total irregularity of Ayler's improvisations, there does exist an inner connection with the simple period construction of his themes."
+  why: Jost hears an inner link between the solos and the simple phrase structure of the themes.
+  concepts: [thematic-improvisation, head]
+
+- id: litweiler-golden-mean
+  source: litweiler-1984-freedom
+  page: p. 160
+  quote: "Often in the trio recordings his solos observe a kind of structural golden mean: After irregular lines in middle and high registers, around sixty percent through a solo he blasts spaced low honks; these honks set off rising squeals, which subside again into irregular phrasing; about ninety percent through, the spaced honks reappear, followed by a climactic summary of his solo argument, including a final perversion of the theme."
+  why: Litweiler gives a map of an Ayler trio solo, with low honks near 60 and 90 percent.
+  concepts: [dynamics, thematic-improvisation]

@@ -1214,3 +1214,23 @@
   tier: term
   aliases: [inversion, inverted melody, upside down]
   short: A melody turned upside down. Where the original goes up, the new line goes down by the same steps, in the same rhythm.
+
+- id: vibrato
+  name: Vibrato
+  tier: concept
+  aliases:
+  - vibrato
+  - wide vibrato
+  - broad vibrato
+  short: A regular waver in pitch on a held note. Its width and speed are part of a player's sound.
+  body: A held note does not have to stay still. The player can make it waver up and down, slowly or fast, narrowly
+    or widely, the way a singer does. Schwartz writes that no jazz player had used a vibrato as wide as Ayler's
+    (Schwartz 1992, ch. 2).
+  listen: 'Ayler''s first phrases on Spirits, a piece Schwartz hears as featuring his vibrato: does each long note
+    hold still, or waver?'
+  clip:
+    album: spiritual-unity
+    track: spirits
+    start: 0.0
+    end: 17.0
+    label: Ayler alone, then bass and drums
