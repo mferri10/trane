@@ -5,15 +5,24 @@
   title: Who keeps time?
   concept: pulse
   intro: 'Who holds the beat, and the form? This thread follows the drums and the bass across the records,
-    from Ellington''s band in 1940 to a London quartet in 2025. On some of them the drummer stops: who keeps
+    from Armstrong''s Hot Seven in 1927 to a London quartet in 2025. On some of them the drummer stops: who keeps
     the time then?'
   clips:
+    - album: hot-fives-and-sevens
+      track: potato-head-blues
+      start: 111.36
+      end: 153.3
+      label: "Potato Head Blues: the band only hits"
+      line: >-
+        Chicago, 1927. In Armstrong's stop-time chorus the band plays one hit on the first beat of every other
+        bar and leaves the rest empty (Giddins 1998, p. 97). Between the hits only his horn plays; he rarely
+        sounds at the same moment as the band (Riccardi 2012).
     - album: never-no-lament
       track: jack-the-bear
       start: 0.74
       end: 31.84
       label: "Jack the Bear: the bass is the soloist"
-      line: Before the drummer, the bass. In 1940 Jimmie Blanton is the soloist, trading short phrases with
+      line: Thirteen years on, the bass steps forward. In 1940 Jimmie Blanton is the soloist, trading short phrases with
         Ellington's band (Heyman 2019, p. 36). Near 0:09 the horns stop and the bass goes on without them.
     - album: jazz-at-massey-hall
       track: embraceable-you
@@ -86,6 +95,15 @@
       line: In 1970 the beat is steady again, with bass and drums both playing. Cecil McBee repeats one short
         figure under the soloists; Alice Coltrane built four of the album's five tracks on such a figure (Berkman
         2010, p. 73).
+    - album: urban-bushmen
+      track: promenade-cote-bamako-i
+      start: 90.0
+      end: 176.0
+      label: "Promenade I: the drums lock in"
+      line: >-
+        Munich, 1980. For two minutes no steady beat holds under bells and small sounds. At about 2:10 a
+        drum pattern locks in, near 167 beats a minute. In this piece Moye is the lead drummer, who starts it and
+        directs the others (Steinbeck 2017, p. 241).
     - album: ahmed-play-monk
       track: friday-thirteenth
       start: 283
