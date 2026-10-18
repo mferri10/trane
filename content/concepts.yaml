@@ -1234,3 +1234,57 @@
     start: 0.0
     end: 17.0
     label: Ayler alone, then bass and drums
+
+- id: split-chorus
+  name: Split chorus
+  tier: term
+  aliases: [split chorus]
+  short: One chorus shared by two soloists, each taking part of it, often half each, while the form runs on.
+
+- id: verse
+  name: Verse
+  tier: term
+  aliases: [the verse]
+  short: A second section of a song, played or sung before or between the choruses. In early jazz it is often 16 bars.
+
+- id: scat
+  name: Scat
+  tier: term
+  aliases: [scat, scat singing, scatting, scatted]
+  short: Singing without words. The voice improvises on nonsense syllables, phrased the way a horn would phrase.
+
+- id: countermelody
+  name: Countermelody
+  tier: term
+  aliases: [countermelody, countermelodies]
+  short: A second line with its own shape that supports the main melody and does not compete with it.
+
+- id: little-instruments
+  name: Little instruments
+  tier: concept
+  aliases:
+  - little instruments
+  - small instruments
+  - small percussion
+  short: Bells, whistles, rattles, gongs and hand drums, played as music in their own right.
+  body: In Chicago's AACM, "little instruments", an array of bells, whistles and drums, began at concerts as a way
+    to bring in African instruments, and the Art Ensemble of Chicago popularized them (DeVeaux and Giddins 2009,
+    p. 430). A set could open with a long, meditative prelude of tinkling, shaking and hand drumming before the
+    "big" instruments came in (DeVeaux and Giddins 2009, p. 430). Shipton hears these very small sounds as quiet
+    timbres against which trumpet, saxophones, bass and drums stand out (Shipton 2010, p. 167).
+  listen: Hear bell-like tones in Promenade I ring and fade in the softest stretch of the track, with no steady
+    beat under them.
+  clip:
+    album: urban-bushmen
+    track: promenade-cote-bamako-i
+    start: 90.0
+    end: 124.0
+    label: 'Promenade I: bells in the softest stretch'
+
+- id: balafon
+  name: Balafon
+  tier: term
+  aliases:
+  - balafon
+  - belafon
+  short: The West African xylophone (Steinbeck 2017). On Urban Bushmen the LP credits it to Moye (Discogs 1982).

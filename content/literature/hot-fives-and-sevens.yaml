@@ -1,0 +1,777 @@
+# Excerpts about the Hot Fives & Sevens. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-18 (trane-a34).
+
+- id: fox-new-orleans-market
+  source: albumlinernotes-nd-hotfives1
+  quote: records which at the beginning, anyway – used the collective improvising typical of New Orleans bands and
+    were aimed at the vast numbers of Southern blacks who had moved northward during and just after World War I.
+  why: The first records kept New Orleans group playing and were made for Southern migrants in the North.
+  concepts:
+  - collective-improvisation
+
+- id: fox-dominating-ensemble
+  source: albumlinernotes-nd-hotfives2
+  quote: The format of the original Hot Five records ... relied, therefore, upon the collective interplay of the
+    classic New Orleans front-line of cornet, clarinet and trombone. But Armstrong's rapid development meant that
+    he began dominating the ensemble, while his solos set a standard that became hard for his colleagues to live
+    up to.
+  why: Three horns playing together at first, then one horn taking over the ensemble.
+  concepts:
+  - collective-improvisation
+
+- id: giddins-assault
+  source: giddins-1998-visions
+  page: p. 94
+  quote: In the relative privacy of Chicago's OKeh studio, Armstrong directed a measured yet rapid assault on jazz
+    ... supplanting group embellishment with solo improvisation, two- and four-bar breaks with entire ad-lib choruses,
+    and the multiple refrains of ragtime with theme and variations patterned on the blues and songs.
+  why: 'Names three changes to listen for: solos for group playing, choruses for breaks, one theme for many strains.'
+  concepts:
+  - collective-improvisation
+  - break
+  - chorus
+  - strain
+
+- id: anderson-recording-band
+  source: loc-nd-hotfives
+  page: p. 1
+  quote: Strictly a recording band, the Hot Five made only two known public performances outside the studio. Records
+    were cut acoustically (OKeh did not adopt electronic recording with microphones until 1927) in the morning between
+    the completion of members' gigs and their heading home for a few hours of sleep.
+  why: 'How and when the first records were made: acoustically, in the morning after night jobs.'
+
+- id: anderson-blue-five
+  source: loc-nd-hotfives
+  page: p. 1
+  quote: The group's drumless and bassless instrumentation, atypical for New Orleans bands, was modeled after that
+    of Clarence Williams' Blue Five, with which Louis had recorded in New York.
+  why: Why there are no drums or bass on the Hot Five sides.
+  concepts:
+  - rhythm-section
+
+- id: ory-like-my-band
+  source: armstronghouse-2025-birth
+  quote: “The Hot Five was actually very much like my band in New Orleans,” Ory said. “Four of the five, Louis,
+    Johnny Dodds, Johnny St. Cyr and I, played together for a long time in my band and we all knew each other's
+    styles inside out.”
+  why: 'Kid Ory: four of the five had played together for years in his New Orleans band.'
+  concepts:
+  - collective-improvisation
+
+- id: riccardi-pinnacle-polyphonic
+  source: armstronghouse-2025-birth
+  quote: Though the Hot Five would later garner a reputation for helping transition jazz from an ensemble-based
+    music to a soloist's art form, they also represent perhaps the pinnacle of the polyphonic style due to the familiarity
+    between the principals.
+  why: 'A counter-view: the Hot Five as a peak of New Orleans group playing, not only its end.'
+  concepts:
+  - collective-improvisation
+  - counterpoint
+
+- id: hodeir-accompanied-solos
+  source: hodeir-1956-evolution
+  page: p. 50
+  quote: The 1926 Hot Five's playing is much less purely collective than King Oliver's. In a sense, the improvised
+    ensembles are cornet solos accompanied by impromptu countermelodies, rather than true collective improvisation.
+  why: A critic hears the Hot Five ensembles as a cornet solo with added lines, not a true collective.
+  concepts:
+  - collective-improvisation
+  - counterpoint
+
+- id: hodeir-spontaneous-polyphony
+  source: hodeir-1956-evolution
+  page: p. 177
+  quote: the phenomenon usually called collective improvisation, which Charles Delaunay has very sensibly designated
+    by a more precise term, spontaneous polyphony. There is a manifestation of spontaneous polyphony when several
+    instruments improvise simultaneously and in equal parts on a theme.
+  why: 'A definition of collective improvisation: several voices improvising at once, as equals.'
+  concepts:
+  - collective-improvisation
+  - counterpoint
+
+- id: hodeir-polyphony-abandoned
+  source: hodeir-1956-evolution
+  page: p. 178
+  quote: spontaneous polyphony, the most usual means of expression in old jazz, never produced a truly great work
+    and was abandoned beginning with the pre-classical period and revived only because of the renewal of interest
+    in the New Orleans school.
+  why: 'Hodeir (1956): spontaneous polyphony never produced a truly great work, and was abandoned until the New
+    Orleans revival.'
+  concepts:
+  - collective-improvisation
+
+- id: goffin-collective-epoch
+  source: goffin-1944-congo
+  page: p. 118
+  quote: During the second period of Armstrong's career he led small bands of his own which still relied on collective
+    improvisation. This was probably his greatest epoch from the point of view of pure jazz. He was still a band
+    musician, with his own part in the collective playing, but now he directed the ensemble.
+  why: An early critic hears the Hot Five as collective playing directed by Armstrong.
+  concepts:
+  - collective-improvisation
+
+- id: deveaux-collective-defined
+  source: deveaux-2009-jazz
+  page: p. 88
+  quote: the three instruments in the front line (cornet, clarinet, trombone) improvised simultaneously in a dense,
+    polyphonic texture. This way of playing, known today as collective improvisation, is perhaps the most distinctive
+    feature of New Orleans jazz. Each instrument occupies its own musical space (the clarinet is on top, the cornet
+    in the middle, and the trombone at the bottom), rhythm (the clarinet is the fastest, the trombone slowest),
+    and timbre.
+  why: 'How to hear the three horns apart: clarinet on top and fastest, trombone low and slowest.'
+  concepts:
+  - collective-improvisation
+  - counterpoint
+
+- id: schuller-taken-seriously
+  source: schuller-1968-early
+  page: p. 98
+  quote: The recordings made under these names not only made Armstrong an international name but probably contributed
+    more than any other single group of recordings to making jazz famous and a music to be taken seriously.
+  why: Schuller on the series' importance for jazz as a whole.
+
+- id: riccardi-read-minds
+  source: riccardi-2025-stompoff
+  quote: Armstrong, Ory and Dodds could read each other's minds in the ensembles after so many years of playing
+    the earlier style together; Robinson and Strong were being thrown into a polyphonic situation they might not
+    have been entirely comfortable with.
+  why: 'Riccardi: Armstrong, Ory and Dodds read each other''s minds; the 1928 front line was less at home.'
+  concepts:
+  - collective-improvisation
+
+- id: hammond-ensemble-improvisation
+  source: armstronghouse-2025-coverage
+  quote: 'Louis''s best days were when he made those Okeh records with the Hot Five: Earl Hines, Zutie, Green, Redman
+    and the rest. This was ensemble improvisation, which has never since been equaled. In my opinion, it was the
+    high water mark of real hot music.'
+  why: John Hammond in 1933 already looks back on the 1928 Hot Five as a peak.
+  concepts:
+  - collective-improvisation
+
+- id: russell-all-in-choruses
+  source: armstronghouse-2025-coverage
+  quote: “Louis' most important contribution to these records was the fire and fury which he put into his work;
+    his enthusiasm had a catching quality which compelled the others to do their best, from the opening bars till
+    the end, where he drew them into breathtaking ‘all-in’ choruses.”
+  why: William Russell (Jazzmen, 1939) on the closing ensemble choruses.
+  concepts:
+  - collective-improvisation
+  - shout-chorus
+
+- id: armstrong-paper-dropped
+  source: armstronghouse-2026-heebies
+  quote: “I dropped that paper with the lyrics on it,” Armstrong remembered. “So, I started to stop and Mr. Fearn,
+    who was the president of the OKeh records…he kept on saying, ‘Keep on! Keep on!’”
+  why: Armstrong's own account of how the scat chorus began.
+  track: heebie-jeebies
+  concepts:
+  - vocal-tone
+
+- id: riccardi-tenth-bar
+  source: armstronghouse-2026-heebies
+  quote: There does seem to be a slight moment of panic during the tenth bar of his first vocal chorus, as Armstrong
+    stops singing his rudimentary lyrics and mumbles something akin to “You don't dobo,” sounding a bit lost.
+  why: A spot to check in the first vocal chorus, before the scat.
+  track: heebie-jeebies
+  concepts:
+  - chorus
+
+- id: armstrong-fingers-down-horn
+  source: armstronghouse-2026-heebies
+  quote: “every note that I'd scat on, I'm thinking about the trumpet anyway,” he said, adding, “But you can bet
+    my fingers are going right down the horn every time I sing a note.
+  why: Armstrong says he scats as if playing the trumpet.
+  track: heebie-jeebies
+  concepts:
+  - vocal-tone
+
+- id: ory-forgot-words
+  source: armstronghouse-2026-heebies
+  quote: “That was the record where Louis forgot the lyrics and started scattin',” Kid Ory said. “We had all we
+    could do to keep from laughing. Of course, Louis said he forgot the words, but I don't know if he intended it
+    that way or not. It made the record, though.”
+  why: Kid Ory, the trombonist on the date, doubts the accident but says it made the record.
+  track: heebie-jeebies
+
+- id: mezzrow-greeting-riffs
+  source: armstronghouse-2026-heebies
+  quote: “For months after that you would hear cats greeting each other with Louis' riffs when they met around town—I
+    got the heebies, one would yell out, and the other would answer I got the jeebies, and the next minute they
+    were scatting in each other's face.”
+  why: Mezz Mezzrow on how the record spread on Chicago's streets in 1926.
+  track: heebie-jeebies
+  concepts:
+  - riff
+
+- id: riccardi-ory-gaffe
+  source: riccardi-2011-heebie
+  quote: But here, the Kid blows the routine, allowing for the incredibly awkward moment of silence as Lil and St.
+    Cyr play that weak Charleston beat.
+  why: 'An error left in the ending: Ory''s shout comes early, then silence.'
+  track: heebie-jeebies
+  concepts:
+  - call-and-response
+
+- id: giddins-torrent
+  source: giddins-1998-visions
+  page: p. 95
+  quote: Indeed, the journeyman performance has little to recommend it until he bursts forth in a torrent of staccato
+    grunts and groans in no known language.
+  why: Giddins hears the band as routine and the scat chorus as the point.
+  track: heebie-jeebies
+  concepts:
+  - vocal-tone
+
+- id: schuller-vocal-counterpart
+  source: schuller-1968-early
+  page: p. 100
+  quote: Actually, Louis's singing is but a vocal counterpart of his playing, just as natural and as inspired. In
+    his singing we can hear all the nuances, inflections, and natural ease of his trumpet playing, including even
+    the bends and scoops, vibrato and shakes.
+  why: 'What to listen for in the scat: the bends, scoops and vibrato of his trumpet.'
+  track: heebie-jeebies
+  concepts:
+  - vocal-tone
+
+- id: okeh-ad-wild-jazz
+  source: armstronghouse-2025-coverage
+  quote: “More wild jazz than you ever thought could be packed into one record is unpacked by Louis Armstrong and
+    his Hot Five when they let loose with ‘Heebie Jeebies,'” read one ad. “This blazing fox trot is Okeh Record
+    No. 8300. On the other side, Louis and his ragtime boys give you ‘Muskrat Ramble,’ a fox trot that makes you
+    just up and dance.”
+  why: 'How OKeh sold the record in 1926: as dance music.'
+  track: heebie-jeebies
+
+- id: quinlisk-opening-ensemble
+  source: armstronghouse-2025-avakian
+  quote: Robert Quinlisk did a deep dive on King Louis, praising “Heebie Jeebies” because “In this period Louis
+    was very New Orleans” and “the opening ensemble swings incredibly.”
+  why: 'Robert Quinlisk (Jazz Information, 1940) praises the record''s opening ensemble: ''Louis was very New Orleans.'''
+  track: heebie-jeebies
+  concepts:
+  - collective-improvisation
+
+- id: riccardi-muskrat-opening
+  source: riccardi-2011-muskrat
+  quote: 'The very opening of the ensemble is arguably more evidence that this piece was more arranged than given
+    credit for: Louis plays the melody with an earthy lead, Ory plays nothing but quarter notes and Dodds kind of
+    has a harmonized countermelody he works over for a while before he starts to go off on some of his more typical
+    flights the second time through.'
+  why: 'The three parts in the opening ensemble: lead, trombone quarter notes, clarinet countermelody.'
+  track: muskrat-ramble
+  concepts:
+  - collective-improvisation
+  - counterpoint
+
+- id: riccardi-muskrat-rideout
+  source: riccardi-2011-muskrat
+  quote: After Louis's trill, the whole thing takes off in 16 bars of pure euphoria. Louis's lead is so swinging
+    and strong, but without any crazy high notes ... Meanwhile, Ory's aggression effectively pushes everyone along,
+    with Dodds really breaking out of his shell, too.
+  why: 'The ride-out: a lip trill, then sixteen bars of all three horns together.'
+  track: muskrat-ramble
+  concepts:
+  - collective-improvisation
+  - shout-chorus
+
+- id: riccardi-muskrat-banjo-tag
+  source: riccardi-2011-muskrat
+  quote: St. Cyr's banjo is supremely driving and creates a unique kind of swing that would disappear soon after
+    in mainstream jazz. And then there's Ory's tag, which would become part of just about every succeeding performance
+    of the tune.
+  why: Listen to the banjo under the ride-out and to Ory's closing tag.
+  track: muskrat-ramble
+  concepts:
+  - rhythm-section
+  - tag
+
+- id: riccardi-muskrat-strains
+  source: riccardi-2011-muskrat
+  quote: The song, like “Cornet Chop Suey,” had multiple 16-bar strains, echoes of the ragtime era.
+  why: The tune is in several sixteen-bar strains, a ragtime form.
+  track: muskrat-ramble
+  concepts:
+  - strain
+
+- id: riccardi-muskrat-solo
+  source: riccardi-2011-muskrat
+  quote: There aren't many pyrotechnics, but Louis's sense of swing and choice of harmonies (dig that held high
+    G, representing Louis's favorite major-seventh off the Ab chord) is in another world from Ory and Dodds
+  why: 'A note to find in Armstrong''s solo: the held high G.'
+  track: muskrat-ramble
+  concepts:
+  - chorus
+
+- id: riccardi-muskrat-authorship
+  source: riccardi-2011-muskrat
+  quote: Ory claimed he wrote it in 1921 while still in Los Angeles, taking the gist of the tune from a book of
+    saxophone exercises. That's fine, but then there's Sidney Bechet, who said it was an old tune already popular
+    in New Orleans, performed as early as the Buddy Bolden era, and known then as “The Old Cow Died and the Old
+    Man Cried.”
+  why: 'Authorship is disputed: Ory claimed he wrote it in 1921; Bechet called it an old New Orleans tune.'
+  track: muskrat-ramble
+
+- id: giddins-muskrat-consolidation
+  source: giddins-1998-visions
+  page: p. 95
+  quote: The former became an immediate Dixieland standard (so enduringly popular that a rock-and-roll version was
+    done in the early '60s), but the performance is more a rousing consolidation of the New Orleans style than a
+    flight to new ground.
+  why: 'Giddins: Muskrat Ramble consolidates the New Orleans style rather than breaking new ground.'
+  track: muskrat-ramble
+  concepts:
+  - collective-improvisation
+
+- id: schuller-muskrat-wrong-change
+  source: schuller-1968-early
+  page: p. 99
+  quote: The frequent "clinkers," the occasional inferior choice of note (including the completely wrong harmonic
+    change in the thirteenth bar of his chorus on Muskrat Ramble), the evidence of not quite knowing the material
+    well enough (as in Oriental Strut), the slight extra edge of tension— all attest to the growing pains of the
+    group.
+  why: Schuller hears a wrong chord in bar 13 of the cornet chorus.
+  track: muskrat-ramble
+  concepts:
+  - chorus
+
+- id: armstrong-papa-joe
+  source: riccardi-2012-potato
+  quote: '''Potato Head Blues''...Hmm...Every note that I blew in this recording, I thought of Papa Joe...Yass Lawd...'
+  why: 'Armstrong in 1951: he thought of King Oliver throughout the record.'
+  track: potato-head-blues
+
+- id: riccardi-ensemble-masterpiece
+  source: riccardi-2012-potato
+  quote: '"Potato Head Blues" is an ensemble masterpiece. From the opening bars, Louis''s lead is so relaxed...but
+    Johnny Dodd''s counterpoint is all over the place (in a good way).'
+  why: 'The opening ensemble: a relaxed lead with a busy clarinet line around it.'
+  track: potato-head-blues
+  concepts:
+  - collective-improvisation
+  - counterpoint
+
+- id: riccardi-potato-rhythm
+  source: riccardi-2012-potato
+  quote: Pete Brigg's tuba lines really propel this thing, though Lil's piano and Johnny St. Cyr's banjo are there
+    to keep the 4/4 going with their constant chording (Baby Dodds is sadly inaudible until the very end).
+  why: 'Who carries the beat: tuba, with piano and banjo chording.'
+  track: potato-head-blues
+  concepts:
+  - rhythm-section
+  - two-beat
+
+- id: riccardi-potato-space
+  source: riccardi-2012-potato
+  quote: 'And then...space. That''s one of the most beautiful things about this solo: Armstrong''s use of space.
+    He has one chorus to get his message across and he''s clearly in no rush to do it.'
+  why: In the stop-time chorus, listen to the gaps he leaves.
+  track: potato-head-blues
+  concepts:
+  - stop-time
+
+- id: ecklund-waltz-drum-solo
+  source: riccardi-2012-potato
+  quote: Play just the notes in straight 3/4, devoid of jazz feel, and it sounds like a waltz by Franz Lehar! Then
+    play the rhythms only, on one pitch, and you hear a very hip Afro-Cuban drum solo.
+  why: Peter Ecklund separates the stop-time solo into its notes and its rhythms.
+  track: potato-head-blues
+  concepts:
+  - stop-time
+
+- id: riccardi-closing-ensemble
+  source: riccardi-2012-potato
+  quote: Relaxation and swing is key to the success of the closing ensemble. Armstrong throws those G's up and just
+    lets them linger, allowing everyone else to get their say in around them.
+  why: In the last ensemble the lead holds long notes so the others can fill around them.
+  track: potato-head-blues
+  concepts:
+  - collective-improvisation
+
+- id: fox-potato-chord-changes
+  source: albumlinernotes-nd-hotfives2
+  quote: Armstrong's stop-time solo illustrates superbly how much this musician's approach had moved away from the
+    embellishment of New Orleans cornet playing. The method now was much bolder, not so much a paraphrase of melody
+    as an improvisation above a set of chord changes.
+  why: The stop-time solo is built on the chords, not on the tune.
+  track: potato-head-blues
+  concepts:
+  - stop-time
+
+- id: fox-potato-not-blues
+  source: albumlinernotes-nd-hotfives2
+  quote: Perhaps it is unfair to single out "Potato Head Blues" (not a genuine blues, incidentally, but constructed
+    like a pop song), yet it remains one of the greatest of all jazz recordings, a peak in the careers of both Armstrong
+    and Dodds.
+  why: Despite its title the tune is not a blues in form.
+  track: potato-head-blues
+  concepts:
+  - blues
+
+- id: giddins-potato-monument
+  source: giddins-1998-visions
+  page: p. 97
+  quote: The overpowering “Potato Head Blues,” its intrepidly military theme evoking the brass band roots of New
+    Orleans jazz, is the band's monument. A charged Johnny Dodds solo and a banjo break set up Armstrong's electrifying
+    stop-time chorus (propelled by the band's first-beat accents on alternate bars)
+  why: 'The order of events: Dodds solo, banjo break, then the stop-time chorus.'
+  track: potato-head-blues
+  concepts:
+  - stop-time
+  - break
+
+- id: gioia-stop-time-defined
+  source: gioia-2011-history
+  page: p. 59
+  quote: Armstrong always took delight in the use of stop-time choruses, a tried-and-true jazz device in which the
+    band would accompany a lead player with a simple rhythmic pattern—in its most common form, striking a staccato
+    note on the first beat of each bar or every other bar—while remaining silent the rest of the time.
+  why: 'What stop-time is: short band hits, silence between.'
+  track: potato-head-blues
+  concepts:
+  - stop-time
+
+- id: gioia-potato-hesitation
+  source: gioia-2011-history
+  page: p. 60
+  quote: The phrasing, the tonal control, the assured sense of time—one is aware of only the slightest hint of hesitation,
+    midway through the chorus, before Armstrong pushes ahead triumphantly—all contributed to making “Potato Head
+    Blues” the most memorable of the Hot Seven recordings.
+  why: 'A spot to listen for: a small hesitation midway through the stop-time chorus.'
+  track: potato-head-blues
+  concepts:
+  - stop-time
+
+- id: hodeir-stop-choruses-modern
+  source: hodeir-1956-evolution
+  page: p. 220
+  quote: The example of Armstrong's stop choruses in POTATO HEAD BLUES and SKIP THE GUTTER shows, moreover, that
+    the suggestion of metrical continuity which is characteristic of the modern style is not contrary to the spirit
+    of the most traditional jazz.
+  why: In stop-time the beat continues in the listener's head, as in later jazz.
+  track: potato-head-blues
+  concepts:
+  - stop-time
+  - pulse
+
+- id: berton-wore-out
+  source: armstronghouse-2025-coverage
+  quote: We listened only to Louie (and, later, Earl). When the needle got to Johnny Dodds, Kid Ory, Johnny St.
+    Cyr, or Lil, we simply lifted it and put it back or ahead to Louie again. In this fashion we wore out several
+    copies of such discs as Potato Head–I mean we wore out the Armstrong portions
+  why: Ralph Berton recalls he and his brother playing only Armstrong's parts, wearing out copies of Potato Head.
+  track: potato-head-blues
+
+- id: giddins-struttin-masterpiece
+  source: giddins-1998-visions
+  page: p. 96
+  quote: “Struttin' With Some Barbecue” is built on a major seventh in the manner of the 1959 bossa nova classic,
+    ‘Samba de Orpheus.” Armstrong's twelve-bar intro, based on a two-bar ascending riff, precedes a traditional
+    theme statement, but his hallelujah chorus (the object of several modernist homages) stops tradition in its
+    tracks
+  why: 'The plan of the record: riff intro, theme, then the trumpet chorus.'
+  track: struttin-with-some-barbeque
+  concepts:
+  - introduction
+  - riff
+  - head
+  - chorus
+
+- id: giddins-struttin-devices
+  source: giddins-1998-visions
+  page: p. 96
+  quote: urged on by offbeat banjo accents, he unveils a dazzling cache of devices—rips, triplets, a breathless
+    glissando—before arcing climactically over the ensemble.
+  why: 'What to hear in the solo: rips, triplets, a glissando, over offbeat banjo.'
+  track: struttin-with-some-barbeque
+  concepts:
+  - chorus
+
+- id: schuller-struttin-solo
+  source: schuller-1968-early
+  page: p. 110
+  quote: Struttin' with Some Barbecue contains a brilliant Armstrong solo with extravagantly shaped lines and bursting
+    vitality.
+  why: Schuller's verdict on the solo.
+  track: struttin-with-some-barbeque
+  concepts:
+  - chorus
+
+- id: schuller-struttin-breaks
+  source: schuller-1968-early
+  page: p. 110
+  quote: The opening of this solo is based on essentially the same notes with which Ory had just finished; it is
+    full of brilliant high notes, and the swinging cross-rhythms and ghost notes of measures twenty-five and twenty-six
+    are especially good.
+  why: 'Schuller: the solo opens on Ory''s last notes; bars 25–26 are especially good.'
+  track: struttin-with-some-barbeque
+  concepts:
+  - chorus
+
+- id: rufus-curious-ending
+  source: armstronghouse-2025-coverage
+  quote: “Louis Armstrong shows a tendency to develop a symphonic style in ‘Once in a While,’ but the hot trumpeting
+    there and the curious ending of ‘Struttin' With Some Barbecue’ testify to the fact that sophistication has not
+    destroyed all of his primeval qualities.”
+  why: '''Rufus'' in Phonograph Monthly Review, May 1928, notes the curious ending of Struttin''.'
+  track: struttin-with-some-barbeque
+  concepts:
+  - coda
+
+- id: riccardi-major-seventh
+  source: riccardi-2012-potato
+  quote: the major-seventh, a note choice Armstrong loved (see "Struttin' With Some Barbecue" and "When It's Sleepy
+    Time Down South" for two songs with heavy reliance on major-sevenths)
+  why: Riccardi names Struttin' as a song relying heavily on the major seventh, a note Armstrong loved.
+  track: struttin-with-some-barbeque
+
+- id: kuvo-struttin-lil
+  source: kuvo-nd-struttin
+  quote: When filing for divorce, Hardin sued her second husband – Louis Armstrong – for custody of the song. Hardin
+    won, though Armstrong continued to claim ownership for years after.
+  why: The tune's authorship was contested between Lil and Louis.
+  track: struttin-with-some-barbeque
+
+- id: armstrong-had-to-make-intro
+  source: riccardi-2025-stompoff
+  quote: “So, this introduction, we had to make one and that's what it was, that introduction I put onto ‘West End
+    Blues,’” Armstrong stated matter-of-factly in 1956.
+  why: Armstrong's plain account of where the cadenza came from.
+  track: west-end-blues
+  t: 0
+  concepts:
+  - cadenza
+  - introduction
+
+- id: lil-zutty-cadenza-origin
+  source: riccardi-2025-stompoff
+  quote: “Joe Oliver never played the ‘West End’ cadenza,” Lil stated. “That came from some of the classical stuff
+    that [I] taught Louis.” Zutty Singleton said, “That was Louis's idea of it. We rehearsed it in his front room,
+    just once.”
+  why: Lil Hardin traces the cadenza to classical study; Zutty Singleton recalls rehearsing it once at home.
+  track: west-end-blues
+  t: 0
+  concepts:
+  - cadenza
+
+- id: riccardi-not-spontaneous
+  source: riccardi-2018-westend
+  quote: That cadenza is too damn perfect to be completely spontaneous, and besides, it contains fragments of ideas
+    that Armstrong had already put into wax.
+  why: Against the idea of a fully improvised opening.
+  track: west-end-blues
+  t: 0
+  concepts:
+  - cadenza
+
+- id: riccardi-alarm-clock
+  source: riccardi-2018-westend
+  quote: the opening descending quarter notes that sound like an alarm clock; the dizzying arpeggios that build
+    to the stirring high concert C; the history-of-jazz-encapsulated-in-one-bluesy-run descending blitz of notes
+    that immediately follows the high C
+  why: 'Riccardi''s guide to the cadenza: descending quarter notes, arpeggios to high C, then a bluesy falling run.'
+  track: west-end-blues
+  t: 0
+  concepts:
+  - cadenza
+
+- id: deveaux-cadenza-pulse
+  source: deveaux-2009-jazz
+  page: p. 17
+  quote: This cadenza—a classical-music word for an unaccompanied passage of brilliant virtuosity—begins with a
+    basic pulse, four even beats you could count as 1, 2, 3, 4. But as the phrase continues, nothing is that simple
+    again.
+  why: Count the first four notes; then the beat dissolves.
+  track: west-end-blues
+  t: 0
+  concepts:
+  - cadenza
+  - pulse
+  - rubato
+
+- id: schuller-clarion-call
+  source: schuller-1968-early
+  page: p. 89
+  quote: The clarion call of West End Blues served notice that jazz had the potential capacity to compete with the
+    highest order of previously known musical expression.
+  why: 'Schuller: the record showed jazz could compete with the highest order of musical expression.'
+  track: west-end-blues
+  t: 0
+  concepts:
+  - cadenza
+
+- id: riccardi-foggy-bottom
+  source: riccardi-2018-westend
+  quote: Armstrong plays Oliver's lead in harmony with Jimmy Strong's clarinet as Fred Robinson's trombone lends
+    a foggy bottom to the proceedings.
+  why: 'First chorus: trumpet lead, clarinet harmony, low trombone.'
+  track: west-end-blues
+  t: 16.28
+  concepts:
+  - chorus
+  - collective-improvisation
+
+- id: riccardi-robinson-moaning
+  source: riccardi-2018-westend
+  quote: even he seems inspired on this one, taking his time and moaning the essence of the blues on Oliver's written
+    second strain.
+  why: Robinson takes his time, moaning the blues on Oliver's written second strain.
+  track: west-end-blues
+  t: 50.92
+  concepts:
+  - blues
+  - strain
+
+- id: hasse-lackluster-trombone
+  source: shipton-2010-smithsonian
+  page: p. 40
+  quote: Except for a lackluster trombone solo in the second chorus, each of the five choruses makes musical magic.
+  why: John Edward Hasse dissents on the trombone chorus.
+  track: west-end-blues
+  t: 50.92
+  concepts:
+  - chorus
+
+- id: deveaux-call-and-response
+  source: deveaux-2009-jazz
+  page: p. 19
+  quote: In “West End Blues” (1:24–1:53), Louis Armstrong creates new melodies by singing responses to Jimmy Strong's
+    clarinet.
+  why: 'The third chorus is a dialogue: clarinet calls, voice answers.'
+  track: west-end-blues
+  t: 85.24
+  concepts:
+  - call-and-response
+  - vocal-tone
+
+- id: schuller-canonic
+  source: schuller-1968-early
+  page: p. 118
+  quote: Here he improvises alternating phrases with the clarinet (initially canonically, later more freely) in
+    a pattern which, except for minute details, seems to have been clearly outlined by Armstrong and Strong before
+    recording.
+  why: The voice first echoes the clarinet, then answers more freely.
+  track: west-end-blues
+  t: 85.24
+  concepts:
+  - call-and-response
+
+- id: riccardi-not-scat
+  source: riccardi-2018-westend
+  quote: I hesitate to call it scatting because usually the word “scat” sounds happy and joyful and Armstrong is
+    anything but that during “West End Blues.” There's not a trace of gravel in his voice and he phrases up high,
+    just like his trumpet
+  why: 'Riccardi hesitates to call it scat: no joy, no gravel, phrased high like his trumpet.'
+  track: west-end-blues
+  t: 85.24
+  concepts:
+  - vocal-tone
+
+- id: deveaux-hines-thicket
+  source: deveaux-2009-jazz
+  page: p. 42
+  quote: Compare, for example, the first chorus of “West End Blues” (0:16–0:50) with the fourth chorus (1:59–2:32).
+    In the first, the pianist, Earl Hines, sticks to the script, playing simple chords on the beat. By the fourth
+    chorus, where he is the featured soloist, he replaces these chords with a dense harmonic thicket
+  why: Compare Hines's plain chords in chorus one with his solo in chorus four.
+  track: west-end-blues
+  t: 120.24
+  concepts:
+  - chorus
+
+- id: gioia-hines-octaves
+  source: gioia-2011-history
+  page: p. 62
+  quote: Midway through his chorus, his right hand accentuates a stuttering phrase in octaves—one of the trumpetlike
+    lines so characteristic of his approach to the keyboard—that both propels the music forward and encapsulates
+    the wide chasm between the jazz sensibility of Hines and the ragtime-based approach of virtually all of his
+    piano contemporaries.
+  why: 'Midway through Hines''s chorus: a stuttering right-hand phrase in octaves, like a trumpet line.'
+  track: west-end-blues
+  concepts:
+  - chorus
+
+- id: riccardi-throbbing-bflat
+  source: riccardi-2018-westend
+  quote: holding the most dramatic, throbbing, high Bb in the history of recorded music. He holds it for four bars
+    (12 seconds), with just the right amount of vibrato to send the hairs on one's neck to rise to attention.
+  why: The last chorus opens on one high note held for four bars.
+  track: west-end-blues
+  t: 154.12
+  concepts:
+  - chorus
+
+- id: riccardi-descending-runs
+  source: riccardi-2018-westend
+  quote: Armstrong unleashes a furious series of descending runs off an Ab7 chord - Bb-Ab-Gb-Eb, four notes repeated
+    five times in five beats before Armstrong turns it inside out and hits a high C for a second.
+  why: 'After the held note: one four-note figure repeated five times.'
+  track: west-end-blues
+  t: 165.9
+  concepts:
+  - chorus
+
+- id: schuller-inevitability
+  source: schuller-1968-early
+  page: p. 119
+  quote: This chorus fulfills the structural conditions of climax with a sense of inevitability that is truly astonishing
+    in an improvised work.
+  why: Schuller on the last chorus as a climax.
+  track: west-end-blues
+  t: 154.12
+  concepts:
+  - chorus
+
+- id: hines-ending
+  source: riccardi-2018-westend
+  quote: “Now how the ending was going to be we didn't know. We got to the end of it and Louis looked at me and
+    I thought of the first thing I could think of, a little bit of classic thing that I did a long time ago and
+    I did it five times
+  why: Hines on how the piano coda was found at the session.
+  track: west-end-blues
+  t: 175.6
+  concepts:
+  - coda
+
+- id: giddins-stoical-anticlimax
+  source: giddins-1998-visions
+  page: p. 99
+  quote: The concluding rubato piano and clop cymbal sign-off is at best a stoical anticlimax.
+  why: 'Giddins on the close: free-tempo piano and a cymbal clop.'
+  track: west-end-blues
+  t: 183.18
+  concepts:
+  - coda
+  - rubato
+
+- id: hines-clop-wrong
+  source: riccardi-2018-westend
+  quote: “Zutty had this little clop cymbal...and he clopped it wrong. So then we had to start all over again...We
+    spent hours in there with the hot wax.”
+  why: 'Hines: Singleton clopped the last cymbal wrong, so they had to start over.'
+  track: west-end-blues
+  concepts:
+  - tag
+
+- id: reviews-1928-mean-hot
+  source: armstronghouse-2025-coverage
+  quote: 'On August 12, 1928, the Kansas City Call offered up a one-word review: “Mean.” And on September 3, 1928,
+    the Los Angeles Evening Post-Record featured it in its “New Phonograph Records Reviewed” column by Gilbert Brown.
+    “Some of the best novelty dance records to be had will be found among Okeh releases,” Brown wrote. “This week''s
+    prize is ‘Fireworks’ and ‘West End Blues,’ played by Louis Armstrong and his Hot Five. They are hot–red.”'
+  why: '1928 reviews: the Kansas City Call says ''Mean''; Gilbert Brown calls it a hot novelty dance record.'
+  track: west-end-blues
+
+- id: esquire-four-experts
+  source: esquire-1945-jazzbook
+  page: p. 45
+  quote: Only nine discs received the approval of three or more experts ; of these only West End Blues had the approval
+    of four experts.
+  why: 'Esquire''s 1945 poll of critics: the most-chosen record.'
+  track: west-end-blues
+
+- id: deveaux-steady-four-beat
+  source: deveaux-2009-jazz
+  page: p. 88
+  quote: a steady, four-beat accompaniment was the particular rhythmic foundation on which collective improvisation
+    relied.
+  why: 'What New Orleans collective improvisation rested on: a steady four-beat accompaniment.'

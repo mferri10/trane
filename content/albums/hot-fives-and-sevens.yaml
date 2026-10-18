@@ -1,0 +1,1071 @@
+title: Hot Fives & Sevens
+artist: Louis Armstrong
+year: 1928
+dir: Louis_Armstrong__2002__The_Best_Of_The_Hot_Five_Hot_Seven_Recordings
+status: draft
+blurb: 'Five studio sides from Chicago, 1926 to 1928: the New Orleans ensemble, then the soloist stepping out of
+  it.'
+personnel:
+- Louis Armstrong — cornet (1926–27), trumpet (1928), vocal
+- 'Hot Five, 1926 and December 1927: Kid Ory — trombone; Johnny Dodds — clarinet; Lil Hardin Armstrong — piano;
+  Johnny St. Cyr — banjo'
+- 'Hot Seven, May 1927: John Thomas — trombone (some sources: Honoré Dutrey); Johnny Dodds — clarinet; Lil Hardin
+  Armstrong — piano; Johnny St. Cyr — banjo; Pete Briggs — tuba; Baby Dodds — drums'
+- 'June 1928: Fred Robinson — trombone; Jimmy Strong — clarinet; Earl Hines — piano; Mancy Cara — banjo; Zutty Singleton
+  — drums'
+recorded: February 26, 1926 – June 28, 1928 · OKeh, Chicago · OKeh 78s (here from a 2002 compilation)
+intro: |
+  The Hot Five and the Hot Seven were studio bands: they existed to make records (Anderson n.d., p. 1), and made sixty-five sides between 1925 and 1928 (Giddins 1998, p. 93). This page holds five of them, in recording order.
+
+  Heebie Jeebies and Muskrat Ramble come from one session, on 26 February 1926 (Riccardi 2011, "Muskrat Ramble"). The two sides were one hit record (Giddins 1998, p. 95). Potato Head Blues adds tuba and drums: the Hot Seven of May 1927 (Giddins 1998, p. 97). West End Blues, from June 1928, has a new band with Earl Hines on piano (Shipton 2010, p. 39).
+
+  Listen for the ensemble. On the early sides, three horns improvise at once, with no one melody on top (DeVeaux and Giddins 2009, p. 28). By 1928 that ensemble has all but gone (DeVeaux and Giddins 2009, p. 148).
+tracks:
+- title: Heebie Jeebies
+  id: heebie-jeebies
+  file: 01 - heebie jeebies.mp3
+  duration: 174.0
+  summary: Hear the three horns together, then a clarinet stretch, then Armstrong sing a chorus of words and a chorus
+    of scat before the band returns for a shouted ending that slips.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  - id: form-routine
+    kind: free
+    start: 158.88
+    name: Closing routine
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Intro
+    kind: head
+    source: analysis
+    checked: false
+  - id: ensemble
+    start: 11.62
+    label: Ensemble
+    kind: head
+    source: analysis
+    checked: false
+  - id: dodds
+    start: 58.5
+    label: Dodds
+    kind: sax
+    approx: true
+    source: analysis
+    checked: false
+  - id: vocal
+    start: 81.64
+    label: Armstrong sings
+    kind: sax
+    source: analysis
+    checked: false
+  - id: scat
+    start: 105.04
+    label: Scat
+    kind: sax
+    approx: true
+    source: analysis
+    checked: false
+  - id: ensemble-out
+    start: 123.94
+    label: Ensemble
+    kind: head
+    approx: true
+    source: analysis
+    checked: false
+  - id: routine
+    start: 158.88
+    label: Charleston routine
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: three-horns-at-once
+    t: 11.62
+    title: Three horns at once
+    concepts:
+    - collective-improvisation
+    text: Does one horn lead, or do all three talk at once? Cornet, clarinet and trombone seem to play together
+      here, in the New Orleans way. The record was cut acoustically, with no microphones (Riccardi 2011). The machine
+      files all three horns in one lane, so it cannot pull them apart.
+    source: analysis
+    checked: true
+  - id: clarinet-steps-out
+    t: 58.5
+    title: The clarinet steps out
+    concepts:
+    - chorus
+    text: Who is in front now? From about here Johnny Dodds seems to take the lead on clarinet; the themeister transcription
+      site (n.d.) notes that he solos on this side. The machine files his clarinet under drums, so the lanes cannot
+      confirm the change.
+    source: analysis
+    checked: true
+    approx: true
+  - id: armstrong-sings-the-words
+    t: 81.64
+    title: Armstrong sings the words
+    concepts:
+    - chorus
+    text: What does he do with the lyric? Armstrong sings it through, throwing in shouts like "Yes ma'am!" (Riccardi
+      2026). Around the tenth bar he seems to lose the words for a moment, Riccardi writes, then finishes the chorus.
+    source: literature
+    checked: false
+  - id: words-give-way-to-scat
+    t: 105.04
+    title: Words give way to scat
+    concepts:
+    - scat
+    - chorus
+    text: Where do the words go? From about here Armstrong sings a chorus of wordless syllables. He said the lyric
+      sheet fell and he kept going (Riccardi 2026); Schuller calls the idea that scat began here a legend, since
+      Don Redman scatted on record in 1924 (Schuller 1989, p. 166).
+    source: literature
+    checked: true
+    approx: true
+  - id: band-together-again
+    t: 123.94
+    title: The band plays together again
+    concepts:
+    - collective-improvisation
+    text: Is the whole band back? From about here the horns return together and the lead passes back to the horn
+      lane. The level stays up until the ending.
+    source: analysis
+    checked: false
+    approx: true
+  - id: beat-stops-for-shouts
+    t: 158.88
+    title: The beat stops for shouts
+    concepts:
+    - call-and-response
+    - coda
+    text: 'What happens to the steady beat? It breaks off: Lil Hardin plays a Charleston rhythm and the men shout
+      lines back, an ending worked out in rehearsal (Riccardi 2026). About five seconds in, Kid Ory shouts his line
+      too early, and an awkward gap follows while piano and banjo play on (Riccardi 2011).'
+    source: literature
+    checked: false
+- title: Muskrat Ramble
+  id: muskrat-ramble
+  file: 02 - muskrat ramble.mp3
+  duration: 151.9
+  summary: Three horns improvise at once, each with its own job, at the start and again at the end, with a solo
+    for each horn in between.
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.3
+    anchorBy: downbeat
+    name: Muskrat Ramble, A strain
+    key: A♭
+    bars: 16
+    rows:
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-b
+    kind: chorus
+    start: 21.02
+    anchor: 21.02
+    anchorBy: repeat
+    name: Muskrat Ramble, B strain (solo strain)
+    key: A♭
+    bars: 16
+    rows:
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-a2
+    kind: chorus
+    start: 104.24
+    anchor: 104.24
+    anchorBy: repeat
+    name: Muskrat Ramble, A strain (out)
+    key: A♭
+    bars: 16
+    rows:
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-tag
+    kind: break
+    start: 146.38
+    name: Ory's tag
+    source: analysis
+    checked: false
+  sections:
+  - id: ensemble
+    start: 0.0
+    label: Ensemble
+    kind: head
+    source: analysis
+    checked: false
+  - id: second-strain
+    start: 21.02
+    label: Second strain
+    kind: head
+    source: analysis
+    checked: false
+  - id: ory
+    start: 41.88
+    label: Ory
+    kind: sax
+    source: analysis
+    checked: false
+  - id: armstrong
+    start: 62.54
+    label: Armstrong
+    kind: sax
+    source: analysis
+    checked: false
+  - id: dodds
+    start: 83.46
+    label: Dodds
+    kind: sax
+    source: analysis
+    checked: false
+  - id: ensemble-2
+    start: 104.24
+    label: Ensemble
+    kind: head
+    source: analysis
+    checked: false
+  - id: rideout
+    start: 125.22
+    label: Ride-out
+    kind: head
+    source: analysis
+    checked: false
+  - id: tag
+    start: 146.38
+    label: Ory's tag
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: three-jobs
+    t: 0.3
+    title: Three horns, three jobs
+    concepts:
+    - collective-improvisation
+    - counterpoint
+    text: 'Who has the melody? Armstrong plays the lead, Ory''s trombone plays nothing but quarter notes underneath,
+      and Dodds''s clarinet works a countermelody around them (Riccardi 2011). New Orleans bands played like this:
+      trumpet, trombone and clarinet improvising at once, with no one melody standing out (DeVeaux and Giddins 2009,
+      p. 28). Riccardi (2011) hears in it a tune more arranged than it is given credit for.'
+    source: literature
+    checked: true
+  - id: second-strain-note
+    t: 21.02
+    title: A new strain, new chords
+    concepts:
+    - strain
+    text: What changes here? The tune moves to its second strain, 16 bars with their own chords and melody, an echo
+      of the ragtime era (Riccardi 2011). The horns hit accents together, tight, while Ory gets around freely on
+      his trombone (Riccardi 2011). Every solo that follows uses this strain.
+    source: literature
+    checked: true
+  - id: ory-smears
+    t: 41.88
+    title: Ory slides between the notes
+    concepts:
+    - glissando
+    - chorus
+    text: What is the trombone doing between notes? Ory's solo is built on giant smears, slides from one pitch into
+      the next, a summary of his style (Riccardi 2011). It takes one 16-bar pass over the second strain. The tempo
+      still reads about 187 beats a minute under the slides, though the beat is hard to follow here.
+    source: literature
+    checked: true
+  - id: armstrong-solo
+    t: 62.54
+    title: Armstrong swings without fireworks
+    concepts:
+    - chorus
+    text: How does Armstrong open? Three quarter notes start his solo (Riccardi 2011). There are few showy runs;
+      Riccardi hears his swing and his choice of harmonies set him apart from Ory and Dodds, such as a held high
+      G, the major seventh of the A-flat chord.
+    source: literature
+    checked: true
+  - id: dodds-thin
+    t: 83.46
+    title: Clarinet over banjo and piano
+    concepts:
+    - rhythm-section
+    - chorus
+    text: What is left under the clarinet? Dodds takes the last solo, typically insistent (Riccardi 2011). Behind
+      the horns the Hot Five has only banjo and piano, no drums and no bass (Riccardi 2011). This is the quietest
+      stretch of the record, and for most of it the beat holds steady at about 187 a minute.
+    source: literature
+    checked: true
+  - id: smears-and-answers
+    t: 104.24
+    title: Ory calls, Armstrong answers
+    concepts:
+    - collective-improvisation
+    - glissando
+    - strain
+    text: Who leads now? The first strain returns, but Ory's smears take centre stage and Armstrong answers them
+      with the melody (Riccardi 2011). Dodds stays with harmonized countermelodies instead of flying off (Riccardi
+      2011). The themeister transcription site (n.d.) calls this record's ensembles a definition of New Orleans
+      style.
+    source: literature
+    checked: true
+  - id: lip-trill
+    t: 123.0
+    title: A trill launches the ride-out
+    concepts:
+    - dynamics
+    text: What sets off the last chorus? About here Armstrong plays one of his angry lip trills, a fast shake on
+      the horn, to lead into the ride-out (Riccardi 2011). The record reaches its loudest point just before the
+      ride-out begins.
+    source: literature
+    checked: false
+    approx: true
+  - id: ride-out
+    t: 125.22
+    title: All three lines at full force
+    concepts:
+    - collective-improvisation
+    - counterpoint
+    - rhythm-section
+    text: How do three lines fit together at full volume? For 16 bars Armstrong takes a strong lead with no high
+      fireworks, Ory's trombone pushes everyone from below, and Dodds's clarinet breaks loose around them (Riccardi
+      2011). St. Cyr's banjo drives underneath (Riccardi 2011). The tempo eases a little, from about 187 to between
+      about 176 and 182 a minute.
+    source: literature
+    checked: false
+  - id: ory-tag
+    t: 146.38
+    title: Ory signs off
+    concepts:
+    - tag
+    text: How does it end? Ory closes with a short tag, which became part of nearly every later performance of the
+      tune (Riccardi 2011). The tune itself became an immediate Dixieland standard (Giddins 1998, p. 95).
+    source: literature
+    checked: false
+- title: Potato Head Blues
+  id: potato-head-blues
+  file: 08 - potato head blues.mp3
+  duration: 177.2
+  summary: Three horns improvise at once at the start and the end, and in the middle Armstrong plays a whole chorus
+    almost alone over the band's stop-time hits.
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.18
+    anchorBy: downbeat
+    name: Potato Head Blues (32-bar ABAC main strain)
+    key: F
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-verse
+    kind: chorus
+    start: 42.22
+    anchor: 42.22
+    anchorBy: downbeat
+    name: Verse (16 bars)
+    key: F
+    bars: 16
+    rows:
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-dodds
+    kind: chorus
+    start: 63.7
+    anchor: 63.7
+    anchorBy: downbeat
+    name: Main strain (ABAC)
+    key: F
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-interlude
+    kind: chorus
+    start: 106.12
+    anchor: 106.12
+    anchorBy: downbeat
+    name: Banjo interlude (4 bars)
+    key: F
+    bars: 4
+    rows:
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-stoptime
+    kind: chorus
+    start: 111.36
+    anchor: 111.36
+    anchorBy: downbeat
+    name: 'Main strain: stop-time chorus'
+    key: F
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-out
+    kind: chorus
+    start: 153.3
+    anchor: 153.3
+    anchorBy: downbeat
+    name: 'Main strain, AB half: ensemble out'
+    bars: 16
+    rows:
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  sections:
+  - id: head
+    start: 0.0
+    label: Ensemble
+    kind: head
+    source: analysis
+    checked: false
+  - id: verse
+    start: 42.22
+    label: Armstrong, verse
+    kind: sax
+    source: analysis
+    checked: false
+  - id: dodds
+    start: 63.7
+    label: Dodds
+    kind: sax
+    source: analysis
+    checked: false
+  - id: interlude
+    start: 106.12
+    label: Banjo
+    kind: piano
+    source: analysis
+    checked: false
+  - id: stoptime
+    start: 111.36
+    label: Stop-time
+    kind: sax
+    source: analysis
+    checked: false
+  - id: out
+    start: 153.3
+    label: Ensemble out
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: three-at-once
+    t: 0.2
+    title: Three horns at once
+    concepts:
+    - collective-improvisation
+    - counterpoint
+    text: Who has the melody here? Armstrong keeps a relaxed lead while Dodds's clarinet weaves its own line around
+      it, and the trombone holds notes and smears beneath (Riccardi 2012). New Orleans bands improvised like this,
+      three horns at the same time (DeVeaux and Giddins 2009, p. 28).
+    source: literature
+    checked: true
+  - id: tuba-two-beat
+    t: 21.0
+    title: A tuba under the band
+    concepts:
+    - two-beat
+    - rhythm-section
+    text: What is new beneath the horns? This is the Hot Seven, with Pete Briggs's tuba and Baby Dodds's drums added
+      (Giddins 1998, p. 97). The tuba steps on beats one and three, a two-beat feel, while piano and banjo chord
+      steadily (Riccardi 2012). Through the opening chorus the beat sits between about 176 and 188 a minute.
+    source: literature
+    checked: true
+  - id: first-break
+    t: 39.52
+    title: The band stops for two bars
+    concepts:
+    - break
+    text: What happens when the band falls silent? For the last two bars of the chorus Armstrong plays alone, a
+      break, while the form keeps counting. Riccardi (2012) hears him come back to this break later in the track.
+    source: literature
+    checked: false
+  - id: verse-alone
+    t: 42.22
+    title: Armstrong alone on the verse
+    concepts:
+    - strain
+    - chorus
+    text: What changes after the break? The other horns drop out and Armstrong plays the tune's verse by himself,
+      more relaxed and melodic than the written tune (Riccardi 2012). The verse is a second strain, 16 bars long,
+      half the length of the chorus around it.
+    source: literature
+    checked: true
+  - id: dodds-chorus
+    t: 63.7
+    title: Dodds takes the main strain
+    concepts:
+    - chorus
+    - break
+    text: Who leads now? Johnny Dodds's clarinet takes a full 32-bar chorus on the main strain (Riccardi 2012).
+      After his bluesy break in the middle he goes up high and wails (Riccardi 2012).
+    source: literature
+    checked: false
+  - id: missed-stops
+    t: 95.52
+    title: Stops the band almost misses
+    concepts:
+    - stop-time
+    text: Is everyone ready for the stops? Near the end of his chorus Dodds sets up stop-time breaks, but piano
+      and banjo miss the first one and hit two beats before pulling back (Riccardi 2012). Dodds plays straight through
+      it. To Riccardi, this is a sign the music was fresh in the studio that day.
+    source: literature
+    checked: false
+  - id: banjo-interlude
+    t: 106.12
+    title: The banjo clears the room
+    concepts:
+    - interlude
+    - rhythm-section
+    text: Why does the sound shrink here? St. Cyr's banjo plays four bars nearly alone, a short interlude outside
+      the chorus (Riccardi 2012). It is the quietest stretch before the very end, and it sets up Armstrong's chorus
+      (Giddins 1998, p. 97).
+    source: literature
+    checked: false
+  - id: stop-time
+    t: 111.36
+    title: One horn over the band's hits
+    concepts:
+    - stop-time
+    - collective-improvisation
+    text: 'Where did the steady beat go? The band now hits a chord on the first beat of every other bar and leaves
+      the rest empty (Giddins 1998, p. 97). Armstrong answers in the gaps, rarely playing at the same moment as
+      the hits (Riccardi 2012). It is the opposite of the opening: one horn alone, the band only punctuating.'
+    source: literature
+    checked: false
+  - id: tears-break
+    t: 129.74
+    title: A break from 1923
+    concepts:
+    - quotation
+    - break
+    text: Where does this phrase come from? At the chorus's midpoint the band stops for two bars, and Armstrong
+      plays a break he first played with King Oliver on 'Tears' in 1923 (Riccardi 2012). Gioia (2011, p. 60) hears
+      the slightest hesitation midway through the chorus before Armstrong pushes ahead.
+    source: literature
+    checked: false
+  - id: last-break
+    t: 150.66
+    title: Up to the top, then down
+    concepts:
+    - break
+    - stop-time
+    text: How does the solo end? With one more two-bar break, in which Armstrong rips up to the highest note of
+      his chorus and then works his way down (Riccardi 2012). The break hands straight back to the full band.
+    source: literature
+    checked: false
+  - id: ensemble-out
+    t: 153.3
+    title: Everyone improvises again
+    concepts:
+    - collective-improvisation
+    - counterpoint
+    text: Who leads when the whole band returns? All the horns improvise together again over the full rhythm section,
+      but for half a chorus only. Armstrong holds long notes and lets them linger, leaving room for the others to
+      speak around him (Riccardi 2012). It is the loudest stretch of the record.
+    source: literature
+    checked: false
+- title: Struttin' With Some Barbeque
+  id: struttin-with-some-barbeque
+  file: 11 - struttin' with some barbeque.mp3
+  duration: 185.6
+  summary: Hear the New Orleans ensemble, three horns improvising at once, open and close the record around a clarinet-and-trombone
+    split chorus and an Armstrong chorus over piano and banjo, with stop-time kept for the last eight bars.
+  form:
+  - id: form
+    kind: chorus
+    start: 0.32
+    anchor: 0.32
+    anchorBy: chart
+    name: Intro
+    key: A♭
+    bars: 12
+    rows:
+    - 8
+    - 4
+    beatsPerBar: 4
+    chords:
+    - Ab:maj9
+    - Eb:7
+    - Ab:maj9
+    - Eb:7
+    - Ab
+    - Ab
+    - Bb:min7
+    - Eb:7
+    - Ab:maj9
+    - Eb:7
+    - Bb:7
+    - Eb:7
+    source: analysis
+    checked: false
+  - id: form-head
+    kind: chorus
+    start: 15.16
+    anchor: 15.16
+    anchorBy: chart
+    name: Struttin' with Some Barbecue
+    key: A♭
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    chords:
+    - Ab
+    - Ab
+    - Ab
+    - Ab
+    - Ab
+    - Ab
+    - F:7
+    - F:7
+    - Bb:min
+    - Eb:7
+    - F:min
+    - F:min
+    - Bb:7
+    - Bb:7
+    - Eb:7
+    - Eb:7
+    - Ab
+    - Ab
+    - Ab
+    - Ab
+    - Ab
+    - Ab:7
+    - Db:maj6
+    - Db:maj6
+    - Db:maj6
+    - Db:min6
+    - Ab
+    - F:7
+    - Bb:min7
+    - Eb:7
+    - Ab
+    - Ab
+    source: analysis
+    checked: false
+  - id: form-interlude
+    kind: break
+    start: 134.82
+    name: Interlude
+    source: analysis
+    checked: false
+  - id: form-out
+    kind: chorus
+    start: 137.4
+    anchor: 137.4
+    anchorBy: chart
+    name: Struttin' with Some Barbecue
+    key: A♭
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.32
+    label: Intro
+    kind: head
+    source: analysis
+    checked: false
+  - id: head
+    start: 15.16
+    label: Ensemble
+    kind: head
+    source: analysis
+    checked: false
+  - id: dodds
+    start: 54.92
+    label: Dodds
+    kind: sax
+    source: analysis
+    checked: false
+  - id: ory
+    start: 74.52
+    label: Ory
+    kind: sax
+    source: analysis
+    checked: false
+  - id: armstrong
+    start: 94.4
+    label: Armstrong
+    kind: sax
+    source: analysis
+    checked: false
+  - id: interlude
+    start: 134.82
+    label: Interlude
+    kind: head
+    source: analysis
+    checked: false
+  - id: head-out
+    start: 137.4
+    label: Ensemble out
+    kind: head
+    source: analysis
+    checked: false
+  - id: stop-time
+    start: 167.58
+    label: Stop-time
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: climbing-riff
+    t: 0.32
+    title: A riff that climbs
+    concepts:
+    - introduction
+    - riff
+    text: 'What comes before the tune? A twelve-bar introduction built on a two-bar figure that climbs (Giddins
+      1998, p. 96). Under it sits the sound Giddins hears in the whole piece: a major-seventh chord, here on A-flat.
+      The tune itself starts only when the twelve bars are done.'
+    source: literature
+    checked: false
+  - id: three-horns-at-once
+    t: 15.16
+    title: Three horns, one mass
+    concepts:
+    - collective-improvisation
+    - chorus
+    - rhythm-section
+    text: 'Who has the tune? The cornet seems to carry it while clarinet and trombone work around it at the same
+      time. The 32-bar chorus moves at about 190 beats a minute. Under it are only piano and banjo: there is no
+      bass and no drummer on this date.'
+    source: analysis
+    checked: true
+  - id: break-into-dodds
+    t: 52.46
+    title: Two bars alone, then clarinet
+    concepts:
+    - break
+    - chorus
+    text: What happens when the tune ends? For two bars the band stops and one voice crosses the gap, while the
+      form keeps counting. Then Johnny Dodds takes the first half of the next chorus on clarinet, quietly. Piano
+      and banjo keep time under him.
+    source: analysis
+    checked: true
+  - id: ory-second-half
+    t: 72.08
+    title: The chorus splits in two
+    concepts:
+    - split-chorus
+    - break
+    - chorus
+    text: Why does the color change halfway through the chorus? Dodds has only sixteen bars. After another two-bar
+      break, Kid Ory's trombone takes the second sixteen, brighter and a little louder. One chorus, two soloists.
+    source: analysis
+    checked: false
+  - id: armstrong-band-keeps-time
+    t: 91.9
+    title: Armstrong over a moving band
+    concepts:
+    - stop-time
+    - rhythm-section
+    - break
+    text: 'Does the band stop under Armstrong? Mostly not: after a two-bar break he plays a full chorus while piano
+      and banjo keep time, with one more two-bar break halfway through. Giddins hears offbeat banjo accents pushing
+      him on (Giddins 1998, p. 96). He also hears rips, triplets and a glissando in this chorus.'
+    source: literature
+    checked: true
+  - id: beat-goes-missing
+    t: 132.26
+    title: Four bars without a beat
+    concepts:
+    - break
+    - interlude
+    text: Where did the beat go? Armstrong's chorus ends on a two-bar break, and a two-bar interlude follows, outside
+      the chorus. For about four bars nothing keeps steady time. Then the whole band comes back for the last chorus.
+    source: analysis
+    checked: false
+  - id: ensemble-returns
+    t: 137.4
+    title: Everyone at once again
+    concepts:
+    - collective-improvisation
+    - chorus
+    text: 'Does the last chorus sound like the first? The three horns improvise together again, now with Armstrong''s
+      cornet in front. It is the same 32 bars and the same chords as the head. The record ends where it began: ensemble,
+      solos, ensemble.'
+    source: analysis
+    checked: false
+  - id: stop-time-out
+    t: 167.58
+    title: Hits, then near silence
+    concepts:
+    - stop-time
+    - break
+    text: What changes in the last eight bars? The band stops keeping time and plays short hits near the downbeats.
+      Between the hits the record goes almost silent, with only a thin horn line in places. This is the only stop-time
+      on the record.
+    source: analysis
+    checked: true
+  - id: tag-past-bar-32
+    t: 178.04
+    title: Two bars past the end
+    concepts:
+    - tag
+    text: Does the tune stop on its last bar? Not quite. A short tag of about two bars runs past the chorus to the
+      final chord. The sound is gone a little after three minutes.
+    source: analysis
+    checked: true
+- title: West End Blues
+  id: west-end-blues
+  file: 12 - west end blues.mp3
+  duration: 200.5
+  summary: 'Armstrong alone out of tempo, then five slow 12-bar blues choruses where one voice leads at a time:
+    his trumpet, Robinson''s trombone, clarinet and voice in turn, Hines alone, and the long high B-flat.'
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Armstrong's cadenza; the band's B♭+ pickup
+    source: analysis
+    checked: false
+  - id: form-blues
+    kind: chorus
+    start: 16.28
+    anchor: 16.28
+    anchorBy: downbeat
+    name: West End Blues (12-bar blues)
+    key: E♭
+    bars: 12
+    rows:
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    chords:
+    - E♭
+    - E♭
+    - E♭
+    - E♭7
+    - A♭9
+    - A♭7
+    - E♭
+    - E♭
+    - B♭7
+    - B♭7
+    - E♭ E♭7 C°7 A♭7
+    - E♭ E♭7 B♭7
+    chordsNote: From JAAH (n.d.), the same in choruses 1–3. Hines's chorus 4 has B♭7 in bar 2 and E♭7 in bar 3.
+      Chorus 5 holds E♭ in bar 11. Bars 11–12 carry the turnaround, two or more chords a bar.
+    source: analysis
+    checked: false
+  - id: form-tag
+    kind: rubato
+    start: 189.14
+    name: 'Closing tag: E♭7 – B♭7 – E♭, held chord and cymbal'
+    source: analysis
+    checked: false
+  sections:
+  - id: cadenza
+    start: 0.0
+    label: Cadenza
+    kind: sax
+    source: analysis
+    checked: false
+  - id: head
+    start: 16.28
+    label: Ensemble
+    kind: head
+    source: analysis
+    checked: false
+  - id: robinson
+    start: 50.92
+    label: Robinson
+    kind: sax
+    source: analysis
+    checked: false
+  - id: scat
+    start: 85.24
+    label: Strong and voice
+    kind: sax
+    source: analysis
+    checked: false
+  - id: hines
+    start: 120.24
+    label: Hines
+    kind: piano
+    source: analysis
+    checked: false
+  - id: last-chorus
+    start: 154.12
+    label: Ensemble, high B♭
+    kind: head
+    source: analysis
+    checked: false
+  - id: hines-interlude
+    start: 175.6
+    label: Hines
+    kind: piano
+    source: analysis
+    checked: false
+  - id: close
+    start: 183.18
+    label: Ensemble close
+    kind: head
+    approx: true
+    source: analysis
+    checked: false
+  notes:
+  - id: cadenza-note
+    t: 0.0
+    title: A record with no band yet
+    concepts:
+    - cadenza
+    - rubato
+    text: How does a record start with no band at all? Armstrong plays alone and out of tempo for about twelve seconds
+      (Gioia 2011, p. 62). His arpeggios climb to a high concert C, and a run tumbles down from it (Riccardi 2018).
+      Giddins calls the cadenza totally improvised (1998, p. 98); Riccardi thinks it too perfect to be wholly spontaneous
+      (2018).
+    source: literature
+    checked: false
+  - id: one-lead
+    t: 16.28
+    title: One lead, two helpers
+    concepts:
+    - collective-improvisation
+    - countermelody
+    - chorus
+    text: Is this the New Orleans tangle, three horns improvising at once? Not here. Armstrong carries the melody,
+      and the clarinet and trombone play lines that only support his lead (DeVeaux and Giddins 2009, pp. 27–28).
+      With the 1928 records that three-way ensemble all but disappeared (p. 148).
+    source: literature
+    checked: false
+  - id: first-b-flat
+    t: 45.0
+    title: Climbing to a high B-flat
+    concepts:
+    - chorus
+    - turnaround
+    text: Where does the first chorus go at its end? Armstrong's line, simple at the start, builds into rising triplet
+      arpeggios and lands on a high B-flat (Williams 1993, p. 59). It is the note he will hold in the last chorus.
+      Then he hands the next chorus to the trombone (Riccardi 2018).
+    source: literature
+    checked: false
+  - id: robinson-note
+    t: 50.92
+    title: Trombone over a light clatter
+    concepts:
+    - chorus
+    - rhythm-section
+    text: 'What keeps time behind the trombone? Robinson solos over a light, dry clatter: DeVeaux and Giddins hear
+      woodblocks (2009, p. 34), Riccardi hears Singleton''s hand cymbals (2018). From the second bar the beat settles
+      and holds steady for most of the chorus.'
+    source: literature
+    checked: false
+  - id: voice-answers
+    t: 85.24
+    title: The voice answers the clarinet
+    concepts:
+    - call-and-response
+    - scat
+    text: 'Who answers the clarinet? Strong plays each phrase low on the clarinet, and Armstrong answers it with
+      a wordless vocal (Riccardi 2018). They take turns rather than play over each other. Riccardi hesitates to
+      call it scat: the singing is sober, with no gravel and no laugh.'
+    source: literature
+    checked: false
+  - id: hines-alone
+    t: 120.24
+    title: Hines on his own
+    concepts:
+    - chorus
+    - rhythm-section
+    text: What happens when the band drops out? Banjo and drums stop and Hines plays the chorus alone (Riccardi
+      2018), the quietest chorus yet. Midway through, his right hand hammers a stuttering phrase in octaves, a trumpet-like
+      line (Gioia 2011, p. 62).
+    source: literature
+    checked: false
+  - id: held-b-flat
+    t: 154.12
+    title: One note for four bars
+    concepts:
+    - chorus
+    - vibrato
+    text: How long can one note last? Armstrong comes back on a high B-flat and holds it for four bars, about twelve
+      seconds (Riccardi 2018; Williams 1993, p. 59). Riccardi hears just enough vibrato on it, while clarinet and
+      trombone harmonize below (2018).
+    source: literature
+    checked: false
+  - id: falling-runs
+    t: 165.9
+    title: Then the runs fall
+    concepts:
+    - chorus
+    text: 'What comes after the long note? A burst of fast runs falling off an A-flat seventh chord: B-flat, A-flat,
+      G-flat, E-flat, four notes repeated five times in five beats (Riccardi 2018). Then he flicks up to a high
+      C for an instant and goes on.'
+    source: literature
+    checked: false
+  - id: hines-ending
+    t: 175.6
+    title: Hines takes the ending
+    concepts:
+    - coda
+    - rubato
+    text: Who leads into the close? The horns fall away and Hines plays alone, a falling chain of chords (Riccardi
+      2018). He remembered playing the first thing he could think of, a little figure he had played long before
+      (Riccardi 2018). DeVeaux and Giddins hear the coda start here, the piano out of tempo (2009, p. 34).
+    source: literature
+    checked: true
+  - id: close-note
+    t: 183.18
+    title: A slow last chord, one clop
+    concepts:
+    - coda
+    - ritardando
+    - tag
+    text: How does the record close? About here the horns return for a last melancholy phrase (Riccardi 2018), and
+      the tempo slows into the final chord. Hines held the chord, Armstrong nodded the downbeat, and Singleton's
+      hand cymbal ends it with one clop (Riccardi 2018).
+    source: literature
+    checked: true
+    approx: true

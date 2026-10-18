@@ -1,0 +1,567 @@
+title: Urban Bushmen
+artist: Art Ensemble of Chicago
+year: 1980
+dir: Art_Ensemble_Of_Chicago__1982__Urban_Bushmen
+status: draft
+blurb: 'A concert in Munich, 1980: five players, dozens of instruments, a march, a blues and long stretches of little
+  sounds.'
+personnel:
+- Lester Bowie — trumpet, bass drum, long horn, vocals
+- Joseph Jarman — saxophones from sopranino to bass, clarinets, bassoon, flutes, vibraphone, celeste, percussion,
+  vocals
+- Roscoe Mitchell — saxophones from soprano to bass, clarinet, flutes, glockenspiel, percussion, vocals
+- Malachi Favors Maghostut — bass, percussion, melodica, vocals
+- Famoudou Don Moye — drums, a large percussion set (balafon, talking drum, congas, timpani, gongs, bells), vocals
+recorded: May 5–6, 1980 · Amerika Haus, Munich · ECM 1211/12 (released 1982)
+intro: |
+  Two nights in Munich in May 1980 (Shipton 2010, p. 166), released by ECM as a double LP in 1982 (ECM Records 1982). Litweiler names it the best record of the quintet's range and of how its players interact (Litweiler 1984, pp. 184–185).
+
+  Each player doubles on many instruments (Shipton 2010, p. 166). The band popularized "little instruments": bells, whistles and drums (DeVeaux and Giddins 2009, p. 430). Much of the first half runs as one unbroken chain (Grillo 2011). Three pieces here come from the first half; Ancestral Meditation comes from the quieter second half (ECM Records 1982; Grillo 2011).
+tracks:
+- title: Promenade Cote Bamako I
+  id: promenade-cote-bamako-i
+  file: 01 - 01 - Promenade Cote Bamako I.mp3
+  duration: 251.6
+  summary: Little instruments with no steady beat for two minutes, then a drum groove that locks in, lets go and
+    locks again.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: little-instruments
+    start: 0.0
+    label: Little instruments
+    kind: drums
+    source: analysis
+    checked: false
+  - id: siren-calls
+    start: 42.0
+    label: Siren calls
+    kind: drums
+    source: analysis
+    checked: false
+  - id: long-tones
+    start: 51.0
+    label: Long tones
+    kind: sax
+    source: analysis
+    checked: false
+  - id: quiet-bells
+    start: 90.0
+    label: Quiet bells
+    kind: drums
+    source: analysis
+    checked: false
+  - id: groove-begins
+    start: 130.5
+    label: Groove begins
+    kind: drums
+    source: analysis
+    checked: false
+  - id: bass-joins
+    start: 142.0
+    label: Low drums join
+    kind: bass
+    source: analysis
+    checked: false
+  - id: looser-drums
+    start: 184.0
+    label: Looser drums
+    kind: drums
+    source: analysis
+    checked: false
+  - id: groove-returns
+    start: 212.0
+    label: Groove returns
+    kind: drums
+    source: analysis
+    checked: false
+  notes:
+  - id: little-instruments-note
+    t: 0.0
+    title: Small sounds, no beat
+    concepts:
+    - little-instruments
+    - collective-improvisation
+    - pulse
+    text: What holds the music together when nobody keeps time? Small struck, shaken and blown sounds overlap, and
+      no steady beat settles for two minutes. DeVeaux and Giddins write that Art Ensemble sets began with long,
+      meditative preludes of tinkling, shaking and hand drumming before the big instruments came in (DeVeaux and
+      Giddins 2009, p. 430).
+    source: analysis
+    checked: false
+  - id: quiet-bells-note
+    t: 90.0
+    title: Bells in the softest stretch
+    concepts:
+    - little-instruments
+    - dynamics
+    text: How quiet can the band get? The held tones stop, and the track drops to its softest point. Struck, bell-like
+      tones ring and fade about once a second, then a high, quiet shimmer takes over.
+    source: analysis
+    checked: false
+  - id: groove-locks
+    t: 130.5
+    title: A beat locks in
+    concepts:
+    - pulse
+    - dynamics
+    text: When does a steady beat arrive? About here a drum pattern locks in, near 167 beats a minute, the first
+      steady stretch on the track. Low drums or the bass join from about 2:24, and the music grows louder.
+    source: analysis
+    checked: true
+  - id: groove-returns-note
+    t: 194.0
+    title: The beat lets go, returns
+    concepts:
+    - pulse
+    text: Does the groove have to last? About here the beat comes loose, and for about 18 seconds no steady pulse
+      holds. From about 3:32 it locks again and holds to about 4:06. The track then leads on into Bush Magic; much
+      of the concert's first half moves as one unbroken chain (Grillo 2011).
+    source: analysis
+    checked: true
+- title: Bush Magic
+  id: bush-magic
+  file: 01 - 02 - Bush Magic.mp3
+  duration: 305.9
+  summary: 'Small sounds in a chain: a marimba-like opening, a high wind line, a bowed drone, then a plucked bass
+    that runs to the end.'
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: balafon
+    start: 0.0
+    label: Balafon
+    kind: drums
+    source: analysis
+    checked: false
+  - id: flute
+    start: 10.0
+    label: Flute
+    kind: sax
+    source: analysis
+    checked: false
+  - id: tuned-perc
+    start: 44.0
+    label: Tuned percussion
+    kind: drums
+    source: analysis
+    checked: false
+  - id: flute-2
+    start: 70.0
+    label: Flute
+    kind: sax
+    source: analysis
+    checked: false
+  - id: percussion
+    start: 130.0
+    label: Percussion
+    kind: drums
+    source: analysis
+    checked: false
+  - id: bowed-bass
+    start: 140.0
+    label: Bowed bass
+    kind: bass
+    approx: true
+    source: analysis
+    checked: false
+  - id: flute-high
+    start: 166.0
+    label: Flute high
+    kind: sax
+    source: analysis
+    checked: false
+  - id: pizz-bass
+    start: 194.0
+    label: Pizzicato bass
+    kind: bass
+    source: analysis
+    checked: false
+  notes:
+  - id: marimba-like-opening
+    t: 0.0
+    title: Struck wooden bars open
+    concepts:
+    - balafon
+    - little-instruments
+    text: What sound opens Bush Magic? A marimba-like sound of struck bars comes straight out of Promenade I. Shipton
+      hears a marimba that evokes the thumb pianos of West Africa (Shipton 2010, p. 167). The LP credits no marimba,
+      but lists a balafon among Moye's instruments (Discogs 1982).
+    source: literature
+    checked: false
+  - id: high-line-swells
+    t: 70.0
+    title: One high tone, then the peak
+    concepts:
+    - dynamics
+    text: Where does the piece swell? About here a high wind line holds one tone for about half a minute over the
+      percussion, and the music grows to its loudest point near 1:44. Quicker high figures follow until about 2:08.
+      Shipton hears a flute set against the tuned percussion (Shipton 2010, p. 167).
+    source: analysis
+    checked: true
+  - id: bowed-drone
+    t: 140.0
+    title: A bowed drone underneath
+    concepts:
+    - arco
+    - drone
+    text: What holds still under the music? Shipton writes that the bowed bass makes drones before Favors plucks
+      (Shipton 2010, p. 167), but the stems do not show where the drone starts. Above it, a flute climbs into its
+      highest register by about 2:46. Then the sound thins to a near-silent pause near 3:06.
+    source: literature
+    checked: true
+    approx: true
+  - id: pizzicato-to-the-end
+    t: 194.0
+    title: Plucked bass to the end
+    concepts:
+    - pizzicato
+    - collective-improvisation
+    text: Who takes over after the pause? Favors plucks a pizzicato line (Shipton 2010, p. 167), and the bass leads
+      from here to the end. From about 3:42, long held tones sound above it now and then; Shipton hears trumpet
+      in them and says they never take over. Drums and horns rejoin only near the close.
+    source: literature
+    checked: true
+- title: Urban Magic
+  id: urban-magic
+  file: 01 - 03 - Urban Magic.mp3
+  duration: 945.0
+  summary: Five players move together from a street march, through a beatless stretch and a fast run, to horns alone,
+    percussion alone, a brief slow groove, a sound sculpture and a fade.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: march
+    start: 0.0
+    label: March
+    kind: head
+    source: analysis
+    checked: false
+  - id: interlude
+    start: 82.0
+    label: Free interlude
+    kind: head
+    source: analysis
+    checked: false
+  - id: stroll
+    start: 225.0
+    label: Steady four
+    kind: head
+    source: analysis
+    checked: false
+  - id: bass-break
+    start: 252.0
+    label: Bass
+    kind: bass
+    source: analysis
+    checked: false
+  - id: walkway
+    start: 272.0
+    label: Ensemble
+    kind: head
+    approx: true
+    source: analysis
+    checked: false
+  - id: express
+    start: 298.0
+    label: Fast time
+    kind: head
+    source: analysis
+    checked: false
+  - id: horns-alone
+    start: 554.0
+    label: Horns alone
+    kind: sax
+    source: analysis
+    checked: false
+  - id: collective
+    start: 598.0
+    label: Collective
+    kind: head
+    source: analysis
+    checked: false
+  - id: percussion
+    start: 624.0
+    label: Percussion
+    kind: drums
+    source: analysis
+    checked: false
+  - id: groove
+    start: 671.0
+    label: Slow groove
+    kind: head
+    source: analysis
+    checked: false
+  - id: sculpture
+    start: 724.0
+    label: Sound sculpture
+    kind: head
+    source: analysis
+    checked: false
+  - id: coda
+    start: 886.0
+    label: Coda
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: street-march
+    t: 0.0
+    title: A street march
+    concepts:
+    - pulse
+    text: What does a street march sound like inside a free concert? From about 0:10 a steady beat holds near 125
+      to 130 bpm, until it loosens near 1:20. Cook names New Orleans marches among the styles these suites pass
+      through (Cook n.d.). The label titles this first part March (ECM 1982).
+    source: analysis
+    checked: true
+  - id: beat-dissolves
+    t: 82.0
+    title: The march lets go
+    concepts:
+    - pulse
+    - rubato
+    text: What is left when the march stops? About here the steady beat is gone within seconds, and only the drums
+      lane plays, very softly. Then sparse horn sounds drift over long gaps for more than two minutes, with one
+      loud horn-and-drums flare near 1:46. No tempo holds anywhere in this stretch.
+    source: analysis
+    checked: true
+  - id: steady-four
+    t: 225.0
+    title: The bass brings a beat back
+    concepts:
+    - pulse
+    - rhythm-section
+    text: Where does a shared beat come back from? About here the bass lane enters and a steady grid builds; by
+      3:56 the pulse is near steady. It holds only about ten seconds before it sags again near 4:06. From 4:12 the
+      bass lane plays almost alone, with drums only at times.
+    source: analysis
+    checked: true
+  - id: fast-time
+    t: 298.0
+    title: Fast time, held and loosened
+    concepts:
+    - pulse
+    - collective-improvisation
+    text: How fast can five players go and stay together? From about here horn, bass and drums drive at a fast tempo
+      for about four minutes. The beat locks hard at times (5:14–5:30, 7:30–7:36) and loosens at others (5:44–6:00,
+      6:36–7:26). Cook and Grillo both hear hard bop in this suite (Cook n.d.; Grillo 2011).
+    source: analysis
+    checked: true
+  - id: horns-step-back
+    t: 464.0
+    title: Bass and drums carry the speed
+    concepts:
+    - rhythm-section
+    - pulse
+    text: What carries the fast time when the horns step back? About here the horn lane goes quiet and the bass
+      lane leads, with drums, for about twenty seconds. When the horns come back near 8:04, the beat locks and stays
+      steady for almost half a minute.
+    source: analysis
+    checked: true
+    approx: true
+  - id: peak-then-horns
+    t: 530.0
+    title: The loudest mass, then horns alone
+    concepts:
+    - collective-improvisation
+    - dynamics
+    text: What does the loudest moment turn into? From about here horn, bass and drums play the loudest sustained
+      stretch of the track, and by 8:58 the fast beat breaks up into one mass of sound. Near 9:14 bass and drums
+      stop together, and the horn lane goes on alone, quietly, for about forty seconds. No source names who plays
+      here.
+    source: analysis
+    checked: true
+    approx: true
+  - id: percussion-alone
+    t: 624.0
+    title: Percussion holds the stage
+    concepts:
+    - dynamics
+    - pulse
+    text: 'Who keeps the music going when horns and bass stop? From about 10:26 only the drums lane is active, for
+      about three quarters of a minute, with no steady beat. Every member is credited with a drum or percussion
+      on this record, so the stems cannot say who plays (Discogs 1982). The band popularized "little instruments":
+      bells, whistles and drums (DeVeaux and Giddins 2009, p. 430).'
+    source: analysis
+    checked: true
+  - id: slow-groove
+    t: 671.0
+    title: Toward a dance beat
+    concepts:
+    - pulse
+    - rhythm-section
+    text: Can a free band fall into a dance beat? About here horn, bass and drums lanes come back together at a
+      loose tread. Near 11:38 bass and drums firm up near 100 bpm for a few seconds, though the pulse never quite
+      steadies. The band's concerts ran from extreme rubato to dance beats (DeVeaux and Giddins 2009, p. 430).
+    source: analysis
+    checked: true
+  - id: sound-sculpture
+    t: 724.0
+    title: Sound without beat or tune
+    concepts:
+    - dynamics
+    - pulse
+    text: What holds music together without a beat? From about here, for over two minutes, no tempo holds. Long
+      stretches of the horn lane alone alternate with loud bursts near 12:40 and 13:02. Cook names minimalist sound
+      sculptures among the textures of these suites (Cook n.d.).
+    source: analysis
+    checked: true
+  - id: last-outcry-fade
+    t: 886.0
+    title: One last outcry, then a fade
+    concepts:
+    - coda
+    - dynamics
+    text: How does a fifteen-minute suite end? After a quiet stretch of drums alone, a short loud burst from the
+      horn and bass lanes about here is the last peak. Then the sound thins to bass and drums and is silent by about
+      15:28.
+    source: analysis
+    checked: true
+- title: Ancestral Meditation
+  id: ancestral-meditation
+  file: 02 - 02 - Ancestral Meditation.mp3
+  duration: 416.9
+  summary: A struck stroke, gong or cymbal, fades into a low drone, and the horns rise and fall over it three times
+    with no beat at all, the last time in one late swell.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Ancestral Meditation
+    source: analysis
+    checked: false
+  sections:
+  - id: gong-drone
+    start: 0.0
+    label: Gong and drone
+    kind: bass
+    source: analysis
+    checked: false
+  - id: percussion
+    start: 48.0
+    label: Percussion
+    kind: drums
+    source: analysis
+    checked: false
+  - id: drone-returns
+    start: 64.0
+    label: Drone
+    kind: bass
+    source: analysis
+    checked: false
+  - id: horns-enter
+    start: 114.0
+    label: Horns
+    kind: sax
+    source: analysis
+    checked: false
+  - id: pitched-interlude
+    start: 236.0
+    label: Pitched sounds
+    kind: piano
+    source: analysis
+    checked: false
+  - id: horns-return
+    start: 260.0
+    label: Horns
+    kind: sax
+    source: analysis
+    checked: false
+  - id: quiet-drone
+    start: 294.0
+    label: Quiet drone
+    kind: bass
+    source: analysis
+    checked: false
+  - id: final-swell
+    start: 352.0
+    label: Final swell
+    kind: sax
+    source: analysis
+    checked: false
+  - id: bass-fade
+    start: 410.0
+    label: Bass fade
+    kind: bass
+    approx: true
+    source: analysis
+    checked: false
+  notes:
+  - id: stroke-and-drone
+    t: 0.0
+    title: A stroke, then a held tone
+    concepts:
+    - drone
+    - pulse
+    - collective-improvisation
+    text: What is left when the opening stroke dies away? A struck sound, a gong or a cymbal, rings for about fifteen
+      seconds while a low drone holds underneath. No beat comes in to take its place. ECM credits the piece to all
+      five members of the band (ECM 1982).
+    source: analysis
+    checked: false
+  - id: drone-steps-aside
+    t: 48.0
+    title: The drone steps aside
+    concepts:
+    - open-form
+    - drone
+    text: 'What happens when the drone stops? At 0:48 soft percussion takes over, quietly. Near 1:04 the low drone
+      comes back underneath. Nothing signals either change: the texture just turns.'
+    source: analysis
+    checked: false
+  - id: horns-rise
+    t: 114.0
+    title: The horns rise without a beat
+    concepts:
+    - dynamics
+    - rubato
+    text: When do the horns come in? About here they rise over the drone, and near 2:02 they are louder than anything
+      since the opening stroke. No beat runs under them. DeVeaux and Giddins place the band's rhythms on a range
+      from extreme rubato to dance beats (DeVeaux and Giddins 2009, p. 430); this stretch sits at the free end.
+    source: analysis
+    checked: true
+  - id: pitched-gap
+    t: 236.0
+    title: A pitched sound in the gap
+    concepts:
+    - open-form
+    - drone
+    text: What fills the space when the horns drop out? For about twenty seconds a pitched, struck or keyed sound
+      leads over the low drone. Then the horns come back, near 4:20.
+    source: analysis
+    checked: false
+  - id: quietest-drone
+    t: 294.0
+    title: The stillest stretch
+    concepts:
+    - drone
+    - dynamics
+    - pulse
+    text: How still can the piece get? From 4:54 the horns fall away and the low drone holds at the track's lowest
+      level for close to a minute. The analysis reads this as steady in places, but that is the drone holding, not
+      a beat.
+    source: analysis
+    checked: false
+  - id: final-swell-note
+    t: 352.0
+    title: One last swell, then the drone
+    concepts:
+    - dynamics
+    - drone
+    text: Where does the piece gather itself? The horns return over the drone and build in waves to a peak at about
+      6:36, the loudest point after the opening stroke. By about 6:50 only the low drone is left, fading out.
+    source: analysis
+    checked: false

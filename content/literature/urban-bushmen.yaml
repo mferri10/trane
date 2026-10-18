@@ -1,0 +1,489 @@
+# Excerpts about Urban Bushmen. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-18 (trane-a34).
+
+- id: jarman-cases
+  source: steinbeck-2017-folks
+  page: p. 219
+  quote: They arrive, we are amazed and holding our breath as the large travel cases open to reveal smaller cases
+    and yet smaller cases until the whole space is filled with cases.
+  why: 'Jarman''s liner notes for this album picture the set-up before a concert: cases opening into smaller cases.'
+
+- id: jarman-machine
+  source: steinbeck-2017-folks
+  page: p. 219
+  quote: Area by area the machine unfolds. A special made gong stand holds gongs of various sizes from ten to forty
+    inches in diameter, bells are hung from inverted racks that look like sculptured icons in motion
+  why: 'Jarman''s liner notes describe the stage set-up: a gong stand, gongs of many sizes, bells on racks.'
+
+- id: jarman-sound-object
+  source: steinbeck-2017-folks
+  page: p. 219
+  quote: The space is TRANSFORMED into a semi-circle of gold, bronze, brass, silver, and copper, a beautiful shining
+    sound object waiting to tone the infinite sound of the ART ENSEMBLE OF CHICAGO. Finally a huge bass drum is
+    placed in the center of the semi-circle, the machine is ready.
+  why: The liner notes picture the stage as a single sound object with a bass drum at its centre.
+
+- id: jarman-ancient-future
+  source: steinbeck-2008-area
+  page: p. 397
+  quote: They arrive, without name nor form but as the personators of GREAT BLACK MUSIC— ANCIENT TO THE FUTURE;
+    as it ﬂows from the then to now, the beginningless beginning to the endless end
+  why: 'Jarman''s liner poem: the band arrives as personators of Great Black Music—Ancient to the Future.'
+
+- id: steinbeck-networks
+  source: steinbeck-2008-area
+  page: p. 399
+  quote: Group improvisation is at the core of Art Ensemble perfor- mances, which I analyze as networks of spontaneous,
+    collective interactions.
+  why: 'Steinbeck puts group improvisation at the core of the band''s concerts: networks of collective interactions.'
+  concepts:
+  - collective-improvisation
+
+- id: mitchell-collective
+  source: steinbeck-2008-area
+  page: p. 410
+  quote: In Mitchell’s succinct formulation, “Collective improvisation and composition is at the fore of the Art
+    Ensemble”
+  why: Mitchell names collective improvisation and composition together as the band's first concern.
+  concepts:
+  - collective-improvisation
+
+- id: lewis-suites
+  source: steinbeck-2008-area
+  page: pp. 404–405
+  quote: These suites would be made from several pieces, with ... connective tissue in the form of transitional
+    music. These transitions were consid- ered crucial
+  why: Lewis explains how AACM concerts joined pieces into suites with transitional music between them.
+  concepts:
+  - interlude
+  - open-form
+
+- id: jost-group-music
+  source: jost-1974-freejazz
+  page: p. 168
+  quote: the music of the Chicagoans is first and foremost group music in which the main emphasis is on collective
+    interaction, with less importance given to the solo playing.
+  why: 'Jost on the Chicago players: the group comes first, the solo second.'
+  concepts:
+  - collective-improvisation
+
+- id: jost-sound-rhythm-melody
+  source: jost-1974-freejazz
+  page: p. 169
+  quote: static sound surfaces produced by long sustained tones and the undifferentiated clanking and jingling of
+    percussion lead to rhythmically accentuated collective improvisations on the energy-sound principle, from which
+    a solo (usually melodic as opposed to energetic) later proceeds.
+  why: 'Jost''s plan of early Chicago pieces: sound surface, then rhythmic collective, then melodic solo.'
+  concepts:
+  - collective-improvisation
+  - drone
+  - open-form
+
+- id: jost-density
+  source: jost-1974-freejazz
+  page: p. 177
+  quote: What creates the impression of intensity and enhancement is not decibels, but density and drive.
+  why: Jost hears the band's intensity in density and drive, not in loudness.
+  concepts:
+  - dynamics
+
+- id: jost-pedal-rests
+  source: jost-1974-freejazz
+  page: p. 178
+  quote: Two important creative means employed in these long processes of development are pedal points and rests.
+  why: Jost names pedal points and rests as key means in long, slow pieces like People in Sorrow.
+  concepts:
+  - drone
+
+- id: litweiler-1982-ensemble
+  source: litweiler-1982-adventures
+  page: p. 19
+  quote: improvisers with each individual not only self-aware but fully responsive to his mates with a range of
+    styles and repertoire from the earliest kinds of jazz to their most original free space compositions.
+  why: Litweiler, writing when the album came out, on the band's range from earliest jazz to free pieces.
+  concepts:
+  - collective-improvisation
+
+- id: steinbeck-jackson-neworleans
+  source: steinbeck-2017-folks
+  page: p. 89
+  quote: In the next section of the performance, beginning at 3:04, the musicians play a collectively improvised
+    rendition of the main theme in the New Orleans style. Bowie and Jarman collaborate on a contrapuntal melody,
+    supported by Favors’s two-beat slap-bass groove.
+  why: On A Jackson in Your House (1969) the band plays the theme New Orleans style over two-beat slap bass.
+  concepts:
+  - collective-improvisation
+  - two-beat
+
+- id: steinbeck-march-neworleans
+  source: steinbeck-2017-folks
+  page: p. 85
+  quote: The main theme is a march melody, or perhaps a concert overture, but the percussion pattern belongs to
+    turn-of-the-century New Orleans.
+  why: In A Jackson in Your House (1969) Steinbeck hears a march theme over early New Orleans percussion.
+  concepts:
+  - two-beat
+
+- id: steinbeck-no-meter
+  source: steinbeck-2017-folks
+  page: p. 99
+  quote: Suddenly, there is no regular meter or tempo; each musician determines his own pacing independently of
+    the others.
+  why: In Get in Line (A Jackson in Your House, 1969) the march breaks up; each player keeps his own pace.
+  concepts:
+  - pulse
+  - collective-improvisation
+
+- id: jost-dixieland
+  source: jost-1974-freejazz
+  page: p. 179
+  quote: Later comes a Dixieland piece with slapped bass and a clarinet whose syncopated phrasing is insistently
+    corny.
+  why: Jost notes a Dixieland episode, slapped bass and corny clarinet, in A Jackson in Your House.
+  concepts:
+  - two-beat
+
+- id: cook-marches
+  source: cook-nd-urbanbushmen
+  page: AllMusic review
+  quote: the group effectively blurs the lines between jazz and free jazz, deftly working through New Orleans' marches,
+    turbulent hard bop, highlife/reggae rhythms, and minimalist sound sculptures
+  why: AllMusic lists New Orleans marches, hard bop and sound sculptures in this album's suites.
+
+- id: palmer-range
+  source: palmer-1982-witchery
+  quote: The group has always been proud of its broad musical range, which encompasses free-form gambits, mainstream
+    swinging, polyrhythmic percussion pieces, deftly satirical rock and Dixieland, and other idioms that are not
+    so easy to categorize.
+  why: The New York Times review of 1982 names Dixieland among the band's idioms.
+
+- id: swenson-bowie-parades
+  source: swenson-1999-rolling
+  page: p. 85
+  quote: The Art Ensemble's motto is "Great black music, ancient to the future," and Bowie selects from that spectrum
+    the forms most reflective ofritual-Third World ceremonial music, gospel hymns, gutbucket blues, New Orleans
+    brass parades and rhythm& blues dances.
+  why: The motto, and New Orleans brass parades among Bowie's ritual forms.
+
+- id: litweiler-bowie-heir
+  source: litweiler-1984-freedom
+  page: p. 185
+  quote: Lester Bowie is an ornery heir to the New Orleans trum- peters who came to his home city, St. Louis, on
+    the riverboats of legend, for he reintroduced into the jazz mainstream their range of sensitive expression.
+  why: Litweiler hears the early New Orleans trumpeters in Bowie's playing.
+
+- id: palmer-bowie-mule
+  source: palmer-1978-bowie
+  quote: Most of the sounds are rooted in the mule and chicken imitations of the earliest New Orleans trumpeters,
+    and often his use of them seems barbed or mordant.
+  why: Palmer roots Bowie's slurs, groans and squeals in the animal imitations of the first New Orleans trumpeters.
+  concepts:
+  - vocal-tone
+
+- id: palmer-bowie-collective
+  source: palmer-1978-bowie
+  quote: On most of them the improvisation is collective, but on every one his trumpet cuts through, talking animatedly,
+    pushing aggressively in between squabbling saxophonists, sounding a clarion call above the fray.
+  why: Palmer on Bowie's trumpet cutting through the Art Ensemble's collective playing.
+  concepts:
+  - collective-improvisation
+  - vocal-tone
+
+- id: bowie-armstrong-star
+  source: jazzweekly-nd-bowie
+  quote: jazz music was considered the star and I wanted to be a trumpet player like Louis Armstrong.
+  why: Bowie says he wanted to be a trumpet player like Armstrong.
+
+- id: bowie-armstrong-africa
+  source: panken-2020-bowie
+  page: WKCR, 25 February 1998
+  quote: We were experimenting with all the music of Armstrong and Dizzy Gillespie, but at the same time we were
+    infusing the music of Africa and India.
+  why: Bowie puts Armstrong and African music side by side in the band's work.
+
+- id: bowie-free-anything
+  source: panken-2020-bowie
+  page: WKCR, 25 February 1998
+  quote: When we thought of free jazz, it meant we were free to play anything we felt like playing. So therefore,
+    we were able to mix tempos, to mix timbre, to mix everything.
+  why: For Bowie, free meant free to play any form, mixing tempos and timbres.
+  concepts:
+  - open-form
+
+- id: steinbeck-hot-five-clone
+  source: steinbeck-2017-folks
+  page: p. 40
+  quote: With an instrumentation of trumpet, alto saxophone, piano, sousaphone, and drums, the group seemed more
+    like a clone of Louis Armstrong’s late 1920s Hot Five than a modern jazz ensemble. “It was just a real weird-looking
+    band,” Bowie explained.
+  why: Bowie's teenage band in St. Louis looked like Armstrong's Hot Five.
+
+- id: bowie-cornet-band
+  source: panken-2011-bowie
+  page: WKCR, 1995
+  quote: We had a brass band called the Bartonsville Cornet Band, which was founded in 1911. The group was formed
+    by my father’s father, my grandfather.
+  why: Bowie's family played in a brass band founded by his grandfather.
+
+- id: bowie-rebellion
+  source: steinbeck-2017-folks
+  page: p. 232
+  quote: members of the Art Ensemble were “traditionalists in [a] sense,” according to Bowie, because “rebellion
+    is the actual tradition of jazz.”
+  why: Bowie calls the band traditionalists because rebellion is jazz's tradition.
+
+- id: steinbeck-motto-origin
+  source: steinbeck-2017-folks
+  page: p. 223
+  quote: The members of the Art Ensemble took up this project in earnest after moving to France in 1969, when they
+    adopted Great Black Music as the band’s slogan (later adding Ancient to the Future, a phrase invented by Favors).
+  why: Favors invented the phrase Ancient to the Future.
+
+- id: jarman-dixie
+  source: steinbeck-2017-folks
+  page: p. 225
+  quote: As Jarman affirmed, “Rhythm and blues; rock and roll; spirituals; swing; Dixie; reggae; bebop; funk— all
+    these things are available to us as practitioners of Great Black Music.”
+  why: Jarman lists Dixie with funk and bebop as material for the band.
+
+- id: bowie-interpret-everything
+  source: steinbeck-2017-folks
+  page: p. 225
+  quote: “We can be free,” Bowie reasoned, “to interpret everything that’s ever been played, [and] things that have
+    never been played.”
+  why: 'Bowie on the motto: everything played before, and things never played.'
+
+- id: steinbeck-three-views
+  source: steinbeck-2017-folks
+  page: p. 225
+  quote: Great Black Music was at once a pan-African theory of culture, an expression of diasporic consciousness,
+    and a radical declaration that black music could be whatever the Art Ensemble wanted it to be.
+  why: Steinbeck gives three meanings of the slogan Great Black Music.
+
+- id: favors-masks
+  source: steinbeck-2017-folks
+  page: p. 227
+  quote: “It’s a tradition in my ancestry,” Favors stated. “[W]henever an event took place in Africa they masked
+    up, and in sort of a spiritual vein.”
+  why: Favors explains face paint as an African ritual practice.
+
+- id: jarman-masks
+  source: steinbeck-2017-folks
+  page: p. 227
+  quote: We use face paint, for example, not as war paint but in place of masks, which are used in cultures of every
+    ethnicity to subjugate the personality of the performer so he can more easily become a representative to the
+    community.
+  why: Jarman explains face paint as a mask that hides the person behind the role.
+
+- id: jarman-spectrum
+  source: steinbeck-2017-folks
+  page: p. 227
+  quote: '[I]f you look at the spectrum, we were representing history, from the “Ancient to the Future.” And that
+    slogan came from that realization. Malachi always represents the oldest entity because he would always wear
+    these long full flowing robes.'
+  why: Jarman explains the five costumes as a line from ancient to future.
+
+- id: steinbeck-case-colors
+  source: steinbeck-2017-folks
+  page: p. 218
+  quote: Each musician’s cases were painted a different color— black for Bowie, blue for Jarman, green for Mitchell,
+    “sun percussion” yellow for Moye, and red for Favors.
+  why: The five colours of cases in Jarman's liner notes belong to the five players.
+
+- id: favors-little-instruments
+  source: steinbeck-2008-area
+  page: p. 418
+  quote: I brought a bunch of [these little percussions] to one of our concerts, and Roscoe’s ﬁrst reaction was
+    ‘What are you going to do with those?’ I just said, ‘Play them, ’ and we’ve had the little instruments ever
+    since.
+  why: Favors on how the little instruments came into the band.
+
+- id: favors-african-ballet
+  source: panken-2011-bowie
+  page: WKCR, 22 November 1994
+  quote: Well, I think I started from an African influence. As I told you, I saw this African ballet, and I just
+    felt that this music belonged in Jazz, in so-called Jazz.
+  why: Favors traces the little instruments to an African ballet he saw.
+
+- id: jarman-specific-sounds
+  source: steinbeck-2008-area
+  page: p. 419
+  quote: They were looking for speciﬁc sounds to express the music that was ﬂowing through their consciousness.
+    And that sound could be a bowl, a table, a piece of wood; whatever it took.
+  why: Jarman explains why the band carried so many instruments.
+
+- id: moye-colors
+  source: steinbeck-2008-area
+  page: p. 419
+  quote: The reason why we went to all of this trouble is that now we’ve got all of these sounds there all of the
+    time. We can move in and out of different situations and color them the way we want to.
+  why: 'Moye: with every instrument on stage, the band can recolour any passage.'
+
+- id: deveaux-preludes
+  source: deveaux-2009-jazz
+  page: p. 430
+  quote: Hundreds of these little instruments, enough to cover the stage, generated a uniquely tintinnabulating
+    suspense as the group focused on long meditative preludes of tinkling, shaking, and hand drumming before turning
+    to the “big” instruments.
+  why: 'DeVeaux: AEC concerts focused on long preludes of little instruments before turning to the big instruments.'
+
+- id: deveaux-stream
+  source: deveaux-2009-jazz
+  page: p. 430
+  quote: Concerts unfolded in an unbroken stream-of-consciousness, climaxing with a hard-swinging number or blues.
+  why: AEC concerts ran without breaks and ended on a swinging number or blues.
+  concepts:
+  - open-form
+
+- id: deveaux-motto-rubato
+  source: deveaux-2009-jazz
+  page: p. 430
+  quote: 'bannered its music with the motto “Great Black Music: From the Ancient to the Future,” and invariably
+    fused elements of free improvisation, notated compositions, and a variety of rhythms, from extreme rubato to
+    modern dance beats.'
+  why: The motto, and a mix of free and written music, from rubato to dance beats.
+  concepts:
+  - rubato
+
+- id: shipton-silence
+  source: shipton-2010-smithsonian
+  page: p. 166
+  quote: “Fifty percent of music,” says the saxophonist Roscoe Mitchell, “is silence” (2000).
+  why: Shipton opens his note on Bush Magic with Mitchell on silence.
+  track: bush-magic
+  concepts:
+  - dynamics
+
+- id: shipton-small-sounds
+  source: shipton-2010-smithsonian
+  page: p. 167
+  quote: The very small sounds of tinkling bells, scrapers, shakers, unusual cymbals, and—as graphi -cally demonstrated
+    here—tuned percussion such as xylophones and marimbas cre -ated quiet, unusual timbres
+  why: Shipton points to the small tuned percussion sounds on Bush Magic.
+  track: bush-magic
+
+- id: shipton-marimba
+  source: shipton-2010-smithsonian
+  page: p. 167
+  quote: Listen here for the way the marimba in the opening section evokes the lamellophones or “thumb pianos” of
+    West Africa and the subse -quent tuned percussion (offset by Joseph Jarman’s flute) echoes African drumming.
+  why: Listen for the marimba at the start, then tuned percussion and Jarman's flute.
+  track: bush-magic
+
+- id: shipton-arco-pizz
+  source: shipton-2010-smithsonian
+  page: p. 167
+  quote: The bowed bass creates drones before Favors plucks a more conventional pizzicato bass line, and the flute
+    ventures into its highest register before a pause that ushers in long trumpet tones. But these never dominate.
+  why: Favors's bowed drone turns into a plucked line; a pause brings long trumpet tones.
+  track: bush-magic
+  concepts:
+  - arco
+  - drone
+  - pizzicato
+
+- id: shipton-afrocentric
+  source: shipton-2010-smithsonian
+  page: p. 167
+  quote: the album from which this track comes, Urban Bushmen, is one of the most consciously Afrocentric discs
+    from its long recording career.
+  why: Shipton calls Urban Bushmen one of the band's most Afrocentric records.
+
+- id: steinbeck-promenade-lead
+  source: steinbeck-2017-folks
+  page: p. 241
+  quote: In performances of “Promenade,” Moye acts as the lead drummer, responsible for initiating the piece and
+    directing his bandmates as they play their parts.
+  why: 'Steinbeck, on the band''s performances of Promenade: Moye leads, starting the piece and directing the others.'
+  track: promenade-cote-bamako-i
+
+- id: steinbeck-promenade-mandinka
+  source: steinbeck-2017-folks
+  page: p. 243
+  quote: Pan drums (and Favors’s African log drum) are the only instruments played during “Promenade,” which is
+    written in the style of a Mandinka percussion piece, as suggested by the composition’s subtitle, “Coté Bamako.”
+  why: Steinbeck describes Promenade as a Mandinka-style piece played only on pan drums and log drum.
+  track: promenade-cote-bamako-i
+
+- id: steinbeck-promenade-parts
+  source: steinbeck-2017-folks
+  page: p. 244
+  quote: 'It includes the essential elements of three parts assigned to his bandmates: Bowie’s eighth-note pulse,
+    Jarman’s short-long rhythmic figure, and Favors’s sixteenth-note triplets.'
+  why: In the 1981 Jazz Showcase video, Moye's cue rhythm combines the parts of Bowie, Jarman and Favors.
+  track: promenade-cote-bamako-i
+  concepts:
+  - ostinato
+  - pulse
+
+- id: cook-interjections
+  source: cook-nd-urbanbushmen
+  page: AllMusic review
+  quote: drummer Don Moye and bassist Malachi Favors expand the sound with an array of percussion effects and humorous
+    interjections (sirens, car horns, megaphone rants).
+  why: Listen for sirens, car horns and a megaphone in the rhythm section.
+
+- id: grillo-urban-magic
+  source: ecmreviews-2011-urbanbushmen
+  quote: With requisite edginess, Bowie contrasts piercing cries and caramel echoes as megaphone-enhanced incantations
+    gnaw at the shadows. These postulations tighten into some sweltering hard bop from Don Moye and Jarman, all
+    the while offset by a mousy squeak toy and Bowie’s raw acrobatics.
+  why: 'Grillo on Urban Magic: Bowie''s megaphone incantations tighten into hard bop, with a squeak toy throughout.'
+  track: urban-magic
+
+- id: grillo-ancestral
+  source: ecmreviews-2011-urbanbushmen
+  quote: Though the weighty darkness of “Ancestral Meditation” and the snail-crawl of “Uncle,” the music develops
+    like slow, studied breathing.
+  why: Grillo on the slow, dark pace of Ancestral Meditation.
+  track: ancestral-meditation
+
+- id: palmer-heart-darkness
+  source: ecm-1982-ad
+  page: p. 28
+  quote: A phantasmagorical expedition into the heart of darkness— a trip worth taking, but not a trip to be taken
+    lightly
+  why: ECM's 1982 advertisement quotes the New York Times on this album.
+
+- id: palmer-routines
+  source: palmer-1982-witchery
+  quote: Their improvisational gambits began to harden into routines - the mysterious-bells-and-gongs routine, the
+    honking-saxophone-free-for-all routine, the jazzquintet-as-percussion-orchestra routine, and so on.
+  why: 'Palmer''s 1982 complaint: the band''s improvising habits had become routines.'
+
+- id: palmer-magic
+  source: palmer-1982-witchery
+  quote: If beginning a performance with a blank slate invites cliches, it also leaves plenty of room for surprises.
+    And where there are surprises, there is a potential for magic.
+  why: 'Palmer: starting from nothing risks cliché but leaves room for surprise.'
+  concepts:
+  - open-form
+
+- id: litweiler-best-document
+  source: litweiler-1984-freedom
+  page: pp. 184–185
+  quote: among which Urban Bushmen, a two-LP concert, is ... the best document of the rich diversity and interaction
+    it can achieve.
+  why: Litweiler calls this album the band's best record of diversity and interaction.
+  concepts:
+  - collective-improvisation
+
+- id: penguin-best
+  source: cook-2008-penguin
+  page: p. 47
+  quote: so Urban Bushmen, though robbed ... of the group’s theatrical appeal, is their best record for years.
+  why: The Penguin Guide calls this their best record for years, without the theatre.
+
+- id: swenson-talking-percussion
+  source: swenson-1999-rolling
+  page: p. 37
+  quote: Urban Bushmen, a live recording from 1980, presents the Art Ensemble at its best, developing a vision that
+    ties African talking percussion directly to free jazz.
+  why: 'The Rolling Stone guide: African percussion tied directly to free jazz.'
+
+- id: gioia-live
+  source: gioia-2011-history
+  page: p. 361
+  quote: may stop short of documenting the total experience of the Art Ensemble in performance, but they still manage
+    to convey the band’s vitality and unpredictability, as well as its kaleidoscopic range.
+  why: 'Gioia on the live albums, this one included: they miss the visual show.'
