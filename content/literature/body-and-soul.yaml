@@ -1,0 +1,836 @@
+# Excerpts about Coleman Hawkins's Body and Soul. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-18 (trane-a35).
+
+- id: body-and-soul-dexter-1940-exhibitionistic
+  source: downbeat-1940-0801
+  page: Down Beat, 1 Aug 1940
+  quote: Those who were untouched by his inasterful, albeit exhibitionistic work on Body and Soul can no longer deny that
+    Hawk’s tenor, if not the greatest, is definitely as good as any other saxist's work of today.
+  why: A 1940 reviewer calls the record masterful but showy, and says it should now win over even listeners it left cold.
+  track: body-and-soul
+
+- id: body-and-soul-downbeat-1940-fifth-bar
+  source: downbeat-1940-1101
+  page: '6'
+  quote: Hawkins' great choruses on Body and Soul were the work of a marvelous instrumental virtuoso. But somewhere along—about
+    the fifth or sixth bar they ceased to be hot solos
+  why: A 1940 critic hears the choruses turn from hot jazz into virtuoso display after five or six bars.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+  - chorus
+
+- id: body-and-soul-esquire-1945-tally
+  source: esquire-1945-jazzbook
+  quote: 'COLEMAN HAWKINS: Body and Soul 3; The Man I Love 2; My Blue Heaven, Honeysuckle Rose (All Stars) one each.'
+  why: In 1945, three critics put Body and Soul among their ten favorite records.
+  track: body-and-soul
+
+- id: body-and-soul-levin-1950-washed-up
+  source: levin-1950-hawkins
+  page: Down Beat, 20 Oct 1950, p. 2
+  quote: Returned to the States in 1939 amidst rumors that he was through, old, washed up as a tenor saxman—promptly blew
+    Body and Soul on his first record date here and influenced a whole new generation of tenor men.
+  why: The record answered the talk that Hawkins was finished when he came back from Europe.
+  track: body-and-soul
+
+- id: body-and-soul-levin-1950-floating
+  source: levin-1950-hawkins
+  page: Down Beat, 20 Oct 1950
+  quote: This curious, rolling, arpeggiolike attack of Hawkins enabled him to make a record like Body and Soul ... at a slow
+    tempo, but with a floating quality that will not be quelled or held down.
+  why: 'It names what to listen for: broken-chord runs that keep moving over a slow ballad tempo.'
+  track: body-and-soul
+  concepts:
+  - ballad
+
+- id: body-and-soul-ventura-1950
+  source: levin-1950-hawkins
+  page: Down Beat, 20 Oct 1950
+  quote: He was so far ahead of everything when he cut Body and Soul. ... He should maintain the flavor of Body and Soul.
+  why: In 1950 the tenor player Charlie Ventura still heard the 1939 record as ahead of its time.
+  track: body-and-soul
+
+- id: body-and-soul-jacquet-1950-herschel
+  source: levin-1950-hawkins
+  page: Down Beat, 20 Oct 1950
+  quote: Body and Soul was his greatest record. The way I understand it, Herschel Evans, who was my great inspiration, was
+    the cause of Hawk’s making that record. Herschel had just made Blue and Sentimental with Basie. Hawk heard it and went
+    right out and made Body and Soul.
+  why: Illinois Jacquet passes on a musicians' story that Herschel Evans's ballad with Basie led to the record.
+  track: body-and-soul
+  concepts:
+  - ballad
+
+- id: body-and-soul-hawkins-never-thought
+  source: wilson-1969-obituary
+  quote: I never thought of 'Body and Soul' seriously as being anything big for me
+  why: Hawkins himself did not think the record was special.
+  track: body-and-soul
+
+- id: body-and-soul-hawkins-encore-kellys
+  source: wilson-1969-obituary
+  quote: I'd used it occasionally as an encore, something to get off the stage with. ... sometimes at night, after a couple
+    of quarts of scotch, very late, I'd sit down and kill time and play about 10 choruses on it, and then the boys would come
+    in and play harmony notes in the background while I finished it up. That's all there was to it.
+  why: 'Hawkins tells where the record came from: late-night choruses on a tune he played as an encore.'
+  track: body-and-soul
+  concepts:
+  - chorus
+
+- id: body-and-soul-wilson-1969-every-appearance
+  source: wilson-1969-obituary
+  quote: It became such a hit that he had to play it at almost every appearance for the next 15 years.
+  why: 'The hit followed Hawkins: he had to play it at almost every appearance for fifteen years.'
+  track: body-and-soul
+
+- id: body-and-soul-wilson-1969-grace-strength
+  source: wilson-1969-obituary
+  quote: In 1939 he made a recording of "Body and Soul" that still stands as a classic model of welding grace and strength
+    in a jazz ballad.
+  why: The Times obituary puts the 1939 record forward as the model jazz ballad.
+  track: body-and-soul
+  concepts:
+  - ballad
+
+- id: body-and-soul-hawkins-who-wants
+  source: levy-2022-colossus
+  page: ch. 1, n. 22 (from Hawkins, A Documentary, Riverside 1956)
+  quote: When recording supervisor Leonard Joy asked him to record it, Hawk replied, “We don’t even have an arrangement on
+    it. Who wants to hear that!” The band made one take, and he “didn’t even bother to listen to it afterwards.”
+  why: 'One take, no arrangement, and Hawkins did not even listen back: he expected nothing of it.'
+  track: body-and-soul
+
+- id: body-and-soul-hawkins-only-changes
+  source: levy-2022-colossus
+  page: notes, ch. 1, n. 22 (from Hawkins, A Documentary, Riverside 1956)
+  quote: “They just weren’t making these changes in ‘Body and Soul’—the only changes to make in ‘Body and Soul,’” Hawkins
+    said. “What I mean is, that is Body and Soul, actually.”
+  why: Hawkins says the chord changes he played were the only right ones, and that they are the tune itself.
+  track: body-and-soul
+  concepts:
+  - changes
+  - thematic-improvisation
+
+- id: body-and-soul-hawkins-thought-nothing
+  source: levy-2022-colossus
+  page: notes, ch. 1, n. 22 (from Hawkins, A Documentary, Riverside 1956)
+  quote: “It actually sounded good, you know, and I was surprised,” he said. “That was the best number of the date, and that’s
+    the one that I thought was nothing!”
+  why: 'Hawkins was surprised the record sounded good: it was the side he had thought was nothing.'
+  track: body-and-soul
+
+- id: body-and-soul-rollins-jukebox
+  source: rollins-2011-smithsonian
+  page: 19–20
+  quote: Body and Soul you could hear on any street corner in Harlem, ... from any uh bar on the jukebox–Body and Soul. See,
+    and Body and Soul was saxophone-played.
+  why: Rollins remembers a saxophone solo, not a singer, playing on every Harlem jukebox.
+  track: body-and-soul
+
+- id: body-and-soul-rollins-monk-melody
+  source: rollins-2011-smithsonian
+  page: '20'
+  quote: Monk used to ask Coleman Hawkins, “Man, how did you make a hit with, with Body and Soul, and you didn’t play the
+    melody? How did that, you know, you never played the melody, and you did all this stuff.”
+  why: Monk asked how a solo that leaves the melody could become a hit.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+
+- id: body-and-soul-rollins-no-melody
+  source: rollins-2011-smithsonian
+  page: '21'
+  quote: How did you make a solo that got everyone’s attention, and you were playing all this advanced music? [laughing] All
+    this stuff, and there was no melody. There was no words. Just this really saxophone virtuoso, you know, playing.
+  why: Rollins still finds it a puzzle that a solo with no melody and no words became a hit.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+
+- id: body-and-soul-carter-unsurpassed
+  source: carter-1992-smithsonian
+  page: '98'
+  quote: I hear Body and Soul more on trumpet than on alto, and I guess one thing that gets into my alto, playing that particular
+    song, was being so familiar with Coleman Hawkins’ Body and Soul, you know, which I think that’s a solo which has not yet
+    been surpassed.
+  why: Benny Carter says knowing the Hawkins solo gets into his own alto version, and calls it still unsurpassed.
+  track: body-and-soul
+
+- id: body-and-soul-weston-note-for-note
+  source: weston-1978-coda
+  page: '6'
+  quote: when I heard Body And Soul-for me it's one of the greatest works of music of any kind, from any era; I loved it so
+    much that when I first heard it I played it note for note on the piano, Coleman Hawkins' solo on Body And Soul.
+  why: Randy Weston, a pianist, learned the saxophone solo note for note.
+  track: body-and-soul
+
+- id: body-and-soul-taylor-never-learned
+  source: taylor-1999-panken
+  quote: When I worked with Coleman Hawkins, I knew the solo in “Body and Soul,” and he didn’t — because he never learned
+    that solo. It was an improvisation.
+  why: Billy Taylor says he knew the recorded solo and Hawkins did not, because it had been an improvisation.
+  track: body-and-soul
+
+- id: body-and-soul-taylor-never-play
+  source: taylor-1999-panken
+  quote: He would never play that solo. People would come in every night and ask for it. He’d play “Body and Soul” but he’d
+    never play that solo.
+  why: Hawkins kept playing the tune but never the recorded solo, though people asked for it every night.
+  track: body-and-soul
+
+- id: body-and-soul-mance-hum-along
+  source: mance-1991-wkcr
+  quote: He played pretty much the solo he did on the record, yeah. Because people… The solo was as famous as the tune, because
+    people could hum that solo along with him.
+  why: 'Junior Mance remembers the opposite of Taylor: the solo became a second tune that listeners hummed.'
+  track: body-and-soul
+
+- id: body-and-soul-hodeir-1959-best-seller
+  source: hodeir-1959-popularity
+  page: '41'
+  quote: Coleman Hawkins' Body and Soul was even a best-seller.
+  why: Hodeir names it as a time when art and sales went together.
+  track: body-and-soul
+
+- id: body-and-soul-katz-1961-new-theme
+  source: hentoff-1961-jazz
+  page: '181'
+  quote: the emphasis was placed on replacing the melody or theme with an entirely new theme (and even that was disposed of
+    after the first chorus) and the harmonic structure of the piece dictated almost exclusively what followed. ... Coleman
+    Hawkins’ 1939 recording of Body and Soul is one of the first examples of this practice.
+  why: The pianist Dick Katz names the record as an early case of the chords, not the melody, driving the solo.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+  - changes
+  - chorus
+
+- id: body-and-soul-jazzjournal-1957-benchmark
+  source: jazzjournal-1957-05
+  quote: “Body and Soul” is fine—but I'll take the Hawkins version any time!
+  why: A 1957 reviewer of Stan Getz's version still prefers the Hawkins record.
+
+- id: schuller-1989-swing-bow
+  source: schuller-1989-swing
+  page: p. 441
+  quote: Starting modestly with a respectful bow to Johnny Green’s original melody, Hawkins gradually moves away from it
+  why: 'Names the stop''s thread: the melody is a starting point that Hawkins leaves behind.'
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+
+- id: schuller-1989-swing-midchorus
+  source: schuller-1989-swing
+  page: p. 441
+  quote: By the middle of the first chorus he is entirely on his own musical cognizance, using only the underlying harmonies
+    as a feeder for his musical inspiration.
+  why: Schuller puts the full break from the melody at mid-chorus, after which only the chords guide the line.
+  track: body-and-soul
+  concepts:
+  - changes
+  - chorus
+
+- id: schuller-1989-swing-64bar
+  source: schuller-1989-swing
+  page: p. 441
+  quote: The performance pulled together in one majestic 64-bar improvisation the various strands of Hawkins’s previous stylistic
+    explorations.
+  why: The solo is two 32-bar choruses, 64 bars, heard as one piece.
+  track: body-and-soul
+  concepts:
+  - chorus
+  - aaba
+
+- id: schuller-1989-swing-bridge
+  source: schuller-1989-swing
+  page: p. 444
+  quote: In the bridge (or release), always a high point in the 32-bar song form, he carefully extends the upper perimeter
+    of his melodic line
+  why: Listen for the first bridge as the place where the line first climbs higher.
+  track: body-and-soul
+  concepts:
+  - bridge
+  - aaba
+
+- id: schuller-1989-swing-bar59
+  source: schuller-1989-swing
+  page: p. 444
+  quote: In the second chorus, the tessitura is gradually extended still further upward, often in parallel with intensifying
+    dynamics, reaching its melodic apex and dynamic climax in the high F in bar 59.
+  why: 'Gives the exact bar of the climax: the high F, bar 59 of 64.'
+  track: body-and-soul
+  concepts:
+  - chorus
+
+- id: schuller-1989-swing-sixteenths
+  source: schuller-1989-swing
+  page: p. 444
+  quote: Again starting simply, in single-time, Hawkins makes a progression through the eighth notes of Green’s tune to sixteenth
+    notes.
+  why: The rhythm speeds up step by step, from eighth notes to sixteenths.
+  track: body-and-soul
+  concepts:
+  - double-time
+
+- id: schuller-1989-swing-sonority
+  source: schuller-1989-swing
+  page: p. 444
+  quote: Beginning with a warm friendly sound and (for Hawkins) minimal vibrato, he heightens the solo’s emotional intensity
+    by gradually applying an ever keener edge to his sound, climaxing in the almost strident bursts of sound in mm. 57-59.
+  why: 'Follow the tone: it starts warm with little vibrato and takes on a sharper edge toward bars 57–59.'
+  track: body-and-soul
+  concepts:
+  - vibrato
+
+- id: schuller-1989-swing-head
+  source: schuller-1989-swing
+  page: p. 445
+  quote: Hawkins had no written-out arrangement of Body and Soul for his band and so a hastily put together head arrangement
+    (for the second chorus) had to suffice.
+  why: 'Explains the horn backing in the second chorus: a hasty head arrangement, since there was no written one.'
+  track: body-and-soul
+  concepts:
+  - head
+
+- id: schuller-1989-swing-alterations
+  source: schuller-1989-swing
+  page: p. 445
+  quote: And indeed Hawkins’s alterations became, at least for jazz players, ever after an integral part of the song.
+  why: Hawkins's changed chords became the way jazz players learned the tune.
+  track: body-and-soul
+  concepts:
+  - changes
+
+- id: schuller-1989-swing-upward
+  source: schuller-1989-swing
+  page: p. 613
+  quote: Unlike many soloists who build solos upward from a relatively quiet beginning to a climactic high point—Coleman Hawkins’s
+    (1939) Body and Soul is a prime example of this technique
+  why: The solo's shape is a single climb from quiet to a peak.
+  track: body-and-soul
+
+- id: schuller-1989-swing-paraphrase
+  source: schuller-1989-swing
+  page: p. 865
+  quote: PARAPHRASE A form of improvising that allows the original melody improvised upon to be readily recognized, i.e. a
+    melodically ornamental form of improvisation.
+  why: 'Defines paraphrase: improvising that keeps the original melody easy to recognize.'
+  concepts:
+  - thematic-improvisation
+
+- id: deveaux-2009-jazz-disappears
+  source: deveaux-2009-jazz
+  page: p. 231
+  quote: 'Then, after two measures, something unusual happens: “Body and Soul” disappears.'
+  why: Puts the departure from the melody at two bars in.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+
+- id: deveaux-2009-jazz-decorated
+  source: deveaux-2009-jazz
+  page: p. 231
+  quote: Hawkins plays a decorated version of the original melody of “Body and Soul”—the opening phrases (in the lower register)
+    with a breathy tone and somewhat behind the beat.
+  why: The first phrases are the tune, decorated, low and late on the beat.
+  track: body-and-soul
+  t: 10.0
+  concepts:
+  - thematic-improvisation
+  - ballad
+
+- id: deveaux-2009-jazz-gravity
+  source: deveaux-2009-jazz
+  page: p. 231
+  quote: Hawkins’s phrases curve upward as they begin to escape the gravity of the original melody.
+  why: At the second A the line starts to leave the melody.
+  track: body-and-soul
+  t: 30.6
+  concepts:
+  - thematic-improvisation
+  - aaba
+
+- id: deveaux-2009-jazz-bridge
+  source: deveaux-2009-jazz
+  page: p. 231
+  quote: A modulation leads to the bridge, in the distant key of D major.
+  why: The bridge moves to a distant key, D major.
+  track: body-and-soul
+  t: 50.88
+  concepts:
+  - modulation
+  - bridge
+
+- id: deveaux-2009-jazz-doubletime
+  source: deveaux-2009-jazz
+  page: p. 232
+  quote: Hawkins’s improvisation is now securely in double-time, moving in 16th notes, twice as fast as the accompaniment.
+  why: By the last A of chorus one the line moves twice as fast as the band.
+  track: body-and-soul
+  t: 71.1
+  concepts:
+  - double-time
+
+- id: deveaux-2009-jazz-climax
+  source: deveaux-2009-jazz
+  page: p. 232
+  quote: The horns reenter; with a series of ascending leaps, Hawkins’s solo suddenly reaches its climax.
+  why: 'Marks the moment of the climax: the horns come back in and the line leaps up.'
+  track: body-and-soul
+  t: 152.04
+
+- id: deveaux-2009-jazz-coda
+  source: deveaux-2009-jazz
+  page: p. 232
+  quote: He continues to play with no accompaniment, his line dropping in register and volume.
+  why: 'The coda is unaccompanied: the band drops out and the line falls away.'
+  track: body-and-soul
+  t: 168.2
+  concepts:
+  - coda
+  - cadenza
+
+- id: deveaux-2009-jazz-theme
+  source: deveaux-2009-jazz
+  page: p. 232
+  quote: Significantly, they clamored not for the original song, but for his recorded improvisation. In later years, he performed
+    the 1939 solo as if it were the written theme, following it with additional variations.
+  why: Audiences wanted the recorded improvisation, and Hawkins later played it as if it were the written theme.
+  concepts:
+  - thematic-improvisation
+  - head
+
+- id: deveaux-2009-jazz-harmonic
+  source: deveaux-2009-jazz
+  page: p. 232
+  quote: The idea of improvising on the harmonic foundation of songs greatly influenced the development of modern jazz.
+  why: Links improvising on a song's chords, not its melody, to the growth of modern jazz.
+  track: body-and-soul
+  concepts:
+  - changes
+
+- id: deveaux-2009-jazz-score
+  source: deveaux-2009-jazz
+  page: p. 343
+  quote: Coleman Hawkins’s “Body and Soul” has been transcribed and published as a score, but the truest representation of
+    the work is his recording, which alone documents such essential components as his timbre and rhythmic pulse.
+  why: 'The work is the recording: a score cannot hold the tone and the time feel.'
+  track: body-and-soul
+
+- id: deveaux-1997-bebop-states
+  source: deveaux-1997-bebop
+  page: p. 100
+  quote: Anyone listening to the opening bars of the recording can immediately ‘‘hear the melody,’’ for the good reason that
+    Hawkins states it. His version is delicately ornate and rhythmically elusive, but quite recognizable.
+  why: DeVeaux hears the melody stated, ornate but recognizable, in the opening bars.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+
+- id: deveaux-1997-bebop-lag
+  source: deveaux-1997-bebop
+  page: p. 100
+  quote: Hawkins establishes a languorous, intimate mood at the outset by allowing his phrases to lag slightly behind the
+    beat.
+  why: Listen for the opening phrases sitting slightly behind the beat.
+  track: body-and-soul
+  concepts:
+  - ballad
+  - swing-feel
+
+- id: deveaux-1997-bebop-doubling
+  source: deveaux-1997-bebop
+  page: p. 100
+  quote: This introductory section passes imperceptibly into a restless double-time, with the underlying quarter-note pulse
+    subdivided into sixteenth notes (in effect ‘‘doubling up’’ the pulse).
+  why: The move into double-time happens gradually, with no clear seam.
+  track: body-and-soul
+  concepts:
+  - double-time
+
+- id: deveaux-1997-bebop-yields
+  source: deveaux-1997-bebop
+  page: p. 100
+  quote: At this point, melodic paraphrase yields to harmonic improvisation, again without disruption
+  why: Names the change from paraphrase to improvising on the chords.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+  - changes
+
+- id: deveaux-1997-bebop-miles
+  source: deveaux-1997-bebop
+  page: p. 101
+  quote: As Miles Davis once said of Hawkins, ‘‘he plays all of the chords and you can still hear the ballad.’’
+  why: 'Explains how the song stays audible after its melody has gone: through its chords.'
+  track: body-and-soul
+  concepts:
+  - changes
+  - ballad
+
+- id: deveaux-1997-bebop-distant
+  source: deveaux-1997-bebop
+  page: p. 101
+  quote: 'In ‘‘Body and Soul’’ those modulations are unusually distant: to D major and C major, a half step above and below
+    the tonic of D-flat major.'
+  why: Explains why the bridge sounds so far from home.
+  track: body-and-soul
+  concepts:
+  - modulation
+  - bridge
+
+- id: deveaux-1997-bebop-climax
+  source: deveaux-1997-bebop
+  page: p. 102
+  quote: The climax, which comes at the beginning of the last eight-bar phrase of the second chorus (music example 14), is
+    unmistakable—and not simply because of the fortissimo entrance and the upward thrust of the line through two octaves.
+  why: 'Puts the climax at the last A of chorus two: loud, and rising two octaves.'
+  track: body-and-soul
+  concepts:
+  - aaba
+  - chorus
+
+- id: deveaux-1997-bebop-heartbeat
+  source: deveaux-1997-bebop
+  page: p. 102
+  quote: Even the heartbeat-like pulse of the accompaniment is dismissed in the final measures, as Hawkins gently winds down
+    to the register and softened timbre of the opening.
+  why: The ending goes back to the low register and soft tone of the opening.
+  track: body-and-soul
+  concepts:
+  - coda
+  - rhythm-section
+
+- id: deveaux-1997-bebop-tripartite
+  source: deveaux-1997-bebop
+  page: p. 102
+  quote: 'The overall plan of ‘‘Body and Soul,’’ then, is essentially tripartite: a gentle introduction, lingering on the
+    melody; a restless central section in double-time, relying on Hawkins’s apparently inexhaustible invention; and a climactic
+    final passage, the simultaneous peak of dynamics, pitch, and timbral intensity, which yields to an unaccompanied cadenza.'
+  why: A three-part map of the whole track to follow while listening.
+  track: body-and-soul
+  concepts:
+  - double-time
+  - cadenza
+  - thematic-improvisation
+
+- id: deveaux-1997-bebop-process
+  source: deveaux-1997-bebop
+  page: p. 104
+  quote: '...he offered process, a way of playing that privileged the virtuoso over the composer.'
+  why: Hawkins offered a way of playing in which the virtuoso counts for more than the composer.
+  track: body-and-soul
+
+- id: deveaux-1997-bebop-tritone
+  source: deveaux-1997-bebop
+  page: p. 104
+  quote: ‘‘Body and Soul’’ was, if not the first, then certainly the most famous jazz solo to use the device now known as
+    a tritone substitution—the replacement of a chord (usually the dominant) by a chord with a root a tritone distant from
+    the original.
+  why: Names the harmonic device that musicians took from this record.
+  track: body-and-soul
+  concepts:
+  - changes
+
+- id: deveaux-1997-bebop-intellectual
+  source: deveaux-1997-bebop
+  page: p. 110
+  quote: Beyond this, Hawkins’s ‘‘Body and Soul’’ represented an intellectual approach to music that the following generation
+    found compelling.
+  why: Connects the record to the bebop generation that followed.
+  track: body-and-soul
+
+- id: gioia-2011-history-touches
+  source: gioia-2011-history
+  page: p. 162
+  quote: It briefly touches on the melody in the opening seconds before taking off into a marvelously fluid thematic development,
+    rich in harmonic implication and rigidly logical in construction, yet infused with an undercurrent of lush romanticism.
+  why: The melody lasts only seconds before the development starts.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+
+- id: gioia-2011-history-ballad
+  source: gioia-2011-history
+  page: p. 158
+  quote: 'Hawkins offered a more expansive approach to the jazz ballad: implying double time with his intricate constructions,
+    the saxophonist would often fill up each beat in the bar with dense, harmonically-charged phrases'
+  why: 'Describes the Hawkins ballad manner: dense phrases filling every beat.'
+  concepts:
+  - ballad
+  - double-time
+
+- id: giddins-1998-visions-arcs
+  source: giddins-1998-visions
+  page: p. 126
+  quote: Hawkins extends the song’s initial phrase into steep melodic arcs of his own invention—spiraling figures of varied
+    length that advance with the assurance and deliberation of a taut story.
+  why: Hawkins grows his own line out of the song's first phrase.
+  track: body-and-soul
+  concepts:
+  - thematic-improvisation
+
+- id: giddins-1998-visions-never
+  source: giddins-1998-visions
+  page: p. 126
+  quote: Miraculously, he maintains the conceit through two full choruses and a coda, never touching down on Johnny Greene’s
+    melody.
+  why: Giddins says the melody never comes back, through both choruses and the coda.
+  track: body-and-soul
+  concepts:
+  - chorus
+  - coda
+
+- id: giddins-1998-visions-arpeggios
+  source: giddins-1998-visions
+  page: p. 127
+  quote: And he did it with his patented arpeggios, compensating for the absence of identifiable melody with his drive, warmth,
+    and coherence.
+  why: Arpeggios carry the solo where the melody would normally be.
+  track: body-and-soul
+  concepts:
+  - changes
+
+- id: giddins-1998-visions-memorize
+  source: giddins-1998-visions
+  page: p. 127
+  quote: The record was a sophisticated abstraction of a popular song, yet Hawkins’s variations were embraced to the degree
+    that he had to memorize them to satisfy clubgoers, who insisted he play the famous solo, not a fresh improvisation.
+  why: Clubgoers insisted on the recorded solo, so Hawkins had to memorize his own variations.
+  concepts:
+  - thematic-improvisation
+
+- id: owens-1995-bebop-parker
+  source: owens-1995-bebop
+  page: p. 9
+  quote: And he obviously listened to Coleman Hawkins, a bit of whose famous Body and Soul recording he quotes in his solo
+    on the same piece.
+  why: Charlie Parker quoted a bit of this solo in his own Body and Soul.
+  track: body-and-soul
+  concepts:
+  - quotation
+
+- id: owens-1995-bebop-florid
+  source: owens-1995-bebop
+  page: p. 71
+  quote: But sometimes in slow pieces he used a rhapsodic, florid style, filling phrases with short notes whose precise time
+    values defy accurate notation, and playing with a quieter but still rich tone.
+  why: Describes Hawkins's slow-tempo manner in general, not this track by name.
+  concepts:
+  - ballad
+  - rubato
+
+- id: rush-2004-bodyandsoul-ignoring
+  source: rush-2004-bodyandsoul
+  page: p. 1
+  quote: Hawkins’ recording is often thought to be the second most important recording for jazz improvisation--the first being
+    Louis Armstrong’s “West End Blues.” This is due to Hawkins’ focus on the harmony and phrasing of the composition, all
+    but ignoring the actual written melody.
+  why: The Library of Congress essay reports the record is often ranked second only to West End Blues, for its focus on harmony
+    over the written melody.
+  track: body-and-soul
+  concepts:
+  - changes
+
+- id: rush-2004-bodyandsoul-vehicle
+  source: rush-2004-bodyandsoul
+  page: p. 1
+  quote: Hawkins’ recording of “Body and Soul” is not just a popular rendition of the song, it is an intellectual and artistic
+    statement--using that composition as a vehicle.
+  why: 'States the stop''s thread: the song as a vehicle, not a thing to render.'
+  track: body-and-soul
+
+- id: rush-2004-bodyandsoul-dolphy
+  source: rush-2004-bodyandsoul
+  page: p. 2
+  quote: The last “A” on the second chorus pre-dates athleticism rightly attributed to Eric Dolphy and John Coltrane but is
+    shocking in historical context (compare Lester Young’s recordings from this year).
+  why: Rush hears the last A of chorus two as an athletic outburst ahead of its time, before Dolphy and Coltrane.
+  track: body-and-soul
+  concepts:
+  - aaba
+  - chorus
+
+- id: bowen-2015-bodyandsoul-standard
+  source: bowen-2015-bodyandsoul
+  page: abstract
+  quote: Coleman Hawkins's version from 1939, and not the original sheet music or early performance history, set a standard
+    key (D-flat—even for singers!) and a slower standard tempo (quarter = 90, although later it became even slower).
+  why: The record, not the sheet music, fixed the tune's key and tempo for later players.
+  track: body-and-soul
+  concepts:
+  - ballad
+
+- id: bowen-2015-bodyandsoul-neutralize
+  source: bowen-2015-bodyandsoul
+  page: abstract
+  quote: John Coltrane and McCoy Tyner's new modal approach in 1960 created both direct imitators and also a new tradition
+    of trying to neutralize the harmonic complexity of the tune, which Hawkins had so carefully exploited.
+  why: Later players reacted against the harmonic density Hawkins built into the tune.
+  concepts:
+  - changes
+
+- id: cibula-2001-hawkhifi-strings
+  source: cibula-2001-hawkhifi
+  quote: the first track is a new version of “Body and Soul” backed only by strings and woodwinds
+  why: 'Gives the 1956 remake''s setting: Hawkins backed only by strings and woodwinds.'
+  track: body-and-soul-1956
+
+- id: cibula-2001-hawkhifi-seduce
+  source: cibula-2001-hawkhifi
+  quote: This 1956 take on “Body and Soul” is beautifully planned to seduce the listener into a false sense of complacency;
+    Hawkins’ flow is casual and listener-friendly, but his technical attack is devastatingly precise, and never once devolves
+    into easy choices.
+  why: Contrasts the remake's easy surface with its precise playing.
+  track: body-and-soul-1956
+  concepts:
+  - ballad
+
+- id: cibula-2001-hawkhifi-coda
+  source: cibula-2001-hawkhifi
+  quote: The last minute of this song is just brilliant — the orchestra stops, and Hawkins goes it alone, creating a brave
+    but smooth coda that isn’t easily erased from the memory.
+  why: The 1956 version ends with Hawkins alone, after the orchestra stops.
+  track: body-and-soul-1956
+  concepts:
+  - coda
+  - cadenza
+
+- id: deveaux-2009-jazz-lester-rival
+  source: deveaux-2009-jazz
+  page: p. 230
+  quote: While he was gone, a serious rival appeared in Lester Young, who offered an almost diametrically opposed approach
+    that attracted many adherents.
+  why: While Hawkins was in Europe, Lester Young offered a different way to play the tenor. The stop leaves it out.
+
+- id: giddins-1998-visions-man-i-love
+  source: giddins-1998-visions
+  page: p. 128
+  quote: something of a companion piece to the 1939 “Body and Soul.” In both performances, Hawkins improvised two choruses
+    that turned the harmonic patterns of familiar songs into blueprints for inventions that barely graze the melodies they
+    were designed to support.
+  why: 'Giddins pairs The Man I Love (1943) with Body and Soul: two choruses on the harmony that barely touch the melody.'
+
+- id: chilton-1990-hawk-funny-that-way
+  source: chilton-1990-hawk
+  page: p. 161
+  quote: Apart from a slight pitching lapse in the middle eight Carpenter sings the number expressively. Hawk takes a full
+    chorus that begins with some magnificently poetic flourishes, but after an enterprisingly conceived descending phrase
+    he seems to get bogged down by repetitive patterns
+  why: Carpenter's vocal has a slip in the bridge. Hawkins's chorus starts poetically, then falls into repeated patterns.
+  track: shes-funny-that-way
+  concepts:
+  - chorus
+  - ballad
+
+- id: chilton-1990-hawk-two-chorus-feature
+  source: chilton-1990-hawk
+  page: p. 162
+  quote: Hawk decided to treat the song informally, making it a two-chorus ballad feature for himself. His first thirty-two
+    bars are accompanied by a simple two-in-the-bar pattern on the double bass, light chording from the piano and unobtrusive
+    brush work by the drummer; even when the full band enters for the second chorus their role is merely to blow long notes.
+  why: 'The plan: chorus one has only light rhythm behind it. In chorus two the band holds long notes.'
+  track: body-and-soul
+  concepts:
+  - ballad
+  - chorus
+
+- id: chilton-1990-hawk-trenton-request
+  source: chilton-1990-hawk
+  page: p. 162
+  quote: I had done three numbers at the record date when Leonard Joy called me over and said, ‘Do us a favor. One of the
+    guys called up from Trenton. He heard you do ‘Body and Soul’ at the club and would like to hear it on record.’
+  why: Hawkins says the tune went on record last, after a listener asked for it.
+  track: body-and-soul
+
+- id: chilton-1990-hawk-made-up-ending
+  source: chilton-1990-hawk
+  page: p. 163
+  quote: I didn’t want to play it at all, so I just played it through once and made up the ending when I got to it. The ending,
+    as it turned out, was one of the funniest things I ever played in my life. Like the way the horns came in on the last
+    chord.
+  why: Hawkins says he made up the ending on the spot. Listen for the horns on the last chord.
+  track: body-and-soul
+  concepts:
+  - coda
+  - cadenza
+
+- id: chilton-1990-hawk-favourite-piece
+  source: chilton-1990-hawk
+  page: p. 163
+  quote: Hawk was prone to suggest that ‘Body and Soul’ was just another tune to him at the time of the recording but, as
+    noted, he’d specifically cited it as one of his favourite pieces (in his letter of June 1939) and he’d mentioned it in
+    a letter four years before.
+  why: 'Chilton disagrees with Hawkins: the tune was a favorite he had played for years, not a chance choice.'
+  track: body-and-soul
+
+- id: chilton-1990-hawk-wrong-notes
+  source: chilton-1990-hawk
+  page: p. 164
+  quote: 'You know when the record first came out, everybody including Chu Berry said I was playing wrong notes on it. ...
+    At that time you had to make an A flat 7th (they didn’t know that was relative chord to D anyway) to go into D flat. They
+    heard that D and it had to be: ‘Oh, that’s terrible.’'
+  why: 'Hawkins names the chord other players called wrong: a D chord, not A-flat 7, leading to D-flat.'
+  track: body-and-soul
+  concepts:
+  - changes
+
+- id: chilton-1990-hawk-jazz-information-1939
+  source: chilton-1990-hawk
+  page: p. 165
+  quote: 'An unnamed reviewer in the 22 December 1939 issue of Jazz Information went as far as to write: ‘Hawkins plays almost
+    entirely without inspiration. His variations are mechanically constructed of clichés and are without much logic.’'
+  why: Not all reviewers liked it in 1939. One heard only mechanical clichés.
+  track: body-and-soul
+
+- id: chilton-1990-hawk-transcription-1940
+  source: chilton-1990-hawk
+  page: p. 184
+  quote: The publication of this solo (in the issues of 15 September and 1 October 1940) played an important part in making
+    many jazz musicians broaden the harmonic scope of their work.
+  why: Down Beat printed the solo in 1940, and musicians studied its harmony from the page.
+  track: body-and-soul
+  concepts:
+  - changes
+
+- id: chilton-1990-hawk-like-the-record
+  source: chilton-1990-hawk
+  page: p. 213
+  quote: they would keep shouting for ‘Body and Soul’, so in the end Hawk said, ‘We'll just do a couple of choruses like the
+    record and that’ll quieten them down,’ and it did.
+  why: In 1944 a band member remembers Hawkins playing two choruses 'like the record' to quiet a crowd.
+  track: body-and-soul
+  concepts:
+  - chorus
+
+- id: chilton-1990-hawk-change-key
+  source: chilton-1990-hawk
+  page: p. 214
+  quote: I remember he detested playing ‘Body and Soul’, but he had to play it. So in order to avoid boredom he would actually
+    change key every eight bars.
+  why: In 1942 Hawkins disliked having to play it, and changed key every eight bars to stay interested.
+  track: body-and-soul
+  concepts:
+  - changes
+
+- id: chilton-1990-hawk-rainbow-mist-blueprint
+  source: chilton-1990-hawk
+  page: p. 211
+  quote: The 1939 disc is obviously the blueprint for ‘Rainbow Mist’ (the four-bar piano introduction and the concluding cadenzas
+    make this obvious) ... Hawk keeps the original in mind, basing the opening of the first bridge on the same note pattern
+    as previously, and repeating his ploy (in the closing stages) of ascending to a high E flat, followed by an E then an
+    F
+  why: 'Marks parts of 1939 to listen for: the piano intro, the cadenzas, and the climb E-flat, E, F.'
+  track: body-and-soul
+  concepts:
+  - cadenza
+  - coda
+
+- id: chilton-1990-hawk-hi-fi-tone
+  source: chilton-1990-hawk
+  page: p. 283
+  quote: Released as Coleman Hawkins in Hi Fi, the recordings were widely praised, justifiably so because Hawkins’s tone is
+    captured at its majestic best.
+  why: 'Chilton''s only remark on the 1956 Byers album: the recording captures Hawkins''s tone at its best.'
+  track: body-and-soul-1956

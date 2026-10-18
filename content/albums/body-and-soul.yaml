@@ -1,0 +1,647 @@
+title: Body and Soul
+artist: Coleman Hawkins
+year: 1939
+dir: Coleman_Hawkins__1996__Body_and_Soul
+status: draft
+blurb: 'Hawkins and one standard, twice: the one-take 1939 side, a ballad from the same session, and a 1956 remake with strings.'
+personnel:
+- Coleman Hawkins — tenor saxophone
+- '11 October 1939: Joe Guy, Tommy Lindsay — trumpet; Earl Hardy — trombone; Jackie Fields, Eustis Moore — alto saxophone;
+  Gene Rodgers — piano; William Oscar Smith — bass; Arthur Herbert — drums; Thelma Carpenter — vocal (She''s Funny That Way)'
+- '20 January 1956: Billy Byers — arranger, conductor; Julius Baker — flute; Sid Jekowsky — clarinet, flute; Phil Bodner —
+  oboe; Jimmy Buffington — French horn; Marty Wilson — vibraphone; Phil Kraus — bells; Hank Jones — piano, celesta; Jack Lesberg
+  — bass; Osie Johnson — drums; strings'
+recorded: 11 October 1939 · RCA Victor studios, New York · Bluebird 78s; 20 January 1956 · Webster Hall, New York · RCA Victor
+  LPM-1281 (here from a 1996 RCA compilation)
+intro: |
+  Coleman Hawkins came back to the United States from Europe in 1939, amid rumours that he was through (Levin 1950). On 11 October he recorded four titles for Bluebird in New York (Evensmo n.d., part 2). This page holds two of them, and a remake from 1956.
+
+  Body and Soul was not on the plan: the recording executive Leonard Joy asked for it in place of a fourth tune that may have been planned (DeVeaux 1997, pp. 133–134), and Hawkins played it once, without rehearsal (DeVeaux and Giddins 2009, p. 230). She's Funny That Way, from the same date, gives the tune to the singer Thelma Carpenter as much as to the soloists (DeVeaux 1997, p. 133). On 20 January 1956 Hawkins recorded Body and Soul again, with strings and woodwinds arranged by Billy Byers (JazzDiscography.com n.d.; Evensmo n.d., part 3).
+
+  Listen for the melody. On the 1939 side, notice how long you can still hum the song.
+tracks:
+- title: She's Funny That Way
+  id: shes-funny-that-way
+  file: 03 She's Funny That Way.mp3
+  duration: 196.0
+  summary: 'A ballad from the Body and Soul session where the singer and then Hawkins take a chorus each: hear what the horn
+    does with a song you have just heard sung.'
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.3
+    anchorBy: downbeat
+    name: Intro
+    bars: 4
+    rows:
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-vocal
+    kind: chorus
+    start: 9.96
+    anchor: 9.96
+    anchorBy: downbeat
+    name: She's Funny That Way
+    key: E-flat
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-hawkins
+    kind: chorus
+    start: 86.62
+    anchor: 86.62
+    anchorBy: downbeat
+    name: She's Funny That Way
+    key: E-flat
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: chorus
+    start: 163.72
+    anchor: 163.72
+    anchorBy: downbeat
+    name: Coda
+    bars: 8
+    rows:
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-tag
+    kind: rubato
+    start: 183.08
+    approx: true
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Intro, tenor and trumpet
+    kind: sax
+    source: analysis
+    checked: false
+  - id: vocal
+    start: 9.96
+    label: Carpenter sings
+    kind: head
+    source: analysis
+    checked: false
+  - id: hawkins
+    start: 86.62
+    label: Hawkins, one chorus
+    kind: sax
+    source: analysis
+    checked: false
+  - id: coda
+    start: 163.72
+    label: Band, coda
+    kind: head
+    source: analysis
+    checked: false
+  - id: coda-piano
+    start: 174.62
+    label: Rodgers
+    kind: piano
+    source: analysis
+    checked: false
+  - id: tag
+    start: 183.08
+    label: Hawkins, last note
+    kind: sax
+    source: analysis
+    checked: false
+  notes:
+  - id: two-horns-open
+    t: 0.0
+    title: Two horns open the door
+    concepts:
+    - introduction
+    text: Who plays before the song begins? Hawkins and a trumpet share a four-bar introduction (Evensmo n.d.). Then they
+      step back for the chorus that follows.
+    source: analysis
+    checked: true
+  - id: singer-states-tune
+    t: 9.96
+    title: The singer states the tune
+    concepts:
+    - chorus
+    - ballad
+    text: Who carries the melody first? Thelma Carpenter sings one 32-bar chorus, higher than the tenor chorus that follows.
+      Chilton (1990, p. 161) describes her vocal and then Hawkins's full chorus, and the stems agree. DeVeaux (1997, p. 133)
+      hears the record as focusing as much on her singing as on the solos.
+    source: analysis
+    checked: true
+  - id: one-chorus-after
+    t: 86.62
+    title: One chorus after the song
+    concepts:
+    - chorus
+    - thematic-improvisation
+    text: What is left for a horn once the song has been sung? Hawkins takes one 32-bar chorus (Evensmo n.d.), and the beat
+      holds steady behind him. On Body and Soul, cut the same day, he states the tune himself before leaving it (DeVeaux 1997,
+      p. 100). Here the singer has stated it first (Chilton 1990, p. 161), so the tune is already in your ear.
+    source: analysis
+    checked: true
+  - id: tempo-lets-go
+    t: 183.08
+    title: The tempo lets go
+    concepts:
+    - ritardando
+    - coda
+    text: How does a ballad stop? After the band's coda, Rodgers's piano takes a few bars. Then, from about 3:03, the tempo
+      slows and the steady beat goes slack. The horn ends on one long low note over the bass.
+    source: analysis
+    checked: true
+    approx: true
+- title: Body and Soul
+  id: body-and-soul
+  file: 04 Body and Soul.mp3
+  duration: 182.3
+  summary: 'One unrehearsed take of a ballad: Hawkins starts close to the Body and Soul melody, low and breathy, then moves
+    away from it and climbs through two choruses to a high F before he ends alone.'
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.14
+    anchorBy: downbeat
+    name: Intro
+    key: D♭
+    bars: 4
+    rows:
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-chorus
+    kind: chorus
+    start: 10.0
+    anchor: 10.0
+    anchorBy: downbeat
+    name: Body and Soul
+    key: D♭
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    barTimes:
+    - 10.0
+    - 12.62
+    - 15.18
+    - 17.74
+    - 20.34
+    - 22.9
+    - 25.46
+    - 28.02
+    - 30.6
+    - 33.16
+    - 35.72
+    - 38.24
+    - 40.78
+    - 43.32
+    - 45.84
+    - 48.36
+    - 50.88
+    - 53.44
+    - 55.96
+    - 58.5
+    - 61.02
+    - 63.56
+    - 66.06
+    - 68.6
+    - 71.1
+    - 73.6
+    - 76.14
+    - 78.66
+    - 81.16
+    - 83.68
+    - 86.22
+    - 88.74
+    - 91.26
+    - 93.82
+    - 96.34
+    - 98.86
+    - 101.36
+    - 103.9
+    - 106.4
+    - 108.92
+    - 111.44
+    - 113.98
+    - 116.5
+    - 119.02
+    - 121.56
+    - 124.1
+    - 126.64
+    - 129.18
+    - 131.72
+    - 134.28
+    - 136.8
+    - 139.32
+    - 141.88
+    - 144.44
+    - 146.98
+    - 149.5
+    - 152.04
+    - 154.56
+    - 157.06
+    - 159.54
+    - 162.02
+    - 164.54
+    - 167.02
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 168.2
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.14
+    label: Rodgers, intro
+    kind: piano
+    source: analysis
+    checked: false
+  - id: chorus-1
+    start: 10.0
+    label: Hawkins, chorus 1
+    kind: sax
+    source: analysis
+    checked: false
+  - id: bridge-1
+    start: 50.88
+    label: Bridge in D
+    kind: sax
+    source: analysis
+    checked: false
+  - id: chorus-2
+    start: 91.26
+    label: Horns enter
+    kind: sax
+    source: analysis
+    checked: false
+  - id: bridge-2
+    start: 131.72
+    label: Horns out
+    kind: sax
+    source: analysis
+    checked: false
+  - id: climax
+    start: 152.04
+    label: Last eight, horns back
+    kind: sax
+    source: analysis
+    checked: false
+  - id: coda
+    start: 168.2
+    label: Hawkins alone
+    kind: sax
+    source: analysis
+    checked: false
+  notes:
+  - id: tune-low-and-late
+    t: 10.0
+    title: The tune, low and late
+    concepts:
+    - paraphrase
+    - thematic-improvisation
+    - ballad
+    text: Is this still the song? After Rodgers's four piano bars in D-flat, bass and drums come in under the tenor. DeVeaux
+      and Giddins (2009, p. 231) hear the melody decorated, low, breathy and a little behind the beat. DeVeaux (1997, p. 100)
+      says anyone can hear the melody here.
+    source: literature
+    checked: true
+  - id: where-do-you-lose-it
+    t: 30.6
+    title: Where do you lose it?
+    concepts:
+    - thematic-improvisation
+    - paraphrase
+    - aaba
+    text: Can you still hum along at this second A? The sources disagree about when the melody goes. DeVeaux and Giddins (2009,
+      p. 231) say it disappears after two bars, and Giddins (1998, p. 126) adds that it never comes back. Schuller (1989,
+      p. 441) puts the break by the middle of this first chorus.
+    source: literature
+    checked: true
+  - id: half-step-up
+    t: 50.88
+    title: A half step up
+    concepts:
+    - bridge
+    - modulation
+    text: Does the floor shift under him? The bridge moves to D major, a half step above the home key of D-flat (DeVeaux and
+      Giddins 2009, p. 231). DeVeaux (1997, p. 101) calls the move unusually distant. Schuller (1989, p. 444) hears Hawkins
+      push the top of his line higher in the bridge.
+    source: literature
+    checked: true
+  - id: twice-as-fast
+    t: 71.1
+    title: Twice as fast, same tempo
+    concepts:
+    - double-time
+    - rhythm-section
+    text: 'Is the band speeding up? No: the tempo column stays at 94 to 97 beats a minute. Hawkins is the one who now moves
+      in sixteenth notes, twice as fast as the accompaniment (DeVeaux and Giddins 2009, p. 232). DeVeaux (1997, p. 100) hears
+      him pass into this double time with no seam.'
+    source: literature
+    checked: true
+  - id: horns-behind
+    t: 91.26
+    title: Chords behind the tenor
+    concepts:
+    - chorus
+    text: 'What fills the room behind him now? The second chorus starts, and the horns enter with a solid chordal background
+      (DeVeaux and Giddins 2009, p. 232). The stems cannot show the entry: Hawkins shares the horn stem, and it is already
+      lit from about 1:24. There was no written arrangement, only a head arrangement put together quickly for this chorus
+      (Schuller 1989, p. 445).'
+    source: literature
+    checked: true
+  - id: horns-step-back
+    t: 131.72
+    title: The horns step back
+    concepts:
+    - bridge
+    - rhythm-section
+    text: Who is left behind him on the second bridge? The horns drop out, and Hawkins plays with the rhythm section alone
+      (DeVeaux and Giddins 2009, p. 232). The lanes show it clearly only from about 2:19, when the piano comes forward for
+      three bars. The bridge starts in D again, as at 0:51.
+    source: literature
+    checked: true
+  - id: climb-to-high-f
+    t: 152.04
+    title: The climb to a high F
+    concepts:
+    - aaba
+    - chorus
+    text: How far up will he go? The horns come back, and with a series of rising leaps the solo reaches its climax (DeVeaux
+      and Giddins 2009, p. 232). Schuller (1989, p. 444) puts the peak on a high F in bar 59, at about 2:37, with almost strident
+      bursts of sound. The energy column reaches its track maximum, 0.64, at 2:40.
+    source: literature
+    checked: true
+  - id: alone-then-ragged-chord
+    t: 168.2
+    title: Alone, then a ragged chord
+    concepts:
+    - coda
+    - cadenza
+    text: What happens when the band stops? Hawkins plays on with no accompaniment, his line dropping in register and volume
+      (DeVeaux and Giddins 2009, p. 232). The pulse column falls from 0.45 to 0.07 by 2:54. At about 2:56 the band comes back
+      on the home chord, somewhat untidily in DeVeaux and Giddins's words.
+    source: literature
+    checked: true
+- title: Body and Soul (1956)
+  id: body-and-soul-1956
+  file: 17 Body and Soul.mp3
+  duration: 293.5
+  summary: 'Seventeen years after 1939, Hawkins plays Body and Soul again over strings and woodwinds: hear what stays and
+    what changes, down to an ending he plays alone.'
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Orchestral intro
+    source: analysis
+    checked: false
+  - id: form-choruses
+    kind: chorus
+    start: 13.64
+    anchor: 13.64
+    anchorBy: downbeat
+    name: Body and Soul
+    key: D♭
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    barTimes:
+    - 13.64
+    - 15.54
+    - 17.92
+    - 20.2
+    - 22.96
+    - 25.58
+    - 28.16
+    - 30.8
+    - 33.44
+    - 36.06
+    - 38.66
+    - 41.26
+    - 43.84
+    - 46.44
+    - 49.06
+    - 51.62
+    - 54.24
+    - 56.88
+    - 59.44
+    - 61.98
+    - 64.54
+    - 67.34
+    - 70.16
+    - 73.0
+    - 75.68
+    - 78.34
+    - 80.92
+    - 83.48
+    - 86.04
+    - 88.6
+    - 91.16
+    - 93.68
+    - 96.24
+    - 98.82
+    - 101.34
+    - 103.86
+    - 106.38
+    - 108.92
+    - 111.42
+    - 113.92
+    - 116.44
+    - 118.94
+    - 121.48
+    - 123.96
+    - 126.46
+    - 128.94
+    - 131.44
+    - 133.98
+    - 136.52
+    - 139.02
+    - 141.6
+    - 144.18
+    - 146.7
+    - 149.24
+    - 151.72
+    - 154.24
+    - 156.8
+    - 159.34
+    - 161.9
+    - 164.46
+    - 167.0
+    - 169.56
+    - 172.1
+    - 174.64
+    - 177.22
+    - 179.8
+    - 182.36
+    - 185.02
+    - 187.64
+    - 190.2
+    - 192.76
+    - 195.42
+    - 198.04
+    - 200.66
+    - 203.26
+    - 205.94
+    - 208.58
+    - 211.28
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 214.0
+    name: Coda with orchestra
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-cadenza
+    kind: free
+    start: 240.1
+    name: Unaccompanied coda
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Orchestra, intro
+    kind: head
+    source: analysis
+    checked: false
+  - id: hawkins-16
+    start: 11.1
+    label: Hawkins, first sixteen
+    kind: sax
+    source: analysis
+    checked: false
+  - id: orchestra-bridge
+    start: 54.24
+    label: Orchestra takes the bridge
+    kind: head
+    source: analysis
+    checked: false
+  - id: hawkins-break
+    start: 93.0
+    label: Hawkins, break
+    kind: sax
+    source: analysis
+    checked: false
+  - id: hawkins-44
+    start: 101.34
+    label: Hawkins over the strings
+    kind: sax
+    source: analysis
+    checked: false
+  - id: coda-orchestra
+    start: 211.28
+    label: Orchestra swells
+    kind: head
+    approx: true
+    source: analysis
+    checked: false
+  - id: coda-alone
+    start: 240.1
+    label: Hawkins alone
+    kind: sax
+    source: analysis
+    checked: false
+  - id: final-chord
+    start: 280.5
+    label: Last chord
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: same-horn-same-tune
+    t: 11.1
+    title: Same horn, same tune, 1956
+    concepts:
+    - ballad
+    - rubato
+    text: Seventeen years after 1939, what does he keep? Strings and woodwinds replace the 1939 horns (Cibula 2001), and Hawkins
+      enters after a short orchestral intro. The beat stays loose under his first phrases and only firms up around 0:46. By
+      then he had played this tune at almost every appearance for fifteen years (Wilson 1969).
+    source: analysis
+    checked: true
+  - id: orchestra-takes-bridge
+    t: 54.24
+    title: The orchestra takes the bridge
+    concepts:
+    - bridge
+    - aaba
+    text: Who has the bridge this time? In 1939 Hawkins played all 64 bars himself. Here Evensmo (n.d.) counts a 16-bar solo
+      and then a break, and the stems suggest that strings and winds, high in the register, carry the bridge and the last
+      A. He may still be playing softly underneath.
+    source: analysis
+    checked: true
+  - id: band-stops-for-him
+    t: 93.0
+    title: The band stops for him
+    concepts:
+    - break
+    text: Where does Hawkins come back in? At about 1:33 the tenor returns, and from about 1:36 the other lanes fall silent
+      for about two bars. Evensmo (n.d.) counts a break here before the long solo; this placing of it is a reading of the
+      stems, not proven.
+    source: analysis
+    checked: true
+    approx: true
+  - id: forty-four-bars
+    t: 101.34
+    title: Forty-four bars over strings
+    concepts:
+    - thematic-improvisation
+    - chorus
+    text: Is this the famous solo again, or a new one? Hawkins plays 44 bars as bass and drums come back in (Evensmo n.d.).
+      DeVeaux and Giddins (2009, p. 232) write that in later years he played the 1939 solo as if it were the written theme,
+      while Taylor (1999) remembers he never played it. Evensmo finds this version rather different from what we are used
+      to.
+    source: literature
+    checked: true
+  - id: finishes-alone
+    t: 240.1
+    title: He finishes alone
+    concepts:
+    - cadenza
+    - coda
+    text: How does he end it this time? At 4:00 the orchestra stops and Hawkins plays on unaccompanied, setting his own time.
+      Cibula (2001) hears this as the coda he plays alone in the last minute. The 1939 side also ends with him playing on
+      without accompaniment.
+    source: analysis
+    checked: true
+  - id: orchestra-last-chord
+    t: 280.5
+    title: The orchestra has the last chord
+    concepts:
+    - coda
+    text: Who has the last word? At 4:40 the orchestra comes back and holds one closing chord to about 4:51. In 1939 the band
+      also came in on the final chord after his unaccompanied coda.
+    source: analysis
+    checked: true

@@ -1,0 +1,758 @@
+title: In Europe, Vol. 1
+artist: Eric Dolphy
+year: 1961
+dir: Eric_Dolphy_Quartet__2012__Eric_Dolphy_Quartet_In_Europe_The_Complete_1961_Copenhagen_Concerts
+status: draft
+blurb: 'One night in Copenhagen: flute with a bass alone, flute with a Danish trio, bass clarinet with nobody, then bass clarinet
+  at full speed.'
+personnel:
+- Eric Dolphy — flute (Hi-Fly, Glad to Be Unhappy), bass clarinet (God Bless the Child, Oleo)
+- Chuck Israels — bass (Hi-Fly only)
+- Bent Axen — piano (Glad to Be Unhappy, Oleo)
+- Erik Moseholm — bass (Glad to Be Unhappy, Oleo)
+- Jørn Elniff — drums (Glad to Be Unhappy, Oleo)
+recorded: 8 September 1961 · Studenterforeningen Foredragssal, Copenhagen · recorded live by Debut, issued as Prestige PR
+  7304 in 1964 (here from a 2012 complete-concerts set)
+intro: |
+  Eric Dolphy's first tour of Europe ran from late August through much of September 1961. He toured as a single, fronting rhythm sections of varying quality (Litweiler 1984, p. 71). On 8 September he played the Studenterforeningen in Copenhagen, and the Danish label Debut recorded the concert (Grasse 2024, ch. 7). Prestige issued four of its tunes as In Europe, Vol. 1 in 1964 (jazzdisco.org n.d.).
+
+  The four tracks use two line-ups and one solo. On Hi-Fly the American bassist Chuck Israels, on tour with the Jerome Robbins ballet company, plays a duo with Dolphy's flute (Simosko and Tepperman 1974, p. 61). Glad to Be Unhappy and Oleo have the Danish trio of Bent Axen, Erik Moseholm and Jørn Elniff (Simosko and Tepperman 1974, p. 105). On God Bless the Child, Dolphy plays bass clarinet entirely alone (Levin 1963).
+
+  Listen for who holds the time: a bass, a trio, or nobody.
+tracks:
+- title: Hi-Fly
+  id: hi-fly
+  file: 11 - Hi-Fly.mp3
+  duration: 807.5
+  summary: 'Randy Weston''s tune frames ten minutes of flute and bass with no drums: listen to the beat come and go between
+    the two players.'
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Unaccompanied flute intro
+    source: analysis
+    checked: false
+  - id: form-head
+    kind: chorus
+    start: 50.3
+    anchor: 50.34
+    anchorBy: downbeat
+    name: Hi-Fly
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-solos
+    kind: free
+    start: 112.9
+    name: Flute and bass improvisation (grid not confirmed)
+    source: analysis
+    checked: false
+  - id: form-head-out
+    kind: chorus
+    start: 650.9
+    anchor: 650.9
+    anchorBy: downbeat
+    name: Hi-Fly
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-cadenza
+    kind: rubato
+    start: 711.5
+    name: Flute cadenza
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: free
+    start: 765.1
+    name: Closing phrase
+    source: analysis
+    checked: false
+  - id: form-applause
+    kind: free
+    start: 790.8
+    name: Applause
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Flute alone
+    kind: sax
+    source: analysis
+    checked: false
+  - id: head
+    start: 50.3
+    label: Head
+    kind: head
+    source: analysis
+    checked: false
+  - id: flute-solo
+    start: 112.9
+    label: Dolphy, flute
+    kind: sax
+    source: analysis
+    checked: false
+  - id: bass-solo
+    start: 417.4
+    label: Israels, bass
+    kind: bass
+    source: analysis
+    checked: false
+  - id: flute-solo-2
+    start: 585.5
+    label: Flute returns
+    kind: sax
+    source: analysis
+    checked: false
+  - id: head-out
+    start: 650.9
+    label: Head out
+    kind: head
+    source: analysis
+    checked: false
+  - id: cadenza
+    start: 711.5
+    label: Flute cadenza
+    kind: sax
+    source: analysis
+    checked: false
+  - id: coda
+    start: 765.1
+    label: Theme, last time
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: flute-alone
+    t: 0.0
+    title: Flute alone, no beat yet
+    concepts:
+    - rubato
+    text: Is this the tune yet? For about fifty seconds Dolphy plays alone, with no bass and no beat. From about 0:14 the
+      time simply stretches as he likes. Nothing here settles whether he hints at the theme or invents freely.
+    source: analysis
+    checked: true
+  - id: bass-brings-time
+    t: 50.3
+    title: The bass brings the beat
+    concepts:
+    - head
+    - aaba
+    - bridge
+    text: 'Where does the tune begin? Chuck Israels''s bass enters under Randy Weston''s theme, and a loose beat starts that
+      firms up only by about 1:15. The chorus is 32 bars, AABA: the bridge arrives at about 1:22, where the flute leaves the
+      opening figure and grows louder. Then the opening figure returns for the last A.'
+    source: analysis
+    checked: true
+  - id: no-grid
+    t: 112.9
+    title: No chorus grid to follow
+    concepts:
+    - thematic-improvisation
+    text: Can you follow the tune under the solo? The head's figure stops, long runs begin, and the bass keeps going beneath
+      them. The evidence finds no steady chorus grid here, so no bar count is offered. Mathieu (1964) hears a player who remembers
+      his own ideas and gathers them into one structure.
+    source: analysis
+    checked: true
+  - id: beat-dissolves
+    t: 196.9
+    title: The beat dissolves, the runs continue
+    concepts:
+    - pulse
+    text: 'What happens to the time here? For about fourteen seconds, to about 3:31, the pulse reading sits at zero, though
+      the bass is still playing. The flute does not stop: its lines stay busy throughout. The beat returns only gradually
+      and holds steady from about 3:53.'
+    source: analysis
+    checked: true
+  - id: runs-thin
+    t: 306.9
+    title: The runs thin out
+    concepts:
+    - pulse
+    text: Where did the runs go? From about 5:07 the flute stays loud but plays almost no separate notes for some six seconds,
+      and the beat drops away with it. The line thins to a few long sounds in place of runs. At about 5:15 the busy lines
+      return.
+    source: analysis
+    checked: true
+  - id: israels-alone
+    t: 417.4
+    title: Israels alone in the hall
+    concepts:
+    - dynamics
+    text: How does a bass carry a solo with no band behind it? The flute stops at about 6:57, and Israels plays alone for
+      nearly three minutes. The level drops far below the flute solo's. Gardner (1964) singles out how much this bass moves.
+    source: analysis
+    checked: true
+  - id: who-keeps-time
+    t: 546.0
+    title: Who keeps the time now?
+    concepts:
+    - pulse
+    text: With no drums and no flute, who keeps the time? Only the bass is left, and from about 9:06 to 9:24 the beat is as
+      steady as anywhere in the track. Near 7:40 the same bass let the beat go completely. In this duo the beat rests on one
+      player alone.
+    source: analysis
+    checked: true
+  - id: flute-returns
+    t: 585.5
+    title: The flute returns, the beat lets go
+    concepts:
+    - dynamics
+    - pulse
+    text: How does Dolphy come back in? His runs return at about 9:51, and within seconds the beat dissolves for about twenty
+      seconds. At about 10:26 comes one of the loudest moments of the track, and the beat locks in behind him again. This
+      short second solo leads straight into the theme.
+    source: analysis
+    checked: true
+  - id: theme-home
+    t: 650.9
+    title: The theme, ten minutes later
+    concepts:
+    - head
+    - bridge
+    - thematic-improvisation
+    text: Does the theme sound different now? The opening figure returns at about 10:51, and this time the 32 bars hold a
+      steadier beat than at the start. The bridge, at about 11:21, is the loudest part of the head out. Simosko and Tepperman
+      (1974, p. 12) hear the duet as an intricate theme and variations; here the theme comes home.
+    source: analysis
+    checked: true
+  - id: bass-stops-flute-goes-on
+    t: 711.5
+    title: The bass stops, the flute goes on
+    concepts:
+    - cadenza
+    text: 'What happens when the chorus ends? Israels stops at about 11:52, and Dolphy plays alone for close to a minute.
+      No beat can be counted: the measured tempo jumps between about 140 and 250 and then gives out. As in the opening, the
+      flute sets its own time.'
+    source: analysis
+    checked: true
+  - id: last-figure
+    t: 765.1
+    title: The theme's figure, one last time
+    concepts:
+    - coda
+    - head
+    text: 'How does it end? After a short silence the head''s opening figure returns at about 12:45. The bass comes back for
+      only about eight seconds, from about 12:51, with a brief beat: too short for a full A section. A last flute run trails
+      off, and applause starts at about 13:11.'
+    source: analysis
+    checked: true
+- title: Glad to Be Unhappy
+  id: glad-to-be-unhappy
+  file: 08 - Glad To Be Unhappy.mp3
+  duration: 376.0
+  summary: A Rodgers and Hart ballad on flute that opens out of tempo with piano, settles into a slow beat, then jumps to
+    a much faster beat for Dolphy's solo.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Flute and piano, rubato opening
+    source: analysis
+    checked: false
+  - id: form-ballad
+    kind: free
+    start: 16.9
+    name: Ballad in slow time, ~58 bpm (grid not confirmed)
+    source: analysis
+    checked: false
+  - id: form-solo
+    kind: free
+    start: 148.4
+    name: Flute solo, faster count ~124 bpm (grid not confirmed)
+    source: analysis
+    checked: false
+  - id: form-flute-drums
+    kind: free
+    start: 332.4
+    name: Flute and drums, bass out
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 344.5
+    name: Rubato close
+    source: analysis
+    checked: false
+  - id: form-applause
+    kind: free
+    start: 361.6
+    name: Applause
+    source: analysis
+    checked: false
+  sections:
+  - id: head
+    start: 0.0
+    label: The ballad, flute
+    kind: head
+    source: analysis
+    checked: false
+  - id: flute-solo
+    start: 148.4
+    label: Dolphy, faster time
+    kind: sax
+    source: analysis
+    checked: false
+  - id: flute-drums
+    start: 332.4
+    label: Bass drops out
+    kind: sax
+    source: analysis
+    checked: false
+  - id: coda
+    start: 344.5
+    label: Out of time, close
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: no-beat-yet
+    t: 0.0
+    title: Flute and piano, no beat
+    concepts:
+    - ballad
+    - rubato
+    - head
+    text: Where is the beat? At first none holds. Dolphy's flute and Axen's piano stretch the phrases out of tempo. From about
+      0:24 the tempo column settles near 60 a minute, but the pulse reading stays loose for most of the first minute.
+    source: analysis
+    checked: true
+  - id: band-arrives
+    t: 57.3
+    title: Bass and drums join in
+    concepts:
+    - rhythm-section
+    - pulse
+    text: When does the band arrive? The bass comes in at about 0:57, and the drums join in and out from about 1:04, so the
+      duo becomes a quartet. Even so, the slow beat comes and goes. The pulse reading drops to nothing near 1:10 and again
+      near 1:50.
+    source: analysis
+    checked: true
+  - id: beat-count-jumps
+    t: 148.4
+    title: The beat count leaps
+    concepts:
+    - pulse
+    - double-time
+    text: What changed here? Between 2:26 and 2:28 the beat count jumps from about 58 to about 124 a minute, the pulse firms
+      up, and Dolphy's flute moves to the front. Is this a new, faster time, or the band doubling up over the ballad's slow
+      chords? No source on this take says.
+    source: analysis
+    checked: true
+  - id: critics-disagree
+    t: 154.0
+    title: Three critics, three ears
+    concepts:
+    - rhythm-section
+    - comping
+    text: How close to the tune does Dolphy stay here? Gardner (1964) hears him nearer conventional playing than usual, with
+      long, busy lines he still finds attractive. Mathieu (1964) hears dance music, with Axen's harmony far from Dolphy's.
+      Grasse (2024) calls the take exceptional.
+    source: literature
+    checked: true
+  - id: bass-drops-out
+    t: 332.4
+    title: Flute and drums alone
+    concepts:
+    - rhythm-section
+    - pulse
+    text: Who drops out? At 5:32 the bass stops and the piano thins out, which leaves flute over drums. The drums hold a firm
+      beat for a few seconds. By about 5:42 the pulse reading loosens.
+    source: analysis
+    checked: true
+  - id: rubato-close
+    t: 344.5
+    title: The time dissolves
+    concepts:
+    - coda
+    - rubato
+    text: How does it end? The beat melts away, and the bass comes back briefly. Dolphy plays closing phrases out of tempo,
+      and his last note fades at about 5:56. The slow tempo of the opening does not come back at the close.
+    source: analysis
+    checked: true
+- title: God Bless the Child
+  id: god-bless-the-child
+  file: 09 - God Bless The Child.mp3
+  duration: 428.6
+  summary: 'Dolphy alone on bass clarinet: hear Holiday''s ballad laid out low and out of time, pulled apart in leaps and
+    bent high notes, then brought back after a near-silence.'
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Statement, out of time
+    source: analysis
+    checked: false
+  - id: form-solo
+    kind: free
+    start: 178.0
+    name: Unaccompanied development
+    source: analysis
+    checked: false
+  - id: form-return
+    kind: rubato
+    start: 305.5
+    name: Return of the tune
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: free
+    start: 384.0
+    name: Cadenza and applause
+    approx: true
+    source: analysis
+    checked: false
+  sections:
+  - id: statement
+    start: 5.3
+    label: The tune, out of time
+    kind: head
+    source: analysis
+    checked: false
+  - id: solo
+    start: 178.0
+    label: Wide leaps, high register
+    kind: sax
+    source: analysis
+    checked: false
+  - id: return
+    start: 305.5
+    label: The tune comes back
+    kind: head
+    source: analysis
+    checked: false
+  - id: coda
+    start: 384.0
+    label: Cadenza, last note
+    kind: sax
+    approx: true
+    source: analysis
+    checked: false
+  notes:
+  - id: do-you-hear-the-song
+    t: 5.3
+    title: Do you hear the song?
+    concepts:
+    - head
+    - thematic-improvisation
+    - ballad
+    text: Do you hear Holiday's song in these low, phrased lines? Levin's 1963 liner says Dolphy states his songs explicitly.
+      Litweiler (1984, p. 71) hears the theme vanish in his decorative lines, and Vernon Reid says he arpeggiates the chords
+      and never plays the melody directly. Nobody plays behind him, so the tune, the chords and the time are all his.
+    source: literature
+    checked: true
+  - id: the-opening-again
+    t: 57.5
+    title: The opening, once more
+    concepts:
+    - head
+    - rubato
+    text: Does this sound like the start again? From about 0:58 the horn lane runs through the opening's low phrases again,
+      in much the same ranges and order, though shorter. No beat holds, so the length of each pass is his own. Simosko and
+      Tepperman (1974, p. 61) note that he was at leisure to time it himself.
+    source: analysis
+    checked: true
+  - id: bent-high-notes
+    t: 102.3
+    title: Up high, the notes bend
+    concepts:
+    - glissando
+    - vocal-tone
+    - bass-clarinet
+    text: What happens to the tone up high? After a breath at about 1:40, the line jumps high at 1:42, and the sheet shows
+      the notes scooped and bent rather than struck clean. A long downward glide at about 1:49 takes it back to the bottom
+      of the horn. Fleming (2021) hears Holiday's vocal song as suited to the speech-like play of Dolphy's bass clarinet.
+    source: analysis
+    checked: true
+  - id: where-did-the-tune-go
+    t: 178.0
+    title: Where did the tune go?
+    concepts:
+    - thematic-improvisation
+    - bass-clarinet
+    text: Where did the tune go? From about 2:58 the line gets louder and leaps between the low and the high register of the
+      horn. Is this a song being developed, or a man practising, as Gardner (1964) heard the piece? Simosko and Tepperman
+      (1974, p. 16) find strong resemblances in the thematic development across the three surviving 1961 versions.
+    source: analysis
+    checked: true
+  - id: one-note-swells
+    t: 283.5
+    title: One long note swells
+    concepts:
+    - vibrato
+    - dynamics
+    text: What can one long note carry? At about 4:43 a held note swells, and the sheet shows its overtones reaching higher
+      as it grows. Mathieu (1964, p. 27) heard wide vibrato and a finely detailed dynamic range as the building blocks of
+      this solo.
+    source: literature
+    checked: true
+  - id: almost-nothing-then-the-song
+    t: 296.0
+    title: Almost nothing, then the song
+    concepts:
+    - dynamics
+    - head
+    - thematic-improvisation
+    text: Is he still playing? For about nine seconds from 4:56 the horn drops almost to nothing, though the sheet still shows
+      faint low tones. He comes back at about 5:06 in a middle range, swells to the loudest moment of the track at 5:28, and
+      has the opening figure back by about 5:34, in the same order as at the start.
+    source: analysis
+    checked: true
+  - id: no-band-to-end-with
+    t: 384.0
+    title: Ending with no band
+    concepts:
+    - cadenza
+    - coda
+    text: How does a piece with no band end? From about 6:24 short rising runs climb higher, a cadenza with nobody to wait
+      for. Then the last sounds fade from about 6:46. The applause comes in at 6:52.
+    source: analysis
+    checked: true
+    approx: true
+- title: Oleo
+  id: oleo
+  file: 12 - Oleo.mp3
+  duration: 442.7
+  summary: 'Rollins''s rhythm-changes tune on bass clarinet at about 300 bpm: Dolphy plays the A sections of the tune alone,
+    the band comes in only on the bridge, and the tempo creeps up through his long solo.'
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 6.44
+    firstBar: 9
+    anchorBy: downbeat
+    name: Oleo
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-dolphy
+    kind: chorus
+    start: 25.76
+    anchor: 25.76
+    anchorBy: downbeat
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-piano
+    kind: chorus
+    start: 197.78
+    anchor: 197.78
+    anchorBy: downbeat
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-bass
+    kind: chorus
+    start: 270.86
+    anchor: 270.86
+    anchorBy: downbeat
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-drums
+    kind: break
+    start: 295.84
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-dolphy-2
+    kind: chorus
+    start: 343.6
+    anchor: 343.6
+    anchorBy: downbeat
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-head-out
+    kind: chorus
+    start: 392.86
+    anchor: 392.86
+    anchorBy: downbeat
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 416.88
+    source: analysis
+    checked: false
+  sections:
+  - id: head
+    start: 0.0
+    label: Head
+    kind: head
+    source: analysis
+    checked: false
+  - id: dolphy
+    start: 25.76
+    label: Dolphy, bass clarinet
+    kind: sax
+    source: analysis
+    checked: false
+  - id: piano
+    start: 197.78
+    label: Axen, piano
+    kind: piano
+    source: analysis
+    checked: false
+  - id: bass
+    start: 270.86
+    label: Moseholm, bass
+    kind: bass
+    source: analysis
+    checked: false
+  - id: drums
+    start: 295.84
+    label: Elniff, drums
+    kind: drums
+    source: analysis
+    checked: false
+  - id: dolphy-2
+    start: 343.6
+    label: Dolphy again
+    kind: sax
+    source: analysis
+    checked: false
+  - id: head-out
+    start: 392.86
+    label: Head out
+    kind: head
+    source: analysis
+    checked: false
+  - id: coda
+    start: 416.88
+    label: Ending
+    kind: head
+    source: analysis
+    checked: false
+  notes:
+  - id: horn-alone-head
+    t: 0.0
+    title: Who plays the tune?
+    concepts:
+    - head
+    - bridge
+    - rhythm-changes
+    text: 'Who plays the tune, and who answers on the bridge? In the A sections Dolphy''s bass clarinet is alone: the piano
+      and bass lanes stay near zero to about 12.9 s and again from 20 s. On the bridge (12.9 to 19.4 s) bass and piano come
+      in under him. Oleo is Sonny Rollins''s line on the ''I Got Rhythm'' changes (Grasse 2024).'
+    source: analysis
+    checked: true
+  - id: band-comes-in
+    t: 25.76
+    title: The whole band comes in
+    concepts:
+    - chorus
+    - bass-clarinet
+    - rhythm-section
+    text: What changes when the tune ends? At about 25.8 s piano and bass come in with the horn, and the drums follow a bar
+      later, one 32-bar chorus after the top. Now the bass clarinet improvises over the band. On the grid Dolphy's solo runs
+      about seven choruses, to about 198 s.
+    source: analysis
+    checked: true
+  - id: tempo-creeps
+    t: 51.1
+    title: The tempo creeps up
+    concepts:
+    - tempo-drift
+    - rhythm-section
+    text: Does the beat stay put under the solo? The beat lattice reads about 300 bpm in the first chorus and rises to over
+      310, between 309 and 320, from about 50 s on, so a chorus shrinks from about 25.4 to 24.4 s. The coarse tempo column
+      flickers between 300 and 333 throughout. Jarrett (2019) hears the accompanists as "hurried and harried".
+    source: analysis
+    checked: true
+  - id: axen-takes-over
+    t: 197.78
+    title: Who has the floor?
+    concepts:
+    - chorus
+    - rhythm-section
+    text: 'When does Dolphy hand over? The grid puts Bent Axen''s piano solo at about 198 s, after about seven choruses. The
+      horn lane cannot settle who plays the next bars: it stays on through much of the piano solo, most likely bleed. Axen
+      takes about three choruses, with the bass lane on in most rows under him.'
+    source: analysis
+    checked: true
+  - id: piano-lays-out
+    t: 270.86
+    title: The piano lingers, then drops
+    concepts:
+    - comping
+    - chorus
+    text: Does the piano stop when the bass solo starts? Erik Moseholm's chorus begins at about 271 s, but the piano lane
+      keeps comping until about 278 s and only then goes dark. Moseholm takes about one chorus before the drums.
+    source: analysis
+    checked: true
+  - id: elniff-alone
+    t: 295.84
+    title: Drums alone, no grid
+    concepts:
+    - break
+    - chorus
+    text: Where is the beat when the drums play alone? From about 300 to 342 s the drum lane is on in every row, with only
+      stray flickers in the horn lane. The beat tracker cannot hold a pulse here, so the app draws no bars. By arithmetic
+      Jørn Elniff's solo lasts about two choruses, so the form may still be counting.
+    source: analysis
+    checked: true
+    approx: true
+  - id: dolphy-returns
+    t: 343.6
+    title: Dolphy back, not the tune
+    concepts:
+    - trading
+    - comping
+    - pulse
+    text: What comes back after the drums? Dolphy, with improvised lines for about two more choruses, not traded fours. From
+      about 346 to 367 s the pulse column reads 0.93 to 1.00, the steadiest stretch on the track. Meanwhile the bass lane
+      goes mostly dark from about 347 to 369 s while the piano comps.
+    source: analysis
+    checked: true
+  - id: horn-alone-again
+    t: 392.86
+    title: The tune, horn alone again
+    concepts:
+    - head
+    - bridge
+    text: Does the band repeat the opening plan? The riff returns at about 393 s, and again the piano lane is off in the A
+      sections, about 395 to 404 s. Piano and drums come in on the bridge at about 405 s, and the last A is the horn alone
+      again.
+    source: analysis
+    checked: true
+  - id: ritard-tag
+    t: 416.88
+    title: Braking from full speed
+    concepts:
+    - coda
+    - ritardando
+    - tag
+    text: How does a tune this fast stop? After the last A the tempo column falls from 300 to 69 and then 61 bpm by about
+      421 s, and Dolphy adds a short closing phrase. The piano holds a chord to about 427 s. After that only the drum lane
+      flickers on, most likely applause, and the level falls to zero.
+    source: analysis
+    checked: true

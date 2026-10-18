@@ -1,0 +1,478 @@
+# Excerpts about Eric Dolphy's In Europe, Vol. 1. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-18 (trane-a35).
+
+- id: mathieu-1964-godbless
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: God Bless is an unaccompanied bass clarinet solo characterized by extreme beauty of tone; I have rarely heard such
+    a lively sound from any instrument, much less the bass clarinet. Dolphy uses wide vibrato and a finely detailed dynamic
+    range as constructing elements in this very beautiful solo.
+  why: 'Down Beat in 1964 names what to follow: wide vibrato and dynamics build the solo.'
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: mathieu-1964-hifly
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: Compared with what Dolphy is saying today, these Danish takes are lukewarm. The one exception is Hi-Fly, a long flute
+    solo with Israels (his only appearance in the album) accompanying on bass.
+  why: The reviewer makes the flute-and-bass duo the one exception to his verdict that the Danish takes are lukewarm.
+  track: hi-fly
+
+- id: mathieu-1964-remember
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: The more of his music a player can remember, during a solo, the more he can gather it into a cohesive structure,
+    and this seems to be one of Dolphy's special talents.
+  why: Listen for ideas that come back later in the long solo and tie it together.
+  track: hi-fly
+  concepts:
+  - thematic-improvisation
+
+- id: mathieu-1964-beyond
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: In this solo (and often elsewhere) Dolphy seemingly is thinking beyond his technical means. But his musical thought
+    is quite clear.
+  why: Some phrases nearly fail technically; the reviewer hears the idea as clear anyway.
+  track: hi-fly
+
+- id: mathieu-1964-courage
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: It takes courage to play right on the edge of—or over—one's technical capacity. One has to be a pretty good musician
+    to transform liabilities into assets.
+  why: Hears the rough edges in the flute playing as part of the music, not mistakes.
+  track: hi-fly
+
+- id: mathieu-1964-glad
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: Glad To Be is dance music, shockingly below the level of Hi-Fly. Pianist Axen is particularly conspicuous. His harmonic
+    thought is in a different ocean from Dolphy's.
+  why: 'A contemporary verdict: the Danish pianist''s harmony does not match Dolphy''s.'
+  track: glad-to-be-unhappy
+
+- id: mathieu-1964-oleo
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: Oleo comes off very much like a jam session with Dolphy playing a hollering solo full of the highest form of life
+    as we know it. But the rhythm section just isn't up to him.
+  why: Hear the gap between Dolphy's hollering solo and the rhythm section behind him.
+  track: oleo
+  concepts:
+  - rhythm-changes
+
+- id: mathieu-1964-rating
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: The rating is a compromise between Hi-Fly (five stars) and Glad (two).
+  why: The reviewer's rating splits the difference between a five-star Hi-Fly and a two-star Glad to Be Unhappy.
+
+- id: mathieu-1964-parker
+  source: mathieu-1964-ineurope
+  page: '27'
+  quote: I see Dolphy rather as a synthesizer of the past, possibly the best one there is. He stands at the fork of Charlie
+    Parker's road.
+  why: The reviewer hears Dolphy as a synthesizer of the past, standing at the fork of Charlie Parker's road.
+
+- id: gardner-1964-child
+  source: gardner-1964-ineurope
+  quote: By contrast, Child and Oleo showcase the Dolphy bass clarinet, the former being a seven-minute unaccompanied solo.
+    Eric explores the creaky lower depths of the instrument and sounds like a man practising on his horn.
+  why: 'A hostile British ear in 1964: the solo heard as practice, the low register as creaky.'
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: gardner-1964-hifly
+  source: gardner-1964-ineurope
+  quote: The first, a delightful Randy Weston composition, is a startling duet between Eric's flute and Chuck Israel's mobile
+    bass.
+  why: Even a critic of Dolphy enjoyed the flute and bass duo.
+  track: hi-fly
+
+- id: gardner-1964-wordy
+  source: gardner-1964-ineurope
+  quote: In both performances Dolphy's playing is closer to conventional standards than usual. His lines are wordy, but attractive.
+  why: On both flute tracks Dolphy stays near conventional playing, with long busy lines.
+  track: glad-to-be-unhappy
+
+- id: gardner-1964-oleo
+  source: gardner-1964-ineurope
+  quote: Apart from a ragged contribution by the star, Oleo has dull solos by the Danes.
+  why: A second 1964 critic also hears the Danish solos on Oleo as weak.
+  track: oleo
+
+- id: levin-1963-alone
+  source: levin-1963-ineurope
+  page: liner
+  quote: Dolphy is heard entirely alone on God Bless The Child — a remarkably sustained bass clarinet solo performance.
+  why: The original liner notes present the track as a complete solo with no accompaniment.
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: levin-1963-speech
+  source: levin-1963-ineurope
+  page: liner
+  quote: '"This human thing in instrumental playing has to do with trying to get as much human warmth and feeling into my
+    work as I can. I want to say more on my horn than I ever could in ordinary speech."'
+  why: 'Dolphy''s own aim: a horn that speaks with human warmth.'
+  concepts:
+  - vocal-tone
+
+- id: levin-1963-stated
+  source: levin-1963-ineurope
+  page: liner
+  quote: If you know these songs you will recognize them immediately -- they are stated explicitly. And thus the order and
+    design of Dolphy's solo explorations may be followed from a graspable point of origination.
+  why: Each standard is stated clearly first, so you can follow where the solo departs.
+  concepts:
+  - head
+  - thematic-improvisation
+
+- id: levin-1963-israels
+  source: levin-1963-ineurope
+  page: liner
+  quote: The American bassist, Chuck lsraels, who was on tour with Jerome Robbins' ballet troupe at the time came on stage
+    and joined with Dolphy for a duo tour de force on Hi Fly
+  why: An American bassist, on tour with Jerome Robbins' ballet, came on stage for the duo.
+  track: hi-fly
+
+- id: demichael-1962-between
+  source: demichael-1962-answer
+  quote: Birds have notes in between our notes—you try to imitate something they do and, like, maybe it's between F and F-sharp,
+    and you'll have to go up or come down on the pitch.
+  why: Dolphy explains the bent, in-between pitches in his flute playing.
+
+- id: demichael-1962-whistle
+  source: demichael-1962-answer
+  quote: At home [in California] I used to play, and the birds always used to whistle with me. I would stop what I was working
+    on and play with the birds.
+  why: Dolphy names birdsong as one source of his flute language.
+
+- id: hentoff-1964-birds
+  source: downbeat-1964-0827
+  page: '40'
+  quote: Eric really did like birds, for instance, and he really did want to sound like them at times. He was able to hear
+    "the notes they have in between our notes."
+  why: A friend confirms that the birdlike flute sounds were deliberate.
+
+- id: hentoff-1964-conversation
+  source: downbeat-1964-0827
+  page: '40'
+  quote: In the middle of a set, the two began to talk — Mingus on bass and Dolphy on bass clarinet. In places, it was almost
+    a literal conversation because both men could make their instruments literally sound words.
+  why: A witness hears Dolphy's bass clarinet as speech.
+  concepts:
+  - bass-clarinet
+  - vocal-tone
+
+- id: jones-1964-toomuch
+  source: downbeat-1964-0827
+  page: '10'
+  quote: he just had too much to say, and this occasionally would get in the way of his saying it.
+  why: Elvin Jones on why Dolphy's solos can overflow with ideas.
+
+- id: beckett-1964-arranger
+  source: beckett-1964-dolphy
+  quote: Previously, this had been largely an arranger's instrument, which a studio musician might pick up when additional
+    tone colour was needed. Dolphy, on the other hand, improvised on it boldly and the rich visceral sound he produced was
+    one of the most arresting and beautiful in jazz.
+  why: Before Dolphy the bass clarinet was an arranger's colour, not a solo voice.
+  concepts:
+  - bass-clarinet
+
+- id: beckett-1964-flute
+  source: beckett-1964-dolphy
+  quote: On flute, he was unable to produce the vocal effects he found on his other horns, but his breath control and consequent
+    ability to vary the texture of his notes, together with his melodic originality, made him outstanding among jazz flautists.
+  why: On flute, listen for breath control and changing note texture, not vocal effects.
+
+- id: pekar-1962-vocal
+  source: pekar-1962-fivespot
+  quote: On Vamp he plays bass clarinet. His conception on that instrument is similar to his alto work; he concerns himself
+    with producing a variety of vocal effects.
+  why: Reviewing Bee Vamp in 1962, Down Beat hears him chasing vocal effects on bass clarinet.
+  concepts:
+  - bass-clarinet
+  - vocal-tone
+
+- id: carter-2013-bodyandsoul
+  source: himes-2013-bassclarinet
+  quote: '"For me, hearing Dolphy play the bass clarinet on ''God Bless the Child,''" Carter says, "was as potent as hearing
+    Coleman Hawkins play the tenor saxophone on ''Body and Soul.''"'
+  why: James Carter makes the Hawkins 'Body and Soul' comparison himself.
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: himes-2013-careers
+  source: himes-2013-bassclarinet
+  quote: Just as Hawkins' 1939 solo launched hundreds of tenor sax careers, Dolphy's 1961 solo has launched, well, not hundreds
+    but dozens of bass clarinet careers.
+  why: Says the solo did for the bass clarinet what 'Body and Soul' did for tenor.
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: amram-2008-registers
+  source: kruth-2008-godbless
+  quote: I told him, 'Some of the registers you're playing on the bass clarinet, I wouldn't dare write because nobody could
+    stay in tune or make it sound good, playing that high.' He said, 'They should either check me out or practice.'
+  why: A composer says Dolphy played the bass clarinet higher than he himself would dare write for it.
+  concepts:
+  - bass-clarinet
+
+- id: sharp-2008-mars
+  source: kruth-2008-godbless2
+  quote: When I heard Dolphy's bass clarinet playing, it was like a voice from Mars. It was so vocal. It was like he was speaking
+    in tongues
+  why: A later player hears the bass clarinet as a strange, speaking voice.
+  concepts:
+  - bass-clarinet
+  - vocal-tone
+
+- id: simosko-child-masterpiece
+  source: simosko-1996-eric
+  page: p. 61
+  quote: The version of God Bless the Child recorded on the 8th is the best of the three known versions, and a masterpiece.
+    Dolphy was not only fully involved and at leisure to time it himself, but was particularly inspired, as attention to his
+    emotional lyricism and use of dynamics demonstrates.
+  why: This Copenhagen take is the best of three; listen for his lyricism and his changes of loudness.
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+  - ballad
+
+- id: simosko-child-sustained
+  source: simosko-1996-eric
+  page: p. 61
+  quote: the performance is sustained extremely well, so that its continuity, logic, and emotional content are both absorbing
+    in process and rewarding in result, in spite of a momentary technical problem in the upper register at one point.
+  why: The solo holds together from start to end, with one slip in the high register.
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: simosko-hifly-continuity
+  source: simosko-1996-eric
+  page: p. 61
+  quote: The flute-bass duet Hi-Fly is an extended, mesmeric, and wholly delightful improvisation by Dolphy and Chuck Israels.
+    It also shows a remarkable continuity.
+  why: The long flute and bass duet keeps one continuous line of thought.
+  track: hi-fly
+
+- id: simosko-hifly-variations
+  source: simosko-1996-eric
+  page: p. 12
+  quote: the tone and mood of the Villa-Lobos piece is echoed, perhaps only coincidentally, in Dolphy's duet with bassist
+    Chuck Israels on Hi-Fly (8 September 1961). There the resemblance ends, for the Bachianas Brasilieras are based on the
+    fugue form of Bach, while the form used by Dolphy in these performances is a very intricate theme-and-variations pattern.
+  why: The duet sounds like Villa-Lobos, but it is built as theme and variations.
+  track: hi-fly
+  concepts:
+  - thematic-improvisation
+
+- id: simosko-oleo-tour-de-force
+  source: simosko-1996-eric
+  page: p. 61
+  quote: very fast, stimulating, dynamic tours de force (Oleo and The Way You Look Tonight) which, in spite of flaws, are
+    immensely exciting and satisfying performances.
+  why: 'Oleo is a very fast tour de force: exciting, with some flaws.'
+  track: oleo
+  concepts:
+  - rhythm-changes
+
+- id: simosko-only-horn
+  source: simosko-1996-eric
+  page: p. 60
+  quote: Most obviously, these are quartet sessions; Dolphy is the only horn and a dominant voice, both intrinsically and
+    in terms of his musical personality.
+  why: Dolphy is the only horn on these Copenhagen sessions, and he dominates them.
+
+- id: simosko-child-consistent
+  source: simosko-1996-eric
+  page: p. 16
+  quote: the remarkable bass clarinet solo God Bless the Child (of which three versions are known to survive from 1961) ...
+    strong resemblances persist even in thematic development during the improvisations as well.
+  why: Across the three surviving 1961 versions, Simosko hears strong resemblances even in how the theme is developed, which
+    he says is not repeating himself.
+  track: god-bless-the-child
+  concepts:
+  - thematic-improvisation
+
+- id: simosko-child-form-evolved
+  source: simosko-1996-eric
+  page: p. 58
+  quote: The first recorded performance of Dolphy's impressive unaccompanied bass clarinet solo vehicle, God Bless the Child,
+    followed. ... However the form of the solo is fully evolved by the time of this performance.
+  why: By the July 1961 Five Spot version, the form of the solo was already complete.
+
+- id: litweiler-child-foliage
+  source: litweiler-1984-freedom
+  page: p. 71
+  quote: In each concert Dolphy offered his unaccompanied bass clarinet feature "God Bless the Child," in which the theme
+    simply vanishes in the wonderfully lush foliage of his decorative lines.
+  why: Listen for the Holiday melody disappearing under his ornamental lines.
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: litweiler-tour-standards
+  source: litweiler-1984-freedom
+  page: p. 71
+  quote: Now Dolphy was playing regularly, touring as a single and fronting rhythm sections of varying quality; though his
+    repertoire was now his own choice, it was necessarily limited to mainly standards and originals on standard changes, for
+    his accompanists' sakes.
+  why: He played standards in Europe because local rhythm sections needed familiar changes.
+
+- id: grasse-glad-exceptional
+  source: grasse-2024-revolutionary
+  page: ch. 7, "Two Weeks in Europe"
+  quote: The show's exceptional take of 'Glad To Be Unhappy'—Eric's flute vehicle dating to Outward Bound—was not included
+    on the Debut release but appeared on Prestige's Eric Dolphy In Europe Vol. 1 three years later.
+  why: A flute feature he had played since Outward Bound; Grasse calls this take exceptional.
+  track: glad-to-be-unhappy
+  concepts:
+  - ballad
+
+- id: grasse-solo-legacy
+  source: grasse-2024-revolutionary
+  page: Foreword (Jeff Schwartz)
+  quote: the organizations encouraged multi-instrumentalism (following Dolphy's use of the bass clarinet and flute) and solo
+    performance (following his 'Tenderly,' 'Love Me,' and 'God Bless The Child').
+  why: The AACM and BAG took up solo playing partly after this piece.
+  track: god-bless-the-child
+
+- id: gioia-standards-child-personal
+  source: gioia-2012-standards
+  page: p. 131
+  quote: Few jazz musicians recorded this song while Holiday was still alive, probably because it seemed such a personal statement
+    from her—less a song than a declaration of core beliefs.
+  why: Few jazz players recorded the song while Holiday lived; it sounded like her own declaration of belief.
+  track: god-bless-the-child
+
+- id: nicholson-hawkins-first
+  source: nicholson-2021-dolphy
+  page: web
+  quote: Though not the first (an honour that belongs to Coleman Hawkins and Picasso in the late 1940s), Dolphy's unaccompanied
+    solo recordings on alto sax, bass clarinet and flute proved to be influential in paving a path for other saxophonists
+    – such as Anthony Braxton – and flautists to follow.
+  why: Hawkins's Picasso came first; Dolphy's solos opened the way for Braxton.
+  track: god-bless-the-child
+
+- id: deveaux-picasso-first
+  source: deveaux-2009-jazz
+  page: p. 232
+  quote: In 1948, Hawkins adapted the song's harmonic framework for a piece he called "Picasso," the first jazz work conceived
+    entirely for unaccompanied tenor saxophone.
+  why: Hawkins took Body and Soul's chords for the first jazz solo for unaccompanied horn.
+
+- id: gioia-hawkins-solo-chords
+  source: gioia-2011-history
+  page: p. 163
+  quote: In time, the jazz world would accept that horn players could perform without the support of a band, but though many
+    would follow down this path, few were better suited for this approach than Hawkins, whose harmonically charged manner
+    of improvisation allowed the listener to feel the pull of the chord changes even when no accompanist was on hand to spell
+    them out.
+  why: 'Unaccompanied, Hawkins still makes you hear the chords: compare Dolphy alone.'
+
+- id: gioia-dolphy-zigzag
+  source: gioia-2011-history
+  page: p. 280
+  quote: Dolphy's solos were more angular, zigzagging from interval to interval, taking hairpin turns at unexpected junctures,
+    making dramatic leaps from the lower to the upper register
+  why: Listen for the angular lines and sudden jumps between low and high registers.
+
+- id: deveaux-bass-clarinet-accepted
+  source: deveaux-2009-jazz
+  page: p. 12
+  quote: Beginning in the early 1960s, thanks chiefly to Eric Dolphy, the bass clarinet (pitched lower than the regular clarinet)
+    found acceptance by musicians and is still often heard.
+  why: Dolphy is the main reason the bass clarinet became a jazz instrument.
+  concepts:
+  - bass-clarinet
+
+- id: deveaux-flute-vs-reeds
+  source: deveaux-2009-jazz
+  page: p. 424
+  quote: Although he played flute with a centered pitch, he favored a vocalized and strident sound on alto saxophone and bass
+    clarinet, which gave his robust, chromatic phrases an electrifying immediacy.
+  why: Compare the centred flute on Hi-Fly with the vocal bass clarinet on the solo piece.
+  concepts:
+  - vocal-tone
+  - bass-clarinet
+
+- id: watts-child-iconic
+  source: watts-nd-bassclarinet
+  page: p. 9
+  quote: Eric Dolphy's improvisations on God Bless The Child in the 1960s are for me the most important and iconic solos in
+    bass clarinet history.
+  why: A bass clarinettist ranks this piece first in her instrument's whole repertoire.
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: watts-jannotta-copenhagen
+  source: watts-nd-bassclarinet
+  page: p. 9
+  quote: many performers use the Roger Jannotta (1977) transcription based on Dolphy's performance in Denmark on 8th September
+    1961.
+  why: Players learn the piece from a transcription of this very Copenhagen take.
+  track: god-bless-the-child
+
+- id: watts-child-bach
+  source: watts-nd-bassclarinet
+  page: p. 9
+  quote: You only have to listen to God Bless The Child to hear the Bach influences. Dolphy transcribed the first movement
+    of the Cello Suite No. 1
+  why: Dolphy transcribed Bach's First Cello Suite; Watts hears Bach in God Bless the Child.
+  track: god-bless-the-child
+
+- id: iles-range-multiphonics
+  source: iles-2015-bassclarinet
+  page: p. 39
+  quote: He explored the extreme range of the instrument, incorporated multi-phonics, and influenced bass clarinetists like
+    Henri Bok and Harry Sparnaay.
+  why: He used the bass clarinet's extreme range and multiphonics, and influenced Henri Bok and Harry Sparnaay.
+  concepts:
+  - multiphonics
+  - bass-clarinet
+
+- id: jarrett-child-assurance
+  source: jarrett-2019-ineurope
+  page: web
+  quote: He leads the chase, dispensing with them altogether for a bass clarinet solo on God Bless The Child of such stupendous
+    assurance that it deserves to be a classic.
+  why: He sends the band off and plays the whole piece alone, with total assurance.
+  track: god-bless-the-child
+  concepts:
+  - bass-clarinet
+
+- id: jarrett-oleo-harried
+  source: jarrett-2019-ineurope
+  page: web
+  quote: The accompanists play like dog walkers whose temporary charge has decided to bolt through the meadow. This is almost
+    comically true of The Way You Look Tonight and Oleo, where they sound hurried and harried
+  why: On Oleo the Danish trio struggles to keep up with Dolphy.
+  track: oleo
+
+- id: fleming-child-vocal
+  source: fleming-2021-godbless
+  page: web
+  quote: A Holiday number was by its nature vocally oriented, which ironically makes "God Bless the Child" perfect for the
+    inter-linguistic byplay of Dolphy's bass clarinet.
+  why: Holiday wrote a song for the voice, and Dolphy's bass clarinet speaks like one.
+  track: god-bless-the-child
+  concepts:
+  - vocal-tone
+
+- id: reid-child-arpeggios
+  source: seed-nd-dolphy
+  page: web, Vernon Reid
+  quote: He had made it so abstract, the fact that he's kind of arpeggiating the chords, and he never plays the melody directly.
+  why: He plays the chords as arpeggios and only hints at the melody.
+  track: god-bless-the-child

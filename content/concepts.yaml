@@ -1288,3 +1288,13 @@
   - balafon
   - belafon
   short: The West African xylophone (Steinbeck 2017). On Urban Bushmen the LP credits it to Moye (Discogs 1982).
+
+- id: paraphrase
+  name: Paraphrase
+  tier: term
+  aliases:
+  - paraphrase
+  - melodic paraphrase
+  - paraphrasing
+  short: 'Improvising by decorating a tune''s own melody, so it can still be recognised. Improvising on the chords
+    leaves the melody behind.'
