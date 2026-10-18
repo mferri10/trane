@@ -1,0 +1,302 @@
+# Excerpts about Pharoah Sanders's Karma. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-18 (trane-a36).
+
+- id: karma-litweiler-long-vamp
+  source: litweiler-1969-karma
+  page: '26'
+  quote: Creator takes up nearly all of the LP. It is mainly a long vamp, broken by ... two band improvisations, the result
+    pretty ponderous.
+  why: A 1969 one-star review hears a long vamp that the band leaves and comes back to.
+  track: the-creator-has-a-master-plan
+  concepts:
+  - vamp
+  - collective-improvisation
+
+- id: karma-litweiler-yodels
+  source: litweiler-1969-karma
+  page: '26'
+  quote: Leon Thomas sings ... three points in the thing—his distinguishing feature is that he does yodels and trills.
+  why: Leon Thomas sings at three points in the track, with yodels and trills.
+  track: the-creator-has-a-master-plan
+  concepts:
+  - vocal-tone
+
+- id: karma-litweiler-zarathustra
+  source: litweiler-1969-karma
+  page: '26'
+  quote: Given the over ... Sanders’ cultivated hysteria, and the music’s lack of event, this LP might stand as jazz’s answer
+    to Also Sprach Zarathustra.
+  why: 'The hostile verdict on release: the music lacks event.'
+
+- id: karma-thomas-voice-1970
+  source: kahn-2006-impulse
+  page: 206 (quoting Leon Thomas in Black Giants, 1970)
+  quote: “We're into a new period,” Thomas maintained in 1970. “So far the horns have been in the forefront in terms of exploring
+    the new dimensions of sound and expression. But no one has been nearly adventurous enough—for this time— with the voice.”
+  why: 'Leon Thomas in 1970: his aim was for the voice to explore as the horns did.'
+  concepts:
+  - vocal-tone
+
+- id: karma-thomas-egoless
+  source: kahn-2006-impulse
+  page: 206 (quoting Leon Thomas in Black Giants, 1970)
+  quote: I call what I do “egoless” because it goes into the unconscious. It can be a moan or a cry or a tear. It can be a
+    great big sigh—but under control.
+  why: 'Thomas on his vocal sounds: a moan, a cry or a sigh, under control.'
+  concepts:
+  - vocal-tone
+
+- id: karma-thomas-changes
+  source: kahn-2006-impulse
+  page: 206 (quoting Leon Thomas in Black Giants, 1970)
+  quote: He said 'Hey, he's doing on the horn what you’ve been trying to do with your voice,"’ recalls Thomas. “And he was
+    right. Trane was running all those changes, as was I.”
+  why: Thomas's brother heard in Coltrane's saxophone what Thomas was already trying to do with his voice.
+  concepts:
+  - vocal-tone
+
+- id: karma-jost-sanders-sounds
+  source: jost-1974-freejazz
+  page: '90'
+  quote: Pharoah Sanders, for example, plays hardly any lines that have a recognizable melodic context. Predominant in his
+    improvising are multiple sounds — some sustained, some given a speechlike cadence — all without clearly definable pitches.
+  why: 'Jost on Sanders''s solo in Coltrane''s Ascension (1965): sounds without clear pitch, not melodic lines.'
+  concepts:
+  - multiphonics
+
+- id: karma-jost-sanders-runs
+  source: jost-1974-freejazz
+  page: '90'
+  quote: Breaking up these sounds are extremely fast runs through the range of the saxophone. But the runs must not be taken
+    as melodic elements either. Their purpose is kinetic. Sanders is simply gathering momentum for the next round of sounds.
+  why: In Ascension (1965) Jost hears Sanders's fast runs as gathering momentum for the next sounds, not as melody.
+  concepts:
+  - multiphonics
+
+- id: karma-wilmer-hypnotic
+  source: wilmer-1977-serious
+  page: '36'
+  quote: Following in his footsteps, men like Archie Shepp and Pharoah Sanders took the hypnotic process even further
+  why: Wilmer puts Sanders' trance-like music in direct line from Coltrane's.
+  concepts:
+  - vamp
+
+- id: karma-wilmer-tyner-vamp
+  source: wilmer-1977-serious
+  page: '36'
+  quote: The theme consists of two alternating modes and is reminiscent of the kind of vamp McCoy Tyner would play on introducing
+    a Coltrane tune.
+  why: Wilmer hears the two-mode theme of Shepp's Yasmina as like the vamp Tyner played to introduce a Coltrane tune.
+  concepts:
+  - vamp
+  - modal
+
+- id: karma-wilmer-lowe-growl
+  source: wilmer-1977-serious
+  page: '43'
+  quote: ‘Sometimes I didn’t know whether Pharoah was doing the growling or John,’ he said
+  why: Frank Lowe could not tell Sanders' growl from Coltrane's on record.
+  concepts:
+  - vocal-tone
+
+- id: karma-wilmer-lowe-sweep
+  source: wilmer-1977-serious
+  page: '43'
+  quote: ‘John always seemed to have the lyrical, beautiful sweep, and Pharoah at that time, all he could do was — you know,
+    you don’t stand next to a man and copy him — so Pharoah was pushed to other areas.’
+  why: Coltrane's lyrical sweep pushed Sanders to find his own sound.
+
+- id: karma-wilmer-sanders-1967
+  source: wilmer-1977-serious
+  page: 43 (quoting Elisabeth van der Mei, Coda, July 1967)
+  quote: The way John and I play — it’s different, we're both natural players and we have our own way of doing things.
+  why: Sanders in 1967, on how his playing differs from Coltrane's.
+
+- id: karma-kofsky-pharoah-spirit
+  source: kofsky-1966-coltrane
+  page: interview transcript
+  quote: And Pharoah is a - very - strong - spirit and will, see, and that's - these are things I like to have up there.
+  why: Coltrane in 1966 on the strength Sanders brought to his band.
+
+- id: porter-1998-coltrane-karma-offspring
+  source: porter-1998-coltrane
+  page: '296'
+  quote: the Coltrane type of modal piece—a simple, dramatic theme, usually in the Dorian mode, perhaps with open-ended cues—has
+    thousands of offspring. ... relating to Coltrane’s mystical and astrological pursuits, titles such as “Pisces,” “Karma”
+    (Pharoah Sanders), “Bridge into the New Age” (Azar Lawrence), and the like.
+  why: Porter names Sanders's 'Karma' as one of the offspring of Coltrane's modal pieces with open-ended cues.
+  concepts:
+  - modal
+  - dorian
+
+- id: ratliff-2007-coltrane-sanders-modal
+  source: ratliff-2007-coltrane
+  page: '100'
+  quote: 'Pharoah Sanders (fourteen years younger than Coltrane) was specifically the first major post-Coltrane saxophonist:
+    his pan-tonal musical personality came straight out of modal pieces like “Africa.”'
+  why: Ratliff hears Sanders's pan-tonal style as coming straight out of Coltrane modal pieces like 'Africa'.
+  concepts:
+  - modal
+
+- id: kahn-2006-impulse-karma-successor
+  source: kahn-2006-impulse
+  page: '201'
+  quote: As underground and college deejays began to program the album’s hit tune, “The Creator Has a Master Plan,” Karma
+    became the successor—in ... sales, and episodic length—to A Love Supreme.
+  why: Radio play made Karma the next A Love Supreme in sales and length.
+
+- id: kahn-2006-impulse-creator-2022
+  source: kahn-2006-impulse
+  page: '206'
+  quote: There's a moment on “The Creator Has a Master Plan” (to be exact, 20:22 into the tune's thirty-two-minute run) where
+    voice and saxophone meet and parry in a free-jazz pas de deux.
+  why: 'Gives a time to listen for: at 20:22 voice and saxophone duel in free jazz.'
+  track: the-creator-has-a-master-plan
+  t: 1222.0
+  concepts:
+  - vocal-tone
+  - out
+
+- id: kahn-2006-impulse-creator-bass-lyric
+  source: kahn-2006-impulse
+  page: '207'
+  quote: “It’s funny [laughs], when he put the lyrics on Karma, he wrote the lyrics to the bass line; it wasn't the [melodic]
+    line of the tune.
+  why: 'Sanders: Thomas sang the words to the bass figure, not to the tune''s melody.'
+  track: the-creator-has-a-master-plan
+  concepts:
+  - vamp
+  - ostinato
+
+- id: kahn-2006-impulse-creator-channel
+  source: kahn-2006-impulse
+  page: '207'
+  quote: Karma had me and the bass player on the same channel, so they couldn’t turn me up [separately], so it was very horrible
+    to me at the time, you know.
+  why: 'Sanders: his saxophone and the bass are on one channel, so the mix could not separate them.'
+
+- id: deveaux-2009-jazz-sanders-after
+  source: deveaux-2009-jazz
+  page: '392'
+  quote: After Coltrane’s death in 1967, Sanders’s music grew increasingly restrained, backpedaling from modes to chords and
+    melodic statements with minimal improvisation.
+  why: 'Places Sanders after Coltrane: more restraint, more melody, less improvising.'
+  concepts:
+  - modal
+
+- id: pareles-2022-sanders-pinnacle
+  source: pareles-2022-sanders
+  quote: “The Creator Has a Master Plan,” which opened his 1969 album, “Karma,” a pinnacle of devotional free jazz.
+  why: The New York Times obituary calls the album a high point of devotional free jazz.
+  track: the-creator-has-a-master-plan
+
+- id: williams-2022-sanders-chant
+  source: williams-2022-sanders
+  quote: Karma (1969), which included an influential extended modal chant called The Creator Has a Master Plan.
+  why: Calls the track a long modal chant.
+  track: the-creator-has-a-master-plan
+  concepts:
+  - modal
+  - vamp
+
+- id: flanagan-2022-sanders-arc
+  source: flanagan-2022-sanders
+  quote: Sanders' single best-known piece of music is "The Creator Has a Master Plan," an expansive performance from 1969
+    that peaks in wailing cacophony but ends with a buoyant, soulful vocal refrain.
+  why: 'The shape of the track: it builds to wailing noise and ends on the sung refrain.'
+  track: the-creator-has-a-master-plan
+  concepts:
+  - out
+
+- id: west-2022-sanders-breakthrough
+  source: west-2022-sanders
+  quote: It wasn’t until 1969’s Karma, however—with its centerpiece “The Creator Has a Master Plan”—that Sanders really broke
+    through as a leader. The album also served as a breakthrough for his collaborators, vocalist Leon Thomas and pianist Lonnie
+    Liston Smith
+  why: Karma made Sanders a leader and was also the breakthrough for Thomas and Smith.
+
+- id: ratliff-1999-thomas-yodel-vamps
+  source: ratliff-1999-thomas
+  quote: Pharoah Sanders tracks like ''The Creator Has a Master Plan'' from 1969 and ''Hum-Allah-Hum-Allah-Hum Allah'' from
+    1970 were full of Mr. Thomas's wordless yodeling over band vamps.
+  why: Thomas's wordless yodel is sung over the band's vamp.
+  track: the-creator-has-a-master-plan
+  concepts:
+  - vamp
+  - vocal-tone
+  - scat
+
+- id: ratliff-1999-thomas-ululating
+  source: ratliff-1999-thomas
+  quote: Onstage with Mr. Sanders in the late 60's Mr. Thomas developed his ululating singing style, which has been compared
+    to African pygmy and American Indian singing techniques
+  why: Where the yodel came from, and what it has been compared to.
+  track: the-creator-has-a-master-plan
+  concepts:
+  - vocal-tone
+
+- id: perrone-1999-thomas-pisces-moon
+  source: perrone-1999-thomas
+  quote: Pharoah had this song called `Pisces Moon' which he was playing every night as a theme in New York and he asked me
+    if I could put some lyrics to it. I came up with `The Creator Has a Masterplan'.
+  why: 'Thomas: the tune was Sanders''s ''Pisces Moon'', played nightly, before it had words.'
+  track: the-creator-has-a-master-plan
+
+- id: perrone-1999-thomas-ululations
+  source: perrone-1999-thomas
+  quote: His stunning vocal ululations - his own take on scat and at times more akin to yodelling - took his music into unexpected
+    directions.
+  why: Describes Thomas's voice as his own kind of scat, close to yodelling.
+  track: the-creator-has-a-master-plan
+  concepts:
+  - vocal-tone
+  - scat
+
+- id: smith-2015-rbma-bring-them-back
+  source: smith-2015-rbma
+  quote: I told Pharoah, “Let’s not leave the people out there… OK we go out, but let’s bring them back”. It worked. “The
+    Creator Has A Master Plan,” we really stretched out, but then we would come back to the melody at the end, and everyone
+    can calm down.
+  why: 'The pianist describes the plan: go far out, then come back to the melody.'
+  track: the-creator-has-a-master-plan
+  concepts:
+  - vamp
+  - out
+  - inside
+  - head
+
+- id: shepherd-2023-smith-overdub
+  source: shepherd-2023-smith
+  quote: Bob called me back into the studio and said he wanted to get more sound on “The Creator Has a Master Plan”, so asked
+    me to do another piano part. I ended up overdubbing another grand piano to make it sound much fuller. And in the very
+    beginning of the song, you can hear me reach inside the piano and pluck the strings to come up with sound.
+  why: There are two pianos (one overdubbed), and the opening has plucked piano strings.
+  track: the-creator-has-a-master-plan
+  concepts:
+  - overdub
+  - introduction
+
+- id: shteamer-2019-creator-blend
+  source: shteamer-2019-creator
+  quote: a 30-minute track that summed up the spiritual-jazz aesthetic with its blend of blissed-out, meditative vamping and
+    fiery abstraction — as well as some ecstatic yodeling from vocalist Leon Thomas.
+  why: 'Three things in the track: calm, meditative vamping, fiery abstraction, and Thomas''s yodel.'
+  track: the-creator-has-a-master-plan
+  concepts:
+  - vamp
+  - out
+  - vocal-tone
+
+- id: shteamer-2019-creator-contrast
+  source: shteamer-2019-creator
+  quote: the original epic contrasted its warm, melodic opening with a gritty improv blowout later on
+  why: A warm, melodic opening set against a rough free section later.
+  track: the-creator-has-a-master-plan
+  concepts:
+  - out
+
+- id: kahn-2006-impulse-sanders-meets-thomas
+  source: kahn-2006-impulse
+  page: '206'
+  quote: I heard Leon; he was doing some yodeling stuff. It was maybe a blues or something he was doing.
+  why: 'Sanders on first hearing Thomas: he was yodeling, maybe on a blues.'

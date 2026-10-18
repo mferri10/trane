@@ -1,0 +1,473 @@
+title: Karma
+artist: Pharoah Sanders
+year: 1969
+dir: Pharoah_Sanders__1969__Karma
+status: draft
+blurb: 'Two sessions in February 1969: a 33-minute chant over a two-chord bass figure, and a short vamp with a song.'
+personnel:
+- Pharoah Sanders — tenor saxophone
+- Leon Thomas — vocal, percussion
+- Julius Watkins — French horn
+- James Spaulding — flute (The Creator Has a Master Plan)
+- Lonnie Liston Smith — piano
+- Reggie Workman — bass
+- Richard Davis — bass (The Creator Has a Master Plan)
+- Ron Carter — bass (Colors)
+- Billy Hart — drums (The Creator Has a Master Plan)
+- Freddie Waits — drums (Colors)
+- Nathaniel Bettis — percussion (The Creator Has a Master Plan)
+recorded: 14 and 19 February 1969 · RCA Studios, New York · Impulse! AS-9181, produced by Bob Thiele, issued May 1969
+intro: |
+  In 1966 John Coltrane said of Pharoah Sanders, then in his band: "Pharoah is a - very - strong - spirit and will" (Kofsky 1966). Sanders first heard the singer Leon Thomas in 1968, at a fund-raising event on St. Mark's Place, doing "some yodeling stuff" (Kahn 2006, p. 206). Bob Thiele produced Karma for Impulse! on 14 and 19 February 1969 and released it that May (Kahn 2006, p. 206). The Creator Has a Master Plan comes from the first date, Colors from the second (jazzdisco.org n.d.).
+
+  The Creator was too long for one LP side (Mound 2022). The original LP fades it out near the 17-minute mark, as Thomas's yodel comes back, and continues it on side two (Mound 2022). The 1995 CD joins it into one track, as here (Mound 2022). Sanders wrote the music (Bierman 2015, p. 71), and Thomas wrote the words to the bass line, not to the tune (Kahn 2006, p. 207). The pianist Lonnie Liston Smith later added a second piano part (Shepherd 2023).
+
+  Listen for the bass figure: where it stops, and where it comes back.
+tracks:
+- title: The Creator Has a Master Plan
+  id: the-creator-has-a-master-plan
+  file: Karma/01 - The Creator Has A Master Plan.mp3
+  duration: 1965.5
+  summary: Hear a two-chord bass figure that the band leaves for free time and comes back to, again and again, until Thomas's
+    two-note chorus returns at the end.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: A
+    key: Eb minor (Ab minor, Bb minor, Eb minor areas)
+    source: analysis
+    checked: false
+  - id: form-b1
+    kind: vamp
+    start: 116.0
+    anchor: 144.3
+    anchorBy: downbeat
+    mode: Bbmaj9 / Abmaj9 (bass in fifths)
+    bars: 2
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-a2
+    kind: rubato
+    start: 672.0
+    name: A (interlude)
+    key: Eb minor
+    source: analysis
+    checked: false
+  - id: form-b2
+    kind: vamp
+    start: 774.0
+    anchor: 774.16
+    anchorBy: downbeat
+    mode: Bbmaj9 / Abmaj9
+    bars: 2
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-free1
+    kind: free
+    start: 940.0
+    source: analysis
+    checked: false
+  - id: form-b3
+    kind: vamp
+    start: 1033.76
+    anchor: 1033.76
+    anchorBy: downbeat
+    mode: Bbmaj9 / Abmaj9
+    bars: 2
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-free2
+    kind: free
+    start: 1254.0
+    source: analysis
+    checked: false
+  - id: form-b4
+    kind: vamp
+    start: 1461.56
+    anchor: 1461.56
+    anchorBy: downbeat
+    mode: Bbmaj9 / Abmaj9
+    bars: 2
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-b5
+    kind: vamp
+    start: 1694.0
+    anchor: 1694.3
+    anchorBy: downbeat
+    mode: Bbmaj9 / Abmaj9
+    bars: 2
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  sections:
+  - id: a1
+    start: 0.0
+    label: 'A: rubato opening, Sanders''s line over Eb minor'
+    kind: head
+  - id: b1-bass
+    start: 116.0
+    label: 'B: the bass vamp alone, then hand percussion'
+    kind: bass
+  - id: b1-sax
+    start: 158.0
+    label: Sanders over the vamp (flute and French horn obbligatos)
+    kind: sax
+  - id: vocal1
+    start: 446.0
+    label: 'Thomas: the chorus, wordless first, then the lyric'
+    kind: head
+  - id: yodel1
+    start: 550.0
+    label: Thomas's yodel
+    kind: head
+  - id: a2
+    start: 670.0
+    label: 'A returns: rubato interlude'
+    kind: head
+  - id: b2
+    start: 774.0
+    label: 'Second B: the vamp returns, piano to the fore, Sanders building'
+    kind: piano
+  - id: free1-sax
+    start: 940.0
+    label: 'Faster, then free: Sanders breaks out'
+    kind: sax
+  - id: b3-bass
+    start: 1026.0
+    label: The basses bring back the vamp, faster
+    kind: bass
+  - id: yodel2
+    start: 1060.0
+    label: Thomas re-enters on the yodel over the fast vamp
+    kind: head
+  - id: duel
+    start: 1222.0
+    label: Sanders and Thomas duel, into free collective playing
+    kind: sax
+  - id: riff
+    start: 1462.0
+    label: Sanders leads the band back into the riff
+    kind: sax
+  - id: vocal2
+    start: 1576.0
+    label: Thomas's fiercest vocal
+    kind: head
+  - id: b4-sax
+    start: 1694.0
+    label: 'Original tempo: the vamp, Sanders over it'
+    kind: sax
+  - id: vocal3
+    start: 1844.0
+    label: The chorus restated, fade
+    kind: head
+  notes:
+  - id: creator-no-beat
+    t: 0.0
+    title: No beat yet, plucked strings
+    concepts:
+    - introduction
+    - pulse
+    text: 'Where is the beat? There is none yet: the pulse column never passes 0.60 before 1:56. Bierman hears Sanders rough-edged
+      but inside, over E-flat minor, with no steady beat (Bierman 2015, p. 72). At the very start, Smith reached inside the
+      piano and plucked its strings (Shepherd 2023).'
+    source: literature
+    checked: false
+  - id: creator-drop-to-bass
+    t: 116.0
+    title: The band falls away
+    concepts:
+    - vamp
+    - ostinato
+    - pulse
+    text: 'What is left when the band falls away? At 1:56 the energy column drops from 0.51 to 0.21 in four seconds, and a
+      bass figure plays nearly alone (Bierman 2015, p. 73; Mound 2022). A steady pulse locks in under it: the pulse column
+      reads 1.00 from 2:10 to 3:00. This figure is what the band will leave and come back to.'
+    source: analysis
+    checked: false
+  - id: creator-two-chords
+    t: 178.1
+    title: Two chords, a bar each
+    concepts:
+    - vamp
+    - modal
+    - inside
+    text: 'How long is the figure? Two chords, a bar each in the grid: B-flat major 9, then A-flat major 9, the bass in fifths,
+      B-flat–F–C and A-flat–E-flat–B-flat (Bierman 2015, p. 73). From 2:16 to 2:58 the tempo column reads 100 to 103, so a
+      bar lasts about 2.3 seconds. Bierman hears Sanders blow simply inside the two chords, flute and French horn in obbligatos
+      (p. 73).'
+    source: analysis
+    checked: false
+  - id: creator-two-notes
+    t: 446.0
+    title: The chorus on two notes
+    concepts:
+    - head
+    - ostinato
+    text: What does the voice sing first? Two notes, F and E-flat, wordless at first, then with the lyric (Bierman 2015, p.
+      73). The vocals stem jumps from near silence here, at Bierman's 7:25. Sanders recalled that Thomas wrote the words to
+      the bass line, not to the tune's melodic line (Kahn 2006, p. 207).
+    source: literature
+    checked: false
+  - id: creator-first-yodel
+    t: 550.0
+    title: The voice breaks into yodel
+    concepts:
+    - yodel
+    - scat
+    text: What does the voice do between the two-note phrases? Near 9:10, Thomas breaks into a yodel (Mound 2022). The vocals
+      stem reaches its peak so far, and the energy column jumps from 0.46 to 0.87. Bierman hears a yodel solo, bookended by
+      the wordless melody (Bierman 2015, p. 73).
+    source: analysis
+    checked: false
+  - id: creator-beat-dissolves
+    t: 672.0
+    title: The band steps off the figure
+    concepts:
+    - interlude
+    - pulse
+    - rubato
+    text: Where does the beat go? The pulse column slips from 0.70 at 11:12 to 0.00 at 11:28, and the free time of the opening
+      returns (Bierman 2015, p. 73). Bierman counts nine minutes on the two chords before it. For the first time, the band
+      leaves the figure.
+    source: analysis
+    checked: false
+  - id: creator-figure-returns
+    t: 774.0
+    title: The figure comes back
+    concepts:
+    - vamp
+    - overdub
+    - inside
+    text: How does the figure come back? A steady beat returns at 12:54, and the pulse column reads 1.00 from 13:01 to 14:02
+      (Bierman 2015, p. 73). Bierman calls this second B the main body of the piece. The lead hint sits on the piano lane
+      to 13:46; Smith later overdubbed a second grand piano on this track (Shepherd 2023).
+    source: analysis
+    checked: false
+  - id: creator-build
+    t: 861.2
+    title: The intensity climbs
+    concepts:
+    - multiphonics
+    - inside
+    text: How far does this vamp go? From 14:21 to 14:51 the energy column climbs from 0.42 to 0.71. Bierman hears Sanders's
+      intensity grow through this second B, into his piercing upper register and multiphonics. He still stays within the tonal
+      centres (Bierman 2015, p. 73).
+    source: analysis
+    checked: false
+  - id: creator-faster-then-free
+    t: 940.0
+    title: Faster, then no count
+    concepts:
+    - out
+    - pulse
+    text: Does the beat hold? At 15:40 the tempo column climbs from 115 to 120, then 136, before its readings scatter. Bierman
+      hears the tempo jump at 15:30, and Sanders leave the inside textures for the first time (Bierman 2015, p. 73). The pulse
+      column reads near 0.00 at 16:12–16:20, and again from 16:38 to 17:00.
+    source: analysis
+    checked: false
+  - id: creator-basses-bring-back
+    t: 1033.76
+    title: The figure returns, faster
+    concepts:
+    - vamp
+    - inside
+    - pulse
+    text: What brings the band back? The bass lane leads out of the free stretch from 17:06, and at 17:14 a steady beat locks
+      in on the two-chord figure. From 17:14 to 17:33 the tempo column reads 130 to 136, against 111 to 115 before the break.
+      Bierman hears the return to the harmony as gradual, around 17:25 (Bierman 2015, p. 74).
+    source: analysis
+    checked: false
+  - id: creator-yodel-fast
+    t: 1094.0
+    title: The yodel rides the fast figure
+    concepts:
+    - yodel
+    - vamp
+    text: Whose voice rides the faster figure? From about 17:40 to 20:10 the vocals stem stands above the other stem in most
+      rows, often several times over. Mound hears Thomas's yodel come back near the 17-minute mark (Mound 2022). Bierman hears
+      it as one strand of the whole fabric (Bierman 2015, p. 74).
+    source: analysis
+    checked: false
+  - id: creator-duel
+    t: 1222.0
+    title: Voice and tenor parry
+    concepts:
+    - out
+    - vocal-tone
+    text: Can you tell the voice from the tenor? Kahn singles out 20:22, where voice and saxophone meet and parry in free
+      jazz (Kahn 2006, p. 206). Here the other stem climbs to the level of the vocals stem. From 20:32 the pulse column wavers
+      between 0.25 and 0.70, and by 21:10 it reads 0.02.
+    source: literature
+    checked: false
+  - id: creator-collective
+    t: 1310.0
+    title: Everyone at once, no count
+    concepts:
+    - collective-improvisation
+    - out
+    - pulse
+    text: Who leads now? Bierman hears everyone playing at once in these stretches, and Thomas singing among them (Bierman
+      2015, p. 74). From 21:50 to 23:46 the tempo column gives no reading at all. In 1969 Litweiler heard the track as a long
+      vamp, broken by tempoless sections, a fast tempo and two band improvisations (Litweiler 1969, p. 26).
+    source: analysis
+    checked: false
+  - id: creator-riff-back
+    t: 1461.56
+    title: Back into the riff
+    concepts:
+    - riff
+    - vamp
+    - inside
+    text: How does the band find the figure again? At 24:22 the pulse column climbs from 0.02 to 0.94 in nine seconds, and
+      the tempo column reads 130 to 143 over its first sixteen seconds. Mound hears Sanders leave his wild squawks and lead
+      the band back into a driving riff (Mound 2022). The vocals stem is near silent at 24:20–24:30.
+    source: analysis
+    checked: false
+  - id: creator-fiercest-voice
+    t: 1576.0
+    title: The tenor stops, the voice cries
+    concepts:
+    - vocal-tone
+    - yodel
+    text: What fills the space when the tenor drops out? Mound hears Sanders stop around 26:10 and Thomas unleash his most
+      ferocious vocalizations (Mound 2022). From about 26:20 the vocals stem runs high while the other stem stays low. In
+      1970 Thomas said no one had been adventurous enough with the voice (Kahn 2006, p. 206).
+    source: analysis
+    checked: false
+  - id: creator-original-tempo
+    t: 1694.3
+    title: The first tempo again
+    concepts:
+    - vamp
+    - inside
+    - pulse
+    text: Is this the first tempo again? From 28:14 to 28:40 the tempo column reads 107 to 115, as it did just before 15:40,
+      against 136 to 140 at 27:51–27:57. Bierman hears the original tempo return at 28:15 (Bierman 2015, p. 74). The pulse
+      column climbs from 0.16 to 0.95 in nine seconds.
+    source: analysis
+    checked: false
+  - id: creator-chorus-fade
+    t: 1844.0
+    title: Back to the melody, then fade
+    concepts:
+    - head
+    - inside
+    - vamp
+    text: 'Where does the long piece land? At 30:44 the vocals stem rises from 0.00 to 0.98 and stays high: Bierman hears
+      the vocal restated before the fade (Bierman 2015, p. 74). Smith recalled the plan: go out, but come back to the melody
+      at the end (Smith 2015). The energy column falls from 0.75 to 0.03 between 32:32 and 32:39.'
+    source: literature
+    checked: false
+- title: Colors
+  id: colors
+  file: Karma/02 - Colors.mp3
+  duration: 338.0
+  summary: 'Hear a vamp with no beat to count: the piano and a horn-or-voice line take turns in front, until Sanders ends
+    it on one held note.'
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Colors
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Intro, piano under a held horn tone
+    kind: piano
+  - id: horn-1
+    start: 24.5
+    label: First horn-lane statement (tenor, French horn or voice)
+    kind: sax
+  - id: piano-1
+    start: 48.0
+    label: Piano-led stretch, horn lane in fragments
+    kind: piano
+    approx: true
+  - id: horn-2
+    start: 102.4
+    label: Horn-lane climb
+    kind: sax
+  - id: piano-2
+    start: 134.6
+    label: Piano-led stretch
+    kind: piano
+  - id: horn-3
+    start: 188.0
+    label: Horn-lane statement
+    kind: sax
+    approx: true
+  - id: piano-3
+    start: 226.0
+    label: Piano interlude
+    kind: piano
+  - id: horn-4
+    start: 244.0
+    label: Last horn-lane statement
+    kind: sax
+  - id: coda
+    start: 317.2
+    label: Coda, one held horn note to the end
+    kind: sax
+  notes:
+  - id: nothing-to-count
+    t: 0.0
+    title: A vamp with nothing to count
+    concepts:
+    - vamp
+    - rubato
+    - pulse
+    text: After the 33 minutes of The Creator, can a vamp hold with no beat to count? Mound (2022) hears Colors as one long
+      vamp, always on the edge of falling apart. The piano opens over a faint held tone. The steadiness reading stays at 0.66
+      or lower for the first 40 seconds, then drops to zero by 0:42.
+    source: literature
+    checked: false
+  - id: climb-and-pocket
+    t: 102.4
+    title: A climb, and a brief pulse
+    concepts:
+    - pulse
+    - glissando
+    text: What lifts the music at 1:42? A line in the horn lane climbs with sliding pitches to the track's highest energy
+      reading, at about 1:52. From 1:38 to 2:10 the steadiness reading holds between 0.47 and 0.82; no other stretch stays
+      that high for so long. Whether tenor, French horn or voice leads it, the evidence cannot say.
+    source: analysis
+    checked: false
+  - id: piano-in-front
+    t: 134.6
+    title: The piano in front, beat gone
+    concepts:
+    - rubato
+    - pulse
+    text: Who is in front when the piano comes back at 2:15? The piano, with short bursts from the horn lane breaking in.
+      From 2:16 to 2:58 the steadiness reading never rises above 0.32, and from 2:30 it reads zero for almost half a minute.
+      No source gives a solo order for these turns.
+    source: analysis
+    checked: false
+  - id: floor-thins
+    t: 244.0
+    title: Last turn, then the band thins
+    concepts:
+    - rhythm-section
+    - pulse
+    text: What is left under the last horn-lane turn? Energy climbs to 0.90 at 4:40. Then, from about 5:00 to 5:10, the piano
+      and the drums fall back and the horn lane is left almost alone. The steadiness reading stays at 0.59 or lower through
+      all of it.
+    source: analysis
+    checked: false
+  - id: one-held-note
+    t: 317.2
+    title: One held note to close
+    concepts:
+    - coda
+    text: How does it end? On one long held note, which Mound (2022) hears as Sanders's saxophone. The note lane shows one
+      repeated pitch from 5:17 to about 5:29, and the piano lane ends at about 5:24. By 5:34 the sound has died away.
+    source: literature
+    checked: false

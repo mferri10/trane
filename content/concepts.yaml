@@ -1298,3 +1298,32 @@
   - paraphrasing
   short: 'Improvising by decorating a tune''s own melody, so it can still be recognised. Improvising on the chords
     leaves the melody behind.'
+
+- id: yodel
+  name: Yodel
+  tier: term
+  aliases:
+  - yodel
+  - yodels
+  - yodeling
+  - yodelling
+  short: Singing that flips fast between the chest voice and a high head voice, so the line cracks and leaps. Leon
+    Thomas sings it on Karma (Ratliff 1999).
+
+- id: sheets-of-sound
+  name: Sheets of sound
+  aliases:
+  - sheets of sound
+  - sheets-of-sound
+  - sheet of sound
+  short: Long, fast runs of many notes that fill the bar and blur into one sweep of sound.
+  body: Reviewing My Favorite Things in 1961, Pete Welding heard Coltrane's rapid, multinote playing on Summertime as the
+    approach "that has been labeled his sheets-of-sound technique" (Welding 1961, p. 30). For Welding the notes come so fast
+    and thick that a great harmonic density results.
+  listen: Hear how the tenor's notes stop sounding one by one and run together into a wash over the band.
+  clip:
+    album: my-favorite-things
+    track: summertime
+    start: 66.74
+    end: 99.3
+    label: Summertime, Coltrane's first full solo chorus

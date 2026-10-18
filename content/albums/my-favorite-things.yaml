@@ -1,0 +1,1203 @@
+title: My Favorite Things
+artist: John Coltrane
+year: 1960
+dir: John_Coltrane__1961__My_Favorite_Things
+status: draft
+blurb: 'One week in October 1960: a show waltz and a ballad on soprano, two Gershwin songs on tenor, with a new rhythm
+  section.'
+personnel:
+- John Coltrane — soprano saxophone (My Favorite Things, Everytime We Say Goodbye), tenor saxophone (Summertime, But Not
+  for Me)
+- McCoy Tyner — piano
+- Steve Davis — bass
+- Elvin Jones — drums
+recorded: 21, 24 and 26 October 1960 · Atlantic Studios, New York · Atlantic 1361, issued March 1961
+intro: |
+  In one week of October 1960, Coltrane's new quartet with McCoy Tyner, Steve Davis and Elvin Jones recorded the material for this album and two more (Porter 1998, p. 180). My Favorite Things comes from 21 October, Summertime from 24 October, and the other two from 26 October, all at Atlantic Studios in New York (jazzdisco.org n.d.). Coltrane had bought a soprano saxophone that February, and he said he did not yet have the tone he wanted on it (Coltrane 1960).
+
+  Side one is the soprano: a Rodgers and Hammerstein waltz and a Cole Porter ballad. Side two is the tenor, on two Gershwin songs (Wikipedia n.d.). Porter lists But Not for Me among Coltrane's arrangements built on chords a major third apart (Porter 1998, p. 147), and Coltrane took Summertime down to D minor (Gioia 2012, p. 412).
+
+  Listen for how far each track moves from its song, and how it comes back.
+tracks:
+- title: My Favorite Things
+  id: my-favorite-things
+  file: 01 - My Favorite Things.mp3
+  duration: 824.2
+  summary: 'A waltz turned into two vamps, one minor and one major: listen for the theme coming back each time the band changes
+    from one to the other.'
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.4
+    anchorBy: downbeat
+    name: Intro riff (4 bars, played twice)
+    key: E minor
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-vamp-1
+    kind: vamp
+    start: 9.78
+    anchor: 9.78
+    anchorBy: downbeat
+    mode: E Dorian minor vamp (Em11–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a1
+    kind: chorus
+    start: 18.52
+    anchor: 18.52
+    anchorBy: downbeat
+    name: A (theme, minor)
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-vamp-2
+    kind: vamp
+    start: 35.84
+    anchor: 35.84
+    anchorBy: downbeat
+    mode: E Dorian minor vamp (Em11–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a2
+    kind: chorus
+    start: 44.3
+    anchor: 44.3
+    anchorBy: downbeat
+    name: A (theme, minor)
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-major-1
+    kind: vamp
+    start: 61.66
+    anchor: 61.66
+    anchorBy: downbeat
+    mode: E major vamp (Emaj7–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a3
+    kind: chorus
+    start: 87.06
+    anchor: 87.06
+    anchorBy: downbeat
+    name: A' (theme in major)
+    key: E major
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a4
+    kind: chorus
+    start: 104.52
+    anchor: 104.52
+    anchorBy: downbeat
+    name: A (theme, minor)
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-vamp-3
+    kind: vamp
+    start: 121.82
+    anchor: 121.82
+    anchorBy: downbeat
+    mode: E Dorian minor vamp (Em11–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a5
+    kind: chorus
+    start: 138.66
+    anchor: 138.66
+    anchorBy: downbeat
+    name: A (theme, minor; Tyner)
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-vamp-4
+    kind: vamp
+    start: 155.72
+    anchor: 155.72
+    anchorBy: downbeat
+    mode: E Dorian minor vamp (Em11–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a6
+    kind: chorus
+    start: 188.82
+    anchor: 188.82
+    anchorBy: downbeat
+    name: A (theme, minor; Tyner)
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-major-2
+    kind: vamp
+    start: 205.68
+    anchor: 205.68
+    anchorBy: downbeat
+    mode: E major vamp (Emaj7–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a7
+    kind: chorus
+    start: 356.76
+    anchor: 356.76
+    anchorBy: downbeat
+    name: A' (theme in major; Tyner)
+    key: E major
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-vamp-5
+    kind: vamp
+    start: 373.3
+    anchor: 373.3
+    anchorBy: downbeat
+    mode: E Dorian minor vamp (Em11–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a8
+    kind: chorus
+    start: 405.64
+    anchor: 405.64
+    anchorBy: downbeat
+    name: A (theme, minor; Tyner)
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-vamp-6
+    kind: vamp
+    start: 422.26
+    anchor: 422.26
+    anchorBy: downbeat
+    mode: E Dorian minor vamp (Em11–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a9
+    kind: chorus
+    start: 430.44
+    anchor: 430.44
+    anchorBy: downbeat
+    name: A (theme, minor; Coltrane)
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-vamp-7
+    kind: vamp
+    start: 447.14
+    anchor: 447.14
+    anchorBy: downbeat
+    mode: E Dorian minor vamp (Em11–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a10
+    kind: chorus
+    start: 583.44
+    anchor: 583.44
+    anchorBy: downbeat
+    name: A (theme, minor; Coltrane)
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-major-3
+    kind: vamp
+    start: 600.08
+    anchor: 600.08
+    anchorBy: downbeat
+    mode: E major vamp (Emaj7–F#m11)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-a11
+    kind: chorus
+    start: 736.8
+    anchor: 736.8
+    anchorBy: downbeat
+    name: A' (theme in major; Coltrane)
+    key: E major
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-b
+    kind: chorus
+    start: 753.46
+    anchor: 753.46
+    anchorBy: downbeat
+    name: B ('When the dog bites'), ends in E minor
+    key: E minor
+    bars: 16
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: vamp
+    start: 769.98
+    anchor: 769.98
+    anchorBy: downbeat
+    mode: E minor ending vamp (Gmaj9/E–Cmaj7/E, Linna via Hein)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-free
+    kind: free
+    start: 802.86
+    source: analysis
+    checked: false
+  sections:
+  - id: sec-head
+    start: 0.0
+    label: Intro and theme (Coltrane)
+    kind: head
+  - id: sec-coltrane-1
+    start: 121.82
+    label: Coltrane, short solo on the minor vamp
+    kind: sax
+  - id: sec-tyner
+    start: 138.66
+    label: 'Tyner: theme, then the long solo'
+    kind: piano
+  - id: sec-coltrane-2
+    start: 422.26
+    label: Coltrane, long solo
+    kind: sax
+  - id: sec-head-out
+    start: 736.8
+    label: 'Theme out: A in major, B, ending vamp'
+    kind: head
+  - id: sec-close
+    start: 802.86
+    label: Free close
+    kind: head
+  notes:
+  - id: intro-riff
+    t: 0.4
+    title: The piano figure sets the scene
+    concepts:
+    - introduction
+    - vamp
+    - modal
+    text: How does the piece announce itself? Tyner's piano leads with a short figure, and DeVeaux and Giddins (2009, p. 387)
+      say that within two bars it signals modal harmony and polyrhythm. Porter (1998, p. 182) counts a four-bar introduction
+      played twice, then the rhythm section starts vamping in 3/4 at 0:10. The vamp is two chords, Em11 and F#m11 (Hein 2021).
+    source: literature
+    checked: false
+  - id: theme-soprano
+    t: 18.52
+    title: The tune arrives on soprano
+    concepts:
+    - head
+    - soprano-saxophone
+    - pedal-point
+    text: Who carries the song? Coltrane's soprano enters with the theme, over the piano figure and an E pedal in the bass
+      (Anderson 1996). Porter (1998, p. 182) notes that he plays the first two A sections in minor. The second A starts at
+      0:44, after a short stretch of vamp.
+    source: analysis
+    checked: false
+  - id: three-and-six
+    t: 35.84
+    title: Three in the tune, six between
+    concepts:
+    - jazz-waltz
+    - rhythm-section
+    - pulse
+    text: Does the beat feel the same between the lines of the tune? Under the melody, Monson (1996, p. 110) hears the rhythm
+      section repeat one-bar patterns, a feel in three. In the vamps, Jones, Tyner and Davis lock two-bar patterns together,
+      a feel in six. Welding (1961) called Jones's beat a "sprung" waltz.
+    source: literature
+    checked: false
+  - id: first-major
+    t: 61.66
+    title: The vamp turns to major
+    concepts:
+    - interlude
+    - vamp
+    - tonal-centre
+    text: What changes at 1:02? The vamp moves from minor to major, Emaj7 to F#m11 (Hein 2021), and Porter (1998, p. 182)
+      calls this part an interlude in major. Coltrane keeps playing over it. At 1:27 the tune returns, now starting on Emaj7
+      (Hein 2021).
+    source: analysis
+    checked: false
+  - id: short-minor-solo
+    t: 121.82
+    title: A short solo in minor
+    concepts:
+    - vamp
+    - dorian
+    - modal
+    text: Where does the melody go? After a minor A at 1:45, the band settles back on the minor vamp and Coltrane solos briefly
+      (Anderson 1996). Porter (1998, p. 182) says each soloist plays this vamp as long as he wants, mostly in the Dorian mode.
+      Here he stops after about 17 seconds.
+    source: analysis
+    checked: false
+  - id: tyner-theme
+    t: 138.66
+    title: Tyner takes the tune
+    concepts:
+    - head
+    - rhythm-section
+    - comping
+    text: Who has the theme now? Tyner plays it on the piano while Coltrane lays out (Anderson 1996). From 2:36 he solos on
+      the minor vamp. Welding (1961) heard a spare, percussive and almost entirely chordal solo.
+    source: analysis
+    checked: false
+  - id: tyner-cue-major
+    t: 188.82
+    title: The theme is the cue
+    concepts:
+    - head
+    - vamp
+    text: 'How does the band know when to change? At 3:09 Tyner goes back to the melody (Anderson 1996). Porter (1998, p.
+      182) names this as the cue: you can hear Tyner return to the theme, and then the vamp becomes major. The switch comes
+      at 3:26.'
+    source: literature
+    checked: false
+  - id: long-major-vamp
+    t: 205.68
+    title: The longest stretch of all
+    concepts:
+    - vamp
+    - rhythm-section
+    - open-form
+    text: How long can a vamp go on? Tyner stays on the major vamp for 148 bars, against 32 for a minor one (Monson 1996,
+      p. 110). That is about two and a half minutes on two chords. Monson (1996, p. 109) adds that the length of each vamp
+      is the soloist's choice.
+    source: literature
+    checked: false
+  - id: bass-pedal
+    t: 289.8
+    title: The bass holds one note
+    concepts:
+    - pedal-point
+    - drone
+    - rhythm-section
+    text: What stays still under all this? From 4:50 the bass comes forward in the stems. Davis holds a tonic pedal on E through
+      the vamps (Monson 1996, p. 109; Hein 2021). Hein (2021) hears his open E string droning for nearly the whole track.
+    source: analysis
+    checked: false
+  - id: tyner-back-to-minor
+    t: 356.76
+    title: Theme again, then minor again
+    concepts:
+    - head
+    - vamp
+    - tonal-centre
+    text: 'What happens when Tyner plays the theme a second time? At 5:57 he moves into the A in major, first improvising,
+      then drifting toward the melody (Anderson 1996). After it the vamp turns minor again, from 6:13 (Hein 2021). Ratliff
+      (2007, p. 59) gives the route: minor, melody, major, melody again, then minor.'
+    source: analysis
+    checked: false
+  - id: coltrane-returns
+    t: 422.26
+    title: Coltrane comes back in
+    concepts:
+    - soprano-saxophone
+    - head
+    - vamp
+    text: Who returns at 7:02? Coltrane re-enters on the minor vamp (Anderson 1996), and the energy curve jumps. At 7:10 he
+      plays the melody once more before his long solo. Welding (1961) heard this as his second solo, built from long, sinuous
+      lines.
+    source: analysis
+    checked: false
+  - id: swirling-minor
+    t: 447.14
+    title: Swirling lines over a still floor
+    concepts:
+    - dorian
+    - vamp
+    - rhythm-section
+    text: What moves and what stays? Coltrane runs rapid scale patterns over the minor vamp (Anderson 1996), which Porter
+      (1998, p. 183) calls swirling lines in the Dorian. Porter hears the repeating piano and bass as organized stasis, the
+      soprano and drums as searching.
+    source: analysis
+    checked: false
+  - id: coltrane-cue
+    t: 583.44
+    title: Coltrane gives the cue
+    concepts:
+    - head
+    - vamp
+    text: How does Coltrane leave the minor? At 9:43 he plays the theme, almost alone in the stems (Anderson 1996). Porter
+      (1998, p. 183) says he returns to the theme for the change to major. The band switches at 10:00.
+    source: analysis
+    checked: false
+  - id: major-solo
+    t: 600.08
+    title: Bouncy and songful in major
+    concepts:
+    - motif
+    - vamp
+    - soprano-saxophone
+    text: Does his playing change with the mode? Porter (1998, p. 183) hears the major solo as bouncy, songful and rhythmic,
+      full of little alternating motives. Anderson (1996) hears raga-like scalar runs here. This major vamp lasts 136 bars,
+      until 12:17.
+    source: analysis
+    checked: false
+  - id: b-at-last
+    t: 753.46
+    title: The missing part, only now
+    concepts:
+    - bridge
+    - tonal-centre
+    - chorus
+    text: Where has the rest of the song been? After a last major A at 12:17, Coltrane plays the B part for the first time
+      (Anderson 1996). Porter (1998, p. 182) notes that the written B ends in G major, but Coltrane stays in E minor. For
+      Porter the whole take is one gigantic chorus.
+    source: literature
+    checked: false
+  - id: free-close
+    t: 802.86
+    title: The beat lets go
+    concepts:
+    - cadenza
+    - pulse
+    - open-form
+    text: How does it end? At 13:23 the last regular downbeat passes, in what Anderson (1996) calls a free, cadenza-like close;
+      the pulse curve has been near zero since about 13:08. Soprano and drums peak, then the soprano is alone, and the bass
+      rings out last.
+    source: analysis
+    checked: false
+- title: Everytime We Say Goodbye
+  id: everytime-we-say-goodbye
+  file: 02 - Everytime We Say Good Bye.mp3
+  duration: 343.3
+  summary: Hear Coltrane's soprano play Porter's melody with no solo, around a piano turn that in places rests on a held low
+    bass.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    source: analysis
+    checked: false
+  - id: form-vamp-1
+    kind: vamp
+    start: 121.6
+    anchor: 121.64
+    anchorBy: downbeat
+    mode: B-flat pedal (bass B-flat–A)
+    bars: 4
+    beatsPerBar: 8
+    source: analysis
+    checked: false
+  - id: form-tyner-1
+    kind: rubato
+    start: 150.0
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-vamp-2
+    kind: vamp
+    start: 189.86
+    anchor: 189.86
+    anchorBy: downbeat
+    mode: B-flat pedal (bass B-flat–A)
+    bars: 4
+    beatsPerBar: 8
+    source: analysis
+    checked: false
+  - id: form-tyner-2
+    kind: rubato
+    start: 206.0
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-vamp-3
+    kind: vamp
+    start: 245.3
+    anchor: 245.34
+    anchorBy: downbeat
+    mode: B-flat pedal (bass B-flat–A)
+    bars: 4
+    beatsPerBar: 4
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-out
+    kind: rubato
+    start: 264.0
+    source: analysis
+    checked: false
+  sections:
+  - id: coltrane-head
+    start: 0.0
+    label: Coltrane
+    kind: head
+  - id: tyner
+    start: 122.0
+    label: Tyner
+    kind: piano
+  - id: coltrane-out
+    start: 252.0
+    label: Coltrane
+    kind: head
+  notes:
+  - id: one-note-many-times
+    t: 0.0
+    title: One note, again and again
+    concepts:
+    - head
+    - soprano-saxophone
+    - ballad
+    text: What does the melody open on? A single note, repeated. Porter's tune starts on the major third of the key, played
+      eight times in a row (Gioia 2012, p. 108). Coltrane's soprano opens on it too, and the note lane repeats one pitch for
+      the first twelve seconds.
+    source: literature
+    checked: false
+  - id: repeated-note-returns
+    t: 66.0
+    title: The repeated note comes back
+    concepts:
+    - head
+    - ballad
+    text: Does the tune start over? At about 1:06 the soprano lands on the opening note again and repeats it for about ten
+      seconds. Porter's line leans on repeated notes all through (Gioia 2012, p. 108). After the piano, Coltrane will pick
+      the tune up again from this point.
+    source: analysis
+    checked: false
+    approx: true
+  - id: tyner-over-held-bass
+    t: 121.6
+    title: Tyner over a held bass
+    concepts:
+    - vamp
+    - pedal-point
+    - rhythm-section
+    text: What changes under the piano? Tyner takes over, the drums play throughout, and the bass stops following the chords.
+      For about half a minute it rocks between one low note and the note just below. Porter writes that Coltrane swaps some
+      of the song's chords for a vamp (1998, p. 183), and this held bass is a likely place.
+    source: analysis
+    checked: false
+  - id: held-bass-returns
+    t: 189.9
+    title: The held bass returns
+    concepts:
+    - vamp
+    - pedal-point
+    text: Have we heard this spot before? About a minute after the first held bass, the bass rocks on the same two low notes
+      again, as it did under the opening repeated note. In between it moved, so the chords changed. Porter says only that
+      some chords become a vamp (1998, p. 183), and these returns are the likely places.
+    source: analysis
+    checked: false
+  - id: coltrane-returns-midtune
+    t: 252.0
+    title: Coltrane comes back mid-tune
+    concepts:
+    - head
+    - soprano-saxophone
+    text: 'Where does Coltrane pick the tune up? Not at its top: the soprano comes back on the repeated note from [1:06](#/album/my-favorite-things/everytime-we-say-goodbye?t=66),
+      and the line that follows matches the melody from there. This is the melody again, not a solo, and Gioia notes that
+      Coltrane takes no solo on this track (2012, p. 108).'
+    source: analysis
+    checked: false
+  - id: band-falls-away
+    t: 314.0
+    title: The band falls away
+    concepts:
+    - coda
+    - rhythm-section
+    text: How does it end? After the last melody phrase, the band thins to drums, with a few soft, spaced soprano notes on
+      top. Near the end the bass sounds alone, then silence.
+    source: analysis
+    checked: false
+- title: Summertime
+  id: summertime
+  file: 03 - Summertime.mp3
+  duration: 695.7
+  summary: 'A dark D-minor Summertime with no introduction: the head is played twice, a short unaccompanied tenor break opens
+    onto dense runs, then piano, bass and drum solos come before the melody returns.'
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.76
+    anchorBy: downbeat
+    name: Summertime
+    key: D minor
+    bars: 22
+    rows:
+    - 4
+    - 4
+    - 4
+    - 10
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-drums
+    kind: free
+    start: 455.46
+    source: analysis
+    checked: false
+  - id: form-out
+    kind: chorus
+    start: 591.5
+    anchor: 592.04
+    anchorBy: downbeat
+    name: Summertime
+    key: D minor
+    bars: 22
+    rows:
+    - 4
+    - 4
+    - 4
+    - 10
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 671.0
+    source: analysis
+    checked: false
+  sections:
+  - id: head
+    start: 0.0
+    label: Head
+    kind: head
+  - id: coltrane
+    start: 64.6
+    label: Coltrane
+    kind: sax
+  - id: tyner
+    start: 227.0
+    label: Tyner
+    kind: piano
+  - id: davis
+    start: 365.0
+    label: Davis
+    kind: bass
+  - id: jones
+    start: 453.5
+    label: Jones
+    kind: drums
+  - id: head-out
+    start: 591.5
+    label: Head out
+    kind: head
+  - id: coda
+    start: 671.0
+    label: Coda
+    kind: head
+  notes:
+  - id: straight-in
+    t: 0.0
+    title: Straight in, no introduction
+    concepts:
+    - head
+    - tonal-centre
+    text: 'How does the tune begin? With no introduction: tenor and piano state the melody from the first second. Gioia (2012,
+      p. 412) hears it in "a very dark-sounding D minor". Coltrane holds long tones here, far from the fast runs to come.'
+    source: literature
+    checked: false
+  - id: head-twice
+    t: 33.9
+    title: The tune goes round twice
+    concepts:
+    - chorus
+    - irregular-form
+    - head
+    text: 'How long is one time round the tune? About 33 seconds: 22 bars at the tracked tempo, where the song has 16. AllSolos
+      (n.d.) also gives 22. Here the melody starts again: the head is played twice before any solo.'
+    source: analysis
+    checked: false
+  - id: tenor-alone-break
+    t: 64.6
+    title: The band stops, the tenor doesn't
+    concepts:
+    - break
+    - rhythm-section
+    text: What drops away at the end of the second head? The bass leaves at about 1:01, then drums and piano stop too. For
+      about a bar and a half the tenor plays alone. The band comes back under it at 1:07, and the solo has begun.
+    source: analysis
+    checked: false
+  - id: sheets
+    t: 66.74
+    title: Runs that fill the bar
+    concepts:
+    - sheets-of-sound
+    text: 'What changes once the band is back? The tenor''s lines get denser: over the solo the note lane counts about four
+      notes a second, against about three in the head. Welding (1961, p. 30) hears in both solos the "rapid, multinote approach
+      that has been labeled his sheets-of-sound technique".'
+    source: literature
+    checked: false
+  - id: new-chords
+    t: 99.3
+    title: New chords under an old song
+    concepts:
+    - changes
+    - whole-tone-scale
+    text: 'What chords sit under the song? Not Gershwin''s as written: Pifher (2011, pp. 14–15) lists the track among Coltrane''s
+      reharmonisations. He says it leans on the symmetry of the whole-tone scale and the augmented triad. The second solo
+      chorus starts here, on the same 22-bar form.'
+    source: literature
+    checked: false
+  - id: piano-break
+    t: 227.5
+    title: Piano alone, then Tyner's turn
+    concepts:
+    - break
+    - rhythm-section
+    text: Who is left when the tenor stops at 3:47? Only the piano, for about a second and a half. Tyner breaks into his own
+      solo, and bass and drums are back under him by 3:50. The horn lane still lights up here, but its notes are piano and
+      bass bleeding in, not tenor.
+    source: analysis
+    checked: false
+  - id: tempo-creep
+    t: 292.7
+    title: The tempo has crept up
+    concepts:
+    - tempo-drift
+    - pulse
+    text: 'Is the band still at the speed it started? Not quite. The tempo column reads 158 bpm through the head and 167 through
+      most of Tyner''s solo. Nobody switches: the count rises a little at a time, and it reads 167–176 in the head out.'
+    source: analysis
+    checked: false
+  - id: bass-mid-chorus
+    t: 365.0
+    title: The bass takes over mid-chorus
+    concepts:
+    - rhythm-section
+    - chorus
+    text: 'Where in the tune does the bass solo start? Not at the top: the grid reads bar 10 of a chorus at 6:05. The drums
+      stop and the piano fades out, leaving Davis mostly on his own. Tyner has played about four choruses; Davis gets fewer
+      than three.'
+    source: analysis
+    checked: false
+  - id: drums-alone
+    t: 453.5
+    title: Drums alone, then the grid goes
+    concepts:
+    - break
+    - pulse
+    text: What happens when the bass stops at 7:33? Jones plays, the piano drops in for two short blocks until about 7:56,
+      and then the drums go on without piano. Here the beat tracker loses the grid, so the app shows no bars. Jones may still
+      be counting the 22-bar chorus; the evidence cannot tell.
+    source: analysis
+    checked: false
+  - id: melody-returns
+    t: 591.5
+    title: The melody comes back
+    concepts:
+    - head
+    text: 'Is this a second tenor solo? At 9:51 the tenor enters with long held tones that match the opening melody: this
+      is the head out, twice round with a tag. Welding (1961, p. 30) hears two Coltrane solos split by Tyner''s piano. Here
+      a bass solo and a drum solo come between, and the tenor returns with the tune.'
+    source: analysis
+    checked: false
+  - id: beat-dissolves
+    t: 671.0
+    title: The beat dissolves at the end
+    concepts:
+    - coda
+    - rubato
+    text: Where does the beat go at about 11:11? The tracker finds no more bars, and the tempo column goes blank. The tenor
+      plays on over piano and bass, the drums are gone by about 11:19, and the sound fades by 11:29.
+    source: analysis
+    checked: false
+    approx: true
+- title: But Not for Me
+  id: but-not-for-me
+  file: 04 - But Not For Me.mp3
+  duration: 574.6
+  summary: Hear Coltrane's new chords under Gershwin's tune, over a bass that walks downhill, and the tag and open loop that
+    close each solo, each time at a different length.
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.62
+    anchorBy: repeat
+    name: But Not for Me
+    key: E-flat major
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-coltrane-tag
+    kind: vamp
+    start: 149.26
+    anchor: 149.26
+    anchorBy: downbeat
+    mode: 'Tag: Fm7, Am7, C#m7, Am7 (2 bars each), then the open ii–V–iii–VI loop in E-flat (MacDonald)'
+    bars: 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-tyner
+    kind: chorus
+    start: 226.38
+    anchor: 226.38
+    anchorBy: repeat
+    name: But Not for Me
+    key: E-flat major
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    barTimes:
+    - 226.38
+    - 227.56
+    - 228.76
+    - 229.96
+    - 231.14
+    - 232.34
+    - 233.52
+    - 234.7
+    - 235.88
+    - 237.08
+    - 238.28
+    - 239.46
+    - 240.66
+    - 241.86
+    - 243.04
+    - 244.22
+    - 245.42
+    - 246.64
+    - 247.84
+    - 249.04
+    - 250.26
+    - 251.46
+    - 252.66
+    - 253.86
+    - 255.06
+    - 256.28
+    - 257.48
+    - 258.68
+    - 259.88
+    - 261.1
+    - 262.3
+    - 263.5
+    - 264.7
+    - 265.9
+    - 267.1
+    - 268.3
+    - 269.5
+    - 270.7
+    - 271.9
+    - 273.1
+    - 274.3
+    - 275.5
+    - 276.7
+    - 277.9
+    - 279.1
+    - 280.3
+    - 281.52
+    - 282.74
+    - 283.96
+    - 285.18
+    - 286.38
+    - 287.58
+    - 288.78
+    - 289.98
+    - 291.18
+    - 292.38
+    - 293.6
+    - 294.82
+    - 296.02
+    - 297.24
+    - 298.46
+    - 299.66
+    - 300.86
+    - 302.02
+    - 303.22
+    - 304.42
+    - 305.64
+    - 306.84
+    - 308.04
+    - 309.26
+    - 310.46
+    - 311.66
+    - 312.88
+    - 314.08
+    - 315.28
+    - 316.5
+    - 317.7
+    - 318.9
+    - 320.12
+    - 321.3
+    - 322.52
+    - 323.72
+    - 324.92
+    - 326.12
+    - 327.32
+    - 328.52
+    - 329.7
+    - 330.88
+    - 332.08
+    - 333.3
+    - 334.5
+    - 335.7
+    source: analysis
+    checked: false
+  - id: form-tyner-tag
+    kind: vamp
+    start: 336.92
+    anchor: 336.92
+    anchorBy: downbeat
+    mode: 'Tag: Fm7, Am7, C#m7, Am7 (2 bars each), then the open ii–V–iii–VI loop in E-flat (MacDonald)'
+    bars: 4
+    beatsPerBar: 4
+    barTimes:
+    - 336.92
+    - 338.12
+    - 339.34
+    - 340.58
+    - 341.78
+    - 343.0
+    - 344.24
+    - 345.48
+    - 346.72
+    - 347.94
+    - 349.16
+    - 350.38
+    - 351.58
+    - 352.8
+    - 354.02
+    - 355.22
+    - 356.44
+    - 357.64
+    - 358.84
+    - 360.06
+    - 361.24
+    - 362.46
+    - 363.68
+    - 364.9
+    - 366.1
+    - 367.32
+    - 368.52
+    - 369.72
+    - 370.92
+    - 372.14
+    - 373.36
+    - 374.58
+    - 375.78
+    - 376.98
+    - 378.18
+    - 379.36
+    - 380.56
+    - 381.78
+    - 382.98
+    - 384.18
+    - 385.4
+    - 386.6
+    - 387.86
+    - 389.12
+    source: analysis
+    checked: false
+  - id: form-head-out
+    kind: chorus
+    start: 390.36
+    anchor: 390.36
+    anchorBy: repeat
+    name: But Not for Me
+    key: E-flat major
+    bars: 32
+    rows:
+    - 8
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-out-tag
+    kind: vamp
+    start: 424.36
+    anchor: 424.36
+    anchorBy: downbeat
+    mode: 'Tag: Fm7, Am7, C#m7, Am7 (2 bars each), then the open ii–V–iii–VI loop in E-flat (MacDonald), as the ending'
+    bars: 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-end
+    kind: rubato
+    start: 565.34
+    source: analysis
+    checked: false
+  sections:
+  - id: head-in
+    start: 0.0
+    label: Head
+    kind: head
+  - id: coltrane
+    start: 38.9
+    label: Coltrane
+    kind: sax
+  - id: tyner
+    start: 224.3
+    label: Tyner
+    kind: piano
+  - id: head-out
+    start: 389.74
+    label: Head out
+    kind: head
+  - id: coda
+    start: 434.0
+    label: Coltrane on the closing loop
+    kind: sax
+  notes:
+  - id: bass-walks-down
+    t: 0.62
+    title: A bass line walking downhill
+    concepts:
+    - coltrane-changes
+    - changes
+    - head
+    text: What moves under the first bars of the melody? The bass, stepping down in whole steps. Pifher (2011, p. 14) says
+      this line smooths the big leaps between the new chords Coltrane sets under bars 1–8. Porter (1998, p. 147) lists the
+      tune among his third-relation arrangements, and Gioia (2012, p. 51) hears his "Giant Steps" chord substitution scheme
+      in it.
+    source: literature
+    checked: false
+  - id: coltrane-breaks-in
+    t: 37.6
+    title: The band drops out, Coltrane doesn't
+    concepts:
+    - break
+    - head
+    text: 'Who keeps playing as the head ends? From about 0:37 the piano and bass drop out, and Coltrane plays on alone. A
+      drum hit and the bass return at about 0:38, and his first solo chorus starts at 0:39. No tag comes here: the tag waits
+      for the end of each solo.'
+    source: analysis
+    checked: false
+    approx: true
+  - id: fewer-sheets
+    t: 77.2
+    title: Dense runs, used more sparingly
+    concepts:
+    - sheets-of-sound
+    - chorus
+    text: How dense are Coltrane's lines on this tune? Welding (1961, p. 30) heard the rapid, many-note approach of Summertime
+      here too, "but to a lesser degree". His second chorus starts here, 32 bars and about 38 seconds after the first. The
+      tempo column reads 200 through all of it.
+    source: literature
+    checked: false
+  - id: tag-replaces-bars
+    t: 149.26
+    title: Four bars swapped for a tag
+    concepts:
+    - tag
+    - chorus
+    text: What happens at the end of Coltrane's third chorus? The 32 bars stop at bar 28, and a tag takes the place of the
+      last four. MacDonald (2012) gives its chords as Fm7, Am7, C#m7 and Am7, two bars each. The pulse column falls from 0.89
+      to 0.38 as it starts.
+    source: analysis
+    checked: false
+  - id: open-loop
+    t: 158.9
+    title: A loop with no set length
+    concepts:
+    - vamp
+    - break
+    text: 'Who decides when the loop ends? MacDonald (2012) calls it open: one bar per chord, round and round, until the next
+      soloist breaks in. Its length changes each time. Tag and loop last about 75 seconds after Coltrane''s choruses, about
+      51 after Tyner''s, and about 141 at the end of the track.'
+    source: analysis
+    checked: false
+    approx: true
+  - id: tyner-breaks-in
+    t: 224.6
+    title: A gap, then piano alone
+    concepts:
+    - break
+    - rhythm-section
+    text: Where does Tyner come in? At about 3:45 the horn, bass and drums stop, and the piano goes on alone for about a second.
+      A drum hit marks his first chorus at 3:46, and the bass joins at about 3:48. MacDonald (2012) writes that the next soloist
+      breaks in on an E-flat major seventh chord.
+    source: analysis
+    checked: false
+    approx: true
+  - id: tag-after-tyner
+    t: 336.92
+    title: The tag comes round again
+    concepts:
+    - tag
+    - vamp
+    text: 'What ends Tyner''s third chorus? The same move as after Coltrane: the 32-bar count stops at bar 28, at 5:37, and
+      the tag leads into the open loop. Tag and loop then run about 50 seconds before the band stops.'
+    source: analysis
+    checked: false
+  - id: full-stop-head-out
+    t: 388.2
+    title: A dead stop, then the tune
+    concepts:
+    - head
+    - rhythm-section
+    text: How does Tyner's loop end? The band stops dead at about 6:28, for about a second and a half. Then a hit, and the
+      head comes back at 6:30, with the tenor in the lead from about 6:35. The tempo column reads 188 for the first bars,
+      then 200 again.
+    source: analysis
+    checked: false
+    approx: true
+  - id: tag-ends-tune
+    t: 424.36
+    title: The loop becomes the ending
+    concepts:
+    - tag
+    - vamp
+    - coda
+    text: 'How does the head out end? Not on its own last four bars: the tag takes them at 7:04, as after each solo, and the
+      open loop follows. Coltrane plays over it for more than two minutes. The pulse column drops to 0.09–0.15 at about 7:12–7:17,
+      and reads 1.00 again from about 7:22.'
+    source: analysis
+    checked: false
+  - id: stop-time-close
+    t: 552.5
+    title: Shared hits at the close
+    concepts:
+    - stop-time
+    - coda
+    text: What does the band do in the last seconds? From about 9:12 the bass drops out, and piano and drums play shared hits,
+      about one every three seconds, while Coltrane plays on through the gaps. The last hit, at about 9:25, is the final chord.
+      The bass sounds under it from about 9:27 to 9:31.
+    source: analysis
+    checked: false
+    approx: true
