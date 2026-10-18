@@ -153,3 +153,46 @@
       line: >-
         New York, 1964. Ayler keeps a whole tune, one he wanted people to hum (Hentoff 1966, pp. 16–18). Jost hears him paraphrase whole themes
         rather than work out small motives, as Rollins does (Jost 1974, p. 125).
+
+- id: the-vamp
+  title: The vamp
+  concept: vamp
+  intro: 'What holds the music when the chords stop changing? This thread follows the vamp, a figure the band
+    repeats until a cue moves it on, across four records from 1959 to 1970: scales held at will, two scales swapped
+    on a cue, a bass figure the band leaves and finds again, and a drone that never moves.'
+  clips:
+    - album: kind-of-blue
+      track: flamenco-sketches
+      start: 0.0
+      end: 53.42
+      label: "Flamenco Sketches: a scale for as long as you like"
+      line: >-
+        New York, 1959. Under Flamenco Sketches the band plays a slow bass pattern and a piano vamp, with no chord
+        structure to play off (Kahn 2002). Each scale lasts as long as the soloist wishes (Evans 1959).
+    - album: my-favorite-things
+      track: my-favorite-things
+      start: 0.4
+      end: 44.3
+      label: "My Favorite Things: two scales and a cue"
+      line: >-
+        A year and a half later, a show waltz becomes a vamp. Coltrane's band cuts the song's chords down to two
+        scales, one major and one minor, over a percussive vamp (DeVeaux and Giddins 2009, p. 387). The theme's
+        return is the cue that moves the band from the minor to the major (Porter 1998, p. 182).
+    - album: karma
+      track: the-creator-has-a-master-plan
+      start: 116.0
+      end: 178.1
+      label: "The Creator Has a Master Plan: the bass figure alone"
+      line: >-
+        Eight years on, Pharoah Sanders builds half an hour on a two-chord bass figure, B-flat major 9 to A-flat
+        major 9 (Bierman 2015, p. 73). At 1:56 almost everything drops away to the figure (Bierman 2015, p. 73;
+        Mound 2022). The band leaves it for free time and comes back to it more than once (Bierman 2015,
+        pp. 73–74; Mound 2022).
+    - album: journey-in-satchidananda
+      track: journey-in-satchidananda
+      start: 0.5
+      end: 61.0
+      label: "Journey in Satchidananda: a floor that never moves"
+      line: >-
+        Nearly two years later, with Sanders on soprano, nothing underneath changes at all. The tamboura drones and Cecil
+        McBee's bass repeats one short phrase (Berkman 2010, pp. 72–73).
