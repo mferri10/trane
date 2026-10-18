@@ -1,0 +1,393 @@
+# Excerpts about Albert Ayler's Spirits Rejoice. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-18 (trane-a37).
+
+- id: pekar-martial
+  source: pekar-1966-spiritsrejoice
+  page: p. 28
+  quote: Spirits Rejoice is reminiscent, at some points, of martial and processional music. Some of the compositions would
+    not be out of place in the sound track of a movie about royalty in 18th-century Europe. It even has a snatch that's reminiscent
+    of La Marseillaise.
+  why: In 1966 a Down Beat reviewer heard march music, processional music and La Marseillaise in the title track.
+  track: spirits-rejoice
+  concepts:
+  - quotation
+
+- id: pekar-angels-suitor
+  source: pekar-1966-spiritsrejoice
+  page: p. 28
+  quote: I react differently every time I hear his gushing Angels work, usually finding it humorous. Others may think it poignant.
+    It's sort of like watching an intense but clumsy suitor. You don't know whether to laugh or sympathize.
+  why: Pekar cannot decide whether Ayler's gushing Angels tenor is funny or poignant.
+  track: angels
+
+- id: pekar-family-hoedown
+  source: pekar-1966-spiritsrejoice
+  page: p. 28
+  quote: Family, a simple, trivial piece, sounds a little like hoedown music.
+  why: 'A 1966 verdict on Holy Family: simple and trivial, a little like hoedown music.'
+  track: holy-family
+
+- id: harrison-bugle
+  source: harrison-1967-spiritsrejoice
+  page: p. 14
+  quote: For instance, bugle-type calls are one of the most elementary kinds of construction and, so far as instruments are
+    concerned, probably one of the oldest. So, Spirits rejoice is a kind of wild heterophonic fantasy on such motifs.
+  why: Harrison hears the title track as a wild group fantasy on bugle-call motifs.
+  track: spirits-rejoice
+  concepts:
+  - motif
+
+- id: harrison-caricatured
+  source: harrison-1967-spiritsrejoice
+  page: p. 14
+  quote: It is mainly a collective improvisation (sounding one step beyond Mingus's more abandoned moments) in which the seemingly
+    caricatured military phrases return periodically. Each horn has a period out front, but even then basses and percussion
+    are busy with their disjunct yet complementary patterns.
+  why: The military phrases come back between the improvisations. Listen to the basses and drums under each horn.
+  track: spirits-rejoice
+  concepts:
+  - collective-improvisation
+  - rhythm-section
+
+- id: harrison-prophet-texture
+  source: harrison-1967-spiritsrejoice
+  page: p. 14
+  quote: A good example is the extraordinary texture achieved twice by the horns collectively in high register towards the
+    end of Prophet.
+  why: 'Harrison singles out a texture near the end of Prophet: twice, the horns together play high.'
+  concepts:
+  - collective-improvisation
+
+- id: harrison-dc-duet
+  source: harrison-1967-spiritsrejoice
+  page: p. 14
+  quote: the duet between Don Ayler and Murray at the beginning of D.C. is, again, one step beyond, say, Lee Morgan riding
+    the storm of Blakey's drumming.
+  why: D.C. starts with a trumpet and drums duet, which Harrison compares to Lee Morgan with Art Blakey.
+
+- id: lit67-title-line
+  source: litweiler-1967-spiritsrejoice
+  page: pp. 24–25
+  quote: The title song exults in its own proficiency, and the line is made up of two bugle calls, "O Tannenbaum" and a cross
+    of "Columbia the Gem of the Ocean" and "Battle Hymn of the Republic" broken up by a tempoless tenor solo for the sheer
+    pleasure of it.
+  why: In 1967 Litweiler heard the line as two bugle calls, 'O Tannenbaum' and a cross of 'Columbia the Gem of the Ocean'
+    and 'Battle Hymn of the Republic', broken by a tempoless tenor solo.
+  track: spirits-rejoice
+  concepts:
+  - quotation
+  - rubato
+
+- id: lit67-half-track
+  source: litweiler-1967-spiritsrejoice
+  page: p. 25
+  quote: The theme(s) statement takes up half the track, and the rest is all exuberance -- the kind of thing to win Granny
+    away from her Preservation Hall records.
+  why: The themes take half the track; Litweiler jokes that the rest could win Granny away from her Preservation Hall records.
+  track: spirits-rejoice
+  concepts:
+  - head
+
+- id: lit67-prophet-theme
+  source: litweiler-1967-spiritsrejoice
+  page: p. 24
+  quote: The theme is a note repeated three times, no more, and the one (of the several) collective improvisations that really
+    works is the one that avoids the theme entirely
+  why: The theme of Prophet is one note played three times.
+  concepts:
+  - head
+  - collective-improvisation
+
+- id: lit67-dc-solo
+  source: litweiler-1967-spiritsrejoice
+  page: p. 25
+  quote: Don Ayler's solo is a wonder in itself, but his brother's solo might be the model of what a jazz solo ought to be
+    like -- in any kind of jazz. It is not only Ayler's re-treatment of the theme (which seems to make it break out into tiny
+    prickles), nor is it even the freedom of his style that makes the solo so perfect.
+  why: Litweiler calls Albert's D.C. solo a model of what a jazz solo ought to be, and more than its re-treatment of the theme.
+  concepts:
+  - thematic-improvisation
+
+- id: lit67-dc-basses
+  source: litweiler-1967-spiritsrejoice
+  page: p. 25
+  quote: 'In "D.C." the two bass solos make an interesting contrast: the first (Grimes?) is a straight-ahead virtuoso plucker,
+    the second (Peacock?) a sudden dramatist.'
+  why: 'There are two bass solos on D.C.: Litweiler hears the first as a straight-ahead virtuoso plucker, the second as a
+    sudden dramatist.'
+  concepts:
+  - pizzicato
+
+- id: lit67-angels
+  source: litweiler-1967-spiritsrejoice
+  page: p. 25
+  quote: '"Angels" is a ballad, apparently improvised from two four-bar ideas and rendered out-of-tempo by the shamelessly
+    sentimental Albert (his vibrato itself could accompany a performance of "East Lynne"); a fluttery harpsichord tempers
+    any inclination we might have toward sympathetic tears by rippling along in, mostly, the same key as the sax.'
+  why: Angels is out of tempo, made from two short ideas, with heavy vibrato and a rippling harpsichord.
+  track: angels
+  concepts:
+  - ballad
+  - rubato
+  - vibrato
+
+- id: lit67-family-riff
+  source: litweiler-1967-spiritsrejoice
+  page: p. 25
+  quote: '"Holy Family" is an old r&b riff.'
+  why: Litweiler hears Holy Family as an old rhythm-and-blues riff.
+  track: holy-family
+  concepts:
+  - riff
+
+- id: ayler-prayer
+  source: ayler-1965-spiritualunity
+  page: p. 24
+  quote: The music we play is a prayer, a message coming from God. We all share the same emotion, but this emotion manifests
+    itself differently according to the personality of each of us.
+  why: Ayler, three months after this session, calls his music a prayer that each player expresses differently.
+
+- id: wilmer97-rejoicing
+  source: wilmer-1997-spiritsrejoice
+  page: p. 5
+  quote: Yes, collective improvisation which was a thing of rejoicing collectively to the spirits — or a prayer.
+  why: 'Ayler in 1966: New Orleans collective playing was rejoicing to the spirits, a prayer.'
+  concepts:
+  - collective-improvisation
+
+- id: wilmer97-marches
+  source: wilmer-1997-spiritsrejoice
+  page: p. 7
+  quote: Different folk songs would be there back in my head and New Orleans marches would come to me, and this way I'm trying
+    to form my own music.
+  why: Ayler says he builds his music from folk songs and New Orleans marches.
+
+- id: hentoff-simple-melodies
+  source: hentoff-1966-ayler
+  page: pp. 16–18, 40
+  quote: I'd use those melodies as a start and have different simple melodies going in and out of a piece. From simple melody
+    to complicated textures to simplicity again and then back to the more dense, the more complex sounds.
+  why: 'Ayler describes his plan for a piece: simple melodies alternate with dense, complex sound.'
+  concepts:
+  - head
+
+- id: schwartz-medley
+  source: schwartz-1992-ayler
+  page: chapter 3
+  quote: '"Spirits Rejoice" is a long march medley, like "Bells", but it is much more carefully arranged, with harmonies for
+    the three horns and a clearly determined order of themes. Albert takes a long first solo, followed by much shorter statements
+    by alto and trumpet. A bass duet leads back into the theme.'
+  why: 'A map of the title track: arranged themes, tenor, alto, trumpet, bass duet, then the themes again.'
+  track: spirits-rejoice
+  concepts:
+  - head
+
+- id: schwartz-family-theme
+  source: schwartz-1992-ayler
+  page: chapter 3
+  quote: Like the short version of "Ghosts", recorded with Don Cherry, "Holy Family" is all theme. Only Sunny Murray improvises
+    on this piece, attempting, in vain, to subvert the ferocious swing of the composed horn and bass lines.
+  why: Holy Family is all written theme. Only the drums improvise.
+  track: holy-family
+  concepts:
+  - head
+  - swing-feel
+
+- id: schwartz-accelerate
+  source: schwartz-1992-ayler
+  page: chapter 3
+  quote: While there is chaotic group improvisation on these tunes, the band also shows incredible tightness by staying perfectly
+    together as they accelerate the composed parts of these pieces.
+  why: On D.C. and Prophet the band speeds up the written parts and stays together.
+  concepts:
+  - accelerando
+  - collective-improvisation
+
+- id: schwartz-prophecy
+  source: schwartz-1992-ayler
+  page: chapter 3
+  quote: While Cobbs' harpsichord is poorly recorded, "Prophecy" remains a powerful performance, with Ayler's tenor staying
+    close to the theme, a bowed bass laying down the bottom, and Cobbs and Murray providing high register embellishment.
+  why: On Angels the tenor stays near the theme, the bass is bowed, and harpsichord and drums play high.
+  track: angels
+  concepts:
+  - arco
+  - ballad
+
+- id: schwartz-dc-silence
+  source: schwartz-1992-ayler
+  page: chapter 3
+  quote: On "D.C.," the communication between the two of them becomes so tense that the performance is brought from its loud,
+    fast, dense beginning to complete silence during their solos.
+  why: On D.C. the bassists take the performance from loud and dense to complete silence during their solos.
+  concepts:
+  - dynamics
+
+- id: jost-potpourri
+  source: jost-1974-freejazz
+  page: p. 130
+  quote: Spirits Rejoice starts with a march potpourri lasting four minutes, in which the same motives are repeated over and
+    over. After this, Albert Ayler's one-minute solo sounds like a brief intermezzo that hurriedly returns to the signal motives
+    of the march.
+  why: Jost hears four minutes of march themes, then a one-minute Albert Ayler solo that hurries back to the march motives.
+  track: spirits-rejoice
+  concepts:
+  - motif
+
+- id: jost-equal
+  source: jost-1974-freejazz
+  page: p. 130
+  quote: one is forced to conclude that the thematic sector now occupies a rank at least equal (in quantity) to the improvisation
+    sector.
+  why: 'Jost: on this record the themes take as much time as the improvisations.'
+  concepts:
+  - head
+
+- id: litweiler84-marseillaise
+  source: litweiler-1984-freedom
+  page: p. 163
+  quote: The first theme of his "Spirits Rejoice" is "La Marseilleise" with a "Maryland My Maryland" bridge; the other themes
+    are a bugle call and, to separate the solos, a repeated phrase from Ayler's "Truth Is Marching In."
+  why: 'The title track''s themes: La Marseillaise, a Maryland My Maryland bridge, a bugle call, a Truth Is Marching In phrase.'
+  track: spirits-rejoice
+  concepts:
+  - quotation
+  - bridge
+
+- id: litweiler84-straight
+  source: litweiler-1984-freedom
+  page: p. 163
+  quote: All these, and the rest of the Ayler brothers' original themes, are played absolutely straightforwardly; not only
+    is there never a hint of satire, but the fervor of the band's playing is always compelling.
+  why: Litweiler says all these themes, borrowed and original, are played straight, with no hint of satire.
+
+- id: wilmer-tinkling
+  source: wilmer-1977-serious
+  page: p. 141
+  quote: Albert had wanted Cobbs to play vibes on the date but eventually settled for harpsichord, the instrument that provides
+    the luxuriant waves of tinkling sound on 'Angels'
+  why: Ayler first wanted Cobbs on vibes for the session; he settled for harpsichord, the sound on Angels.
+  track: angels
+
+- id: koloda-kopelowicz
+  source: koloda-2022-holyghost
+  page: chapter 14
+  quote: While waiting for him [Peacock] to show up, Albert and Don Ayler and Charles Tyler rehearsed music in unison. The
+    music they were playing turned out to be the French national anthem 'La Marseillaise.' … Albert Ayler was blowing and
+    marching around the studio.
+  why: Before the session, an eyewitness heard the three horns play La Marseillaise in unison.
+  track: spirits-rejoice
+  concepts:
+  - unison
+
+- id: koloda-new-orleans-letter
+  source: koloda-2022-holyghost
+  page: chapter 14
+  quote: The true spirit was in New Orleans jazz, that's what I'm trying to bring back into music, the true spiritual feeling
+    or jubilation, a prayer to God.
+  why: 'Ayler in a letter: he wants to bring back New Orleans jubilation, a prayer to God.'
+  track: spirits-rejoice
+
+- id: koloda-mcrae-bathos
+  source: koloda-2022-holyghost
+  page: chapter 14
+  quote: exaggerated vibrato which always appears on his slower material and which brings his work deceptively close to bathos.
+  why: Barry McRae, quoted by Koloda, on the wide vibrato Ayler uses in slow pieces such as Angels.
+  track: angels
+  concepts:
+  - vibrato
+
+- id: broomer67-folklike
+  source: broomer-1967-free
+  quote: '"Spirits Rejoice" is music of an expanding love, like "Spiritual Bells" a carefully structured composition incorporating
+    contrasting levels of expression. Much of it is pre-determined, incorporating folk-like melodies and the scope of it gradually
+    expands to a series of intense solos.'
+  why: 'Broomer: the title track is mostly composed, with folk-like melodies, and grows into intense solos.'
+  track: spirits-rejoice
+
+- id: broomer67-angels-posturing
+  source: broomer-1967-free
+  quote: Ayler's slow music, when not an aspect of a larger structural unit, has a tendency to degenerate into posturing self-indulgence
+    ("Saints" on the "Spirits" album, "Mothers" on "Ghosts", "Angels" on "Spirits Rejoice")
+  why: A 1967 critic names Angels as slow music that slides into posturing self-indulgence.
+  track: angels
+  concepts:
+  - ballad
+
+- id: kopelowicz-opening
+  source: burke-2025-kopelowicz
+  quote: I attended the Spirits Rejoice session. He played one of his favorite themes, which was "La Marseillaise." That's
+    the opening of "Spirits Rejoice."
+  why: A witness to the session remembers La Marseillaise as the opening of the title track.
+  track: spirits-rejoice
+  concepts:
+  - quotation
+
+- id: bristow-offbeat
+  source: bristow-2021-spiritsrejoice
+  quote: When the horns pick up the melody, they rise up the four familiar crotchets before adding a passing note that pushes
+    the dominant – a satisfyingly symmetrical octave about the melody's first note – onto the offbeat. And even when they
+    do hit it, they don't stay there long.
+  why: 'How Ayler changes La Marseillaise: the high note comes off the beat and does not stay.'
+  track: spirits-rejoice
+  concepts:
+  - quotation
+
+- id: katzenstein-lockstep
+  source: katzenstein-2023-escaping
+  quote: Don, who had a powerful sound but limited technical facility, would take the melody while Albert offered composed
+    or extemporized counterpoint, and the other musicians (drums, often two basses, and violin or cello) created dramatic
+    settings for the horns, everyone playing in rhythmic lockstep and at top volume.
+  why: 'Who plays what in the Aylers'' march pieces: trumpet melody, tenor counterpoint, the band in lockstep at top volume.'
+  concepts:
+  - counterpoint
+
+- id: huey-two-themes
+  source: allmusic-nd-spiritsrejoice
+  quote: The nearly 12-minute title track has a pronounced New Orleans marching band feel, switching between two themes reminiscent
+    of a hymn and a hunting bugle call, and the brief "Holy Family" is downright R&B-flavored.
+  why: 'The title track alternates two themes: one like a hymn, one like a bugle call.'
+  track: spirits-rejoice
+
+- id: huey-prophet-murray
+  source: allmusic-nd-spiritsrejoice
+  quote: '"Prophet" touches on a different side of Ayler''s old-time march influence, with machine-gun cracks and militaristic
+    cadences from drummer Sunny Murray driving the raggedly energetic ensemble themes.'
+  why: On Prophet, Murray's military drumming pushes the ensemble themes.
+
+- id: harrison-two-basses
+  source: harrison-1967-spiritsrejoice
+  page: p. 14
+  quote: There are other advances, for instance on Coltrane's use of two basses. With Coltrane they still marked time, in
+    however complicated a fashion, didn't alter speed and didn't play lines really independent of the horn(s). Here they do.
+  why: 'Harrison hears Ayler''s two basses do what Coltrane''s did not: change speed and play their own lines.'
+  concepts:
+  - pulse
+  - collective-improvisation
+
+- id: coltrane-higher-frequencies
+  source: wilmer-1977-serious
+  page: '43'
+  quote: He filled an area that it seems I hadn't got to. I think what he's doing, it seems to be moving music into even higher
+    frequencies.
+  why: Coltrane, to Frank Kofsky, on what Ayler was doing.
+
+- id: pekar-original
+  source: pekar-1966-spiritsrejoice
+  page: p. 28
+  quote: Albert Ayler is one of the most original jazz tenor saxophonists and probably will become one of the most influential.
+  why: The opening line of the 1966 Down Beat review.
+
+- id: pekar-sheets
+  source: pekar-1966-spiritsrejoice
+  page: p. 28
+  quote: It is interesting to contrast Albert Ayler’s fast playing with John Coltrane’s sheets of sound, which preceded it.
+    Coltrane’s sheets are much richer in distinctive melodic and harmonic ideas.
+  why: Pekar sets Ayler's fast runs beside Coltrane's sheets of sound and prefers Coltrane's.
+
+- id: harrison-archetypes
+  source: harrison-1967-spiritsrejoice
+  page: p. 14
+  quote: This is why, whether it be a conscious decision or not, Ayler, trying to re-establish the pre-harmonic ‘innocence’
+    of American Negro music, uses not merely simple material but the most basic musical archetypes imaginable.
+  why: Harrison on why Ayler builds from the simplest tunes.

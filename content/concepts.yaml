@@ -1327,3 +1327,67 @@
     start: 66.74
     end: 99.3
     label: Summertime, Coltrane's first full solo chorus
+
+- id: altissimo
+  name: Altissimo
+  tier: term
+  aliases:
+  - altissimo register
+  short: The saxophone's top register, above its normal range, reached by overblowing special fingerings.
+
+- id: recitation-tone
+  name: Recitation tone
+  tier: term
+  aliases:
+  - recitation tone
+  - reciting tone
+  - reciting note
+  short: The one note a chanted sermon or psalm keeps returning to while the words go by, between a rising and a falling phrase.
+
+- id: polyrhythm
+  name: Polyrhythm
+  tier: concept
+  aliases:
+  - polyrhythm
+  - polyrhythmic
+  - cross-rhythm
+  - cross-rhythms
+  - two meters at once
+  short: 'Two or more meters at once: one player groups the beat in threes while another keeps it in fours.'
+  body: A band can share one tempo and still count it in different ways. On "Acknowledgement" bass and piano suggest 4/4,
+    while Elvin Jones's rim and tom fills define a 6/8 with a Latin lilt (Kahn 2002, ch. 3). Porter hears the drum part as
+    one man imitating the polyrhythmic percussion teams of West Indian music (Porter 1985, p. 606). The bar stays the same
+    length; the groupings inside it pull against each other.
+  listen: Follow the bass for a few bars, then the drums. Do they turn over at the same place?
+  clip:
+    album: a-love-supreme
+    track: part-1-acknowledgement
+    start: 118.18
+    end: 149.34
+    label: 'Acknowledgement: Jones''s 6/8 over the 4/4 of bass and piano'
+
+- id: bugle-call
+  name: Bugle call
+  tier: term
+  aliases:
+  - bugle call
+  - bugle calls
+  - bugle-like call
+  short: A short army signal built from the few notes a bugle can play, such as reveille or the Last Post.
+
+- id: march
+  name: March
+  tier: concept
+  aliases:
+  - march
+  - marches
+  - march themes
+  short: 'Music for walking in step: short strains, bugle-like calls, a band playing together.'
+  body: "A march strings short strains together, often with a call between them, for a band to play while walking. New Orleans street bands played march music (Jost 1974, p. 130). Ayler said New Orleans marches came to him as he formed his own music (Wilmer 1997, p. 7). On Spirits Rejoice his band plays march themes in harmony, then breaks them open (Schwartz 1992, ch. 3)."
+  listen: 'Spirits Rejoice from 1:00: the horns march together, but does the beat hold steady the way a street band''s does?'
+  clip:
+    album: spirits-rejoice
+    track: spirits-rejoice
+    start: 60.0
+    end: 120.0
+    label: 'Spirits Rejoice: La Marseillaise in harmony'

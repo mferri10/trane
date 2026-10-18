@@ -1,0 +1,831 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: A Love Supreme
+artist: John Coltrane
+year: 1964
+dir: John_Coltrane__2008__A_Love_Supreme
+status: draft
+blurb: 'One evening in December 1964: a suite in four parts, built on a four-note figure and a poem.'
+personnel:
+- John Coltrane — tenor saxophone, voice
+- McCoy Tyner — piano
+- Jimmy Garrison — bass
+- Elvin Jones — drums, gong, timpani
+recorded: 9 December 1964 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-77, issued early 1965
+intro: |-
+  On 9 December 1964 Coltrane's quartet recorded the whole suite in one session, booked from 8 p.m. to midnight (Kahn 2002, ch. 3). The producer, Bob Thiele, says the band first learned the music at that session (Porter 1998, p. 247), though Kahn notes that the quartet had already played Acknowledgement and Resolution live (Kahn 2002, ch. 3). The four parts sit on four tonal centres: F, E-flat, B-flat and C (Porter 1985, p. 605).
+
+  Coltrane's liner note calls the album "a humble offering" to God. The fourth part, Psalm, is a "musical narration" of the poem printed with it (Coltrane 1964). Porter reads the four titles as a pilgrim's progress: the pilgrim acknowledges, resolves, pursues and, at the end, sings (Porter 1998, p. 232).
+
+  Where do the four notes the bass plays in Acknowledgement go? Porter finds their cell in all four parts of the suite (Porter 1985, p. 602).
+tracks:
+- title: 'Part 1: Acknowledgement'
+  id: part-1-acknowledgement
+  file: 01 Part 1_ Acknowledgement.mp3
+  duration: 463.0
+  summary: A four-note bass figure on F, A-flat and B-flat runs under Coltrane's long solo; he carries it through all twelve
+    keys and, at the end, chants it as the words "a love supreme".
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Invocation
+    key: E
+    source: analysis
+    checked: false
+  - id: form-vamp-f
+    kind: vamp
+    start: 31.78
+    anchor: 31.78
+    anchorBy: downbeat
+    name: Acknowledgement ostinato
+    mode: F minor (cell F-Ab-Bb)
+    bars: 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-vamp-f-half
+    kind: vamp
+    start: 60.46
+    anchor: 60.46
+    anchorBy: downbeat
+    name: Acknowledgement ostinato (tracker in half time)
+    mode: F minor (cell F-Ab-Bb)
+    bars: 4
+    beatsPerBar: 2
+    source: analysis
+    checked: false
+  - id: form-vamp-f-double
+    kind: vamp
+    start: 118.18
+    anchor: 120.06
+    anchorBy: downbeat
+    name: Acknowledgement ostinato (tracker in double time)
+    mode: F minor (cell F-Ab-Bb)
+    bars: 4
+    beatsPerBar: 8
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-vamp-f-main
+    kind: vamp
+    start: 149.34
+    anchor: 150.78
+    anchorBy: downbeat
+    name: Acknowledgement ostinato
+    mode: F minor (cell F-Ab-Bb)
+    bars: 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-vamp-eb
+    kind: vamp
+    start: 392.08
+    anchor: 392.08
+    anchorBy: downbeat
+    name: Chant down a whole step
+    mode: E-flat minor (cell Eb-Gb-Ab)
+    bars: 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-garrison
+    kind: break
+    start: 426.54
+    name: Garrison alone
+    source: analysis
+    checked: false
+  sections:
+  - id: s-invocation
+    start: 0.0
+    label: Gong, then Coltrane's invocation in E
+    kind: head
+  - id: s-ostinato
+    start: 31.78
+    label: 'Garrison: the four-note ostinato in F'
+    kind: bass
+  - id: s-band-in
+    start: 48.0
+    label: Jones and Tyner join the vamp
+    kind: piano
+  - id: s-solo-1
+    start: 64.0
+    label: Coltrane's solo, section 1
+    kind: sax
+  - id: s-solo-2
+    start: 100.0
+    label: 'Solo, section 2: lower register, piano out'
+    kind: sax
+  - id: s-solo-3
+    start: 150.0
+    label: Solo, section 3
+    kind: sax
+    approx: true
+  - id: s-solo-4
+    start: 208.0
+    label: 'Solo, section 4: build to the climax'
+    kind: sax
+    approx: true
+  - id: s-solo-5
+    start: 264.0
+    label: 'Solo: a reflective passage on the cell in F'
+    kind: sax
+  - id: s-transpose
+    start: 292.0
+    label: 'Solo, last section: the figure through the keys'
+    kind: sax
+  - id: s-unison
+    start: 348.0
+    label: 'Back in F: unison with the bass'
+    kind: head
+  - id: s-chant
+    start: 363.52
+    label: The chant "a love supreme" in F minor
+    kind: head
+  - id: s-chant-eb
+    start: 392.08
+    label: The chant drops a whole step to E-flat minor
+    kind: head
+  - id: s-after-chant
+    start: 400.0
+    label: Piano and bass in E-flat minor, horn returns briefly
+    kind: piano
+  - id: s-garrison
+    start: 426.54
+    label: Garrison alone
+    kind: bass
+  notes:
+  - id: gong-and-call
+    t: 0.0
+    title: A gong, then a call
+    concepts:
+    - introduction
+    - tonal-centre
+    text: What is the first sound? Elvin Jones strikes a Chinese gong, and Coltrane answers with a short fanfare in E (Kahn
+      2002, ch. 3). The piece's home is F, a half step higher. Porter hears the E as a leading tone into F (Porter 1985, p.
+      606).
+    source: literature
+    checked: false
+  - id: four-notes
+    t: 31.78
+    title: Four notes, three words
+    concepts:
+    - ostinato
+    - cell
+    - motif
+    text: 'How many notes does the bass play? Four, on three pitches: F, A-flat and B-flat, which Porter calls Cell a (Porter
+      1998, p. 237). Their rhythm sounds out the album''s title, "a love supreme" (Kahn 2002, ch. 3). Under them the beat
+      settles: the steadiness curve reaches the top by 0:42.'
+    source: literature
+    checked: false
+  - id: band-steps-in
+    t: 48.0
+    title: Rim, hi-hat, offbeat chords
+    concepts:
+    - rhythm-section
+    - quartal-voicing
+    text: Who joins the bass? Kahn hears Jones first, with light accents on snare rim and hi-hat, then Tyner's sharp offbeat
+      chords (Kahn 2002, ch. 3). In the stems the piano is the clearer entry, at about 0:48. Tyner's chords are stacked fourths
+      drawn from one scale (Porter 1985, p. 606).
+    source: literature
+    checked: false
+    approx: true
+  - id: five-climbs
+    t: 64.0
+    title: Five slow climbs
+    concepts:
+    - modal
+    - vamp
+    text: With no chord changes, how does a long solo keep its shape? Coltrane's solo runs 157 measures in five sections (Porter
+      1985, p. 608). Each of the first four climbs slowly for about twenty measures, then falls fast in smaller notes (Porter
+      1985, p. 608). He opens with a new three-note melody in the bass line's rhythm (Kahn 2002, ch. 3).
+    source: literature
+    checked: false
+  - id: tyner-lays-out
+    t: 100.0
+    title: The piano drops away
+    concepts:
+    - strolling
+    - modulation
+    text: 'Where did the piano go? From about 1:37 the piano stem falls quiet for nearly twenty seconds, leaving tenor, bass
+      and drums. Porter''s measure count puts his second section near 1:40: it climbs higher than the first and starts to
+      leave the home key (Porter 1985, p. 608).'
+    source: analysis
+    checked: false
+    approx: true
+  - id: two-meters
+    t: 118.18
+    title: Two meters at once
+    concepts:
+    - polyrhythm
+    - latin-feel
+    - pulse
+    text: 'Does the band speed up here? No: the tracker''s tempo doubles to 250 and its grid counts eight beats to the bar,
+      but the bar stays about two seconds long. Bass and piano suggest 4/4, while Jones plays double- and triple-time cymbal
+      patterns and a 6/8 with a Latin lilt on rim and toms (Kahn 2002, ch. 3).'
+    source: literature
+    checked: false
+  - id: top-of-arc
+    t: 237.0
+    title: The top of the arc
+    concepts:
+    - altissimo
+    - dynamics
+    text: Where is the peak of the solo? Porter puts the climax near measure 91 of 157, about two-thirds of the way through
+      (Porter 1985, p. 620). Counting measures from the solo's start puts it at about 3:57, inside his fourth section, which
+      climbs to the solo's highest note (Porter 1985, p. 610). Coltrane saves the altissimo register for such climaxes (Porter
+      1985, p. 607).
+    source: literature
+    checked: false
+    approx: true
+  - id: downshift
+    t: 264.0
+    title: Coltrane downshifts
+    concepts:
+    - dynamics
+    - motif
+    text: Where does the climb end? After the loudest moment of the track, about 4:24, Coltrane downshifts into pauses and
+      long tones (Kahn 2002, ch. 3). Then he falls in line with Garrison and takes up the bass's four-note phrase (Kahn 2002,
+      ch. 3). Porter hears a reflective passage here, bridging the climax and the solo's last section (Porter 1985, p. 610).
+    source: literature
+    checked: false
+    approx: true
+  - id: twelve-keys
+    t: 292.0
+    title: Twelve keys, one figure
+    concepts:
+    - modulation
+    - motif
+    - cell
+    text: How far can four notes travel? Coltrane moves the bass figure through every one of the twelve keys, in the middle
+      and low registers, with its rhythm unchanged (Porter 1985, p. 611). Kahn counts 37 statements (Kahn 2002, ch. 3). Porter
+      finds no regular key scheme, but many pairs a fifth apart, such as G followed by D (Porter 1985, p. 611).
+    source: literature
+    checked: false
+    approx: true
+  - id: home-to-f
+    t: 348.0
+    title: Home to F, with the bass
+    concepts:
+    - unison
+    - tonal-centre
+    text: Where does the figure land? In the last six measures before the chant, from about 5:50, Coltrane plays it on D,
+      E, F-sharp, G and A-flat, then in unison with the bass in F (Porter 1998, p. 242). Kahn hears a moment of stasis in
+      one key as Coltrane takes the horn from his mouth (Kahn 2002, ch. 3).
+    source: literature
+    checked: false
+    approx: true
+  - id: words-come-last
+    t: 363.52
+    title: The words come last
+    concepts:
+    - motif
+    - ostinato
+    text: 'What do the four notes say? Coltrane sings them: "a love supreme" (Porter 1985, p. 612). He began off microphone,
+      so only "supreme" survives of the first chant (Kahn 2002, ch. 3). Porter calls this a reverse development: the theme''s
+      words, its exposition, arrive at the end (Porter 1985, p. 612).'
+    source: literature
+    checked: false
+  - id: how-many-voices
+    t: 367.4
+    title: More than one voice
+    concepts:
+    - overdub
+    text: 'How many voices chant? More than one, and they sound alike (Kahn 2002, ch. 3). Kahn hears reverb open up as the
+      chant begins and cites a tape-box note: "Part I—voice overdub" (Kahn 2002, ch. 3). Porter calls the second voice probably
+      Coltrane himself, overdubbed (Porter 1998, p. 242).'
+    source: literature
+    checked: false
+    approx: true
+  - id: down-a-step
+    t: 392.08
+    title: Down a whole step
+    concepts:
+    - modulation
+    - tonal-centre
+    text: Where does the chant go next? After the fifteenth chant Coltrane's voice falls a whole step, from F minor to E-flat
+      minor, and the band follows (Kahn 2002, ch. 3). He chants four more times and stops. E-flat is the home of the next
+      part, Resolution (Porter 1985, p. 605).
+    source: literature
+    checked: false
+  - id: the-seam
+    t: 426.54
+    title: Garrison sews the seam
+    concepts:
+    - splice
+    - interlude
+    text: Who is left? Tyner drops out, then Jones, and Garrison carries on alone, first with the four-note figure, then with
+      a line toward new ground (Kahn 2002, ch. 3). Kahn hears it less as a solo than as a seam between two parts. A brief
+      silence at the end marks the splice into Resolution (Kahn 2002, ch. 3).
+    source: literature
+    checked: false
+- title: 'Part 2: Resolution'
+  id: part-2-resolution
+  file: 02 Part 2_ Resolution.mp3
+  duration: 439.6
+  summary: Hear a 24-bar theme in E-flat minor, three phrases of eight bars, frame a piano solo and a saxophone solo that
+    climbs to a high cry.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Bass introduction
+    source: analysis
+    checked: false
+  - id: form-head
+    kind: chorus
+    start: 20.8
+    anchor: 20.8
+    anchorBy: downbeat
+    name: Resolution
+    key: E-flat minor
+    bars: 24
+    rows:
+    - 8
+    - 8
+    - 8
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-coltrane
+    kind: chorus
+    start: 235.32
+    anchor: 235.32
+    anchorBy: downbeat
+    beatsPerBar: 4
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-out
+    kind: chorus
+    start: 384.34
+    anchor: 384.34
+    anchorBy: downbeat
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 416.64
+    name: Ending
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Garrison
+    kind: bass
+  - id: head
+    start: 20.8
+    label: Theme
+    kind: head
+  - id: tyner
+    start: 116.16
+    label: Tyner
+    kind: piano
+  - id: coltrane
+    start: 235.66
+    label: Coltrane
+    kind: sax
+  - id: head-out
+    start: 384.34
+    label: Theme
+    kind: head
+  - id: coda
+    start: 416.64
+    label: Ending
+    kind: head
+  notes:
+  - id: garrison-alone
+    t: 0.0
+    title: Bass alone, the beat still loose
+    concepts:
+    - introduction
+    - rubato
+    text: Is there a beat yet? Jimmy Garrison plays alone, and the pulse firms up only for a moment near 0:10. Ashley Kahn
+      hears this hushed opening as a slow fuse for what follows (Kahn 2002, ch. 3).
+    source: analysis
+    checked: false
+  - id: three-eights
+    t: 20.8
+    title: Three groups of eight bars
+    concepts:
+    - head
+    - chorus
+    text: How long is one phrase of the theme? Listen for the figure that starts again about every eleven seconds. Coltrane
+      described the theme as three groups of eight bars (Kahn 2002, ch. 3). Lewis Porter adds that each group ends a little
+      differently, and the whole line descends an octave (Porter 1985, p. 602).
+    source: literature
+    checked: false
+  - id: bebop-underneath
+    t: 74.7
+    title: A bebop tune underneath
+    concepts:
+    - changes
+    - contrafact
+    text: What sits under this melody? Here the theme's opening figure comes round again. Saxophonist Pat LaBarbera hears
+      only a few chords under it, those of 'Bernie's Tune', a late-1940s bebop standard, in another key (Kahn 2002, ch. 3).
+      The melody on top is Coltrane's own.
+    source: literature
+    checked: false
+  - id: theme-sinks
+    t: 105.0
+    title: The theme sinks, the band stops
+    concepts:
+    - break
+    - space
+    text: Where does the line end up? At about 1:45 the theme settles low, an octave under its start (Porter 1985, p. 602).
+      Then the band thins out for a few seconds while Coltrane holds his last notes. The piano steps into the gap.
+    source: analysis
+    checked: false
+    approx: true
+  - id: tyner-solo
+    t: 116.16
+    title: Tyner starts from the melody
+    concepts:
+    - piano-trio
+    - rhythm-section
+    text: Who takes the first solo? McCoy Tyner, in the first of his two solos on the album (Kahn 2002, ch. 3). Kahn hears
+      him play off the melody, then turn darker. His right hand runs clear lines while the left drops in chords.
+    source: literature
+    checked: false
+  - id: coltrane-handoff
+    t: 235.66
+    title: Coltrane takes the handoff
+    concepts:
+    - dynamics
+    - rhythm-section
+    text: Where does the energy go when the solo changes hands? Kahn hears Tyner raise the heat near his close, so Coltrane
+      enters at a crest (Kahn 2002, ch. 3). The saxophone is back after about two minutes away.
+    source: literature
+    checked: false
+  - id: open-chords
+    t: 260.0
+    title: Chords that leave room
+    concepts:
+    - comping
+    - space
+    text: What is the piano doing behind the saxophone? McCoy Tyner says he leaves his chords open, with space between the
+      notes (Kahn 2002, ch. 3). Kahn adds that this gives Coltrane more freedom of direction. John Litweiler hears big chords
+      in threes laid over the band's four beats, building tension (Litweiler 1984, p. 99).
+    source: literature
+    checked: false
+  - id: b-flat-cry
+    t: 332.0
+    title: A cry at the top
+    concepts:
+    - vocal-tone
+    - dynamics
+    text: Where does the solo peak? Bob Belden hears Coltrane hold back a two-note call that reaches a high B-flat, then use
+      it to mark the peaks near the end of the solo (Kahn 2002, ch. 3). That note lies in the altissimo, above the horn's
+      normal range. One such peak comes at about 5:32, where the horn lane jumps to its highest notes.
+    source: literature
+    checked: false
+    approx: true
+  - id: theme-over-drums
+    t: 384.34
+    title: The theme returns over drums
+    concepts:
+    - head
+    - space
+    text: How does the theme come back? For its first few seconds the piano lays out, and the drums carry the beat under the
+      horn. The full band is back a few seconds later. Kahn hears this return as the release of the solo's built-up tension
+      (Kahn 2002, ch. 3).
+    source: analysis
+    checked: false
+  - id: ending
+    t: 416.64
+    title: How a swinging tune stops
+    concepts:
+    - coda
+    - rubato
+    text: How does a band close a swinging tune? Kahn hears Coltrane end the theme on E-flat minor, then Tyner sweep the keyboard
+      and Elvin Jones stop the take with a snare roll and a cymbal crash (Kahn 2002, ch. 3). The beat is gone by about 7:08.
+      The bass rings on alone at the very end.
+    source: literature
+    checked: false
+- title: 'Part 3: Pursuance'
+  id: part-3-pursuance
+  file: 03 Part 3_ Pursuance.mp3
+  duration: 642.7
+  summary: A drum solo with no fixed metre turns into the suite's fastest tempo, a minor blues carries Tyner and Coltrane,
+    and after a false ending Garrison plays on alone while the time loosens toward Psalm.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Drum solo
+    source: analysis
+    checked: false
+  - id: form-pursuance
+    kind: chorus
+    start: 91.18
+    anchor: 91.18
+    anchorBy: downbeat
+    name: Pursuance
+    key: B♭ minor
+    bars: 12
+    rows:
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: free
+    start: 439.5
+    name: Drum coda
+    source: analysis
+    checked: false
+  - id: form-bass
+    kind: rubato
+    start: 469.5
+    name: Bass solo
+    source: analysis
+    checked: false
+  sections:
+  - id: drum-solo
+    start: 0.0
+    label: Jones
+    kind: drums
+  - id: theme-in
+    start: 91.2
+    label: Theme
+    kind: head
+  - id: tyner
+    start: 111.2
+    label: Tyner
+    kind: piano
+  - id: coltrane
+    start: 253.6
+    label: Coltrane
+    kind: sax
+  - id: theme-out
+    start: 411.4
+    label: Theme
+    kind: head
+  - id: drum-coda
+    start: 439.5
+    label: Jones
+    kind: drums
+  - id: garrison
+    start: 469.5
+    label: Garrison
+    kind: bass
+  notes:
+  - id: drums-alone
+    t: 0.0
+    title: No bar lines under the drums
+    concepts:
+    - pulse
+    - melodic-drumming
+    text: Is there a beat under the drums? Jones plays alone for about ninety seconds (Kahn 2002, ch. 3), in what Porter calls
+      an undefinable metre (Porter 1985, p. 603). Kahn hears a rhythm that alternately skips and struts (Kahn 2002, ch. 3).
+      The beat tracker's tempo jumps between 176 and 500.
+    source: literature
+    checked: false
+  - id: solo-turns
+    t: 80.5
+    title: The solo turns instead of stopping
+    concepts:
+    - pulse
+    - melodic-drumming
+    text: 'Where does the drum solo end? It never really does, Kahn says: Jones builds a run of rolls, then a quick snare
+      roll turns into a steady 4/4 on the cymbal (Kahn 2002, ch. 3). That 4/4 sets off the fastest tempo of the suite. From
+      about 88 s the tracker''s quarter-note tempo reads 300.'
+    source: literature
+    checked: false
+    approx: true
+  - id: blues-theme-arrives
+    t: 91.2
+    title: A stark blues in minor
+    concepts:
+    - minor-blues
+    - blues
+    - head
+    text: What kind of tune arrives? A 12-bar blues in B-flat minor (Porter 1985, p. 603), stark and simple like 'Mr. P.C.',
+      another minor blues (Kahn 2002, ch. 3). Coltrane plays it about twice, then hands over. The tracker's quarter-note tempo
+      reads 300 to 375 in most rows here.
+    source: literature
+    checked: false
+  - id: tyner-second-solo
+    t: 111.2
+    title: Tyner answers the theme
+    concepts:
+    - chorus
+    - thematic-improvisation
+    text: Who leads after the theme? From about 1:51 Tyner solos, for about fourteen choruses. Kahn hears him answer the theme's
+      phrasing, repeat it, then wave it away with freely played motifs (Kahn 2002, ch. 3). The energy column dips from 0.70
+      to about 0.41 within four seconds.
+    source: literature
+    checked: false
+    approx: true
+  - id: tyner-left-hand
+    t: 182.4
+    title: The left hand signals a change
+    concepts:
+    - quartal-voicing
+    text: What is the left hand doing? About halfway through, Kahn hears Tyner grow restless and lean on a series of left-hand
+      chords, a warning of another shift in focus (Kahn 2002, ch. 3). Until then he calls the solo light and buoyant. Kahn
+      ties Tyner's sound to chords built in fourths.
+    source: literature
+    checked: false
+    approx: true
+  - id: coltrane-in
+    t: 253.6
+    title: Sixteen choruses at full speed
+    concepts:
+    - chorus
+    text: When does the tenor take over? At about 4:14, boosted by a crescendo of Tyner's chords (Kahn 2002, ch. 3). Porter
+      numbers sixteen choruses in the solo (Porter 1985, p. 604), and Kahn hears a nightclub-length solo packed into two and
+      a half minutes. The energy column climbs from 0.58 to 0.87 in the eight seconds before.
+    source: literature
+    checked: false
+  - id: cell-returns
+    t: 342.3
+    title: The opening cell, moved
+    concepts:
+    - cell
+    - motif
+    text: Does the album's opening figure come back? Porter hears Coltrane vary Cell a, the cell of the 'a love supreme' motif,
+      in his tenth chorus, starting it on D-flat (Porter 1985, p. 604). Counting choruses from the solo's start puts that
+      chorus at about 5:42. The choruses after it turn to chromatic runs, and the solo grows more dissonant (Porter 1985,
+      p. 604).
+    source: literature
+    checked: false
+    approx: true
+  - id: solo-settles
+    t: 391.6
+    title: The key settles before the theme
+    concepts:
+    - tonal-centre
+    text: Does the solo settle? Porter hears Coltrane steady the key in his last two choruses, before the theme comes back
+      (Porter 1985, p. 604). Counting choruses from the solo's start puts them from about 6:32. In them Porter hears the D-flat
+      of a scale on B-flat, after a solo mostly built on a scale that starts on C (Porter 1985, p. 604).
+    source: literature
+    checked: false
+    approx: true
+  - id: theme-out-twice
+    t: 411.4
+    title: The theme recalls Part 1
+    concepts:
+    - head
+    - cell
+    text: Does the theme sound like the start of the album? Coltrane plays it twice more, breathlessly, Kahn says (Kahn 2002,
+      ch. 3). Porter hears it built on the same pitches as the scale of Part 1, a reminder of the opening that holds the suite
+      together (Porter 1985, pp. 603–604).
+    source: literature
+    checked: false
+  - id: false-ending
+    t: 431.0
+    title: An ending that is not one
+    concepts:
+    - coda
+    - pulse
+    text: Is this the end? The theme's second reading finishes, and Jones hits what sounds like a final drum roll (Kahn 2002,
+      ch. 3). Kahn calls it less a false ending than an alternative one.
+    source: literature
+    checked: false
+  - id: jones-coda
+    t: 439.5
+    title: Jones clips on his own ending
+    concepts:
+    - coda
+    - melodic-drumming
+    text: 'Who has the last word? Jones does: he clips on his own ending, with explosions of cymbals and rapid strikes on
+      the snare (Kahn 2002, ch. 3). The saxophone and piano stop here, and the digest''s lead turns to drums.'
+    source: literature
+    checked: false
+  - id: garrison-alone
+    t: 469.5
+    title: Garrison already in mid-solo
+    concepts:
+    - pizzicato
+    text: Who is left? Jones drops away and leaves Garrison already improvising, about three minutes of bass alone (Kahn 2002,
+      ch. 3). At first he feeds off the driving pace, strumming double stops and sliding the pattern up the neck. After about
+      8:02 the drum stem stays quiet.
+    source: literature
+    checked: false
+    approx: true
+  - id: time-loosens
+    t: 589.5
+    title: The beat dissolves toward Psalm
+    concepts:
+    - rubato
+    - pulse
+    text: Where has the beat gone? The solo slows into a meditative, almost melancholy walk down to the lowest strings, Kahn
+      says (Kahn 2002, ch. 3). From here the tempo column wanders between 79 and 171, and pulse stays below 0.4 in most rows.
+      Porter hears this long bass solo as the introduction to Psalm (Porter 1985, p. 601).
+    source: literature
+    checked: false
+    approx: true
+- title: 'Part 4: Psalm'
+  id: part-4-psalm
+  file: 04 Part 4_ Psalm.mp3
+  duration: 423.1
+  summary: With no beat under it, the tenor reads Coltrane's poem one syllable at a time, climbs from one repeated note to
+    high G and back home, and a second saxophone joins at the very end.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: 'Psalm: recitation'
+    key: C minor
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: free
+    start: 392.5
+    source: analysis
+    checked: false
+  sections:
+  - id: recitation
+    start: 0.0
+    label: Coltrane's recitation (musical narration of the poem)
+    kind: sax
+  - id: coda
+    start: 392.5
+    label: Amen, overdubbed second sax, timpani and bowed bass
+    kind: drums
+  notes:
+  - id: psalm-no-beat
+    t: 0.25
+    title: A chord, kettle drums, no beat
+    concepts:
+    - rubato
+    - timpani
+    - pulse
+    text: 'Where is the beat? There is none: the track opens on a low chord and Jones''s kettle drums, and it never settles
+      into a metre (Kahn 2002, ch. 3). Tyner''s left hand drones on open fifths, C–G–C (Porter 1985, p. 613). Garrison''s
+      bass waits until about 0:20.'
+    source: analysis
+    checked: false
+  - id: psalm-recitation
+    t: 2.0
+    title: The horn reads a poem
+    concepts:
+    - vocal-tone
+    - tonal-centre
+    text: 'What is the horn saying? It plays Coltrane''s poem, one note to each syllable, and recites like a preacher on one
+      repeated note: G, the fifth above the home note C (Porter 1985, pp. 613, 616). ''Thank you God'' returns about a dozen
+      times as a three-note figure (Kahn 2002, ch. 3). Each time, ''God'' lands back on C (Porter 1985, p. 616).'
+    source: literature
+    checked: false
+  - id: psalm-quiet
+    t: 152.0
+    title: The horn leaves long gaps
+    concepts:
+    - space
+    - dynamics
+    text: What happens when the horn falls silent? From 2:32 Coltrane leaves long rests between his lines, and the drums drop
+      out. Piano and bass hold the space almost alone for about twenty-five seconds. The quiet comes just before the recitation
+      moves up to high G.
+    source: analysis
+    checked: false
+  - id: psalm-high-g
+    t: 184.0
+    title: Up to the high G
+    concepts:
+    - vocal-tone
+    - dynamics
+    text: How high does the sermon go? At about 3:04 the line rises to G an octave above its first reciting note, as Porter's
+      climax section begins (Porter 1985, p. 618). Kahn hears Coltrane sound hoarse, even tired, about three minutes into
+      the recitation, on the line 'the universe has many wonders' (Kahn 2002, ch. 3).
+    source: literature
+    checked: false
+    approx: true
+  - id: psalm-high-g-again
+    t: 312.0
+    title: High G a second time
+    concepts:
+    - vocal-tone
+    - dynamics
+    text: Where does the climax section end? From about 5:12 a rising phrase prepares the way, and from about 5:24 the line
+      recites on high G again for some twenty seconds, with the drums back under it. Porter hears the climax section end as
+      it began, on a recitation on high G (Porter 1985, p. 618).
+    source: analysis
+    checked: false
+  - id: psalm-home
+    t: 344.0
+    title: The arch comes home
+    concepts:
+    - tonal-centre
+    - cell
+    text: How does the sermon close? The line falls back to G, the fifth, and then to the home note C with a last 'Thank you
+      God' (Porter 1985, p. 618). Porter hears the final 'Amen' set to the cell that runs through the whole suite, played
+      backwards from D. That Amen comes at about 6:31.
+    source: literature
+    checked: false
+    approx: true
+  - id: psalm-overdub
+    t: 392.5
+    title: A second saxophone joins
+    concepts:
+    - overdub
+    - timpani
+    text: Who is the second horn? From 6:38 to 6:42 a saxophone on the right holds a high note over Coltrane on the left.
+      It is Coltrane again, added after the take (Kahn 2002, ch. 3). Then a timpani and cymbal swell peaks at 6:44, and a
+      bowed bass and soft cymbal fade the record out (Kahn 2002, ch. 3).
+    source: literature
+    checked: false

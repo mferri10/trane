@@ -1,0 +1,482 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: Live at Birdland (or Crescent)
+artist: John Coltrane
+year: 1963
+dir: John_Coltrane__1963__Live_At_Birdland
+status: draft
+blurb: Three tracks from Birdland in October 1963 and two from the studio a month later, with Elvin Jones under all of them.
+personnel:
+- John Coltrane — soprano saxophone (Afro Blue, The Promise, Your Lady), tenor saxophone (I Want to Talk About You, Alabama)
+- McCoy Tyner — piano
+- Jimmy Garrison — bass
+- Elvin Jones — drums
+recorded: 8 October 1963 · Birdland, New York (Afro Blue, I Want to Talk About You, The Promise); 18 November 1963 · Van Gelder
+  Studio, Englewood Cliffs, New Jersey (Alabama, Your Lady) · Impulse! A-50, issued about January 1964
+intro: |
+  Despite its title, the album holds two studio tracks (Kahn 2006, p. 95). Afro Blue, I Want to Talk About You and The Promise come from Birdland on 8 October 1963. Alabama and Your Lady come from Van Gelder's studio on 18 November (jazzdisco.org n.d.). LeRoi Jones wrote the liner notes (Baraka 1964).
+
+  Alabama was most likely written for the four girls killed in the bombing of a Birmingham church on 15 September 1963 (Ratliff 2007, p. 85). Asked about the title, Coltrane said it was "something that I saw down there translated into music from inside me" (Baraka 1964).
+
+  Listen to the drums: Coltrane said Elvin Jones could "be in three places at the same time" (Kahn 2002, ch. 3).
+tracks:
+- title: Afro-Blue
+  id: afro-blue
+  file: 01. Afro-Blue.mp3
+  duration: 649.5
+  summary: A fast F-minor waltz in which Tyner and Elvin Jones pull two against three across the bar until Coltrane's soprano
+    comes in on the peak.
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.4
+    anchorBy: downbeat
+    name: 'Afro Blue: head with mini-solo (A1 A2 B B, mini-solo, A1 A2 B B, C C, B B)'
+    key: F minor
+    bars: 64
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    - 16
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-tyner
+    kind: chorus
+    start: 55.42
+    anchor: 55.42
+    anchorBy: downbeat
+    name: Tyner's solo form
+    key: F minor
+    bars: 16
+    rows:
+    - 8
+    - 4
+    - 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-tyner-chords
+    kind: vamp
+    start: 139.7
+    anchor: 139.7
+    anchorBy: downbeat
+    name: Block chords, then the extra eight bars
+    mode: Gbmaj7 over an F pedal, then F minor
+    bars: 8
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-tyner-2
+    kind: chorus
+    start: 176.92
+    anchor: 176.92
+    anchorBy: downbeat
+    firstBar: 1
+    name: Tyner's solo form (after the extra eight bars)
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-coltrane
+    kind: vamp
+    start: 290.3
+    anchor: 290.3
+    anchorBy: downbeat
+    name: Coltrane's solo on F minor
+    mode: F minor
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-head-out
+    kind: chorus
+    start: 448.84
+    anchor: 448.84
+    anchorBy: downbeat
+    name: Head once more (A1 A2 B B)
+    key: F minor
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-fill
+    kind: vamp
+    start: 462.58
+    anchor: 462.58
+    anchorBy: downbeat
+    name: Coltrane's fill in the head
+    mode: F minor 7
+    bars: 4
+    beatsPerBar: 3
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-quarter-head
+    kind: chorus
+    start: 537.22
+    anchor: 537.22
+    anchorBy: downbeat
+    name: Head in quarter time (A1 A2 B B, each note four times longer)
+    key: F minor
+    bars: 64
+    rows:
+    - 16
+    - 16
+    - 16
+    - 16
+    beatsPerBar: 3
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-tag
+    kind: vamp
+    start: 606.74
+    anchor: 606.74
+    anchorBy: downbeat
+    name: The tag
+    mode: F minor
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-end
+    kind: free
+    start: 637.2
+    name: Last crash and decay
+    source: analysis
+    checked: false
+  sections:
+  - id: s-head
+    start: 0.0
+    label: 'Coltrane alone, then the band: the head'
+    kind: head
+  - id: s-tyner-mini
+    start: 14.5
+    label: Tyner's 16-bar mini-solo on F minor 7
+    kind: piano
+  - id: s-head-2
+    start: 28.44
+    label: A and B again, then C and the closing B phrases
+    kind: head
+  - id: s-tyner
+    start: 55.42
+    label: Tyner's solo on his own 16-bar form
+    kind: piano
+  - id: s-tyner-blocks
+    start: 139.7
+    label: Tyner's block chords, 2-against-3, Jones answers
+    kind: piano
+  - id: s-tyner-lines
+    start: 170.0
+    label: Back to single lines, quieter
+    kind: piano
+  - id: s-tyner-blocks-2
+    start: 205.18
+    label: 'Second chord passage: hemiola in both hands'
+    kind: piano
+  - id: s-tyner-lines-2
+    start: 219.52
+    label: Single lines and the solo form again
+    kind: piano
+  - id: s-tyner-climax
+    start: 261.96
+    label: '32 bars of locked chords: Tyner and Jones in 2-against-3'
+    kind: piano
+  - id: s-coltrane
+    start: 290.3
+    label: Coltrane enters on the climax
+    kind: sax
+  - id: s-trio
+    start: 370.0
+    label: 'Tyner lays out: soprano, bass and drums'
+    kind: sax
+  - id: s-head-out
+    start: 448.84
+    label: The head once more (A1 A2 B B)
+    kind: head
+  - id: s-fill
+    start: 462.58
+    label: Coltrane's long fill on F minor
+    kind: sax
+    approx: true
+  - id: s-quarter-head
+    start: 537.22
+    label: The head in quarter time, with long trills
+    kind: head
+    approx: true
+  - id: s-tag
+    start: 606.74
+    label: 'The tag: Jones thrashes under the soprano'
+    kind: head
+  notes:
+  - id: soprano-alone
+    t: 0.0
+    title: One soprano, then three more
+    concepts:
+    - soprano-saxophone
+    - jazz-waltz
+    - head
+    text: Who starts the tune? Coltrane alone on soprano, with the first four-bar phrase (Michaelsen 2013, p. 28). Garrison
+      comes in near the end of bar 3, Tyner and Jones at bar 5 (p. 28). Each bar holds three quick beats and passes in under
+      a second.
+    source: literature
+    checked: false
+  - id: solo-inside-head
+    t: 14.5
+    title: A solo inside the tune
+    concepts:
+    - head
+    - modal
+    - vamp
+    text: Why does the melody stop after sixteen bars? The band opens a sixteen-bar space on one chord, F minor seventh, in
+      the middle of the head, and Tyner fills it (Michaelsen 2013, p. 29). Then Coltrane plays the opening phrases again,
+      adds a new pair, and closes with two more (pp. 29–30).
+    source: literature
+    checked: false
+  - id: tyner-own-form
+    t: 55.42
+    title: Tyner brings his own form
+    concepts:
+    - chorus
+    - modal
+    - comping
+    text: 'What chords does Tyner solo over? Not the tune''s: he sets up his own sixteen bars, eight on F minor, then three
+      on a chord a half step up and one back on F minor, twice (Michaelsen 2013, p. 30). Garrison follows each choice he makes
+      to use the form or leave it (p. 30).'
+    source: literature
+    checked: false
+  - id: tyner-two-against-three
+    t: 139.7
+    title: Two chords in a three-beat bar
+    concepts:
+    - polyrhythm
+    - jazz-waltz
+    - comping
+    text: 'What happens when Tyner''s hands lock together? He switches to thick chords in both hands, and soon repeats them
+      in a two-against-three rhythm (Michaelsen 2013, p. 31). Two even chords now split each three-beat bar. Saul hears this
+      as a 4/4 wrench in the waltz: four chords across the six beats of two bars (Saul 2003, p. 241).'
+    source: literature
+    checked: false
+  - id: jones-ups-ante
+    t: 162.0
+    title: Jones answers the piano
+    concepts:
+    - polyrhythm
+    - melodic-drumming
+    - dynamics
+    text: 'Who answers when Tyner''s two hands split into different rhythms? Jones does: he adds cross-rhythms of his own
+      and plays louder (Michaelsen 2013, p. 31). His ride cymbal keeps bursting across the bar line, away from the waltz''s
+      downbeat (Saul 2003, p. 240).'
+    source: literature
+    checked: false
+  - id: chords-return-sooner
+    t: 205.18
+    title: The locked chords come back
+    concepts:
+    - polyrhythm
+    - comping
+    - dynamics
+    text: When do the locked chords return? After five eight-bar sections of single lines, Tyner goes back to them, this time
+      in two-against-three in both hands throughout (Michaelsen 2013, p. 32). Within these chord passages he lets the volume
+      rise gradually toward each change of texture (p. 32).
+    source: literature
+    checked: false
+  - id: elvin-three-over-two
+    t: 261.96
+    title: Jones locks into the cross-rhythm
+    concepts:
+    - polyrhythm
+    - melodic-drumming
+    - jazz-waltz
+    text: Where is beat one now? For thirty-two bars Tyner repeats the same two-against-three chords, and Jones answers with
+      his most varied patterns of the solo (Michaelsen 2013, p. 33). By the end Jones's hands lock with Tyner's in the same
+      cross-rhythm (Saul 2003, p. 241). The band grows louder all the way into the next soloist (Michaelsen 2013, p. 33).
+    source: literature
+    checked: false
+  - id: entering-on-the-peak
+    t: 290.3
+    title: A soloist enters on the peak
+    concepts:
+    - soprano-saxophone
+    - glissando
+    - dynamics
+    text: Why doesn't the music calm down for the next solo? A long drum fill from Jones announces Coltrane, who comes in
+      at the climax (Saul 2003, pp. 241–242). He slides up to a high C and holds it above Jones's cymbal spray (Michaelsen
+      2013, p. 33). Saul hears him stay on the high note and its neighbours for eight bars (Saul 2003, p. 242).
+    source: literature
+    checked: false
+  - id: tyner-lays-out
+    t: 370.0
+    title: The piano drops away
+    concepts:
+    - strolling
+    - rhythm-section
+    text: Who is left behind the soprano? For about half a minute the piano is mostly silent, and only Garrison and Jones
+      play under Coltrane. Tyner drops out again shortly before the head returns.
+    source: analysis
+    checked: false
+  - id: head-once-then-fill
+    t: 448.84
+    title: The tune once, then space
+    concepts:
+    - head
+    - vamp
+    - modal
+    text: Where does the solo end? From about here Coltrane plays the first sixteen bars of the tune once more (Saul 2003,
+      p. 242). Then he takes the F-minor space that Tyner filled in the first head, and stays in it far longer (p. 242).
+    source: literature
+    checked: false
+  - id: quarter-time-head
+    t: 537.22
+    title: The melody in slow motion
+    concepts:
+    - head
+    - soprano-saxophone
+    text: What happened to the melody? From about here the tempo stays, but each note now lasts four times as long, so the
+      first sixteen bars stretch to sixty-four (Saul 2003, pp. 242–243). Coltrane fills the long notes with trills, some about
+      seven bars long (p. 243).
+    source: literature
+    checked: false
+    approx: true
+  - id: elvin-thrashing
+    t: 606.74
+    title: Jones thrashes the ending
+    concepts:
+    - tag
+    - melodic-drumming
+    - dynamics
+    text: Who drives the long ending? Jones comes back at full force under Coltrane's line, and the band grows louder toward
+      the last crash. Baraka heard Elvin thrashing beneath the soprano here, and got up to dance while writing the notes (Baraka
+      1964).
+    source: literature
+    checked: false
+- title: Alabama
+  id: alabama
+  file: 04. Alabama.mp3
+  duration: 308.9
+  summary: 'Two takes joined: Coltrane plays a slow line shaped like speech, a walking beat comes in briefly in the middle,
+    and then the line starts over while Elvin Jones''s drums swell under it.'
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Recitative (take 4)
+    source: analysis
+    checked: false
+  - id: form-middle
+    kind: free
+    start: 105.5
+    name: Improvised middle, medium tempo (grid not confirmed)
+    source: analysis
+    checked: false
+  - id: form-take5
+    kind: rubato
+    start: 165.5
+    name: Recitative (take 5)
+    source: analysis
+    checked: false
+  sections:
+  - id: recitative-take4
+    start: 0.0
+    label: Recitative
+    kind: head
+  - id: middle-take4
+    start: 105.5
+    label: Coltrane, with a beat
+    kind: sax
+  - id: trail-take4
+    start: 146.0
+    label: Band without Coltrane
+    kind: piano
+  - id: recitative-take5
+    start: 165.5
+    label: Recitative again (take 5)
+    kind: head
+  - id: swell-take5
+    start: 266.0
+    label: Swell to the end
+    kind: sax
+  notes:
+  - id: speech-line
+    t: 0.0
+    title: A line that sounds spoken
+    concepts:
+    - rubato
+    - through-composed
+    text: Is this a tune, or someone speaking? Coltrane plays a slow line, and the drums stay out for almost a minute. Ratliff
+      hears it as a transcription of speech, with phrase rhythms unnatural for Coltrane (Ratliff 2007, p. 86). Tyner said
+      it took the rhythm of a King speech (Kahn 2002, ch. 2), but Porter found no match in two speeches (Porter 1998, p. 331
+      n. 11).
+    source: literature
+    checked: false
+  - id: elvin-under
+    t: 55.5
+    title: Drums with no beat to keep
+    concepts:
+    - rubato
+    - pulse
+    - dynamics
+    text: 'What do the drums do to the slow line? At 0:56 Elvin Jones comes in under it and stays to 1:10. The beat tracker
+      loses its grip as he plays: steadiness falls from 0.8 to 0 by 1:04. The drums add weight to the line without marking
+      a beat.'
+    source: analysis
+    checked: false
+  - id: walk-alone
+    t: 81.0
+    title: Coltrane sets the pace
+    concepts:
+    - rubato
+    - pulse
+    text: Who sets the pace now? The band drops out, and Coltrane starts a soft phrase alone; bass joins at 1:22 and drums
+      by 1:26. Porter writes that the band follows the rhythm Coltrane conducts with his head (Porter 2024). He fits King's
+      words "Today you do not walk alone" to this phrase (Porter 2024).
+    source: literature
+    checked: false
+  - id: beat-arrives
+    t: 105.5
+    title: A beat comes in
+    concepts:
+    - pulse
+    - walking-bass
+    text: Can you feel the ground change? Bass and drums come in together, and steadiness climbs to 0.75 by 1:53, at about
+      107 to 111 beats a minute. It falls back to 0 by 2:00. Ratliff calls this a very short improvised section (Ratliff 2007,
+      p. 86), and Porter hears Garrison's walking bass under it (Porter 2024).
+    source: analysis
+    checked: false
+  - id: take-join
+    t: 162.0
+    title: Silence, then the start again
+    concepts:
+    - splice
+    text: Why does the opening come back? Coltrane has stopped, and at 2:42 bass and drums cut off. After three seconds of
+      silence the slow line starts over at 2:45. The issued track joins take 4, up to 2:42, to take 5, from 2:45 (Wikipedia
+      n.d., "Alabama").
+    source: analysis
+    checked: false
+  - id: thunder
+    t: 266.0
+    title: Thunder under the last cry
+    concepts:
+    - dynamics
+    - rubato
+    text: Where does the slow line go at the end? At 4:26 the drums jump to full and the volume climbs, peaking between 4:31
+      and 4:52, still with no steady beat. Ratliff hears Coltrane build a dramatic swell before the end (Ratliff 2007, p.
+      86). Baraka heard Elvin rising behind the sadness like "a fattening thunder" (Baraka 1964).
+    source: literature
+    checked: false

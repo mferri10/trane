@@ -1,0 +1,451 @@
+# Skeleton from `trane.scaffold`. Keep only the tracks you annotate.
+# `year` is the recording year: the tags and the folder name often carry the reissue year.
+title: Spirits Rejoice
+artist: Albert Ayler
+year: 1965
+dir: Albert_Ayler__1966__Spirits_Rejoice
+status: draft
+blurb: 'One afternoon in September 1965: marches, a riff and a ballad in an empty concert hall, with three horns and two basses.'
+personnel:
+- Albert Ayler — tenor saxophone
+- Donald Ayler — trumpet (not on Angels)
+- Charles Tyler — alto saxophone (not on Angels)
+- Henry Grimes — bass
+- Gary Peacock — bass
+- Sunny Murray — drums
+- Call Cobbs — harpsichord (Angels only)
+recorded: 23 September 1965 · Judson Hall, New York · ESP-Disk' ESP 1020
+intro: |
+  In September 1965 Ayler's band recorded Spirits Rejoice at Judson Hall, on West 57th Street in New York (Wilmer 1977, p. 141). The hall was empty (Broomer 1967). Guy Kopelowicz was there: there had been no earlier rehearsal of the new material, and no tune had a second take (Kopelowicz n.d.).
+
+  Three horns play over two basses and drums (Schwartz 1992, ch. 3). On Angels, Call Cobbs plays harpsichord in place of the vibes Ayler first wanted (Wilmer 1977, p. 141). For Jost, the themes on this record take at least as much time as the improvisations (Jost 1974, p. 130).
+
+  Listen for the tunes you may already know, and for what the band does around them.
+tracks:
+- title: Spirits Rejoice
+  id: spirits-rejoice
+  file: 01 Spirits Rejoice.mp3
+  duration: 699.8
+  summary: 'A march medley played with fervor: three horns state a slow tune, a bugle-like call and La Marseillaise in harmony,
+    a repeated phrase hands the lead from soloist to soloist, and two basses alone lead back to the themes.'
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: March themes
+    source: analysis
+    checked: false
+  - id: form-solos
+    kind: free
+    start: 240.0
+    name: Solos between the repeated phrase
+    source: analysis
+    checked: false
+  - id: form-basses
+    kind: free
+    start: 524.0
+    name: Bass duet
+    source: analysis
+    checked: false
+  - id: form-out
+    kind: rubato
+    start: 600.0
+    name: March themes again
+    source: analysis
+    checked: false
+  sections:
+  - id: basses-in
+    start: 0.0
+    label: Two basses
+    kind: bass
+  - id: slow-theme
+    start: 5.5
+    label: Slow theme, horns in harmony
+    kind: head
+  - id: call-1
+    start: 30.0
+    label: Bugle-like call
+    kind: head
+    approx: true
+  - id: marseillaise-1
+    start: 60.0
+    label: La Marseillaise
+    kind: head
+  - id: one-horn
+    start: 150.0
+    label: One horn alone
+    kind: sax
+  - id: call-2
+    start: 190.0
+    label: Bugle-like call again
+    kind: head
+  - id: marseillaise-2
+    start: 214.5
+    label: La Marseillaise again
+    kind: head
+  - id: phrase-1
+    start: 240.0
+    label: Repeated phrase
+    kind: head
+  - id: solo-1
+    start: 266.0
+    label: First solo (Albert, per Schwartz and Jost)
+    kind: sax
+  - id: phrase-2
+    start: 400.0
+    label: Repeated phrase
+    kind: head
+  - id: solo-2
+    start: 418.0
+    label: Shorter solos (alto, trumpet per Schwartz)
+    kind: sax
+  - id: phrase-3
+    start: 500.0
+    label: Repeated phrase
+    kind: head
+    approx: true
+  - id: basses
+    start: 524.0
+    label: Grimes and Peacock
+    kind: bass
+  - id: phrase-4
+    start: 600.0
+    label: Horns back on the phrase
+    kind: head
+  - id: call-3
+    start: 630.0
+    label: Bugle-like call
+    kind: head
+  - id: marseillaise-3
+    start: 650.0
+    label: La Marseillaise, last time
+    kind: head
+  - id: end
+    start: 691.5
+    label: Ring-out
+    kind: bass
+    approx: true
+  notes:
+  - id: basses-first
+    t: 0.0
+    title: Basses before the horns
+    concepts:
+    - soli
+    - strain
+    text: Who starts the march? The two basses play alone for about five seconds. Then the three horns come in together, in
+      harmony, on a slow tune. Schwartz hears the piece as carefully arranged, with harmonies for the three horns and a fixed
+      order of themes (Schwartz 1992, ch. 3).
+    source: literature
+    checked: false
+  - id: marseillaise
+    t: 60.0
+    title: Three horns, one anthem
+    concepts:
+    - quotation
+    - soli
+    - march
+    text: What do three horns do with a national anthem? From 1:00 they play a tune together, in harmony, over a loose beat;
+      Litweiler names La Marseillaise among the track's themes (Litweiler 1984, p. 163). Bristow hears them climb its familiar
+      opening, touch the top note only in passing and slide back down (Bristow 2021). Litweiler hears the themes played straight,
+      with no hint of satire (Litweiler 1984, p. 163).
+    source: literature
+    checked: false
+  - id: a-horn-alone
+    t: 150.0
+    title: One horn, no beat
+    concepts:
+    - vibrato
+    - rubato
+    text: What is left when the band thins out? From 2:30 one horn line with a wide, wavering vibrato stands out over the
+      basses, and the drums drop out from 2:38 to 2:54. The beat tracker finds no steady time here. Litweiler hears the themes
+      broken up by a tempoless tenor solo, though nothing shows he means this stretch (Litweiler 1967, pp. 24–25).
+    source: analysis
+    checked: false
+  - id: call-returns
+    t: 190.0
+    title: The call comes back
+    concepts:
+    - strain
+    - march
+    text: Have you heard this call before? A short figure on the same few notes as the call at about 0:30 comes back at about
+      3:10, and the tune from 1:00 follows at about 3:35. Harrison hears the military phrases return periodically (Harrison
+      1967, p. 14). Litweiler names a bugle call among the track's themes (Litweiler 1984, p. 163).
+    source: analysis
+    checked: false
+  - id: first-solo
+    t: 266.0
+    title: The march breaks open
+    concepts:
+    - vocal-tone
+    - pulse
+    text: Where does the march end? After about four minutes of themes, a horn cries out high above the band from 4:26, over
+      a beat that comes and goes. Jost hears a four-minute march potpourri, then Albert Ayler's one-minute solo (Jost 1974,
+      p. 130). Schwartz calls Ayler's first solo long (Schwartz 1992, ch. 3).
+    source: literature
+    checked: false
+  - id: phrase-handover
+    t: 400.0
+    title: A phrase marks the handover
+    concepts:
+    - ritornello
+    - march
+    text: How does the band change soloists? At 6:40 the horns come together on a short repeated phrase, and a different horn
+      takes the lead at about 6:58. Litweiler says a repeated phrase from Ayler's "Truth Is Marching In" separates the solos
+      (Litweiler 1984, p. 163). The same kind of phrase sounds at 4:00, about 8:20 and 10:00.
+    source: literature
+    checked: false
+    approx: true
+  - id: two-basses
+    t: 524.0
+    title: Two basses, no horns
+    concepts:
+    - pulse
+    text: Who keeps time when the horns stop? From 8:44 the horns fall silent, and Henry Grimes and Gary Peacock play a duet
+      with no steady beat. Short attacks come first; from about 9:28 longer, low held notes take over. Koloda says the duet
+      leads back to the theme (Koloda 2022, ch. 14).
+    source: literature
+    checked: false
+  - id: back-to-march
+    t: 600.0
+    title: Back into the march
+    concepts:
+    - ritornello
+    - strain
+    text: How do the basses hand back to the band? At 10:00 the horns return on the repeated phrase. At about 10:30 one horn
+      sounds the bugle-like call alone before the others join it. Schwartz hears the bass duet lead back into the theme (Schwartz
+      1992, ch. 3).
+    source: analysis
+    checked: false
+  - id: anthem-last
+    t: 650.0
+    title: The anthem a third time
+    concepts:
+    - quotation
+    - march
+    text: Does the anthem sound the same the third time? From about 10:50 the horns take up the tune from 1:00 again, the
+      one Litweiler names La Marseillaise (Litweiler 1984, p. 163). Near 11:16 they thin to a soft held passage, then play
+      one last loud phrase. Litweiler hears the themes take up half the track (Litweiler 1967, p. 25).
+    source: literature
+    checked: false
+    approx: true
+- title: Holy Family
+  id: holy-family
+  file: 02 Holy Family.mp3
+  duration: 132.6
+  summary: 'A short riff tune for three horns and two basses with Murray''s drums working against it: the beat holds only
+    in stretches, and twice the band drops into slow, nearly drumless lines.'
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  - id: form-break-1
+    kind: rubato
+    start: 31.0
+    source: analysis
+    checked: false
+  - id: form-riff-2
+    kind: free
+    start: 39.0
+    source: analysis
+    checked: false
+  - id: form-slow
+    kind: rubato
+    start: 61.0
+    source: analysis
+    checked: false
+  - id: form-riff-3
+    kind: free
+    start: 80.0
+    source: analysis
+    checked: false
+  - id: form-end
+    kind: rubato
+    start: 102.0
+    source: analysis
+    checked: false
+  sections:
+  - id: riff-1
+    start: 0.0
+    label: Riff
+    kind: head
+  - id: horns-alone-1
+    start: 31.0
+    label: Horns alone
+    kind: head
+  - id: riff-2
+    start: 39.0
+    label: Riff
+    kind: head
+  - id: slow-strain
+    start: 61.0
+    label: Slow strain
+    kind: head
+  - id: riff-3
+    start: 80.0
+    label: Riff
+    kind: head
+  - id: basses
+    start: 102.0
+    label: Basses and drums
+    kind: bass
+  - id: riff-out
+    start: 110.0
+    label: Riff and last note
+    kind: head
+  notes:
+  - id: who-keeps-time
+    t: 0.0
+    title: Who keeps the beat here?
+    concepts:
+    - riff
+    - pulse
+    - swing-feel
+    text: 'Who keeps the time: the horns or the drums? The horns and basses repeat one short riff, to Litweiler an old r&b
+      riff (Litweiler 1967, p. 25). From 0:06 to 0:24 the steadiness curve reads 0.6 to 0.92, near 97 bpm. Schwartz hears
+      Murray, the only improviser, try in vain to subvert that swing (Schwartz 1992, ch. 3).'
+    source: literature
+    checked: false
+  - id: dance-stops
+    t: 61.0
+    title: The dance stops twice
+    concepts:
+    - rubato
+    - pulse
+    - head
+    text: What happens when the riff stops? At 1:01 the steadiness curve falls near zero and stays below 0.3 until 1:20. From
+      1:06 the drums drop out and the horns play long lines, as they did briefly at 0:32. Schwartz calls the piece all theme,
+      so by his account these slow stretches are written too (Schwartz 1992, ch. 3).
+    source: analysis
+    checked: false
+  - id: short-ending
+    t: 102.0
+    title: The horns step aside
+    concepts:
+    - dynamics
+    - head
+    text: How does so short a piece end? At 1:42 the horns step back and the basses and drums carry a quiet stretch. The horns
+      return at 1:50, then one long held sound over the basses fades out by about 2:06.
+    source: analysis
+    checked: false
+- title: Angels
+  id: angels
+  file: 04 Angels.mp3
+  duration: 328.6
+  summary: 'A slow ballad with no steady beat: Ayler sings the theme with a wide vibrato, steps out for a hushed interlude,
+    then sings it again.'
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: 'Introduction: harpsichord and cymbals, no tenor'
+    source: analysis
+    checked: false
+  - id: form-theme
+    kind: rubato
+    start: 30.5
+    name: 'Prophecy: the theme, out of tempo'
+    source: analysis
+    checked: false
+  - id: form-interlude
+    kind: rubato
+    start: 143.0
+    name: Interlude without the tenor
+    source: analysis
+    checked: false
+  - id: form-theme-2
+    kind: rubato
+    start: 197.5
+    name: 'Prophecy again: the first pass restated'
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 313.5
+    name: 'Coda: harpsichord, bass and cymbals fade'
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Harpsichord and drums
+    kind: piano
+  - id: theme
+    start: 30.5
+    label: 'Ayler: the theme'
+    kind: head
+  - id: interlude
+    start: 143.0
+    label: Without the tenor
+    kind: piano
+  - id: theme-2
+    start: 197.5
+    label: 'Ayler: the theme again'
+    kind: head
+  - id: coda
+    start: 313.5
+    label: Coda
+    kind: piano
+  notes:
+  - id: soft-ripple
+    t: 0.0
+    title: Before the tenor, a soft ripple
+    concepts:
+    - dynamics
+    - vibraphone
+    text: 'What plays before Ayler comes in? For about half a minute the track stays very soft: plucked high notes over cymbals.
+      That is Call Cobbs on harpsichord (Wilmer 1977, p. 141). Ayler had first wanted him to play vibes on the date (Wilmer
+      1977, p. 141; Koloda 2022, ch. 14).'
+    source: literature
+    checked: false
+  - id: no-beat
+    t: 30.5
+    title: A ballad with no beat
+    concepts:
+    - ballad
+    - rubato
+    text: Where is the beat? Ayler enters with the theme, and up to 0:58 the steadiness curve stays below 0.5. Litweiler heard
+      a ballad made from two four-bar ideas, played out of tempo (Litweiler 1967, p. 25).
+    source: literature
+    checked: false
+  - id: wide-vibrato
+    t: 68.0
+    title: Every long note shakes
+    concepts:
+    - vibrato
+    text: 'Does a held note sit still? Ayler shakes his long tones with a wide vibrato, and here the band thins around him.
+      Critics split on the track: Pekar usually found it funny (Pekar 1966), McRae heard a vibrato ''deceptively close to
+      bathos'' (Koloda 2022, ch. 14), Schwartz a powerful performance (Schwartz 1992, ch. 3). You can decide.'
+    source: literature
+    checked: false
+  - id: tenor-steps-out
+    t: 143.0
+    title: The tenor steps out
+    concepts:
+    - dynamics
+    - space
+    text: What is left when Ayler stops? For almost a minute the tenor is silent, and the track drops back to the hush of
+      the opening. Plucked high notes, a low bass and cymbals carry on, without a steady beat. Then the tenor comes back.
+    source: analysis
+    checked: false
+  - id: theme-again
+    t: 197.5
+    title: The theme again, from the top
+    concepts:
+    - head
+    text: Haven't you heard this already? After the interlude Ayler comes back to the theme he opened with at 0:30, and his
+      line seems to follow that first pass for over a minute and a half. He sings the theme again rather than building a solo
+      away from it. Schwartz hears his tenor staying close to the theme (Schwartz 1992, ch. 3).
+    source: analysis
+    checked: false
+  - id: low-bow-high-ripple
+    t: 248.0
+    title: Low bow, high ripples
+    concepts:
+    - arco
+    text: What holds the tenor up, and what decorates it? Schwartz hears a bowed bass laying down the bottom while harpsichord
+      and drums embellish up high (Schwartz 1992, ch. 3). Around here harpsichord, bass and drums all stir under the tenor.
+      Litweiler hears a fluttery harpsichord rippling along in mostly the same key as the sax (Litweiler 1967, p. 25).
+    source: literature
+    checked: false

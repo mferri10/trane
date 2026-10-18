@@ -1,0 +1,328 @@
+# Excerpts about John Coltrane's Live at Birdland. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-18 (trane-a37).
+
+- id: baraka-afroblue-tag
+  source: baraka-1964-birdland
+  page: Coltrane Live at Birdland (liner notes)
+  quote: The long tag of “Afro-Blue,” with Elvin thrashing and cursing beneath Trane’s line, is unbelievable. Beautiful has
+    nothing to do with it, but it is. (I got up and danced while writing these notes, screaming at Elvin to cool it.)
+  why: The original notes point the listener at the drums under the long Afro Blue ending.
+  track: afro-blue
+  concepts:
+  - tag
+  - melodic-drumming
+
+- id: mathieu-tyner-seesaw
+  source: mathieu-1964-birdland
+  page: p. 26
+  quote: On Afro-Blue and The Promise he plays long and vivid solos which, from the harmonic point of view, become hysterically
+    dull. But no one can doubt the honesty of his music, and, in this case, honesty wins.
+  why: In 1964 Down Beat found Tyner's long solos dull in harmony but honest.
+  track: afro-blue
+  concepts:
+  - modal
+  - vamp
+
+- id: saul-cymbal-barline
+  source: saul-2003-freedom
+  page: p. 240
+  quote: Just by listening to his ride cymbal, which he plays with astonishing variety of accent and timbre, we are quickly
+    liberated from the regularity of waltz rhythm, the metronome tick of the downbeat every measure. The rhythms of Jones
+    seem to burst across the bar line
+  why: 'Listen to the ride cymbal: Jones''s rhythms burst across the bar line and free the waltz from its downbeat tick.'
+  track: afro-blue
+  concepts:
+  - jazz-waltz
+  - melodic-drumming
+  - pulse
+
+- id: saul-tyner-four-over-three
+  source: saul-2003-freedom
+  page: p. 241
+  quote: It begins with Tyner playing clustered chords with locked hands, chords that divide the six beats of a two-measure
+    unit into four parts. The technique puts a 4/4 wrench into “Afro Blue”’s presumptive 3/4, ratcheting up the musical tension.
+  why: Tyner's block chords put four against the six beats of two waltz bars.
+  track: afro-blue
+  concepts:
+  - jazz-waltz
+  - comping
+
+- id: saul-quarter-time-trills
+  source: saul-2003-freedom
+  page: p. 243
+  quote: The tempo remains constant, but each note in the melody carries four times its previous value. In a crucial gesture,
+    Coltrane uses long, sustained trills—some as extended as seven bars—as a way to stretch the
+  why: At the last head the tempo stays but each melody note lasts four times longer.
+  track: afro-blue
+  concepts:
+  - head
+  - soprano-saxophone
+
+- id: michaelsen-tyner-starts
+  source: michaelsen-2013-interaction
+  page: p. 30
+  quote: Tyner takes the first solo, which begins at 0:56 in the recording.
+  why: Gives the time where Tyner's long solo starts.
+  track: afro-blue
+  t: 55.42
+
+- id: michaelsen-hemiola
+  source: michaelsen-2013-interaction
+  page: p. 31
+  quote: At 2:28 he begins to repeat two-against-three hemiola rhythms, and at 2:30 a melodic line emerges from the repeating
+    chords, breaking the previous homorhythm.
+  why: A timed place to hear two against three in Tyner's chords.
+  track: afro-blue
+  t: 139.7
+  concepts:
+  - jazz-waltz
+  - comping
+
+- id: michaelsen-jones-ups-ante
+  source: michaelsen-2013-interaction
+  page: p. 31
+  quote: The coordination of Tyner’s two hands fissures even further at 2:42, as he performs conflicting cross rhythms in
+    his right hand against repeating rhythms in his left. Jones responds to this metrical tension by upping the ante, adding
+    his own polymetric utterances and increasing dynamic intensity.
+  why: At 2:42 Jones answers Tyner's cross-rhythms with his own and plays louder.
+  track: afro-blue
+  t: 162.0
+  concepts:
+  - rhythm-section
+  - melodic-drumming
+  - dynamics
+
+- id: michaelsen-entrance-climax
+  source: michaelsen-2013-interaction
+  page: p. 33
+  quote: While jazz solos typically conclude with a diminishing denouement that clears the air for the next player, this is
+    a rare instance of a soloist entering on the performance’s climax. Coltrane rises to the occasion, glissandoing to a searing
+    C6 that he sustains above Jones’s frenetic cymbal spray.
+  why: Coltrane enters on the climax of the performance and holds a high C above Jones's cymbals.
+  track: afro-blue
+  concepts:
+  - soprano-saxophone
+  - glissando
+  - dynamics
+
+- id: johnson-two-against-three
+  source: johnson-2016-afroblue
+  quote: They agree that the figure creates an off-beat accented syncopation on the “and” of the second beat, which divides
+    the measure in half into two duplets and which further creates a polyrhythm against the drums’ three-part division of
+    the bar.
+  why: The third bar of each phrase puts two in the melody against three in the drums.
+  track: afro-blue
+  concepts:
+  - jazz-waltz
+  - head
+
+- id: johnson-soprano-entry
+  source: johnson-2016-afroblue
+  quote: The Birdland recording is brighter and edgier with a wash of cymbals and a dizzying saxophone entry that soars in
+    after a lengthy piano solo at about 4:50.
+  why: Gives the time where Coltrane's soprano comes in after Tyner.
+  track: afro-blue
+  t: 290.3
+  concepts:
+  - soprano-saxophone
+
+- id: baraka-alabama-thunder
+  source: baraka-1964-birdland
+  page: Coltrane Live at Birdland (liner notes)
+  quote: And what we’re given is a slow delicate introspective sadness, almost hopelessness, except for Elvin, rising in the
+    background like something out of nature … a fattening thunder … storm clouds or jungle war clouds.
+  why: Under the slow sad line, listen for Elvin's drums rising like thunder.
+  track: alabama
+  concepts:
+  - ballad
+  - melodic-drumming
+  - dynamics
+
+- id: baraka-alabama-thiele
+  source: baraka-1964-birdland
+  page: Coltrane Live at Birdland (liner notes)
+  quote: Bob Thiele asked Trane if the title “had any significance to today’s problems.” I suppose he meant literally. Coltrane
+    answered, “It represents, musically, something that I saw down there translated into music from inside me.” Which is to
+    say, “listen.”
+  why: 'Coltrane''s answer on the title: something he saw down there, translated into music.'
+  track: alabama
+
+- id: mathieu-alabama-recitative
+  source: mathieu-1964-birdland
+  page: p. 26
+  quote: the recitative style of Alabama, which will be many things to many people and which, to me, is slow and deliberate
+    instruction
+  why: Down Beat in 1964 already heard Alabama as a recitative.
+  track: alabama
+  concepts:
+  - rubato
+
+- id: devito-baraka-alabama-drums
+  source: devito-2013-reference
+  page: p. 295
+  quote: Even on a ballad like Alabama, which had the rest of the group slow and subdued, Elvin was bombing and rolling on
+    the sideground like a beautiful war picture
+  why: Live at the end of 1963, Jones rolled loud under the slow Alabama.
+  track: alabama
+  concepts:
+  - ballad
+  - melodic-drumming
+
+- id: ratliff-alabama-speech
+  source: ratliff-2007-coltrane
+  page: p. 86
+  quote: It has been suggested that Coltrane based the long, mournful, through-composed line at the beginning and end of “Alabama”
+    on a Martin Luther King text. And it does sound like a transcription of speech; many of the rhythmic phrases seem unnatural
+    for Coltrane.
+  why: Ratliff hears speech rhythm in the opening and closing line.
+  track: alabama
+  concepts:
+  - through-composed
+
+- id: ratliff-alabama-form
+  source: ratliff-2007-coltrane
+  page: p. 86
+  quote: In any case, here was a different kind of song, almost a classical recitation with a very short improvised section
+    in the middle; he found his natural long-tone phrases and arpeggios to build a dramatic swell before the end.
+  why: 'The form: written recitation, a short improvised middle, then a swell before the end.'
+  track: alabama
+  concepts:
+  - through-composed
+  - dynamics
+
+- id: porter-1998-alabama-no-text
+  source: porter-1998-coltrane
+  page: p. 331 (n. 11)
+  quote: Coltrane reportedly based the opening recitative of his “Alabama” on some words by Martin Luther King, but I have
+    studied two speeches sent to me by Woideck and have not found a connection.
+  why: In 1998 Porter could not link the melody to a King speech.
+  track: alabama
+
+- id: kahn2002-tyner-speech
+  source: kahn-2002-lovesupreme
+  page: 'Chapter 2: The Classic Quartet'
+  quote: The song “Alabama” came from a speech. John said there was a Martin Luther King speech about the four girls getting
+    killed in Alabama. It was in the newspaper—a printed medium. And so John took the rhythmic patterns of his speech and
+    came up with “Alabama.”
+  why: McCoy Tyner says the melody follows the rhythm of a printed King speech.
+  track: alabama
+
+- id: porter2024-three-cs
+  source: porter-2024-alabama
+  quote: notice that the first phrase—the first audio example at the top of this page— ends with the note C three times (at
+    0:12).
+  why: Porter points out that the first phrase ends on the note C three times.
+  track: alabama
+  concepts:
+  - rubato
+
+- id: porter2024-walk-alone
+  source: porter-2024-alabama
+  quote: '1:20: (Softly, mournfully — the band goes along with the rhythm that he conducts with his head) Today you do not
+    walk alone— 1:34: Not walk alone'
+  why: Porter fits King's eulogy words to the phrase at 1:20.
+  track: alabama
+  t: 81.0
+  concepts:
+  - rubato
+
+- id: jones-alabama-tears
+  source: jones-2003-oralhistory
+  page: p. 67
+  quote: Well he wrote that after those kids got bombed in that church, that’s why he wrote that. The next day he was playing
+    it. I said, “Oh boy” I just had tears running down my face.
+  why: Elvin Jones remembers crying when Coltrane first played Alabama.
+  track: alabama
+
+- id: jaspar-roach-lineage
+  source: jaspar-1959-elvin
+  page: p. 6
+  quote: I came to the conclusion that what Elvin was doing was really the continuation and development of the principles
+    that Kenny Clarke and Max Roach had pioneered.
+  why: A 1959 bandmate hears Jones as carrying on Clarke and Roach.
+  concepts:
+  - melodic-drumming
+
+- id: jaspar-cross-rhythms
+  source: jaspar-1959-elvin
+  page: p. 7
+  quote: The accent on the weak beat often disappears entirely, to be replaced by complicated cross-rhythms on the ride cymbal
+    reinforced by the familiar snare drum accents of modern drumming.
+  why: Jones often drops the weak-beat accent and plays cross-rhythms on the ride cymbal instead.
+  concepts:
+  - pulse
+  - melodic-drumming
+
+- id: deveaux-two-approaches
+  source: deveaux-2009-jazz
+  page: p. 388
+  quote: 'Jones used two related approaches to polyrhythms: playing two rhythms simultaneously himself (for example, a three-beat
+    rhythm and a four-beat rhythm) and playing a different rhythm from the rest of the band'
+  why: 'Two ways Jones layers rhythms: two at once by himself, or one against the rest of the band.'
+  concepts:
+  - melodic-drumming
+  - jazz-waltz
+
+- id: porter-elliptical
+  source: porter-1998-coltrane
+  page: p. 179
+  quote: Jones implied the basic rhythm in a highly elliptical manner, yet he always swung furiously. He seemed to anticipate
+    the rhythms of Coltrane’s and Tyner’s improvisations, sometimes playing their rhythms right along with them.
+  why: Jones suggests the beat and not states it, and plays the soloists' rhythms with them.
+  concepts:
+  - pulse
+  - swing-feel
+
+- id: kahn2002-three-places
+  source: kahn-2002-lovesupreme
+  page: 'Chapter 3: December 9, 1964: Creating A Love Supreme'
+  quote: “I especially like his ability to mix and juggle rhythms,” he said of Jones, his partner in pliancy. “I guess you
+    could say he has the ability to be in three places at the same time.”
+  why: Coltrane in his own words on Jones's layered rhythms.
+  concepts:
+  - melodic-drumming
+
+- id: deveaux-murray-energy
+  source: deveaux-2009-jazz
+  page: p. 418
+  quote: 'Sonny Murray, on the other hand, helped to trigger Taylor’s most radical departure from the past: a way of playing
+    rhythm based not on a preset meter, but on the energy level of the performance.'
+  why: With Cecil Taylor, Sunny Murray played rhythm from the energy of the performance, not from a preset meter.
+  concepts:
+  - pulse
+  - open-form
+
+- id: murray-fathers
+  source: warburton-2000-murray
+  quote: OK, they listen to Max as the father of bebop, to Elvin the father of swing, but when it comes to avant-garde there's
+    no father figure
+  why: 'Sunny Murray: young drummers hear Max as the father of bebop and Elvin as the father of swing, but give the avant-garde
+    no father.'
+
+- id: mathieu-seesaw
+  source: mathieu-1964-birdland
+  page: p. 26
+  quote: A large portion of the blowing room on this record has, as its groundwork, a kind of harmonic accompaniment best
+    described as "see-saw" harmony. This is the alternation of two chords
+  why: 'The 1964 complaint: the solos sit on two alternating chords.'
+  concepts:
+  - modal
+  - vamp
+
+- id: jaspar-basic-tempo
+  source: jaspar-1959-elvin
+  page: p. 6
+  quote: The basic tempo is there once and for all; it never varies throughout a performance
+  why: 'Jaspar: under all of Jones''s cross-rhythms the basic tempo stays.'
+
+- id: mathieu-sincerity
+  source: mathieu-1964-birdland
+  page: p. 26
+  quote: It is the high level of emotional sincerity that makes this music not only good music but good instruction as well.
+  why: 'The 1964 Down Beat verdict: sincere music, and instructive.'
+
+- id: mathieu-jones-dance
+  source: mathieu-1964-birdland
+  page: p. 27
+  quote: The drumming of Jones makes me want to dance.
+  why: The 1964 Down Beat reviewer on Elvin Jones.

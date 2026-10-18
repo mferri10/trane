@@ -1,0 +1,435 @@
+# Excerpts about John Coltrane's A Love Supreme. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-18 (trane-a37).
+
+- id: als-kahn-gong
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: Elvin Jones leans to his left and, striking a Chinese gong, opens the album with an ethereal, exotic splash. “It’s
+    the signal of something different,” remarks Ravi Coltrane.
+  why: The gong is the first sound; Ravi Coltrane hears it as a signal that something new begins.
+  track: part-1-acknowledgement
+  concepts:
+  - introduction
+
+- id: als-kahn-alice-emajor
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: When that chord hits, that E major, the doors start to open. That’s what it’s like for me—the very first invitation
+    to this beautiful place that’s here, that’s in our heart and spirit.
+  why: Alice Coltrane hears the opening E-major chord as a door that opens.
+  track: part-1-acknowledgement
+  concepts:
+  - introduction
+
+- id: als-kahn-motif-blues
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: Garrison enters, anchoring “Acknowledgement” with a four-note motif that literally sounds out the cadences of the
+    album’s title. This famous “a love supreme” riff is a phrase that is, essentially, a blues building block.
+  why: The bass states the four-note motif, which follows the rhythm of the three words of the title.
+  track: part-1-acknowledgement
+  concepts:
+  - motif
+  - ostinato
+  - blues
+
+- id: als-kahn-jones-6-8
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: Garrison and Tyner—particularly in the latter’s left hand—seem intent on suggesting a 4/4 rhythm. Meanwhile, Jones
+    is playing double-time, even triple- time patterns on the cymbals; fills on the snare rim and tom-toms simultaneously
+    define a 6/8 meter with a slight Latin lilt.
+  why: 'Listen for two meters at once: 4/4 in bass and piano, 6/8 in the drums.'
+  track: part-1-acknowledgement
+  concepts:
+  - pulse
+  - latin-feel
+  - rhythm-section
+
+- id: als-kahn-37-times
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: Coltrane blows the four-note pattern thirty-seven times in methodic succession. With exhaustive precision and apparent
+    randomness, he transposes the phrase from one key to another.
+  why: Coltrane plays the four-note motif thirty-seven times in a row, moving it from key to key.
+  track: part-1-acknowledgement
+  concepts:
+  - motif
+  - modulation
+
+- id: als-kahn-reich
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: what really strikes me is the tension between a very tonally fixed anchor and finding out that that anchor makes
+    it possible to go literally anywhere in the twelve keys and return.
+  why: Steve Reich hears a fixed tonal centre that lets the motif go to every key and come back.
+  track: part-1-acknowledgement
+  concepts:
+  - tonal-centre
+  - modulation
+
+- id: als-kahn-supreme-offmic
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: Coltrane had begun his chant off-microphone; the words “a love” were lost, but “supreme” remains. Van Gelder quickly
+    adjusted Coltrane’s microphone level to catch the next full utterance
+  why: At the first chant you hear only the word 'supreme'; the first words were off microphone.
+  track: part-1-acknowledgement
+  concepts:
+  - motif
+
+- id: als-kahn-chant-modulation
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: After the fifteenth repetition of “a love supreme” Coltrane’s voice drops a whole step from F minor to E-flat minor,
+    a carefully planned modulation that the band follows, and which sets up the link to the next section of the suite.
+  why: The chant drops a whole step, and that new key leads into 'Resolution'.
+  track: part-1-acknowledgement
+  concepts:
+  - modulation
+  - motif
+
+- id: als-kahn-garrison-seam
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: Garrison’s ending to “Acknowledgement” is not so much a solo as a seam.
+  why: The bass alone at the end of part 1 joins it to part 2.
+  track: part-1-acknowledgement
+  concepts:
+  - splice
+  - interlude
+
+- id: als-kahn-resolution-24bars
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: “The first part doesn’t call for a fixed number of measures,” Coltrane admitted, adding that “the central section
+    [‘Resolution’] is composed of three groups of eight measures.”
+  why: 'Coltrane names the forms: part 1 is open, ''Resolution'' is three eight-bar phrases.'
+  track: part-2-resolution
+  concepts:
+  - open-form
+
+- id: als-kahn-labarbera-bernie
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: “You’ve just got these few chords, and when you think about it, ‘Resolution’ is just ‘Bernie’s Tune’ [a late-forties
+    bebop standard] in another key. But Coltrane’s melody is just so different.
+  why: Pat LaBarbera says 'Resolution' uses the few chords of a bebop standard under a new melody.
+  track: part-2-resolution
+  concepts:
+  - changes
+  - contrafact
+
+- id: als-kahn-tyner-space
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: a lot of the piano players used to lock, close everything up, you know. Play all the notes in a chord. They left
+    no space. But I’m finding space, and the spaces between the intervals are just as important—more important sometimes—than
+    filling the chords up.
+  why: McCoy Tyner explains his open voicings behind Coltrane's 'Resolution' solo.
+  track: part-2-resolution
+  concepts:
+  - comping
+  - space
+
+- id: als-kahn-belden-bflat
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: the saxophonist waits for just the right moment before unleashing an intense two- note call that achieves a high
+    B-flat
+  why: Bob Belden points to an intense two-note call that reaches a high B-flat in the 'Resolution' solo.
+  track: part-2-resolution
+  concepts:
+  - dynamics
+
+- id: als-kahn-pursuance-jones
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: Jones’s solo never really ends; it sharply turns with a quick snare roll to a steady 4/4 rhythm on the cymbal, setting
+    off the hottest tempo of A Love Supreme .
+  why: The drum solo turns straight into the fastest tempo of the suite.
+  track: part-3-pursuance
+  concepts:
+  - melodic-drumming
+  - pulse
+
+- id: als-kahn-pursuance-minorblues
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: Like similar melodies from his past recordings—notably “Mr. P.C.” from 1959—“Pursuance” is stark, simple, and yet
+    another blues set in a minor key.
+  why: '''Pursuance'' is a minor blues, like ''Mr. P.C.''.'
+  track: part-3-pursuance
+  concepts:
+  - minor-blues
+  - blues
+
+- id: als-kahn-giantsteps-cycle
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: You hear it a lot in his music in this period, this minor, major, minor, major, descending-in-whole-tones pattern.
+    You never hear it in an obvious way
+  why: Ravi Coltrane hears a minor, major, minor, major pattern descending in whole tones in his father's music of this period,
+    never in an obvious way.
+  track: part-3-pursuance
+  concepts:
+  - coltrane-changes
+
+- id: als-kahn-garrison-motif-return
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: As if to tie together how far the suite has come with where it began, Garrison hits a four-note sequence suggesting
+    the rhythmic “a love supreme” pattern.
+  why: In his bass solo Garrison plays a four-note figure that suggests the rhythm of the 'a love supreme' motif.
+  track: part-3-pursuance
+  concepts:
+  - motif
+  - pizzicato
+
+- id: als-kahn-psalm-rubato
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: '“Psalm,” in fact, reveals little structure at all: no metric consistency, no time signature to speak of— completely,
+    purely rubato. And purely emotional.'
+  why: '''Psalm'' has no steady beat; the time is free.'
+  track: part-4-psalm
+  concepts:
+  - rubato
+
+- id: als-kahn-psalm-thankyou
+  source: kahn-2002-lovesupreme
+  page: Chapter 3
+  quote: The words “thank you God,” which appear a dozen times in the text, achieve a greater weight each successive time
+    the three-note incantation sounds through the bell of Coltrane’s horn.
+  why: Follow the recurring three-note 'thank you God' figure through 'Psalm'.
+  track: part-4-psalm
+  concepts:
+  - motif
+  - vocal-tone
+
+- id: als-kahn-demicheal-peace
+  source: kahn-2002-lovesupreme
+  page: Chapter 4
+  quote: I don’t know how Coltrane’s rediscovery has changed him as a man, but there is a change in his music—not a radical
+    change, but one that has produced a peace not often heard in his playing previously, and Coltrane’s peace induces reflection
+    in the listener.
+  why: Don DeMicheal's 1965 Down Beat review hears a new peace in the playing.
+
+- id: als-kahn-woodfin-wearing
+  source: kahn-2002-lovesupreme
+  page: Chapter 4
+  quote: The insistent incantation of A Love Supreme is moving in its devoutness, but wearing in the absence of any real development.
+  why: 'A 1965 dissent: Henry Woodfin found the repetition moving but tiring.'
+  concepts:
+  - motif
+
+- id: als-porter85-arch
+  source: porter-1985-lovesupreme
+  page: '601'
+  quote: The four parts form an archlike dramatic succession. Part i functions as a prelude; the tension increases in Part
+    2 and peaks in Part 3, the fastest section, which begins with a frenzied drum solo.
+  why: 'Porter''s map: part 1 a prelude, tension rising in part 2, the peak in the fast part 3.'
+  concepts:
+  - through-composed
+
+- id: als-porter85-reverse
+  source: porter-1985-lovesupreme
+  page: '612'
+  quote: At this point Coltrane and another group member chant the words "a love supreme" in unison with the bass ostinato,
+    and we realize that this was the goal toward which Coltrane directed his solo. He brilliantly executed a reverse development,
+    saving the exposition-or perhaps revelation would be a better word in this case-for the end.
+  why: 'The chant comes at the end of part 1: the words of the motif arrive last.'
+  track: part-1-acknowledgement
+  concepts:
+  - motif
+  - ostinato
+
+- id: als-porter85-three-techniques
+  source: porter-1985-lovesupreme
+  page: '607'
+  quote: First, he intensifies the rhythm of Cell a, playing it in constantly diminish- ing note values and with increasing
+    frequency.
+  why: Hear the cell come back in shorter and shorter notes as the 'Acknowledgement' solo builds.
+  track: part-1-acknowledgement
+  concepts:
+  - cell
+
+- id: als-porter85-psalm-syllable
+  source: porter-1985-lovesupreme
+  page: '613'
+  quote: A comparison of the poem with Coltrane's improvisation reveals that his saxophone solo is a wordless recitation of
+    the poem, one note to each syllable.
+  why: 'In ''Psalm'' the saxophone plays the poem: one note for each syllable.'
+  track: part-4-psalm
+  concepts:
+  - vocal-tone
+
+- id: als-porter85-preacher
+  source: porter-1985-lovesupreme
+  page: '613'
+  quote: Each section of several lines has an arched shape--an ascending phrase, a recitation on one tone, and a descending
+    phrase. The recitation tones ascend as the piece builds in intensity. The roots of this solo seem to grow out of formulaic
+    procedures used by preachers in black churches.
+  why: '''Psalm'' is shaped like a chanted sermon: up, hold one note, down.'
+  track: part-4-psalm
+  concepts:
+  - vocal-tone
+
+- id: als-porter85-tonic-god
+  source: porter-1985-lovesupreme
+  page: '616'
+  quote: The larger scheme seems to be that, in either case, the word "God" is always occasioned by a return to the tonic.
+  why: Each time the poem says 'God', the saxophone comes back to the home note.
+  track: part-4-psalm
+  concepts:
+  - tonal-centre
+
+- id: als-porter98-pilgrim
+  source: porter-1998-coltrane
+  page: '232'
+  quote: The four sections of A Love Supreme, “Acknowledgement,” “Resolution,” “Pursuance,” and “Psalm,” sug- gest a kind
+    of pilgrim’s progress, in which the pilgrim acknowledges the divine, resolves to pursue it, searches, and, eventually,
+    celebrates what has been at- tained in song.
+  why: Porter reads the four titles as the stages of a spiritual journey.
+
+- id: als-porter98-beautiful
+  source: porter-1998-coltrane
+  page: '246'
+  quote: What's even more amazing, his playing beautifully expresses the meaning of the words—serene on the word “beautiful,”
+    shouting out “He always will be.”
+  why: In 'Psalm' the saxophone follows the feeling of the words of the poem.
+  track: part-4-psalm
+  concepts:
+  - vocal-tone
+
+- id: als-ratliff-manuscript
+  source: ratliff-2007-coltrane
+  page: '90'
+  quote: 'Coltrane felt the piece could be arranged for a group of nine: tenor saxophone and “one other horn,” piano, trap
+    drums, two basses, two conga players, and one timbales player.'
+  why: Coltrane's sketch planned a much bigger band than the quartet you hear.
+
+- id: als-jost-synthesis
+  source: jost-1974-freejazz
+  page: '33'
+  quote: a relatively freely treated modality in Acknowledgement; cadentia! eight-bar periods in Resolution; a twelve-bar
+    blues pattern with a modal flavour in Pursuance; and finally, strict modality in Psa/m, a piece of intensive simplicity.
+  why: 'Jost: each part gives the players a different frame to improvise in.'
+  concepts:
+  - modal
+  - blues
+
+- id: als-litweiler-tyner34
+  source: litweiler-1984-freedom
+  page: '99'
+  quote: Tyner plays big 3/4 chords on the 4/4 rhythm to mount grand tension for Coltrane’s improvisation
+  why: In 'Resolution' the piano chords cut across the beat to raise tension.
+  track: part-2-resolution
+  concepts:
+  - comping
+  - pulse
+
+- id: als-liner-offering
+  source: coltrane-1964-linernotes
+  quote: This album is a humble offering to Him. An attempt to say "THANK YOU GOD" through our work, even as we do in our
+    hearts and with our tongues.
+  why: Coltrane's own statement of what the record is for.
+
+- id: als-liner-psalm
+  source: coltrane-1964-linernotes
+  quote: the fourth and last part is a musical narration of the theme, "A LOVE SUPREME" which is written in the context; it
+    is entitled "PSALM".
+  why: Coltrane's clue that 'Psalm' plays the words of his poem.
+  track: part-4-psalm
+
+- id: als-poem-ending
+  source: coltrane-1964-linernotes
+  quote: ELATION-ELEGANCE-EXALTATION All from God. Thank you God. Amen.
+  why: 'The last lines of Coltrane''s poem: elation, thanks to God, Amen.'
+  track: part-4-psalm
+
+- id: als-demicheal-significant
+  source: downbeat-2025-lovesupreme
+  quote: “This record is thoroughly a work of art,” wrote Don DeMicheal. “This is a significant album, because Coltrane has
+    brought together the promising but underdeveloped aspects of his previous work; has shorn, compressed, extended, and tamed
+    them; and has emerged a greater artist for it.”
+  why: 'The 1965 Down Beat review: the record brings his earlier ideas together.'
+
+- id: als-marsalis-easiest
+  source: downbeat-2025-lovesupreme
+  quote: “Technically, it’s one of the easiest pieces of music ever. The first movement is one chord, second movement’s a
+    blues, third movement’s a blues, fourth movement’s one chord.
+  why: 'Branford Marsalis: the forms of the four parts are very simple.'
+  concepts:
+  - modal
+  - blues
+
+- id: als-ravi-psalm-sermon
+  source: downbeat-2025-lovesupreme
+  quote: Because sometimes you can treat the other pieces just like tunes, but ‘Psalm’ is a sermon.
+  why: Ravi Coltrane on why 'Psalm' is different from the other three parts.
+  track: part-4-psalm
+
+- id: als-npr-porter-12keys
+  source: npr-2000-lovesupreme
+  quote: Now he's saying it's everywhere. It's in all 12 keys. Anywhere you look, you're going to find this 'Love Supreme.'
+  why: Lewis Porter on NPR explains the motif in all twelve keys.
+  track: part-1-acknowledgement
+  concepts:
+  - motif
+  - modulation
+
+- id: als-porter23-intent-allkeys
+  source: porter-2023-lovesupreme2
+  quote: Then he says, “into all drums multiple meters and motif played in all keys together.”
+  why: Coltrane's written plan already had the motif in all keys.
+  track: part-1-acknowledgement
+  concepts:
+  - motif
+
+- id: als-porter23-two-voices
+  source: porter-2023-lovesupreme2
+  quote: Years ago, it was commonly assumed that the two voices were Coltrane and Jimmy Garrison. But it later became clear,
+    by listening closely, that both voices belong to Coltrane.
+  why: Both chanting voices are Coltrane's own.
+  track: part-1-acknowledgement
+  concepts:
+  - overdub
+
+- id: als-porter23-myfavorite
+  source: porter-2023-lovesupreme2
+  quote: the pitches that Coltrane writes are the same pitches that “My Favorite Things” begins with, although they are not
+    in the same order.
+  why: The opening fanfare uses the pitches that begin 'My Favorite Things'.
+  track: part-1-acknowledgement
+  concepts:
+  - introduction
+
+- id: als-porter23-psalm-overdub
+  source: porter-2023-lovesupreme3
+  quote: there’s a second saxophone at the very end of “Psalm.” Over 20 years later, Victor Lin, an excellent pianist and
+    violinist who took one of my Rutgers seminars when he was a grad student, pointed out that there are also two basses,
+    and overdubbed drums.
+  why: The end of 'Psalm' has a second saxophone, two basses and overdubbed drums.
+  track: part-4-psalm
+  concepts:
+  - overdub
+
+- id: als-nyt-1965-year
+  source: nyt-1966-avantgarde
+  quote: chose his recording of "A Love Supreme" as the record of the year, a choice that was echoed in a poll conducted by
+    Jazz magazine.
+  why: A 1966 New York Times piece reports the 1965 record-of-the-year awards.
+
+- id: als-ayler-spiritual-music
+  source: wilmer-1977-serious
+  page: '33'
+  quote: That's why I regard the music he played as spiritual music — John’s way of getting closer and closer to the Creator.
+  why: Albert Ayler on Coltrane's music, quoted at the head of Wilmer's Coltrane chapter.
+
+- id: als-deveaux-lull
+  source: deveaux-2009-jazz
+  page: '390'
+  quote: A Love Supreme represented a type of avant-garde jazz that the public found approachable and satisfying; his old
+    and new admirers closed ranks behind it. In retrospect, the album was a lull before the storm.
+  why: 'DeVeaux and Giddins: an avant-garde record that the public could take, before the storm of 1965.'
