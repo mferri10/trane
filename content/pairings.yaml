@@ -296,3 +296,19 @@
     In A, three horns improvise at once, and each has a job: Armstrong's lead, Ory's trombone in quarter notes below, Dodds's countermelody around them (Riccardi 2011, "Muskrat Ramble"). Banjo and piano keep a steady beat, and a 16-bar strain tells everyone where they are.
 
     In B, horn, bass and drums sound at once in the loudest stretch of the track. Within seconds the fast beat breaks up into one mass of sound; then bass and drums stop and the horns go on alone. Steinbeck hears the band's concerts as "networks of spontaneous, collective interactions" (Steinbeck 2008, p. 399). Listen for what the players in B share once the beat is gone.
+
+- id: one-horn-one-song
+  title: One horn, one song
+  concept: thematic-improvisation
+  years: 1939 → 1961
+  question: How much of the song survives in each horn, and who carries its chords?
+  a: {album: body-and-soul, track: body-and-soul, start: 10.0, end: 71.1, label: Hawkins, Body and Soul}
+  b: {album: dolphy-in-europe, track: god-bless-the-child, start: 5.3, end: 57.5, label: Dolphy, God Bless the Child}
+  text: |
+    Hawkins starts close to the melody, decorated and a little behind the beat (DeVeaux and
+    Giddins 2009, p. 231). Then paraphrase yields to improvising on the chords (DeVeaux 1997,
+    p. 100); the sources disagree on the bar. Piano, bass and drums keep the time and the changes
+    under him (DeVeaux and Giddins 2009, p. 231), so the song's harmony stays in the room after its melody goes. Dolphy has no band.
+    His bass clarinet carries the tune, the chords and the time alone, and no beat holds for a
+    whole section. Levin (1963) hears his songs stated explicitly; Litweiler (1984, p. 71) hears
+    the theme vanish in decorative lines. Each clip is complete on its own terms.

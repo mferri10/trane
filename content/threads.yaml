@@ -112,3 +112,44 @@
       line: >-
         Sixty years on, the drummer steps out again. From 4:43 Gerbal mostly stops, and Grip's
         bass and a repeated piano cell carry the beat under Wright.
+
+- id: theme-as-raw-material
+  title: The theme as raw material
+  concept: thematic-improvisation
+  intro: 'What does a soloist do with the tune? This thread follows four horns from 1939 to 1964. Each starts
+    from a theme and does something different with it: keeps the chords, works a fragment, carries it with no band,
+    or bends the whole tune out of shape.'
+  clips:
+    - album: body-and-soul
+      track: body-and-soul
+      start: 30.6
+      end: 91.26
+      label: "Body and Soul: the melody slips away"
+      line: >-
+        New York, 1939. Hawkins starts near the song's melody, then his phrases curve upward as they begin to
+        escape it (DeVeaux and Giddins 2009, p. 231). By the middle of this first chorus, Schuller hears only
+        the chords guiding him (Schuller 1989, p. 441).
+    - album: saxophone-colossus
+      track: blue-7
+      start: 44.2
+      end: 110
+      label: "Blue 7: the theme's fragments"
+      line: >-
+        Seventeen years on, the theme itself is the material. Rollins keeps going back to fragments of his short
+        blues theme, where Schuller heard most soloists string together unrelated ideas (Schuller 1958, pp. 6, 8).
+    - album: dolphy-in-europe
+      track: god-bless-the-child
+      start: 5.3
+      end: 57.5
+      label: "God Bless the Child: no band at all"
+      line: >-
+        Copenhagen, 1961, and the band is gone: Dolphy is heard entirely alone (Levin 1963). His bass clarinet
+        has to carry Holiday's tune, its chords and its time. Litweiler hears the theme vanish in his decorative lines (Litweiler 1984, p. 71).
+    - album: spiritual-unity
+      track: ghosts-first-variation
+      start: 0
+      end: 70
+      label: "Ghosts: the whole tune, bent"
+      line: >-
+        New York, 1964. Ayler keeps a whole tune, one he wanted people to hum (Hentoff 1966, pp. 16–18). Jost hears him paraphrase whole themes
+        rather than work out small motives, as Rollins does (Jost 1974, p. 125).
