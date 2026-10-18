@@ -1279,8 +1279,98 @@
   artist: John Coltrane
   year: 1964
   role: classic
+  album: a-love-supreme
   match: [coltrane, love supreme]
   why: The four-note motif and the modal frame. You know it, but now you'll see how it's built.
+  question: 'A tune a child could sing, played as a prayer: what does each band do with it?'
+  pairing: simple-tune-as-prayer
+  history: 'Wednesday, 9 December 1964, at Rudy Van Gelder''s studio in Englewood Cliffs, New Jersey: in one session the quartet
+    recorded the whole suite (Kahn 2002, ch. 3). The producer, Bob Thiele, says the band first learned the music there (Porter
+    1998, p. 247). The subject is Coltrane''s spiritual awakening of 1957; his liner note calls the album "a humble offering"
+    to God (Litweiler 1984, p. 98; Coltrane 1964). Elvin Jones opened it on [a Chinese gong](#/album/a-love-supreme/part-1-acknowledgement?t=0.0)
+    and played timpani on [Psalm](#/album/a-love-supreme/part-4-psalm?t=0.25) (Kahn 2002, ch. 3). The next night Coltrane recorded
+    Acknowledgement again with Archie Shepp and Art Davis, and scrapped it (Ratliff 2007, p. 90; Kahn 2002, ch. 4). Impulse
+    issued it in early 1965 (Kahn 2002, introduction).'
+
+  personnel:
+  - John Coltrane — tenor saxophone, voice (chant on Acknowledgement)
+  - McCoy Tyner — piano
+  - Jimmy Garrison — bass
+  - Elvin Jones — drums, gong (opening of Acknowledgement), timpani (Psalm)
+  reception: In Down Beat, Don DeMicheal gave it five stars, called it "thoroughly a work of art" and heard "a peace not often
+    heard in his playing previously"; in Sounds & Fury, Henry Woodfin found its incantation "moving in its devoutness, but wearing
+    in the absence of any real development" (Kahn 2002, ch. 4; Milkowski 2025). A year later Down Beat's readers voted it album
+    of the year and made Coltrane the first living musician in their Hall of Fame, and the record was nominated for two Grammys
+    (Kahn 2002, ch. 5).
+
+  importance: Jost hears the suite sum up five years of Coltrane's music, each part giving the improvisers a different frame,
+    and finds that it turned him from a pioneer of technique into a pioneer of a new spiritual attitude among the young free
+    players of New York (Jost 1974, pp. 32–33). DeVeaux and Giddins call it "a type of avant-garde jazz that the public found
+    approachable and satisfying", and in 2001 it was certified gold, for 500,000 copies shipped (DeVeaux and Giddins 2009, p.
+    390; Kahn 2002, ch. 6).
+  canon: 'This stop is here for a figure short enough to sing, played as a prayer: on Acknowledgement the four bass notes [travel
+    through every key](#/album/a-love-supreme/part-1-acknowledgement?t=292.0) and come home as the words of the title (Porter
+    1985, pp. 611–612). It leaves out the take with Shepp and Art Davis from 10 December, the quartet''s concert performance
+    of the suite at Antibes on 26 July 1965, and Ayler''s other march medley, Bells (Kahn 2002, ch. 4; Schwartz 1992, ch. 3).'
+  returns:
+  - id: kind-of-blue
+    why: 'The modal frame returns: Jost hears [Acknowledgement](#/album/a-love-supreme/part-1-acknowledgement?t=64.0) as freely
+      treated modality and Psalm as strict modality, and in 1960 Coltrane said that Davis''s music gave him plenty of freedom
+      (Jost 1974, p. 33; Coltrane 1960, p. 27).'
+  - id: my-favorite-things
+    why: 'Coltrane, Tyner and Jones come back to the vamp: on My Favorite Things the bassist holds a tonic pedal and the vamps
+      last as long as the soloist wants; on Acknowledgement Coltrane''s long solo runs over [Garrison''s four-note ostinato](#/album/a-love-supreme/part-1-acknowledgement?t=31.78),
+      with no fixed number of measures (Monson 1996, p. 109; Kahn 2002, ch. 3).'
+
+  - id: kind-of-blue
+    why: 'The modal frame returns: Jost hears [Acknowledgement](#/album/a-love-supreme/part-1-acknowledgement?t=64.0) as freely
+      treated modality and Psalm as strict modality, and in 1960 Coltrane said of Davis''s band that "Miles'' music gave me
+      plenty of freedom" (Jost 1974, p. 33; Coltrane 1960, p. 27).'
+  - id: my-favorite-things
+    why: 'Coltrane, Tyner and Jones come back to the vamp: on My Favorite Things the bassist holds a tonic pedal and the vamps
+      last as long as the soloist wants; on Acknowledgement Coltrane''s long solo runs over [Garrison''s four-note ostinato](#/album/a-love-supreme/part-1-acknowledgement?t=31.78),
+      with no fixed number of measures (Monson 1996, p. 109; Kahn 2002, ch. 3).'
+  links:
+  - label: Coltrane's liner notes and poem (AlbumLinerNotes.com)
+    url: http://albumlinernotes.com/A_Love_Supreme.html
+    kind: liner notes
+  - label: 'Lewis Porter, John Coltrane''s A Love Supreme: Jazz Improvisation as Composition (JAMS, 1985)'
+    url: https://www.jstor.org/stable/831480
+    kind: article
+  - label: Lewis Porter on Coltrane's written plans for the suite (Substack, 2023)
+    url: https://lewisporter.substack.com/p/coltrane-a-love-supreme-part-2his
+    kind: essay
+  - label: Lewis Porter on the overdubs (Substack, 2023)
+    url: https://lewisporter.substack.com/p/coltrane-a-love-supreme-part-3overdubbing
+    kind: essay
+  - label: The Story of 'A Love Supreme' (NPR, 2000)
+    url: https://www.npr.org/2000/10/23/148148986/a-love-supreme
+    kind: interview
+  - label: Bill Milkowski, A Love Supreme at 60 (DownBeat, 2025)
+    url: https://downbeat.com/news/detail/a-love-supreme-at-60-thoughts-on-coltranes-masterwork
+    kind: article
+  - label: MusicBrainz
+    url: https://musicbrainz.org/release-group/77cf47ba-58cd-3f3d-a5f9-79bf89860421
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/A_Love_Supreme
+    kind: reference
+  featured: part-1-acknowledgement
+  essay: |-
+    **At the time.** Coltrane's liner note calls the record "a humble offering" to God (Coltrane 1964). In Down Beat, Don DeMicheal gave it five stars and heard "a peace not often heard in his playing previously" (Kahn 2002, ch. 4). Henry Woodfin dissented: the incantation was "moving in its devoutness, but wearing in the absence of any real development" (Kahn 2002, ch. 4). Archie Shepp recalls that Coltrane was listening to the younger players (Kahn 2002, ch. 2). Of Ayler he said: "I think what he's doing, it seems to be moving music into even higher frequencies" (Wilmer 1977, p. 43). He lent Ayler money and found him places on concert programs (Litweiler 1984, p. 99). Ayler heard Coltrane's music as "spiritual music", his way of "getting closer and closer to the Creator" (Wilmer 1977, p. 33).
+
+    Ayler recorded *Spirits Rejoice* in September 1965 (Schwartz 1992, ch. 3). Three months later he wrote: "The music we play is a prayer, a message coming from God" (Ayler 1965, p. 24). In Down Beat, Harvey Pekar called Ayler "one of the most original jazz tenor saxophonists" (Pekar 1966, p. 28). He set him beside Coltrane: "Coltrane's sheets are much richer in distinctive melodic and harmonic ideas" (Pekar 1966, p. 28). In the title track he heard ["martial and processional music"](#/album/spirits-rejoice/spirits-rejoice?t=60.0), even "a snatch that's reminiscent of La Marseillaise" (Pekar 1966, p. 28). Max Harrison heard Ayler use "the most basic musical archetypes imaginable", bugle calls among them (Harrison 1967, p. 14). He also heard the two basses do what Coltrane's had not: [change speed and play their own lines](#/album/spirits-rejoice/spirits-rejoice?t=524.0) (Harrison 1967, p. 14).
+
+    **Later.** In 1974 Ekkehard Jost doubted that the suite, under another title and without the confession on the jacket, would have drawn the same attention (Jost 1974, p. 32). Yet he granted its influence on young players of the New York free circle (Jost 1974, p. 32). Lewis Porter reads it as improvisation that works as composition (Porter 1985). In Acknowledgement Coltrane [moves the bass figure through all twelve keys](#/album/a-love-supreme/part-1-acknowledgement?t=292.0) and only then [sings it as words](#/album/a-love-supreme/part-1-acknowledgement?t=363.52), a "reverse development" (Porter 1985, pp. 611–612). Branford Marsalis: "Technically, it's one of the easiest pieces of music ever" (Milkowski 2025).
+
+    For Jost, *Spirits Rejoice* is where Ayler's themes come to take as much room as his improvising: a four-minute march, then a one-minute tenor solo (Jost 1974, p. 130). He heard the marches as more European than Ayler's themes of 1964, closer to central European firemen's bands than to New Orleans street bands (Jost 1974, p. 130). John Litweiler heard the borrowed tunes played "absolutely straightforwardly", with "never a hint of satire" (Litweiler 1984, p. 163). Gabriel Bristow hears the horns touch the anthem's top note only in passing (Bristow 2021). Andrew Katzenstein describes the brothers' band: Donald on the melody, Albert in counterpoint, everyone "in rhythmic lockstep and at top volume" (Katzenstein 2023).
+
+    **Where each record sits.** Jost calls *A Love Supreme* the climax and conclusion of a period, Coltrane's first suite (Jost 1974, p. 32). DeVeaux and Giddins: "In retrospect, the album was a lull before the storm" (DeVeaux and Giddins 2009, p. 390). Jost heard the growth of Ayler's hummable themes go with an increasing triteness, the start of a decline (Jost 1974, p. 130). Litweiler heard it differently: "the fervor of the band's playing is always compelling" (Litweiler 1984, p. 163).
+
+    The third card on this stop is the drummer. In 1959 Bobby Jaspar heard Elvin Jones continue "the principles that Kenny Clarke and Max Roach had pioneered" (Jaspar 1959, p. 6). Coltrane said Jones could "be in three places at the same time" (Kahn 2002, ch. 3). Sunny Murray, Ayler's drummer, helped Cecil Taylor base rhythm on the energy of the performance, not on a preset metre (DeVeaux and Giddins 2009, p. 418). The line is the sources' own, not a ladder.
+
+    The two records met once more. At Coltrane's funeral on 21 July 1967, the New York Times reported Ayler's quartet playing Truth Is Marching in the balcony, and Calvin Massey read the poem of *A Love Supreme* (Kahn 2002, ch. 6). That march gives *Spirits Rejoice* the phrase that separates its solos (Litweiler 1984, p. 163). The pairing is this app's choice, not a fact of history. Coltrane's record is complete on its own terms, and Ayler's is not its sequel.
+
 
 # --- Avant cousins --------------------------------------------------------------------------
 
@@ -1986,8 +2076,76 @@
   role: avant
   cousin_of: a-love-supreme
   mbid: 08842066-6bb8-3146-bf1c-fea470990daf
+  album: spirits-rejoice
   match: [ayler, spirits]
   why: Ayler's spiritual music one year after *A Love Supreme*, built from hymns and marches.
+  history: 23 September 1965, at Judson Hall on West 57th Street in New York, which Broomer called an empty concert hall (Schwartz
+    1992, ch. 3; Wilmer 1977, p. 141; Broomer 1967). The new material had no rehearsal before the day; while they waited for
+    Peacock, who came last by train from Boston, Albert and Donald Ayler and Charles Tyler played La Marseillaise in unison
+    (Kopelowicz n.d.; Koloda 2022, ch. 14). Murray brought one bass drum, one snare, one hi-hat and one cymbal; recording began
+    at 4:30 p.m. and took two hours, with no second takes (Kopelowicz n.d.). It was Peacock's last session with Ayler, and ESP-Disk
+    issued it as ESP 1020 that year (Schwartz 1992, ch. 3; Koloda 2022, ch. 14).
+
+  personnel:
+  - Albert Ayler — tenor saxophone
+  - Donald Ayler — trumpet (not on Angels)
+  - Charles Tyler — alto saxophone (not on Angels)
+  - Henry Grimes — bass
+  - Gary Peacock — bass
+  - Sunny Murray — drums
+  - Call Cobbs — harpsichord (Angels only)
+  reception: In Down Beat in 1966 Harvey Pekar called Ayler "one of the most original jazz tenor saxophonists", heard in the
+    title track "martial and processional music", and found Angels "like watching an intense but clumsy suitor" (Pekar 1966,
+    p. 28). In Jazz Monthly Max Harrison heard "a kind of wild heterophonic fantasy" on bugle calls, and in 1967 John Litweiler
+    heard a title song that "exults in its own proficiency" (Harrison 1967, p. 14; Litweiler 1967, pp. 24–25).
+  importance: 'Jost hears this as the record where Ayler''s themes come to take at least as much room as his improvising: [about
+    four minutes of march](#/album/spirits-rejoice/spirits-rejoice?t=0.0) before a one-minute tenor solo (Jost 1974, p. 130).
+    For Max Harrison, Ayler uses "not merely simple material but the most basic musical archetypes imaginable", and in Litweiler''s
+    account the band plays them "absolutely straightforwardly", with "never a hint of satire" (Harrison 1967, p. 14; Litweiler
+    1984, p. 163).'
+  relation: Coltrane's tune is his own four-note figure, which Garrison's bass holds under him; he [moves it through all twelve
+    keys](#/album/a-love-supreme/part-1-acknowledgement?t=292.0), then sings it as words in unison with the bass (Kahn 2002,
+    ch. 3; Porter 1985, pp. 611–612). Ayler's are tunes everyone knows, La Marseillaise and a bugle call, which [three horns
+    play in harmony](#/album/spirits-rejoice/spirits-rejoice?t=60.0); Bristow hears them touch the anthem's top note only in
+    passing (Litweiler 1984, p. 163; Schwartz 1992, ch. 3; Bristow 2021). Under them Harrison hears [two basses](#/album/spirits-rejoice/spirits-rejoice?t=524.0)
+    change speed and play lines of their own (Harrison 1967, p. 14). Coltrane offered his record to God; Ayler called his music
+    "a prayer" that each player expresses differently (Coltrane 1964; Ayler 1965, p. 24).
+
+  links:
+  - label: The 1966–67 reviews (Pekar, Harrison, Schouten), transcribed on ayler.co.uk
+    url: http://www.ayler.co.uk/html/record2.html
+    kind: review
+  - label: Guy Kopelowicz remembers the session (ayler.co.uk)
+    url: https://www.ayler.co.uk/html/aylerremembered.html
+    kind: interview
+  - label: Guy Kopelowicz in conversation with Brandon Burke (Point of Departure, 2025)
+    url: https://pointofdeparture.org/PoD93/PoD93Kopelowicz.html
+    kind: interview
+  - label: 'The session: photographs by Guy Kopelowicz (ayler.co.uk)'
+    url: http://www.ayler.co.uk/html/judsonhall.html
+    kind: photographs
+  - label: Nat Hentoff, The Truth Is Marching In (Down Beat, 1966)
+    url: http://www.ayler.co.uk/html/interview1.html
+    kind: interview
+  - label: Andrew Katzenstein, Escaping from Notes to Sounds (New York Review of Books, 2023)
+    url: https://www.nybooks.com/articles/2023/05/11/escaping-from-notes-to-sounds-spirits-rejoice-albert-ayler/
+    kind: essay
+  - label: Gabriel Bristow on the 2020 reissue (Point of Departure)
+    url: https://www.pointofdeparture.org/archives/PoD-74/PoD74MoreMoments2.html
+    kind: review
+  - label: 'Jeff Schwartz, Albert Ayler: His Life and Music (1992)'
+    url: https://www.oocities.org/jeff_l_schwartz/ayler.html
+    kind: book
+  - label: 'Spirits Rejoice: tracks, personnel and issues (ayler.co.uk)'
+    url: http://www.ayler.co.uk/html/spiritsrejoice.html
+    kind: discography
+  - label: MusicBrainz
+    url: https://musicbrainz.org/release-group/08842066-6bb8-3146-bf1c-fea470990daf
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Spirits_Rejoice
+    kind: reference
+  featured: spirits-rejoice
 
 # --- Also hear ------------------------------------------------------------------------------
 
@@ -2089,8 +2247,72 @@
   role: also
   stop_of: a-love-supreme
   mbid: 74cd52d0-d51e-3915-991b-56ea216ca79c
+  album: live-at-birdland
   match: [coltrane, birdland|crescent]
-  why: "Elvin Jones's polyrhythm: the step between Max Roach and Sunny Murray."
+  why: Elvin Jones's polyrhythm, heard against Max Roach before him and Sunny Murray after.
+
+  history: 'Three tracks come from Birdland in New York on Tuesday, 8 October 1963, during a run there that began about 1 October:
+    [Afro Blue](#/album/live-at-birdland/afro-blue?t=0.0), I Want to Talk About You and The Promise (Porter 1998, p. 370; Baraka
+    1964). LeRoi Jones, there that night, wrote the liner notes (Baraka 1964). Alabama and Your Lady were recorded on 18 November
+    at Englewood Cliffs, so the live album holds two studio tracks (Porter 1998, p. 370; Kahn 2006, p. 95). J. C. Thomas writes
+    that Coltrane cut them to fill out the album, and that Alabama was his eulogy for the four children killed in the Birmingham
+    church bombing of 15 September (Thomas 1975, p. 168; Ratliff 2007, p. 85).'
+
+  personnel:
+  - John Coltrane — soprano saxophone (Afro Blue, The Promise, Your Lady), tenor saxophone (I Want to Talk About You, Alabama)
+  - McCoy Tyner — piano
+  - Jimmy Garrison — bass
+  - Elvin Jones — drums
+  reception: 'In Down Beat Bill Mathieu heard "the high level of emotional sincerity" in it, yet heard Tyner''s long solos grow
+    harmonically dull over its "see-saw" harmony, and wrote: "The drumming of Jones makes me want to dance" (Mathieu 1964, pp.
+    26–27). In his liner notes LeRoi Jones heard [the long tag of Afro-Blue](#/album/live-at-birdland/afro-blue?t=606.74), "with
+    Elvin thrashing and cursing beneath Trane’s line" (Baraka 1964).'
+
+  importance: 'Saul hears Jones''s ride cymbal on Afro Blue free the listener from "the metronome tick of the downbeat every
+    measure", and Michaelsen hears [Coltrane enter on the climax](#/album/live-at-birdland/afro-blue?t=290.3) of the performance,
+    a rare case in jazz (Saul 2003, p. 240; Michaelsen 2013, p. 33). Alabama, for Ratliff, was "a different kind of song": "almost
+    a classical recitation with a very short improvised section in the middle" (Ratliff 2007, p. 86).'
+
+  relation: 'DeVeaux and Giddins name Elvin Jones''s two approaches to polyrhythm: two rhythms at once, or one against the band
+    (DeVeaux and Giddins 2009, p. 388). On [Afro Blue](#/album/live-at-birdland/afro-blue?t=162.0) he answers Tyner''s cross-rhythms
+    with his own (Michaelsen 2013, p. 31). The sources draw a line through him. Bobby Jaspar heard him continue Kenny Clarke''s
+    and Max Roach''s principles over a basic tempo that "never varies" (Jaspar 1959, p. 6). DeVeaux and Giddins hear Sunny Murray,
+    Ayler''s drummer, help Cecil Taylor base rhythm on the performance''s energy, not a preset metre (DeVeaux and Giddins 2009,
+    p. 418). Murray said drummers hear Max as "the father of bebop", Elvin as "the father of swing", and no father for the avant-garde
+    (Warburton 2000).'
+
+  links:
+  - label: Bill Mathieu's review, Down Beat (9 April 1964)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/64/Downbeat-1964-04-09.pdf
+    kind: review
+  - label: The 1996 CD notes, with Michael Cuscuna on the Alabama takes (AlbumLinerNotes.com)
+    url: http://albumlinernotes.com/Live_At_Birdland.html
+    kind: liner notes
+  - label: Bobby Jaspar, Elvin Jones and Philly Joe Jones (The Jazz Review, February 1959)
+    url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JazzReviewVolTwoNoTwoFeb59.pdf
+    kind: article
+  - label: Sunny Murray interviewed by Dan Warburton (Paris Transatlantic, 2000)
+    url: http://www.paristransatlantic.com/magazine/interviews/murray.html
+    kind: interview
+  - label: Elvin Jones, NEA Jazz Master oral history (Smithsonian, 2003)
+    url: https://amhistory.si.edu/jazz/Jones-Elvin/Jones_Elvin_Transcript.pdf
+    kind: interview
+  - label: Lewis Porter on Alabama and Dr. King's text (Substack, 2024)
+    url: https://lewisporter.substack.com/p/for-dr-king-coltrane-hidden-texts
+    kind: essay
+  - label: Shersten Johnson on teaching Afro Blue (2016)
+    url: http://flipcamp.org/engagingstudents4/essays/johnson.html
+    kind: essay
+  - label: 'Impulse discography 1963–1964: the Birdland and Englewood Cliffs sessions (jazzdisco.org)'
+    url: https://www.jazzdisco.org/impulse-records/discography-1963-1964/
+    kind: discography
+  - label: MusicBrainz
+    url: https://musicbrainz.org/release-group/74cd52d0-d51e-3915-991b-56ea216ca79c
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Live_at_Birdland_(John_Coltrane_album)
+    kind: reference
+  featured: afro-blue
 
 - id: point-of-departure
   title: Point of Departure

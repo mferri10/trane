@@ -331,3 +331,23 @@
     plan: "OK we go out, but let's bring them back" (Smith 2015).
 
     Who gives the signal in each clip, and what does it sound like?
+
+- id: simple-tune-as-prayer
+  title: A simple tune as prayer
+  concept: motif
+  years: 1964 → 1965
+  question: "A tune a child could sing, played as a prayer: what does each band do with it?"
+  a: {album: a-love-supreme, track: part-1-acknowledgement, start: 348.0, end: 426.54, label: "Coltrane quartet, Acknowledgement"}
+  b: {album: spirits-rejoice, track: spirits-rejoice, start: 60.0, end: 120.0, label: "Ayler band, Spirits Rejoice"}
+  text: |
+    In clip A, Coltrane brings the four-note figure home to F and plays it in unison with the bass,
+    after moving it through all twelve keys (Porter 1985, pp. 611–612). Then he sings it, "a love
+    supreme", fifteen times, and the band follows his voice down a whole step (Kahn 2002, ch. 3).
+
+    In clip B, three horns play a tune together, in harmony, over two basses and drums on a loose
+    beat; Litweiler names La Marseillaise among the track's themes (Litweiler 1984, p. 163). Bristow
+    hears them touch the anthem's top note only in passing (Bristow 2021). Ayler called his music a
+    prayer that each player expresses differently (Ayler 1965).
+
+    One band turns a short figure into words. The other takes a tune everyone knows. What does each
+    keep of the tune, and what does it change?

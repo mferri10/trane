@@ -79,14 +79,32 @@
       line: Nearly four years on, the beat itself moves. In the suite's last track the tempo column climbs from about
         58 to 231 in under a minute and a half, then drops straight back. Jost describes Mingus driving such an
         accelerando and pulling it back after a roll from Richmond (Jost 1974, p. 40).
+    - album: live-at-birdland
+      track: afro-blue
+      start: 261.96
+      end: 292.0
+      label: "Afro Blue: two against three"
+      line: "Birdland, October 1963. The beat is a fast waltz, but Tyner's chords split each three-beat bar in two, and Elvin Jones answers with cross-rhythms of his own (Michaelsen 2013, pp. 31, 33). The tempo holds; each player divides it differently."
     - album: spiritual-unity
       track: ghosts-first-variation
       start: 40
       end: 100
       label: "Ghosts: nobody keeps time"
-      line: >-
-        The drums are back, but nobody keeps time. Sunny Murray plays washes and flurries, with no
-        ride pattern and no "1". You feel motion, and no tempo to tap.
+      line: "Nine months on, the drums still play, but nobody keeps time. Sunny Murray plays washes and flurries, with no ride pattern and no \"1\". You feel motion, and no tempo to tap."
+    - album: a-love-supreme
+      track: part-1-acknowledgement
+      start: 31.78
+      end: 64.0
+      label: "Acknowledgement: the bass holds the figure"
+      line: "December 1964. Here the bass keeps the time and the tune at once: Garrison repeats a four-note figure on F, A-flat and B-flat (Porter 1998, p. 237). Then Jones layers in accents on snare rim and hi-hat, and Tyner adds sharp offbeat chords (Kahn 2002, ch. 3)."
+    - album: spirits-rejoice
+      track: spirits-rejoice
+      start: 524.0
+      end: 586.0
+      label: "Spirits Rejoice: two basses, no horns"
+      line: 'September 1965. The horns stop, and Henry Grimes and Gary Peacock play a bass duet with no steady beat
+        (Koloda 2022, ch. 14). Harrison heard the change: Coltrane''s two basses "still marked time", while these change
+        speed and play their own lines (Harrison 1967, p. 14).'
     - album: journey-in-satchidananda
       track: stopover-bombay
       start: 0.0
