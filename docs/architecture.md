@@ -359,8 +359,6 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 ## Frontend
 
-> Rewrite in progress: the board (trane-a45), the focus panel (trane-a46) and the landing (trane-a47) are built; the cut-over (trane-a48) is not. The target map is `docs/ux-map.md`; its Status column says what serves today.
-
 `app/` is an Angular 22 workspace: standalone components, signals, no zone, hash routing (`withHashLocation`), TypeScript. Node 24 and npm 11. `npm ci && npm run build` writes `app/dist/browser/`; the server serves it at `/`. `npm test` runs the Vitest specs. `app/node_modules`, `app/dist` and `app/.angular` are not in git.
 
 | Path (under `app/src/app/`) | Role |
@@ -382,7 +380,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | `landing/pictures.ts` | The three playing pictures, each the real thing in miniature on the one player: `LandingPairComponent` (two covers, the question, a play button each, the stop cell's clip keys `pair:<id>:<i>`), `LandingStripComponent` (one `ListeningStripComponent` on the window of one note, that note lit; a tap plays the track from the note's time as a time link does; its `record/<album>.json` and analysis load with the page), `LandingThreadComponent` (the thread's clips as a row of covers joined by a line, a knot per clip; a tap chains the thread from there with the board's keys `thread:<id>:<i>`) |
 | `landing/board-mini.ts` | `BoardMiniComponent`: the whole board at the decade zoom as one SVG from `layout()` and `threadLines()`, fitted to its box. Sizes are in board units, so it is a map, not a counter-scaled board. The era bands (labelled when wide enough), every cover in its column with its year, the intro cell, the thread line and knots. A cell is a link to `#/board?z=stop&at=<id>`, a band to `#/board?z=decade&at=<era>`. Not the `BoardComponent`: that one owns gestures and writes the URL |
 | `landing/pure.ts` | Pure, tested: `noteWindow`, the strip's window for one lit note (a few seconds before it, up to the next authored note or the end of the track) |
-| `views/album.ts`, `views/track.ts` | The two pages left: the album and the track. A view loads its data with a `resource` keyed on its route inputs and renders from signals. What the old views did per frame is now computed from the player's `time` signal |
+| `views/album.ts`, `views/track.ts` | The two pages: the album and the track. A view loads its data with a `resource` keyed on its route inputs and renders from signals. Per-frame state is computed from the player's `time` signal |
 | `board/layout.ts`, `board/view.ts` | Pure, tested: the board's geometry (columns in rank order with capped gutters and year ticks, the three rows, the era bands, the thread lines, the nearest node) and its view state (the four levels and their scales, the URL codec for `z`, `at` and `p`, the transforms that centre a node). See The board |
 | `board/board.ts` | `BoardComponent`: the surface under d3-zoom, the URL effect, the focus line (the board segments, then the pane segments), the taps, the thread knots, and the mounted `PanelComponent` |
 | `board/cells.ts` | The four cell templates: `DecadeCellComponent`, `StopCellComponent`, `RecordCellComponent`, `TrackCellComponent` |

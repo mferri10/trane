@@ -136,7 +136,7 @@ def test_audio_unknown_404(client, path):
     assert client.get(path).status_code == 404
 
 
-def test_downloads_redirects_to_timeline(client):
+def test_downloads_redirects_to_landing(client):
     r = client.get("/downloads", follow_redirects=False)
     assert r.status_code == 301
     assert r.headers["location"] == "/#/"
@@ -153,7 +153,7 @@ def dist(tmp_path, monkeypatch):
     return d
 
 
-@pytest.mark.parametrize("path", ["/", "/album/alpha/side-one", "/stop/alpha", "/static/app.css"])
+@pytest.mark.parametrize("path", ["/", "/album/alpha/side-one", "/stop/alpha"])
 def test_index_catch_all(client, dist, path):
     r = client.get(path)
     assert r.status_code == 200
