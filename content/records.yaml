@@ -338,7 +338,6 @@
   album: jazz-at-massey-hall
   mbid: f9afcb1d-6674-353e-8a8a-0dbff1054ed7
   match: [parker, massey]
-  also_hear: [let-freedom-ring]
   why: Bebop at full speed. Has **"Wee"** (rhythm changes) and **"Perdido"**.
   question: 'Rhythm changes in 1953 and 1958: where does each soloist go at the bridge?'
   pairing: two-altos-at-the-bridge
@@ -502,8 +501,6 @@
     **One question, two answers.** Read side by side, the critics give this stop its question. Schuller praised Rollins for working small pieces of his theme (Shipton 2010, p. 108). Jost writes that Ayler "does not extract individual motives from the tune and work them out (like Rollins)". Ayler paraphrases whole themes and bends their pitches until only the outline is left (Jost 1974, p. 125). Both men start from a plain tune. What differs is what each one keeps of it. The pairing is this app's choice, not a fact of history: Rollins's record is complete on its own terms, and Ayler's is not its sequel.
   also_hear:
     - {id: our-man-in-jazz, why: "Rollins in 1962 with Ornette Coleman's trumpeter and drummer, Don Cherry and Billy Higgins. It was heard at the time as his move to the free camp, yet it stays rooted in hard bop (Rosenthal 1992, pp. 153–54)."}
-    - {id: freedom-suite, why: "February 1958: Rollins with only bass and drums (Oscar Pettiford, Max Roach). A long form that keeps the feel of a jam (Gioia 2011, pp. 283–84)."}
-    - {id: we-insist, why: "Max Roach's *We Insist! Freedom Now Suite*: for Litweiler, one of the projects through which the demand for justice entered the musical programs of leading musicians (Litweiler 1984, p. 130)."}
   links:
     - {label: "MusicBrainz", url: "https://musicbrainz.org/release-group/cf29d6a2-a18a-3bb6-a861-495148baee1f", kind: discography}
     - {label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Saxophone_Colossus", kind: reference}
@@ -520,7 +517,6 @@
   featured: brilliant-corners
   pairing: room-without-piano
   match: [monk, brilliant]
-  also_hear: [jazz-advance]
   why: Irregular forms, tempo switches, composition pushing against song form.
   question: "Monk and Waldron both stop playing behind the horn: what fills the room the piano leaves?"
   history: >-
@@ -1139,7 +1135,6 @@
   role: classic
   album: live-at-the-village-vanguard
   match: [coltrane, vanguard]
-  also_hear: [point-of-departure]
   why: 'For **"Chasin'' the Trane"**: 16 minutes of blues with no piano. Free jazz is close.'
   question: Who keeps the form when the soloist pulls against it, and what is left when nobody keeps it?
   pairing: who-keeps-the-form
@@ -2150,22 +2145,153 @@
 # --- Also hear ------------------------------------------------------------------------------
 
 - id: jazz-advance
+  album: jazz-advance
+  stop_of: brilliant-corners
   title: Jazz Advance
   artist: Cecil Taylor
   year: 1956
   role: also
   match: [taylor, jazz advance]
   why: Same year as *Brilliant Corners*. Taylor comes out of Monk and Ellington, already further out.
+  featured: bemsha-swing
+  history: >-
+    Boston, 14 September 1956, for Transition, which issued the LP in 1957 (jazzdisco.org n.d.). It was Taylor's first LP, and
+    it opens with Monk's Bemsha Swing (Kelley 2009, p. 228; Gioia 2012). In Joe Goldberg's account, 1956 was "the first break
+    in what had been a wall of indifference" (Goldberg 1965, p. 220). The band had rehearsed for six or seven weeks in Steve
+    Lacy's loft (Spellman 1966, p. 66). Neidlinger remembered a room built to record string quartets, where Lacy's soprano fed
+    back so badly that he was put out in the hallway; Tom Wilson produced (Spellman 1966, pp. 66–67). Lacy plays on two tracks,
+    not on Bemsha Swing (Chris May 2021).
+  personnel:
+  - Cecil Taylor — piano
+  - Steve Lacy — soprano saxophone (Charge 'Em Blues, Song; not on Bemsha Swing)
+  - Buell Neidlinger — bass (all but You'd Be So Nice to Come Home To)
+  - Dennis Charles — drums (all but You'd Be So Nice to Come Home To)
+  reception: >-
+    In The New Yorker in April 1957, Whitney Balliett heard two possibilities: the record "could have almost the same revolutionary
+    impact upon modern jazz that the early recordings of Charlie Parker had", or it could go the "ineffectual way" of Stan Kenton's
+    brass works (Balliett 1957). In The Jazz Review in 1959, Gunther Schuller heard Taylor "pulled back from his intentions
+    by the conventions of tonality, of phrase lengths and the 'beat'", and found that on the blues Taylor "lets us in on the
+    workings of his mind, but not his soul" (Schuller 1959, pp. 30–31; Spellman 1966, p. 30).
+  importance: >-
+    Ted Gioia hears its Bemsha Swing signal "the arrival of a pianist who would soon push beyond Monk's dissonance into full
+    atonality", and Steven Block hears the track as "simultaneously free jazz and a bebop take on the blues" (Gioia 2012; Block
+    1997, p. 231). Gary Giddins hears Taylor already using many of the figures of his mature period, and finds the album dated
+    only by his attempt to set them over a steady beat and predetermined harmonies (Giddins 1998, p. 456).
+  relation: >-
+    On *Brilliant Corners* the piano leaves: Monk [stops behind Rollins on Bemsha Swing](#/album/brilliant-corners/bemsha-swing?t=137.7),
+    and on *Reflections* Waldron [lays out under Lacy](#/album/reflections/four-in-one?t=142.3). Taylor's Bemsha Swing is a
+    trio, with no horn to leave room for (WTJU n.d.; Chris May 2021). Gioia hears in Taylor Monk's attack without Monk's "masterful
+    use of space" (Gioia 2011, p. 318). What Taylor leaves is the tune's chords: from [the first variation](#/album/jazz-advance/bemsha-swing?t=37.2)
+    he keeps C major and the blues form, but does not improvise on the changes (Block 1997, p. 219). Neidlinger and Charles
+    "doggedly follow the form and the changes", and the bass marks where each chorus falls (Hein 2023; Block 1997, p. 220).
+    Three answers to one question.
+  links:
+  - label: 'Discogs: Jazz Advance (master release)'
+    url: https://www.discogs.com/master/271981-Cecil-Taylor-Quartet-Jazz-Advance
+    kind: discography
+  - label: 'Cecil Taylor discography: the Transition session (jazzdisco.org)'
+    url: https://www.jazzdisco.org/cecil-taylor/discography/
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Jazz_Advance
+    kind: reference
+  - label: Whitney Balliett, The New Yorker (13 April 1957)
+    url: https://www.newyorker.com/magazine/1957/04/13/jazz-records
+    kind: review
+  - label: Gunther Schuller on Jazz Advance, The Jazz Review (1959)
+    url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREVTwo1.pdf
+    kind: review
+  - label: John Fordham on the reissue, The Guardian (2008)
+    url: https://www.theguardian.com/music/2008/jul/11/jazz.johnfordham
+    kind: review
+  - label: 'Steven Block, "Bemsha Swing": The Transformation of a Bebop Classic to Free Jazz (1997)'
+    url: https://doi.org/10.2307/745754
+    kind: article
+  - label: Ethan Hein on Bemsha Swing (2023)
+    url: https://www.ethanhein.com/wp/2023/bemsha-swing/
+    kind: essay
 
 - id: freedom-suite
+  album: freedom-suite
+  stop_of: saxophone-colossus
   title: Freedom Suite
   artist: Sonny Rollins
   year: 1958
   role: also
   match: [rollins, freedom suite]
   why: Pianoless trio, extended form, and political.
+  featured: the-freedom-suite
+  history: >-
+    Rollins had gone back to a pianoless trio: chords, he said, “interrupted my train of thought” (Levy 2022, ch. 20). On 7
+    March 1958 Bill Grauer met him, Max Roach and Oscar Pettiford at WOR Studios to record [the suite](#/album/freedom-suite/the-freedom-suite?t=1.0),
+    and Roach and Pettiford had to sight-read the music (Levy 2022, ch. 20). It took side one of the Riverside LP; standards
+    filled side two (Levy 2022, ch. 20). Five months after the Little Rock school crisis, Rollins put a statement on the cover:
+    the Negro “is being rewarded with inhumanity” (Monson 2007, p. 181; Levy 2022, ch. 20). In 1962 the record came out again
+    on Jazzland as Shadow Waltz, without his statement (Levy 2022, ch. 20).
+  personnel:
+  - Sonny Rollins — tenor saxophone
+  - Oscar Pettiford — bass
+  - 'Max Roach — drums (Till There Was You: only behind Pettiford''s solo)'
+  reception: >-
+    In Down Beat Martin Williams found it “not as good as” *Saxophone Colossus* or *Way Out West*, yet held Rollins one of the
+    few horn players who “can give in a long improvisation a sense of structure and development” (Williams 1958, p. 42). John
+    S. Wilson called it a “risky tour de force” in the New York Times, while other critics ignored the message: “The meaning
+    of freedom here,” Jack Maher wrote in Metronome, “is something like free verse” (Levy 2022, ch. 20).
+  importance: >-
+    Rollins later counted the suite among the first times “the political thing” came into modern jazz, and Monson calls it the
+    closest precedent for Roach's *Freedom Now Suite* (Walser 1997, p. 287; Monson 2007, p. 181). Its form is still argued over:
+    Walser hears one melodic figure as the basis for development and improvisation, as in *Blue 7*, while Cook and Morton hear
+    “more of a sketch for an improvisation than anything else” (Walser 1997, p. 288; Cook and Morton 2008).
+  relation: >-
+    Rollins again starts from a simple four-bar theme (Hadlock 1959, p. 10). On *Blue 7* he [worked small pieces of his theme](#/album/saxophone-colossus/blue-7?t=70)
+    inside the solo, and Ayler paraphrases [whole themes](#/album/spiritual-unity/ghosts-first-variation?t=0) (Jost 1974, p.
+    125). Here one figure shapes the written piece too: Orrin Keepnews hears “a very simple melodic figure” that is “developed
+    and improvised upon through several different phases” (Nisenson 2000, p. 127). With no piano, Rollins sketches the chords
+    himself (Farmer 1958, p. 37). In the first part he [plays each change a bar early](#/album/freedom-suite/the-freedom-suite?t=82.05),
+    and [at the ballad's end](#/album/freedom-suite/the-freedom-suite?t=894.0) he restates two bars of the opening theme (Hadlock
+    1959, pp. 10–11). In [the finale](#/album/freedom-suite/the-freedom-suite?t=978.5) the bar lines go, but “a simple harmonic
+    frame” holds (Harrison 1960).
+  links:
+  - label: 'Discogs: all versions of Freedom Suite'
+    url: https://www.discogs.com/master/285417-Sonny-Rollins-Freedom-Suite
+    kind: discography
+  - label: MusicBrainz
+    url: https://musicbrainz.org/release-group/c0178fc2-3eb7-3391-b69d-6416ddbe77a3
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Freedom_Suite_(Sonny_Rollins_album)
+    kind: reference
+  - label: Martin Williams's review, Down Beat (18 September 1958)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-09-18-25-19.pdf
+    kind: review
+  - label: Art Farmer's review, The Jazz Review (November 1958)
+    url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREVOne1.pdf
+    kind: review
+  - label: Benny Golson's review, The Jazz Review (January 1959)
+    url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREVTwo1.pdf
+    kind: review
+  - label: Dick Hadlock, Sonny Rollins' Freedom Suite (The Jazz Review, May 1959)
+    url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JazzReviewVolTwoNoFourMay1959_0.pdf
+    kind: article
+  - label: Max Harrison, Sonny Rollins analysed (Jazz Journal, 1960)
+    url: https://jazzjournal.co.uk/2020/08/28/jj-08-60-sonny-rollins-analysed/
+    kind: article
+  - label: David Borgo, The Play of Meaning and the Meaning of Play in Jazz (2004)
+    url: https://escholarship.org/content/qt60j5w50v/qt60j5w50v_noSplash_01d9c48b18decdbf07e026906afff776.pdf
+    kind: article
+  - label: A. B. Spellman on Freedom Suite (NPR, 2001)
+    url: https://www.npr.org/2011/06/20/4182012/sonny-rollins-freedom-suite
+    kind: review
+  - label: Sonny Rollins on the suite and Shadow Waltz (JazzTimes, 2017)
+    url: https://www.jazztimes.com/features/columns/sonny-rollins-speaks/
+    kind: interview
+  - label: Gary Giddins on Sonny Rollins (Jerry Jazz Musician, 2002)
+    url: https://www.jerryjazzmusician.com/gary-giddins-conversation-on-sonny-rollins/
+    kind: interview
 
 - id: we-insist
+  album: we-insist
+  stop_of: saxophone-colossus
   title: We Insist! Freedom Now Suite
   artist: Max Roach
   year: 1960
@@ -2173,6 +2299,72 @@
   mbid: 74a22423-bc30-3f20-8339-bcee59483819
   match: [roach, insist]
   why: The *Colossus* drummer four years later, deep in the world Val Wilmer writes about.
+  featured: driva-man
+  history: >-
+    In 1959 Roach and lyricist Oscar Brown Jr. began a work for the 1963 centennial of the Emancipation Proclamation (Welding
+    1961); the sit-ins of early 1960 moved Roach to use it to back the civil rights movement (Porter 2002, pp. 167–68). [Driva'
+    Man](#/album/we-insist/driva-man?t=1.9) and Freedom Day were recorded on 31 August 1960 at Nola Penthouse, the rest on 6
+    September, with Nat Hentoff supervising (jazzdisco.org n.d.). Coleman Hawkins, who had played with Roach at Newport that
+    summer, appears on Driva' Man only, as principal soloist (Porter 2002, p. 167; Chilton 1990, p. 328). Staging the suite
+    in 1961 was for him “simply a case of fulfilling a booking to work alongside Max Roach, whom he admired” (Chilton 1990,
+    p. 328).
+  personnel:
+  - Max Roach — drums
+  - Abbey Lincoln — vocals; tambourine (Driva' Man)
+  - Coleman Hawkins — tenor saxophone (Driva' Man only)
+  - Booker Little — trumpet (all but Triptych)
+  - Julian Priester — trombone (all but Triptych)
+  - Walter Benton — tenor saxophone (all but Triptych)
+  - James Schenck — bass (all but Triptych)
+  - Michael Olatunji — conga drum, vocals (All Africa, Tears for Johannesburg)
+  - Raymond Mantilla — percussion (All Africa, Tears for Johannesburg)
+  - Tomas du Vall — percussion (All Africa, Tears for Johannesburg)
+  reception: >-
+    In Down Beat Don DeMichael wrote: “This album is the most devastating thing of its kind that I’ve heard. Sure, it’s protest”
+    (DeMichael 1961). Hawkins's [long solo](#/album/we-insist/driva-man?t=97.5) struck him at first as “a bit rough” and uneasy
+    in the time signature, until “consequent listenings convinced me what I took for discomfort was deep emotion” (DeMichael
+    1961).
+  importance: >-
+    Eric Porter calls the record “perhaps the strongest political statement made by jazz musicians at the turn of the decade”,
+    and for Litweiler the demand for justice entered jazz “led by ambitious projects such as” this suite (Porter 2002, p. 167;
+    Litweiler 1984, p. 130). Monson places it “somewhere between mainstream jazz modernism and the New Thing”, and finds that
+    Roach’s “contributions as a composer deserve much greater attention” (Monson 2007, p. 176; Monson 2001).
+  relation: >-
+    Four years after he [soloed on *Blue 7*](#/album/saxophone-colossus/blue-7?t=245), the *Colossus* drummer writes the frame
+    and gives the solo to Coleman Hawkins, “from the older generation” (Sperrazza 2023; Monson 2011). Rollins built his solo
+    from pieces of his own theme, and Ayler paraphrases whole themes (Jost 1974, p. 125). Here the theme belongs to a voice:
+    Lincoln [sings it alone](#/album/we-insist/driva-man?t=1.9) and “sets the theme and the emotional tone”, and Hawkins “responds
+    in his solo” (Porter 2002, p. 168). Hawkins first [carries her melody](#/album/we-insist/driva-man?t=59.7) over parallel
+    whole-tone chords, then [solos](#/album/we-insist/driva-man?t=97.5) against “the deliberately stark backgrounds scored by
+    Roach” (Monson 2007, p. 177; Chilton 1990, p. 328). One whip stroke a bar holds the six-bar blues in five (Monson 2001).
+  links:
+  - label: 'Discogs: all versions of We Insist!'
+    url: https://www.discogs.com/master/64368-Max-Roach-We-Insist-Max-Roachs-Freedom-Now-Suite
+    kind: discography
+  - label: MusicBrainz
+    url: https://musicbrainz.org/release-group/74a22423-bc30-3f20-8339-bcee59483819
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/We_Insist!
+    kind: reference
+  - label: Nat Hentoff's liner notes and the 1961 reviews, transcribed (The Jazz Tome)
+    url: https://thejazztome.info/max-roach-we-insist-freedom-now-suite/
+    kind: liner notes
+  - label: Ingrid Monson, Revisited! The Freedom Now Suite (JazzTimes, 2001)
+    url: https://www.jazztimes.com/features/columns/revisited-the-freedom-now-suite/
+    kind: essay
+  - label: Ingrid Monson interviewed (Afropop Worldwide, 2011)
+    url: https://www.afropop.org/articles/ingrid-monson
+    kind: interview
+  - label: Kevin Whitehead on the reissue (NPR Fresh Air, 2022)
+    url: https://www.weku.org/2022-05-20/max-roachs-1960-landmark-we-insist-proves-timeless-in-a-reissue
+    kind: review
+  - label: 'Racial Prejudice in Jazz: Lincoln and Roach in a Down Beat panel (15 March 1962)'
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/62/Downbeat-1962-03-15.pdf
+    kind: interview
+  - label: 'Max Roach discography: the two sessions (jazzdisco.org)'
+    url: https://www.jazzdisco.org/max-roach/discography/
+    kind: discography
 
 - id: our-man-in-jazz
   title: Our Man in Jazz
@@ -2233,12 +2425,74 @@
     ch. 24).
 
 - id: let-freedom-ring
+  album: let-freedom-ring
+  stop_of: jazz-at-massey-hall
   title: Let Freedom Ring
   artist: Jackie McLean
   year: 1962
   role: also
   match: [mclean, freedom ring]
   why: A Parker disciple deliberately stepping outside.
+  featured: i-ll-keep-loving-you
+  history: >-
+    19 March 1962, at Van Gelder Studio in Englewood Cliffs; I'll Keep Loving You is take 8 (jazzdisco.org n.d.). Blue Note
+    released the LP in April 1963 (LondonJazzCollector 2020). McLean wrote the liner notes himself, and in them: "Ornette Coleman
+    has made me stop and think" (Spellman 1966, p. 229; Rosenthal 1992, p. 154). Billy Higgins had played on Coleman's The Shape
+    of Jazz to Come (Waring 2026). Three tunes are McLean's, for his daughter, son and mother; the fourth is a ballad by Bud
+    Powell, his first mentor (Huey n.d.; Rosenthal 1992, p. 155). As a teenager McLean learned chord changes and time by playing
+    with Powell (Gitler 1963, p. 22).
+  personnel:
+  - Jackie McLean — alto saxophone
+  - Walter Davis Jr. — piano
+  - Herbie Lewis — bass
+  - Billy Higgins — drums
+  reception: >-
+    Harvey Pekar's Down Beat review opened against "an unfortunately popular fallacy" that McLean was "just another good disciple
+    of Charlie Parker", and heard his violent squeals in the extreme upper register make "sense in context" (Pekar 1963, p.
+    27). David Rosenthal later heard a breakthrough that "resembles Coleman less than these comments suggest", with Coltrane's
+    and Davis's modal experiments in the background, and the Penguin Guide hears McLean shrug "off the last fetter of bop harmony"
+    (Rosenthal 1992, p. 154; Cook and Morton 2008, pp. 979–980).
+  importance: >-
+    A. B. Spellman heard McLean discard "the old form of twelve-bar composition" for sectional structures like Mingus's, with
+    solos "far more aggressive" in overtones and dissonance, and McLean called modes and scales "a path to go out and come back"
+    (Spellman 1966, p. 229; Gitler 1963, p. 24). Charles Hersch notes that "Let Freedom Ring" was both an exhortation in Martin
+    Luther King's "I Have a Dream" speech and the title of a jazz album of the early 1960s (Hersch 1995, p. 100).
+  relation: >-
+    At Massey Hall Parker [takes three choruses and two bars of Wee](#/album/jazz-at-massey-hall/wee?t=26.78) on the chords
+    of "I Got Rhythm" (Owens 1974, p. 381). Coleman, Iverson hears, [leaves the home key for the whole bridge](#/album/something-else/angel-voice?t=37.86)
+    (Iverson 2010). McLean's ballad has no bridge to go to: Bud Powell, the Massey Hall pianist, wrote it through-composed,
+    not on a repeating cycle (DeMotta 2015, p. 21). McLean plays a solo "as concentrated and free of extraneous clutter as any
+    Ben Webster recorded" (Rosenthal 1992, p. 155). He goes out at the end, in [an out-of-tempo theme](#/album/let-freedom-ring/i-ll-keep-loving-you?t=276.5)
+    where he blows hard in the "freak" upper register, then softens his sound (Rosenthal 1992, p. 155). Three answers to one
+    question.
+  links:
+  - label: 'Jackie McLean discography: the 19 March 1962 session (jazzdisco.org)'
+    url: https://www.jazzdisco.org/jackie-mclean/discography/
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Let_Freedom_Ring
+    kind: reference
+  - label: Harvey Pekar's review, Down Beat (4 July 1963)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/63/DB%201963-07-04.pdf
+    kind: review
+  - label: Ira Gitler, Jackie McLean, Down Beat (12 September 1963)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/63/DB%201963-09-12.pdf
+    kind: interview
+  - label: Jackie McLean, Smithsonian Jazz Oral History (2001)
+    url: https://amhistory.si.edu/jazz/McLean-Jackie/McLean_Jackie_Interview_Transcription.pdf
+    kind: interview
+  - label: Jackie McLean on Fresh Air
+    url: https://freshairarchive.org/segments/jazz-saxophonist-jackie-mclean
+    kind: interview
+  - label: Steve Huey, AllMusic
+    url: https://www.allmusic.com/album/let-freedom-ring-mw0000188382
+    kind: review
+  - label: LondonJazzCollector on the Blue Note pressing (2020)
+    url: https://londonjazzcollector.wordpress.com/2020/04/11/jackie-mclean-let-freedom-ring-1962-blue-note/
+    kind: discography
+  - label: Stephen Lehman, McLean's Scene (Critical Studies in Improvisation)
+    url: https://www.criticalimprov.com/index.php/csieci/article/download/300/635?inline=1
+    kind: article
 
 - id: live-at-birdland
   title: Live at Birdland (or Crescent)
@@ -2315,20 +2569,177 @@
   featured: afro-blue
 
 - id: point-of-departure
+  album: point-of-departure
+  stop_of: live-at-the-village-vanguard
   title: Point of Departure
   artist: Andrew Hill
   year: 1964
   role: also
   match: [hill, point of departure]
   why: Inside and outside at the same time, with Dolphy.
+  featured: refuge
+  history: >-
+    Hill recorded five tunes of his own with this sextet at Van Gelder Studio in Englewood Cliffs on 21 March 1964, [Refuge](#/album/point-of-departure/refuge?t=1.0)
+    among them (jazzdisco.org n.d.; Wikipedia n.d.). Dorham had brought Joe Henderson to Blue Note in 1963, and Henderson brought
+    Hill; Davis and Williams had played on Dolphy's Out to Lunch! a month before (Schaal n.d.). Hill told Nat Hentoff that with
+    Williams on the date he was freer rhythmically, and that he set up the tunes so the players could work around tonal centres
+    instead of chord patterns (Cuscuna n.d.). The pieces got their titles only after the session (Schaal n.d.). Blue Note issued
+    the album in April 1965, ten months after Dolphy's death (Cuscuna n.d.).
+  personnel:
+  - Andrew Hill — piano
+  - >-
+    Eric Dolphy — alto saxophone (Refuge, New Monastery, Spectrum), bass clarinet (Spectrum, Flight 19, Dedication), flute (Spectrum)
+  - Kenny Dorham — trumpet
+  - Joe Henderson — tenor saxophone, flute (Spectrum)
+  - Richard Davis — bass
+  - Tony Williams — drums
+  reception: >-
+    Reviewing it in Down Beat in August 1965, Pete Welding heard "a very intriguing blend of the ordered and the free", yet
+    wrote that "it is Dolphy who utterly dominates this music" (Welding 1965, p. 26). In his obituary of Hill, John Fordham
+    writes that the record "brought awed reactions across the jazz scene, for its dazzling exploration of jolting time-shifts
+    and searing colours" (Fordham 2007).
+  importance: >-
+    In the Oxford Companion to Jazz, Bob Blumenthal describes Hill's approach as "a way of opening up jazz through an exploration
+    of complex chorus structures rather than the obliteration of formal signposts" (Adler 2006). Kelley writes that Hill, moving
+    away from chord progressions, composed works on "a single tonal center around which musicians could remain or leave" (Kelley
+    1999, p. 161).
+  relation: >-
+    At the Vanguard, Jones and Garrison keep the blues chorus and [pull Coltrane back](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114)
+    to it (DeVeaux and Giddins 2009, p. 389). On Gazzelloni the band keeps Dolphy's written thirteen bars, then plays free (Grasse
+    2024). Refuge has the same Davis and Williams as Out to Lunch! (Schaal n.d.), but Hill sets its form around tonal centres,
+    not chord patterns (Cuscuna n.d.). Cook and Morton write that Hill typically [holds the basic beat himself](#/album/point-of-departure/refuge?t=63.2)
+    and lets Williams range very freely (Cook and Morton 2008, p. 702). Then [Davis](#/album/point-of-departure/refuge?t=372.5)
+    and [Williams](#/album/point-of-departure/refuge?t=563.0) each play alone, and no cycle shows, until the band comes back
+    in on [bar one](#/album/point-of-departure/refuge?t=663.3). Three answers to one question.
+  links:
+  - label: 'Discogs: Point of Departure (master release; first issue Blue Note BLP 4167, 1965)'
+    url: https://www.discogs.com/master/140559-Andrew-Hill-Point-Of-Departure
+    kind: discography
+  - label: 'Andrew Hill discography: the 21 March 1964 session with its takes (jazzdisco.org)'
+    url: https://www.jazzdisco.org/andrew-hill/discography/
+    kind: discography
+  - label: Michael Cuscuna on Andrew Hill, with Hill's words from Hentoff's liner notes (Mosaic Records)
+    url: https://www.mosaicrecords.com/the-great-jazz-artists/andrew-hill/
+    kind: essay
+  - label: Pete Welding's review, Down Beat (12 August 1965)
+    url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/65/Downbeat-1965-08-12.pdf
+    kind: review
+  - label: 'David R. Adler, Andrew Hill: Once More, Jazz With Feeling (JazzTimes, 2006)'
+    url: https://www.jazztimes.com/features/profiles/andrew-hill-once-more-jazz-with-feeling/
+    kind: article
+  - label: Ted Panken's interviews with Andrew Hill (WKCR 1996; 2000)
+    url: https://tedpanken.wordpress.com/tag/andrew-hill/
+    kind: interview
+  - label: >-
+      Robin D. G. Kelley, New Monastery: Monk and the Jazz Avant-Garde (Black Music Research Journal, 1999)
+    url: https://doi.org/10.2307/779339
+    kind: article
+  - label: John Fordham's obituary of Andrew Hill (The Guardian, 2007)
+    url: https://www.theguardian.com/news/2007/apr/23/guardianobituaries.obituaries2
+    kind: article
+  - label: Ben Ratliff's obituary of Andrew Hill (The New York Times, 2007)
+    url: https://www.nytimes.com/2007/04/21/arts/21hill.html
+    kind: article
+  - label: 'Ethan Iverson, Andrew Hill: Shades and Strange Serenade (2022)'
+    url: https://ethaniverson.com/2022/05/10/andrew-hill-shades-and-strange-serenade/
+    kind: essay
+  - label: Hans-Jürgen Schaal, Point of Departure (Hidden Gems of Jazz, FIDELITY)
+    url: https://www.fidelity-magazine.com/andrew-hill-point-of-departure/
+    kind: review
+  - label: Joseph Neff, Graded on a Curve (The Vinyl District, 2014)
+    url: https://www.thevinyldistrict.com/storefront/graded-curve-andrew-hill-point-departure/
+    kind: review
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Point_of_Departure_(Andrew_Hill_album)
+    kind: reference
 
 - id: for-alto
+  album: for-alto
+  stop_of: body-and-soul
   title: For Alto
   artist: Anthony Braxton
-  year: 1968
+  year: 1969
   role: also
   match: [braxton, for alto]
   why: A whole double album of solo alto saxophone, with no band at all.
+  featured: to-composer-john-cage
+  history: >-
+    At his first solo concert, at Chicago's Abraham Lincoln Center in 1967, Braxton improvised with no chord changes or themes
+    and soon ran out of ideas; he then chose different materials for each piece in advance (Radano 1993, p. 133). Most of the
+    music on For Alto had been played at his Chicago recitals at Lincoln Center and the Parkway Community Center in 1968 (Braxton
+    1970). He recorded it himself in the Parkway basement and gave it to Delmark, most likely in summer 1969, though other discographies
+    say autumn 1968 (jazzdiscography.com 2007). Delmark issued the double album in 1971 (Lock 1999, p. 146). [To Composer John
+    Cage](#/album/for-alto/to-composer-john-cage?t=0.0) is Composition No. 8F, from Solo Music, Book One (O'Dwyer 2012, p. 132).
+  personnel:
+  - Anthony Braxton — alto saxophone, alone, with no overdubs; he also recorded the session
+  reception: >-
+    Lock writes that For Alto had "a muted and mixed reception": of the English-language jazz press only Down Beat noticed it,
+    where Joe H. Klee gave it five stars and called it "revolutionary", since the saxophone, unlike Bach's strings, plays one
+    note at a time (Lock 1999, p. 146; Klee 1971, p. 18). In a Blindfold Test that October, Phil Woods said: "I can't imagine
+    the ego of a person thinking they can sustain a whole performance by themselves, when they can't really play the saxophone
+    well" (Lock 1999, p. 146).
+  importance: >-
+    Lock calls For Alto "the first-ever release devoted entirely to solo saxophone music", after occasional solo recordings
+    by Hawkins, Rollins, Dolphy and Roscoe Mitchell (Lock 1999, p. 146). Cook and Morton hear Braxton take bent notes, smears,
+    trills and tongue-slaps, long part of the jazz musician's dialect, and "make them the basis of a new language" (Cook and
+    Morton 2008, p. 159).
+  relation: >-
+    Hawkins [states the tune](#/album/body-and-soul/body-and-soul?t=10.0), then turns to its harmony over a band; Miles Davis
+    heard him play all of the chords, with the ballad still there (DeVeaux 1997, pp. 100–101). Dolphy plays [God Bless the Child
+    alone](#/album/dolphy-in-europe/god-bless-the-child?t=5.3); Vernon Reid remembers a Dolphy rendition that arpeggiates the
+    chords, never the melody directly (Seed Artists n.d.). Braxton composed To Composer John Cage for fast, arrhythmic solo
+    improvisation, from long sounds, fast lines, wide leaps and multiphonics, and Litweiler hears "furiously burning energy
+    lines" (O'Dwyer 2012, pp. 132–133; Litweiler 1984, p. 272). What comes back is a sound, not a tune: [the alto's low B-flat](#/album/for-alto/to-composer-john-cage?t=121.0),
+    a marker in its recurring gestures (O'Dwyer 2012, p. 148). Three answers to one question.
+  links:
+  - label: Anthony Braxton's unused liner notes for For Alto (Delmark, Wayback Machine copy)
+    url: http://web.archive.org/web/2016/http://www.delmark.com/rhythm.braxton.htm
+    kind: liner notes
+  - label: 'MusicBrainz: For Alto (Delmark DE-420 CD)'
+    url: https://musicbrainz.org/release/670616a9-0faa-487e-8dcc-72770d936f7b
+    kind: discography
+  - label: Anthony Braxton discography (jazzdisco.org)
+    url: https://www.jazzdisco.org/anthony-braxton/discography/
+    kind: discography
+  - label: 'Anthony Braxton 1962–1969: the For Alto dating (jazzdiscography.com)'
+    url: https://jazzdiscography.com/Artists/Braxton/brax-1962-1969.php
+    kind: discography
+  - label: Joe H. Klee's review, Down Beat (24 June 1971)
+    url: >-
+      https://docs.gato.txst.edu/199867/Morgenstern%20Dan.%20Record%20Review-%20Booker%20Ervin-%20Exultation%20Down%20Beat%2038-13%20June%2024%201971-%201819.pdf
+    kind: review
+  - label: Derek Taylor on the CD reissue (All About Jazz, 2000)
+    url: https://www.allaboutjazz.com/for-alto-anthony-braxton-delmark-records-review-by-derek-taylor
+    kind: review
+  - label: Thom Jurek's review (AllMusic)
+    url: https://www.allmusic.com/album/for-alto-mw0000086374
+    kind: review
+  - label: Anthony Braxton on recording For Alto (NEA Jazz Moments, 2013)
+    url: https://www.arts.gov/stories/jazz-moments/anthony-braxton-recording-album-alto
+    kind: interview
+  - label: 'Graham Lock, Forces in Motion: selections (Jazz Studies Online)'
+    url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/ForcesInMotionSelections.pdf
+    kind: book
+  - label: >-
+      Timothy J. O'Dwyer, Composing with Improvised Music (thesis, 2012): a timed analysis of Composition 8F
+    url: https://eprints.qut.edu.au/63329/1/Timothy_O%27Dwyer_Thesis.pdf
+    kind: thesis
+  - label: Fred Moten, Jurisgenerative Grammar (for Alto) (2016)
+    url: >-
+      https://bpb-us-w2.wpmucdn.com/campuspress.yale.edu/dist/1/2391/files/2017/12/06-Moten-Jurisgenerative-Grammar-2fznrrv.pdf
+    kind: essay
+  - label: Nate Wooley, Anthony Braxton's Language Music (Sound American 16)
+    url: http://archive.soundamerican.org/sa_archive/sa16/sa16-language-music.html
+    kind: article
+  - label: Bill Shoemaker, Solo Saxophone Flights (JazzTimes, 2019)
+    url: https://jazztimes.com/archives/solo-saxophone-flights/
+    kind: article
+  - label: Daniel Barbiero on solo saxophone records (Perfect Sound Forever, 2020)
+    url: http://www.furious.com/perfect/solosaxophones.html
+    kind: article
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/For_Alto
+    kind: reference
 
 - id: ahmed-play-monk
   title: Play Monk
