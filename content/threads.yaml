@@ -40,14 +40,23 @@
       line: >-
         Roach solos alone. The beat wavers, because he plays across it, yet Rollins comes back
         right on a chorus line: the 16-bar form never left Roach's head.
+    - album: jazz-advance
+      track: bemsha-swing
+      start: 118.0
+      end: 176.0
+      label: "Bemsha Swing: the band speeds up"
+      line: >-
+        Boston, September 1956. Block hears Cecil Taylor bend the tempo against a bass and drums that keep a
+        constant pulse (Block 1997, p. 208). Yet the whole band drifts faster: the tracker reads 150 to 158
+        beats a minute at the start, 167 from here, and 176 to 188 after about 4:00.
     - album: brilliant-corners
       track: bemsha-swing
       start: 287.78
       end: 328.62
       label: "Bemsha Swing: kit and timpani"
       line: >-
-        Roach again, in December 1956. Kit and timpani answer each other, and the steady beat
-        almost disappears (Rosenthal 1992).
+        Back to Roach, and to the same tune, in December 1956. Kit and timpani answer each other, and the
+        steady beat almost disappears (Rosenthal 1992).
     - album: reflections
       track: four-in-one
       start: 142.3
@@ -63,6 +72,15 @@
       label: "So What: Cobb prods Coltrane"
       line: The drummer does more than keep time. On Coltrane's bridge in 1959 Jimmy Cobb plays interactively
         on the snare drum, prodding the saxophone to greater intensity (DeVeaux and Giddins 2009, p. 381).
+    - album: jazz-in-silhouette
+      track: enlightenment
+      start: 134.5
+      end: 176.0
+      label: "Enlightenment: four beats in a two-beat bar"
+      line: >-
+        Chicago, four days later. Sun Ra's band changes the feel, not the length of the bar. Each bar still lasts
+        about 1.8 seconds, but four beats now fill it, where the opening marked two. Szwed names 4/4
+        swing among this piece's rhythms (Szwed 1997, pp. 167–168).
     - album: mingus-ah-um
       track: fables-of-faubus
       start: 362.48
@@ -71,12 +89,39 @@
       line: Two months later, the bassist takes the floor. In Mingus's solo on Fables of Faubus the horns and
         piano drop out, and the drums lane stays below its range in all but one row, so the bass carries much of
         the time.
+    - album: we-insist
+      track: driva-man
+      start: 1.9
+      end: 97.0
+      label: "Driva' Man: the whip keeps time"
+      line: >-
+        New York, August 1960. While Abbey Lincoln sings alone, only a tambourine stroke keeps time, every four
+        to six seconds. Monson hears each stroke as the crack of the driver's whip (Monson 2007, p. 177). When
+        the horns come in, the stroke becomes a rimshot, once in every bar of five beats.
+    - album: let-freedom-ring
+      track: i-ll-keep-loving-you
+      start: 80.5
+      end: 140.0
+      label: "I'll Keep Loving You: the bass brings the time"
+      line: >-
+        March 1962. The ballad opens with no steady beat: piano alone, then McLean's theme over loose drums.
+        At 1:20 Lewis comes in on bass, the drums lift with him, and slow, elastic time begins. There is no chorus to count: Powell wrote the
+        tune through-composed (DeMotta 2015, p. 21).
+    - album: our-man-in-jazz
+      track: oleo
+      start: 1278.0
+      end: 1340.0
+      label: "Oleo: the band slows to meet Rollins"
+      line: >-
+        July 1962. Who sets the tempo, the soloist or the band? Midway through his solo Rollins plays a
+        medium blues while the rhythm section stays fast (Nisenson 2000, p. 159). From 21:20 the tempo column falls to
+        120–125, and the tension eases as the band finally slows to his tempo (p. 159).
     - album: black-saint-and-the-sinner-lady
       track: modes-d-e-f
       start: 718.0
       end: 806.0
       label: "Modes D–F: an accelerando and back"
-      line: Nearly four years on, the beat itself moves. In the suite's last track the tempo column climbs from about
+      line: January 1963, and the beat itself moves. In the suite's last track the tempo column climbs from about
         58 to 231 in under a minute and a half, then drops straight back. Jost describes Mingus driving such an
         accelerando and pulling it back after a roll from Richmond (Jost 1974, p. 40).
     - album: live-at-birdland
@@ -105,6 +150,16 @@
       line: 'September 1965. The horns stop, and Henry Grimes and Gary Peacock play a bass duet with no steady beat
         (Koloda 2022, ch. 14). Harrison heard the change: Coltrane''s two basses "still marked time", while these change
         speed and play their own lines (Harrison 1967, p. 14).'
+    - album: for-alto
+      track: to-composer-john-cage
+      start: 0.0
+      end: 45.0
+      label: "To Composer John Cage: no band at all"
+      line: >-
+        Chicago, 1969, and there is no band. Braxton plays alone, fast and very loud from the first second,
+        with no beat to count. His catalogue calls the piece a fast, pulsed, intense language (Lock 1988,
+        p. 334). His later notes ask for no slowing of the pulse and no drop in the rate of notes (Moten 2016,
+        p. 137).
     - album: journey-in-satchidananda
       track: stopover-bombay
       start: 0.0
@@ -134,9 +189,10 @@
 - id: theme-as-raw-material
   title: The theme as raw material
   concept: thematic-improvisation
-  intro: 'What does a soloist do with the tune? This thread follows four horns from 1939 to 1964. Each starts
-    from a theme and does something different with it: keeps the chords, works a fragment, carries it with no band,
-    or bends the whole tune out of shape.'
+  intro: 'What does a soloist do with the tune? This thread follows seven horns from 1939 to 1964. Each starts
+    from a theme and does something different with it: keeps the chords, builds on its riff, works a fragment,
+    makes up part of it, carries it with no band, bends the whole tune out of shape, or moves one cell through
+    every key.'
   clips:
     - album: body-and-soul
       track: body-and-soul
@@ -147,14 +203,31 @@
         New York, 1939. Hawkins starts near the song's melody, then his phrases curve upward as they begin to
         escape it (DeVeaux and Giddins 2009, p. 231). By the middle of this first chorus, Schuller hears only
         the chords guiding him (Schuller 1989, p. 441).
+    - album: jazz-at-massey-hall
+      track: salt-peanuts
+      start: 80.98
+      end: 140.0
+      label: "Salt Peanuts: the riff as building material"
+      line: >-
+        Toronto, 1953. Parker does not drop the tune in his solo: Cunniffe (2023) hears him use its main riff
+        as building material. The solo runs three choruses from 1:21 (Owens 1974, p. 380).
     - album: saxophone-colossus
       track: blue-7
       start: 44.2
       end: 110
       label: "Blue 7: the theme's fragments"
       line: >-
-        Seventeen years on, the theme itself is the material. Rollins keeps going back to fragments of his short
+        Three years on, the theme itself is the material. Rollins keeps going back to fragments of his short
         blues theme, where Schuller heard most soloists string together unrelated ideas (Schuller 1958, pp. 6, 8).
+    - album: shape-of-jazz-to-come
+      track: eventually
+      start: 11.8
+      end: 50.0
+      label: "Eventually: a bridge made up on the spot"
+      line: >-
+        Hollywood, 1959. Part of Coleman's theme is not written at all: the bridge is improvised, and he fills
+        it with a rising three-note figure, played ten times (Litweiler 1984, p. 38). That figure then starts
+        many phrases of his solo (p. 38).
     - album: dolphy-in-europe
       track: god-bless-the-child
       start: 5.3
@@ -171,21 +244,40 @@
       line: >-
         New York, 1964. Ayler keeps a whole tune, one he wanted people to hum (Hentoff 1966, pp. 16–18). Jost hears him paraphrase whole themes
         rather than work out small motives, as Rollins does (Jost 1974, p. 125).
+    - album: a-love-supreme
+      track: part-1-acknowledgement
+      start: 292.0
+      end: 348.0
+      label: "Acknowledgement: one cell through twelve keys"
+      line: >-
+        Five months later, the opposite: one small cell. Coltrane takes the bass's four-note figure and moves it
+        through all twelve keys, its rhythm unchanged (Porter 1985, p. 611). Kahn counts 37 statements (Kahn
+        2002, ch. 3).
 
 - id: the-vamp
   title: The vamp
   concept: vamp
   intro: 'What holds the music when the chords stop changing? This thread follows the vamp, a figure the band
-    repeats until a cue moves it on, across four records from 1959 to 1970: scales held at will, two scales swapped
-    on a cue, a bass figure the band leaves and finds again, and a drone that never moves.'
+    repeats until a cue moves it on, across seven records from 1959 to 2025: one chord under a whole theme, scales
+    held at will, two scales swapped on a cue, a space opened inside a tune, a bass figure the band leaves and finds
+    again, a drone that never moves, and a riff in place of a tune.'
   clips:
+    - album: jazz-in-silhouette
+      track: ancient-aiethopia
+      start: 0.0
+      end: 50.0
+      label: "Ancient Aiethopia: one chord, the whole track"
+      line: >-
+        Chicago, March 1959. Szwed calls the structure of Sun Ra's piece a single chord (Szwed 1997, p. 169).
+        Bass and drums lay that ground alone for a quarter-minute, then the horns state the theme over it.
+        Szwed hears a shifting Latin rhythm of bass, tom-toms and timpani under the whole track (p. 169).
     - album: kind-of-blue
       track: flamenco-sketches
       start: 0.0
       end: 53.42
       label: "Flamenco Sketches: a scale for as long as you like"
       line: >-
-        New York, 1959. Under Flamenco Sketches the band plays a slow bass pattern and a piano vamp, with no chord
+        New York, seven weeks later. Under Flamenco Sketches the band plays a slow bass pattern and a piano vamp, with no chord
         structure to play off (Kahn 2002). Each scale lasts as long as the soloist wishes (Evans 1959).
     - album: my-favorite-things
       track: my-favorite-things
@@ -193,16 +285,25 @@
       end: 44.3
       label: "My Favorite Things: two scales and a cue"
       line: >-
-        A year and a half later, a show waltz becomes a vamp. Coltrane's band cuts the song's chords down to two
+        October 1960, and a show waltz becomes a vamp. Coltrane's band cuts the song's chords down to two
         scales, one major and one minor, over a percussive vamp (DeVeaux and Giddins 2009, p. 387). The theme's
         return is the cue that moves the band from the minor to the major (Porter 1998, p. 182).
+    - album: live-at-birdland
+      track: afro-blue
+      start: 14.5
+      end: 55.0
+      label: "Afro Blue: a space inside the tune"
+      line: >-
+        Birdland, 1963. The vamp now opens inside the theme itself. After sixteen bars of melody the band
+        holds one chord, F minor seventh, for sixteen more, and Tyner fills them (Michaelsen 2013, p. 29). Then
+        Coltrane takes the melody back (pp. 29–30).
     - album: karma
       track: the-creator-has-a-master-plan
       start: 116.0
       end: 178.1
       label: "The Creator Has a Master Plan: the bass figure alone"
       line: >-
-        Eight years on, Pharoah Sanders builds half an hour on a two-chord bass figure, B-flat major 9 to A-flat
+        In 1969 Pharoah Sanders builds half an hour on a two-chord bass figure, B-flat major 9 to A-flat
         major 9 (Bierman 2015, p. 73). At 1:56 almost everything drops away to the figure (Bierman 2015, p. 73;
         Mound 2022). The band leaves it for free time and comes back to it more than once (Bierman 2015,
         pp. 73–74; Mound 2022).
@@ -214,3 +315,261 @@
       line: >-
         Nearly two years later, with Sanders on soprano, nothing underneath changes at all. The tamboura drones and Cecil
         McBee's bass repeats one short phrase (Berkman 2010, pp. 72–73).
+    - album: ahmed-play-monk
+      track: evidence
+      start: 0.0
+      end: 60.0
+      label: "Evidence: a riff in place of the tune"
+      line: >-
+        London, 2025. Monk's "Evidence" is a 32-bar tune with chord changes. Here Thomas starts alone on a short
+        figure and repeats it about every 1.4 seconds, and Grip's bass joins at 0:04. Sharpe hears the track
+        unfurl from this unrelenting piano riff.
+
+- id: the-bass-s-job
+  title: What is the bass doing?
+  concept: rhythm-section
+  intro: 'The bass is the lowest voice of the band and, in swing, the floor of the beat. This thread follows what
+    bassists do with that job from 1940 to 1970: walk one note to each beat, hold one note still, repeat one
+    figure, carry the tune, or let the time go.'
+  clips:
+    - album: never-no-lament
+      track: ko-ko
+      start: 103.48
+      end: 121.64
+      label: "Ko-Ko: Blanton answers the band"
+      line: >-
+        Chicago, 1940. Jimmie Blanton's bass answers the band (Shipton 2010, p. 70): three times the other parts
+        stop and he plays alone. Heyman hears a decorated version of his four-beat line here, not a showpiece solo (Heyman 2019, p. 39).
+        That four-beat line, one note to each beat, is the walk: the bass's basic job.
+    - album: jazz-at-massey-hall
+      track: sure-thing
+      start: 77.94
+      end: 92.0
+      label: "Sure Thing: the bass follows the piano"
+      line: >-
+        Toronto, 1953. Roach drops back, and for about ten seconds only piano and bass are left. The Debut notes
+        heard Mingus match Powell's fast left-hand line note for note (Unsigned 1953).
+    - album: freedom-suite
+      track: the-freedom-suite
+      start: 1.0
+      end: 32.3
+      label: "The Freedom Suite: walk, then hold"
+      line: >-
+        New York, 1958. Rollins builds his theme on the bass: four bars of melody, then four bars over a held
+        G, Pettiford's pedal point (Hadlock 1959, p. 10). Between the pedal stretches the bass walks (Borgo 2004,
+        p. 10). Walk and pedal take turns.
+    - album: mingus-ah-um
+      track: boogie-stop-shuffle
+      start: 34.0
+      end: 58.0
+      label: "Boogie Stop Shuffle: from a figure to a walk"
+      line: >-
+        May 1959. Mingus's bass repeats one figure, an ostinato, in the rhythm of a boogie-woogie left hand
+        (DeVeaux and Giddins 2009, p. 357). Under the horns' bebop line DeVeaux and Giddins hear it go on, then
+        give way to a walking line at about 0:45 (p. 357). The stems cannot confirm the switch.
+    - album: shape-of-jazz-to-come
+      track: lonely-woman
+      start: 0.0
+      end: 18.0
+      label: "Lonely Woman: a slow bass, a fast cymbal"
+      line: >-
+        Hollywood, later that month. Haden plays slow double stops on bass, and at about 0:07 Higgins switches to
+        a fast cymbal (DeVeaux and Giddins 2009, p. 414). The bass and the drums now move at two different
+        speeds. Litweiler hears the theme's mood come from this unsettled setting (Litweiler 1984, p. 37).
+    - album: giant-steps
+      track: naima
+      start: 0.48
+      end: 45.0
+      label: "Naima: one note, moving chords"
+      line: >-
+        Later in 1959, the bass hardly moves at all. Under Naima Chambers holds one low note, E-flat, and the
+        chords change above it (Hentoff 1960). At the bridge, near 0:32, the held note moves to B-flat and stays
+        there.
+    - album: out-to-lunch
+      track: hat-and-beard
+      start: 1.4
+      end: 40.0
+      label: "Hat and Beard: the bass figure is the tune"
+      line: >-
+        New Jersey, 1964. Richard Davis's figure comes round about every 3.9 seconds. Kelley hears this bass line
+        pressed so hard against the melody that it becomes the main motive (Kelley 1999, p. 160). The bass
+        carries the tune.
+    - album: spiritual-unity
+      track: ghosts-first-variation
+      start: 165.0
+      end: 225.0
+      label: "Ghosts: Peacock, not walking"
+      line: >-
+        New York, July 1964. Gary Peacock does not walk four to the bar, even behind Ayler. He plays melodic
+        lines as an equal voice. A 1965 writer heard a bass player stop keeping a strict tempo here: "It's like
+        hearing the string bass for the first time" (Ostermann 1965).
+    - album: journey-in-satchidananda
+      track: something-about-john-coltrane
+      start: 0.4
+      end: 75.0
+      label: "Something About John Coltrane: the figure, then free"
+      line: >-
+        1970. Cecil McBee starts alone with a short figure and repeats it about every 3.4 seconds; Alice
+        Coltrane built four of the album's five tracks on such a figure (Berkman 2010, p. 73). At about 0:57
+        the figure stops coming back, and the piece opens into free meter (p. 73).
+
+- id: the-break
+  title: Who fills the gap?
+  concept: break
+  intro: 'In a break the band stops for a few bars, and one player goes on alone while the form keeps counting.
+    This thread follows the break from 1927 to 2025: who takes it, how long it lasts, and what happens when the
+    count can no longer be heard.'
+  clips:
+    - album: hot-fives-and-sevens
+      track: potato-head-blues
+      start: 30.0
+      end: 50.0
+      label: "Potato Head Blues: two bars alone"
+      line: >-
+        Chicago, 1927. For the last two bars of the chorus the band falls silent and Armstrong plays alone,
+        while the form keeps counting. Riccardi hears him come back to this break later in the track (Riccardi
+        2012).
+    - album: never-no-lament
+      track: harlem-air-shaft
+      start: 55.84
+      end: 95.92
+      label: "Harlem Air Shaft: breaks by arrangement"
+      line: >-
+        New York, 1940. In Ellington's band the breaks are written into the arrangement: the saxophones set up
+        breaks for an open trumpet (Zirpolo 2018). The beat drops out, holds on the bridge, then drops out
+        again.
+    - album: jazz-at-massey-hall
+      track: a-night-in-tunisia
+      start: 70.0
+      end: 95.0
+      label: "A Night in Tunisia: four bars for Parker"
+      line: >-
+        Toronto, 1953. The drums stop at about 1:17, and Parker fills four bars almost alone. The band comes
+        back with his first chorus. At this tempo Parker plays a simplified version of his usual break (Owens
+        1974, p. 202).
+    - album: something-else
+      track: the-disguise
+      start: 125.0
+      end: 145.0
+      label: "The Disguise: drums alone before the theme"
+      line: >-
+        Los Angeles, 1958. Now the drummer takes the break. Billy Higgins plays alone for about nine seconds,
+        and the horns come back with the theme at 2:19.
+    - album: reflections
+      track: hornin-in
+      start: 247.34
+      end: 272.0
+      label: "Hornin' In: one chorus, three players"
+      line: >-
+        Eight months on, a break fills a whole bridge. Lacy plays sixteen bars, Elvin Jones takes the eight-bar
+        bridge alone, and Neidlinger's bass takes the last eight alone. Hatteau hears classic stop-chorus breaks
+        for Jones on this track (Hatteau 2004).
+    - album: mingus-ah-um
+      track: boogie-stop-shuffle
+      start: 135.5
+      end: 156.1
+      label: "Boogie Stop Shuffle: Richmond keeps the form"
+      line: >-
+        New York, 1959. Richmond plays alone for about twenty seconds, and the tracker finds no steady beat. Yet
+        DeVeaux and Giddins hear his first phrase fit the first four bars of the blues, and count two choruses
+        (DeVeaux and Giddins 2009, p. 358). The count is in the drummer's head.
+    - album: my-favorite-things
+      track: summertime
+      start: 58.0
+      end: 80.0
+      label: "Summertime: the break opens the solo"
+      line: >-
+        October 1960. The break launches a solo. At the end of the head the band stops, and Coltrane's tenor
+        goes on alone for about a bar and a half. The band comes back under him at 1:07, and the solo has begun.
+    - album: dolphy-in-europe
+      track: oleo
+      start: 295.84
+      end: 343.6
+      label: "Oleo: drums alone, no grid"
+      line: >-
+        Copenhagen, 1961. Jørn Elniff plays alone for about forty seconds, and the tracker holds no beat. By
+        arithmetic his solo lasts about two choruses, so the form may still be counting. The evidence cannot
+        tell.
+    - album: ahmed-play-monk
+      track: oska-t
+      start: 966.0
+      end: 1030.0
+      label: "Oska T: a drum break near the end"
+      line: >-
+        London, 2025. Gerbal plays alone for over a minute, at a steady beat. AMN hears no long-form solos on
+        this record. A drum break near the end takes their place.
+
+- id: the-piano-lays-out
+  title: When the piano stops
+  concept: strolling
+  intro: 'Behind a soloist the piano usually plays chords. When the pianist stops, only horn, bass and drums are
+    left, and the soloist no longer hears those chords. This thread follows that silence from 1953 to 2025.'
+  clips:
+    - album: jazz-at-massey-hall
+      track: perdido
+      start: 20.86
+      end: 41.92
+      label: "Perdido: no piano on the bridge"
+      line: >-
+        Toronto, 1953. In the third part of the theme, the bridge, Powell stops playing. In the first two parts
+        he drops in short fills, and he comes back for the last part, near 0:35.
+    - album: brilliant-corners
+      track: brilliant-corners
+      start: 238.22
+      end: 300.0
+      label: "Brilliant Corners: Monk lays out for Henry"
+      line: >-
+        New York, 1956. Monk stops playing for all of Ernie Henry's alto solo, so Henry plays with no chords
+        under him. Keepnews writes that Henry came close to falling apart, and that Monk laid out to ease the
+        pressure on him (Keepnews 1988, p. 132).
+    - album: something-else
+      track: angel-voice
+      start: 47.04
+      end: 66.0
+      label: "Angel Voice: the piano stops"
+      line: >-
+        Los Angeles, 1958. From about 0:47 the piano stops, and the horn plays with bass and drums only, for
+        about sixteen bars. Iverson hears Coleman float over Norris's chords on this record (Iverson 2010). Here,
+        for a while, no piano chords sound at all.
+    - album: reflections
+      track: hornin-in
+      start: 54.42
+      end: 110.0
+      label: "Hornin' In: two choruses without piano"
+      line: >-
+        Eight months on, the gap grows. Waldron lays out from about 0:56 for two full choruses, so soprano, bass
+        and drums carry the 32-bar form alone. Hatteau hears long, winding phrases from Lacy on this track
+        (Hatteau 2004).
+    - album: live-at-the-village-vanguard
+      track: spiritual
+      start: 672.0
+      end: 704.0
+      label: "Spiritual: half a minute without Tyner"
+      line: >-
+        The Village Vanguard, November 1961. From 11:12 to 11:42 the piano is missing under the soprano. The
+        stems cannot say whether the bass also drops out for part of it.
+    - album: point-of-departure
+      track: refuge
+      start: 421.0
+      end: 460.0
+      label: "Refuge: Henderson starts almost alone"
+      line: >-
+        March 1964. Henderson begins his solo with little under him: the piano and drum stems stay quiet for his
+        first eight seconds or so. Both come back at about 7:10.
+    - album: a-love-supreme
+      track: part-1-acknowledgement
+      start: 100.0
+      end: 118.18
+      label: "Acknowledgement: the piano drops away"
+      line: >-
+        December 1964. From about 1:37 the piano falls quiet for nearly twenty seconds, leaving tenor, bass and
+        drums. Porter's measure count puts Coltrane's second section near 1:40: it climbs higher than the first
+        and starts to leave the home key (Porter 1985, p. 608).
+    - album: ahmed-play-monk
+      track: round-midnight
+      start: 1182.0
+      end: 1250.0
+      label: "'Round Midnight: two minutes without piano"
+      line: >-
+        London, 2025. Thomas stops, and the piano stays out for over two minutes. From about 20:04 Wright plays
+        over bass and drums alone, and the sound is thinner and more open.
