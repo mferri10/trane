@@ -1,0 +1,637 @@
+title: Freedom Suite
+artist: Sonny Rollins
+year: 1958
+dir: Sonny_Rollins__1958__Freedom_Suite
+status: draft
+blurb: 'Rollins''s pianoless trio with Pettiford and Roach: a nineteen-minute suite on one side, four standards on the other
+  (Levy 2022, ch. 20).'
+personnel:
+- Sonny Rollins — tenor saxophone
+- Oscar Pettiford — bass
+- 'Max Roach — drums (Till There Was You: only behind Pettiford''s solo)'
+recorded: 11 February (Levy 2022, ch. 20) or 27 February 1958 (jazzdisco.org n.d.) for the standards, 7 March 1958 for The
+  Freedom Suite · WOR Studios, New York · Riverside RLP 12-258, issued May (Levy 2022, ch. 20) or June 1958 (Wikipedia n.d.)
+intro: |
+  Rollins recorded The Freedom Suite with Oscar Pettiford and Max Roach at WOR Studios on 7 March 1958 (Levy 2022, ch. 20). Pettiford and Roach had to sight-read the music (Levy 2022, ch. 20). The suite took the whole first side of the LP, and four standards took the second (Levy 2022, ch. 20).
+
+  On the back cover Rollins wrote that America is "deeply rooted in Negro culture" and that the Negro is "being rewarded with inhumanity" (Levy 2022, ch. 20). In 1962 the record came out again as Shadow Waltz, without his statement (Levy 2022, ch. 20).
+
+  Hadlock hears four related themes in a suite designed for free blowing (Hadlock 1959, p. 11). On this track, listen for the short opening theme: it comes back at the end of the ballad and in the last phrase of the suite (Hadlock 1959, p. 11; Borgo 2004, p. 11).
+tracks:
+- title: The Freedom Suite
+  id: the-freedom-suite
+  file: 01 - The Freedom Suite.mp3
+  duration: 1171.3
+  summary: 'A pianoless trio plays a nineteen-minute suite: a fast first part whose theme rests on a G pedal, a waltz interlude,
+    a ballad, the interlude again and a fast finale, with the opening phrase coming back at the ends.'
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 1.02
+    anchorBy: repeat
+    name: 'Part I theme: four bars stated, four over a G pedal; three passes (Hadlock 1959, p. 10)'
+    key: G major (Borgo 2004, p. 11)
+    bars: 8
+    rows:
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 1.02
+    - 2.33
+    - 3.65
+    - 4.96
+    - 6.27
+    - 7.58
+    - 8.89
+    - 10.21
+    - 11.52
+    - 12.82
+    - 14.12
+    - 15.42
+    - 16.72
+    - 18.02
+    - 19.32
+    - 20.62
+    - 21.92
+    - 23.22
+    - 24.52
+    - 25.82
+    - 27.12
+    - 28.42
+    - 29.72
+    - 31.02
+    source: analysis
+    checked: false
+  - id: form-rollins
+    kind: free
+    start: 32.3
+    name: Rollins on the 8-bar chorus, about 10 s a pass and getting faster (grid not set)
+    source: analysis
+    checked: false
+  - id: form-pettiford
+    kind: free
+    start: 203.5
+    name: 'Pettiford alone: loose pulse, no cycle read'
+    source: analysis
+    checked: false
+  - id: form-rollins-2
+    kind: free
+    start: 281.0
+    name: Rollins on the 8-bar chorus, about 9.7 s a pass (grid not set)
+    source: analysis
+    checked: false
+  - id: form-roach
+    kind: free
+    start: 347.5
+    name: 'Roach alone: no cycle read'
+    source: analysis
+    checked: false
+  - id: form-rollins-3
+    kind: free
+    start: 433.0
+    name: Rollins back with the trio (grid not set)
+    source: analysis
+    checked: false
+  - id: form-theme-out
+    kind: chorus
+    start: 453.35
+    anchor: 453.35
+    anchorBy: repeat
+    name: Part I theme twice more
+    key: G major (Borgo 2004, p. 11)
+    bars: 8
+    rows:
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 453.35
+    - 454.65
+    - 455.95
+    - 457.25
+    - 458.55
+    - 459.85
+    - 461.15
+    - 462.45
+    - 463.75
+    - 465.05
+    - 466.35
+    - 467.65
+    - 468.95
+    - 470.25
+    - 471.55
+    - 472.85
+    source: analysis
+    checked: false
+  - id: form-interlude
+    kind: free
+    start: 476.2
+    name: 'Interlude: a minor waltz theme of 8 + 8 + 8 bars, twice around a vamp (Hadlock 1959, p. 10); melody at 484.0 and
+      508.7 s; no grid (3/4 or 6/8 disputed)'
+    source: analysis
+    checked: false
+  - id: form-interlude-cadenza
+    kind: rubato
+    start: 532.0
+    name: Rollins's closing line, out of time (Borgo 2004, p. 10)
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-ballad
+    kind: chorus
+    start: 541.2
+    anchor: 541.2
+    anchorBy: repeat
+    name: 'Ballad: 8-bar theme, Rollins''s first four choruses (Hadlock 1959, p. 10)'
+    key: A♭ major (Borgo 2004, p. 11)
+    bars: 8
+    perRow: 4
+    beatsPerBar: 4
+    barTimes:
+    - 541.2
+    - 544.81
+    - 548.42
+    - 552.03
+    - 555.63
+    - 559.24
+    - 562.85
+    - 566.46
+    - 570.07
+    - 573.68
+    - 577.28
+    - 580.89
+    - 584.5
+    - 588.11
+    - 591.72
+    - 595.33
+    - 598.93
+    - 602.54
+    - 606.15
+    - 609.76
+    - 613.37
+    - 616.98
+    - 620.59
+    - 624.19
+    - 627.8
+    - 631.41
+    - 635.02
+    - 638.63
+    - 642.24
+    - 645.84
+    - 649.45
+    - 653.06
+    source: analysis
+    checked: false
+  - id: form-ballad-duo
+    kind: chorus
+    start: 656.67
+    anchor: 656.67
+    anchorBy: repeat
+    name: Ballad chorus under Pettiford, then Pettiford and Roach (four choruses)
+    key: A♭ major (Borgo 2004, p. 11)
+    bars: 8
+    perRow: 4
+    beatsPerBar: 4
+    barTimes:
+    - 656.67
+    - 660.37
+    - 664.07
+    - 667.77
+    - 671.47
+    - 675.17
+    - 678.87
+    - 682.57
+    - 686.27
+    - 689.98
+    - 693.68
+    - 697.38
+    - 701.08
+    - 704.78
+    - 708.48
+    - 712.18
+    - 715.88
+    - 719.58
+    - 723.28
+    - 726.98
+    - 730.68
+    - 734.38
+    - 738.08
+    - 741.78
+    - 745.49
+    - 749.19
+    - 752.89
+    - 756.59
+    - 760.29
+    - 763.99
+    - 767.69
+    - 771.39
+    source: analysis
+    checked: false
+  - id: form-ballad-2
+    kind: chorus
+    start: 775.09
+    anchor: 775.09
+    anchorBy: repeat
+    name: 'Ballad: Rollins''s last four choruses, a little slower'
+    key: A♭ major (Borgo 2004, p. 11)
+    bars: 8
+    perRow: 4
+    beatsPerBar: 4
+    barTimes:
+    - 775.09
+    - 778.97
+    - 782.84
+    - 786.72
+    - 790.59
+    - 794.47
+    - 798.34
+    - 802.22
+    - 806.09
+    - 809.97
+    - 813.84
+    - 817.72
+    - 821.59
+    - 825.47
+    - 829.34
+    - 833.22
+    - 837.09
+    - 840.97
+    - 844.84
+    - 848.72
+    - 852.59
+    - 856.47
+    - 860.34
+    - 864.22
+    - 868.09
+    - 871.97
+    - 875.84
+    - 879.72
+    - 883.59
+    - 887.47
+    - 891.34
+    source: analysis
+    checked: false
+  - id: form-ballad-end
+    kind: rubato
+    start: 894.0
+    name: 'Rollins alone: the last two bars, out of time (Hadlock 1959, p. 11)'
+    source: analysis
+    checked: false
+  - id: form-interlude-2
+    kind: free
+    start: 912.66
+    name: 'Interlude again: melody at 920.4 and 945.1 s; no grid (3/4 or 6/8 disputed)'
+    source: analysis
+    checked: false
+  - id: form-interlude-2-cadenza
+    kind: rubato
+    start: 966.0
+    name: Rollins's closing line again, out of time
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-finale
+    kind: chorus
+    start: 978.5
+    anchor: 978.5
+    anchorBy: repeat
+    name: 'Finale: 16-bar theme, twice (Hadlock 1959, p. 11)'
+    key: B♭ major (Borgo 2004, p. 11)
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 978.5
+    - 979.28
+    - 980.05
+    - 980.83
+    - 981.61
+    - 982.39
+    - 983.16
+    - 983.94
+    - 984.72
+    - 985.5
+    - 986.27
+    - 987.05
+    - 987.83
+    - 988.61
+    - 989.38
+    - 990.16
+    - 990.94
+    - 991.72
+    - 992.5
+    - 993.27
+    - 994.05
+    - 994.83
+    - 995.61
+    - 996.38
+    - 997.16
+    - 997.94
+    - 998.72
+    - 999.49
+    - 1000.27
+    - 1001.05
+    - 1001.83
+    - 1002.6
+    source: analysis
+    checked: false
+  - id: form-finale-free
+    kind: free
+    start: 1003.38
+    name: Semi-free blowing on the 16-bar frame, about 12.4 s a pass (Hadlock hears no bar lines); grid not set
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-bass-drums
+    kind: free
+    start: 1088.0
+    name: Pettiford and Roach take turns (grid not set)
+    source: analysis
+    checked: false
+  - id: form-finale-out
+    kind: chorus
+    start: 1136.58
+    anchor: 1136.58
+    anchorBy: repeat
+    name: Finale theme twice more
+    key: B♭ major (Borgo 2004, p. 11)
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 1136.58
+    - 1137.38
+    - 1138.17
+    - 1138.96
+    - 1139.76
+    - 1140.55
+    - 1141.35
+    - 1142.14
+    - 1142.94
+    - 1143.73
+    - 1144.53
+    - 1145.33
+    - 1146.12
+    - 1146.91
+    - 1147.71
+    - 1148.5
+    - 1149.3
+    - 1150.1
+    - 1150.89
+    - 1151.68
+    - 1152.48
+    - 1153.27
+    - 1154.07
+    - 1154.87
+    - 1155.66
+    - 1156.45
+    - 1157.25
+    - 1158.05
+    - 1158.84
+    - 1159.63
+    - 1160.43
+    - 1161.22
+    source: analysis
+    checked: false
+  - id: form-ending
+    kind: rubato
+    start: 1162.9
+    name: Slow last phrase of the opening theme (Golson 1959, p. 36; Borgo 2004, p. 11)
+    source: analysis
+    checked: false
+  sections:
+  - id: s-theme
+    start: 0.0
+    label: Theme, Part I
+    kind: head
+  - id: s-rollins
+    start: 32.3
+    label: Rollins
+    kind: sax
+  - id: s-pettiford
+    start: 203.5
+    label: Pettiford alone
+    kind: bass
+  - id: s-rollins-2
+    start: 281.0
+    label: Rollins again
+    kind: sax
+  - id: s-roach
+    start: 347.5
+    label: Roach alone
+    kind: drums
+  - id: s-rollins-3
+    start: 433.0
+    label: Rollins again
+    kind: sax
+  - id: s-theme-out
+    start: 453.35
+    label: Theme, Part I
+    kind: head
+  - id: s-interlude
+    start: 476.2
+    label: Waltz interlude
+    kind: head
+  - id: s-ballad
+    start: 541.2
+    label: 'Ballad: Rollins'
+    kind: sax
+  - id: s-pettiford-2
+    start: 656.67
+    label: Pettiford alone
+    kind: bass
+  - id: s-duo
+    start: 715.4
+    label: Roach with Pettiford
+    kind: drums
+  - id: s-ballad-2
+    start: 775.09
+    label: 'Ballad: Rollins again'
+    kind: sax
+  - id: s-ballad-end
+    start: 894.0
+    label: Rollins alone
+    kind: sax
+  - id: s-interlude-2
+    start: 912.66
+    label: Waltz interlude again
+    kind: head
+  - id: s-finale
+    start: 978.5
+    label: Finale theme
+    kind: head
+  - id: s-finale-solo
+    start: 1003.38
+    label: Rollins, with drum breaks
+    kind: sax
+    approx: true
+  - id: s-bass-drums
+    start: 1088.0
+    label: Pettiford and Roach
+    kind: bass
+  - id: s-finale-out
+    start: 1136.58
+    label: Finale theme
+    kind: head
+  - id: s-ending
+    start: 1162.9
+    label: Slow last phrase
+    kind: head
+  notes:
+  - id: four-bars-then-pedal
+    t: 1.0
+    title: Four bars, then a pedal
+    concepts:
+    - head
+    - pedal-point
+    - chorus
+    text: How is the theme built? Four bars of melody, then four bars over a held bass G, Pettiford's pedal point (Hadlock
+      1959, p. 10). Between the pedal stretches the bass walks and slips briefly to a distant key (Borgo 2004, p. 10). The
+      eight-bar shape comes three times, about ten seconds a pass.
+    source: literature
+    checked: false
+  - id: tune-slips-a-bar
+    t: 82.05
+    title: The tune slips one bar
+    concepts:
+    - changes
+    - chorus
+    text: Where are the chord changes now? From his sixth chorus, at about 0:52, Rollins plays each change a bar or more early,
+      so his line runs a bar ahead of the bass (Hadlock 1959, p. 10). Harrison hears the same shift in this movement (Harrison
+      1960). Hadlock hears it last through most of the movement (Hadlock 1959, p. 10).
+    source: literature
+    checked: false
+    approx: true
+  - id: pettiford-alone
+    t: 203.5
+    title: Pettiford alone, the beat loosens
+    concepts:
+    - pulse
+    - rhythm-section
+    text: Who keeps the time now? From 3:24 to 4:41 Pettiford solos, and the drums lane stays dark. The pulse reading stays
+      below 0.4 in most rows, so the beat loosens. Hadlock hears this bass solo halt the movement's momentum (Hadlock 1959,
+      p. 10).
+    source: analysis
+    checked: false
+  - id: back-to-first-order
+    t: 281.0
+    title: Back to the first order
+    concepts:
+    - changes
+    - chorus
+    text: What does Rollins come back with? After the bass solo, Hadlock hears the saxophone return to the strict order of
+      the first chorus (Hadlock 1959, p. 10). Bass and drums are back with him from 4:41. The eight-bar cycle now runs a little
+      faster, just under ten seconds a pass.
+    source: literature
+    checked: false
+  - id: roach-alone
+    t: 347.5
+    title: Roach alone for 85 seconds
+    concepts:
+    - melodic-drumming
+    - pulse
+    text: 'Who is left at 5:48? Only Roach: for about 85 seconds the drums lane leads, and the horn and bass lanes stay near
+      zero. The pulse reading stays below 0.35 for most of it, so the beat is hard to track.'
+    source: analysis
+    checked: false
+  - id: waltz-between-parts
+    t: 476.2
+    title: A waltz between the parts
+    concepts:
+    - interlude
+    - jazz-waltz
+    - suite
+    text: How many beats to the bar now? After a stop at 7:54, the trio plays a minor theme with no solos (Golson 1959, p.
+      36; Borgo 2004, p. 10). Its melody starts at 8:04 and again at 8:29. Golson and Borgo hear 6/8, Hadlock a waltz, and
+      the beat tracker counts three quick beats in each bar of under a second (Hadlock 1959, p. 10).
+    source: analysis
+    checked: false
+  - id: ballad-bass-and-horn
+    t: 541.2
+    title: A ballad on bass and horn
+    concepts:
+    - ballad
+    - rhythm-section
+    text: Who keeps the slow beat? From 9:01 Rollins plays the ballad, Pettiford's bass joins at about 9:15, and the drums
+      lane stays low for almost two minutes. Each eight-bar chorus takes about 29 seconds, and Rollins plays four before he
+      stops. Hadlock counts eight choruses for Rollins in this part, so four more come later (Hadlock 1959, p. 10).
+    source: analysis
+    checked: false
+  - id: bass-then-drums
+    t: 656.67
+    title: Bass first, then drums join
+    concepts:
+    - rhythm-section
+    - melodic-drumming
+    text: Who plays when the horn stops at 10:57? Pettiford, alone for two choruses, still on the ballad's eight-bar cycle.
+      Golson hears Roach solo along with Pettiford in this ballad (Golson 1959, p. 36), and Farmer calls the first part of
+      that solo almost a duet for bass and drums (Farmer 1958, p. 37). The drums lane is faint here and reads clearly active
+      only from about 12:44.
+    source: analysis
+    checked: false
+  - id: doubling-up-slower
+    t: 775.09
+    title: Doubling up on a slower ballad
+    concepts:
+    - ballad
+    - double-time
+    text: Is the ballad still at the same speed? Rollins comes back at 12:55, but each eight-bar pass now takes about 31 seconds,
+      not 29. Farmer hears him keep the slow pattern in mind even when he doubles up (Farmer 1958, p. 37).
+    source: analysis
+    checked: false
+  - id: opening-theme-slowed
+    t: 894.0
+    title: The opening theme, slowed down
+    concepts:
+    - thematic-improvisation
+    - cadenza
+    text: What does Rollins play when the bass and drums stop at 14:54? He plays alone, out of time. Hadlock hears the last
+      two bars of this part restate bars 3 and 4 of the opening theme, fitted to the slow mood (Hadlock 1959, p. 11). Borgo
+      also hears the main theme quoted at the ballad's end (Borgo 2004, p. 10).
+    source: literature
+    checked: false
+  - id: free-phrases-fixed-frame
+    t: 978.5
+    title: Free phrases in a fixed frame
+    concepts:
+    - chorus
+    - break
+    - pulse
+    text: What holds the fast last part together? A sixteen-bar theme in B-flat, about twelve seconds a pass (Hadlock 1959,
+      p. 11; Borgo 2004, p. 11). From its third chorus, Hadlock hears almost no bar lines or fixed phrase lengths (Hadlock
+      1959, p. 11). Yet from 16:40 to about 17:45 a short drum burst ends each pass, so the frame still counts.
+    source: analysis
+    checked: false
+  - id: bass-drums-turns
+    t: 1088.0
+    title: Bass and drums take turns
+    concepts:
+    - trading
+    - rhythm-section
+    text: 'Where is the horn at 18:08? Rollins drops out, and the bass and drums take turns: about eight seconds of bass,
+      then a few seconds of drums, several times. Rollins and the theme come back at 18:57. Williams hears this part as a
+      vehicle for fours with Roach and a good Pettiford solo (Williams 1958, p. 43).'
+    source: analysis
+    checked: false
+  - id: opening-phrase-slow
+    t: 1162.9
+    title: The opening phrase, slow
+    concepts:
+    - coda
+    - head
+    text: How does the suite end? After the fast theme returns twice, the trio slows down at about 19:23 for one last phrase.
+      Golson hears two bars of a folk theme at a much slower tempo (Golson 1959, p. 36). Borgo hears the closing phrase of
+      the opening melody and a decisive cadence (Borgo 2004, p. 11).
+    source: literature
+    checked: false
+    approx: true

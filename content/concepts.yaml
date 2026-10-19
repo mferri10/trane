@@ -1391,3 +1391,80 @@
     start: 60.0
     end: 120.0
     label: 'Spirits Rejoice: La Marseillaise in harmony'
+
+- id: doubling
+  name: Doubling
+  tier: term
+  aliases:
+  - doubling
+  - doubles on
+  - doubled on
+  short: A horn player switching to a second instrument, such as alto to flute, within a set or a piece.
+
+- id: language-types
+  name: Language types
+  tier: term
+  aliases:
+  - language types
+  - language type
+  short: Braxton's names for the kinds of material a solo piece keeps to, such as long sounds, trills, staccato lines or multiphonics
+    (Wooley n.d.).
+
+- id: suite
+  name: The jazz suite
+  tier: concept
+  aliases:
+  - suite
+  - suites
+  short: A long piece in several contrasting parts, played as one, with themes and tempos that change from part to part.
+  body: 'A suite joins several parts into one performance: a fast part, a waltz, a ballad, a fast close. In jazz the parts
+    are often short themes with room for solos. What holds the parts together is the composer''s choice: a shared figure,
+    a passage that links them, or a theme that comes back at the end. In Freedom Suite, a waltz interlude links three main
+    parts, and the opening phrase closes the whole (Borgo 2004, pp. 10–11).'
+  listen: 'Listen for the joins: where one part stops, what links it to the next, and what comes back from the first part
+    later.'
+  clip:
+    album: freedom-suite
+    track: the-freedom-suite
+    start: 470.0
+    end: 545.0
+    label: Part I ends, and the waltz interlude links it to the ballad
+
+- id: pianoless
+  name: Pianoless group
+  tier: term
+  aliases:
+  - pianoless
+  - piano-less
+  - pianoless trio
+  short: A jazz band with no piano or guitar, so no instrument plays the chords. The horn and the bass outline the harmony
+    between them.
+
+- id: work-song
+  name: work song
+  tier: term
+  aliases:
+  - work song
+  - work songs
+  short: A song sung to the rhythm of hard labour, one stroke of the work to each beat or bar. Driva' Man is one (Monson 2007,
+    p. 176).
+
+- id: rimshot
+  name: rimshot
+  tier: term
+  aliases:
+  - rimshot
+  - rim shot
+  - rimshots
+  short: A drum stroke that hits the head and the metal rim at the same time. It gives a hard, loud crack.
+
+- id: tone-cluster
+  name: Tone cluster
+  tier: term
+  aliases:
+  - tone cluster
+  - tone clusters
+  - cluster chords
+  - clusters
+  short: A chord of notes that lie next to each other on the keyboard, struck together, so it sounds as a block of sound more
+    than a chord.

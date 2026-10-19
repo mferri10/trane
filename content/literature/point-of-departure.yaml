@@ -1,0 +1,246 @@
+# Excerpts about Andrew Hill's Point of Departure. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-19 (trane-a38).
+
+- id: pod-hentoff-freer
+  source: mosaic-nd-hill
+  quote: Because of Tony Williams being on the date, I was certainly freer rhythmically. And the way I set up the tunes, it
+    was more possible for the jazz musicians to get away from chord patterns and to work around tonal centers. So harmonically
+    too, the set is freer.
+  why: 'Hill''s own plan: a freer drummer and tonal centers in place of chord changes.'
+
+- id: pod-hentoff-difference
+  source: mosaic-nd-hill
+  quote: I also selected them because I think they feel as I do that there’s no point in being different for the sake of being
+    different. Difference has to come out of musical reasons; and also, anything ‘new’ has to evolve out of the old.
+  why: 'Hill puts the inside/outside balance in his own words: the new grows out of the old.'
+
+- id: pod-hentoff-davis
+  source: mosaic-nd-hill
+  quote: But Richard, he can do anything you demand of him. He has a lot of technique, but his technique does not overpower
+    his imagination. So what I often do with him is to write out what amounts to a piano part and let him pick the notes he
+    wants to use.
+  why: 'Davis gets a written piano part and chooses his own notes: listen for him as a second keyboard.'
+
+- id: pod-welding-dolphy
+  source: downbeat-1965-0812
+  page: p. 26
+  quote: It is Dolphy who utterly dominates this music, playing with searing force every time he solos. And he appears often,
+    leaving his vigorous, highly personal emotionalism on everything he touches.
+  why: The 1965 Down Beat review heard Dolphy, not Hill, as the center of the record.
+
+- id: pod-welding-ordered
+  source: downbeat-1965-0812
+  page: p. 26
+  quote: It has worked beautifully, for the music that has resulted is a very intriguing blend of the ordered and the free.
+    Hill's ensemble writing has a kind of rangy openness that suggests it was written for this group of musicians and no other.
+  why: 'A 1965 reviewer names the inside/outside mix: the ordered and the free.'
+
+- id: pod-welding-refuge
+  source: downbeat-1965-0812
+  quote: on this latter of which he also has a spearing, cry-filled alto statement and a brief flute interpolation that leads
+    directly into Dorham's spare, reflective trumpet solo.
+  why: On Refuge, Dolphy's alto hands over to Dorham through a short flute passage.
+  track: refuge
+
+- id: pod-welding-williams
+  source: downbeat-1965-0812
+  quote: Williams is an ever-felt presence, prodding, driving, pushing, setting up flurries and calls to arms, responding,
+    animating, and sustaining this set's generally high level of invention with his forceful, imaginative drumming. And, too,
+    bassist Davis could not be more perfectly suited to this music.
+  why: In 1965 Williams was heard as a soloist's partner, never a quiet timekeeper.
+
+- id: pod-penguin-refuge
+  source: cook-2008-penguin
+  page: p. 702
+  quote: Hill’s solo, like that on the long previous track, ‘Refuge’, is constructed out of literally dozens of subtle shifts
+    in the time-signature, most of them too subliminal to be strictly counted. Typically, Hill is prepared to hold the basic
+    beat himself and to allow Williams to range very freely.
+  why: 'Hill keeps the beat himself so Williams can roam: a reversal of the usual piano-drums roles.'
+  track: refuge
+
+- id: pod-litweiler-refuge
+  source: litweiler-1984-freedom
+  page: p. 76
+  quote: though the soloists in Hill’s Point of Departure receive less solo space than Dolphy was accustomed to, he gets off
+    a freewheeling alto solo in “Refuge,” with no chord changes to deter him.
+  why: 'Dolphy''s Refuge solo runs without chord changes: the tune''s form does not bind him.'
+  track: refuge
+  t: 177.5
+
+- id: pod-kelley-pulse
+  source: kelley-1999-bmrj
+  page: p. 162
+  quote: Indeed, because Davis and Williams are not concerned with sustaining the pulse or keeping steady tempos, rhythmically
+    they bring the same energy and freedom they had brought to Dolphy's Out to Lunch session
+  why: 'Links the rhythm section here to Out to Lunch!: neither keeps a steady pulse.'
+
+- id: pod-kelley-tonalcenter
+  source: kelley-1999-bmrj
+  page: p. 161
+  quote: moving away from chord progressions, he began composing works based on a single tonal center around which musicians
+    could remain or leave.
+  why: 'Inside/outside as a composer''s device: a center the soloist may stay on or leave.'
+
+- id: pod-gioia-inside
+  source: gioia-2011-history
+  page: p. 297
+  quote: At the time, his music was too “inside” to be embraced by the avant-garde, but too “difficult” to appeal to most
+    soul jazz and hard-bop fans.
+  why: 'Gioia on why Hill fell between camps: too inside for one, too outside for the other.'
+
+- id: pod-adler-refuge
+  source: jazztimes-2024-hill
+  quote: In “Refuge,” at the end of the form, an oddly placed counter-rhythm (articulated mainly by Richard Davis) interrupts
+    the tune’s brisk 6/8.
+  why: 'A checkable moment: at each end of the Refuge form, Davis breaks the 6/8 with a counter-rhythm.'
+  track: refuge
+  t: 24.0
+
+- id: pod-blumenthal-signposts
+  source: jazztimes-2024-hill
+  quote: Blumenthal aptly describes Hill’s approach as “a way of opening up jazz through an exploration of complex chorus
+    structures rather than the obliteration of formal signposts.”
+  why: Hill opens jazz up by complicating the chorus form, not by throwing it away.
+
+- id: pod-hill-refugephrase
+  source: panken-2011-hill
+  quote: 'TP: I commented that within “Refuge” that you’re constantly changing the rhythmic backing of each phrase, and this
+    was something Charlie Parker would do this in his solos. AH: And I was saying I was surprised you knew that! It’s really
+    evident when you’re dealing with a music that’s really built off the rhythm, not the tonic dominant harmony'
+  why: Hill confirms that each Refuge phrase gets a different rhythmic backing, an idea from Parker.
+  track: refuge
+
+- id: pod-hill-tony
+  source: panken-2011-hill
+  quote: 'AH: No, actually Tony surprised me and gave me a little more than I was looking for — which I enjoyed. Because you
+    really couldn’t hear his whole style with Miles Davis, even though it was a great group, but it still didn’t cover all
+    the areas that Tony could go into.'
+  why: Hill did not write for Williams; the drummer brought more than the music asked.
+
+- id: pod-hill-intensity
+  source: panken-2011-hill
+  quote: But with me, he could go into calmer rhythms and deal with the music not in volume but in rhythmic intensity.
+  why: 'Hill on Williams here: intensity through rhythm, not loudness.'
+
+- id: pod-neff-refuge
+  source: vinyldistrict-2014-pointofdeparture
+  quote: “Refuge” begins the album with a collective melodic line before Hill commences his solo at the one minute mark. The
+    following 120 seconds are a magnificent excursion into the unexpected.
+  why: 'Gives the Refuge layout: theme, then Hill''s solo from about one minute.'
+  track: refuge
+  t: 60.0
+
+- id: pod-neff-inside
+  source: vinyldistrict-2014-pointofdeparture
+  quote: Indeed, it took numerous listens for it to sink in just how reliant upon traditional modern-jazz ideas “Refuge” actually
+    is. However, considering that Hill’s pieces always maintain at least a loose handle upon “inside” structure, the qualities
+    expressed via the opener are ultimately unsurprising.
+  why: Under its strangeness Refuge is a theme-solos-theme tune with an inside structure.
+  track: refuge
+
+- id: pod-schaal-refuge
+  source: fidelity-nd-pointofdeparture
+  quote: The opener “Refuge” is a challenging 12-bar theme that strays far from the blues. (Because of its triplet accompaniment,
+    it could also be heard as a 36-bar waltz).
+  why: 'Two ways to count the Refuge form: 12 bars, or 36 bars in three.'
+  track: refuge
+
+- id: pod-jurek-refuge
+  source: allmusic-nd-pointofdeparture
+  quote: Hill's solo is first and it cooks along in the upper middle register, almost all right hand ministrations, creating
+    with his left a virtual counterpoint for Davis and a skittering wash of notes for Williams.
+  why: In Hill's Refuge solo, the left hand plays against Davis and Williams.
+  track: refuge
+
+- id: pod-ratliff-insideoutside
+  source: nyt-2007-hill
+  quote: his work is an eloquent example of how jazz can combine traditional and original elements, notation and pure improvisation,
+    playing both outside and inside strict time and harmony.
+  why: The Times obituary sums up Hill as both inside and outside time and harmony.
+
+- id: pod-fordham-timeshifts
+  source: fordham-2007-hill
+  quote: Hill's Point of Departure (1964) brought awed reactions across the jazz scene, for its dazzling exploration of jolting
+    time-shifts and searing colours, and the eliciting of exceptional performances from stars such as Eric Dolphy, Joe Henderson
+    and Davis drummer Tony Williams.
+  why: 'The Guardian obituary names what struck listeners: the time-shifts.'
+
+- id: pod-iverson-direct
+  source: iverson-2022-shades
+  quote: Hill’s themes are usually direct, while his improvisations are indirect.
+  why: 'A pianist''s rule for hearing Hill: plain themes, oblique solos.'
+
+- id: pod-reyman-looseness
+  source: reyman-2011-hill
+  quote: His compositions often maintain form and make use of traditional chord symbols, but harmonic and rhythmic “looseness”
+    adds a degree of complexity and discontinuity
+  why: The form stays; looseness in harmony and rhythm pulls against it.
+
+- id: pod-cook-partnership
+  source: cook-2001-bluenotebook
+  page: p. 169
+  quote: Equally, Davis and the mercurial Williams make an exceptional partnership, the jittery accenting of the drummer offsetting
+    the similarly assertive virtuosity of the bassist. Hill took care to vary the solo sequences across the five compositions,
+    and he introduces shifts of pulse and harmony and little bursts of ensemble playing which keep the music restlessly on
+    the move.
+  why: 'Hill keeps the music moving: changing solo orders, shifts of pulse, short ensemble bursts.'
+
+- id: pod-cook-tension
+  source: cook-2001-bluenotebook
+  page: p. 169
+  quote: happiness is one thing the record scarcely projects. Tension and anxious apprehension are more appropriate descriptions.
+  why: 'Cook names the mood of the record: tension, not the happiness Hill recalled.'
+
+- id: pod-cook-familiar
+  source: cook-2001-bluenotebook
+  page: p. 168
+  quote: Point Of Departure, though, has remained the Hill album which is most familiar, mainly because of its all-star line-up
+    of horn soloists. Composition for composition, the record is no stronger than any of its brothers in the five-album sequence
+  why: The horn line-up, not stronger writing, made this the best-known of Hill's five 1963-64 albums.
+
+- id: pod-cook-darkest
+  source: cook-2001-bluenotebook
+  page: p. 167
+  quote: What Hill and Waldron share is an interest in the darkest sounds the piano can produce, and in pulses which don't
+    suggest either up-tempo swing or mid-tempo funk.
+  why: Listen for Hill's dark piano sound and a pulse that is neither swing nor funk.
+
+- id: pod-blumenthal-monk
+  source: blumenthal-2000-oxford
+  page: p. 471
+  quote: Andrew Hill pursued a more single-minded course, one that extended the harmonic richness of Monk in compositions
+    with more asymmetrical structures and improvisations where an expansive keyboard technique enhanced his polychordal and
+    polyrhythmic conception.
+  why: 'Hill builds on Monk: asymmetrical forms, stacked chords and layered rhythms.'
+
+- id: pod-reyman-hardbop
+  source: reyman-2011-hilldiss
+  page: p. 20
+  quote: These recordings contain many elements of the hard bop style, including a steady pulse, though the pulse is abstracted
+    through polyrhythm and open compositional forms.
+  why: On the 1960s Blue Notes the hard-bop pulse stays, but polyrhythm and open forms blur it.
+
+- id: pod-reyman-abandons
+  source: reyman-2011-hilldiss
+  page: p. 22
+  quote: Occasionally, Hill obscures or abandons the pulse, while the rest of the ensemble continues in tempo.
+  why: 'Hill can leave the beat while the band keeps it: listen for the two layers.'
+
+- id: pod-reyman-sidemen
+  source: reyman-2011-hilldiss
+  page: p. 21
+  quote: as Hill was not an autocratic band-leader, these sidemen were allowed to creatively and collectively realize his
+    compositions.
+  why: Hill shares the form with his players; he does not dictate how they realize it.
+
+- id: pod-reyman-creative
+  source: reyman-2011-hilldiss
+  page: p. 25
+  quote: he expected his sidemen to take a “creative approach” to delineating harmonies and the pulse
+  why: The players, not the chart alone, decide how the harmony and the beat are stated.
+
+- id: pod-reyman-cuscuna
+  source: reyman-2011-hilldiss
+  page: p. 22
+  quote: His music was avant garde in the strictest sense of the term, but it was anything but free form.
+  why: 'Michael Cuscuna, quoted by Reyman: Hill was new, but never formless.'

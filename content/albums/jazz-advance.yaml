@@ -1,0 +1,654 @@
+title: Jazz Advance
+artist: Cecil Taylor
+year: 1956
+dir: Cecil_Taylor_Quartet__1956__Jazz_Advance
+status: draft
+blurb: Cecil Taylor's first LP (Kelley 2009, p. 228), opening with a Bemsha Swing (Gioia 2012) where a staid bass and drums
+  keep the chord changes under Taylor's piano, free jazz and a bebop take on the blues at once (Block 1997, pp. 226, 231).
+personnel:
+- Cecil Taylor — piano
+- Steve Lacy — soprano saxophone (Charge 'Em Blues, Song; not on Bemsha Swing)
+- Buell Neidlinger — bass (not on You'd Be So Nice to Come Home To)
+- Dennis Charles — drums (not on You'd Be So Nice to Come Home To)
+recorded: 14 September 1956 · a room built for chamber music, engineer Stephen Fassett, Boston · Transition TRLP 19, issued
+  1957 (jazzdisco.org n.d.; Wikipedia n.d.; Spellman 1966, pp. 66–67; Discogs n.d.)
+intro: |
+  Taylor recorded his first LP in Boston on 14 September 1956 (jazzdisco.org n.d.; Gioia 2012; Kelley 2009, p. 228). Before the date, the band rehearsed for six or seven weeks in Steve Lacy's loft (Spellman 1966, p. 66). Neidlinger remembered a room built to record string quartets: the sound was fed back into the room on loudspeakers and taped (p. 66).
+
+  Lacy plays on two tracks only, and Bemsha Swing, by Monk and Denzil Best, is a trio (jazzdisco.org n.d.; Wikipedia n.d.). Block counts an eight-bar introduction, the sixteen-bar theme and eighteen choruses of variation, and hears free jazz and a bebop take on the blues at once (Block 1997, pp. 220, 231).
+
+  On Bemsha Swing, listen for two layers: the bass and drums keep Monk's form, and the piano pulls away from it (Hein 2023).
+tracks:
+- title: Bemsha Swing
+  id: bemsha-swing
+  file: 01 - Bemsha Swing.mp3
+  duration: 447.1
+  summary: Monk's sixteen-bar tune, then eighteen choruses in which Taylor's clusters leave its chords behind while the bass
+    and drums keep its form under him (Block 1997, pp. 219–220; Hein 2023).
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 0.5
+    anchorBy: downbeat
+    name: Introduction (8 bars)
+    key: C major
+    bars: 8
+    rows:
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-theme
+    kind: chorus
+    start: 12.84
+    anchor: 12.84
+    anchorBy: downbeat
+    name: 'Bemsha Swing: the theme, 16 bars AABA (4-bar phrases)'
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c2
+    kind: chorus
+    start: 37.2
+    anchor: 37.2
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 2 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c3
+    kind: chorus
+    start: 62.16
+    anchor: 62.16
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 3 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c4
+    kind: chorus
+    start: 86.62
+    anchor: 86.62
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 4 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 86.62
+    - 88.14
+    - 89.66
+    - 91.14
+    - 92.64
+    - 94.16
+    - 95.66
+    - 97.14
+    - 98.64
+    - 100.16
+    - 101.68
+    - 103.18
+    - 104.66
+    - 106.18
+    - 107.7
+    - 109.16
+    source: analysis
+    checked: false
+  - id: form-c5
+    kind: chorus
+    start: 110.62
+    anchor: 110.62
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 5 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 110.62
+    - 112.12
+    - 113.6
+    - 115.08
+    - 116.58
+    - 118.06
+    - 119.56
+    - 121.02
+    - 122.48
+    - 123.94
+    - 125.4
+    - 126.86
+    - 128.32
+    - 129.76
+    - 131.22
+    - 132.64
+    source: analysis
+    checked: false
+    approx: true
+  - id: form-c6
+    kind: chorus
+    start: 134.08
+    anchor: 134.08
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 6 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 134.08
+    - 135.52
+    - 136.98
+    - 138.44
+    - 139.92
+    - 141.38
+    - 142.84
+    - 144.32
+    - 145.76
+    - 147.22
+    - 148.68
+    - 150.14
+    - 151.6
+    - 153.04
+    - 154.5
+    - 155.96
+    source: analysis
+    checked: false
+  - id: form-c7
+    kind: chorus
+    start: 157.4
+    anchor: 157.4
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 7 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 157.4
+    - 158.84
+    - 160.3
+    - 161.74
+    - 163.2
+    - 164.64
+    - 166.08
+    - 167.52
+    - 168.94
+    - 170.36
+    - 171.78
+    - 173.18
+    - 174.58
+    - 176.0
+    - 177.42
+    - 178.86
+    source: analysis
+    checked: false
+  - id: form-c8
+    kind: chorus
+    start: 180.3
+    anchor: 180.3
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 8 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c9
+    kind: chorus
+    start: 203.12
+    anchor: 203.12
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 9 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c10
+    kind: chorus
+    start: 225.3
+    anchor: 225.3
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 10 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 225.3
+    - 226.64
+    - 228.0
+    - 229.34
+    - 230.68
+    - 232.02
+    - 233.34
+    - 234.68
+    - 235.98
+    - 237.32
+    - 238.7
+    - 240.06
+    - 241.44
+    - 242.82
+    - 244.22
+    - 245.58
+    source: analysis
+    checked: false
+  - id: form-c11
+    kind: chorus
+    start: 246.94
+    anchor: 246.94
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 11 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 246.94
+    - 248.32
+    - 249.68
+    - 251.08
+    - 252.46
+    - 253.86
+    - 255.24
+    - 256.64
+    - 258.0
+    - 259.36
+    - 260.7
+    - 262.08
+    - 263.46
+    - 264.82
+    - 266.2
+    - 267.58
+    source: analysis
+    checked: false
+  - id: form-c12
+    kind: chorus
+    start: 268.96
+    anchor: 268.96
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 12 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c13
+    kind: chorus
+    start: 290.6
+    anchor: 290.6
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 13 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c14
+    kind: chorus
+    start: 312.08
+    anchor: 312.08
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 14 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 312.08
+    - 313.44
+    - 314.78
+    - 316.14
+    - 317.48
+    - 318.82
+    - 320.18
+    - 321.5
+    - 322.82
+    - 324.16
+    - 325.5
+    - 326.82
+    - 328.16
+    - 329.5
+    - 330.82
+    - 332.12
+    source: analysis
+    checked: false
+  - id: form-c15
+    kind: chorus
+    start: 333.46
+    anchor: 333.46
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 15 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 333.46
+    - 334.78
+    - 336.12
+    - 337.46
+    - 338.8
+    - 340.12
+    - 341.44
+    - 342.76
+    - 344.08
+    - 345.36
+    - 346.68
+    - 347.96
+    - 349.28
+    - 350.56
+    - 351.84
+    - 353.14
+    source: analysis
+    checked: false
+  - id: form-c16
+    kind: chorus
+    start: 354.44
+    anchor: 354.44
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 16 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c17
+    kind: chorus
+    start: 375.58
+    anchor: 375.58
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 17 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 375.58
+    - 376.9
+    - 378.22
+    - 379.52
+    - 380.84
+    - 382.16
+    - 383.46
+    - 384.8
+    - 386.14
+    - 387.48
+    - 388.84
+    - 390.16
+    - 391.48
+    - 392.8
+    - 394.14
+    - 395.46
+    source: analysis
+    checked: false
+  - id: form-c18
+    kind: chorus
+    start: 396.76
+    anchor: 396.76
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 18 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-c19
+    kind: chorus
+    start: 417.84
+    anchor: 417.84
+    anchorBy: downbeat
+    name: Taylor's variation, chorus 19 of 19
+    key: C major
+    bars: 16
+    rows:
+    - 4
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    source: analysis
+    checked: false
+  - id: form-end
+    kind: free
+    start: 439.36
+    name: The last chord rings out
+    approx: true
+    source: analysis
+    checked: false
+  sections:
+  - id: s-intro
+    start: 0.0
+    label: 'Introduction: drums, then piano and bass'
+    kind: head
+  - id: s-theme
+    start: 12.84
+    label: Monk's theme, 16 bars
+    kind: head
+  - id: s-variations
+    start: 37.2
+    label: Taylor's variations begin
+    kind: piano
+  - id: s-chorus10
+    start: 225.3
+    label: 'Chorus 10: clusters, ostinato, a blues line'
+    kind: piano
+  - id: s-peak
+    start: 354.44
+    label: 'Chorus 16: the loudest clusters'
+    kind: piano
+  - id: s-soft
+    start: 373.0
+    label: Everything drops back
+    kind: piano
+    approx: true
+  - id: s-build
+    start: 390.0
+    label: The band builds again
+    kind: piano
+    approx: true
+  - id: s-last
+    start: 417.84
+    label: Chorus 19 and the last chord
+    kind: piano
+  notes:
+  - id: drums-then-piano
+    t: 0.5
+    title: The drums start, then piano
+    concepts:
+    - introduction
+    - piano-trio
+    - rhythm-section
+    text: 'Who starts the track? The drums play from the first beat, and the piano comes in about three seconds later. Block
+      counts an eight-bar introduction before Monk''s theme (Block 1997, p. 220). There is no horn here: Lacy plays on two
+      other tracks of the record (jazzdisco.org n.d.; Wikipedia n.d.).'
+    source: literature
+    checked: false
+  - id: monk-theme
+    t: 12.84
+    title: Monk's tune, played straight
+    concepts:
+    - head
+    - aaba
+    - tonal-centre
+    text: Where is the tune? Taylor plays Monk's sixteen-bar theme in four phrases of four bars, in C major (Block 1997, pp.
+      208, 220). The third phrase is the first one moved to F, the subdominant (p. 208; Hein 2023). Fordham hears a drummer
+      who swings and a theme that sounds like Monk's quirky bebop (Fordham 2010).
+    source: literature
+    checked: false
+  - id: no-changes
+    t: 37.2
+    title: The chords drop away
+    concepts:
+    - through-composed
+    - tonal-centre
+    - changes
+    text: 'What does Taylor improvise on? Not on the tune''s chords: he keeps C major, the blues form and the feeling (Block
+      1997, p. 219). Block hears one continuous variation over eighteen more choruses, with a new texture often every eight
+      bars (p. 220). Fordham hears regular variations at first, then a stranger mind at work as the solo goes on (Fordham
+      2010).'
+    source: literature
+    checked: false
+  - id: band-speeds-up
+    t: 118.0
+    title: The band speeds up
+    concepts:
+    - tempo-drift
+    - pulse
+    text: Does the tempo hold? The beat tracker reads 150 to 158 beats per minute in the first two minutes, 167 from about
+      here, and 176 to 188 after about 4:00. A chorus that lasts about 24 seconds at the start lasts about 21 near the end.
+      Block hears Taylor bend the tempo against a bass and drums that keep a constant pulse (Block 1997, p. 208).
+    source: analysis
+    checked: false
+    approx: true
+  - id: chorus-ten
+    t: 225.3
+    title: Clusters, then a blues line
+    concepts:
+    - tone-cluster
+    - tonal-centre
+    - blues
+    text: What is left of Monk's tune inside a cluster? In this tenth chorus Taylor moves from clusters to a two-part ostinato,
+      then to a blues melody, then back to clusters (Block 1997, p. 221). The top and bottom notes of the opening clusters
+      still circle C and G, the key points of Monk's melody (p. 221).
+    source: literature
+    checked: false
+  - id: bass-walks
+    t: 237.0
+    title: The bass walks underneath
+    concepts:
+    - walking-bass
+    - rhythm-section
+    - changes
+    text: 'What is the bass doing under all this? Babin transcribes the piano and bass from 3:57: Neidlinger walks and outlines
+      the chords, like any competent bassist of 1956 (Babin 2021, pp. 52–53). In the first two bars, his off-beats line up
+      with the walking line: he plays with the bass (p. 53). Block warns that the bass is hard to hear on this recording (Block
+      1997, p. 207).'
+    source: literature
+    checked: false
+  - id: loudest-clusters
+    t: 354.44
+    title: The loudest clusters
+    concepts:
+    - tone-cluster
+    - dynamics
+    - pedal-point
+    text: Where is the peak? The track is at its loudest here, and the piano has filled more of the sound since about 5:45.
+      Block hears this sixteenth chorus open with rhythms in clusters, then punctuated chords over a left-hand trill (Block
+      1997, p. 222). The clusters centre on C, and in one bar Taylor holds C as a pedal point (p. 222).
+    source: literature
+    checked: false
+  - id: soft-after-peak
+    t: 373.0
+    title: Everything drops back
+    concepts:
+    - dynamics
+    - piano-trio
+    text: What happens after the peak? From about here the sound falls to less than half of its peak level and stays low for
+      about fifteen seconds. The piano keeps playing, while the bass and drums lanes sit near the bottom of their range. The
+      band builds again from about 6:30.
+    source: analysis
+    checked: false
+    approx: true
+  - id: whole-tone-ending
+    t: 435.26
+    title: A whole-tone nod to Monk
+    concepts:
+    - tone-cluster
+    - whole-tone-scale
+    - tonal-centre
+    text: How does Taylor close? From about here he plays thick cluster chords that keep their top and bottom notes, and ends
+      on a C7 chord with both a flat and a sharp ninth (Block 1997, p. 222). The lowest notes of one of these chords form
+      a whole-tone scale, which Block hears as an allusion to Monk (p. 222).
+    source: literature
+    checked: false
+    approx: true

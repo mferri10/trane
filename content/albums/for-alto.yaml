@@ -1,0 +1,165 @@
+title: For Alto
+artist: Anthony Braxton
+year: 1969
+dir: Anthony_Braxton__1969__For_Alto
+status: draft
+blurb: 'Anthony Braxton alone on alto saxophone: the first record given entirely to solo saxophone (Lock 1999, p. 146).'
+personnel:
+- Anthony Braxton — alto saxophone
+recorded: Summer 1969 (jazzdiscography.com 2007; Taylor 2000) · basement of the Parkway Community Center, Chicago, recorded
+  by Braxton himself (jazzdiscography.com 2007) · Delmark DS 420/421, issued 1971 (jazzdiscography.com 2007; Lock 1999, p.
+  146)
+intro: |
+  For Alto is a double album of alto saxophone alone (Lock 1999, p. 146). Lock calls it the first release given entirely to solo saxophone (p. 146). Braxton recorded it himself, in the basement of the Parkway Community Center in Chicago, most likely in summer 1969 (jazzdiscography.com 2007). Delmark issued it in 1971 (Lock 1999, p. 146).
+
+  Each piece keeps to a few kinds of material, which Braxton calls language types (O'Dwyer 2012, p. 136). For Composition No. 8F he names accented long sounds, staccato and legato lines, wide leaps and multiphonics (p. 132). The LP dedicates the piece to John Cage, but Braxton's later notes give 8F to Cecil Taylor (Moten 2016, p. 137).
+
+  Listen for the one drop in volume in the first five minutes, at 3:00, inside the fast, loud runs (O'Dwyer 2012, p. 137).
+tracks:
+- title: To Composer John Cage
+  id: to-composer-john-cage
+  file: Anthony Braxton - For Alto - 02 - To Composer John Cage.mp3
+  duration: 570.7
+  summary: Braxton alone on alto plays nine and a half minutes of fast, loud runs and leaps with no beat to count, broken
+    by one soft stretch at 3:00, sung-and-played sounds from 4:26 and one long high sound near the end.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: 'Composition No. 8F: no chorus and no steady beat'
+    source: analysis
+    checked: false
+  sections:
+  - id: s-loud
+    start: 0.0
+    label: Loud runs and wide leaps
+    kind: sax
+  - id: s-soft
+    start: 180.0
+    label: The one soft stretch
+    kind: sax
+  - id: s-climb
+    start: 222.0
+    label: Back up to full volume
+    kind: sax
+    approx: true
+  - id: s-voice
+    start: 266.0
+    label: Long sounds sung into the horn
+    kind: sax
+  - id: s-runs
+    start: 310.0
+    label: Fast runs again, past a slide down
+    kind: sax
+    approx: true
+  - id: s-high
+    start: 412.0
+    label: High notes, then a pause
+    kind: sax
+    approx: true
+  - id: s-runs-2
+    start: 426.0
+    label: Runs from a sharp attack
+    kind: sax
+  - id: s-cry
+    start: 506.0
+    label: One long high sound
+    kind: sax
+  - id: s-last
+    start: 522.0
+    label: Last runs, to the stop
+    kind: sax
+    approx: true
+  notes:
+  - id: no-beat-to-count
+    t: 0.0
+    title: Fast and loud, no beat
+    concepts:
+    - pulse
+    - sheets-of-sound
+    - dynamics
+    text: Where is the beat? There is none to count, yet the notes come fast and very loud from the first second. Braxton's
+      catalogue calls the piece a fast, pulsed, intense language (Lock 1988, p. 334). His later notes tie it to Coltrane's
+      sheets of sound, with no slowing of the pulse and no drop in the rate of notes (Moten 2016, p. 137).
+    source: literature
+    checked: false
+  - id: runs-then-leaps
+    t: 63.0
+    title: Runs, then wide leaps
+    concepts:
+    - language-types
+    - through-composed
+    text: What changes every few seconds? Braxton switches between running lines of close steps and phrases of wide leaps
+      (O'Dwyer 2012, p. 133). O'Dwyer marks about 54 changes of material in the first five minutes (p. 137). Here, at 1:03,
+      his table marks a turn to leaps, as loud as the opening (p. 135).
+    source: literature
+    checked: false
+  - id: low-note-signpost
+    t: 121.0
+    title: The lowest note as signpost
+    concepts:
+    - motif
+    - language-types
+    text: Which sound keeps coming back? The alto's bottom note, low B-flat, returns through the piece as a low pedal point,
+      an anchor and a cadence point (O'Dwyer 2012, p. 139). His table marks that note at 0:36 and 0:38, and again here at
+      2:01 (p. 135).
+    source: literature
+    checked: false
+  - id: one-soft-stretch
+    t: 180.0
+    title: The one soft stretch
+    concepts:
+    - dynamics
+    text: 'When does the volume change? Only once in the first five minutes: at 3:00 the playing drops from very loud to soft
+      (O''Dwyer 2012, p. 137). The loudness curve falls by about half here and stays low for some forty seconds. Then it climbs,
+      and O''Dwyer''s table is back at full volume by 3:48 (p. 136).'
+    source: literature
+    checked: false
+  - id: singing-into-the-horn
+    t: 266.0
+    title: Singing into the horn
+    concepts:
+    - multiphonics
+    - vocal-tone
+    - glissando
+    text: 'What is the second sound inside the tone? In this piece Braxton makes multiphonics by singing while he plays, so
+      the note sounds distorted rather than split into two clear pitches (O''Dwyer 2012, pp. 133-134). His table marks voice
+      and slides from 4:26, then a long sound with voice from 4:30 (p. 136). The runs thin out: the machine notes drop to
+      a few per row.'
+    source: literature
+    checked: false
+  - id: slide-down-and-restart
+    t: 321.0
+    title: A slide down, then runs
+    approx: true
+    concepts:
+    - glissando
+    - dynamics
+    text: Where does the next run start? No written analysis covers the music after five minutes, so this rests on the sound
+      curves alone. At about 5:21 the volume falls to its lowest point so far, and one sound slides down from high to low.
+      At about 5:27 the loud runs start again.
+    source: analysis
+    checked: false
+  - id: high-then-a-pause
+    t: 412.0
+    title: High notes, then a pause
+    approx: true
+    concepts:
+    - space
+    - dynamics
+    text: Where does the stream break? From about 6:52 the notes sit high and come fewer per row. Near 7:02 the volume falls
+      to its lowest point since 5:24 and stays there for about four seconds. A sharp attack at about 7:06 starts the fast
+      runs again.
+    source: analysis
+    checked: false
+  - id: one-long-high-sound
+    t: 506.0
+    title: One long high sound
+    concepts:
+    - dynamics
+    - multiphonics
+    text: 'Where is the peak of the track? At 8:26 one high sound starts and holds for about fifteen seconds, the loudest
+      stretch of the piece. From about 8:33 a second, lower sound runs under it, perhaps his voice: O''Dwyer hears this piece''s
+      multiphonics as singing and playing at once (O''Dwyer 2012, p. 133). At about 8:42 the runs come back.'
+    source: analysis
+    checked: false

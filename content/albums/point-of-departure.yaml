@@ -1,0 +1,320 @@
+title: Point of Departure
+artist: Andrew Hill
+year: 1964
+dir: Andrew_Hill__1964__Point_of_Departure
+status: draft
+blurb: Andrew Hill's sextet with Dolphy, Dorham and Henderson, in five Hill tunes built on tonal centres rather than chord
+  patterns (Wikipedia n.d.; Cuscuna n.d.).
+personnel:
+- Andrew Hill — piano
+- Eric Dolphy — alto saxophone (Refuge, New Monastery, Spectrum), bass clarinet (Spectrum, Flight 19, Dedication), flute (Spectrum)
+- Kenny Dorham — trumpet
+- Joe Henderson — tenor saxophone, flute (Spectrum)
+- Richard Davis — bass
+- Tony Williams — drums
+recorded: 21 March 1964 · Van Gelder Studio, Englewood Cliffs, New Jersey · Blue Note BLP 4167, issued April 1965 (jazzdisco.org
+  n.d.; Wikipedia n.d.)
+intro: |
+  Hill recorded these five tunes of his own with a sextet on 21 March 1964 (jazzdisco.org n.d.; Wikipedia n.d.). Davis and Williams had played on Dolphy's Out to Lunch! about a month before (Schaal n.d.). Hill said that with Williams on the date he was freer rhythmically, and that the tunes let the players work around tonal centres instead of chord patterns (Cuscuna n.d.).
+
+  In 1965 Welding heard "a very intriguing blend of the ordered and the free" (Welding 1965, p. 26). Gioia notes that Hill's music was too "inside" for the avant-garde and too "difficult" for most hard-bop fans (Gioia 2011, p. 297).
+
+  On Refuge, listen for the band's cycle under the solos, a little quicker than the theme, and for what is left when the bass and the drums play alone.
+tracks:
+- title: Refuge
+  id: refuge
+  file: 01 Refuge.mp3
+  duration: 736.6
+  summary: 'A 12-bar theme in brisk 6/8, played twice: Hill, Dolphy, Dorham and Henderson solo over its cycle at a slightly
+    faster speed, Davis and Williams solo without it, and the theme comes back twice.'
+  form:
+  - id: form
+    kind: chorus
+    start: 0.0
+    anchor: 1.0
+    anchorBy: repeat
+    name: 'Refuge: 12-bar theme, played twice (Schaal; also heard as 36 bars of waltz)'
+    key: B♭ minor, moving to F minor and A♭
+    bars: 12
+    rows:
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 1.0
+    - 3.59
+    - 6.18
+    - 8.78
+    - 11.37
+    - 13.96
+    - 16.55
+    - 19.14
+    - 21.73
+    - 24.33
+    - 26.92
+    - 29.51
+    - 32.1
+    - 34.69
+    - 37.28
+    - 39.88
+    - 42.47
+    - 45.06
+    - 47.65
+    - 50.24
+    - 52.83
+    - 55.43
+    - 58.02
+    - 60.61
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-solos
+    kind: free
+    start: 63.2
+    name: 'Hill, Dolphy, Dorham: solos on the theme''s cycle, about 28 s a pass (grid not set)'
+    source: analysis
+    checked: false
+  - id: form-bass
+    kind: free
+    start: 372.5
+    name: 'Davis alone: no cycle shows'
+    source: analysis
+    checked: false
+  - id: form-henderson
+    kind: free
+    start: 421.0
+    name: 'Henderson: the cycle again, about 28 s a pass (grid not set)'
+    source: analysis
+    checked: false
+  - id: form-drums
+    kind: free
+    start: 563.0
+    name: 'Williams alone: no cycle shows'
+    source: analysis
+    checked: false
+  - id: form-head-out
+    kind: chorus
+    start: 663.3
+    anchor: 663.3
+    anchorBy: repeat
+    name: The theme twice again
+    key: B♭ minor, moving to F minor and A♭
+    bars: 12
+    rows:
+    - 4
+    - 4
+    - 4
+    beatsPerBar: 4
+    barTimes:
+    - 663.3
+    - 665.82
+    - 668.33
+    - 670.85
+    - 673.37
+    - 675.88
+    - 678.4
+    - 680.92
+    - 683.43
+    - 685.95
+    - 688.47
+    - 690.98
+    - 693.5
+    - 696.02
+    - 698.53
+    - 701.05
+    - 703.57
+    - 706.08
+    - 708.6
+    - 711.12
+    - 713.63
+    - 716.15
+    - 718.67
+    - 721.18
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-end
+    kind: rubato
+    start: 723.7
+    name: Held last chord
+    approx: true
+    source: analysis
+    checked: false
+  sections:
+  - id: s-head
+    start: 0.0
+    label: 'The theme twice: the horns together'
+    kind: head
+  - id: s-hill
+    start: 63.2
+    label: Hill, with bass and drums
+    kind: piano
+  - id: s-dolphy
+    start: 177.5
+    label: Dolphy, alto saxophone
+    kind: sax
+  - id: s-dorham
+    start: 260.0
+    label: Dorham, trumpet
+    kind: sax
+    approx: true
+  - id: s-davis
+    start: 372.5
+    label: Davis alone, bass
+    kind: bass
+  - id: s-henderson
+    start: 421.0
+    label: Henderson, tenor saxophone
+    kind: sax
+  - id: s-williams
+    start: 563.0
+    label: Williams alone, drums
+    kind: drums
+  - id: s-head-out
+    start: 663.3
+    label: The theme twice again
+    kind: head
+  - id: s-end
+    start: 723.7
+    label: Held last chord
+    kind: head
+    approx: true
+  notes:
+  - id: twelve-bars
+    t: 1.0
+    title: Twelve bars, not a blues
+    concepts:
+    - head
+    - chorus
+    - jazz-waltz
+    text: How long is the tune? Schaal counts a 12-bar theme that strays far from the blues; with its triplet accompaniment
+      it can also be heard as 36 bars of waltz (Schaal n.d.). The horns play it twice, and the second pass starts about 31
+      seconds after the first.
+    source: literature
+    checked: false
+  - id: phrase-returns
+    t: 11.0
+    title: The opening phrase comes back
+    concepts:
+    - pulse
+    - polyrhythm
+    text: What happens after four bars? The first four bars come back in the next four (Sharp n.d.), here about ten seconds
+      in. Hill agreed that the rhythm behind each phrase of Refuge keeps changing (Panken 2011). Of his tunes in general,
+      he said such rhythms always sit on a strong four, like a heartbeat (Panken 2011).
+    source: literature
+    checked: false
+    approx: true
+  - id: davis-counter-rhythm
+    t: 24.0
+    title: Davis breaks the lilt
+    concepts:
+    - polyrhythm
+    - jazz-waltz
+    text: Who interrupts the 6/8? Near the end of the form, a counter-rhythm in an odd place, played mainly by Davis, breaks
+      into the brisk 6/8 (Adler 2006). The bass stem grows louder over the last bars of both passes, from about 0:24 and again
+      from about 0:53.
+    source: literature
+    checked: false
+    approx: true
+  - id: hill-holds-beat
+    t: 63.2
+    title: Hill keeps the beat himself
+    concepts:
+    - pulse
+    - rhythm-section
+    text: Who keeps time once the horns stop, at about 1:03? Cook and Morton hear Hill's Refuge solo as built from dozens
+      of small shifts of metre, most of them too subtle to count (Cook and Morton 2008, p. 702). Writing of the next track,
+      they add that Hill typically holds the basic beat himself and lets Williams range freely (p. 702).
+    source: literature
+    checked: false
+  - id: cycle-keeps-turning
+    t: 91.5
+    title: The form keeps turning, faster
+    concepts:
+    - chorus
+    - tempo-drift
+    text: Does the tune's form survive the solo? The band's harmony seems to come round about every 28 seconds under Hill,
+      a little faster than the 31-second theme. The same cycle shows under Dolphy, Dorham and Henderson, but no bar one is
+      fixed inside the solos.
+    source: analysis
+    checked: false
+    approx: true
+  - id: dolphy-alto
+    t: 177.5
+    title: Dolphy's alto cuts in
+    concepts:
+    - out
+    - tonal-centre
+    text: What changes when the alto comes in? A busy, high line fills the horn stems, with about twice as many notes per
+      row as under Hill. Litweiler hears a freewheeling alto solo here, with no chord changes to hold Dolphy back (Litweiler
+      1984, p. 76). Hill had set up the tunes around tonal centres rather than chord patterns (Cuscuna n.d.).
+    source: literature
+    checked: false
+  - id: brief-change-of-sound
+    t: 236.0
+    title: A brief change of sound
+    concepts:
+    - doubling
+    text: Is that still the alto? For a few seconds from about 3:56, the stem that carried the alto with the other horn sounds
+      drops out, and a single, softer-edged line stands alone. Welding heard a brief flute passage in Refuge that leads into
+      Dorham's trumpet solo (Welding 1965, p. 30). The discographies list only alto for Dolphy on this track (Simosko and
+      Tepperman 1974, p. 114).
+    source: literature
+    checked: false
+    approx: true
+  - id: dorham-trumpet
+    t: 260.0
+    title: Dorham's sparer trumpet line
+    concepts:
+    - space
+    - chorus
+    text: 'Who takes over from Dolphy? Dorham, from about 4:20: the high alto stem goes quiet and a lower trumpet line stays
+      in the horn stems. Welding hears the solo as spare and reflective (Welding 1965, p. 30). The band''s cycle of about
+      28 seconds keeps turning under it.'
+    source: literature
+    checked: false
+    approx: true
+  - id: davis-alone
+    t: 372.5
+    title: Davis plays alone
+    concepts:
+    - pizzicato
+    - pulse
+    text: What is left when the trumpet stops? From about 6:13 the piano stops, the drums fade within a few seconds, and a
+      low plucked line plays alone for about 48 seconds. Neff hears a nimble bass solo from Davis here (Neff 2014). The 28-second
+      cycle of the other solos does not show under it.
+    source: literature
+    checked: false
+  - id: henderson-alone
+    t: 421.0
+    title: Henderson starts almost alone
+    concepts:
+    - strolling
+    - rhythm-section
+    text: 'How does Henderson begin? With little under him: the piano and drum stems stay quiet for his first eight seconds
+      or so, then both come back at about 7:10. At about 140 seconds, his is the longest solo on the track.'
+    source: analysis
+    checked: false
+  - id: williams-alone
+    t: 563.0
+    title: Only the drums are left
+    concepts:
+    - melodic-drumming
+    - pulse
+    text: 'Who is left after Henderson? Williams, from about 9:23: the horn and piano stems stay nearly silent for about 100
+      seconds. Neff calls it a snare-centred solo (Neff 2014). No 28-second cycle shows here, and toward the end the drums
+      grow quieter.'
+    source: literature
+    checked: false
+  - id: bar-one-returns
+    t: 663.3
+    title: Bar one comes back
+    concepts:
+    - head
+    - chorus
+    text: Where does the tune start again? Out of the quiet drums, the whole band comes in on the first bar of the theme at
+      about 11:03. The theme runs twice more, each pass about 30 seconds, close to its opening speed, and the last chord is
+      held to the end.
+    source: analysis
+    checked: false

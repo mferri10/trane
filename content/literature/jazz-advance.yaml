@@ -1,0 +1,343 @@
+# Excerpts about Cecil Taylor's Jazz Advance. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-19 (trane-a38).
+
+- id: balliett-1957-two-possibilities
+  source: balliett-1957-jazzrecords
+  quote: It could have almost the same revolutionary impact upon modern jazz that the early recordings of Charlie Parker had,
+    or, because it rejects both the listener and standard jazz procedure with an almost vindictive vigor, it could go the
+    ineffectual way of those peculiarly defiant big-brass-band works of Stan Kenton.
+  why: 'How the record sounded in April 1957: either a new Parker or a dead end.'
+
+- id: balliett-1957-monklike
+  source: balliett-1957-jazzrecords
+  quote: Taylor batters us one second with moody, Monklike dissonances, the next second with a nervous legato run that would
+    be Debussyan were it not so slyly stated, and then with a rush of grinding, staccato chords. This is followed by a short,
+    jolting pause before he goes galloping off again.
+  why: 'A 1957 ear names the three things Taylor switches between: Monk dissonance, legato runs, staccato chords.'
+  concepts:
+  - space
+
+- id: balliett-1957-charles
+  source: balliett-1957-jazzrecords
+  quote: Under the circumstances, Taylor’s drummer, Dennis Charles, and his bass player, Buell Neidlinger, are remarkable.
+    Charles, a fairly thunderous worker, is uncanny at divining just in time which tortuous rhythmic path his leader is about
+    to explore.
+  why: 'Tells you to follow the drummer: Charles guesses where the piano is going next.'
+  concepts:
+  - rhythm-section
+
+- id: schuller-1959-pulled-back
+  source: schuller-1959-taylor
+  page: '31'
+  quote: Time and time again Taylor is pulled back from his intentions by the conventions of tonality, of phrase lengths and
+    the "beat." The rhythm section, pushing relentlessly forward in its duty as supplier of the beat, sets a perfect trap
+    for the improviser
+  why: 'Hear the bass and drums as a pull: they hold Taylor to the beat and the form.'
+  concepts:
+  - rhythm-section
+  - changes
+
+- id: schuller-1959-bass-wanders
+  source: schuller-1959-taylor
+  page: '28'
+  quote: In the course of the proceedings, he occasionally wanders off from his "changes"-whether on purpose or not I cannot
+    say.
+  why: Schuller hears Neidlinger's bass sometimes leave the chord changes.
+  concepts:
+  - walking-bass
+  - changes
+
+- id: spellman-1966-ellington-monk
+  source: spellman-1966-four
+  page: '29'
+  quote: '"I play an extension of period music—Ellington and Monk. Third Stream [the synthesis of jazz and contemporary ‘classical’
+    music] is George Gershwin and Ferde Grofé."'
+  why: 'Taylor names his own line: Ellington and Monk, not the classical crossover.'
+
+- id: spellman-1966-schuller-soul
+  source: spellman-1966-four
+  page: '30'
+  quote: '"Especially on the blues, one has the impression that Taylor lets us in on the workings of his mind, but not his
+    soul. . . ." This last quotation refers to Cecil’s first recording, Jazz Advance.'
+  why: 'The 1959 charge against this record: mind without soul, and Taylor''s anger at it.'
+  concepts:
+  - blues
+
+- id: spellman-1966-ellington-lines
+  source: spellman-1966-four
+  page: '60'
+  quote: I never would have thought of playing the piano without thinking it out along Ellington's lines, and that’s the base.
+  why: Taylor says Ellington is the base of his piano thinking.
+
+- id: spellman-1966-monk-tunes
+  source: spellman-1966-four
+  page: '71'
+  quote: We used a lot of Monk’s tunes in those early days. We used to take the Monk tunes out of themselves into the area
+    in which I was going.
+  why: Taylor's own account of what he did with Bemsha Swing and other Monk tunes.
+  track: bemsha-swing
+
+- id: spellman-1966-learned-from-monk
+  source: spellman-1966-four
+  page: '74'
+  quote: It was also the realization of some things that I had learned from Monk—that is, the placing of the chords in relation
+    to the bass and the drum, especially the bass, and steady element. Monk plays very subtly
+  why: Taylor learned from Monk where to place chords against the bass and drums.
+  concepts:
+  - comping
+  - rhythm-section
+
+- id: kelley-1999-never-feeding-chords
+  source: kelley-1999-bmrj
+  page: 154–155
+  quote: Like Monk, Taylor never accompanies a soloist by simply feeding chords; rather he sounds like he's soloing himself,
+    filling every space with two-handed tremolos and jagged runs up ... and down the piano over several octaves.
+  why: 'Monk and Taylor share one habit: the piano behind a soloist is never just chords.'
+  concepts:
+  - comping
+
+- id: block-1997-preserves-c
+  source: block-1997-bemsha
+  page: '219'
+  quote: Rather than basing his improvisation on the chord changes of "Bemsha Swing," Taylor preserves C major as the harmonic
+    center, the blues form, and the feeling, while exploiting other aspects of Monk's theme. Monk's use of clusters becomes
+    explosive in Taylor's hands.
+  why: 'What Taylor keeps from Monk''s tune: the key of C, the blues form, the clusters.'
+  track: bemsha-swing
+  concepts:
+  - tonal-centre
+  - blues
+  - changes
+  t: 37.2
+
+- id: block-1997-through-composed
+  source: block-1997-bemsha
+  page: '220'
+  quote: On the surface, the form of Taylor's version of "Bemsha Swing" is a strict rendering of a 16-bar blues theme followed
+    by eighteen 16-bar choruses of variation (all following an eight-measure introduction). It is more accurate, however,
+    to describe this work as through-composed.
+  why: 'A map of the track: intro, theme, eighteen 16-bar choruses, heard as one continuous variation.'
+  track: bemsha-swing
+  concepts:
+  - chorus
+  - through-composed
+  - introduction
+
+- id: block-1997-bass-delineates
+  source: block-1997-bemsha
+  page: '220'
+  quote: For one thing, the 16-bar groupings are often conveniences which the doublebass primarily delineates.
+  why: On Bemsha Swing the bass, not the piano, marks where each chorus starts.
+  track: bemsha-swing
+  concepts:
+  - walking-bass
+  - chorus
+
+- id: block-1997-staid-drums
+  source: block-1997-bemsha
+  page: '226'
+  quote: The relationship between Taylor's playing outside of the chord changes and the comparatively staid drums and double
+    bass supporting the chord changes sometimes gives one the feeling of eccentricity or "far out" playing
+  why: 'The strangeness comes from the contrast: piano outside, bass and drums inside.'
+  track: bemsha-swing
+  concepts:
+  - out
+  - inside
+  - rhythm-section
+
+- id: block-1997-simultaneously
+  source: block-1997-bemsha
+  page: '231'
+  quote: Taylor's version of "Bemsha Swing" is simultaneously free jazz and a bebop take on the blues.
+  why: Block's one-line verdict on the track.
+  track: bemsha-swing
+  concepts:
+  - blues
+
+- id: solis-2008-motive-saturated
+  source: solis-2008-monksmusic
+  page: '182'
+  quote: It should, I think, be stressed that Taylor chose his repertoire carefully. “Bemsha Swing” is notable for having
+    remarkably little harmonic content and a thoroughly motive-saturated head.
+  why: 'Why this Monk tune suits Taylor: few chords, one repeated motive.'
+  track: bemsha-swing
+  concepts:
+  - head
+  - motif
+
+- id: gioia-2012-splintered
+  source: gioia-2012-standards
+  quote: Cecil Taylor delivered a splintered, unsettling rendition of “Bemsha Swing” for his aptly named Jazz Advance album
+    of 1956. As the opening track, it signaled the arrival of a pianist who would soon push beyond Monk’s dissonance into
+    full atonality.
+  why: Places this Bemsha Swing between Monk's dissonance and Taylor's later atonality.
+  track: bemsha-swing
+
+- id: gioia-2011-monk-space
+  source: gioia-2011-history
+  page: '318'
+  quote: His piano attack, with its rumbling thick chords and caustic single-note lines, is somewhat reminiscent of Thelonious
+    Monk’s. But in place of Monk’s sly humor and masterful use of space, we encounter a more treacherous and overgrown aural
+    landscape.
+  why: 'Like Monk''s attack, but without Monk''s space: the room gets filled.'
+  concepts:
+  - space
+
+- id: litweiler-1984-contrasts
+  source: litweiler-1984-freedom
+  page: '202'
+  quote: 'His soloing consists of one contrast after another: simple dissonances versus tone clusters, wide versus narrow
+    octave ranges, calls versus responses (call-response is his most common means of phrasing).'
+  why: 'A listening list for Taylor''s solos: dissonance against cluster, wide against narrow, call against response.'
+  concepts:
+  - call-and-response
+
+- id: giddins-1998-dated
+  source: giddins-1998-visions
+  page: '456'
+  quote: The album is dated only by his attempt to parse those figures over a steady beat and wed them to predetermined harmonies.
+  why: 'What sounds old here: the steady beat and the fixed harmonies under Taylor.'
+  concepts:
+  - pulse
+  - changes
+
+- id: cook-2008-time
+  source: cook-2008-penguin
+  page: '1380'
+  quote: The interpretation of ‘Bemsha Swing’ reveals an approach to time that makes Monk seem utterly straightforward
+  why: 'Listen to the time on Bemsha Swing: Taylor''s placement is stranger than Monk''s.'
+  track: bemsha-swing
+  concepts:
+  - pulse
+
+- id: fordham-2010-drummer-swings
+  source: fordham-2010-taylor
+  quote: The drummer swings, and the theme sounds like Monk's rhythmically quirky conception of bebop. The opening of the
+    improvisation seems to announce a set of regular jazz variations on an underlying harmony. But as it proceeds, the presence
+    of a different kind of musical mind and spirit at work becomes startlingly, even disconcertingly, clear.
+  why: 'A guide to the track''s arc: it starts like bebop and turns strange as the solo goes on.'
+  track: bemsha-swing
+  t: 12.84
+
+- id: coleman-2014-disruptive
+  source: coleman-2014-quintet
+  page: '60'
+  quote: That same disruptive quality characterizes Taylor’s approach in “Bemsha Swing,” where his sudden, punctuated tone
+    clusters and bubbling runs spanning the range of the keyboard travel through the ensemble texture in concentrated bursts.
+  why: 'On Bemsha Swing the piano fills the band in bursts: clusters and runs across the keyboard.'
+  track: bemsha-swing
+  concepts:
+  - comping
+
+- id: hein-2023-doggedly
+  source: hein-2023-bemsha
+  quote: This is a sublimely weird recording, because bassist Buell Neidlinger and drummer Denis Charles doggedly follow the
+    form and the changes, while Cecil plays… like Cecil.
+  why: 'Hear two layers: bass and drums keep Monk''s form, the piano does not.'
+  track: bemsha-swing
+  concepts:
+  - rhythm-section
+  - changes
+
+- id: goldberg-1965-academic-thing
+  source: goldberg-1965-fifties
+  page: p. 220
+  quote: The year 1956 was the first break in what had been a wall of indifference. With soprano saxophonist Steve Lacy, bassist
+    Buell Neidlinger, and drummer Dennis Charles, Taylor recorded an LP, Jazz Advance, for the now-defunct Transition label
+    of Boston. 1956, he says, “gave me enough time to have gotten over the academic thing, to have gotten further away from
+    it.”
+  why: Taylor dates this record as the point he had got away from the conservatory.
+
+- id: goldberg-1965-leaving-nothing-out
+  source: goldberg-1965-fifties
+  page: p. 221
+  quote: avoid his previous habit of playing each song as though it were his last, using everything he knew in every number,
+    leaving nothing out.
+  why: 'Names the early habit you hear here: every idea in every number.'
+  concepts:
+  - space
+
+- id: goldberg-1965-accompaniments
+  source: goldberg-1965-fifties
+  page: p. 224
+  quote: Like Tatum, he often overwhelms his sidemen; like Monk, his accompaniments, which many consider inapposite, are often
+    more fascinating than the solos they are intended to support.
+  why: 'Listen to the piano behind Lacy: like Monk''s, it can outshine the solo.'
+  concepts:
+  - comping
+
+- id: goldberg-1965-symphony-twelve
+  source: goldberg-1965-fifties
+  page: p. 224
+  quote: “Thelonious Monk and Charlie Parker,” he explains, “wrote heads that have all the energy and all the rhythmical and
+    musical qualities of a symphony in twelve measures.
+  why: 'Why Taylor builds on a Monk head: the short theme holds all the material.'
+  track: bemsha-swing
+  concepts:
+  - head
+
+- id: goldberg-1965-couldnt-hear
+  source: goldberg-1965-fifties
+  page: p. 214
+  quote: what I also heard, and what was also there, were jazz personalities and jazz musicians which they didn’t bother to
+    identify because their reference eluded that. Like Horace Silver, like Thelonious Monk, like Duke Ellington, like Milt
+    Jackson, like Miles Davis, all that was there.
+  why: Taylor says critics heard only European composers and missed Monk and Ellington in his playing.
+
+- id: goldberg-1965-project-sound
+  source: goldberg-1965-fifties
+  page: pp. 26–27
+  quote: “They don't understand,” says Cecil Taylor, a young pianist who venerates Monk, “about technique, they don’t understand
+    about tone. These people think that if you play ... fast—or that you play a lot of notes—but the ability to project sound
+    is just as much a part of it as anything else.
+  why: 'What Taylor took Monk''s technique to be: projecting sound, not speed.'
+
+- id: kelley-2009-role-models
+  source: kelley-2009-monk
+  page: p. 228
+  quote: His role models were Duke Ellington, Horace Silver, and Thelonious Monk (he recorded “Bemsha Swing” on his first
+    LP), as well as Dave Brubeck and Lennie Tristano.
+  why: Places Bemsha Swing among Taylor's jazz models in 1956.
+  track: bemsha-swing
+
+- id: kelley-2009-kinetic-energy
+  source: kelley-2009-monk
+  page: p. 228
+  quote: Taylor’s music touched a nerve. It was abstract expressionism in sound. He played with a kind of kinetic energy that
+    can't be contained within a steady beat.
+  why: 'The Five Spot band of late 1956: energy pushing against the steady beat.'
+  concepts:
+  - pulse
+
+- id: kelley-2009-constructivist
+  source: kelley-2009-monk
+  page: p. 281
+  quote: More than Coleman, Cecil Taylor aligned himself with Monk, insisting that they both worked out of a much longer,
+    deeper tradition. Indeed, Monk’s music was an early tool for Taylor’s own system of composition and improvisation—what
+    he called “constructivist principles.”
+  why: Monk's tunes were Taylor's first working material, as on Bemsha Swing.
+  track: bemsha-swing
+
+- id: kelley-2009-took-lacy
+  source: kelley-2009-monk
+  page: p. 291
+  quote: It was Taylor who literally took Lacy and his entire band to hear Monk, and it was Taylor who added a few Monk tunes
+    to their repertoire.
+  why: Lacy, the soprano on this record, came to Monk through Taylor.
+
+- id: bartlett-1995-as-ellington-did
+  source: bartlett-1995-taylor
+  page: p. 287
+  quote: “Everything I've lived I am. I am not afraid of European influences. The point is to use them-as Ellington did-as
+    part of my life as an American Negro.”
+  why: Taylor names Ellington as his model for using European music.
+
+- id: block-1990-not-atonal
+  source: block-1990-pitchclass
+  page: pp. 181–182
+  quote: This label may be appropriate to Taylor's compositional designs, which are often at least superficially similar to
+    those of Bartok and Stravinsky, but it is misleading in its implication ... that Taylor's music is not really jazz and
+    in its implication that Taylor's music has no tonal references.
+  why: 'A warning against hearing Taylor as atonal: tonal references stay in the music.'
+  concepts:
+  - tonal-centre

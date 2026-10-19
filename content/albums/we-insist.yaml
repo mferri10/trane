@@ -1,0 +1,159 @@
+title: We Insist! Freedom Now Suite
+artist: Max Roach
+year: 1960
+dir: Max_Roach__1990__We_Insist_Max_Roachs_Freedom_Now_Suite
+status: draft
+blurb: Max Roach's 1960 suite tells the struggle of Black Americans to be free, from slavery to the present (Hersch 1995,
+  p. 100).
+personnel:
+- Max Roach — drums
+- Abbey Lincoln — vocals; tambourine (Driva' Man)
+- Coleman Hawkins — tenor saxophone (Driva' Man only)
+- Booker Little — trumpet (all but Triptych)
+- Julian Priester — trombone (all but Triptych)
+- Walter Benton — tenor saxophone (all but Triptych)
+- James Schenck — bass (all but Triptych)
+- Michael Olatunji — conga drum, vocals (All Africa, Tears for Johannesburg)
+- Raymond Mantilla — percussion (All Africa, Tears for Johannesburg)
+- Tomas du Vall — percussion (All Africa, Tears for Johannesburg)
+recorded: 31 August 1960 (Driva' Man, Freedom Day) and 6 September 1960 (Triptych, All Africa, Tears for Johannesburg) · Nola
+  Penthouse Sound Studios, New York · Candid CJM 8002 / CJS 9002 (jazzdisco.org n.d.), issued January 1961 (Wikipedia n.d.)
+intro: |
+  In 1959 Roach and the lyricist Oscar Brown Jr. began a long work for the 1963 centennial of the Emancipation Proclamation (Hentoff 1960). The 1960 sit-ins moved Roach to use it to show solidarity with the civil rights movement (Porter 2002, p. 168). Driva' Man opens the suite (Monson 2007, p. 176). Its title figure is the overseer of slavery times (Hentoff 1960).
+
+  Roach was the drummer on Sonny Rollins's Freedom Suite (1958), the closest precedent for this record (Monson 2007, p. 181). Coleman Hawkins, of the older generation (Monson 2011), plays on one track only, as its main soloist (Chilton 1990, p. 328).
+
+  On Driva' Man, listen to how Hawkins's solo answers the tune that Lincoln sets alone (Porter 2002, p. 168).
+tracks:
+- title: Driva' Man
+  id: driva-man
+  file: 1-01 Driva' Man.mp3
+  duration: 318.0
+  summary: 'A six-bar blues in five, timed by one whip stroke a bar: Lincoln sings it alone, the horns take it up, Hawkins
+    solos over it, and she comes back to finish it.'
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Lincoln a cappella over twelve tambourine strokes
+    source: analysis
+    checked: false
+  - id: form-band
+    kind: chorus
+    start: 59.73
+    anchor: 59.86
+    anchorBy: downbeat
+    name: Six-bar blues in 5/4, in pairs
+    key: C minor, with the bass in A-flat under the head (Monson 2007, p. 177)
+    bars: 12
+    rows:
+    - 6
+    - 6
+    beatsPerBar: 5
+    source: analysis
+    checked: false
+  - id: form-ending
+    kind: rubato
+    start: 303.29
+    name: Last line, voice almost alone
+    source: analysis
+    checked: false
+  sections:
+  - id: sec-lincoln
+    start: 0.0
+    label: Lincoln alone
+    kind: head
+  - id: sec-horns
+    start: 59.73
+    label: 'Horns: the melody'
+    kind: head
+  - id: sec-hawkins
+    start: 97.47
+    label: Hawkins
+    kind: sax
+  - id: sec-return
+    start: 237.19
+    label: Lincoln returns
+    kind: head
+  - id: sec-ending
+    start: 303.29
+    label: Voice alone
+    kind: head
+  notes:
+  - id: whip-alone
+    t: 1.9
+    title: One stroke a bar
+    concepts:
+    - work-song
+    - blues
+    - irregular-form
+    source: literature
+    text: 'What keeps time while Lincoln sings alone? Only a tambourine stroke, every four to six seconds, with nothing between.
+      Monson hears each stroke as the crack of the driver''s whip, and a blues finished in six bars, not twelve (Monson 2007,
+      p. 177). Twelve strokes pass before the horns come in: two six-bar rounds.'
+    checked: false
+  - id: horns-whole-tone
+    t: 59.7
+    title: Four horns, one moving chord
+    concepts:
+    - whole-tone-scale
+    - tonal-centre
+    source: literature
+    text: What do the horns do with her tune? Hawkins's tenor takes the melody, and trumpet, trombone and a second tenor move
+      with him in parallel whole-tone chords (Monson 2007, p. 177). Lincoln sang in C minor, but under the horns the bass
+      line is in A-flat (p. 177).
+    checked: false
+  - id: rimshot-whip
+    t: 63.2
+    title: The whip becomes a rimshot
+    concepts:
+    - odd-meter
+    - rimshot
+    source: analysis
+    text: What is the stroke now? It is darker than the tambourine, a rimshot, once a bar, with five beats to each stroke,
+      about 3.2 seconds a bar. Monson hears it on beat one (Monson 2007, p. 177); Porter hears it on the fifth beat (Porter
+      2002, p. 168). The grid follows Monson, but the record shows only one stroke every five beats.
+    checked: false
+  - id: hawkins-solo
+    t: 97.5
+    title: Hawkins leaves the tune
+    concepts:
+    - chorus
+    - splice
+    source: analysis
+    text: 'Where does the tune end and the solo begin? Twelve bars after the horns came in, Hawkins leaves the written melody
+      and solos. His solo runs 48 bars, to 3:57: four twelve-bar choruses, each two six-bar blues. He kept a squeak in this
+      take and would not let it be spliced out (Hentoff 1960).'
+    checked: false
+  - id: c-minor-bass
+    t: 202.8
+    title: Same chords, new key under them
+    concepts:
+    - whole-tone-scale
+    - tonal-centre
+    source: literature
+    text: What changes when the opening horn chords come back? Monson hears the same voicings at the same pitch, but now over
+      a bass line in C minor, not A-flat (Monson 2007, p. 177). The same chords take on another key. The fourth chorus of
+      Hawkins's solo starts here.
+    checked: false
+  - id: lincoln-returns
+    t: 237.2
+    title: Lincoln back, tambourine back
+    concepts:
+    - call-and-response
+    - work-song
+    source: literature
+    text: 'Who has the whip now? Lincoln comes back, the horns play much more softly under her, and the stroke is bright again:
+      a tambourine, as Porter says (Porter 2002, p. 168). Porter hears her set the theme and Hawkins answer it in his solo
+      (p. 168). Now she sings two more twelve-bar rounds over the band.'
+    checked: false
+  - id: whip-stops
+    t: 303.3
+    title: The whip falls silent
+    concepts:
+    - pulse
+    - dynamics
+    source: analysis
+    text: How does it end? After 5:03 the horns and the whip stop, and Lincoln sings on almost alone, out of time. One last
+      stroke closes the track at about 5:12.
+    checked: false

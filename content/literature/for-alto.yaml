@@ -1,0 +1,266 @@
+# Excerpts about Anthony Braxton's For Alto. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-19 (trane-a38).
+
+- id: for-alto-1
+  source: downbeat-1971-0624
+  page: p. 18
+  quote: Back in 1720, J.S. Bach wrote six sonatas for unaccompanied violin and six suites for unaccompanied cello. Still,
+    this recording is revolutionary, for the saxophone is normally capable of producing only one note ... whereas strings
+    are capable of multiple stops.
+  why: 'The five-star Down Beat review of 1971: one-note horn alone, unlike Bach''s chord-capable strings.'
+
+- id: for-alto-2
+  source: lock-1999-blutopia
+  page: p. 146
+  quote: There had been occasional recordings and performances on solo saxophone before, notably by Coleman Hawkins, Sonny
+    Rollins, Eric Dolphy, and Braxton's AACM colleague Roscoe Mitchell, but For Alto was the first-ever release devoted entirely
+    to solo saxophone music, the first recorded example of an extensive musical language developed specifically for and on
+    solo saxophone.
+  why: Hawkins came first with single pieces; For Alto was the first whole record of solo saxophone.
+
+- id: for-alto-3
+  source: lock-1999-blutopia
+  page: p. 146
+  quote: That was terrible. I can't imagine the ego of a person thinking they can sustain a whole performance by themselves,
+    when they can't really play the saxophone well.
+  why: Phil Woods, in a 1971 Blindfold Test, rejected the very idea of a solo horn record.
+
+- id: for-alto-4
+  source: lock-1999-blutopia
+  page: p. 177
+  quote: what really seems to bother him is the audacity of the solo concept-as if the development of a solo saxophone music
+    threatens to take the music out of the sanctioned zone
+  why: Lock reads the attacks on Braxton's technique as anger at the solo idea itself.
+
+- id: for-alto-5
+  source: litweiler-1984-freedom
+  page: p. 181
+  quote: The next year the rest of jazzdom might have been stunned at Braxton's For Alto— two discs of well-sustained clever
+    or charming or intense or brilliant alto saxophone solos—but Braxton's impressive development as an artist was no surprise
+    in Chicago.
+  why: The record stunned outsiders, but Chicago's AACM had already heard Braxton grow.
+
+- id: for-alto-6
+  source: litweiler-1984-freedom
+  page: p. 272
+  quote: The continuity in his unaccompanied solos derives from his strictly controlling the syntax of each. Thus the dedication
+    to John Cage is in furiously burning energy lines; "Murray De Pillars" is in trills and longer note values; "Ann and Peter
+    Allen" is slow and played subtone; "Kenny McKenny" is in distorted, nonconsecutive tones.
+  why: Each piece keeps to one kind of material; the Cage piece is fast, burning lines.
+  track: to-composer-john-cage
+
+- id: for-alto-7
+  source: cook-2008-penguin
+  page: p. 159
+  quote: The piece dedicated to John Cage moves into areas where the saxophone is no longer played idiomatically or even identifiably
+    but creates it own instant sound-world, a philosophy very much in keeping with Cage's own.
+  why: In the Cage piece the alto stops sounding like a normal saxophone.
+  track: to-composer-john-cage
+
+- id: for-alto-8
+  source: cook-2008-penguin
+  page: p. 159
+  quote: Bent notes, smears, trills and tongue-slaps are by no means new in jazz, indeed they have always been part of the
+    jazz musician's dialect, but what Braxton does here is to make them the basis of a new language.
+  why: Old jazz effects, such as smears and tongue-slaps, become the main material here.
+
+- id: for-alto-9
+  source: wilmer-1977-serious
+  page: p. 48
+  quote: a musician like Anthony Braxton whose music is apparently so far removed from the roots that he is able to tackle
+    an.entire solo concert performance on alto saxophone and make only one fleeting reference to the blues.
+  why: Wilmer, writing in 1977, heard almost no blues in a Braxton solo concert.
+
+- id: for-alto-10
+  source: cook-2008-penguin
+  page: p. 159
+  quote: There are moments when he appears to invoke and to subvert the structure of the blues, and it is possible to hear
+    the whole of For Alto as a radical gloss on the blues.
+  why: Listen for the blues form being called up and then broken.
+
+- id: for-alto-11
+  source: radano-1993-figurations
+  page: p. 132
+  quote: Hawkins, Picasso (1948); Rollins, several, beginning with It Can Happen to You (1957); Dolphy, God Bless the Child
+    (1961).
+  why: Radano's list of solo precedents runs from Hawkins's "Picasso" to Dolphy's "God Bless the Child".
+
+- id: for-alto-12
+  source: radano-1993-figurations
+  page: p. 133
+  quote: During his first solo concert, at the Abraham Lincoln Center in 1967, he took the stage and started improvising freely,
+    without a set of chord changes, a core, or even incipits of main themes. Lacking a means of stimulating his musical imagination,
+    he quickly ran out of ideas.
+  why: A failed 1967 solo concert pushed Braxton to plan his material in advance.
+
+- id: for-alto-13
+  source: radano-1993-figurations
+  page: p. 133
+  quote: I didn't want to give a concert and just play saxophone for five hundred hours; I wanted to find a way of presenting
+    materials and separating things so I wouldn't repeat myself through the whole evening.
+  why: 'Braxton: each piece gets its own separate material, so the set does not repeat itself.'
+
+- id: for-alto-14
+  source: radano-1993-figurations
+  page: p. 134
+  quote: Composition 8A "to John Cage" (1/2), for example, is a study based on quick tremolo motives taking varied forms and
+    intermixed with legato phrases.
+  why: The Cage piece is built from quick tremolos mixed with smooth legato phrases.
+  track: to-composer-john-cage
+
+- id: for-alto-15
+  source: radano-1993-figurations
+  page: p. 135
+  quote: Stylistically, Braxton reveals a commitment to Coltrane's solo playing, particularly in the rapidity-if not in the
+    design-of his circumlocutory phrases and in his exploitation of the extreme ranges of the horn. One can also identify
+    a lyricism and timbre evoking Desmond's playing
+  why: Coltrane's speed and extreme range sit next to a Paul Desmond-like sweetness.
+
+- id: for-alto-16
+  source: radano-1993-figurations
+  page: p. 135
+  quote: But within the context of the early unaccompanied solo improvisations, Braxton's approach suffered from a lack of
+    clear structural provision.
+  why: 'A scholarly dissent: Radano finds the early solos weak in overall form.'
+
+- id: for-alto-17
+  source: taylor-2000-foralto
+  quote: Coleman Hawkins’ precedent-setting “Picasso” predates it by twenty years but Braxton was the first player open up
+    his horn to a protracted, uninterrupted stream of consciousness discourse.
+  why: Hawkins's "Picasso" came first; Braxton made solo playing long and continuous.
+
+- id: for-alto-18
+  source: taylor-2000-foralto
+  quote: The opening melodically-tinged track floats across the ears for brief seconds before Braxton’s bell bursts forth
+    full-bore blowing a stream of stentorian blasts in histrionic tribute to minimalist composer John Cage. Given the nature
+    of the dedicatee it’s surprising how much density is packed into the piece’s nine and half minutes.
+  why: The Cage piece is loud and dense, not quiet as Cage's name might suggest.
+  track: to-composer-john-cage
+  t: 0.0
+
+- id: for-alto-19
+  source: jurek-nd-foralto
+  quote: Perhaps the most frightening -- and enlightening -- improvisation here is "To Composer John Cage." Braxton attempts
+    to literally change the entire tonal terrain on which the saxophone plays solo. His skittering skeins of cascading runs
+    are interspersed with huge shouts and screeches all played at lightning speed
+  why: Fast cascading runs broken by big shouts and screeches mark the Cage piece.
+  track: to-composer-john-cage
+
+- id: for-alto-20
+  source: shoemaker-2019-flights
+  quote: Jazz histories generally cite Coleman Hawkins’ “Picasso,” recorded in 1948 for Norman Granz’s The Jazz Scene, as
+    the first jazz solo saxophone recording ... They’re wrong.
+  why: Shoemaker says "Picasso" was not the first solo saxophone recording.
+
+- id: for-alto-21
+  source: shoemaker-2019-flights
+  quote: according to historian Vladimir Simosko, baritone saxophonist Serge Chaloff made a solo tenor recording of “Body
+    and Soul” in 1939 or ’40, suggesting solo flights began earlier and were more widespread than commonly believed.
+  why: A solo "Body and Soul" may date from Hawkins's own year, 1939.
+
+- id: for-alto-22
+  source: barbiero-2020-onehorn
+  quote: Often, the latter is expressed as a cadenza at the conclusion of a piece or as an interlude; For Alto took that occasional,
+    virtually ornamental phenomenon and made it the main--and exclusive--focus of an entire set of music.
+  why: The unaccompanied cadenza, once an ornament, becomes the whole record.
+
+- id: for-alto-23
+  source: wooley-nd-language
+  quote: In each piece, Braxton very clearly, almost obsessively, works with one language type, exhausting its permutations
+    finally before moving to the next.
+  why: Each piece works through one type of material until it is used up.
+
+- id: for-alto-24
+  source: lock-1988-forces
+  page: selections PDF p. 12
+  quote: I enjoyed his bass clarinet solos but in fact I see my solo music as being very separate from that.
+  why: Braxton separates his solo music from Dolphy's unaccompanied bass-clarinet solos.
+
+- id: for-alto-25
+  source: lock-1988-forces
+  page: selections PDF p. 25
+  quote: I kind of wanted to approach it from a Zen-like attitude—I was very influenced by John Cage in that period—but I
+    found that that would not work for me.
+  why: Braxton on Cage's influence in the period of For Alto, and its limit.
+
+- id: for-alto-26
+  source: lock-1988-forcesbook
+  page: p. 4
+  quote: there is the ferocity of For John Cage (Composition 8F), the serenity of Nickie, the graceful charm of Maple Leaf
+    Rag
+  why: 'Lock''s one-word mark for the Cage piece: ferocity.'
+  track: to-composer-john-cage
+
+- id: for-alto-27
+  source: lock-1988-forcesbook
+  page: p. 334
+  quote: Fast pulse intensity language.
+  why: 'Braxton''s own catalogue entry for 8F, the Cage piece: fast, pulsed, intense.'
+  track: to-composer-john-cage
+
+- id: for-alto-28
+  source: lock-1988-forcesbook
+  page: p. 35
+  quote: Several reeds players (Sidney Bechet, Coleman Hawkins, Sonny Rollins, Eric Dolphy) had already pioneered the occasional
+    unaccompanied performance, but the idea of developing an entire solo language for a single-line instrument was particular
+    to Braxton (and the AACM).
+  why: Hawkins and Dolphy played single solo pieces; Braxton built a whole solo language.
+
+- id: for-alto-29
+  source: lock-1988-forcesbook
+  page: p. 35
+  quote: It proved enormously influential, however, and solo LPs and concerts by single-line instrumentalists became commonplace
+    in the 1970s; Steve Lacy being one example of a noted solo practitioner who has cited Braxton as his original inspiration
+    in that field.
+  why: After For Alto, solo horn records became common; Steve Lacy named Braxton as his model.
+
+- id: for-alto-30
+  source: lock-1988-forcesbook
+  page: p. 50
+  quote: I wanted to establish a piano music, but I didn’t play piano very well. I was in love with solo piano music, especially
+    Schoenberg’s. ... I decided it’s time to create a vocabulary, a syntax, for solo saxophone.
+  why: Braxton's model for solo alto was solo piano music, such as Schoenberg's.
+
+- id: for-alto-31
+  source: lock-1988-forcesbook
+  page: p. 51
+  quote: 'Separation was the only thing I could figure out: focusing on particular areas, parameters, I could work within;
+    separating elements as a basis for establishing a sound logic. That seemed a practical way to continue, as opposed to
+    the idea that whatever you play is interesting so you just keep playing.'
+  why: Braxton explains why each piece keeps to one separate area of material.
+
+- id: for-alto-32
+  source: lock-1988-forcesbook
+  page: p. 51
+  quote: I decided to take both of these approaches; to start first at several different points and then try to generate from
+    those points. This would be in accordance with what I’d learned from Mr Coltrane and Mr Stockhausen.
+  why: Braxton joins Coltrane's step-by-step growth to Stockhausen's one-language-per-piece method.
+
+- id: for-alto-33
+  source: lock-1988-forcesbook
+  page: p. 53
+  quote: the solo album was actually made in ’67 or ’68. It came out much later, 1969 I think. I recorded that material myself
+    in the basement of the Parkway Community Center and basically gave it to Delmark Records
+  why: Braxton recorded the solo album himself, in a Chicago community-centre basement.
+
+- id: for-alto-34
+  source: lock-1988-forcesbook
+  page: p. 68
+  quote: 'I look back on it now like Eric was kind of an extension of Charlie Parker: his music makes a lot of sense if you
+    look at Charlie Parker’s language and gravillic* formings, but suddenly stretched to extremes.'
+  why: Braxton hears Dolphy as stretched Parker, a different root from his own.
+
+- id: for-alto-35
+  source: lock-1988-forcesbook
+  page: p. 239
+  quote: I wanted, as a young man, for myself and for the people I played with not to think only about the dynamics that had
+    been opened up by John Coltrane, the whole world of extended solos. Everybody was playing for five hours! I was looking
+    for alternatives
+  why: Braxton wanted an alternative to the long Coltrane-style solo of the time.
+
+- id: for-alto-36
+  source: lock-1999-blutopia
+  page: p. 146
+  quote: At the time of its release, however, For Alto had a muted and mixed reception. Of the English-language jazz press,
+    only Down Beat paid it any attention
+  why: 'Lock on the reception in 1971: muted, mixed, and only Down Beat reviewed it.'

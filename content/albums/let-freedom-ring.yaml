@@ -1,0 +1,163 @@
+title: Let Freedom Ring
+artist: Jackie McLean
+year: 1962
+dir: Jackie_McLean__1962__Let_Freedom_Ring
+status: draft
+blurb: 'Jackie McLean''s 1962 Blue Note quartet date: three open-ended originals and one plain, direct Bud Powell ballad (Cook
+  2001).'
+personnel:
+- Jackie McLean — alto saxophone
+- Walter Davis Jr. — piano
+- Herbie Lewis — bass
+- Billy Higgins — drums
+recorded: 19 March 1962 · Van Gelder Studio, Englewood Cliffs, New Jersey · Blue Note BLP 4106 / BST 84106, issued April 1963
+  (jazzdisco.org n.d.; LondonJazzCollector 2020)
+intro: |
+  McLean recorded Let Freedom Ring at Van Gelder's studio on 19 March 1962, with Walter Davis Jr., Herbie Lewis and Billy Higgins (jazzdisco.org n.d.). He wrote the liner notes himself (Spellman 1966, p. 229). In them he names Ornette Coleman as the player who made him rethink his music (Rosenthal 1992, p. 154).
+
+  Three tunes are McLean's own (Huey n.d.). The fourth is a ballad by Bud Powell, his first mentor (Rosenthal 1992, p. 155). As a schoolboy, McLean learned chord changes and time by playing with Powell (Gitler 1963, p. 22). Powell wrote the tune through-composed, not on a repeating chorus (DeMotta 2015, p. 21).
+
+  Listen for the end of the ballad: the beat goes, McLean pushes into his top register, and then his sound softens (Rosenthal 1992, p. 155).
+tracks:
+- title: I'll Keep Loving You
+  id: i-ll-keep-loving-you
+  file: 02 - I'll Keep Loving You.mp3
+  duration: 374.3
+  summary: Davis opens, McLean plays Bud Powell's through-composed ballad plainly over a slow, loose beat, and the theme comes
+    back out of tempo with top-register squeals before a soft close (Pekar 1963, p. 27; DeMotta 2015, p. 21; Cook 2001; Rosenthal
+    1992, p. 155).
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Davis's rhapsodic introduction, piano lead, no bass or drums
+    source: analysis
+    checked: false
+  - id: form-theme
+    kind: rubato
+    start: 23.5
+    name: McLean states Powell's theme over piano and drums, no bass
+    source: analysis
+    checked: false
+  - id: form-ballad
+    kind: free
+    start: 80.5
+    name: 'Slow, loose ballad time with bass: the theme goes on, then McLean''s solo (no grid: through-composed tune, weak
+      pulse)'
+    source: analysis
+    checked: false
+  - id: form-theme-out
+    kind: rubato
+    start: 276.5
+    approx: true
+    name: 'The theme out of tempo: squeals, then a soft close and Davis''s last chord'
+    source: analysis
+    checked: false
+  sections:
+  - id: s-intro
+    start: 0.0
+    label: 'Davis: rhapsodic introduction'
+    kind: piano
+  - id: s-theme
+    start: 23.5
+    label: 'McLean: Powell''s theme, no bass yet'
+    kind: head
+  - id: s-ballad
+    start: 80.5
+    label: 'Full quartet: theme goes on, then McLean''s solo'
+    kind: sax
+  - id: s-no-bass
+    start: 228.5
+    label: McLean over piano and drums, bass out
+    kind: sax
+  - id: s-theme-out
+    start: 276.5
+    label: The theme out of tempo
+    kind: head
+    approx: true
+  - id: s-ending
+    start: 349.0
+    label: Soft close, then Davis's last chord
+    kind: head
+  notes:
+  - id: n-intro
+    t: 0.0
+    title: Davis sets the mood alone
+    concepts:
+    - introduction
+    - rubato
+    - ballad
+    text: Who sets the mood before the melody? The piano leads the first 23 seconds, with no bass or drums and no steady beat
+      to count. Pekar calls it a rhapsodic Davis introduction (Pekar 1963, p. 27).
+    source: literature
+    checked: false
+  - id: n-theme
+    t: 23.5
+    title: The melody, plain and direct
+    concepts:
+    - ballad
+    - through-composed
+    text: How plainly does McLean state the melody? He comes in with Powell's theme at 23.5 s, and the drums join a moment
+      later; the bass waits. For the first half minute the beat stays loose. Cook hears this ballad as direct and unadorned
+      beside the album's open-ended originals (Cook 2001).
+    source: literature
+    checked: false
+  - id: n-bass-in
+    t: 80.5
+    title: The bass brings slow time
+    concepts:
+    - rhythm-section
+    - pulse
+    - ballad
+    text: 'When does the ballad settle into a tempo? At 80.5 s Lewis comes in on bass and the drums lift with him. The time
+      stays slow and elastic, and the beat stays loose for most of this stretch. There is no chorus to count: Powell wrote
+      the tune through-composed (DeMotta 2015, p. 21).'
+    source: analysis
+    checked: false
+  - id: n-bass-out
+    t: 228.5
+    title: Lewis drops out
+    concepts:
+    - rhythm-section
+    - pulse
+    text: What changes when the bass stops? From 228.5 s Lewis lays out, and only Davis and Higgins stay under McLean. The
+      drums play near the top of their range, and the beat stays loose. The bass comes back only for short stretches before
+      the theme returns.
+    source: analysis
+    checked: false
+  - id: n-theme-out
+    t: 276.5
+    title: The theme, out of tempo
+    concepts:
+    - rubato
+    - head
+    - ballad
+    text: Where does the melody come back? After a short gap McLean starts a phrase alone at about 276 s, and the band follows
+      him back in. From about 296 s his line matches the theme as he played it at about 40 s, with no steady beat under it.
+      Rosenthal calls this an out-of-tempo rendition of the theme (Rosenthal 1992, p. 155).
+    approx: true
+    source: literature
+    checked: false
+  - id: n-squeal
+    t: 316.5
+    title: Squeals at the top
+    concepts:
+    - altissimo
+    - vocal-tone
+    - dynamics
+    text: How hard can a ballad push? After a full stop at about 315 s, the band comes back and McLean's line climbs high
+      above the rest of his playing. The note tracker reads nothing there, and the spectrogram shows one bright line rising.
+      Litweiler writes of climactic squeals in the rubato section (Litweiler 1984, p. 122).
+    source: literature
+    checked: false
+  - id: n-ending
+    t: 349.0
+    title: A soft, bare close
+    concepts:
+    - dynamics
+    - rubato
+    text: How does it end? The drums stop at about 346 s, and after a hush McLean comes back softly over sparse piano, with
+      no bass. The sound stays quiet to the last chord, which Davis holds alone from about 370 s. Rosenthal hears McLean soften
+      his sound to a wispy sob (Rosenthal 1992, p. 155).
+    source: literature
+    checked: false

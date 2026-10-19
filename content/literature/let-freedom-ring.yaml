@@ -1,0 +1,247 @@
+# Excerpts about Jackie McLean's Let Freedom Ring. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-19 (trane-a38).
+
+- id: lfr-spellman-1966-four-1
+  source: spellman-1966-four
+  page: p. 229
+  quote: Let Freedom Ring, Jackie’s second release after returning from Paris, shows a decided break with his past, and he
+    admitted it. He wrote the liner notes himself, and they are confessional in nature, congratulatory in tone.
+  why: McLean's own liner notes announced the break; Spellman reads them as a confession.
+
+- id: lfr-spellman-1966-four-2
+  source: spellman-1966-four
+  page: p. 229
+  quote: He discarded completely the old form of twelve-bar composition, and sectionalized his structure in a way similar
+    to that of Charlie Mingus. His solo work is far more aggressive and uses more overtones, dissonances, and modulations
+    than he had played before.
+  why: 'Names what changed: sectional forms after Mingus, and overtones and dissonance in the solos.'
+
+- id: lfr-spellman-1966-four-3
+  source: spellman-1966-four
+  page: p. 228
+  quote: “In other words, this is not comparable with an Ornette Coleman creation in which, after the theme has been stated,
+    everyone takes off into outer space.” But this is exactly what Jackie had conceived earlier, and he regrets today having
+    compromised the idea
+  why: McLean had wanted an open form for Quadrangle in 1955 and regretted putting Rhythm changes on it.
+
+- id: lfr-spellman-1966-four-4
+  source: spellman-1966-four
+  page: p. 219
+  quote: I don’t think anybody went beyond Bird. I think cats are playing as much as Bird played as far as speed and things
+    like that are concerned, but I don’t think that anybody ever delved as far into the chordal aspect of jazz and change-based
+    improvisation as Bird did.
+  why: The Parker disciple on why chord-based playing ends with Bird.
+
+- id: lfr-spellman-1966-four-5
+  source: spellman-1966-four
+  page: p. 233
+  quote: They hung the ‘New Thing’ on ’Trane as well as Ornette, but is Ornette any newer than Charlie Parker? I don’t think
+    Ornette thinks so.
+  why: McLean hears Ornette as continuing Parker, not breaking with him.
+
+- id: lfr-litweiler-1984-freedom-1
+  source: litweiler-1984-freedom
+  page: pp. 121–122
+  quote: The new breed on the jazz scene are searching for new ways of expressing themselves. Many have cast aside the old
+    and much overused chord progressions. We find scales and modes more outstanding in solos. The extended form ... (first
+    introduced to me by Charles Mingus) is but another way of composing and blowing.
+  why: 'McLean''s liner notes: scales, modes and extended form replace worn chord progressions.'
+
+- id: lfr-litweiler-1984-freedom-2
+  source: litweiler-1984-freedom
+  page: p. 122
+  quote: In the minor-key “Melody for Melonae” he improvises six minutes of violence that rises several times from gasping
+    notes to long, uncontrolled overtone squeals, a violence encompassing both cruelty and ecstasy.
+  why: 'Tells you what to hear in the Melonae solo: gasps rising to overtone squeals.'
+
+- id: lfr-litweiler-1984-freedom-3
+  source: litweiler-1984-freedom
+  page: p. 122
+  quote: a Bud Powell ballad, is a fluent solo, and the music’s beauty is in rich, dark blue tones that seem wrenched from
+    his horn; the climactic squeals in the rubato section strip away flesh and reveal raw passion; the work ends in pure,
+    Lee Konitz-like alto sounds.
+  why: 'A map of the ballad: dark tones, squeals in the rubato section, a pure ending.'
+  track: i-ll-keep-loving-you
+  t: 316.5
+
+- id: lfr-litweiler-1984-freedom-4
+  source: litweiler-1984-freedom
+  page: p. 121
+  quote: his model is Charlie Parker, specifically the blues qualities of Parker’s music, the broken, blunt cry at the source
+    of Parker’s lyricism.
+  why: 'What McLean took from Parker: the blues cry, not only the chord lines.'
+
+- id: lfr-rosenthal-1992-hardbop-1
+  source: rosenthal-1992-hardbop
+  page: p. 154
+  quote: Today I am going through a big change compositionwise, and improvising. Ornette Coleman has made me stop and think.
+    He has stood up under much criticism, yet he never gives up his cause, freedom of expression. The search is on.
+  why: McLean's liner notes name Ornette as the reason he stopped to think.
+
+- id: lfr-rosenthal-1992-hardbop-2
+  source: rosenthal-1992-hardbop
+  page: p. 154
+  quote: Let Freedom Ring does represent a breakthrough for McLean, though in a way that resembles Coleman less than these
+    comments suggest. In the background one hears John Coltrane's and Miles Davis's modal experiments
+  why: The record sounds more like Coltrane and Miles than like Ornette.
+
+- id: lfr-rosenthal-1992-hardbop-3
+  source: rosenthal-1992-hardbop
+  page: p. 155
+  quote: He uses the alto's lower register—and its "freak" upper register above the normal upper register—to brilliant effect.
+    At times he flattens his tone. Modes rather than chord changes dominate
+  why: Outside here means the alto's freak register, flattened tone and modes.
+
+- id: lfr-rosenthal-1992-hardbop-4
+  source: rosenthal-1992-hardbop
+  page: p. 155
+  quote: In a moving tribute to its composer, McLean plays a solo as concentrated and free of extraneous clutter as any Ben
+    Webster recorded. The tune is topped off by a breathtaking out-of-tempo rendition of the theme in which McLean first blows
+    hard, using the "freak" upper register to build intensity, and then softens his sound to a wispy sob.
+  why: 'The ballad''s shape: an uncluttered solo, then an out-of-tempo theme that peaks and softens.'
+  track: i-ll-keep-loving-you
+
+- id: lfr-rosenthal-1992-hardbop-5
+  source: rosenthal-1992-hardbop
+  page: p. 155
+  quote: in two sections. The outside is built on an F# major mode and is free of tempo, to a degree. The second section swings
+    along with a happy feeling.
+  why: McLean's own note on Omega, where 'outside' is a section of the form.
+
+- id: lfr-pekar-1963-letfreedomring-1
+  source: pekar-1963-letfreedomring
+  page: Down Beat, 4 July 1963, p. 27
+  quote: An unfortunately popular fallacy has it that McLean is just another good disciple of Charlie Parker. This is quite
+    misleading.
+  why: The five-star Down Beat review opens by refusing the Parker-disciple label.
+
+- id: lfr-pekar-1963-letfreedomring-2
+  source: pekar-1963-letfreedomring
+  page: Down Beat, 4 July 1963, p. 27
+  quote: At times he goes into the extreme upper register to squeal violently. This effect is also heard on other solos in
+    the album, and it makes sense in context.
+  why: A 1963 critic hears the squeals as making sense, not as noise.
+
+- id: lfr-pekar-1963-letfreedomring-3
+  source: pekar-1963-letfreedomring
+  page: Down Beat, 4 July 1963, p. 27
+  quote: Loving You, a ballad by Bud Powell, opens with a rhapsodic Davis introduction. McLean displays his lovely bittersweet
+    sound here, playing with penetrating warmth.
+  why: Listen for Davis's rhapsodic introduction and McLean's bittersweet tone.
+  track: i-ll-keep-loving-you
+  t: 0.0
+
+- id: lfr-gitler-1963-mclean-1
+  source: gitler-1963-mclean
+  page: Down Beat, 12 September 1963, p. 24
+  quote: I’m working with modes and scales as a path to go out and come back without losing contact with the body of whatever
+    I'm playing.
+  why: 'McLean''s own definition of going out: modes let him leave and come back.'
+
+- id: lfr-mclean-2001-smithsonian-1
+  source: mclean-2001-smithsonian
+  page: transcript p. 97
+  quote: That was me going back and borrowing from Illinois [Jacquet]. Illinois was doing that in Jazz at the Philharmonic.
+    I just decided to try it, and did it. Particularly on that day it seemed like I just started doing it and kept on doing
+    it.
+  why: McLean says the whistling top notes came from Illinois Jacquet, not from Ornette.
+
+- id: lfr-freshair-nd-mclean-1
+  source: freshair-nd-mclean
+  quote: Oh, it's a beautiful ballad. Not very many people play it and I love it and so I was very fortunate to be one of
+    the few musicians from my period that recorded this piece.
+  why: McLean on why he chose his mentor's rarely played ballad.
+  track: i-ll-keep-loving-you
+
+- id: lfr-freshair-nd-mclean-2
+  source: freshair-nd-mclean
+  quote: we just stretched it out and played it twice as long because we lost one of our members.
+  why: Why Melody for Melonae runs over thirteen minutes.
+
+- id: lfr-cook-2001-bluenote-1
+  source: cook-2001-bluenote
+  quote: His three originals are open-ended and exploratory, but the one ballad ... is a distinct contrast, with the saxophonist
+    playing it in a way which sounds in this setting weirdly direct and unadorned.
+  why: Against the open originals, the Powell ballad sounds plain and direct.
+  track: i-ll-keep-loving-you
+
+- id: lfr-cook-2008-penguin-1
+  source: cook-2008-penguin
+  page: pp. 979–980
+  quote: Influenced by Ornette Coleman — with whom he was to record for Blue Note on Old And New Gospel — McLean shrugged
+    off the last fetter of bop harmony and pushed through to a more ruggedly individual post-bop
+  why: 'The Penguin Guide''s verdict: Ornette helped McLean drop bop harmony.'
+
+- id: lfr-criticalimprov-nd-mclean-1
+  source: criticalimprov-nd-mclean
+  quote: the music on Let Freedom Ring is not as close to Ornette Coleman’s musical universe as the liner notes would indicate.
+    It is, in fact, much closer to the music of John Coltrane’s quartet
+  why: A McLean student hears Coltrane's quartet, not Ornette, in the music.
+
+- id: lfr-udiscover-nd-letfreedomring-1
+  source: udiscover-nd-letfreedomring
+  quote: “I sure dig the groove Billy gets,” McLean said of the 26-year-old Los Angeles sticks man, who had appeared on The
+    Shape Of Jazz To Come
+  why: Billy Higgins came from Ornette's band; McLean chose him for his groove.
+
+- id: lfr-cook-2001-bluenotebook-1
+  source: cook-2001-bluenotebook
+  page: p. 145
+  quote: McLean's next record, Let Freedom Ring, would make a more explicit pact with matters removed from his bebop history.
+  why: Cook places the record as McLean's deliberate step away from bebop.
+
+- id: lfr-cook-2001-bluenotebook-2
+  source: cook-2001-bluenotebook
+  page: p. 162
+  quote: Jazz is going through a big change, and the listener or the fan, or what have you, should listen with an open mind.
+    They should use a mental telescope to bring into view the explorers who have taken one step beyond
+  why: McLean's own liner notes ask the listener for an open mind.
+
+- id: lfr-cook-2001-bluenotebook-3
+  source: cook-2001-bluenotebook
+  page: p. 162
+  quote: most of Let Freedom Ring is a frequently awkward truce between his bebop roots and the new freedoms which Coleman
+    had been putting on display in his music.
+  why: Cook hears bebop and Ornette's freedoms in uneasy balance on the record.
+
+- id: lfr-cook-2001-bluenotebook-4
+  source: cook-2001-bluenotebook
+  page: pp. 162–163
+  quote: But Coleman, too, had a debt to Charlie Parker and to blues playing. Why does ... McLean sound, in comparison, to
+    be struggling with his 'freedom'? It may be that he is, in effect, trying too hard.
+  why: Both altos came from Parker; Cook hears McLean strain where Ornette does not.
+
+- id: lfr-cook-2001-bluenotebook-5
+  source: cook-2001-bluenotebook
+  page: p. 163
+  quote: 'McLean takes a much sterner route: if his earlier records sounded intense, this one is practically boiling. He seems
+    unsure as to how best to use his tone, whether it should be flattened or made even sharper than normal, and there is both
+    overblowing in the high register and a deliberate emphasis on oboe-like low notes.'
+  why: 'What to listen for in the tone: flattened or sharp, high overblowing, oboe-like low notes.'
+
+- id: lfr-cook-2001-bluenotebook-6
+  source: cook-2001-bluenotebook
+  page: p. 132
+  quote: in the following 'Minor Apprehension' he sounds like the godson of Charlie Parker, tearing through the changes with
+    the scalded desperation of the bebopper locked in a harmonic maze.
+  why: 'The 1959 McLean, before the break: Parker''s godson trapped in the changes.'
+
+- id: lfr-hersch-1995-letfreedom-1
+  source: hersch-1995-letfreedom
+  page: p. 100
+  quote: '"Let Freedom Ring!" was both an exhortation in Martin Luther King''s "I Have a Dream" speech and the title of a
+    jazz album in the early Sixties.'
+  why: The album title links musical freedom to the civil rights call.
+
+- id: lfr-hersch-1995-letfreedom-2
+  source: hersch-1995-letfreedom
+  page: p. 109
+  quote: I really began to be Jackie McLean. I had a more open mind to improvisation and a more individual sound. Prior to
+    that time, I was still very much into Bird.
+  why: McLean dates his move away from Bird to his time with Mingus.
+
+- id: lfr-monson-2007-freedomsounds-1
+  source: monson-2007-freedomsounds
+  page: p. 274
+  quote: The next night Jackie McLean played in an outside style with Tony Williams and was punched in the mouth.
+  why: In a Brooklyn club, McLean's outside style met a hostile crowd.

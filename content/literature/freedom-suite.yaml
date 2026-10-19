@@ -1,0 +1,318 @@
+# Excerpts about Sonny Rollins's Freedom Suite. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-19 (trane-a38).
+
+- id: freedom-suite-levy-2022-colossus-1
+  source: levy-2022-colossus
+  page: Chapter 20, The Freedom Suite (1958)
+  quote: The piece is a nearly twenty-minute thematic work consisting of four movements developing from a four-bar motif.
+    The first movement begins in 4/4 time and a major key; the second goes into 6/8 meter in a minor key, ending on a cadenza
+    with an unresolved chord.
+  why: Maps the four movements and their meters from one short motif, so a listener can follow the form.
+  track: the-freedom-suite
+
+- id: freedom-suite-levy-2022-colossus-2
+  source: levy-2022-colossus
+  page: Chapter 20, The Freedom Suite (1958)
+  quote: 'Most of the piece was through-composed, but there was ample freedom, Sonny explained: “We had a lot of space to
+    extemporize in the music.”'
+  why: Rollins says the suite was mostly written out but left wide room to improvise.
+  track: the-freedom-suite
+
+- id: freedom-suite-levy-2022-colossus-3
+  source: levy-2022-colossus
+  page: Chapter 20, The Freedom Suite (1958)
+  quote: Max and Oscar had to sight-read the music. “We didn’t know what was happening,” Roach said. “The date simply grew
+    organically. It’s not something we planned or foresaw. The piece itself dictated what was supposed to happen at that particular
+    moment.
+  why: Roach says the trio sight-read the suite and let the piece decide what happened.
+  track: the-freedom-suite
+
+- id: freedom-suite-levy-2022-colossus-4
+  source: levy-2022-colossus
+  page: Chapter 20, The Freedom Suite (1958)
+  quote: “They got in the way. They played too much. Their chords interrupted my train of thought. I ended up getting bugged
+    at all piano players.” Playing without a safety net, Sonny said, would force musicians to “listen to each other.”
+  why: 'Rollins''s own reason for dropping the piano: chords interrupted his thinking; a trio must listen.'
+
+- id: freedom-suite-levy-2022-colossus-5
+  source: levy-2022-colossus
+  page: Chapter 20, The Freedom Suite (1958)
+  quote: '“America is deeply rooted in Negro culture: its colloquialisms, its humor, its music. How ironic that the Negro,
+    who more than any other people can claim America’s culture as his own, is being persecuted and repressed, that the Negro,
+    who has exemplified the humanities in his very existence, is being rewarded with inhumanity.”'
+  why: The back-cover statement Rollins wrote, the words that made the record political.
+
+- id: freedom-suite-levy-2022-colossus-6
+  source: levy-2022-colossus
+  page: Chapter 20, The Freedom Suite (1958)
+  quote: In the New York Times, John S. Wilson characterized it as a “risky tour de force.” ... Other critics ignored the
+    message altogether. “The meaning of freedom here,” wrote Jack Maher in Metronome, “is something like free verse.”
+  why: 'How 1958 critics heard it: a risky showpiece, or musical freedom with the politics left out.'
+
+- id: freedom-suite-levy-2022-colossus-7
+  source: levy-2022-colossus
+  page: Chapter 20, The Freedom Suite (1958)
+  quote: In 1962, Bill Grauer remastered the album and released it under his Jazzland label as Shadow Waltz, after a song
+    on the initial release. On Shadow Waltz, Keepnews’s liner notes ... remained intact, but Sonny’s fifty-three-word statement
+    was omitted.
+  why: 'The retitling: the reissue kept Keepnews''s notes and dropped Rollins''s statement.'
+
+- id: freedom-suite-nisenson-2000-opensky-1
+  source: nisenson-2000-opensky
+  page: p. 127
+  quote: 'The three main sections are held together by a linking episode. ... The Suite is built on a very simple musical
+    basis: it consists, fundamentally, of a very simple melodic figure which is developed and improvised upon through several
+    different phases.'
+  why: 'Another map of the form: three sections, a linking episode, one simple figure developed throughout.'
+  track: the-freedom-suite
+
+- id: freedom-suite-nisenson-2000-opensky-2
+  source: nisenson-2000-opensky
+  page: p. 127
+  quote: Sonny used the same technique of thematic development to give cohesion to his improvised solos in such outstanding
+    improvisations as those for “Wagon Wheels” on Way Out West ... and, most famously, “Blue Seven” from Saxophone Colossus.
+  why: Ties the suite's written form to the motivic method of Blue 7.
+  track: the-freedom-suite
+  concepts:
+  - thematic-improvisation
+
+- id: freedom-suite-nisenson-2000-opensky-3
+  source: nisenson-2000-opensky
+  page: p. 128
+  quote: This first section seesaws between two different meters, 4/4 and 3/4, and is almost as harmonically ambiguous as
+    “Blue Seven.”
+  why: Tells the listener to hear the first section switching between four and three beats.
+  track: the-freedom-suite
+
+- id: freedom-suite-nisenson-2000-opensky-4
+  source: nisenson-2000-opensky
+  page: p. 128
+  quote: The last piece is the freest of all the sections. A variation of the theme, played at a fast tempo, it develops as
+    a series of “conversations” among the three players.
+  why: The fast last section as a three-way conversation built on a variation of the theme.
+  track: the-freedom-suite
+
+- id: freedom-suite-harrison-1960-rollins-1
+  source: harrison-1960-rollins
+  url: https://jazzjournal.co.uk/2020/08/28/jj-08-60-sonny-rollins-analysed/
+  quote: A different and more particular kind of freedom is demonstrated in the first movement of the same work – one that
+    requires a very good ear indeed. Rollins anticipates each chord change by a whole bar – in effect moves the melody four
+    beats out of line with the accompaniment.
+  why: 'A checkable detail: in the first movement Rollins moves each chord change one bar early.'
+  track: the-freedom-suite
+
+- id: freedom-suite-harrison-1960-rollins-2
+  source: harrison-1960-rollins
+  url: https://jazzjournal.co.uk/2020/08/28/jj-08-60-sonny-rollins-analysed/
+  quote: A notable instance of this can be found, appropriately, in the fourth movement of the Freedom Suite. Here, while
+    a simple harmonic frame is generally adhered to, there is no feeling of set phrase lengths, of chord changes coming in
+    the same places each time, or even of bar lines at all.
+  why: In the fourth movement the phrases stop following bar lines, though the chords stay simple.
+  track: the-freedom-suite
+  t: 978.5
+
+- id: freedom-suite-harrison-1960-rollins-3
+  source: harrison-1960-rollins
+  url: https://jazzjournal.co.uk/2020/08/28/jj-08-60-sonny-rollins-analysed/
+  quote: He seems able, too, to employ almost any melodic device in an endless number of ways, for instance the frequent but
+    always varied use of triplets in the third movement of the Freedom Suite.
+  why: 'Something to listen for: triplets used again and again, always varied, in the third movement.'
+  track: the-freedom-suite
+  concepts:
+  - thematic-improvisation
+
+- id: freedom-suite-farmer-1958-freedomsuite-1
+  source: farmer-1958-freedomsuite
+  page: p. 37
+  url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREVOne1.pdf
+  quote: I liked—in the slow part, for example—the way Sonny's ideas were regulated by the tempos of the piece. In the slow
+    section, even when he doubles up, he has the pattern of the slow tempo in mind.
+  why: 'A trumpeter''s 1958 ear: in the ballad, double-time lines still keep the slow pulse.'
+  track: the-freedom-suite
+  t: 775.09
+
+- id: freedom-suite-farmer-1958-freedomsuite-2
+  source: farmer-1958-freedomsuite
+  page: p. 37
+  url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREVOne1.pdf
+  quote: Notice the way Oscar backs up Max's solo. The first part is almost a duet for bass and Max.
+  why: Directs attention to Pettiford behind Roach's solo, nearly a bass-drums duet.
+  track: the-freedom-suite
+
+- id: freedom-suite-farmer-1958-freedomsuite-3
+  source: farmer-1958-freedomsuite
+  page: p. 37
+  url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREVOne1.pdf
+  quote: Sonny has a way of implying the chords and comping for himself at the ends of eights and going into bridges. He implies
+    modulations that a pianist might be making. He sort of sets up the coming frame himself and then he fills it up.
+  why: 'How Rollins replaces the piano: he sketches the coming chords himself at phrase ends.'
+  track: the-freedom-suite
+
+- id: freedom-suite-farmer-1958-freedomsuite-4
+  source: farmer-1958-freedomsuite
+  page: p. 38
+  url: https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREVOne1.pdf
+  quote: These three play very freely on this record, but they don't get in each other's way. ... instead of regarding melody,
+    harmony and rhythm as prisons, they use these elements for freedom.
+  why: 'Farmer hears the title''s freedom in the music itself: three players free but not colliding.'
+
+- id: freedom-suite-spellman-2001-npr-1
+  source: spellman-2001-npr
+  url: https://www.npr.org/2011/06/20/4182012/sonny-rollins-freedom-suite
+  quote: what Sonny Rollins has done here is stated a very simple melody at the outset, then all the way through it, he will
+    turn it inside out, upside down, and backwards so it sounds like a different melody. But it's still basically the same
+    piece.
+  why: 'From melody to solo: one simple tune turned around until it sounds new.'
+  track: the-freedom-suite
+
+- id: freedom-suite-rollins-2017-jazztimes-1
+  source: rollins-2017-jazztimes
+  url: https://www.jazztimes.com/features/columns/sonny-rollins-speaks/
+  quote: They actually changed the title to Shadow Waltz [when the album was reissued by the Jazzland label in the early 1960s].
+    “The Freedom Suite” took up one half of the album, and the other half was standard compositions. So they took a name from
+    the other half of the record.
+  why: 'Rollins on the retitling: the reissue took its name from the standards side.'
+
+- id: freedom-suite-rollins-2011-smithsonian-1
+  source: rollins-2011-smithsonian
+  page: p. 43
+  quote: I did it because I grew up in that milieu. My grandmother was a Garveyite, and I was marching up and down for the
+    Scottsboro Boys, you know.
+  why: Rollins traces his political statements to childhood marches with his grandmother.
+
+- id: freedom-suite-kofsky-1970-nationalism-1
+  source: kofsky-1970-nationalism
+  page: p. 50
+  quote: 'Evidently, these remarks (which were really fairly innocuous) caused such a furor that ... pulled The Freedom Suite
+    off the market and reissued it with a new title: Shadow Waltz'
+  why: Kofsky's 1970 claim that the retitling was political, against Riverside's sales explanation.
+
+- id: freedom-suite-giddins-2002-jerryjazz-1
+  source: giddins-2002-jerryjazz
+  url: https://www.jerryjazzmusician.com/gary-giddins-conversation-on-sonny-rollins/
+  quote: Everybody talks about Freedom Suite in terms of its political implications and the fact that it is a trio performance
+    that went on for nineteen minutes, but there are four wonderful melodies in it, some of the hookiest tunes that Sonny
+    ever wrote.
+  why: Hear the suite as four memorable tunes, not only as politics or length.
+  track: the-freedom-suite
+
+- id: freedom-suite-cook-2008-penguin-1
+  source: cook-2008-penguin
+  page: Sonny Rollins entry
+  quote: ‘The Freedom Suite’ takes a stab at an extended work, although its simple structure makes it more of a sketch for
+    an improvisation than anything else.
+  why: 'A dissenting view: the form is too simple to be more than a sketch.'
+  track: the-freedom-suite
+
+- id: freedom-suite-brody-2020-holland-1
+  source: brody-2020-holland
+  url: https://www.newyorker.com/culture/the-front-row/new-releases-from-sonny-rollins-and-charles-mingus-reveal-crucial-conceptions-of-political-art
+  quote: It stands as a crucial forebear to John Coltrane’s similarly structured album, “A Love Supreme,” from 1964
+  why: Links the suite's form to Coltrane's A Love Supreme.
+
+- id: freedom-suite-monson-2007-freedomsounds-1
+  source: monson-2007-freedomsounds
+  page: p. 181
+  quote: Rollins’s work is purely instrumental and also pianoless, featuring a trio with bassist Oscar Pettiford, Max Roach,
+    and Rollins, in a nineteen-minute work that is organized like a nightclub set. There are three main tunes in the set—medium
+    tempo, ballad, and up tempo—linked by a transition melody in 6/8 between the principal pieces.
+  why: 'Hear the suite as a club set: medium, ballad, up tempo, joined by a 6/8 link.'
+  track: the-freedom-suite
+
+- id: freedom-suite-monson-2007-freedomsounds-2
+  source: monson-2007-freedomsounds
+  page: p. 181
+  quote: In keeping with the tendency of musicians to respond to contemporary political events, Rollins recorded this work
+    five months after the Little Rock, Arkansas, school desegregation crisis.
+  why: Dates the record against Little Rock, the event behind its politics.
+
+- id: freedom-suite-monson-2007-freedomsounds-3
+  source: monson-2007-freedomsounds
+  page: pp. 181–182
+  quote: 'Although Rollins’s statement is set off in a box, Orrin Keepnews’s liner notes preferred keeping the political connection
+    ambiguous rather than overt: “It [Freedom Suite] is not a piece about Emmett Till, or Little Rock, or Harlem ... But it
+    is concerned with all such things, as they are observed by this musician and as they react—emotionally and intellectually—upon
+    him.”'
+  why: The label's liner notes kept the politics vague while Rollins's own statement was plain.
+
+- id: freedom-suite-monson-2007-freedomsounds-4
+  source: monson-2007-freedomsounds
+  page: p. 181
+  quote: Sonny Rollins’s Freedom Suite (1958) (with Max Roach on drums) is the closest precedent to the impulse embodied in
+    the Freedom Now Suite and likely a work that ignited Roach’s interest in composing an extended work with social commentary.
+  why: Links this suite to Roach's later Freedom Now Suite, an extended work with a message.
+
+- id: freedom-suite-walser-1997-deepjazz-1
+  source: walser-1997-deepjazz
+  page: p. 288
+  quote: This is not to say that Rollins himself was not interested in such qualities—when he composed his Freedom Suite,
+    he used a single melodic figure as the basis for development and improvisation, and something of the same cohesion and
+    economy of means clearly is present in “Blue 7.”
+  why: One figure feeds both the writing and the solos, the same economy as Blue 7.
+  track: the-freedom-suite
+  concepts:
+  - thematic-improvisation
+
+- id: freedom-suite-walser-1997-deepjazz-2
+  source: walser-1997-deepjazz
+  page: p. 287
+  quote: Rollins was becoming increasingly outspoken about American racism as well. In an interview in 1971, he approvingly
+    cited Frank Kofsky's Marxist book on modern jazz, pleased that Kofsky had credited him with being “one of the first guys
+    in the modern era to bring the political thing into music. My ... 'Airegin' (Nigeria spelled backward), also the Freedom
+    Suite!”
+  why: Rollins in 1971 claims the suite as an early political statement in modern jazz.
+
+- id: freedom-suite-downbeat-1958-freedomsuite-1
+  source: downbeat-1958-freedomsuite
+  page: p. 42
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-09-18-25-19.pdf
+  quote: …advance news of this LP suggested that it might be the Rollins record since Saxophone Colossus and Way Out West.
+    It is not as good as either of those sets.
+  why: Williams in 1958 ranks it below Saxophone Colossus and Way Out West.
+
+- id: freedom-suite-downbeat-1958-freedomsuite-2
+  source: downbeat-1958-freedomsuite
+  page: p. 42
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-09-18-25-19.pdf
+  quote: It has four parts (or four “tunes” or “dances”); the first a calypso, the second Afro, the third a ballad-like melody,
+    the fourth fast and in jazz “four”.
+  why: 'A map by feel: calypso, Afro, ballad, then fast four.'
+  track: the-freedom-suite
+
+- id: freedom-suite-downbeat-1958-freedomsuite-3
+  source: downbeat-1958-freedomsuite
+  page: p. 42
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-09-18-25-19.pdf
+  quote: …best of the pieces is the first; it is the longest, contains the most improvisation, and Rollins and Pettiford are
+    very good.
+  why: Points to the first part as the longest and most improvised.
+  track: the-freedom-suite
+
+- id: freedom-suite-downbeat-1958-freedomsuite-4
+  source: downbeat-1958-freedomsuite
+  page: p. 42
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-09-18-25-19.pdf
+  quote: The ballad is a languid section, Rollins' exploration of it seems a bit hesitant, and Pettiford has a good solo which
+    modifies its mood without clashing with it.
+  why: In the ballad, hear Rollins hesitate and Pettiford's solo shift the mood.
+  track: the-freedom-suite
+
+- id: freedom-suite-downbeat-1958-freedomsuite-5
+  source: downbeat-1958-freedomsuite
+  page: p. 42
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-09-18-25-19.pdf
+  quote: Roach very ably modifies an accompanying drum line into an improvised ... percussive part almost throughout.
+  why: Without piano, Roach's backing becomes an improvised part of its own.
+  track: the-freedom-suite
+
+- id: freedom-suite-downbeat-1958-freedomsuite-6
+  source: downbeat-1958-freedomsuite
+  page: p. 42
+  url: https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-09-18-25-19.pdf
+  quote: It is a program piece about the Negro in America of serious intention. But Rollins' real achievements so far have
+    come because he is one of the few ... in the history of jazz (perhaps the first) who can give in a long improvisation
+    a sense of structure and development.
+  why: 'Williams weighs the program against Rollins''s gift: structure and development in a long solo.'
+  track: the-freedom-suite
+  concepts:
+  - thematic-improvisation

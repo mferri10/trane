@@ -1,0 +1,279 @@
+# Excerpts about Max Roach's We Insist! Freedom Now Suite. Every quote is verified against data/sources/<source>.txt.
+# Harvested 2026-10-19 (trane-a38).
+
+- id: wi-hentoff-overseer
+  source: hentoff-1960-weinsist
+  page: liner notes
+  quote: His Driva’ Man is a personification of the white overseer in slavery times who often forced women under his jurisdiction
+    into sexual relations.
+  why: 'The liner notes name who the song is about: the overseer, and what he did to women.'
+  track: driva-man
+
+- id: wi-hentoff-counterpart
+  source: hentoff-1960-weinsist
+  page: liner notes
+  quote: In this intensely expressive performance, Coleman Hawkins plays the male counterpart to Abbey Lincoln.
+  why: Hear Hawkins's solo as the second voice in the song, answering Lincoln's.
+  track: driva-man
+
+- id: wi-hentoff-squeak
+  source: hentoff-1960-weinsist
+  page: liner notes
+  quote: It is Coleman Hawkins who solos after Abbey’s opening. There was a squeak in this, his best take. “No, don’t splice,”
+    said Hawkins. “When it’s all perfect, especially in a piece like this, there’s something very wrong.”
+  why: The squeak in Hawkins's solo stayed on the record on purpose.
+  track: driva-man
+
+- id: wi-hentoff-arranged
+  source: hentoff-1960-weinsist
+  page: liner notes
+  quote: Roach arranged the backgrounds throughout the record as well as having composed the melodies.
+  why: Roach is the composer and arranger, not only the drummer.
+
+- id: wi-demichael-54
+  source: demichael-1961-weinsist
+  page: record review
+  quote: Roach, who had much to do with the introduction of 3/4 into jazz, has conceived three of the composition’s parts
+    in 5/4 (Driva’ Man, the Triptych‘s Peace, and Tears).
+  why: The 1961 Down Beat review counts five beats in Driva' Man and two other movements.
+  track: driva-man
+
+- id: wi-demichael-hawkins
+  source: demichael-1961-weinsist
+  page: record review
+  quote: Hawkins’ long solo following the vocal is a bit rough, and at first listening, he seemed uncomfortable in the time
+    signature. But consequent listenings convinced me what I took for discomfort was deep emotion. The searching, upward phrases
+    of the first part of his solo are especially moving.
+  why: Listen for the upward phrases at the start of Hawkins's solo; the roughness is the point.
+  track: driva-man
+  t: 97.5
+
+- id: wi-demichael-stabbing
+  source: demichael-1961-weinsist
+  page: record review
+  quote: Much of the uneasiness is the result of Roach’s stabbing punctuations behind both the solos and the vocal.
+  why: On Freedom Day, Roach's accents behind the soloists make the joy sound uneasy.
+
+- id: wi-demichael-devastating
+  source: demichael-1961-weinsist
+  page: record review
+  quote: This album is the most devastating thing of its kind that I’ve heard. Sure, it’s protest.
+  why: 'Down Beat''s 1961 verdict: five stars, and protest openly named.'
+
+- id: wi-welding-acid
+  source: welding-1961-weinsist
+  page: record review
+  quote: Veteran tenorist Coleman Hawkins’ acidly insinuating tenor sax highlights the slavery sequence, Driva’ Man. His is
+    the major solo work on the disc
+  why: A 1961 reviewer heard Hawkins's solo as the album's main improvisation.
+  track: driva-man
+
+- id: wi-monson-whip
+  source: monson-2001-revisited
+  quote: The blues, normally in 4/4, are performed here in 5/4 with the tambourine and later the rimshot evoking the crack
+    of the driver man’s whip on beat one of every measure. (The full blues progression is completed in six bars rather than
+    12.)
+  why: The rimshot on beat one is the whip; the blues takes six bars of five.
+  track: driva-man
+
+- id: wi-monson-wholetone
+  source: monson-2001-revisited
+  quote: When the horns enter, Coleman Hawkins’ tenor saxophone plays the melody, while trumpet, trombone and a second tenor
+    accompany in parallel whole-tone voicings.
+  why: Hawkins carries the tune when the horns come in; the others move in whole-tone chords.
+  track: driva-man
+  t: 59.7
+
+- id: wi-monson-takefive
+  source: monson-2001-revisited
+  quote: By framing the Freedom Now Suite in 5/4, Roach turns the meter associated with “Take Five” on its head, using it
+    in a more ambitious way, both musically and politically.
+  why: Monson reads the 5/4 as Roach's answer to Brubeck's Take Five.
+  track: driva-man
+
+- id: wi-monson-composer
+  source: monson-2001-revisited
+  quote: Indeed, one product of a close look at the Freedom Now Suite is the realization that Roach’s contributions as a composer
+    deserve much greater attention.
+  why: Monson asks the listener to hear Roach as a composer.
+
+- id: wi-monson-generation
+  source: afropop-2011-monson
+  page: interview
+  quote: When she's done singing the lyric, Coleman Hawkins comes in, playing this unbelievable solo. It's amazing that Coleman
+    Hawkins is here. Coleman Hawkins is from the older generation, from the '30s. Here he is showing himself aligned with
+    the younger generation of musicians, doing a piece that talks about freedom.
+  why: Hawkins, the swing-era master, joins the young players for a freedom song.
+  track: driva-man
+
+- id: wi-whitehead-lopsided
+  source: whitehead-2022-weinsist
+  page: Fresh Air transcript
+  quote: Drummer and composer Max Roach gave that song a lopsided five-beat rhythm, where that slammed-out extra beat in every
+    bar suggests the endless drudgery of the work and the crack of the overseer's whip.
+  why: The extra fifth beat is the drudgery and the whip.
+  track: driva-man
+
+- id: wi-saul-offbalance
+  source: saul-2003-freedom
+  page: p. 93
+  quote: about how “Driva’ Man” models the punishing violence of slavery through its off-balance 5/4 beat, mournful horn voicings,
+    and Abbey Lincoln’s clipped vocals
+  why: 'Three things to hear in Driva'' Man: the beat, the horn chords, Lincoln''s clipped words.'
+  track: driva-man
+
+- id: wi-saul-insist
+  source: saul-2003-freedom
+  page: p. 94
+  quote: As its title suggested, the point of the music was to “insist”—not to make a point obliquely, not to engage in an
+    artful form of shadow play, but to lay out the story of the liberation struggle with a confrontational sense of urgency.
+  why: 'Saul: this protest is direct, not hidden in the music.'
+
+- id: wi-saul-gracious
+  source: saul-2003-freedom
+  page: p. 128
+  quote: 'facilitating one of the more gracious acts of musical and political collaboration: Coleman Hawkins’s presence on
+    Max Roach and Oscar Brown, Jr.’s Freedom Now Suite'
+  why: Saul calls Hawkins's presence a generous act across generations.
+  track: driva-man
+
+- id: wi-chilton-stark
+  source: chilton-1990-hawk
+  page: p. 328
+  quote: On this Hawk creates some highly atmospheric phrases against the deliberately stark backgrounds scored by Roach.
+    His strongly conceived solo was marked by a couple of reed squeaks
+  why: 'Hawkins''s biographer: strong phrases over Roach''s stark, written backgrounds.'
+  track: driva-man
+
+- id: wi-chilton-booking
+  source: chilton-1990-hawk
+  page: p. 328
+  quote: For Hawk this was simply a case of fulfilling a booking to work alongside Max Roach, whom he admired.
+  why: Hawkins came for Roach and the music, not for the politics.
+  track: driva-man
+
+- id: wi-db62-propaganda
+  source: downbeat-1962-prejudice
+  page: p. 22
+  quote: 'Miss Lincoln: All art must be propaganda; all art must have an attitude; and all art must reflect the times you
+    live in. Roach: And be entertaining, to boot. It must give you something.'
+  why: In the 1962 Down Beat panel, Lincoln and Roach state their idea of protest art.
+
+- id: wi-kofsky-turning
+  source: kofsky-1970-nationalism
+  page: p. 52
+  quote: 'Roach''s recording, with his wife, singer Abbey Lincoln, of We Insist: The Freedom Now Suite, followed by Miss Lincoln''s
+    Straight Ahead album, was un¬doubtedly a turning point in the historical evolution of polit¬ical black nationalism in
+    jazz'
+  why: 'Kofsky, 1970: the album as a turning point for black nationalism in jazz.'
+
+- id: wi-litweiler-justice
+  source: litweiler-1984-freedom
+  page: p. 130
+  quote: 'The demand for justice entered the musical programs of leading musicians, led by ambitious projects such as Max
+    Roach’s We Insist: Freedom Now Suite'
+  why: Litweiler puts the suite first among the protest works of the period.
+
+- id: wi-levy-inspired
+  source: levy-2022-colossus
+  page: Chapter 20
+  quote: “The Freedom Suite” directly inspired Max Roach and Abbey Lincoln’s We Insist! Max Roach’s Freedom Now Suite, recorded
+    in 1960. Recording Freedom Suite with Sonny, Roach said, “gave me the strength to keep on keepin’ on.”
+  why: 'The link to the Colossus stop: Rollins''s Freedom Suite led Roach to this record.'
+
+- id: wi-wilmer-master
+  source: wilmer-1977-serious
+  page: pp. 209–210
+  quote: took the process a step further than, say, Max Roach who, playing with trumpeter Clifford Brown, had been the supreme
+    master of this until this time.
+  why: 'Wilmer: before Elvin Jones, Roach was the master of answering the soloist.'
+
+- id: wi-monson07-ambiguity
+  source: monson-2007-freedomsounds
+  page: p. 177
+  quote: Although Lincoln began in Cm, when the horns enter, the bass line is in Ab. Later (3:23), when the same horn voicings
+    return (at the same pitch), the bass line is in Cm. Here Roach plays with the tonal ambiguity of symmetrically structured
+    chords
+  why: The same horn chords sit over Ab first, then over C minor at 3:23.
+  track: driva-man
+  t: 203.0
+
+- id: wi-monson07-between
+  source: monson-2007-freedomsounds
+  page: p. 176
+  quote: The Freedom Now Suite occupies a space somewhere between mainstream jazz modernism and the New Thing.
+  why: Monson places the suite between hard-bop modernism and the 1960 free jazz.
+
+- id: wi-monson07-precedent
+  source: monson-2007-freedomsounds
+  page: p. 181
+  quote: Sonny Rollins’s Freedom Suite (1958) (with Max Roach on drums) is the closest precedent to the impulse embodied in
+    the Freedom Now Suite and likely a work that ignited Roach’s interest in composing an extended work with social commentary.
+  why: 'The link to Rollins: Roach drummed on Freedom Suite, then wrote his own suite.'
+
+- id: wi-monson07-inyourface
+  source: monson-2007-freedomsounds
+  page: p. 182
+  quote: Riverside, in other words, chose to present the politics of the Freedom Suite with greater artistic distance than
+    the more “in your face” approach of Candid Records.
+  why: Rollins's label kept the politics vague; Candid put them in front.
+
+- id: wi-monson07-morgenstern
+  source: monson-2007-freedomsounds
+  page: p. 172
+  quote: Roach’s drumming “paced the performance with impeccable control and surging strength.”
+  why: At the 1961 live premiere, a reviewer heard Roach's drums drive the whole suite.
+
+- id: wi-porter-fifthbeat
+  source: porter-2002-whatisthis
+  page: p. 168
+  quote: The rest of the band enters to establish the harmonic structure and a 5/4 beat, with Roach’s rim shots emulating
+    the crack of a whip on the fifth beat of each measure. Hawkins plays a long, searching solo; and then Lincoln returns
+    to finish the lyric with the full band’s backing and a tambourine now supplying the crack of the whip.
+  why: 'The track''s order: voice, band and whip, Hawkins''s solo, voice again. Porter hears the whip on beat five.'
+  track: driva-man
+
+- id: wi-porter-frontline
+  source: porter-2002-whatisthis
+  page: p. 168
+  quote: On both of these tracks, her voice operates as a front-line instrument. On “Driva’ Man,” she sets the theme and the
+    emotional tone of the performance, to which Hawkins responds in his solo.
+  why: 'From melody to solo: Lincoln sets the tone, and Hawkins''s solo answers her.'
+  track: driva-man
+
+- id: wi-porter-writesher
+  source: porter-2002-whatisthis
+  page: p. 168
+  quote: here she exhibits a more instrumental approach, as Roach fluidly writes her into the arrangements.
+  why: Roach's arrangements treat Lincoln's voice as one of the horns.
+  track: driva-man
+
+- id: wi-porter-strongest
+  source: porter-2002-whatisthis
+  page: p. 167
+  quote: Roach’s We Insist! The Freedom Now Suite is perhaps the strongest political statement made by jazz musicians at the
+    turn of the decade.
+  why: Porter ranks the album first among the jazz protest records of about 1960.
+
+- id: wi-porter-newport
+  source: porter-2002-whatisthis
+  page: p. 167
+  quote: veteran tenor saxophonist Coleman Hawkins, who had performed with Roach at Newport that summer and had joined Roach
+    and Mingus in the short-lived Jazz Artists Guild.
+  why: Hawkins came to the date from Roach's 1960 rebel festival and musicians' guild.
+  track: driva-man
+
+- id: wi-hersch-melodies
+  source: hersch-1995-letfreedom
+  page: p. 105
+  quote: Each instrument steps out of its traditional role, blurring the distinction between rhythm/percussion and melody-Roach
+    plays melodies and Mingus achieves percussive effects by striking the bass with the bow and snapping the strings against
+    the neck.
+  why: On Mingus's 1955 Percussion Discussion, Roach already plays melodies on the drums.
+
+- id: wi-hersch-chronicle
+  source: hersch-1995-letfreedom
+  page: p. 100
+  quote: Max Roach's Freedom Now Suite chronicled through music and lyrics the struggles of blacks to be free, from slavery
+    to the present.
+  why: The suite tells a history in order, and Driva' Man is the slavery chapter.
