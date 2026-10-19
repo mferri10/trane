@@ -33,7 +33,7 @@ export class AskService {
     return ctx;
   });
 
-  /** The board's subject: the top pane that has one (not Ask, not an era), else the focused node at its level. */
+  /** The board's subject: the top pane that has one (not Ask, not an era), else the focused node: a track, a classic's stop, an album. */
   private board(query: URLSearchParams): AskContext | null {
     const lib = this.data.lib(), player = this.playing();
     const top = [...parsePanes((query.get('p') || '').split(',').filter(Boolean))].reverse().find((x) => x.kind !== 'ask' && x.kind !== 'text');
@@ -46,9 +46,8 @@ export class AskService {
     }
     const { record, track } = splitAt(query.get('at'));
     if (!record || !lib) return null;
-    const z = query.get('z'), album = lib.albums.find((a) => a.record === record);
-    if (z === 'track' && album && track) return { route: 'track', album: album.id, track, player };
-    if (z === 'record' && album) return { route: 'album', album: album.id, player };
+    const album = lib.albums.find((a) => a.record === record);
+    if (album && track && album.tracks.some((t) => t.id === track)) return { route: 'track', album: album.id, track, player };
     if (this.data.tl()?.records.find((r) => r.id === record)?.role === 'classic') return { route: 'stop', stop: record, player };
     return album ? { route: 'album', album: album.id, player } : null;
   }

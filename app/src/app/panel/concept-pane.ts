@@ -32,7 +32,7 @@ import type { UseNote } from '../core/types';
       <div class="h2">In the music</div>
       @for (g of byAlbum(); track g.album) {
         <div class="uses">
-          @if (recordOf(g.album); as rec) {<button type="button" class="uses-album link" [attr.data-go]="'record:' + rec">{{ g.head.albumTitle }}</button>} @else {<b class="uses-album">{{ g.head.albumTitle }}</b>}
+          @if (recordOf(g.album); as rec) {<button type="button" class="uses-album link" [attr.data-go]="rec">{{ g.head.albumTitle }}</button>} @else {<b class="uses-album">{{ g.head.albumTitle }}</b>}
           <span class="muted"> {{ g.head.artist }} · {{ g.head.year || '' }}</span>
           <ul>@for (n of g.notes; track n.id) {
             <li><button type="button" class="at-play" [attr.data-play]="n.album + '/' + n.track + '/' + n.t">{{ n.title }}<span class="at-t num">{{ n.t | fmt }}</span></button>

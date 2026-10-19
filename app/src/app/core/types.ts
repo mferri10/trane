@@ -231,7 +231,8 @@ export interface StopRecord extends TimelineRecord {
   personnel: string[];
   also_hear: { id: string; why: string }[];
   links: { label?: string; url?: string; kind?: string }[];
-  returns: string[];
+  /** Earlier stops, each with one line on why; old bundles carry the ids alone. */
+  returns: (string | { id: string; why?: string })[];
   refs: string[];
   essay_refs: string[];
 }

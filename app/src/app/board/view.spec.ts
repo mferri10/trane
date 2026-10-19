@@ -1,36 +1,39 @@
 import { describe, expect, it } from 'vitest';
 import { UNIT } from './layout';
-import { K, atOf, centreOf, centreOn, fitScale, focusPoint, levelOf, parseView, splitAt, viewQuery } from './view';
-
-describe('levels', () => {
-  it('splits the scale half way between the authored scales', () => {
-    expect(levelOf(0.4)).toBe('decade');
-    expect(levelOf(1.99)).toBe('decade');
-    expect(levelOf(2)).toBe('stop');
-    expect(levelOf(K.stop)).toBe('stop');
-    expect(levelOf(4)).toBe('record');
-    expect(levelOf(K.record)).toBe('record');
-    expect(levelOf(6)).toBe('track');
-    expect(levelOf(9)).toBe('track');
-  });
-});
+import { FIT_MAX, SCALE_EXTENT, atOf, centreOf, centreOn, fitScale, fitTransform, fmtK, formatOpen, parseOpen, parseView, splitAt, toggleOpen, viewQuery } from './view';
 
 describe('the URL codec', () => {
-  it('reads z, at and the pane stack, with the decade as the default', () => {
-    expect(parseView({})).toEqual({ z: 'decade', at: null, p: [] });
-    expect(parseView({ z: 'stop', at: 'kind-of-blue', p: 'stop,theory' })).toEqual({ z: 'stop', at: 'kind-of-blue', p: ['stop', 'theory'] });
-    expect(parseView({ z: 'bogus', at: '' }).z).toBe('decade');
+  it('reads at, k, the open branches, the threads on and the pane stack', () => {
+    expect(parseView({})).toEqual({ at: null, k: null, open: [], on: [], p: [] });
+    expect(parseView({ at: 'kind-of-blue', k: '2.1', open: 'kind-of-blue:tracks,giant-steps:sources', on: 'the-vamp,the-break', p: 'stop:kind-of-blue,theory:kind-of-blue' }))
+      .toEqual({ at: 'kind-of-blue', k: 2.1, open: [{ node: 'kind-of-blue', action: 'tracks' }, { node: 'giant-steps', action: 'sources' }], on: ['the-vamp', 'the-break'], p: ['stop:kind-of-blue', 'theory:kind-of-blue'] });
+    expect(parseView({ k: 'big', at: '' })).toMatchObject({ at: null, k: null });
+    expect(parseView({ k: '-1' }).k).toBeNull();
   });
-  it('writes the query back, without an empty p', () => {
-    expect(viewQuery({ z: 'record', at: 'kind-of-blue', p: [] })).toEqual({ z: 'record', at: 'kind-of-blue', p: null });
-    expect(viewQuery({ z: 'track', at: 'kind-of-blue:so-what', p: ['text:intro'] })).toEqual({ z: 'track', at: 'kind-of-blue:so-what', p: 'text:intro' });
+  it('drops an open entry with no node or an unknown action, and keeps a colon in the node', () => {
+    expect(parseOpen('kind-of-blue:so-what:tracks,:tracks,x:bogus')).toEqual([{ node: 'kind-of-blue:so-what', action: 'tracks' }]);
+    expect(formatOpen([])).toBeNull();
+    expect(formatOpen([{ node: 'a', action: 'sources' }])).toBe('a:sources');
   });
-  it('names a track as album/track', () => {
+  it('writes the query back, with only what is set', () => {
+    expect(viewQuery({ at: 'kind-of-blue', k: null, open: [], on: [], p: [] })).toEqual({ at: 'kind-of-blue', k: null, open: null, on: null, p: null });
+    expect(viewQuery({ at: 'kind-of-blue:so-what', k: 2.123, open: [{ node: 'kind-of-blue', action: 'tracks' }], on: ['the-vamp'], p: ['text:intro'] }))
+      .toEqual({ at: 'kind-of-blue:so-what', k: '2.12', open: 'kind-of-blue:tracks', on: 'the-vamp', p: 'text:intro' });
+    expect(fmtK(0.6789)).toBe('0.68');
+    expect(fmtK(1)).toBe('1');
+  });
+  it('names a track as record:track', () => {
     expect(atOf('kind-of-blue')).toBe('kind-of-blue');
     expect(atOf('kind-of-blue', 'so-what')).toBe('kind-of-blue:so-what');
     expect(splitAt('kind-of-blue:so-what')).toEqual({ record: 'kind-of-blue', track: 'so-what' });
     expect(splitAt('1959')).toEqual({ record: '1959', track: null });
     expect(splitAt(null)).toEqual({ record: null, track: null });
+  });
+  it('toggles a branch', () => {
+    const open = toggleOpen([], 'a', 'tracks');
+    expect(open).toEqual([{ node: 'a', action: 'tracks' }]);
+    expect(toggleOpen(open, 'a', 'sources')).toHaveLength(2);
+    expect(toggleOpen(open, 'a', 'tracks')).toEqual([]);
   });
 });
 
@@ -40,21 +43,18 @@ describe('transforms', () => {
     expect(t).toEqual({ x: 500 - 3 * UNIT * 3, y: 400 - 1.5 * UNIT * 3, k: 3 });
     expect(centreOf(t, 1000, 800)).toEqual({ x: 3, y: 1.5 });
   });
-  it('centres a stop on the classic and its cousin, any other cell on itself', () => {
-    const n = { x: 2, y: 0, w: 1, h: 1, row: 0 };
-    expect(focusPoint(n, 'decade')).toEqual({ x: 2.5, y: 0.5 });
-    expect(focusPoint(n, 'stop')).toEqual({ x: 2.5, y: 1.05 });
-    expect(focusPoint({ ...n, row: 1 }, 'stop')).toEqual({ x: 2.5, y: 0.5 });
-  });
-  it('shows the top of a cell taller than the viewport', () => {
-    const n = { x: 2, y: 3, w: 1, h: 1.2, row: 0 };
-    expect(focusPoint(n, 'track', 0.8).y).toBeCloseTo(3.37);
-    expect(focusPoint(n, 'stop', 2).y).toBeCloseTo(3.97);
-    expect(focusPoint(n, 'record', 4).y).toBeCloseTo(3.6);
-  });
-  it('fits the board in the viewport, never above 1 and never under the floor', () => {
+  it('fits the board in the viewport, never above the ceiling and never under the floor', () => {
     expect(fitScale(16, 4.5, 1920, 1000)).toBe(1);
     expect(fitScale(16, 4.5, 960, 1000)).toBeCloseTo(0.5);
-    expect(fitScale(16, 4.5, 300, 600)).toBe(0.3);
+    expect(fitScale(16, 4.5, 100, 600)).toBe(SCALE_EXTENT[0]);
+    expect(fitScale(2, 1, 1000, 1000, SCALE_EXTENT[0], 3)).toBe(3);
+  });
+  it('fits a box, padded, centred, no closer than the ceiling', () => {
+    const t = fitTransform({ x: 2, y: 2, w: 2.5, h: 3 }, 1400, 900);
+    expect(t.k).toBeCloseTo(900 / (3.5 * UNIT));
+    expect(centreOf(t, 1400, 900).x).toBeCloseTo(3.25);
+    expect(centreOf(t, 1400, 900).y).toBeCloseTo(3.5);
+    expect(fitTransform({ x: 0, y: 0, w: 0.5, h: 0.5 }, 1400, 900).k).toBe(FIT_MAX);
+    expect(fitTransform({ x: 0, y: 0, w: 20, h: 13 }, 1400, 900, 0, 1).k).toBeCloseTo(Math.min(1400 / (20 * UNIT), 900 / (13 * UNIT)));
   });
 });

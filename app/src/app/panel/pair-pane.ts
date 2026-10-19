@@ -24,7 +24,7 @@ interface Side { s: ClipSrc; a: Album; t: Track; an: Analysis; record: string | 
         <div class="side" [class.playing]="on(i)">
           <div class="lab"><span class="letter">{{ 'AB'[i] }}</span><span class="num muted">{{ m.s.start | fmt }}–{{ m.s.end | fmt }}</span></div>
           <div class="who">{{ m.s.label }}</div>
-          @if (m.record) {<button type="button" class="src" [attr.data-go]="'track:' + atOf(m.record, m.t.id)">{{ m.a.artist }} · {{ m.a.title }} ({{ m.a.year }}) →</button>}
+          @if (m.record) {<button type="button" class="src" [attr.data-go]="atOf(m.record, m.t.id)">{{ m.a.artist }} · {{ m.a.title }} ({{ m.a.year }}) →</button>}
           @else {<a class="src" [href]="'#/album/' + m.a.id + '/' + m.t.id">{{ m.a.artist }} · {{ m.a.title }} ({{ m.a.year }}) →</a>}
           <app-strip class="nozoom" [an]="m.an" [sections]="m.t.sections" [notes]="m.t.notes" [range]="[m.s.start, m.s.end]" [withTempo]="false" [now]="nowOf(i)" (seek)="onSeek(i, $event)"/>
           <div class="stat"><div><div class="v">{{ avg(m) }}</div><div class="k">avg steadiness / 100</div></div>

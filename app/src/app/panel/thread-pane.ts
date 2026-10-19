@@ -24,7 +24,7 @@ import { PanelService } from './panel.service';
           <div class="tclip-row">
             <button type="button" class="tbtn play" [attr.aria-label]="'Play from clip ' + (i + 1)" (click)="toggle(i)"><app-icon [name]="on(i) ? 'pause' : 'play'"/></button>
             <div><div class="who">{{ m.c.label || m.title }}</div>
-              @if (m.record) {<button type="button" class="src" [attr.data-go]="'track:' + atOf(m.record, m.c.track)">{{ m.a.artist }} · {{ m.a.title }} · {{ m.title }} →</button>}
+              @if (m.record) {<button type="button" class="src" [attr.data-go]="atOf(m.record, m.c.track)">{{ m.a.artist }} · {{ m.a.title }} · {{ m.title }} →</button>}
               @else {<a class="src" [href]="'#/album/' + m.a.id + '/' + m.c.track + '?t=' + m.c.start">{{ m.a.artist }} · {{ m.a.title }} · {{ m.title }} →</a>}</div>
           </div>
           <div class="tclip-bar"><i [style.width.%]="share(i) * 100"></i></div>

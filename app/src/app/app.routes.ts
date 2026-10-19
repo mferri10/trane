@@ -6,9 +6,9 @@ import { AlbumComponent } from './views/album';
 import { TrackComponent } from './views/track';
 
 /** An old route into the board with its pane stack open, so links in content and in old Ask answers still work. */
-const toBoard = (panes: (id: string) => string, zoom = false) => ({ params }: { params: Record<string, string> }) => {
+const toBoard = (panes: (id: string) => string, focus = false) => ({ params }: { params: Record<string, string> }) => {
   const id = params['id'];
-  return inject(Router).createUrlTree(['/board'], { queryParams: { ...(zoom ? { z: 'stop', at: id } : {}), p: panes(id) } });
+  return inject(Router).createUrlTree(['/board'], { queryParams: { ...(focus ? { at: id } : {}), p: panes(id) } });
 };
 
 // The routes of docs/ux-map.md. `#/` is the landing, on every visit; the board is one tap away.

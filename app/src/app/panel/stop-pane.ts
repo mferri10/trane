@@ -41,7 +41,7 @@ const offDrive = (r: StopRecord) => (r.state === 'not_owned' ? 'Not on the drive
           <button type="button" class="tbtn play sm" [attr.aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"><app-icon [name]="playing() ? 'pause' : 'play'"/></button>
           <span class="line"><b>Featured</b> · {{ f.title }}</span>
         }
-        <button type="button" class="more" [attr.data-go]="'record:' + r.id">The record on the board →</button>
+        <button type="button" class="more" [attr.data-go]="r.id">The record on the board →</button>
       </div>
     } @else {<p class="muted">{{ offDrive(r) }}</p>}
   }`,
@@ -127,7 +127,7 @@ export class StopCardComponent {
 
     @if (returns().length) {
       <div class="h2">Heard before</div>
-      <ul class="tl-links">@for (x of returns(); track x.id) {<li><button type="button" class="link" [attr.data-go]="'stop:' + x.id" [attr.data-pane]="'stop:' + x.id">{{ x.title }}</button>@if (x.why) { · <span [innerHTML]="x.why | inline"></span>}</li>}</ul>
+      <ul class="tl-links">@for (x of returns(); track x.id) {<li><button type="button" class="link" [attr.data-go]="x.id" [attr.data-pane]="'stop:' + x.id">{{ x.title }}</button>@if (x.why) { · <span [innerHTML]="x.why | inline"></span>}</li>}</ul>
     }
 
     @if (deeper().length) {
@@ -182,7 +182,7 @@ export class StopPaneComponent {
 
   readonly also = computed(() => (this.page()?.classic.also_hear || []).map((h) => ({ ...h, ...this.byId().get(h.id) })).filter((h) => h.title));
   readonly returns = computed(() => (this.page()?.classic.returns || [])
-    .map((x) => (typeof x === 'string' ? { id: x, why: '' } : (x as { id: string; why?: string })))
+    .map((x) => (typeof x === 'string' ? { id: x, why: '' } : x))
     .map((x) => ({ ...x, title: this.byId().get(x.id)?.title || '' })).filter((x) => x.title));
 
   /** The theory, then the other pairings of these albums and the threads through them, each a pane. */
