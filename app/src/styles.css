@@ -132,6 +132,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .personnel { list-style: none; padding: 0; margin: 10px 0 0; font-size: 15px; color: var(--muted); }
 .tracks { list-style: none; padding: 0; margin: 0; }
 .tracks a { display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 12px; padding: 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.tracks.with-play li { display: flex; align-items: flex-start; gap: 10px; }
+.tracks.with-play li > .tbtn { flex: none; margin-top: 16px; }
+.tracks.with-play li > a { flex: 1; min-width: 0; }
 .tracks .n { font: 500 22px "Oswald", sans-serif; color: var(--faint); grid-row: span 2; }
 .tracks .t { font: 600 19px "Newsreader", serif; }
 .tracks .s { grid-column: 2 / 4; color: var(--muted); font-size: 15px; }

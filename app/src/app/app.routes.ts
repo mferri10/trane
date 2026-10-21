@@ -2,8 +2,8 @@ import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { BoardComponent } from './board/board';
 import { LandingComponent } from './landing/landing';
+import { AlbumRedirectComponent } from './page/album-redirect';
 import { PageComponent } from './page/page';
-import { AlbumComponent } from './views/album';
 import { TrackComponent } from './views/track';
 
 /** An old route into the board with its pane stack open, so links in content and in old Ask answers still work. */
@@ -20,7 +20,7 @@ export const routes: Routes = [
   { path: 'stops', component: PageComponent },
   { path: 'stops/:id', component: PageComponent },
   { path: 'album/:album/:track', component: TrackComponent },
-  { path: 'album/:album', component: AlbumComponent },
+  { path: 'album/:album', component: AlbumRedirectComponent },
   { path: 'pair/:id', redirectTo: toBoard((id) => `pair:${id}`) },
   { path: 'thread/:id', redirectTo: toBoard((id) => `thread:${id}`) },
   { path: 'concept/:id', redirectTo: toBoard((id) => `concept:${id}`) },

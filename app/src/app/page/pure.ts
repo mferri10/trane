@@ -51,3 +51,6 @@ export function pageUrl(id: string | null, q: { open?: string | null; p?: string
 
 export const parseOpen = (s: string | null | undefined): string[] => (s || '').split(',').filter(Boolean);
 export const formatOpen = (ids: string[]): string | null => (ids.length ? ids.join(',') : null);
+
+/** The open list with one record toggled: out when it is in, else appended. The others are left alone. */
+export const toggleOpen = (ids: string[], id: string): string[] => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);

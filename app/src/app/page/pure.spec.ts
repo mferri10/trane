@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentBlock, formatOpen, pageItems, pageUrl, parseOpen, stopOf } from './pure';
+import { currentBlock, formatOpen, pageItems, pageUrl, parseOpen, stopOf, toggleOpen } from './pure';
 import type { Era, TimelineRecord } from '../core/types';
 
 const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
@@ -78,5 +78,11 @@ describe('the URL', () => {
     expect(parseOpen(undefined)).toEqual([]);
     expect(formatOpen(['a', 'b'])).toBe('a,b');
     expect(formatOpen([])).toBeNull();
+  });
+  it('toggles one open record and leaves the others alone', () => {
+    expect(toggleOpen([], 'a')).toEqual(['a']);
+    expect(toggleOpen(['a'], 'b')).toEqual(['a', 'b']);
+    expect(toggleOpen(['a', 'b'], 'a')).toEqual(['b']);
+    expect(formatOpen(toggleOpen(['a'], 'a'))).toBeNull();
   });
 });

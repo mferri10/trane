@@ -3,7 +3,8 @@
 // split pane docks beside the page on a desktop (sticky under the player bar) and is the bottom sheet on a phone; it
 // holds every long text. The document scrolls. The URL follows the scroll: the block that holds the point a third
 // down the viewport names it (`#/stops/<id>`, replacing the entry); a link to `#/stops/<id>` scrolls to its block. The
-// pane stack is `?p=`, as on the board. `?open=` is the unfold of trane-a56: carried here, used there. The intro essay
+// pane stack is `?p=`, as on the board. `?open=` lists the unfolded record cards (trane-a56): the blocks read it, a
+// toggle on a card pushes an entry with the new list, so back folds the card. The intro essay
 // opens in the pane from one line in the head (op1 A: the essay stays, read from the pane, the head is the
 // manifesto alone). A return scrolls up to the earlier block and pushes its URL (op3 A).
 
@@ -19,7 +20,7 @@ import { syncPanes } from '../panel/sync';
 import { splitAt } from '../board/view';
 import { PageService } from './page.service';
 import { StopBlockComponent } from './stop-block';
-import { currentBlock, pageItems, pageUrl, stopOf, type BlockRect } from './pure';
+import { currentBlock, formatOpen, pageItems, pageUrl, parseOpen, stopOf, toggleOpen, type BlockRect } from './pure';
 import type { Stop } from '../core/types';
 
 @Component({
@@ -42,7 +43,7 @@ import type { Stop } from '../core/types';
               <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> {{ it.era.title }}@if (it.empty) { <span class="muted">· no stop yet</span>}
             </button>
           } @else {
-            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()"/>
+            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()" [open]="openSet()"/>
           }
         }
       } @else if (load.error(); as err) {
@@ -95,6 +96,7 @@ export class PageComponent {
   readonly open = input<string>();
   readonly p = input<string>();
   private readonly panes = syncPanes(() => this.p());
+  readonly openSet = computed(() => new Set(parseOpen(this.open())));
 
   // The manifesto, the timeline and every stop load together, once: the page renders whole, so a scroll is exact.
   readonly load = resource({
@@ -191,6 +193,12 @@ export class PageComponent {
     if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
   }
 
+  /** Unfold or fold a record card: an entry in the history with the new `open` list; the stop in the URL stays. */
+  toggleOpen(record: string): void {
+    const u = pageUrl(this.id() || null, { open: formatOpen(toggleOpen(parseOpen(this.open()), record)), p: this.p() });
+    void this.router.navigate(u.commands, { queryParams: u.queryParams });
+  }
+
   /** Go to a block: an entry in the history, and the scroll. */
   go(id: string): void {
     if (!this.v()?.stops.has(id)) return;
@@ -202,9 +210,10 @@ export class PageComponent {
   /* ---------------- taps ---------------- */
 
   onClick(e: MouseEvent): void {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-go],[data-pane],[data-pop],a,button');
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-go],[data-pane],[data-pop],[data-open],a,button');
     if (!el || el.tagName === 'A') return;
-    const go = el.dataset['go'], pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'];
+    const go = el.dataset['go'], pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'], open = el.dataset['open'];
+    if (open) { this.toggleOpen(open); return; }
     // A pane link into the board names a record or a track: on the page it is the block of that record's stop.
     if (go) { const stop = stopOf(this.v()?.T.records || [], splitAt(go).record || ''); if (stop) this.go(stop); }
     if (pane) this.panel.open(pane);

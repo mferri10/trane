@@ -83,6 +83,7 @@ export interface Album {
   recorded?: string;
   personnel?: string[];
   intro?: string;
+  blurb?: string;
   stop?: string;
   tracks: Track[];
   literature?: Excerpt[];

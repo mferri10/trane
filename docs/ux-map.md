@@ -17,18 +17,18 @@ The **Status** column describes the app as it is, with the action that built eac
 
 Every route, scroll position, unfold and pane stack is an entry (8). The sticky player and the glossary work everywhere.
 
-The page and the block are built (trane-a55), at `#/stops` until the cut-over. The unfold (trane-a56), the rail and the Threads tab (trane-a57) and the cut-over to `#/` (trane-a58) are still to come. The track page is built. The album page retires into the unfold.
+The page, the block (trane-a55) and the unfold (trane-a56) are built, at `#/stops` until the cut-over. The rail and the Threads tab (trane-a57) and the cut-over to `#/` (trane-a58) are still to come. The track page is built. The album page is gone: `#/album/<id>` redirects into the unfold.
 
 ## Routes
 
 | Route | Name | Data | Player | Status |
 |---|---|---|---|---|
 | `#/` | The page | `landing.json` (the manifesto: a lead and four sections, 120 words at most, `trane.check` enforces it), `timeline.json` (the records, their order, the eras), one `stop/<id>.json` per stop, `library.json`, `GET /api/trace` | Keeps playing across every scroll, unfold and pane | Built (trane-a55) at `#/stops`; `#/` is the landing until trane-a58, with one line "The page →" under "Open the board". The head: the brand, the lead, the four sections as text, "Read the intro →" (`p=text:intro`). The tab bar (Stops | Threads) comes with trane-a57. The four pictures of the landing do not come along |
-| `#/stops/<id>?open=<records>&p=<panes>` | A stop on the page | As `#/` | Keeps playing | Built (trane-a55). The page scrolled to the block of stop `<id>`. The URL follows the scroll: the block that holds the point a third down the viewport names it, and the entry is replaced. `open` lists the unfolded records (trane-a56: carried, not used yet); `p` the pane stack, below. The document title names the stop. The pane opens, closes or is resized: the current block stays where it was on screen |
+| `#/stops/<id>?open=<records>&p=<panes>` | A stop on the page | As `#/` | Keeps playing | Built (trane-a55). The page scrolled to the block of stop `<id>`. The URL follows the scroll: the block that holds the point a third down the viewport names it, and the entry is replaced. `open` lists the unfolded record cards (trane-a56); `p` the pane stack, below. The document title names the stop. The pane opens, closes or is resized: the current block stays where it was on screen |
 | `#/threads` | The Threads tab | `library.json` (the threads), `timeline.json`, `GET /api/trace` | Keeps playing | Not built (trane-p5). The same head with the tab bar on Threads, then the six threads as a list: title, concept, clip count, intro |
 | `#/threads/<id>?p=<panes>` | A thread, unfolded | As `#/threads` | Plays the thread's clips in order, or from any clip on | Not built (trane-p5). The thread unfolds in place, the others fold. One card per clip, with its line: what changed since the clip before (3, 4). "In the stops →" on each card is `#/stops/<classic>` |
 | `#/album/<id>/<track>?t=<s>` | Track | `record/<id>.json`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built (trane-a44): the strip and the note roll are SVG. A page of its own; the track row in an unfold and every time link open it. The sticky bar hides here while this track is loaded. The note lane shows the solo line and lights each return of a marked motif (5, 7) |
-| `#/album/<id>` | Album | `record/<id>.json` | — | Redirects to `#/stops/<stop>?open=<record>`: the album is the unfolded record card (trane-p5). Built (trane-a44) as a page until then |
+| `#/album/<id>` | Album | `record/<id>.json` | — | Redirects to `#/stops/<stop>?open=<record>`, replacing the entry: the album is the unfolded record card. Built (trane-a56); the album page it replaces is gone. An unknown album lands on `#/` |
 | `#/stop/<id>` | Stop | — | — | Redirects to `#/stops/<id>` (trane-a58; today still into the board). `#/stop/<id>/theory` adds `?p=theory:<id>` |
 | `#/pair/<id>` | Pairing | `content/pairings.yaml` via `library.json` | Clip A or clip B, with start and end bounds, through the one player | Redirects to `#/stops?p=pair:<id>`: the pairing is a pane (trane-p5). A stop's own pairing has no door: its clips open the block |
 | `#/thread/<id>` | Thread | — | — | Redirects to `#/threads/<id>` (trane-p5) |
@@ -44,9 +44,9 @@ One block per stop, from `stop/<id>.json`. It reads top to bottom. Nothing is lo
 | Layer | Content | Fields | Status |
 |---|---|---|---|
 | 0. Question | The stop question and the two clips of its pairing as two play buttons. Nothing else above them in the block | `question`, `pairing` | Built (trane-a55) |
-| 1. Classic | A card: cover, title, year, personnel, heard mark. History, reception, importance. A play button for the featured track. "▸ Tracks and sources" unfolds it | `history`, `personnel`, `reception`, `importance`, `featured` | Built (trane-a55); the unfold button is there and inert until trane-a56 |
+| 1. Classic | A card: cover, title, year, personnel, heard mark. History, reception, importance. A play button for the featured track. "▸ Tracks and sources" unfolds it | `history`, `personnel`, `reception`, `importance`, `featured` | Built (trane-a55); the unfold trane-a56 |
 | 2. Avant cousin | The mirror card for the avant record, beside the classic. The relation to the classic under both. The gap in years. "Also hear" | same fields as layer 1, plus `cousin_of`, `relation`, `also_hear` | Built (trane-a55) |
-| 2b. Further answers | Optional. A small card per further record that answers the same question: cover, year, title, one relation line. In a row under the two cards. It unfolds like the others | same fields as layer 1, plus `stop_of`, `relation` | Built (trane-a55), with a play button for the featured track; the unfold trane-a56 |
+| 2b. Further answers | Optional. A small card per further record that answers the same question: cover, year, title, one relation line. In a row under the two cards. It unfolds like the others | same fields as layer 1, plus `stop_of`, `relation` | Built (trane-a55), with a play button for the featured track; the unfold (trane-a56) adds the album's personnel, which the small card does not show |
 | 3. Theory | One line, "Theory →", that pushes the `theory` pane | `essay` | Built (trane-a55) |
 | 4. Also asked | One chip per other pairing of these albums. A chip pushes its `pair` pane | `content/pairings.yaml` | Built (trane-a55) |
 | 5. Returns | "Heard before": one line per earlier stop where this stop's concepts first appeared, with its why line (4). The link scrolls the page up to that block and pushes `#/stops/<id>`; the rail brings the listener back | `returns` | Built (trane-a55) |
@@ -57,15 +57,15 @@ On a desktop the classic and the cousin are two columns. On a phone they stack i
 
 ### The unfold
 
-A record card unfolds in place. Open cards are in the URL (`?open=<record>,<record>`); an entry restores them; a tap pushes one. What unfolds, from `record/<album>.json`:
+A record card unfolds in place: "▸ Tracks and sources" opens it, "▾ Fold" closes it. Open cards are in the URL (`?open=<record>,<record>`); an entry restores them; a tap pushes one, so back folds the card. Cards are independent: a classic and its cousin can both be open. What unfolds, from `record/<album>.json`, loaded on the first unfold:
 
 | Part | Content | Status |
 |---|---|---|
-| Intro | `recorded`, then the album `intro`. An intro past about 120 words shows its first paragraph and "Read →", which opens it whole in the pane (`text:record:<id>`) | Not built (trane-p5) |
-| Tracks | One row per track: number, title, heard dot, the form badge, the note count, the summary line, a play button, the link to the track page | Not built (trane-p5) |
-| What was written | The album's excerpts: why line, quote, citation, link out, time link, concept chips (7, 8) | Not built (trane-p5) |
+| Intro | `recorded`, the `blurb` as a lede, then the album `intro` whole (the longest is about 200 words; no pane, post-ramble q1 B). The album's personnel follow in a small card | Built (trane-a56) |
+| Tracks | One row per track: a play button (the one player; the track resumes where it was left), number, title, heard dot, the form badge, the note count, the summary line; the row is the link to the track page | Built (trane-a56) |
+| What was written | A closed `<details>` with the count, "What was written · N" (a record carries up to 118 excerpts; q2 B). Open: every excerpt whole, with its why line, quote, citation, link out, time link and concept chips (7, 8) | Built (trane-a56) |
 
-The unfold is the album page's content in the block. Nothing the album page showed is lost. The one player keeps playing across a fold (6).
+The unfold is the old album page's content in the block. Nothing that page showed is lost; its "Around this record" list is the block itself (the stop, the "Also asked" chips, "On threads"). The one player keeps playing across a fold (6).
 
 ## The split pane
 
@@ -78,7 +78,7 @@ The pane is docked on the right on a desktop, a third of the width, resizable by
 | `concept:<id>` | The concept: definition, clip, listen for, where it goes next, its threads and pairings, every note and excerpt that names it | A tap on a glossary term (the second tap on a phone), or the `#/concept/<id>` redirect | Built (trane-a46); on the page trane-a55 |
 | `thread:<id>` | The thread: one card per clip, play from any clip; the same cards as the Threads tab (3) | The concept pane, the pair pane | Built (trane-a46); on the page trane-a55. A block's "On threads" opens the pane until trane-a57 points it at the tab |
 | `pair:<id>` | A pairing: two cards with their strips, A then B | An "Also asked" chip, the concept pane, or the `#/pair/<id>` redirect | Built (trane-a46); on the page trane-a55 |
-| `text:<id>` | An era or the intro, from `text/<id>.json`, with its places, people and sources; `text:record:<id>` an album's intro whole, with its title and personnel | An era header, "Read the intro →" in the head, "Read →" in an unfold | Built (trane-a46) for eras and the intro, on the page trane-a55; the record text trane-a56 |
+| `text:<id>` | An era or the intro, from `text/<id>.json`, with its places, people and sources | An era header, "Read the intro →" in the head | Built (trane-a46); on the page trane-a55 |
 | `ask` | Ask more: chips, the stream, the cites, about the pane under it, the current block or the open thread | The Ask button | Built (trane-a46); on the page trane-a55 |
 
 - The stack is in the URL: `p=theory:kind-of-blue,excerpt:kind-of-blue:evans-sowhat-form`. Back pops one pane. Every stack is an entry (8).
