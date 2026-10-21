@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { BoardComponent } from './board/board';
 import { LandingComponent } from './landing/landing';
+import { PageComponent } from './page/page';
 import { AlbumComponent } from './views/album';
 import { TrackComponent } from './views/track';
 
@@ -11,10 +12,13 @@ const toBoard = (panes: (id: string) => string, focus = false) => ({ params }: {
   return inject(Router).createUrlTree(['/board'], { queryParams: { ...(focus ? { at: id } : {}), p: panes(id) } });
 };
 
-// The routes of docs/ux-map.md. `#/` is the landing, on every visit; the board is one tap away.
+// The routes of docs/ux-map.md. `#/` is the landing, on every visit; the board is one tap away. The page (trane-p5)
+// is `#/stops`; trane-a58 moves it to `#/` and re-points the redirects below.
 export const routes: Routes = [
   { path: '', component: LandingComponent, pathMatch: 'full' },
   { path: 'board', component: BoardComponent },
+  { path: 'stops', component: PageComponent },
+  { path: 'stops/:id', component: PageComponent },
   { path: 'album/:album/:track', component: TrackComponent },
   { path: 'album/:album', component: AlbumComponent },
   { path: 'pair/:id', redirectTo: toBoard((id) => `pair:${id}`) },

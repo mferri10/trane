@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import { currentBlock, formatOpen, pageItems, pageUrl, parseOpen, stopOf } from './pure';
+import type { Era, TimelineRecord } from '../core/types';
+
+const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
+  ({ id, title: id, artist: '', year, role, album: null, cousin: null, others: [], state: '', why: '', question: '', pairing: null, featured: null, ...extra });
+
+const records = [
+  rec('hot-fives', 1928, 'classic', { cousin: 'hot-cousin' }),
+  rec('hot-cousin', 1960, 'avant'),
+  rec('colossus', 1956, 'classic', { cousin: 'col-cousin', others: ['col-also'] }),
+  rec('col-cousin', 1959, 'avant'),
+  rec('col-also', 1957, 'also'),
+  rec('kind-of-blue', 1959, 'classic'),
+];
+const eras: Era[] = [
+  { id: 'early', from: 1917, to: 1929, title: 'Early', short: '' },
+  { id: 'swing', from: 1930, to: 1944, title: 'Swing', short: '' },
+  { id: 'hard-bop', from: 1955, to: 1958, title: 'Hard bop', short: '' },
+  { id: '1959', from: 1959, to: 1959, title: '1959', short: '' },
+  { id: 'later', from: 1965, to: null, title: 'Later', short: '' },
+];
+
+describe('pageItems', () => {
+  it('puts the classics in timeline order with an era header before the first stop of each era', () => {
+    const items = pageItems(records, eras).map((x) => (x.kind === 'era' ? `era:${x.era.id}${x.empty ? '!' : ''}` : x.r.id));
+    expect(items).toEqual(['era:early', 'hot-fives', 'era:swing!', 'era:hard-bop', 'colossus', 'era:1959', 'kind-of-blue', 'era:later!']);
+  });
+  it('leaves cousins and further answers out of the order', () => {
+    expect(pageItems(records, eras).filter((x) => x.kind === 'stop')).toHaveLength(3);
+  });
+  it('is the stops alone with no eras', () => {
+    expect(pageItems(records, []).every((x) => x.kind === 'stop')).toBe(true);
+  });
+});
+
+describe('stopOf', () => {
+  it('is the classic itself, or the classic a cousin or a further answer belongs to', () => {
+    expect(stopOf(records, 'colossus')).toBe('colossus');
+    expect(stopOf(records, 'col-cousin')).toBe('colossus');
+    expect(stopOf(records, 'col-also')).toBe('colossus');
+    expect(stopOf(records, 'hot-cousin')).toBe('hot-fives');
+  });
+  it('is null for an unknown record', () => {
+    expect(stopOf(records, 'nope')).toBeNull();
+  });
+});
+
+describe('currentBlock', () => {
+  const rects = [{ id: 'a', top: 100, bottom: 900 }, { id: 'b', top: 1000, bottom: 1800 }, { id: 'c', top: 1900, bottom: 2700 }];
+  it('is the block that holds the point', () => {
+    expect(currentBlock(rects, 500)).toBe('a');
+    expect(currentBlock(rects, 1000)).toBe('b');
+  });
+  it('is the block whose top is nearest when the point falls between two', () => {
+    expect(currentBlock(rects, 940)).toBe('b');
+    expect(currentBlock([{ id: 'a', top: 100, bottom: 900 }, { id: 'b', top: 3000, bottom: 3800 }], 1200)).toBe('a');
+  });
+  it('is null above the first block, where the head is in view, and empty with no blocks', () => {
+    expect(currentBlock(rects, 50)).toBeNull();
+    expect(currentBlock([], 50)).toBeNull();
+  });
+  it('is the last block below the last one', () => {
+    expect(currentBlock(rects, 5000)).toBe('c');
+  });
+});
+
+describe('the URL', () => {
+  it('names the stop, or the page alone at the head', () => {
+    expect(pageUrl('kind-of-blue')).toEqual({ commands: ['/stops', 'kind-of-blue'], queryParams: { open: null, p: null } });
+    expect(pageUrl(null, { p: 'text:intro' })).toEqual({ commands: ['/stops'], queryParams: { open: null, p: 'text:intro' } });
+  });
+  it('carries open and p, and drops them when empty', () => {
+    expect(pageUrl('a', { open: 'kind-of-blue', p: '' }).queryParams).toEqual({ open: 'kind-of-blue', p: null });
+  });
+  it('parses and formats the open list', () => {
+    expect(parseOpen('a,b')).toEqual(['a', 'b']);
+    expect(parseOpen(undefined)).toEqual([]);
+    expect(formatOpen(['a', 'b'])).toBe('a,b');
+    expect(formatOpen([])).toBeNull();
+  });
+});

@@ -1,4 +1,6 @@
-// The current route as a signal, for the parts of the shell that live outside the router outlet.
+// The current route as a signal, for the parts of the shell that live outside the router outlet. It also scrolls the
+// window to the top on every route change, except on the page (`/stops`), which keeps its own scroll: a pane or a
+// block written to the URL there must not move the page.
 
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
@@ -15,6 +17,10 @@ export class RouteService {
   });
 
   constructor() {
-    this.router.events.subscribe((e) => { if (e instanceof NavigationEnd) this.url.set(e.urlAfterRedirects); });
+    this.router.events.subscribe((e) => {
+      if (!(e instanceof NavigationEnd)) return;
+      this.url.set(e.urlAfterRedirects);
+      if (!e.urlAfterRedirects.startsWith('/stops')) window.scrollTo(0, 0);
+    });
   }
 }

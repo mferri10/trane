@@ -35,6 +35,7 @@ import { LandingPairComponent, LandingStripComponent, LandingThreadComponent } f
         }
       </div>
       <a class="open" id="open-board" href="#/board">Open the board</a>
+      <a class="page-link" href="#/stops">The page →</a>
     </div>
   } @else if (load.error(); as err) {
     <div class="loading">Something went wrong: {{ err }}</div>
@@ -43,7 +44,7 @@ import { LandingPairComponent, LandingStripComponent, LandingThreadComponent } f
   }`,
   styles: `
     :host { display: block; }
-    .landing { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 20px; min-height: calc(100dvh - var(--bar-h, 0px)); max-width: 1320px; margin: 0 auto; padding: 20px 28px 24px; }
+    .landing { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 20px; min-height: calc(100dvh - var(--bar-h, 0px)); max-width: 1320px; margin: 0 auto; padding: 20px 28px 24px; }
     header { display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap; }
     .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; flex: none; }
     .brand span { color: var(--accent); }
@@ -55,6 +56,7 @@ import { LandingPairComponent, LandingStripComponent, LandingThreadComponent } f
     .body { font-size: 16px; line-height: 1.45; color: var(--muted); }
     .open { justify-self: center; display: inline-flex; align-items: center; min-height: 56px; padding: 0 40px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none;
       font: 600 16px "Oswald", sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .page-link { justify-self: center; margin-top: -8px; color: var(--muted); text-decoration: none; font: 500 12px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     @media (max-width: 679px) {
       .landing { min-height: 0; padding: 16px 16px 24px; gap: 16px; }
       header { gap: 8px; }

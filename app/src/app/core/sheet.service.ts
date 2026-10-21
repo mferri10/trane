@@ -1,5 +1,5 @@
 // The one bottom sheet: a concept, or Ask more. One open at a time; a route change closes it.
-// On the board both are panes of the focus panel instead, so nothing covers the board.
+// On the board and on the page both are panes of the panel instead, so nothing covers the surface.
 
 import { Injectable, inject, signal } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
@@ -19,14 +19,14 @@ export class SheetService {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.close(); });
   }
 
-  private onBoard(): boolean { return this.router.url.startsWith('/board'); }
+  private inPanel(): boolean { const u = this.router.url; return u.startsWith('/board') || u.startsWith('/stops'); }
 
   openConcept(id: string): void {
-    if (this.onBoard()) this.panel.open({ kind: 'concept', id });
+    if (this.inPanel()) this.panel.open({ kind: 'concept', id });
     else this.state.set({ kind: 'concept', id });
   }
   openAsk(ctx: AskContext): void {
-    if (this.onBoard()) this.panel.open({ kind: 'ask' });
+    if (this.inPanel()) this.panel.open({ kind: 'ask' });
     else this.state.set({ kind: 'ask', ctx });
   }
   close(): void { this.state.set(null); }

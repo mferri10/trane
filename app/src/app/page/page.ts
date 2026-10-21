@@ -1,0 +1,213 @@
+// The page: one vertical surface at `#/stops` and `#/stops/<id>` (docs/ux-map.md, "The path"). The manifesto is its
+// head; the twelve stops follow in recording order, one block each, with an era header where an era begins. The
+// split pane docks beside the page on a desktop (sticky under the player bar) and is the bottom sheet on a phone; it
+// holds every long text. The document scrolls. The URL follows the scroll: the block that holds the point a third
+// down the viewport names it (`#/stops/<id>`, replacing the entry); a link to `#/stops/<id>` scrolls to its block. The
+// pane stack is `?p=`, as on the board. `?open=` is the unfold of trane-a56: carried here, used there. The intro essay
+// opens in the pane from one line in the head (op1 A: the essay stays, read from the pane, the head is the
+// manifesto alone). A return scrolls up to the earlier block and pushes its URL (op3 A).
+
+import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, resource, untracked } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { ActivatedRoute, Router } from '@angular/router';
+import { DataService } from '../core/data.service';
+import { PlayerService } from '../core/player.service';
+import { MdComponent } from '../shared/md';
+import { PanelComponent } from '../panel/panel';
+import { PanelService, parsePane } from '../panel/panel.service';
+import { syncPanes } from '../panel/sync';
+import { splitAt } from '../board/view';
+import { PageService } from './page.service';
+import { StopBlockComponent } from './stop-block';
+import { currentBlock, pageItems, pageUrl, stopOf, type BlockRect } from './pure';
+import type { Stop } from '../core/types';
+
+@Component({
+  selector: 'app-page',
+  imports: [MdComponent, PanelComponent, StopBlockComponent],
+  template: `
+    <div class="page">
+      @if (v(); as v) {
+        <header class="head">
+          <div class="brand">Tra<span>ne</span></div>
+          <app-md class="lead" [text]="v.L.lead"/>
+          <div class="sections">
+            @for (s of v.L.panes; track s.id) {<section><h2>{{ s.title }}</h2><app-md class="body" [text]="s.body"/></section>}
+          </div>
+          <button type="button" class="intro" data-pane="text:intro">Read the intro →</button>
+        </header>
+        @for (it of items(); track it.kind === 'era' ? 'era:' + it.era.id : it.r.id) {
+          @if (it.kind === 'era') {
+            <button type="button" class="era" [class.empty]="it.empty" [attr.data-pane]="'text:' + it.era.id">
+              <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> {{ it.era.title }}@if (it.empty) { <span class="muted">· no stop yet</span>}
+            </button>
+          } @else {
+            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()"/>
+          }
+        }
+      } @else if (load.error(); as err) {
+        <div class="loading">Something went wrong: {{ err }}</div>
+      } @else {
+        <div class="loading caps">Loading…</div>
+      }
+    </div>
+    <app-panel/>
+  `,
+  styles: `
+    :host { display: grid; grid-template-columns: minmax(0, 1fr) 0; align-items: start; }
+    :host(.panel-open) { grid-template-columns: minmax(0, 1fr) var(--panel-w, 33%); }
+    .page { display: grid; gap: 22px; max-width: 1100px; margin: 0 auto; padding: 20px 28px 120px; min-width: 0; box-sizing: border-box; width: 100%; }
+    /* The pane: a sticky dock beside the page on a desktop; on a phone the panel's own rule makes it the bottom sheet. */
+    @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
+    .head { display: grid; gap: 14px; padding: 8px 0 18px; }
+    .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; }
+    .brand span { color: var(--accent); }
+    .lead { font-size: 19px; line-height: 1.4; max-width: 60ch; }
+    .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 28px; }
+    .sections h2 { font: 600 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 4px; }
+    .sections .body { font-size: 15px; line-height: 1.45; color: var(--muted); }
+    .intro { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .era { position: sticky; top: var(--bar-h, 0px); z-index: 3; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: var(--bg); padding: 14px 0 8px; margin-top: 18px; cursor: pointer; font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+    .era .num { color: var(--muted); margin-right: 10px; }
+    .era.empty { color: var(--muted); }
+    @media (max-width: 679px) {
+      :host, :host(.panel-open) { grid-template-columns: minmax(0, 1fr) 0; }
+      .page { padding: 16px 16px 120px; gap: 16px; }
+      .brand { font-size: 36px; }
+      .lead { font-size: 17px; }
+    }
+    .loading { padding: 80px 16px; text-align: center; color: var(--muted); }
+  `,
+  host: { '(click)': 'onClick($event)', '[class.panel-open]': 'panel.isOpen()', '[style.--panel-w.px]': 'panel.width()', '(window:scroll)': 'onScroll()', '(window:resize)': 'onScroll()' },
+})
+export class PageComponent {
+  private readonly data = inject(DataService);
+  private readonly player = inject(PlayerService);
+  readonly panel = inject(PanelService);
+  readonly page = inject(PageService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly title = inject(Title);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  /** The URL: the stop in view, the unfolded records (trane-a56), the pane stack. */
+  readonly id = input<string>();
+  readonly open = input<string>();
+  readonly p = input<string>();
+  private readonly panes = syncPanes(() => this.p());
+
+  // The manifesto, the timeline and every stop load together, once: the page renders whole, so a scroll is exact.
+  readonly load = resource({
+    loader: async () => {
+      const [L, T] = await Promise.all([this.data.landing(), this.data.timeline()]);
+      const classics = T.records.filter((r) => r.role === 'classic');
+      const stops = new Map<string, Stop>((await Promise.all(classics.map((r) => this.data.stop(r.id)))).map((s) => [s.id, s]));
+      return { L, T, stops };
+    },
+  });
+  readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
+  readonly items = computed(() => { const v = this.v(); return v ? pageItems(v.T.records, v.T.eras) : []; });
+  readonly byId = computed(() => new Map((this.v()?.T.records || []).map((r) => [r.id, r])));
+  // The trace: once on entry, and again after every full track heard, so the marks follow the listening.
+  private readonly trace = resource({ params: () => this.player.heard(), loader: () => this.data.trace() });
+  readonly heard = computed(() => (this.trace.hasValue() ? this.trace.value() : null));
+
+  /** The stops this page wrote to the URL itself (null: the head), still in flight: the URL effect does not scroll to
+   * them. A fast scroll writes several before the router answers the first; the last one wins and clears the rest. */
+  private readonly written = new Set<string | null>();
+  private entered = false;
+  private raf = 0;
+
+  constructor() {
+    // The URL names a block: scroll to it, once the blocks are rendered. Instant on entry, smooth within the page.
+    afterRenderEffect(() => {
+      const id = this.id() || null, v = this.v();
+      untracked(() => {
+        if (!v) return;
+        if (this.written.has(id)) { this.written.clear(); return; }
+        const first = !this.entered;
+        this.entered = true;
+        if (id) { this.page.current.set(id); this.scrollTo(id, !first); }
+        else if (first) this.follow();
+      });
+    });
+    // Someone outside asked for a block (a return, the rail of trane-a57): go there and push its URL.
+    effect(() => {
+      const w = this.page.wanted();
+      untracked(() => { if (w && this.v()) this.go(w.id); });
+    });
+    effect(() => {
+      const id = this.page.current(), v = this.v();
+      this.title.setTitle(id && v ? `${v.stops.get(id)?.classic.title || id} · Trane` : 'Trane');
+    });
+    afterNextRender(() => this.ro.observe(this.host.nativeElement.querySelector('.page')!));
+    inject(DestroyRef).onDestroy(() => { this.ro.disconnect(); if (this.raf) cancelAnimationFrame(this.raf); this.page.current.set(null); });
+  }
+
+  /* ---------------- scroll and URL ---------------- */
+
+  onScroll(): void {
+    if (this.raf || !this.v()) return;
+    this.raf = requestAnimationFrame(() => { this.raf = 0; this.follow(); });
+  }
+
+  private rects(): BlockRect[] {
+    return [...this.host.nativeElement.querySelectorAll<HTMLElement>('.block[data-id]')].map((el) => { const r = el.getBoundingClientRect(); return { id: el.dataset['id']!, top: r.top, bottom: r.bottom }; });
+  }
+
+  /** The block a third down the viewport is current; the URL follows, replacing the entry. */
+  private follow(): void {
+    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) || 0;
+    const rects = this.rects(), id = currentBlock(rects, bar + (window.innerHeight - bar) / 3);
+    this.anchor = id ? { id, top: rects.find((b) => b.id === id)!.top } : null;
+    if (id === this.page.current()) return;
+    this.page.current.set(id);
+    if (id !== (this.id() || null)) this.navigate(id, true);
+  }
+
+  /** Where the current block's top was at the last scroll: the page column changes width (the pane opens, closes or
+   * is resized) and everything above reflows, so the block is put back where it was. The reader does not lose the line. */
+  private anchor: { id: string; top: number } | null = null;
+  private pageW = 0;
+  private readonly ro = new ResizeObserver((entries) => {
+    const w = entries[0].contentRect.width;
+    if (w === this.pageW) return;
+    const was = this.pageW;
+    this.pageW = w;
+    const a = this.anchor;
+    if (!was || !a) return;
+    const el = this.host.nativeElement.querySelector<HTMLElement>(`.block[data-id="${CSS.escape(a.id)}"]`);
+    if (el) { const dy = el.getBoundingClientRect().top - a.top; if (Math.abs(dy) > 1) window.scrollBy(0, dy); }
+  });
+
+  private navigate(id: string | null, replace: boolean): void {
+    this.written.add(id);
+    const u = pageUrl(id, { open: this.open(), p: this.p() });
+    void this.router.navigate(u.commands, { queryParams: u.queryParams, replaceUrl: replace });
+  }
+
+  private scrollTo(id: string, smooth: boolean): void {
+    const el = this.host.nativeElement.querySelector<HTMLElement>(`.block[data-id="${CSS.escape(id)}"]`);
+    if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
+  }
+
+  /** Go to a block: an entry in the history, and the scroll. */
+  go(id: string): void {
+    if (!this.v()?.stops.has(id)) return;
+    this.page.current.set(id);
+    this.navigate(id, false);
+    this.scrollTo(id, true);
+  }
+
+  /* ---------------- taps ---------------- */
+
+  onClick(e: MouseEvent): void {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-go],[data-pane],[data-pop],a,button');
+    if (!el || el.tagName === 'A') return;
+    const go = el.dataset['go'], pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'];
+    // A pane link into the board names a record or a track: on the page it is the block of that record's stop.
+    if (go) { const stop = stopOf(this.v()?.T.records || [], splitAt(go).record || ''); if (stop) this.go(stop); }
+    if (pane) this.panel.open(pane);
+    else if (pop != null) this.panel.popTo(+pop);
+  }
+}

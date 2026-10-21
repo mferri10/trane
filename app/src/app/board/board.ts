@@ -18,7 +18,8 @@ import { PlayerService } from '../core/player.service';
 import type { Album, Thread } from '../core/types';
 import { paneCrumbs, shortCite } from '../panel/focus';
 import { PanelComponent } from '../panel/panel';
-import { PanelService, formatPanes, parsePane, parsePanes, type Pane } from '../panel/panel.service';
+import { PanelService, formatPanes, parsePane, type Pane } from '../panel/panel.service';
+import { syncPanes } from '../panel/sync';
 import { UNIT, centre, crossPills, edgePath, fitBox, layout, nearest, returnPath, threadLines, type Action, type Branch, type Layout, type Line, type Node } from './layout';
 import { IntroNodeComponent, PairingNodeComponent, RecordNodeComponent, SourceNodeComponent, ThreadNodeComponent, TrackNodeComponent } from './nodes';
 import { FIT_MAX, SCALE_EXTENT, atOf, centreOf, centreOn, fitTransform, fmtK, formatOpen, isAction, parseView, splitAt, toggleOpen, type Transform } from './view';
@@ -160,6 +161,8 @@ export class BoardComponent {
   readonly open = input<string>();
   readonly on = input<string>();
   readonly p = input<string>();
+  /** The pane stack and the `p` query stay in step, both ways (panel/sync.ts). */
+  private readonly panes = syncPanes(() => this.p());
 
   private readonly boardEl = viewChild.required<ElementRef<HTMLElement>>('board');
 
@@ -254,7 +257,6 @@ export class BoardComponent {
   /** The view this board wrote to the URL itself, so the URL effect does not move to it again. */
   private written: string | null = null;
   private lastKey: string | null = null;
-  private writtenP: string | null = null;
   private settled: ReturnType<typeof setTimeout> | null = null;
   private first = true;
   /** Zoom animations in flight: an interrupted one ends too, and that end must not settle a half-way view. */
@@ -325,15 +327,6 @@ export class BoardComponent {
         this.goTo(at || null, k ? Number(k) : null, !this.first);
         this.first = false;
       });
-    });
-    // The pane stack and the `p` query stay in step, both ways.
-    effect(() => {
-      const p = this.p() || '';
-      untracked(() => { this.writtenP = null; if (formatPanes(this.panel.stack()) !== p) this.panel.stack.set(parsePanes(p.split(',').filter(Boolean))); });
-    });
-    effect(() => {
-      const s = formatPanes(this.panel.stack());
-      untracked(() => { if ((this.p() || '') !== s && s !== this.writtenP) void this.router.navigate([], { relativeTo: this.route, queryParams: { p: s || null }, queryParamsHandling: 'merge' }); });
     });
     // The panel opens or closes: on a desktop the board column changes width, so the focus is re-centred in it;
     // on a phone the sheet covers the lower half, so the board shifts up by a quarter while it is open.
@@ -434,7 +427,7 @@ export class BoardComponent {
 
   /** Focus a node: an entry in the history, and the move to fit it. With `panes`, the stack goes in the same entry. */
   go(at: string, panes?: Pane[]): void {
-    if (panes) { this.panel.stack.set(panes); this.writtenP = formatPanes(panes); }
+    if (panes) { this.panel.stack.set(panes); this.panes.wrote(formatPanes(panes)); }
     this.navigate({ at, k: null, ...(panes ? { p: formatPanes(panes) || null } : {}) }, true);
     this.goTo(at, null, true);
   }

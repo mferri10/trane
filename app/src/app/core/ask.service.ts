@@ -7,9 +7,10 @@ import { RouteService } from './route.service';
 import { fmt } from './util';
 import { splitAt } from '../board/view';
 import { parsePanes } from '../panel/panel.service';
+import { PageService } from '../page/page.service';
 import type { AskContext } from './types';
 
-const ROUTES = new Set(['album', 'board']);
+const ROUTES = new Set(['album', 'board', 'stops']);
 const quoted = (s: string) => `“${s}”`;
 
 @Injectable({ providedIn: 'root' })
@@ -17,12 +18,14 @@ export class AskService {
   private readonly data = inject(DataService);
   private readonly player = inject(PlayerService);
   private readonly route = inject(RouteService);
+  private readonly page = inject(PageService);
 
   /** What is on screen, from the route and the player. Null on routes without a subject. */
   readonly screen = computed<AskContext | null>(() => {
     const { parts: p, query } = this.route.parts();
     if (!ROUTES.has(p[0])) return null;
     if (p[0] === 'board') return this.board(query);
+    if (p[0] === 'stops') return this.stops(query);
     if (!p[1]) return null;
     const ctx: AskContext = { route: 'album', player: this.playing() };
     if (p[0] === 'album' && p[2]) {
@@ -33,17 +36,32 @@ export class AskService {
     return ctx;
   });
 
-  /** The board's subject: the top pane that has one (not Ask, not an era), else the focused node: a track, a classic's stop, an album. */
-  private board(query: URLSearchParams): AskContext | null {
+  /** The top pane that has a subject (not Ask, not an era): a concept, a thread, a stop's theory, an excerpt's or a pairing's album. */
+  private pane(query: URLSearchParams): AskContext | null {
     const lib = this.data.lib(), player = this.playing();
     const top = [...parsePanes((query.get('p') || '').split(',').filter(Boolean))].reverse().find((x) => x.kind !== 'ask' && x.kind !== 'text');
-    if (top?.id) {
-      if (top.kind === 'concept') return { route: 'concept', concept: top.id, player };
-      if (top.kind === 'thread') return { route: 'thread', thread: top.id, player };
-      if (top.kind === 'stop' || top.kind === 'theory') return { route: top.kind, stop: top.id, player };
-      if (top.kind === 'excerpt') return { route: 'album', album: top.id.split(':')[0], player };
-      if (top.kind === 'pair') { const x = lib?.pairings.find((q) => q.id === top.id); return x?.a ? { route: 'album', album: x.a.album, player } : null; }
-    }
+    if (!top?.id) return null;
+    if (top.kind === 'concept') return { route: 'concept', concept: top.id, player };
+    if (top.kind === 'thread') return { route: 'thread', thread: top.id, player };
+    if (top.kind === 'stop' || top.kind === 'theory') return { route: top.kind, stop: top.id, player };
+    if (top.kind === 'excerpt') return { route: 'album', album: top.id.split(':')[0], player };
+    if (top.kind === 'pair') { const x = lib?.pairings.find((q) => q.id === top.id); return x?.a ? { route: 'album', album: x.a.album, player } : null; }
+    return null;
+  }
+
+  /** The page's subject: the top pane with one, else the block in view. Nothing at the head. */
+  private stops(query: URLSearchParams): AskContext | null {
+    const pane = this.pane(query);
+    if (pane) return pane;
+    const stop = this.page.current();
+    return stop ? { route: 'stop', stop, player: this.playing() } : null;
+  }
+
+  /** The board's subject: the top pane with one, else the focused node: a track, a classic's stop, an album. */
+  private board(query: URLSearchParams): AskContext | null {
+    const pane = this.pane(query);
+    if (pane) return pane;
+    const lib = this.data.lib(), player = this.playing();
     const { record, track } = splitAt(query.get('at'));
     if (!record || !lib) return null;
     const album = lib.albums.find((a) => a.record === record);
