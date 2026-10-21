@@ -7,119 +7,119 @@ The **Status** column describes the app as it is, with the action that built eac
 
 ## The path
 
-1. **The landing** (`#/`) is the manifesto: what the app does, the pairing, the annotations, the threads, the board. Dry language, at most 120 words. One button opens the board. It shows on every visit.
-2. **The board** (`#/board`) is the one surface, laid out like a design board: every record is a node, every relation a line, nothing nested. Twelve stop clusters in recording order read like a page, four to a row: the classic on top, the pairing on the spine, the avant cousin under it, each further answer beside the cousin. Eras are tints behind the clusters. The intro is the title strip; the threads stand on a shelf.
-3. **Zoom is geometric.** One picture, one scale. A node shows more when it is large on screen (the record its personnel and featured track, a track its strip), never another template. An action on a node branches its deep information out as child nodes beside it, connected, with an animation; the neighbours move aside. The same action folds them back.
-4. **Focus** is one node at a time. Text longer than a few lines opens in the focus panel. The panel never leaves the board.
-5. **The focus panel** stacks panes: a stop, then its theory, then an excerpt, then an Ask answer. Back pops one pane.
-6. **The focus line** names where the listener is. It is the only breadcrumb.
-7. **Threads and concepts** cross the stops. A thread is a curve through its records, drawn from the shelf on a tap. Concepts live in the glossary sheet and in the panel (3, 4).
+1. **The page** (`#/`, `#/stops/<id>`) is the one surface. It scrolls down. The 120-word manifesto is its head, with one line, "Read the intro →", that opens the intro essay in the pane. The twelve stops follow in recording order, one **block** each. An era header stands between the blocks where an era begins.
+2. **A block** reads top to bottom: the question and its two clips, then the classic card and the cousin card side by side, then the further answers as small cards, the relation, "Theory →", the "Also asked" chips, the returns, "On threads", the canon line and the links out. On a phone the two cards stack inside the one framed block, A over B, the question above both. Never one block after the other.
+3. **Unfolding** is depth in place. A record card unfolds to the album's intro, its tracks and its sources. Nothing nested opens a new page. The track page stays a page.
+4. **The split pane** holds every long text: theory, era, intro, excerpt, concept, Ask. It is a right dock on a desktop, a bottom sheet on a phone, a stack in `?p=`.
+5. **The rail** is a thin left column: one mark per stop and per thread. The current one is lit. It is the navigator. On a phone it is one sticky line that opens a jump list.
+6. **Threads** are a second tab (`#/threads`, `#/threads/<id>`): the six threads as a list. One unfolds to its clips in order. Each clip links back to its stop block. A two-tab bar at the page head, Stops | Threads, switches between the two; so does the rail.
+7. **Returns** link to the earlier stop: the page scrolls up to its block. **Threads** in a block link to the Threads tab at that thread.
 
-Every route and every focus state is an entry (8). The sticky player and the glossary work everywhere.
+Every route, scroll position, unfold and pane stack is an entry (8). The sticky player and the glossary work everywhere.
 
-The landing, the board, the panel and the focus line are built. The album and the track are pages: the board's `→` opens them, and the track page holds the notes, Edit mode and Listen blind.
+The page, the block, the unfold, the pane, the rail and the Threads tab are trane-p5. The track page is built. The album page retires into the unfold.
 
 ## Routes
 
 | Route | Name | Data | Player | Status |
 |---|---|---|---|---|
-| `#/` | Landing | `content/landing.md` as `landing.json` in the bundle: a lead and four `## ` sections, at most 120 words in all (`trane.check` enforces it); its front matter names the pairing, the track and note, and the thread the pictures use. `timeline.json` for the board miniature | The four pictures play, with the board's clip keys | Built (trane-a47). Shows on every visit of `#/`; a link into `#/board…` does not pass through it. The pictures: the pairing's two covers and clips, one strip on the window of one lit note, the thread as a row of covers with a knot per clip, and the whole board at rest as one SVG from the board's own geometry (trane-a53: the grid; a tap on a record opens the board on it). One button, "Open the board". No Ask button |
-| `#/board?at=<node>&k=<scale>&open=<branches>&on=<threads>&p=<panes>` | Board | The content bundle (trane-a50, shapes in `docs/architecture.md`): `timeline.json` and `library.json` for the whole board; `stop/<id>.json` on focus (the returns), `record/<id>.json` when a record is large on screen or its sources branch opens, the analysis when a track node is large | Keeps playing across every zoom and pan | Built (trane-a45 the surface; trane-a46 the focus panel and its panes; trane-a53 the board as a board: the grid of clusters, geometric zoom, branches, the thread shelf, the returns). `at` is a record id, `<record>:<track>`, `thread:<id>`, an era id or `intro`; `k` the scale; `open` the branches (`<record>:tracks`, `<record>:sources`); `on` the threads drawn; `p` the pane stack, below |
-| `#/album/<id>` | Album | `record/<id>.json` (with its `literature` and `stop`), `GET /api/trace` | Keeps playing | Built (trane-a44). A page of its own; the board's track branch and "Page →" lead here. Heard tracks carry a dot. "Around this record" links its stop, pairings and threads (4). "What was written" lists the album's excerpts, each with its citation and a link out (7, 8) |
-| `#/album/<id>/<track>?t=<s>` | Track | `record/<id>.json`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built (trane-a44): the strip and the note roll are SVG. A page of its own; a track node's "Page →" and every time link open it. The sticky bar hides here while this track is loaded. The note lane shows the solo line and lights each return of a marked motif (5, 7) |
-| `#/pair/<id>` | Pairing | `content/pairings.yaml` via `library.json` | Clip A or clip B, with start and end bounds, through the one player | Redirects (trane-a46) to `#/board?p=pair:<id>`: the pairing is a pane. For pairings that belong to no stop, and for links in content. A stop's own pairing has no door: its clips are the stop pane's layer 0 |
-| `#/thread/<id>` | Thread | `content/threads.yaml` via `library.json` | Plays the thread's clips in order, or from any clip on | Redirects (trane-a46) to `#/board?p=thread:<id>`: the thread is a pane. One clip per card with its line: what changed since the clip before (3, 4). The board draws the same thread as a line, with the same clip keys |
-| `#/concept/<id>` | Concept | `concept/<id>.json` | The concept's clip on tap; every note plays its moment in place | Redirects (trane-a46) to `#/board?p=concept:<id>`: the concept is a pane |
-| `#/stop/<id>` | Stop | `stop/<id>.json` | — | Redirects (trane-a46) to `#/board?at=<id>&p=stop:<id>` |
-| `#/stop/<id>/theory` | Theory | `stop/<id>.json` | — | Redirects (trane-a46) to `#/board?at=<id>&p=stop:<id>,theory:<id>` |
+| `#/` | The page | `landing.json` (the manifesto: a lead and four sections, 120 words at most, `trane.check` enforces it), `timeline.json` (the records, their order, the eras), one `stop/<id>.json` per stop, `library.json`, `GET /api/trace` | Keeps playing across every scroll, unfold and pane | Not built (trane-p5). `#/stops` is the same page. The head: the brand, the tab bar (Stops | Threads), the lead, the four sections as text, "Read the intro →" (`p=text:intro`). The four pictures of the landing do not come along |
+| `#/stops/<id>?open=<records>&p=<panes>` | A stop on the page | As `#/` | Keeps playing | Not built (trane-p5). The page scrolled to the block of stop `<id>`. The URL follows the scroll: the block nearest the top names it. `open` lists the unfolded records; `p` the pane stack, below. The document title names the stop |
+| `#/threads` | The Threads tab | `library.json` (the threads), `timeline.json`, `GET /api/trace` | Keeps playing | Not built (trane-p5). The same head with the tab bar on Threads, then the six threads as a list: title, concept, clip count, intro |
+| `#/threads/<id>?p=<panes>` | A thread, unfolded | As `#/threads` | Plays the thread's clips in order, or from any clip on | Not built (trane-p5). The thread unfolds in place, the others fold. One card per clip, with its line: what changed since the clip before (3, 4). "In the stops →" on each card is `#/stops/<classic>` |
+| `#/album/<id>/<track>?t=<s>` | Track | `record/<id>.json`, `GET /api/analysis/<album>/<track>` | Follows the player when it holds this track; else Play loads the track at `t` | Built (trane-a44): the strip and the note roll are SVG. A page of its own; the track row in an unfold and every time link open it. The sticky bar hides here while this track is loaded. The note lane shows the solo line and lights each return of a marked motif (5, 7) |
+| `#/album/<id>` | Album | `record/<id>.json` | — | Redirects to `#/stops/<stop>?open=<record>`: the album is the unfolded record card (trane-p5). Built (trane-a44) as a page until then |
+| `#/stop/<id>` | Stop | — | — | Redirects to `#/stops/<id>` (trane-p5). `#/stop/<id>/theory` adds `?p=theory:<id>` |
+| `#/pair/<id>` | Pairing | `content/pairings.yaml` via `library.json` | Clip A or clip B, with start and end bounds, through the one player | Redirects to `#/stops?p=pair:<id>`: the pairing is a pane (trane-p5). A stop's own pairing has no door: its clips open the block |
+| `#/thread/<id>` | Thread | — | — | Redirects to `#/threads/<id>` (trane-p5) |
+| `#/concept/<id>` | Concept | `concept/<id>.json` | The concept's clip on tap; every note plays its moment in place | Redirects to `#/stops?p=concept:<id>`: the concept is a pane (trane-p5) |
+| `#/board?at=…&open=…&p=…` | Board | — | — | Redirects (trane-p5): `at=<record>` or `<record>:<track>` to `#/stops/<classic of the record>`; `at=thread:<id>` to `#/threads/<id>`; `at=<era>` to `#/stops?p=text:<era>`; `at=intro` to `#/stops?p=text:intro`; no `at` to `#/stops`. `open=<record>:tracks` or `:sources` becomes `?open=<record>`; `p` carries over; `k` and `on` drop. Built (trane-a45 to a53) as the one surface until trane-p5 lands |
 
-The old timeline (`#/`, strip and map modes) and its index of pairings, threads and concepts are gone. The board replaces them.
+Any other path lands on `#/`.
 
-### The board
+## The block
 
-Built (trane-a53). One surface, every piece of information with a place in time or a relation to a record is a node on it, every relation a line.
+One block per stop, from `stop/<id>.json`. It reads top to bottom. Nothing is locked (1). The block is framed; the eye never slides from one stop into the next.
 
-| Node | Count | Shows | Tap |
+| Layer | Content | Fields | Status |
 |---|---|---|---|
-| Record | 33 | Cover, year, role, title, artist, heard mark. The avant cousin carries the blue bar. A further answer is a small node. Large on screen: the personnel line and the featured track's play button | Fits its cluster and shows its actions |
-| Pairing | 12 (+2 chips) | The stop's question and the A and B play buttons, on the spine between the classic and its cousin. Another question the same two records ask is a chip on it | A or B plays; the node fits the cluster; a chip opens the pair pane |
-| Thread | 6 | Title, clip count, concept, on a shelf right of the grid | Draws the thread through its records and fits it; a second tap folds it |
-| Start here | 1 | The brand, the app's question, one line: a title strip across the top | Opens the intro text pane |
-| Era | 7 | A tint behind the clusters of the era in each row, with a label; an era with no stop is a label under the grid | The label opens the era text pane |
+| 0. Question | The stop question and the two clips of its pairing as two play buttons. Nothing else above them in the block | `question`, `pairing` | Not built (trane-p5) |
+| 1. Classic | A card: cover, title, year, personnel, heard mark. History, reception, importance. A play button for the featured track. "▸ Tracks and sources" unfolds it | `history`, `personnel`, `reception`, `importance`, `featured` | Not built (trane-p5) |
+| 2. Avant cousin | The mirror card for the avant record, beside the classic. The relation to the classic under both. The gap in years. "Also hear" | same fields as layer 1, plus `cousin_of`, `relation`, `also_hear` | Not built (trane-p5) |
+| 2b. Further answers | Optional. A small card per further record that answers the same question: cover, year, title, one relation line. In a row under the two cards. It unfolds like the others | same fields as layer 1, plus `stop_of`, `relation` | Not built (trane-p5) |
+| 3. Theory | One line, "Theory →", that pushes the `theory` pane | `essay` | Not built (trane-p5) |
+| 4. Also asked | One chip per other pairing of these albums. A chip pushes its `pair` pane | `content/pairings.yaml` | Not built (trane-p5) |
+| 5. Returns | "Heard before": one line per earlier stop where this stop's concepts first appeared, with its why line (4). The link scrolls the page up to that block and pushes `#/stops/<id>`; the rail brings the listener back | `returns` | Not built (trane-p5) |
+| 6. On threads | One link per thread through these albums, to `#/threads/<id>` (3) | `content/threads.yaml` | Not built (trane-p5) |
+| 7. Canon, links | The canon line: why this record is here, what it leaves out (9). "Find more": Discogs, archive.org, interviews, books (8). The sources, folded | `canon`, `links` | Not built (trane-p5) |
 
-| Line | Between | When |
+On a desktop the classic and the cousin are two columns. On a phone they stack inside the one frame, A over B, with the gap line between (10).
+
+### The unfold
+
+A record card unfolds in place. Open cards are in the URL (`?open=<record>,<record>`); an entry restores them; a tap pushes one. What unfolds, from `record/<album>.json`:
+
+| Part | Content | Status |
 |---|---|---|
-| Spine | The classic, its pairing, its cousin | Always |
-| Another answer | The classic and each further answer | Always, thin |
-| Another question | Two records of different stops that another pairing joins, dashed, with a `+ Q` pill per question that opens its pair pane | Always |
-| Thread | The records of a thread, in clip order, a knot per record; a knot plays the thread from there (3) | While the thread is on. Any number can be on |
-| Heard before | The focused stop and the earlier stops it returns to, dotted (4) | While the stop is focused. The why line of each return is in the stop pane |
-| Branch | A record and the children an action opened | While the branch is open |
+| Intro | `recorded`, then the album `intro`. An intro past about 120 words shows its first paragraph and "Read →", which opens it whole in the pane (`text:record:<id>`) | Not built (trane-p5) |
+| Tracks | One row per track: number, title, heard dot, the form badge, the note count, the summary line, a play button, the link to the track page | Not built (trane-p5) |
+| What was written | The album's excerpts: why line, quote, citation, link out, time link, concept chips (7, 8) | Not built (trane-p5) |
 
-| Action on the focused record | What appears | Where |
-|---|---|---|
-| Tracks | One node per track: number, title, play, heard mark, "Page →". A track node large on screen shows its listening strip; the note roll, the form panel, the notes and Edit mode stay on the track page | A column beside the record, an elbow each |
-| The stop | The stop pane | Panel |
-| Theory | The stop pane, then the theory pane | Panel |
-| Sources | One node per cited source with its excerpt count; a tap opens its first excerpt | A column beside the record |
-| Threads | The threads through this record switch on (off, when all are on) | Lines |
+The unfold is the album page's content in the block. Nothing the album page showed is lost. The one player keeps playing across a fold (6).
 
-- Children are real nodes: pan and zoom include them, the URL carries them (`open`), an entry restores them. When a branch opens, the layout makes room: the clusters to the right in that row move aside, a tall branch pushes the rows under it down, with a 400 ms animation. Nothing overlaps.
-- Zoom is geometric (d3-zoom): pan and zoom by wheel, drag and pinch; a plain wheel pans, ctrl + wheel (a trackpad pinch) zooms. Labels never counter-scale. A tap on a node fits it (a record with its cluster and its open branches, a child alone), 500 ms. "Fit" in the focus line fits the whole board. The URL carries `at`, `k`, `open` and `on`, so every position is an entry (8): a tap pushes one, a pan or a pinch rewrites the current one with the scale and the node nearest the centre.
-- Time reads like a page: the twelve stops in recording order, four to a row, the eras as tints. No year axis, no gutters.
-- A phone shows the same board as a map; a tap on a cluster fits it. The panel docks under it as a bottom sheet.
-- The board is DOM, not canvas: about 60 nodes at rest, plus the children of the open branches.
+## The split pane
 
-### The focus panel
+The pane is docked on the right on a desktop, a third of the width, resizable by its left edge (the width is kept in the browser). The page takes the rest. On a phone it is a bottom sheet: it opens full; a pull down on its grip, or a tap, makes it half, so the page shows above it. Only the top pane shows; "‹" pops one, "×" closes the pane. Nothing leaves the page: every link in a pane is a pane, a place on the page or a link out.
 
-Built (trane-a46). The panel is docked on the right on a desktop, a third of the width, resizable by its left edge (the width is kept in the browser). The board takes the rest and re-centres the focused cell when the panel opens or closes. On a phone it is a bottom sheet: it opens full; a pull down on its grip, or a tap, makes it half, so the board shows above it. The board does not move when the panel scrolls. Only the top pane shows; "‹" pops one, "×" closes the panel. Nothing leaves the board: every link in a pane is a pane, a board position or a link out.
+| Pane (`p`) | Content | Opens from | Status |
+|---|---|---|---|
+| `theory:<id>` | The classic's `essay` with its sources, then the `literature` of each album of the stop, one line per excerpt (7) | "Theory →" in the block | Built (trane-a46) as a pane; on the page trane-p5 |
+| `excerpt:<album>:<id>` | One quote, its why line, its citation, its link out, a play button when it has a time, the record on the page (7, 8) | A line in the theory pane or in a concept pane, a source in an unfold | Built (trane-a46); on the page trane-p5 |
+| `concept:<id>` | The concept: definition, clip, listen for, where it goes next, its threads and pairings, every note and excerpt that names it | A tap on a glossary term (the second tap on a phone), or the `#/concept/<id>` redirect | Built (trane-a46); on the page trane-p5 |
+| `thread:<id>` | The thread: one card per clip, play from any clip; the same cards as the Threads tab (3) | The concept pane, the pair pane | Built (trane-a46); on the page trane-p5. A block's "On threads" goes to the tab, not the pane |
+| `pair:<id>` | A pairing: two cards with their strips, A then B | An "Also asked" chip, the concept pane, or the `#/pair/<id>` redirect | Built (trane-a46); on the page trane-p5 |
+| `text:<id>` | An era or the intro, from `text/<id>.json`, with its places, people and sources; `text:record:<id>` an album's intro whole, with its title and personnel | An era header, "Read the intro →" in the head, "Read →" in an unfold | Built (trane-a46) for eras and the intro; the record text trane-p5 |
+| `ask` | Ask more: chips, the stream, the cites, about the pane under it, the current block or the open thread | The Ask button | Built (trane-a46); on the page trane-p5 |
 
-| Pane (`p`) | Content | Opens from |
-|---|---|---|
-| `stop:<id>` | The stop pane, below | The focused record's "The stop", a return in another stop pane |
-| `theory:<id>` | The classic's `essay` with its sources, then the `literature` of each album of the stop, one line per excerpt (7) | The stop pane, the focused record's "Theory" |
-| `excerpt:<album>:<id>` | One quote, its why line, its citation, its link out, a play button when it has a time, the track on the board (7, 8) | A line in the theory pane or in a concept pane, a source node on the board |
-| `concept:<id>` | The concept: definition, clip, listen for, where it goes next, its threads and pairings, every note and excerpt that names it | A tap on a glossary term (the second tap on a phone), or the `#/concept/<id>` redirect |
-| `thread:<id>` | The thread: one card per clip, play from any clip; the same clips and keys as the line on the board (3) | The stop pane, the concept pane, or the `#/thread/<id>` redirect |
-| `pair:<id>` | A pairing that belongs to no stop: two cards with their strips, A then B | The stop pane, the concept pane, or the `#/pair/<id>` redirect |
-| `text:<id>` | An era or the intro, from `text/<id>.json`, with its places, people and sources | An era label, the title strip |
-| `ask` | Ask more: chips, the stream, the cites, about the pane under it or the focused node | The Ask button |
-
-- The stack is in the URL: `p=stop:kind-of-blue,theory:kind-of-blue,excerpt:kind-of-blue:evans-sowhat-form`. Every pane carries its id, so a stack can hold two stops (a return). Back pops one pane. Every stack is an entry (8).
+- The stack is in the URL: `p=theory:kind-of-blue,excerpt:kind-of-blue:evans-sowhat-form`. Back pops one pane. Every stack is an entry (8).
 - Each pane keeps the time links: a label plays in place, the arrow opens the track page (6, 7).
+- A link in a pane to a record is `#/stops/<classic>?open=<record>`; to a track, the track page.
 
-### The focus line
+## The rail
 
-Built (trane-a46). One sticky line above the board and the panel. It reads the board position and then the panel stack: "1959 · Kind of Blue · The stop · Theory · Evans 1959". A board segment refocuses the board; a pane segment pops the stack back to it. A stop pane on the focused record reads "The stop"; a stop pane on another record names it. It replaces breadcrumbs and every back link.
+A sticky column on the left of the page, about 180 px on a desktop. It is the navigator: it says where the listener is and jumps anywhere. There is no breadcrumb line: the pane's own head is enough for the stack.
 
-### Everywhere
+| Part | Content | Status |
+|---|---|---|
+| Head | One line: "Last heard: <record>, <date>", the latest record in the trace. A memory, never a count (11). Nothing when the trace is empty | Not built (trane-p5) |
+| Stops | Twelve rows, year and title, in recording order. The row of the block in view is lit. A heard stop carries the plain dot. A tap goes to `#/stops/<id>` and the page scrolls to the block | Not built (trane-p5) |
+| Threads | Six rows, title. The open thread is lit. A heard thread (any clip's track heard) carries the dot. A tap goes to `#/threads/<id>` | Not built (trane-p5) |
+
+- The tab in view decides which group is open; the other shows as its heading only. A tap on a row of the other group switches the tab. The tab bar at the page head, Stops | Threads, is the second switch for the same move.
+- No fill, no count, no percentage, no "next" (11). The dot is a mark.
+- On a phone the rail is one sticky line under the player bar: "1956 · Saxophone Colossus ▾", or the thread's title. A tap opens a jump list as a sheet: the "Last heard" line in its head, then the two lists; a row closes it and jumps.
+
+## The Threads tab
+
+`#/threads` lists the six threads: title, concept chip, clip count, intro. The head says what a thread is, in the manifesto's words. `#/threads/<id>` unfolds one thread in place; the others fold.
+
+| Part | Content | Status |
+|---|---|---|
+| The list | One row per thread | Not built (trane-p5) |
+| The unfolded thread | "Play the thread", then one card per clip: the year, the time span, the play button, the record and track line, what changed since the clip before (3) | Not built (trane-p5) |
+| In the stops → | On each clip card, a link to `#/stops/<classic>` of the clip's record (4) | Not built (trane-p5) |
+
+A thread is a re-ordering of the same clips the blocks hold (3). The thread plays in order through the one player; the playing clip's card is lit.
+
+## Everywhere
 
 | Element | Behaviour | Status |
 |---|---|---|
-| Sticky player | One audio element for the whole app, fixed at the top. Cover, title, play, scrubber, "back to the music" link. It survives route changes, zoom and pan (6) | Built (trane-a44) |
-| Glossary | A term in any text is underlined. Tap or hover shows the definition and a "hear it" clip. A second tap opens the concept pane (6) | Built (trane-a44, the pane trane-a46). On the board the second tap opens the concept pane; on the album and track pages it opens the bottom sheet, whose "Open the page" leads to the pane. A term without a fitting clip in the library has no "hear it" |
+| Sticky player | One audio element for the whole app, fixed at the top. Cover, title, play, scrubber, "back to the music" link. It survives route changes, scrolls, unfolds and panes (6) | Built (trane-a44) |
+| Glossary | A term in any text is underlined. Tap or hover shows the definition and a "hear it" clip. A second tap opens the concept pane (6) | Built (trane-a44, the pane trane-a46). On the page and the Threads tab the second tap opens the concept pane; on the track page it opens the bottom sheet, whose "Open the page" leads to the pane. A term without a fitting clip in the library has no "hear it" |
 | Listen blind | One toggle hides the grid, the click and the section strip (5) | Built (trane-a44) on the track view. It hides the grid, the section strip, the lanes, the note lane and the notes. The click keeps its own toggle. It stays on until the listener turns it off |
-| Ask more | One question about what is focused. A cheap model answers from the literature on this machine; code checks every quote and every time (7). Short, and it always names the source to read next (8). See `docs/ask.md` | Built (trane-a44, the pane trane-a46). On the board the button opens the `ask` pane when a node is focused or a pane with a subject is open; the subject is the top pane (a concept, a stop, its theory, a thread, an excerpt's album) or else the focused node (a track, a classic's stop, an album). On the album and track pages it opens the sheet. Not on the landing, not on the bare board; hidden in Listen blind (5). Suggested questions come from the subject. Nothing is counted (11) |
-| Trace | A heard stop or track shows a plain mark. Nothing counted (11) | Built (trane-a44). A full track played to its end marks the track and its record. Records carry the mark in the index; tracks in every track list and on the track view |
-
-## The stop pane
-
-A stop is one pane. It reads top to bottom. Nothing is locked (1).
-
-| Layer | Content | Fields |
-|---|---|---|
-| 0. Question | The stop question and the two clips of its pairing as two play buttons. Nothing else above the fold | `question`, `pairing` |
-| 1. Classic | Cover, title, year, personnel. History, reception, importance. A play button for the featured track; the strip is the board's `record` zoom, one tap away ("The record on the board →") | `history`, `personnel`, `reception`, `importance`, `featured` |
-| 2. Avant cousin | The mirror card for the avant record. The relation to the classic. The gap in years. "Also hear" | same fields as layer 1, plus `cousin_of`, `relation`, `also_hear` |
-| 2b. Another answer | Optional. A further record that answers the same question, for example a present-day record. Same card, its gap in years, its relation | same fields as layer 1, plus `stop_of`, `relation` |
-| 3. Go deeper | One line that pushes the `theory` pane. The other pairings of these albums and the threads through them list under it, each a pane | `essay` |
-
-Under the cards:
-- **Canon line.** Why this record is here, and what it leaves out (9).
-- **Returns.** Links back to the earlier stops where this stop's concepts first appeared (4). Each one refocuses the board on that stop and pushes its pane; the stack keeps this one, so Back comes back.
-- **Links out.** Discogs, archive.org, interviews, books (8).
-
-The albums in full are the board's `record` zoom and the album route. The two doors of the old stop are gone: theory is a pane, and the stop's pairing is layer 0.
+| Ask more | One question about what is focused. A cheap model answers from the literature on this machine; code checks every quote and every time (7). Short, and it always names the source to read next (8). See `docs/ask.md` | Built (trane-a44, the pane trane-a46). The sticky button opens the `ask` pane. The subject is the top pane (a concept, a stop's theory, a thread, a pairing, an excerpt's album), else the block in view on the page or the open thread on the Threads tab. On the track page it opens the sheet. Not on the bare Threads list; hidden in Listen blind (5). Suggested questions come from the subject. Nothing is counted (11). On the page: trane-p5 |
+| Trace | A heard stop or track shows a plain mark. Nothing counted (11) | Built (trane-a44). A full track played to its end marks the track and its record. Records carry the mark on their cards and in the rail; tracks in every track list and on the track view. The rail head names the latest record heard (trane-p5) |
 
 ## The stop template
 
@@ -147,18 +147,18 @@ No field holds a score, a quiz or a task for the listener (5, 11).
 
 A claim about a moment carries a time link: `[label](#/album/<album>/<track>?t=<s>)`. The label plays the moment in place; the arrow opens the track page (6, 7). A time link sits only where a note or a timed excerpt already marks that moment.
 
-## The principles on the board
+## The principles on the page
 
-| Principle | How the board keeps it |
+| Principle | How the page keeps it |
 |---|---|
-| 1. Problem-posing | The pairing node on the spine shows the question and its two clips; the stop pane opens on the same |
+| 1. Problem-posing | Every block opens on the question and its two clips. Nothing stands above them in the block |
 | 2. The pairing is a codification | Layer 0 is the pairing. No door, no verdict |
-| 3. Spiral | A thread is a curve through its records in clip order, drawn from the shelf. A knot plays it from any clip |
-| 4. Depth by return | A focused stop draws its returns as lines back to the earlier stops; the returns in the stop pane refocus the board there. The panel stacks, so the listener comes back |
-| 5. Scaffolding that fades | Listen blind works on the track page. Nothing scores, nothing asks for a tap |
-| 6. Experience first | Every pane keeps its play affordances. The player survives zoom, pan and every pane |
-| 7. Verification | Time links and refs are unchanged. An excerpt pane shows the quote, the citation and the link out |
-| 8. Learning webs | Every route and every focus state has a URL. Links out stay in the stop pane |
-| 9. The canon is a choice | The canon line stays in the stop pane |
-| 10. No teleology | The cousin sits under the classic, not after it; the spine joins them through the question. The relation is one line, not an arrow |
-| 11. No gamification | The heard mark is a mark. No progress along the x axis, no "next stop" |
+| 3. Spiral | A thread is a re-ordering of the same clips on the Threads tab. It plays in order from any clip. A block names its threads |
+| 4. Depth by return | A return is a link to the earlier block. The page scrolls up to it and pushes its URL; the rail brings the listener back. The Threads tab links each clip to its stop |
+| 5. Scaffolding that fades | Unchanged. Listen blind works on the track page. Nothing scores, nothing asks for a tap |
+| 6. Experience first | Unchanged. Every card, pane and clip keeps its play affordance. The player survives scroll, unfold and every pane |
+| 7. Verification | Unchanged. Time links and refs are as they were. An excerpt pane shows the quote, the citation and the link out |
+| 8. Learning webs | Every scroll position, unfold and pane stack has a URL. Links out stay in the block |
+| 9. The canon is a choice | The canon line stays in the block |
+| 10. No teleology | The cousin sits beside the classic, not after it. On a phone the two stack inside one frame, A over B, the question above both; never one block after the other. The relation is one line under both, not an arrow |
+| 11. No gamification | The rail shows where you are, never how far you got. Heard marks are dots. "Last heard" is one line of memory: a record and a date, no count, no streak, no "next" |

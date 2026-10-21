@@ -38,7 +38,7 @@ trane/
   covers.py       record covers: embedded art, folder image, Cover Art Archive
   sources.py      literature harvest: search, fetch, ingest, quote verification
 content/
-  records.yaml    every record on the timeline, owned or not: role, cousin, match terms
+  records.yaml    every record on the page, owned or not: role, cousin, match terms
   eras.yaml       spans of jazz history between the stops
   albums/*.yaml   one file per album: tracks, form, sections, listening notes
   concepts.yaml   concept cards and glossary terms: aliases to underline, a clip to hear
@@ -47,7 +47,7 @@ content/
   sources.yaml    bibliographic records of the literature
   literature/*.yaml  per album: short verified quotes, each with a source and a target
   intro.md        optional: the text before the first stop
-  landing.md      the landing's words: a front matter with the ids its pictures use, a lead, four sections, 120 words at most
+  landing.md      the manifesto, the page head: a front matter with three ids the check proves, a lead, four sections, 120 words at most
 data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
@@ -77,24 +77,28 @@ Then point the record in `content/records.yaml` at it (`album: <id>`, `featured:
 
 ### Routes
 
+The page is trane-p5. The Status column of `docs/ux-map.md` says which rows are built today.
+
 | Path | What |
 |---|---|
-| `/` | the timeline: classics on top, avant cousins below, eras between; overview toggle; index of pairings, threads, concepts |
-| `/#/stop/<id>` | a stop: the question and its clips, the classic, its avant cousin, the doors to theory and the pairing, both albums |
-| `/#/stop/<id>/theory` | the stop's essay, its sources, and what was written about both albums |
-| `/#/album/<id>` | album page with intro, personnel, track list, its stop, pairings and threads, and "What was written" |
-| `/#/album/<id>/<track>?t=90` | listening view, optionally starting at a time |
-| `/#/pair/<id>` | pairing view |
-| `/#/thread/<id>` | a thread: its clips in recording order, played one after another |
-| `/#/concept/<id>` | a concept: definition, every note that names it, its threads, pairings and literature |
-| `/downloads` | redirects to `/` (records not on disk show grey on the timeline) |
-| `/api/library`, `/api/album/<id>`, `/api/analysis/<album>/<track>`, `/api/concept/<id>` | JSON |
+| `/#/` | the page: the manifesto head, then the twelve stops in recording order as blocks, era headers between them; `/#/stops` is the same page |
+| `/#/stops/<id>?open=<records>&p=<panes>` | the page scrolled to one stop; `open` the unfolded record cards, `p` the pane stack (theory, excerpt, concept, thread, pair, text, ask) |
+| `/#/threads`, `/#/threads/<id>` | the Threads tab: the six threads; one unfolds to its clips in order, each linking to its stop |
+| `/#/album/<id>/<track>?t=90` | the track page, optionally starting at a time |
+| `/#/album/<id>` | redirects into the page with the record unfolded |
+| `/#/stop/<id>`, `/#/pair/<id>`, `/#/thread/<id>`, `/#/concept/<id>`, `/#/board` | redirect into the page or the Threads tab (`docs/ux-map.md`, Routes) |
+| `/downloads` | redirects to `/` |
+| `/content/<file>` | the content bundle (`docs/architecture.md`): `timeline.json`, `library.json`, `stop/<id>.json`, `record/<id>.json`, `concept/<id>.json`, `text/<id>.json`, `landing.json`, covers |
+| `/api/analysis/<album>/<track>`, `/api/evidence/<album>/<track>` | JSON: the track's analysis; the evidence behind it |
 | `POST /api/edit/<album>/<track>/<item>` | saves `t` / `start` / `anchor` / `beatsPerBar` |
 | `/api/owned` | folder names in the Music library |
-| `/api/timeline` | records by year with state (`not_owned`, `owned`, `draft`, `checked`), cousin, heard date, the eras and the intro |
-| `POST /api/heard/<album>/<track>` | marks the track and its record as heard (the player calls it when a full track ends) |
+| `POST /api/heard/<album>[/<track>]` | marks the track and its record as heard (the player calls it when a full track ends) |
 | `/api/trace` | what was heard: records and tracks, each with its first date |
 | `/api/cover/<record>` | cover image, or a placeholder SVG |
+| `POST /api/ask`, `/api/ask/<run>` | Ask more: start a question; stream its answer (`docs/ask.md`) |
+| `/audio/<album>/<track>` | the audio stream (range requests) |
+
+Any other path answers the app shell.
 
 ## Audio analysis
 
@@ -245,8 +249,8 @@ Every quote must be found in `data/sources/<source>.txt`. Harvest with `uv run p
    "Cotton Tail" (1940) ↔ "Wee" (1953) on rhythm changes, and "Perdido" 1942 ↔ 1953.
    Main topics: playing the changes, contrafacts, swing → bebop.
 2. **New downloads, in priority order:** *Our Man in Jazz*, *The Shape of Jazz to Come*,
-   *Kind of Blue*, *Giant Steps*, *We Insist!*, *Jazz in Silhouette*. The timeline shows
-   the full list; records not on disk are grey. Each needs a YAML file plus an analysis run.
+   *Kind of Blue*, *Giant Steps*, *We Insist!*, *Jazz in Silhouette*. Records not on disk
+   show grey. Each needs a YAML file plus an analysis run.
 3. **Features worth adding:**
    - Promote the band/texture scripts into `trane/tools/` and add an "instrument activity"
      lane (bass-only, cymbals, horn) to the timeline. It's the evidence the notes are based

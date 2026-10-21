@@ -10,7 +10,7 @@ The listener is one person: not a musicologist, not a player. The app teaches th
 *Source:* Paulo Freire, *Pedagogy of the Oppressed* (1968). "Banking" education deposits facts into a passive learner. Problem-posing education starts from a question the learner can work on.
 
 - Every stop opens with a question, never with a fact.
-- The app's own question runs backwards: "why does Ayler sound like that?". The board is the answer, told forwards.
+- The app's own question runs backwards: "why does Ayler sound like that?". The page is the answer, told forwards.
 - On every screen, the question and its clips come first. The text comes below them. Nothing is locked: the listener can read first.
 
 ## 2. The pairing is a codification
@@ -64,7 +64,7 @@ The listener is one person: not a musicologist, not a player. The app teaches th
 *Sources:* Ivan Illich, *Deschooling Society* (1971). Lucy Green, *How Popular Musicians Learn* (2002).
 
 - "Find more" means links out: Discogs, archive.org, interviews, books. More in-app prose is not more learning.
-- Out-of-order listening is allowed. Every route works as an entry. Every focus state on the board has a URL.
+- Out-of-order listening is allowed. Every route works as an entry. Every scroll position, unfold and pane stack on the page has a URL.
 - Ask more answers in at most 400 words and ends on the sources: each quote carries its citation and its link out. It answers one question and keeps no chat. Its answer never becomes a note.
 
 ## 9. The canon is a choice
