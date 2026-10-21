@@ -246,7 +246,7 @@ A record's `state` is `draft` or `checked` when it has an album YAML (the album 
 3. `folder.jpg`, `cover.jpg` or `front.jpg` in that folder.
 4. The Cover Art Archive. The release group is `mbid`, or the best three MusicBrainz search hits for title and artist. MusicBrainz gets at most one request per second. Each group tries `front-500`, `front-250`, then `front`.
 
-A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A network failure leaves nothing and is retried on the next request. archive.org fails often, so some covers take a few requests to arrive.
+A lookup that finds nothing leaves `<id>.miss` and is retried after a day. A network failure (`Transient`: MusicBrainz or the archive slow or down, up to three 15 s timeouts) leaves no file; the record id is remembered in the process (`_transient`, `TRANSIENT_TTL` ten minutes) and the route answers the placeholder at once until then, so the page's eight missing covers do not hold the browser's connections on every view. A later hit clears the memory; a restart clears it all. archive.org fails often, so some covers take a few requests to arrive.
 
 The app shows the bundle's WebP copies of the cache (Content bundle, above): `shared/cover.ts` puts the three widths in a `srcset`, with the drawn width as `sizes`, so each screen takes its size. `GET /api/cover/<id>` is the fetcher and the fallback: the app calls it only for a record the bundle has no cover for, and that call fills the cache for the next build.
 

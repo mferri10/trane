@@ -1,7 +1,9 @@
 """Record covers: embedded art for owned albums, the Cover Art Archive for the rest.
 
-Cached in data/covers/<id>.jpg (or .png). A failed network lookup leaves <id>.miss and is
-retried after a day. A network failure leaves nothing and is retried on the next request. `GET /api/cover/<id>` falls back to `placeholder()`.
+Cached in data/covers/<id>.jpg (or .png). A lookup that finds nothing leaves <id>.miss and is
+retried after a day. A network failure (`Transient`) is remembered in the process for ten minutes
+and retried after that: the lookup takes up to 45 s of timeouts, and the page asks for every
+missing cover at once. `GET /api/cover/<id>` falls back to `placeholder()`.
 """
 
 import json
@@ -21,6 +23,7 @@ COVERS = content.ROOT / "data" / "covers"
 AUDIO_EXT = {".mp3", ".flac", ".m4a", ".mp4", ".ogg", ".opus", ".wav", ".aiff"}
 FOLDER_IMAGES = ("folder", "cover", "front")
 MISS_TTL = 24 * 3600
+TRANSIENT_TTL = 10 * 60
 USER_AGENT = "trane/0.1 (https://github.com/mferri10/trane)"
 MB_SEARCH = "https://musicbrainz.org/ws/2/release-group/"
 CAA = "https://coverartarchive.org/release-group/{}/{}"
@@ -29,6 +32,9 @@ MB_HITS = 3
 
 _mb_lock = threading.Lock()
 _mb_last = 0.0
+# record id -> monotonic time of the last network failure; cleared by a later success or a restart.
+_transient: dict[str, float] = {}
+_transient_lock = threading.Lock()
 
 
 def _get(url: str) -> bytes:
@@ -159,10 +165,18 @@ def cover(record: dict, folder) -> tuple[bytes, str] | None:
         miss = COVERS / f"{record['id']}.miss"
         if miss.exists() and time.time() - miss.stat().st_mtime < MISS_TTL:
             return None
+        with _transient_lock:
+            failed = _transient.get(record["id"])
+            if failed is not None and time.monotonic() - failed < TRANSIENT_TTL:
+                return None
         try:
             data = remote(record)
         except Transient:
+            with _transient_lock:
+                _transient[record["id"]] = time.monotonic()
             return None
+        with _transient_lock:
+            _transient.pop(record["id"], None)
         if data is None:
             COVERS.mkdir(parents=True, exist_ok=True)
             miss.touch()

@@ -86,14 +86,49 @@ def test_miss_gives_placeholder_and_is_not_retried_for_a_day(monkeypatch, client
     assert len(calls) == 2
 
 
-def test_network_error_is_retried_not_recorded(monkeypatch):
+def test_network_error_leaves_no_miss_file_and_is_remembered_for_ten_minutes(monkeypatch, library):
+    calls = []
+
     def boom(url):
+        calls.append(url)
         raise OSError("offline")
 
     monkeypatch.setattr(covers, "_get", boom)
     monkeypatch.setattr(covers, "_mb_last", 0.0)
-    assert covers.cover({"id": "x", "title": "X", "artist": "Y"}, None) is None
+    rec = {"id": "x", "title": "X", "artist": "Y"}
+    assert covers.cover(rec, None) is None
     assert not (covers.COVERS / "x.miss").exists()
+    # The second request answers at once: no network call while the failure is fresh.
+    assert covers.cover(rec, None) is None
+    assert len(calls) == 1
+    # After the TTL the lookup runs again.
+    now = time.monotonic()
+    monkeypatch.setattr(covers.time, "monotonic", lambda: now + covers.TRANSIENT_TTL + 1)
+    monkeypatch.setattr(covers, "_mb_last", 0.0)
+    assert covers.cover(rec, None) is None
+    assert len(calls) == 2
+
+
+def test_network_error_memory_is_per_record_and_cleared_by_a_hit(monkeypatch, library):
+    state = {"up": False}
+
+    def flaky(url):
+        if not state["up"]:
+            raise OSError("offline")
+        return JPEG
+
+    monkeypatch.setattr(covers, "_get", flaky)
+    monkeypatch.setattr(covers, "_mb_last", 0.0)
+    x = {"id": "x", "title": "X", "artist": "Y", "mbid": "mx"}
+    y = {"id": "y", "title": "Y", "artist": "Z", "mbid": "my"}
+    assert covers.cover(x, None) is None
+    state["up"] = True
+    assert covers.cover(y, None) == (JPEG, "image/jpeg")  # y was never remembered
+    assert covers.cover(x, None) is None  # x still is, until the TTL
+    now = time.monotonic()
+    monkeypatch.setattr(covers.time, "monotonic", lambda: now + covers.TRANSIENT_TTL + 1)
+    assert covers.cover(x, None) == (JPEG, "image/jpeg")
+    assert "x" not in covers._transient
 
 
 def http_error(url, code):
