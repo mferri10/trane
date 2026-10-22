@@ -10,7 +10,7 @@ import { parsePanes } from '../panel/panel.service';
 import { PageService } from '../page/page.service';
 import type { AskContext } from './types';
 
-const ROUTES = new Set(['album', 'board', 'stops']);
+const ROUTES = new Set(['album', 'board', 'stops', 'threads']);
 const quoted = (s: string) => `“${s}”`;
 
 @Injectable({ providedIn: 'root' })
@@ -26,6 +26,7 @@ export class AskService {
     if (!ROUTES.has(p[0])) return null;
     if (p[0] === 'board') return this.board(query);
     if (p[0] === 'stops') return this.stops(query);
+    if (p[0] === 'threads') return this.threads(p[1], query);
     if (!p[1]) return null;
     const ctx: AskContext = { route: 'album', player: this.playing() };
     if (p[0] === 'album' && p[2]) {
@@ -55,6 +56,13 @@ export class AskService {
     if (pane) return pane;
     const stop = this.page.current();
     return stop ? { route: 'stop', stop, player: this.playing() } : null;
+  }
+
+  /** The Threads tab's subject: the top pane with one, else the open thread. Nothing on the bare list. */
+  private threads(id: string | undefined, query: URLSearchParams): AskContext | null {
+    const pane = this.pane(query);
+    if (pane) return pane;
+    return id ? { route: 'thread', thread: id, player: this.playing() } : null;
   }
 
   /** The board's subject: the top pane with one, else the focused node: a track, a classic's stop, an album. */

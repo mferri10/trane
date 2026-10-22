@@ -1,8 +1,8 @@
 // One stop as a block of the page (docs/ux-map.md, "The block"). It reads top to bottom: the question and its two
 // clips; the classic card and the cousin card as two columns (one on a narrow column), the gap line and the relation
 // under both, "Also hear"; the further answers as small cards; "Theory →" and the "Also asked" chips; "Heard before",
-// each a return that scrolls the page up to the earlier block (op3 A); "On threads" (the pane until trane-a57 gives
-// the Threads tab a route); the canon line, "Find more", the sources. Nothing is locked. An empty field hides its
+// each a return that scrolls the page up to the earlier block (op3 A); "On threads", each a link to the Threads tab
+// at that thread; the canon line, "Find more", the sources. Nothing is locked. An empty field hides its
 // section. The data comes down from the page, and so does the set of unfolded records (`?open=`): the block never
 // fetches; an open card loads its own album.
 
@@ -68,7 +68,7 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
 
     @if (threads().length) {
       <div class="h2">On threads</div>
-      <ul class="tl-links threads">@for (t of threads(); track t.id) {<li><button type="button" class="link" [attr.data-pane]="'thread:' + t.id">{{ t.title }}</button> <span class="muted">{{ t.clips.length }} clips</span></li>}</ul>
+      <ul class="tl-links threads">@for (t of threads(); track t.id) {<li><a class="link" [href]="'#/threads/' + t.id">{{ t.title }}</a> <span class="muted">{{ t.clips.length }} clips</span></li>}</ul>
     }
 
     @if (v().classic.canon) {<app-md class="canon" [text]="v().classic.canon"/>}
@@ -82,7 +82,7 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
       </details>
     }`,
   styles: `
-    :host { display: block; container-type: inline-size; padding: 28px 28px 32px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); scroll-margin-top: calc(var(--bar-h, 0px) + 16px); }
+    :host { display: block; container-type: inline-size; padding: 28px 28px 32px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); scroll-margin-top: calc(var(--bar-h, 0px) + var(--rail-h, 0px) + 16px); }
     :host(.current) { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
     .small { font-size: 12px; }
     .q0 { gap: 10px; }

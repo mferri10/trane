@@ -6,31 +6,37 @@
 // pane stack is `?p=`, as on the board. `?open=` lists the unfolded record cards (trane-a56): the blocks read it, a
 // toggle on a card pushes an entry with the new list, so back folds the card. The intro essay
 // opens in the pane from one line in the head (op1 A: the essay stays, read from the pane, the head is the
-// manifesto alone). A return scrolls up to the earlier block and pushes its URL (op3 A).
+// manifesto alone). A return scrolls up to the earlier block and pushes its URL (op3 A). The rail (trane-a57) is
+// the column left of the page on a wide window and one sticky line under the bar below 900 px; the tab bar under
+// the brand switches to the Threads tab.
 
 import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, resource, untracked } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from '../core/data.service';
-import { PlayerService } from '../core/player.service';
+import { TraceService } from '../core/trace.service';
 import { MdComponent } from '../shared/md';
 import { PanelComponent } from '../panel/panel';
 import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
 import { splitAt } from '../board/view';
 import { PageService } from './page.service';
+import { RailComponent } from './rail';
 import { StopBlockComponent } from './stop-block';
+import { TabsComponent } from './tabs';
 import { currentBlock, formatOpen, pageItems, pageUrl, parseOpen, stopOf, toggleOpen, type BlockRect } from './pure';
 import type { Stop } from '../core/types';
 
 @Component({
   selector: 'app-page',
-  imports: [MdComponent, PanelComponent, StopBlockComponent],
+  imports: [MdComponent, PanelComponent, RailComponent, StopBlockComponent, TabsComponent],
   template: `
+    <app-rail tab="stops" [current]="page.current()"/>
     <div class="page">
       @if (v(); as v) {
         <header class="head">
           <div class="brand">Tra<span>ne</span></div>
+          <app-tabs tab="stops"/>
           <app-md class="lead" [text]="v.L.lead"/>
           <div class="sections">
             @for (s of v.L.panes; track s.id) {<section><h2>{{ s.title }}</h2><app-md class="body" [text]="s.body"/></section>}
@@ -55,9 +61,17 @@ import type { Stop } from '../core/types';
     <app-panel/>
   `,
   styles: `
-    :host { display: grid; grid-template-columns: minmax(0, 1fr) 0; align-items: start; }
+    /* Three columns on a wide window: the rail, the page, the panel. Below 900 px the rail is a line over the page
+       (--rail-h: the sticky era headers and the blocks' scroll margin sit under it). */
+    :host { display: grid; grid-template-columns: minmax(0, 1fr) 0; grid-template-areas: "rail panel" "page panel"; grid-template-rows: auto minmax(0, 1fr); align-items: start; --rail-h: 44px; }
     :host(.panel-open) { grid-template-columns: minmax(0, 1fr) var(--panel-w, 33%); }
-    .page { display: grid; gap: 22px; max-width: 1100px; margin: 0 auto; padding: 20px 28px 120px; min-width: 0; box-sizing: border-box; width: 100%; }
+    @media (min-width: 900px) {
+      :host { grid-template-columns: 168px minmax(0, 1fr) 0; grid-template-areas: "rail page panel"; grid-template-rows: minmax(0, 1fr); --rail-h: 0px; }
+      :host(.panel-open) { grid-template-columns: 168px minmax(0, 1fr) var(--panel-w, 33%); }
+    }
+    app-rail { grid-area: rail; }
+    .page { grid-area: page; display: grid; gap: 22px; max-width: 1100px; margin: 0 auto; padding: 20px 28px 120px; min-width: 0; box-sizing: border-box; width: 100%; }
+    app-panel { grid-area: panel; }
     /* The pane: a sticky dock beside the page on a desktop; on a phone the panel's own rule makes it the bottom sheet. */
     @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
     .head { display: grid; gap: 14px; padding: 8px 0 18px; }
@@ -68,7 +82,7 @@ import type { Stop } from '../core/types';
     .sections h2 { font: 600 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 4px; }
     .sections .body { font-size: 15px; line-height: 1.45; color: var(--muted); }
     .intro { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-    .era { position: sticky; top: var(--bar-h, 0px); z-index: 3; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: var(--bg); padding: 14px 0 8px; margin-top: 18px; cursor: pointer; font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+    .era { position: sticky; top: calc(var(--bar-h, 0px) + var(--rail-h, 0px)); z-index: 3; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: var(--bg); padding: 14px 0 8px; margin-top: 18px; cursor: pointer; font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
     .era .num { color: var(--muted); margin-right: 10px; }
     .era.empty { color: var(--muted); }
     @media (max-width: 679px) {
@@ -83,7 +97,7 @@ import type { Stop } from '../core/types';
 })
 export class PageComponent {
   private readonly data = inject(DataService);
-  private readonly player = inject(PlayerService);
+  private readonly trace = inject(TraceService);
   readonly panel = inject(PanelService);
   readonly page = inject(PageService);
   private readonly router = inject(Router);
@@ -110,9 +124,8 @@ export class PageComponent {
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
   readonly items = computed(() => { const v = this.v(); return v ? pageItems(v.T.records, v.T.eras) : []; });
   readonly byId = computed(() => new Map((this.v()?.T.records || []).map((r) => [r.id, r])));
-  // The trace: once on entry, and again after every full track heard, so the marks follow the listening.
-  private readonly trace = resource({ params: () => this.player.heard(), loader: () => this.data.trace() });
-  readonly heard = computed(() => (this.trace.hasValue() ? this.trace.value() : null));
+  // The trace: the shared service reloads it after every full track heard, so the marks follow the listening.
+  readonly heard = this.trace.heard;
 
   /** The stops this page wrote to the URL itself (null: the head), still in flight: the URL effect does not scroll to
    * them. A fast scroll writes several before the router answers the first; the last one wins and clears the rest. */
@@ -211,11 +224,12 @@ export class PageComponent {
 
   onClick(e: MouseEvent): void {
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-go],[data-pane],[data-pop],[data-open],a,button');
-    if (!el || el.tagName === 'A') return;
+    if (!el || (el.tagName === 'A' && !el.dataset['go'])) return;
     const go = el.dataset['go'], pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'], open = el.dataset['open'];
     if (open) { this.toggleOpen(open); return; }
-    // A pane link into the board names a record or a track: on the page it is the block of that record's stop.
-    if (go) { const stop = stopOf(this.v()?.T.records || [], splitAt(go).record || ''); if (stop) this.go(stop); }
+    // A pane link names a record or a track (`<record>` or `<record>:<track>`): on the page it is the block of that
+    // record's stop, with the panes kept. A link with an href ("In the stops →" on a thread card) is taken here too.
+    if (go) { e.preventDefault(); const stop = stopOf(this.v()?.T.records || [], splitAt(go).record || ''); if (stop) this.go(stop); }
     if (pane) this.panel.open(pane);
     else if (pop != null) this.panel.popTo(+pop);
   }

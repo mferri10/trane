@@ -1,7 +1,7 @@
 // The page's pure part: the order of the blocks with the era headers between them, which stop a record belongs to,
 // which block is current for a scroll position, and the URL. Tested in pure.spec.ts.
 
-import type { Era, TimelineRecord } from '../core/types';
+import type { Era, Thread, TimelineRecord, Trace } from '../core/types';
 
 export type PageItem = { kind: 'era'; era: Era; empty: boolean } | { kind: 'stop'; r: TimelineRecord };
 
@@ -54,3 +54,25 @@ export const formatOpen = (ids: string[]): string | null => (ids.length ? ids.jo
 
 /** The open list with one record toggled: out when it is in, else appended. The others are left alone. */
 export const toggleOpen = (ids: string[], id: string): string[] => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
+
+/** A thread counts as heard when any of its clips' tracks is in the trace. A mark, never a count. */
+export const heardThread = (th: Thread, trace: Trace | null | undefined): boolean =>
+  !!trace && th.clips.some((c) => !!trace.tracks[`${c.album}/${c.track}`]);
+
+/** The latest record in the trace, with its date: one line of memory for the rail head. Null when nothing was heard. */
+export function lastHeard(records: TimelineRecord[], trace: Trace | null | undefined): { id: string; title: string; date: string } | null {
+  if (!trace) return null;
+  let best: { id: string; title: string; date: string } | null = null;
+  for (const [id, date] of Object.entries(trace.records)) {
+    const r = records.find((x) => x.id === id);
+    if (r && (!best || date > best.date)) best = { id, title: r.title, date };
+  }
+  return best;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** `2026-10-21` as "21 Oct 2026". Any other string is returned as it is. */
+export function fmtDay(s: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  return m ? `${+m[3]} ${MONTHS[+m[2] - 1] || m[2]} ${m[1]}` : s;
+}

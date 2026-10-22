@@ -1,0 +1,112 @@
+// The rail: the navigator (docs/ux-map.md, "The rail"). On a wide window a sticky column left of the page: the
+// "Last heard" line (one memory, never a count: post-ramble op2 B), the twelve stops (year, title) and the six
+// threads (title). The tab in view holds the open group; the other is its heading alone, and that heading switches
+// the tab. The current row is lit; a heard stop or thread carries the plain dot. Under 900 px it is one sticky line
+// under the player bar ("1956 · Saxophone Colossus ▾") that opens the same lists as a sheet; a row closes it.
+// No fill, no count, no "next" (pedagogy 11).
+
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { DataService } from '../core/data.service';
+import { TraceService } from '../core/trace.service';
+import { HeardComponent } from '../shared/chips';
+import { PageService } from './page.service';
+import { fmtDay, heardThread, lastHeard } from './pure';
+import type { Tab } from './tabs';
+
+@Component({
+  selector: 'app-rail',
+  imports: [HeardComponent],
+  template: `
+    <button type="button" class="line" (click)="open.set(!open())" [attr.aria-expanded]="open()">
+      <span class="where">{{ where() }}</span><span class="caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="lists" [class.sheet]="open()">
+      @if (last(); as l) {<div class="last">Last heard: <b>{{ l.title }}</b>, <span class="num">{{ l.date }}</span></div>}
+      @if (tab() === 'stops') {
+        <div class="group-head">Stops</div>
+        <ol class="rows stops">
+          @for (r of stops(); track r.id) {
+            <li><a [href]="'#/stops/' + r.id" [attr.data-stop]="r.id" [class.on]="r.id === current()" [attr.aria-current]="r.id === current() ? 'true' : null">
+              <span class="num year">{{ r.year }}</span><span class="t">{{ r.title }}<app-heard [on]="trace.heard()?.records?.[r.id]"/></span></a></li>
+          }
+        </ol>
+        <a class="group-head other" href="#/threads">Threads →</a>
+      } @else {
+        <a class="group-head other" href="#/stops">Stops →</a>
+        <div class="group-head">Threads</div>
+        <ol class="rows threads">
+          @for (t of threads(); track t.id) {
+            <li><a [href]="'#/threads/' + t.id" [class.on]="t.id === current()" [attr.aria-current]="t.id === current() ? 'true' : null">
+              <span class="t">{{ t.title }}<app-heard [on]="t.heard"/></span></a></li>
+          }
+        </ol>
+      }
+    </div>`,
+  styles: `
+    :host { display: block; min-width: 0; }
+    .line { display: none; }
+    .lists { font-size: 14px; }
+    .last { font-size: 12px; color: var(--muted); line-height: 1.35; padding: 0 0 12px; }
+    .last b { font-weight: 600; color: var(--ink); }
+    .group-head { display: block; font: 500 12px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 10px 0 6px; text-decoration: none; }
+    .group-head.other { color: var(--accent); margin-top: 8px; }
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px 6px 10px; margin-left: -10px; border-left: 2px solid transparent; text-decoration: none; color: var(--muted); line-height: 1.25; }
+    .rows a:hover { color: var(--ink); }
+    .rows a.on { color: var(--ink); border-left-color: var(--accent); }
+    .year { font-size: 12px; flex: none; width: 32px; }
+    .t { min-width: 0; }
+    /* The column: sticky under the player bar, scrolling on its own when the window is short. */
+    @media (min-width: 900px) {
+      :host { position: sticky; top: var(--bar-h, 0px); max-height: calc(100dvh - var(--bar-h, 0px)); overflow: auto; overscroll-behavior: contain; padding: 24px 12px 24px 20px; }
+    }
+    /* The line: one sticky row under the bar; a tap opens the lists as a sheet. */
+    @media (max-width: 899px) {
+      :host { position: sticky; top: var(--bar-h, 0px); z-index: 6; height: 44px; }
+      .line { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; height: 44px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--rule); background: var(--bg); cursor: pointer; text-align: left; font: 500 13px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+      .where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .caret { color: var(--muted); flex: none; }
+      .lists { display: none; }
+      .lists.sheet { display: block; position: fixed; left: 0; right: 0; top: calc(var(--bar-h, 0px) + 44px); bottom: 0; z-index: 29; overflow: auto; overscroll-behavior: contain; background: var(--bg); padding: 12px 16px 48px; font-size: 16px; }
+      .lists.sheet .rows a { padding: 10px 8px 10px 10px; }
+      .lists.sheet .year { font-size: 14px; width: 40px; }
+    }
+  `,
+  host: { '(click)': 'onClick($event)', '[class.open]': 'open()' },
+})
+export class RailComponent {
+  private readonly data = inject(DataService);
+  private readonly page = inject(PageService);
+  private readonly router = inject(Router);
+  readonly trace = inject(TraceService);
+  /** The tab in view, and the current row: the block in view on the page, the open thread on the Threads tab. */
+  readonly tab = input.required<Tab>();
+  readonly current = input<string | null>(null);
+  /** The sheet on a narrow window. */
+  readonly open = signal(false);
+
+  readonly stops = computed(() => (this.data.tl()?.records || []).filter((r) => r.role === 'classic'));
+  readonly threads = computed(() => { const t = this.trace.heard(); return (this.data.lib()?.threads || []).map((th) => ({ id: th.id, title: th.title, heard: heardThread(th, t) })); });
+  readonly last = computed(() => { const l = lastHeard(this.data.tl()?.records || [], this.trace.heard()); return l ? { ...l, date: fmtDay(l.date) } : null; });
+  /** The line's text: the current stop with its year, the open thread's title, or the tab's name. */
+  readonly where = computed(() => {
+    const id = this.current();
+    if (this.tab() === 'stops') { const r = id ? this.stops().find((x) => x.id === id) : null; return r ? `${r.year} · ${r.title}` : 'Stops'; }
+    return (id && this.threads().find((x) => x.id === id)?.title) || 'Threads';
+  });
+
+  constructor() {
+    // A navigation closes the sheet: a row that leaves the route, back, a tab switch.
+    this.router.events.subscribe(() => { if (this.open()) this.open.set(false); });
+  }
+
+  /** A row on the page scrolls to its block with the panes kept; every other row is a plain link. */
+  onClick(e: MouseEvent): void {
+    const a = (e.target as HTMLElement).closest<HTMLElement>('a');
+    if (!a) return;
+    this.open.set(false);
+    const stop = a.dataset['stop'];
+    if (stop && this.tab() === 'stops') { e.preventDefault(); this.page.goTo(stop); }
+  }
+}

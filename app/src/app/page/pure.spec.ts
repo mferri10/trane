@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentBlock, formatOpen, pageItems, pageUrl, parseOpen, stopOf, toggleOpen } from './pure';
+import { currentBlock, fmtDay, formatOpen, heardThread, lastHeard, pageItems, pageUrl, parseOpen, stopOf, toggleOpen } from './pure';
 import type { Era, TimelineRecord } from '../core/types';
 
 const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
@@ -84,5 +84,25 @@ describe('the URL', () => {
     expect(toggleOpen(['a'], 'b')).toEqual(['a', 'b']);
     expect(toggleOpen(['a', 'b'], 'a')).toEqual(['b']);
     expect(formatOpen(toggleOpen(['a'], 'a'))).toBeNull();
+  });
+});
+
+describe('the rail', () => {
+  const trace = { records: { 'kind-of-blue': '2026-10-21', 'hot-fives': '2026-09-02', nope: '2027-01-01' }, tracks: { 'kob/so-what': '2026-10-21' } };
+  const th = { id: 't', title: 'T', clips: [{ album: 'kob', track: 'so-what', start: 0, end: 1, label: '' }, { album: 'x', track: 'y', start: 0, end: 1, label: '' }] };
+  it('marks a thread heard when any clip track is in the trace', () => {
+    expect(heardThread(th, trace)).toBe(true);
+    expect(heardThread({ ...th, clips: [th.clips[1]] }, trace)).toBe(false);
+    expect(heardThread(th, null)).toBe(false);
+  });
+  it('names the latest record heard, ignoring ids not in the timeline', () => {
+    expect(lastHeard(records, trace)).toEqual({ id: 'kind-of-blue', title: 'kind-of-blue', date: '2026-10-21' });
+    expect(lastHeard(records, { records: {}, tracks: {} })).toBeNull();
+    expect(lastHeard(records, null)).toBeNull();
+  });
+  it('formats a day', () => {
+    expect(fmtDay('2026-10-21')).toBe('21 Oct 2026');
+    expect(fmtDay('2026-01-05')).toBe('5 Jan 2026');
+    expect(fmtDay('yesterday')).toBe('yesterday');
   });
 });
