@@ -169,6 +169,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .tbtn:disabled { opacity: .3; cursor: default; }
 .play { width: 58px; height: 58px; border: 0; background: var(--ink); color: var(--bg); }
 .play svg { width: 24px; height: 24px; }
+/* The player bar's icons: global, because the bar's scoped styles do not reach the icon's own template. */
+.pbar-back svg, .pbar-play svg { width: 18px; height: 18px; }
 .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .blind-note { display: none; margin-top: 8px; font: 400 15px/1.4 "Newsreader", Georgia, serif; color: var(--muted); }
 .blind .blind-note { display: block; }

@@ -38,10 +38,8 @@ import { IconComponent } from './icon';
     .pbar-sub { font: 400 11px "Oswald", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pbar-sub b { color: var(--accent); font-weight: 500; }
     .pbar-back { flex: none; color: var(--muted); display: grid; }
-    .pbar-back svg { width: 18px; height: 18px; fill: currentColor; }
     .pbar-time { font-size: 13px; color: var(--muted); }
     .pbar-play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); display: grid; place-items: center; cursor: pointer; }
-    .pbar-play svg { width: 18px; height: 18px; fill: currentColor; }
     .pbar-scrub { position: absolute; left: 0; right: 0; bottom: -9px; height: 20px; cursor: pointer; touch-action: none; }
     .pbar-scrub::before { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 3px; background: var(--rule); }
     .pbar-scrub i { position: absolute; left: 0; bottom: 9px; height: 3px; width: 0; background: var(--accent); }
