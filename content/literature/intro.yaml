@@ -43,8 +43,26 @@
   quote: "the idea of the \"Jazz tradition\" is a construction of relatively recent vintage, an overarching narrative that has crowded out other possible interpretations"
   why: "The point the intro makes once: the history is a construction."
 
-- id: levy-another-date
-  source: levy-2022-colossus
-  page: chapter 16
-  quote: "It was just another record date, you know?"
-  why: Rollins, decades later, on the date of the first stop.
+- id: dg-collective
+  source: deveaux-2009-jazz
+  page: p. 88
+  quote: "This way of playing, known today as collective improvisation, is perhaps the most distinctive feature of New Orleans jazz."
+  why: DeVeaux and Giddins on the New Orleans way of playing that the first stop starts from.
+
+- id: anderson-recording-band
+  source: loc-nd-hotfives
+  page: p. 1
+  quote: "Strictly a recording band, the Hot Five made only two known public performances outside the studio."
+  why: The Hot Five existed on records, made in the morning after the players' night jobs.
+
+- id: anderson-ensemble-to-solo
+  source: loc-nd-hotfives
+  page: p. 4
+  quote: "shifting the emphasis from ensemble to solo playing"
+  why: What the Hot Five and Hot Seven records chart across 1925 to 1928.
+
+- id: giddins-supplanting
+  source: giddins-1998-visions
+  page: p. 94
+  quote: "supplanting group embellishment with solo improvisation"
+  why: Giddins on what the Hot Fives changed, the first stop's turn from the band to the soloist.
