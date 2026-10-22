@@ -2,7 +2,7 @@
 // A record card's "Album page →" leads here. The head: the back link to the record's stop, the cover, the artist and
 // year, the title, `recorded`, the blurb, the intro whole, the personnel, and the page-wide switches (Listen blind,
 // the click, Edit). Then every track whole, one section each, in order (`TrackSectionComponent`: op3 "there are no
-// more individual track pages").
+// more individual track pages"). The VERBATIM band rides the bottom (`VerbatimBandComponent`).
 // The rail and the tab bar show, Stops lit; the panel docks beside the page as on the stops page.
 // The URL follows the scroll: the section a third down the viewport names its track (a replaced entry); the head is
 // `#/album/<id>`. A link to `#/album/<id>/<track>?t=<s>` scrolls to the section and sets its position (q2 A). When
@@ -26,10 +26,11 @@ import { CoverDirective } from '../shared/cover';
 import { MdComponent } from '../shared/md';
 import { albumUrl } from './album-pure';
 import { TrackSectionComponent } from './track-section';
+import { VerbatimBandComponent } from './verbatim-band';
 
 @Component({
   selector: 'app-album',
-  imports: [CoverDirective, HeardComponent, MdComponent, PanelComponent, RailComponent, TabsComponent, TrackSectionComponent],
+  imports: [CoverDirective, HeardComponent, MdComponent, PanelComponent, RailComponent, TabsComponent, TrackSectionComponent, VerbatimBandComponent],
   template: `
     <app-rail tab="stops" [current]="v()?.a?.stop ?? null" [here]="false"/>
     <div class="page" [class.blind]="prefs.blind()">
@@ -58,6 +59,7 @@ import { TrackSectionComponent } from './track-section';
         @for (t of v.a.tracks; track t.id) {
           <app-track-section [a]="v.a" [t]="t" [heard]="heard()" (go)="goTrack($event)"/>
         }
+        @if (v.a.literature?.length) {<app-verbatim-band [album]="v.a"/>}
       } @else if (load.error(); as err) {
         <div class="loading">Something went wrong: {{ err }}</div>
       } @else {

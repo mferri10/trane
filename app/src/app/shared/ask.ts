@@ -153,7 +153,7 @@ export class AskComponent implements OnDestroy {
   selector: 'app-ask-button',
   template: `<button type="button" id="askbtn" class="askbtn" [hidden]="!show()" (click)="open()">Ask more</button>`,
   styles: `
-    .askbtn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 45; border: 0; border-radius: 999px;
+    .askbtn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom) + var(--band-h, 0px)); z-index: 45; border: 0; border-radius: 999px;
       padding: 11px 18px; min-height: 44px; background: var(--ink); color: var(--bg); cursor: pointer;
       font: 500 13px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
     .askbtn[hidden] { display: none; }
