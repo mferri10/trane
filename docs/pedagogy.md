@@ -64,7 +64,7 @@ The listener is one person: not a musicologist, not a player. The app teaches th
 *Sources:* Ivan Illich, *Deschooling Society* (1971). Lucy Green, *How Popular Musicians Learn* (2002).
 
 - "Find more" means links out: Discogs, archive.org, interviews, books. More in-app prose is not more learning.
-- Out-of-order listening is allowed. Every route works as an entry. Every scroll position, unfold and pane stack on the page has a URL.
+- Out-of-order listening is allowed. Every route works as an entry. Every scroll position, track in view and pane stack on the page and the album page has a URL.
 - Ask more answers in at most 400 words and ends on the sources: each quote carries its citation and its link out. It answers one question and keeps no chat. Its answer never becomes a note.
 
 ## 9. The canon is a choice

@@ -57,9 +57,9 @@ data/
 app/
   src/app/core/      services (data, player, trace, glossary, Ask, route, sheet) and pure modules (viz, roll, md), with their tests
   src/app/shared/    the strip, the note roll, the form panel, the player bar, the sheet, markdown, the pane-link and label helpers
-  src/app/page/      the page (the head, the blocks, the cards, the unfold), the rail, the tab bar, the Threads tab, the redirects
+  src/app/page/      the page (the head, the blocks, the cards), the rail, the tab bar, the Threads tab, the redirects
   src/app/panel/     the split pane and its panes (theory, excerpt, concept, thread, pair, text, Ask)
-  src/app/views/     the track page
+  src/app/views/     the album page: its track sections and the VERBATIM band
   dist/browser/      the build (`npm run build`), gitignored; the server serves it at `/`
 ```
 
@@ -84,10 +84,10 @@ The page is trane-p5. The Status column of `docs/ux-map.md` says which rows are 
 | Path | What |
 |---|---|
 | `/#/` | the page: the manifesto head, then the twelve stops in recording order as blocks, era headers between them; `/#/stops` is the same page |
-| `/#/stops/<id>?open=<records>&p=<panes>` | the page scrolled to one stop; `open` the unfolded record cards, `p` the pane stack (theory, excerpt, concept, thread, pair, text, ask) |
+| `/#/stops/<id>?p=<panes>` | the page scrolled to one stop; `p` the pane stack (what was written, excerpt, concept, thread, pair, text, ask) |
 | `/#/threads`, `/#/threads/<id>` | the Threads tab: the six threads; one unfolds to its clips in order, each linking to its stop |
-| `/#/album/<id>/<track>?t=90` | the track page, optionally starting at a time |
-| `/#/album/<id>` | redirects into the page with the record unfolded |
+| `/#/album/<id>` | the album page: its head, every track whole, the VERBATIM band of excerpts at the bottom |
+| `/#/album/<id>/<track>?t=90` | the album page scrolled to that track, optionally at a time |
 | `/#/stop/<id>`, `/#/pair/<id>`, `/#/thread/<id>`, `/#/concept/<id>`, `/#/board` | redirect into the page or the Threads tab (`docs/ux-map.md`, Routes) |
 | `/downloads` | redirects to `/` |
 | `/content/<file>` | the content bundle (`docs/architecture.md`): `timeline.json`, `library.json`, `stop/<id>.json`, `record/<id>.json`, `concept/<id>.json`, `text/<id>.json`, `landing.json`, covers |
