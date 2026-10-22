@@ -26,6 +26,14 @@ export const samePane = (a: Pane | undefined, b: Pane | undefined): boolean => !
 
 const MIN_W = 320;
 
+/** Where each pane's body was left, by `formatPane` key. It lives as long as the tab: back, or the same pane opened again
+ *  after a close, returns to its place; a reload starts every pane at the top. */
+export class Places {
+  private readonly at = new Map<string, number>();
+  keep(pane: Pane, y: number): void { this.at.set(formatPane(pane), Math.max(0, Math.round(y))); }
+  of(pane: Pane): number { return this.at.get(formatPane(pane)) ?? 0; }
+}
+
 @Injectable({ providedIn: 'root' })
 export class PanelService {
   readonly stack = signal<Pane[]>([]);
@@ -33,6 +41,8 @@ export class PanelService {
   readonly isOpen = computed(() => this.stack().length > 0);
   /** What each pane calls itself once its data is in, by `formatPane` key. The focus line reads it. */
   readonly labels = signal<Record<string, string>>({});
+  /** The scroll place of each pane seen in this tab. The panel writes and reads it. */
+  readonly places = new Places();
 
   /** A phone: the panel is a bottom sheet. */
   readonly narrow = signal(window.matchMedia('(max-width: 679px)').matches);

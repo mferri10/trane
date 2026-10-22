@@ -1,13 +1,13 @@
 // The focus panel: a dock on the right of the page on a desktop (resizable by its left edge), a bottom sheet on a phone
 // (full, or half so the page shows above it; the grip toggles). It renders the top pane of the stack and nothing else.
-// The panel scrolls on its own; the page under it never moves.
+// The panel scrolls on its own; the page under it never moves. Each pane comes back where it was left.
 
 import { Component, ElementRef, computed, effect, inject, untracked, viewChild } from '@angular/core';
 import { AskPaneComponent } from './ask-pane';
 import { ConceptPaneComponent } from './concept-pane';
 import { ExcerptPaneComponent } from './excerpt-pane';
 import { PairPaneComponent } from './pair-pane';
-import { KIND_LABEL, PanelService, formatPane } from './panel.service';
+import { KIND_LABEL, Pane, PanelService, formatPane } from './panel.service';
 import { TextPaneComponent } from './text-pane';
 import { TheoryPaneComponent } from './theory-pane';
 import { ThreadPaneComponent } from './thread-pane';
@@ -21,7 +21,7 @@ import { ThreadPaneComponent } from './thread-pane';
       @if (below(); as b) {<button type="button" class="back" (click)="panel.pop()">‹ {{ b }}</button>} @else {<span></span>}
       <button type="button" class="close" (click)="panel.clear()" aria-label="Close the panel">×</button>
     </div>
-    <div class="body" #body>
+    <div class="body" #body (scroll)="keep()" (wheel)="settle()" (touchstart)="settle()" (pointerdown)="settle()" (keydown)="settle()">
       @switch (top.kind) {
         @case ('theory') {<app-theory-pane [id]="top.id || ''"/>}
         @case ('excerpt') {<app-excerpt-pane [id]="top.id || ''"/>}
@@ -63,8 +63,38 @@ export class PanelComponent {
   });
 
   constructor() {
-    // A new top pane starts at its top.
-    effect(() => { this.panel.top(); untracked(() => { const el = this.body()?.nativeElement; if (el) el.scrollTop = 0; }); });
+    // The top pane opens where it was left: at its top the first time, at its place on a return.
+    effect(() => { const top = this.panel.top(), el = this.body()?.nativeElement; untracked(() => this.restore(top, el)); });
+  }
+
+  /* ---------------- the place of each pane ---------------- */
+
+  /** The pane the body shows. Its scrolls are kept under its key. */
+  private shown: Pane | null = null;
+  /** The frame of a restore under way; its own scrolls are not kept. */
+  private restoring = 0;
+
+  /** A pane loads its data after it renders, so the body is short at first: set the place on every frame until the
+   *  body is tall enough, for at most 2 s. A wheel, a touch, a pointer or a key ends the wait (`settle`). */
+  private restore(top: Pane | null, el: HTMLElement | undefined): void {
+    this.settle();
+    this.shown = top;
+    if (!top || !el) return;
+    const y = this.panel.places.of(top), t0 = performance.now();
+    if (!y) { el.scrollTop = 0; return; }
+    // The first step runs after the new pane renders, so the old pane's height never fakes a match.
+    const step = (): void => {
+      el.scrollTop = y;
+      this.restoring = Math.abs(el.scrollTop - y) < 2 || performance.now() - t0 > 2000 ? 0 : requestAnimationFrame(step);
+    };
+    this.restoring = requestAnimationFrame(step);
+  }
+
+  settle(): void { if (this.restoring) { cancelAnimationFrame(this.restoring); this.restoring = 0; } }
+
+  keep(): void {
+    const el = this.body()?.nativeElement;
+    if (el && this.shown && !this.restoring) this.panel.places.keep(this.shown, el.scrollTop);
   }
 
   /* ---------------- the grip: resize on a desktop, half or full on a phone ---------------- */

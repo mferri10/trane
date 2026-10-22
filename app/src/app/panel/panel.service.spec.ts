@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatPane, formatPanes, parsePane, parsePanes } from './panel.service';
+import { Places, formatPane, formatPanes, parsePane, parsePanes } from './panel.service';
 
 describe('the pane codec', () => {
   it('splits on the first colon only, so an excerpt keeps its album', () => {
@@ -18,5 +18,23 @@ describe('the pane codec', () => {
     expect(stack).toHaveLength(3);
     expect(formatPanes(stack)).toBe(p);
     expect(formatPane({ kind: 'ask' })).toBe('ask');
+  });
+});
+
+describe('the places of the panes', () => {
+  it('keeps one place per pane, by kind and id, and starts an unseen pane at the top', () => {
+    const p = new Places();
+    expect(p.of({ kind: 'theory', id: 'kind-of-blue' })).toBe(0);
+    p.keep({ kind: 'theory', id: 'kind-of-blue' }, 600.4);
+    p.keep({ kind: 'concept', id: 'modal' }, 120);
+    expect(p.of({ kind: 'theory', id: 'kind-of-blue' })).toBe(600);
+    expect(p.of({ kind: 'theory', id: 'giant-steps' })).toBe(0);
+    expect(p.of({ kind: 'concept', id: 'modal' })).toBe(120);
+  });
+  it('overwrites a place, and never keeps a negative one (an overscroll)', () => {
+    const p = new Places();
+    p.keep({ kind: 'ask' }, 300);
+    p.keep({ kind: 'ask' }, -8);
+    expect(p.of({ kind: 'ask' })).toBe(0);
   });
 });
