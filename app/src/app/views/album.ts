@@ -77,7 +77,7 @@ import { VerbatimBandComponent } from './verbatim-band';
       :host(.panel-open) { grid-template-columns: 168px minmax(0, 1fr) var(--panel-w, 33%); }
     }
     app-rail { grid-area: rail; }
-    .page { grid-area: page; display: grid; gap: 0; max-width: 960px; margin: 0 auto; padding: 20px 28px 24px; min-width: 0; box-sizing: border-box; width: 100%; }
+    .page { grid-area: page; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 960px; margin: 0 auto; padding: 20px 28px 24px; min-width: 0; box-sizing: border-box; width: 100%; }
     app-panel { grid-area: panel; }
     @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
     .album-head { display: grid; gap: 12px; padding: 8px 0 28px; }
@@ -175,6 +175,10 @@ export class AlbumComponent {
     });
     // The sections above a landing load their waveforms after the scroll and grow: the held section is put back.
     afterNextRender(() => this.ro.observe(this.host.nativeElement));
+    // A followed track's smooth scroll may aim at a place that moved on the way: put the section right once it ends.
+    const settle = () => { const h = this.held; if (h?.smooth) { this.held = null; this.scrollTo(h.id, false); } };
+    window.addEventListener('scrollend', settle);
+    inject(DestroyRef).onDestroy(() => window.removeEventListener('scrollend', settle));
     const release = () => { this.held = null; };
     for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.addEventListener(ev, release, { passive: true });
     inject(DestroyRef).onDestroy(() => {
@@ -184,14 +188,15 @@ export class AlbumComponent {
     });
   }
 
-  /** A landed section stays at the top while the page above it grows, until the reader scrolls or 8 s pass. */
-  private held: { id: string; until: number } | null = null;
-  private hold(id: string): void { this.held = { id, until: Date.now() + 8000 }; }
+  /** A landed section stays at the top while the page above it grows, until the reader scrolls or 8 s pass. A
+   * followed track (q3) is held for the length of its smooth scroll: the section that ended changes height on the way. */
+  private held: { id: string; until: number; smooth: boolean } | null = null;
+  private hold(id: string, ms = 8000, smooth = false): void { this.held = { id, until: Date.now() + ms, smooth }; }
   private readonly ro = new ResizeObserver(() => {
     const h = this.held;
     if (!h) return;
     if (Date.now() > h.until) { this.held = null; return; }
-    this.scrollTo(h.id, false);
+    this.scrollTo(h.id, h.smooth);
   });
 
   private section(id: string): TrackSectionComponent | undefined { return this.sections().find((s) => s.t().id === id); }
@@ -236,10 +241,10 @@ export class AlbumComponent {
 
   /** A neighbour's track button, or the player moving on: scroll to the section and push its URL. */
   goTrack(id: string): void {
-    this.held = null;
     this.current = id;
     this.navigate(id, false);
     this.scrollTo(id, true);
+    this.hold(id, 1500, true);
   }
 
   /* ---------------- taps and keys ---------------- */

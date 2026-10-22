@@ -56,7 +56,7 @@ const SWAP_MS = 12000;
     }
   `,
   styles: `
-    :host { display: block; position: sticky; bottom: 0; z-index: 4; margin: 0 -12px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    :host { display: block; position: sticky; bottom: 0; z-index: 4; min-width: 0; margin: 0 -12px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
       background: color-mix(in srgb, var(--surface) 96%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       border-top: 2px solid var(--accent); box-shadow: 0 -6px 18px rgba(0,0,0,.08); }
     .bar { display: flex; align-items: center; gap: 10px; min-height: 36px; }

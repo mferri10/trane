@@ -5,7 +5,7 @@
 // the player while the player holds its track. Otherwise it keeps its own position, and Play loads the track there.
 // Listen blind, Edit and the click are the album head's switches, page-wide.
 
-import { Component, ElementRef, DestroyRef, afterNextRender, computed, inject, input, output, resource, signal } from '@angular/core';
+import { Component, ElementRef, DestroyRef, afterNextRender, computed, effect, inject, input, output, resource, signal, untracked } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { PlayerService } from '../core/player.service';
 import { PrefsService } from '../core/prefs.service';
@@ -192,6 +192,8 @@ export class TrackSectionComponent {
   constructor() {
     // Near the screen (a screen and a half ahead): the waveform loads before the reader reaches it.
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.near.set(true); io.disconnect(); } }, { rootMargin: '150% 0px' });
+    // While the section follows the player its own position keeps up, so a track that ends or is left keeps its place.
+    effect(() => { if (this.following() && !this.scrubbing()) { const t = this.player.time(); untracked(() => this.local.set(t)); } });
     afterNextRender(() => { if (!this.landed) this.local.set(this.player.savedPos(this.a().id, this.t().id)); io.observe(this.host.nativeElement); });
     inject(DestroyRef).onDestroy(() => io.disconnect());
   }
