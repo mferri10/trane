@@ -274,7 +274,7 @@ export interface TextPane {
 
 /** The landing: `landing.json`, from `content/landing.md`. One pane per `## ` section, in file order. */
 export interface LandingPane {
-  id: 'pairing' | 'strip' | 'thread' | 'board' | string;
+  id: 'pairing' | 'strip' | 'thread' | 'page' | string;
   title: string;
   body: string;
 }

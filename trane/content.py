@@ -443,7 +443,7 @@ def intro_text() -> str:
 
 
 # The landing's four panes, in the order of the `## ` sections of content/landing.md.
-LANDING_PANES = ("pairing", "strip", "thread", "board")
+LANDING_PANES = ("pairing", "strip", "thread", "page")
 EMPTY_LANDING = {"pairing": None, "strip": None, "thread": None, "lead": "", "panes": [], "words": 0}
 _FRONT = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
 

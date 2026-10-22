@@ -1,9 +1,9 @@
-// The page: one vertical surface at `#/stops` and `#/stops/<id>` (docs/ux-map.md, "The path"). The manifesto is its
+// The page: one vertical surface at `#/`, `#/stops` and `#/stops/<id>` (docs/ux-map.md, "The path"). The manifesto is its
 // head; the twelve stops follow in recording order, one block each, with an era header where an era begins. The
 // split pane docks beside the page on a desktop (sticky under the player bar) and is the bottom sheet on a phone; it
 // holds every long text. The document scrolls. The URL follows the scroll: the block that holds the point a third
 // down the viewport names it (`#/stops/<id>`, replacing the entry); a link to `#/stops/<id>` scrolls to its block. The
-// pane stack is `?p=`, as on the board. `?open=` lists the unfolded record cards (trane-a56): the blocks read it, a
+// pane stack is `?p=`. `?open=` lists the unfolded record cards (trane-a56): the blocks read it, a
 // toggle on a card pushes an entry with the new list, so back folds the card. The intro essay
 // opens in the pane from one line in the head (op1 A: the essay stays, read from the pane, the head is the
 // manifesto alone). A return scrolls up to the earlier block and pushes its URL (op3 A). The rail (trane-a57) is
@@ -19,7 +19,7 @@ import { MdComponent } from '../shared/md';
 import { PanelComponent } from '../panel/panel';
 import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
-import { splitAt } from '../board/view';
+import { splitAt } from '../shared/at';
 import { PageService } from './page.service';
 import { RailComponent } from './rail';
 import { StopBlockComponent } from './stop-block';
@@ -195,9 +195,10 @@ export class PageComponent {
     if (el) { const dy = el.getBoundingClientRect().top - a.top; if (Math.abs(dy) > 1) window.scrollBy(0, dy); }
   });
 
-  private navigate(id: string | null, replace: boolean): void {
+  private navigate(id: string | null, replace: boolean, unfold: string[] = []): void {
     this.written.add(id);
-    const u = pageUrl(id, { open: this.open(), p: this.p() });
+    const open = parseOpen(this.open());
+    const u = pageUrl(id, { open: formatOpen([...open, ...unfold.filter((x) => !open.includes(x))]), p: this.p() });
     void this.router.navigate(u.commands, { queryParams: u.queryParams, replaceUrl: replace });
   }
 
@@ -212,11 +213,11 @@ export class PageComponent {
     void this.router.navigate(u.commands, { queryParams: u.queryParams });
   }
 
-  /** Go to a block: an entry in the history, and the scroll. */
-  go(id: string): void {
+  /** Go to a block: an entry in the history, and the scroll. `unfold` names records to open on the way. */
+  go(id: string, unfold: string[] = []): void {
     if (!this.v()?.stops.has(id)) return;
     this.page.current.set(id);
-    this.navigate(id, false);
+    this.navigate(id, false, unfold);
     this.scrollTo(id, true);
   }
 
@@ -228,8 +229,14 @@ export class PageComponent {
     const go = el.dataset['go'], pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'], open = el.dataset['open'];
     if (open) { this.toggleOpen(open); return; }
     // A pane link names a record or a track (`<record>` or `<record>:<track>`): on the page it is the block of that
-    // record's stop, with the panes kept. A link with an href ("In the stops →" on a thread card) is taken here too.
-    if (go) { e.preventDefault(); const stop = stopOf(this.v()?.T.records || [], splitAt(go).record || ''); if (stop) this.go(stop); }
+    // record's stop, with the panes kept. A link with an href ("In the stops →" on a thread card, a record line in a
+    // pane) is taken here too; the records its `?open=` names unfold with the scroll.
+    if (go) {
+      e.preventDefault();
+      const stop = stopOf(this.v()?.T.records || [], splitAt(go).record || '');
+      const open = parseOpen(new URLSearchParams((el.getAttribute('href') || '').split('?')[1] || '').get('open'));
+      if (stop) this.go(stop, open);
+    }
     if (pane) this.panel.open(pane);
     else if (pop != null) this.panel.popTo(+pop);
   }

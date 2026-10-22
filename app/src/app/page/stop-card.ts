@@ -3,7 +3,7 @@
 // year, the title, the relation line and the play button. "▸ Tracks and sources" unfolds the card in place to the
 // album's text, tracks and sources (`RecordFoldComponent`, trane-a56); open it reads "▾ Fold". The open state is the
 // page's (`?open=`): the button carries `data-open=<record>` and the page's click handler toggles it, so a tap is a
-// history entry. A card with no `foldable` host (the stop pane on the board, gone with trane-a58) shows no button.
+// history entry. A card with no `foldable` host (none since trane-a58) shows no button.
 
 import { Component, computed, inject, input } from '@angular/core';
 import { PlayerService } from '../core/player.service';

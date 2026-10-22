@@ -1,4 +1,4 @@
-// Ask more as a pane: the same form, chips, stream and cites as the sheet, about what is under the pane on the board.
+// Ask more as a pane: the same form, chips, stream and cites as the sheet, about what is under the pane on the page.
 
 import { Component, computed, inject } from '@angular/core';
 import { AskService } from '../core/ask.service';
@@ -12,6 +12,6 @@ import type { AskContext } from '../core/types';
 })
 export class AskPaneComponent {
   private readonly ask = inject(AskService);
-  /** The board's subject, read once when the pane opens; the player's position goes with the question. */
+  /** The page's subject, read once when the pane opens; the player's position goes with the question. */
   readonly ctx = computed<AskContext>(() => this.ask.screen() ?? { route: 'stop', player: this.ask.playing() });
 }

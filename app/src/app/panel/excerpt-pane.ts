@@ -6,8 +6,8 @@ import { DataService } from '../core/data.service';
 import { ChipsComponent } from '../shared/chips';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
-import { atOf } from '../board/view';
-import { shortCite } from './focus';
+import { shortCite } from '../shared/labels';
+import { stopOf } from '../page/pure';
 import { PanelService } from './panel.service';
 import type { Excerpt } from '../core/types';
 
@@ -55,7 +55,7 @@ export class ExcerptListComponent {
         @if (v.e.t != null) {
           <button type="button" class="hear" [attr.data-play]="v.a.id + '/' + v.e.track + '/' + v.e.t"><app-icon name="play"/><span>Play at {{ v.e.t | fmt }}</span><small>{{ v.trackTitle }}</small></button>
         }
-        @if (v.record) {<button type="button" class="more" [attr.data-go]="atOf(v.record, v.e.track)">{{ v.trackTitle }} on the board →</button>}
+        @if (v.stop) {<a class="more" [href]="'#/stops/' + v.stop + '?open=' + v.record" [attr.data-go]="v.record">{{ v.trackTitle }} on the board →</a>}
         @else {<a class="more" [href]="'#/album/' + v.a.id + '/' + v.e.track + (v.e.t != null ? '?t=' + v.e.t : '')">{{ v.trackTitle }} ↗</a>}
       </div>
     }
@@ -77,7 +77,6 @@ export class ExcerptPaneComponent {
   private readonly panel = inject(PanelService);
   /** `<album>:<excerpt>`. */
   readonly id = input.required<string>();
-  readonly atOf = atOf;
 
   readonly load = resource({
     params: () => { const id = this.id(), i = id.indexOf(':'); return i > 0 ? { album: id.slice(0, i), excerpt: id.slice(i + 1) } : undefined; },
@@ -86,7 +85,8 @@ export class ExcerptPaneComponent {
       const e = a.literature?.find((x) => x.id === p.excerpt);
       if (!e) throw new Error('no such excerpt');
       const record = this.data.lib()?.albums.find((x) => x.id === a.id)?.record || null;
-      return { a, e, record, trackTitle: a.tracks.find((t) => t.id === e.track)?.title || e.track || '' };
+      const stop = record ? stopOf((await this.data.timeline()).records, record) : null;
+      return { a, e, record, stop, trackTitle: a.tracks.find((t) => t.id === e.track)?.title || e.track || '' };
     },
   });
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));

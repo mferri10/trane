@@ -62,7 +62,7 @@ for (const c of calls) {
 const worst = Math.max(...Object.values(warm));
 console.log(`\nSlowest warm call: ${ms(worst)} ms.`);
 
-// 2. Parallel calls: six in the shape of a stop page, then every cover of the board at the phone's width.
+// 2. Parallel calls: six in the shape of a stop page, then every cover of the page at the phone's width.
 console.log('\n## Parallel calls\n');
 row('Set', 'calls', 'wall ms', 'wire KB');
 row('---', '---:', '---:', '---:');
@@ -104,7 +104,7 @@ const meter = (page) => {
 console.log(`\n## Routes on a phone, cold${throttle ? ` (${throttle.downloadThroughput * 8 / 1e6} Mbit/s, ${throttle.latency} ms)` : ''}\n`);
 row('Route', 'content ms', 'idle ms', 'requests', 'wire KB');
 row('---', '---:', '---:', '---:', '---:');
-const routes = ['#/', '#/board', `#/board?z=stop&at=${ALBUM}`, `#/album/${ALBUM}`, `#/album/${ALBUM}/${TRACK}`, `#/concept/${CONCEPT}`, thread ? `#/thread/${thread}` : null].filter(Boolean);
+const routes = ['#/', `#/stops/${ALBUM}`, `#/stops/${ALBUM}?open=${ALBUM}`, `#/album/${ALBUM}/${TRACK}`, `#/stops?p=concept:${CONCEPT}`, '#/threads', thread ? `#/threads/${thread}` : null].filter(Boolean);
 for (const r of routes) {
   const ctx = await browser.newContext({ ...devices['Pixel 7'] });
   const page = await ctx.newPage();
@@ -118,17 +118,17 @@ for (const r of routes) {
   await ctx.close();
 }
 
-// 4. Desktop board, cold, no throttle: every cover request answered. Covers load lazily, so the measure is the
+// 4. Desktop page, cold, no throttle: every cover request answered. Covers load lazily, so the measure is the
 // last cover response. The byte count is the whole page on the wire.
 {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
   const page = await ctx.newPage();
   await fake(page);
   const m = meter(page);
-  await page.goto(H + '/#/board', { waitUntil: 'load' });
+  await page.goto(H + '/#/', { waitUntil: 'load' });
   await page.waitForFunction(ready, null, { timeout: 60000 }).catch(() => {});
   await page.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
-  console.log(`\nDesktop board, cold: ${m.n} requests, ${kb(m.bytes)} KB on the wire, ${m.covers} covers, the last one answered at ${m.lastCover} ms.`);
+  console.log(`\nDesktop page, cold: ${m.n} requests, ${kb(m.bytes)} KB on the wire, ${m.covers} covers, the last one answered at ${m.lastCover} ms.`);
   await ctx.close();
 }
 

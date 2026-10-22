@@ -55,9 +55,11 @@ data/
   trace.json      records and tracks heard (first date), gitignored
   sources/        source texts the quotes are verified against, gitignored
 app/
-  src/app/core/      services (data, player, glossary, Ask) and pure modules (viz, roll, md), with their tests
-  src/app/shared/    the strip, the note roll, the form panel, the player bar, the sheet, markdown
-  src/app/views/     one component per route
+  src/app/core/      services (data, player, trace, glossary, Ask, route, sheet) and pure modules (viz, roll, md), with their tests
+  src/app/shared/    the strip, the note roll, the form panel, the player bar, the sheet, markdown, the pane-link and label helpers
+  src/app/page/      the page (the head, the blocks, the cards, the unfold), the rail, the tab bar, the Threads tab, the redirects
+  src/app/panel/     the split pane and its panes (theory, excerpt, concept, thread, pair, text, Ask)
+  src/app/views/     the track page
   dist/browser/      the build (`npm run build`), gitignored; the server serves it at `/`
 ```
 

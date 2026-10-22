@@ -1,5 +1,5 @@
 // The concept pane: the definition, "hear it", every moment that names it, its threads and pairings, its excerpts.
-// A second tap on a glossary term opens it on the board; `#/concept/<id>` redirects here.
+// A second tap on a glossary term opens it in the pane; `#/concept/<id>` redirects here.
 
 import { Component, computed, effect, inject, input, resource } from '@angular/core';
 import { DataService } from '../core/data.service';
@@ -7,6 +7,7 @@ import { HearComponent } from '../shared/chips';
 import { FmtPipe, GlossPipe, InlinePipe, MdComponent } from '../shared/md';
 import { ExcerptListComponent } from './excerpt-pane';
 import { PanelService } from './panel.service';
+import { stopOf } from '../page/pure';
 import type { UseNote } from '../core/types';
 
 @Component({
@@ -32,7 +33,7 @@ import type { UseNote } from '../core/types';
       <div class="h2">In the music</div>
       @for (g of byAlbum(); track g.album) {
         <div class="uses">
-          @if (recordOf(g.album); as rec) {<button type="button" class="uses-album link" [attr.data-go]="rec">{{ g.head.albumTitle }}</button>} @else {<b class="uses-album">{{ g.head.albumTitle }}</b>}
+          @if (recordOf(g.album); as r) {<a class="uses-album link" [href]="'#/stops/' + r.stop + '?open=' + r.rec" [attr.data-go]="r.rec">{{ g.head.albumTitle }}</a>} @else {<b class="uses-album">{{ g.head.albumTitle }}</b>}
           <span class="muted"> {{ g.head.artist }} · {{ g.head.year || '' }}</span>
           <ul>@for (n of g.notes; track n.id) {
             <li><button type="button" class="at-play" [attr.data-play]="n.album + '/' + n.track + '/' + n.t">{{ n.title }}<span class="at-t num">{{ n.t | fmt }}</span></button>
@@ -50,7 +51,7 @@ import type { UseNote } from '../core/types';
     :host ::ng-deep .hear { margin: 0 0 16px; }
     .box { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 16px; }
     .box .caps { font-size: 12px; color: var(--accent); margin-bottom: 4px; }
-    .link { border: 0; background: none; padding: 0; cursor: pointer; font: 600 17px "Newsreader", serif; color: var(--accent); text-align: left; }
+    .link { border: 0; background: none; padding: 0; cursor: pointer; font: 600 17px "Newsreader", serif; color: var(--accent); text-align: left; text-decoration: none; }
     .uses { margin: 14px 0 8px; }
     .uses-album { font: 600 18px "Newsreader", serif; }
     .uses ul { list-style: none; margin: 6px 0 0; padding: 0; }
@@ -80,7 +81,12 @@ export class ConceptPaneComponent {
     return out;
   });
 
-  recordOf(album: string): string | null { return this.data.lib()?.albums.find((a) => a.id === album)?.record || null; }
+  /** The record of an album and its stop: the page link of an album line. Null when the album is not on the page. */
+  recordOf(album: string): { rec: string; stop: string } | null {
+    const rec = this.data.lib()?.albums.find((a) => a.id === album)?.record || null;
+    const stop = rec ? stopOf(this.data.tl()?.records || [], rec) : null;
+    return rec && stop ? { rec, stop } : null;
+  }
 
   constructor() {
     effect(() => { const c = this.c(); if (c) this.panel.setLabel({ kind: 'concept', id: this.id() }, c.name); });

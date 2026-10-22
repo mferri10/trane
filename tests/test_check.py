@@ -331,7 +331,7 @@ def landed(clean):
     "old, new, expected",
     [
         (None, None, None),
-        ("\n## Four\nBody four.\n", "\n", "landing: 3 sections; the landing has 4 panes (pairing, strip, thread, board)"),
+        ("\n## Four\nBody four.\n", "\n", "landing: 3 sections; the landing has 4 panes (pairing, strip, thread, page)"),
         ("Body one.", " ".join(["w"] * 115), "landing: 123 words; keep the whole screen within 120"),
         ("pairing: pair", "pairing: nope", "landing: unknown pairing 'nope'"),
         ("thread: t", "thread: nope", "landing: unknown thread 'nope'"),

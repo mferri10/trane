@@ -1,13 +1,16 @@
-// The focus panel's state: a stack of panes, in the URL as `p=stop:kind-of-blue,theory:kind-of-blue,excerpt:kind-of-blue:evans-sowhat-form`.
-// Only the top pane shows. Back pops one. The board keeps the stack and the `p` query in step; the panel renders the top.
+// The focus panel's state: a stack of panes, in the URL as `p=theory:kind-of-blue,excerpt:kind-of-blue:evans-sowhat-form`.
+// Only the top pane shows. Back pops one. The page and the Threads tab keep the stack and the `p` query in step; the panel renders the top.
 
 import { Injectable, computed, signal } from '@angular/core';
 import { store } from '../core/util';
 
-export type PaneKind = 'stop' | 'theory' | 'excerpt' | 'concept' | 'text' | 'ask' | 'thread' | 'pair';
+export type PaneKind = 'theory' | 'excerpt' | 'concept' | 'text' | 'ask' | 'thread' | 'pair';
 export interface Pane { kind: PaneKind; id?: string }
 
-const KINDS: PaneKind[] = ['stop', 'theory', 'excerpt', 'concept', 'text', 'ask', 'thread', 'pair'];
+/** What a pane is called before its data names it. */
+export const KIND_LABEL: Record<PaneKind, string> = { theory: 'Theory', excerpt: 'Excerpt', concept: 'Concept', text: 'Era', ask: 'Ask more', thread: 'Thread', pair: 'Pairing' };
+
+const KINDS: PaneKind[] = ['theory', 'excerpt', 'concept', 'text', 'ask', 'thread', 'pair'];
 
 /** `kind:id`; the id may hold a colon itself (`excerpt:<album>:<excerpt>`), so only the first one splits. */
 export function parsePane(s: string): Pane | null {
@@ -33,7 +36,7 @@ export class PanelService {
 
   /** A phone: the panel is a bottom sheet. */
   readonly narrow = signal(window.matchMedia('(max-width: 679px)').matches);
-  /** The sheet on a phone: full, or half so the board shows above it. */
+  /** The sheet on a phone: full, or half so the page shows above it. */
   readonly full = signal(true);
   /** The dock's width on a desktop, in px. Kept across visits. */
   readonly width = signal(this.clampW(parseInt(store.get('trane-panel-w') || '', 10) || Math.round(window.innerWidth / 3)));

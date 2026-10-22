@@ -1,5 +1,5 @@
 // The one bottom sheet: a concept, or Ask more. One open at a time; a route change closes it.
-// On the board, on the page and on the Threads tab both are panes of the panel instead, so nothing covers the surface.
+// On the page and on the Threads tab both are panes of the panel instead, so nothing covers the surface.
 
 import { Injectable, inject, signal } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
@@ -19,7 +19,7 @@ export class SheetService {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.close(); });
   }
 
-  private inPanel(): boolean { const u = this.router.url; return u.startsWith('/board') || u.startsWith('/stops') || u.startsWith('/threads'); }
+  private inPanel(): boolean { const u = this.router.url; return /^\/($|\?|stops\b|threads\b)/.test(u); }
 
   openConcept(id: string): void {
     if (this.inPanel()) this.panel.open({ kind: 'concept', id });

@@ -11,7 +11,7 @@ import { DataService } from '../core/data.service';
 import { PlayerService, type PlayReq } from '../core/player.service';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
-import { gapLabel } from '../panel/focus';
+import { gapLabel } from '../shared/labels';
 import { StopCardComponent, offDrive } from './stop-card';
 import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
 

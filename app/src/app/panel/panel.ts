@@ -1,22 +1,20 @@
-// The focus panel: a dock on the right of the board on a desktop (resizable by its left edge), a bottom sheet on a phone
-// (full, or half so the board shows above it; the grip toggles). It renders the top pane of the stack and nothing else.
-// The panel scrolls on its own; the board under it never moves.
+// The focus panel: a dock on the right of the page on a desktop (resizable by its left edge), a bottom sheet on a phone
+// (full, or half so the page shows above it; the grip toggles). It renders the top pane of the stack and nothing else.
+// The panel scrolls on its own; the page under it never moves.
 
 import { Component, ElementRef, computed, effect, inject, untracked, viewChild } from '@angular/core';
-import { KIND_LABEL } from './focus';
 import { AskPaneComponent } from './ask-pane';
 import { ConceptPaneComponent } from './concept-pane';
 import { ExcerptPaneComponent } from './excerpt-pane';
 import { PairPaneComponent } from './pair-pane';
-import { PanelService, formatPane } from './panel.service';
-import { StopPaneComponent } from './stop-pane';
+import { KIND_LABEL, PanelService, formatPane } from './panel.service';
 import { TextPaneComponent } from './text-pane';
 import { TheoryPaneComponent } from './theory-pane';
 import { ThreadPaneComponent } from './thread-pane';
 
 @Component({
   selector: 'app-panel',
-  imports: [StopPaneComponent, TheoryPaneComponent, ExcerptPaneComponent, ConceptPaneComponent, TextPaneComponent, AskPaneComponent, ThreadPaneComponent, PairPaneComponent],
+  imports: [TheoryPaneComponent, ExcerptPaneComponent, ConceptPaneComponent, TextPaneComponent, AskPaneComponent, ThreadPaneComponent, PairPaneComponent],
   template: `@if (panel.top(); as top) {
     <div class="grip" (pointerdown)="grab($event)" (pointermove)="drag($event)" (pointerup)="release($event)" (pointercancel)="release($event)" aria-hidden="true"><i></i></div>
     <div class="head">
@@ -25,7 +23,6 @@ import { ThreadPaneComponent } from './thread-pane';
     </div>
     <div class="body" #body>
       @switch (top.kind) {
-        @case ('stop') {<app-stop-pane [id]="top.id || ''"/>}
         @case ('theory') {<app-theory-pane [id]="top.id || ''"/>}
         @case ('excerpt') {<app-excerpt-pane [id]="top.id || ''"/>}
         @case ('concept') {<app-concept-pane [id]="top.id || ''"/>}

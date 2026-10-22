@@ -1,4 +1,4 @@
-// The pane stack and the `p` query of the host route stay in step, both ways. The board and the page each call this
+// The pane stack and the `p` query of the host route stay in step, both ways. The page and the Threads tab each call this
 // once in their constructor; the effects die with the component, so only the active route runs them.
 
 import { effect, inject, untracked } from '@angular/core';

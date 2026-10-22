@@ -5,12 +5,11 @@ import { DataService } from './data.service';
 import { PlayerService } from './player.service';
 import { RouteService } from './route.service';
 import { fmt } from './util';
-import { splitAt } from '../board/view';
 import { parsePanes } from '../panel/panel.service';
 import { PageService } from '../page/page.service';
 import type { AskContext } from './types';
 
-const ROUTES = new Set(['album', 'board', 'stops', 'threads']);
+const ROUTES = new Set(['album', 'stops', 'threads']);
 const quoted = (s: string) => `“${s}”`;
 
 @Injectable({ providedIn: 'root' })
@@ -23,10 +22,10 @@ export class AskService {
   /** What is on screen, from the route and the player. Null on routes without a subject. */
   readonly screen = computed<AskContext | null>(() => {
     const { parts: p, query } = this.route.parts();
-    if (!ROUTES.has(p[0])) return null;
-    if (p[0] === 'board') return this.board(query);
-    if (p[0] === 'stops') return this.stops(query);
-    if (p[0] === 'threads') return this.threads(p[1], query);
+    const r = p[0] || 'stops';
+    if (!ROUTES.has(r)) return null;
+    if (r === 'stops') return this.stops(query);
+    if (r === 'threads') return this.threads(p[1], query);
     if (!p[1]) return null;
     const ctx: AskContext = { route: 'album', player: this.playing() };
     if (p[0] === 'album' && p[2]) {
@@ -44,7 +43,7 @@ export class AskService {
     if (!top?.id) return null;
     if (top.kind === 'concept') return { route: 'concept', concept: top.id, player };
     if (top.kind === 'thread') return { route: 'thread', thread: top.id, player };
-    if (top.kind === 'stop' || top.kind === 'theory') return { route: top.kind, stop: top.id, player };
+    if (top.kind === 'theory') return { route: 'theory', stop: top.id, player };
     if (top.kind === 'excerpt') return { route: 'album', album: top.id.split(':')[0], player };
     if (top.kind === 'pair') { const x = lib?.pairings.find((q) => q.id === top.id); return x?.a ? { route: 'album', album: x.a.album, player } : null; }
     return null;
@@ -63,19 +62,6 @@ export class AskService {
     const pane = this.pane(query);
     if (pane) return pane;
     return id ? { route: 'thread', thread: id, player: this.playing() } : null;
-  }
-
-  /** The board's subject: the top pane with one, else the focused node: a track, a classic's stop, an album. */
-  private board(query: URLSearchParams): AskContext | null {
-    const pane = this.pane(query);
-    if (pane) return pane;
-    const lib = this.data.lib(), player = this.playing();
-    const { record, track } = splitAt(query.get('at'));
-    if (!record || !lib) return null;
-    const album = lib.albums.find((a) => a.record === record);
-    if (album && track && album.tracks.some((t) => t.id === track)) return { route: 'track', album: album.id, track, player };
-    if (this.data.tl()?.records.find((r) => r.id === record)?.role === 'classic') return { route: 'stop', stop: record, player };
-    return album ? { route: 'album', album: album.id, player } : null;
   }
 
   playing(): AskContext['player'] {

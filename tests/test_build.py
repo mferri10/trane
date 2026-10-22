@@ -89,7 +89,7 @@ def test_landing_file(library):
     assert landing["pairing"] == "pair" and landing["thread"] == "t"
     assert landing["strip"] == {"album": "alpha", "track": "side-one", "note": "early"}
     assert landing["lead"] == "One lead." and landing["words"] == 10
-    assert [p["id"] for p in landing["panes"]] == ["pairing", "strip", "thread", "board"]
+    assert [p["id"] for p in landing["panes"]] == ["pairing", "strip", "thread", "page"]
     assert landing["panes"][1] == {"id": "strip", "title": "Two", "body": "Body **two**."}
 
 
