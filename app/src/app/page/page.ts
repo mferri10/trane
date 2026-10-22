@@ -3,8 +3,8 @@
 // split pane docks beside the page on a desktop (sticky under the player bar) and is the bottom sheet on a phone; it
 // holds every long text. The document scrolls. The URL follows the scroll: the block that holds the point a third
 // down the viewport names it (`#/stops/<id>`, replacing the entry); a link to `#/stops/<id>` scrolls to its block. The
-// pane stack is `?p=`. `?open=` lists the unfolded record cards (trane-a56): the blocks read it, a
-// toggle on a card pushes an entry with the new list, so back folds the card. The intro essay
+// pane stack is `?p=`. A record card leads to its album page (trane-a64); an old `?open=` (the unfold of trane-a56)
+// drops from the URL on entry. The intro essay
 // opens in the pane from one line in the head (op1 A: the essay stays, read from the pane, the head is the
 // manifesto alone). Each manifesto section has its picture above the words (trane-a61, `manifesto-pictures.ts`). A return scrolls up to the earlier block and pushes its URL (op3 A). The rail (trane-a57) is
 // the column left of the page on a wide window and one sticky line under the bar below 900 px; the tab bar under
@@ -25,7 +25,7 @@ import { LandingPairComponent, LandingStripComponent, LandingThreadComponent, St
 import { RailComponent } from './rail';
 import { StopBlockComponent } from './stop-block';
 import { TabsComponent } from './tabs';
-import { currentBlock, formatOpen, pageItems, pageUrl, parseOpen, stopOf, toggleOpen, type BlockRect } from './pure';
+import { currentBlock, pageItems, pageUrl, stopOf, type BlockRect } from './pure';
 import type { Stop } from '../core/types';
 
 @Component({
@@ -63,7 +63,7 @@ import type { Stop } from '../core/types';
               <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> {{ it.era.title }}@if (it.empty) { <span class="muted">· no stop yet</span>}
             </button>
           } @else {
-            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()" [open]="openSet()"/>
+            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()"/>
           }
         }
       } @else if (load.error(); as err) {
@@ -124,12 +124,11 @@ export class PageComponent {
   private readonly title = inject(Title);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  /** The URL: the stop in view, the unfolded records (trane-a56), the pane stack. */
+  /** The URL: the stop in view, the pane stack. `open` is an old unfold list (trane-a56), dropped on entry. */
   readonly id = input<string>();
   readonly open = input<string>();
   readonly p = input<string>();
   private readonly panes = syncPanes(() => this.p());
-  readonly openSet = computed(() => new Set(parseOpen(this.open())));
 
   // The manifesto, the timeline and every stop load together, once: the page renders whole, so a scroll is exact.
   readonly load = resource({
@@ -169,6 +168,10 @@ export class PageComponent {
     effect(() => {
       const w = this.page.wanted();
       untracked(() => { if (w && this.v()) this.go(w.id); });
+    });
+    // An old `?open=` (a bookmark, an old pane link): the unfold is gone, the parameter drops, the entry is replaced.
+    effect(() => {
+      if (this.open()) void this.router.navigate([], { relativeTo: this.route, queryParams: { open: null }, queryParamsHandling: 'merge', replaceUrl: true });
     });
     effect(() => {
       const id = this.page.current(), v = this.v();
@@ -214,10 +217,9 @@ export class PageComponent {
     if (el) { const dy = el.getBoundingClientRect().top - a.top; if (Math.abs(dy) > 1) window.scrollBy(0, dy); }
   });
 
-  private navigate(id: string | null, replace: boolean, unfold: string[] = []): void {
+  private navigate(id: string | null, replace: boolean): void {
     this.written.add(id);
-    const open = parseOpen(this.open());
-    const u = pageUrl(id, { open: formatOpen([...open, ...unfold.filter((x) => !open.includes(x))]), p: this.p() });
+    const u = pageUrl(id, { p: this.p() });
     void this.router.navigate(u.commands, { queryParams: u.queryParams, replaceUrl: replace });
   }
 
@@ -226,35 +228,26 @@ export class PageComponent {
     if (el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
   }
 
-  /** Unfold or fold a record card: an entry in the history with the new `open` list; the stop in the URL stays. */
-  toggleOpen(record: string): void {
-    const u = pageUrl(this.id() || null, { open: formatOpen(toggleOpen(parseOpen(this.open()), record)), p: this.p() });
-    void this.router.navigate(u.commands, { queryParams: u.queryParams });
-  }
-
-  /** Go to a block: an entry in the history, and the scroll. `unfold` names records to open on the way. */
-  go(id: string, unfold: string[] = []): void {
+  /** Go to a block: an entry in the history, and the scroll. */
+  go(id: string): void {
     if (!this.v()?.stops.has(id)) return;
     this.page.current.set(id);
-    this.navigate(id, false, unfold);
+    this.navigate(id, false);
     this.scrollTo(id, true);
   }
 
   /* ---------------- taps ---------------- */
 
   onClick(e: MouseEvent): void {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-go],[data-pane],[data-pop],[data-open],a,button');
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-go],[data-pane],[data-pop],a,button');
     if (!el || (el.tagName === 'A' && !el.dataset['go'])) return;
-    const go = el.dataset['go'], pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'], open = el.dataset['open'];
-    if (open) { this.toggleOpen(open); return; }
-    // A pane link names a record or a track (`<record>` or `<record>:<track>`): on the page it is the block of that
-    // record's stop, with the panes kept. A link with an href ("In the stops →" on a thread card, a record line in a
-    // pane) is taken here too; the records its `?open=` names unfold with the scroll.
+    const go = el.dataset['go'], pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'];
+    // A link that names a record (`<record>` or `<record>:<track>`), "In the stops →" on a thread card: on the page
+    // it is the block of that record's stop, with the panes kept.
     if (go) {
       e.preventDefault();
       const stop = stopOf(this.v()?.T.records || [], splitAt(go).record || '');
-      const open = parseOpen(new URLSearchParams((el.getAttribute('href') || '').split('?')[1] || '').get('open'));
-      if (stop) this.go(stop, open);
+      if (stop) this.go(stop);
     }
     if (pane) this.panel.open(pane);
     else if (pop != null) this.panel.popTo(+pop);

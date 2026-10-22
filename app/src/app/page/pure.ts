@@ -44,17 +44,11 @@ export function currentBlock(rects: BlockRect[], y: number): string | null {
   return best!.id;
 }
 
-/** `#/stops/<id>?open=<records>&p=<panes>`: the commands and the query for the router. `open` is for the unfold
- * (trane-a56); it is carried, never dropped. */
-export function pageUrl(id: string | null, q: { open?: string | null; p?: string | null } = {}): { commands: string[]; queryParams: Record<string, string | null> } {
-  return { commands: id ? ['/stops', id] : ['/stops'], queryParams: { open: q.open || null, p: q.p || null } };
+/** `#/stops/<id>?p=<panes>`: the commands and the query for the router. An old `open` (the unfold of trane-a56)
+ * is always written away. */
+export function pageUrl(id: string | null, q: { p?: string | null } = {}): { commands: string[]; queryParams: Record<string, string | null> } {
+  return { commands: id ? ['/stops', id] : ['/stops'], queryParams: { open: null, p: q.p || null } };
 }
-
-export const parseOpen = (s: string | null | undefined): string[] => (s || '').split(',').filter(Boolean);
-export const formatOpen = (ids: string[]): string | null => (ids.length ? ids.join(',') : null);
-
-/** The open list with one record toggled: out when it is in, else appended. The others are left alone. */
-export const toggleOpen = (ids: string[], id: string): string[] => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]);
 
 /** A thread counts as heard when any of its clips' tracks is in the trace. A mark, never a count. */
 export const heardThread = (th: Thread, trace: Trace | null | undefined): boolean =>

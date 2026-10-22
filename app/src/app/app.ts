@@ -1,4 +1,4 @@
-// The shell: the sticky player bar, the routed view, the sheet, the glossary tooltip and the Ask button.
+// The shell: the sticky player bar, the routed view, the glossary tooltip and the Ask button.
 // Clicks on content the markdown renders (time links, note markers, glossary terms) are handled here.
 
 import { Component, inject } from '@angular/core';
@@ -7,13 +7,12 @@ import { GlossaryService } from './core/glossary.service';
 import { PlayerService } from './core/player.service';
 import { AskButtonComponent } from './shared/ask';
 import { PlayerBarComponent } from './shared/bar';
-import { SheetComponent } from './shared/sheet';
 import { GlossaryTipComponent } from './shared/tip';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, PlayerBarComponent, SheetComponent, GlossaryTipComponent, AskButtonComponent],
-  template: `<app-player-bar/><main id="app"><router-outlet/></main><app-sheet/><app-glossary-tip/><app-ask-button/>`,
+  imports: [RouterOutlet, PlayerBarComponent, GlossaryTipComponent, AskButtonComponent],
+  template: `<app-player-bar/><main id="app"><router-outlet/></main><app-glossary-tip/><app-ask-button/>`,
   host: {
     '(document:click)': 'onClick($event)',
     '(document:keydown)': 'onKey($event)',

@@ -1,4 +1,4 @@
-// Ask more: what is on screen, and the suggested questions. The sheet pane is AskComponent.
+// Ask more: what is on screen, and the suggested questions. The Ask pane is AskComponent.
 
 import { Injectable, computed, inject } from '@angular/core';
 import { DataService } from './data.service';
@@ -27,6 +27,9 @@ export class AskService {
     if (r === 'stops') return this.stops(query);
     if (r === 'threads') return this.threads(p[1], query);
     if (!p[1]) return null;
+    // The album page (trane-a64): the top pane with a subject, else the track in view, else the album.
+    const pane = this.pane(query);
+    if (pane) return pane;
     const ctx: AskContext = { route: 'album', player: this.playing() };
     if (p[0] === 'album' && p[2]) {
       ctx.route = 'track'; ctx.album = p[1]; ctx.track = p[2];

@@ -83,6 +83,8 @@ export class RailComponent {
   /** The tab in view, and the current row: the block in view on the page, the open thread on the Threads tab. */
   readonly tab = input.required<Tab>();
   readonly current = input<string | null>(null);
+  /** The rail sits on the page, so a stop row scrolls there. On the album page (trane-a64) a row is a plain link. */
+  readonly here = input(true);
   /** The sheet on a narrow window. */
   readonly open = signal(false);
 
@@ -107,6 +109,6 @@ export class RailComponent {
     if (!a) return;
     this.open.set(false);
     const stop = a.dataset['stop'];
-    if (stop && this.tab() === 'stops') { e.preventDefault(); this.page.goTo(stop); }
+    if (stop && this.tab() === 'stops' && this.here()) { e.preventDefault(); this.page.goTo(stop); }
   }
 }

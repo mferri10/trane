@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentBlock, fmtDay, formatOpen, heardThread, lastHeard, noteWindow, pageItems, pageUrl, parseOpen, stopOf, toggleOpen } from './pure';
+import { currentBlock, fmtDay, heardThread, lastHeard, noteWindow, pageItems, pageUrl, stopOf } from './pure';
 import type { Era, Note, TimelineRecord } from '../core/types';
 
 const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
@@ -70,20 +70,9 @@ describe('the URL', () => {
     expect(pageUrl('kind-of-blue')).toEqual({ commands: ['/stops', 'kind-of-blue'], queryParams: { open: null, p: null } });
     expect(pageUrl(null, { p: 'text:intro' })).toEqual({ commands: ['/stops'], queryParams: { open: null, p: 'text:intro' } });
   });
-  it('carries open and p, and drops them when empty', () => {
-    expect(pageUrl('a', { open: 'kind-of-blue', p: '' }).queryParams).toEqual({ open: 'kind-of-blue', p: null });
-  });
-  it('parses and formats the open list', () => {
-    expect(parseOpen('a,b')).toEqual(['a', 'b']);
-    expect(parseOpen(undefined)).toEqual([]);
-    expect(formatOpen(['a', 'b'])).toBe('a,b');
-    expect(formatOpen([])).toBeNull();
-  });
-  it('toggles one open record and leaves the others alone', () => {
-    expect(toggleOpen([], 'a')).toEqual(['a']);
-    expect(toggleOpen(['a'], 'b')).toEqual(['a', 'b']);
-    expect(toggleOpen(['a', 'b'], 'a')).toEqual(['b']);
-    expect(formatOpen(toggleOpen(['a'], 'a'))).toBeNull();
+  it('carries p, drops it when empty, and always writes an old open away', () => {
+    expect(pageUrl('a', { p: '' }).queryParams).toEqual({ open: null, p: null });
+    expect(pageUrl('a', { p: 'concept:vamp' }).queryParams).toEqual({ open: null, p: 'concept:vamp' });
   });
 });
 

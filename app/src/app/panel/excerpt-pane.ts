@@ -7,7 +7,6 @@ import { ChipsComponent } from '../shared/chips';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
 import { shortCite } from '../shared/labels';
-import { stopOf } from '../page/pure';
 import { PanelService } from './panel.service';
 import type { Excerpt } from '../core/types';
 
@@ -55,8 +54,7 @@ export class ExcerptListComponent {
         @if (v.e.t != null) {
           <button type="button" class="hear" [attr.data-play]="v.a.id + '/' + v.e.track + '/' + v.e.t"><app-icon name="play"/><span>Play at {{ v.e.t | fmt }}</span><small>{{ v.trackTitle }}</small></button>
         }
-        @if (v.stop) {<a class="more" [href]="'#/stops/' + v.stop + '?open=' + v.record" [attr.data-go]="v.record">{{ v.trackTitle }} in the stops →</a>}
-        @else {<a class="more" [href]="'#/album/' + v.a.id + '/' + v.e.track + (v.e.t != null ? '?t=' + v.e.t : '')">{{ v.trackTitle }} ↗</a>}
+        <a class="more" [href]="'#/album/' + v.a.id + '/' + v.e.track + (v.e.t != null ? '?t=' + v.e.t : '')">{{ v.trackTitle }} on the album page →</a>
       </div>
     }
     <app-chips [ids]="v.e.concepts"/>
@@ -84,9 +82,7 @@ export class ExcerptPaneComponent {
       const a = await this.data.album(p.album);
       const e = a.literature?.find((x) => x.id === p.excerpt);
       if (!e) throw new Error('no such excerpt');
-      const record = this.data.lib()?.albums.find((x) => x.id === a.id)?.record || null;
-      const stop = record ? stopOf((await this.data.timeline()).records, record) : null;
-      return { a, e, record, stop, trackTitle: a.tracks.find((t) => t.id === e.track)?.title || e.track || '' };
+      return { a, e, trackTitle: a.tracks.find((t) => t.id === e.track)?.title || e.track || '' };
     },
   });
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));

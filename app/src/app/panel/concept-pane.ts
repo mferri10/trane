@@ -7,7 +7,6 @@ import { HearComponent } from '../shared/chips';
 import { FmtPipe, GlossPipe, InlinePipe, MdComponent } from '../shared/md';
 import { ExcerptListComponent } from './excerpt-pane';
 import { PanelService } from './panel.service';
-import { stopOf } from '../page/pure';
 import type { UseNote } from '../core/types';
 
 @Component({
@@ -33,7 +32,7 @@ import type { UseNote } from '../core/types';
       <div class="h2">In the music</div>
       @for (g of byAlbum(); track g.album) {
         <div class="uses">
-          @if (recordOf(g.album); as r) {<a class="uses-album link" [href]="'#/stops/' + r.stop + '?open=' + r.rec" [attr.data-go]="r.rec">{{ g.head.albumTitle }}</a>} @else {<b class="uses-album">{{ g.head.albumTitle }}</b>}
+          <a class="uses-album link" [href]="'#/album/' + g.album">{{ g.head.albumTitle }}</a>
           <span class="muted"> {{ g.head.artist }} · {{ g.head.year || '' }}</span>
           <ul>@for (n of g.notes; track n.id) {
             <li><button type="button" class="at-play" [attr.data-play]="n.album + '/' + n.track + '/' + n.t">{{ n.title }}<span class="at-t num">{{ n.t | fmt }}</span></button>
@@ -80,13 +79,6 @@ export class ConceptPaneComponent {
     }
     return out;
   });
-
-  /** The record of an album and its stop: the page link of an album line. Null when the album is not on the page. */
-  recordOf(album: string): { rec: string; stop: string } | null {
-    const rec = this.data.lib()?.albums.find((a) => a.id === album)?.record || null;
-    const stop = rec ? stopOf(this.data.tl()?.records || [], rec) : null;
-    return rec && stop ? { rec, stop } : null;
-  }
 
   constructor() {
     effect(() => { const c = this.c(); if (c) this.panel.setLabel({ kind: 'concept', id: this.id() }, c.name); });

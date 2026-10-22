@@ -24,9 +24,9 @@ describe('the board redirect', () => {
     expect(boardTarget({}, T)).toEqual({ commands: ['/stops'], queryParams: { open: null, p: null } });
     expect(boardTarget({ at: 'nope' }, T).commands).toEqual(['/stops']);
   });
-  it('turns the open branches into unfolded records, carries the panes and drops the stop panes', () => {
+  it('drops the open branches, carries the panes and drops the stop panes', () => {
     const t = boardTarget({ at: 'giant-steps', open: 'kind-of-blue:tracks,kind-of-blue:sources,giant-steps:tracks', p: 'stop:giant-steps,theory:giant-steps,excerpt:kind-of-blue:x' }, T);
     expect(t.commands).toEqual(['/stops', 'giant-steps']);
-    expect(t.queryParams).toEqual({ open: 'kind-of-blue,giant-steps', p: 'theory:giant-steps,excerpt:kind-of-blue:x' });
+    expect(t.queryParams).toEqual({ open: null, p: 'theory:giant-steps,excerpt:kind-of-blue:x' });
   });
 });

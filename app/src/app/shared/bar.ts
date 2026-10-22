@@ -1,9 +1,9 @@
-// The sticky now-playing bar. It follows the player on every route. It hides until something
-// is loaded, and on the track view of the loaded track, which has its own transport.
+// The sticky now-playing bar. It follows the player on every route, the album page too (each track section there
+// has its own transport, but the playing section may be off screen). It hides until something is loaded. Its link
+// lands on the playing track's section of the album page.
 
 import { Component, ElementRef, afterRenderEffect, computed, inject } from '@angular/core';
 import { PlayerService } from '../core/player.service';
-import { RouteService } from '../core/route.service';
 import { FmtPipe } from './md';
 import { CoverDirective } from './cover';
 import { IconComponent } from './icon';
@@ -48,12 +48,10 @@ import { IconComponent } from './icon';
 })
 export class PlayerBarComponent {
   readonly player = inject(PlayerService);
-  private readonly route = inject(RouteService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   scrubbing = false;
 
-  private readonly onOwnView = computed(() => this.route.url().split('?')[0] === `/album/${this.player.album()}/${this.player.track()}`);
-  readonly visible = computed(() => !!this.player.track() && !this.onOwnView());
+  readonly visible = computed(() => !!this.player.track());
 
   /** Clip range when a clip plays, else the whole track. */
   private readonly range = computed<[number, number]>(() => {

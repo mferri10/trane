@@ -1,9 +1,7 @@
 // One record of a stop as a card: cover, label and year, title with the heard mark, artist, personnel, history,
 // reception, importance, a play button for the featured track. `small` is the further-answer shape: the cover, the
-// year, the title, the relation line and the play button. "▸ Tracks and sources" unfolds the card in place to the
-// album's text, tracks and sources (`RecordFoldComponent`, trane-a56); open it reads "▾ Fold". The open state is the
-// page's (`?open=`): the button carries `data-open=<record>` and the page's click handler toggles it, so a tap is a
-// history entry. A card with no `foldable` host (none since trane-a58) shows no button.
+// year, the title, the relation line and the play button. "Album page →" leads to the album page, every track whole
+// (trane-a64; it replaced the unfold of trane-a56).
 
 import { Component, computed, inject, input } from '@angular/core';
 import { PlayerService } from '../core/player.service';
@@ -12,14 +10,13 @@ import { HeardComponent } from '../shared/chips';
 import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { MdComponent } from '../shared/md';
-import { RecordFoldComponent } from './record-fold';
 import type { Stop, StopRecord, Trace } from '../core/types';
 
 export const offDrive = (r: StopRecord) => (r.state === 'not_owned' ? 'Not on the drive.' : 'On the drive. Not annotated yet.');
 
 @Component({
   selector: 'app-stop-card',
-  imports: [HeardComponent, IconComponent, MdComponent, CoverDirective, RecordFoldComponent],
+  imports: [HeardComponent, IconComponent, MdComponent, CoverDirective],
   template: `@if (r(); as r) {
     <div class="card-head">
       <img class="cover" [appCover]="r.id" [size]="small() ? 56 : 84" alt="" loading="lazy">
@@ -43,9 +40,8 @@ export const offDrive = (r: StopRecord) => (r.state === 'not_owned' ? 'Not on th
           <button type="button" class="tbtn play sm" [attr.aria-label]="playing() ? 'Pause' : 'Play'" (click)="toggle()"><app-icon [name]="playing() ? 'pause' : 'play'"/></button>
           <span class="line"><b>Featured</b> · {{ f.title }}</span>
         }
-        @if (foldable()) {<button type="button" class="more unfold" [attr.data-open]="r.id" [attr.aria-expanded]="open()">{{ open() ? '▾ Fold' : '▸ Tracks and sources' }}</button>}
+        <a class="more album" [href]="'#/album/' + r.album">Album page →</a>
       </div>
-      @if (foldable() && open()) {<app-record-fold [album]="r.album" [heard]="heard()" [personnel]="small()"/>}
     } @else {<p class="muted">{{ offDrive(r) }}</p>}
   }`,
   styles: `
@@ -67,9 +63,9 @@ export const offDrive = (r: StopRecord) => (r.state === 'not_owned' ? 'Not on th
     .feat .tbtn { flex: none; }
     .line { font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .line b { font-weight: 600; color: var(--accent); }
-    .more { margin-left: auto; border: 0; background: none; padding: 6px 0; color: var(--accent); cursor: pointer; font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .more { margin-left: auto; padding: 6px 0; color: var(--accent); text-decoration: none; font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
   `,
-  host: { '[class.small]': 'small()', '[class.open]': 'open()' },
+  host: { '[class.small]': 'small()' },
 })
 export class StopCardComponent {
   readonly player = inject(PlayerService);
@@ -78,9 +74,6 @@ export class StopCardComponent {
   readonly label = input('');
   readonly heard = input<Trace | null>(null);
   readonly small = input(false);
-  /** The host offers the unfold (the page's block), and whether this card is open. */
-  readonly foldable = input(false);
-  readonly open = input(false);
   offDrive = offDrive;
 
   /** The featured track, from the stop's album lists; else the album's first track. */

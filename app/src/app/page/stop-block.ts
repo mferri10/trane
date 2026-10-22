@@ -3,8 +3,7 @@
 // under both, "Also hear"; the further answers as small cards; "Theory →" and the "Also asked" chips; "Heard before",
 // each a return that scrolls the page up to the earlier block (op3 A); "On threads", each a link to the Threads tab
 // at that thread; the canon line, "Find more", the sources. Nothing is locked. An empty field hides its
-// section. The data comes down from the page, and so does the set of unfolded records (`?open=`): the block never
-// fetches; an open card loads its own album.
+// section. The data comes down from the page: the block never fetches.
 
 import { Component, computed, inject, input } from '@angular/core';
 import { DataService } from '../core/data.service';
@@ -35,10 +34,10 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
     </section>
 
     <div class="two" [class.alone]="!v().cousin">
-      <app-stop-card class="a" [r]="v().classic" [v]="v()" label="Classic" [heard]="heard()" [foldable]="true" [open]="open().has(v().classic.id)"/>
+      <app-stop-card class="a" [r]="v().classic" [v]="v()" label="Classic" [heard]="heard()"/>
       @if (v().cousin; as c) {
         <div class="gap caps">{{ gap(c.year - v().classic.year) }}</div>
-        <app-stop-card class="b" [r]="c" [v]="v()" label="Avant cousin" [heard]="heard()" [foldable]="true" [open]="open().has(c.id)"/>
+        <app-stop-card class="b" [r]="c" [v]="v()" label="Avant cousin" [heard]="heard()"/>
       } @else {<p class="muted b">No avant cousin chosen yet.</p>}
     </div>
     @if (v().cousin?.relation; as rel) {<h4 class="caps">The two records</h4><app-md [text]="rel"/>}
@@ -49,7 +48,7 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
 
     @if (v().others.length) {
       <h4 class="caps">Another answer</h4>
-      <div class="others">@for (r of v().others; track r.id) {<app-stop-card [r]="r" [v]="v()" [label]="gap(r.year - v().classic.year)" [heard]="heard()" [small]="true" [foldable]="true" [open]="open().has(r.id)"/>}</div>
+      <div class="others">@for (r of v().others; track r.id) {<app-stop-card [r]="r" [v]="v()" [label]="gap(r.year - v().classic.year)" [heard]="heard()" [small]="true"/>}</div>
     }
 
     <div class="deeper">
@@ -121,8 +120,6 @@ export class StopBlockComponent {
   /** The timeline's records by id: the names of the returns and "Also hear". */
   readonly byId = input.required<Map<string, TimelineRecord>>();
   readonly current = input(false);
-  /** The unfolded records, from the page's URL. */
-  readonly open = input<ReadonlySet<string>>(new Set());
   gap = gapLabel;
   offDrive = offDrive;
 

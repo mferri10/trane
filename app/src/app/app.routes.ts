@@ -1,21 +1,21 @@
 import { Routes } from '@angular/router';
-import { AlbumRedirectComponent } from './page/album-redirect';
 import { BoardRedirectComponent } from './page/board-redirect';
 import { PageComponent } from './page/page';
 import { ThreadsComponent } from './page/threads';
-import { TrackComponent } from './views/track';
+import { AlbumComponent } from './views/album';
+import { albumMatcher } from './views/album-pure';
 
-// The routes of docs/ux-map.md. `#/` is the page (`#/stops` is the same page); `#/threads` the Threads tab; the track
-// page is its own. Every old route (the board, the stop, pairing and concept pages, the album page) redirects into one
-// of them: `redirectTo` where the target needs no data, a small component where it needs the timeline or a record.
+// The routes of docs/ux-map.md. `#/` is the page (`#/stops` is the same page); `#/threads` the Threads tab;
+// `#/album/<id>` and `#/album/<id>/<track>` the album page, one route (trane-a64: the track page is gone, a track is a
+// section of its album). Every old route (the board, the stop, pairing and concept pages) redirects into one of them:
+// `redirectTo` where the target needs no data, a small component where it needs the timeline.
 export const routes: Routes = [
   { path: '', component: PageComponent, pathMatch: 'full' },
   { path: 'stops', component: PageComponent },
   { path: 'stops/:id', component: PageComponent },
   { path: 'threads', component: ThreadsComponent },
   { path: 'threads/:id', component: ThreadsComponent },
-  { path: 'album/:album/:track', component: TrackComponent },
-  { path: 'album/:album', component: AlbumRedirectComponent },
+  { matcher: albumMatcher, component: AlbumComponent },
   { path: 'board', component: BoardRedirectComponent },
   { path: 'stop/:id/theory', redirectTo: ({ params }) => `/stops/${params['id']}?p=theory:${params['id']}` },
   { path: 'stop/:id', redirectTo: 'stops/:id' },
