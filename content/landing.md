@@ -14,5 +14,5 @@ Each note points to a moment in the track. A tap plays it. A claim about history
 ## Threads
 A thread follows one idea across the years, clip after clip. Each clip says what changed since the one before.
 
-## The board
-Everything sits on one board. Zoom in to read a record. Zoom out to see where you are.
+## The page
+The stops stand in order, top to bottom. A thread is a tab away. The rail says where you are.

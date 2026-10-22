@@ -55,7 +55,7 @@ export class ExcerptListComponent {
         @if (v.e.t != null) {
           <button type="button" class="hear" [attr.data-play]="v.a.id + '/' + v.e.track + '/' + v.e.t"><app-icon name="play"/><span>Play at {{ v.e.t | fmt }}</span><small>{{ v.trackTitle }}</small></button>
         }
-        @if (v.stop) {<a class="more" [href]="'#/stops/' + v.stop + '?open=' + v.record" [attr.data-go]="v.record">{{ v.trackTitle }} on the board →</a>}
+        @if (v.stop) {<a class="more" [href]="'#/stops/' + v.stop + '?open=' + v.record" [attr.data-go]="v.record">{{ v.trackTitle }} in the stops →</a>}
         @else {<a class="more" [href]="'#/album/' + v.a.id + '/' + v.e.track + (v.e.t != null ? '?t=' + v.e.t : '')">{{ v.trackTitle }} ↗</a>}
       </div>
     }
