@@ -1,5 +1,6 @@
-// The theory pane: the classic's essay on both records with its sources, then what was written about each album of
-// the stop, one line per excerpt. A line opens the excerpt pane.
+// The "What was written" pane (the theory pane until trane-a64; the id `theory:<stop>` and the names stay, so old URLs
+// work): the classic's essay on both records with its sources, then what was written about each album of the stop,
+// one line per excerpt. A line opens the excerpt pane.
 
 import { Component, computed, effect, inject, input, resource } from '@angular/core';
 import { DataService } from '../core/data.service';
@@ -12,8 +13,8 @@ import type { Album } from '../core/types';
   selector: 'app-theory-pane',
   imports: [MdComponent, InlinePipe, ExcerptListComponent],
   template: `@if (v(); as v) {
-    <div class="caps muted small">Theory · {{ v.s.classic.title }}@if (v.s.cousin) { and {{ v.s.cousin.title }}}</div>
-    <h2>What was written</h2>
+    <div class="caps muted small">What was written · {{ v.s.classic.title }}@if (v.s.cousin) { and {{ v.s.cousin.title }}}</div>
+    <h2>The essay</h2>
     @if (v.s.classic.essay) {
       <app-md class="essay" [text]="v.s.classic.essay"/>
       @if (refs().length) {
@@ -50,6 +51,6 @@ export class TheoryPaneComponent {
   readonly refs = computed(() => { const v = this.v(); return v ? v.s.classic.essay_refs.map((i) => v.s.sources[i]).filter(Boolean) : []; });
 
   constructor() {
-    effect(() => { if (this.v()) this.panel.setLabel({ kind: 'theory', id: this.id() }, 'Theory'); });
+    effect(() => { if (this.v()) this.panel.setLabel({ kind: 'theory', id: this.id() }, 'What was written'); });
   }
 }

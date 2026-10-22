@@ -1,6 +1,6 @@
 // One stop as a block of the page (docs/ux-map.md, "The block"). It reads top to bottom: the question and its two
 // clips; the classic card and the cousin card as two columns (one on a narrow column), the gap line and the relation
-// under both, "Also hear"; the further answers as small cards; "Theory →" and the "Also asked" chips; "Heard before",
+// under both, "Also hear"; the further answers as small cards; "What was written →" (the theory pane) and the "Also asked" chips; "Heard before",
 // each a return that scrolls the page up to the earlier block (op3 A); "On threads", each a link to the Threads tab
 // at that thread; the canon line, "Find more", the sources. Nothing is locked. An empty field hides its
 // section. The data comes down from the page: the block never fetches.
@@ -52,7 +52,7 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
     }
 
     <div class="deeper">
-      @if (hasTheory()) {<button type="button" class="link" [attr.data-pane]="'theory:' + v().id">Theory →</button>}
+      @if (hasTheory()) {<button type="button" class="link" [attr.data-pane]="'theory:' + v().id">What was written →</button>}
       @if (alsoAsked().length) {
         <div class="asked"><span class="caps muted small">Also asked</span>
           <div class="chips">@for (x of alsoAsked(); track x.id) {<button type="button" class="chip" [attr.data-pane]="'pair:' + x.id">{{ x.title }}</button>}</div>

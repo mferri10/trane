@@ -8,7 +8,7 @@ export type PaneKind = 'theory' | 'excerpt' | 'concept' | 'text' | 'ask' | 'thre
 export interface Pane { kind: PaneKind; id?: string }
 
 /** What a pane is called before its data names it. */
-export const KIND_LABEL: Record<PaneKind, string> = { theory: 'Theory', excerpt: 'Excerpt', concept: 'Concept', text: 'Era', ask: 'Ask more', thread: 'Thread', pair: 'Pairing' };
+export const KIND_LABEL: Record<PaneKind, string> = { theory: 'What was written', excerpt: 'Excerpt', concept: 'Concept', text: 'Era', ask: 'Ask more', thread: 'Thread', pair: 'Pairing' };
 
 const KINDS: PaneKind[] = ['theory', 'excerpt', 'concept', 'text', 'ask', 'thread', 'pair'];
 
