@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { currentBlock, fmtDay, formatOpen, heardThread, lastHeard, pageItems, pageUrl, parseOpen, stopOf, toggleOpen } from './pure';
-import type { Era, TimelineRecord } from '../core/types';
+import { currentBlock, fmtDay, formatOpen, heardThread, lastHeard, noteWindow, pageItems, pageUrl, parseOpen, stopOf, toggleOpen } from './pure';
+import type { Era, Note, TimelineRecord } from '../core/types';
 
 const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
   ({ id, title: id, artist: '', year, role, album: null, cousin: null, others: [], state: '', why: '', question: '', pairing: null, featured: null, ...extra });
@@ -104,5 +104,25 @@ describe('the rail', () => {
     expect(fmtDay('2026-10-21')).toBe('21 Oct 2026');
     expect(fmtDay('2026-01-05')).toBe('5 Jan 2026');
     expect(fmtDay('yesterday')).toBe('yesterday');
+  });
+});
+
+const notes: Note[] = [
+  { id: 'late', t: 50, title: 'Late' },
+  { id: 'quote', t: 20, title: 'A quote', kind: 'literature' },
+  { id: 'early', t: 5, title: 'Early' },
+];
+
+describe('noteWindow', () => {
+  it('starts a little before the note and runs to the next authored note, in time order', () => {
+    expect(noteWindow(notes, 'early', 100)).toEqual([0, 50]);
+    expect(noteWindow(notes, 'early', 100, 2)).toEqual([3, 50]);
+  });
+  it('runs to the end of the track after the last note', () => {
+    expect(noteWindow(notes, 'late', 100)).toEqual([42, 100]);
+  });
+  it('is null for a note that is not there, or a literature note', () => {
+    expect(noteWindow(notes, 'none', 100)).toBeNull();
+    expect(noteWindow(notes, 'quote', 100)).toBeNull();
   });
 });

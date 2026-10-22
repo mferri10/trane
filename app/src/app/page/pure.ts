@@ -1,7 +1,8 @@
 // The page's pure part: the order of the blocks with the era headers between them, which stop a record belongs to,
-// which block is current for a scroll position, and the URL. Tested in pure.spec.ts.
+// which block is current for a scroll position, the URL, and the window one lit note spans on the manifesto's strip.
+// Tested in pure.spec.ts.
 
-import type { Era, Thread, TimelineRecord, Trace } from '../core/types';
+import type { Era, Note, Thread, TimelineRecord, Trace } from '../core/types';
 
 export type PageItem = { kind: 'era'; era: Era; empty: boolean } | { kind: 'stop'; r: TimelineRecord };
 
@@ -75,4 +76,14 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 export function fmtDay(s: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
   return m ? `${+m[3]} ${MONTHS[+m[2] - 1] || m[2]} ${m[1]}` : s;
+}
+
+/** From `lead` seconds before the note (so its marker sits inside the window) to the next authored note, or to the
+ * end of the track. Null when the note is not there. */
+export function noteWindow(notes: Note[], id: string, duration: number, lead = 8): [number, number] | null {
+  const authored = notes.filter((n) => n.kind !== 'literature').sort((p, q) => p.t - q.t);
+  const i = authored.findIndex((n) => n.id === id);
+  if (i < 0) return null;
+  const next = authored[i + 1];
+  return [Math.max(0, authored[i].t - lead), next ? next.t : duration];
 }

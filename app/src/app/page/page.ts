@@ -6,7 +6,7 @@
 // pane stack is `?p=`. `?open=` lists the unfolded record cards (trane-a56): the blocks read it, a
 // toggle on a card pushes an entry with the new list, so back folds the card. The intro essay
 // opens in the pane from one line in the head (op1 A: the essay stays, read from the pane, the head is the
-// manifesto alone). A return scrolls up to the earlier block and pushes its URL (op3 A). The rail (trane-a57) is
+// manifesto alone). Each manifesto section has its picture above the words (trane-a61, `manifesto-pictures.ts`). A return scrolls up to the earlier block and pushes its URL (op3 A). The rail (trane-a57) is
 // the column left of the page on a wide window and one sticky line under the bar below 900 px; the tab bar under
 // the brand switches to the Threads tab.
 
@@ -21,6 +21,7 @@ import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
 import { splitAt } from '../shared/at';
 import { PageService } from './page.service';
+import { LandingPairComponent, LandingStripComponent, LandingThreadComponent, StopsMiniComponent } from './manifesto-pictures';
 import { RailComponent } from './rail';
 import { StopBlockComponent } from './stop-block';
 import { TabsComponent } from './tabs';
@@ -29,7 +30,7 @@ import type { Stop } from '../core/types';
 
 @Component({
   selector: 'app-page',
-  imports: [MdComponent, PanelComponent, RailComponent, StopBlockComponent, TabsComponent],
+  imports: [LandingPairComponent, LandingStripComponent, LandingThreadComponent, MdComponent, PanelComponent, RailComponent, StopBlockComponent, StopsMiniComponent, TabsComponent],
   template: `
     <app-rail tab="stops" [current]="page.current()"/>
     <div class="page">
@@ -39,7 +40,20 @@ import type { Stop } from '../core/types';
           <app-tabs tab="stops"/>
           <app-md class="lead" [text]="v.L.lead"/>
           <div class="sections">
-            @for (s of v.L.panes; track s.id) {<section><h2>{{ s.title }}</h2><app-md class="body" [text]="s.body"/></section>}
+            @for (s of v.L.panes; track s.id) {
+              <section class="pane" [attr.data-section]="s.id">
+                <div class="pic">
+                  @switch (s.id) {
+                    @case ('pairing') {@if (v.L.pairing) {<app-landing-pair [id]="v.L.pairing"/>}}
+                    @case ('strip') {@if (v.L.strip) {<app-landing-strip [s]="v.L.strip"/>}}
+                    @case ('thread') {@if (v.L.thread) {<app-landing-thread [id]="v.L.thread"/>}}
+                    @case ('page') {<app-stops-mini [records]="v.T.records" [eras]="v.T.eras"/>}
+                  }
+                </div>
+                <h2>{{ s.title }}</h2>
+                <app-md class="body" [text]="s.body"/>
+              </section>
+            }
           </div>
           <button type="button" class="intro" data-pane="text:intro">Read the intro →</button>
         </header>
@@ -78,9 +92,12 @@ import type { Stop } from '../core/types';
     .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; }
     .brand span { color: var(--accent); }
     .lead { font-size: 19px; line-height: 1.4; max-width: 60ch; }
-    .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 28px; }
-    .sections h2 { font: 600 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 4px; }
-    .sections .body { font-size: 15px; line-height: 1.45; color: var(--muted); }
+    /* The four sections as the landing's cards (trane-a48): picture, heading, words; two by two, one column on a phone. */
+    .sections { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .pane { display: grid; grid-template-rows: auto auto 1fr; gap: 6px; min-width: 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: var(--shadow); }
+    .pic { min-width: 0; display: grid; align-content: center; overflow: hidden; }
+    .pane h2 { font: 600 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 8px 0 0; color: var(--ink); }
+    .pane .body { font-size: 16px; line-height: 1.45; color: var(--muted); }
     .intro { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     .era { position: sticky; top: calc(var(--bar-h, 0px) + var(--rail-h, 0px)); z-index: 3; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: var(--bg); padding: 14px 0 8px; margin-top: 18px; cursor: pointer; font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
     .era .num { color: var(--muted); margin-right: 10px; }
@@ -90,6 +107,8 @@ import type { Stop } from '../core/types';
       .page { padding: 16px 16px 120px; gap: 16px; }
       .brand { font-size: 36px; }
       .lead { font-size: 17px; }
+      .sections { grid-template-columns: 1fr; gap: 14px; }
+      .pane { padding: 14px; }
     }
     .loading { padding: 80px 16px; text-align: center; color: var(--muted); }
   `,
