@@ -22,7 +22,13 @@ export function syncPanes(p: () => string | undefined): PaneSync {
   // The stack names the URL: every push and pop is an entry.
   effect(() => {
     const s = formatPanes(panel.stack());
-    untracked(() => { if ((p() || '') !== s && s !== written) void router.navigate([], { relativeTo: route, queryParams: { p: s || null }, queryParamsHandling: 'merge' }); });
+    untracked(() => {
+      const u = p() || '';
+      if (u === s || s === written) return;
+      // The URL only differs by entries the codec drops (an old `stop:` or `theory:` pane): replace, not a new entry.
+      const dropped = formatPanes(parsePanes(u.split(',').filter(Boolean))) === s;
+      void router.navigate([], { relativeTo: route, queryParams: { p: s || null }, queryParamsHandling: 'merge', replaceUrl: dropped });
+    });
   });
   return { wrote: (s) => { written = s; } };
 }

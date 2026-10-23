@@ -1,16 +1,17 @@
-// The focus panel's state: a stack of panes, in the URL as `p=theory:kind-of-blue,excerpt:kind-of-blue:evans-sowhat-form`.
+// The focus panel's state: a stack of panes, in the URL as `p=concept:vamp,excerpt:kind-of-blue:evans-sowhat-form`.
 // Only the top pane shows. Back pops one. The page and the Threads tab keep the stack and the `p` query in step; the panel renders the top.
 
 import { Injectable, computed, signal } from '@angular/core';
 import { store } from '../core/util';
 
-export type PaneKind = 'theory' | 'excerpt' | 'concept' | 'text' | 'ask' | 'thread' | 'pair';
+export type PaneKind = 'excerpt' | 'concept' | 'text' | 'ask' | 'thread' | 'pair';
 export interface Pane { kind: PaneKind; id?: string }
 
 /** What a pane is called before its data names it. */
-export const KIND_LABEL: Record<PaneKind, string> = { theory: 'What was written', excerpt: 'Excerpt', concept: 'Concept', text: 'Era', ask: 'Ask more', thread: 'Thread', pair: 'Pairing' };
+export const KIND_LABEL: Record<PaneKind, string> = { excerpt: 'Excerpt', concept: 'Concept', text: 'Era', ask: 'Ask more', thread: 'Thread', pair: 'Pairing' };
 
-const KINDS: PaneKind[] = ['theory', 'excerpt', 'concept', 'text', 'ask', 'thread', 'pair'];
+/** `theory` (the "What was written" pane) is gone since trane-a68: the essay is a fold in the block. Its entries drop. */
+const KINDS: PaneKind[] = ['excerpt', 'concept', 'text', 'ask', 'thread', 'pair'];
 
 /** `kind:id`; the id may hold a colon itself (`excerpt:<album>:<excerpt>`), so only the first one splits. */
 export function parsePane(s: string): Pane | null {

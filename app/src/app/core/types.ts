@@ -308,7 +308,7 @@ export interface ConceptUses {
 
 /** What is on screen, for Ask more. */
 export interface AskContext {
-  route: 'track' | 'album' | 'stop' | 'theory' | 'thread' | 'concept';
+  route: 'track' | 'album' | 'stop' | 'thread' | 'concept';
   album?: string;
   track?: string;
   t?: number;

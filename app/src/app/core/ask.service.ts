@@ -39,14 +39,13 @@ export class AskService {
     return ctx;
   });
 
-  /** The top pane that has a subject (not Ask, not an era): a concept, a thread, a stop's theory, an excerpt's or a pairing's album. */
+  /** The top pane that has a subject (not Ask, not an era): a concept, a thread, an excerpt's or a pairing's album. */
   private pane(query: URLSearchParams): AskContext | null {
     const lib = this.data.lib(), player = this.playing();
     const top = [...parsePanes((query.get('p') || '').split(',').filter(Boolean))].reverse().find((x) => x.kind !== 'ask' && x.kind !== 'text');
     if (!top?.id) return null;
     if (top.kind === 'concept') return { route: 'concept', concept: top.id, player };
     if (top.kind === 'thread') return { route: 'thread', thread: top.id, player };
-    if (top.kind === 'theory') return { route: 'theory', stop: top.id, player };
     if (top.kind === 'excerpt') return { route: 'album', album: top.id.split(':')[0], player };
     if (top.kind === 'pair') { const x = lib?.pairings.find((q) => q.id === top.id); return x?.a ? { route: 'album', album: x.a.album, player } : null; }
     return null;
@@ -89,7 +88,7 @@ export class AskService {
       const a = albumOf(ctx.album);
       return a ? [`How was ${a.title} received when it came out?`, `What did the musicians say about ${a.title}?`] : [];
     }
-    if (ctx.route === 'stop' || ctx.route === 'theory') {
+    if (ctx.route === 'stop') {
       const a = lib.albums.find((x) => x.record === ctx.stop);
       const name = a ? a.title : 'this record';
       return [`Why does ${name} matter?`, `What do the two records of this stop share?`];

@@ -61,10 +61,10 @@ import type { Stop } from '../core/types';
         @for (it of items(); track it.kind === 'era' ? 'era:' + it.era.id : it.r.id) {
           @if (it.kind === 'era') {
             <button type="button" class="era" [class.empty]="it.empty" [attr.data-pane]="'text:' + it.era.id">
-              <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> {{ it.era.title }}@if (it.empty) { <span class="muted">· no stop yet</span>}
+              <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> <span class="t">{{ it.era.title }}@if (it.empty) { <span class="muted">· no stop yet</span>}</span><span class="cta"><span class="long">Read the era</span><span class="short">Read</span> →</span>
             </button>
           } @else {
-            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()"/>
+            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()" [written]="writtenOpen().has(it.r.id)"/>
           }
         }
       } @else if (load.error(); as err) {
@@ -103,7 +103,13 @@ import type { Stop } from '../core/types';
     .fold { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     .intro { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     .era { position: sticky; top: calc(var(--bar-h, 0px) + var(--rail-h, 0px)); z-index: 3; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: var(--bg); padding: 14px 0 8px; margin-top: 18px; cursor: pointer; font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
-    .era .num { color: var(--muted); margin-right: 10px; }
+    .era { display: flex; align-items: baseline; gap: 10px; }
+    .era .num { color: var(--muted); flex: none; }
+    .era .t { flex: 1; min-width: 0; }
+    /* The header opens the era's essay in the pane: the CTA says so (trane-a68). */
+    .era .cta { flex: none; color: var(--accent); font-size: 12px; }
+    .era .short { display: none; }
+    .era:hover .cta { text-decoration: underline; }
     .era.empty { color: var(--muted); }
     @media (max-width: 679px) {
       :host, :host(.panel-open) { grid-template-columns: minmax(0, 1fr) 0; }
@@ -112,6 +118,8 @@ import type { Stop } from '../core/types';
       .lead { font-size: 17px; }
       .sections { grid-template-columns: 1fr; gap: 14px; }
       .pane { padding: 14px; }
+      .era .long { display: none; }
+      .era .short { display: inline; }
     }
     .loading { padding: 80px 16px; text-align: center; color: var(--muted); }
   `,
@@ -149,6 +157,9 @@ export class PageComponent {
   readonly heard = this.trace.heard;
   /** The manifesto's four sections: folded until a tap opens them (trane-a67). */
   readonly manifesto = signal(false);
+  /** Stops whose "What was written" fold an old link opened: `?p=theory:<id>` named the pane that is now the fold
+   *  (trane-a68). The entry drops from the URL; the fold stays open. */
+  readonly writtenOpen = signal<ReadonlySet<string>>(new Set());
 
   /** The stops this page wrote to the URL itself (null: the head), still in flight: the URL effect does not scroll to
    * them. A fast scroll writes several before the router answers the first; the last one wins and clears the rest. */
@@ -174,9 +185,18 @@ export class PageComponent {
       const w = this.page.wanted();
       untracked(() => { if (w && this.v()) this.go(w.id); });
     });
-    // An old `?open=` (a bookmark, an old pane link): the unfold is gone, the parameter drops, the entry is replaced.
+    // Old links: an `?open=` (the unfold of trane-a56) and a `theory:<id>` pane (the "What was written" pane before
+    // trane-a68). The unfold is gone; a theory pane opens that stop's fold. Both drop from the URL in one replaced entry,
+    // so the two old parameters never race each other.
     effect(() => {
-      if (this.open()) void this.router.navigate([], { relativeTo: this.route, queryParams: { open: null }, queryParamsHandling: 'merge', replaceUrl: true });
+      const open = this.open(), p = this.p() || '';
+      const panes = p.split(',').filter(Boolean), ids = panes.filter((x) => x.startsWith('theory:')).map((x) => x.slice(7));
+      if (!open && !ids.length) return;
+      untracked(() => {
+        if (ids.length) this.writtenOpen.update((s) => new Set([...s, ...ids]));
+        const rest = panes.filter((x) => !x.startsWith('theory:')).join(',');
+        void this.router.navigate([], { relativeTo: this.route, queryParams: { open: null, p: rest || null }, queryParamsHandling: 'merge', replaceUrl: true });
+      });
     });
     effect(() => {
       const id = this.page.current(), v = this.v();

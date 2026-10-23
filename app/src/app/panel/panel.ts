@@ -9,12 +9,11 @@ import { ExcerptPaneComponent } from './excerpt-pane';
 import { PairPaneComponent } from './pair-pane';
 import { KIND_LABEL, Pane, PanelService, formatPane } from './panel.service';
 import { TextPaneComponent } from './text-pane';
-import { TheoryPaneComponent } from './theory-pane';
 import { ThreadPaneComponent } from './thread-pane';
 
 @Component({
   selector: 'app-panel',
-  imports: [TheoryPaneComponent, ExcerptPaneComponent, ConceptPaneComponent, TextPaneComponent, AskPaneComponent, ThreadPaneComponent, PairPaneComponent],
+  imports: [ExcerptPaneComponent, ConceptPaneComponent, TextPaneComponent, AskPaneComponent, ThreadPaneComponent, PairPaneComponent],
   template: `@if (panel.top(); as top) {
     <div class="grip" (pointerdown)="grab($event)" (pointermove)="drag($event)" (pointerup)="release($event)" (pointercancel)="release($event)" aria-hidden="true"><i></i></div>
     <div class="head">
@@ -23,7 +22,6 @@ import { ThreadPaneComponent } from './thread-pane';
     </div>
     <div class="body" #body (scroll)="keep()" (wheel)="settle()" (touchstart)="settle()" (pointerdown)="settle()" (keydown)="settle()">
       @switch (top.kind) {
-        @case ('theory') {<app-theory-pane [id]="top.id || ''"/>}
         @case ('excerpt') {<app-excerpt-pane [id]="top.id || ''"/>}
         @case ('concept') {<app-concept-pane [id]="top.id || ''"/>}
         @case ('text') {<app-text-pane [id]="top.id || ''"/>}
