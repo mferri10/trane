@@ -71,7 +71,7 @@ The listener is one person: not a musicologist, not a player. The app teaches th
 
 *Sources:* Scott DeVeaux, "Constructing the Jazz Tradition" (1991). Paul Berliner, *Thinking in Jazz* (1994).
 
-- Each stop says why its record is here and what it leaves out.
+- Each stop records why its record is here and what it leaves out (`canon`). The block does not show that line since trane-a67: Marco found it repeated the question, the relation and the cards.
 - Jazz is also a musicians' oral tradition. In this app it reads: listen, compare, return.
 
 ## 10. No teleology

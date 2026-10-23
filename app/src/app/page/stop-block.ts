@@ -1,10 +1,10 @@
 // One stop as a block of the page (docs/ux-map.md, "The block"). It reads top to bottom: the question and its two
-// clips; the classic card and the cousin card as two columns (one on a narrow column), the gap line and the relation
-// under both, "Also hear"; the further answers as small cards; "What was written →" (the theory pane) and the "Also asked" chips; "Heard before",
-// each a return that scrolls the page up to the earlier block (op3 A); "On threads", each a link to the Threads tab
-// at that thread; the canon line, "Find more", the sources. Nothing is locked. An empty field hides its
-// section. The data comes down from the page: the block never fetches.
-
+// clips; "The two records", the relation, right under them (trane-a67); the classic card and the cousin card as two
+// columns (one on a narrow column), the gap line under both; "Also hear"; the further answers as small cards; "What
+// was written →" (the theory pane) and the "Also asked" chips; "Heard before", each a return that scrolls the page up
+// to the earlier block (op3 A); "On threads", each a link to the Threads tab at that thread; "Find more" and the
+// sources, both folded (trane-a67; the canon line is not shown). Nothing is locked. An empty field hides its section.
+// The data comes down from the page: the block never fetches.
 import { Component, computed, inject, input } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { PlayerService, type PlayReq } from '../core/player.service';
@@ -32,6 +32,7 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
         </div>
       } @else if (v().classic.question && !v().classic.album) {<p class="muted">{{ offDrive(v().classic) }} The clips cannot play.</p>}
     </section>
+    @if (v().cousin?.relation; as rel) {<section class="rel"><h4 class="caps">The two records</h4><app-md [text]="rel"/></section>}
 
     <div class="two" [class.alone]="!v().cousin">
       <app-stop-card class="a" [r]="v().classic" [v]="v()" label="Classic" [heard]="heard()"/>
@@ -40,7 +41,6 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
         <app-stop-card class="b" [r]="c" [v]="v()" label="Avant cousin" [heard]="heard()"/>
       } @else {<p class="muted b">No avant cousin chosen yet.</p>}
     </div>
-    @if (v().cousin?.relation; as rel) {<h4 class="caps">The two records</h4><app-md [text]="rel"/>}
     @if (also().length) {
       <h4 class="caps">Also hear</h4>
       <ul class="also">@for (h of also(); track h.id) {<li><b>{{ h.title }}</b> <span class="muted">{{ h.artist }} · <span class="num">{{ h.year }}</span></span>@if (h.why) {<app-md [text]="h.why"/>}</li>}</ul>
@@ -67,13 +67,13 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
 
     @if (threads().length) {
       <div class="h2">On threads</div>
-      <ul class="tl-links threads">@for (t of threads(); track t.id) {<li><a class="link" [href]="'#/threads/' + t.id">{{ t.title }}</a> <span class="muted">{{ t.clips.length }} clips</span></li>}</ul>
+      <ul class="tl-links threads">@for (t of threads(); track t.id) {<li><a class="link" [href]="'#/threads/' + t.id">{{ t.title }}</a><span class="muted"> · {{ t.clips.length }} clips</span></li>}</ul>
     }
 
-    @if (v().classic.canon) {<app-md class="canon" [text]="v().classic.canon"/>}
     @if (links().length) {
-      <div class="h2">Find more</div>
-      <ul class="tl-links">@for (l of links(); track $index) {<li><a [href]="l.url" target="_blank" rel="noopener">{{ l.label }} ↗</a> <span class="muted">· {{ l.rec }}@if (l.kind) { · {{ l.kind }}}</span></li>}</ul>
+      <details class="more"><summary class="caps">Find more</summary>
+        <ul class="tl-links">@for (l of links(); track $index) {<li><a [href]="l.url" target="_blank" rel="noopener">{{ l.label }} ↗</a><span class="muted"> · {{ l.rec }}@if (l.kind) { · {{ l.kind }}}</span></li>}</ul>
+      </details>
     }
     @if (refs().length) {
       <details class="refs"><summary class="caps">Sources</summary>
@@ -104,6 +104,9 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
     .link { border: 0; background: none; padding: 0; cursor: pointer; font: 600 17px "Newsreader", serif; color: var(--accent); text-align: left; }
     .tl-links a { color: var(--accent); }
     .h2 { margin-top: 36px; }
+    /* "Find more" folds like the sources; its summary reads as a section heading (trane-a67). */
+    .more { margin-top: 36px; }
+    .more summary { cursor: pointer; font: 600 14px "Oswald", sans-serif; letter-spacing: .16em; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 6px; }
     @container (max-width: 719px) {
       .two { grid-template-columns: 1fr; grid-template-areas: "a" "g" "b"; }
       .q-clips { grid-template-columns: 1fr; }

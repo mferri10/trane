@@ -10,7 +10,7 @@
 // the column left of the page on a wide window and one sticky line under the bar below 900 px; the tab bar under
 // the brand switches to the Threads tab.
 
-import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, resource, untracked } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, resource, signal, untracked } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from '../core/data.service';
@@ -39,7 +39,8 @@ import type { Stop } from '../core/types';
           <div class="brand">Tra<span>ne</span></div>
           <app-tabs tab="stops"/>
           <app-md class="lead" [text]="v.L.lead"/>
-          <div class="sections">
+          <button type="button" class="fold" [attr.aria-expanded]="manifesto()" (click)="manifesto.set(!manifesto())">The manifesto <span class="caret">{{ manifesto() ? '▴' : '▾' }}</span></button>
+          @if (manifesto()) {<div class="sections">
             @for (s of v.L.panes; track s.id) {
               <section class="pane" [attr.data-section]="s.id">
                 <div class="pic">
@@ -54,7 +55,7 @@ import type { Stop } from '../core/types';
                 <app-md class="body" [text]="s.body"/>
               </section>
             }
-          </div>
+          </div>}
           <button type="button" class="intro" data-pane="text:intro">Read the intro →</button>
         </header>
         @for (it of items(); track it.kind === 'era' ? 'era:' + it.era.id : it.r.id) {
@@ -98,6 +99,8 @@ import type { Stop } from '../core/types';
     .pic { min-width: 0; display: grid; align-content: center; overflow: hidden; }
     .pane h2 { font: 600 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 8px 0 0; color: var(--ink); }
     .pane .body { font-size: 16px; line-height: 1.45; color: var(--muted); }
+    /* The manifesto's four sections are folded by default (trane-a67); the lead stays. */
+    .fold { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     .intro { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     .era { position: sticky; top: calc(var(--bar-h, 0px) + var(--rail-h, 0px)); z-index: 3; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: var(--bg); padding: 14px 0 8px; margin-top: 18px; cursor: pointer; font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
     .era .num { color: var(--muted); margin-right: 10px; }
@@ -144,6 +147,8 @@ export class PageComponent {
   readonly byId = computed(() => new Map((this.v()?.T.records || []).map((r) => [r.id, r])));
   // The trace: the shared service reloads it after every full track heard, so the marks follow the listening.
   readonly heard = this.trace.heard;
+  /** The manifesto's four sections: folded until a tap opens them (trane-a67). */
+  readonly manifesto = signal(false);
 
   /** The stops this page wrote to the URL itself (null: the head), still in flight: the URL effect does not scroll to
    * them. A fast scroll writes several before the router answers the first; the last one wins and clears the rest. */

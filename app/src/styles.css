@@ -74,7 +74,6 @@ button { font: inherit; color: inherit; }
 .md .notes .caps { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
 .md .notes ol { margin: 0; padding-left: 1.4em; }
 .md.intro { margin-top: 18px; }
-.md.canon { margin: 36px 0 0; padding: 12px 14px; border-left: 3px solid var(--faint); font-style: italic; }
 
 /* time link: a moment in a text, played in place; the arrow opens the track view there */
 .at-play { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -130,7 +129,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .lit-src { display: inline-block; font-size: 14px; padding: 6px 0; color: var(--accent); }
 
 /* ---------- a track section of the album page (views/track-section.ts) ---------- */
-.player { position: sticky; top: calc(var(--bar-h, 0px) + var(--rail-h, 0px)); z-index: 5; background: var(--bg); padding: 4px 0 10px; border-bottom: 1px solid var(--rule); }
+/* Not sticky: the album page holds one head per track, and sticky heads stacked over each other (trane-a67). */
+.player { padding: 4px 0 10px; border-bottom: 1px solid var(--rule); }
 .player-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .player-title .n { color: var(--faint); margin-right: 12px; }
 .track-sec.playing .player-title h2 { color: var(--accent); }
