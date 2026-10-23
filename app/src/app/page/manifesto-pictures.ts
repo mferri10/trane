@@ -140,7 +140,7 @@ export class LandingStripComponent {
   selector: 'app-landing-thread',
   imports: [IconComponent, CoverDirective],
   template: `@if (th(); as th) {
-    <div class="row" [class.many]="clips().length > 6">
+    <div class="row" [class.many]="clips().length > 6"><div class="track">
       @for (m of clips(); track $index; let i = $index) {
         <button type="button" class="clip" [class.on]="on(i)" [class.lit]="active() === i" (click)="toggle(i)" [attr.aria-label]="'Play the thread from ' + (m.c.label || m.album?.title)">
           @if (m.record) {<img class="cover" [appCover]="m.record" [size]="56" alt="" loading="lazy">} @else {<span class="cover"></span>}
@@ -148,13 +148,16 @@ export class LandingStripComponent {
           <span class="year num">{{ m.album?.year || '' }}</span>
         </button>
       }
-    </div>
+    </div></div>
     <div class="line"><b>{{ th.title }}</b> · {{ current() }}</div>
   }`,
   styles: `
-    :host { display: block; }
-    .row { position: relative; display: flex; gap: 8px; justify-content: space-between; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
-    .row::before { content: ""; position: absolute; left: 24px; right: 24px; top: 29px; height: 2px; background: var(--accent); opacity: .55; }
+    /* A grid item in .pic: min-width 0 holds it to the card, so a long row scrolls instead of clipping. */
+    :host { display: block; min-width: 0; }
+    .row { overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+    /* The track spans the scrolled width, so the line runs under every clip. */
+    .track { position: relative; display: flex; gap: 8px; justify-content: space-between; width: max-content; min-width: 100%; }
+    .track::before { content: ""; position: absolute; left: 24px; right: 24px; top: 29px; height: 2px; background: var(--accent); opacity: .55; }
     .clip { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; padding: 0; cursor: pointer; width: 56px; }
     .cover { width: 56px; height: 56px; border-radius: 3px; object-fit: cover; background: var(--rule); display: block; border: 1px solid var(--rule); box-shadow: var(--shadow); }
     .lit .cover, .on .cover { outline: 2px solid var(--accent); outline-offset: 1px; }
