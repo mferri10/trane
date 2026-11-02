@@ -85,7 +85,9 @@ def test_edit_saves_only_editable_fields(client):
     )
     assert r.status_code == 200
     saved = {"t": 4.5, "start": 1.0, "anchor": 2.0, "beatsPerBar": 3.0}
-    assert r.json() == {"ok": True, "saved": saved}
+    body = r.json()
+    assert body["ok"] is True and body["saved"] == saved
+    assert body["v"] == server.version()
     assert json.loads(content.OVERRIDES.read_text()) == {"alpha/side-one/early": saved}
 
 

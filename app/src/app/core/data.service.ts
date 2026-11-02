@@ -1,7 +1,7 @@
 // The content bundle (`/content/*.json`) and the live API (analysis, evidence, trace), cached for the app's life. Edit saves.
 
 import { Injectable, signal } from '@angular/core';
-import { getJSON, key } from './util';
+import { contentUrl, getJSON, key, setBundleV } from './util';
 import type { Album, Analysis, Concept, ConceptUses, CoverWidth, Evidence, Landing, Library, Stop, TextPane, Timeline, Trace } from './types';
 
 @Injectable({ providedIn: 'root' })
@@ -19,7 +19,7 @@ export class DataService {
   private readonly landings = new Map<string, Promise<Landing>>();
 
   async loadLibrary(): Promise<Library> {
-    if (!this.lib()) this.lib.set(await getJSON<Library>('/content/library.json'));
+    if (!this.lib()) this.lib.set(await getJSON<Library>(contentUrl('library.json')));
     return this.lib()!;
   }
 
@@ -28,26 +28,26 @@ export class DataService {
 
   /** The timeline: every record and era, one line each. */
   timeline(): Promise<Timeline> {
-    return this.cached(this.index, 'timeline', async () => { const T = await getJSON<Timeline>('/content/timeline.json'); this.tl.set(T); return T; });
+    return this.cached(this.index, 'timeline', async () => { const T = await getJSON<Timeline>(contentUrl('timeline.json')); this.tl.set(T); return T; });
   }
 
   /** One stop in full: the classic, its cousin, its further answers, the pairing, the albums' tracks, the sources. */
   stop(id: string): Promise<Stop> {
-    return this.cached(this.stops, id, () => getJSON<Stop>(`/content/stop/${id}.json`));
+    return this.cached(this.stops, id, () => getJSON<Stop>(contentUrl(`stop/${id}.json`)));
   }
 
   album(id: string): Promise<Album> {
-    return this.cached(this.albums, id, () => getJSON<Album>(`/content/record/${id}.json`));
+    return this.cached(this.albums, id, () => getJSON<Album>(contentUrl(`record/${id}.json`)));
   }
 
   /** The landing's text and the ids its pictures use. */
   landing(): Promise<Landing> {
-    return this.cached(this.landings, 'landing', () => getJSON<Landing>('/content/landing.json'));
+    return this.cached(this.landings, 'landing', () => getJSON<Landing>(contentUrl('landing.json')));
   }
 
   /** The intro or an era in full. */
   text(id: string): Promise<TextPane> {
-    return this.cached(this.texts, id, () => getJSON<TextPane>(`/content/text/${id}.json`));
+    return this.cached(this.texts, id, () => getJSON<TextPane>(contentUrl(`text/${id}.json`)));
   }
 
   analysis(albumId: string, trackId: string): Promise<Analysis> {
@@ -62,7 +62,7 @@ export class DataService {
 
   /** A concept with every note and excerpt that names it. */
   conceptUses(id: string): Promise<ConceptUses> {
-    return this.cached(this.uses, id, () => getJSON<ConceptUses>(`/content/concept/${id}.json`));
+    return this.cached(this.uses, id, () => getJSON<ConceptUses>(contentUrl(`concept/${id}.json`)));
   }
 
   concept(id: string | null | undefined): Concept | null {
@@ -91,9 +91,10 @@ export class DataService {
     clearTimeout(this.pending.get(itemId));
     return new Promise((resolve) => {
       this.pending.set(itemId, setTimeout(async () => {
+        // The edit rebuilt the bundle: its new version keeps the next reads off the old cached files.
         await fetch(`/api/edit/${albumId}/${trackId}/${itemId}`, {
           method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(fields),
-        }).catch(() => null);
+        }).then((r) => r.json()).then((j) => setBundleV(j?.v)).catch(() => null);
         this.albums.delete(albumId);
         this.stops.clear();
         resolve();

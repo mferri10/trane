@@ -6,9 +6,9 @@ It shows annotations in time with the music. The phone is the primary screen.
 ## Runtime
 
 - One Python process serves everything. It is a Starlette app run by uvicorn.
-- A systemd user service (`trane.service`) runs it from this checkout. The checkout is production.
-- The default port is 7070. The tailnet URL is `http://jellyfin:7070`.
-- There is no database and no container. The only build is the Angular app's (`cd app && npm run build`).
+- Production is a VPS in Europe: Hetzner Cloud, Nuremberg, Debian. Caddy in front of it serves `https://trane.marco-ferri.me`. See The cloud host.
+- Jellyfin, at home, keeps a second copy: the systemd user service `trane.service` runs this checkout on port 7070, on the tailnet at `http://jellyfin:7070`, with the login off. Demucs and the analysis run there only.
+- The one database is `data/users.sqlite`: the users and their sessions (The login). There is no container. The only build is the Angular app's (`cd app && npm run build`).
 
 Environment variables:
 
@@ -18,6 +18,10 @@ Environment variables:
 | `TRANE_HOST` | `0.0.0.0` | Listen address |
 | `TRANE_MUSIC` | `/mnt/media1/Music` | Root of the music library (read only) |
 | `TRANE_ASK_MODEL` | `deepseek/deepseek-v4.1-flash` | The OpenRouter model behind Ask more |
+| `TRANE_AUTH` | `1` | `0` turns the login off (the home service) |
+| `TRANE_USERS` | `data/users.sqlite` | The users database |
+| `TRANE_URL` | `http://localhost:7070` | The public base URL; the invite links start with it |
+| `TRANE_SHELF` | unset | A file of folder names, one a line: the home library's shelf, on a host that holds only the annotated albums |
 
 ## Components
 
@@ -25,6 +29,11 @@ Environment variables:
 |---|---|
 | `trane/server.py` | HTTP routes: JSON API, audio streaming, the app shell. Content handlers run in the threadpool; JSON goes out gzipped. See Request path |
 | `trane/content.py` | Loads the YAML content through one mtime-stamped cache. Merges browser edits from `data/overrides.json` |
+| `trane/users.py` | The users, sessions and invites in `data/users.sqlite`; scrypt hashes; the login rate limit; the CLI. See The login |
+| `trane/login.py` | The gate in front of every route, the login page, `/logout`, `/api/me`. See The login |
+| `deploy/` | The cloud host: `provision.sh` (a fresh Debian to a running host), `Caddyfile`, `trane.service`. See The cloud host |
+| `scripts/push-cloud.sh`, `scripts/pull-cloud.sh` | Jellyfin → host: code, app, bundle, data, audio. Host → jellyfin: `data/overrides.json` |
+| `data/users.sqlite` | The users and sessions. Mode 600. Lives on the host only. Git ignores it |
 | `trane/analyze.py` | Packs the evidence stages `beats` and `curves` into the analysis JSON the browser draws. One file per track |
 | `trane/evidence/` | The evidence stages, their cache and the batch CLI. See Evidence |
 | `trane/listen.py` | The text digest and picture sheets the model reads before it writes a note. See Evidence |
@@ -151,16 +160,22 @@ The cover step is incremental and never touches the network: it reads only `data
 
 The server keeps the bundle current without the check (`build.ensure()`, called at startup and before every `/content/` read): when the content stamp or the covers stamp moved it rebuilds everything; when only the overrides stamp moved (an Edit-mode save) it rewrites the record and stop files in place; when nothing moved it does nothing (one stat per content file, about a millisecond). A YAML edit therefore still shows on the next request, with no restart and no manual build. The deploy still runs `trane.build` after a merge, so a red check is seen before the restart.
 
-The bundle is served at `/content/<path>`. A JSON file goes with `Cache-Control: no-cache`, an ETag and `Vary: Accept-Encoding`; the server sends the `.br` twin when the client accepts `br`, else the `.gz`, else the plain file, each with its own ETag; a browser revalidates every read and gets a 304 when the file did not change. The twins are never addressed by name (404). A cover goes as `image/webp` with `Cache-Control: max-age=31536000, immutable`: its name carries the hash, so it never changes.
+The bundle has a version: the first 12 hex of a SHA-1 over the three stamps of the manifest (`server.version()`). It moves on every rebuild, an Edit-mode save's too. The server writes it into the shell (Request path, Round trips), the app adds it to every bundle URL as `?v=<version>`, and `POST /api/edit` answers the new one.
+
+The bundle is served at `/content/<path>`. Asked with the current `?v=`, a JSON file is immutable for a year: a warm load reads it from the browser cache with no request. Without `v`, or with an old one, a JSON file goes with `Cache-Control: no-cache`, an ETag and `Vary: Accept-Encoding`; the server sends the `.br` twin when the client accepts `br`, else the `.gz`, else the plain file, each with its own ETag; a browser revalidates every read and gets a 304 when the file did not change. The twins are never addressed by name (404). A cover goes as `image/webp` with `Cache-Control: max-age=31536000, immutable`: its name carries the hash, so it never changes.
 
 ## HTTP routes
 
 | Route | Response |
 |---|---|
-| `GET /content/{path}` | One file of the bundle (above), after `build.ensure()`. A `.json`: `application/json`, `Cache-Control: no-cache`, ETag, `Vary: Accept-Encoding`, sent as its `.br` or `.gz` twin with `Content-Encoding` when the client accepts it; 304 on a matching `If-None-Match`. A `.webp` cover: `image/webp`, `Cache-Control: max-age=31536000, immutable`. 404 for a missing file, a path outside the bundle, a twin by name or any other suffix |
-| `GET /api/analysis/{album}/{track}` | Analysis JSON. 404 when the track is not analyzed |
-| `GET /api/evidence/{album}/{track}` | Slim evidence: `lanes` (`step`, `source`, one 0..1 list per `horn`, `piano`, `bass`, `drums`), `beats` (`beats`, `downbeats`, `tempo`, `meter`, `source`), `truth` (`chorusStarts`, `sections`) for a dataset-covered track, and `notes`, the solo lane: `items` (`[t, dur, pitch, dataset]`, sorted; `dataset` is 1 for a hand-transcribed note, 0 for a machine note), `solos` (`start`, `end`, `performer`, `instrument` of each transcribed solo) and `machine` (the machine source, or null). Dataset notes fill the transcribed solos; machine notes fill the rest. A missing stage is `null`. 404 when no lanes or beats exist |
-| `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item, then rewrites the bundle's record and stop files |
+| `GET /login` | The login page, plain HTML from the server (no app bundle). `?invite=<token>` shows the set-password form; 410 for an unknown, used or expired invite |
+| `POST /login` | Form fields `name`, `password`, `next`: a session cookie and 303 to `/` plus `next` (only a `#/…` hash). Or `invite`, `password`, `password2`: sets the password, ends the user's other sessions, logs in. 401 wrong name or password, 429 locked address, 400 short or unequal passwords |
+| `GET /logout` | Ends the session, clears the cookie, 303 to `/login` |
+| `GET /api/me` | `{auth, name}`: whether the login is on, and who is logged in |
+| `GET /content/{path}` | One file of the bundle (above), after `build.ensure()`. A `.json`: `application/json`, `Cache-Control: no-cache` (immutable with the current `?v=`), ETag, `Vary: Accept-Encoding`, sent as its `.br` or `.gz` twin with `Content-Encoding` when the client accepts it; 304 on a matching `If-None-Match`. A `.webp` cover: `image/webp`, `Cache-Control: max-age=31536000, immutable`. 404 for a missing file, a path outside the bundle, a twin by name or any other suffix |
+| `GET /api/analysis/{album}/{track}` | Analysis JSON, `Cache-Control: max-age=3600`. 404 when the track is not analyzed |
+| `GET /api/evidence/{album}/{track}` | Slim evidence: `lanes` (`step`, `source`, one 0..1 list per `horn`, `piano`, `bass`, `drums`), `beats` (`beats`, `downbeats`, `tempo`, `meter`, `source`), `truth` (`chorusStarts`, `sections`) for a dataset-covered track, and `notes`, the solo lane: `items` (`[t, dur, pitch, dataset]`, sorted; `dataset` is 1 for a hand-transcribed note, 0 for a machine note), `solos` (`start`, `end`, `performer`, `instrument` of each transcribed solo) and `machine` (the machine source, or null). Dataset notes fill the transcribed solos; machine notes fill the rest. A missing stage is `null`. `Cache-Control: max-age=3600`, an ETag from the stage files' mtimes, 304 on a match. 404 when no lanes or beats exist |
+| `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item, then rewrites the bundle's record and stop files. Answers `{ok, saved, v}`: `v` is the bundle's new version |
 | `GET /api/owned` | Folder names in the music library |
 | `POST /api/heard/{album}/{track}` | Marks the track and the album's record as heard today. Each keeps its first date. 404 for an unknown album or track |
 | `POST /api/heard/{album}` | Marks the album's record only. An older page still posts it. 404 when no record points to the album |
@@ -170,9 +185,9 @@ The bundle is served at `/content/<path>`. A JSON file goes with `Cache-Control:
 | `POST /api/ask` | Starts an Ask run for `{question, context}`. Returns `{run}`. 400 for an empty or too long question, 503 without the index. See `docs/ask.md` |
 | `GET /api/ask/{run}` | Server-sent events: the run's steps, then the answer or the error, then `event: end`. 404 for an unknown run |
 | `GET /downloads` | 301 to `/#/` |
-| any other path | A file of the build (`app/dist/browser/<path>`) when one exists, else `index.html` with `Cache-Control: no-cache`, so the hash router gets every route and a new build is picked up on the next load. 503 with a one-line message when the build is missing |
+| any other path | A file of the build (`app/dist/browser/<path>`) when one exists, else `index.html` with the bundle version and the preload script in its head (Request path, Round trips), `Cache-Control: no-cache` and an ETag, so the hash router gets every route and a new build is picked up on the next load. 503 with a one-line message when the build is missing |
 
-The edit endpoint has no authentication. Access control is the tailnet. The old read API (`/api/library`, `/api/timeline`, `/api/album`, `/api/concept`) is gone: its payloads are bundle files. An unknown `/api/…` path falls through to the app shell.
+Every route but `/login`, `/logout` and the fonts under `/media/*.woff2` needs a session (The login). Without one, `/api/*`, `/content/*` and `/audio/*` answer 401 `{"error": "login"}` and every other path answers 303 to `/login`. The old read API (`/api/library`, `/api/timeline`, `/api/album`, `/api/concept`) is gone: its payloads are bundle files. An unknown `/api/…` path falls through to the app shell.
 
 ## Request path
 
@@ -186,7 +201,16 @@ Four facts decide how fast a request answers.
 
 **Compression.** The bundle's JSON is precompressed at build time (Content bundle, above): a `/content/` read sends the `.br` or `.gz` file with a Content-Length. `GZipMiddleware(minimum_size=1024, compresslevel=6)` still wraps the app for the live API and the app build; it leaves a response that already carries `Content-Encoding` alone. Starlette skips audio, images and the Ask event stream by content type. The library is 71 KB raw and 22 KB as brotli.
 
-**Caching.** `index.html` and the bundle's JSON: `no-cache` with an ETag, so an edit or a new build shows on the next load. Everything whose name carries a hash never changes and is cached for a year (`max-age=31536000, immutable`): the app build's `main-*.js`, `styles-*.css` and `media/*` (the fonts), and the bundle's covers. The favicon has no hash and is revalidated.
+**Round trips.** On a long link the wait is round trips, not bytes: Brazil and China are 150 to 250 ms from the host. A request that waits on another adds a full round trip. Before trane-a75 the page read in five steps: the shell, `main.js`, `library.json`, then `timeline.json` and `landing.json`, then the twelve stop files. Now the shell carries a small script that reads the hash and adds `<link rel="preload" as="fetch" crossorigin>` for the route's first reads, with the bundle version: `library.json` always; `record/<id>.json` on `#/album/<id>`; `timeline.json`, `landing.json` and every stop file on `#/` and `#/stops…`; `timeline.json` and `landing.json` on `#/threads…`. They start beside `main.js`, and the app's own `fetch` of the same URL takes the preloaded answer. A warm load asks for the shell only (a 304) and reads the rest from the cache. The album page still waits on `main.js` before the track's analysis and evidence: they need the record's track ids.
+
+Measured with Chrome's latency set to 200 ms a request (1 MB/s), desktop, trane-a75, the live home service (before) and a worktree server (after):
+
+| Route | cold before → after ms | warm before → after ms |
+|---|---|---|
+| `#/` (twelve blocks visible) | 2112 → 1231 | 1584 → 355 |
+| `#/album/kind-of-blue` (a track section visible) | 1570 → 1119 | 1085 → 303 |
+
+**Caching.** `index.html`: `no-cache` with an ETag. The bundle's JSON: immutable under the current `?v=`, else `no-cache` with an ETag, so an edit or a new build shows on the next load. A track's analysis and evidence: `max-age=3600`. Everything whose name carries a hash never changes and is cached for a year (`max-age=31536000, immutable`): the app build's `main-*.js`, `styles-*.css` and `media/*` (the fonts), and the bundle's covers. The favicon has no hash and is revalidated.
 
 `scripts/perf.mjs` measures a running server: `node scripts/perf.mjs [base-url] [--api-only] [--no-throttle]` (Playwright from the npx cache, see the deploy notes). It prints the warm latency, the bytes on the wire and the encoding of every bundle and API call, four sets of parallel calls with their wire bytes, the app's routes on a Pixel 7 with a cold cache and the network throttled to 4 Mbit/s and 60 ms (bytes as the browser counted them), the desktop page cold with its covers, and the seek latency.
 
@@ -506,8 +530,31 @@ Reading never happens inside a block (`docs/ux-map.md`, "The split pane"). `Pane
 - `ask`: `AskComponent` with the context from `AskService.screen()`: on the page, the top pane with a subject (concept, thread, an excerpt's or a pairing's album), else the block in view (`PageService.current`); on the Threads tab, else the open thread; on the album page, else the track in view or the album. The server receives the same routes as before; no server change.
 - `SheetService` routes `openConcept` and `openAsk` to the panel on every route; the bottom sheet is gone (trane-a64).
 
+## The cloud host
+
+One VPS: Hetzner Cloud CX-class, Nuremberg, Debian, reached by its public IP at `trane.marco-ferri.me`. The DNS record is a plain A record at Cloudflare, not proxied: no Cloudflare and no Tailscale sit in the path, because both are unreliable from mainland China. `deploy/provision.sh <domain>` turns a fresh Debian into the host: Caddy, `uv`, the `trane` user, the systemd unit, SSH by key only, and a firewall that opens 22, 80 and 443 (TCP, and UDP for HTTP/3). It runs again without harm.
+
+- Caddy (`deploy/Caddyfile`) gets the certificate from Let's Encrypt, speaks HTTP/2 and HTTP/3, compresses, sends HSTS, and proxies to `127.0.0.1:7070` with no buffering (the Ask stream).
+- `trane.service` (`deploy/trane.service`) runs `uv run --frozen --no-dev python -m trane.server` as `trane` from `/srv/trane/app`, on loopback, with `TRANE_MUSIC=/srv/trane/music` and `TRANE_SHELF=/srv/trane/app/data/shelf.txt`. `/etc/default/trane` holds `TRANE_URL`. The `trane` user may restart it and read its journal through sudo, nothing else.
+- `/srv/trane/app/.env` (mode 600) holds `OPENROUTER_API_KEY` only. The host never fetches sources: the Oxylabs keys stay home.
+
+What lives where. Jellyfin holds the truth for the code, the content, the audio, the evidence (with the Demucs stems), the analysis, the sources and the Ask index. `scripts/push-cloud.sh` copies them over with `rsync`: the code, the content, the built app and `deploy/`; `data/build`, `data/analysis`, `data/covers`, `data/sources`, `data/ask/index.sqlite`; only the JSON of `data/evidence` (31 MB of 2.3 GB: the server reads no stem); the shelf (`ls` of the music root) as `data/shelf.txt`; and the MP3s of the tracks in `content/albums/*.yaml` (149, 2.7 GB) under `/srv/trane/music`. It restarts the service only when Python moved. The host holds the truth for three files the push never touches: `data/overrides.json` (Edit mode), `data/users.sqlite` and `data/trace.json`. `scripts/pull-cloud.sh` brings `overrides.json` home, so git keeps it; it refuses when the home copy has uncommitted edits.
+
+## The login
+
+Every route sits behind `login.Gate`, a pure ASGI middleware, so audio ranges and the Ask stream pass untouched. It is on unless `TRANE_AUTH=0`.
+
+- A user is a row in `data/users.sqlite`: a name and an scrypt hash (`n=2^14, r=8, p=1`, 16 random bytes of salt). A name is lower case.
+- A session is 32 random bytes in the cookie `trane_session`: `HttpOnly`, `SameSite=Lax`, `Secure` behind HTTPS, one year. The table keeps only its SHA-256. The gate caches a good session for 60 s and writes `last_seen` at most once an hour.
+- A password is never typed in a terminal or a chat. `uv run python -m trane.users add <name>` makes the user and prints a one-time link, `/login?invite=<token>`, good for 24 hours. The user sets the password there (at least 10 characters, twice) and is logged in. `invite <name>` prints a new link: its use ends every session of the user. `list` shows the users, `rm` removes one.
+- Five failed logins from one address in 15 minutes lock it for 15 minutes. Behind Caddy the address is the last `X-Forwarded-For` hop; the header counts only when the caller is loopback. An unknown name costs the same scrypt as a known one.
+- `next` carries the hash the user came from: the login page fills it from `location.hash`, and the 303 returns there. Only a `#/…` value counts.
+- In the app, a 401 from the server sends the browser to `/login` with the hash (`main.ts` wraps `fetch`). The tab bar shows "Log out" when `/api/me` says the login is on.
+- The login page is plain HTML with inline CSS and the two Latin faces from `/media/`. It loads nothing from another host.
+
 ## Operations
 
+- Cloud host: after a merge at home, `scripts/pull-cloud.sh` first (commit a changed `data/overrides.json`), then the build, then `scripts/push-cloud.sh` (`--env` writes the host's `.env`; `--dry-run` shows what would move). Logs: `ssh trane@trane.marco-ferri.me sudo journalctl -u trane -n 50`.
 - Python change: `systemctl --user restart trane`.
 - YAML change: no restart, no build: the server rebuilds the bundle before the next read. The deploy still runs `uv run python -m trane.build` after a merge, so the check runs once. `app/` change: `cd app && npm run build`, no restart.
 - `uv run python -m trane.build` prints the file and cover counts and the size (`234 files (99 covers), 4075 KB`), or the check's problems and exits 1.
@@ -524,7 +571,7 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `server.py` copies `MUSIC_ROOT`, the analysis directory and the evidence directory into its own names at import. The fixture therefore patches `trane.server.MUSIC_ROOT`, `trane.server.ANALYSIS`, `trane.server.EVIDENCE`, `trane.check.ANALYSIS` and `trane.covers.COVERS` as well as the `trane.content` paths. It points `trane.evidence.core.EVIDENCE` into `tmp_path` and `ML_PYTHON` at a missing file, so no test runs torch.
 - The fixture replaces `covers._get`, so a test that reaches the network fails. Cover tests fake it.
 - No test reads the real `content/`, `data/` or the music library. The `dist` fixture writes a fake build into `tmp_path` and points `server.DIST` at it; no test needs `ng build`.
-- The frontend has its own specs: `cd app && npm test` runs Vitest over the pure modules (`core/viz.ts`, `core/md.ts`, `core/roll.ts`, `panel/panel.service.ts`, `shared/labels.ts`, `page/pure.ts`, `page/board-redirect.ts`; 57 specs). No component tests; the smokes in the deploy notes cover the shell, the page, the Threads tab and the redirects.
+- The frontend has its own specs: `cd app && npm test` runs Vitest over the pure modules (`core/viz.ts`, `core/md.ts`, `core/roll.ts`, `panel/panel.service.ts`, `shared/labels.ts`, `page/pure.ts`, `page/board-redirect.ts`; 62 specs). No component tests; the smokes in the deploy notes cover the shell, the page, the Threads tab and the redirects.
 - `test_content.py` covers `slug`, the defaults, the sort order, the override merge, the `edited` flag, the atomic save, and the cache: a copy per call, invalidation on a changed file, a new album file and an override save, libyaml and the pure loader agree, a settled file parses once while a fresh one parses every time, `warm()`.
 - `test_build.py` covers the bundle: every file from the fixture tree, the manifest and its stamps, the `.br` and `.gz` twins (from 1 KB, removed when a file shrinks), the covers (three sizes, one hash, hard-linked on a rebuild, a new name for a new picture, an unreadable original skipped, a new cached cover rebuilds on `ensure()`), the stop file (cousin, others, pairing, albums, no `match` or `folder`), the text files, a red check that writes nothing (the fixture lacks Beta's music file), a rebuild that replaces the old directory whole, the CLI, the server's rebuild on a changed YAML, an edit that rewrites the record and stop files but not the timeline, `ensure()` as a no-op and reading an existing manifest.
 - `test_server.py` covers every route (the bundle files with the threads in the library, the record's `stop` and the concept payload; the ETag and the 304; the `.br` and `.gz` twins by `Accept-Encoding` with their own ETags, a small file sent plain, a twin by name 404, a cover as immutable WebP; a path outside the bundle; the immutable hashed build files), the 404 paths, the audio types, the provenance pass-through, the editable-field filter of `POST /api/edit`, gzip on the bundle and none on audio or the Ask stream, and the app: the index fallback, a built file, a path outside the build, the missing build.
@@ -535,6 +582,8 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `test_literature.py` covers quote matching, text extraction (HTML, EPUB, text), the Oxylabs and direct fetch paths with fakes, the `.env` reader, the literature loader and citations, the album payload and its literature notes, every literature and source check, the `intro` and `eras` files, and the CLI. `sources.SOURCES` points into `tmp_path`; `_oxylabs` and `_direct` fail on use unless a test fakes them.
 - `test_evidence.py` covers the stage cache (fresh, version bump, input re-run, force), track selection, the missing ML venv, the bar rule, chord parsing, the chart phase on synthetic chroma, the digest rows, the evidence route, the solo lane merge (dataset notes inside the transcribed solos, machine notes elsewhere) and the analysis packing. The `stages.py` stages themselves need audio and the ML venv; the bench runs them (`bench/candidates/production.py`).
 - `test_ask.py` covers chunking, the incremental index, the query syntax, every rule of the citation check, the loop with a scripted fake model (grounded answer, fallback, bad tool arguments, cut-off, cost cap, step limit, wall clock), the tools, the context block, cost pricing and the two Ask routes. The fixture points the index and the run log into `tmp_path`, and `trane.ask.model._post` fails on use.
+- `test_login.py` turns the login on (every other test runs with `TRANE_AUTH=0`, set by the autouse fixture, and a users database in `tmp_path`). It covers 401 on every API, bundle and audio path, the 303 to `/login`, the public login page with no outside URL, the invite (single use, short or unequal passwords), login and logout, `next` kept inside the app, the lockout and the ignored outside `X-Forwarded-For`, the unknown user, a new invite ending old sessions, a removed user, the fonts passing the gate, the gate off, the CLI and the database's mode, and the shelf file.
+- `test_cache.py` covers the versioned bundle (immutable with the current `v`, `no-cache` without or with an old one), an edit moving the version, the shell's version and stop list with its ETag, and the hour of freshness on analysis and evidence with the evidence's 304.
 - One test is a strict xfail: `POST /api/edit` with a non-numeric value returns 500, not 400.
 
 `bench/` measures analysis accuracy, not code correctness.

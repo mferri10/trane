@@ -394,7 +394,15 @@ def literature_notes(excerpts: list, track_id: str) -> list:
 
 
 def music_folders() -> list:
-    """The folder names on the shelf. Cached on the root's own mtime: it changes when a folder comes or goes."""
+    """The folder names on the shelf. Cached on the root's own mtime: it changes when a folder comes or goes.
+
+    A host that holds only the annotated albums reads the home shelf from `TRANE_SHELF`: a text file, one folder name a
+    line, that the push writes. Without it, a record owned at home would read as not owned there.
+    """
+    shelf = os.environ.get("TRANE_SHELF")
+    if shelf:
+        p = Path(shelf)
+        return _cached(("shelf", p), _stamp(p), lambda: sorted({ln.strip() for ln in p.read_text().splitlines() if ln.strip()}))
     root = MUSIC_ROOT.resolve()
     return _cached(("folders", root), _stamp(root), lambda: sorted(p.name for p in root.iterdir() if p.is_dir()))
 

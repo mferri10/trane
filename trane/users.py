@@ -1,0 +1,278 @@
+"""Users, sessions and invites: the login in front of every route.
+
+One SQLite file, `data/users.sqlite` (`TRANE_USERS` moves it). Passwords are `hashlib.scrypt` hashes. A session is a
+random token in an `HttpOnly` cookie; the table keeps only its SHA-256. A password is never typed into a terminal or a
+chat: `add` and `invite` print a one-time link, and the user sets the password on that page.
+
+    uv run python -m trane.users add <name>       # a new user and an invite link
+    uv run python -m trane.users invite <name>    # a fresh link: the new password ends every session
+    uv run python -m trane.users list
+    uv run python -m trane.users rm <name>
+
+The login is on unless `TRANE_AUTH=0`. The home service on the tailnet runs with it off.
+"""
+
+import argparse
+import datetime
+import hashlib
+import hmac
+import os
+import secrets
+import sqlite3
+import sys
+import threading
+import time
+from pathlib import Path
+
+from trane.content import ROOT
+
+COOKIE = "trane_session"
+SESSION_DAYS = 365
+INVITE_HOURS = 24
+MIN_PASSWORD = 10
+# scrypt cost: 16 MB and about 50 ms a hash.
+N, R, P = 2**14, 8, 1
+# Five failed logins from one address in 15 minutes lock that address for 15 minutes.
+MAX_FAILS, WINDOW_S = 5, 15 * 60
+# A session's last_seen is written at most once an hour.
+TOUCH_S = 3600
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    salt BLOB,
+    hash BLOB,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+    token TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at REAL NOT NULL,
+    last_seen REAL NOT NULL,
+    expires_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS invites (
+    token TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at REAL NOT NULL
+);
+"""
+
+
+def enabled() -> bool:
+    return os.environ.get("TRANE_AUTH", "1").strip().lower() not in {"0", "off", "false", "no"}
+
+
+def db_path() -> Path:
+    return Path(os.environ.get("TRANE_USERS") or ROOT / "data" / "users.sqlite")
+
+
+_lock = threading.Lock()
+
+
+def _db() -> sqlite3.Connection:
+    p = db_path()
+    p.parent.mkdir(parents=True, exist_ok=True)
+    new = not p.exists()
+    conn = sqlite3.connect(p, timeout=10)
+    conn.execute("PRAGMA foreign_keys = ON")
+    conn.executescript(SCHEMA)
+    if new:
+        os.chmod(p, 0o600)
+    return conn
+
+
+def _digest(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def _hash(password: str, salt: bytes) -> bytes:
+    return hashlib.scrypt(password.encode(), salt=salt, n=N, r=R, p=P, dklen=32)
+
+
+# Users ------------------------------------------------------------------------------------------------------------
+
+def add(name: str) -> str:
+    """A new user with no password yet. Returns the invite token."""
+    name = name.strip().lower()
+    if not name or not name.replace("-", "").replace("_", "").isalnum():
+        raise ValueError("a name is letters, digits, - and _")
+    with _lock, _db() as conn:
+        try:
+            conn.execute("INSERT INTO users (name, created_at) VALUES (?, ?)", (name, datetime.date.today().isoformat()))
+        except sqlite3.IntegrityError:
+            raise ValueError(f"{name} exists: use `invite` for a new password") from None
+    return invite(name)
+
+
+def invite(name: str) -> str:
+    """A one-time token that sets the user's password. Older invites of the user stop working."""
+    token = secrets.token_urlsafe(32)
+    with _lock, _db() as conn:
+        row = conn.execute("SELECT id FROM users WHERE name = ?", (name,)).fetchone()
+        if row is None:
+            raise ValueError(f"no user {name}")
+        conn.execute("DELETE FROM invites WHERE user_id = ?", (row[0],))
+        conn.execute("INSERT INTO invites VALUES (?, ?, ?)", (_digest(token), row[0], time.time() + INVITE_HOURS * 3600))
+    return token
+
+
+def invitee(token: str) -> str | None:
+    """The name an invite is for, or None when it is unknown or expired."""
+    with _db() as conn:
+        row = conn.execute(
+            "SELECT u.name FROM invites i JOIN users u ON u.id = i.user_id WHERE i.token = ? AND i.expires_at > ?",
+            (_digest(token or ""), time.time()),
+        ).fetchone()
+    return row[0] if row else None
+
+
+def accept(token: str, password: str) -> str:
+    """Set the password from an invite. Ends every session of the user. Returns a new session token."""
+    if len(password) < MIN_PASSWORD:
+        raise ValueError(f"at least {MIN_PASSWORD} characters")
+    salt = os.urandom(16)
+    h = _hash(password, salt)
+    with _lock, _db() as conn:
+        row = conn.execute("SELECT user_id FROM invites WHERE token = ? AND expires_at > ?", (_digest(token or ""), time.time())).fetchone()
+        if row is None:
+            raise ValueError("this link has expired or was used")
+        uid = row[0]
+        conn.execute("UPDATE users SET salt = ?, hash = ? WHERE id = ?", (salt, h, uid))
+        conn.execute("DELETE FROM invites WHERE user_id = ?", (uid,))
+        conn.execute("DELETE FROM sessions WHERE user_id = ?", (uid,))
+    return _open_session(uid)
+
+
+def remove(name: str) -> bool:
+    with _lock, _db() as conn:
+        return conn.execute("DELETE FROM users WHERE name = ?", (name,)).rowcount > 0
+
+
+def listing() -> list[dict]:
+    with _db() as conn:
+        rows = conn.execute(
+            "SELECT u.name, u.created_at, u.hash IS NOT NULL, COUNT(s.token), MAX(s.last_seen) FROM users u "
+            "LEFT JOIN sessions s ON s.user_id = u.id AND s.expires_at > ? GROUP BY u.id ORDER BY u.name",
+            (time.time(),),
+        ).fetchall()
+    return [{"name": n, "created": c, "password": bool(p), "sessions": k, "last_seen": s} for n, c, p, k, s in rows]
+
+
+# Login and sessions -----------------------------------------------------------------------------------------------
+
+_fails: dict[str, list[float]] = {}
+_fails_lock = threading.Lock()
+
+
+def locked(ip: str) -> bool:
+    now = time.time()
+    with _fails_lock:
+        recent = [t for t in _fails.get(ip, []) if now - t < WINDOW_S]
+        _fails[ip] = recent
+        return len(recent) >= MAX_FAILS
+
+
+def _failed(ip: str) -> None:
+    with _fails_lock:
+        _fails.setdefault(ip, []).append(time.time())
+
+
+def login(name: str, password: str, ip: str) -> str | None:
+    """A session token, or None. A locked address gets None without a check."""
+    if locked(ip):
+        return None
+    with _db() as conn:
+        row = conn.execute("SELECT id, salt, hash FROM users WHERE name = ?", ((name or "").strip().lower(),)).fetchone()
+    # An unknown name costs the same scrypt as a known one.
+    salt, want = (row[1], row[2]) if row and row[2] else (b"\0" * 16, None)
+    got = _hash(password or "", salt)
+    if want is None or not hmac.compare_digest(got, want):
+        _failed(ip)
+        return None
+    with _fails_lock:
+        _fails.pop(ip, None)
+    return _open_session(row[0])
+
+
+def _open_session(uid: int) -> str:
+    token = secrets.token_urlsafe(32)
+    now = time.time()
+    with _lock, _db() as conn:
+        conn.execute("DELETE FROM sessions WHERE expires_at < ?", (now,))
+        conn.execute("INSERT INTO sessions VALUES (?, ?, ?, ?, ?)", (_digest(token), uid, now, now, now + SESSION_DAYS * 86400))
+    return token
+
+
+# token digest -> (name, checked at). Saves a SQLite read on every audio range request.
+_cache: dict[str, tuple[str, float]] = {}
+CACHE_S = 60
+
+
+def session_user(token: str | None) -> str | None:
+    """The user a session token belongs to, or None."""
+    if not token:
+        return None
+    d = _digest(token)
+    now = time.time()
+    hit = _cache.get(d)
+    if hit and now - hit[1] < CACHE_S:
+        return hit[0]
+    with _db() as conn:
+        row = conn.execute(
+            "SELECT u.name, s.last_seen FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?",
+            (d, now),
+        ).fetchone()
+        if row and now - row[1] > TOUCH_S:
+            conn.execute("UPDATE sessions SET last_seen = ? WHERE token = ?", (now, d))
+    if row is None:
+        _cache.pop(d, None)
+        return None
+    _cache[d] = (row[0], now)
+    return row[0]
+
+
+def logout(token: str | None) -> None:
+    if not token:
+        return
+    d = _digest(token)
+    _cache.pop(d, None)
+    with _lock, _db() as conn:
+        conn.execute("DELETE FROM sessions WHERE token = ?", (d,))
+
+
+# CLI --------------------------------------------------------------------------------------------------------------
+
+def _link(token: str) -> str:
+    base = os.environ.get("TRANE_URL", "http://localhost:7070").rstrip("/")
+    return f"{base}/login?invite={token}"
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(prog="trane.users", description="Trane users. A password is set from a one-time link.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for cmd in ("add", "invite", "rm"):
+        sub.add_parser(cmd).add_argument("name")
+    sub.add_parser("list")
+    args = ap.parse_args(argv)
+    try:
+        if args.cmd == "add":
+            print(f"{args.name} added. Open within {INVITE_HOURS} h, once, to set the password:\n{_link(add(args.name))}")
+        elif args.cmd == "invite":
+            print(f"Open within {INVITE_HOURS} h, once, to set a new password:\n{_link(invite(args.name))}")
+        elif args.cmd == "rm":
+            print("removed" if remove(args.name) else f"no user {args.name}")
+            sys.exit(0)
+        else:
+            for u in listing():
+                seen = datetime.datetime.fromtimestamp(u["last_seen"]).isoformat(timespec="minutes") if u["last_seen"] else "never"
+                print(f"{u['name']:<16} since {u['created']}  password {'set' if u['password'] else 'NOT SET'}  "
+                      f"sessions {u['sessions']}  last seen {seen}")
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

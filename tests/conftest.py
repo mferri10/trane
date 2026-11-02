@@ -69,6 +69,10 @@ ERAS = """\
 
 @pytest.fixture(autouse=True)
 def library(tmp_path, monkeypatch):
+    # The login is off for every test but tests/test_login.py, which turns it on.
+    monkeypatch.setenv("TRANE_AUTH", "0")
+    monkeypatch.setenv("TRANE_USERS", str(tmp_path / "data" / "users.sqlite"))
+    monkeypatch.delenv("TRANE_SHELF", raising=False)
     root = tmp_path / "content"
     (root / "albums").mkdir(parents=True)
     (root / "albums" / "alpha.yaml").write_text(ALPHA)

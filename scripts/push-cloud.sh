@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Push the live checkout to the cloud host. Run on jellyfin, from the checkout, after the merge and the build.
+#
+#   scripts/push-cloud.sh            # code, app, data, audio; restarts only when Python moved
+#   scripts/push-cloud.sh --env      # also (re)writes the host's .env with OPENROUTER_API_KEY only
+#   scripts/push-cloud.sh --dry-run  # shows what would move
+#
+# The host owns three files and the push never touches them: data/overrides.json (Edit mode),
+# data/users.sqlite (the login), data/trace.json (heard). Pull the edits first: scripts/pull-cloud.sh.
+set -euo pipefail
+HOST=${TRANE_CLOUD:-trane@trane.marco-ferri.me}
+MUSIC=${TRANE_MUSIC:-/mnt/media1/Music}
+cd "$(dirname "$0")/.."
+
+DRY=() ; ENV=0
+for a in "$@"; do
+  case $a in
+    --dry-run) DRY=(--dry-run) ;;
+    --env) ENV=1 ;;
+    *) echo "unknown option $a" >&2; exit 2 ;;
+  esac
+done
+[ -f app/dist/browser/index.html ] || { echo "no app build: cd app && npm ci && npm run build" >&2; exit 1; }
+[ -f data/build/manifest.json ] || { echo "no content bundle: uv run python -m trane.build" >&2; exit 1; }
+RS=(rsync -az --info=stats1 "${DRY[@]}")
+t0=$(date +%s)
+
+# 1. Code, content and the built app. -R keeps the paths; --delete drops what left them.
+moved=$("${RS[@]}" -R --delete --itemize-changes --exclude __pycache__ \
+  trane/ content/ app/dist/ deploy/ pyproject.toml uv.lock "$HOST:app/" | tee /dev/stderr | grep -E '^([<>ch]|\*deleting).* (trane/|pyproject\.toml|uv\.lock)' || true)
+
+# 2. Data the server reads. The evidence stems (Opus, PNG) stay home: the server reads only the JSON.
+"${RS[@]}" -R --delete data/build/ data/analysis/ "$HOST:app/"
+"${RS[@]}" -R data/covers/ data/sources/ data/ask/index.sqlite "$HOST:app/"
+"${RS[@]}" -R --delete --include='*/' --include='*.json' --exclude='*' --prune-empty-dirs data/evidence/ "$HOST:app/"
+
+# 3. The shelf (every folder name at home) and the audio of the annotated tracks only.
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+ls -1 "$MUSIC" > "$tmp/shelf.txt"
+"${RS[@]}" "$tmp/shelf.txt" "$HOST:app/data/shelf.txt"
+uv run --frozen python - "$tmp/files.txt" <<'PY'
+import sys, yaml, glob
+out = []
+for f in sorted(glob.glob("content/albums/*.yaml")):
+    a = yaml.safe_load(open(f))
+    out += [f"{a['dir']}/{t['file']}" for t in a.get("tracks", [])]
+open(sys.argv[1], "w").write("\n".join(out) + "\n")
+print(f"{len(out)} tracks", file=sys.stderr)
+PY
+"${RS[@]}" --files-from="$tmp/files.txt" "$MUSIC/" "$HOST:music/"
+
+# 4. Secrets: only the Ask key, mode 600.
+if [ $ENV = 1 ] && [ ${#DRY[@]} = 0 ]; then
+  grep -E '^OPENROUTER_API_KEY=' .env | ssh "$HOST" 'umask 077; cat > app/.env'
+  echo "host .env written (OPENROUTER_API_KEY)"
+fi
+
+# 5. Python moved → sync the venv and restart. Content and app changes need no restart.
+if [ ${#DRY[@]} = 0 ]; then
+  if [ -n "$moved" ] || ! ssh "$HOST" 'sudo systemctl is-active trane' >/dev/null 2>&1; then
+    ssh "$HOST" 'cd app && uv sync --frozen --no-dev -q && sudo systemctl restart trane && sleep 3 && sudo systemctl is-active trane'
+  fi
+fi
+echo "pushed in $(( $(date +%s) - t0 )) s"

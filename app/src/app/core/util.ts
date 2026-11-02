@@ -37,6 +37,12 @@ export function nearest(arr: readonly number[], x: number): number {
 
 export const key = (albumId: string, trackId: string) => `${albumId}/${trackId}`;
 
+// The bundle version the shell carries (trane/server.py `version`). A `/content/` URL with it is immutable: a warm
+// load reads it from the cache with no round trip, and the shell's preloads use the same URL. An Edit moves it.
+let bundleV = typeof document !== 'undefined' ? document.querySelector('meta[name="trane-v"]')?.getAttribute('content') ?? '' : '';
+export const setBundleV = (v: string | null | undefined) => { if (v) bundleV = v; };
+export const contentUrl = (path: string) => `/content/${path}${bundleV ? `?v=${bundleV}` : ''}`;
+
 export async function getJSON<T>(u: string): Promise<T> {
   const r = await fetch(u);
   if (!r.ok) throw new Error(`${u}: ${r.status}`);

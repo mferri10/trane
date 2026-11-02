@@ -15,3 +15,8 @@ data/sources/
 
 # Ask more: the literature index and the run log
 data/ask/
+
+# The login (trane-a75): users and sessions; the shelf the push writes on the host
+data/users.sqlite
+data/users.sqlite-*
+data/shelf.txt

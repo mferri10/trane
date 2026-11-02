@@ -9,7 +9,9 @@ the beat is, and listening notes linked to short concept explanations. **Pairing
 How the app teaches, and the one path through it: `docs/pedagogy.md` (the learning charter) and
 `docs/ux-map.md` (routes and the stop template).
 
-Served over the tailnet at **http://jellyfin:7070**. No Docker, no cloud.
+Served at **https://trane.marco-ferri.me**, a small VPS in Europe (Hetzner, Nuremberg), behind its own login.
+Jellyfin, at home, does the heavy work (Demucs, analysis) and pushes the results there. The home service on the
+tailnet, **http://jellyfin:7070**, runs without the login as a fallback. No Docker.
 Designed for the phone first.
 
 ## Running it
@@ -24,7 +26,19 @@ Content (YAML) is re-read on every request, so editing annotations doesn't need 
 Frontend files are static, so a browser reload is enough.
 
 To run by hand: `uv run python -m trane.server` (env: `TRANE_PORT`, default 7070;
-`TRANE_HOST`, default 0.0.0.0; `TRANE_MUSIC`, default `/mnt/media1/Music`).
+`TRANE_HOST`, default 0.0.0.0; `TRANE_MUSIC`, default `/mnt/media1/Music`; `TRANE_AUTH=0` turns the login off).
+
+### The cloud host and the login
+
+```sh
+scripts/pull-cloud.sh                 # bring the host's Edit-mode overrides home (commit them)
+scripts/push-cloud.sh                 # code, app, bundle, data and the 149 MP3s to the host
+uv run python -m trane.users add ann  # on the host: a new user and a one-time link to set the password
+```
+
+Every route needs a session, except `/login`. A password is never typed in a terminal: `add` and `invite`
+print a link, and the user sets the password on that page. `docs/architecture.md`, The cloud host and The login,
+has the rest.
 
 ## Layout
 
@@ -90,6 +104,7 @@ The page is trane-p5. The Status column of `docs/ux-map.md` says which rows are 
 | `/#/album/<id>/<track>?t=90` | the album page scrolled to that track, optionally at a time |
 | `/#/stop/<id>`, `/#/pair/<id>`, `/#/thread/<id>`, `/#/concept/<id>`, `/#/board` | redirect into the page or the Threads tab (`docs/ux-map.md`, Routes) |
 | `/downloads` | redirects to `/` |
+| `/login`, `/logout`, `/api/me` | the login page (and `?invite=` to set a password), the logout, who is logged in |
 | `/content/<file>` | the content bundle (`docs/architecture.md`): `timeline.json`, `library.json`, `stop/<id>.json`, `record/<id>.json`, `concept/<id>.json`, `text/<id>.json`, `landing.json`, covers |
 | `/api/analysis/<album>/<track>`, `/api/evidence/<album>/<track>` | JSON: the track's analysis; the evidence behind it |
 | `POST /api/edit/<album>/<track>/<item>` | saves `t` / `start` / `anchor` / `beatsPerBar` |

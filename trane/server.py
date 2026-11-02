@@ -1,5 +1,7 @@
 """Tiny Starlette app: the content bundle, the live API (audio, covers, analysis, evidence, trace, edits, Ask), the app.
 
+Every route sits behind the login (`trane/login.py`) unless `TRANE_AUTH=0`.
+
 The content itself is served from the bundle `trane.build` writes (`/content/`), never parsed at request time.
 A handler that reads the content tree is a plain `def`: Starlette runs it in its threadpool, so one parse never
 holds the event loop and requests run side by side. Only the Ask routes and the app shell stay `async def`.
@@ -20,10 +22,10 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 from starlette.middleware import Middleware
 from starlette.middleware.gzip import GZipMiddleware
-from starlette.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from trane import build, content, covers
+from trane import build, content, covers, login
 from trane.ask import agent as ask_agent, index as ask_index
 from trane.analyze import OUT as ANALYSIS
 from trane.evidence.core import EVIDENCE, slim
@@ -67,6 +69,8 @@ def _track(album, track_id):
 
 
 IMMUTABLE = "max-age=31536000, immutable"
+# A track's analysis and evidence change only when a push brings a new run: fresh for an hour, then revalidated.
+TRACK_DATA = "max-age=3600"
 # A file of the app build with the builder's hash in its name: `main-POI4WLSP.js`, `media/oswald-latin-ABCD1234.woff2`.
 HASHED = re.compile(r"-[A-Z0-9]{8}\.[a-z0-9]+$")
 CONTENT_TYPES = {".json": "application/json", ".webp": "image/webp"}
@@ -76,12 +80,19 @@ def _accepts(request, coding: str) -> bool:
     return coding in {c.split(";")[0].strip() for c in request.headers.get("accept-encoding", "").split(",")}
 
 
+def version() -> str:
+    """The bundle's version: a short hash of the stamps the build recorded. It moves on every rebuild, an Edit's too."""
+    m = build._built(build.BUILD)
+    return hashlib.sha1(f"{m.get('content')}|{m.get('overrides')}|{m.get('covers')}".encode()).hexdigest()[:12]
+
+
 def content_file(request):
     """One file of the bundle. The bundle follows the content: a changed YAML rebuilds it before the read.
 
-    A JSON file goes out as its `.br` or `.gz` twin when the client accepts the coding, with `Cache-Control:
-    no-cache`: every browser read is a revalidation and the ETag turns most of them into a 304. A cover carries a
-    content hash in its name and is immutable for a year.
+    A JSON file goes out as its `.br` or `.gz` twin when the client accepts the coding. Asked with `?v=` equal to the
+    bundle's version (the app does, from the shell), it is immutable for a year: a warm load reads it from the cache
+    with no round trip. Without it, or with an old `v`, it is `no-cache`: every read is a revalidation and the ETag
+    turns most of them into a 304. A cover carries a content hash in its name and is immutable for a year.
     """
     build.ensure()
     f = (build.BUILD / request.path_params["path"]).resolve()
@@ -94,7 +105,8 @@ def content_file(request):
     sent = f.with_name(f.name + {"br": ".br", "gzip": ".gz"}[coding]) if coding else f
     st = sent.stat()
     etag = '"' + hashlib.md5(f"{st.st_mtime_ns}-{st.st_size}".encode(), usedforsecurity=False).hexdigest() + '"'
-    headers = {"Cache-Control": "no-cache", "ETag": etag, "Vary": "Accept-Encoding"}
+    fresh = request.query_params.get("v") == version()
+    headers = {"Cache-Control": IMMUTABLE if fresh else "no-cache", "ETag": etag, "Vary": "Accept-Encoding"}
     if coding:
         headers["Content-Encoding"] = coding
     if request.headers.get("if-none-match") == etag:
@@ -106,16 +118,22 @@ def analysis(request):
     p = ANALYSIS / request.path_params["album"] / f"{request.path_params['track']}.json"
     if not p.exists():
         raise HTTPException(404, "not analyzed yet — run `uv run python -m trane.analyze`")
-    return FileResponse(p, media_type="application/json")
+    return FileResponse(p, media_type="application/json", headers={"Cache-Control": TRACK_DATA})
 
 
 def evidence(request):
     a = _album(request.path_params["album"])
     t = _track(a, request.path_params["track"])
-    data = slim(EVIDENCE / a["id"] / t["id"])
+    d = EVIDENCE / a["id"] / t["id"]
+    stamp = "|".join(f"{p.name}:{p.stat().st_mtime_ns}" for p in sorted(d.glob("*.json"))) if d.is_dir() else ""
+    etag = '"' + hashlib.md5(stamp.encode(), usedforsecurity=False).hexdigest() + '"'
+    headers = {"Cache-Control": TRACK_DATA, "ETag": etag}
+    if stamp and request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    data = slim(d)
     if data is None:
         raise HTTPException(404, "no evidence yet — run `uv run python -m trane.evidence`")
-    return JSONResponse(data)
+    return JSONResponse(data, headers=headers)
 
 
 def audio(request):
@@ -141,7 +159,7 @@ def _edit(params, body):
     save_override(f"{a['id']}/{t['id']}/{item_id}", fields)
     # The saved times show in the bundle at once: the record and stop files are rewritten in place.
     build.ensure()
-    return JSONResponse({"ok": True, "saved": fields})
+    return JSONResponse({"ok": True, "saved": fields, "v": version()})
 
 
 def owned(request):
@@ -281,8 +299,29 @@ async def index(request):
     page = DIST / "index.html"
     if not page.is_file():
         return PlainTextResponse(NO_BUILD, status_code=503)
-    # The shell is never cached: a new build's hashed files are picked up on the next load.
-    return FileResponse(page, headers={"Cache-Control": "no-cache"})
+    await run_in_threadpool(build.ensure)
+    doc = _shell(page.read_text(), version())
+    etag = '"' + hashlib.md5(doc.encode(), usedforsecurity=False).hexdigest() + '"'
+    # The shell is never cached: a new build's hashed files and a new bundle version are picked up on the next load.
+    headers = {"Cache-Control": "no-cache", "ETag": etag}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    return HTMLResponse(doc, headers=headers)
+
+
+# Runs in the shell before the app: it starts the first content reads at once, beside main.js, instead of one round
+# trip after another (shell → main.js → library → timeline → stops). The app's fetches pick up the preloads: the same
+# URL, the same mode. `S` is the stop ids the page reads; `V` the bundle version.
+PRELOAD = r"""<meta name="trane-v" content="%(v)s"><script>(function(){var V="%(v)s",S=%(stops)s,h=location.hash,u=["library.json"],m;
+if((m=/^#\/album\/([^/?]+)/.exec(h)))u.push("record/"+m[1]+".json");
+else if(/^(#\/?(stops\b.*|\?.*)?)?$/.test(h)){u.push("timeline.json","landing.json");S.forEach(function(i){u.push("stop/"+i+".json")})}
+else if(/^#\/threads\b/.test(h))u.push("timeline.json","landing.json");
+u.forEach(function(p){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/content/"+p+"?v="+V;document.head.appendChild(l)})})()</script>"""
+
+
+def _shell(html: str, v: str) -> str:
+    stops = sorted(p.stem for p in (build.BUILD / "stop").glob("*.json"))
+    return html.replace("</head>", PRELOAD % {"v": v, "stops": json.dumps(stops)} + "</head>", 1)
 
 
 @contextlib.asynccontextmanager
@@ -298,8 +337,13 @@ async def lifespan(app):
 # Level 6 packs the timeline as tightly as level 9 in two thirds of the time.
 app = Starlette(
     lifespan=lifespan,
-    middleware=[Middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)],
+    # The gate is outermost: without a session nothing below it runs (trane/login.py).
+    middleware=[Middleware(login.Gate), Middleware(GZipMiddleware, minimum_size=1024, compresslevel=6)],
     routes=[
+        Route("/login", login.login_page),
+        Route("/login", login.login_post, methods=["POST"]),
+        Route("/logout", login.logout),
+        Route("/api/me", login.me),
         Route("/content/{path:path}", content_file),
         Route("/api/analysis/{album}/{track}", analysis),
         Route("/api/evidence/{album}/{track}", evidence),

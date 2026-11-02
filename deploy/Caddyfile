@@ -1,0 +1,21 @@
+# Trane's front door on the cloud host: HTTPS (Let's Encrypt), HTTP/2 and HTTP/3, compression, one upstream.
+# Installed as /etc/caddy/Caddyfile by deploy/provision.sh. {$TRANE_DOMAIN} comes from /etc/default/caddy.
+{$TRANE_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+	reverse_proxy 127.0.0.1:7070 {
+		# The Ask answer streams as server-sent events: no buffering.
+		flush_interval -1
+	}
+	log {
+		output file /var/log/caddy/trane.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+	}
+}

@@ -1,0 +1,28 @@
+# Trane on the cloud host. Installed as /etc/systemd/system/trane.service by deploy/provision.sh.
+# Caddy is the only way in: Trane listens on loopback. The login is on (TRANE_AUTH defaults to 1).
+[Unit]
+Description=Trane (behind Caddy, port 7070 on loopback)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=trane
+Group=trane
+WorkingDirectory=/srv/trane/app
+Environment=TRANE_HOST=127.0.0.1
+Environment=TRANE_PORT=7070
+Environment=TRANE_MUSIC=/srv/trane/music
+Environment=TRANE_SHELF=/srv/trane/app/data/shelf.txt
+Environment=UV_CACHE_DIR=/srv/trane/.cache/uv
+EnvironmentFile=/etc/default/trane
+ExecStart=/usr/local/bin/uv run --frozen --no-dev python -m trane.server
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/trane
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
