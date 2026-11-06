@@ -9,7 +9,7 @@ the beat is, and listening notes linked to short concept explanations. **Pairing
 How the app teaches, and the one path through it: `docs/pedagogy.md` (the learning charter) and
 `docs/ux-map.md` (routes and the stop template).
 
-Served at **https://trane.marco-ferri.me**, a small VPS in Europe (Hetzner, Nuremberg), behind its own login.
+Served at **https://trane.marco-ferri.me**, a small VPS in Europe (OVHcloud VPS-1, Gravelines, France), behind its own login.
 Jellyfin, at home, does the heavy work (Demucs, analysis) and pushes the results there. The home service on the
 tailnet, **http://jellyfin:7070**, runs without the login as a fallback. No Docker.
 Designed for the phone first.

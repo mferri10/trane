@@ -6,7 +6,7 @@ It shows annotations in time with the music. The phone is the primary screen.
 ## Runtime
 
 - One Python process serves everything. It is a Starlette app run by uvicorn.
-- Production is a VPS in Europe: Hetzner Cloud, Nuremberg, Debian. Caddy in front of it serves `https://trane.marco-ferri.me`. See The cloud host.
+- Production is a VPS in Europe: OVHcloud VPS-1, Gravelines (France), Debian 13. Caddy in front of it serves `https://trane.marco-ferri.me`. See The cloud host.
 - Jellyfin, at home, keeps a second copy: the systemd user service `trane.service` runs this checkout on port 7070, on the tailnet at `http://jellyfin:7070`, with the login off. Demucs and the analysis run there only.
 - The one database is `data/users.sqlite`: the users and their sessions (The login). There is no container. The only build is the Angular app's (`cd app && npm run build`).
 
@@ -201,7 +201,7 @@ Four facts decide how fast a request answers.
 
 **Compression.** The bundle's JSON is precompressed at build time (Content bundle, above): a `/content/` read sends the `.br` or `.gz` file with a Content-Length. `GZipMiddleware(minimum_size=1024, compresslevel=6)` still wraps the app for the live API and the app build; it leaves a response that already carries `Content-Encoding` alone. Starlette skips audio, images and the Ask event stream by content type. The library is 71 KB raw and 22 KB as brotli.
 
-**Round trips.** On a long link the wait is round trips, not bytes: Brazil and China are 150 to 250 ms from the host. A request that waits on another adds a full round trip. Before trane-a75 the page read in five steps: the shell, `main.js`, `library.json`, then `timeline.json` and `landing.json`, then the twelve stop files. Now the shell carries a small script that reads the hash and adds `<link rel="preload" as="fetch" crossorigin>` for the route's first reads, with the bundle version: `library.json` always; `record/<id>.json` on `#/album/<id>`; `timeline.json`, `landing.json` and every stop file on `#/` and `#/stops…`; `timeline.json` and `landing.json` on `#/threads…`. They start beside `main.js`, and the app's own `fetch` of the same URL takes the preloaded answer. A warm load asks for the shell only (a 304) and reads the rest from the cache. The album page still waits on `main.js` before the track's analysis and evidence: they need the record's track ids.
+**Round trips.** On a long link the wait is round trips, not bytes: Brazil and China are 150 to 250 ms from the host (The cloud host has the measured table). A request that waits on another adds a full round trip. Before trane-a75 the page read in five steps: the shell, `main.js`, `library.json`, then `timeline.json` and `landing.json`, then the twelve stop files. Now the shell carries a small script that reads the hash and adds `<link rel="preload" as="fetch" crossorigin>` for the route's first reads, with the bundle version: `library.json` always; `record/<id>.json` on `#/album/<id>`; `timeline.json`, `landing.json` and every stop file on `#/` and `#/stops…`; `timeline.json` and `landing.json` on `#/threads…`. They start beside `main.js`, and the app's own `fetch` of the same URL takes the preloaded answer. A warm load asks for the shell only (a 304) and reads the rest from the cache. The album page still waits on `main.js` before the track's analysis and evidence: they need the record's track ids.
 
 Measured with Chrome's latency set to 200 ms a request (1 MB/s), desktop, trane-a75, the live home service (before) and a worktree server (after):
 
@@ -532,11 +532,28 @@ Reading never happens inside a block (`docs/ux-map.md`, "The split pane"). `Pane
 
 ## The cloud host
 
-One VPS: Hetzner Cloud CX-class, Nuremberg, Debian, reached by its public IP at `trane.marco-ferri.me`. The DNS record is a plain A record at Cloudflare, not proxied: no Cloudflare and no Tailscale sit in the path, because both are unreliable from mainland China. `deploy/provision.sh <domain>` turns a fresh Debian into the host: Caddy, `uv`, the `trane` user, the systemd unit, SSH by key only, and a firewall that opens 22, 80 and 443 (TCP, and UDP for HTTP/3). It runs again without harm.
+One VPS: OVHcloud VPS-1 (2 vCores, 4 GB RAM, 40 GB NVMe), Gravelines, Debian 13, IPv4 `203.0.113.10`, reached as `trane.marco-ferri.me`. The OVH console holds the account; the admin login is `debian` with sudo, by key only (jellyfin's ed25519 key). The push logs in as `trane`, which holds the same key. The DNS record is a plain A record at Cloudflare, not proxied: no Cloudflare and no Tailscale sit in the path, because both are unreliable from mainland China. `deploy/provision.sh <domain>` turns a fresh Debian into the host: Caddy, `uv`, the `trane` user, the systemd unit, SSH by key only, and a firewall that opens 22, 80 and 443 (TCP, and UDP for HTTP/3). It runs again without harm. Run it as `sudo bash provision.sh <domain>`: it gives `trane` the keys of the account that ran sudo, and writes `PasswordAuthentication no` into `/etc/ssh/sshd_config.d/00-trane.conf`, because sshd keeps the first value it reads and cloud images ship their own drop-in. `.python-version` pins 3.14: `requires-python = ">=3.14"` alone lets uv pick 3.15, for which `brotli` has no wheel, and the host has no compiler.
 
 - Caddy (`deploy/Caddyfile`) gets the certificate from Let's Encrypt, speaks HTTP/2 and HTTP/3, compresses, sends HSTS, and proxies to `127.0.0.1:7070` with no buffering (the Ask stream).
 - `trane.service` (`deploy/trane.service`) runs `uv run --frozen --no-dev python -m trane.server` as `trane` from `/srv/trane/app`, on loopback, with `TRANE_MUSIC=/srv/trane/music` and `TRANE_SHELF=/srv/trane/app/data/shelf.txt`. `/etc/default/trane` holds `TRANE_URL`. The `trane` user may restart it and read its journal through sudo, nothing else.
 - `/srv/trane/app/.env` (mode 600) holds `OPENROUTER_API_KEY` only. The host never fetches sources: the Oxylabs keys stay home.
+
+Measured on 2026-11-06 against the host (Globalping, free public probes; HTTPS `GET /login`, a fresh connection each; ms):
+
+| from | ping | TCP | TLS | first byte | total |
+|---|---|---|---|---|---|
+| Beijing (Tencent) | 172 | 152 | 159 | 159 | 800 |
+| Shanghai (Tencent) | 180 | 207 | 204 | 207 | 887 |
+| Guangzhou (Tencent) | 194 | 210 | 221 | 218 | 989 |
+| Chengdu (Tencent) | 209 | 220 | 230 | 227 | 1292 |
+| Shenzhen (Alibaba) | 216 | 440 | 514 | 329 | 2031 |
+| Mumbai | 127 | 127 | 136 | 130 | 402 |
+| Hyderabad | 143 | 158 | 205 | 155 | 561 |
+| Lagos (no Ghana probe exists) | 107 | 107 | 119 | 110 | 523 |
+| São Paulo (three networks) | 205–212 | 202–204 | 211–219 | 206–209 | 633–869 |
+| Milan | 16 | 17 | 31 | 22 | 202 |
+
+Every China probe got a 200: neither the name nor the address is blocked there. The total includes the probe's own DNS lookup (130–960 ms from China, cold, through Cloudflare's name servers); a browser pays it once. The China probes sit in data centres; a hotel or phone line is slower. Before the move, Brazil saw jellyfin at 249 ms and about 46 KB/s over Tailscale (11-03).
 
 What lives where. Jellyfin holds the truth for the code, the content, the audio, the evidence (with the Demucs stems), the analysis, the sources and the Ask index. `scripts/push-cloud.sh` copies them over with `rsync`: the code, the content, the built app and `deploy/`; `data/build`, `data/analysis`, `data/covers`, `data/sources`, `data/ask/index.sqlite`; only the JSON of `data/evidence` (31 MB of 2.3 GB: the server reads no stem); the shelf (`ls` of the music root) as `data/shelf.txt`; and the MP3s of the tracks in `content/albums/*.yaml` (149, 2.7 GB) under `/srv/trane/music`. It restarts the service only when Python moved. The host holds the truth for three files the push never touches: `data/overrides.json` (Edit mode), `data/users.sqlite` and `data/trace.json`. `scripts/pull-cloud.sh` brings `overrides.json` home, so git keeps it; it refuses when the home copy has uncommitted edits.
 
