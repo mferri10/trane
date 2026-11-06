@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set up a fresh Debian host for Trane. Run as root on the host: `bash provision.sh <domain>`.
+# Set up a fresh Debian host for Trane. Run on the host: `sudo bash provision.sh <domain>`.
 # Idempotent: a second run changes nothing it already did. scripts/push-cloud.sh then fills /srv/trane.
 set -euo pipefail
 DOMAIN=${1:?usage: provision.sh <domain>}
@@ -26,7 +26,10 @@ fi
 id trane >/dev/null 2>&1 || useradd --system --create-home --home-dir /srv/trane --shell /bin/bash trane
 install -d -o trane -g trane -m 750 /srv/trane /srv/trane/app /srv/trane/app/data /srv/trane/music /srv/trane/.cache
 install -d -o trane -g trane -m 700 /srv/trane/.ssh
-install -m 600 -o trane -g trane /root/.ssh/authorized_keys /srv/trane/.ssh/authorized_keys
+# The keys of the account that ran sudo (OVH: `debian`), else root's.
+KEYS=/root/.ssh/authorized_keys
+[ -n "${SUDO_USER:-}" ] && [ -s "$(getent passwd "$SUDO_USER" | cut -d: -f6)/.ssh/authorized_keys" ] && KEYS="$(getent passwd "$SUDO_USER" | cut -d: -f6)/.ssh/authorized_keys"
+install -m 600 -o trane -g trane "$KEYS" /srv/trane/.ssh/authorized_keys
 cat > /etc/sudoers.d/trane <<'S'
 trane ALL=(root) NOPASSWD: /usr/bin/systemctl restart trane, /usr/bin/systemctl is-active trane, /usr/bin/journalctl -u trane *
 S
@@ -44,8 +47,12 @@ systemctl daemon-reload
 systemctl enable trane caddy
 systemctl restart caddy
 
-# SSH by key only. The firewall opens SSH, HTTP (the certificate challenge and the redirect) and HTTPS (TCP and QUIC).
+# SSH by key only. A drop-in that sorts first, since sshd keeps the first value it reads and cloud images ship their own.
+# The firewall opens SSH, HTTP (the certificate challenge and the redirect) and HTTPS (TCP and QUIC).
+mkdir -p /etc/ssh/sshd_config.d
+printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin prohibit-password\n' > /etc/ssh/sshd_config.d/00-trane.conf
 sed -i -E 's/^#?PasswordAuthentication .*/PasswordAuthentication no/' /etc/ssh/sshd_config
+sshd -t
 systemctl reload ssh || systemctl reload sshd
 ufw default deny incoming
 ufw default allow outgoing

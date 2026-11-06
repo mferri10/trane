@@ -22,12 +22,12 @@ for a in "$@"; do
 done
 [ -f app/dist/browser/index.html ] || { echo "no app build: cd app && npm ci && npm run build" >&2; exit 1; }
 [ -f data/build/manifest.json ] || { echo "no content bundle: uv run python -m trane.build" >&2; exit 1; }
-RS=(rsync -az --info=stats1 "${DRY[@]}")
+RS=(rsync -az --copy-dirlinks --info=stats1 "${DRY[@]}")
 t0=$(date +%s)
 
 # 1. Code, content and the built app. -R keeps the paths; --delete drops what left them.
 moved=$("${RS[@]}" -R --delete --itemize-changes --exclude __pycache__ \
-  trane/ content/ app/dist/ deploy/ pyproject.toml uv.lock "$HOST:app/" | tee /dev/stderr | grep -E '^([<>ch]|\*deleting).* (trane/|pyproject\.toml|uv\.lock)' || true)
+  trane/ content/ app/dist/ deploy/ pyproject.toml uv.lock .python-version "$HOST:app/" | tee /dev/stderr | grep -E '^([<>ch]|\*deleting).* (trane/|pyproject\.toml|uv\.lock|\.python-version)' || true)
 
 # 2. Data the server reads. The evidence stems (Opus, PNG) stay home: the server reads only the JSON.
 "${RS[@]}" -R --delete data/build/ data/analysis/ "$HOST:app/"
