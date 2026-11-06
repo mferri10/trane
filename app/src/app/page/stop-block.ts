@@ -43,7 +43,7 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
     </div>
     @if (also().length) {
       <h4 class="caps">Also hear</h4>
-      <ul class="also">@for (h of also(); track h.id) {<li><b>{{ h.title }}</b> <span class="muted">{{ h.artist }} · <span class="num">{{ h.year }}</span></span>@if (h.why) {<app-md [text]="h.why"/>}</li>}</ul>
+      <ul class="also">@for (h of also(); track h.id) {<li><b>{{ h.title }}</b>{{ ' ' }}<span class="muted">{{ h.artist }} · <span class="num">{{ h.year }}</span></span>@if (h.why) {<app-md [text]="h.why"/>}</li>}</ul>
     }
 
     @if (v().others.length) {

@@ -37,7 +37,7 @@ export class HearComponent {
 /** A plain mark for a heard track or record. Nothing is counted. */
 @Component({
   selector: 'app-heard',
-  template: `@if (on()) { <span class="tl-heard" title="Heard">●</span>}`,
+  template: `@if (on()) {{{ ' ' }}<span class="tl-heard" title="Heard">●</span>}`,
   host: { style: 'display: contents' },
 })
 export class HeardComponent {

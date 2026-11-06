@@ -61,7 +61,7 @@ import type { Stop } from '../core/types';
         @for (it of items(); track it.kind === 'era' ? 'era:' + it.era.id : it.r.id) {
           @if (it.kind === 'era') {
             <button type="button" class="era" [class.empty]="it.empty" [attr.data-pane]="'text:' + it.era.id">
-              <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> <span class="t">{{ it.era.title }}@if (it.empty) { <span class="muted">· no stop yet</span>}</span><span class="cta"><span class="long">Read the era</span><span class="short">Read</span> →</span>
+              <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> <span class="t">{{ it.era.title }}@if (it.empty) {{{ ' ' }}<span class="muted">· no stop yet</span>}</span><span class="cta"><span class="long">Read the era</span><span class="short">Read</span> →</span>
             </button>
           } @else {
             <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()" [written]="writtenOpen().has(it.r.id)"/>

@@ -15,11 +15,11 @@ import { PanelService } from './panel.service';
     <app-md [text]="t.body"/>
     @if (t.places?.length) {
       <div class="h2">Places</div>
-      <ul class="tl-links">@for (p of t.places; track p.name) {<li>@if (p.url) {<a [href]="p.url" target="_blank" rel="noopener">{{ p.name }} ↗</a>} @else {<b>{{ p.name }}</b>}@if (p.note) { <span class="muted" [innerHTML]="p.note | inline"></span>}</li>}</ul>
+      <ul class="tl-links">@for (p of t.places; track p.name) {<li>@if (p.url) {<a [href]="p.url" target="_blank" rel="noopener">{{ p.name }} ↗</a>} @else {<b>{{ p.name }}</b>}@if (p.note) {{{ ' ' }}<span class="muted" [innerHTML]="p.note | inline"></span>}</li>}</ul>
     }
     @if (t.people?.length) {
       <div class="h2">People</div>
-      <ul class="tl-links">@for (p of t.people; track p.name) {<li>@if (p.url) {<a [href]="p.url" target="_blank" rel="noopener">{{ p.name }} ↗</a>} @else {<b>{{ p.name }}</b>}@if (p.note) { <span class="muted" [innerHTML]="p.note | inline"></span>}</li>}</ul>
+      <ul class="tl-links">@for (p of t.people; track p.name) {<li>@if (p.url) {<a [href]="p.url" target="_blank" rel="noopener">{{ p.name }} ↗</a>} @else {<b>{{ p.name }}</b>}@if (p.note) {{{ ' ' }}<span class="muted" [innerHTML]="p.note | inline"></span>}</li>}</ul>
     }
     @if (t.sources?.length) {
       <details class="refs" open><summary class="caps">Sources</summary><ol>@for (s of t.sources; track $index) {<li [innerHTML]="s | inline"></li>}</ol></details>

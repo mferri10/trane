@@ -36,7 +36,7 @@ const VERB: Record<string, string> = { search: 'Searched', read: 'Read', excerpt
       @if (answer(); as a) {
         <div class="md" [class.ask-none]="!a.grounded" [innerHTML]="answerHtml()"></div>
         @if (a.citations.length) {
-          <ol class="ask-cites">@for (c of a.citations; track c.n) {<li><span class="ask-n">{{ c.n }}</span> <span [innerHTML]="c.cite | inline"></span>@if (c.pages) {, {{ c.pages }}}@if (c.href) { <a [href]="c.href" target="_blank" rel="noopener">↗</a>}</li>}</ol>
+          <ol class="ask-cites">@for (c of a.citations; track c.n) {<li><span class="ask-n">{{ c.n }}</span>{{ ' ' }}<span [innerHTML]="c.cite | inline"></span>@if (c.pages) {, {{ c.pages }}}@if (c.href) {{{ ' ' }}<a [href]="c.href" target="_blank" rel="noopener">↗</a>}</li>}</ol>
         }
         <div class="ask-foot"><button type="button" class="pill" data-copy (click)="copy()">{{ copied() }}</button></div>
       }

@@ -22,11 +22,11 @@ import type { UseNote } from '../core/types';
     @if (c.later) {<div class="box"><div class="caps">Where it goes next</div><div [innerHTML]="c.later | gloss:c.id"></div></div>}
     @if (threads().length) {
       <div class="h2">Threads</div>
-      <ul class="tl-links">@for (t of threads(); track t.id) {<li><button type="button" class="link" [attr.data-pane]="'thread:' + t.id">{{ t.title }}</button> <span class="muted">{{ t.clips.length }} clips</span></li>}</ul>
+      <ul class="tl-links">@for (t of threads(); track t.id) {<li><button type="button" class="link" [attr.data-pane]="'thread:' + t.id">{{ t.title }}</button>{{ ' ' }}<span class="muted">{{ t.clips.length }} clips</span></li>}</ul>
     }
     @if (pairings().length) {
       <div class="h2">Pairings</div>
-      <ul class="tl-links">@for (p of pairings(); track p.id) {<li><button type="button" class="link" [attr.data-pane]="'pair:' + p.id">{{ p.title }}</button> <span class="muted num">{{ p.years || '' }}</span></li>}</ul>
+      <ul class="tl-links">@for (p of pairings(); track p.id) {<li><button type="button" class="link" [attr.data-pane]="'pair:' + p.id">{{ p.title }}</button>{{ ' ' }}<span class="muted num">{{ p.years || '' }}</span></li>}</ul>
     }
     @if (byAlbum().length) {
       <div class="h2">In the music</div>
