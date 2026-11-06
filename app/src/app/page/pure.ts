@@ -9,10 +9,20 @@ export type PageItem = { kind: 'era'; era: Era; empty: boolean } | { kind: 'stop
 /** The classics in timeline order (recording order), with one era header before the first stop of each era.
  * An era with no stop is a header alone, before the first stop after it. */
 export function pageItems(records: TimelineRecord[], eras: Era[]): PageItem[] {
-  const stops = records.filter((r) => r.role === 'classic');
+  return withEras(records.filter((r) => r.role === 'classic'), eras);
+}
+
+/** The Albums tab (trane-a71): every record in the order given, with the era headers as on the page. */
+export function albumItems(records: TimelineRecord[], eras: Era[]): PageItem[] {
+  return withEras(records, eras);
+}
+
+/** `records` in their order, with one era header before the first record of each era. An era with no record is a
+ * header alone (`empty`), before the first record after it, or at the end. */
+function withEras(records: TimelineRecord[], eras: Era[]): PageItem[] {
   const pending = [...eras].sort((a, b) => a.from - b.from);
   const out: PageItem[] = [];
-  for (const r of stops) {
+  for (const r of records) {
     while (pending.length && pending[0].from <= r.year) {
       const era = pending.shift()!;
       out.push({ kind: 'era', era, empty: !(era.to == null || r.year <= era.to) });
@@ -21,6 +31,15 @@ export function pageItems(records: TimelineRecord[], eras: Era[]): PageItem[] {
   }
   for (const era of pending) out.push({ kind: 'era', era, empty: true });
   return out;
+}
+
+/** The album pages in the Albums tab's order, and the one before and after `id` (an album id). A record without
+ * an album page is skipped. Null at either end, and both null for an album not in the list. */
+export function albumNeighbours(records: TimelineRecord[], id: string): { prev: TimelineRecord | null; next: TimelineRecord | null } {
+  const list = records.filter((r) => r.album);
+  const i = list.findIndex((r) => r.album === id);
+  if (i < 0) return { prev: null, next: null };
+  return { prev: list[i - 1] ?? null, next: list[i + 1] ?? null };
 }
 
 /** The stop a record belongs to: itself for a classic, else the classic whose cousin or further answer it is. */

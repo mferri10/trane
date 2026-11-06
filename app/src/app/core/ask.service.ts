@@ -9,7 +9,7 @@ import { parsePanes } from '../panel/panel.service';
 import { PageService } from '../page/page.service';
 import type { AskContext } from './types';
 
-const ROUTES = new Set(['album', 'stops', 'threads']);
+const ROUTES = new Set(['album', 'albums', 'stops', 'threads']);
 const quoted = (s: string) => `“${s}”`;
 
 @Injectable({ providedIn: 'root' })
@@ -26,6 +26,8 @@ export class AskService {
     if (!ROUTES.has(r)) return null;
     if (r === 'stops') return this.stops(query);
     if (r === 'threads') return this.threads(p[1], query);
+    // The Albums tab (trane-a71): the top pane with a subject; the bare list has none.
+    if (r === 'albums') return this.pane(query);
     if (!p[1]) return null;
     // The album page (trane-a64): the top pane with a subject, else the track in view, else the album.
     const pane = this.pane(query);

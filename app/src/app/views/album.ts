@@ -3,7 +3,9 @@
 // year, the title, `recorded`, the blurb, the intro whole, the personnel, and the page-wide switches (Listen blind,
 // the click, Edit). Then every track whole, one section each, in order (`TrackSectionComponent`: op3 "there are no
 // more individual track pages"). The VERBATIM band rides the bottom (`VerbatimBandComponent`).
-// The rail and the tab bar show, Stops lit; the panel docks beside the page as on the stops page.
+// The rail and the tab bar show, Albums lit (trane-a71); the panel docks beside the page as on the stops page. The
+// head carries "← previous album" and "next album →" in the Albums tab's order; on a phone a horizontal swipe on the
+// head does the same.
 // The URL follows the scroll: the section a third down the viewport names its track (a replaced entry); the head is
 // `#/album/<id>`. A link to `#/album/<id>/<track>?t=<s>` scrolls to the section and sets its position (q2 A). When
 // the player moves on by itself to the next track, the page follows only if the ending section was on screen (q3 A).
@@ -20,7 +22,7 @@ import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
 import { RailComponent } from '../page/rail';
 import { TabsComponent } from '../page/tabs';
-import { currentBlock, type BlockRect } from '../page/pure';
+import { albumNeighbours, currentBlock, type BlockRect } from '../page/pure';
 import { HeardComponent } from '../shared/chips';
 import { CoverDirective } from '../shared/cover';
 import { MdComponent } from '../shared/md';
@@ -32,12 +34,16 @@ import { VerbatimBandComponent } from './verbatim-band';
   selector: 'app-album',
   imports: [CoverDirective, HeardComponent, MdComponent, PanelComponent, RailComponent, TabsComponent, TrackSectionComponent, VerbatimBandComponent],
   template: `
-    <app-rail tab="stops" [current]="v()?.a?.stop ?? null" [here]="false"/>
+    <app-rail tab="albums" [current]="v()?.a?.record || v()?.a?.id || null" [here]="false"/>
     <div class="page" [class.blind]="prefs.blind()">
       @if (v(); as v) {
-        <header class="album-head">
-          <app-tabs tab="stops"/>
-          @if (v.stop; as s) {<a class="back" [href]="'#/stops/' + s.id">← {{ s.title }}</a>}
+        <header class="album-head" (touchstart)="swipeStart($event)" (touchend)="swipeEnd($event)">
+          <app-tabs tab="albums"/>
+          <nav class="near" aria-label="Albums">
+            @if (v.prev; as r) {<a class="prev" [href]="'#/album/' + r.album" rel="prev"><span class="dir">←</span> <span class="nt">{{ r.title }}</span></a>} @else {<span></span>}
+            @if (v.next; as r) {<a class="next" [href]="'#/album/' + r.album" rel="next"><span class="nt">{{ r.title }}</span> <span class="dir">→</span></a>}
+          </nav>
+          @if (v.stop; as s) {<a class="back" [href]="'#/stops/' + s.id">← The stop · {{ s.title }}</a>}
           <div class="top">
             <img class="cover" [appCover]="v.a.record || v.a.id" [size]="132" alt="">
             <div class="top-text">
@@ -81,6 +87,12 @@ import { VerbatimBandComponent } from './verbatim-band';
     app-panel { grid-area: panel; }
     @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
     .album-head { display: grid; gap: 12px; padding: 8px 0 28px; }
+    .near { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+    .near a { display: flex; gap: 6px; align-items: baseline; min-width: 0; max-width: 48%; color: var(--muted); text-decoration: none; }
+    .near a:hover { color: var(--ink); }
+    .near .next { margin-left: auto; text-align: right; }
+    .near .nt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .near .dir { flex: none; color: var(--accent); }
     .back { justify-self: start; color: var(--accent); text-decoration: none; font: 500 13px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 8px 0 0; }
     .top { display: flex; gap: 18px; align-items: center; }
     .cover { width: 132px; height: 132px; border-radius: 4px; object-fit: cover; background: var(--rule); flex: none; box-shadow: var(--shadow); }
@@ -125,7 +137,7 @@ export class AlbumComponent {
     loader: async ({ params: id }) => {
       const [a, T] = await Promise.all([this.data.album(id), this.data.timeline()]);
       const s = a.stop ? T.records.find((r) => r.id === a.stop) : null;
-      return { a, stop: s ? { id: s.id, title: s.title } : null };
+      return { a, stop: s ? { id: s.id, title: s.title } : null, ...albumNeighbours(T.records, a.id) };
     },
   });
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
@@ -248,6 +260,23 @@ export class AlbumComponent {
   }
 
   /* ---------------- taps and keys ---------------- */
+
+  /** A horizontal swipe on the head goes to the previous or the next album: at least 60 px across, and twice as far
+   * across as down, so a vertical scroll never turns the page. */
+  private swipe: { x: number; y: number } | null = null;
+  swipeStart(e: TouchEvent): void {
+    const t = e.touches[0];
+    this.swipe = e.touches.length === 1 && t ? { x: t.clientX, y: t.clientY } : null;
+  }
+  swipeEnd(e: TouchEvent): void {
+    const s = this.swipe, t = e.changedTouches[0], v = this.v();
+    this.swipe = null;
+    if (!s || !t || !v) return;
+    const dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    const r = dx < 0 ? v.next : v.prev;
+    if (r?.album) void this.router.navigate(['/album', r.album]);
+  }
 
   onClick(e: MouseEvent): void {
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-pane],[data-pop]');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentBlock, fmtDay, heardThread, lastHeard, noteWindow, pageItems, pageUrl, stopOf } from './pure';
+import { albumItems, albumNeighbours, currentBlock, fmtDay, heardThread, lastHeard, noteWindow, pageItems, pageUrl, stopOf } from './pure';
 import type { Era, Note, TimelineRecord } from '../core/types';
 
 const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
@@ -113,5 +113,26 @@ describe('noteWindow', () => {
   it('is null for a note that is not there, or a literature note', () => {
     expect(noteWindow(notes, 'none', 100)).toBeNull();
     expect(noteWindow(notes, 'quote', 100)).toBeNull();
+  });
+});
+
+describe('albumItems', () => {
+  it('keeps every record in the order given, with the era headers', () => {
+    const order = [records[0], records[2], records[4], records[3], records[5], records[1]];
+    const items = albumItems(order, eras).map((x) => (x.kind === 'era' ? `era:${x.era.id}${x.empty ? '!' : ''}` : x.r.id));
+    expect(items).toEqual(['era:early', 'hot-fives', 'era:swing!', 'era:hard-bop', 'colossus', 'col-also', 'era:1959', 'col-cousin', 'kind-of-blue', 'hot-cousin', 'era:later!']);
+  });
+});
+
+describe('albumNeighbours', () => {
+  const list = [rec('a', 1950, 'classic', { album: 'a' }), rec('b', 1951, 'also'), rec('c', 1952, 'avant', { album: 'c-album' }), rec('d', 1953, 'classic', { album: 'd' })];
+  it('skips a record without an album page', () => {
+    const n = albumNeighbours(list, 'c-album');
+    expect([n.prev?.id, n.next?.id]).toEqual(['a', 'd']);
+  });
+  it('is null at the ends and for an unknown album', () => {
+    expect(albumNeighbours(list, 'a').prev).toBeNull();
+    expect(albumNeighbours(list, 'd').next).toBeNull();
+    expect(albumNeighbours(list, 'nope')).toEqual({ prev: null, next: null });
   });
 });
