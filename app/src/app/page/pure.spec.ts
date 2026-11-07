@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { albumItems, albumNeighbours, albumOrder, currentBlock, fmtDay, heardThread, lastHeard, noteWindow, pageItems, pageUrl, stopOf } from './pure';
-import type { Era, Note, TimelineRecord } from '../core/types';
+import { albumItems, albumNeighbours, albumOrder, currentBlock, fmtDay, markTargets, noteWindow, pageItems, pageUrl, progress, share, stopOf, threadTally } from './pure';
+import type { Era, Marks, Note, Thread, TimelineRecord } from '../core/types';
 
 const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
   ({ id, title: id, artist: '', year, role, album: null, cousin: null, others: [], state: '', why: '', question: '', pairing: null, featured: null, ...extra });
@@ -76,18 +76,37 @@ describe('the URL', () => {
   });
 });
 
-describe('the rail', () => {
-  const trace = { records: { 'kind-of-blue': '2026-10-21', 'hot-fives': '2026-09-02', nope: '2027-01-01' }, tracks: { 'kob/so-what': '2026-10-21' } };
-  const th = { id: 't', title: 'T', clips: [{ album: 'kob', track: 'so-what', start: 0, end: 1, label: '' }, { album: 'x', track: 'y', start: 0, end: 1, label: '' }] };
-  it('marks a thread heard when any clip track is in the trace', () => {
-    expect(heardThread(th, trace)).toBe(true);
-    expect(heardThread({ ...th, clips: [th.clips[1]] }, trace)).toBe(false);
-    expect(heardThread(th, null)).toBe(false);
+describe('listened marks (trane-a76)', () => {
+  const recs = [rec('a', 1950, 'classic', { album: 'a-lp' }), rec('b', 1960, 'avant', { album: 'b-lp' }), rec('c', 1961, 'classic'), rec('d', 1962, 'also', { album: 'a-lp' })];
+  const clip = (key: string) => ({ album: 'x', track: 'y', start: 0, end: 1, label: '', key });
+  const threads: Thread[] = [{ id: 't1', title: 'T1', clips: [clip('k1'), clip('k2'), clip('k3')] }, { id: 't2', title: 'T2', clips: [clip('k4')] }];
+  const none: Marks = { stop: {}, clip: {}, album: {} };
+  const d = '2026-11-07';
+
+  it('lists what can be marked: the classics, every clip, each album page once', () => {
+    expect(markTargets(recs, threads)).toEqual({ stop: ['a', 'c'], clip: ['k1', 'k2', 'k3', 'k4'], album: ['a-lp', 'b-lp'] });
   });
-  it('names the latest record heard, ignoring ids not in the timeline', () => {
-    expect(lastHeard(records, trace)).toEqual({ id: 'kind-of-blue', title: 'kind-of-blue', date: '2026-10-21' });
-    expect(lastHeard(records, { records: {}, tracks: {} })).toBeNull();
-    expect(lastHeard(records, null)).toBeNull();
+  it('tallies a thread', () => {
+    expect(threadTally(threads[0], { ...none, clip: { k1: d, k3: d, k4: d } })).toEqual({ n: 2, of: 3 });
+  });
+  it('weighs each tab a third, rounds down, and ignores marks on ids that are gone', () => {
+    const t = markTargets(recs, threads);
+    expect(progress(none, t)).toEqual({ stops: { n: 0, of: 2 }, clips: { n: 0, of: 4 }, albums: { n: 0, of: 2 }, pct: 0 });
+    // stops 1/2, clips 1/4, albums 2/2: (0.5 + 0.25 + 1) / 3 = 58.3 %
+    const p = progress({ stop: { a: d, gone: d }, clip: { k2: d }, album: { 'a-lp': d, 'b-lp': d } }, t);
+    expect(p.stops).toEqual({ n: 1, of: 2 });
+    expect(p.pct).toBe(58);
+    const all: Marks = { stop: { a: d, c: d }, clip: { k1: d, k2: d, k3: d, k4: d }, album: { 'a-lp': d, 'b-lp': d } };
+    expect(progress(all, t).pct).toBe(100);
+    expect(progress({ ...all, clip: { k1: d, k2: d, k3: d } }, t).pct).toBe(91);
+  });
+  it('drops a tab with nothing to mark', () => {
+    expect(progress({ ...none, stop: { a: d } }, { stop: ['a', 'c'], clip: [], album: [] }).pct).toBe(50);
+    expect(progress(none, { stop: [], clip: [], album: [] }).pct).toBe(0);
+  });
+  it('shares round down', () => {
+    expect(share({ n: 2, of: 3 })).toBe(66);
+    expect(share({ n: 0, of: 0 })).toBe(0);
   });
   it('formats a day', () => {
     expect(fmtDay('2026-10-21')).toBe('21 Oct 2026');

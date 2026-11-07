@@ -62,7 +62,7 @@ export class PlayerService {
     au.addEventListener('seeking', () => { this.lastPos = null; this.time.set(au.currentTime); });
     au.addEventListener('loadedmetadata', () => this.duration.set(au.duration || this.t()?.duration || 0));
     au.addEventListener('durationchange', () => this.duration.set(au.duration || this.t()?.duration || 0));
-    au.addEventListener('ended', () => { this.savePos(true); this.markHeard(); this.next(); });
+    au.addEventListener('ended', () => { this.savePos(true); this.next(); });
     requestAnimationFrame(this.frame);
     if ('mediaSession' in navigator) {
       navigator.mediaSession.setActionHandler('play', () => this.play());
@@ -213,15 +213,6 @@ export class PlayerService {
     this.clip.set(null); this.queue = []; this.from.set(null);
     await this.load(albumId, trackId, at);
     if (wasPlaying) this.audio.play().catch(() => { /* blocked */ });
-  }
-
-  /** Counts the heard marks sent while the app is open: the page reloads the trace on each. */
-  readonly heard = signal(0);
-
-  // The trace: a full track that plays to its end marks the track and its record as heard. A clip never does.
-  private markHeard(): void {
-    if (this.clip() || !this.track()) return;
-    fetch(`/api/heard/${this.album()}/${this.track()}`, { method: 'POST' }).then(() => this.heard.update((n) => n + 1)).catch(() => null);
   }
 
   // After a clip: the next queued clip, else stop. After a full track: the next track of the album.

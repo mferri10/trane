@@ -20,7 +20,6 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 OVERRIDES = ROOT / "data" / "overrides.json"
-TRACE = ROOT / "data" / "trace.json"
 MUSIC_ROOT = Path(os.environ.get("TRANE_MUSIC", "/mnt/media1/Music"))
 
 # libyaml parses the same files six times faster than the pure-Python loader. Both return equal dicts.
@@ -88,36 +87,6 @@ def save_override(key: str, fields: dict) -> None:
         tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
         tmp.replace(OVERRIDES)
         forget()
-
-
-def load_trace() -> dict:
-    """What was heard: `records` (record id -> date) and `tracks` ("<album>/<track>" -> date).
-
-    A date (YYYY-MM-DD) is the day a full track first played to its end. The file from before tracks
-    were kept is a flat map of record ids; it loads as `records`.
-    """
-    data = json.loads(TRACE.read_text()) if TRACE.exists() else {}
-    if not isinstance(data.get("records"), dict):
-        data = {"records": data}
-    data.setdefault("tracks", {})
-    return data
-
-
-def mark_heard(record_id: str | None, day: str, track_key: str | None = None) -> dict:
-    """Mark a record and a track as heard on `day`. Each keeps its first date."""
-    with _WRITE:
-        data = load_trace()
-        changed = False
-        for part, key in (("records", record_id), ("tracks", track_key)):
-            if key and key not in data[part]:
-                data[part][key] = day
-                changed = True
-        if changed:
-            TRACE.parent.mkdir(parents=True, exist_ok=True)
-            tmp = TRACE.with_suffix(".tmp")
-            tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
-            tmp.replace(TRACE)
-    return data
 
 
 def _apply(items: list, prefix: str, overrides: dict) -> None:
@@ -554,7 +523,26 @@ def load_threads() -> list:
         for c in th["clips"]:
             c.setdefault("line", "")
             c.setdefault("label", "")
+            c["key"] = clip_key(c)
     return threads
+
+
+def clip_key(clip: dict) -> str:
+    """A thread clip's stable id: `<album>/<track>@<start>`, the start in seconds with no trailing zeros. It keeps a
+    listened mark on its clip when a thread's clips change order (trane-a76)."""
+    start = f"{float(clip.get('start') or 0):.2f}".rstrip("0").rstrip(".")
+    return f"{clip['album']}/{clip['track']}@{start}"
+
+
+def mark_ids() -> dict:
+    """What a user can mark as listened (trane-a76): {kind: set of ids}. A stop is its classic's record id, a clip its
+    `clip_key`, an album the id of an album page a record points to."""
+    records, albums = load_records(), load_albums()
+    return {
+        "stop": {r["id"] for r in records if r["role"] == "classic"},
+        "clip": {c["key"] for th in load_threads() for c in th["clips"]},
+        "album": {r["album"] for r in records if r["album"] in albums},
+    }
 
 
 def concept_uses(concept_id: str) -> dict:

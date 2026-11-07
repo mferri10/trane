@@ -1,8 +1,8 @@
-// The content bundle (`/content/*.json`) and the live API (analysis, evidence, trace), cached for the app's life. Edit saves.
+// The content bundle (`/content/*.json`) and the live API (analysis, evidence), cached for the app's life. Edit saves.
 
 import { Injectable, signal } from '@angular/core';
 import { contentUrl, getJSON, key, setBundleV } from './util';
-import type { Album, Analysis, Concept, ConceptUses, CoverWidth, Evidence, Landing, Library, Stop, TextPane, Timeline, Trace } from './types';
+import type { Album, Analysis, Concept, ConceptUses, CoverWidth, Evidence, Landing, Library, Stop, TextPane, Timeline } from './types';
 
 @Injectable({ providedIn: 'root' })
 export class DataService {
@@ -80,9 +80,6 @@ export class DataService {
     const c = this.lib()?.covers?.[record];
     return c ? Object.entries(c).map(([w, p]) => `/content/${p} ${w}w`).join(', ') : null;
   }
-
-  /** What was heard: {records: {id: date}, tracks: {"<album>/<track>": date}}. Not cached: it changes while the app is open. */
-  trace(): Promise<Trace> { return getJSON<Trace>('/api/trace').catch(() => ({ records: {}, tracks: {} })); }
 
   private readonly pending = new Map<string, ReturnType<typeof setTimeout>>();
 

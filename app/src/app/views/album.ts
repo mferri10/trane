@@ -17,14 +17,13 @@ import { Router } from '@angular/router';
 import { DataService } from '../core/data.service';
 import { PlayerService } from '../core/player.service';
 import { PrefsService } from '../core/prefs.service';
-import { TraceService } from '../core/trace.service';
 import { PanelComponent } from '../panel/panel';
 import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
 import { RailComponent } from '../page/rail';
 import { TabsComponent } from '../page/tabs';
 import { albumNeighbours } from '../page/pure';
-import { HeardComponent } from '../shared/chips';
+import { ListenedComponent } from '../shared/chips';
 import { CoverDirective } from '../shared/cover';
 import { albumUrl, openTab, stepTab, swipeDir } from './album-pure';
 import { AlbumIntroComponent } from './album-intro';
@@ -41,7 +40,7 @@ const NO_SWIPE = 'app-strip, app-roll, app-form-panel, app-nudge, app-verbatim-b
 
 @Component({
   selector: 'app-album',
-  imports: [AlbumIntroComponent, AlbumTabsComponent, CoverDirective, HeardComponent, PanelComponent, RailComponent, TabsComponent, TrackSectionComponent, VerbatimBandComponent],
+  imports: [AlbumIntroComponent, AlbumTabsComponent, CoverDirective, ListenedComponent, PanelComponent, RailComponent, TabsComponent, TrackSectionComponent, VerbatimBandComponent],
   template: `
     <app-rail tab="albums" [current]="v()?.a?.record || v()?.a?.id || null" [here]="false"/>
     <div class="page" [class.blind]="prefs.blind()">
@@ -57,8 +56,9 @@ const NO_SWIPE = 'app-strip, app-roll, app-form-panel, app-nudge, app-verbatim-b
             <img class="cover" [appCover]="v.a.record || v.a.id" [size]="132" alt="">
             <div class="top-text">
               <div class="by">{{ v.a.artist }} · <span class="num">{{ v.a.year }}</span></div>
-              <h1>{{ v.a.title }}<app-heard [on]="heard()?.records?.[v.a.record || v.a.id]"/></h1>
+              <h1>{{ v.a.title }}</h1>
               @if (v.a.recorded) {<div class="rec">{{ v.a.recorded }}</div>}
+              @if (v.a.record) {<div class="mark"><app-listened kind="album" [id]="v.a.id"/></div>}
             </div>
           </div>
           <div class="tools">
@@ -69,14 +69,14 @@ const NO_SWIPE = 'app-strip, app-roll, app-form-panel, app-nudge, app-verbatim-b
           <div class="blind-note">Listening blind. The grid, the lanes and the notes are hidden. Tap “Listen blind” to bring them back.</div>
         </header>
         <div class="tabs-anchor" #anchor></div>
-        <app-album-tabs [a]="v.a" [open]="open()" [playing]="player.loaded()" [heard]="heard()" (pick)="goTab($event)"/>
+        <app-album-tabs [a]="v.a" [open]="open()" [playing]="player.loaded()" (pick)="goTab($event)"/>
         <div class="body" role="tabpanel" (touchstart)="swipeStart($event)" (touchend)="swipeEnd($event, 'tab')">
           @if (open(); as id) {
             @for (t of v.a.tracks; track t.id) {
-              @if (t.id === id) {<app-track-section [a]="v.a" [t]="t" [heard]="heard()" (go)="goTab($event)"/>}
+              @if (t.id === id) {<app-track-section [a]="v.a" [t]="t" (go)="goTab($event)"/>}
             }
           } @else {
-            <app-album-intro [a]="v.a" [heard]="heard()" (open)="goTab($event)"/>
+            <app-album-intro [a]="v.a" (open)="goTab($event)"/>
           }
         </div>
         @if (v.a.literature?.length) {<app-verbatim-band [album]="v.a"/>}
@@ -116,6 +116,7 @@ const NO_SWIPE = 'app-strip, app-roll, app-form-panel, app-nudge, app-verbatim-b
     .by { font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
     h1 { font: 600 clamp(34px, 9vw, 60px)/.95 "Oswald", sans-serif; text-transform: uppercase; margin: 4px 0 8px; }
     .rec { font-size: 15px; color: var(--muted); }
+    .mark { margin-top: 10px; }
     .tools { margin-top: 6px; }
     .body { padding: 22px 0 36px; min-height: 50vh; }
     app-track-section { display: block; }
@@ -130,7 +131,6 @@ const NO_SWIPE = 'app-strip, app-roll, app-form-panel, app-nudge, app-verbatim-b
 })
 export class AlbumComponent {
   private readonly data = inject(DataService);
-  private readonly trace = inject(TraceService);
   private readonly router = inject(Router);
   private readonly title = inject(Title);
   readonly panel = inject(PanelService);
@@ -153,7 +153,6 @@ export class AlbumComponent {
     },
   });
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
-  readonly heard = this.trace.heard;
   /** The open tab: a track id, or null for the intro. */
   readonly open = computed(() => { const v = this.v(); return v ? openTab(v.a.tracks, this.track()) : null; });
   readonly section = viewChild(TrackSectionComponent);

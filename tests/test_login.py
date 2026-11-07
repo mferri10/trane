@@ -37,7 +37,7 @@ def marco(anon):
     return anon
 
 
-@pytest.mark.parametrize("path", ["/api/trace", "/api/owned", "/api/analysis/alpha/side-one", "/api/evidence/alpha/side-one",
+@pytest.mark.parametrize("path", ["/api/owned", "/api/analysis/alpha/side-one", "/api/evidence/alpha/side-one",
                                   "/content/manifest.json", "/audio/alpha/side-one", "/api/cover/alpha", "/api/me"])
 def test_api_needs_a_session(anon, path):
     r = anon.get(path)
@@ -45,10 +45,10 @@ def test_api_needs_a_session(anon, path):
     assert r.json() == {"error": "login"}
 
 
-@pytest.mark.parametrize("method, path", [("post", "/api/heard/alpha/side-one"), ("post", "/api/edit/alpha/side-one/late"),
+@pytest.mark.parametrize("method, path", [("post", "/api/mark/album/alpha"), ("delete", "/api/mark/album/alpha"), ("post", "/api/edit/alpha/side-one/late"),
                                           ("post", "/api/ask")])
 def test_writes_need_a_session(anon, method, path):
-    assert getattr(anon, method)(path, json={}).status_code == 401
+    assert (anon.post(path, json={}) if method == "post" else anon.request(method, path)).status_code == 401
 
 
 @pytest.mark.parametrize("path", ["/", "/index.html", "/anything", "/downloads"])
@@ -75,8 +75,8 @@ def test_invite_sets_password_and_logs_in(anon):
     assert r.status_code == 303 and r.headers["location"] == "/"
     cookie = r.headers["set-cookie"]
     assert "trane_session=" in cookie and "HttpOnly" in cookie and "SameSite=lax" in cookie
-    assert anon.get("/api/me").json() == {"auth": True, "name": "marco"}
-    assert anon.get("/api/trace").status_code == 200
+    assert anon.get("/api/me").json() == {"auth": True, "name": "marco", "marks": {"stop": {}, "clip": {}, "album": {}}}
+    assert anon.get("/api/owned").status_code == 200
     # Single use.
     assert anon.get(f"/login?invite={token}").status_code == 410
     assert _set_password(anon, token).status_code == 410
@@ -92,14 +92,14 @@ def test_invite_rejects_short_or_unequal(anon):
 
 def test_login_and_logout(marco):
     marco.cookies.clear()
-    assert marco.get("/api/trace").status_code == 401
+    assert marco.get("/api/owned").status_code == 401
     r = marco.post("/login", data={"name": "Marco", "password": "a long enough password", "next": "#/album/alpha?p=x"})
     assert r.status_code == 303 and r.headers["location"] == "/#/album/alpha?p=x"
-    assert marco.get("/api/trace").status_code == 200
+    assert marco.get("/api/owned").status_code == 200
     assert marco.get("/audio/alpha/side-one").status_code == 200
     r = marco.get("/logout")
     assert r.status_code == 303 and r.headers["location"] == "/login"
-    assert marco.get("/api/trace").status_code == 401
+    assert marco.get("/api/owned").status_code == 401
 
 
 def test_next_never_leaves_the_app(marco):
@@ -115,7 +115,7 @@ def test_wrong_password_and_lockout(marco):
         assert marco.post("/login", data={"name": "marco", "password": "wrong password!"}).status_code == 401
     r = marco.post("/login", data={"name": "marco", "password": "a long enough password"})
     assert r.status_code == 429
-    assert marco.get("/api/trace").status_code == 401
+    assert marco.get("/api/owned").status_code == 401
 
 
 def test_lockout_follows_the_forwarded_address(marco):
@@ -131,19 +131,19 @@ def test_unknown_user_is_a_plain_failure(anon):
 
 
 def test_new_invite_ends_sessions_on_accept(marco):
-    assert marco.get("/api/trace").status_code == 200
+    assert marco.get("/api/owned").status_code == 200
     token = users.invite("marco")
     other = TestClient(server.app, follow_redirects=False)
     _set_password(other, token, "a brand new password")
     users._cache.clear()
-    assert marco.get("/api/trace").status_code == 401
-    assert other.get("/api/trace").status_code == 200
+    assert marco.get("/api/owned").status_code == 401
+    assert other.get("/api/owned").status_code == 200
 
 
 def test_removed_user_loses_access(marco):
     users.remove("marco")
     users._cache.clear()
-    assert marco.get("/api/trace").status_code == 401
+    assert marco.get("/api/owned").status_code == 401
 
 
 def test_fonts_pass_the_gate(anon, tmp_path, monkeypatch):
@@ -159,8 +159,9 @@ def test_fonts_pass_the_gate(anon, tmp_path, monkeypatch):
 
 def test_gate_off(monkeypatch, anon):
     monkeypatch.setenv("TRANE_AUTH", "0")
-    assert anon.get("/api/trace").status_code == 200
-    assert anon.get("/api/me").json() == {"auth": False, "name": None}
+    assert anon.get("/api/owned").status_code == 200
+    # Home, login off: the marks are the default listener's (trane-a76).
+    assert anon.get("/api/me").json()["name"] == "marco"
 
 
 def test_cli_add_prints_a_link(capsys, monkeypatch):

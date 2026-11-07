@@ -5,7 +5,7 @@ import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { DataService } from '../core/data.service';
 import { GlossaryService } from '../core/glossary.service';
-import { HeardComponent } from '../shared/chips';
+import { DoneComponent } from '../shared/chips';
 import { PanelService } from './panel.service';
 import { TextPaneComponent } from './text-pane';
 
@@ -41,13 +41,13 @@ describe('the text pane', () => {
   });
 });
 
-@Component({ imports: [HeardComponent], template: '<h3>Kind of Blue<app-heard [on]="true"/></h3>' })
-class HeardHost {}
+@Component({ imports: [DoneComponent], template: '<h3>Kind of Blue<app-done [on]="true"/></h3>' })
+class DoneHost {}
 
-describe('the heard mark', () => {
+describe('the listened mark', () => {
   it('sits one space after the title', async () => {
-    const f = TestBed.createComponent(HeardHost);
+    const f = TestBed.createComponent(DoneHost);
     await f.whenStable();
-    expect((f.nativeElement as HTMLElement).querySelector('h3')!.textContent).toBe('Kind of Blue ●');
+    expect((f.nativeElement as HTMLElement).querySelector('h3')!.textContent).toBe('Kind of Blue ✓');
   });
 });

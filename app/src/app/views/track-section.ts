@@ -14,23 +14,23 @@ import { SheetService } from '../core/sheet.service';
 import { motifAt, motifLine, motifsOf } from '../core/roll';
 import { LANES, chorusLines, kindVar, sectionAt, spanBars, tempoCurve } from '../core/viz';
 import { fmt, key, trustLine } from '../core/util';
-import { ChipsComponent, HeardComponent } from '../shared/chips';
+import { ChipsComponent } from '../shared/chips';
 import { FormPanelComponent, type SpanEdit } from '../shared/form-panel';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, MdComponent } from '../shared/md';
 import { NudgeBarComponent } from '../shared/nudge';
 import { NoteRollComponent } from '../shared/roll';
 import { ListeningStripComponent, type Seek } from '../shared/strip';
-import type { Album, Note, Section, Track, Trace } from '../core/types';
+import type { Album, Note, Section, Track } from '../core/types';
 
 const isLit = (x: Note) => x.kind === 'literature';
 
 @Component({
   selector: 'app-track-section',
-  imports: [IconComponent, FmtPipe, MdComponent, ChipsComponent, HeardComponent, ListeningStripComponent, NoteRollComponent, FormPanelComponent, NudgeBarComponent],
+  imports: [IconComponent, FmtPipe, MdComponent, ChipsComponent, ListeningStripComponent, NoteRollComponent, FormPanelComponent, NudgeBarComponent],
   template: `
     <div class="player">
-      <div class="player-title"><h2><span class="n num">{{ n() }}</span>{{ t().title }}<app-heard [on]="heard()?.tracks?.[key()]"/></h2>
+      <div class="player-title"><h2><span class="n num">{{ n() }}</span>{{ t().title }}</h2>
         <span class="now-section scaffold nowsec">@if (section(); as sec) {<span class="dot" [style.background]="kindVar(sec.kind)"></span>{{ sec.label }}}</span></div>
       @if (v(); as v) {
         <app-strip class="viz" [an]="v.an" [ev]="v.ev" [notes]="notes()" [sections]="t().sections" [lines]="lines()" [now]="now()"
@@ -118,7 +118,6 @@ export class TrackSectionComponent {
 
   readonly a = input.required<Album>();
   readonly t = input.required<Track>();
-  readonly heard = input<Trace | null>(null);
   /** A neighbour track's button when the player does not hold this track: the page opens that track's tab. */
   readonly go = output<string>();
 

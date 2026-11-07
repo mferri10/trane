@@ -1,53 +1,54 @@
 // The rail: the navigator (docs/ux-map.md, "The rail"). On a wide window a sticky column left of the page: the
-// "Last heard" line (one memory, never a count: post-ramble op2 B), the twelve stops (year, title), the six threads
-// (title) and every record (year, title; trane-a71). The tab in view holds the open group; the others are their
-// headings alone, and a heading switches the tab. The current row is lit; a heard stop, thread or record carries the
-// plain dot. Under 900 px it is one sticky line under the player bar ("1956 · Saxophone Colossus ▾") that opens the
-// same lists as a sheet; a row closes it.
-// No fill, no count, no "next" (pedagogy 11).
+// user's overall % (trane-a76), the twelve stops (year, title), the six threads (title) and every record (year, title;
+// trane-a71). The tab in view holds the open group, its heading with the tab's tally ("Stops 3/12"); the others are
+// their headings alone, and a heading switches the tab. The current row is lit; a stop or an album the user marked as
+// listened carries a ✓, a thread its clips marked ("2/7") and a ✓ when all are. Under 900 px it is one sticky line under
+// the player bar ("1956 · Saxophone Colossus ▾") that opens the same lists as a sheet; a row closes it.
+// No streak, no score, no "next" (pedagogy 11).
 
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { DataService } from '../core/data.service';
-import { TraceService } from '../core/trace.service';
-import { HeardComponent } from '../shared/chips';
+import { MarksService } from '../core/marks.service';
+import { DoneComponent } from '../shared/chips';
+import { useProgress } from '../shared/progress';
 import { PageService } from './page.service';
-import { albumOrder, fmtDay, heardThread, lastHeard } from './pure';
+import { albumOrder, threadTally } from './pure';
 import type { Tab } from './tabs';
 
 @Component({
   selector: 'app-rail',
-  imports: [HeardComponent],
+  imports: [DoneComponent],
   template: `
     <button type="button" class="line" (click)="open.set(!open())" [attr.aria-expanded]="open()">
       <span class="where">{{ where() }}</span><span class="caret" aria-hidden="true">▾</span>
     </button>
     <div class="lists" [class.sheet]="open()">
-      @if (last(); as l) {<div class="last">Last heard: <b>{{ l.title }}</b>, <span class="num">{{ l.date }}</span></div>}
+      @if (p(); as p) {<div class="last">Listened: <b class="num">{{ p.pct }}%</b> of Trane</div>}
       @if (tab() === 'stops') {
-        <div class="group-head">Stops</div>
+        <div class="group-head">Stops@if (p(); as p) {<span class="num cnt">{{ p.stops.n }}/{{ p.stops.of }}</span>}</div>
         <ol class="rows stops">
           @for (r of stops(); track r.id) {
             <li><a [href]="'#/stops/' + r.id" [attr.data-stop]="r.id" [class.on]="r.id === current()" [attr.aria-current]="r.id === current() ? 'true' : null">
-              <span class="num year">{{ r.year }}</span><span class="t">{{ r.title }}<app-heard [on]="trace.heard()?.records?.[r.id]"/></span></a></li>
+              <span class="num year">{{ r.year }}</span><span class="t">{{ r.title }}<app-done [on]="marks.has('stop', r.id)"/></span></a></li>
           }
         </ol>
       } @else {<a class="group-head other" href="#/stops">Stops →</a>}
       @if (tab() === 'threads') {
-        <div class="group-head">Threads</div>
+        <div class="group-head">Threads@if (p(); as p) {<span class="num cnt">{{ p.clips.n }}/{{ p.clips.of }}</span>}</div>
         <ol class="rows threads">
           @for (t of threads(); track t.id) {
             <li><a [href]="'#/threads/' + t.id" [class.on]="t.id === current()" [attr.aria-current]="t.id === current() ? 'true' : null">
-              <span class="t">{{ t.title }}<app-heard [on]="t.heard"/></span></a></li>
+              <span class="t">{{ t.title }}<app-done [on]="t.done"/></span>@if (t.n && !t.done) {<span class="num cnt">{{ t.n }}/{{ t.of }}</span>}</a></li>
           }
         </ol>
       } @else {<a class="group-head other" href="#/threads">Threads →</a>}
       @if (tab() === 'albums') {
-        <div class="group-head">Albums</div>
+        <div class="group-head">Albums@if (p(); as p) {<span class="num cnt">{{ p.albums.n }}/{{ p.albums.of }}</span>}</div>
         <ol class="rows albums">
           @for (r of albums(); track r.id) {
             <li>@if (r.album) {<a [href]="'#/album/' + r.album" [class.on]="r.id === current()" [attr.aria-current]="r.id === current() ? 'true' : null">
-              <span class="num year">{{ r.year }}</span><span class="t">{{ r.title }}<app-heard [on]="trace.heard()?.records?.[r.id]"/></span></a>}
+              <span class="num year">{{ r.year }}</span><span class="t">{{ r.title }}<app-done [on]="marks.has('album', r.album)"/></span></a>}
               @else {<span class="row off"><span class="num year">{{ r.year }}</span><span class="t">{{ r.title }}</span></span>}</li>
           }
         </ol>
@@ -61,6 +62,8 @@ import type { Tab } from './tabs';
     .last b { font-weight: 600; color: var(--ink); }
     .group-head { display: block; font: 500 12px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 10px 0 6px; text-decoration: none; }
     .group-head.other { color: var(--accent); margin-top: 4px; }
+    .cnt { margin-left: auto; padding-left: 8px; font-size: 11px; letter-spacing: 0; color: var(--faint); }
+    .group-head { display: flex; align-items: baseline; }
     .rows { list-style: none; margin: 0; padding: 0; }
     .rows a, .rows .off { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px 6px 10px; margin-left: -10px; border-left: 2px solid transparent; text-decoration: none; color: var(--muted); line-height: 1.25; }
     .rows a:hover { color: var(--ink); }
@@ -90,7 +93,8 @@ export class RailComponent {
   private readonly data = inject(DataService);
   private readonly page = inject(PageService);
   private readonly router = inject(Router);
-  readonly trace = inject(TraceService);
+  readonly marks = inject(MarksService);
+  readonly p = useProgress();
   /** The tab in view, and the current row: the block in view on the page, the open thread on the Threads tab, the
    * album's record on the album page. */
   readonly tab = input.required<Tab>();
@@ -103,8 +107,7 @@ export class RailComponent {
   readonly stops = computed(() => (this.data.tl()?.records || []).filter((r) => r.role === 'classic'));
   /** Every record, in the Albums tab's order (`albumOrder`, trane-a71); one without an album page is a row without a link. */
   readonly albums = computed(() => albumOrder(this.data.tl()?.records || []));
-  readonly threads = computed(() => { const t = this.trace.heard(); return (this.data.lib()?.threads || []).map((th) => ({ id: th.id, title: th.title, heard: heardThread(th, t) })); });
-  readonly last = computed(() => { const l = lastHeard(this.data.tl()?.records || [], this.trace.heard()); return l ? { ...l, date: fmtDay(l.date) } : null; });
+  readonly threads = computed(() => { const m = this.marks.marks(); return (this.data.lib()?.threads || []).map((th) => { const t = threadTally(th, m); return { id: th.id, title: th.title, ...t, done: !!t.of && t.n === t.of }; }); });
   /** The line's text: the current stop with its year, the open thread's title, or the tab's name. */
   readonly where = computed(() => {
     const id = this.current();

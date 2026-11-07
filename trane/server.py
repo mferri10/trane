@@ -1,4 +1,4 @@
-"""Tiny Starlette app: the content bundle, the live API (audio, covers, analysis, evidence, trace, edits, Ask), the app.
+"""Tiny Starlette app: the content bundle, the live API (audio, covers, analysis, evidence, listened marks, edits, Ask), the app.
 
 Every route sits behind the login (`trane/login.py`) unless `TRANE_AUTH=0`.
 
@@ -9,7 +9,6 @@ holds the event loop and requests run side by side. Only the Ask routes and the 
 
 import asyncio
 import contextlib
-import datetime
 import hashlib
 import json
 import os
@@ -25,7 +24,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from trane import build, content, covers, login
+from trane import build, content, covers, login, users
 from trane.ask import agent as ask_agent, index as ask_index
 from trane.analyze import OUT as ANALYSIS
 from trane.evidence.core import EVIDENCE, slim
@@ -34,8 +33,7 @@ from trane.content import (
     ROOT,
     load_albums,
     load_records,
-    load_trace,
-    mark_heard,
+    mark_ids,
     music_folders,
     record_folder,
     save_override,
@@ -166,26 +164,20 @@ def owned(request):
     return JSONResponse({"folders": music_folders()})
 
 
-def heard(request):
-    """The player calls this when a full track ends. It marks the track and its album's record. The trace keeps the first date.
-
-    The path without a track marks the record only. A browser that still runs an older page posts it.
-    """
-    album_id, track_id = request.path_params["album"], request.path_params.get("track")
-    albums = load_albums()
-    record = next((r for r in load_records() if r["album"] == album_id), None)
-    if album_id not in albums or (track_id is None and record is None):
+def mark(request):
+    """POST sets the user's listened mark on a stop, a thread clip or an album; DELETE takes it off (trane-a76).
+    Returns the user's marks. 404 for an unknown kind or id, 403 with no user."""
+    user = login.listener(request)
+    if user is None:
+        raise HTTPException(403)
+    kind, id_ = request.path_params["kind"], request.path_params["id"]
+    if id_ not in mark_ids().get(kind, ()):
         raise HTTPException(404)
-    if track_id is not None:
-        _track(albums[album_id], track_id)
-    key = f"{album_id}/{track_id}" if track_id else None
-    data = mark_heard(record["id"] if record else None, datetime.date.today().isoformat(), key)
-    return JSONResponse({"record": record["id"] if record else None, "heard": data["records"].get(record["id"]) if record else None,
-                         "track": key, "trackHeard": data["tracks"].get(key) if key else None})
-
-
-def trace(request):
-    return JSONResponse(load_trace())
+    if request.method == "DELETE":
+        users.clear_mark(user, kind, id_)
+    else:
+        users.set_mark(user, kind, id_)
+    return JSONResponse({"marks": users.marks(user)}, headers={"Cache-Control": "no-store"})
 
 
 def cover(request):
@@ -350,9 +342,7 @@ app = Starlette(
         Route("/api/edit/{album}/{track}/{item}", edit, methods=["POST"]),
         Route("/api/owned", owned),
         Route("/api/cover/{record}", cover),
-        Route("/api/heard/{album}", heard, methods=["POST"]),
-        Route("/api/heard/{album}/{track}", heard, methods=["POST"]),
-        Route("/api/trace", trace),
+        Route("/api/mark/{kind}/{id:path}", mark, methods=["POST", "DELETE"]),
         Route("/api/ask", ask, methods=["POST"]),
         Route("/api/ask/{run}", ask_stream),
         Route("/audio/{album}/{track}", audio),

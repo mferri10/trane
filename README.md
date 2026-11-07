@@ -66,10 +66,10 @@ data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
   covers/         cached covers, gitignored
-  trace.json      records and tracks heard (first date), gitignored
+  users.sqlite    users, sessions and listened marks, gitignored
   sources/        source texts the quotes are verified against, gitignored
 app/
-  src/app/core/      services (data, player, trace, glossary, Ask, route, sheet) and pure modules (viz, roll, md), with their tests
+  src/app/core/      services (data, player, marks, glossary, Ask, route, sheet) and pure modules (viz, roll, md), with their tests
   src/app/shared/    the strip, the note roll, the form panel, the player bar, the sheet, markdown, the pane-link and label helpers
   src/app/page/      the page (the head, the blocks, the cards), the rail, the tab bar, the Threads tab, the redirects
   src/app/panel/     the split pane and its panes (excerpt, concept, thread, pair, text, Ask)
@@ -104,13 +104,12 @@ The page is trane-p5. The Status column of `docs/ux-map.md` says which rows are 
 | `/#/album/<id>/<track>?t=90` | the album page scrolled to that track, optionally at a time |
 | `/#/stop/<id>`, `/#/pair/<id>`, `/#/thread/<id>`, `/#/concept/<id>`, `/#/board` | redirect into the page or the Threads tab (`docs/ux-map.md`, Routes) |
 | `/downloads` | redirects to `/` |
-| `/login`, `/logout`, `/api/me` | the login page (and `?invite=` to set a password), the logout, who is logged in |
+| `/login`, `/logout`, `/api/me` | the login page (and `?invite=` to set a password), the logout, who is logged in and their listened marks |
 | `/content/<file>` | the content bundle (`docs/architecture.md`): `timeline.json`, `library.json`, `stop/<id>.json`, `record/<id>.json`, `concept/<id>.json`, `text/<id>.json`, `landing.json`, covers |
 | `/api/analysis/<album>/<track>`, `/api/evidence/<album>/<track>` | JSON: the track's analysis; the evidence behind it |
 | `POST /api/edit/<album>/<track>/<item>` | saves `t` / `start` / `anchor` / `beatsPerBar` |
 | `/api/owned` | folder names in the Music library |
-| `POST /api/heard/<album>[/<track>]` | marks the track and its record as heard (the player calls it when a full track ends) |
-| `/api/trace` | what was heard: records and tracks, each with its first date |
+| `POST`/`DELETE /api/mark/<kind>/<id>` | sets or takes off the user's listened mark on a `stop`, a thread `clip` or an `album` |
 | `/api/cover/<record>` | cover image, or a placeholder SVG |
 | `POST /api/ask`, `/api/ask/<run>` | Ask more: start a question; stream its answer (`docs/ask.md`) |
 | `/audio/<album>/<track>` | the audio stream (range requests) |

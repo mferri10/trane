@@ -1,4 +1,4 @@
-"""Users, sessions and invites: the login in front of every route.
+"""Users, sessions, invites and listened marks: the login in front of every route, and what each user marked.
 
 One SQLite file, `data/users.sqlite` (`TRANE_USERS` moves it). Passwords are `hashlib.scrypt` hashes. A session is a
 random token in an `HttpOnly` cookie; the table keeps only its SHA-256. A password is never typed into a terminal or a
@@ -56,6 +56,13 @@ CREATE TABLE IF NOT EXISTS invites (
     token TEXT PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     expires_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS marks (
+    user TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    id TEXT NOT NULL,
+    date TEXT NOT NULL,
+    PRIMARY KEY (user, kind, id)
 );
 """
 
@@ -147,6 +154,7 @@ def accept(token: str, password: str) -> str:
 
 def remove(name: str) -> bool:
     with _lock, _db() as conn:
+        conn.execute("DELETE FROM marks WHERE user = ?", (name,))
         return conn.execute("DELETE FROM users WHERE name = ?", (name,)).rowcount > 0
 
 
@@ -240,6 +248,38 @@ def logout(token: str | None) -> None:
     _cache.pop(d, None)
     with _lock, _db() as conn:
         conn.execute("DELETE FROM sessions WHERE token = ?", (d,))
+
+
+# Listened marks (trane-a76) ----------------------------------------------------------------------------------------
+# A mark is the user's own tap: "I listened to this". It keeps the day it was set. A mark is keyed by the user's name,
+# so the home service (login off) can keep marks for a name that has no row in `users`.
+
+KINDS = ("stop", "clip", "album")
+
+
+def marks(user: str) -> dict:
+    """{kind: {id: date}} for every kind, empty ones included."""
+    out = {k: {} for k in KINDS}
+    with _db() as conn:
+        for kind, id_, day in conn.execute("SELECT kind, id, date FROM marks WHERE user = ? ORDER BY date, id", (user,)):
+            if kind in out:
+                out[kind][id_] = day
+    return out
+
+
+def set_mark(user: str, kind: str, id_: str, day: str | None = None) -> str:
+    """Mark `id_` as listened. A mark already there keeps its first day. Returns the day."""
+    if kind not in KINDS:
+        raise ValueError(f"no kind {kind}")
+    day = day or datetime.date.today().isoformat()
+    with _lock, _db() as conn:
+        conn.execute("INSERT OR IGNORE INTO marks VALUES (?, ?, ?, ?)", (user, kind, id_, day))
+        return conn.execute("SELECT date FROM marks WHERE user = ? AND kind = ? AND id = ?", (user, kind, id_)).fetchone()[0]
+
+
+def clear_mark(user: str, kind: str, id_: str) -> bool:
+    with _lock, _db() as conn:
+        return conn.execute("DELETE FROM marks WHERE user = ? AND kind = ? AND id = ?", (user, kind, id_)).rowcount > 0
 
 
 # CLI --------------------------------------------------------------------------------------------------------------

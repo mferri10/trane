@@ -1,7 +1,7 @@
 // A thread's clips, in recording order: "Play the thread", then one card per clip. A card is a small record card: the
 // year and the time span, then the album cover, the clip's label, the artist and the album, the track line and the
-// play button; then the clip's line (what changed since the clip before) and "In the stops →", the block of the
-// record's stop. The cover and the album title open the album page at its head (`#/album/<album>`); the track line
+// play button; then the clip's line (what changed since the clip before), the user's "Listened" toggle for the clip (its `key`,
+// trane-a76; on the left, clear of the floating Ask more) and "In the stops →", the block of the record's stop. The cover and the album title open the album page at its head (`#/album/<album>`); the track line
 // opens the album page at the clip (`#/album/<album>/<track>?t=<start>`). The Threads tab and the thread pane both
 // render it. Each clip is a clip on the one player, keys `thread:<id>:<i>`, so the playing card lights wherever it
 // shows. "In the stops →" is `a[href][data-go]`: on the Threads tab the link navigates; on the page the click handler
@@ -13,11 +13,12 @@ import { PlayerService, type PlayReq } from '../core/player.service';
 import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, MdComponent } from '../shared/md';
+import { ListenedComponent } from '../shared/chips';
 import { stopOf } from './pure';
 
 @Component({
   selector: 'app-thread-clips',
-  imports: [CoverDirective, IconComponent, FmtPipe, MdComponent],
+  imports: [CoverDirective, IconComponent, FmtPipe, MdComponent, ListenedComponent],
   template: `@if (th(); as th) {
     <button type="button" class="both" (click)="from(0)">Play the thread</button>
     <ol class="thread">
@@ -33,7 +34,7 @@ import { stopOf } from './pure';
           </div>
           <div class="tclip-bar"><i [style.width.%]="share(i) * 100"></i></div>
           @if (m.c.line) {<app-md class="tclip-line" [text]="m.c.line"/>}
-          @if (m.stop) {<a class="stops" [href]="'#/stops/' + m.stop" [attr.data-go]="m.record">In the stops →</a>}
+          <div class="foot"><app-listened kind="clip" [id]="m.c.key"/>@if (m.stop) {<a class="stops" [href]="'#/stops/' + m.stop" [attr.data-go]="m.record">In the stops →</a>}</div>
         </li>
       }
     </ol>
@@ -51,7 +52,8 @@ import { stopOf } from './pure';
     .cover:hover, .rec .album:hover, .side .src:hover { opacity: .8; }
     .rec .album:hover, .side .src:hover { text-decoration: underline; }
     @media (max-width: 680px) { .cover { width: 48px; height: 48px; } }
-    .stops { display: inline-block; margin-top: 10px; color: var(--accent); text-decoration: none; font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .foot { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
+    .stops { display: inline-block; color: var(--accent); text-decoration: none; font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
   `,
 })
 export class ThreadClipsComponent {

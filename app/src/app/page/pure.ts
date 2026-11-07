@@ -2,7 +2,7 @@
 // which block is current for a scroll position, the URL, and the window one lit note spans on the manifesto's strip.
 // Tested in pure.spec.ts.
 
-import type { Era, Note, Thread, TimelineRecord, Trace } from '../core/types';
+import type { Era, Marks, Note, Thread, TimelineRecord } from '../core/types';
 
 export type PageItem = { kind: 'era'; era: Era; empty: boolean } | { kind: 'stop'; r: TimelineRecord };
 
@@ -76,19 +76,35 @@ export function pageUrl(id: string | null, q: { p?: string | null } = {}): { com
   return { commands: id ? ['/stops', id] : ['/stops'], queryParams: { open: null, p: q.p || null } };
 }
 
-/** A thread counts as heard when any of its clips' tracks is in the trace. A mark, never a count. */
-export const heardThread = (th: Thread, trace: Trace | null | undefined): boolean =>
-  !!trace && th.clips.some((c) => !!trace.tracks[`${c.album}/${c.track}`]);
+/** How many of a set the user marked (trane-a76). */
+export interface Tally { n: number; of: number }
+export interface Progress { stops: Tally; clips: Tally; albums: Tally; /** The overall %, 0–100. */ pct: number }
+export interface Targets { stop: string[]; clip: string[]; album: string[] }
 
-/** The latest record in the trace, with its date: one line of memory for the rail head. Null when nothing was heard. */
-export function lastHeard(records: TimelineRecord[], trace: Trace | null | undefined): { id: string; title: string; date: string } | null {
-  if (!trace) return null;
-  let best: { id: string; title: string; date: string } | null = null;
-  for (const [id, date] of Object.entries(trace.records)) {
-    const r = records.find((x) => x.id === id);
-    if (r && (!best || date > best.date)) best = { id, title: r.title, date };
-  }
-  return best;
+/** What can be marked: the twelve stops (the classics), every thread clip, every album page a record points to. */
+export function markTargets(records: TimelineRecord[], threads: Thread[]): Targets {
+  return {
+    stop: records.filter((r) => r.role === 'classic').map((r) => r.id),
+    clip: threads.flatMap((th) => th.clips.map((c) => c.key)),
+    album: [...new Set(records.map((r) => r.album).filter((a): a is string => !!a))],
+  };
+}
+
+const tally = (ids: string[], marked: Record<string, string>): Tally => ({ n: ids.filter((id) => !!marked[id]).length, of: ids.length });
+
+/** A thread's clips marked. */
+export const threadTally = (th: Thread, marks: Marks): Tally => tally(th.clips.map((c) => c.key), marks.clip);
+
+/** A tally as a whole %, rounded down: 100 only when every item is marked. */
+export const share = (t: Tally): number => (t.of ? Math.floor((100 * t.n) / t.of) : 0);
+
+/** The user's progress per tab, and overall. Each tab weighs a third (pre-brief q2 A), so the 62 thread clips do not
+ * outweigh the 12 stops. A tab with nothing to mark drops out. A mark on an id the content no longer has counts for nothing. */
+export function progress(marks: Marks, t: Targets): Progress {
+  const stops = tally(t.stop, marks.stop), clips = tally(t.clip, marks.clip), albums = tally(t.album, marks.album);
+  const parts = [stops, clips, albums].filter((x) => x.of);
+  const pct = parts.length ? Math.floor((100 * parts.reduce((s, x) => s + x.n / x.of, 0)) / parts.length + 1e-9) : 0;
+  return { stops, clips, albums, pct };
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

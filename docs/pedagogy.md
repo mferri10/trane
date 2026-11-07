@@ -86,6 +86,7 @@ The listener is one person: not a musicologist, not a player. The app teaches th
 
 *Source:* the rules above. A score replaces the learner's question with the app's.
 
-- No streaks, scores, badges, percentages, progress bars or "next up" engines.
-- The trace of what the listener heard is a memory: a plain mark, never a count.
+- No streaks, scores, badges or "next up" engines.
+- The listener marks what they listened to, with their own tap. The app never marks anything on its own.
+- The completion % counts only those marks (Marco asked for it, trane-a76). It is a place in the material, not a score: nothing rewards it, nothing ranks listeners by it.
 - Nothing from the "learning solutions" school: no engagement metrics, no nudges, no notifications.

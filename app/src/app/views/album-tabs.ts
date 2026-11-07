@@ -1,22 +1,20 @@
 // The album page's tab strip (docs/ux-map.md, "The album page"; trane-a72): Intro, then one tab per track, the number
 // and the title. It sticks under the player bar (and the rail line on a narrow window), so a long intro can still
 // switch. On a narrow window it scrolls sideways and keeps the open tab in view. The tab of the track the player
-// holds carries a play mark; a heard track carries the dot. Each tab is a link: `#/album/<id>` for the intro,
+// holds carries a play mark. Each tab is a link: `#/album/<id>` for the intro,
 // `#/album/<id>/<track>` for a track. The left and right arrow keys step one tab (roving focus, as an ARIA tab list).
 
 import { Component, ElementRef, afterRenderEffect, inject, input, output } from '@angular/core';
-import { HeardComponent } from '../shared/chips';
 import { key } from '../core/util';
-import type { Album, Trace } from '../core/types';
+import type { Album } from '../core/types';
 
 @Component({
   selector: 'app-album-tabs',
-  imports: [HeardComponent],
   template: `
     <a role="tab" class="tab intro" [href]="'#/album/' + a().id" [class.on]="open() === null" [attr.aria-selected]="open() === null" [attr.tabindex]="open() === null ? 0 : -1" (click)="pick($event, null)">Intro</a>
     @for (t of a().tracks; track t.id; let i = $index) {
       <a role="tab" class="tab" [href]="'#/album/' + a().id + '/' + t.id" [attr.data-tab]="t.id" [class.on]="open() === t.id" [class.playing]="playing() === key(a().id, t.id)"
-        [attr.aria-selected]="open() === t.id" [attr.tabindex]="open() === t.id ? 0 : -1" [title]="t.title" (click)="pick($event, t.id)"><span class="n num">{{ i + 1 }}</span><span class="tt">{{ t.title }}</span><app-heard [on]="heard()?.tracks?.[key(a().id, t.id)]"/></a>
+        [attr.aria-selected]="open() === t.id" [attr.tabindex]="open() === t.id ? 0 : -1" [title]="t.title" (click)="pick($event, t.id)"><span class="n num">{{ i + 1 }}</span><span class="tt">{{ t.title }}</span></a>
     }`,
   styles: `
     :host { position: sticky; top: calc(var(--bar-h, 0px) + var(--rail-h, 0px)); z-index: 3; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
@@ -41,7 +39,6 @@ export class AlbumTabsComponent {
   readonly open = input.required<string | null>();
   /** "<album>/<track>" that the player holds, or null. */
   readonly playing = input<string | null>(null);
-  readonly heard = input<Trace | null>(null);
   /** A tab was picked (a tap or an arrow key): the page changes the URL. */
   readonly pick$ = output<string | null>({ alias: 'pick' });
 

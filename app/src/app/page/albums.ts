@@ -1,6 +1,6 @@
 // The Albums tab at `#/albums?p=<panes>` (docs/ux-map.md, "The Albums tab"; trane-a71). A short head (the brand, the
 // tab bar, one line), then every record in true recording order (`albumOrder`: each album's first session), one row each: the cover, the year, the artist, the title
-// with the heard dot, and the stop it belongs to. An era header stands where an era begins, as on the page; a tap
+// with the listened ✓, the stop it belongs to and the user's "Listened" toggle (trane-a76). An era header stands where an era begins, as on the page; a tap
 // opens the era in the pane. The cover and the title open the album page; the stop line opens the stop block. A
 // record without an album page has no link and says why. The rail and the panel dock beside it as on the page.
 // All of it comes from `timeline.json`: no fetch per album. Ask more's subject is the top pane with one; the bare list
@@ -9,13 +9,14 @@
 import { Component, DestroyRef, computed, inject, input, resource } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { DataService } from '../core/data.service';
-import { TraceService } from '../core/trace.service';
+import { MarksService } from '../core/marks.service';
 import type { TimelineRecord } from '../core/types';
 import { PanelComponent } from '../panel/panel';
 import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
 import { CoverDirective } from '../shared/cover';
-import { HeardComponent } from '../shared/chips';
+import { DoneComponent, ListenedComponent } from '../shared/chips';
+import { ProgressComponent } from '../shared/progress';
 import { albumItems } from './pure';
 import { RailComponent } from './rail';
 import { TabsComponent } from './tabs';
@@ -25,7 +26,7 @@ const ROLE: Record<TimelineRecord['role'], string> = { classic: 'The stop', avan
 
 @Component({
   selector: 'app-albums',
-  imports: [CoverDirective, HeardComponent, PanelComponent, RailComponent, TabsComponent],
+  imports: [CoverDirective, DoneComponent, ListenedComponent, PanelComponent, ProgressComponent, RailComponent, TabsComponent],
   template: `
     <app-rail tab="albums"/>
     <div class="page">
@@ -34,6 +35,7 @@ const ROLE: Record<TimelineRecord['role'], string> = { classic: 'The stop', avan
           <div class="brand">Tra<span>ne</span></div>
           <app-tabs tab="albums"/>
           <p class="lead">Every record, in the order it was made. Each one has its own page: the history, the reception, every track whole.</p>
+          <app-progress tab="albums"/>
         </header>
         <ol class="list">
           @for (it of items(); track it.kind === 'era' ? 'era:' + it.era.id : it.r.id) {
@@ -47,8 +49,9 @@ const ROLE: Record<TimelineRecord['role'], string> = { classic: 'The stop', avan
                 @else {<span class="cover"><img [appCover]="it.r.id" [size]="size" alt="" loading="lazy"></span>}
                 <div class="text">
                   <div class="by"><span class="num">{{ it.r.year }}</span> · {{ it.r.artist }}</div>
-                  <h2>@if (it.r.album) {<a class="title" [href]="'#/album/' + it.r.album">{{ it.r.title }}</a>} @else {{{ it.r.title }}}<app-heard [on]="heard()?.records?.[it.r.id]"/></h2>
+                  <h2>@if (it.r.album) {<a class="title" [href]="'#/album/' + it.r.album">{{ it.r.title }}</a>} @else {{{ it.r.title }}}<app-done [on]="marks.has('album', it.r.album)"/></h2>
                   @if (stops().get(it.r.id); as s) {<a class="stop" [href]="'#/stops/' + s.id">{{ role[it.r.role] }}{{ it.r.role === 'classic' ? '' : ' ' + s.title }} →</a>}
+                  @if (it.r.album) {<div class="mark"><app-listened kind="album" [id]="it.r.album"/></div>}
                   @if (!it.r.album) {<p class="why muted">{{ it.r.state === 'not_owned' ? 'Not on the drive.' : 'On the drive. No album page yet.' }}</p>}
                 </div>
               </li>
@@ -94,6 +97,7 @@ const ROLE: Record<TimelineRecord['role'], string> = { classic: 'The stop', avan
     h2 { font: 600 21px/1.15 "Oswald", sans-serif; text-transform: uppercase; margin: 0; }
     h2 a { color: inherit; text-decoration: none; }
     h2 a:hover { color: var(--accent); }
+    .mark { justify-self: start; margin-top: 4px; }
     .stop { justify-self: start; font-size: 14px; color: var(--accent); text-decoration: none; }
     .stop:hover { text-decoration: underline; }
     .why { margin: 0; font-size: 14px; }
@@ -113,7 +117,7 @@ const ROLE: Record<TimelineRecord['role'], string> = { classic: 'The stop', avan
 })
 export class AlbumsComponent {
   private readonly data = inject(DataService);
-  private readonly trace = inject(TraceService);
+  readonly marks = inject(MarksService);
   readonly panel = inject(PanelService);
 
   /** The pane stack. */
@@ -129,7 +133,6 @@ export class AlbumsComponent {
     for (const c of recs) if (c.role === 'classic') for (const id of [c.id, c.cousin, ...c.others]) if (id) m.set(id, { id: c.id, title: c.title });
     return m;
   });
-  readonly heard = this.trace.heard;
   readonly role = ROLE;
   /** The cover's drawn width: 64 px, 48 on a phone. */
   readonly size = '(max-width: 679px) 48px, 64px';

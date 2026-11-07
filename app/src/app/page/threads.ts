@@ -7,20 +7,21 @@
 import { Component, DestroyRef, ElementRef, afterRenderEffect, computed, effect, inject, input, resource, untracked } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { DataService } from '../core/data.service';
-import { TraceService } from '../core/trace.service';
-import { ChipsComponent, HeardComponent } from '../shared/chips';
+import { MarksService } from '../core/marks.service';
+import { ChipsComponent, DoneComponent } from '../shared/chips';
 import { MdComponent } from '../shared/md';
 import { PanelComponent } from '../panel/panel';
 import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
-import { heardThread } from './pure';
+import { threadTally } from './pure';
+import { ProgressComponent } from '../shared/progress';
 import { RailComponent } from './rail';
 import { TabsComponent } from './tabs';
 import { ThreadClipsComponent } from './thread-clips';
 
 @Component({
   selector: 'app-threads',
-  imports: [ChipsComponent, HeardComponent, MdComponent, PanelComponent, RailComponent, TabsComponent, ThreadClipsComponent],
+  imports: [ChipsComponent, DoneComponent, MdComponent, PanelComponent, ProgressComponent, RailComponent, TabsComponent, ThreadClipsComponent],
   template: `
     <app-rail tab="threads" [current]="id() || null"/>
     <div class="page">
@@ -29,13 +30,14 @@ import { ThreadClipsComponent } from './thread-clips';
           <div class="brand">Tra<span>ne</span></div>
           <app-tabs tab="threads"/>
           @if (v.line) {<p class="lead">{{ v.line }}</p>}
+          <app-progress tab="threads"/>
         </header>
         <ol class="list">
           @for (t of threads(); track t.id) {
             <li class="thread-row" [attr.data-id]="t.id" [class.open]="t.id === id()">
               <a class="row-head" [href]="t.id === id() ? '#/threads' : '#/threads/' + t.id" [attr.aria-expanded]="t.id === id()">
-                <h2>{{ t.title }}<app-heard [on]="t.heard"/></h2>
-                <span class="meta caps muted">{{ t.clips.length }} clips</span>
+                <h2>{{ t.title }}<app-done [on]="t.done"/></h2>
+                <span class="meta caps muted">@if (t.n) {<span class="num">{{ t.n }}</span> of }{{ t.clips.length }} clips@if (t.n) { listened}</span>
               </a>
               <app-chips [ids]="[t.concept]"/>
               @if (t.intro) {<app-md class="intro" [text]="t.intro"/>}
@@ -89,7 +91,7 @@ import { ThreadClipsComponent } from './thread-clips';
 })
 export class ThreadsComponent {
   private readonly data = inject(DataService);
-  private readonly trace = inject(TraceService);
+  private readonly marks = inject(MarksService);
   readonly panel = inject(PanelService);
   private readonly title = inject(Title);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -107,7 +109,7 @@ export class ThreadsComponent {
     },
   });
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
-  readonly threads = computed(() => { const t = this.trace.heard(); return (this.v()?.lib.threads || []).map((th) => ({ ...th, heard: heardThread(th, t) })); });
+  readonly threads = computed(() => { const m = this.marks.marks(); return (this.v()?.lib.threads || []).map((th) => { const t = threadTally(th, m); return { ...th, n: t.n, done: !!t.of && t.n === t.of }; }); });
 
   private entered = false;
 

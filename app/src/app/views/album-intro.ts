@@ -9,14 +9,13 @@
 import { Component, inject, input, output } from '@angular/core';
 import { PlayerService } from '../core/player.service';
 import { key } from '../core/util';
-import { HeardComponent } from '../shared/chips';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
-import type { Album, Trace, Track } from '../core/types';
+import type { Album, Track } from '../core/types';
 
 @Component({
   selector: 'app-album-intro',
-  imports: [FmtPipe, HeardComponent, IconComponent, InlinePipe, MdComponent],
+  imports: [FmtPipe, IconComponent, InlinePipe, MdComponent],
   template: `@if (a(); as a) {
     @if (a.blurb) {<p class="blurb">{{ a.blurb }}</p>}
     @if (a.intro) {<app-md class="intro" [text]="a.intro"/>}
@@ -43,7 +42,7 @@ import type { Album, Trace, Track } from '../core/types';
           <li [class.playing]="player.loaded() === key(a.id, t.id)" [attr.data-track]="t.id">
             <button type="button" class="tbtn play sm" [attr.aria-label]="on(t) ? 'Pause' : 'Play ' + t.title" (click)="toggle(t)"><app-icon [name]="on(t) ? 'pause' : 'play'"/></button>
             <span class="n num">{{ i + 1 }}</span>
-            <a class="tt" [href]="'#/album/' + a.id + '/' + t.id" (click)="pick($event, t.id)">{{ t.title }}</a><app-heard [on]="heard()?.tracks?.[key(a.id, t.id)]"/>
+            <a class="tt" [href]="'#/album/' + a.id + '/' + t.id" (click)="pick($event, t.id)">{{ t.title }}</a>
             @if (t.duration) {<span class="d num muted">{{ t.duration | fmt }}</span>}
           </li>
         }
@@ -76,7 +75,6 @@ export class AlbumIntroComponent {
   readonly player = inject(PlayerService);
   readonly key = key;
   readonly a = input.required<Album>();
-  readonly heard = input<Trace | null>(null);
   /** A track's title: the page opens its tab (a replaced entry, as the strip does). */
   readonly open = output<string>();
 

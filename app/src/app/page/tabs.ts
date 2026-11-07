@@ -1,7 +1,8 @@
 // The tab bar under the brand: Stops | Threads | Albums (trane-a71). The tab in view is lit; the album page lights Albums. It is the second switch for the move the rail
 // makes with the heading of its closed group.
 
-import { Component, input, signal } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { MarksService } from '../core/marks.service';
 
 export type Tab = 'stops' | 'threads' | 'albums';
 
@@ -19,9 +20,5 @@ export type Tab = 'stops' | 'threads' | 'albums';
 export class TabsComponent {
   readonly tab = input.required<Tab>();
   // The logged-in name; null when the login is off (the home service) or not known yet.
-  readonly me = signal<string | null>(null);
-
-  constructor() {
-    fetch('/api/me').then((r) => (r.ok ? r.json() : null)).then((m) => this.me.set(m?.auth ? m.name : null)).catch(() => null);
-  }
+  readonly me = inject(MarksService).loggedIn;
 }

@@ -96,7 +96,6 @@ def library(tmp_path, monkeypatch):
 
     monkeypatch.setattr(content, "CONTENT", root)
     monkeypatch.setattr(content, "OVERRIDES", overrides)
-    monkeypatch.setattr(content, "TRACE", tmp_path / "data" / "trace.json")
     monkeypatch.setattr(content, "MUSIC_ROOT", music)
     # server.py binds these names at import; patching content alone does not reach it.
     monkeypatch.setattr(server, "MUSIC_ROOT", music)

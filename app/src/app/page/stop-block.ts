@@ -1,4 +1,5 @@
-// One stop as a block of the page (docs/ux-map.md, "The block"). It reads top to bottom: the question and its two
+// One stop as a block of the page (docs/ux-map.md, "The block"). It reads top to bottom: the years and the user's
+// "Listened" toggle for the stop (trane-a76); the question and its two
 // clips; "The two records", the relation, right under them (trane-a67); the classic card and the cousin card as two
 // columns (one on a narrow column), the gap line under both; "Also hear"; the further answers as small cards; "What
 // was written", the stop's essay, folded (trane-a68: it was a pane); the "Also asked" chips; "Heard before", each a
@@ -12,14 +13,15 @@ import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
 import { gapLabel } from '../shared/labels';
 import { StopCardComponent, offDrive } from './stop-card';
-import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
+import { ListenedComponent } from '../shared/chips';
+import type { Stop, StopRecord, TimelineRecord } from '../core/types';
 
 @Component({
   selector: 'app-stop-block',
-  imports: [StopCardComponent, IconComponent, FmtPipe, InlinePipe, MdComponent],
+  imports: [StopCardComponent, IconComponent, ListenedComponent, FmtPipe, InlinePipe, MdComponent],
   template: `
     <section class="q0">
-      <div class="caps muted small">{{ v().classic.year }}@if (v().cousin; as c) { · {{ c.year }}}</div>
+      <div class="top"><div class="caps muted small">{{ v().classic.year }}@if (v().cousin; as c) { · {{ c.year }}}</div><app-listened kind="stop" [id]="v().classic.id"/></div>
       @if (v().classic.question) {<p class="question" [innerHTML]="v().classic.question | inline"></p>} @else {<h2>{{ v().classic.title }}</h2>}
       @if (sides(); as sides) {
         <div class="q-clips">
@@ -35,10 +37,10 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
     @if (v().cousin?.relation; as rel) {<section class="rel"><h4 class="caps">The two records</h4><app-md [text]="rel"/></section>}
 
     <div class="two" [class.alone]="!v().cousin">
-      <app-stop-card class="a" [r]="v().classic" [v]="v()" label="Classic" [heard]="heard()"/>
+      <app-stop-card class="a" [r]="v().classic" [v]="v()" label="Classic"/>
       @if (v().cousin; as c) {
         <div class="gap caps">{{ gap(c.year - v().classic.year) }}</div>
-        <app-stop-card class="b" [r]="c" [v]="v()" label="Avant cousin" [heard]="heard()"/>
+        <app-stop-card class="b" [r]="c" [v]="v()" label="Avant cousin"/>
       } @else {<p class="muted b">No avant cousin chosen yet.</p>}
     </div>
     @if (also().length) {
@@ -48,7 +50,7 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
 
     @if (v().others.length) {
       <h4 class="caps">Another answer</h4>
-      <div class="others">@for (r of v().others; track r.id) {<app-stop-card [r]="r" [v]="v()" [label]="gap(r.year - v().classic.year)" [heard]="heard()" [small]="true"/>}</div>
+      <div class="others">@for (r of v().others; track r.id) {<app-stop-card [r]="r" [v]="v()" [label]="gap(r.year - v().classic.year)" [small]="true"/>}</div>
     }
 
     @if (v().classic.essay) {
@@ -92,6 +94,7 @@ import type { Stop, StopRecord, TimelineRecord, Trace } from '../core/types';
     :host(.current) { border-color: color-mix(in srgb, var(--accent) 55%, var(--rule)); }
     .small { font-size: 12px; }
     .q0 { gap: 10px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .q0 .question { font-size: 24px; }
     .q-clips { grid-template-columns: 1fr 1fr; }
     h2 { font: 600 30px/1.05 "Oswald", sans-serif; text-transform: uppercase; margin: 0; }
@@ -130,7 +133,6 @@ export class StopBlockComponent {
   private readonly data = inject(DataService);
   readonly player = inject(PlayerService);
   readonly v = input.required<Stop>();
-  readonly heard = input<Trace | null>(null);
   /** The timeline's records by id: the names of the returns and "Also hear". */
   readonly byId = input.required<Map<string, TimelineRecord>>();
   readonly current = input(false);

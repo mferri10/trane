@@ -164,6 +164,8 @@ export interface Pairing {
 
 export interface ThreadClip extends ClipSrc {
   line?: string;
+  /** `<album>/<track>@<start>`: the clip's listened-mark id, stable when the thread's clips change order. */
+  key: string;
 }
 
 export interface Thread {
@@ -194,12 +196,13 @@ export interface Library {
   covers: Record<string, Record<CoverWidth, string>>;
 }
 
-export interface Trace {
-  records: Record<string, string>;
-  tracks: Record<string, string>;
-}
+/** What a user can mark as listened (trane-a76): a stop (its classic's record id), a thread clip (`ThreadClip.key`),
+ * an album (an album page's id). */
+export type MarkKind = 'stop' | 'clip' | 'album';
+/** The user's listened marks: kind → id → the day it was set (`YYYY-MM-DD`). */
+export type Marks = Record<MarkKind, Record<string, string>>;
 
-/** One line per record: `timeline.json`. The heard mark comes from the trace, not from here. */
+/** One line per record: `timeline.json`. The listened marks are live (`GET /api/me`), not here. */
 export interface TimelineRecord {
   id: string;
   title: string;

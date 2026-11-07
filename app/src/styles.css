@@ -103,7 +103,12 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .tl-links a { text-decoration: none; font-weight: 600; }
 .tl-links .md { font-size: 15px; margin-top: 4px; }
 .tl-cover { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: var(--rule); display: block; box-shadow: var(--shadow); }
-.tl-heard { font-size: .6em; vertical-align: middle; color: var(--muted); }
+.tl-done { font-size: .7em; vertical-align: middle; color: var(--muted); font-weight: 400; }
+/* The listened toggle (trane-a76): a small outlined pill; lit when on. */
+.listened { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.listened:hover { border-color: var(--accent); color: var(--ink); }
+.listened.on { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.listened .box { font-size: 13px; line-height: 1; }
 .badge { font: 500 10px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--rule); color: var(--muted); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--k-head); display: inline-block; }
 .refs { margin-top: 28px; font-size: 14px; color: var(--muted); }

@@ -14,8 +14,8 @@ import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, 
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from '../core/data.service';
-import { TraceService } from '../core/trace.service';
 import { MdComponent } from '../shared/md';
+import { ProgressComponent } from '../shared/progress';
 import { PanelComponent } from '../panel/panel';
 import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
@@ -30,7 +30,7 @@ import type { Stop } from '../core/types';
 
 @Component({
   selector: 'app-page',
-  imports: [LandingPairComponent, LandingStripComponent, LandingThreadComponent, MdComponent, PanelComponent, RailComponent, StopBlockComponent, StopsMiniComponent, TabsComponent],
+  imports: [LandingPairComponent, LandingStripComponent, LandingThreadComponent, MdComponent, PanelComponent, ProgressComponent, RailComponent, StopBlockComponent, StopsMiniComponent, TabsComponent],
   template: `
     <app-rail tab="stops" [current]="page.current()"/>
     <div class="page">
@@ -39,6 +39,7 @@ import type { Stop } from '../core/types';
           <div class="brand">Tra<span>ne</span></div>
           <app-tabs tab="stops"/>
           <app-md class="lead" [text]="v.L.lead"/>
+          <app-progress tab="stops"/>
           <button type="button" class="fold" [attr.aria-expanded]="manifesto()" (click)="manifesto.set(!manifesto())">The manifesto <span class="caret">{{ manifesto() ? '▴' : '▾' }}</span></button>
           @if (manifesto()) {<div class="sections">
             @for (s of v.L.panes; track s.id) {
@@ -64,7 +65,7 @@ import type { Stop } from '../core/types';
               <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> <span class="t">{{ it.era.title }}@if (it.empty) {{{ ' ' }}<span class="muted">· no stop yet</span>}</span><span class="cta"><span class="long">Read the era</span><span class="short">Read</span> →</span>
             </button>
           } @else {
-            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [heard]="heard()" [byId]="byId()" [current]="it.r.id === page.current()" [written]="writtenOpen().has(it.r.id)"/>
+            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [byId]="byId()" [current]="it.r.id === page.current()" [written]="writtenOpen().has(it.r.id)"/>
           }
         }
       } @else if (load.error(); as err) {
@@ -127,7 +128,6 @@ import type { Stop } from '../core/types';
 })
 export class PageComponent {
   private readonly data = inject(DataService);
-  private readonly trace = inject(TraceService);
   readonly panel = inject(PanelService);
   readonly page = inject(PageService);
   private readonly router = inject(Router);
@@ -153,8 +153,6 @@ export class PageComponent {
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
   readonly items = computed(() => { const v = this.v(); return v ? pageItems(v.T.records, v.T.eras) : []; });
   readonly byId = computed(() => new Map((this.v()?.T.records || []).map((r) => [r.id, r])));
-  // The trace: the shared service reloads it after every full track heard, so the marks follow the listening.
-  readonly heard = this.trace.heard;
   /** The manifesto's four sections: folded until a tap opens them (trane-a67). */
   readonly manifesto = signal(false);
   /** Stops whose "What was written" fold an old link opened: `?p=theory:<id>` named the pane that is now the fold

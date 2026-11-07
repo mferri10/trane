@@ -1,4 +1,4 @@
-// One record of a stop as a card: cover, label and year, title with the heard mark, artist, personnel, history,
+// One record of a stop as a card: cover, label and year, title with the listened ✓ of its album (trane-a76), artist, personnel, history,
 // reception, importance, a play button for the featured track. `small` is the further-answer shape: the cover, the
 // year, the title, the relation line and the play button. "Album page →" leads to the album page, every track whole
 // (trane-a64; it replaced the unfold of trane-a56).
@@ -6,23 +6,24 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { PlayerService } from '../core/player.service';
 import { key } from '../core/util';
-import { HeardComponent } from '../shared/chips';
+import { MarksService } from '../core/marks.service';
+import { DoneComponent } from '../shared/chips';
 import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { MdComponent } from '../shared/md';
-import type { Stop, StopRecord, Trace } from '../core/types';
+import type { Stop, StopRecord } from '../core/types';
 
 export const offDrive = (r: StopRecord) => (r.state === 'not_owned' ? 'Not on the drive.' : 'On the drive. Not annotated yet.');
 
 @Component({
   selector: 'app-stop-card',
-  imports: [HeardComponent, IconComponent, MdComponent, CoverDirective],
+  imports: [DoneComponent, IconComponent, MdComponent, CoverDirective],
   template: `@if (r(); as r) {
     <div class="card-head">
       <img class="cover" [appCover]="r.id" [size]="small() ? 56 : 84" alt="" loading="lazy">
       <div class="head-text">
         <div class="by caps">{{ label() }} · <span class="num">{{ r.year }}</span></div>
-        <h3>{{ r.title }}<app-heard [on]="heard()?.records?.[r.id]"/></h3>
+        <h3>{{ r.title }}<app-done [on]="marks.has('album', r.album)"/></h3>
         <div class="muted">{{ r.artist }}</div>
       </div>
     </div>
@@ -72,7 +73,7 @@ export class StopCardComponent {
   readonly r = input.required<StopRecord>();
   readonly v = input.required<Stop>();
   readonly label = input('');
-  readonly heard = input<Trace | null>(null);
+  readonly marks = inject(MarksService);
   readonly small = input(false);
   offDrive = offDrive;
 

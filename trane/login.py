@@ -7,6 +7,7 @@ two fonts and `/logout` pass the gate.
 
 import html
 import ipaddress
+import os
 from http.cookies import SimpleCookie
 from urllib.parse import parse_qs
 
@@ -194,8 +195,18 @@ async def logout(request):
     return res
 
 
-async def me(request):
-    """Who is logged in. `auth` is false when the login is off (the home service)."""
+def listener(request) -> str | None:
+    """Whose listened marks a request reads and writes: the session's user. With the login off (the home service) it is
+    `TRANE_LISTENER`, `marco` by default (trane-a76)."""
     user = request.scope.get("state", {}).get("user")
-    return JSONResponse({"auth": users.enabled(), "name": user}, headers={"Cache-Control": "no-store"})
+    if user or users.enabled():
+        return user
+    return (os.environ.get("TRANE_LISTENER") or "marco").strip().lower() or None
+
+
+async def me(request):
+    """Who is logged in, and the user's listened marks. `auth` is false when the login is off (the home service)."""
+    user = listener(request)
+    marks = await run_in_threadpool(users.marks, user) if user else {k: {} for k in users.KINDS}
+    return JSONResponse({"auth": users.enabled(), "name": user, "marks": marks}, headers={"Cache-Control": "no-store"})
 
