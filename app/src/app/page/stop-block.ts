@@ -1,12 +1,13 @@
-// One stop as a block of the page (docs/ux-map.md, "The block"). It reads top to bottom: the years and the user's
-// "Listened" toggle for the stop (trane-a76); the question and its two
-// clips; "The two records", the relation, right under them (trane-a67); the classic card and the cousin card as two
-// columns (one on a narrow column), the gap line under both; "Also hear"; the further answers as small cards; "What
-// was written", the stop's essay, folded (trane-a68: it was a pane); the "Also asked" chips; "Heard before", each a
-// return that scrolls the page up to the earlier block (op3 A); "On threads", each a link to the Threads tab at that
-// thread; "Find more" and the sources, both folded (trane-a67; the canon line is not shown). Nothing is locked. An
-// empty field hides its section. The data comes down from the page: the block never fetches.
-import { Component, computed, inject, input } from '@angular/core';
+// One stop as a block of the page (docs/ux-map.md, "The block"). A stop is a teaser, like a thread (trane-a73): it asks
+// the question, plays the two clips, explains them, and sends the reader to the album pages, where the detail lives
+// (trane-a72). It reads top to bottom: the years and the user's "Listened" toggle for the stop (trane-a76); the question,
+// and under it the two clips, folded (op1); "The two tracks", the relation (trane-a67); the classic card and the cousin
+// card as two slim columns (one on a narrow column), the gap line under both; the further answers as small cards
+// ("Another answer"); the "Also asked" chips; "Heard before", each a return that scrolls the page up to the earlier
+// block (op3 A); "On threads", each a link to the Threads tab at that thread; "Find more" and the sources, both folded
+// (trane-a67; the canon line is not shown). "What was written" and "Also hear" are gone (trane-a73). Nothing is locked.
+// An empty field hides its section. The data comes down from the page: the block never fetches.
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { PlayerService, type PlayReq } from '../core/player.service';
 import { IconComponent } from '../shared/icon';
@@ -24,17 +25,21 @@ import type { Stop, StopRecord, TimelineRecord } from '../core/types';
       <div class="top"><div class="caps muted small">{{ v().classic.year }}@if (v().cousin; as c) { · {{ c.year }}}</div><app-listened kind="stop" [id]="v().classic.id"/></div>
       @if (v().classic.question) {<p class="question" [innerHTML]="v().classic.question | inline"></p>} @else {<h2>{{ v().classic.title }}</h2>}
       @if (sides(); as sides) {
-        <div class="q-clips">
-          @for (s of sides; track $index; let i = $index) {
-            <button type="button" class="q-clip" [class.playing]="on(i)" (click)="toggle(i)">
-              <span class="tbtn play"><app-icon [name]="on(i) ? 'pause' : 'play'"/></span>
-              <span><span class="letter">{{ 'AB'[i] }}</span> {{ s.label }}<small class="num">{{ s.start | fmt }}–{{ s.end | fmt }}</small></span>
-            </button>
-          }
-        </div>
+        <!-- Folded by default (op1); open while one of its clips is loaded. -->
+        <details class="listen" [open]="opened() || active() >= 0" (toggle)="opened.set($any($event.target).open)">
+          <summary class="caps">Listen: A and B</summary>
+          <div class="q-clips">
+            @for (s of sides; track $index; let i = $index) {
+              <button type="button" class="q-clip" [class.playing]="on(i)" (click)="toggle(i)">
+                <span class="tbtn play"><app-icon [name]="on(i) ? 'pause' : 'play'"/></span>
+                <span><span class="letter">{{ 'AB'[i] }}</span> {{ s.label }}<small class="num">{{ s.start | fmt }}–{{ s.end | fmt }}</small></span>
+              </button>
+            }
+          </div>
+        </details>
       } @else if (v().classic.question && !v().classic.album) {<p class="muted">{{ offDrive(v().classic) }} The clips cannot play.</p>}
     </section>
-    @if (v().cousin?.relation; as rel) {<section class="rel"><h4 class="caps">The two records</h4><app-md [text]="rel"/></section>}
+    @if (v().cousin?.relation; as rel) {<section class="rel"><h4 class="caps">The two tracks</h4><app-md [text]="rel"/></section>}
 
     <div class="two" [class.alone]="!v().cousin">
       <app-stop-card class="a" [r]="v().classic" [v]="v()" label="Classic"/>
@@ -43,24 +48,11 @@ import type { Stop, StopRecord, TimelineRecord } from '../core/types';
         <app-stop-card class="b" [r]="c" [v]="v()" label="Avant cousin"/>
       } @else {<p class="muted b">No avant cousin chosen yet.</p>}
     </div>
-    @if (also().length) {
-      <h4 class="caps">Also hear</h4>
-      <ul class="also">@for (h of also(); track h.id) {<li><b>{{ h.title }}</b>{{ ' ' }}<span class="muted">{{ h.artist }} · <span class="num">{{ h.year }}</span></span>@if (h.why) {<app-md [text]="h.why"/>}</li>}</ul>
-    }
-
     @if (v().others.length) {
       <h4 class="caps">Another answer</h4>
       <div class="others">@for (r of v().others; track r.id) {<app-stop-card [r]="r" [v]="v()" [label]="gap(r.year - v().classic.year)" [small]="true"/>}</div>
     }
 
-    @if (v().classic.essay) {
-      <details class="written" [open]="written()"><summary class="caps">What was written</summary>
-        <app-md class="essay" [text]="v().classic.essay"/>
-        @if (essayRefs().length) {
-          <ol class="essay-refs">@for (s of essayRefs(); track $index) {<li><span [innerHTML]="s.cite | inline"></span>@if (s.href) { · <a [href]="s.href" target="_blank" rel="noopener">Source ↗</a>}</li>}</ol>
-        }
-      </details>
-    }
     @if (alsoAsked().length) {
       <div class="deeper">
         <div class="asked"><span class="caps muted small">Also asked</span>
@@ -105,19 +97,13 @@ import type { Stop, StopRecord, TimelineRecord } from '../core/types';
     .two .a { grid-area: a; } .two .b { grid-area: b; } .two .gap { grid-area: g; }
     .gap { font-size: 12px; color: var(--muted); margin-top: 24px; padding-top: 10px; border-top: 1px dashed var(--rule); text-align: center; }
     .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 28px; margin-top: 8px; }
-    .also { list-style: none; margin: 0; padding: 0; }
-    .also li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
-    .also .md { font-size: 15px; margin-top: 2px; }
+    .listen summary { cursor: pointer; padding: 6px 0; font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; color: var(--accent); }
+    .listen .q-clips { margin-top: 6px; }
     .deeper { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 24px; }
     .asked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
     .link { border: 0; background: none; padding: 0; cursor: pointer; font: 600 17px "Newsreader", serif; color: var(--accent); text-align: left; }
     .tl-links a { color: var(--accent); }
     .h2 { margin-top: 36px; }
-    /* "What was written": the stop's essay on both records, folded in the block (trane-a68; it was a pane). */
-    .written { margin-top: 32px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-    .written summary { cursor: pointer; padding: 12px 0; font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; color: var(--accent); }
-    .written .essay { font-size: 17px; padding-bottom: 16px; }
-    .essay-refs { font-size: 14px; color: var(--muted); padding-left: 22px; }
     /* "Find more" folds like the sources; its summary reads as a section heading (trane-a67). */
     .more { margin-top: 36px; }
     .more summary { cursor: pointer; font: 600 14px "Oswald", sans-serif; letter-spacing: .16em; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 6px; }
@@ -133,11 +119,11 @@ export class StopBlockComponent {
   private readonly data = inject(DataService);
   readonly player = inject(PlayerService);
   readonly v = input.required<Stop>();
-  /** The timeline's records by id: the names of the returns and "Also hear". */
+  /** The timeline's records by id: the names of the returns. */
   readonly byId = input.required<Map<string, TimelineRecord>>();
   readonly current = input(false);
-  /** An old link to the "What was written" pane (`?p=theory:<id>`) lands here with the fold open (trane-a68). */
-  readonly written = input(false);
+  /** The A/B fold, as the user left it; it also shows open while one of its clips is loaded. */
+  readonly opened = signal(false);
   gap = gapLabel;
   offDrive = offDrive;
 
@@ -145,14 +131,11 @@ export class StopBlockComponent {
   readonly p = computed(() => this.v().pairing ?? null);
   readonly sides = computed(() => { const p = this.p(); return p?.a && p.b && this.v().classic.album ? [p.a, p.b] : null; });
 
-  readonly also = computed(() => (this.v().classic.also_hear || []).map((h) => ({ ...h, ...this.byId().get(h.id) })).filter((h) => h.title));
   readonly returns = computed(() => (this.v().classic.returns || [])
     .map((x) => (typeof x === 'string' ? { id: x, why: '' } : x))
     .map((x) => ({ ...x, title: this.byId().get(x.id)?.title || '' })).filter((x) => x.title));
 
   private readonly albums = computed(() => new Set<string | null | undefined>(this.records().map((r) => r.album)));
-  /** The essay's own sources, when it names any. */
-  readonly essayRefs = computed(() => { const v = this.v(); return v.classic.essay_refs.map((i) => v.sources[i]).filter(Boolean); });
   /** The other pairings of these albums: each a chip, each a pane. */
   readonly alsoAsked = computed(() => { const p = this.p(), albums = this.albums(); return (this.data.lib()?.pairings || []).filter((x) => x !== p && x.id !== p?.id && (albums.has(x.a?.album) || albums.has(x.b?.album))); });
   readonly threads = computed(() => { const albums = this.albums(); return (this.data.lib()?.threads || []).filter((t) => t.clips.some((c) => albums.has(c.album))); });

@@ -306,16 +306,13 @@ def check_records(records, eras, albums, folders, out, pairings=(), srcs=None):
                     out.append(f"{where}: featured track {r['featured']!r} is not in album {a['id']}")
         elif r["featured"]:
             out.append(f"{where}: featured needs an album")
-        for h in r["also_hear"]:
-            if h["id"] not in ids:
-                out.append(f"{where}: also_hear names unknown record {h['id']!r}")
         if r["pairing"]:
             p = next((x for x in pairings if x.get("id") == r["pairing"]), None)
             if r.get("role") != "classic":
                 out.append(f"{where}: only a classic names the stop's pairing")
             elif p is None:
                 out.append(f"{where}: pairing {r['pairing']!r} is not in pairings.yaml")
-        for text in [r[k] for k in content.RECORD_TEXT] + [h["why"] for h in r["also_hear"]]:
+        for text in [r[k] for k in content.RECORD_TEXT]:
             check_time_links(where, text, albums, out)
         if srcs is not None:
             for name in content.resolve_cites(content.record_texts(r) + [r["essay"]], srcs)[1]:

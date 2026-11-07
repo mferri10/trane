@@ -245,12 +245,11 @@ export interface StopRecord extends TimelineRecord {
   canon: string;
   why: string;
   personnel: string[];
-  also_hear: { id: string; why: string }[];
   links: { label?: string; url?: string; kind?: string }[];
   /** Earlier stops, each with one line on why; old bundles carry the ids alone. */
   returns: (string | { id: string; why?: string })[];
+  /** The sources the stop's texts cite: the question and the relation (trane-a73). */
   refs: string[];
-  essay_refs: string[];
 }
 
 export interface StopAlbum {

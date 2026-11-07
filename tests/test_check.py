@@ -67,19 +67,18 @@ def test_main_exit_code(clean, capsys):
         ("records.yaml", "match: [nobody]", "match: [other, folder]", "records: two records share the match terms ['folder', 'other']"),
         ("records.yaml", "match: [nobody]", "match: [other]", "records: folder 'Other__Folder' matches gamma, delta"),
         ("records.yaml", "match: [nobody]", "match: []", "record delta: match is empty"),
-        ("records.yaml", "also_hear: [gamma]", "also_hear: [omega]", "record alpha: also_hear names unknown record 'omega'"),
         ("records.yaml", "year: 1958", "year: 1940", "record gamma: no era covers 1940"),
         ("records.yaml", "year: 1958", "year: '1958'", "record gamma: year must be a whole number (the recording year)"),
         ("records.yaml", "role: classic, match: [nobody]", "role: avant, cousin_of: alpha, match: [nobody]",
          "record alpha: 2 avant records name it as cousin_of; the timeline has room for one"),
         ("records.yaml", "album: beta,", "", "album beta: no record in records.yaml points to it, so the timeline cannot show it"),
-        ("records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], pairing: nope}", "record alpha: pairing 'nope' is not in pairings.yaml"),
+        ("records.yaml", "match: [tester, alpha]}", "match: [tester, alpha], pairing: nope}", "record alpha: pairing 'nope' is not in pairings.yaml"),
         ("records.yaml", "cousin_of: alpha, album: beta,", "cousin_of: alpha, album: beta, pairing: nope,", "record beta: only a classic names the stop's pairing"),
-        ("records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], history: 'See [x](#/album/alpha/zeta?t=5).'}",
+        ("records.yaml", "match: [tester, alpha]}", "match: [tester, alpha], history: 'See [x](#/album/alpha/zeta?t=5).'}",
          "record alpha: time link to unknown track alpha/zeta"),
-        ("records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], essay: 'See [x](#/album/alpha/side-one?t=51).'}",
+        ("records.yaml", "match: [tester, alpha]}", "match: [tester, alpha], essay: 'See [x](#/album/alpha/side-one?t=51).'}",
          "record alpha: time link alpha/side-one?t=51 matches no note or timed excerpt"),
-        ("records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], history: 'A day (Nobody 1999, p. 2).'}",
+        ("records.yaml", "match: [tester, alpha]}", "match: [tester, alpha], history: 'A day (Nobody 1999, p. 2).'}",
          "record alpha: citation (Nobody 1999) matches no source in sources.yaml"),
         ("eras.yaml", "from: 1960, title", "from: 1960, to: 1900, title", "era late: from 1960 is after to 1900"),
         ("eras.yaml", "id: late", "id: early", "eras: duplicate id 'early'"),
@@ -180,7 +179,7 @@ def test_era_places_and_people_in_both_forms_pass(clean):
 
 def test_backed_time_link_and_known_pairing_pass(clean):
     (clean / "content" / "pairings.yaml").write_text("- {id: pair, title: A pair, concept: chorus, a: {album: alpha, track: side-one, start: 0, end: 10}, b: {album: alpha, track: side-one, start: 10, end: 20}}\n")
-    edit(clean, "records.yaml", "also_hear: [gamma]}", "also_hear: [gamma], pairing: pair, history: 'See [x](#/album/alpha/side-one?t=50).'}")
+    edit(clean, "records.yaml", "match: [tester, alpha]}", "match: [tester, alpha], pairing: pair, history: 'See [x](#/album/alpha/side-one?t=50).'}")
     assert check.problems() == []
 
 

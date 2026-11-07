@@ -20,7 +20,7 @@ export const routes: Routes = [
   { path: 'albums', component: AlbumsComponent },
   { matcher: albumMatcher, component: AlbumComponent },
   { path: 'board', component: BoardRedirectComponent },
-  { path: 'stop/:id/theory', redirectTo: ({ params }) => `/stops/${params['id']}?p=theory:${params['id']}` },
+  { path: 'stop/:id/theory', redirectTo: 'stops/:id' },
   { path: 'stop/:id', redirectTo: 'stops/:id' },
   { path: 'pair/:id', redirectTo: ({ params }) => `/stops?p=pair:${params['id']}` },
   { path: 'thread/:id', redirectTo: 'threads/:id' },

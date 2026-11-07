@@ -163,10 +163,6 @@
     why: Giddins hears Armstrong’s Hot Five sides replace group embellishment with solo improvisation; here one tenor improvises
       for two whole choruses over a band, and Rush notes that Body and Soul is often thought second only to West End Blues for
       jazz improvisation (Giddins 1998, p. 94; DeVeaux and Giddins 2009, p. 231; Rush 2004, p. 1).
-  also_hear:
-  - id: never-no-lament
-    why: Disc 2 holds Ellington’s 1940 Body and Soul, a duet of piano and bass alone, in which Jimmy Blanton takes the lead
-      through most of the piece (Ellingtonia n.d.; Heyman 2019, pp. 43–44).
   links:
   - label: 'Discogs: Body and Soul (Victor Jazz / BMG Music 09026-68515-2, 1996)'
     url: https://www.discogs.com/release/2190473-Coleman-Hawkins-Body-And-Soul
@@ -499,8 +495,6 @@
     **The fight in the magazines.** Down Beat reviewed the record twice, a practice it began with Coleman's *Free Jazz* in 1962 (Koloda 2022, ch. 9). The hard bop trumpeter Kenny Dorham heard "satirical comedy" (Dorham 1965). He later told the drummer Milford Graves that he had not understood the record (Koloda 2022, ch. 9). Bill Mathieu heard "the very fast common pulse" that [Murray laid down](#/album/spiritual-unity/ghosts-first-variation?t=40) for everyone (Mathieu 1965). In Britain, Jack Cooke wrote that "chord sequences, bar lines and melodic continuity" all go "out the window" (Cooke 1965). Barry McRae heard three separate parts that still sounded "far more unified" than the Giuseppe Logan Quartet (McRae 1965). In Jazz Monthly, Brian Priestley held Ayler up against Rollins and found him wanting (Koloda 2022, ch. 9).
 
     **One question, two answers.** Read side by side, the critics give this stop its question. Schuller praised Rollins for working small pieces of his theme (Shipton 2010, p. 108). Jost writes that Ayler "does not extract individual motives from the tune and work them out (like Rollins)". Ayler paraphrases whole themes and bends their pitches until only the outline is left (Jost 1974, p. 125). Both men start from a plain tune. What differs is what each one keeps of it. The pairing is this app's choice, not a fact of history: Rollins's record is complete on its own terms, and Ayler's is not its sequel.
-  also_hear:
-    - {id: our-man-in-jazz, why: "Rollins in 1962 with Ornette Coleman's trumpeter and drummer, Don Cherry and Billy Higgins. It was heard at the time as his move to the free camp, yet it stays rooted in hard bop (Rosenthal 1992, pp. 153–54)."}
   links:
     - {label: "MusicBrainz", url: "https://musicbrainz.org/release-group/cf29d6a2-a18a-3bb6-a861-495148baee1f", kind: discography}
     - {label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Saxophone_Colossus", kind: reference}
@@ -2142,7 +2136,7 @@
     kind: reference
   featured: spirits-rejoice
 
-# --- Also hear ------------------------------------------------------------------------------
+# --- Further answers (role: also, on a classic's stop by stop_of) ---------------------------------
 
 - id: jazz-advance
   album: jazz-advance

@@ -155,7 +155,6 @@ next album.
   featured: ghosts-first-variation
   match: [ayler, spiritual unity]   # regex terms, all must hit the folder name
   mbid: …                 # optional MusicBrainz release-group id for the cover
-  also_hear: [our-man-in-jazz]      # ids, or {id, why}
   why: Same tenor saxophone …       # why to get it
   # stop fields (docs/ux-map.md): question, pairing, history, personnel, reception, importance,
   # relation, essay, canon, returns, links

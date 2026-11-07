@@ -65,7 +65,7 @@ import type { Stop } from '../core/types';
               <span class="num">{{ it.era.from }}@if (it.era.to !== it.era.from) {–{{ it.era.to ?? '' }}}</span> <span class="t">{{ it.era.title }}@if (it.empty) {{{ ' ' }}<span class="muted">· no stop yet</span>}</span><span class="cta"><span class="long">Read the era</span><span class="short">Read</span> →</span>
             </button>
           } @else {
-            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [byId]="byId()" [current]="it.r.id === page.current()" [written]="writtenOpen().has(it.r.id)"/>
+            <app-stop-block class="block" [attr.data-id]="it.r.id" [v]="v.stops.get(it.r.id)!" [byId]="byId()" [current]="it.r.id === page.current()"/>
           }
         }
       } @else if (load.error(); as err) {
@@ -155,9 +155,6 @@ export class PageComponent {
   readonly byId = computed(() => new Map((this.v()?.T.records || []).map((r) => [r.id, r])));
   /** The manifesto's four sections: folded until a tap opens them (trane-a67). */
   readonly manifesto = signal(false);
-  /** Stops whose "What was written" fold an old link opened: `?p=theory:<id>` named the pane that is now the fold
-   *  (trane-a68). The entry drops from the URL; the fold stays open. */
-  readonly writtenOpen = signal<ReadonlySet<string>>(new Set());
 
   /** The stops this page wrote to the URL itself (null: the head), still in flight: the URL effect does not scroll to
    * them. A fast scroll writes several before the router answers the first; the last one wins and clears the rest. */
@@ -184,14 +181,13 @@ export class PageComponent {
       untracked(() => { if (w && this.v()) this.go(w.id); });
     });
     // Old links: an `?open=` (the unfold of trane-a56) and a `theory:<id>` pane (the "What was written" pane before
-    // trane-a68). The unfold is gone; a theory pane opens that stop's fold. Both drop from the URL in one replaced entry,
-    // so the two old parameters never race each other.
+    // trane-a68, then a fold until trane-a73). Both are gone; both drop from the URL in one replaced entry, so the two
+    // old parameters never race each other. The page stays on the block the URL names.
     effect(() => {
       const open = this.open(), p = this.p() || '';
-      const panes = p.split(',').filter(Boolean), ids = panes.filter((x) => x.startsWith('theory:')).map((x) => x.slice(7));
-      if (!open && !ids.length) return;
+      const panes = p.split(',').filter(Boolean);
+      if (!open && !panes.some((x) => x.startsWith('theory:'))) return;
       untracked(() => {
-        if (ids.length) this.writtenOpen.update((s) => new Set([...s, ...ids]));
         const rest = panes.filter((x) => !x.startsWith('theory:')).join(',');
         void this.router.navigate([], { relativeTo: this.route, queryParams: { open: null, p: rest || null }, queryParamsHandling: 'merge', replaceUrl: true });
       });

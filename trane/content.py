@@ -192,7 +192,7 @@ def load_yaml(name: str, default=_MISSING):
 
 ROLES = ("classic", "avant", "also")
 RECORD_TEXT = ("question", "history", "reception", "importance", "relation", "essay", "canon", "why")
-RECORD_LISTS = ("personnel", "also_hear", "links", "returns", "match")
+RECORD_LISTS = ("personnel", "links", "returns", "match")
 
 
 @functools.lru_cache(maxsize=4096)
@@ -220,7 +220,6 @@ def load_records() -> list:
             r.setdefault(k, [])
         for k in ("cousin_of", "stop_of", "album", "featured", "pairing"):
             r.setdefault(k, None)
-        r["also_hear"] = [{"id": a, "why": ""} if isinstance(a, str) else {"why": ""} | a for a in r["also_hear"]]
     return records
 
 
@@ -308,12 +307,15 @@ def resolve_cites(texts: list, sources: dict) -> tuple:
     return ids, missing
 
 
-# Fields of a record whose citations show on the stop, and the essay, whose citations show on its theory page.
+# The texts of a record that carry citations, each checked against sources.yaml. The essay is checked apart.
 CARD_TEXT = ("history", "reception", "importance", "relation", "canon")
+# The texts the stop block shows, whose citations make its sources list (trane-a73: the block is a teaser; the
+# history, reception and importance show on the album page's Intro tab).
+STOP_TEXT = ("question", "relation")
 
 
 def record_texts(r: dict) -> list:
-    return [r[k] for k in CARD_TEXT] + [h["why"] for h in r["also_hear"]]
+    return [r[k] for k in CARD_TEXT]
 
 
 # Literature files that belong to no album: quotes for the intro and for the eras. Nothing renders them yet.

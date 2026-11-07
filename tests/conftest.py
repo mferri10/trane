@@ -54,7 +54,7 @@ tracks:
 
 RECORDS = """\
 - {id: alpha, title: Alpha, artist: Tester, year: 1960, role: classic, album: alpha, featured: side-one,
-   match: [tester, alpha], also_hear: [gamma]}
+   match: [tester, alpha]}
 - {id: beta, title: Beta, artist: Tester, year: 1964, role: avant, cousin_of: alpha, album: beta,
    match: [tester, beta]}
 - {id: gamma, title: Gamma, artist: Other, year: 1958, role: also, match: [other, folder]}

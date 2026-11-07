@@ -44,7 +44,7 @@ from trane.content import (
     load_sources,
     load_threads,
     load_yaml,
-    record_texts,
+    STOP_TEXT,
     records_index,
     resolve_cites,
     stop_id,
@@ -124,8 +124,7 @@ def record_view(album: dict, records: list, sources: dict | None = None) -> dict
 
 def _stop_record(r: dict, sources: dict) -> dict:
     out = {k: v for k, v in r.items() if k not in RECORD_PRIVATE}
-    out["refs"] = resolve_cites(record_texts(r), sources)[0]
-    out["essay_refs"] = resolve_cites([r["essay"]], sources)[0]
+    out["refs"] = resolve_cites([r[k] for k in STOP_TEXT], sources)[0]
     return out
 
 
@@ -139,7 +138,7 @@ def stop_view(albums: dict, records: list, sources: dict, classic_id: str) -> di
         "others": [_stop_record(by_id[i], sources) for i in c["others"] if i in by_id],
     }
     recs = [parts["classic"], parts["cousin"], *parts["others"]]
-    used = sorted({i for r in recs if r for i in r["refs"] + r["essay_refs"]})
+    used = sorted({i for r in recs if r for i in r["refs"]})
     pairings = load_yaml("pairings.yaml", []) or []
     stop_albums = {}
     for r in recs:

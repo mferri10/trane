@@ -188,8 +188,8 @@ def test_record_view_carries_the_record_about(library):
         "- {id: jost, author: Ekkehard Jost, title: Free Jazz, year: 1974, kind: book}\n")
     records = library / "content" / "records.yaml"
     records.write_text(records.read_text().replace(
-        "also_hear: [gamma]}",
-        "also_hear: [gamma], history: 'A day (Levy 2022, ch. 1).', reception: Loud., importance: Big.,"
+        "match: [tester, alpha]}",
+        "match: [tester, alpha], history: 'A day (Levy 2022, ch. 1).', reception: Loud., importance: Big.,"
         " essay: 'Jost (Jost 1974, p. 3).', links: [{label: Notes, url: 'https://n.org'}, {label: No url}]}"))
     out = library / "data" / "build"
     build.build(out, check=False)

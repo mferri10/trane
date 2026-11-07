@@ -9,7 +9,6 @@ def test_records_defaults():
     records = {r["id"]: r for r in content.load_records()}
     delta = records["delta"]
     assert delta["question"] == "" and delta["links"] == [] and delta["album"] is None
-    assert records["alpha"]["also_hear"] == [{"id": "gamma", "why": ""}]
 
 
 def test_missing_records_and_eras_files_are_empty(library):
@@ -127,12 +126,15 @@ def test_stop_carries_references(library, client):
         "- {id: jost, author: Ekkehard Jost, title: Free Jazz, year: 1974, kind: book, url: 'https://x.org'}\n"
         "- {id: unused, author: No One, title: Unused, year: 2000, kind: book}\n")
     records = library / "content" / "records.yaml"
-    records.write_text(records.read_text().replace("also_hear: [gamma]}", "also_hear: [gamma], history: 'A day (Levy 2022, ch. 1).', essay: 'Jost (Jost 1974, p. 3).'}"))
+    text = records.read_text().replace("match: [tester, alpha]}", "match: [tester, alpha], history: 'A day (Levy 2022, ch. 1).', essay: 'Jost (Jost 1974, p. 3).'}")
+    records.write_text(text.replace("match: [tester, beta]}", "match: [tester, beta], relation: 'Later (Jost 1974, p. 9).'}"))
     body = client.get("/content/stop/alpha.json").json()
     alpha = body["classic"]
-    assert alpha["refs"] == ["levy"] and alpha["essay_refs"] == ["jost"] and alpha["pairing"] is None
-    assert body["sources"] == {"jost": {"cite": "Ekkehard Jost, *Free Jazz*, 1974", "href": "https://x.org"},
-                               "levy": {"cite": "Aidan Levy, *Colossus*, 2022", "href": ""}}
+    # The block is a teaser (trane-a73): its sources are the ones the question and the relations cite. The history
+    # and the essay do not show on the stop, so their citations do not list there.
+    assert alpha["refs"] == [] and "essay_refs" not in alpha and alpha["pairing"] is None
+    assert body["cousin"]["refs"] == ["jost"]
+    assert body["sources"] == {"jost": {"cite": "Ekkehard Jost, *Free Jazz*, 1974", "href": "https://x.org"}}
     assert "refs" not in client.get("/content/timeline.json").json()["records"][0]
 
 
