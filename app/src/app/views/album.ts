@@ -8,7 +8,8 @@
 // tab, except on the strip, the roll and the grid, which take touch to seek. The VERBATIM band rides the bottom.
 // The URL names the open tab: `#/album/<id>` is the intro, `#/album/<id>/<track>?t=<s>` opens that track at `t`. A tab
 // change replaces the entry. When the player moves on to the next track of this album (the track ended, or a track
-// button), that track's tab opens (FOLLOW_ALWAYS; see the pre-brief q1).
+// button) and the ending track's tab is open, the next track's tab opens; from any other tab the strip only marks
+// the new track (pre-brief q1 B).
 
 import { Component, ElementRef, afterRenderEffect, computed, effect, inject, input, resource, untracked, viewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
@@ -31,8 +32,9 @@ import { AlbumTabsComponent } from './album-tabs';
 import { TrackSectionComponent } from './track-section';
 import { VerbatimBandComponent } from './verbatim-band';
 
-/** The player moved on to the next track: true opens its tab from any tab; false only from the ending track's tab. */
-const FOLLOW_ALWAYS = true;
+/** The player moved on to the next track: true opens its tab from any tab; false only from the ending track's tab
+ * (pre-brief q1 B: a reader on the intro stays there). */
+const FOLLOW_ALWAYS = false;
 
 /** Touch on these seeks or scrolls on its own: a swipe that starts there never changes the tab. */
 const NO_SWIPE = 'app-strip, app-roll, app-form-panel, app-nudge, app-verbatim-band, input, textarea, select';
@@ -74,7 +76,7 @@ const NO_SWIPE = 'app-strip, app-roll, app-form-panel, app-nudge, app-verbatim-b
               @if (t.id === id) {<app-track-section [a]="v.a" [t]="t" [heard]="heard()" (go)="goTab($event)"/>}
             }
           } @else {
-            <app-album-intro [a]="v.a"/>
+            <app-album-intro [a]="v.a" [heard]="heard()" (open)="goTab($event)"/>
           }
         </div>
         @if (v.a.literature?.length) {<app-verbatim-band [album]="v.a"/>}
