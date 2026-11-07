@@ -87,6 +87,16 @@ export interface Album {
   stop?: string;
   tracks: Track[];
   literature?: Excerpt[];
+  /** The record's own story, for the album page's Intro tab (trane-a72); null for an album with no record. */
+  about?: AlbumAbout | null;
+}
+
+export interface AlbumAbout {
+  history: string;
+  reception: string;
+  importance: string;
+  links: { label?: string; url: string; kind?: string }[];
+  sources: { cite: string; href: string }[];
 }
 
 export interface Analysis {

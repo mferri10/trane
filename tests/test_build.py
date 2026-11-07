@@ -181,6 +181,27 @@ def test_record_view_matches_the_album_loader(library):
     assert "allTracks" not in rec and content.load_albums()["alpha"]["allTracks"]
 
 
+def test_record_view_carries_the_record_about(library):
+    # The Intro tab (trane-a72): the record's history, reception, importance, its links with a url, its cited sources.
+    (library / "content" / "sources.yaml").write_text(
+        "- {id: levy, author: Aidan Levy, title: Colossus, year: 2022, kind: book, url: 'https://x.org'}\n"
+        "- {id: jost, author: Ekkehard Jost, title: Free Jazz, year: 1974, kind: book}\n")
+    records = library / "content" / "records.yaml"
+    records.write_text(records.read_text().replace(
+        "also_hear: [gamma]}",
+        "also_hear: [gamma], history: 'A day (Levy 2022, ch. 1).', reception: Loud., importance: Big.,"
+        " essay: 'Jost (Jost 1974, p. 3).', links: [{label: Notes, url: 'https://n.org'}, {label: No url}]}"))
+    out = library / "data" / "build"
+    build.build(out, check=False)
+    about = json.loads((out / "record" / "alpha.json").read_text())["about"]
+    assert about["history"] == "A day (Levy 2022, ch. 1)." and about["reception"] == "Loud." and about["importance"] == "Big."
+    assert about["links"] == [{"label": "Notes", "url": "https://n.org"}]
+    # The essay's sources stay with the stop.
+    assert [s["href"] for s in about["sources"]] == ["https://x.org"] and "Colossus" in about["sources"][0]["cite"]
+    # A record without the texts: empty fields, no links, no sources.
+    assert json.loads((out / "record" / "beta.json").read_text())["about"] == {"history": "", "reception": "", "importance": "", "links": [], "sources": []}
+
+
 # ---------------------------------------------------------------- precompression
 
 

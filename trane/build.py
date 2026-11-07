@@ -91,13 +91,32 @@ def library_view(albums: dict, cover_map: dict | None = None) -> dict:
     }
 
 
-def record_view(album: dict, records: list) -> dict:
-    """One album in full: tracks with overrides, notes, sections and form spans; its `literature`; its `stop`."""
+# The record's fields that the album page's Intro tab shows (trane-a72). The stop card keeps its own copy.
+ABOUT_TEXT = ("history", "reception", "importance")
+
+
+def record_about(record: dict | None, sources: dict) -> dict | None:
+    """The record's own story for the Intro tab: history, "At the time", "Why it matters", "Find more", the sources
+    its texts cite. None for an album with no record."""
+    if not record:
+        return None
+    texts = [record.get(k) or "" for k in ABOUT_TEXT]
+    ids = resolve_cites(texts, sources)[0]
+    return {k: record.get(k) or "" for k in ABOUT_TEXT} | {
+        "links": [l for l in record.get("links") or [] if l.get("url")],
+        "sources": [{"cite": citation(sources[i]), "href": sources[i]["url"]} for i in ids],
+    }
+
+
+def record_view(album: dict, records: list, sources: dict | None = None) -> dict:
+    """One album in full: tracks with overrides, notes, sections and form spans; its `literature`; its `stop`; its
+    record's `about` (the Intro tab)."""
     a = copy.deepcopy(album)
     a.pop("allTracks", None)
     a["literature"] = load_literature(a["id"])
     record = next((r for r in records if r["id"] == a["record"]), None)
     a["stop"] = stop_id(record, records) if record else None
+    a["about"] = record_about(record, sources or {})
     for t in a["tracks"]:
         t["notes"] = sorted(t["notes"] + literature_notes(a["literature"], t["id"]), key=lambda n: (n.get("t", 0), n.get("kind") == "literature"))
     return a
@@ -185,7 +204,7 @@ def record_and_stop_views(albums: dict, records: list, sources: dict) -> dict:
     """The files that an Edit-mode save can change: one per album, one per stop."""
     out = {}
     for album_id in albums:
-        out[f"record/{album_id}.json"] = record_view(albums[album_id], records)
+        out[f"record/{album_id}.json"] = record_view(albums[album_id], records, sources)
     for r in records:
         if r["role"] == "classic":
             out[f"stop/{r['id']}.json"] = stop_view(albums, records, sources, r["id"])

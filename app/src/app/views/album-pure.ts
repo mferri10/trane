@@ -1,10 +1,11 @@
-// The album page's pure part: the one route for `#/album/<id>` and `#/album/<id>/<track>`, the URL the scroll writes,
-// and the order the VERBATIM belt takes its cards in. Tested in album-pure.spec.ts.
+// The album page's pure part: the one route for `#/album/<id>` and `#/album/<id>/<track>`, the URL a tab writes,
+// the tab a swipe or an arrow key steps to, and the order the VERBATIM belt takes its cards in. Tested in
+// album-pure.spec.ts.
 
 import type { UrlMatchResult, UrlSegment } from '@angular/router';
 import type { Excerpt } from '../core/types';
 
-/** `album/<id>` and `album/<id>/<track>` as ONE route, so a scroll that names a track (or the head) keeps the page
+/** `album/<id>` and `album/<id>/<track>` as ONE route, so a tab change (the intro or a track) keeps the page
  * component: two route entries would rebuild it on every change between them. */
 export function albumMatcher(segs: UrlSegment[]): UrlMatchResult | null {
   if (segs[0]?.path !== 'album' || segs.length < 2 || segs.length > 3) return null;
@@ -31,4 +32,25 @@ export function beltOrder(items: Excerpt[], playing: { track: string; t: number 
   const general = items.filter((e) => !e.track);
   const rest = items.filter((e) => e.track && e.track !== playing.track);
   return [...ahead, ...untimed, ...behind, ...general, ...rest];
+}
+
+/** The open tab: the URL's track when the album has it, else the intro (null). An old link to a track that is gone
+ * still lands, on the intro. */
+export function openTab(tracks: { id: string }[], track: string | null | undefined): string | null {
+  return track && tracks.some((t) => t.id === track) ? track : null;
+}
+
+/** The tab `d` steps from `cur` (null: the intro): the intro, then the tracks in order. None past either end. */
+export function stepTab(tracks: { id: string }[], cur: string | null, d: -1 | 1): string | null | undefined {
+  const tabs: (string | null)[] = [null, ...tracks.map((t) => t.id)];
+  const i = tabs.indexOf(cur);
+  const j = (i < 0 ? 0 : i) + d;
+  return j >= 0 && j < tabs.length ? tabs[j] : undefined;
+}
+
+/** A swipe: at least 60 px across, and twice as far across as down, so a vertical scroll never turns a tab or an
+ * album. -1 is a swipe to the left (the next one), 1 to the right (the previous one), 0 no swipe. */
+export function swipeDir(dx: number, dy: number): -1 | 0 | 1 {
+  if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return 0;
+  return dx < 0 ? -1 : 1;
 }

@@ -1,16 +1,16 @@
-// The album page at `#/album/<id>` and `#/album/<id>/<track>?t=<s>` (docs/ux-map.md, "The album page"; trane-a64).
-// A record card's "Album page →" leads here. The head: the back link to the record's stop, the cover, the artist and
-// year, the title, `recorded`, the blurb, the intro whole, the personnel, and the page-wide switches (Listen blind,
-// the click, Edit). Then every track whole, one section each, in order (`TrackSectionComponent`: op3 "there are no
-// more individual track pages"). The VERBATIM band rides the bottom (`VerbatimBandComponent`).
-// The rail and the tab bar show, Albums lit (trane-a71); the panel docks beside the page as on the stops page. The
-// head carries "← previous album" and "next album →" in the Albums tab's order; on a phone a horizontal swipe on the
-// head does the same.
-// The URL follows the scroll: the section a third down the viewport names its track (a replaced entry); the head is
-// `#/album/<id>`. A link to `#/album/<id>/<track>?t=<s>` scrolls to the section and sets its position (q2 A). When
-// the player moves on by itself to the next track, the page follows only if the ending section was on screen (q3 A).
+// The album page at `#/album/<id>` and `#/album/<id>/<track>?t=<s>` (docs/ux-map.md, "The album page"; trane-a64,
+// tabs trane-a72). A record card's "Album page →" leads here. The head: the tab bar (Albums lit, trane-a71), "←
+// previous album" and "next album →" in the Albums tab's order, the back link to the record's stop, the cover, the
+// artist and year, the title, `recorded`, and the page-wide switches (Listen blind, the click, Edit). On a phone a
+// horizontal swipe on the head steps to the previous or the next album.
+// Under the head, the tab strip (`AlbumTabsComponent`): Intro, then one tab per track. One tab shows at a time: the
+// intro (`AlbumIntroComponent`), or one track whole (`TrackSectionComponent`). A horizontal swipe on the body steps one
+// tab, except on the strip, the roll and the grid, which take touch to seek. The VERBATIM band rides the bottom.
+// The URL names the open tab: `#/album/<id>` is the intro, `#/album/<id>/<track>?t=<s>` opens that track at `t`. A tab
+// change replaces the entry. When the player moves on to the next track of this album (the track ended, or a track
+// button), that track's tab opens (FOLLOW_ALWAYS; see the pre-brief q1).
 
-import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, resource, untracked, viewChildren } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, computed, effect, inject, input, resource, untracked, viewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { DataService } from '../core/data.service';
@@ -22,22 +22,29 @@ import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
 import { RailComponent } from '../page/rail';
 import { TabsComponent } from '../page/tabs';
-import { albumNeighbours, currentBlock, type BlockRect } from '../page/pure';
+import { albumNeighbours } from '../page/pure';
 import { HeardComponent } from '../shared/chips';
 import { CoverDirective } from '../shared/cover';
-import { MdComponent } from '../shared/md';
-import { albumUrl } from './album-pure';
+import { albumUrl, openTab, stepTab, swipeDir } from './album-pure';
+import { AlbumIntroComponent } from './album-intro';
+import { AlbumTabsComponent } from './album-tabs';
 import { TrackSectionComponent } from './track-section';
 import { VerbatimBandComponent } from './verbatim-band';
 
+/** The player moved on to the next track: true opens its tab from any tab; false only from the ending track's tab. */
+const FOLLOW_ALWAYS = true;
+
+/** Touch on these seeks or scrolls on its own: a swipe that starts there never changes the tab. */
+const NO_SWIPE = 'app-strip, app-roll, app-form-panel, app-nudge, app-verbatim-band, input, textarea, select';
+
 @Component({
   selector: 'app-album',
-  imports: [CoverDirective, HeardComponent, MdComponent, PanelComponent, RailComponent, TabsComponent, TrackSectionComponent, VerbatimBandComponent],
+  imports: [AlbumIntroComponent, AlbumTabsComponent, CoverDirective, HeardComponent, PanelComponent, RailComponent, TabsComponent, TrackSectionComponent, VerbatimBandComponent],
   template: `
     <app-rail tab="albums" [current]="v()?.a?.record || v()?.a?.id || null" [here]="false"/>
     <div class="page" [class.blind]="prefs.blind()">
       @if (v(); as v) {
-        <header class="album-head" (touchstart)="swipeStart($event)" (touchend)="swipeEnd($event)">
+        <header class="album-head" (touchstart)="swipeStart($event)" (touchend)="swipeEnd($event, 'album')">
           <app-tabs tab="albums"/>
           <nav class="near" aria-label="Albums">
             @if (v.prev; as r) {<a class="prev" [href]="'#/album/' + r.album" rel="prev"><span class="dir">←</span> <span class="nt">{{ r.title }}</span></a>} @else {<span></span>}
@@ -52,9 +59,6 @@ import { VerbatimBandComponent } from './verbatim-band';
               @if (v.a.recorded) {<div class="rec">{{ v.a.recorded }}</div>}
             </div>
           </div>
-          @if (v.a.blurb) {<p class="blurb">{{ v.a.blurb }}</p>}
-          @if (v.a.intro) {<app-md class="intro" [text]="v.a.intro"/>}
-          @if (v.a.personnel?.length) {<ul class="personnel">@for (p of v.a.personnel; track $index) {<li>{{ p }}</li>}</ul>}
           <div class="tools">
             <button type="button" class="pill" id="blind" [attr.aria-pressed]="prefs.blind()" (click)="prefs.setBlind(!prefs.blind())">Listen blind</button>
             <button type="button" class="pill" id="click" [attr.aria-pressed]="player.clickOn()" (click)="player.setClick(!player.clickOn())">Click on beats</button>
@@ -62,9 +66,17 @@ import { VerbatimBandComponent } from './verbatim-band';
           </div>
           <div class="blind-note">Listening blind. The grid, the lanes and the notes are hidden. Tap “Listen blind” to bring them back.</div>
         </header>
-        @for (t of v.a.tracks; track t.id) {
-          <app-track-section [a]="v.a" [t]="t" [heard]="heard()" (go)="goTrack($event)"/>
-        }
+        <div class="tabs-anchor" #anchor></div>
+        <app-album-tabs [a]="v.a" [open]="open()" [playing]="player.loaded()" [heard]="heard()" (pick)="goTab($event)"/>
+        <div class="body" role="tabpanel" (touchstart)="swipeStart($event)" (touchend)="swipeEnd($event, 'tab')">
+          @if (open(); as id) {
+            @for (t of v.a.tracks; track t.id) {
+              @if (t.id === id) {<app-track-section [a]="v.a" [t]="t" [heard]="heard()" (go)="goTab($event)"/>}
+            }
+          } @else {
+            <app-album-intro [a]="v.a"/>
+          }
+        </div>
         @if (v.a.literature?.length) {<app-verbatim-band [album]="v.a"/>}
       } @else if (load.error(); as err) {
         <div class="loading">Something went wrong: {{ err }}</div>
@@ -86,8 +98,10 @@ import { VerbatimBandComponent } from './verbatim-band';
     .page { grid-area: page; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 960px; margin: 0 auto; padding: 20px 28px 24px; min-width: 0; box-sizing: border-box; width: 100%; }
     app-panel { grid-area: panel; }
     @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
-    .album-head { display: grid; gap: 12px; padding: 8px 0 28px; }
-    .near { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+    /* One column that never grows past the page: the neighbours' titles are nowrap, and a grid item's min-content
+       would otherwise widen the layout viewport on a phone (472 px on a Pixel 7, trane-a71). */
+    .album-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 8px 0 16px; }
+    .near { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; min-width: 0; }
     .near a { display: flex; gap: 6px; align-items: baseline; min-width: 0; max-width: 48%; color: var(--muted); text-decoration: none; }
     .near a:hover { color: var(--ink); }
     .near .next { margin-left: auto; text-align: right; }
@@ -100,32 +114,28 @@ import { VerbatimBandComponent } from './verbatim-band';
     .by { font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
     h1 { font: 600 clamp(34px, 9vw, 60px)/.95 "Oswald", sans-serif; text-transform: uppercase; margin: 4px 0 8px; }
     .rec { font-size: 15px; color: var(--muted); }
-    .blurb { font-style: italic; font-size: 19px; margin: 4px 0 0; max-width: 62ch; }
-    .intro { max-width: 66ch; }
-    .personnel { margin: 0; }
     .tools { margin-top: 6px; }
-    app-track-section { display: block; padding: 22px 0 36px; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--bar-h, 0px) + var(--rail-h, 0px)); }
+    .body { padding: 22px 0 36px; min-height: 50vh; }
+    app-track-section { display: block; }
     @media (max-width: 679px) {
       :host, :host(.panel-open) { grid-template-columns: minmax(0, 1fr) 0; }
       .page { padding: 16px 16px 16px; }
       .cover { width: 96px; height: 96px; }
-      .blurb { font-size: 17px; }
     }
     .loading { padding: 80px 16px; text-align: center; color: var(--muted); }
   `,
-  host: { '(click)': 'onClick($event)', '(document:keydown)': 'onKey($event)', '[class.panel-open]': 'panel.isOpen()', '[style.--panel-w.px]': 'panel.width()', '(window:scroll)': 'onScroll()', '(window:resize)': 'onScroll()' },
+  host: { '(click)': 'onClick($event)', '(document:keydown)': 'onKey($event)', '[class.panel-open]': 'panel.isOpen()', '[style.--panel-w.px]': 'panel.width()' },
 })
 export class AlbumComponent {
   private readonly data = inject(DataService);
   private readonly trace = inject(TraceService);
   private readonly router = inject(Router);
   private readonly title = inject(Title);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly panel = inject(PanelService);
   readonly player = inject(PlayerService);
   readonly prefs = inject(PrefsService);
 
-  /** The URL: the album, the track in view, a landing time, the pane stack. */
+  /** The URL: the album, the open track (none: the intro), a landing time, the pane stack. */
   readonly album = input.required<string>();
   readonly track = input<string>();
   readonly t = input<string>();
@@ -142,38 +152,58 @@ export class AlbumComponent {
   });
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
   readonly heard = this.trace.heard;
-  readonly sections = viewChildren(TrackSectionComponent);
+  /** The open tab: a track id, or null for the intro. */
+  readonly open = computed(() => { const v = this.v(); return v ? openTab(v.a.tracks, this.track()) : null; });
+  readonly section = viewChild(TrackSectionComponent);
+  private readonly anchor = viewChild<ElementRef<HTMLElement>>('anchor');
 
-  /** The track in view (null: the head). */
-  private current: string | null = null;
-  /** The tracks this page wrote to the URL itself, still in flight: the URL effect does not scroll to them. */
-  private readonly written = new Set<string | null>();
   private entered: string | null = null;
-  private raf = 0;
+  private landed: string | null = null;
+  private moved = false;
   private lastKey: string | null = null;
 
   constructor() {
-    // The URL names a track: scroll to its section once it is rendered, and set its position from `t`.
+    // A new album starts at the top of the page.
+    effect(() => {
+      const v = this.v();
+      untracked(() => { if (v && this.entered !== v.a.id) { this.entered = v.a.id; window.scrollTo({ top: 0, behavior: 'instant' }); } });
+    });
+    // A link to `#/album/<id>/<track>?t=<s>` lands: the open section takes the position `t`, once per link.
     afterRenderEffect(() => {
-      const v = this.v(), id = this.track() || null, t = parseFloat(this.t() ?? '');
+      const sec = this.section(), t = parseFloat(this.t() ?? ''), id = this.open();
       untracked(() => {
-        if (!v) return;
-        if (this.written.has(id)) { this.written.clear(); return; }
-        const first = this.entered !== v.a.id;
-        this.entered = v.a.id;
-        if (id) {
-          this.current = id;
-          this.scrollTo(id, !first);
-          this.hold(id);
-          if (Number.isFinite(t)) this.section(id)?.land(t);
-        } else if (first) window.scrollTo({ top: 0, behavior: 'instant' });
-        else this.follow();
+        const mark = `${this.album()}/${id}?${this.t()}`;
+        if (!sec || !Number.isFinite(t) || this.landed === mark) return;
+        this.landed = mark;
+        sec.land(t);
       });
+    });
+    // A tab change keeps the strip where it is: a page scrolled past the head comes back to the top of the new tab.
+    afterRenderEffect(() => {
+      this.open();
+      untracked(() => {
+        if (!this.moved) return;
+        this.moved = false;
+        const el = this.anchor()?.nativeElement, top = this.stickTop();
+        if (el && el.getBoundingClientRect().top < top) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - top, behavior: 'instant' });
+      });
+    });
+    // The next tab's waveform and evidence load ahead, so a swipe or the player moving on finds them ready.
+    effect(() => {
+      const v = this.v(), id = this.open();
+      if (!v) return;
+      const next = stepTab(v.a.tracks, id, 1);
+      if (next) untracked(() => { void this.data.analysis(v.a.id, next).catch(() => null); void this.data.evidence(v.a.id, next).catch(() => null); });
+    });
+    // A link to a track the album does not have lands on the intro, and the URL says so (a replaced entry).
+    effect(() => {
+      const v = this.v(), id = this.track();
+      if (v && id && openTab(v.a.tracks, id) === null) untracked(() => { const u = albumUrl(v.a.id, null, this.p()); void this.router.navigate(u.commands, { queryParams: u.queryParams, replaceUrl: true }); });
     });
     effect(() => { const v = this.v(); this.title.setTitle(v ? `${v.a.title} · Trane` : 'Trane'); });
     effect(() => { if (this.load.error()) void this.router.navigateByUrl('/', { replaceUrl: true }); });
-    // The player moved on from a track of this album to the next one, by itself or by a track button: the page
-    // follows when the section that ended was on screen; otherwise the new section only lights (q3 A).
+    // The player moved on from a track of this album to the next one, by itself or by a track button: that track's
+    // tab opens (from the ending track's tab only, when FOLLOW_ALWAYS is false).
     effect(() => {
       const k = this.player.loaded(), from = this.player.from(), v = this.v();
       untracked(() => {
@@ -182,100 +212,49 @@ export class AlbumComponent {
         if (!v || !k || !was || from !== was) return;
         const [album, track] = k.split('/'), [wasAlbum, wasTrack] = was.split('/');
         if (album !== v.a.id || wasAlbum !== v.a.id || track === wasTrack) return;
-        if (this.onScreen(wasTrack)) this.goTrack(track);
+        if (FOLLOW_ALWAYS || this.open() === wasTrack) this.goTab(track);
       });
     });
-    // The sections above a landing load their waveforms after the scroll and grow: the held section is put back.
-    afterNextRender(() => this.ro.observe(this.host.nativeElement));
-    // A followed track's smooth scroll may aim at a place that moved on the way: put the section right once it ends.
-    const settle = () => { const h = this.held; if (h?.smooth) { this.held = null; this.scrollTo(h.id, false); } };
-    window.addEventListener('scrollend', settle);
-    inject(DestroyRef).onDestroy(() => window.removeEventListener('scrollend', settle));
-    const release = () => { this.held = null; };
-    for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.addEventListener(ev, release, { passive: true });
-    inject(DestroyRef).onDestroy(() => {
-      if (this.raf) cancelAnimationFrame(this.raf);
-      this.ro.disconnect();
-      for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.removeEventListener(ev, release);
-    });
   }
 
-  /** A landed section stays at the top while the page above it grows, until the reader scrolls or 8 s pass. A
-   * followed track (q3) is held for the length of its smooth scroll: the section that ended changes height on the way. */
-  private held: { id: string; until: number; smooth: boolean } | null = null;
-  private hold(id: string, ms = 8000, smooth = false): void { this.held = { id, until: Date.now() + ms, smooth }; }
-  private readonly ro = new ResizeObserver(() => {
-    const h = this.held;
-    if (!h) return;
-    if (Date.now() > h.until) { this.held = null; return; }
-    this.scrollTo(h.id, h.smooth);
-  });
-
-  private section(id: string): TrackSectionComponent | undefined { return this.sections().find((s) => s.t().id === id); }
-  private el(id: string): HTMLElement | null { return document.querySelector<HTMLElement>(`app-track-section[data-track="${CSS.escape(id)}"]`); }
-  private barH(): number { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h')) || 0; }
-
-  private onScreen(id: string): boolean {
-    const r = this.el(id)?.getBoundingClientRect();
-    return !!r && r.bottom > this.barH() && r.top < window.innerHeight;
+  /** The height above the page that the sticky bars cover: the player bar, the rail line on a narrow window. */
+  private stickTop(): number {
+    const css = (el: Element, v: string) => parseFloat(getComputedStyle(el).getPropertyValue(v)) || 0;
+    return css(document.documentElement, '--bar-h') + css(this.anchor()?.nativeElement ?? document.documentElement, '--rail-h');
   }
 
-  /* ---------------- scroll and URL ---------------- */
-
-  onScroll(): void {
-    if (this.raf || !this.v()) return;
-    this.raf = requestAnimationFrame(() => { this.raf = 0; this.follow(); });
-  }
-
-  /** The section a third down the viewport is in view; the URL follows, replacing the entry. */
-  private follow(): void {
+  /** Open a tab: the intro (null) or a track. The URL names it, replacing the entry. */
+  goTab(id: string | null): void {
     const v = this.v();
-    if (!v || this.held) return;
-    const bar = this.barH();
-    const rects: BlockRect[] = [...document.querySelectorAll<HTMLElement>('app-track-section[data-track]')].map((el) => { const r = el.getBoundingClientRect(); return { id: el.dataset['track']!, top: r.top, bottom: r.bottom }; });
-    const id = currentBlock(rects, bar + (window.innerHeight - bar) / 3);
-    if (id === this.current) return;
-    this.current = id;
-    if (id !== (this.track() || null)) this.navigate(id, true);
-  }
-
-  private navigate(id: string | null, replace: boolean): void {
-    const v = this.v();
-    if (!v) return;
-    this.written.add(id);
+    if (!v || id === this.open()) return;
+    this.moved = true;
     const u = albumUrl(v.a.id, id, this.p());
-    void this.router.navigate(u.commands, { queryParams: u.queryParams, replaceUrl: replace });
+    void this.router.navigate(u.commands, { queryParams: u.queryParams, replaceUrl: true });
   }
 
-  private scrollTo(id: string, smooth: boolean): void {
-    this.el(id)?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
-  }
+  /* ---------------- swipes, taps and keys ---------------- */
 
-  /** A neighbour's track button, or the player moving on: scroll to the section and push its URL. */
-  goTrack(id: string): void {
-    this.current = id;
-    this.navigate(id, false);
-    this.scrollTo(id, true);
-    this.hold(id, 1500, true);
-  }
-
-  /* ---------------- taps and keys ---------------- */
-
-  /** A horizontal swipe on the head goes to the previous or the next album: at least 60 px across, and twice as far
-   * across as down, so a vertical scroll never turns the page. */
+  /** A horizontal swipe on the head steps one album; on the body, one tab (`swipeDir`). A swipe that starts on the
+   * strip, the roll or the grid is theirs. */
   private swipe: { x: number; y: number } | null = null;
   swipeStart(e: TouchEvent): void {
     const t = e.touches[0];
-    this.swipe = e.touches.length === 1 && t ? { x: t.clientX, y: t.clientY } : null;
+    this.swipe = e.touches.length === 1 && t && !(e.target as HTMLElement).closest(NO_SWIPE) ? { x: t.clientX, y: t.clientY } : null;
   }
-  swipeEnd(e: TouchEvent): void {
+  swipeEnd(e: TouchEvent, what: 'album' | 'tab'): void {
     const s = this.swipe, t = e.changedTouches[0], v = this.v();
     this.swipe = null;
     if (!s || !t || !v) return;
-    const dx = t.clientX - s.x, dy = t.clientY - s.y;
-    if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
-    const r = dx < 0 ? v.next : v.prev;
-    if (r?.album) void this.router.navigate(['/album', r.album]);
+    const d = swipeDir(t.clientX - s.x, t.clientY - s.y);
+    if (!d) return;
+    e.stopPropagation();
+    if (what === 'album') {
+      const r = d < 0 ? v.next : v.prev;
+      if (r?.album) void this.router.navigate(['/album', r.album]);
+      return;
+    }
+    const next = stepTab(v.a.tracks, this.open(), d < 0 ? 1 : -1);
+    if (next !== undefined) this.goTab(next);
   }
 
   onClick(e: MouseEvent): void {
@@ -286,12 +265,16 @@ export class AlbumComponent {
     else if (pop != null) this.panel.popTo(+pop);
   }
 
-  /** Space plays or pauses: the section that plays, else the one in view, else the first. */
+  /** Space plays or pauses the open tab's track. On the intro it plays or pauses the player, when the player holds a
+   * track of this album. */
   onKey(e: KeyboardEvent): void {
     if (e.code !== 'Space' || e.target !== document.body) return;
-    const s = this.sections(), sec = s.find((x) => x.following()) || s.find((x) => x.t().id === this.current) || s[0];
-    if (!sec) return;
+    const sec = this.section(), v = this.v();
+    if (sec) { e.preventDefault(); sec.toggle(); return; }
+    const k = this.player.loaded();
+    if (!v || !k || k.split('/')[0] !== v.a.id) return;
     e.preventDefault();
-    sec.toggle();
+    if (this.player.paused()) void this.player.play();
+    else this.player.pause();
   }
 }

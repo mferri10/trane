@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { UrlSegment } from '@angular/router';
-import { albumMatcher, albumUrl, beltOrder } from './album-pure';
+import { albumMatcher, albumUrl, beltOrder, openTab, stepTab, swipeDir } from './album-pure';
 import type { Excerpt } from '../core/types';
 
 const segs = (...p: string[]) => p.map((x) => new UrlSegment(x, {}));
@@ -37,5 +37,34 @@ describe('beltOrder', () => {
   });
   it('loses no excerpt and adds none', () => {
     expect(beltOrder(items, { track: 'a', t: 0 })).toHaveLength(items.length);
+  });
+});
+
+describe('openTab', () => {
+  const tracks = [{ id: 'so-what' }, { id: 'blue-in-green' }];
+  it('opens the track the URL names, else the intro', () => {
+    expect(openTab(tracks, 'blue-in-green')).toBe('blue-in-green');
+    expect(openTab(tracks, undefined)).toBeNull();
+    expect(openTab(tracks, 'gone')).toBeNull();
+  });
+});
+
+describe('stepTab', () => {
+  const tracks = [{ id: 'a' }, { id: 'b' }];
+  it('steps from the intro through the tracks, and stops at either end', () => {
+    expect(stepTab(tracks, null, 1)).toBe('a');
+    expect(stepTab(tracks, 'a', 1)).toBe('b');
+    expect(stepTab(tracks, 'a', -1)).toBeNull();
+    expect(stepTab(tracks, 'b', 1)).toBeUndefined();
+    expect(stepTab(tracks, null, -1)).toBeUndefined();
+  });
+});
+
+describe('swipeDir', () => {
+  it('needs 60 px across, twice as far across as down', () => {
+    expect(swipeDir(-80, 10)).toBe(-1);
+    expect(swipeDir(80, -20)).toBe(1);
+    expect(swipeDir(50, 0)).toBe(0);
+    expect(swipeDir(-80, 50)).toBe(0);
   });
 });

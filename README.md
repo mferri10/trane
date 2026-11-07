@@ -73,7 +73,7 @@ app/
   src/app/shared/    the strip, the note roll, the form panel, the player bar, the sheet, markdown, the pane-link and label helpers
   src/app/page/      the page (the head, the blocks, the cards), the rail, the tab bar, the Threads tab, the redirects
   src/app/panel/     the split pane and its panes (excerpt, concept, thread, pair, text, Ask)
-  src/app/views/     the album page: its track sections and the VERBATIM band
+  src/app/views/     the album page: its tab strip, the intro, the track sections, the VERBATIM band
   dist/browser/      the build (`npm run build`), gitignored; the server serves it at `/`
 ```
 

@@ -1,11 +1,12 @@
 // One track on the album page (docs/ux-map.md, "The album page"): the listening strip, the form panel, the note roll,
 // the notes, and Edit mode. It was the track page until trane-a64 (op3: "there are no more individual track pages");
-// the album page now holds one section per track. The notes come with the album; the waveform, the beats and the
-// transcription load from the API when the section nears the screen, or when its track plays. The section follows
-// the player while the player holds its track. Otherwise it keeps its own position, and Play loads the track there.
-// Listen blind, Edit and the click are the album head's switches, page-wide.
+// it is the track's tab of the album page (trane-a72), and exists only while that tab is open. The notes come with
+// the album; the waveform, the beats and the transcription load from the API when the tab opens (the page fetched
+// them ahead while the tab before it was open). The section follows the player while the player holds its track.
+// Otherwise it keeps its own position, and Play loads the track there. Listen blind, Edit and the click are the
+// album head's switches, page-wide.
 
-import { Component, ElementRef, DestroyRef, afterNextRender, computed, effect, inject, input, output, resource, signal, untracked } from '@angular/core';
+import { Component, afterNextRender, computed, effect, inject, input, output, resource, signal, untracked } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { PlayerService } from '../core/player.service';
 import { PrefsService } from '../core/prefs.service';
@@ -107,7 +108,6 @@ const isLit = (x: Note) => x.kind === 'literature';
 })
 export class TrackSectionComponent {
   private readonly data = inject(DataService);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly player = inject(PlayerService);
   readonly prefs = inject(PrefsService);
   readonly sheet = inject(SheetService);
@@ -119,13 +119,11 @@ export class TrackSectionComponent {
   readonly a = input.required<Album>();
   readonly t = input.required<Track>();
   readonly heard = input<Trace | null>(null);
-  /** A neighbour track's button when the player does not hold this track: the page scrolls to that section. */
+  /** A neighbour track's button when the player does not hold this track: the page opens that track's tab. */
   readonly go = output<string>();
 
-  /** The section came near the screen once, or its track played: its analysis loads, and stays. */
-  readonly near = signal(false);
   readonly load = resource({
-    params: () => (this.near() || this.following() ? { album: this.a().id, track: this.t().id } : undefined),
+    params: () => ({ album: this.a().id, track: this.t().id }),
     loader: async ({ params: p }) => {
       const [an, ev] = await Promise.all([this.data.analysis(p.album, p.track), this.data.evidence(p.album, p.track)]);
       return { an, ev };
@@ -190,12 +188,9 @@ export class TrackSectionComponent {
   readonly next = computed(() => this.a().tracks[this.n()] ?? null);
 
   constructor() {
-    // Near the screen (a screen and a half ahead): the waveform loads before the reader reaches it.
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.near.set(true); io.disconnect(); } }, { rootMargin: '150% 0px' });
     // While the section follows the player its own position keeps up, so a track that ends or is left keeps its place.
     effect(() => { if (this.following() && !this.scrubbing()) { const t = this.player.time(); untracked(() => this.local.set(t)); } });
-    afterNextRender(() => { if (!this.landed) this.local.set(this.player.savedPos(this.a().id, this.t().id)); io.observe(this.host.nativeElement); });
-    inject(DestroyRef).onDestroy(() => io.disconnect());
+    afterNextRender(() => { if (!this.landed) this.local.set(this.player.savedPos(this.a().id, this.t().id)); });
   }
 
   /** A link landed on this track at `t`: the section's position, and a seek when the player holds the track. */
@@ -221,8 +216,8 @@ export class TrackSectionComponent {
 
   toggle(): void { this.playing() ? this.player.pause() : this.play(); }
 
-  // Track buttons: when this track is loaded, the player moves on (and keeps playing if it played).
-  // Otherwise the page scrolls to the neighbour's section.
+  // Track buttons: when this track is loaded, the player moves on (and keeps playing if it played), and the page
+  // opens the next tab. Otherwise the page opens the neighbour's tab.
   goTrack(d: number): void {
     const x = d > 0 ? this.next() : this.prev();
     if (!x) return;
