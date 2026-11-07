@@ -12,9 +12,16 @@ export function pageItems(records: TimelineRecord[], eras: Era[]): PageItem[] {
   return withEras(records.filter((r) => r.role === 'classic'), eras);
 }
 
-/** The Albums tab (trane-a71): every record in the order given, with the era headers as on the page. */
+/** The Albums tab's order (trane-a71, q1 B): true recording order, by each album's first session. A record without
+ * a date sorts after the dated ones of its year; ties keep the timeline's order. The stops keep the timeline's. */
+export function albumOrder(records: TimelineRecord[]): TimelineRecord[] {
+  const key = (r: TimelineRecord) => r.recorded_on || `${r.year}-99`;
+  return records.map((r, i) => ({ r, i })).sort((a, b) => (key(a.r) < key(b.r) ? -1 : key(a.r) > key(b.r) ? 1 : a.i - b.i)).map((x) => x.r);
+}
+
+/** The Albums tab: every record in `albumOrder`, with the era headers as on the page. */
 export function albumItems(records: TimelineRecord[], eras: Era[]): PageItem[] {
-  return withEras(records, eras);
+  return withEras(albumOrder(records), eras);
 }
 
 /** `records` in their order, with one era header before the first record of each era. An era with no record is a
@@ -33,10 +40,10 @@ function withEras(records: TimelineRecord[], eras: Era[]): PageItem[] {
   return out;
 }
 
-/** The album pages in the Albums tab's order, and the one before and after `id` (an album id). A record without
- * an album page is skipped. Null at either end, and both null for an album not in the list. */
+/** The album pages in the Albums tab's order (`albumOrder`), and the one before and after `id` (an album id). A
+ * record without an album page is skipped. Null at either end, and both null for an album not in the list. */
 export function albumNeighbours(records: TimelineRecord[], id: string): { prev: TimelineRecord | null; next: TimelineRecord | null } {
-  const list = records.filter((r) => r.album);
+  const list = albumOrder(records).filter((r) => r.album);
   const i = list.findIndex((r) => r.album === id);
   if (i < 0) return { prev: null, next: null };
   return { prev: list[i - 1] ?? null, next: list[i + 1] ?? null };

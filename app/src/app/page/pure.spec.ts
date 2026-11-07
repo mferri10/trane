@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { albumItems, albumNeighbours, currentBlock, fmtDay, heardThread, lastHeard, noteWindow, pageItems, pageUrl, stopOf } from './pure';
+import { albumItems, albumNeighbours, albumOrder, currentBlock, fmtDay, heardThread, lastHeard, noteWindow, pageItems, pageUrl, stopOf } from './pure';
 import type { Era, Note, TimelineRecord } from '../core/types';
 
 const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
@@ -116,8 +116,19 @@ describe('noteWindow', () => {
   });
 });
 
+describe('albumOrder', () => {
+  it('sorts by the first session; an undated record after the dated ones of its year; ties keep their order', () => {
+    const list = [
+      rec('corners', 1956, 'classic', { recorded_on: '1956-10-09' }), rec('colossus', 1956, 'classic', { recorded_on: '1956-06-22' }),
+      rec('undated', 1956, 'also'), rec('advance', 1956, 'also', { recorded_on: '1956-09-14' }), rec('hot', 1928, 'classic', { recorded_on: '1926-02-26' }),
+      rec('twin-a', 1959, 'classic', { recorded_on: '1959-03-02' }), rec('twin-b', 1959, 'avant', { recorded_on: '1959-03-02' }),
+    ];
+    expect(albumOrder(list).map((r) => r.id)).toEqual(['hot', 'colossus', 'advance', 'corners', 'undated', 'twin-a', 'twin-b']);
+  });
+});
+
 describe('albumItems', () => {
-  it('keeps every record in the order given, with the era headers', () => {
+  it('keeps every record in the order given when none is dated, with the era headers', () => {
     const order = [records[0], records[2], records[4], records[3], records[5], records[1]];
     const items = albumItems(order, eras).map((x) => (x.kind === 'era' ? `era:${x.era.id}${x.empty ? '!' : ''}` : x.r.id));
     expect(items).toEqual(['era:early', 'hot-fives', 'era:swing!', 'era:hard-bop', 'colossus', 'col-also', 'era:1959', 'col-cousin', 'kind-of-blue', 'hot-cousin', 'era:later!']);
@@ -126,6 +137,10 @@ describe('albumItems', () => {
 
 describe('albumNeighbours', () => {
   const list = [rec('a', 1950, 'classic', { album: 'a' }), rec('b', 1951, 'also'), rec('c', 1952, 'avant', { album: 'c-album' }), rec('d', 1953, 'classic', { album: 'd' })];
+  it('follows albumOrder', () => {
+    const dated = [rec('x', 1956, 'classic', { album: 'x', recorded_on: '1956-10-01' }), rec('y', 1956, 'also', { album: 'y', recorded_on: '1956-06-01' })];
+    expect(albumNeighbours(dated, 'y')).toEqual({ prev: null, next: dated[0] });
+  });
   it('skips a record without an album page', () => {
     const n = albumNeighbours(list, 'c-album');
     expect([n.prev?.id, n.next?.id]).toEqual(['a', 'd']);

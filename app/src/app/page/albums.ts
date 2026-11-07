@@ -1,5 +1,5 @@
 // The Albums tab at `#/albums?p=<panes>` (docs/ux-map.md, "The Albums tab"; trane-a71). A short head (the brand, the
-// tab bar, one line), then every record in recording order, one row each: the cover, the year, the artist, the title
+// tab bar, one line), then every record in true recording order (`albumOrder`: each album's first session), one row each: the cover, the year, the artist, the title
 // with the heard dot, and the stop it belongs to. An era header stands where an era begins, as on the page; a tap
 // opens the era in the pane. The cover and the title open the album page; the stop line opens the stop block. A
 // record without an album page has no link and says why. The rail and the panel dock beside it as on the page.

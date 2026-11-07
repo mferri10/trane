@@ -205,6 +205,8 @@ export interface TimelineRecord {
   question: string;
   pairing: string | null;
   featured: string | null;
+  /** The album's first session, `YYYY-MM-DD`, from its `recorded` line at build time; null without an album. */
+  recorded_on?: string | null;
 }
 
 export interface Era {

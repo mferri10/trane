@@ -427,14 +427,63 @@ def records_index(albums: dict | None = None) -> list:
             r["state"] = albums[r["album"]]["status"]
         else:
             r["state"] = "owned" if r["folder"] else "not_owned"
+        r["recorded_on"] = first_session(albums[r["album"]].get("recorded")) if r["album"] in albums else None
         r["cousin"] = r["cousin_of"] if r["role"] == "avant" else cousins.get(r["id"])
         r["others"] = others.get(r["id"], [])
     records.sort(key=lambda r: (r["year"], ROLES.index(r["role"]) if r["role"] in ROLES else 9, r["title"]))
     return records
 
 
-# What the timeline index carries per record and per era: ids, one-line fields, nothing longer.
-TIMELINE_RECORD = ("id", "title", "artist", "year", "role", "album", "cousin", "others", "state", "why", "question", "pairing", "featured")
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+_SEASONS = {"spring": 3, "summer": 6, "autumn": 9, "fall": 9, "winter": 12}
+_DATE_TOKEN = re.compile(r"\b(" + "|".join(_MONTHS + tuple(_SEASONS)) + r")\b|\b(1[89]\d\d|20\d\d)\b|\b(\d{1,2})\b", re.I)
+
+
+def first_session(recorded: str | None) -> str | None:
+    """The earliest recording date in an album's `recorded` line, as `YYYY-MM-DD`, or None.
+
+    The line is free text: `June 22, 1956 · Van Gelder Studio …`, `21, 24 and 26 October 1960 · …`,
+    `11 October 1939 · …; 20 January 1956 · …`. Each `;` clause is read up to its first ` · ` (the place), with the
+    parentheses (sources, track lists) dropped. A clause that opens with a digit is day-month-year: the days stand
+    before their month; otherwise month-day-year: the days stand after it. A month takes the next year in the clause.
+    A season stands for its first month; a month without a day is its first. The Albums tab sorts by this (trane-a71).
+    """
+    if not recorded:
+        return None
+    best = None
+    for clause in str(recorded).split(";"):
+        part = re.sub(r"\([^)]*\)", " ", clause.split(" · ")[0]).strip()
+        toks = [(m.start(), "month" if m.group(1) else "year" if m.group(2) else "day", m.group(0)) for m in _DATE_TOKEN.finditer(part)]
+        dmy = part[:1].isdigit()
+        for i, (_, kind, text) in enumerate(toks):
+            if kind != "month":
+                continue
+            w = text.lower()
+            month = _MONTHS.index(w) + 1 if w in _MONTHS else _SEASONS[w]
+            year = next((int(t) for _, k, t in toks[i + 1:] if k == "year"), None)
+            if year is None:
+                continue
+            if dmy:
+                j = i - 1
+                days = []
+                while j >= 0 and toks[j][1] == "day":
+                    days.append(int(toks[j][2]))
+                    j -= 1
+            else:
+                days = []
+                for _, k, t in toks[i + 1:]:
+                    if k != "day":
+                        break
+                    days.append(int(t))
+            days = [d for d in days if 1 <= d <= 31] if w in _MONTHS else []
+            date = f"{year:04d}-{month:02d}-{min(days) if days else 1:02d}"
+            best = date if best is None or date < best else best
+    return best
+
+
+# What the timeline index carries per record and per era: ids, one-line fields, nothing longer. `recorded_on` is the
+# album's first session (`first_session`), null for a record without an album.
+TIMELINE_RECORD = ("id", "title", "artist", "year", "role", "album", "cousin", "others", "state", "why", "question", "pairing", "featured", "recorded_on")
 TIMELINE_ERA = ("id", "from", "to", "title", "short")
 
 

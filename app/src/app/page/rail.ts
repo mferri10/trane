@@ -12,7 +12,7 @@ import { DataService } from '../core/data.service';
 import { TraceService } from '../core/trace.service';
 import { HeardComponent } from '../shared/chips';
 import { PageService } from './page.service';
-import { fmtDay, heardThread, lastHeard } from './pure';
+import { albumOrder, fmtDay, heardThread, lastHeard } from './pure';
 import type { Tab } from './tabs';
 
 @Component({
@@ -101,8 +101,8 @@ export class RailComponent {
   readonly open = signal(false);
 
   readonly stops = computed(() => (this.data.tl()?.records || []).filter((r) => r.role === 'classic'));
-  /** Every record, in the Albums tab's order (trane-a71); one without an album page is a row without a link. */
-  readonly albums = computed(() => this.data.tl()?.records || []);
+  /** Every record, in the Albums tab's order (`albumOrder`, trane-a71); one without an album page is a row without a link. */
+  readonly albums = computed(() => albumOrder(this.data.tl()?.records || []));
   readonly threads = computed(() => { const t = this.trace.heard(); return (this.data.lib()?.threads || []).map((th) => ({ id: th.id, title: th.title, heard: heardThread(th, t) })); });
   readonly last = computed(() => { const l = lastHeard(this.data.tl()?.records || [], this.trace.heard()); return l ? { ...l, date: fmtDay(l.date) } : null; });
   /** The line's text: the current stop with its year, the open thread's title, or the tab's name. */

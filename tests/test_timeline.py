@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -180,3 +181,39 @@ def test_stop_carries_references(library, client):
     assert body["sources"] == {"jost": {"cite": "Ekkehard Jost, *Free Jazz*, 1974", "href": "https://x.org"},
                                "levy": {"cite": "Aidan Levy, *Colossus*, 2022", "href": ""}}
     assert "refs" not in client.get("/content/timeline.json").json()["records"][0]
+
+
+@pytest.mark.parametrize("line, want", [
+    ("June 22, 1956 · Van Gelder Studio, Hackensack NJ · Prestige", "1956-06-22"),
+    ("October 9, October 15 and December 7, 1956 · Reeves Sound Studios", "1956-10-09"),
+    ("21, 24 and 26 October 1960 · Atlantic Studios, New York", "1960-10-21"),
+    ("14 and 19 February 1969 · RCA Studios, New York", "1969-02-14"),
+    ("11 October 1939 · RCA Victor studios, New York · Bluebird 78s; 20 January 1956 · Webster Hall", "1939-10-11"),
+    ("November 8, 1970 · the home studio; Isis and Osiris July 4, 1970 · the Village Gate", "1970-07-04"),
+    ("11 February (Levy 2022, ch. 20) or 27 February 1958 (jazzdisco.org n.d.) for the standards, 7 March 1958", "1958-02-11"),
+    ("Summer 1969 (jazzdiscography.com 2007; Taylor 2000) · basement of the Parkway Community Center", "1969-06-01"),
+    ("March 6, 1940 to January 21, 1942 · Chicago, Hollywood and New York · Victor", "1940-03-06"),
+    ("May 4 and 5, December 2, 1959 · Atlantic Studios", "1959-05-04"),
+    ("March 1–2, 2025 · Fish Factory Studios, London · OTOROKU (released May 2026)", "2025-03-01"),
+    ("Van Gelder Studio", None),
+    ("", None),
+    (None, None),
+])
+def test_first_session(line, want):
+    assert content.first_session(line) == want
+
+
+def test_first_session_reads_every_real_album():
+    """Every album in the repo's content gets a first session within two years before its record year (trane-a71)."""
+    folder = Path(__file__).resolve().parent.parent / "content" / "albums"
+    for path in sorted(folder.glob("*.yaml")):
+        album = content.parse_yaml(path.read_text())
+        got = content.first_session(album.get("recorded"))
+        assert got, path.name
+        assert album["year"] - 2 <= int(got[:4]) <= album["year"], (path.name, got)
+
+
+def test_timeline_carries_recorded_on(library):
+    recs = {r["id"]: r for r in content.timeline()["records"]}
+    assert all("recorded_on" in r for r in recs.values())
+    assert recs["delta"]["recorded_on"] is None
