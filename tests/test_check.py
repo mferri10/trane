@@ -183,6 +183,13 @@ def test_backed_time_link_and_known_pairing_pass(clean):
     assert check.problems() == []
 
 
+def test_page_links_must_name_a_page(clean):
+    edit(clean, "records.yaml", "match: [tester, alpha]}", "match: [tester, alpha], history: 'See [a](#/stops/delta), [b](#/album/alpha) and [c](#/stops/nope).'}")
+    found = check.problems()
+    assert "record alpha: link to unknown page #/stops/nope" in found
+    assert not [p for p in found if "#/stops/delta" in p or "#/album/alpha" in p]
+
+
 OLD_FORM = """    form:
       id: form
       bars: 12

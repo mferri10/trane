@@ -16,6 +16,11 @@ describe('inline', () => {
     expect(out).toContain('<button class="at-play" data-play="kob/so-what/75.5">the bridge<span class="at-t num">1:15</span></button>');
     expect(out).toContain('href="#/album/kob/so-what?t=75.5"');
   });
+  it('keeps a page link in the app', () => {
+    expect(inline('see the [Kind of Blue stop](#/stops/kind-of-blue) and [The vamp](#/threads/the-vamp)')).toBe(
+      'see the <a class="link" href="#/stops/kind-of-blue">Kind of Blue stop</a> and <a class="link" href="#/threads/the-vamp">The vamp</a>');
+    expect(inline('[x](#/stops/a b)')).toBe('[x](#/stops/a b)');
+  });
   it('leaves an unknown note marker as text', () => {
     expect(inline('see [^9]')).toBe('see [^9]');
   });

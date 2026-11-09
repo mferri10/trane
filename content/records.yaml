@@ -1420,14 +1420,14 @@
     url: https://dokumen.pub/blutopia-visions-of-the-future-and-revisions-of-the-past-in-the-work-of-sun-ra-duke-ellington-and-anthony-braxton-9780822378471.html
     kind: book
   featured: ancient-aiethopia
-  relation: Hasse hears Ko-Ko as reportedly depicting the ring dancing and drumming of slaves in New Orleans's Congo
-    Square, and Szwed hears Ancient Aiethopia call up "the spirit of Ellington's programmatic statements on Africa"
-    (Shipton 2010, p. 70; Szwed 1997, p. 169). [Ko-Ko starts on tom-toms over a pedal point](#/album/never-no-lament/ko-ko?t=0.73),
-    then moves into seven minor-blues choruses, with turns for Tizol, Nanton, Ellington and Blanton (Shipton 2010,
-    p. 70). [Ancient Aiethopia](#/album/jazz-in-silhouette/ancient-aiethopia?t=0.0) holds a single chord over bass,
-    tom-toms and timpani, and passes it from two flutes to Dotson's trumpet, the piano and two singers (Szwed 1997,
-    p. 169). For Jost, both leaders do not write for their bands but compose with them (Jost 1974, p. 190). Two answers
-    to one question.
+  relation: |
+    Both clips open the same way: tom-toms over one low ground that does not move. This stop asks what happens to that ground once the tune comes in.
+
+    In clip A, [Ko-Ko opens](#/album/never-no-lament/ko-ko?t=0.73) on tom-toms, with Harry Carney's baritone saxophone holding a pedal point, one low note under the eight-bar introduction (Shipton 2010, p. 70). Then listen for the turn [at 0:13](#/album/never-no-lament/ko-ko?t=12.97). The first of seven minor-blues choruses begins: Tizol's valve trombone calls and the band answers (Shipton 2010, p. 70). Now the ground moves. In bar 5 the chord changes, in bar 9 again, then it goes home (JAAH n.d.). The pedal point was a doorway. It [comes back](#/album/never-no-lament/ko-ko?t=140.02) only to close the piece.
+
+    In clip B, [Ancient Aiethopia](#/album/jazz-in-silhouette/ancient-aiethopia?t=0.0) opens on bass and drums. When [the horns state the theme](#/album/jazz-in-silhouette/ancient-aiethopia?t=16.6), nothing moves under them. Szwed hears the piece built on "the simplest of structures": "a single chord" and a shifting Latin rhythm of bass, tom-toms and timpani (Szwed 1997, p. 169). The ground that Ellington leaves after eight bars is the whole piece here. Flutes, Dotson's trumpet, the piano and two singers take turns over it (Szwed 1997, p. 169).
+
+    So the two records use one sound for two jobs. In Ko-Ko the drums and the pedal point set a scene, then the blues does the work. In Ancient Aiethopia the scene is the form. Szwed hears in it "the spirit of Ellington's programmatic statements on Africa" (Szwed 1997, p. 169). For Jost, both leaders compose with their bands, not only for them (Jost 1974, p. 190). The held floor comes back nineteen years later on the [Kind of Blue stop](#/stops/kind-of-blue), and [The vamp](#/threads/the-vamp) thread follows it from there.
 
 - id: something-else
   title: Something Else!!!!
@@ -1480,13 +1480,14 @@
     url: https://thejazztome.info/ornette-coleman-the-shape-of-jazz-to-come/
     kind: review
   featured: angel-voice
-  relation: 'Both records stand on the chords of "I Got Rhythm": Wee at Massey Hall, Chippie and Angel Voice here
-    (Owens 1974, p. 381; Gordon 1986). Parker [takes three choruses and two bars of Wee](#/album/jazz-at-massey-hall/wee?t=26.78)
-    on them (Owens 1974, p. 381). Coleman, on the same kind of English plastic alto (Litweiler 1984, p. 35), told
-    Ethan Iverson that the bridge of rhythm changes was how he first knew how to leave the home key (Iverson 2010).
-    In his first solo on Angel Voice, Iverson hears him leave it, and the usual bridge chords, for [the whole bridge](#/album/something-else/angel-voice?t=37.86);
-    across the record he hears him float over Norris''s chords "without accepting those changes as authoritative"
-    (Iverson 2010). Two answers to one question.'
+  relation: |
+    This stop asks a narrow question: what does a soloist do at the bridge? Both tunes are 32-bar choruses on the chords of "I Got Rhythm", or close to them: two eight-bar A sections, a bridge, then A again (Owens 1974, p. 381; Iverson 2010). On these "rhythm changes" the bridge is the eight bars where the chords travel away from home. Coleman told Ethan Iverson that this bridge was how he first knew how to leave the home key (Iverson 2010).
+
+    In clip A, [Parker takes three choruses and two bars of Wee](#/album/jazz-at-massey-hall/wee?t=26.78) at about 300 beats a minute (Owens 1974, p. 381). A bar lasts under a second. Listen for how he runs into each bridge at full speed and comes out of it on the next A without losing his place. Ullman hears the whole solo as relaxed (Ullman 2024).
+
+    In clip B, [Coleman's first solo on Angel Voice](#/album/something-else/angel-voice?t=37.86) starts on the same map. On the A sections he stays in the home key. Then, Iverson hears, he leaves that key, and the usual bridge chords, "behind for the whole bridge" (Iverson 2010). The first bridge begins at about 0:56. Behind him, Walter Norris goes on playing the chords as a bebop pianist would, and Coleman floats over them "without accepting those changes as authoritative" (Iverson 2010). [For a while the piano stops](#/album/something-else/angel-voice?t=47.04), and the horn has only bass and drums.
+
+    So the two altos share a tune shape and its bridge. Parker plays the bridge as the place where the chords move most, and he moves with them. Coleman uses it as the door out of the key. A year later, on the [Giant Steps stop](#/stops/giant-steps), his chorus still counts 32 bars but no longer rests on chords (Jost 1974, p. 51). A third answer on this stop, Jackie McLean's, has no bridge to go to at all.
 
 - id: reflections
   title: "Reflections: Steve Lacy Plays Thelonious Monk"
@@ -1510,15 +1511,14 @@
     Lacy's years of playing "almost nothing but the great composer's repertoire", and Stryker hears Lacy
     carve "fresh shapes derived from the formal structures and emotional moods of Monk's compositions"
     (Litweiler 1984, p. 241; Stryker 2022).
-  relation: >-
-    On *Brilliant Corners* the composer himself leaves the room. Monk [stops for all of Ernie Henry's
-    solo](#/album/brilliant-corners/brilliant-corners?t=238.22), and on Bemsha Swing Rollins plays "the
-    major portion of his solo minus piano accompaniment" (Goodwin 1958). For Robin Kelley, such laying out
-    freed Monk's horn players to explore new tonalities (Kelley 1999). On *Reflections* Monk is present only
-    in his tunes. Mal Waldron [lays out under Lacy on Four in One](#/album/reflections/four-in-one?t=142.3),
-    then Elvin Jones drops out too, and the bass alone carries the form under the soprano. In 1960 Lacy
-    wrote down Monk's advice: let some things go by, because what you don't play can matter more than what
-    you do (Lacy 1960). The records give two answers to one question.
+  relation: |
+    Behind a soloist, the pianist usually plays chords: the harmony the soloist leans on. This stop asks what happens when the piano stops, and what fills the room it leaves.
+
+    In clip A, [Monk stops for all of Ernie Henry's alto solo](#/album/brilliant-corners/brilliant-corners?t=238.22). The producer, Orrin Keepnews, gives a human reason. Henry "came close to falling apart", and Monk tried to ease the pressure by not playing (Keepnews 1988, p. 132). Listen to what is left. The tempo is slow again, the drums are sparse, and Henry has no chords under him. He fills the space with his own sound: Rosenthal hears him "gruff and raw", full of growls and slurs (Rosenthal 1992). Monk laid out on other tracks too, and for Robin Kelley this freed his horn players to explore new tonalities (Kelley 1999).
+
+    In clip B, Monk is not in the room at all. He is present only in his tune. On [Four in One](#/album/reflections/four-in-one?t=142.3), Mal Waldron's piano has been out since Lacy's solo began. Then Elvin Jones drops out too, and only Neidlinger's bass is left under the soprano. Here the floor does not give way: the bass alone carries the 32-bar form, and the beat holds. Lacy carves his solo from the shape of Monk's tune, not from stock phrases (Stryker 2022).
+
+    The same empty space, then, with two floors under the horn. On *Brilliant Corners* the room goes quiet and loose. On *Reflections* the bass keeps the walls up. In 1960 Lacy wrote down Monk's advice: let some things go by, because what you don't play can matter more than what you do (Lacy 1960). Two more records on this stop take Monk's music somewhere else again. The thread [When the piano stops](#/threads/the-piano-lays-out) follows the empty room across the timeline.
   links:
     - {label: "Discogs: the first pressing (New Jazz 8206)", url: "https://www.discogs.com/release/2880692-Steve-Lacy-Reflections", kind: "discography"}
     - {label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Reflections_(Steve_Lacy_album)", kind: "reference"}
@@ -1558,13 +1558,14 @@
     could record with his working quartet (Gioia 2011, p. 314). Francis Davis traces collective group improvisation
     to "the partial liberation of bass and drums from chordal and timekeeping duties in the first Ornette Coleman
     Quartet", and Ethan Iverson calls the record a "masterpiece" (Davis 1985; Iverson 2010).
-  relation: 'On [Giant Steps](#/album/giant-steps/giant-steps?t=1.32) almost every note of the melody gets a new chord,
-    and Coltrane wanted "more of a blueprint" than the ordinary chords (DeVeaux and Giddins 2009, p. 384; Hentoff
-    1960). Williams''s sleeve note gives Coleman''s basis the other way round: "if you put a conventional chord under
-    my note, you limit the number of choices I have for my next note" (Williams 1959). On [Chronology](#/album/shape-of-jazz-to-come/chronology?t=162.75)
-    the 32 bars still count, but each section rests on a tonal centre, not on chords (Jost 1974, p. 51). For Amiri
-    Baraka, "the prison of the changes" sent Coleman over the hump, while Coltrane tried "to play almost every note
-    of the chord separately" (Baraka 1963). Two answers to one question.'
+  relation: |
+    This stop sets two records from the same year side by side and asks what a soloist follows. One gives the soloist a new chord every two beats. The other gives none.
+
+    In clip A, [the melody of Giant Steps](#/album/giant-steps/giant-steps?t=1.32) already shows the problem. Almost every note of it is signalled by a new chord, so "playing the chord changes is practically the same thing as playing the melody" (DeVeaux and Giddins 2009, p. 384). The chords jump between three keys as far apart as they can be (Hein 2018). Then [Coltrane solos](#/album/giant-steps/giant-steps?t=27.98) over the same sixteen bars, eleven times round. Listen for the patterns he brings back: [at 0:54](#/album/giant-steps/giant-steps?t=54.34) the figure that opened the solo returns (DeVeaux and Giddins 2009, p. 385). At this speed the chords decide almost every note, and he meets them with "well-prepared melodic formulas" (Woideck n.d.).
+
+    In clip B, [Coleman's first chorus on Chronology](#/album/shape-of-jazz-to-come/chronology?t=162.75) keeps a 32-bar song form, and the band counts it. But Jost finds no eight-bar section that moves through chords. Each rests on a tonal centre, one home note (Jost 1974, p. 51). [On the bridge](#/album/shape-of-jazz-to-come/chronology?t=195.9) he moves to a second centre, so the bridge still sounds like a bridge. Under him, Haden's walking bass implies chord changes that nobody plays (Fletcher 2024). Coleman's reason is on the sleeve: "if you put a conventional chord under my note, you limit the number of choices I have for my next note" (Williams 1959).
+
+    So both soloists hold on to something. Coltrane holds on to the chords, as many as a bar can carry. Coleman holds on to the form and to a centre, and lets the chords go. Amiri Baraka heard the same contrast: "the prison of the changes" on one side, and on the other Coltrane trying "to play almost every note of the chord separately" (Baraka 1963). DeVeaux and Giddins also hear Giant Steps as "a rejoinder to the scalar concepts of Kind of Blue" (DeVeaux and Giddins 2009, p. 384), the record of the [Kind of Blue stop](#/stops/kind-of-blue). Coltrane's own later answer, a long vamp, is on the [My Favorite Things stop](#/stops/my-favorite-things).
   links:
   - label: Martin Williams's liner notes and the 1959–60 reviews, transcribed on The Jazz Tome
     url: https://thejazztome.info/ornette-coleman-the-shape-of-jazz-to-come/
@@ -1635,13 +1636,14 @@
     ambitious synthesis" of the two strains he had pitted against each other in Pithecanthropus Erectus (Gioia 2011,
     p. 301; Saul 2003, p. 193). Priestley calls it "the first occasion in any field where the combination of overdubbing
     with creative editing actually determined the nature of the product" (Priestley 1982, p. 147).
-  relation: Both records ask what keeps time once the bass stops. On Ah Um, [handclaps keep the beat while bass and
-    drums drop out](#/album/mingus-ah-um/better-git-it-in-your-soul?t=216.66); Saul hears them on beats two and five,
-    "staggering the straight time by one beat" (Saul 2003, p. 165). On the Black Saint, Richmond's opening figure
-    "suggests two tempos along with its own tempo", and [after piano and bass stop, the drums play on out of time](#/album/black-saint-and-the-sinner-lady/duet-solo-dancers?t=254.0)
-    (Mingus 1963; Priestley 1982, p. 245). Gabbard hears Mingus, Richmond and Byard slow down and speed up the music
-    "as if the entire band were a single mechanism" (Gabbard 2016, p. 207). Four years apart (Mueller 2024, p. 230;
-    Gabbard 2016, p. 75), each answers the app's question.
+  relation: |
+    Mingus played the bass and led both bands, four years apart. This stop asks a question that suits a bassist-leader: when the bass stops, what keeps the time going, and does it keep going?
+
+    In clip A, [handclaps take over the beat](#/album/mingus-ah-um/better-git-it-in-your-soul?t=216.66) while bass and drums drop out. It is church music brought into the studio. As a boy, Mingus went to a Holiness church whose music was "filled with blues, moaning and riffs set by the preacher" (Dorr-Dorynek 1959). Saul hears the claps on beats two and five of the six-beat bar, "staggering the straight time by one beat" (Saul 2003, p. 165). The time survives. It moves from the bass into the room, and the bass is back about twenty seconds later.
+
+    In clip B, the time does not survive. On Duet Solo Dancers [piano and bass go quiet](#/album/black-saint-and-the-sinner-lady/duet-solo-dancers?t=254.0), and the drums play on out of time, with a trombone over them (Priestley 1982, p. 245). The suite is built for this. Mingus wrote that Richmond's opening figure "suggests two tempos along with its own tempo", and that the three tempos come and go all through, with the band speeding up and slowing down (Mingus 1963). Gabbard hears Mingus, Richmond and Byard bend the speed "as if the entire band were a single mechanism" (Gabbard 2016, p. 207).
+
+    So the two records give two answers. On *Ah Um* the beat is common ground: when the bass leaves, the band claps it back. On the *Black Saint* the beat is one more thing the band shapes: when the bass leaves, the band can let it go. Kahn hears Ellington in how Mingus writes for the sound of each player (Kahn 2006, p. 115), and that band is on the [Never No Lament stop](#/stops/never-no-lament). The thread [Who keeps time?](#/threads/who-keeps-time) follows the question across the timeline.
   links:
   - label: Wikipedia
     url: https://en.wikipedia.org/wiki/The_Black_Saint_and_the_Sinner_Lady
@@ -1701,15 +1703,14 @@
     regression to the simplest musical forms" (Jost 1974, p. 124). Valerie Wilmer calls Ayler the most
     revolutionary player of the second wave of new music players, and on this record all three members of
     the trio improvise freely all the time (Wilmer 1977, p. 125; Schwartz 1992, ch. 2).
-  relation: >-
-    Both records build on a simple theme on the tenor saxophone (Schuller 1958, p. 7; Schwartz 1992, ch. 2).
-    Rollins [works small pieces of his theme](#/album/saxophone-colossus/blue-7?t=70) inside a steady blues; Schuller's name for it is thematic
-    improvisation (Schuller 1958, pp. 6–7). Ayler, Jost writes, "does not extract individual motives from
-    the tune and work them out (like Rollins)": he paraphrases whole themes and bends their pitches until
-    only the outline remains, while [Murray and Peacock keep no shared beat](#/album/spiritual-unity/ghosts-first-variation?t=40) (Jost 1974, p. 125; Koloda 2022,
-    ch. 9). On his first record, in Stockholm in 1962, Ayler sounded "a little like Sonny Rollins", and
-    later, Rollins said, the two influenced each other (Wilmer 1977, pp. 133–34). Eight years apart, they
-    give two answers to one question (Levy 2022, ch. 16; Koloda 2022, ch. 9).
+  relation: |
+    Both clips start from a tune you could hum, on the same instrument. This stop asks what each player does with that tune once it is over.
+
+    In clip A, hear [Rollins's theme](#/album/saxophone-colossus/blue-7?t=44.2) first: a few short, lopsided notes. Keep them in your ear. In [his solo](#/album/saxophone-colossus/blue-7?t=70) he goes back to pieces of that theme again and again. He repeats them, moves them to another place in the bar, turns them round, leaves gaps. Under him the blues runs on, twelve bars at a time. Gunther Schuller named this thematic improvisation (Schuller 1958, pp. 6–7). Rollins himself was not so sure: "I didn't know what I was doing" (Blumenthal 1992). The clip lets you decide.
+
+    In clip B, [Ghosts](#/album/spiritual-unity/ghosts-first-variation?t=0) is close to a nursery song. Ayler wanted to play something "that people can hum" (Hentoff 1966). But he does not take it apart. Jost puts the difference exactly: Ayler "does not extract individual motives from the tune and work them out (like Rollins)". He paraphrases the whole theme and bends its pitches until only the outline is left (Jost 1974, p. 125; Koloda 2022, ch. 9). Then listen underneath: [Murray and Peacock keep no shared beat](#/album/spiritual-unity/ghosts-first-variation?t=40). There is motion, but no bar line to count.
+
+    Both records keep the same shell: theme, solos, theme. Rollins builds inside the tune. Ayler carries the whole tune with him and changes its sound. Neither is the step before the other. On his first record, in 1962, Ayler sounded "a little like Sonny Rollins", and later, Rollins said, the two influenced each other (Wilmer 1977, pp. 133–34). The thread [The theme as raw material](#/threads/theme-as-raw-material) follows the idea further, and two more records on this stop answer the question again.
   links:
     - {label: "MusicBrainz", url: "https://musicbrainz.org/release-group/0299b455-5537-3b27-ba6e-396882bf3ef2", kind: discography}
     - {label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Spiritual_Unity", kind: reference}
@@ -1773,13 +1774,14 @@
   - label: Wikipedia
     url: https://en.wikipedia.org/wiki/Out_to_Lunch!
     kind: reference
-  relation: 'On [Chasin'' the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114) the form stays a
-    twelve-bar blues: when Coltrane seems set on knocking down the bar lines, Jones and Garrison pull him back by
-    signalling the end of each chorus (DeVeaux and Giddins 2009, p. 389). On [Gazzelloni](#/album/out-to-lunch/gazzelloni?t=0.2)
-    the band holds the form only as far as Dolphy wrote it: "Everybody holds to the construction for the first thirteen
-    bars, then--freedom" (Grasse 2024). After it, Davis sets a strong pulse that Williams is tied to only at times
-    (Grasse 2024). Dolphy is on both records, though not on Chasin'' the Trane (The Jazz Tome 2023); with him, Coltrane
-    said, the band tried things "we never tried before" (DeMichael 1962). Two answers to one question.'
+  relation: |
+    Every chorus of a blues is twelve bars long, and somebody has to know where bar one is. This stop asks who keeps that count when the soloist pulls against it, and what is left when nobody keeps it.
+
+    In clip A, Coltrane is five minutes into [Chasin' the Trane](#/album/live-at-the-village-vanguard/chasin-the-trane?t=280), a blues with no theme and no piano (Kahn 2021). He has been pushing at the form [since about 1:54](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114). DeVeaux and Giddins hear him at times "determined to knock down the bar lines", while Jones and Garrison "forcefully pull him back" by marking the end of each chorus (DeVeaux and Giddins 2009, p. 389). Listen to [Jones come forward](#/album/live-at-the-village-vanguard/chasin-the-trane?t=300). Rosenthal hears the whole track as a duet with him (Rosenthal 1992, p. 149). The form holds because the drummer and the bassist hold it.
+
+    In clip B, the form holds only as far as Dolphy wrote it. [Gazzelloni](#/album/out-to-lunch/gazzelloni?t=0.2) has a 13-bar head, and the plan is simple: "Everybody holds to the construction for the first thirteen bars, then--freedom" (Grasse 2024). [Then the form lets go](#/album/out-to-lunch/gazzelloni?t=33.0). Dolphy's flute works with sound itself: overblowing, harmonics, trills (Grasse 2024). Under him, Davis sets a strong pulse "to which Williams is tethered at times" (Grasse 2024), and [soon the beat comes and goes](#/album/out-to-lunch/gazzelloni?t=92.0). Nobody counts choruses, so there is no bar one to pull the soloist back to.
+
+    So the pair shows two kinds of freedom. On *Chasin' the Trane* freedom is a pull against a form the band keeps. On *Gazzelloni* the form is a door at the start, and after it the band finds its own way. Dolphy links the two records. He was in Coltrane's band at the Vanguard, though not on this track, and with him, Coltrane said, the band tried things "we never tried before" (The Jazz Tome 2023; DeMichael 1962). A third answer on this stop, Andrew Hill's, keeps the beat in the piano (Cook and Morton 2008, p. 702). The thread [When the piano stops](#/threads/the-piano-lays-out) follows the Vanguard record and Hill's.
 
 - id: journey-in-satchidananda
   title: Journey in Satchidananda
@@ -1839,12 +1841,14 @@
     url: https://en.wikipedia.org/wiki/Journey_in_Satchidananda
     kind: reference
   featured: journey-in-satchidananda
-  relation: 'Berkman links the two records: the static harmony of modal jazz, on Kind of Blue among other records,
-    allowed for music built on a drone, "an unchanging tonal center" (Berkman 2010, p. 53). On [Flamenco Sketches](#/album/kind-of-blue/flamenco-sketches?t=19.22)
-    the floor still moves: five scales over a slow bass pattern and a piano vamp, each held as long as the soloist
-    wishes (Evans 1959; Kahn 2002). On [Journey in Satchidananda](#/album/journey-in-satchidananda/journey-in-satchidananda?t=0.5)
-    it does not move: McBee''s bass ostinato over the tamboura (Berkman 2010, pp. 72–73). Tulsi Reynolds hears the
-    tamboura set out "a field that everything else floats in" (Beta 2026). Two answers to one question.'
+  relation: |
+    This stop asks what a soloist stands on when the chords stop changing. In a song form, the chords move under the player bar by bar and say where the tune has got to. A year before *Kind of Blue*, Davis wanted fewer of them: "You don't have to worry about changes and you can do more with the line" (Hentoff 1958). Both records take that step, and each puts something different in the chords' place.
+
+    In clip A, [Flamenco Sketches](#/album/kind-of-blue/flamenco-sketches?t=19.22) has no written tune and "no chord structure to play off", only a slow bass pattern and a piano vamp (Kahn 2002). The band moves through five scales, "each to be played as long as the soloist wishes" (Evans 1959). Listen for the moments when the ground shifts under Davis. He gives each scale four bars, but [the fourth](#/album/kind-of-blue/flamenco-sketches?t=70.44) gets eight (Italian Piano n.d.). So the floor still moves, on a cue. [At the end of his solo](#/album/kind-of-blue/flamenco-sketches?t=117.78) you can hear a cue slip: Chambers changes a bar before Evans (Italian Piano n.d.).
+
+    In clip B, the floor never moves. [The tamboura drones and McBee's bass repeats one short phrase](#/album/journey-in-satchidananda/journey-in-satchidananda?t=0.5), the same phrase you hear at the fade. The harp, then [Sanders's soprano](#/album/journey-in-satchidananda/journey-in-satchidananda?t=61.0), play mostly pentatonic lines above it (Berkman 2010, p. 73). No section ends, so nothing tells a soloist to move on. Tulsi Reynolds, who played the tamboura, says it "sets out a field that everything else floats in" (Beta 2026).
+
+    Two answers, then. On *Kind of Blue* a cycle of scales holds the music, and the players decide together when it turns. On *Journey* a drone holds it, and it does not turn at all. Berkman draws a line between them: the static harmony of modal jazz "allowed for the incorporation of music that relied on a drone" (Berkman 2010, p. 53). Each record is still complete on its own terms. The question comes back on the [My Favorite Things stop](#/stops/my-favorite-things), where a long vamp holds the floor. It also reaches back to the low pedal note that opens [Ko-Ko](#/album/never-no-lament/ko-ko?t=0.73) (Shipton 2010, p. 70).
 
 - id: urban-bushmen
   title: Urban Bushmen
@@ -1879,15 +1883,14 @@
     (Shipton 2010, p. 167). Across its suites the band works through "New Orleans' marches, turbulent hard bop, highlife/reggae
     rhythms, and minimalist sound sculptures" (Cook n.d.), and Bowie said Great Black Music left them free "to interpret
     everything that’s ever been played, [and] things that have never been played" (Steinbeck 2017, p. 225).
-  relation: 'Both records answer with everyone improvising at once, held together differently. On Muskrat Ramble [each
-    horn has its own job](#/album/hot-fives-and-sevens/muskrat-ramble?t=0.3): cornet lead, trombone quarter notes,
-    clarinet countermelody, over "a steady, four-beat accompaniment" (Riccardi 2011, "Muskrat Ramble"; DeVeaux and
-    Giddins 2009, p. 88). Hodeir heard these ensembles as "cornet solos accompanied by impromptu countermelodies"
-    (Hodeir 1956, p. 50). Jost hears the Chicagoans'' music as "first and foremost group music" (Jost 1974, p. 168);
-    Steinbeck analyses the Art Ensemble''s concerts as "networks of spontaneous, collective interactions" (Steinbeck
-    2008, p. 399). Urban Magic opens on [a march](#/album/urban-bushmen/urban-magic?t=0.0) (ECM Records 1982; Cook
-    n.d.); later [the fast beat breaks up into one mass of sound](#/album/urban-bushmen/urban-magic?t=530.0) and the
-    horns go on alone.'
+  relation: |
+    This is the first stop in time, and it asks the oldest question in the app: when everyone improvises at once, what holds them together?
+
+    In clip A, the Hot Five plays [Muskrat Ramble](#/album/hot-fives-and-sevens/muskrat-ramble?t=0.3) in the New Orleans way, with three horns improvising together (DeVeaux and Giddins 2009, p. 28). Listen to each horn in turn. Armstrong's cornet has the lead. Ory's trombone plays "nothing but quarter notes" under it. Dodds's clarinet works a countermelody around them (Riccardi 2011, "Muskrat Ramble"). Under the horns, banjo and piano keep "a steady, four-beat accompaniment" (DeVeaux and Giddins 2009, p. 88), and [a 16-bar strain](#/album/hot-fives-and-sevens/muskrat-ramble?t=21.02) tells everyone where they are. What holds them is a division of labour, a beat and a form. Hodeir heard these ensembles as "cornet solos accompanied by impromptu countermelodies" (Hodeir 1956, p. 50).
+
+    In clip B, the Art Ensemble of Chicago plays live, fifty-four years later, near the end of [Urban Magic](#/album/urban-bushmen/urban-magic?t=530.0). Horn, bass and drums play at full force, then the fast beat breaks up into one mass of sound. Bass and drums stop, and the horns go on alone. Nobody has a fixed job here, and no strain counts the bars. What holds them is listening. Steinbeck hears the band's concerts as "networks of spontaneous, collective interactions" (Steinbeck 2008, p. 399), and Jost hears their music as "first and foremost group music" (Jost 1974, p. 168). The same suite opens on [a street march](#/album/urban-bushmen/urban-magic?t=0.0), one of the styles it passes through (Cook n.d.).
+
+    So both records answer with everyone at once, held together in two ways. In 1926 the glue is in the rules: one lead, two helpers, a beat, a strain. In 1980 the glue is in the players' ears, and the rules come and go. The New Orleans tangle did not last long on Armstrong's own records: by [West End Blues](#/album/hot-fives-and-sevens/west-end-blues?t=16.28) the other horns only support his lead (DeVeaux and Giddins 2009, pp. 27–28). The thread [Who keeps time?](#/threads/who-keeps-time) starts on this stop.
   links:
   - label: ECM Records
     url: https://ecmrecords.com/product/urban-bushmen-art-ensemble-of-chicago/
@@ -1958,13 +1961,14 @@
     and Giddins 2009, p. 12; Watts n.d., p. 9). For James Carter, hearing Dolphy’s God Bless the Child “was as potent as hearing
     Coleman Hawkins play the tenor saxophone on ‘Body and Soul’”, and Himes credits Dolphy’s 1961 solo with “dozens of bass
     clarinet careers” (Himes 2013).
-  relation: 'Both records start from a song and leave its melody behind. Hawkins [states the tune](#/album/body-and-soul/body-and-soul?t=10.0),
-    then turns to its harmony while piano, bass and drums keep time under him (DeVeaux 1997, p. 100; DeVeaux and Giddins 2009,
-    p. 231). Dolphy plays [God Bless the Child alone](#/album/dolphy-in-europe/god-bless-the-child?t=5.3) (Levin 1963). Litweiler
-    hears its theme vanish in the “lush foliage” of his lines, and Vernon Reid hears him “arpeggiating the chords” while he
-    “never plays the melody directly” (Litweiler 1984, p. 71; Seed Artists n.d.). Hawkins played alone too: Nicholson gives
-    the first unaccompanied solo recording to his Picasso of the late 1940s (Nicholson 2021). Dolphy gives another answer, not
-    the end of a line.'
+  relation: |
+    Both clips take a famous song and one horn. This stop asks how much of the song survives in that horn, and who carries its chords once the melody goes.
+
+    In clip A, Hawkins [states the tune](#/album/body-and-soul/body-and-soul?t=10.0), low, breathy and a little behind the beat (DeVeaux and Giddins 2009, p. 231). Anyone can "hear the melody" here, DeVeaux writes, because Hawkins states it (DeVeaux 1997, p. 100). Now ask yourself [where you lose it](#/album/body-and-soul/body-and-soul?t=30.6). The sources disagree: after two bars, or by the middle of the first chorus (DeVeaux and Giddins 2009, p. 231; Schuller 1989, p. 441). Either way, the melody goes and the chords stay. Piano, bass and drums keep the time and the harmony under him, and he improvises on that harmony. Miles Davis put it in one line: "he plays all of the chords and you can still hear the ballad" (DeVeaux 1997, pp. 100–101).
+
+    In clip B, nobody plays behind Dolphy. [God Bless the Child](#/album/dolphy-in-europe/god-bless-the-child?t=5.3) is his alone, on bass clarinet, so the tune, the chords and the time all sit in one horn (Levin 1963). Listen for the song in his low phrases. Litweiler hears the theme vanish in "the wonderfully lush foliage of his decorative lines" (Litweiler 1984, p. 71). Vernon Reid hears him "arpeggiating the chords", while "he never plays the melody directly" (Seed Artists n.d.). With no band, there is no beat to keep either. [When the opening comes back](#/album/dolphy-in-europe/god-bless-the-child?t=57.5), its length is his own.
+
+    So the two records start from the same place, a song, and let its melody go. Hawkins hands the chords to the band and floats over them. Dolphy carries them himself, one note at a time. Hawkins played alone too: his Picasso of 1948 was "the first jazz work conceived entirely for unaccompanied tenor saxophone" (DeVeaux and Giddins 2009, p. 232). Himes draws the parallel: Hawkins's 1939 solo "launched hundreds of tenor sax careers", Dolphy's 1961 solo "dozens of bass clarinet careers" (Himes 2013). Anthony Braxton's *For Alto*, a third answer on this stop, has a solo horn and no song at all. The thread [The theme as raw material](#/threads/theme-as-raw-material) follows the song through both records.
   links:
   - label: 'Discogs: In Europe (The Complete 1961 Copenhagen Concerts) (Essential Jazz Classics EJC 55546, 2012)'
     url: https://www.discogs.com/release/9674971-Eric-Dolphy-Quartet-In-Europe-The-Complete-1961-Copenhagen-Concerts
@@ -2025,13 +2029,14 @@
     p. 201). Bierman hears a radical departure from what Sanders had played with Coltrane three years before that still kept
     a connection to the avant-garde, and finds that a bass vamp and two-chord progressions became important strategies for Sanders
     throughout his career (Bierman 2015, pp. 72–73).
-  relation: 'Both records hold a long vamp, and each signals the way back differently. On My Favorite Things the bass keeps
-    its E pedal throughout, and the soloist marks the change of mode by playing the melody: [Tyner returns to the theme](#/album/my-favorite-things/my-favorite-things?t=188.82),
-    and the vamp turns major (Monson 1996, p. 109; Porter 1998, p. 182). On The Creator the band leaves the two-chord bass figure
-    for chaos more than once; Mound hears [Sanders lead the band back](#/album/karma/the-creator-has-a-master-plan?t=1461.56)
-    into a driving riff, and Smith recalls the plan to go out, then [come back to the melody](#/album/karma/the-creator-has-a-master-plan?t=1844.0)
-    at the end (Mound 2022; Smith 2015). Porter lists Karma among the offspring of Coltrane''s modal pieces, which may have
-    open-ended cues (Porter 1998, p. 296).'
+  relation: |
+    A vamp is a short figure that repeats for as long as the band wants: here, two chords. Both records stay on one for a long time. This stop asks how a band leaves its vamp, and what tells everyone it is time to come back.
+
+    In clip A, the signal is the song. Each solo on My Favorite Things follows a plan: minor vamp, the melody, major vamp, the melody, minor again (Ratliff 2007, p. 59). "The cue is a return to the theme", Porter writes (Porter 1998, p. 182). [At 5:57 Tyner drifts back toward the melody](#/album/my-favorite-things/my-favorite-things?t=356.76), the band hears it, and the vamp turns minor from 6:13 (Anderson 1996; Hein 2021). Under all of it, the bass holds one note, E (Monson 1996, p. 109). Then [Coltrane comes back in](#/album/my-favorite-things/my-favorite-things?t=422.26). The Broadway waltz has become a map with signposts: any player can say "turn" by playing the tune.
+
+    In clip B, there is no tune to give the signal. The Creator Has a Master Plan has left its two-chord figure for a free stretch. Listen as [the bass leads out of it](#/album/karma/the-creator-has-a-master-plan?t=1033.76) and a steady beat locks onto the figure again, faster than before the break. Bierman hears the way back as gradual (Bierman 2015, p. 74). Later in the piece, Mound hears [Sanders lead the band back](#/album/karma/the-creator-has-a-master-plan?t=1461.56) into a driving riff (Mound 2022). The pianist, Lonnie Liston Smith, recalled the plan in plain words: "OK we go out, but let's bring them back" (Smith 2015).
+
+    So the two vamps work in two ways. On *My Favorite Things* the band never really goes out. It moves between two floors, and the melody is the bell between them. On *Karma* the band goes all the way out, and the figure itself is home: whoever finds it first brings the others back. Porter counts *Karma* among the offspring of Coltrane's modal pieces (Porter 1998, p. 296). Offspring, not sequel: each record is complete on its own terms. The thread [The vamp](#/threads/the-vamp) follows the figure from the [Kind of Blue stop](#/stops/kind-of-blue) onward.
   links:
   - label: 'Discogs: Karma (Impulse! AS-9181, 1969)'
     url: https://www.discogs.com/release/873261-Pharoah-Sanders-Karma
@@ -2092,13 +2097,14 @@
     For Max Harrison, Ayler uses "not merely simple material but the most basic musical archetypes imaginable", and in Litweiler''s
     account the band plays them "absolutely straightforwardly", with "never a hint of satire" (Harrison 1967, p. 14; Litweiler
     1984, p. 163).'
-  relation: Coltrane's tune is his own four-note figure, which Garrison's bass holds under him; he [moves it through all twelve
-    keys](#/album/a-love-supreme/part-1-acknowledgement?t=292.0), then sings it as words in unison with the bass (Kahn 2002,
-    ch. 3; Porter 1985, pp. 611–612). Ayler's are tunes everyone knows, La Marseillaise and a bugle call, which [three horns
-    play in harmony](#/album/spirits-rejoice/spirits-rejoice?t=60.0); Bristow hears them touch the anthem's top note only in
-    passing (Litweiler 1984, p. 163; Schwartz 1992, ch. 3; Bristow 2021). Under them Harrison hears [two basses](#/album/spirits-rejoice/spirits-rejoice?t=524.0)
-    change speed and play lines of their own (Harrison 1967, p. 14). Coltrane offered his record to God; Ayler called his music
-    "a prayer" that each player expresses differently (Coltrane 1964; Ayler 1965, p. 24).
+  relation: |
+    Both records are prayers built from tunes a child could sing. This stop asks what each band does with its tune.
+
+    In clip A, the tune is Coltrane's own: four notes that [Garrison's bass](#/album/a-love-supreme/part-1-acknowledgement?t=31.78) has held under the piece, in the rhythm of the album's title (Kahn 2002, ch. 3). Before the clip, Coltrane has [moved that figure through all twelve keys](#/album/a-love-supreme/part-1-acknowledgement?t=292.0) (Porter 1985, p. 611). Now listen as he [brings it home to F](#/album/a-love-supreme/part-1-acknowledgement?t=348.0), in unison with the bass (Porter 1998, p. 242). Then [he sings it](#/album/a-love-supreme/part-1-acknowledgement?t=363.52): "a love supreme" (Porter 1985, p. 612). Porter calls this a reverse development: the words of the theme come last, as the goal of the solo (Porter 1985, p. 612). One small figure has gone everywhere and come back as speech.
+
+    In clip B, the tunes belong to everyone. Ayler's band plays [La Marseillaise](#/album/spirits-rejoice/spirits-rejoice?t=60.0), three horns in harmony over a loose beat (Litweiler 1984, p. 163). Bristow hears them touch the anthem's top note only in passing (Bristow 2021). A bugle call comes round too, and a repeated phrase separates the solos (Litweiler 1984, p. 163). Under all of it, [two basses](#/album/spirits-rejoice/spirits-rejoice?t=524.0) change speed and play lines of their own (Harrison 1967, p. 14). In a letter, Ayler named his source: "The true spirit was in New Orleans jazz", a "jubilation, a prayer to God" (Koloda 2022, ch. 14).
+
+    So the pair gives two answers. Coltrane takes one figure and goes deeper into it, until it speaks. Ayler takes tunes that anyone knows and marches the band through them. Coltrane offered his record to God; Ayler called his music "a prayer" that each player expresses differently (Coltrane 1964; Ayler 1965, p. 24). The march points back to the first stop, [the Hot Fives](#/stops/hot-fives-and-sevens), where everyone also plays at once. The thread [The theme as raw material](#/threads/theme-as-raw-material) follows both tunes.
 
   links:
   - label: The 1966–67 reviews (Pekar, Harrison, Schouten), transcribed on ayler.co.uk
@@ -2171,14 +2177,8 @@
     atonality", and Steven Block hears the track as "simultaneously free jazz and a bebop take on the blues" (Gioia 2012; Block
     1997, p. 231). Gary Giddins hears Taylor already using many of the figures of his mature period, and finds the album dated
     only by his attempt to set them over a steady beat and predetermined harmonies (Giddins 1998, p. 456).
-  relation: >-
-    On *Brilliant Corners* the piano leaves: Monk [stops behind Rollins on Bemsha Swing](#/album/brilliant-corners/bemsha-swing?t=137.7),
-    and on *Reflections* Waldron [lays out under Lacy](#/album/reflections/four-in-one?t=142.3). Taylor's Bemsha Swing is a
-    trio, with no horn to leave room for (WTJU n.d.; Chris May 2021). Gioia hears in Taylor Monk's attack without Monk's "masterful
-    use of space" (Gioia 2011, p. 318). What Taylor leaves is the tune's chords: from [the first variation](#/album/jazz-advance/bemsha-swing?t=37.2)
-    he keeps C major and the blues form, but does not improvise on the changes (Block 1997, p. 219). Neidlinger and Charles
-    "doggedly follow the form and the changes", and the bass marks where each chorus falls (Hein 2023; Block 1997, p. 220).
-    Three answers to one question.
+  relation: |
+    Taylor's Bemsha Swing is a trio, with no horn to leave room for (WTJU n.d.; Chris May 2021). So the piano stays, and what it leaves out is the chords. From [the first variation](#/album/jazz-advance/bemsha-swing?t=37.2) Taylor keeps C major and the blues form, but does not improvise on the changes (Block 1997, p. 219). The bass marks where each chorus falls (Block 1997, p. 220). The thread [Who keeps time?](#/threads/who-keeps-time) comes back to this band.
   links:
   - label: 'Discogs: Jazz Advance (master release)'
     url: https://www.discogs.com/master/271981-Cecil-Taylor-Quartet-Jazz-Advance
@@ -2236,15 +2236,8 @@
     closest precedent for Roach's *Freedom Now Suite* (Walser 1997, p. 287; Monson 2007, p. 181). Its form is still argued over:
     Walser hears one melodic figure as the basis for development and improvisation, as in *Blue 7*, while Cook and Morton hear
     “more of a sketch for an improvisation than anything else” (Walser 1997, p. 288; Cook and Morton 2008).
-  relation: >-
-    Rollins again starts from a simple four-bar theme (Hadlock 1959, p. 10). On *Blue 7* he [worked small pieces of his theme](#/album/saxophone-colossus/blue-7?t=70)
-    inside the solo, and Ayler paraphrases [whole themes](#/album/spiritual-unity/ghosts-first-variation?t=0) (Jost 1974, p.
-    125). Here one figure shapes the written piece too: Orrin Keepnews hears “a very simple melodic figure” that is “developed
-    and improvised upon through several different phases” (Nisenson 2000, p. 127). With no piano, Rollins sketches the chords
-    himself (Farmer 1958, p. 37). In the first part he [plays each change a bar early](#/album/freedom-suite/the-freedom-suite?t=82.05),
-    and [at the ballad's end](#/album/freedom-suite/the-freedom-suite?t=894.0) he restates two bars of the opening theme (Hadlock
-    1959, pp. 10–11). In [the finale](#/album/freedom-suite/the-freedom-suite?t=978.5) the bar lines go, but “a simple harmonic
-    frame” holds (Harrison 1960).
+  relation: |
+    Rollins starts again from a simple four-bar theme (Hadlock 1959, p. 10). This time the figure shapes the written piece as well as the solo: Orrin Keepnews hears it "developed and improvised upon through several different phases" (Nisenson 2000, p. 127). [At the ballad's end](#/album/freedom-suite/the-freedom-suite?t=894.0) Rollins restates two bars of the opening theme (Hadlock 1959, pp. 10–11). The thread [What is the bass doing?](#/threads/the-bass-s-job) hears this record from below.
   links:
   - label: 'Discogs: all versions of Freedom Suite'
     url: https://www.discogs.com/master/285417-Sonny-Rollins-Freedom-Suite
@@ -2323,14 +2316,8 @@
     and for Litweiler the demand for justice entered jazz “led by ambitious projects such as” this suite (Porter 2002, p. 167;
     Litweiler 1984, p. 130). Monson places it “somewhere between mainstream jazz modernism and the New Thing”, and finds that
     Roach’s “contributions as a composer deserve much greater attention” (Monson 2007, p. 176; Monson 2001).
-  relation: >-
-    Four years after he [soloed on *Blue 7*](#/album/saxophone-colossus/blue-7?t=245), the *Colossus* drummer writes the frame
-    and gives the solo to Coleman Hawkins, “from the older generation” (Sperrazza 2023; Monson 2011). Rollins built his solo
-    from pieces of his own theme, and Ayler paraphrases whole themes (Jost 1974, p. 125). Here the theme belongs to a voice:
-    Lincoln [sings it alone](#/album/we-insist/driva-man?t=1.9) and “sets the theme and the emotional tone”, and Hawkins “responds
-    in his solo” (Porter 2002, p. 168). Hawkins first [carries her melody](#/album/we-insist/driva-man?t=59.7) over parallel
-    whole-tone chords, then [solos](#/album/we-insist/driva-man?t=97.5) against “the deliberately stark backgrounds scored by
-    Roach” (Monson 2007, p. 177; Chilton 1990, p. 328). One whip stroke a bar holds the six-bar blues in five (Monson 2001).
+  relation: |
+    The drummer who [soloed on *Blue 7*](#/album/saxophone-colossus/blue-7?t=245) writes the frame here and gives the solo to Coleman Hawkins (Sperrazza 2023; Monson 2011). The theme belongs to a voice: Lincoln [sings it alone](#/album/we-insist/driva-man?t=1.9) and "sets the theme and the emotional tone", and Hawkins "responds in his solo" (Porter 2002, p. 168). Under him, listen for the whip: one stroke a bar (Monson 2001). It comes back on the thread [Who keeps time?](#/threads/who-keeps-time).
   links:
   - label: 'Discogs: all versions of We Insist!'
     url: https://www.discogs.com/master/64368-Max-Roach-We-Insist-Max-Roachs-Freedom-Now-Suite
@@ -2384,12 +2371,8 @@
     grew from this quartet was "not Coleman-like Freedom but the free-association medley form" that Rollins went on
     offering, and DeVeaux and Giddins call it "a surprisingly witty session" (Litweiler 1984, p. 128; DeVeaux and
     Giddins 2009, p. 428).
-  relation: 'Oleo is "a B-flat rhythm changes", and here, Nisenson writes, "Sonny plays both within and without the
-    chord changes" (Levy 2022, ch. 13; Nisenson 2000, p. 159). Rollins put it this way: "we didn''t play, say, a chord
-    progression like C, F, G, C. What we played was phrases. Within those phrases there was the essence of the chord"
-    (Nisenson 2000, p. 158). Jost sets him against Coleman, who dropped the chords but kept theme, solos and theme
-    at one tempo: "Rollins takes the opposite path", and the band [halves the time](#/album/our-man-in-jazz/oleo?t=498.0)
-    or drops out (Jost 1974, p. 139; Litweiler 1984, p. 128). Three answers to one question.'
+  relation: |
+    Rollins follows the chords without spelling them out. Oleo is "a B-flat rhythm changes" (Levy 2022, ch. 13), but the band played phrases, not a progression: "Within those phrases there was the essence of the chord" (Nisenson 2000, p. 158). Coleman dropped the chords and kept one tempo; "Rollins takes the opposite path", and the band [halves the time](#/album/our-man-in-jazz/oleo?t=498.0) or drops out (Jost 1974, p. 139; Litweiler 1984, p. 128). [Who keeps time?](#/threads/who-keeps-time) follows the band as it slows.
   links:
   - label: 'Discogs: the six-track RCA CD (France, 1994)'
     url: https://www.discogs.com/release/4529095-Sonny-Rollins-Our-Man-In-Jazz
@@ -2451,14 +2434,8 @@
     solos "far more aggressive" in overtones and dissonance, and McLean called modes and scales "a path to go out and come back"
     (Spellman 1966, p. 229; Gitler 1963, p. 24). Charles Hersch notes that "Let Freedom Ring" was both an exhortation in Martin
     Luther King's "I Have a Dream" speech and the title of a jazz album of the early 1960s (Hersch 1995, p. 100).
-  relation: >-
-    At Massey Hall Parker [takes three choruses and two bars of Wee](#/album/jazz-at-massey-hall/wee?t=26.78) on the chords
-    of "I Got Rhythm" (Owens 1974, p. 381). Coleman, Iverson hears, [leaves the home key for the whole bridge](#/album/something-else/angel-voice?t=37.86)
-    (Iverson 2010). McLean's ballad has no bridge to go to: Bud Powell, the Massey Hall pianist, wrote it through-composed,
-    not on a repeating cycle (DeMotta 2015, p. 21). McLean plays a solo "as concentrated and free of extraneous clutter as any
-    Ben Webster recorded" (Rosenthal 1992, p. 155). He goes out at the end, in [an out-of-tempo theme](#/album/let-freedom-ring/i-ll-keep-loving-you?t=276.5)
-    where he blows hard in the "freak" upper register, then softens his sound (Rosenthal 1992, p. 155). Three answers to one
-    question.
+  relation: |
+    McLean's ballad has no bridge to go to. Bud Powell, the Massey Hall pianist, wrote it through-composed, not on a repeating cycle (DeMotta 2015, p. 21). So listen to the ending instead. McLean goes out in [an out-of-tempo theme](#/album/let-freedom-ring/i-ll-keep-loving-you?t=276.5): he blows hard in the "freak" upper register, then softens his sound (Rosenthal 1992, p. 155). The thread [Who keeps time?](#/threads/who-keeps-time) hears the bass bring the time in on this track.
   links:
   - label: 'Jackie McLean discography: the 19 March 1962 session (jazzdisco.org)'
     url: https://www.jazzdisco.org/jackie-mclean/discography/
@@ -2521,13 +2498,8 @@
     a rare case in jazz (Saul 2003, p. 240; Michaelsen 2013, p. 33). Alabama, for Ratliff, was "a different kind of song": "almost
     a classical recitation with a very short improvised section in the middle" (Ratliff 2007, p. 86).'
 
-  relation: 'DeVeaux and Giddins name Elvin Jones''s two approaches to polyrhythm: two rhythms at once, or one against the band
-    (DeVeaux and Giddins 2009, p. 388). On [Afro Blue](#/album/live-at-birdland/afro-blue?t=162.0) he answers Tyner''s cross-rhythms
-    with his own (Michaelsen 2013, p. 31). The sources draw a line through him. Bobby Jaspar heard him continue Kenny Clarke''s
-    and Max Roach''s principles over a basic tempo that "never varies" (Jaspar 1959, p. 6). DeVeaux and Giddins hear Sunny Murray,
-    Ayler''s drummer, help Cecil Taylor base rhythm on the performance''s energy, not a preset metre (DeVeaux and Giddins 2009,
-    p. 418). Murray said drummers hear Max as "the father of bebop", Elvin as "the father of swing", and no father for the avant-garde
-    (Warburton 2000).'
+  relation: |
+    Here the drums do the most with the tune. On [Afro Blue](#/album/live-at-birdland/afro-blue?t=162.0) Elvin Jones answers Tyner's cross-rhythms with his own (Michaelsen 2013, p. 31). DeVeaux and Giddins name his two ways: two rhythms at once, or one against the band (DeVeaux and Giddins 2009, p. 388). Bobby Jaspar heard a basic tempo under it all that "never varies" (Jaspar 1959, p. 6). Two threads pass here: [The vamp](#/threads/the-vamp) and [Who keeps time?](#/threads/who-keeps-time).
 
   links:
   - label: Bill Mathieu's review, Down Beat (9 April 1964)
@@ -2597,14 +2569,8 @@
     of complex chorus structures rather than the obliteration of formal signposts" (Adler 2006). Kelley writes that Hill, moving
     away from chord progressions, composed works on "a single tonal center around which musicians could remain or leave" (Kelley
     1999, p. 161).
-  relation: >-
-    At the Vanguard, Jones and Garrison keep the blues chorus and [pull Coltrane back](#/album/live-at-the-village-vanguard/chasin-the-trane?t=114)
-    to it (DeVeaux and Giddins 2009, p. 389). On Gazzelloni the band keeps Dolphy's written thirteen bars, then plays free (Grasse
-    2024). Refuge has the same Davis and Williams as Out to Lunch! (Schaal n.d.), but Hill sets its form around tonal centres,
-    not chord patterns (Cuscuna n.d.). Cook and Morton write that Hill typically [holds the basic beat himself](#/album/point-of-departure/refuge?t=63.2)
-    and lets Williams range very freely (Cook and Morton 2008, p. 702). Then [Davis](#/album/point-of-departure/refuge?t=372.5)
-    and [Williams](#/album/point-of-departure/refuge?t=563.0) each play alone, and no cycle shows, until the band comes back
-    in on [bar one](#/album/point-of-departure/refuge?t=663.3). Three answers to one question.
+  relation: |
+    Refuge has the same Davis and Williams as *Out to Lunch!* (Schaal n.d.), but Hill builds its form around tonal centres, not chord patterns (Cuscuna n.d.). He typically [holds the basic beat himself](#/album/point-of-departure/refuge?t=63.2) and lets Williams range very freely (Cook and Morton 2008, p. 702). Then [Davis](#/album/point-of-departure/refuge?t=372.5) and [Williams](#/album/point-of-departure/refuge?t=563.0) each play alone, and no cycle shows, until the band comes back on [bar one](#/album/point-of-departure/refuge?t=663.3). [When the piano stops](#/threads/the-piano-lays-out) visits this track too.
   links:
   - label: 'Discogs: Point of Departure (master release; first issue Blue Note BLP 4167, 1965)'
     url: https://www.discogs.com/master/140559-Andrew-Hill-Point-Of-Departure
@@ -2677,14 +2643,8 @@
     by Hawkins, Rollins, Dolphy and Roscoe Mitchell (Lock 1999, p. 146). Cook and Morton hear Braxton take bent notes, smears,
     trills and tongue-slaps, long part of the jazz musician's dialect, and "make them the basis of a new language" (Cook and
     Morton 2008, p. 159).
-  relation: >-
-    Hawkins [states the tune](#/album/body-and-soul/body-and-soul?t=10.0), then turns to its harmony over a band; Miles Davis
-    heard him play all of the chords, with the ballad still there (DeVeaux 1997, pp. 100–101). Dolphy plays [God Bless the Child
-    alone](#/album/dolphy-in-europe/god-bless-the-child?t=5.3); Vernon Reid remembers a Dolphy rendition that arpeggiates the
-    chords, never the melody directly (Seed Artists n.d.). Braxton composed To Composer John Cage for fast, arrhythmic solo
-    improvisation, from long sounds, fast lines, wide leaps and multiphonics, and Litweiler hears "furiously burning energy
-    lines" (O'Dwyer 2012, pp. 132–133; Litweiler 1984, p. 272). What comes back is a sound, not a tune: [the alto's low B-flat](#/album/for-alto/to-composer-john-cage?t=121.0),
-    a marker in its recurring gestures (O'Dwyer 2012, p. 148). Three answers to one question.
+  relation: |
+    Braxton takes away both the song and the band. He composed To Composer John Cage for fast, arrhythmic solo improvisation, from long sounds, fast lines, wide leaps and multiphonics (O'Dwyer 2012, pp. 132–133). Nobody carries chords. What comes back is a sound, not a tune: [the alto's low B-flat](#/album/for-alto/to-composer-john-cage?t=121.0), a marker in its recurring gestures (O'Dwyer 2012, p. 148). The thread [Who keeps time?](#/threads/who-keeps-time) stops here too, with no band at all.
   links:
   - label: Anthony Braxton's unused liner notes for For Alto (Delmark, Wayback Machine copy)
     url: http://web.archive.org/web/2016/http://www.delmark.com/rhythm.braxton.htm
@@ -2772,12 +2732,5 @@
     - {label: "Michael Rosenstein, Point of Departure (2026)", url: "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html", kind: "review"}
     - {label: "Rob Shepherd, A Conversation with Seymour Wright (PostGenre, 2025)", url: "https://postgenre.org/seymour-wright-ahmed/", kind: "interview"}
     - {label: "Tone Glow 141: the group interview (2024)", url: "https://toneglow.substack.com/p/tone-glow-141-ahmed", kind: "interview"}
-  relation: >-
-    On *Brilliant Corners* every soloist keeps the theme's changes of pace, and on *Reflections* Lacy carves
-    his solos from "the formal structures" of Monk's tunes (Goodwin 1958; Stryker 2022). Ahmed plays no full
-    heads and no rotating solos (Sharpe 2026; Martinotti 2026). Here the piano is often what holds the room:
-    on Friday Thirteenth Thomas [repeats the tune's first
-    phrase](#/album/ahmed-play-monk/friday-thirteenth?t=214.5) against Grip's bowed bass (Rosenstein 2026).
-    When the piano does drop out, [for over two minutes of 'Round
-    Midnight](#/album/ahmed-play-monk/round-midnight?t=1182), alto, bass and drums carry the vamp alone. The
-    three records give three answers to one question.
+  relation: |
+    Ahmed plays no full heads and no rotating solos (Sharpe 2026; Martinotti 2026), and the piano often holds the room instead of leaving it. On Friday Thirteenth Thomas [repeats the tune's first phrase](#/album/ahmed-play-monk/friday-thirteenth?t=214.5) against Grip's bowed bass (Rosenstein 2026). When the piano does drop out, [for over two minutes of 'Round Midnight](#/album/ahmed-play-monk/round-midnight?t=1182), alto, bass and drums carry the vamp alone. The thread [When the piano stops](#/threads/the-piano-lays-out) stops here too.

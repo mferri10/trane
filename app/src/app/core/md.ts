@@ -1,4 +1,4 @@
-// Light markdown: paragraphs, bullet lists, **bold**, *italic*, [links](https://…), time links and [^n] notes.
+// Light markdown: paragraphs, bullet lists, **bold**, *italic*, [links](https://…), page links, time links and [^n] notes.
 // The glossary pass underlines the first match of each glossary alias per block. Pure functions on strings.
 
 import { esc, fmt } from './util';
@@ -8,6 +8,8 @@ const bi = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.
 // [label](url): http and https only. One level of parentheses inside the URL, as in Wikipedia titles.
 const LINK = /\[([^\]^][^\]]*)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g;
 const MARK = /\[\^([^\]\s]+)\]/g;
+// [label](#/stops/<id>), (#/threads/<id>), (#/album/<id>), (#/concept/<id>): a page of the app, same tab (trane-a74).
+const PAGE = /\[([^\]^][^\]]*)\]\((#\/(?:stops|threads|album|concept)\/[\w-]+)\)/g;
 // [label](#/album/<album>/<track>?t=<s>): a moment. The label plays it in place; the arrow opens the track there.
 const TIME = /\[([^\]^][^\]]*)\]\(#\/album\/([\w-]+)\/([\w-]+)\?t=([\d.]+)\)/g;
 const timeLink = (label: string, album: string, track: string, t: string) =>
@@ -17,7 +19,7 @@ const timeLink = (label: string, album: string, track: string, t: string) =>
 export interface NoteSet { ref(key: string): string | null; html(skip?: string | null): string }
 
 /**
- * One line of light markdown to HTML. Links open in a new tab.
+ * One line of light markdown to HTML. Links out open in a new tab; page links stay in the app.
  * `notes` (from md()) turns a [^n] marker into a superscript link; an unknown marker stays text.
  */
 export function inline(s: string | null | undefined, notes?: NoteSet | null): string {
@@ -25,6 +27,7 @@ export function inline(s: string | null | undefined, notes?: NoteSet | null): st
   const hold = (html: string) => `\u0000${held.push(html) - 1}\u0000`;
   let out = esc(s)
     .replace(TIME, (_, label, album, track, t) => hold(timeLink(label, album, track, t)))
+    .replace(PAGE, (_, label, href) => hold(`<a class="link" href="${href}">${bi(label)}</a>`))
     .replace(LINK, (_, label, url) => hold(`<a href="${url}" target="_blank" rel="noopener">${bi(label)}</a>`));
   if (notes) out = out.replace(MARK, (raw, k) => {
     const n = notes.ref(k);

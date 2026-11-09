@@ -53,7 +53,9 @@ The stop-writer fills the record fields of `docs/ux-map.md`. The template is the
 
 - `question` opens the stop. It is the question of the stop's pairing. One sentence, at most 20 words. A real question with no answer in it.
 - `history`, `reception`, `importance`: one paragraph, two sentences, two sentences. Every sentence that claims a fact carries an author-date citation.
-- `relation` sits on the cousin, and on any record with `stop_of`. How the two records answer the same question differently. One paragraph, at most 120 words. The later record is not the goal of the earlier one.
+- `relation` sits on the cousin, and on any record with `stop_of`. How the records answer the same question differently. The later record is not the goal of the earlier one.
+  - On the cousin it is "The two tracks" (trane-a74): plain, didactic prose with no fixed length, about 300 words today. It makes four moves, each in its own paragraph. It says what the stop asks. It says what to hear in clip A, then in clip B, with a time link on each moment it names. It says what the pair shows, and points across to a thread, an earlier stop or a later one (`#/threads/<id>`, `#/stops/<id>`). Few quotes, more connecting prose. Every quote is verbatim from an excerpt in `content/literature/`.
+  - On a `stop_of` record it is the line on the small "Another answer" card: one paragraph, about 60 words of prose (trane-a74). What this record does with the question, one or two time links to hear it, and a link to a thread it sits on. At most 120 words.
 - `essay`, `canon`, `returns`, `links`: see `/harvest-literature` (essay mode) and `docs/ux-map.md`.
 - A direct quote in a stop field is also an excerpt in the album's literature file, so `trane.sources verify` tests it.
 

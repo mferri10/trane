@@ -46,10 +46,10 @@ One block per stop, from `stop/<id>.json`. It reads top to bottom. Nothing is lo
 | Layer | Content | Fields | Status |
 |---|---|---|---|
 | 0. Question | The years and the user's "Listened" toggle for the stop on one line; the stop question; under it "Listen: A and B", a fold, closed on load, that holds the two clips of its pairing as two play buttons (one tap opens it, one tap plays). It stays open while one of its clips is loaded | `question`, `pairing` | Built (trane-a55; the toggle trane-a76; the fold trane-a73, op1) |
-| 1. The two tracks | "The two tracks": the relation, right under the question (trane-a67). It says how the two records answer the question | `relation` (on the cousin) | Built (trane-a55; renamed from "The two records" in trane-a73) |
+| 1. The two tracks | "The two tracks": the relation, right under the question (trane-a67). It says what the stop asks, what to hear in clip A and in clip B, what the pair shows, and where the question goes next: a thread, another stop (trane-a74) | `relation` (on the cousin) | Built (trane-a55; renamed from "The two records" in trane-a73; rewritten as prose in trane-a74) |
 | 1b. Classic | A slim card: cover, label and year, title with the ✓ when the user marked its album, artist. "Featured · <track>", a fold closed on load, holds the track's play button; it stays open while the track is loaded. "Album page →". The cover and the title also open `#/album/<album>`. History, personnel, "At the time" and "Why it matters" are on the album page's Intro tab, not here (trane-a73). A record with no album YAML has a plain cover and title and the off-drive line | `featured` | Built (trane-a55); the link trane-a64; slim trane-a73 |
 | 2. Avant cousin | The mirror card for the avant record, beside the classic. The gap in years under both | as layer 1b, plus `cousin_of` | Built (trane-a55); "Also hear" removed in trane-a73 (op2) |
-| 2b. Another answer | Optional. A small card per further record that answers the same question: cover, year, title, artist, one relation line, the featured fold. In a row under the two cards. Cover, title and "Album page →" open its album page | as layer 1b, plus `stop_of`, `relation` | Built (trane-a55; links trane-a73) |
+| 2b. Another answer | Optional. A small card per further record that answers the same question: cover, year, title, artist, one relation line (about 60 words, with a thread link; trane-a74), the featured fold. In a row under the two cards. Cover, title and "Album page →" open its album page | as layer 1b, plus `stop_of`, `relation` | Built (trane-a55; links trane-a73) |
 | 3. What was written | Removed in trane-a73 (Marco: "repetition"). The `essay` stays in the content and shows nowhere | — | Removed |
 | 4. Also asked | One chip per other pairing of these albums. A chip pushes its `pair` pane | `content/pairings.yaml` | Built (trane-a55) |
 | 5. Returns | "Heard before": one line per earlier stop where this stop's concepts first appeared, with its why line (4). The link scrolls the page up to that block and pushes `#/stops/<id>`; the rail brings the listener back | `returns` | Built (trane-a55) |
@@ -159,7 +159,7 @@ One entry per record. The classic carries the stop-level fields. Every text fiel
 | `importance` | each record | Why it matters, in its own terms (10). Cited | Two sentences |
 | `featured` | each record | The one track the stop plays in full | A track id |
 | `cousin_of` | avant | The classic it pairs with | A record id |
-| `relation` | avant, `stop_of` | How the records answer the same question differently (10) | One paragraph, 120 words |
+| `relation` | avant, `stop_of` | How the records answer the same question differently (10) | On the cousin: four paragraphs, no fixed length (trane-a74). On `stop_of`: one paragraph, about 60 words, a time link and a thread link (trane-a74), 120 at most |
 | `stop_of` | also | The classic whose stop this record joins as a further card | A record id |
 | `essay` | classic | What the literature says about both records, and where each sits in the history. Cited. Not shown since trane-a73 | 800 words |
 | `canon` | classic | Why this stop is here and what it leaves out (9) | Two sentences |

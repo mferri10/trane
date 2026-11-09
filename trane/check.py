@@ -21,6 +21,8 @@ QUOTE_WORDS = 80
 LANDING_WORDS = 120
 # A time link in a text: [label](#/album/<album>/<track>?t=<seconds>). See docs/architecture.md.
 TIME_LINK = re.compile(r"\]\(#/album/([\w-]+)/([\w-]+)\?t=([\d.]+)\)")
+# A page link in a text: [label](#/stops/<id>), #/threads/<id>, #/album/<id> or #/concept/<id> (trane-a74).
+PAGE_LINK = re.compile(r"\]\(#/(stops|threads|album|concept)/([\w-]+)\)")
 
 
 def _dupes(ids):
@@ -261,7 +263,14 @@ def check_time_links(where, text, albums, out):
             out.append(f"{where}: time link {album_id}/{track_id}?t={t} matches no note or timed excerpt")
 
 
-def check_records(records, eras, albums, folders, out, pairings=(), srcs=None):
+def check_page_links(where, text, pages, out):
+    """A page link must name a page that exists: a stop is a classic, a thread, an album or a concept by its id."""
+    for kind, pid in PAGE_LINK.findall(text or ""):
+        if pid not in pages.get(kind, ()):
+            out.append(f"{where}: link to unknown page #/{kind}/{pid}")
+
+
+def check_records(records, eras, albums, folders, out, pairings=(), srcs=None, pages=None):
     ids = {r["id"] for r in records}
     by_id = {r["id"]: r for r in records}
     for d in _dupes(r["id"] for r in records):
@@ -314,6 +323,8 @@ def check_records(records, eras, albums, folders, out, pairings=(), srcs=None):
                 out.append(f"{where}: pairing {r['pairing']!r} is not in pairings.yaml")
         for text in [r[k] for k in content.RECORD_TEXT]:
             check_time_links(where, text, albums, out)
+            if pages is not None:
+                check_page_links(where, text, pages, out)
         if srcs is not None:
             for name in content.resolve_cites(content.record_texts(r) + [r["essay"]], srcs)[1]:
                 out.append(f"{where}: citation ({name}) matches no source in sources.yaml")
@@ -500,7 +511,9 @@ def problems(unverified=None) -> list:
     check_threads(threads, albums, concept_ids, durations, out)
     check_landing(content.load_landing(), albums, pairings, threads, out)
     srcs = content.load_sources()
-    check_records(records, eras, albums, content.music_folders(), out, pairings, srcs)
+    pages = {"stops": {r["id"] for r in records if r.get("role") == "classic"}, "threads": {t["id"] for t in threads},
+             "album": set(albums), "concept": concept_ids}
+    check_records(records, eras, albums, content.music_folders(), out, pairings, srcs, pages)
     check_eras(eras, out)
     check_sources(srcs, out)
     check_literature(albums, srcs, concept_ids, durations, {e["id"] for e in eras}, out,
