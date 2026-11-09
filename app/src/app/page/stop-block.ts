@@ -1,13 +1,13 @@
 // One stop as a block of the page (docs/ux-map.md, "The block"). A stop is a teaser, like a thread (trane-a73): it asks
 // the question, plays the two clips, explains them, and sends the reader to the album pages, where the detail lives
 // (trane-a72). It reads top to bottom: the years and the user's "Listened" toggle for the stop (trane-a76); the question,
-// and under it the two clips, folded (op1); "The two tracks", the relation (trane-a67); the classic card and the cousin
+// and under it the two clips, always shown (trane-a77: no fold); "The two tracks", the relation (trane-a67); the classic card and the cousin
 // card as two slim columns (one on a narrow column), the gap line under both; the further answers as small cards
 // ("Another answer"); the "Also asked" chips; "Heard before", each a return that scrolls the page up to the earlier
 // block (op3 A); "On threads", each a link to the Threads tab at that thread; "Find more" and the sources, both folded
 // (trane-a67; the canon line is not shown). "What was written" and "Also hear" are gone (trane-a73). Nothing is locked.
 // An empty field hides its section. The data comes down from the page: the block never fetches.
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { PlayerService, type PlayReq } from '../core/player.service';
 import { IconComponent } from '../shared/icon';
@@ -25,9 +25,9 @@ import type { Stop, StopRecord, TimelineRecord } from '../core/types';
       <div class="top"><div class="caps muted small">{{ v().classic.year }}@if (v().cousin; as c) { · {{ c.year }}}</div><app-listened kind="stop" [id]="v().classic.id"/></div>
       @if (v().classic.question) {<p class="question" [innerHTML]="v().classic.question | inline"></p>} @else {<h2>{{ v().classic.title }}</h2>}
       @if (sides(); as sides) {
-        <!-- Folded by default (op1); open while one of its clips is loaded. -->
-        <details class="listen" [open]="opened() || active() >= 0" (toggle)="opened.set($any($event.target).open)">
-          <summary class="caps">Listen: A and B</summary>
+        <!-- Always shown: no fold, no toggle (trane-a77). -->
+        <div class="listen">
+          <div class="caps label">Listen: A and B</div>
           <div class="q-clips">
             @for (s of sides; track $index; let i = $index) {
               <button type="button" class="q-clip" [class.playing]="on(i)" (click)="toggle(i)">
@@ -36,7 +36,7 @@ import type { Stop, StopRecord, TimelineRecord } from '../core/types';
               </button>
             }
           </div>
-        </details>
+        </div>
       } @else if (v().classic.question && !v().classic.album) {<p class="muted">{{ offDrive(v().classic) }} The clips cannot play.</p>}
     </section>
     @if (v().cousin?.relation; as rel) {<section class="rel"><h4 class="caps">The two tracks</h4><app-md [text]="rel"/></section>}
@@ -97,7 +97,7 @@ import type { Stop, StopRecord, TimelineRecord } from '../core/types';
     .two .a { grid-area: a; } .two .b { grid-area: b; } .two .gap { grid-area: g; }
     .gap { font-size: 12px; color: var(--muted); margin-top: 24px; padding-top: 10px; border-top: 1px dashed var(--rule); text-align: center; }
     .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 28px; margin-top: 8px; }
-    .listen summary { cursor: pointer; padding: 6px 0; font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; color: var(--accent); }
+    .listen .label { padding: 6px 0 0; font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; color: var(--accent); }
     .listen .q-clips { margin-top: 6px; }
     .deeper { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 24px; }
     .asked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
@@ -122,8 +122,6 @@ export class StopBlockComponent {
   /** The timeline's records by id: the names of the returns. */
   readonly byId = input.required<Map<string, TimelineRecord>>();
   readonly current = input(false);
-  /** The A/B fold, as the user left it; it also shows open while one of its clips is loaded. */
-  readonly opened = signal(false);
   gap = gapLabel;
   offDrive = offDrive;
 
