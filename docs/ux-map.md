@@ -153,7 +153,7 @@ One entry per record. The classic carries the stop-level fields. Every text fiel
 |---|---|---|---|
 | `question` | classic | The question the stop opens with. From the stop's pairing (1, 2) | One sentence, 20 words |
 | `pairing` | classic | The pairing whose two clips layer 0 plays (2) | A pairing id |
-| `history` | each record | The story: who made it, where, when, under what conditions, and the release. The album `intro` does not repeat it | One paragraph, 120 words |
+| `history` | each record | The story: who made it, where, when, under what conditions, and the release. The album `intro` does not repeat it | One paragraph, about 150 words, 180 at most |
 | `personnel` | each record | Who played, on what | List, from the session data |
 | `reception` | each record | What critics and players said at the time. Cited | Three or four short sentences, one critic each |
 | `importance` | each record | Why it matters, in its own terms (10). Cited | Three or four short sentences, one critic each |

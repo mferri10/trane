@@ -3,7 +3,7 @@ artist: Thelonious Monk
 year: 1956
 dir: Thelonious_Monk__1957__Brilliant_Corners
 status: draft
-blurb: Monk's own tunes, hard enough that the band never finished a single take of the title track.
+blurb: Thelonious Monk's own tunes, hard enough that the band never finished a single take of the title track.
 personnel:
   - Thelonious Monk — piano; celeste on Pannonica
   - Sonny Rollins — tenor saxophone (not on I Surrender, Dear)
@@ -14,16 +14,11 @@ personnel:
   - Paul Chambers — bass (Bemsha Swing)
 recorded: October 9, October 15 and December 7, 1956 · Reeves Sound Studios, New York · Riverside
 intro: |
-  Three sessions in the autumn of 1956. Pannonica and the blues came on October 9, the title track on
-  October 15, Bemsha Swing and the solo standard on December 7 (Levy 2022, ch. 17).
+  This page holds the whole LP: five tracks from three sessions. “Brilliant Corners”, “Ba-Lue Bolivar Ba-Lues-Are” and “Pannonica” have the quintet with Ernie Henry on alto and Oscar Pettiford on bass. On “Bemsha Swing”, Clark Terry and Paul Chambers take their places. “I Surrender, Dear” is Thelonious Monk alone.
 
-  The title track is the hard one. Its theme is 22 bars, not 32: eight, then seven, then seven (Suls 2024).
-  The band plays it slow, then plays it again at double speed (Fitterling 1997, p. 156), and every soloist keeps
-  the same changes of pace (Goodwin 1958). The producer, Orrin Keepnews, counts at least twenty-five starts in one
-  night and not one complete take; he joined pieces of several takes into the record you hear (Keepnews 1988, pp. 131–132).
+  The title track is the hard one. Its theme is 22 bars, not 32: eight, then seven, then seven (Suls 2024). The band plays it slow, then plays it again at double speed (Fitterling 1997, p. 156), and every soloist keeps the same changes of pace (Goodwin 1958).
 
-  Listen for what Monk leaves out, and for Rollins four months after *Saxophone Colossus*: here he has
-  to play Monk's way (Levy 2022, ch. 17).
+  Listen for what Monk leaves out, and for Sonny Rollins four months after *Saxophone Colossus*: here he has to play Monk's way (Levy 2022, ch. 17).
 tracks:
   - title: "Brilliant Corners"
     id: "brilliant-corners"

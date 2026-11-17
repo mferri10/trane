@@ -5,7 +5,7 @@ artist: John Coltrane
 year: 1959
 dir: John_Coltrane__1959__Giant_Steps
 status: draft
-blurb: Chord changes pushed as far as they go. Five of the record's seven tracks are on hand.
+blurb: Chord changes pushed as far as they go, on John Coltrane's first record of only his own tunes.
 personnel:
   - John Coltrane — tenor saxophone
   - Tommy Flanagan — piano (all but Naima)
@@ -15,20 +15,11 @@ personnel:
   - Jimmy Cobb — drums (Naima)
 recorded: May 4 and 5, December 2, 1959 · Atlantic Studios, New York · Atlantic
 intro: |
-  Spiral was recorded on 4 May 1959, Giant Steps, Syeeda's Song Flute and Mr. P.C. on 5 May, and Naima on 2 December
-  with Wynton Kelly and Jimmy Cobb (Rhino Records 1998). It is the first set made only of Coltrane's own tunes (Hentoff 1960).
+  This page holds five of the LP's seven tracks: “Cousin Mary” and “Countdown” are missing. Four tracks have Tommy Flanagan on piano; “Naima” has Wynton Kelly (Rhino Records 1998).
 
-  **This copy is incomplete.** The LP has seven tracks. "Cousin Mary" and "Countdown" are not in the folder,
-  so the app annotates five.
+  “Giant Steps” is sixteen bars, and almost every note of the melody gets a new chord (DeVeaux and Giddins 2009, p. 384). The chords run through three keys a major third apart: B, G and E-flat (Woideck n.d.). The tune changes key ten times in thirteen seconds (DeVeaux and Giddins 2009, p. 385). “Naima” goes the other way: slow, over a pedal point, a held bass note, E-flat under the A sections and B-flat under the bridge (Hentoff 1960).
 
-  "Giant Steps" is sixteen bars, and almost every note of the melody gets a new chord (DeVeaux and Giddins 2009, p. 384).
-  The chords run through three keys a major third apart: B, G and E-flat (Woideck n.d.). The tune changes key ten
-  times in thirteen seconds (DeVeaux and Giddins 2009, p. 385). Coltrane did not show it to the band until the day
-  of the session (DeVeaux and Giddins 2009, p. 384). Listen to the piano solo after his: Tommy Flanagan plays sparely,
-  and near the end only states the chords (Hentoff 1960; Yanow 2021).
-
-  "Naima" goes the other way: slow, over a held bass note, E-flat under the A sections and B-flat under the bridge
-  (Hentoff 1960).
+  Listen to the piano solo on “Giant Steps”, after John Coltrane's. Flanagan plays sparely, and near the end only states the chords (Hentoff 1960; Yanow 2021).
 tracks:
   - title: "Giant Steps"
     id: "giant-steps"

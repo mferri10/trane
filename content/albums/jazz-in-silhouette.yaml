@@ -5,7 +5,7 @@ artist: Sun Ra
 year: 1959
 dir: Sun_Ra_And_His_Arkestra__1958__Jazz_In_Silhouette
 status: draft
-blurb: A Chicago big band that swings like Ellington's, then drops the chords for one long chant on a single chord.
+blurb: A Chicago big band that swings like Duke Ellington's, then drops the chords for one long chant on a single chord.
 personnel:
   - Sun Ra — piano; celeste on Blues at Midnight
   - Hobart Dotson — trumpet
@@ -19,16 +19,9 @@ personnel:
   - William Cochran — drums
 recorded: March 6, 1959 · Chicago · El Saturn
 intro: |
-  Chicago, 6 March 1959. Older books give 1958; the date on the original tape box is 1959 (Campbell 2026).
-  The record came out in May 1959 on Sun Ra's own label, Saturn (Campbell 2026).
+  This page holds the whole LP: eight tracks by Sun Ra's Arkestra. Most are swing and hard-bop charts with tenor solos by John Gilmore (Evensmo 2026, p. 6). The critic Ekkehard Jost hears the Arkestra of the 1950s as “a relatively unconventional variety of hard bop with Ellington influences” (Jost 1974, p. 184). “Ancient Aiethopia” is the exception: a single chord over bass, tom-toms and timpani, flutes improvising together, and voices (Szwed 1997, p. 169).
 
-  In 1946 and 1947 Sun Ra played piano in Fletcher Henderson's band at the Club DeLisa (Szwed 1997, p. 54; Campbell 2026).
-  He held Henderson "in the highest esteem for the rest of his life" (Szwed 1997, p. 57). Ekkehard Jost hears
-  the 1950s Arkestra as "a relatively unconventional variety of hard bop with Ellington influences" (Jost 1974, p. 184).
-
-  Most tracks are swing and hard-bop charts with tenor solos by John Gilmore (Evensmo 2026, p. 6).
-  "Ancient Aiethopia" is the exception: a single chord over bass, tom-toms and timpani, flutes improvising together,
-  and voices (Szwed 1997, p. 169).
+  Listen for the point in “Ancient Aiethopia” where the chords stop changing, and for what the band does with the room.
 tracks:
   - title: "Enlightenment"
     id: "enlightenment"

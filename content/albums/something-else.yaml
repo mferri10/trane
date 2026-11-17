@@ -5,7 +5,8 @@ artist: Ornette Coleman
 year: 1958
 dir: ornette_coleman__1958__something_else
 status: draft
-blurb: Ornette Coleman's first record, the only one of his with a piano. An alto player out of Parker, bending bebop.
+blurb: Ornette Coleman's first record, and the only one of his with a piano. An alto player out of Charlie Parker, bending
+  bebop.
 personnel:
   - Ornette Coleman — alto saxophone
   - Don Cherry — trumpet
@@ -14,16 +15,9 @@ personnel:
   - Billy Higgins — drums
 recorded: February 10 and 22, March 24, 1958 · Contemporary's studio, Los Angeles · Contemporary
 intro: |
-  Three sessions in Los Angeles, in February and March 1958 (Gordon 1986). Coleman had written all the tunes
-  some years before, in Fort Worth (Gordon 1986).
+  This page holds the whole LP: nine tunes, all by Ornette Coleman, played by a quintet with a piano (Gordon 1986). The forms are the forms of bebop: 32-bar and 12-bar structures, with chords borrowed from “I Got Rhythm” and “Out of Nowhere” under the solos (Gioia 2011, p. 314). The piano of Walter Norris holds the band to those chords (Gordon 1986).
 
-  The forms are the forms of bebop: 32-bar and 12-bar structures, with chords borrowed from "I Got Rhythm"
-  and "Out of Nowhere" under the solos (Gioia 2011, p. 314). The piano holds the band to those chords
-  (Gordon 1986). Coleman almost never played with a pianist again (Litweiler 1984, p. 34).
-
-  John Tynan's review in Down Beat began with Charlie Parker: Coleman, he wrote, wanted to do to jazz what
-  Parker did (Tynan 1958). Listen for where Coleman stays on the chords and where he leaves them. He told
-  Ethan Iverson that the bridge of rhythm changes was how he first learned to leave the home key (Iverson 2010).
+  Listen for where Coleman stays on the chords and where he leaves them. He told the writer Ethan Iverson that the bridge of rhythm changes, the chords of “I Got Rhythm”, was how he first learned to leave the home key (Iverson 2010).
 tracks:
   - title: "invisible"
     id: "invisible"

@@ -3,8 +3,8 @@ artist: Cecil Taylor
 year: 1956
 dir: Cecil_Taylor_Quartet__1956__Jazz_Advance
 status: draft
-blurb: Cecil Taylor's first LP (Kelley 2009, p. 228), opening with a Bemsha Swing (Gioia 2012) where a staid bass and drums
-  keep the chord changes under Taylor's piano, free jazz and a bebop take on the blues at once (Block 1997, pp. 226, 231).
+blurb: Cecil Taylor's first LP. On its opening track, bass and drums hold a Thelonious Monk tune steady under a piano that
+  will not stay inside it.
 personnel:
 - Cecil Taylor — piano
 - Steve Lacy — soprano saxophone (Charge 'Em Blues, Song; not on Bemsha Swing)
@@ -13,11 +13,11 @@ personnel:
 recorded: 14 September 1956 · a room built for chamber music, engineer Stephen Fassett, Boston · Transition TRLP 19, issued
   1957 (jazzdisco.org n.d.; Wikipedia n.d.; Spellman 1966, pp. 66–67; Discogs n.d.)
 intro: |
-  Taylor recorded his first LP in Boston on 14 September 1956 (jazzdisco.org n.d.; Gioia 2012; Kelley 2009, p. 228). Before the date, the band rehearsed for six or seven weeks in Steve Lacy's loft (Spellman 1966, p. 66). Neidlinger remembered a room built to record string quartets: the sound was fed back into the room on loudspeakers and taped (p. 66).
+  This page holds one track of the LP: “Bemsha Swing”, by Thelonious Monk and Denzil Best, which opens it (jazzdisco.org n.d.; Gioia 2012). The soprano saxophonist Steve Lacy plays on two other tracks; here Cecil Taylor has only Buell Neidlinger's bass and Dennis Charles's drums (jazzdisco.org n.d.; Wikipedia n.d.).
 
-  Lacy plays on two tracks only, and Bemsha Swing, by Monk and Denzil Best, is a trio (jazzdisco.org n.d.; Wikipedia n.d.). Block counts an eight-bar introduction, the sixteen-bar theme and eighteen choruses of variation, and hears free jazz and a bebop take on the blues at once (Block 1997, pp. 220, 231).
+  The music theorist Steven Block counts an eight-bar introduction, the sixteen-bar theme and eighteen choruses of variation (Block 1997, p. 220).
 
-  On Bemsha Swing, listen for two layers: the bass and drums keep Monk's form, and the piano pulls away from it (Hein 2023).
+  Listen for two layers. The bass and drums keep Monk's form, and the piano pulls away from it (Hein 2023).
 tracks:
 - title: Bemsha Swing
   id: bemsha-swing

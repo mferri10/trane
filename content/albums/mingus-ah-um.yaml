@@ -3,7 +3,8 @@ artist: "Charles Mingus"
 year: 1959
 dir: "Charles_Mingus__1959__Mingus_Ah_Um"
 status: "draft"
-blurb: "Mingus's first record for Columbia: gospel, blues and tributes to Ellington, Parker, Lester Young and Morton, from a band of seven."
+blurb: 'Charles Mingus''s first record for Columbia: gospel, blues and tributes to Duke Ellington, Charlie Parker, Lester
+  Young and Jelly Roll Morton, from a band of seven.'
 personnel:
   - "Charles Mingus — bass"
   - "John Handy — alto saxophone; clarinet on Pussy Cat Dues; tenor saxophone on Goodbye Pork Pie Hat"
@@ -15,18 +16,11 @@ personnel:
   - "Dannie Richmond — drums"
 recorded: "May 5 and 12, 1959 · Columbia 30th Street Studio, New York · Columbia CL 1370 / CS 8171"
 intro: |
-  Two sessions at Columbia's 30th Street Studio in New York, in May 1959 (Mueller 2024, p. 230), with seven
-  players (Gabbard 2016, p. 63). Jimmy Knepper plays trombone on the first date and Willie Dennis on the second
-  (Mosaic Records 2021).
-  
-  Priestley hears the record as perhaps the first deliberate attempt to show Mingus's many ways of composing on one
-  disc (Priestley 1982, p. 102). There is a gospel romp (Jazz Journal 2026), a slow blues for Lester Young (Priestley
-  1982, p. 103), tributes to Ellington, Parker and Jelly Roll Morton (Mueller 2024, p. 252), and a satire of Governor
-  Orval Faubus without its words: Columbia would not let Mingus recite them (Gabbard 2016, p. 64).
-  
-  The LP is edited. At least seventeen splices across six of the nine tracks removed over eleven minutes of music
-  (Mueller 2024, p. 231). These files are the LP issue; later reissues restore the cuts (DeVeaux and Giddins 2009,
-  p. 356).
+  This page holds the nine tracks of the original LP, as Columbia edited them. At least seventeen splices across six of the nine tracks removed over eleven minutes of music (Mueller 2024, p. 231). Later reissues restore the cuts (DeVeaux and Giddins 2009, p. 356). Jimmy Knepper plays trombone on four tracks, Willie Dennis on three (Mosaic Records 2021).
+
+  “Better Git It in Your Soul” is a gospel romp (Jazz Journal 2026). “Goodbye Pork Pie Hat” is a slow blues for Lester Young (Priestley 1982, p. 103).
+
+  Listen to “Fables of Faubus”, a satire of Governor Orval Faubus without its words (Gabbard 2016, p. 64). The horns have to do the mocking.
 tracks:
   - title: "Better Git It in Your Soul"
     id: "better-git-it-in-your-soul"

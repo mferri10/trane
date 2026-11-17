@@ -5,7 +5,7 @@ artist: Sonny Rollins
 year: 1962
 dir: Sonny_Rollins__1962__Our_Man_In_Jazz
 status: draft
-blurb: Rollins with half of Ornette Coleman's band, live in 1962. The tunes are bebop; the forms come apart.
+blurb: Sonny Rollins with half of Ornette Coleman's band, live in 1962. The tunes are bebop; the forms come apart.
 personnel:
   - Sonny Rollins — tenor saxophone
   - Don Cherry — cornet
@@ -14,18 +14,11 @@ personnel:
   - Billy Higgins — drums
 recorded: July 27–28, 1962 · Village Gate, New York (live) · RCA Victor; last three tracks February 20, 1963 · RCA studio, New York
 intro: |
-  In July 1962 Rollins played the Village Gate with a band without piano or guitar: Bob Cranshaw, and Don Cherry and
-  Billy Higgins from Ornette Coleman's quartet (Levy 2022, ch. 24). RCA taped four nights. "Oleo" comes from the
-  first set of 27 July; "Dearly Beloved" and "Doxy" from the first set of 28 July, and both were cut to fit the LP
-  (Levy 2022, ch. 24).
+  This page holds the three tracks of the original LP, live from the Village Gate, and one of the three studio tracks that the CD adds: “You Are My Lucky Star”, with Henry Grimes on bass (Levy 2022, ch. 25). The live band has no piano and no guitar: Sonny Rollins, Don Cherry on cornet, Bob Cranshaw on bass and Billy Higgins on drums (Levy 2022, ch. 24).
 
-  The CD adds three tracks from a studio date on 20 February 1963, with Henry Grimes on bass. They first came
-  out on another LP (Levy 2022, ch. 25). The app has one of them, "You Are My Lucky Star".
+  “Oleo” is a B-flat rhythm changes, a tune on the chords of “I Got Rhythm” (Levy 2022, ch. 13). Here it lasts twenty-five minutes.
 
-  "Oleo" is a B-flat rhythm changes (Levy 2022, ch. 13). Here it lasts twenty-five minutes. The rhythm section plays
-  in four, drops out, halves and doubles the time (Litweiler 1984, p. 128), and Rollins turns the tune into a
-  blues (Litweiler 1984, p. 127). Rollins rejected the idea that he had jumped on Coleman's bandwagon: "I had
-  practiced with Ornette years before" (Nisenson 2000, p. 157).
+  Listen for the rhythm section on “Oleo”. It plays in four, drops out, halves and doubles the time (Litweiler 1984, p. 128), and Rollins turns the tune into a blues (Litweiler 1984, p. 127).
 tracks:
   - title: "Oleo"
     id: "oleo"

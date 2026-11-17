@@ -5,7 +5,8 @@ artist: Miles Davis
 year: 1959
 dir: Miles_Davis__1959__Kind_of_Blue
 status: draft
-blurb: Two days in 1959. Davis brings sketches of scales instead of chord changes, and the sextet plays them at first sight.
+blurb: Two days in 1959. Miles Davis brings sketches of scales instead of chord changes, and the sextet plays them at first
+  sight.
 personnel:
   - Miles Davis — trumpet
   - Julian "Cannonball" Adderley — alto saxophone (not on Blue in Green)
@@ -16,19 +17,9 @@ personnel:
   - Jimmy Cobb — drums
 recorded: March 2 and April 22, 1959 · Columbia 30th Street Studio, New York · Columbia
 intro: |
-  Two sessions in New York: So What, Freddie Freeloader and Blue in Green on 2 March 1959, All Blues and
-  Flamenco Sketches on 22 April (Evans 1959). Bill Evans wrote in the liner notes that Davis conceived the
-  settings only hours before and brought sketches of what to play (Evans 1959).
+  This page holds the whole LP: five tracks by Miles Davis's sextet. His sketches give scales, not a chord for every bar: this is modal jazz. “So What” is sixteen bars of one scale, eight of another, eight of the first again (Evans 1959): D Dorian, and a half step up for the bridge (DeVeaux and Giddins 2009, p. 379). Two tracks are blues: “Freddie Freeloader”, with Wynton Kelly on piano, and “All Blues”, a blues in 6/8 (Evans 1959). On older pressings the first three tracks play slightly sharp: one tape machine ran about 1.25% slow (Stanfield 2025).
 
-  The sketches give scales, not a chord for every bar. "So What" is sixteen bars of one scale, eight of another,
-  eight of the first again (Evans 1959): D Dorian, and a half step up for the bridge (DeVeaux and Giddins 2009, p. 379).
-  In "Flamenco Sketches" each soloist moves through five scales and stays on each one as long as he wishes (Evans 1959).
-  In practice every soloist chooses blocks of four or eight bars (Barrett 2006, p. 195).
-
-  Two tracks are blues: "Freddie Freeloader", with Wynton Kelly on piano in place of Evans (Rosenthal 1992, p. 144),
-  and "All Blues", a blues in 6/8 (Evans 1959).
-
-  On older pressings the first three tracks play slightly sharp: one tape machine ran about 1.25% slow (Stanfield 2025).
+  Listen to “Flamenco Sketches” for how long each soloist stays on a scale. Each moves through five scales and may stay on one as long as he wishes (Evans 1959). In practice every soloist chooses blocks of four or eight bars (Barrett 2006, p. 195).
 tracks:
   - title: "So What"
     id: "so-what"

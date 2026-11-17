@@ -5,7 +5,8 @@ artist: Ornette Coleman
 year: 1959
 dir: Ornette_Coleman__1959__The_Shape_Of_Jazz_To_Come
 status: draft
-blurb: No piano, no chord changes under the solos. Themes that sound like bebop, and solos that follow the tune's feeling instead.
+blurb: No piano, no chord changes under the solos. Themes that sound like bebop, and solos that follow the tune's feeling
+  instead.
 personnel:
   - Ornette Coleman — alto saxophone
   - Don Cherry — cornet
@@ -13,17 +14,9 @@ personnel:
   - Billy Higgins — drums
 recorded: May 22, 1959 · Radio Recorders, Hollywood · Atlantic
 intro: |
-  One session in Hollywood on 22 May 1959, eighteen days after Coltrane recorded "Giant Steps" (Gioia 2011, pp. 406–407).
-  It is the first record of Coleman's working quartet (Gioia 2011), with no piano and no guitar.
+  This page holds the whole LP: six tunes by Ornette Coleman's quartet, with no piano and no guitar. The plan looks like bebop: a theme, the solos, the theme again. What changed is under the solos. The critic Martin Williams wrote in the liner notes that Coleman and Don Cherry may relate to “the emotion, the pitch, the rhythm, the melody of a theme, without relating to 'chords' or bar divisions” (Williams 1959). “Chronology” keeps a 32-bar AABA plan, but without chord changes inside the sections (Jost 1974, p. 51).
 
-  The plan looks like bebop: a theme, the solos, the theme again. What changed is under the solos. Martin Williams
-  wrote in the liner notes that Coleman and Cherry may relate to "the emotion, the pitch, the rhythm, the melody of a
-  theme, without relating to 'chords' or bar divisions" (Williams 1959). Coleman put it this way: "if I am just going
-  to use the changes themselves, I might as well write out what I am going to play" (Williams 1959).
-
-  "Lonely Woman" sets two speeds against each other: Higgins's fast cymbal and Haden's slow double stops under a slow
-  melody (DeVeaux and Giddins 2009, p. 413). "Chronology" keeps a 32-bar AABA plan, but without chord changes inside
-  the sections (Jost 1974, p. 51).
+  Listen to “Lonely Woman” for two speeds at once: Billy Higgins's fast cymbal and Charlie Haden's slow double stops, two bass strings sounded together, under a slow melody (DeVeaux and Giddins 2009, p. 413).
 tracks:
   - title: "Lonely Woman"
     id: "lonely-woman"

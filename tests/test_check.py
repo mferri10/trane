@@ -356,7 +356,7 @@ def test_landing_without_a_file_is_no_problem(clean):
     assert check.problems() == []
 
 
-# --- The copy rules (trane-a78) -----------------------------------------------------------------------------------
+# --- The copy rules (trane-a78; the Intro-tab rules are errors since trane-a79) -----------------------------------------------------------------------------------
 
 COPY_SOURCES = """\
 - {id: jost-1974, author: Ekkehard Jost, title: Free Jazz, year: 1974, kind: book}
@@ -392,17 +392,18 @@ def test_people_keeps_persons_only():
     assert found == {"DeVeaux": {"Scott DeVeaux"}, "Giddins": {"Gary Giddins"}, "Holley": {"Eugene Holley"}, "Baraka": {"Amiri Baraka"}}
 
 
-def test_copy_rules_start_as_warnings(copy):
+def test_intro_tab_rules_are_errors_and_stop_rules_are_warnings(copy):
     long_intro = " ".join(["word"] * 131)
     edit(copy, "albums/alpha.yaml", "blurb: The first album.", f"blurb: The first album (Jost 1974).\nintro: {long_intro}")
     edit(copy, "records.yaml", "featured: side-one,", "featured: side-one, reception: 'One. Two. Three. Four. Five.', importance: 'One. Two. Three. Four.',\n"
          "   returns: [{id: delta, why: '" + " ".join(["w"] * 31) + ". Again (Jost 1974; Davis 1990).'}],")
     errors, warnings = copy_lines(copy)
-    assert errors == []
-    assert warnings == [
+    assert errors == [
         "album alpha: intro has 131 words; the limit is 130",
         "album alpha: the blurb carries a citation; cite the claim in the record's history",
         "record alpha: reception has 5 sentences; the limit is 4",
+    ]
+    assert warnings == [
         "record alpha: returns delta has 32 words; the limit is 30",
         "record alpha: returns delta has 2 sentences; the limit is 1",
         "record alpha: returns delta carries 2 citations; the limit is 1",
@@ -410,11 +411,11 @@ def test_copy_rules_start_as_warnings(copy):
 
 
 def test_main_prints_warnings_and_stays_green(copy, capsys):
-    edit(copy, "albums/alpha.yaml", "blurb: The first album.", "blurb: The first album (Jost 1974).")
+    edit(copy, "records.yaml", "featured: side-one,", "featured: side-one, returns: [{id: delta, why: 'One. Two.'}],")
     check.main()
     out = capsys.readouterr().out
     assert out.splitlines()[0].startswith("1 warning(s)")
-    assert "  warning: album alpha: the blurb carries a citation" in out
+    assert "  warning: record alpha: returns delta has 2 sentences" in out
     assert out.endswith("ok\n")
 
 
@@ -435,7 +436,12 @@ def test_markers_note_and_duplicate_return_are_errors(copy):
         ("Jost hears it. Later Ekkehard Jost says more.", ["'Jost' comes before a full name (Ekkehard Jost)"]),
         ("Davis led the date. Miles Davis said so.", ["'Davis' comes before a full name (Francis Davis, Miles Davis)"]),
         ("Miles Davis led the date. Davis said so.", []),
-        ("Richard Davis played bass.", ["'Davis' comes before a full name (Francis Davis, Miles Davis)"]),
+        # Any given name or initial names the person in full; a word that opens a sentence does not.
+        ("Richard Davis played bass. So did R. Davis.", []),
+        ("For Jost it is new.", ["'Jost' comes before a full name (Ekkehard Jost)"]),
+        ("It ends. Jost hears it.", ["'Jost' comes before a full name (Ekkehard Jost)"]),
+        ("In Monk's Davis years.", ["'Davis' comes before a full name (Francis Davis, Miles Davis)"]),
+        ("It came out that May, on “St. Davis”.", []),
         ("Cut in May 1956, on 26 May, as Davis Plays. No Jazz here (Jost 1974).", []),
         ("[Jost's reading](#/concept/chorus) comes first.", ["'Jost' comes before a full name (Ekkehard Jost)"]),
     ],
@@ -444,8 +450,8 @@ def test_names_on_the_intro_tab(copy, intro, expected):
     (copy / "content" / "sources.yaml").write_text(COPY_SOURCES + "- {id: may-2001, author: Chris May, title: A piece, year: 2001, kind: article}\n")
     edit(copy, "albums/alpha.yaml", "blurb: The first album.", f'blurb: The first album.\npersonnel: ["Miles Davis — trumpet"]\nintro: "{intro}"')
     errors, warnings = copy_lines(copy)
-    assert errors == []
-    assert warnings == [f"album alpha (Intro tab): {e}" for e in expected]
+    assert errors == [f"album alpha (Intro tab): {e}" for e in expected]
+    assert warnings == []
 
 
 def test_names_on_a_stop(copy):

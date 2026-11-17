@@ -3,7 +3,7 @@ artist: "Charles Mingus"
 year: 1963
 dir: "Charles_Mingus__1963__The_black_saint_and_the_sinner_lady"
 status: "draft"
-blurb: "Four years after Ah Um: one suite for eleven players, cut and overdubbed on tape, with the tempo always on the move."
+blurb: One suite for eleven players by Charles Mingus, cut and overdubbed on tape, with the tempo always on the move.
 personnel:
   - "Charles Mingus — bass; piano on the first two piano solos of Track C"
   - "Rolf Ericson — trumpet"
@@ -18,17 +18,11 @@ personnel:
   - "Dannie Richmond — drums"
 recorded: "January 20, 1963 · RCA Studios, New York · Impulse! A-35"
 intro: |
-  One session in New York in January 1963: Mingus and ten sidemen recorded the whole suite in a single day
-  (Gabbard 2016, p. 75). Charlie Mariano added alto parts about a week later, cued by Mingus pointing and waving
-  (Priestley 1982, p. 147).
-  
-  Mingus said he conceived the work as one continuous piece and was urged to cut it into several for marketing
-  (Priestley 1982, p. 146). The producer, Bob Thiele, remembered "literally fifty splices" after the date (Priestley
-  1982, p. 147). Some passages come back because the tape was cut, not because the band played them twice
-  (Priestley 1982, p. 146).
-  
-  The files hold four tracks. The last carries Modes D, E and F in one piece; Bayley writes that without a score
-  it is hard to tell where the second and third begin (Bayley 2016, p. 291).
+  This page holds the whole suite, in four tracks. The last carries Modes D, E and F in one piece. The writer Lynn René Bayley notes that without a score it is hard to tell where the second and third begin (Bayley 2016, p. 291). Charles Mingus leads eleven players from the bass.
+
+  Some passages come back because the tape was cut, not because the band played them twice (Priestley 1982, p. 146).
+
+  Listen for the tempo. It speeds up and slows down again and again, and the whole band moves with it.
 tracks:
   - title: "Track A – Solo Dancer"
     id: "solo-dancer"

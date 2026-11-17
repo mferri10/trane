@@ -348,8 +348,9 @@ def check_records(records, eras, albums, folders, out, pairings=(), srcs=None, p
 
 
 # --- The copy rules (docs/annotation-guide.md, "The stop texts"; trane-a78) ---------------------------------------
-# A rule that the content of 17 November 2026 fails is a warning: `warn`, printed apart, exit 0. The rewrite actions
-# (trane-a79, trane-a80) move each one to `out` when the content passes it.
+# The rules of the album Intro tab are errors since trane-a79: the intro length, a citation in a blurb, the sentence
+# count of `reception` and `importance`, the names on the Intro tab. The stop rules (the `returns` lines, the names
+# in a stop block) are still warnings: `warn`, printed apart, exit 0. trane-a80 moves them to `out`.
 
 LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 # A full stop that ends no sentence: a title, or an initial ("J. J. Johnson").
@@ -358,7 +359,7 @@ SENTENCE_END = re.compile(r"[.!?][\"”’)]*\s+(?=[\"“‘(\[]?[A-Z0-9])")
 NAME_PART = re.compile(r"^[A-Z][\w'’.-]*$")
 NAME_SPLIT = re.compile(r"\s*(?:,|;|&|/|\band\b|\bwith\b)\s*")
 # A source "author" with one of these words is a body, not a person: "KUVO Jazz", "Craft Recordings".
-BODY_WORDS = {"The", "You", "Jazz", "Music", "Records", "Recordings", "Society", "Arts", "Media", "Press", "Library",
+BODY_WORDS = {"The", "You", "Hot", "Jazz", "Music", "Records", "Recordings", "Society", "Arts", "Media", "Press", "Library",
               "Museum", "Foundation", "University", "Magazine", "Radio", "Bros.", "Archive", "Archives", "Project",
               "Institute", "Center", "Centre", "Piano", "Beat", "Times", "Review", "Staff", "Editors"}
 
@@ -411,18 +412,45 @@ def people(names) -> dict:
     return out
 
 
-def check_names(where: str, texts: list, names: dict, out: list) -> None:
-    """The first use of a surname on a page comes with its given name. The role is the writer's to check.
+# A capital word before a surname that is no given name: it opens a sentence or a clause ("For Jost", "In Davis's band").
+NOT_GIVEN = {"A", "After", "Also", "An", "And", "As", "At", "Before", "Both", "But", "By", "Even", "For", "From", "Here", "Her",
+             "His", "How", "If", "In", "Its", "Later", "Nor", "Not", "Now", "Of", "On", "Once", "Only", "Or", "Since", "So",
+             "Still", "That", "The", "Their", "Then", "There", "These", "This", "Those", "To", "What", "When", "Where", "While",
+             "Who", "Why", "With", "Yet"}
+# A word before a month that makes it a date, not a person: "that May", "in May".
+BEFORE_MONTH = {"that", "in", "by", "since", "until", "of", "from", "early", "late", "last", "next", "each", "every"}
 
-    Two people can share a surname (Miles and Richard Davis): the first use must be one of the full names.
-    The test is a net, not a proof: it knows the page's players and the authors in sources.yaml, nobody else.
+
+def _given(before: str) -> bool:
+    """Does the text before a surname end with a given name or an initial? "Charlie Parker", "J. C. Thomas", "St. Thomas"."""
+    if not before.endswith(" ") or before.endswith("  ") or not before.split():
+        return False
+    word = before.split()[-1].lstrip("([“\"‘'")
+    if not NAME_PART.match(word) or word in NOT_GIVEN or re.search(r"['’]s$", word):
+        return False
+    return not word.endswith(".") or len(word) <= 3  # "it. Jost" opens a sentence; "J." and "St." do not
+
+
+def check_names(where: str, texts: list, names: dict, out: list, titles=()) -> None:
+    """The first use of a surname on a page comes with a given name. The role is the writer's to check.
+
+    A known full name passes ("Miles Davis"), and so does any given name or initial before the surname
+    ("Richard Davis", "Charlie Parker"): the person is named in full. A track title of the page in curly quotes is
+    not prose (“Blue in Green”). The test is a net, not a proof: it knows the surnames of the page's players and of the
+    authors in sources.yaml, nobody else.
     """
     text = "\n".join(prose(t) for t in texts if t)
+    for title in sorted((t for t in titles if t), key=len, reverse=True):
+        text = re.sub("“" + re.escape(title) + "”", "…", text, flags=re.I)
     for surname, full in sorted(names.items()):
         # Not a person: a word of a title ("West End Blues", "Coltrane Plays the Blues") or a month ("26 May", "May 1956").
-        m = re.search(rf"(?<![\w-])(?<!\d ){re.escape(surname)}(?![\w-])(?! [A-Z\d])", text)
-        if m and not any(text[:m.end()].endswith(f) for f in full):
-            out.append(f"{where}: {surname!r} comes before a full name ({', '.join(sorted(full))})")
+        for m in re.finditer(rf"(?<![\w-])(?<!\d ){re.escape(surname)}(?![\w-])(?! [A-Z\d])", text):
+            before = text[:m.start()]
+            if surname in content.MONTHS and before.split()[-1:] and before.split()[-1] in BEFORE_MONTH:
+                continue
+            if not any(text[:m.end()].endswith(f) for f in full) and not _given(before):
+                out.append(f"{where}: {surname!r} comes before a full name ({', '.join(sorted(full))})")
+            break
 
 
 def _player(line: str) -> str:
@@ -445,17 +473,18 @@ def check_copy(albums, records, srcs, out, warn):
         if MARKERS_NOTE in intro:
             out.append(f"{where}: the intro carries the markers note; the app shows it (album-intro.ts)")
         if words(intro) > INTRO_WORDS:
-            warn.append(f"{where}: intro has {words(intro)} words; the limit is {INTRO_WORDS}")
+            out.append(f"{where}: intro has {words(intro)} words; the limit is {INTRO_WORDS}")
         if cites(blurb):
-            warn.append(f"{where}: the blurb carries a citation; cite the claim in the record's history")
+            out.append(f"{where}: the blurb carries a citation; cite the claim in the record's history")
         r = by_album.get(a["id"]) or {}
         page = [blurb, intro] + [r.get(k, "") for k in ("history",) + SHORT_FIELDS]
-        check_names(f"{where} (Intro tab)", page, names(a.get("personnel") or [], r.get("personnel") or []), warn)
+        titles = [t.get("title") for t in a.get("tracks") or [] if isinstance(t, dict)]
+        check_names(f"{where} (Intro tab)", page, names(a.get("personnel") or [], r.get("personnel") or []), out, titles)
     for r in records:
         where = f"record {r['id']}"
         for k in SHORT_FIELDS:
             if sentences(r[k]) > SHORT_SENTENCES:
-                warn.append(f"{where}: {k} has {sentences(r[k])} sentences; the limit is {SHORT_SENTENCES}")
+                out.append(f"{where}: {k} has {sentences(r[k])} sentences; the limit is {SHORT_SENTENCES}")
         ids = [x["id"] if isinstance(x, dict) else x for x in r["returns"]]
         for d in _dupes(ids):
             out.append(f"{where}: returns names {d!r} twice")

@@ -5,7 +5,7 @@ artist: Duke Ellington
 year: 1940
 dir: Duke_Ellington__1940__Never_No_Lament_-_The_Blanton-Webster_Band_1940-1942
 status: draft
-blurb: Ellington's band in the years Jimmie Blanton played bass and Ben Webster tenor. Eight of its sides.
+blurb: Duke Ellington's band in the years Jimmie Blanton played bass and Ben Webster tenor. Eight of its sides.
 personnel:
   - Duke Ellington — piano
   - Wallace Jones — trumpet
@@ -24,21 +24,9 @@ personnel:
   - Sonny Greer — drums
 recorded: March 6, 1940 to January 21, 1942 · Chicago, Hollywood and New York · Victor
 intro: |
-  Blanton joined Ellington in the fall of 1939 and left in November 1941; Webster joined on a regular basis in 1940
-  (Gioia 2011, pp. 172–176). The app keeps eight of the band's sides from those years.
+  This page holds eight sides that Duke Ellington's band made for Victor between March 1940 and January 1942 (Ellingtonia n.d.). Each side is about three minutes, and each fills them in a different way. “Ko-Ko” is a minor blues (JAAH n.d.). “Jack the Bear” is a blues for Jimmie Blanton's bass that turns into a 32-bar song form in the middle (Gioia 2011, p. 174). “Cotton Tail” is built on the chords of “I Got Rhythm” (Shipton 2010, p. 138). “Body and Soul” is a duet: Ellington and Blanton alone (Ellingtonia n.d.). On “Take the 'A' Train” and “Perdido” the trumpet is Ray Nance, and on “Perdido” the bassist is Junior Raglin (Ellingtonia n.d.).
 
-  Each side is about three minutes, and each finds a different way to fill them. "Ko-Ko" is a minor blues
-  (JAAH n.d.). "Jack the Bear" is a blues for Blanton's bass that turns into a 32-bar song form in the middle
-  (Gioia 2011, p. 174). In "Concerto for Cootie" the first phrases run ten bars, not eight (JAAH n.d.).
-  "Cotton Tail" is built on the chords of "I Got Rhythm" (Shipton 2010, p. 138). "Body and Soul" is a duet: Ellington
-  and Blanton alone (Ellingtonia n.d.).
-
-  Cootie Williams left for Benny Goodman in November 1940 (Gioia 2011, p. 176). On "Take the 'A' Train" and
-  "Perdido" the trumpet is Ray Nance. On "Perdido", in January 1942, Junior Raglin has taken Blanton's place
-  (Ellingtonia n.d.).
-
-  Listen for Webster's two choruses on "Cotton Tail". At a hotel-room jam session in February 1943, Charlie Parker
-  quoted that solo (Gioia 2011, p. 229).
+  Listen for Ben Webster's two choruses on “Cotton Tail”. At a hotel-room jam session in February 1943, Charlie Parker quoted that solo (Gioia 2011, p. 229).
 tracks:
   - title: "Jack The Bear"
     id: "jack-the-bear"

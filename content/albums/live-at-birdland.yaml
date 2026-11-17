@@ -5,7 +5,8 @@ artist: John Coltrane
 year: 1963
 dir: John_Coltrane__1963__Live_At_Birdland
 status: draft
-blurb: Three tracks from Birdland in October 1963 and two from the studio a month later, with Elvin Jones under all of them.
+blurb: Three tracks from Birdland in October 1963 and two from the studio a month later, with the drums of Elvin Jones under
+  all of them.
 personnel:
 - John Coltrane — soprano saxophone (Afro Blue, The Promise, Your Lady), tenor saxophone (I Want to Talk About You, Alabama)
 - McCoy Tyner — piano
@@ -14,11 +15,11 @@ personnel:
 recorded: 8 October 1963 · Birdland, New York (Afro Blue, I Want to Talk About You, The Promise); 18 November 1963 · Van Gelder
   Studio, Englewood Cliffs, New Jersey (Alabama, Your Lady) · Impulse! A-50, issued about January 1964
 intro: |
-  Despite its title, the album holds two studio tracks (Kahn 2006, p. 95). Afro Blue, I Want to Talk About You and The Promise come from Birdland on 8 October 1963. Alabama and Your Lady come from Van Gelder's studio on 18 November (jazzdisco.org n.d.). LeRoi Jones wrote the liner notes (Baraka 1964).
+  This page holds two of the album's five tracks: “Afro Blue”, live from Birdland, and “Alabama”, from the studio (jazzdisco.org n.d.). Despite its title, the album holds two studio tracks (Kahn 2006, p. 95). The band is John Coltrane's quartet with McCoy Tyner, Jimmy Garrison and Elvin Jones.
 
-  Alabama was most likely written for the four girls killed in the bombing of a Birmingham church on 15 September 1963 (Ratliff 2007, p. 85). Asked about the title, Coltrane said it was "something that I saw down there translated into music from inside me" (Baraka 1964).
+  Asked about the title of “Alabama”, Coltrane said it was “something that I saw down there translated into music from inside me” (Baraka 1964).
 
-  Listen to the drums: Coltrane said Elvin Jones could "be in three places at the same time" (Kahn 2002, ch. 3).
+  Listen to the drums. Coltrane said Jones could “be in three places at the same time” (Kahn 2002, ch. 3).
 tracks:
 - title: Afro-Blue
   id: afro-blue
