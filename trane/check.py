@@ -1,7 +1,6 @@
 """Validate the content against itself and the music library.
 
-Run via `uv run python -m trane.check`. Prints one line per problem and exits 1 if there is any. A warning (a copy rule that the present content does
-not meet yet) prints apart and does not fail the run.
+Run via `uv run python -m trane.check`. Prints one line per problem and exits 1 if there is any.
 """
 
 import json
@@ -348,9 +347,9 @@ def check_records(records, eras, albums, folders, out, pairings=(), srcs=None, p
 
 
 # --- The copy rules (docs/annotation-guide.md, "The stop texts"; trane-a78) ---------------------------------------
-# The rules of the album Intro tab are errors since trane-a79: the intro length, a citation in a blurb, the sentence
-# count of `reception` and `importance`, the names on the Intro tab. The stop rules (the `returns` lines, the names
-# in a stop block) are still warnings: `warn`, printed apart, exit 0. trane-a80 moves them to `out`.
+# Every rule is an error. The album Intro tab (trane-a79): the intro length, a citation in a blurb, the sentence count
+# of `reception` and `importance`, the names. The stop block (trane-a80): the `returns` lines, the names. The stop's
+# `question` is a headline: the name test skips it, and the first paragraph of "The two tracks" gives the full names.
 
 LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 # A full stop that ends no sentence: a title, or an initial ("J. J. Johnson").
@@ -457,7 +456,7 @@ def _player(line: str) -> str:
     return re.split(r"\s+[—–-]\s+|:", line, maxsplit=1)[0]
 
 
-def check_copy(albums, records, srcs, out, warn):
+def check_copy(albums, records, srcs, out):
     authors = people(s["author"] for s in srcs.values())
     by_album = {r["album"]: r for r in records if r["album"]}
 
@@ -492,16 +491,16 @@ def check_copy(albums, records, srcs, out, warn):
             why = x.get("why", "") if isinstance(x, dict) else ""
             w = f"{where}: returns {x['id'] if isinstance(x, dict) else x}"
             if words(why) > RETURN_WORDS:
-                warn.append(f"{w} has {words(why)} words; the limit is {RETURN_WORDS}")
+                out.append(f"{w} has {words(why)} words; the limit is {RETURN_WORDS}")
             if sentences(why) > 1:
-                warn.append(f"{w} has {sentences(why)} sentences; the limit is 1")
+                out.append(f"{w} has {sentences(why)} sentences; the limit is 1")
             if cites(why) > 1:
-                warn.append(f"{w} carries {cites(why)} citations; the limit is 1")
+                out.append(f"{w} carries {cites(why)} citations; the limit is 1")
         if r.get("role") == "classic" and r["question"]:
             block = [x for x in records if r["id"] in (x["cousin_of"], x["stop_of"])]
-            texts = [r["question"]] + [x["relation"] for x in block] + [x.get("why", "") for x in r["returns"] if isinstance(x, dict)]
+            texts = [x["relation"] for x in block] + [x.get("why", "") for x in r["returns"] if isinstance(x, dict)]
             lists = [x["personnel"] for x in [r] + block] + [(albums.get(x["album"]) or {}).get("personnel") or [] for x in [r] + block]
-            check_names(f"stop {r['id']}", texts, names(*lists), warn)
+            check_names(f"stop {r['id']}", texts, names(*lists), out)
 
 
 def check_eras(eras, out):
@@ -660,8 +659,7 @@ def check_landing(landing, albums, pairings, threads, out):
         out.append(f"landing: strip names missing note {s['album']}/{s['track']}/{s['note']}")
 
 
-def problems(unverified=None, warnings=None) -> list:
-    """The errors. `warnings`, when given, collects the copy rules that the content does not meet yet."""
+def problems(unverified=None) -> list:
     out = []
     albums = content.load_albums()
     concepts = content.load_yaml("concepts.yaml", []) or []
@@ -679,7 +677,7 @@ def problems(unverified=None, warnings=None) -> list:
     pages = {"stops": {r["id"] for r in records if r.get("role") == "classic"}, "threads": {t["id"] for t in threads},
              "album": set(albums), "concept": concept_ids}
     check_records(records, eras, albums, content.music_folders(), out, pairings, srcs, pages)
-    check_copy(albums, records, srcs, out, warnings if warnings is not None else [])
+    check_copy(albums, records, srcs, out)
     check_eras(eras, out)
     check_sources(srcs, out)
     check_literature(albums, srcs, concept_ids, durations, {e["id"] for e in eras}, out,
@@ -688,14 +686,10 @@ def problems(unverified=None, warnings=None) -> list:
 
 
 def main():
-    unverified, warnings = [], []
-    found = problems(unverified, warnings)
+    unverified = []
+    found = problems(unverified)
     for p in found:
         print(p)
-    if warnings:
-        print(f"{len(warnings)} warning(s): copy rules the content does not meet yet (they do not fail the check)")
-        for w in warnings:
-            print(f"  warning: {w}")
     if unverified:
         print(f"{len(unverified)} quote(s) not tested: no source text in data/sources/ on this machine", file=sys.stderr)
     if found:

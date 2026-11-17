@@ -373,8 +373,7 @@ def copy(clean):
 
 
 def copy_lines(clean):
-    warnings = []
-    return check.problems(None, warnings), warnings
+    return check.problems()
 
 
 def test_prose_words_and_sentences():
@@ -392,38 +391,25 @@ def test_people_keeps_persons_only():
     assert found == {"DeVeaux": {"Scott DeVeaux"}, "Giddins": {"Gary Giddins"}, "Holley": {"Eugene Holley"}, "Baraka": {"Amiri Baraka"}}
 
 
-def test_intro_tab_rules_are_errors_and_stop_rules_are_warnings(copy):
+def test_intro_tab_rules_and_stop_rules_are_errors(copy):
     long_intro = " ".join(["word"] * 131)
     edit(copy, "albums/alpha.yaml", "blurb: The first album.", f"blurb: The first album (Jost 1974).\nintro: {long_intro}")
     edit(copy, "records.yaml", "featured: side-one,", "featured: side-one, reception: 'One. Two. Three. Four. Five.', importance: 'One. Two. Three. Four.',\n"
          "   returns: [{id: delta, why: '" + " ".join(["w"] * 31) + ". Again (Jost 1974; Davis 1990).'}],")
-    errors, warnings = copy_lines(copy)
-    assert errors == [
+    assert copy_lines(copy) == [
         "album alpha: intro has 131 words; the limit is 130",
         "album alpha: the blurb carries a citation; cite the claim in the record's history",
         "record alpha: reception has 5 sentences; the limit is 4",
-    ]
-    assert warnings == [
         "record alpha: returns delta has 32 words; the limit is 30",
         "record alpha: returns delta has 2 sentences; the limit is 1",
         "record alpha: returns delta carries 2 citations; the limit is 1",
     ]
 
 
-def test_main_prints_warnings_and_stays_green(copy, capsys):
-    edit(copy, "records.yaml", "featured: side-one,", "featured: side-one, returns: [{id: delta, why: 'One. Two.'}],")
-    check.main()
-    out = capsys.readouterr().out
-    assert out.splitlines()[0].startswith("1 warning(s)")
-    assert "  warning: record alpha: returns delta has 2 sentences" in out
-    assert out.endswith("ok\n")
-
-
 def test_markers_note_and_duplicate_return_are_errors(copy):
     edit(copy, "albums/alpha.yaml", "blurb: The first album.", "blurb: The first album.\nintro: 'Listen. **About the markers:** they move.'")
     edit(copy, "records.yaml", "featured: side-one,", "featured: side-one, returns: [delta, {id: delta, why: Again.}],")
-    errors, _ = copy_lines(copy)
-    assert errors == [
+    assert copy_lines(copy) == [
         "album alpha: the intro carries the markers note; the app shows it (album-intro.ts)",
         "record alpha: returns names 'delta' twice",
     ]
@@ -449,15 +435,13 @@ def test_markers_note_and_duplicate_return_are_errors(copy):
 def test_names_on_the_intro_tab(copy, intro, expected):
     (copy / "content" / "sources.yaml").write_text(COPY_SOURCES + "- {id: may-2001, author: Chris May, title: A piece, year: 2001, kind: article}\n")
     edit(copy, "albums/alpha.yaml", "blurb: The first album.", f'blurb: The first album.\npersonnel: ["Miles Davis — trumpet"]\nintro: "{intro}"')
-    errors, warnings = copy_lines(copy)
-    assert errors == [f"album alpha (Intro tab): {e}" for e in expected]
-    assert warnings == []
+    assert copy_lines(copy) == [f"album alpha (Intro tab): {e}" for e in expected]
 
 
 def test_names_on_a_stop(copy):
     edit(copy, "records.yaml", "featured: side-one,", "featured: side-one, question: 'What does Jost hear?', personnel: ['Paul Chambers — bass'],\n"
          "   returns: [{id: delta, why: 'Chambers walks.'}],")
     edit(copy, "records.yaml", "cousin_of: alpha,", "cousin_of: alpha, relation: 'Ekkehard Jost and Paul Chambers come late.',")
-    errors, warnings = copy_lines(copy)
-    assert errors == []
-    assert warnings == ["stop alpha: 'Jost' comes before a full name (Ekkehard Jost)"]
+    assert copy_lines(copy) == []  # the question is a headline: the name test skips it
+    edit(copy, "records.yaml", "relation: 'Ekkehard Jost and", "relation: 'Jost and")
+    assert copy_lines(copy) == ["stop alpha: 'Jost' comes before a full name (Ekkehard Jost)"]

@@ -305,10 +305,10 @@ The app shows the bundle's WebP copies of the cache (Content bundle, above): `sh
 - a `reception` or `importance` over four sentences;
 - on an Intro tab (blurb, intro, history, reception, importance): a surname whose first use in prose lacks a given name. The check knows the surnames of the page's players and of the authors in `content/sources.yaml`. A known full name passes, and so does any given name or initial before the surname. A word that opens a sentence is not a given name. A track title of the page in curly quotes is not prose.
 
-The stop rules are warnings. The check prints the count, then one `warning:` line each, and still prints `ok` and exits 0. `problems(unverified, warnings)` fills the list; the build ignores it. The warnings are:
+The stop rules are errors too (trane-a80). The check has no warnings. The stop rules are:
 
 - a `returns` line over 30 words, over one sentence, or with more than one citation;
-- in a stop block (question, relations, `returns` lines): a surname whose first use in prose lacks a given name.
+- in a stop block (relations, then `returns` lines; the `question` is a headline and is not tested): a surname whose first use in prose lacks a given name.
 
 A quote whose source text is not in `data/sources/` on this machine, or is thin, is not tested. `trane.check` then says how many quotes it skipped, on stderr, and still prints `ok`.
 
