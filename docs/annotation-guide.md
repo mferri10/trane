@@ -52,12 +52,34 @@ Every claim about the sound cites the evidence it rests on (pedagogy 7). An unve
 The stop-writer fills the record fields of `docs/ux-map.md`. The template is the *Saxophone Colossus* stop in `content/records.yaml` (trane-a18).
 
 - `question` opens the stop. It is the question of the stop's pairing. One sentence, at most 20 words. A real question with no answer in it.
-- `history`, `reception`, `importance`: one paragraph, two sentences, two sentences. Every sentence that claims a fact carries an author-date citation.
+- `history` ("The record") carries the story: the session, the people, the release. One paragraph, at most 120 words. Every sentence that claims a fact carries an author-date citation.
+- `reception` ("At the time") and `importance` ("Why it matters"): three or four short sentences each, four at most. One critic per sentence. Each sentence carries its citation.
 - `relation` sits on the cousin, and on any record with `stop_of`. How the records answer the same question differently. The later record is not the goal of the earlier one.
-  - On the cousin it is "The two tracks" (trane-a74): plain, didactic prose with no fixed length, about 300 words today. It makes four moves, each in its own paragraph. It says what the stop asks. It says what to hear in clip A, then in clip B, with a time link on each moment it names. It says what the pair shows, and points across to a thread, an earlier stop or a later one (`#/threads/<id>`, `#/stops/<id>`). Few quotes, more connecting prose. Every quote is verbatim from an excerpt in `content/literature/`.
+  - On the cousin it is "The two tracks" (trane-a74): plain, didactic prose with no fixed length, about 300 words today. It makes four moves, each in its own paragraph. It says what the stop asks, in new words: the first paragraph does not repeat the `question`. No sentence states the charter ("complete on its own terms"); the pair shows it. One image for each stop, not one for each paragraph. It says what to hear in clip A, then in clip B, with a time link on each moment it names. It says what the pair shows, and points across to a thread, an earlier stop or a later one (`#/threads/<id>`, `#/stops/<id>`). Few quotes, more connecting prose. Every quote is verbatim from an excerpt in `content/literature/`.
   - On a `stop_of` record it is the line on the small "Another answer" card: one paragraph, about 60 words of prose (trane-a74). What this record does with the question, one or two time links to hear it, and a link to a thread it sits on. At most 120 words.
-- `essay`, `canon`, `returns`, `links`: see `/harvest-literature` (essay mode) and `docs/ux-map.md`.
+- `returns` ("Heard before"): one sentence for each earlier stop, 30 words at most, one citation at most. A stop appears once in the list.
+- `essay`, `canon`, `links`: see `/harvest-literature` (essay mode) and `docs/ux-map.md`.
 - A direct quote in a stop field is also an excerpt in the album's literature file, so `trane.sources verify` tests it.
+
+## The album texts
+
+The album YAML carries two texts. Both show on the album page's Intro tab, above the record's `history`, `reception` and `importance`.
+
+- `blurb`: one or two sentences, no citation. A claim in the blurb comes back, cited, in the record's `history`.
+- `intro`: about 100 words, 130 at most. It says what this page holds. It ends on one thing to listen for. It does not tell the session story: `history` does.
+- The intro says nothing about the markers. The app shows one fixed line about them on every Intro tab (`album-intro.ts`).
+
+## The copy rules
+
+These rules bind every album text and every stop text (trane-a78). A page is one album's Intro tab, or one stop block.
+
+- **Names.** On each page, the first mention of a person in prose is the full name plus a role: "the critic Ekkehard Jost", "the producer Bob Thiele". Later mentions use the surname. A player in the page's personnel list needs the full name only. A name inside a citation does not count as a mention.
+- **Terms.** A term that a concept card or a `tier: term` entry defines is explained or linked at its first use on the page.
+- **No storage or app talk.** The copy never says "the folder", "the files", "on hand" or "the app". It talks about the music.
+- **Dates.** Day, month, year, with no comma: "9 December 1964". A month and a year: "December 1964".
+- **Titles.** An album title is in italics: `*A Love Supreme*`. A track title is in curly double quotes: “Acknowledgement”. A citation keeps its author-date form.
+
+`trane.check` tests what a program can test: the intro length, the markers note, a citation in a blurb, the sentence count of `reception` and `importance`, the length, sentence count, citation count and duplicates of `returns`, and the given name at the first use of a surname. It knows the surnames of the page's players and of the authors in `content/sources.yaml`. It cannot test the role, the terms, the dates or the titles: the writer does. A rule that the content of 17 November 2026 does not meet prints as a warning and does not fail the check.
 
 ## "Listen first"
 

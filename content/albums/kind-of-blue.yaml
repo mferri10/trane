@@ -29,9 +29,6 @@ intro: |
   and "All Blues", a blues in 6/8 (Evans 1959).
 
   On older pressings the first three tracks play slightly sharp: one tape machine ran about 1.25% slow (Stanfield 2025).
-
-  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
-  any that are off.
 tracks:
   - title: "So What"
     id: "so-what"

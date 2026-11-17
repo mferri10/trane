@@ -3,6 +3,8 @@
 // "Why it matters" (`importance`), "Find more" (`links`) and the sources. "Also hear" is gone (op2) and the stop's
 // essay stays out (Marco: repetition). An album can be the cousin of one stop and the answer to another: these are
 // the record's own fields (`about`, from `record/<id>.json`), never a stop's. An empty field hides its section.
+// One fixed line about the markers follows the personnel, the same for every album (trane-a78): the text lives here,
+// not in the album YAML, and `trane.check` refuses it in an `intro`.
 // It ends with the track list (pre-brief q2 A): each line plays or pauses its track where it was left, and its title
 // opens the track's tab.
 
@@ -13,6 +15,9 @@ import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
 import type { Album, Track } from '../core/types';
 
+/** The markers note: one line, every album (trane-a78). */
+export const MARKERS_NOTE = 'The marker timings come from audio analysis, not from an ear. Use Edit to nudge any that are off.';
+
 @Component({
   selector: 'app-album-intro',
   imports: [FmtPipe, IconComponent, InlinePipe, MdComponent],
@@ -20,6 +25,7 @@ import type { Album, Track } from '../core/types';
     @if (a.blurb) {<p class="blurb">{{ a.blurb }}</p>}
     @if (a.intro) {<app-md class="intro" [text]="a.intro"/>}
     @if (a.personnel?.length) {<ul class="personnel">@for (p of a.personnel; track $index) {<li>{{ p }}</li>}</ul>}
+    @if (a.tracks.length) {<p class="markers muted">{{ markers }}</p>}
     @if (a.about; as r) {
       @if (r.history) {<h4 class="caps">The record</h4><app-md class="history" [text]="r.history"/>}
       @if (r.reception) {<h4 class="caps">At the time</h4><app-md class="reception" [text]="r.reception"/>}
@@ -53,6 +59,7 @@ import type { Album, Track } from '../core/types';
     :host { display: grid; gap: 12px; max-width: 66ch; }
     .blurb { font-style: italic; font-size: 19px; margin: 0; }
     .personnel { margin: 0; }
+    .markers { margin: 0; font-size: 14px; }
     h4 { font: 500 12px "Oswald", sans-serif; letter-spacing: .14em; color: var(--accent); margin: 18px 0 -4px; }
     .more, .refs { margin-top: 18px; }
     .more summary, .refs summary { cursor: pointer; font: 600 14px "Oswald", sans-serif; letter-spacing: .16em; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 6px; }
@@ -74,6 +81,7 @@ import type { Album, Track } from '../core/types';
 export class AlbumIntroComponent {
   readonly player = inject(PlayerService);
   readonly key = key;
+  readonly markers = MARKERS_NOTE;
   readonly a = input.required<Album>();
   /** A track's title: the page opens its tab (a replaced entry, as the strip does). */
   readonly open = output<string>();

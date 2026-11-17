@@ -19,10 +19,6 @@ intro: |
   optional. That's Ornette's move, three years later. Listen here for the moment the form
   stops being a cage and becomes a choice.
 
-  **About the markers:** the timings were placed from audio analysis (texture, beat
-  tracking, chorus boundaries), not by ear. Most should be within a few seconds. Use
-  **Edit** to nudge any that are off.
-
 tracks:
   - title: St. Thomas
     file: "01 st. thomas.mp3"

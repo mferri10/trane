@@ -29,9 +29,6 @@ intro: |
   Most tracks are swing and hard-bop charts with tenor solos by John Gilmore (Evensmo 2026, p. 6).
   "Ancient Aiethopia" is the exception: a single chord over bass, tom-toms and timpani, flutes improvising together,
   and voices (Szwed 1997, p. 169).
-
-  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
-  any that are off.
 tracks:
   - title: "Enlightenment"
     id: "enlightenment"

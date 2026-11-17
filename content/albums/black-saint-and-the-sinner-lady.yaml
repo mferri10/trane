@@ -29,9 +29,6 @@ intro: |
   
   The files hold four tracks. The last carries Modes D, E and F in one piece; Bayley writes that without a score
   it is hard to tell where the second and third begin (Bayley 2016, p. 291).
-  
-  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
-  any that are off.
 tracks:
   - title: "Track A – Solo Dancer"
     id: "solo-dancer"

@@ -29,9 +29,6 @@ intro: |
 
   "Naima" goes the other way: slow, over a held bass note, E-flat under the A sections and B-flat under the bridge
   (Hentoff 1960).
-
-  **About the markers:** the timings come from audio analysis, not from an ear. Use **Edit** to nudge
-  any that are off.
 tracks:
   - title: "Giant Steps"
     id: "giant-steps"

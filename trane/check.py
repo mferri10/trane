@@ -1,6 +1,7 @@
 """Validate the content against itself and the music library.
 
-Run via `uv run python -m trane.check`. Prints one line per problem and exits 1 if there is any.
+Run via `uv run python -m trane.check`. Prints one line per problem and exits 1 if there is any. A warning (a copy rule that the present content does
+not meet yet) prints apart and does not fail the run.
 """
 
 import json
@@ -19,6 +20,12 @@ SOURCES = ("analysis", "dataset", "literature")
 ANCHOR_BY = ("dataset", "chart", "downbeat", "repeat")
 QUOTE_WORDS = 80
 LANDING_WORDS = 120
+# The copy rules (docs/annotation-guide.md, "The stop texts"; trane-a78).
+INTRO_WORDS = 130
+SHORT_FIELDS = ("reception", "importance")
+SHORT_SENTENCES = 4
+RETURN_WORDS = 30
+MARKERS_NOTE = "About the markers"
 # A time link in a text: [label](#/album/<album>/<track>?t=<seconds>). See docs/architecture.md.
 TIME_LINK = re.compile(r"\]\(#/album/([\w-]+)/([\w-]+)\?t=([\d.]+)\)")
 # A page link in a text: [label](#/stops/<id>), #/threads/<id>, #/album/<id> or #/concept/<id> (trane-a74).
@@ -340,6 +347,134 @@ def check_records(records, eras, albums, folders, out, pairings=(), srcs=None, p
             out.append(f"records: folder {f!r} matches {', '.join(hits)}")
 
 
+# --- The copy rules (docs/annotation-guide.md, "The stop texts"; trane-a78) ---------------------------------------
+# A rule that the content of 17 November 2026 fails is a warning: `warn`, printed apart, exit 0. The rewrite actions
+# (trane-a79, trane-a80) move each one to `out` when the content passes it.
+
+LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+# A full stop that ends no sentence: a title, or an initial ("J. J. Johnson").
+ABBREV = re.compile(r"(?:\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|No|vs|ca|c|a\.m|p\.m)|\b[A-Z])\.$")
+SENTENCE_END = re.compile(r"[.!?][\"”’)]*\s+(?=[\"“‘(\[]?[A-Z0-9])")
+NAME_PART = re.compile(r"^[A-Z][\w'’.-]*$")
+NAME_SPLIT = re.compile(r"\s*(?:,|;|&|/|\band\b|\bwith\b)\s*")
+# A source "author" with one of these words is a body, not a person: "KUVO Jazz", "Craft Recordings".
+BODY_WORDS = {"The", "You", "Jazz", "Music", "Records", "Recordings", "Society", "Arts", "Media", "Press", "Library",
+              "Museum", "Foundation", "University", "Magazine", "Radio", "Bros.", "Archive", "Archives", "Project",
+              "Institute", "Center", "Centre", "Piano", "Beat", "Times", "Review", "Staff", "Editors"}
+
+
+# One author-date citation inside brackets, read more loosely than `content.cited`, which misses two authors
+# joined by "and": "DeVeaux and Giddins 2009, p. 230".
+CITE_LOOSE = re.compile(r"^([A-Z][\w'’.-]*)\b[^()]*?(?<![\w-])(?:\d{4}\b|n\.d\.)")
+
+
+def cites(text: str) -> int:
+    """How many author-date citations a text carries. A month before a year is a date: "(December 1955)"."""
+    parts = [p.strip() for g in content.CITE_GROUP.findall(text or "") for p in g.split(";")]
+    hits = [CITE_LOOSE.match(p) for p in parts]
+    return sum(1 for m in hits if m and m.group(1) not in content.MONTHS and not m.group(1)[:1].isdigit())
+
+
+def prose(text: str) -> str:
+    """A text as the reader reads it: link labels without targets, no author-date citation, no emphasis marks."""
+    text = LINK.sub(r"\1", text or "")
+    text = content.CITE_GROUP.sub(lambda m: "" if cites(m.group(0)) else m.group(0), text)
+    return re.sub(r"\s+", " ", text.replace("*", "")).strip()
+
+
+def words(text: str) -> int:
+    return len(re.findall(r"\w[\w'’-]*", prose(text)))
+
+
+def sentences(text: str) -> int:
+    text = re.sub(r"\s+([.,;:!?])", r"\1", prose(text))
+    if not text:
+        return 0
+    n, last = 1, 0
+    for m in SENTENCE_END.finditer(text):
+        if not ABBREV.search(text[last:m.start() + 1]):
+            n += 1
+        last = m.end()
+    return n
+
+
+def people(names) -> dict:
+    """Surname -> the full names that end with it. A name needs a given name and capitals throughout."""
+    out = {}
+    for raw in names:
+        raw = re.sub(r"\s*\(.*?\)", "", raw or "")
+        for name in NAME_SPLIT.split(raw):
+            parts = re.sub(r",?\s+(?:Jr|Sr)\.?$", "", name.strip()).split()
+            if len(parts) < 2 or not all(NAME_PART.match(x) for x in (parts[0], parts[-1])) or BODY_WORDS & set(parts):
+                continue
+            out.setdefault(parts[-1], set()).add(" ".join(parts))
+    return out
+
+
+def check_names(where: str, texts: list, names: dict, out: list) -> None:
+    """The first use of a surname on a page comes with its given name. The role is the writer's to check.
+
+    Two people can share a surname (Miles and Richard Davis): the first use must be one of the full names.
+    The test is a net, not a proof: it knows the page's players and the authors in sources.yaml, nobody else.
+    """
+    text = "\n".join(prose(t) for t in texts if t)
+    for surname, full in sorted(names.items()):
+        # Not a person: a word of a title ("West End Blues", "Coltrane Plays the Blues") or a month ("26 May", "May 1956").
+        m = re.search(rf"(?<![\w-])(?<!\d ){re.escape(surname)}(?![\w-])(?! [A-Z\d])", text)
+        if m and not any(text[:m.end()].endswith(f) for f in full):
+            out.append(f"{where}: {surname!r} comes before a full name ({', '.join(sorted(full))})")
+
+
+def _player(line: str) -> str:
+    return re.split(r"\s+[—–-]\s+|:", line, maxsplit=1)[0]
+
+
+def check_copy(albums, records, srcs, out, warn):
+    authors = people(s["author"] for s in srcs.values())
+    by_album = {r["album"]: r for r in records if r["album"]}
+
+    def names(*lists):
+        found = {k: set(v) for k, v in authors.items()}
+        for k, v in people(_player(p) for lst in lists for p in lst if isinstance(p, str)).items():
+            found.setdefault(k, set()).update(v)
+        return found
+
+    for a in albums.values():
+        where = f"album {a['id']}"
+        intro, blurb = a.get("intro") or "", a.get("blurb") or ""
+        if MARKERS_NOTE in intro:
+            out.append(f"{where}: the intro carries the markers note; the app shows it (album-intro.ts)")
+        if words(intro) > INTRO_WORDS:
+            warn.append(f"{where}: intro has {words(intro)} words; the limit is {INTRO_WORDS}")
+        if cites(blurb):
+            warn.append(f"{where}: the blurb carries a citation; cite the claim in the record's history")
+        r = by_album.get(a["id"]) or {}
+        page = [blurb, intro] + [r.get(k, "") for k in ("history",) + SHORT_FIELDS]
+        check_names(f"{where} (Intro tab)", page, names(a.get("personnel") or [], r.get("personnel") or []), warn)
+    for r in records:
+        where = f"record {r['id']}"
+        for k in SHORT_FIELDS:
+            if sentences(r[k]) > SHORT_SENTENCES:
+                warn.append(f"{where}: {k} has {sentences(r[k])} sentences; the limit is {SHORT_SENTENCES}")
+        ids = [x["id"] if isinstance(x, dict) else x for x in r["returns"]]
+        for d in _dupes(ids):
+            out.append(f"{where}: returns names {d!r} twice")
+        for x in r["returns"]:
+            why = x.get("why", "") if isinstance(x, dict) else ""
+            w = f"{where}: returns {x['id'] if isinstance(x, dict) else x}"
+            if words(why) > RETURN_WORDS:
+                warn.append(f"{w} has {words(why)} words; the limit is {RETURN_WORDS}")
+            if sentences(why) > 1:
+                warn.append(f"{w} has {sentences(why)} sentences; the limit is 1")
+            if cites(why) > 1:
+                warn.append(f"{w} carries {cites(why)} citations; the limit is 1")
+        if r.get("role") == "classic" and r["question"]:
+            block = [x for x in records if r["id"] in (x["cousin_of"], x["stop_of"])]
+            texts = [r["question"]] + [x["relation"] for x in block] + [x.get("why", "") for x in r["returns"] if isinstance(x, dict)]
+            lists = [x["personnel"] for x in [r] + block] + [(albums.get(x["album"]) or {}).get("personnel") or [] for x in [r] + block]
+            check_names(f"stop {r['id']}", texts, names(*lists), warn)
+
+
 def check_eras(eras, out):
     for d in _dupes(e["id"] for e in eras):
         out.append(f"eras: duplicate id {d!r}")
@@ -496,7 +631,8 @@ def check_landing(landing, albums, pairings, threads, out):
         out.append(f"landing: strip names missing note {s['album']}/{s['track']}/{s['note']}")
 
 
-def problems(unverified=None) -> list:
+def problems(unverified=None, warnings=None) -> list:
+    """The errors. `warnings`, when given, collects the copy rules that the content does not meet yet."""
     out = []
     albums = content.load_albums()
     concepts = content.load_yaml("concepts.yaml", []) or []
@@ -514,6 +650,7 @@ def problems(unverified=None) -> list:
     pages = {"stops": {r["id"] for r in records if r.get("role") == "classic"}, "threads": {t["id"] for t in threads},
              "album": set(albums), "concept": concept_ids}
     check_records(records, eras, albums, content.music_folders(), out, pairings, srcs, pages)
+    check_copy(albums, records, srcs, out, warnings if warnings is not None else [])
     check_eras(eras, out)
     check_sources(srcs, out)
     check_literature(albums, srcs, concept_ids, durations, {e["id"] for e in eras}, out,
@@ -522,10 +659,14 @@ def problems(unverified=None) -> list:
 
 
 def main():
-    unverified = []
-    found = problems(unverified)
+    unverified, warnings = [], []
+    found = problems(unverified, warnings)
     for p in found:
         print(p)
+    if warnings:
+        print(f"{len(warnings)} warning(s): copy rules the content does not meet yet (they do not fail the check)")
+        for w in warnings:
+            print(f"  warning: {w}")
     if unverified:
         print(f"{len(unverified)} quote(s) not tested: no source text in data/sources/ on this machine", file=sys.stderr)
     if found:

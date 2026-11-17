@@ -66,7 +66,7 @@ On a desktop the classic and the cousin are two columns. On a phone they stack i
 |---|---|---|
 | Head | The tab bar, Albums lit; "← <previous album>" and "<next album> →" in the Albums tab's order, none at either end; on a phone a horizontal swipe on the head does the same (60 px across at least, twice as far across as down); "← The stop · <stop>" back to the record's block; the cover, the artist and year, the title, `recorded`, the user's "Listened" toggle for the album (trane-a76); the page-wide switches: Listen blind, Click on beats, Edit | Built (trane-a64; previous, next and the swipe trane-a71; the blurb, the intro and the personnel moved to the Intro tab in trane-a72) |
 | The tab strip | Intro, then one tab per track: the number and the title (cut with an ellipsis). The open tab is lit; the tab of the track the player holds carries a play mark. It sticks under the player bar (and under the rail line on a narrow window). On a phone it scrolls sideways and keeps the open tab in view. The left and right arrow keys step one tab | Built (trane-a72) |
-| Intro tab | The `blurb` as a lede; the album `intro` whole; the personnel; then the record's own story: its history ("The record"), "At the time" (`reception`), "Why it matters" (`importance`), "Find more" (its links, folded) and the sources its texts cite (folded); last, the tracks (pre-brief q2 A): one line each, a play button that plays or pauses the track from where it was left, the number, the title (a tap opens its tab), the length. These are the record's fields, never a stop's: an album can be the cousin of one stop and the answer to another. "Also hear" is not here (op2), nor the stop's essay ("What was written": Marco calls it repetition). An empty field hides its section | Built (trane-a72) |
+| Intro tab | The `blurb` as a lede (one or two sentences, no citation); the album `intro` whole (about 100 words, 130 at most: what the page holds and one thing to listen for); one fixed line about the markers, the same for every album, from the app and not from the content (trane-a78); the personnel; then the record's own story: its history ("The record"), "At the time" (`reception`), "Why it matters" (`importance`), "Find more" (its links, folded) and the sources its texts cite (folded); last, the tracks (pre-brief q2 A): one line each, a play button that plays or pauses the track from where it was left, the number, the title (a tap opens its tab), the length. These are the record's fields, never a stop's: an album can be the cousin of one stop and the answer to another. "Also hear" is not here (op2), nor the stop's essay ("What was written": Marco calls it repetition). An empty field hides its section | Built (trane-a72; the markers line trane-a78) |
 | A track tab | One track whole (op3: "there are no more individual track pages"). The number and title, the section now playing; the listening strip (waveform, lanes, note marks, tempo), the note roll with the motif line, the transport (previous and next track, previous and next note, play); the form panel with its grid; the note now with what was written under it; the listening notes, a tap plays from each; in Edit, the nudges and the sections. The strip, the roll and the grid load when the tab opens; the next tab's load ahead. A track with no analysis says so. A neighbour's track button opens its tab; while the track plays it moves the player on | Built (trane-a64; a tab in trane-a72) |
 | VERBATIM | A band stuck to the bottom of the page: what was written about the record, one card at a time (two from 900 px of window width). A card: the quote (four lines at most), the short citation, "more →", the track and a play button at the time when it has one. The card swaps every 12 s. While a track of the album plays, its excerpts come first, from the playhead on, then the album's general ones, then the rest (op5 A); "<track> first" says so. Prev, hold and next step by hand; the band folds to its label line (kept in the browser). A tap on a card opens its `excerpt` pane; the belt holds while that pane is open and while the pointer is over the band. Reduced motion: a plain swap. Only the cards in view are rendered | Built (trane-a64) |
 
@@ -153,18 +153,20 @@ One entry per record. The classic carries the stop-level fields. Every text fiel
 |---|---|---|---|
 | `question` | classic | The question the stop opens with. From the stop's pairing (1, 2) | One sentence, 20 words |
 | `pairing` | classic | The pairing whose two clips layer 0 plays (2) | A pairing id |
-| `history` | each record | Who made it, where, when, under what conditions | One paragraph, 120 words |
+| `history` | each record | The story: who made it, where, when, under what conditions, and the release. The album `intro` does not repeat it | One paragraph, 120 words |
 | `personnel` | each record | Who played, on what | List, from the session data |
-| `reception` | each record | What critics and players said at the time. Cited | Two sentences |
-| `importance` | each record | Why it matters, in its own terms (10). Cited | Two sentences |
+| `reception` | each record | What critics and players said at the time. Cited | Three or four short sentences, one critic each |
+| `importance` | each record | Why it matters, in its own terms (10). Cited | Three or four short sentences, one critic each |
 | `featured` | each record | The one track the stop plays in full | A track id |
 | `cousin_of` | avant | The classic it pairs with | A record id |
 | `relation` | avant, `stop_of` | How the records answer the same question differently (10) | On the cousin: four paragraphs, no fixed length (trane-a74). On `stop_of`: one paragraph, about 60 words, a time link and a thread link (trane-a74), 120 at most |
 | `stop_of` | also | The classic whose stop this record joins as a further card | A record id |
 | `essay` | classic | What the literature says about both records, and where each sits in the history. Cited. Not shown since trane-a73 | 800 words |
 | `canon` | classic | Why this stop is here and what it leaves out (9) | Two sentences |
-| `returns` | classic | Earlier stops where this stop's concepts first appeared, each with one line (4) | List of stop ids |
+| `returns` | classic | Earlier stops where this stop's concepts first appeared, each with one line (4) | List of `{id, why}`; each stop once; `why` is one sentence, 30 words and one citation at most |
 | `links` | each record | Links out, each with a label and a kind (8) | List |
+
+The copy rules for these fields (names, terms, dates, titles, no storage talk) are in `docs/annotation-guide.md`, "The copy rules".
 
 No field holds a score, a quiz or a task for the listener (5, 11).
 
