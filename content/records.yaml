@@ -2706,3 +2706,164 @@
     - {label: "Tone Glow 141: the group interview (2024)", url: "https://toneglow.substack.com/p/tone-glow-141-ahmed", kind: "interview"}
   relation: |
     With Ahmed the piano often fills the room instead of leaving it. The quartet plays no full themes and no rotating solos (Sharpe 2026; Martinotti 2026). On “Friday Thirteenth” Pat Thomas [repeats the tune's first phrase](#/album/ahmed-play-monk/friday-thirteenth?t=214.5) against Joel Grip's bowed bass (Rosenstein 2026). When the piano does drop out, [for over two minutes of “'Round Midnight”](#/album/ahmed-play-monk/round-midnight?t=1182), alto, bass and drums carry the vamp alone. This record is on the thread [When the piano stops](#/threads/the-piano-lays-out) as well.
+
+- id: pastoral-composure
+  title: Pastoral Composure
+  artist: Matthew Shipp
+  year: 2000
+  role: also
+  album: pastoral-composure
+  featured: gesture
+  match:
+  - shipp
+  - pastoral composure
+  stop_of: never-no-lament
+  why: A New York quartet holds one piano figure under a march, 60 years after “Ko-Ko”.
+  history: >-
+    In 1999 Matthew Shipp announced that he would stop recording, then became producer and artistic director of the Blue Series,
+    a new jazz imprint of the Thirsty Ear label (Nicholson 2003). The label asked him to start the series himself, and he
+    took the chance to record with the trumpeter Roy Campbell (Hart 2020). With William Parker on bass and Gerald Cleaver
+    on drums, the quartet recorded on 6 January 2000 at Seltzer Sound in New York (Layne, n.d.). Shipp told the critic Phil
+    Freeman it would be his last record as a leader (Freeman 2010). He wrote seven of the nine pieces, “Gesture” as a teenager
+    (LeMay 2000; Freeman 2021). He had worked “Frère Jacques” into his solos at concerts of the saxophonist David S. Ware
+    (Jung 2000). Duke Ellington's “Prelude to a Kiss” he plays alone (Murph 2000). In May 1999 he had placed himself in “the
+    Duke Ellington pyramid of piano playing”, and credited Ellington, not the pianist Thelonious Monk, with the percussive
+    piano style; the interviewer, Dave Reitzes, named “Ko-Ko” as an example (Reitzes 1999). Thirsty Ear released the record
+    on 18 April 2000 (Layne, n.d.; Jung 2000).
+  personnel:
+  - Matthew Shipp — piano (not on Inner Order)
+  - >-
+    Roy Campbell — trumpet, pocket trumpet, flugelhorn (not on Prelude to a Kiss, Merge or XTU)
+  - William Parker — bass (not on Prelude to a Kiss or XTU)
+  - Gerald Cleaver — drums (not on Prelude to a Kiss, Inner Order or XTU)
+  reception: >-
+    The critic Phil Freeman heard perhaps the most straight-ahead record of Shipp's career, and called it a masterwork (Freeman
+    2000). The JazzTimes critic John Murph was struck by how naturally “in” some of it is, and wondered whether Shipp had
+    made it, as the saxophonist Anthony Braxton made *In the Tradition* in 1974, to quiet the naysayers of ecstatic jazz (Murph
+    2000). For the Pitchfork critic Matt LeMay it played out “like a well-written history of jazz”, with traces of everyone
+    from Duke Ellington to the saxophonist Peter Brötzmann (LeMay 2000). A staff review in All About Jazz ranked it among
+    the most significant works in the history of free jazz (AAJ Staff 2000).
+  importance: >-
+    The historian Ted Gioia lists Shipp's solo “Prelude to a Kiss” among the recommended versions of the ballad, in a list
+    that opens with Ellington's own of 1938 (Gioia 2012, p. 342). In 2010 the critic David R. Adler noted that Shipp's solo
+    album *4D* returns to “Frère Jacques” and “Prelude to a Kiss”, both heard back in 2000 on this record (Adler 2010). For
+    the critic Nate Chinen the record kicked off the Blue Series “in full stride” (Chinen 2018). Writing after Campbell's
+    death, the critic Sean Murphy called him “the engine” of the record (Murphy 2014).
+  links:
+  - label: 'Discogs: the Thirsty Ear CD (THI 57084.2)'
+    url: https://www.discogs.com/release/428387-Matthew-Shipp-Quartet-Pastoral-Composure
+    kind: discography
+  - label: Joslyn Layne, AllMusic (review and album data)
+    url: https://www.allmusic.com/album/pastoral-composure-mw0000606455
+    kind: review
+  - label: Matt LeMay, Pitchfork (18 April 2000)
+    url: https://pitchfork.com/reviews/albums/7115-pastoral-composure/
+    kind: review
+  - label: John Murph, JazzTimes (June 2000)
+    url: https://www.jazztimes.com/reviews/albums/matthew-shipp-quartet-pastoral-composure/
+    kind: review
+  - label: Phil Freeman, Culture Vulture (2000)
+    url: https://culturevulture.net/books-cds/matthew-shipp-quartet-pastoral-composure/
+    kind: review
+  - label: 'Derek Taylor, One Final Note (June 2000): track by track'
+    url: https://www.onefinalnote.com/reviews/s/shipp-matthew/pastoral-composure.html
+    kind: review
+  - label: Fred Jung, A Fireside Chat with Matthew Shipp (Jazz Weekly, 2000)
+    url: https://www.jazzweekly.com/interviews/shipp.htm
+    kind: interview
+  - label: Dave Reitzes, Matthew Shipp interview (Perfect Sound Forever, May 1999)
+    url: https://www.furious.com/perfect/matthewshipp.html
+    kind: interview
+  - label: Phil Freeman, New Orbit @ 20 (Burning Ambulance, 2021)
+    url: https://burningambulance.com/2021/02/02/new-orbit-20/
+    kind: essay
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/Pastoral_Composure
+    kind: reference
+  relation: >-
+    On “Gesture” a drum comes first again, Gerald Cleaver's snare alone (Layne, n.d.). Then Matthew Shipp's piano [sets one
+    short figure](#/album/pastoral-composure/gesture?t=13.0). When Roy Campbell's horn takes the theme, the figure stays put:
+    the critic Phil Freeman hears a “repetitive, pulsing foundation” under the horn's long lines (Freeman 2000). The ground
+    moves once, late, when [Shipp changes the figure](#/album/pastoral-composure/gesture?t=322.0) and bass and drums mostly
+    drop away. The record is on the thread [The vamp](#/threads/the-vamp).
+
+- id: new-orbit
+  title: New Orbit
+  artist: Matthew Shipp
+  year: 2000
+  role: also
+  album: new-orbit
+  featured: new-orbit
+  match:
+  - shipp
+  - new orbit
+  stop_of: kind-of-blue
+  why: A New York quartet circles one piano theme, 41 years after *Kind of Blue*.
+  history: >-
+    Matthew Shipp's quartet recorded *New Orbit* on 14 September 2000 at Seltzer Sound in New York, and Thirsty Ear released
+    it on 16 January 2001 (Edelstein 2001). In 1999 Shipp had announced that he would stop recording, then became artistic director
+    of the label's new jazz imprint, the Blue Series (Nicholson 2003). The series opened in 2000 with his own *Pastoral Composure*
+    (Nicholson 2003). *New Orbit* kept that record's rhythm section, William Parker and Gerald Cleaver, and Wadada Leo Smith
+    took the place of the trumpeter Roy Campbell (Chinen 2018). Shipp came to the studio with one motif, and most of the music
+    was improvised on the spot (Shatz 2001). The motif runs through four of the ten tracks, the title track, “Orbit 2”, “Orbit
+    3” and “Orbit 4”, which the critic Paula Edelstein counts as a four-part suite (Edelstein 2001). The full quartet plays
+    on only four tracks (Shatz 2001). Shipp called the record “the album I've always wanted to make” (Taylor 2001).
+  personnel:
+  - Matthew Shipp — piano (not on Orbit 3, U Feature or Paradox Y)
+  - Wadada Leo Smith — trumpet (not on Paradox X, Orbit 2, Orbit 3 or Orbit 4)
+  - William Parker — bass (not on Paradox X or Orbit 2)
+  - Gerald Cleaver — drums (not on Orbit 2, Orbit 3, Paradox Y or Orbit 4)
+  reception: >-
+    In The New York Times the critic Adam Shatz heard “a work of ear-cleansing simplicity” (Shatz 2001). The critic Gary Giddins
+    put it fifth on his list of the year in the Village Voice and called it “a major breakthrough for him as a composer” (Giddins
+    2001). For the Pitchfork critic Matt LeMay, many of the album's high points came from Smith's trumpet (LeMay 2001). The
+    critic Mark Corroto heard Shipp's concept as meditative, built on a title theme he reworks four times (Corroto 2001).
+  importance: >-
+    The critic Nate Chinen put *New Orbit* on his list of the essential albums of the twenty-first century so far (Chinen
+    2018). In 2010 the critic David R. Adler called it “one of the most ravishing albums of the last 10 years” and heard in
+    its returning Orbit theme a thematic coherence that avant-garde jazz does not always have (Adler 2010). Twenty years on,
+    the critic Phil Freeman heard the studio used as an instrument: heavy reverb and almost no “room sound” make the music
+    dreamlike (Freeman 2021). The critic Adam Shatz heard Shipp's improvising as circular rather than linear, with “a rapt
+    sense of time-in-suspension” in place of the forward motion of swing (Shatz 2001).
+  links:
+  - label: >-
+      Adam Shatz, Returning From a Self-Imposed Exile (of Sorts) (The New York Times, 18 February 2001)
+    url: >-
+      https://www.nytimes.com/2001/02/18/arts/music-returning-from-a-self-imposed-exile-of-sorts.html
+    kind: review
+  - label: Phil Freeman, New Orbit @ 20 (Burning Ambulance, 2021)
+    url: https://burningambulance.com/2021/02/02/new-orbit-20/
+    kind: essay
+  - label: Nate Chinen, New Orbit among the 129 essential albums (Playing Changes, 2018)
+    url: https://www.playingchangesbook.com/essentialalbums/2018/5/28/matthew-shipp-new-orbit-2001
+    kind: essay
+  - label: Derek Taylor's review (One Final Note, 2001)
+    url: https://www.onefinalnote.com/reviews/s/shipp-matthew/new-orbit.html
+    kind: review
+  - label: Todd S. Jenkins, track by track (All About Jazz, 2001)
+    url: >-
+      https://www.allaboutjazz.com/matthew-shipps-new-orbit-matthew-shipp-thirsty-ear-recordings-review-by-todd-s-jenkins
+    kind: review
+  - label: Matt LeMay's review (Pitchfork, 2001)
+    url: https://pitchfork.com/reviews/albums/7117-new-orbit/
+    kind: review
+  - label: 'Gary Giddins, Signposts of Posthistory: his list for 2000 (The Village Voice, 2001)'
+    url: https://www.villagevoice.com/signposts-of-posthistory/
+    kind: review
+  - label: 'David R. Adler, Matthew Shipp: Song of Himself (JazzTimes, 2010)'
+    url: https://www.jazztimes.com/features/profiles/matthew-shipp-song-of-himself/
+    kind: article
+  - label: 'Seton Hawkins, Matthew Shipp: Poetic Connection (All About Jazz, 2020)'
+    url: https://www.allaboutjazz.com/matthew-shipp-poetic-connection-matthew-shipp
+    kind: interview
+  - label: 'Discogs: the Thirsty Ear CD (THI 57095.2)'
+    url: https://www.discogs.com/release/485429-Matthew-Shipps-New-Orbit-Matthew-Shipps-New-Orbit
+    kind: discography
+  - label: Wikipedia
+    url: https://en.wikipedia.org/wiki/New_Orbit
+    kind: reference
+  relation: >-
+    *New Orbit* puts a theme where the chords were. On the title track William Parker and Gerald Cleaver stay subdued under
+    Wadada Leo Smith's trumpet, and [Matthew Shipp's piano brings back the opening phrase](#/album/new-orbit/new-orbit?t=92.5)
+    again and again (Freeman 2021). On “Paradox Y” no piano or drums play at all: [Parker's bow holds a low drone](#/album/new-orbit/paradox-y?t=0.0)
+    under the trumpet (Jenkins 2001). The record is on the thread [Who keeps time?](#/threads/who-keeps-time).

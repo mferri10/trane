@@ -177,13 +177,22 @@
         Munich, 1980. For two minutes no steady beat holds under bells and small sounds. At about 2:10 a
         drum pattern locks in, near 167 beats a minute. In this piece Moye is the lead drummer, who starts it and
         directs the others (Steinbeck 2017, p. 241).
+    - album: new-orbit
+      track: paradox-y
+      start: 56.0
+      end: 105.0
+      label: "Paradox Y: a bow, no drums"
+      line: >-
+        New York, 2000, with no drums and no piano. Parker bows a low drone under the trumpet (Jenkins
+        2001). From about 1:02 the bow falls into a steady pulse for about forty seconds: with no drummer,
+        the bass alone makes the beat. Its speed drifts, so no single tempo holds.
     - album: ahmed-play-monk
       track: friday-thirteenth
       start: 283
       end: 343
       label: "Friday the 13th: the drums drop out"
       line: >-
-        Sixty years on, the drummer steps out again. From 4:43 Gerbal mostly stops, and Grip's
+        A quarter-century on, the drummer steps out again. From 4:43 Gerbal mostly stops, and Grip's
         bass and a repeated piano cell carry the beat under Wright.
 
 - id: theme-as-raw-material
@@ -258,9 +267,9 @@
   title: The vamp
   concept: vamp
   intro: 'What holds the music when the chords stop changing? This thread follows the vamp, a figure the band
-    repeats until a cue moves it on, across seven records from 1959 to 2025: one chord under a whole theme, scales
+    repeats until a cue moves it on, across eight records from 1959 to 2025: one chord under a whole theme, scales
     held at will, two scales swapped on a cue, a space opened inside a tune, a bass figure the band leaves and finds
-    again, a drone that never moves, and a riff in place of a tune.'
+    again, a drone that never moves, a piano figure that holds under a march, and a riff in place of a tune.'
   clips:
     - album: jazz-in-silhouette
       track: ancient-aiethopia
@@ -315,6 +324,16 @@
       line: >-
         Nearly two years later, with Sanders on soprano, nothing underneath changes at all. The tamboura drones and Cecil
         McBee's bass repeats one short phrase (Berkman 2010, pp. 72–73).
+    - album: pastoral-composure
+      track: gesture
+      start: 0.0
+      end: 60.0
+      label: "Gesture: one figure under a march"
+      line: >-
+        New York, January 2000. Gerald Cleaver's snare starts alone (Layne, n.d.), then Matthew Shipp's
+        piano sets one short figure and repeats it about every six and a half seconds. The critic Phil
+        Freeman hears a “repetitive, pulsing foundation” under Roy Campbell's long horn lines (Freeman
+        2000). The figure holds until about 5:20.
     - album: ahmed-play-monk
       track: evidence
       start: 0.0
@@ -565,6 +584,15 @@
         December 1964. From about 1:37 the piano falls quiet for nearly twenty seconds, leaving tenor, bass and
         drums. Porter's measure count puts Coltrane's second section near 1:40: it climbs higher than the first
         and starts to leave the home key (Porter 1985, p. 608).
+    - album: new-orbit
+      track: u-feature
+      start: 0.0
+      end: 60.0
+      label: "U Feature: the leader sits out"
+      line: >-
+        New York, September 2000. Here the pianist is the leader, and he sits out the whole track: Smith's
+        trumpet plays over Parker's bass and Cleaver's drums alone (Jenkins 2001; Waxman 2001). With no
+        chords under it, the trio plays fast and hard, with almost no steady beat.
     - album: ahmed-play-monk
       track: round-midnight
       start: 1182.0

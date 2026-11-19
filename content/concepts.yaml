@@ -1468,3 +1468,67 @@
   - clusters
   short: A chord of notes that lie next to each other on the keyboard, struck together, so it sounds as a block of sound more
     than a chord.
+
+- id: prepared-piano
+  name: Prepared piano
+  tier: term
+  aliases:
+  - prepared piano
+  - preparations to piano
+  short: A piano with objects such as screws or felt set between its strings, so the keys give buzzes, thuds and bell sounds.
+    Players also reach inside the piano to pluck or strum the strings by hand.
+- id: harmonics
+  name: Harmonics
+  tier: term
+  aliases:
+  - harmonics
+  short: High, glassy tones a string player gets by touching the string lightly at a set point instead of pressing it down.
+
+- id: reverb
+  name: Reverb
+  tier: term
+  aliases:
+  - reverb
+  short: Echo added to a recording, so each sound keeps ringing after it is played, as in a large hall.
+- id: staccato
+  name: Staccato
+  tier: term
+  aliases:
+  - staccato
+  short: Notes played short and detached, with a small gap after each, instead of joined together (legato).
+- id: double-stop
+  name: Double-stop
+  tier: term
+  aliases:
+  - double-stop
+  - double-stops
+  - double stops
+  short: Two strings stopped and played at once on a string instrument, so it sounds two notes together.
+- id: flugelhorn
+  name: Flugelhorn
+  tier: term
+  aliases:
+  - flugelhorn
+  short: A brass horn in the trumpet's range with a wider, conical bore. Its tone is darker and softer than the trumpet's.
+
+- id: register
+  name: Register
+  tier: concept
+  aliases:
+  - register
+  - registers
+  - low register
+  - high register
+  short: 'A part of an instrument''s range: low, middle or high. Moving between them can shape a piece.'
+  body: 'A register is one part of an instrument''s range. On the piano the left end is low and booming, and the right end
+    is high, thin and bright. A tune with a chorus marks its sections by the form. A free piece has no chorus and no steady
+    beat, so a player can mark its sections another way: by moving the music to a new part of the keyboard. The move works
+    like a change of scene.'
+  listen: In “XTU”, Shipp spends a long stretch low in the keyboard. At about 1:56 he climbs into the treble, and by about
+    2:18 he is back down low.
+  clip:
+    album: pastoral-composure
+    track: xtu
+    start: 112.0
+    end: 140.0
+    label: 'XTU: Shipp climbs into the treble and back'

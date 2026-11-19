@@ -1,0 +1,907 @@
+title: New Orbit
+artist: Matthew Shipp
+year: 2000
+dir: Matthew_ShippWadada_Leo_SmithWilliam_ParkerGerald_Cleaver__2001__Matthew_Shipps_New_Orbit
+status: draft
+recorded: >-
+  14 September 2000 · Seltzer Sound, New York · Thirsty Ear (The Blue Series) THI 57095.2, released 16 January 2001
+personnel:
+- Matthew Shipp — piano
+- Wadada Leo Smith — trumpet
+- William Parker — bass
+- Gerald Cleaver — drums
+blurb: >-
+  Matthew Shipp's quartet with Wadada Leo Smith on trumpet comes back to one piano theme four times, and the line-up
+  changes around it.
+intro: >-
+  This page holds the whole album: ten tracks, about 39 minutes. One piano theme opens the record and comes back
+  three times: on piano alone in “Orbit 2”, on bowed bass alone in “Orbit 3”, and as a duo for piano and bass in
+  “Orbit 4”. Between these, the line-up keeps changing: plucked piano strings with drums, a trio with no piano,
+  trumpet over bowed bass. The full quartet plays on four tracks, mostly slow and with no steady beat to count.
+  Listen on the title track for what stays under Wadada Leo Smith's trumpet when no steady beat holds: the opening
+  piano phrase keeps coming back.
+tracks:
+- title: New Orbit
+  id: new-orbit
+  file: 01 New Orbit.mp3
+  duration: 178.8
+  summary: >-
+    Shipp states the Orbit theme alone, bass and drums join without a steady beat, and Wadada Leo Smith's trumpet
+    leads over them until the quiet trio ending.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: s-theme
+    start: 0.0
+    label: 'Shipp alone: the theme'
+    kind: head
+  - id: s-trio-in
+    start: 16.5
+    label: Bass and drums in
+    kind: head
+  - id: s-smith
+    start: 37.0
+    label: Smith
+    kind: sax
+  - id: s-trio
+    start: 133.5
+    label: Piano trio
+    kind: piano
+  notes:
+  - id: orbit-theme
+    t: 0.0
+    title: A theme the record returns to
+    concepts:
+    - head
+    - suite
+    text: >-
+      What kind of tune opens the record? For about 16 seconds Shipp plays the Orbit theme alone. LeMay hears the
+      pull of a descending chromatic scale in it (LeMay 2001); Taylor calls it a modal theme (Taylor 2001). Edelstein
+      counts this track and the three later “Orbit” tracks as one four-part suite (Edelstein 2001).
+    source: literature
+    checked: false
+  - id: bass-drums-in
+    t: 16.5
+    title: Bass and drums, held back
+    concepts:
+    - rhythm-section
+    - pulse
+    text: >-
+      Who joins the piano, and how loud? At about 0:16 bass and drums come in together, and the piano plays on.
+      Freeman finds both held back, Cleaver most of all: he sits low in the mix, and his cymbals grate (Freeman
+      2021). The steadiness curve stays below 0.3, so the trio moves without a steady beat.
+    source: analysis
+    checked: false
+  - id: smith-enters
+    t: 37.0
+    title: Smith takes the lead
+    concepts:
+    - space
+    - rhythm-section
+    text: >-
+      What does the trumpet bring to the theme? From 0:37 Smith leads, and he keeps the lead for about a minute
+      and a half. Freeman hears him do most of the soloing, his notes at times wavering and sour (Freeman 2021).
+      Piano and bass stay under him almost the whole way.
+    source: analysis
+    checked: false
+  - id: phrase-returns
+    t: 92.5
+    title: The opening phrase comes back
+    concepts:
+    - head
+    text: >-
+      Does the opening phrase come back under the solo? At about 1:32, in a short gap in Smith's line, the piano's
+      harmony matches the track's first eight seconds again. Freeman hears Shipp repeat the key phrase again and
+      again (Freeman 2021).
+    source: analysis
+    checked: false
+  - id: trio-ending
+    t: 133.5
+    title: The trumpet leaves, the trio stays
+    concepts:
+    - head
+    - piano-trio
+    text: >-
+      What is left when the trumpet stops? From about 2:13 piano, bass and drums play on as a trio, at about half
+      the loudness of the solo. At about 2:27 the piano matches the opening phrase once more, and it stops at about
+      2:43. Bass and drums fade by about 2:46, and the last 13 seconds are near silence.
+    source: analysis
+    checked: false
+- title: Paradox X
+  id: paradox-x
+  file: 02 Paradox X.mp3
+  duration: 271.7
+  summary: >-
+    A free duo with no theme and no steady beat: Shipp plucks and strums the strings inside the piano, Cleaver adds
+    mallets, and the sound swells three times before one ringing note fades out.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Piano and drums duo, no grid
+    source: analysis
+    checked: false
+  sections:
+  - id: s-strings
+    start: 0.0
+    label: Piano strings, touches of drums
+    kind: piano
+  - id: s-mallets
+    start: 68.0
+    label: Strings and mallets
+    kind: piano
+  - id: s-even
+    start: 204.0
+    label: An even pulse
+    kind: piano
+  - id: s-last
+    start: 218.0
+    label: Last swell
+    kind: piano
+  - id: s-ring
+    start: 258.0
+    label: Strings ring out
+    kind: piano
+  notes:
+  - id: strings-harp
+    t: 0.0
+    title: A piano played like a harp
+    concepts:
+    - prepared-piano
+    - celeste
+    - space
+    text: >-
+      Is this a piano at all? Shipp plucks and strums its strings, and critics hear a harp, a harpsichord or a celeste
+      (Apple Music, n.d.; Shatz 2001; Taylor 2001). The critic Todd S. Jenkins hears a sparse duo for piano and
+      drums (Jenkins 2001). Gerald Cleaver plays only brief touches of drums until about 1:08.
+    source: literature
+    checked: false
+  - id: mallets-join
+    t: 68.0
+    title: The mallets join
+    concepts:
+    - timpani
+    - pulse
+    text: >-
+      When does Cleaver really join? From about 1:08 the drums play through most of the track, until about 4:18.
+      The critic Derek Taylor hears his mallets as a timpani rumble under Shipp's strings (Taylor 2001). For about
+      20 seconds a slow pulse half forms, but the tempo reading wanders between about 56 and 100.
+    source: analysis
+    checked: false
+  - id: three-swells
+    t: 100.0
+    title: Three swells, then quiet
+    concepts:
+    - dynamics
+    - space
+    text: >-
+      How often does the duo get loud? Three times, near 0:32, 1:40 and 3:50, each well above the rest of the track.
+      After each one the sound sinks back to a low level. In the swell near 1:40 the pulse reading falls almost
+      to zero.
+    source: analysis
+    checked: false
+    approx: true
+  - id: even-pulse
+    t: 204.0
+    title: A beat, for eight seconds
+    concepts:
+    - pulse
+    text: >-
+      Does a steady beat ever form? From about 3:26 to 3:34 the pulse reading holds between 0.8 and 1.0, the steadiest
+      stretch on the track. The speed reads about 120 beats a minute, then about 60, so the evidence cannot say
+      whether the count is fast or slow. By about 3:38 the pulse has gone again.
+    source: analysis
+    checked: false
+    approx: true
+- title: Orbit 2
+  id: orbit-2
+  file: 03 Orbit 2.mp3
+  duration: 218.1
+  summary: >-
+    Shipp plays the Orbit theme alone, improvises for almost three minutes, then brings the theme back, and the
+    reverb lets every rest ring.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    source: analysis
+    checked: false
+  - id: form-free
+    kind: free
+    start: 17.9
+    source: analysis
+    checked: false
+  - id: form-theme
+    kind: rubato
+    start: 192.8
+    source: analysis
+    checked: false
+  sections:
+  - id: theme-in
+    start: 0.0
+    label: Theme
+    kind: head
+  - id: shipp
+    start: 17.9
+    label: Shipp
+    kind: piano
+  - id: theme-out
+    start: 192.8
+    label: Theme
+    kind: head
+  notes:
+  - id: theme
+    t: 0.2
+    title: The title theme, piano alone
+    concepts:
+    - head
+    - motif
+    text: >-
+      Have you heard this opening before? It is the theme that starts “New Orbit”, now played by Shipp alone (Jenkins
+      2001). The same harmonies and the same rests line up with the title track's first 16 seconds, phrase for phrase.
+    source: analysis
+    checked: false
+  - id: rests-close
+    t: 17.9
+    title: The rests close up
+    concepts:
+    - space
+    - motif
+    text: >-
+      Where does the theme stop? At about 0:18 the rests close up, and the piano grows louder and busier. Shipp
+      came to the studio with the motif, and most of the music was improvised there (Shatz 2001). The theme stays
+      away for almost three minutes.
+    source: analysis
+    checked: false
+  - id: theme-back
+    t: 192.8
+    title: The theme comes back
+    concepts:
+    - head
+    - space
+    text: >-
+      Does the opening come back? At about 3:13 the playing thins, and the rests fall where they fell at the start.
+      The harmonies match the first 16 seconds again: Shipp ends with the theme he began with. Corroto hears the
+      record rework this theme four times (Corroto 2001).
+    source: analysis
+    checked: false
+  - id: last-ring
+    t: 207.1
+    title: The last notes keep ringing
+    concepts:
+    - reverb
+    - space
+    text: >-
+      How long do the last notes ring? They sound at about 3:27 and take about six seconds to fade. Freeman hears
+      heavy reverb on this version: the notes ring out as in an empty church (Freeman 2021).
+    source: literature
+    checked: false
+- title: Chi
+  id: chi
+  file: 04 Chi.mp3
+  duration: 470.1
+  summary: >-
+    Wadada Leo Smith plays alone for 75 seconds, the band comes in as he falls silent, and the quartet then swells
+    and thins for six minutes with almost no steady beat.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Trumpet alone
+    source: analysis
+    checked: false
+  - id: form-band
+    kind: free
+    start: 76.0
+    name: Quartet, no steady beat
+    source: analysis
+    checked: false
+  sections:
+  - id: sec-smith-alone
+    start: 0.0
+    label: Smith alone
+    kind: sax
+  - id: quartet
+    start: 76.0
+    label: Quartet
+    kind: sax
+  - id: trio
+    start: 372.5
+    label: Piano, bass, drums
+    kind: piano
+  - id: smith-back
+    start: 384.0
+    label: Smith returns
+    kind: sax
+  notes:
+  - id: smith-alone
+    t: 0.0
+    title: A trumpet call, no band
+    concepts:
+    - space
+    - pulse
+    text: >-
+      How does a piece open with no band at all? For the first 75 seconds only the trumpet plays, and piano, bass
+      and drums wait (Freeman 2021). Chinen hears a grave call, like a military fanfare (Chinen 2018). Smith leaves
+      gaps between his phrases, around 0:12 and 0:20.
+    source: literature
+    checked: false
+  - id: band-enters
+    t: 76.0
+    title: The band enters without him
+    concepts:
+    - rhythm-section
+    - collective-improvisation
+    text: >-
+      Who speaks first when the band comes in? At 1:16 the drums enter, and piano and bass follow half a second
+      later. Smith stays silent until about 1:22. Chinen hears the band join as if it had been part of the exchange
+      all along (Chinen 2018).
+    source: analysis
+    checked: false
+  - id: hovering-chords
+    t: 82.0
+    title: Chords hover, the band swells
+    concepts:
+    - pulse
+    - dynamics
+    text: >-
+      Does the band settle into a beat? Freeman hears Shipp's slow two-handed chords hover in place (Freeman 2021).
+      From 1:22 to 2:00 the steadiness curve stays near zero while the band grows louder. The loudest stretch, about
+      2:40 to 3:20, still has no steady beat.
+    source: literature
+    checked: false
+    approx: true
+  - id: smith-steps-out
+    t: 332.5
+    title: Smith steps out, the band stays
+    concepts:
+    - space
+    - rhythm-section
+    text: >-
+      What does Smith do with silence in the loud middle? At about 5:32, and again at about 5:50, the trumpet drops
+      out for three or four seconds while piano, bass and drums play on. Taylor hears Smith's command of space drive
+      the quartet pieces (Taylor 2001).
+    source: analysis
+    checked: false
+  - id: trio-alone
+    t: 372.5
+    title: The quartet thins to a trio
+    concepts:
+    - rhythm-section
+    - dynamics
+    - piano-trio
+    text: >-
+      Who is left when the trumpet stops? From about 6:12 to about 6:23 Smith is silent, and piano, bass and drums
+      play alone. They get quieter, softer than at any point since they came in. At about 6:24 Smith comes back.
+    source: analysis
+    checked: false
+  - id: brief-beat
+    t: 430.0
+    title: A shared beat, for seconds
+    concepts:
+    - pulse
+    text: >-
+      Can the quartet find a common beat? Just before 7:10 the trumpet drops out for about three seconds, and the
+      steadiness curve climbs. From 7:10 to about 7:13 it stays above 0.8, the only time it does after the band
+      comes in. Then it falls away again.
+    source: analysis
+    checked: false
+  - id: last-sound
+    t: 459.0
+    title: A held tone after the band
+    concepts:
+    - dynamics
+    - space
+    text: >-
+      Who has the last sound? At about 7:39 piano and bass stop. A held tone and a fading drum ring go on to about
+      7:44, then silence. Whether that tone is Smith's trumpet or the reverb's tail, the evidence cannot say.
+    source: analysis
+    checked: false
+    approx: true
+- title: Orbit 3
+  id: orbit-3
+  file: 05 Orbit 3.mp3
+  duration: 142.9
+  summary: >-
+    Parker bows the Orbit theme alone and takes it far from its piano form: a quiet start, a run of short strokes,
+    a long loud middle in swells, and a quiet close.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Bowed bass alone, no grid
+    source: analysis
+    checked: false
+  sections:
+  - id: s-quiet
+    start: 0.0
+    label: Parker alone, quiet
+    kind: bass
+  - id: s-run
+    start: 19.5
+    label: A run of short strokes
+    kind: bass
+    approx: true
+  - id: s-loud
+    start: 30.0
+    label: Long, loud strokes
+    kind: bass
+  - id: s-quiet-end
+    start: 100.0
+    label: Quiet, briefly steady
+    kind: bass
+  notes:
+  - id: theme-on-the-bow
+    t: 0.0
+    title: The theme moves to the bow
+    concepts:
+    - arco
+    - head
+    text: >-
+      Where has the piano tune gone? Parker has this third “Orbit” to himself (Waxman 2001), and he bows it (Jenkins
+      2001). LeMay hears the piano melody carried over to the bass (LeMay 2001); Jenkins hears Parker take many
+      chances with it (Jenkins 2001). Set against the piano's opening, the notes hardly line up: the tune is not
+      restated note for note.
+    source: literature
+    checked: false
+  - id: short-strokes
+    t: 19.5
+    title: A stream of short strokes
+    concepts:
+    - staccato
+    - arco
+    - dynamics
+    text: >-
+      Do the bow strokes join up or stand apart? From about 0:20 Parker bows a fast run of short strokes, the busiest
+      stretch of the track. Jenkins hears staccato chugging in this solo (Jenkins 2001). From about 0:24 the run
+      grows louder.
+    source: analysis
+    checked: false
+    approx: true
+  - id: long-loud-strokes
+    t: 30.0
+    title: Long, loud strokes pile up
+    concepts:
+    - double-stop
+    - dynamics
+    text: >-
+      What fills the sound when the strokes lengthen? From about 0:30 Parker draws long, loud strokes, and the track
+      stays loud, in swells, until about 1:40. Jenkins hears double-stops in the solo (Jenkins 2001), and Freeman
+      hears layers of groaning harmony (Freeman 2021). The loudest swell comes at about 1:26.
+    source: analysis
+    checked: false
+  - id: quiet-close
+    t: 100.0
+    title: Quiet, and briefly steady
+    concepts:
+    - dynamics
+    - pulse
+    text: >-
+      How does the solo end? From about 1:40 the sound drops to less than half its peak and stays quiet. For about
+      six seconds from 1:42 the strokes fall into a steady beat, the steadiest stretch of the track. The sound dies
+      away by about 2:13, and the last ten seconds are near silence.
+    source: analysis
+    checked: false
+- title: U Feature
+  id: u-feature
+  file: 06 U Feature.mp3
+  duration: 235.2
+  summary: >-
+    Shipp sits out: Wadada Leo Smith's trumpet, William Parker's bass and Gerald Cleaver's drums play fast and loud
+    with almost no steady beat, until the bass drops away and trumpet and drums finish together.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Trumpet, bass and drums, no grid
+    source: analysis
+    checked: false
+  sections:
+  - id: s-trio
+    start: 0.0
+    label: Trumpet, bass and drums
+    kind: sax
+  - id: s-close
+    start: 205.0
+    label: Trumpet and drums close
+    kind: sax
+  notes:
+  - id: no-piano
+    t: 0.0
+    title: Where is the piano?
+    concepts:
+    - pianoless
+    - rhythm-section
+    text: >-
+      Who plays here? Only trumpet, bass and drums: Shipp sits this one out. Two critics who reviewed the disc in
+      2001 hear it without piano (Jenkins 2001; Waxman 2001), though Apple Music lists it among the quartet tracks
+      (Apple Music, n.d.). Next to “Chi”, the piano part here stays close to silence all the way through.
+    source: literature
+    checked: false
+  - id: brief-beat
+    t: 48.0
+    title: A beat surfaces, then sinks
+    concepts:
+    - pulse
+    text: >-
+      Is there a steady beat? Hardly: the steadiness reading stays low for most of the track. From about 0:48 to
+      0:56 it climbs to about 0.8, at a tempo the tracker reads as about 230, which may be double the felt beat.
+      By about 1:04 the reading is back near zero.
+    source: analysis
+    checked: false
+  - id: no-let-up
+    t: 92.0
+    title: Hard and fast, no let-up
+    concepts:
+    - dynamics
+    - rhythm-section
+    text: >-
+      Does the trio ever ease off? Not until the last seconds: the loudness stays high, with no quiet stretch, up
+      to about 3:44. Its longest loud stretch runs from about 1:32 to 1:40, with trumpet, bass and drums all strong.
+      The critic Ken Waxman hears a bass, drums and trumpet piece that hits hard and fast (Waxman 2001).
+    source: analysis
+    checked: false
+  - id: trumpet-drums-close
+    t: 205.0
+    title: Trumpet and drums close it
+    concepts:
+    - rhythm-section
+    - dynamics
+    text: >-
+      Who is left at the end? At about 3:25 the trumpet stops for about four seconds while the drums go on. From
+      the same moment the bass fades, and it is gone by about 3:40, so trumpet and drums close the piece together.
+      Everything stops at about 3:47, and the last eight seconds are near silence.
+    source: analysis
+    checked: false
+- title: Syntax
+  id: syntax
+  file: 07 Syntax.mp3
+  duration: 435.9
+  summary: >-
+    A slow quartet ballad with no steady beat: Shipp opens alone, bass and then drums ease in, and Wadada Leo Smith's
+    full, spacious trumpet leads through three swells before bass and drums close it.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Ballad, no bar form
+    source: analysis
+    checked: false
+  sections:
+  - id: s-shipp
+    start: 0.0
+    label: Shipp alone
+    kind: piano
+  - id: s-bass
+    start: 21.5
+    label: Bass joins the piano
+    kind: piano
+  - id: s-smith
+    start: 56.0
+    label: Smith
+    kind: sax
+  - id: s-bass-drums
+    start: 397.0
+    label: Bass and drums
+    kind: bass
+  - id: s-drums
+    start: 407.5
+    label: Drums fade
+    kind: drums
+  notes:
+  - id: shipp-alone
+    t: 0.0
+    title: Shipp sets the mood alone
+    concepts:
+    - ballad
+    text: >-
+      Who sets the mood of the ballad? For about the first 21 seconds Shipp plays alone, and softly: the energy
+      curve stays near 0.1. The critic Todd S. Jenkins hears Shipp's refined harmony and chord voicings on this
+      track (Jenkins 2001). The critic Ken Waxman hears classical touches that let it breathe (Waxman 2001).
+    source: literature
+    checked: false
+  - id: bass-joins
+    t: 21.5
+    title: A patient bass underneath
+    concepts:
+    - rhythm-section
+    - rubato
+    text: >-
+      Who comes in under the piano? At about 0:21 the bass enters, and from about 0:30 the steadiness curve mostly
+      sits below 0.5. The drums show only scattered touches until about 1:40. The critic Phil Freeman hears the
+      rhythm section move patiently forward here, pointing a way without insisting on it (Freeman 2021).
+    source: literature
+    checked: false
+  - id: smith-enters
+    t: 56.0
+    title: A trumpet near a flugelhorn
+    concepts:
+    - ballad
+    - flugelhorn
+    text: >-
+      How does the trumpet enter the ballad? Wadada Leo Smith comes in at about 0:56 and leads until about 6:37.
+      Freeman hears his tone so full that at times it is almost a flugelhorn's (Freeman 2021). Jenkins hears in
+      this track Smith's underrated gift as a ballad player (Jenkins 2001).
+    source: literature
+    checked: false
+  - id: space-between
+    t: 83.5
+    title: Room between the phrases
+    concepts:
+    - space
+    text: >-
+      Where does the trumpet rest? At about 1:23 the trumpet falls quiet for about two seconds while the bass goes
+      on. Short gaps like it come back near 2:02 and 4:24. Freeman hears Smith leave space for thought between his
+      phrases (Freeman 2021).
+    source: literature
+    checked: false
+  - id: drums-fill-in
+    t: 100.0
+    title: The quartet fills in slowly
+    concepts:
+    - dynamics
+    - rhythm-section
+    text: >-
+      When does the whole quartet play? Gerald Cleaver's drums come in more and more from about 1:40, and play almost
+      all the time from about 2:08. Over the same stretch the energy curve climbs from about 0.2 at Smith's entry
+      to about 0.6 near 2:12.
+    source: analysis
+    checked: false
+    approx: true
+  - id: three-swells
+    t: 196.0
+    title: The ballad swells and ebbs
+    concepts:
+    - dynamics
+    - rubato
+    text: >-
+      Does the ballad stay soft? The energy curve crests near 0.8 at about 3:18, falls to about 0.35 near 3:50,
+      and crests again near 4:58 and 6:00. The steadiness curve stays mostly below 0.5; it reaches about 0.7 near
+      5:04 and 0.8 near 6:11. Apple Music hears rhythmic elasticity in this track and the record's other quartet
+      pieces (Apple Music, n.d.).
+    source: analysis
+    checked: false
+    approx: true
+  - id: bass-drums-close
+    t: 397.0
+    title: Bass and drums close it
+    concepts:
+    - rhythm-section
+    - dynamics
+    text: >-
+      Who has the last word? At about 6:37 the trumpet and the piano fall away, and bass and drums go on until about
+      6:47. Then only the drums are left, fading, and from about 7:06 the track is near silence.
+    source: analysis
+    checked: false
+- title: Maze Hint
+  id: maze-hint
+  file: 08 Maze Hint.mp3
+  duration: 68.9
+  summary: >-
+    Smith's trumpet plays alone for 18 seconds; then drums, piano, trumpet and bass come in one by one, softly and
+    with no steady beat, and the trumpet has the last phrase alone.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Trumpet alone, then quartet, no grid
+    source: analysis
+    checked: false
+  sections:
+  - id: s-smith-alone
+    start: 0.0
+    label: Smith alone
+    kind: sax
+  - id: s-band-in
+    start: 21.0
+    label: Drums, then piano
+    kind: piano
+  - id: s-quartet
+    start: 30.5
+    label: Smith with the quartet
+    kind: sax
+  notes:
+  - id: trumpet-alone
+    t: 0.0
+    title: The trumpet starts alone
+    concepts:
+    - space
+    text: >-
+      Who plays under the trumpet at first? Nobody: for about 18 seconds Smith plays alone, and piano, bass and
+      drums are silent. Fablo hears the track open on an intense trumpet solo (Fablo 2015). Waxman describes a muted
+      trumpet backed only by bowed bass (Waxman 2001), but the analysis finds no bass until about 0:38.
+    source: analysis
+    checked: false
+  - id: band-creeps-in
+    t: 21.0
+    title: The band creeps in
+    concepts:
+    - dynamics
+    - pulse
+    text: >-
+      How does the band come in? At about 0:21 Cleaver enters and Shipp follows two seconds later, the piano much
+      softer than on “Chi”. Smith returns at about 0:30 and Parker at about 0:38, so this is a quartet track, as
+      Apple Music has it (Apple Music, n.d.). The steadiness curve stays mostly below 0.4: no steady beat.
+    source: analysis
+    checked: false
+- title: Paradox Y
+  id: paradox-y
+  file: 09 Paradox Y.mp3
+  duration: 234.0
+  summary: >-
+    A duo for muted trumpet and bowed bass, with no piano or drums: William Parker holds a low drone for most of
+    the track, and Wadada Leo Smith answers it in short, sputtering bursts.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Trumpet and bowed bass duo, no grid
+    source: analysis
+    checked: false
+  sections:
+  - id: s-drone
+    start: 0.0
+    label: Parker's bow alone
+    kind: bass
+  - id: s-smith
+    start: 27.0
+    label: Smith's trumpet bursts
+    kind: sax
+  - id: s-low-drone
+    start: 56.0
+    label: A lower drone, a bowed pulse
+    kind: bass
+  - id: s-high
+    start: 116.0
+    label: Trumpet up high
+    kind: sax
+  - id: s-fade
+    start: 200.0
+    label: Drone stops, high tones fade
+    kind: bass
+  notes:
+  - id: bow-alone
+    t: 0.0
+    title: A bow alone, no piano
+    concepts:
+    - arco
+    - drone
+    - pianoless
+    text: >-
+      Who plays under the trumpet on this track? Only William Parker's bass, bowed in long, dense strokes around
+      a low drone (Apple Music, n.d.; Jenkins 2001). For about the first 27 seconds he plays alone. Piano and drums
+      stay silent throughout.
+    source: literature
+    checked: false
+  - id: trumpet-bursts
+    t: 27.0
+    title: The trumpet comes in bursts
+    concepts:
+    - mute
+    - space
+    text: >-
+      How does the trumpet enter? At about 0:28 Wadada Leo Smith plays one short burst, then stops while the drone
+      goes on. Until about 0:48 he answers it with a few more bursts, each only a second or two long. Critics hear
+      a muted trumpet, fleeting and sputtering, set against the bowing (Apple Music, n.d.; Jenkins 2001; Shatz 2001).
+    source: analysis
+    checked: false
+  - id: bow-beat
+    t: 62.0
+    title: The bow finds a beat
+    concepts:
+    - pulse
+    - drone
+    - arco
+    text: >-
+      Can a beat form with no drums? From about 1:02 to 1:44 the pulse reading stays mostly above 0.65 and reaches
+      1.0 near 1:20. From about 1:08 to 1:36 the bass sounds at its fullest, on a lower drone than at the start.
+      The tempo reading wanders from about 130 down to about 64, so no single tempo holds.
+    source: analysis
+    checked: false
+  - id: drone-stops
+    t: 200.0
+    title: The drone lets go
+    concepts:
+    - harmonics
+    - dynamics
+    text: >-
+      What is left when the drone stops? From about 3:20 the low drone thins out, and by about 3:28 it is gone.
+      Soft, high tones float on at a fraction of the earlier level until about 3:48, then silence. The readings
+      cannot tell whether these are Parker's bowed overtones, which Shatz hears on this track (Shatz 2001), or Smith's
+      trumpet.
+    source: analysis
+    checked: false
+- title: Orbit 4
+  id: orbit-4
+  file: 10 Orbit 4.mp3
+  duration: 91.2
+  summary: >-
+    Shipp and Parker alone play the Orbit theme one last time: a low bowed drone under it, then Parker's bow climbs
+    high against loud piano, and the theme comes back before a quiet fade.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: The Orbit theme, no steady beat
+    source: analysis
+    checked: false
+  - id: form-free
+    kind: free
+    start: 15.0
+    name: Duo improvisation, a beat now and then
+    source: analysis
+    checked: false
+  - id: form-return
+    kind: rubato
+    start: 63.0
+    name: The Orbit theme again, then a fade
+    source: analysis
+    checked: false
+  sections:
+  - id: s-theme
+    start: 0.0
+    label: The theme over a bass drone
+    kind: head
+  - id: s-high-bow
+    start: 31.0
+    label: Parker bows high
+    kind: bass
+  - id: s-return
+    start: 63.0
+    label: The theme returns, then a fade
+    kind: head
+  notes:
+  - id: last-reprise
+    t: 0.0
+    title: The theme, one last time
+    concepts:
+    - head
+    - drone
+    - arco
+    text: >-
+      Which tune closes the record? The Orbit theme that opened it: Shatz hears Shipp and Parker return briefly
+      to the opening motif (Shatz 2001). The piano's harmony closely matches the first eight seconds of the title
+      track. From about 0:06 Parker's bow holds one low tone under it, a drone.
+    source: literature
+    checked: false
+  - id: bow-climbs
+    t: 31.0
+    title: Parker's bow climbs high
+    concepts:
+    - arco
+    - dynamics
+    text: >-
+      Where does the bass go next? At about 0:31 Parker leaves the low drone and bows high until about 1:02. Freeman
+      hears a buzzing whine buried inside Shipp's loud, ringing notes (Freeman 2021). The piano is at its loudest
+      from about 0:26 to 0:34.
+    source: literature
+    checked: false
+  - id: steady-stretch
+    t: 48.0
+    title: A beat, for fourteen seconds
+    concepts:
+    - pulse
+    text: >-
+      Does the duo ever settle into a beat? From about 0:48 to 1:02 the steadiness reading stays between 0.8 and
+      1.0, the longest steady stretch of the track. The beat tracker reads about 73 beats a minute there, and double
+      that for a few seconds. Jenkins hears this short version as perhaps more syncopated than the other three (Jenkins
+      2001).
+    source: analysis
+    checked: false
+  - id: theme-home
+    t: 63.0
+    title: The theme comes home
+    concepts:
+    - head
+    - arco
+    - pulse
+    text: >-
+      What brings the duo home? At about 1:03 the piano's harmony matches the opening of the title track again,
+      and Parker's bow drops back to low notes. As in “Orbit 2”, the theme frames the track at both ends. The beat
+      dissolves, and the piano fades to near silence by about 1:22.
+    source: analysis
+    checked: false

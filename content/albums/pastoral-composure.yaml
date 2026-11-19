@@ -1,0 +1,1061 @@
+title: Pastoral Composure
+artist: Matthew Shipp
+year: 2000
+dir: Matthew_Shipp_Quartet__2000__Pastoral_Composure
+status: draft
+recorded: >-
+  6 January 2000 · Seltzer Sound, New York · Thirsty Ear THI 57084.2 (The Blue Series), released 18 April 2000
+personnel:
+- Matthew Shipp — piano (not on Inner Order)
+- >-
+  Roy Campbell — trumpet, pocket trumpet, flugelhorn (not on Prelude to a Kiss, Merge or XTU)
+- William Parker — bass (not on Prelude to a Kiss or XTU)
+- Gerald Cleaver — drums (not on Prelude to a Kiss, Inner Order or XTU)
+blurb: >-
+  Matthew Shipp's quartet with Roy Campbell on trumpet, recorded in January 2000 to open a new jazz series. Shipp's
+  own tunes sit beside a nursery song and Duke Ellington's “Prelude to a Kiss”, which he plays alone.
+intro: |
+  This page holds the whole album, nine tracks, and the band changes from track to track. Most are the quartet. Shipp plays “Prelude to a Kiss” and “XTU” alone. “Merge” is a piano trio: piano, bass and drums, with no horn. On “Inner Order” Campbell and William Parker play as a duo. Some tracks keep a steady beat and a tune you can hum; others let both go, and “Frère Jacques” keeps breaking down into blasts of horn, bass and piano (LeMay 2000).
+
+  Listen for the piano figure that starts “Gesture” after the snare: it holds under the horn for five minutes, then changes.
+tracks:
+- title: Gesture
+  id: gesture
+  file: 01 Gesture.mp3
+  duration: 409.2
+  summary: >-
+    A minor-key march: snare rolls, then one piano figure held for over five minutes under a long horn line, a new
+    figure near the end, and bowed bass harmonics to close.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    source: analysis
+    checked: false
+  - id: form-vamp
+    kind: vamp
+    start: 13.0
+    anchor: 13.26
+    anchorBy: downbeat
+    name: Gesture figure
+    mode: minor (the sources give no tonic)
+    bars: 4
+    beatsPerBar: 2
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-vamp-late
+    kind: vamp
+    start: 321.66
+    anchor: 321.66
+    anchorBy: downbeat
+    name: Closing figure
+    mode: minor (the sources give no tonic)
+    bars: 3
+    beatsPerBar: 2
+    approx: true
+    source: analysis
+    checked: false
+  sections:
+  - id: cleaver
+    start: 0.0
+    label: Cleaver alone
+    kind: drums
+  - id: shipp
+    start: 13.0
+    label: Shipp's figure
+    kind: piano
+  - id: sec-campbell
+    start: 48.0
+    label: Campbell
+    kind: sax
+  - id: figure-change
+    start: 322.0
+    label: Shipp, new figure
+    kind: piano
+  - id: campbell-2
+    start: 330.0
+    label: Campbell over piano
+    kind: sax
+  - id: sec-parker
+    start: 370.0
+    label: Parker
+    kind: bass
+  notes:
+  - id: snare
+    t: 0.0
+    title: A march starts on snare
+    concepts:
+    - march
+    - introduction
+    text: >-
+      Why open a piece on a snare drum alone? Gerald Cleaver plays military-style rolls for about 13 seconds before
+      anyone joins him (Layne, n.d.). The beat reading stays unsteady until the piano comes in. Derek Taylor hears
+      the piece as a march in a minor key (Taylor 2000).
+    source: literature
+    checked: false
+  - id: figure
+    t: 13.0
+    title: One piano figure, over and over
+    concepts:
+    - ostinato
+    - latin-feel
+    text: >-
+      What holds this piece together? Matthew Shipp enters with a figure that comes round about every six and a
+      half seconds, and he keeps it going until about 5:20. Phil Freeman hears the piece as Latin-tinged (Freeman
+      2000). John Murph hears a samba groove in Shipp's left hand (Murph 2000).
+    source: analysis
+    checked: false
+  - id: campbell
+    t: 48.0
+    title: A horn line over the march
+    concepts:
+    - head
+    - rhythm-section
+    text: >-
+      Who carries the tune over the figure? Roy Campbell's horn takes the lead at about 0:48, and the bass is fully
+      in by 1:00. The theme is a simple tune Shipp wrote as a teenager (Freeman 2021). Layne hears trumpet here
+      (Layne, n.d.), Freeman flugelhorn (Freeman 2000).
+    source: literature
+    checked: false
+  - id: heat
+    t: 120.0
+    title: The figure stays, the heat rises
+    concepts:
+    - dynamics
+    - ostinato
+    text: >-
+      Does the piece grow, or only repeat? The piano figure stays the same, but the energy reading climbs from about
+      2:00 and peaks near 3:14. Mark Corroto hears Shipp build it the way Miles Davis built *Sketches of Spain*,
+      by rising intensity (Corroto 2000).
+    source: analysis
+    checked: false
+  - id: turn
+    t: 322.0
+    title: Shipp changes the figure
+    concepts:
+    - ostinato
+    - rhythm-section
+    text: >-
+      What happens when the figure breaks? At about 5:22 the drums and bass mostly drop out, and Shipp's figure
+      changes: it now comes round about every five seconds, not six and a half. From about 5:30 Campbell plays over
+      the piano with little else, and the drums come back from about 5:43.
+    source: analysis
+    checked: false
+  - id: parker
+    t: 370.0
+    title: Bowed harmonics take it out
+    concepts:
+    - arco
+    - coda
+    text: >-
+      How does a march end? The horn, piano and drums fall away by about 6:20, and William Parker's bowed bass is
+      left alone. Taylor hears Parker's harmonics close the piece (Taylor 2000). The high tones fade out by about
+      6:42.
+    source: literature
+    checked: false
+- title: Visions
+  id: visions
+  file: 02 Visions.mp3
+  duration: 476.4
+  summary: >-
+    A straight-ahead swing tune: Roy Campbell's horn leads for two minutes, then Shipp, Parker alone and Cleaver
+    alone take turns, and the trio closes it without the horn.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Composed head and solos in swing time; no source gives the bars (grid not set)
+    source: analysis
+    checked: false
+  - id: form-bass
+    kind: free
+    start: 344.5
+    name: 'Parker alone: steady for about ten seconds, then loose (no grid)'
+    source: analysis
+    checked: false
+  - id: form-drums
+    kind: free
+    start: 407.0
+    name: 'Cleaver alone: loose, then steadier near 426 s (no cycle read)'
+    source: analysis
+    checked: false
+  - id: form-out
+    kind: free
+    start: 435.5
+    name: Piano, bass and drums to the end (grid not set)
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Shipp sets it up
+    kind: piano
+  - id: campbell
+    start: 21.0
+    label: Campbell
+    kind: sax
+  - id: shipp
+    start: 130.0
+    label: Shipp
+    kind: piano
+  - id: parker
+    start: 344.5
+    label: Parker alone
+    kind: bass
+  - id: cleaver
+    start: 407.0
+    label: Cleaver alone
+    kind: drums
+  - id: trio-out
+    start: 435.5
+    label: Trio to the end
+    kind: piano
+  notes:
+  - id: piano-first
+    t: 0.0
+    title: The piano sets it up
+    concepts:
+    - introduction
+    - rhythm-section
+    text: >-
+      Who sets up the tune? Matthew Shipp's piano starts alone, and William Parker's bass joins by about 0:04. The
+      beat is loose for the first seconds and firms up from about 0:12. The drums stay in the background through
+      most of the first minute.
+    source: analysis
+    checked: false
+  - id: horn-in
+    t: 21.0
+    title: The horn makes it a quartet
+    concepts:
+    - head
+    - piano-trio
+    text: >-
+      Is this a trio cut? From about 0:21 to 2:10 a horn leads, and it stays in front even where the piano thins
+      out. The critic Phil Freeman hears a trio (Freeman 2000), but Mark Corroto hears the quartet take turns soloing
+      (Corroto 2000). Derek Taylor hears Roy Campbell carry the melody (Taylor 2000).
+    source: analysis
+    checked: false
+  - id: peak
+    t: 94.0
+    title: Campbell's turn peaks
+    concepts:
+    - dynamics
+    - rhythm-section
+    text: >-
+      Where does Campbell's turn peak? The drums are up from about 1:34, and the energy reading reaches its highest
+      values of the track near 1:48 and 2:00. John Murph hears Campbell's lines recall the trumpeter Freddie Hubbard
+      (Murph 2000).
+    source: analysis
+    checked: false
+  - id: horn-stops
+    t: 130.0
+    title: Shipp keeps to the theme
+    concepts:
+    - thematic-improvisation
+    - piano-trio
+    text: >-
+      What happens when the horn stops? At about 2:10 the horn and drums fall away, and Shipp plays on with the
+      bass; the drums are back near 2:42. Taylor hears Shipp stay close to the melody and draw fresh variants from
+      the simple theme (Taylor 2000).
+    source: analysis
+    checked: false
+  - id: loose-beat
+    t: 156.0
+    title: The beat slips, then returns
+    concepts:
+    - pulse
+    text: >-
+      Does the beat stay put under Shipp? The beat reading goes loose from about 2:36 to 2:58, again near 4:12 and
+      near 5:24, and each time it comes back steady. John Murph hears Shipp play slightly behind the beat (Murph
+      2000).
+    source: analysis
+    checked: false
+  - id: bass-alone
+    t: 344.5
+    title: Parker's bass alone
+    concepts:
+    - pulse
+    - rhythm-section
+    text: >-
+      What is left when piano and drums stop? From about 5:45 William Parker's bass plays alone. The beat reading
+      holds for about ten seconds, then goes loose for most of the solo. Derek Taylor singles out the solo: Parker's
+      technique in an unexpected setting (Taylor 2000).
+    source: analysis
+    checked: false
+  - id: drums-alone
+    t: 407.0
+    title: Cleaver gets a turn
+    concepts:
+    - rhythm-section
+    - pulse
+    text: >-
+      Does the drummer get a turn too? At about 6:47 the bass stops, and Gerald Cleaver's drums go on alone. The
+      beat reading is loose at first and steadier from about 7:06. Mark Corroto hears the quartet take turns soloing
+      on this track (Corroto 2000).
+    source: analysis
+    checked: false
+  - id: trio-close
+    t: 435.5
+    title: The trio closes it
+    concepts:
+    - piano-trio
+    - coda
+    text: >-
+      Does the horn come back? At about 7:16 piano and bass return together, with the drums soft under them, and
+      the horn stays out. The piano trio closes the track. The piano stops near 7:48, and a last drum stroke sounds
+      near 7:51.
+    source: analysis
+    checked: false
+- title: Prelude to a Kiss
+  id: prelude-to-a-kiss
+  file: 03 Prelude to a Kiss.mp3
+  duration: 278.8
+  summary: >-
+    Shipp alone plays Ellington's ballad through twice, slow and out of tempo, with a stormy stretch of loud, low
+    piano between the two statements.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Theme, AABA, out of tempo
+    source: analysis
+    checked: false
+  - id: form-away
+    kind: rubato
+    start: 62.0
+    name: Away from the tune
+    source: analysis
+    checked: false
+  - id: form-return
+    kind: rubato
+    start: 186.0
+    name: Theme again, AABA
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 247.0
+    name: Coda
+    source: analysis
+    checked: false
+  sections:
+  - id: sec-a1
+    start: 0.0
+    label: A
+    kind: head
+  - id: sec-a2
+    start: 16.0
+    label: A
+    kind: head
+  - id: sec-b1
+    start: 31.0
+    label: Bridge
+    kind: head
+  - id: sec-a3
+    start: 47.0
+    label: A
+    kind: head
+  - id: sec-away
+    start: 62.0
+    label: Away from the tune
+    kind: piano
+  - id: sec-bridge-loud
+    start: 108.0
+    label: Bridge, loud
+    kind: piano
+  - id: sec-away2
+    start: 123.0
+    label: Away again
+    kind: piano
+    approx: true
+  - id: sec-a4
+    start: 186.0
+    label: A
+    kind: head
+  - id: sec-a5
+    start: 201.0
+    label: A
+    kind: head
+  - id: sec-b2
+    start: 216.0
+    label: Bridge
+    kind: head
+  - id: sec-a6
+    start: 231.0
+    label: A
+    kind: head
+  - id: sec-coda
+    start: 247.0
+    label: Coda
+    kind: piano
+  notes:
+  - id: tune-first
+    t: 0.0
+    title: Ellington's tune, slow and bare
+    concepts:
+    - ballad
+    - aaba
+    - rubato
+    text: >-
+      How does Shipp open a song this famous? Alone, with no steady beat: the pulse reading stays near zero for
+      the first 44 seconds. He plays the whole AABA tune by about 1:02, with the A returning at about 0:16 and 0:47.
+      Ted Gioia describes the song's opening line as a descending chromatic melody, more suited to classical music
+      than to jazz (Gioia 2012, p. 341).
+    source: analysis
+    checked: false
+  - id: bridge
+    t: 31.0
+    title: The bridge turns elsewhere
+    concepts:
+    - bridge
+    - aaba
+    text: >-
+      Where does the middle of the song go? At about 0:31 Shipp reaches the bridge, the B of the form. The harmony
+      moves to a different set of notes for about 16 seconds, and the A melody comes back at about 0:47. This bridge
+      returns twice later in the track.
+    source: analysis
+    checked: false
+  - id: away
+    t: 62.0
+    title: Shipp leaves the tune
+    concepts:
+    - out
+    - dynamics
+    - rubato
+    text: >-
+      What happens once the song has been heard? From about 1:02 the piano no longer matches any statement of the
+      tune. Loud strokes land near 1:12 and 1:22, the first heavy in the low register, and the piano almost stops
+      near 1:26. Matt LeMay hears Shipp switch between a smooth Ellington reading and violent bursts of atonal piano
+      (LeMay 2000).
+    source: literature
+    checked: false
+  - id: bridge-loud
+    t: 108.0
+    title: The bridge returns, loud
+    concepts:
+    - bridge
+    - dynamics
+    text: >-
+      Is the song still underneath? At about 1:48 the bridge's set of notes comes back, and with it the loudest
+      moments of the track, near 1:55 and 2:03. Shipp credits Ellington himself, not Monk, with the percussive piano
+      style (Reitzes 1999).
+    source: analysis
+    checked: false
+  - id: low-end
+    t: 164.0
+    title: The low end takes over
+    concepts:
+    - tone-cluster
+    - dynamics
+    text: >-
+      Where does the darker mood settle? After a near-silence at about 2:17, the weight sinks into the bass register
+      from about 2:44 to 3:00. John Murph hears Shipp drop low tone clusters as the reading goes on, and the mood
+      darkens (Murph 2000). Shipp plays this track alone (Taylor 2000): these low notes are all piano.
+    source: literature
+    checked: false
+  - id: return
+    t: 186.0
+    title: The whole tune, once more
+    concepts:
+    - aaba
+    - head
+    - ballad
+    text: >-
+      Does the song survive the storm? At about 3:06 the A melody returns, and the whole AABA runs again: A near
+      3:21, the bridge near 3:36, the last A near 3:51. The beat is firmer around the second A than at the start,
+      though never fully steady. Derek Taylor hears a gentle touch and close attention to detail in this solo (Taylor
+      2000).
+    source: analysis
+    checked: false
+  - id: coda
+    t: 247.0
+    title: One tone rings out
+    concepts:
+    - coda
+    text: >-
+      How does Shipp leave the song? After the last A ends, about 4:07, he adds a short coda that matches no part
+      of the tune. From about 4:17 one high tone hangs almost alone. A last stroke near 4:25 rings away to silence
+      by about 4:32.
+    source: analysis
+    checked: false
+- title: Pastoral Composure
+  id: pastoral-composure
+  file: 04 Pastoral Composure.mp3
+  duration: 279.7
+  summary: >-
+    Bowed bass and Shipp's churchy chords set a dark bed, then Roy Campbell's horn leads for about four minutes
+    over a beat that steadies only briefly.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: sec-intro
+    start: 0.0
+    label: Parker and Shipp
+    kind: bass
+  - id: sec-campbell
+    start: 16.5
+    label: Campbell
+    kind: sax
+  - id: sec-shipp
+    start: 77.5
+    label: Shipp's counter-line
+    kind: piano
+  - id: sec-campbell-2
+    start: 86.5
+    label: Campbell
+    kind: sax
+  notes:
+  - id: bow
+    t: 0.0
+    title: What the horn plays over
+    concepts:
+    - arco
+    - rhythm-section
+    text: >-
+      What is the bed under the horn made of? William Parker's bass leads the first 16 seconds, with Matthew Shipp's
+      chords in and out and Gerald Cleaver's drums from about 0:10. Derek Taylor hears Parker bowing and Cleaver
+      on mallets and cymbals (Taylor 2000). John Murph hears Shipp's chords as churchy (Murph 2000).
+    source: literature
+    checked: false
+  - id: which-horn
+    t: 16.5
+    title: Trumpet or flugelhorn?
+    concepts:
+    - flugelhorn
+    text: >-
+      Which horn does Roy Campbell play here? He comes in at about 0:17 and leads from there. Taylor hears flugelhorn
+      (Taylor 2000), while Murph and the critic Joslyn Layne hear trumpet (Murph 2000; Layne, n.d.). Campbell is
+      credited on trumpet, pocket trumpet and flugelhorn for the session, with no track named (Corroto 2000).
+    source: literature
+    checked: false
+  - id: counter-line
+    t: 77.5
+    title: Shipp's counter-line comes forward
+    concepts:
+    - countermelody
+    - counterpoint
+    text: >-
+      What is the piano doing against the horn? From about 1:18 to 1:26 the piano leads, the horn steps back, and
+      the bass drops out for a few seconds. Layne hears Shipp's part on this track as a percussive counter-melody
+      (Layne, n.d.). Here it is on top.
+    source: analysis
+    checked: false
+  - id: ornette
+    t: 86.5
+    title: Ornette's quartet, plus a piano
+    concepts:
+    - pianoless
+    - pulse
+    text: >-
+      What if Ornette Coleman's quartet of around 1960 had a pianist? Mark Corroto hears this track that way (Corroto
+      2000). From about 1:27 the horn leads for three minutes over a loose beat, steady only in short stretches,
+      the longest near 2:34 to 2:46 at about 100 beats a minute. The track is loudest near 2:32 and again near 2:56.
+    source: literature
+    checked: false
+  - id: last-word
+    t: 262.0
+    title: The horn has the last word
+    concepts:
+    - dynamics
+    text: >-
+      How does the storm end? Near 4:22 the piano and drums thin out, and the horn is left mostly alone until it
+      fades out by about 4:29. The last ten seconds are close to silence.
+    source: analysis
+    checked: false
+- title: Progression
+  id: progression
+  file: 05 Progression.mp3
+  duration: 333.5
+  summary: >-
+    A light tune in steady time: Campbell's horn plays the theme twice and solos at length, Shipp takes over, the
+    theme returns, and the horn ends alone.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Steady time; no source gives the form, so no bar grid
+    source: analysis
+    checked: false
+  - id: form-coda
+    kind: rubato
+    start: 319.0
+    name: Lone horn, no steady time
+    source: analysis
+    checked: false
+  sections:
+  - id: sec-head
+    start: 0.0
+    label: Theme, twice
+    kind: head
+  - id: sec-campbell
+    start: 36.3
+    label: Campbell
+    kind: sax
+  - id: sec-shipp
+    start: 184.5
+    label: Shipp
+    kind: piano
+  - id: sec-head-out
+    start: 296.5
+    label: Theme again
+    kind: head
+  - id: sec-end
+    start: 319.0
+    label: Horn alone
+    kind: sax
+  notes:
+  - id: theme
+    t: 0.0
+    title: A tune played twice
+    concepts:
+    - head
+    - inside
+    text: >-
+      How plain can a Shipp tune be? Roy Campbell's horn carries a melody over piano and bass from the first second,
+      and the same line comes round again at about 0:19. Derek Taylor hears the piece as light and almost lounge-like
+      (Taylor 2000). Phil Freeman calls it a listener-friendly hard bop tune (Freeman 2021).
+    source: literature
+    checked: false
+  - id: campbell-solo
+    t: 36.3
+    title: The theme gives way
+    concepts:
+    - head
+    - chorus
+    text: >-
+      Where does the theme end and the solo begin? The horn never stops, but from about 0:36 its line no longer
+      repeats the theme. Under it the piano's chords seem to come round about every 17 or 18 seconds, the length
+      of each pass of the theme. No source names the form, so its bars are not counted here.
+    source: analysis
+    checked: false
+  - id: stroll
+    t: 146.0
+    title: Shipp drops out briefly
+    concepts:
+    - strolling
+    - rhythm-section
+    text: >-
+      Who is left when the piano stops? At about 2:26 the piano drops out for some eight seconds, and Campbell plays
+      over bass and drums. Shipp is back near 2:34, then thins out again between about 2:41 and 2:49.
+    source: analysis
+    checked: false
+  - id: shipp-solo
+    t: 184.5
+    title: Shipp takes the lead
+    concepts:
+    - piano-trio
+    - dynamics
+    text: >-
+      What changes when the horn steps back? At about 3:04 the horn falls quiet and the piano leads, with the bass
+      under it. The music gets quieter and stays so for about half a minute. The beat holds steady there, at about
+      167 beats a minute.
+    source: analysis
+    checked: false
+  - id: burst
+    t: 258.5
+    title: Something high crowds in
+    concepts:
+    - pulse
+    - dynamics
+    text: >-
+      What fills the top of the sound at about 4:18? For some 13 seconds fast, very high notes crowd in, the music
+      gets louder, and the beat loosens. Whether they come from Campbell's horn or from Shipp's right hand is not
+      settled.
+    source: analysis
+    checked: false
+  - id: theme-out
+    t: 296.5
+    title: The tune comes back
+    concepts:
+    - head
+    text: >-
+      Does the opening melody return? At about 4:57 the horn takes the lead again, and its line matches the theme
+      of the first seconds. The piano's cycle lines up with it here as well.
+    source: analysis
+    checked: false
+  - id: lone-horn
+    t: 319.0
+    title: The horn ends it alone
+    concepts:
+    - coda
+    - pulse
+    text: >-
+      How does a light tune end? The beat breaks up from about 5:08, and by about 5:19 piano, bass and drums have
+      stopped. The horn is left alone. Its line runs downward to one long low tone that fades by about 5:27.
+    source: analysis
+    checked: false
+- title: Frère Jacques
+  id: frere-jacques
+  file: 06 Frère Jacques.mp3
+  duration: 336.8
+  summary: >-
+    A nursery round played in steady time, then broken by free stretches of horn blasts where its harmony keeps
+    coming back, a bass solo alone, and all four back on the tune to close.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: theme-in
+    start: 0.0
+    label: Shipp states the tune
+    kind: head
+  - id: campbell
+    start: 31.0
+    label: Campbell and Shipp
+    kind: sax
+  - id: parker
+    start: 236.0
+    label: Parker
+    kind: bass
+  - id: close
+    start: 287.0
+    label: All four, the tune
+    kind: head
+  notes:
+  - id: nursery-tune
+    t: 0.0
+    title: A nursery tune in steady time
+    concepts:
+    - quotation
+    - head
+    - motif
+    text: >-
+      Why play a nursery tune? Matthew Shipp began working fragments of it into a solo at a concert with the saxophonist
+      David S. Ware, and the audience laughed (Jung 2000). Here he states the tune over bass and drums, in steady
+      time from about 0:06. Its first line comes back near 5:02.
+    motif:
+      label: The tune's first line
+      ranges:
+      - - 9.2
+        - 10.9
+      - - 301.7
+        - 303.1
+    source: literature
+    checked: false
+  - id: horn-joins
+    t: 31.0
+    title: Horn and piano share the tune
+    concepts:
+    - counterpoint
+    - unison
+    - paraphrase
+    text: >-
+      Where does the horn come in? Roy Campbell joins at about 0:31 and takes the lead over piano, bass and drums.
+      Derek Taylor hears him share the spotlight with Shipp, in unison and in counterpoint (Taylor 2000). John Murph
+      hears Campbell smear the melody (Murph 2000).
+    source: literature
+    checked: false
+  - id: breaks-apart
+    t: 92.0
+    title: The round breaks apart
+    concepts:
+    - pulse
+    - collective-improvisation
+    - out
+    text: >-
+      Where does the beat go? From about 1:32 the beat reading falls to nothing, and it firms up only in short patches
+      until about 3:52. Matt LeMay hears the piece keep breaking down into horn blasts, plunking bass and thumping
+      piano (LeMay 2000). The piano comes back to the opening's harmony near 2:30 and again near 3:36.
+    source: analysis
+    checked: false
+  - id: low-line
+    t: 236.0
+    title: One low line left alone
+    concepts:
+    - dynamics
+    - thematic-improvisation
+    text: >-
+      Who is left when the band stops? At about 3:56 piano, horn and drums fall away, and a quiet low line plays
+      on alone, many of its notes below the trumpet's range. The bass grows louder from about 4:28. Taylor hears
+      William Parker's solo here, settling roughly on the theme (Taylor 2000).
+    source: analysis
+    checked: false
+  - id: together-again
+    t: 287.0
+    title: All four come back together
+    concepts:
+    - collective-improvisation
+    - head
+    - coda
+    text: >-
+      How does the round end? Shipp comes back at about 4:47, drums and horn by about 4:53, and the beat holds again
+      from about 5:02 to 5:16. Taylor hears the four close together (Taylor 2000). The tune's first line comes back
+      once more near 5:02, and the sound is gone by about 5:30.
+    source: analysis
+    checked: false
+- title: Merge
+  id: merge
+  file: 07 Merge.mp3
+  duration: 346.2
+  summary: >-
+    A free piano trio with almost no steady beat: Matthew Shipp, William Parker and Gerald Cleaver build from a
+    quiet start to one hammered high note near 4:50, and Parker's bass ends it.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: sec-opening
+    start: 0.0
+    label: Shipp, then Parker
+    kind: piano
+  - id: sec-trio
+    start: 29.0
+    label: The trio
+    kind: piano
+  - id: sec-peak
+    start: 288.0
+    label: The hammered note
+    kind: piano
+  - id: sec-ending
+    start: 335.0
+    label: Parker
+    kind: bass
+  notes:
+  - id: one-by-one
+    t: 0.0
+    title: Three players, one at a time
+    concepts:
+    - piano-trio
+    - introduction
+    - pulse
+    text: >-
+      Who comes in, and when? Matthew Shipp's piano starts alone, William Parker's bass joins at about 0:04, and
+      Gerald Cleaver's drums stay faint until about 0:29. Roy Campbell sits out: no horn plays on this track (Taylor
+      2000). For the first half minute there is no steady beat.
+    source: analysis
+    checked: false
+  - id: straight-ahead
+    t: 172.0
+    title: A few seconds of steady time
+    concepts:
+    - pulse
+    - inside
+    text: >-
+      Is this the straight-ahead Shipp? The critic Phil Freeman hears the album as perhaps his most straight-ahead
+      record (Freeman 2000). On this track the beat turns steady only from about 2:54 to 3:00, near 90 beats a minute.
+      Before and after it, the beat stays loose.
+    source: analysis
+    checked: false
+  - id: drums-step-back
+    t: 218.0
+    title: The drums drop, the bass pushes
+    concepts:
+    - dynamics
+    - rhythm-section
+    text: >-
+      What happens when the drums fall away? From about 3:38 to 3:46 Cleaver nearly stops, while Shipp and Parker
+      keep playing hard. The bass is at its loudest in the whole track here. Cleaver is back by about 3:48.
+    source: analysis
+    checked: false
+  - id: hammered-note
+    t: 288.0
+    title: One high note, struck again
+    concepts:
+    - dynamics
+    text: >-
+      Where is the peak? From about 4:48 to 5:02 the piano strikes one high note over and over, three or four times
+      a second. The track is at its loudest near 4:50. Cleaver's drums stay busy underneath.
+    source: analysis
+    checked: false
+  - id: last-word
+    t: 335.0
+    title: Parker has the last word
+    concepts:
+    - coda
+    - dynamics
+    text: >-
+      Who is left at the end? Near 5:35 the drums stop and the piano starts to die away. Parker's bass plays on
+      for a few more seconds. The sound is gone by about 5:42.
+    source: analysis
+    checked: false
+- title: Inner Order
+  id: inner-order
+  file: 08 Inner Order.mp3
+  duration: 225.0
+  summary: >-
+    Roy Campbell and William Parker play alone with no steady beat: Parker's bow beneath the horn, a solo stretch
+    for him when Campbell drops out, and a hush in the middle.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: duo-opens
+    start: 0.0
+    label: Parker and Campbell
+    kind: bass
+  - id: campbell
+    start: 10.5
+    label: Campbell
+    kind: sax
+  - id: parker-arco
+    start: 36.0
+    label: Parker, bowed (in the horn lane)
+    kind: bass
+  - id: campbell-2
+    start: 52.0
+    label: Campbell
+    kind: sax
+  - id: sec-parker-alone
+    start: 66.0
+    label: Parker alone
+    kind: bass
+  - id: campbell-3
+    start: 80.0
+    label: Campbell
+    kind: sax
+  - id: soft-middle
+    start: 120.0
+    label: The soft middle
+    kind: sax
+  - id: parker-arco-2
+    start: 164.0
+    label: Parker, bowed again
+    kind: bass
+  - id: campbell-4
+    start: 176.0
+    label: Campbell
+    kind: sax
+  - id: parker-close
+    start: 215.5
+    label: Parker alone
+    kind: bass
+  notes:
+  - id: duo
+    t: 0.0
+    title: Two players, not four
+    concepts:
+    - pianoless
+    text: >-
+      Who is playing? The critic Tom Hull calls it a duet for William Parker and Roy Campbell (Hull, n.d.). The
+      critic Derek Taylor writes that Shipp and Cleaver leave the interplay (Taylor 2000). No steady beat holds
+      anywhere in the track.
+    source: literature
+    checked: false
+  - id: bow-in-horn-lane
+    t: 36.0
+    title: Parker's bow, down low
+    concepts:
+    - arco
+    text: >-
+      Is that Campbell down low? From 0:36 to about 0:52 a low, sustained sound sits under the horn, much of it
+      below the lowest note a trumpet can play. That is Parker's bow. He bows again around 1:00 and from about 2:44
+      to 2:55.
+    source: analysis
+    checked: false
+  - id: parker-alone
+    t: 66.0
+    title: Campbell stops, Parker plays on
+    concepts:
+    - pizzicato
+    text: >-
+      What does Parker do when the horn stops? From 1:06 to about 1:19 only the bass is active, in short plucked
+      notes that ring and fade. Campbell comes back at 1:20. Parker also closes the track alone, from about 3:36
+      until the sound dies near 3:42.
+    source: analysis
+    checked: false
+- title: XTU
+  id: xtu
+  file: 09 XTU.mp3
+  duration: 214.7
+  summary: >-
+    Shipp alone closes the record with no returning figure and no steady beat: the piano sinks low, almost stops,
+    climbs into the treble and ends on single low chords left to ring.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: sec-middle
+    start: 0.0
+    label: Middle register
+    kind: piano
+  - id: sec-low
+    start: 32.0
+    label: Low and heavy
+    kind: piano
+  - id: sec-hush
+    start: 59.0
+    label: Near silence, then quiet
+    kind: piano
+  - id: sec-full
+    start: 82.0
+    label: Loud again, low
+    kind: piano
+  - id: sec-high
+    start: 115.5
+    label: Up into the treble
+    kind: piano
+  - id: sec-low-2
+    start: 138.0
+    label: Low, then the loudest stretch
+    kind: piano
+  - id: sec-chords
+    start: 174.0
+    label: Low chords left to ring
+    kind: piano
+  notes:
+  - id: alone
+    t: 0.0
+    title: Shipp alone closes the record
+    concepts:
+    - through-composed
+    - pulse
+    - register
+    text: >-
+      Who is left at the end of the record? Only Matthew Shipp: the closer is a solo piano piece and the record's
+      shortest track (Layne, n.d.). No figure in the piano comes back, and no steady beat holds. The piece moves
+      on through the piano's low, middle and high registers instead.
+    source: literature
+    checked: false
+  - id: near-silence
+    t: 59.0
+    title: The piano almost stops
+    concepts:
+    - space
+    - dynamics
+    text: >-
+      What does a pause do where there is no beat to keep? At about 0:59 the piano dies away to near silence for
+      about five seconds. Shipp comes back softly at about 1:05 and stays quiet until about 1:22. Then he plays
+      loud again, low in the keyboard.
+    source: analysis
+    checked: false
+  - id: treble
+    t: 115.5
+    title: Up into the treble
+    concepts:
+    - register
+    - pulse
+    text: >-
+      Where does the piano go after the low, heavy stretches? At about 1:56 Shipp moves up into the high register,
+      and his attacks come thick and fast. Around 2:00 the beat reading is the steadiest it gets, but only for a
+      few seconds. By about 2:18 he is back down low.
+    source: analysis
+    checked: false
+  - id: last-chords
+    t: 174.0
+    title: Single low chords ring out
+    concepts:
+    - space
+    - coda
+    text: >-
+      How does Shipp close the record? From about 2:54 he stops running lines and strikes single low chords, leaving
+      each one to ring. After about 3:02 the gaps between them widen, from about four seconds to almost six. The
+      last one sounds at about 3:21 and rings for about nine seconds into silence.
+    source: analysis
+    checked: false

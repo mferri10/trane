@@ -1,0 +1,354 @@
+# Excerpts about Pastoral Composure (Matthew Shipp). Every quote is verified against data/sources/<source>.txt.
+
+- id: lemay-2000-pastoral-x1
+  source: lemay-2000-pastoral
+  quote: On his cover of "Prelude to a Kiss," Shipp alternates between a smooth rendition of the Ellington classic and violent,
+    claustrophobic bursts of atonal piano.
+  why: 'Heard in 2000: the Ellington melody played straight, broken by atonal bursts.'
+  track: prelude-to-a-kiss
+  concepts:
+  - dynamics
+  - inside
+  - out
+- id: lemay-2000-pastoral-x2
+  source: lemay-2000-pastoral
+  quote: Pastoral Composure plays out like a well-written history of jazz. Traces of everything from Duke Ellington to Miles
+    Davis to more recent jazz innovators like Peter Brotzmann and Evan Parker echo throughout.
+  why: A 2000 critic hears Ellington, Miles Davis, Brötzmann and Evan Parker in one record.
+- id: lemay-2000-pastoral-x3
+  source: lemay-2000-pastoral
+  quote: the quartet's schizophrenic take on "Frère Jaques," which frequently breaks down into blasts of orgasmic horns, plunking
+    bass, and thumping piano.
+  why: The nursery tune keeps breaking down into horn blasts, bass and pounding piano.
+  track: frere-jacques
+  concepts:
+  - out
+- id: murph-2000-pastoral-x4
+  source: murph-2000-pastoral
+  quote: The fractured rays of aural light that people normally associate with Shipp are elegantly illuminated on the solo
+    recital of Duke Ellington’s “Prelude to a Kiss.” Shipp initially approaches the melody in a leisurely, yet concise, manner,
+    but as the reading progresses the mood becomes more foreboding as Shipp slyly drops bombs of low-end tone clusters and
+    nervy melodic turnarounds.
+  why: 'Calls the Ellington a solo piece: melody first, then low tone clusters darken it.'
+  track: prelude-to-a-kiss
+  concepts:
+  - tone-cluster
+  - dynamics
+  - ballad
+- id: murph-2000-pastoral-x5
+  source: murph-2000-pastoral
+  quote: On the mid-tempo burn of “Visions,” Shipp lays slightly behind the beat and burrows deep in a soul-jazz vibe, while
+    trumpeter Roy Campbell spits out melodies that suggest vintage Freddie Hubbard.
+  why: Shipp sits behind the beat; Campbell's lines recall Freddie Hubbard.
+  track: visions
+  concepts:
+  - pulse
+  - inside
+- id: murph-2000-pastoral-x6
+  source: murph-2000-pastoral
+  quote: although “Gesture” is comparatively more oblique thanks to William Parker’s arco bass and Gerald Cleaver’s strident
+    military rhythms, it swings with a samba groove via Shipp’s left hand.
+  why: Bowed bass and military drumming over a samba figure in Shipp's left hand.
+  track: gesture
+  concepts:
+  - arco
+  - ostinato
+  - rhythm-section
+- id: murph-2000-pastoral-x7
+  source: murph-2000-pastoral
+  quote: the title track, where Shipp lays down his customary bed of churchy chords underneath Campbell’s rhapsodic trumpet
+    and Cleaver’s textural carpet.
+  why: Churchy piano chords under rhapsodic trumpet, with Cleaver's drums as a textural carpet.
+  track: pastoral-composure
+  concepts:
+  - comping
+  - rhythm-section
+- id: murph-2000-pastoral-x8
+  source: murph-2000-pastoral
+  quote: Campbell’s wry smearing of the melody and Shipp’s thunderous series of notes make a festive listen that could seem
+    as an insider joke on European jazz.
+  why: Campbell smears the tune; Shipp adds a thunderous run of notes.
+  track: frere-jacques
+  concepts:
+  - paraphrase
+- id: murph-2000-pastoral-x9
+  source: murph-2000-pastoral
+  quote: Like Anthony Braxton did with his 1974 In the Tradition album to quell the complaints of naysayers who view ecstatic-jazz
+    musicians as charlatans, Shipp too may have created Pastoral Composure for similar reasons.
+  why: Murph compares the record to Braxton's In the Tradition, made to answer critics.
+  concepts:
+  - inside
+- id: corroto-2000-pastoral-x10
+  source: corroto-2000-pastoral
+  quote: Two familiar songs “Frere Jacques” and “Prelude To A Kiss” are merely jumping off points that act as a frame of reference.
+    In the same way that John Coltrane reworked the popular song “My Favorite Things,” Shipp is daring you to follow him.
+  why: Ellington and the nursery song as starting points, compared to Coltrane's 'My Favorite Things'.
+  concepts:
+  - paraphrase
+- id: corroto-2000-pastoral-x11
+  source: corroto-2000-pastoral
+  quote: Shipp continues his alluring devices by alluding to Miles Davis/Gil Evan’s “Sketches of Spain” on the opener “Gesture.”
+    Building his structure the same way Miles did, with an increasing intensity.
+  why: Hears Sketches of Spain in the opener and a Miles-like rise in intensity.
+  track: gesture
+  concepts:
+  - dynamics
+- id: corroto-2000-pastoral-x12
+  source: corroto-2000-pastoral
+  quote: the title track is reminiscent of Ornette Coleman circa 1960. That is if Ornette and Don Cherry were to have a piano
+    in their lineup.
+  why: The title track heard as Ornette Coleman's 1960 quartet with a piano added.
+  track: pastoral-composure
+- id: aaj-2000-pastoral-x13
+  source: aaj-2000-pastoral
+  quote: Campbell's trumpet lines range from outright clear melodicism to wild pithy freedom; he's deftly supported by Parker's
+    bass anchor and Cleaver's wide-ranging exploration of time. Meanwhile Shipp builds complex structures that evolve from
+    simply stated solo melodies to thick and cerebral harmonic development.
+  why: 'Names each role: trumpet from clear melody to wild freedom, anchoring bass, drums exploring time, piano building structures.'
+  concepts:
+  - rhythm-section
+  - pulse
+- id: layne-nd-pastoral-x14
+  source: layne-nd-pastoral
+  quote: The first cut opens with Cleaver's unexpected military-like rolls on a loose snare that remain an integral sound
+    throughout the piece. Cleaver is soon joined by Shipp and Parker who stir up a thunderstorm with dark, tense chords and
+    percussive left-hand work on the piano and a constant buzzing from the bass.
+  why: The opener starts on snare rolls that stay under the whole piece; bass buzzes constantly.
+  track: gesture
+  concepts:
+  - rhythm-section
+- id: layne-nd-pastoral-x15
+  source: layne-nd-pastoral
+  quote: The stormy feel of "Gesture" returns with the title track, featuring Campbell's trumpet singing atop the churning
+    waves of Cleaver and Parker, with Shipp providing a percussive counter-melody.
+  why: Trumpet on top, churning drums and bass, piano as a percussive counter-melody.
+  track: pastoral-composure
+  concepts:
+  - counterpoint
+  - rhythm-section
+- id: layne-nd-pastoral-x16
+  source: layne-nd-pastoral
+  quote: The album doesn't lose momentum from the dramatic opener, "Gesture," through the solo piano exposition -- the shortest
+    number and closer -- "XTU."
+  why: The closer is solo piano and the shortest track.
+  track: xtu
+- id: freeman-2000-pastoral-x17
+  source: freeman-2000-pastoral
+  quote: The third cut is a version of Duke Ellington’s "Prelude To A Kiss," rendered in significantly more respectful and
+    traditionally beautiful manner than Shipp’s demolition of Gershwin’s "Summertime" on Zo (or his and Parker’s dissection
+    of "Take The A Train," a common part of their duo performances).
+  why: Shipp's Ellington is respectful here, unlike his duo takes on 'Summertime' and 'A Train'.
+  track: prelude-to-a-kiss
+  concepts:
+  - inside
+  - ballad
+- id: freeman-2000-pastoral-x18
+  source: freeman-2000-pastoral
+  quote: '"Visions" is a shimmering bop trio cut which dispenses with all of his avant garde or "out" touches and plays itself
+    out like something from Blue Note, 1958. It’s not a betrayal of his aesthetic; it’s an expansion of it'
+  why: Freeman hears 1958 Blue Note bop, with none of Shipp's 'out' touches.
+  track: visions
+  concepts:
+  - inside
+- id: freeman-2000-pastoral-x19
+  source: freeman-2000-pastoral
+  quote: A throbbing Latin-tinged piece, it is immediately and almost shockingly referential of "Solea," the triumphant finale
+    to the Miles Davis/Gil Evans album Sketches Of Spain.
+  why: Freeman hears 'Solea' from Sketches of Spain in the opener.
+  track: gesture
+- id: freeman-2000-pastoral-x20
+  source: freeman-2000-pastoral
+  quote: Flugelhornist Roy Campbell (of New York improv quartet Other Dimensions In Music, among other groups) plays long,
+    discursive lines of heartbreaking clarity here, over Shipp’s (and Parker’s, and drummer Gerald Cleaver’s) repetitive,
+    pulsing foundation.
+  why: Long flugelhorn lines over a repetitive, pulsing piano, bass and drums.
+  track: gesture
+  concepts:
+  - ostinato
+  - pulse
+- id: freeman-2000-pastoral-x21
+  source: freeman-2000-pastoral
+  quote: he acknowledges Taylor as a vital precursor, but prefers to cite Bud Powell, Monk and Andrew Hill as truly central
+    influences
+  why: In 2000 Shipp named Powell, Monk and Andrew Hill as central, Taylor as precursor.
+- id: jung-2000-firesidechat-x22
+  source: jung-2000-firesidechat
+  quote: The whole idea is for it to be very organic, melodic, open, and yet recognizably jazz based at the same time.
+  why: 'Shipp''s own aim for the Blue Series: melodic, open, still plainly jazz.'
+- id: jung-2000-firesidechat-x23
+  source: jung-2000-firesidechat
+  quote: a long time ago during a David Ware concert, he was playing a solo sax part and he accidentally played a riff from
+    that song.
+  why: 'Shipp: David S. Ware first played the riff by accident in a concert.'
+  track: frere-jacques
+  concepts:
+  - quotation
+- id: jung-2000-firesidechat-x24
+  source: jung-2000-firesidechat
+  quote: And then during one of my solos at a David Ware concert, I started doing fragments of that. I just started incorporating
+    "Frere Jacques" in the solo and the audience started laughing.
+  why: Shipp worked the tune into his solos before he recorded it.
+  track: frere-jacques
+  concepts:
+  - quotation
+- id: jung-2000-firesidechat-x25
+  source: jung-2000-firesidechat
+  quote: It is a completely different feel than playing with a sax player with a big sound. It gives you the chance to fool
+    around with a lot of different vibes that I don't get a chance to. I can fool around with a quasi-Miles Davis vibe or
+    whatever
+  why: Shipp on playing with trumpet instead of a big-toned saxophone.
+- id: reitzes-1999-shipppsf-x26
+  source: reitzes-1999-shipppsf
+  quote: I, first of all, as a pianist, I see myself coming out of the Duke Ellington pyramid of piano playing, which Monk
+    comes out of. If you look at that pyramid, you're basically dealing with Duke Ellington at the top of the pyramid, then
+    you're dealing with Monk, and then from there you're dealing with many extremities.
+  why: 'Shipp sees himself in an Ellington ''pyramid'' of pianists: Ellington at the top, then Monk.'
+- id: reitzes-1999-shipppsf-x27
+  source: reitzes-1999-shipppsf
+  quote: There's one thing I would add, which is that Monk's the pianist credited for pioneering that percussive style. Well,
+    I think Duke Ellington did. Everything's implied there. A lot of people take aspects of it and build it into a whole universe,
+    but he implied it. Everything is in potential in his music, even though it could be one second of something.
+  why: Shipp credits Ellington, not Monk, with the percussive piano style.
+- id: reitzes-1999-shipppsf-x28
+  source: reitzes-1999-shipppsf
+  quote: 'it''s basically four people I look to: Fats Waller and Duke Ellington, in one breadth, and then in the other breadth
+    is that universe between Monk and Bud Powell.'
+  why: 'Shipp''s four pillars of jazz piano: Waller, Ellington, Monk, Powell.'
+- id: reitzes-1999-shipppsf-x29
+  source: reitzes-1999-shipppsf
+  quote: And I kind of de-emphasize that in my own groups, unless it's a solo or a duo. I orchestrate differently. And I don't
+    mean this as a put-down, but on my album Strata (hatArt), I really try to do the piano as a coloristic device in an Ellingtonian
+    sense
+  why: 'Shipp, 1999, on Strata, his earlier horn record: the piano as a colour device ''in an Ellingtonian sense''.'
+  concepts:
+  - comping
+  - rhythm-section
+- id: hull-nd-shipp-x30
+  source: hull-nd-shipp
+  quote: Pastoral Composure was a quartet with Roy Campbell on trumpet, a more conventional lineup which picked up the rhythm
+    and let Shipp play more percussively, bringing to the fore the heavy block chords and clusters that have long been his
+    signature.
+  why: 'The conventional lineup lets Shipp play percussively: heavy block chords and clusters.'
+  concepts:
+  - tone-cluster
+  - rhythm-section
+- id: hull-nd-parker-x31
+  source: hull-nd-parker
+  quote: The deconstruction of "Frère Jacques" seems as textbook as its melody, but the record closes with a lovely Parker-Campbell
+    duet on "Inner Order" and Shipp solo on "XTU."
+  why: '''Inner Order'' is a Parker–Campbell duet; ''XTU'' is Shipp alone.'
+  track: inner-order
+- id: adler-2010-shipphimself-x32
+  source: adler-2010-shipphimself
+  quote: 'I also really relate to Duke Ellington as a pianist. There’s a hardness in Duke’s sound, and a whole extended blues
+    tonality. … Also, the group of pianists who come out of that Ellington branch: Elmo Hope, Hassan Ibn Ali of Philadelphia,
+    Mal Waldron, Randy Weston.'
+  why: 'Shipp on Ellington''s piano: a hardness of sound and an extended blues tonality.'
+- id: adler-2013-cleaverhome-x34
+  source: adler-2013-cleaverhome
+  quote: “I know it’s wacked to say this about someone playing now, someone of your own generation, but I think Gerald Cleaver
+    is one of the greatest drummers in jazz history.” This is the view of Matthew Shipp
+  why: Shipp ranks his drummer on this record among the greatest in jazz history.
+  concepts:
+  - rhythm-section
+- id: adler-2013-cleaverhome-x35
+  source: adler-2013-cleaverhome
+  quote: In the early ’00s he helped define the sound of Thirsty Ear’s Blue Series, playing on essential discs by Shipp (the
+    series’ curator), Craig Taborn, Mat Maneri and others.
+  why: Cleaver helped define the Blue Series sound in the early 2000s.
+  concepts:
+  - rhythm-section
+- id: milkowski-2013-moneyjungle-x36
+  source: milkowski-2013-moneyjungle
+  quote: “There’s a very dark grittiness and beauty to the harmonic language that Duke employs that’s a full flowering of
+    a piano language,” Shipp said. “There’s something so integral about the space-time that he generates. Every little architectural
+    detail is carved to the Nth degree.
+  why: 'Shipp on Ellington''s piano on Money Jungle: dark harmony and its own space-time.'
+- id: eyles-2013-greatesthits-x37
+  source: eyles-2013-greatesthits
+  quote: It begins with a marching rhythm from Cleaver, soon joined by power chords from Shipp and Parker's pit-of-the-stomach
+    bass, before Campbell takes over, firing off a bravura track-stealing solo.
+  why: 'Order of entries in the opener: drums, then piano and bass, then trumpet.'
+  track: gesture
+  concepts:
+  - rhythm-section
+  - introduction
+- id: murphy-2014-campbellrip-x38
+  source: murphy-2014-campbellrip
+  quote: 'Campbell’s playing on Pastoral Composure borders on tour de force ... it is urgent, heavy and occasionally dark,
+    in all the right ways. There is a somber energy pulling this album in ostensibly opposite directions: implosion and release,
+    and Campbell is the engine'
+  why: A later listener hears Campbell as the engine of the record.
+- id: chinen-2018-neworbit-x41
+  source: chinen-2018-neworbit
+  quote: But I'm thinking in particular of Pastoral Composure, released in 2000, which kicked off the Blue Series in full
+    stride. It chronicled an excellent free-improvising quartet with Roy Campbell on trumpet and flugelhorn, William Parker
+    on bass and Gerald Cleaver on drums.
+  why: A 2018 essential-albums list hears the quartet as free improvisers.
+  concepts:
+  - collective-improvisation
+- id: acquaro-2020-shippat60-x42
+  source: acquaro-2020-shippat60
+  quote: As far as writing for the personality of specific musicians Ellington is the ultimate model.
+  why: Shipp names Ellington as his model for writing for specific players.
+- id: acquaro-2020-shippat60-x43
+  source: acquaro-2020-shippat60
+  quote: Both CDs are quartets with different trumpet players –but the rhythm section is me-William Parker and Gerald Cleaver
+    on drums. The first CD "Pastoral Composure’’ has the late great Roy Campbell on trumpet.
+  why: 'Shipp in 2020: the rhythm section here was piano, Parker and Cleaver.'
+  concepts:
+  - rhythm-section
+- id: bayley-2020-shippinterview-x44
+  source: bayley-2020-shippinterview
+  quote: I was always interested in the drama Ellington created at the piano.
+  why: 'Shipp in 2020: what drew him to Ellington was the drama at the piano.'
+- id: hart-2020-shippsixty-x45
+  source: hart-2020-shippsixty
+  quote: I had wanted to do a CD with the great trumpet player Roy Campbell, so this was the chance. I went back and explored
+    some of my straight ahead jazz roots on parts of the CD.
+  why: 'Shipp in 2020: he wanted to record with Campbell and revisit straight-ahead roots.'
+  concepts:
+  - inside
+- id: shipp-2020-mysteryschool-x46
+  source: shipp-2020-mysteryschool
+  quote: Also Ellington’s piano work on the album Money Jungle is on the level of the greatest piano playing ever. ... So
+    that is to say Ellington had a unique homemade style that is as idiosyncratic as any.
+  why: 'Shipp ranks Ellington''s Money Jungle piano among the greatest: a homemade, idiosyncratic style.'
+- id: burningambulance-2021-neworbit-x47
+  source: burningambulance-2021-neworbit
+  quote: It opened with “Gesture,” a relatively simple theme Shipp wrote as a teenager, set to a martial beat and a bowed
+    bass line by his bandmates and adorned with a rich, full trumpet melody.
+  why: '''Gesture'' is a teenage theme over a martial beat and bowed bass.'
+  track: gesture
+  concepts:
+  - arco
+  - rhythm-section
+- id: burningambulance-2021-neworbit-x48
+  source: burningambulance-2021-neworbit
+  quote: other original compositions like “Visions” and “Progression” were shockingly listener-friendly hard bop tunes.
+  why: '''Visions'' and ''Progression'' heard as listener-friendly hard bop tunes.'
+  track: progression
+  concepts:
+  - inside
+- id: sperrazza-2023-adjustcleaver-x49
+  source: sperrazza-2023-adjustcleaver
+  quote: Cleaver, tellingly, is almost the straight man here. It’s a common jazz paradox, one heard all the time— Gerald is
+    doing his own thing, seldom “interacting” with the soloists, which somehow makes the music more exciting, not less. Gerald’s
+    relative reserve makes everything sound wilder and freer.
+  why: Cleaver is almost the straight man, seldom interacting with soloists, and the music sounds freer.
+  concepts:
+  - rhythm-section
+  - pulse
+- id: toremans-2026-cosmicbrain-x50
+  source: toremans-2026-cosmicbrain
+  quote: So if this is all a big cosmic brain, as I say in that poem, I could do something that might hint at Monk or Ellington,
+    but it could be that I partake of the same one cosmic brain that they do. So just because I exist after them in time,
+    it’s not a matter of trying to play like them, but a matter of sharing that language that is out here.
+  why: 'Shipp: sounding like Ellington is sharing one language, not copying.'
+- id: murph-2000-pastoral-x51
+  source: murph-2000-pastoral
+  quote: People who have the limited perspective of pianist Matthew Shipp’s musicality as being mostly in the “ecstatic jazz”
+    vein, will be surprised at how naturally “in” some of Pastoral Composure is.
+  why: 'Heard in 2000: some of the record sits surprisingly “in”, inside the tradition.'
+  concepts:
+  - inside

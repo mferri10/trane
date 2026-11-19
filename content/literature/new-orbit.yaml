@@ -1,0 +1,311 @@
+# Excerpts about New Orbit (Matthew Shipp). Every quote is verified against data/sources/<source>.txt.
+
+- id: jenkins-2001-neworbit-x01
+  source: jenkins-2001-neworbit
+  quote: 'Track #1 is an interpretation by the full quartet: Shipp sustains the high chordal majesty; William Parker’s bass
+    thrums subtlely; drummer Gerald Cleaver swells and tinkers while staying unobtrusive; and Smith glides authoritatively
+    over it all with the dark power of Miles Davis.'
+  why: A 2001 review hears Smith on the title track as carrying Miles Davis's dark power.
+  track: new-orbit
+- id: jenkins-2001-neworbit-x02
+  source: jenkins-2001-neworbit
+  quote: 'The pensive #7 shows off Shipp’s refined taste in harmony and chord voicings, along with Smith’s underappreciated
+    capabilities as a balladric player.'
+  why: Syntax shows Shipp's chord voicings and Smith as a ballad player.
+  track: syntax
+  concepts:
+  - ballad
+- id: jenkins-2001-neworbit-x03
+  source: jenkins-2001-neworbit
+  quote: 'His braying, fleeting trumpet is also buoyed by Parker’s bass drone on #9.'
+  why: 'Paradox Y: short trumpet phrases over a held bass drone.'
+  track: paradox-y
+  concepts:
+  - drone
+  - arco
+- id: jenkins-2001-neworbit-x04
+  source: jenkins-2001-neworbit
+  quote: The short final version is a duet for piano and arco bass, perhaps more syncopated than the other renditions but
+    no less commanding.
+  why: Orbit 4 closes the theme as a piano and bowed-bass duet.
+  track: orbit-4
+  concepts:
+  - arco
+- id: jenkins-2001-neworbit-x05
+  source: jenkins-2001-neworbit
+  quote: 'Track #6 is rapid and toothy, a more typical free-jazz excursion sans piano'
+  why: 'U Feature: fast free jazz without piano.'
+  track: u-feature
+- id: corroto-2001-neworbit-x06
+  source: corroto-2001-neworbit
+  quote: Smith’s take is Sketches Of Spain, Miles as covered by Don Cherry. His AACM years make him comfortable in a free
+    setting, but his solos organize themselves nicely in an oxy-moronic conservatively free manner.
+  why: A 2001 review places Smith between the Miles of Sketches of Spain and Don Cherry.
+- id: corroto-2001-neworbit-x07
+  source: corroto-2001-neworbit
+  quote: Subsequant spins of New Orbit in quieter environs reveal Shipp’s concept to be meditative, in nature as he works
+    and reworks the reoccurring title track four times within the ten track recording.
+  why: The record returns to one theme four times; heard quietly, it reads as meditation.
+- id: taylor-2001-neworbit-x08
+  source: taylor-2001-neworbit
+  quote: Running through the core of the date among the series of "Orbit" pieces is a haunting modal theme that recalls the
+    compositional touch of Keith Jarrett in its somber immediacy.
+  why: A 2001 review calls the Orbit theme modal.
+  concepts:
+  - modal
+- id: taylor-2001-neworbit-x09
+  source: taylor-2001-neworbit
+  quote: However, Wadada Leo Smith is the real focal point of the ensemble pieces. His wide-open tone and ingenius command
+    of space propel the quartet through capaciously articulated phrasings.
+  why: Smith's open tone and use of space lead the quartet pieces.
+  concepts:
+  - space
+- id: taylor-2001-neworbit-x10
+  source: taylor-2001-neworbit
+  quote: On "Paradox X" preparations to piano create an almost celeste-like tone from Shipp's keys that tangles beautifully
+    with the tympani rumble of Cleaver's mallets.
+  why: 'Paradox X: a prepared piano against Cleaver''s mallets.'
+  track: paradox-x
+- id: taylor-2001-neworbit-x11
+  source: taylor-2001-neworbit
+  quote: Parker's smoldering arco exploration on "Orbit 3" is particularly arresting in the harmonic implications that are
+    uncovered in the meeting between resinous bow and metallic strings.
+  why: Orbit 3 gives the theme to Parker's bowed bass alone.
+  track: orbit-3
+  concepts:
+  - arco
+- id: lemay-2001-neworbit-x12
+  source: lemay-2001-neworbit
+  quote: The first, second, and fourth Orbits focus on a beautiful piano theme that combines the emotional pull of a descending
+    chromatic scale with the complex, ever-changing melodies and rhythms Shipp is known for.
+  why: Hears a descending chromatic line inside the Orbit theme.
+- id: lemay-2001-neworbit-x13
+  source: lemay-2001-neworbit
+  quote: But many of the album's high points come with the work of revered trumpet player Wadada Leo Smith, whose articulate
+    and lively playing lifts the album's sonic palette to even greater heights.
+  why: Pitchfork, 2001, puts many of the record's high points with Smith.
+- id: burningambulance-2021-neworbit-x14
+  source: burningambulance-2021-neworbit
+  quote: Smith, an early member of the AACM, has always been interested in space, and his playing is stark and at times mournful,
+    with piercing notes leaping out of passages of meditative silence.
+  why: Smith's trumpet built from notes and the silence between them.
+  concepts:
+  - space
+- id: burningambulance-2021-neworbit-x15
+  source: burningambulance-2021-neworbit
+  quote: The album begins with its title track, which features a simple, almost liturgical piano melody that Shipp barely
+    adorns; he repeats the key phrase over and over again, driving it into the listener’s mind. Parker and Cleaver are subdued,
+    the drummer in particular
+  why: 'The title track: one repeated piano phrase, a quiet rhythm section.'
+  track: new-orbit
+- id: burningambulance-2021-neworbit-x16
+  source: burningambulance-2021-neworbit
+  quote: On “Chi,” Smith is alone for the first 75 seconds of the piece. His notes are sharp and fierce, with a deep melancholy
+    at their heart. Behind him, Shipp pounds out slow, two-handed chords that seem to hover in place
+  why: Chi opens with unaccompanied trumpet; the band enters at 75 seconds.
+  track: chi
+  t: 75.0
+- id: burningambulance-2021-neworbit-x17
+  source: burningambulance-2021-neworbit
+  quote: “Syntax,” by contrast, is a delicate ballad, piano and trumpet working together as the rhythm section moves patiently
+    forward, indicating a path without insisting upon it. Smith’s tone is so full, it’s almost flugelhorn-like at times, and
+    he always leaves space for thought (yours, or his) between his phrases.
+  why: A ballad where the trumpet leaves space between phrases.
+  track: syntax
+  concepts:
+  - ballad
+  - space
+- id: burningambulance-2021-neworbit-x18
+  source: burningambulance-2021-neworbit
+  quote: The second version is a piano solo, with heavy reverb making the notes ring out like they’re echoing through an empty
+    church, or being hurled into the vastness of space
+  why: 'Orbit 2: the theme as solo piano, with heavy reverb.'
+  track: orbit-2
+- id: burningambulance-2021-neworbit-x19
+  source: burningambulance-2021-neworbit
+  quote: “Orbit 3” is a bowed bass solo that masses layers of groaning harmony like the belly of a wooden ship creaking in
+    a becalmed ocean.
+  why: Orbit 3 is a bowed bass solo built from layered harmony.
+  track: orbit-3
+  concepts:
+  - arco
+- id: burningambulance-2021-neworbit-x20
+  source: burningambulance-2021-neworbit
+  quote: The final version is a short piano-bass duo, with Parker bowing again, but often in a higher register, creating a
+    kind of buzzsaw whine buried within Shipp’s booming, clanging notes.
+  why: 'Orbit 4: bowed bass high against loud piano.'
+  track: orbit-4
+  concepts:
+  - arco
+- id: burningambulance-2021-neworbit-x21
+  source: burningambulance-2021-neworbit
+  quote: the use of reverb and the near-total absence of “room sound,” pre- or post-performance dialogue between musicians,
+    or any other sonic strategies typical of jazz (Cleaver’s drums sound like cardboard boxes; Parker’s bass is so deep it’s
+    like you’re listening from inside its body) render the music dreamlike and alien.
+  why: The studio sound itself, reverb and no room, shapes the record.
+- id: chinen-2018-neworbit-x22
+  source: chinen-2018-neworbit
+  quote: Listen here to "Chi," one of the longer tracks on the album, which opens with a trumpet invocation as penetrating
+    and grave as a military fanfare. When the ensemble joins the fray, just over a minute in, it's with a sense of instant
+    communion, as if they've already been silent partners in the exchange.
+  why: 'Chinen picks Chi: a solo trumpet opening, then the band enters as one.'
+  track: chi
+- id: chinen-2018-neworbit-x23
+  source: chinen-2018-neworbit
+  quote: Wadada Leo Smith, a powerful elder in the avant-garde, a figure of fierce concentration and unwavering commitment
+    to the moment.
+  why: Chinen's sketch of Smith in his list of essential twenty-first-century albums.
+- id: aaj-2001-neworbit-x24
+  source: aaj-2001-neworbit
+  quote: Much of New Orbit consists of open space. Shipp develops dark wispy themes with a structural focus; Leo Smith soars
+    along warm, rich lines; William Parker bows a foamy harmonic stream.
+  why: 'A 2001 review: much of the record is open space.'
+  concepts:
+  - space
+  - arco
+- id: aaj-2001-neworbit-x25
+  source: aaj-2001-neworbit
+  quote: Harmonically speaking, these themes tend to rely upon tonal centers and a general pattern of conflict and resolution.
+  why: The themes rest on tonal centres and resolution.
+- id: waxman-2001-neworbit-x26
+  source: waxman-2001-neworbit
+  quote: Folks forget, after all, that Shipp has long insisted that he was influenced by Bill Evans as well as Cecil Taylor.
+  why: Waxman recalls that Shipp has long named Bill Evans, as well as Cecil Taylor, as an influence.
+- id: waxman-2001-neworbit-x27
+  source: waxman-2001-neworbit
+  quote: But, if his earlier Thirsty Ear quartet outing, could be heard as a modal session, than this one could easily attract
+    the crowds that turn out for Keith Jarrett’s keyboard reflections.
+  why: Hears the earlier quartet record as modal, this one nearer to Jarrett.
+- id: waxman-2001-neworbit-x29
+  source: waxman-2001-neworbit
+  quote: Then there’s “U Feature” a bass-drums-trumpet opus which shows that experienced musicians can hit hard and fast without
+    having to reference the blues
+  why: 'U Feature: trumpet, bass and drums, fast and hard, no piano.'
+  track: u-feature
+- id: shatz-2001-neworbit-x30
+  source: shatz-2001-neworbit
+  quote: In contrast to most jazz, his style of improvising is more circular than linear, involving a great deal of repetition
+    and producing a rapt sense of time-in-suspension, instead of the forward motion generated by traditional swing.
+  why: Shipp's playing circles and repeats, so time seems to stand still.
+- id: shatz-2001-neworbit-x31
+  source: shatz-2001-neworbit
+  quote: From the first dozen or so notes -- a gorgeous, limpid motif for solo piano -- ''New Orbit'' comes across as a work
+    of ear-cleansing simplicity, an authoritative study of music's elementary particles.
+  why: The opening solo-piano motif sets a record of plain, simple material.
+  track: new-orbit
+- id: shatz-2001-neworbit-x32
+  source: shatz-2001-neworbit
+  quote: 'It''s especially exciting to hear Mr. Smith, who seldom records these days. He has a big, bright sound: explosive
+    in fast pieces, richly plangent in slower ones.'
+  why: The New York Times, 2001, on Smith's sound in fast and slow pieces.
+- id: shatz-2001-neworbit-x33
+  source: shatz-2001-neworbit
+  quote: On ''Paradox X,'' for example, Mr. Shipp plucks the strings of his piano, accompanied by Mr. Cleaver, who makes evocative
+    use of his cymbals. The effect is otherworldly and enchanting, somewhere between John Cage's percussive pieces for prepared
+    piano and a Baroque harpsichord.
+  why: 'Paradox X: plucked piano strings and cymbals, between Cage and harpsichord.'
+  track: paradox-x
+- id: shatz-2001-neworbit-x34
+  source: shatz-2001-neworbit
+  quote: On ''Paradox Y,'' Mr. Parker attacks the double bass with his bow, rendering a series of overtones, now baleful,
+    now screeching, punctuated by the sputtering of Mr. Smith's trumpet.
+  why: 'Paradox Y: bowed bass overtones, broken by short trumpet bursts.'
+  track: paradox-y
+  concepts:
+  - arco
+- id: shatz-2001-neworbit-x35
+  source: shatz-2001-neworbit
+  quote: Although Mr. Shipp arrived at the studio with the motif that runs through ''New Orbit'' like an idée fixe, most of
+    the music was improvised on the spot.
+  why: One written motif, the rest improvised in the studio.
+- id: shatz-2001-neworbit-x36
+  source: shatz-2001-neworbit
+  quote: '''''New Orbit'''' ends with Mr. Shipp and Mr. Parker playing a brief reprise of the opening motif.'
+  why: Orbit 4 brings back the opening motif as a short duo.
+  track: orbit-4
+- id: giddins-2001-posthistory-x37
+  source: giddins-2001-posthistory
+  quote: It represents a major breakthrough for him as a composer, and is a knockout forum for Wadada Leo Smith, whose trumpet
+    never sounded more compelling. William Parker is, as ever, an orchestra unto himself, and with drummer Gerald Cleaver,
+    the foursome move as one. It’s not a toe-tapper, but the music is filled with hooks and counterpoints and witty asides
+  why: Giddins on the record's composing and on Smith's trumpet.
+  concepts:
+  - counterpoint
+- id: hull-nd-parker-x39
+  source: hull-nd-parker
+  quote: The only personel change from Pastoral Composure is a new trumpet player -- Wadada Leo Smith replaces Roy Campbell
+    -- but the pace slows down considerably. Parker's bass is prominent, and Shipp's solos are constructed with great deliberation,
+    including his haunting coda. Smith doesn't lead so much as add color, but his attention heightens the experience.
+  why: Same band as Pastoral Composure but a new trumpeter, and the pace slows.
+  concepts:
+  - coda
+- id: hull-nd-shipp-x40
+  source: hull-nd-shipp
+  quote: On New Orbit Campbell was replaced by another trumpet player, Wadada Leo Smith, for a slower and more lyrical outing.
+  why: Slower and more lyrical than the record before it.
+- id: panken-2002-bley-x41
+  source: panken-2002-bley
+  quote: It was a drummer’s tune. It was set up for the mallet player, who did a beautiful job. It’s amazing how it engaged
+    you.
+  why: Paul Bley, hearing Paradox X blind, hears a piece built for the drummer.
+  track: paradox-x
+- id: nicholson-2003-equilibrium-x42
+  source: nicholson-2003-equilibrium
+  quote: followed by 2001’s New Orbit, which was dreamlike, ambient and, at times, minimalistic.
+  why: 'JazzTimes, 2003: dreamlike, ambient, at times minimal.'
+- id: porter-2002-nubop-x43
+  source: porter-2002-nubop
+  quote: Shipp’s last “Blue Series” album-the sub-label he artistic directs for Thirsty Ear-was the beautiful, darkly meditative
+    song-cycle New Orbit.
+  why: JazzTimes, 2002, calls the record a song cycle.
+- id: adler-2010-shipphimself-x44
+  source: adler-2010-shipphimself
+  quote: the “Orbit” leitmotif winding through New Orbit-one of the most ravishing albums of the last 10 years-there is a
+    directness, a thematic coherence, even a riff-oriented catchiness, that one doesn’t always hear in avant-garde jazz.
+  why: The returning Orbit theme gives the record a direct, coherent shape.
+- id: brady-2013-cleaver-x45
+  source: brady-2013-cleaver
+  quote: The result is spare and focused, with Cleaver at his most coloristic.
+  why: Cleaver at his most coloristic on a spare record.
+- id: jung-2002-blueseries-x47
+  source: jung-2002-blueseries
+  quote: Leo is one of my favorite improvisers and I definitely am thinking about ways to utilize him.
+  why: Shipp in 2002, after the record, on Smith.
+- id: hawkins-2020-poetic-x48
+  source: hawkins-2020-poetic
+  quote: He was telling me that when he was in college, my album New Orbit [Thirsty Ear, 2001] changed his head space.
+  why: Shipp on the record's effect on the younger saxophonist Darius Jones.
+- id: panken-2026-smithchicago-x49
+  source: panken-2026-smithchicago
+  quote: when you look at the way Miles Davis made music, and particularly when you look at melody, he was gifted in a way
+    where he could make the melody move along as if it was actually notated ... And that’s a type of free melodicism or free
+    melody where everything depends upon a single note.
+  why: Smith, 1995, on Miles Davis's free melody built on single notes.
+- id: panken-2026-smithchicago-x50
+  source: panken-2026-smithchicago
+  quote: He doesn’t do much high-register stuff, which you also find in people like Miles Davis, Don Cherry and Olu Dara,
+  why: Bill Laswell puts Smith's register with Miles Davis and Don Cherry.
+- id: panken-2026-smithchicago-x51
+  source: panken-2026-smithchicago
+  quote: Wadada always had this inimitable, immediately recognizable, wide sound with this incredible concept of using space
+    and texture and color,
+  why: John Lindberg on Smith's wide sound and use of space.
+  concepts:
+  - space
+- id: apple-nd-neworbit-x52
+  source: apple-nd-neworbit
+  quote: “Paradox Y,” meanwhile, finds Smith on muted trumpet, responding intently to Parker’s dense legato bowing.
+  why: 'Paradox Y: muted trumpet answers bowed bass.'
+  track: paradox-y
+  concepts:
+  - mute
+  - arco
+- id: edelstein-2001-neworbit-x53
+  source: edelstein-2001-neworbit
+  quote: Shipp has been positioned in a lineage between Thelonious Monk and Cecil Taylor.
+  why: AllMusic places Shipp in the Monk to Cecil Taylor line.
+- id: taylor-2001-neworbit-x54
+  source: taylor-2001-neworbit
+  quote: Shipp makes the claim that this disc is the culmination of 10 years and 17 recordings, "the album I've always wanted
+    to make", in his own words.
+  why: Shipp's own words on the record, as Taylor reports them.
