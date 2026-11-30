@@ -1,0 +1,646 @@
+title: Interstellar Space
+artist: John Coltrane
+year: 1967
+dir: John_Coltrane__1974__Interstellar_Space
+status: draft
+blurb: >-
+  John Coltrane and the drummer Rashied Ali alone: four duets with no bass and no piano, issued seven years after
+  the session.
+personnel:
+- John Coltrane — tenor saxophone, bells
+- Rashied Ali — drums
+recorded: >-
+  22 February 1967 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! ASD-9277, released September 1974
+intro: >-
+  This page holds the four tracks of the 1974 LP: duets for tenor saxophone and drums, named after planets. The
+  Coltrane biographer Lewis Porter hears each one begin with a theme, move away from it and come back to it at the
+  end (Porter 1998, p. 277). John O'Gallagher, in a doctoral study of the late music, finds no theme in “Mars” (O'Gallagher
+  2021, p. 226). There are no chords to follow, and Porter hears the music as meterless (Porter 1998, p. 277). The
+  critic John Litweiler hears Ali keep no exact time, yet a tempo still rises from his playing (Litweiler 1984,
+  p. 103).
+
+
+  Listen for the sleigh bells. The critic Hank Shteamer hears Coltrane ring them at the start and the end of most
+  pieces (Shteamer 2017).
+tracks:
+- title: Mars
+  id: mars
+  file: 01 mars.mp3
+  duration: 643.8
+  summary: >-
+    A ring that is likely the bells, then Ali alone, then about seven and a half minutes of very fast tenor over
+    drums that keep no beat, and Ali alone again to the end.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: bells
+    start: 0.0
+    label: Bells
+    kind: drums
+  - id: sec-ali-intro
+    start: 7.0
+    label: Ali
+    kind: drums
+  - id: coltrane
+    start: 31.5
+    label: Coltrane
+    kind: sax
+  - id: ali-solo
+    start: 486.5
+    label: Ali
+    kind: drums
+  notes:
+  - id: bells-in
+    t: 0.0
+    title: Bells before anything else
+    concepts:
+    - little-instruments
+    text: >-
+      What is the first sound? For about the first seven seconds there are no drums and no horn, only a quiet, steady
+      ring in the middle of the stereo mix, where the tenor will stand. Ali recalled that Coltrane would ring the
+      bells, then pick up his horn and play (Shteamer 2017). These are likely his sleigh bells.
+    source: analysis
+    checked: false
+  - id: ali-intro
+    t: 7.0
+    title: Ali alone sets the scene
+    concepts:
+    - introduction
+    - pulse
+    text: >-
+      Who sets the pace before the horn? From about 0:07 the drums come in softly on the left of the stereo mix,
+      and they play alone until about 0:31. Near 0:09 the steadiness curve passes 0.8 for under two seconds, then
+      falls to zero by 0:14. Ali said Coltrane told him if a piece was fast, slow or medium, or let them make it
+      up (Mandel 1990).
+    source: analysis
+    checked: false
+  - id: tenor-enters
+    t: 31.5
+    title: The tenor enters, keys shifting
+    concepts:
+    - tonal-centre
+    - coltrane-changes
+    - modulation
+    text: >-
+      Where does the tenor begin? At about 0:31 the horn comes in, and the stereo balance swings from the drums'
+      left side to the middle. O'Gallagher hears the first phrase in E-flat minor, then, from 0:40 to about 1:03,
+      keys a major third apart in cycles (O'Gallagher 2021, pp. 221–222). No key holds for long (p. 226).
+    source: literature
+    checked: false
+  - id: no-beat
+    t: 208.0
+    title: Drums that keep no beat
+    concepts:
+    - pulse
+    - polyrhythm
+    - duo
+    text: >-
+      Is anyone keeping time? From about 3:28 to 3:40 the drums play throughout and the cymbals stay strong on the
+      left, yet the steadiness curve stays near zero. Ali said he kept something going, not a tempo, to leave Coltrane
+      free (Mandel 1990). Litweiler still hears a tempo rise out of his many-coloured playing (Litweiler 1984, p.
+      103).
+    source: analysis
+    checked: false
+  - id: falling-figures
+    t: 248.0
+    title: Fast runs, falling again and again
+    concepts:
+    - sheets-of-sound
+    text: >-
+      What are the fast runs made of? Around 4:08 O'Gallagher shows quick falling figures built on six notes of
+      a major scale (O'Gallagher 2021, pp. 151–152). In such runs he hears time seem to stand still through sheer
+      speed (p. 148). Kuntz hears a changed kind of sheets of sound in “Mars” (Kuntz, n.d.).
+    source: literature
+    checked: false
+    approx: true
+  - id: brief-beat
+    t: 298.5
+    title: A beat, for five seconds
+    concepts:
+    - pulse
+    text: >-
+      Does a beat ever settle? Only once while the tenor plays: from about 4:58 to 5:04 the steadiness curve passes
+      0.8, then drops below 0.5 by 5:06. The tenor is loud and central in the stereo mix there, so the steady pattern
+      may be his as much as Ali's. For most of the solo the curve stays below 0.4.
+    source: analysis
+    checked: false
+  - id: altissimo
+    t: 401.0
+    title: Above the tenor's normal range
+    concepts:
+    - altissimo
+    - register
+    text: >-
+      How high does the tenor go? From about 6:41 to 7:02 O'Gallagher hears Coltrane leave his pitch scheme for
+      the altissimo and for harmonics, with unstable, shifting tone (O'Gallagher 2021, p. 213). From about 6:40
+      to 6:48 the tenor plays close to the highest notes of the whole track.
+    source: literature
+    checked: false
+    approx: true
+  - id: way-back
+    t: 468.0
+    title: A way back, or not?
+    concepts:
+    - arch-form
+    - head
+    text: >-
+      Does the solo return to where it began? Porter hears “Mars” as the most literal arch of the duets from this
+      session, with ideas from the climb coming back in reverse on the way to the theme (Porter 1998, p. 277). O'Gallagher
+      finds no theme and no return (O'Gallagher 2021, p. 226). From about 7:48 the music does grow quieter, back
+      toward the level of the solo's first minutes.
+    source: literature
+    checked: false
+    approx: true
+  - id: ali-alone
+    t: 486.5
+    title: Ali has the last word
+    concepts:
+    - duo
+    text: >-
+      What is left when the tenor stops? At about 8:06 the horn drops out for good, and the stereo balance swings
+      hard to the left, where the drums sit. Ali plays alone for the last two and a half minutes. O'Gallagher times
+      this drum solo at 2:39 (O'Gallagher 2021, p. 206).
+    source: analysis
+    checked: false
+  - id: bells-out
+    t: 627.0
+    title: The bells close the piece
+    concepts:
+    - little-instruments
+    text: >-
+      How does it end? From about 10:27 the drums thin out, and a steady high ring sits near the middle of the stereo
+      mix, not on the drums' left side. It resembles the opening seconds, so the bells likely come back to close
+      the piece. Shteamer writes that most of these pieces begin and end with sleigh bells (Shteamer 2017).
+    source: analysis
+    checked: false
+    approx: true
+- title: Venus
+  id: venus
+  file: 02 venus.mp3
+  duration: 516.6
+  summary: >-
+    A short falling theme over Ali's brushes, a long climb to the top of the horn and back down, then the theme
+    again, with what are likely the bells at both ends.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    source: analysis
+    checked: false
+  - id: form-free
+    kind: free
+    start: 96.0
+    approx: true
+    source: analysis
+    checked: false
+  sections:
+  - id: intro
+    start: 0.0
+    label: Bells and drums
+    kind: drums
+  - id: sec-theme
+    start: 32.0
+    label: Theme
+    kind: head
+  - id: development
+    start: 96.0
+    label: Changing keys
+    kind: sax
+    approx: true
+  - id: sec-climb
+    start: 238.0
+    label: The climb
+    kind: sax
+  - id: descent
+    start: 350.0
+    label: Toward the theme
+    kind: sax
+  - id: sec-recap
+    start: 428.0
+    label: Theme
+    kind: head
+    approx: true
+  - id: bells-out
+    start: 494.0
+    label: Bells
+    kind: drums
+  notes:
+  - id: bells-in
+    t: 2.0
+    title: Bells before the horn
+    concepts:
+    - little-instruments
+    - introduction
+    text: >-
+      What rings before the horn? From about 0:02 a bright, steady jingle sits near the middle of the stereo picture
+      for some twenty seconds, while drums rumble low on the left. It is most likely the sleigh bells: Ali recalled
+      that Coltrane would ring the bells, then pick up his horn (Shteamer 2017). From about 0:25 the drums play
+      alone, very softly, until the tenor enters at 0:32.
+    source: analysis
+    checked: false
+    approx: true
+  - id: theme
+    t: 32.0
+    title: A phrase that never lands
+    concepts:
+    - head
+    - tonal-centre
+    text: >-
+      What shape does the tune have? Porter hears one short phrase falling through the E and G of a C major chord,
+      with B added, that never comes to rest on C (Porter 1998, pp. 279–280). Coltrane states it seven times, each
+      one a little different. For Porter the theme is short and narrow in range (p. 281).
+    source: literature
+    checked: false
+  - id: no-beat
+    t: 64.0
+    title: Motion without a beat
+    concepts:
+    - pulse
+    - brushes
+    - rubato
+    text: >-
+      Who keeps the beat here? The steadiness curve stays below 0.5 from 0:32 to 2:00, while a cymbal sound on the
+      left side comes and goes under the horn. The Penguin Guide hears Ali barely scuffing his cymbals with wire
+      brushes (Cook and Morton 2008, p. 292). Ali said he kept something going, but not a tempo, so that Coltrane
+      was free to play (Mandel 1990).
+    source: analysis
+    checked: false
+  - id: keys
+    t: 96.0
+    title: The phrase leaves home
+    concepts:
+    - melodic-sequence
+    - modulation
+    - motif
+    text: >-
+      Where does the tune go next? From about 1:36 the short phrase stops coming back whole. Porter hears Coltrane
+      move small motives in sequence through keys a third apart, such as E-flat and C, or B and E-flat (Porter 1998,
+      p. 280). No key holds for long.
+    source: literature
+    checked: false
+    approx: true
+  - id: climb
+    t: 238.0
+    title: A climb by half steps
+    concepts:
+    - register
+    - altissimo
+    - dynamics
+    text: >-
+      How does the climb build? At 3:58 the track turns suddenly louder, and over the next two minutes the horn's
+      notes move toward the top of its range. Porter hears a long chromatic climb, repeated high notes cut by loud
+      low ones, that ends fierce and frenzied in the altissimo (Porter 1998, p. 281). The loudest moment of the
+      track comes near 5:20.
+    source: literature
+    checked: false
+  - id: down
+    t: 350.0
+    title: Down from the top
+    concepts:
+    - atonality
+    - dynamics
+    text: >-
+      What comes after the peak? At 5:50 the volume drops by half, and the horn soon leaves its highest notes. Porter
+      hears the tone open up and relax, then break into the longest and most atonal runs of the piece (Porter 1998,
+      pp. 281–282). For him this far point makes the plain theme sound more needed when it returns.
+    source: literature
+    checked: false
+  - id: recap
+    t: 428.0
+    title: The theme comes home
+    concepts:
+    - recapitulation
+    - pedal-point
+    text: >-
+      Can you hear the opening come back? From about 7:08 the horn returns to the low, narrow range of the first
+      minute. Porter hears the reprise begin on E, back over the theme's C major pedal point, filled out with fast,
+      repeated falling scales (Porter 1998, p. 282).
+    source: literature
+    checked: false
+    approx: true
+  - id: close
+    t: 462.0
+    title: Four last themes, then bells
+    concepts:
+    - trill
+    - little-instruments
+    text: >-
+      How does Coltrane close? Porter hears the theme four times, the last with its rising interval stretched, then
+      a final trill that recalls the theme's own (Porter 1998, p. 282). The horn thins out and stops at about 8:14.
+      Two short bursts of a centred jingle like the opening's follow, most likely the bells again.
+    source: literature
+    checked: false
+    approx: true
+- title: Jupiter
+  id: jupiter
+  file: 03 jupiter.mp3
+  duration: 325.7
+  summary: >-
+    A short duo framed by a ring that is likely the bells: Coltrane repeats a tiny theme of three-note groups, leaves
+    it for falling runs and a loud, high peak while Ali's drums move without a beat, then brings the theme back.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  sections:
+  - id: bells-in
+    start: 0.0
+    label: Bells
+    kind: drums
+  - id: ali-in
+    start: 11.5
+    label: Ali
+    kind: drums
+  - id: theme-in
+    start: 25.5
+    label: Theme
+    kind: head
+  - id: coltrane
+    start: 60.0
+    label: Coltrane
+    kind: sax
+    approx: true
+  - id: theme-out
+    start: 268.0
+    label: Theme
+    kind: head
+    approx: true
+  - id: ali-out
+    start: 310.0
+    label: Ali
+    kind: drums
+  - id: bells-out
+    start: 314.0
+    label: Bells
+    kind: drums
+  notes:
+  - id: bells-drums
+    t: 0.0
+    title: A ring, then drums, no beat
+    concepts:
+    - little-instruments
+    - pulse
+    - stereo-mix
+    text: >-
+      What opens the piece, a beat or a sound? For about the first eleven seconds a steady ring sits alone in the
+      middle of the stereo, most likely Coltrane's bells. Then the drums play alone from the left side, and the
+      steadiness curve sinks toward zero by about 0:24. Rashied Ali said he kept something going without keeping
+      a tempo, to leave Coltrane free (Mandel 1990).
+    source: analysis
+    checked: false
+  - id: theme
+    t: 25.5
+    title: Three small groups, round again
+    concepts:
+    - head
+    - cell
+    - tonal-centre
+    text: >-
+      How small can a theme be? From about 0:25 the tenor repeats one short figure several times: three three-note
+      groups, each a fourth above the last, centred on G-sharp (O'Gallagher 2021, pp. 129–130). O'Gallagher finds
+      a parallel in bars 8 to 16 of the “Giant Steps” melody (p. 131). From about 0:47 the tenor strays from the
+      figure, then brings it back altered (pp. 133–134).
+    source: literature
+    checked: false
+  - id: falling-runs
+    t: 60.0
+    title: Fast runs that only fall
+    concepts:
+    - sheets-of-sound
+    - register
+    text: >-
+      Which way do the fast runs go? From about 1:00 the tenor leaves the theme, and from about 2:10 to 3:15 it
+      plays quick runs that fall again and again. O'Gallagher finds such fast falling figures in every track of
+      *Interstellar Space* (O'Gallagher 2021, p. 146), twice in “Jupiter” (pp. 128–129). Porter hears their top
+      notes as a melody over the rest (Porter 1998, p. 278).
+    source: analysis
+    checked: false
+    approx: true
+  - id: peak
+    t: 204.0
+    title: The loudest, highest point
+    concepts:
+    - altissimo
+    - dynamics
+    - register
+    text: >-
+      Where does the climb peak? From about 3:24 the tenor leaps to its top register, and at about 3:32 the track
+      is at its loudest. From about 4:00 the tenor walks slowly down, step by step, to a long low note near 4:12.
+      Porter hears each of these duets work up to a climax, then calm down before the theme returns (Porter 1998,
+      p. 277).
+    source: analysis
+    checked: false
+  - id: theme-and-bells
+    t: 268.0
+    title: The theme, then bells again
+    concepts:
+    - head
+    - little-instruments
+    text: >-
+      Does the piece end where it began? From about 4:28 the theme's three-note groups come back; Bair, too, hears
+      the first motive return at the end (Bair 2003, pp. 59–60). The last group, repeated, closes the theme, as
+      it closed the opening one (O'Gallagher 2021, p. 129). At about 5:10 the tenor stops, the drums play alone,
+      and from about 5:14 a centred ring, likely the bells, fades out.
+    source: analysis
+    checked: false
+    approx: true
+- title: Saturn
+  id: saturn
+  file: 04 saturn.mp3
+  duration: 703.7
+  summary: >-
+    Rashied Ali plays alone for two and a half minutes, then the tenor brings in a short minor blues in three, the
+    duo drifts free of its key and metre, and the theme comes back cut short at the end.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Drum introduction
+    source: analysis
+    checked: false
+  - id: form-theme
+    kind: free
+    start: 146.0
+    name: Saturn
+    key: C♯ minor
+    source: analysis
+    checked: false
+  - id: form-open
+    kind: free
+    start: 182.0
+    approx: true
+    source: analysis
+    checked: false
+  - id: form-theme-out
+    kind: free
+    start: 656.0
+    name: Saturn (A A only)
+    key: C♯ minor
+    source: analysis
+    checked: false
+  sections:
+  - id: ali-intro
+    start: 0.0
+    label: Ali
+    kind: drums
+  - id: theme-in
+    start: 146.0
+    label: Theme
+    kind: head
+  - id: coltrane
+    start: 182.0
+    label: Coltrane
+    kind: sax
+    approx: true
+  - id: theme-out
+    start: 656.0
+    label: Theme
+    kind: head
+  notes:
+  - id: ali-alone
+    t: 0.0
+    title: Ali alone on the left
+    concepts:
+    - introduction
+    - stereo-mix
+    text: >-
+      Who is playing? Only Rashied Ali, for about two and a half minutes (Mandel 2026). His drums sit on the left
+      side of the stereo, and the middle stays empty until the tenor enters at about 2:26. O'Gallagher calls this
+      an extended drum solo before the theme (O'Gallagher 2021, p. 235).
+    source: literature
+    checked: false
+  - id: motion-no-beat
+    t: 116.0
+    title: Motion, but no beat
+    concepts:
+    - pulse
+    - polyrhythm
+    text: >-
+      Can you tap a beat here? From about 1:56 to 2:06 the drums keep moving, yet the steadiness curve sits at zero.
+      In the whole solo it passes 0.8 only for a few seconds. Ali said he kept something going, not necessarily
+      a tempo, so that Coltrane was free to play (Mandel 1990).
+    source: analysis
+    checked: false
+  - id: seam
+    t: 138.0
+    title: A seam before the tune
+    concepts:
+    - space
+    - introduction
+    text: >-
+      Does the drum solo lead into the tune? At about 2:18 Ali drops to a soft, low rumble, the quietest stretch
+      of his solo. Eight seconds later the tenor starts the theme. Kuntz hears a bare seam here between the drum
+      introduction and the theme (Kuntz, n.d.).
+    source: literature
+    checked: false
+    approx: true
+  - id: theme
+    t: 146.0
+    title: A minor blues in three
+    concepts:
+    - minor-blues
+    - aaba
+    - head
+    text: >-
+      What does the tenor bring? The theme, at about 2:26. O'Gallagher hears a 32-bar blues in C-sharp minor, AABA,
+      in 3/4 (O'Gallagher 2021, p. 235). Each A is one short phrase played twice, built from four notes: F-sharp,
+      G-sharp, B and C-sharp (p. 236).
+    source: literature
+    checked: false
+  - id: key-dissolves
+    t: 200.0
+    title: The three and the key go
+    concepts:
+    - pulse
+    - tonal-centre
+    - cell
+    text: >-
+      Does the three last? Ali recalled that Coltrane told him whether a piece was in three or four (Mandel 1990).
+      Yet the steadiness curve stays mostly below 0.4 even under the theme, and O'Gallagher hears key and metre
+      dissolve after it (O'Gallagher 2021, p. 235). From about 3:20 the tenor moves away from C-sharp minor to a
+      new three-note cell, F-sharp, G-sharp, A-sharp (p. 237).
+    source: literature
+    checked: false
+  - id: drums-return
+    t: 240.0
+    title: Ali comes back up
+    concepts:
+    - dynamics
+    - stereo-mix
+    text: >-
+      Where did the drums go? Under the theme Ali plays well below his solo level. From about 4:00 he climbs back,
+      and by about 4:20 the drums on the left side of the stereo are as loud as in his solo. Apart from a dip around
+      10:00, both players then stay up until the theme returns.
+    source: analysis
+    checked: false
+    approx: true
+  - id: cell-by-cell
+    t: 300.0
+    title: A plan inside the freedom
+    concepts:
+    - cell
+    - open-form
+    text: >-
+      Is the free part shapeless? O'Gallagher maps the solo from 3:20 to 7:58 as four regions, each built on one
+      kind of three-note cell. The tenor moves to a new kind at about 5:00, 6:43 and 7:14 (O'Gallagher 2021, pp.
+      237–248). He reads the whole piece as proof that free jazz is not disorganised or chaotic (p. 268).
+    source: literature
+    checked: false
+  - id: sound-splits
+    t: 549.0
+    title: The tenor's sound splits
+    concepts:
+    - harmonics
+    - altissimo
+    text: >-
+      What happens to the tone? From about 9:09 Coltrane overblows and changes fingerings to bring out harmonics,
+      and at 9:30 a squeak grows into a high two-note figure (O'Gallagher 2021, p. 261). This comes at the end of
+      the loudest stretch of the track, about 8:38 to 9:22, where the drums are near their fullest.
+    source: literature
+    checked: false
+    approx: true
+  - id: climax
+    t: 612.0
+    title: 'Not the loudest: the climax'
+    concepts:
+    - dynamics
+    - register
+    text: >-
+      Is the loudest moment the climax? O'Gallagher puts the climax after 10:15, where a quick falling figure repeats,
+      breaks up and climbs higher and higher (O'Gallagher 2021, pp. 261, 267). The music here stays well below its
+      loudest point, at about 8:38. The drums thin out under the falling figure, then come back as the tenor climbs.
+    source: literature
+    checked: false
+    approx: true
+  - id: theme-back
+    t: 656.0
+    title: The tune, cut short
+    concepts:
+    - head
+    - bridge
+    - aaba
+    text: >-
+      Do you know this phrase? From about 10:56 the tenor is back on the low phrase of the theme, and the music
+      settles. O'Gallagher hears the theme a last time, without its bridge and closing A (O'Gallagher 2021, p. 268).
+      Two A sections, and the tune stops.
+    source: literature
+    checked: false
+  - id: last-note
+    t: 680.0
+    title: Two long notes to close
+    concepts:
+    - coda
+    - register
+    text: >-
+      How does it end? At about 11:20 the drums swell again while the tenor holds one long note, then a long lower
+      one. The tenor stops at about 11:30. A last stroke from the drums, on the left side of the stereo, closes
+      the piece.
+    source: analysis
+    checked: false
+    approx: true

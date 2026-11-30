@@ -1,0 +1,763 @@
+title: Meditations
+artist: John Coltrane
+year: 1965
+dir: John_Coltrane__1966__Meditations
+status: draft
+blurb: >-
+  John Coltrane's suite in five movements, run together almost without a break by a sextet with two tenor saxophones
+  and two drummers.
+personnel:
+- John Coltrane — tenor saxophone, percussion
+- Pharoah Sanders — tenor saxophone, percussion
+- McCoy Tyner — piano
+- Jimmy Garrison — bass
+- Elvin Jones — drums
+- Rashied Ali — drums
+recorded: >-
+  23 November 1965 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-9110, released about September
+  1966
+intro: >-
+  This page holds the whole LP: five movements, run together almost without a seam (Cook and Morton 2008, p. 291).
+  The saxophonist David Liebman hears them alternate: “The Father and the Son and the Holy Ghost”, “Compassion”
+  and “Consequences” are intense, “Love” and “Serenity” are peaceful (Liebman 1996, p. 179). The critic Ekkehard
+  Jost counts most of the themes among Coltrane's slow pieces in free tempo (Jost 1974, p. 102). Only “Compassion”
+  rolls along in a steady 3/4 (Liebman 1996, pp. 176, 178).
+
+
+  Listen for the two drummers. They sit on opposite sides of the stereo mix, and Liebman hears much of the cymbal
+  flutter as Rashied Ali and the tom-toms as Elvin Jones (Liebman 1996, p. 176).
+tracks:
+- title: The Father and the Son and the Holy Ghost
+  id: the-father-and-the-son-and-the-holy-ghost
+  file: 01 The Father and the Son and the Holy Ghost.mp3
+  duration: 770.7
+  summary: >-
+    Two tenors open on one held, many-voiced sound; Coltrane's plain major-key theme moves from key to key over
+    drums with no shared beat, then Coltrane solos, Sanders takes over on the right, both tenors reach the peak,
+    and the opening sound returns as the music runs on into “Compassion”.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: No metre
+    source: analysis
+    checked: false
+  sections:
+  - id: s-intro
+    start: 0.0
+    label: 'Both tenors: multiphonics and drone'
+    kind: head
+  - id: s-theme
+    start: 48.0
+    label: 'Theme: Coltrane'
+    kind: head
+  - id: s-coltrane
+    start: 200.0
+    label: Coltrane
+    kind: sax
+    approx: true
+  - id: s-sanders
+    start: 391.5
+    label: Sanders
+    kind: sax
+  - id: s-both
+    start: 546.0
+    label: Coltrane and Sanders
+    kind: sax
+  - id: s-theme-out
+    start: 628.0
+    label: Theme and multiphonics return
+    kind: head
+  notes:
+  - id: two-tenors-open
+    t: 0.0
+    title: Two tenors, one held sound
+    concepts:
+    - multiphonics
+    - drone
+    - introduction
+    text: >-
+      What is the first sound? Both tenors play together, with Sanders holding a light, squealing drone (Bierman
+      2015, p. 70). Liebman hears multiphonic colours, several pitches at once from one horn, centred on A-flat
+      (Liebman 1996, p. 169). For the first 46 seconds the tenors stay within one narrow range, and the drums hardly
+      sound before 0:36.
+    source: literature
+    checked: false
+  - id: plain-theme
+    t: 48.0
+    title: A plain tune, key after key
+    concepts:
+    - head
+    - motif
+    - modulation
+    text: >-
+      How plain can a theme be? Coltrane takes the lead at 0:48; Bierman puts the melody at 0:47 (Bierman 2015,
+      p. 70). It uses degrees 1, 2, 3 and 5 of a major key, moved through key after key, mostly down by major thirds
+      (Liebman 1996, p. 169). Porter, after the composer Noel Da Costa, hears a variation on the hymn “Bless This
+      House” (Porter 1998, p. 267).
+    source: literature
+    checked: false
+  - id: tune-without-metre
+    t: 90.0
+    title: A tune in four, no metre
+    concepts:
+    - rubato
+    - pulse
+    text: >-
+      Where is the beat under the tune? Bierman hears the melody imply a clear four-four with a rubato feel, while
+      the band plays in no metre (Bierman 2015, p. 71). The steadiness curve agrees: it stays below 0.45 from 0:48
+      to 1:48. Liebman adds that bass and piano do not follow the tune's harmony either (Liebman 1996, p. 169).
+    source: literature
+    checked: false
+  - id: coltrane-alone
+    t: 200.0
+    title: Coltrane alone on the left
+    concepts:
+    - altissimo
+    - register
+    text: >-
+      Who is left on the horn? Bierman hears Sanders drop out while Coltrane solos (Bierman 2015, p. 70). From about
+      3:20 the tenor sound leans further to the left of the stereo, Coltrane's side, and stays there for three minutes.
+      Liebman hears the solo open with fast, repeated runs that land in the altissimo, then rapid high and low phrases,
+      like a duet with himself (Liebman 1996, p. 177).
+    source: analysis
+    checked: false
+    approx: true
+  - id: sanders-enters
+    t: 391.5
+    title: The horn jumps to the right
+    concepts:
+    - altissimo
+    - vocal-tone
+    text: >-
+      Who is the new voice? At 6:31 the tenor sound swings from the left of the stereo to the right, Sanders's side,
+      and stays there to about 9:06. Bierman puts Sanders's entry, as Coltrane drops out, at 6:28 (Bierman 2015,
+      p. 70). Liebman hears a buzzing tone and very high altissimo shrieks (Liebman 1996, p. 177).
+    source: analysis
+    checked: false
+  - id: both-at-the-peak
+    t: 546.0
+    title: Both tenors at the peak
+    concepts:
+    - collective-improvisation
+    - dynamics
+    - altissimo
+    text: >-
+      What happens when both tenors play? From about 9:06 the tenor sound moves back to the centre, and from 9:12
+      the piano drops out, leaving the two saxophones in the middle; Bierman hears Coltrane join again (Bierman
+      2015, p. 70). At 9:24 the track reaches its loudest moment. Liebman hears both horns high, the drummers at
+      full force, and the movement's first great peak (Liebman 1996, p. 177).
+    source: analysis
+    checked: false
+  - id: drums-in-the-gap
+    t: 574.0
+    title: The horns rest, the drums remain
+    concepts:
+    - rhythm-section
+    - two-drummers
+    text: >-
+      What are the two drummers doing? From 9:34 to about 9:42 the tenors and the piano fall back, and the music
+      is at its quietest since the opening. Liebman hears much of the cymbal flutter as Rashied Ali and the tom-toms
+      as Elvin Jones (Liebman 1996, p. 176).
+    source: analysis
+    checked: false
+  - id: a-shared-beat
+    t: 594.0
+    title: Ten seconds of shared beat
+    concepts:
+    - pulse
+    - rhythm-section
+    text: >-
+      Can six players find one beat? From 9:54 to about 10:05 the steadiness curve stays above 0.85, the only stretch
+      on the track that holds that high for more than two seconds. By 10:08 it has fallen below 0.25. Liebman hears
+      Jones play without a metre everywhere in the suite except “Compassion” (Liebman 1996, p. 176).
+    source: analysis
+    checked: false
+  - id: opening-returns
+    t: 628.0
+    title: The opening sound comes back
+    concepts:
+    - multiphonics
+    - drone
+    - head
+    text: >-
+      Where does the movement end up? From 10:28 the tenors return to the narrow range of the opening. Liebman hears
+      the melody come back with the same multiphonic sound as the start (Liebman 1996, p. 177). Bierman hears Sanders's
+      squealing drone return while Coltrane alternates his own drone with pieces of the melody, for example at 10:51
+      (Bierman 2015, p. 71).
+    source: literature
+    checked: false
+  - id: into-compassion
+    t: 744.0
+    title: No full stop before “Compassion”
+    concepts:
+    - suite
+    - rhythm-section
+    text: >-
+      Where does the movement end? It does not stop: on this record the movements follow each other with almost
+      no seam (Cook and Morton 2008, p. 291). From about 12:24 the music falls to its quietest point, and the cymbals
+      move to the right of the stereo. They stay there into “Compassion”, where Liebman hears Elvin Jones start
+      a rolling 3/4 on the tom-toms (Liebman 1996, p. 178).
+    source: analysis
+    checked: false
+- title: Compassion
+  id: compassion
+  file: 02 Compassion.mp3
+  duration: 409.1
+  summary: >-
+    A dark tune on minor thirds rides Elvin Jones's rolling 3/4; McCoy Tyner then solos with no tenor beside him,
+    Coltrane returns loud in octaves, and the band thins to Garrison's bass and a pause.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    name: Theme over the rolling 3/4 (no reliable bar grid)
+    key: D♭ (Liebman 1996, p. 171)
+    source: analysis
+    checked: false
+  - id: form-tyner
+    kind: free
+    start: 50.0
+    name: Tyner's solo
+    source: analysis
+    checked: false
+  - id: form-recap
+    kind: free
+    start: 265.5
+    name: Coltrane's recapitulation, then piano, bass and drums
+    source: analysis
+    checked: false
+  - id: form-waltz
+    kind: vamp
+    start: 345.58
+    anchor: 345.58
+    anchorBy: downbeat
+    name: The rolling 3/4, clearest
+    mode: D♭ centre (Liebman 1996, p. 171)
+    bars: 4
+    beatsPerBar: 3
+    source: analysis
+    checked: false
+  - id: form-close
+    kind: free
+    start: 366.0
+    name: Garrison alone, a last swell, the pause
+    source: analysis
+    checked: false
+  sections:
+  - id: s-theme
+    start: 0.0
+    label: 'Coltrane: the minor-third theme over the rolling 3/4'
+    kind: head
+  - id: s-tyner
+    start: 50.0
+    label: Tyner's solo
+    kind: piano
+  - id: s-recap
+    start: 265.5
+    label: 'Coltrane''s recapitulation: octaves and altissimo'
+    kind: head
+  - id: s-trio
+    start: 325.0
+    label: Piano, bass and drums go on without the horn
+    kind: piano
+  - id: s-garrison
+    start: 366.0
+    label: Garrison alone
+    kind: bass
+  - id: s-coda
+    start: 392.0
+    label: A crash, a held tone, then the pause
+    kind: drums
+  notes:
+  - id: minor-thirds
+    t: 0.0
+    title: A tune built on minor thirds
+    concepts:
+    - motif
+    - vibrato
+    text: >-
+      Which interval keeps coming back? Liebman hears the minor third run through the whole melody, with only a
+      few half steps, fourths and whole steps between (Liebman 1996, p. 170). Coltrane plays it with a dark tone
+      and a strong vibrato (Liebman 1996, p. 178). The line leans to the left of the stereo mix, his side of this
+      record.
+    source: literature
+    checked: false
+  - id: rolling-waltz
+    t: 6.0
+    title: Jones rolls a waltz
+    concepts:
+    - jazz-waltz
+    - pulse
+    text: >-
+      What carries the tune along? Liebman hears Elvin Jones set up a rolling 3/4 on the tom-toms (Liebman 1996,
+      p. 178). The steadiness curve sits at the top from 0:06 to 0:26. Elsewhere in the suite, Liebman hears Jones
+      play without a metre (Liebman 1996, p. 176).
+    source: literature
+    checked: false
+  - id: piano-no-tenor
+    t: 50.0
+    title: The piano, and no tenor
+    concepts:
+    - piano-trio
+    - rhythm-section
+    text: >-
+      Who takes over at 0:50? The left-leaning tenor line drops out, the stereo balance moves to the centre, where
+      the piano sits, and McCoy Tyner solos for about three and a half minutes (Liebman 1996, p. 178). No second
+      tenor comes in. Through the solo the balance never holds to the right, Pharoah Sanders's side, and DeMicheal
+      hears Sanders only on two other movements (DeMicheal 1966, p. 28).
+    source: analysis
+    checked: false
+  - id: chords-on-beat
+    t: 248.0
+    title: Chords on the beat
+    concepts:
+    - block-chords
+    - pulse
+    text: >-
+      How does Tyner close his solo? Liebman hears heavy block chords near the end, placed squarely on the pulse
+      (Liebman 1996, p. 178). From 4:08 piano, bass and drums play at full strength, with no tenor. The steadiness
+      curve climbs to between 0.4 and 0.6, after long stretches near zero.
+    source: literature
+    checked: false
+  - id: coltrane-returns
+    t: 265.5
+    title: Coltrane comes back loud
+    concepts:
+    - altissimo
+    - register
+    text: >-
+      What changes when the tenor returns at 4:25? The sound jumps hard to the left of the stereo, Coltrane's side,
+      and the tenor comes in with the loudest moment of the track. Liebman hears the recapitulation leap by octaves
+      and sing in the altissimo, the horn's top register (Liebman 1996, p. 178). For him the octaves make the movement's
+      dramatic finale (Liebman 1996, p. 171).
+    source: literature
+    checked: false
+  - id: who-keeps-waltz
+    t: 325.0
+    title: Who keeps the waltz?
+    concepts:
+    - jazz-waltz
+    - pulse
+    text: >-
+      Who keeps time once Coltrane stops, at about 5:25? Piano, bass and drums go on quietly, and from 5:46 to 6:06
+      the beat settles into steady bars of three. Liebman hears the rolling 3/4 as Elvin Jones's, on the tom-toms
+      (Liebman 1996, p. 178).
+    source: analysis
+    checked: false
+    approx: true
+  - id: bass-then-pause
+    t: 366.0
+    title: Bass alone, then the pause
+    concepts:
+    - coda
+    - space
+    text: >-
+      How does the movement end? From 6:06 only the bass plays: Jimmy Garrison alone for about 25 seconds. A crash
+      and one long held tone follow, and from about 6:44 there is silence. Liebman hears the movement end on a pause
+      before the next one (Liebman 1996, p. 178).
+    source: analysis
+    checked: false
+- title: Love
+  id: love
+  file: 03 Love.mp3
+  duration: 489.0
+  summary: >-
+    Jimmy Garrison's bass alone for over two minutes, then Coltrane, the only tenor here, sings a long song over
+    two drummers who share no beat; it thins out in the middle, climbs to an altissimo climax and ends in trills
+    that run straight on into the next movement.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Garrison's introduction
+    source: analysis
+    checked: false
+  - id: form-theme
+    kind: rubato
+    start: 143.5
+    name: Love
+    key: A-flat
+    source: analysis
+    checked: false
+  sections:
+  - id: s-garrison
+    start: 0.0
+    label: Garrison's bass introduction
+    kind: bass
+  - id: s-theme
+    start: 143.5
+    label: Coltrane's theme over bass alone
+    kind: head
+  - id: s-band
+    start: 163.5
+    label: Jones, then Tyner, join under the theme
+    kind: head
+  - id: s-quiet
+    start: 312.0
+    label: 'The quiet middle: bass out, then the low register'
+    kind: head
+    approx: true
+  - id: s-climb
+    start: 348.0
+    label: The build to the altissimo climax
+    kind: head
+  - id: s-trills
+    start: 440.0
+    label: Trills to close, into Consequences
+    kind: head
+  notes:
+  - id: garrison-intro
+    t: 0.0
+    title: Garrison sets the mood first
+    concepts:
+    - introduction
+    - rubato
+    text: >-
+      What comes before the theme? For 2:23 Jimmy Garrison's bass leads almost alone, with no steady beat. Liebman
+      hears simple arpeggios and close-knit melodies in the character of the theme to come (Liebman 1996, p. 178).
+      DeMicheal singles out Garrison's playing on this movement as beautiful (DeMicheal 1966, p. 28).
+    source: literature
+    checked: false
+  - id: one-tenor-song
+    t: 143.5
+    title: One tenor, a long song
+    concepts:
+    - head
+    - ballad
+    - tonal-centre
+    text: >-
+      Who sings the song? The horn enters at 2:23 on the left of the stereo picture and never clearly moves right,
+      so only one tenor plays: DeMicheal hears Pharoah Sanders only on “Father” and “Consequences” (DeMicheal 1966,
+      p. 28). Liebman hears a long, song-like melody of steps and half steps, centred on A-flat (Liebman 1996, p.
+      171).
+    source: literature
+    checked: false
+  - id: band-arrives
+    t: 163.5
+    title: Drums, then piano, join in
+    concepts:
+    - two-drummers
+    - rhythm-section
+    text: >-
+      What joins the song first? At 2:43 the drums come in, and for about twelve seconds their cymbals sound from
+      the right of the stereo, Elvin Jones's side. Tyner's piano joins at 2:56, and the cymbals move to the left.
+      Liebman hears Jones's mallet rolls on cymbals and tom-toms in this movement, and Tyner's backing as rhapsodic
+      and scalar (Liebman 1996, pp. 176, 178).
+    source: analysis
+    checked: false
+  - id: no-shared-beat
+    t: 224.0
+    title: Two drummers, no shared beat
+    concepts:
+    - pulse
+    - rubato
+    - two-drummers
+    text: >-
+      Do two drummers make one beat? From 2:43 on, the steadiness curve stays below 0.4 most of the time and passes
+      0.8 only twice, for about four seconds each, at 3:44 and 5:24. Liebman hears Ali keep a fairly steady cymbal-and-snare
+      colour while Jones plays without a metre (Liebman 1996, p. 176). Jost counts most of the Meditations themes
+      among Coltrane's rubato ballads (Jost 1974, p. 102).
+    source: analysis
+    checked: false
+  - id: quiet-middle
+    t: 312.0
+    title: The middle thins out
+    concepts:
+    - dynamics
+    - register
+    text: >-
+      What happens halfway through the song? At about 5:12 the bass stops and the piano thins for some seconds,
+      leaving horn and drums. From about 5:30 the horn sinks to the lowest register of its theme. Liebman hears
+      Coltrane quiet the band in the middle and ease the tension with what seems a turn toward C minor (Liebman
+      1996, pp. 172, 179).
+    source: analysis
+    checked: false
+    approx: true
+  - id: altissimo-climax
+    t: 348.0
+    title: Up into the altissimo
+    concepts:
+    - altissimo
+    - register
+    - dynamics
+    text: >-
+      How high does the song go? From about 5:48 the horn climbs out of its low register, and from 6:06 to 6:20
+      its line sits higher than anywhere else in the theme. The loudest moment of the movement comes at 6:08. Liebman
+      hears these altissimo melodies, centred on A-flat, as the climax of the whole suite (Liebman 1996, p. 172).
+    source: analysis
+    checked: false
+  - id: jones-toms
+    t: 364.0
+    title: Jones's tom-toms on the right
+    concepts:
+    - two-drummers
+    - rhythm-section
+    text: >-
+      Where are the two drummers now? From 6:04 to 6:19 the bass drops out, and the low end of the stereo leans
+      right, Jones's side, from about 5:50 to 6:26. No other long stretch of the track leans right in the low end.
+      Liebman hears the tom-toms as Jones and the cymbal flutter as Ali (Liebman 1996, p. 176).
+    source: analysis
+    checked: false
+  - id: trills
+    t: 440.0
+    title: Trills close the song
+    concepts:
+    - coda
+    - trill
+    - suite
+    text: >-
+      How does the song end? From about 7:20 the tenor's notes come about twice as fast. Liebman hears trills up
+      and down an A-flat major-seventh chord close the movement (Liebman 1996, p. 172). Nothing stops at the end
+      of the track: the movements run into each other almost without a seam (Cook and Morton 2008, p. 291).
+    source: analysis
+    checked: false
+- title: Consequences
+  id: consequences
+  file: 04 Consequences.mp3
+  duration: 552.2
+  summary: >-
+    Sanders screams alone on one side of the stereo, Coltrane joins him over two drummers, then the band falls away
+    piece by piece until McCoy Tyner plays alone.
+  form:
+  - id: form
+    kind: free
+    start: 0.0
+    source: analysis
+    checked: false
+  - id: form-tyner-alone
+    kind: rubato
+    start: 468.0
+    source: analysis
+    checked: false
+  sections:
+  - id: s-motif
+    start: 0.0
+    label: Motif
+    kind: head
+  - id: s-sanders
+    start: 42.0
+    label: Sanders
+    kind: sax
+  - id: s-two-tenors
+    start: 185.0
+    label: Sanders and Coltrane
+    kind: sax
+  - id: s-tyner
+    start: 382.0
+    label: Tyner
+    kind: piano
+  - id: s-tyner-alone
+    start: 468.0
+    label: Tyner alone
+    kind: piano
+  notes:
+  - id: rhythm-not-tune
+    t: 0.0
+    title: A rhythm, not a tune
+    concepts:
+    - head
+    - motif
+    text: >-
+      Is there a melody to follow? Liebman hears less a melody than a rhythmic motif that sets off an improvisation
+      on texture (Liebman 1996, p. 173). The track starts mid-flow, because the LP side runs its movements together
+      with hardly a break (Cook and Morton 2008, p. 291). Until about 0:42 the stereo balance stays near the centre,
+      so neither tenor's side stands out.
+    source: literature
+    checked: false
+  - id: sanders-alone
+    t: 42.0
+    title: Sanders alone, very high
+    concepts:
+    - altissimo
+    - register
+    text: >-
+      Which tenor is this? At 0:42 the stereo balance swings hard right and stays there for almost two and a half
+      minutes: one tenor alone. Liebman hears Sanders first, screaming as if tearing the horn apart, nearly always
+      in the altissimo register (Liebman 1996, pp. 177, 179). DeMicheal hears Sanders only here and in the opening
+      movement, and hears deep hurt in him (DeMicheal 1966, p. 28).
+    source: literature
+    checked: false
+  - id: second-tenor
+    t: 185.0
+    title: A second tenor joins
+    concepts:
+    - collective-improvisation
+    - dynamics
+    text: >-
+      When does Coltrane come in? At 3:05 the balance swings back to the centre while the horn stays as loud: two
+      tenors now play at once. Liebman hears the pair raise the intensity still higher, together with Jones and
+      Ali (Liebman 1996, p. 179). DeMicheal hears in their screams the base side of the self (DeMicheal 1966, p.
+      28).
+    source: literature
+    checked: false
+  - id: tenors-and-drums
+    t: 206.0
+    title: Two tenors over two drummers
+    concepts:
+    - two-drummers
+    - pulse
+    text: >-
+      Who keeps time when piano and bass stop? From 3:26 only the tenors and drums are active; the bass returns
+      at 3:42, the piano not until about 4:12. Liebman hears the drummers apart in the stereo picture: much of the
+      cymbal flutter is Ali, the tom-toms are Jones (Liebman 1996, p. 176). From 3:42 the steadiness curve stays
+      above 0.7 for about 24 seconds, its longest run.
+    source: analysis
+    checked: false
+  - id: coltrane-in-front
+    t: 284.0
+    title: The balance tips to Coltrane
+    concepts:
+    - register
+    - collective-improvisation
+    text: >-
+      Can you tell the two tenors apart? From about 4:44 to 5:00 the balance leans left, away from the side of Sanders's
+      solo, so Coltrane is in front. Liebman describes the pair in the band's late music: Coltrane flashing between
+      high and low, Sanders staying high (Liebman 1996, p. 177).
+    source: analysis
+    checked: false
+    approx: true
+  - id: tenors-stop
+    t: 347.0
+    title: The storm thins out
+    concepts:
+    - dynamics
+    - space
+    text: >-
+      Is the storm over? At about 5:47 the tenors thin out for some ten seconds while bass and drums go on, and
+      the music falls to its quietest so far. The energy stays low until about 6:20. From 6:08 the bass drops out
+      as well, until 6:32.
+    source: analysis
+    checked: false
+    approx: true
+  - id: piano-surges
+    t: 382.0
+    title: The piano surges forward
+    concepts:
+    - dynamics
+    - rhythm-section
+    text: >-
+      Who takes over from the tenors? At 6:22 the piano comes forward strongly, and it stays in front while the
+      drums play on to about 7:18. Liebman hears Tyner's solo as a small modern piano concerto in scope, intensity
+      and technique (Liebman 1996, p. 179).
+    source: analysis
+    checked: false
+  - id: drums-stop
+    t: 440.0
+    title: Both drummers stop
+    concepts:
+    - rhythm-section
+    - space
+    text: >-
+      What is left when the drums stop? From 7:20 the drums are silent to the end of the track, the first time on
+      it with no drums. From 7:24 Garrison's bass plays with the piano alone for about 24 seconds.
+    source: analysis
+    checked: false
+  - id: tyner-before-serenity
+    t: 468.0
+    title: Tyner alone, before “Serenity”
+    concepts:
+    - cadenza
+    - rubato
+    text: >-
+      Does the solo belong to “Consequences” or to “Serenity”? From 7:48 the bass stops, and from about 8:12 the
+      piano plays alone, with no steady beat for long. It fades from about 9:00, and “Serenity” opens on the tenor.
+      Liebman hears the solo set the scene for “Serenity” (Liebman 1996, p. 179).
+    source: analysis
+    checked: false
+- title: Serenity
+  id: serenity
+  file: 05 Serenity.mp3
+  duration: 208.9
+  summary: >-
+    A short farewell melody with no solos: Coltrane plays it on the left over a band that follows neither its beat
+    nor its key, it climbs and then thins, and a last held tone sounds on the right.
+  form:
+  - id: form
+    kind: rubato
+    start: 0.0
+    name: Serenity
+    key: G♭
+    source: analysis
+    checked: false
+  sections:
+  - id: s-melody
+    start: 0.0
+    label: 'Coltrane: the Serenity melody (no solos)'
+    kind: head
+  - id: s-band-thins
+    start: 146.0
+    label: 'Drums out: last phrases over piano and bass'
+    kind: head
+  - id: s-close
+    start: 178.5
+    label: 'Close: a held tone on the right, the bass fades'
+    kind: head
+  notes:
+  - id: straight-into-melody
+    t: 0.0
+    title: Straight into the melody
+    concepts:
+    - head
+    - suite
+    text: >-
+      Where did the piano solo go? Tyner's solo comes near the end of “Consequences”, and Williams hears it as the
+      solo that introduces “Serenity” (Williams 1993, p. 233). Here the horn sounds from the first second, on the
+      left channel, Coltrane's side of the mix. Liebman hears no solos in this movement, only a calm farewell melody
+      (Liebman 1996, p. 179).
+    source: literature
+    checked: false
+  - id: no-shared-beat-or-key
+    t: 12.0
+    title: No shared beat, no shared key
+    concepts:
+    - rubato
+    - phrygian
+    - tonal-centre
+    text: >-
+      Does the band follow the melody? Not its time: with the drums in from about 0:08, the steadiness curve stays
+      below 0.55 all the way to 2:44. Not its harmony either: Liebman hears a phrygian-type tune move through key
+      centres in a V–I cycle, over an accompaniment with no harmonic link to it (Liebman 1996, p. 174). He relates
+      the melody to G♭ (Liebman 1996, p. 179).
+    source: literature
+    checked: false
+  - id: farewell-climbs
+    t: 106.0
+    title: The farewell climbs
+    concepts:
+    - register
+    - dynamics
+    text: >-
+      How high does the farewell reach? From about 1:46 the tenor climbs to the highest notes of the track, and
+      the band swells with it until about 2:02, almost as loud as the peak at 1:22. Liebman hears the melody as
+      longing before it comes to rest (Liebman 1996, p. 179).
+    source: analysis
+    checked: false
+    approx: true
+  - id: drums-let-go
+    t: 146.0
+    title: The drums let go
+    concepts:
+    - two-drummers
+    - dynamics
+    - space
+    text: >-
+      What is left when the drums stop? After about 2:26 the drums drop away, and by 2:34 the music is a quarter
+      as loud as its peak. Coltrane's last phrases sit on the left over piano and bass. A faint cymbal ring stays
+      on the left, Rashied Ali's side, until about 3:06; Liebman hears Ali keep a steady cymbal colour through the
+      suite (Liebman 1996, p. 176).
+    source: analysis
+    checked: false
+    approx: true
+  - id: tone-on-the-right
+    t: 178.5
+    title: A last tone on the right
+    concepts:
+    - coda
+    - stereo-mix
+    text: >-
+      Who holds the last note? At 2:58 the sound jumps to the right side of the mix, about 9 dB louder there until
+      3:20. A held tone steps up twice and rings to about 3:17 while the bass fades. The right side is Sanders's,
+      but DeMicheal hears no Sanders on this track (DeMicheal 1966, p. 28), so the player stays open.
+    source: analysis
+    checked: false

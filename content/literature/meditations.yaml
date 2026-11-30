@@ -1,0 +1,561 @@
+# Excerpts about Meditations (John Coltrane). Every quote is verified against data/sources/<source>.txt.
+
+- id: porter-firestorm
+  source: porter-1998-coltrane
+  page: p. 267
+  quote: The opening theme appears to be a rhythm played by the two winds, with a firestorm of complex drumming burning around
+    them. It is a variation of “Bless This House O Lord We Pray,” as composer Noel Da Costa points out
+  why: Porter hears the theme as a rhythm in the two tenors, ringed by drumming, and names its hymn source.
+  track: the-father-and-the-son-and-the-holy-ghost
+  concepts:
+  - motif
+- id: porter-did-not-get-along
+  source: porter-1998-coltrane
+  page: p. 266
+  quote: Jones and Ali did not get along personally or musically. Jones, claiming that with Ali on stage he could no longer
+    hear what was going on rhythmically, tried to outplay Ali, who reciprocated.
+  why: Porter says Jones and Ali clashed, and that Jones tried to outplay Ali.
+- id: porter-steady-beat
+  source: porter-1998-coltrane
+  page: p. 266
+  quote: Both Jones and Tyner were unhappy with the group’s moving away from a steady beat. As daring as they are, the one
+    thing they both relied on was a steady and propulsive beat to work off.
+  why: Porter says Jones and Tyner needed a steady beat, which this band was leaving.
+  concepts:
+  - pulse
+- id: porter-ali-coloristic
+  source: porter-1998-coltrane
+  page: p. 268
+  quote: And in fact, Ali’s playing with Coltrane is tasteful and coloristic, shimmering and suggestive—not at all the “noise”
+    one might have been led to expect.
+  why: Porter hears Ali's playing with Coltrane as colour and shimmer, not noise.
+- id: kahn-continuous
+  source: kahn-2002-lovesupreme
+  page: Chapter 5, Avant-Garde, a Force for Good
+  quote: The album Meditations (and the later release First Meditations, among the final sessions with the Classic Quartet)
+    furthered Coltrane’s trend to multisectioned constructions presented in continuous performance.
+  why: Kahn places both Meditations versions in Coltrane's trend to multi-part pieces played without a stop.
+  concepts:
+  - suite
+- id: kahn-jones-compatible
+  source: kahn-2002-lovesupreme
+  page: Chapter 5, Avant-Garde, a Force for Good
+  quote: 'Do you think you [and Ali] were compatible as drummers? Jones: I think that I was. I don’t think he was…I didn’t
+    think my leaving would have any debilitating effect on the group.'
+  why: Jones says he was compatible with Ali as a drummer, but Ali was not with him.
+- id: kahn-tyner
+  source: kahn-2002-lovesupreme
+  page: Chapter 5, Avant-Garde, a Force for Good
+  quote: I felt if I was going to go any further musically, I would have to leave the group, and when John hired a second
+    drummer, it became a physical necessity. I couldn’t hear myself.
+  why: 'Tyner says the second drummer made it physically necessary for him to leave: he could not hear himself.'
+- id: kahn-steady-swing
+  source: kahn-2002-lovesupreme
+  page: Chapter 5, Avant-Garde, a Force for Good
+  quote: Jones had always suggested a steady swing, even at his most polyrhythmic. Ali ... had substituted an intuitive, improvised
+    drive for any sense of regular pattern.
+  why: Kahn contrasts Jones's steady swing with Ali's drive without a regular pattern.
+  concepts:
+  - pulse
+  - polyrhythm
+- id: ratliff-condensed
+  source: ratliff-2007-coltrane
+  page: p. 99
+  quote: in September 1965, Coltrane recorded Meditations, a rather beautiful new suite with serene echoes of the ballads
+    from Crescent but clearly in the direction of condensed cells over developed melody. He decided not to release it
+  why: 'Quartet version: Ratliff hears the September suite as serene, in condensed cells, and says Coltrane held it back.'
+  concepts:
+  - cell
+- id: ratliff-balliett
+  source: ratliff-2007-coltrane
+  page: p. 103
+  quote: “He added another drummer,” Jones told Whitney Balliett, “and I couldn’t hear what I was doing any longer. There
+    was too much going on, and it was ridiculous as far as I was concerned.
+  why: 'Jones gives his reason for leaving: with another drummer he could not hear what he played.'
+- id: ratliff-moore
+  source: ratliff-2007-coltrane
+  page: p. 156
+  quote: Rashied didn’t quite know how Elvin did his stuff, or how Elvin functioned in the group; Trane didn’t quite know
+    how to make the two drummers fit together, except let them work it out
+  why: 'The trumpeter Charles Moore: Ali did not know Jones''s role, and Coltrane let the drummers work it out.'
+- id: jost-accentuations
+  source: jost-1974-freejazz
+  page: p. 99
+  quote: In place of ... the sharply accentuated rhythm of Elvin Jones alone, there is now an abundance of accentuations,
+    superimposed on one another and in part cancelling one another out.
+  why: Jost hears Jones's sharp accents replaced by many layered accents that partly cancel out.
+  concepts:
+  - pulse
+  - polyrhythm
+- id: jost-rubato
+  source: jost-1974-freejazz
+  page: p. 102
+  quote: these are slow pieces, which Coltrane plays principally in a free tempo, their outward features frequently recalling
+    the freely fashioned lead-out cadenzas of traditional ballads. The majority of the compositions recorded by Coltrane from
+    1965 to 1967 belong in this category, among them ... most of the themes used in the suite Meditations.
+  why: Jost files most of the Meditations themes under Coltrane's free-tempo 'rubato ballads'.
+  concepts:
+  - rubato
+- id: litweiler-clouded
+  source: litweiler-1984-freedom
+  page: p. 101
+  quote: By Meditations (November) Sanders had become Coltrane’s regular second saxophonist, and now the emphatic Elvin Jones
+    rhythms are clouded by an added drummer, Rashied Ali, with his higher resonances and free dispersal of movement.
+  why: Litweiler hears Ali's higher, freer sounds clouding Jones's emphatic rhythm.
+  concepts:
+  - pulse
+- id: wilmer-outbash2
+  source: wilmer-1977-serious
+  page: p. 46
+  quote: The tension between the two drummers continued, the idea being to see ‘who could outbash whom’, although eventually
+    this subsided to a degree.
+  why: Wilmer reports the two drummers' contest to outplay each other, and that it eased in time.
+- id: wilmer-competing
+  source: wilmer-1977-serious
+  page: pp. 46–47
+  quote: Years later, Ali was to put on record how much he had learnt from playing beside Jones, but the older man remained
+    adamant that Ali was more concerned with competing ... than complementing the music.
+  why: 'Wilmer gives both sides: Ali learned from Jones; Jones thought Ali competed with him.'
+- id: wilmer-flow
+  source: wilmer-1977-serious
+  page: p. 47
+  quote: 'the saxophonist derived a special benefit from his approach to rhythm. Pharoah ... said something that echoed his
+    feelings about Ali: “He makes the rhythm flow around what I’m doing.”'
+  why: Sanders, quoted by Wilmer, on what Ali's rhythm did for the soloist.
+- id: giddins-weasel
+  source: giddins-1998-visions
+  page: p. 488
+  quote: “Pop Goes the Weasel” plays a significant role in Meditations, the consumingly tough yet tremulous album that embodied
+    changes sure to try the souls of the most faithful loyalists.
+  why: Giddins says 'Pop Goes the Weasel' plays a significant role in Meditations.
+  concepts:
+  - quotation
+- id: giddins-sanders
+  source: giddins-1998-visions
+  page: p. 488
+  quote: Sanders was a one-man Ascension, all hidden register squeals and overtones, and Coltrane encouraged him to take up
+    where he left off.
+  why: Giddins hears Sanders as squeals and overtones, encouraged by Coltrane to take up where he left off.
+  concepts:
+  - altissimo
+- id: penguin-motivic
+  source: cook-2008-penguin
+  page: p. 291
+  quote: This is music that emerges directly out of A Love Supreme, tiny, motivic ideas, often stated by Garrison, generating
+    huge, sprawling improvisations
+  why: Cook and Morton hear tiny motifs, often from Garrison, grow into huge improvisations, out of A Love Supreme.
+  concepts:
+  - cell
+  - motif
+- id: penguin-substituted
+  source: cook-2008-penguin
+  page: p. 291
+  quote: When he returned to the studio in November, the saxophonist substituted the turbulent ‘The Father And The Son And
+    The Holy Ghost’ for the original opening movement, and moved ‘Love’ to what was the start of the continuous second side
+    of the released LP.
+  why: 'Quartet comparison: the new opening movement replaced the first version''s opener, and ''Love'' moved to side two.'
+  concepts:
+  - suite
+- id: penguin-seamless
+  source: cook-2008-penguin
+  page: p. 291
+  quote: the movements are run together almost seamlessly, whereas on First Meditations the breaks are quite distinct even
+    though the sections are played without pause.
+  why: 'Quartet comparison: the sextet runs the movements together; the quartet''s breaks are distinct.'
+  concepts:
+  - suite
+- id: penguin-drummers
+  source: cook-2008-penguin
+  page: p. 292
+  quote: Had the old and new drummers been able to play together, ‘Father/Son/Holy Ghost’ suggests that something quite out
+    of the ordinary might have occurred.
+  why: Cook and Morton hear in the first movement what the two drummers might have done together.
+  track: the-father-and-the-son-and-the-holy-ghost
+- id: bierman-047
+  source: bierman-2015-sanders
+  page: p. 70
+  quote: They initially create a rhythmically and harmonically free texture with Sanders playing almost a light squealing
+    drone, which he continues as Coltrane moves from a “free” feel into a straightforward melodic line (0:47)
+  why: 'Bierman gives a time: Coltrane''s melodic line enters over Sanders''s squealing drone at 0:47.'
+  track: the-father-and-the-son-and-the-holy-ghost
+  t: 47.0
+  concepts:
+  - drone
+- id: bierman-628
+  source: bierman-2015-sanders
+  page: p. 70
+  quote: Sanders then re-enters for a solo as Coltrane drops out (6:28); the solo largely consists of shrieks in the upper
+    register
+  why: 'Bierman gives a time: Sanders''s solo, mostly upper-register shrieks, starts at 6:28.'
+  track: the-father-and-the-son-and-the-holy-ghost
+  t: 388.0
+  concepts:
+  - altissimo
+- id: bierman-1051
+  source: bierman-2015-sanders
+  page: pp. 70–71
+  quote: The initial texture of ... this part returns with Sanders’s squealing drone and Coltrane alternating between his
+    own drone and a few pieces of the melody (for example, 10:51)
+  why: 'Bierman gives a time: the opening drone texture returns, with pieces of the melody, at 10:51.'
+  track: the-father-and-the-son-and-the-holy-ghost
+  t: 651.0
+  concepts:
+  - drone
+- id: liebman-tyner-1996
+  source: liebman-1996-meditations
+  page: p. 169
+  quote: Tyner said that the basic chords were written out and they knew the general melodic structure, but most of the recording
+    was freely improvised.
+  why: Tyner told Liebman the chords were written out but most of the recording was free.
+- id: liebman-triads
+  source: liebman-1996-meditations
+  page: p. 169
+  quote: the first movement launches into a complete exposition of major triads ... the 1,2,3,5 of the major key!
+  why: Liebman hears the first theme as major triads, the 1, 2, 3, 5 of the major key.
+  track: the-father-and-the-son-and-the-holy-ghost
+  concepts:
+  - motif
+- id: liebman-pan
+  source: liebman-1996-meditations
+  page: p. 176
+  quote: With the two fairly well separated in the panning picture, it is apparent that much of the cymbal fluttering heard
+    is Ali, while tom-toms are Jones.
+  why: 'Liebman tells the listener how to separate the drummers: cymbal flutter is Ali, tom-toms are Jones.'
+  concepts:
+  - pulse
+- id: liebman-jones-34
+  source: liebman-1996-meditations
+  page: p. 176
+  quote: Besides the 3/4 rhythm on “Compassion,” which is typical of Jones’s style, he does indeed play arhythmic and nonmetrical
+    with no clear cadential mark-off points.
+  why: Liebman hears Jones's 3/4 on 'Compassion', and Jones playing without metre elsewhere.
+  track: compassion
+  concepts:
+  - jazz-waltz
+  - pulse
+- id: liebman-garrison-love
+  source: liebman-1996-meditations
+  page: p. 176
+  quote: Also evident in Garrison’s playing were his simple, songlike melodies sometimes heard in the background but most
+    clearly in Meditations during the solo introduction to “Love.”
+  why: Liebman points to Garrison's songlike melodies in his solo introduction to 'Love'.
+  track: love
+  concepts:
+  - introduction
+- id: liebman-father-solos
+  source: liebman-1996-meditations
+  page: p. 177
+  quote: Trane’s solo begins with fast, repeated runs eventually landing in the altissimo, ending with a technique common
+    to the late-period improvisations, which is the impression of duets with himself —rapid high and low question/answer phrases.
+    Finally Sanders enters with his buzzing tone and ultrahigh altissimo shrieks.
+  why: Liebman traces Coltrane's solo to the altissimo, then Sanders's entry with a buzzing tone.
+  track: the-father-and-the-son-and-the-holy-ghost
+  concepts:
+  - altissimo
+- id: liebman-tyner-compassion
+  source: liebman-1996-meditations
+  page: p. 178
+  quote: Tyner’s solo is full of over-the-pulse lines, sequences and ostinatos in the right hand along with thunderous block
+    chords towards the end played right in the pulse
+  why: Liebman describes Tyner's 'Compassion' solo, ending with block chords in the pulse.
+  track: compassion
+- id: liebman-no-solos
+  source: liebman-1996-meditations
+  page: p. 179
+  quote: It should be noted that there are no solos in this movement or in the final “Serenity.”
+  why: 'Liebman: ''Love'' and ''Serenity'' have no solos.'
+  track: love
+- id: liebman-burn
+  source: liebman-1996-meditations
+  page: p. 179
+  quote: “Consequences” is the “burn” of the suite, featuring at first Sanders playing intensely, screaming and appearing
+    to rip the horn apart. When Trane joins in, the two saxophonists raise the intensity to an unbelievable level along with
+    Jones and Ali.
+  why: 'Liebman: ''Consequences'' opens with Sanders; then both tenors, with Jones and Ali, raise the intensity.'
+  track: consequences
+- id: liebman-concerto
+  source: liebman-1996-meditations
+  page: p. 179
+  quote: After a solo excursion by Tyner, which sounds like a mini-twentieth-century piano concerto in scope, intensity, and
+    technique, the scene is set for the benediction
+  why: Liebman hears Tyner's solo as a mini piano concerto that sets the scene for the close.
+  track: consequences
+- id: liebman-love-fragment
+  source: liebman-1996-meditations
+  page: pp. 171–172
+  quote: in light of the earlier recorded version of “Love” on First Meditations, ... which is only a fragment of what appears
+    full-blown here.
+  why: 'Quartet comparison: Liebman hears the first ''Love'' as only a fragment of this version.'
+  track: love
+- id: thomas-switch
+  source: thomas-1975-chasin
+  page: p. 201
+  quote: Sometimes Elvin and I would switch parts just for the change, because I usually played the ensemble passages with
+    him but only Elvin would back the horns and piano in their solos.
+  why: 'Ali says how the two drummers split the work: both in ensembles, only Jones behind solos.'
+  concepts:
+  - rhythm-section
+- id: jones-coordinated2
+  source: jones-2003-oralhistory
+  page: p. 74
+  quote: Well if we are going to play together we have to be coordinated. Otherwise it’s going to sound like it’s just a mess.
+  why: 'Jones, in 2003: two drummers who play together must coordinate, or it sounds like a mess.'
+- id: jt-village-gate
+  source: jazztimes-2019-elvin
+  page: sidebar "Ali on Jones"
+  quote: 'So I called him: ‘I hear you’re gonna be at the Village Gate next week. I would love to play with you.’ He said
+    [tauntingly], ‘Elvin’s going to be on the job.’ I said, ‘Fine! I’ll do it!'''
+  why: Ali tells how he asked to play at the Village Gate and accepted playing beside Jones.
+- id: williams-serenity
+  source: williams-1993-tradition
+  page: p. 233
+  quote: the final section, “Serenity,” seems both unconvincing and arbitrarily arrived at—and, perhaps not incidentally,
+    the piano solo that introduces it is a bit pretentious and dubious as jazz.
+  why: Williams finds 'Serenity' unconvincing and dislikes the piano solo that introduces it.
+  track: serenity
+  concepts:
+  - introduction
+- id: warr-minutes
+  source: warr-nd-trane
+  page: Meditations (1966)
+  quote: '"Compassion" and "Serenity" combine for almost sixteen minutes on the early version but less than eleven on the
+    later one, while the relatively peaceful "Joy" was dropped in favor of the scream-filled "The Father, The Son And The
+    Holy Ghost"'
+  why: 'Quartet comparison: ''Compassion'' and ''Serenity'' are shorter in the sextet, and ''Joy'' gives way to the new opener.'
+- id: demicheal-hellpit
+  source: demicheal-1966-meditations66
+  page: p. 28
+  quote: The hellpit screams of Coltrane and Sanders in Father and Consequences ... are clear description of that base part
+    of the self.
+  why: DeMicheal hears the two tenors scream in the first and the fourth movement.
+- id: demicheal-sanders-two-sections
+  source: demicheal-1966-meditations66
+  page: p. 28
+  quote: Sanders is heard only on those two sections, but I was stirred by his playing, as I had been earlier at the performance
+    in the club. I've never heard anyone express hurt as Sanders does.
+  why: 'A checkable claim: Sanders plays only on "The Father..." and "Consequences".'
+- id: demicheal-peaceful
+  source: demicheal-1966-meditations66
+  page: p. 28
+  quote: There is great clarity of musical thought—and "peaceful" emotion—on Compassion (Tyner is crystal clear), Love (beautiful
+    Garrison and simple, melodic Coltrane), and Serenity (loving Coltrane and impressive Tyner).
+  why: 'Per movement: Tyner on "Compassion", Garrison and Coltrane on "Love", Coltrane and Tyner on "Serenity".'
+- id: demicheal-alternation
+  source: demicheal-1966-meditations66
+  page: p. 28
+  quote: The alternation of the seemingly chaotic with the peaceful sheds light on both, as well as on the whole performance.
+  why: DeMicheal hears the suite as an alternation of chaotic and peaceful movements.
+  concepts:
+  - suite
+- id: demicheal-triptych
+  source: demicheal-1966-meditations66
+  page: p. 28
+  quote: Taken together, these three statements stand as a towering triptych of Coltrane's artistic achievement. They are
+    one man's pursuit of his hell, his truth.
+  why: In 1966 DeMicheal sets Meditations beside A Love Supreme and Ascension.
+- id: demicheal-rhythm-more
+  source: demicheal-1966-meditations66
+  page: p. 28
+  quote: things were not right with the music yet, he said; but he wants to get into rhythm more, and this is what might lead
+    him to it.
+  why: At a club in 1966, Coltrane tells DeMicheal that he wants to get into rhythm more.
+- id: russo-serenity
+  source: russo-1966-meditations66
+  page: p. 28
+  quote: The music here is mostly inconsequential and boring, and only on occasion does it rise above itself. One of these
+    occasions is to be found during the last few moments of Serenity.
+  why: The one-star review saves only the end of "Serenity".
+  track: serenity
+- id: russo-repeating
+  source: russo-1966-meditations66
+  page: p. 28
+  quote: Coltrane lacks the spirit of the idiom he attempts. He gets stuck, repeating figurations time and time again
+  why: Russo hears Coltrane repeat the same figures and calls it a fault.
+- id: russo-collective
+  source: russo-1966-meditations66
+  page: p. 28
+  quote: They are repetitious, pretentious, reluctant to listen to each other and pursue several directions at one time. The
+    music lacks, in other words, a collective sense
+  why: Russo says the players do not listen to each other in a collective music.
+  concepts:
+  - collective-improvisation
+- id: russo-liner
+  source: russo-1966-meditations66
+  page: p. 28
+  quote: 'And the liner notes, by Nat Hentoff, read like Art News: ". . the impact of Sanders can be shatteringly revelatory'
+  why: Russo quotes Nat Hentoff's original liner notes on Sanders and likens them to Art News.
+- id: baraka-purer
+  source: baraka-1966-meditations66
+  page: 'Apple Cores #6'
+  quote: Trane's Meditations is, finally, purer.
+  why: Baraka's one-line verdict on Meditations in his 1966 column.
+- id: baraka-ballad-form
+  source: baraka-1966-meditations66
+  page: 'Apple Cores #6'
+  quote: Trane's Ballad Form ("Love"), he uses to spring the wild, exhausting sections ("Consequences" and the Ayler-like
+    "The Father, The Son, The Holy Ghost"), Pharoah Sanders really reaching his peak on these tunes, especially "Consequences."
+  why: 'Per movement: "Love" is a ballad; Sanders peaks on "Consequences".'
+  concepts:
+  - ballad
+- id: baraka-scream-less
+  source: baraka-1966-meditations66
+  page: 'Apple Cores #6'
+  quote: The Meditations band brings Trane back to absolute contemporary expression, though Trane himself, it would seem,
+    is content to "scream" less, and prefers the older rhythmic feeling and his gorgeous lyric sweep, anyway.
+  why: Baraka hears Coltrane scream less than Sanders and keep his older lyric style.
+- id: baraka-pharoah-pumping
+  source: baraka-1966-meditations66
+  page: 'Apple Cores #6'
+  quote: I would like to hear Trane come full out, as flag for the heavy Pharoah. Then the music would reach still another
+    level. Right now Pharoah is doing the pumping.
+  why: Baraka says Sanders, not Coltrane, drives the energy of this band.
+- id: baraka-titles
+  source: baraka-1967-changing
+  page: The Changing Same
+  quote: The titles of Trane's tunes, "A Love Supreme," "Meditations," "Ascension," imply a strong religious will, conscious
+    of the religious evolution the pure mind seeks. The music is a way into God.
+  why: Baraka reads the title Meditations as a statement of religious purpose.
+- id: spellman-rashid-patter
+  source: spellman-1965-meditations66
+  page: p. 15
+  quote: Rashid's playing is an ever flowing patter that defies time signature. He once said he was after a drone effect that
+    flowed with the horns.
+  why: Two weeks before the session, Spellman describes Ali's drumming as a flow without a meter.
+  concepts:
+  - pulse
+  - drone
+- id: spellman-disperses
+  source: spellman-1965-meditations66
+  page: p. 15
+  quote: It was interesting to hear this band with Rashid, who, unlike Jones, disperses the rhythm centers.
+  why: 'Spellman''s contrast of the two drummers of Meditations: Jones and Ali.'
+  concepts:
+  - pulse
+- id: spellman-only-drums
+  source: spellman-1965-meditations66
+  page: p. 44
+  quote: if Jones is to be one of the two drummers, then Lincoln Center at least is needed to contain and separate all that
+    sound. One simply couldn't hear anything but drums on Out of This World.
+  why: At the Village Gate in November 1965, two drummers drowned the soloists for Spellman.
+- id: spellman-rattles
+  source: spellman-1965-meditations66
+  page: p. 15
+  quote: No one was ever idle— a man would finish his solo and pick up a rattle, tambourine, or some other rhythm instrument
+    and start shaking away.
+  why: At the Gate in November 1965, the horn players pick up percussion after their solos.
+  concepts:
+  - little-instruments
+- id: spellman-sanders-effects
+  source: spellman-1965-meditations66
+  page: p. 15
+  quote: Those special effects that most tenor men use only in moments of high orgiastic excitement are the basic premises
+    of his presentation.
+  why: 'Spellman on Sanders in November 1965: the extreme effects are his basic language.'
+- id: db-purely-experimental
+  source: downbeat-1965-meditations66
+  page: p. 12
+  quote: '"This is purely experimental," he told Down Beat. "I just wanted to see how it would work out. I may try it again
+    later.'
+  why: Coltrane in late 1965, after his first gig with two drummers, Jones and Frank Butler.
+- id: db-jones-unhappy
+  source: downbeat-1966-meditations66
+  page: p. 8
+  quote: Jones' unhappiness was based somewhat in having to share the Coltrane drum department with a second drummer, Rashid
+    Ali. But he also said he was out of sympathy with the direction Coltrane was going
+  why: Down Beat in March 1966 on why Elvin Jones left Coltrane.
+- id: db-multiple-rhythms
+  source: downbeat-1966-meditations66
+  page: p. 8
+  quote: Coltrane said he has been working with a group larger than his usual quartet in order to obtain multiple rhythms
+    and "to focus on certain things that are happening."
+  why: 'Coltrane''s own reason in early 1966 for the larger band: multiple rhythms.'
+  concepts:
+  - polyrhythm
+- id: db-tyner-compatible
+  source: downbeat-1966-meditations66
+  page: p. 8
+  quote: '"What John is doing now," he said, "is constructive for him, but not as compatible to me as before."'
+  why: McCoy Tyner in early 1966 on why he left the band.
+- id: jones-another-drummer
+  source: jones-1966-meditations66
+  page: p. 24
+  quote: I wasn't happy about working with ... drummer, especially as he had an entirely different approach. You just had
+    to sort of wait, and when you found a spot you had to get in there—fast. It meant there were a lot more dynamics, but
+    we weren't always together.
+  why: 'Elvin Jones in 1966 on playing beside Rashied Ali: more dynamics, less togetherness.'
+  concepts:
+  - dynamics
+- id: jones-unique-conception
+  source: jones-1966-meditations66
+  page: p. 24
+  quote: '"Let''s just say he has a unique conception of time," Jones said solemnly.'
+  why: Jones's guarded verdict on Rashied Ali's time.
+  concepts:
+  - pulse
+- id: kofsky-drums-experiment
+  source: kofsky-1966-coltrane
+  quote: Yeah I - I feel very strongly about these drums but I - experimented in it but it - we didn't have too much success.
+    I believe it would've worked... but, you know Elvin and McCoy they couldn't hold the, it was time for them to go.
+  why: Coltrane in 1966 on the two-drummer experiment and the departure of Jones and Tyner.
+- id: kofsky-two-bands
+  source: kofsky-1966-coltrane
+  quote: 'I figured I could do two things: I could have a band that played like the way we used to play, ... and a band that
+    was, goin'' in the direction that this, the one I have now is going. I could combine these two'
+  why: 'Coltrane''s plan: combine the way the old band played with the new direction.'
+- id: kofsky-pharoah-strength
+  source: kofsky-1966-coltrane
+  quote: I like to have that strength in that band, you know, from some one. ...And Pharoah is a - very - strong - spirit
+    and will, see, and that's - these are things I like to have up there.
+  why: Coltrane on why he wants Sanders as the second tenor.
+- id: kofsky-rasheed-unfolded
+  source: kofsky-1966-coltrane
+  quote: Rasheed has it but it hasn't quite un, unfolded completely, you know, but its, its, all he needs to do is play.
+  why: 'Coltrane in 1966 on Rashied Ali: he has the power, but it has not unfolded completely.'
+- id: kofsky-layout
+  source: kofsky-1966-coltrane
+  quote: Well after a while I always instruct the players that, whenever they - wish - they can just layout, and, let it -
+    let it go on, as it is.
+  why: Coltrane tells his players they may stop playing when they wish.
+  concepts:
+  - strolling
+- id: tyner-length-of-solo
+  source: kofsky-1970-nationalism
+  page: p. 214
+  quote: I used to try to play the length of his [Coltrane's] solo. He brought it to my attention first; but after I thought
+    about it, I realized that it didn't make sense to play the length of the solo
+  why: Tyner, August 1966, on laying out behind Coltrane's solos.
+  concepts:
+  - strolling
+- id: kofsky-turbulent
+  source: kofsky-1970-nationalism
+  page: p. 265
+  quote: There are those, however, who prefer the some¬ what more turbulent Meditations, which features Pharoah San¬ ders
+    as well as Coltrane.
+  why: 'Kofsky in 1970: Meditations, with Sanders, is the more turbulent choice.'
+- id: sanders-just-rashied
+  source: sanders-1967-meditations66
+  page: p. 5
+  quote: Playing with Trane is always fantastic, but I like it better with just Rashied. The way he plays, to me, I feel I
+    can play at whatever tempo I want to play against what he is doing. He makes the rhythm flow around what I'm doing.
+  why: 'Sanders in 1967 on the two-drummer band: he prefers Ali alone.'
+  concepts:
+  - pulse
+- id: sanders-more-space
+  source: sanders-1967-meditations66
+  page: p. 6
+  quote: When John and I are playing together it often gets to be more rhythmic. It calls for more rests, some more space.
+    I'm spacing myself more when I'm play¬ ing with John
+  why: 'Sanders on how he plays beside Coltrane: more rests, more space.'
+  concepts:
+  - space
+- id: jones-headache
+  source: devito-2013-reference
+  page: p. 338
+  quote: It got to the point where I couldn't hear what was going on ... The other drummer was bugging me
+  why: Elvin Jones to a journalist in October 1966, quoted in the Reference.
+- id: liebman-complete
+  source: liebman-1996-meditations
+  page: p. 168
+  quote: although some of the newer stylistic innovations developed during this last period of Coltrane (1965-67) were present
+    in subsequent recordings, nowhere are they as clearly presented and as complete as in this suite.
+  why: Liebman hears the late style most clearly and completely in this suite.

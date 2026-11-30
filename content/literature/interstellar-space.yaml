@@ -1,0 +1,419 @@
+# Excerpts about Interstellar Space (John Coltrane). Every quote is verified against data/sources/<source>.txt.
+
+- id: kahn-dates
+  source: kahn-2006-impulse
+  page: p. 262
+  quote: 'DATE RECORDED: February 22, 1967 DATE RELEASED: September 1974 PRODUCER: Bob Thiele'
+  why: The duo was recorded in February 1967 and issued seven years later.
+- id: devito-session
+  source: devito-2013-reference
+  page: p. 764
+  quote: 'Wednesday, February 22, 1967. Van Gelder Studio, Englewood Cliff s, NJ. JOHN COLTRANE/RASHIED ALI DUO: Jo hn Coltrane
+    (ts, bells); Rashied Ali (dr, perc)'
+  why: 'The session record: one day, one studio, tenor and bells against drums.'
+- id: devito-venus-ending
+  source: devito-2013-reference
+  page: p. 764
+  quote: About 0:15 of endin g is missin g on some issues
+  why: Some LP and CD issues cut the last seconds of "Venus"; check your copy's ending.
+  track: venus
+- id: davis-mars
+  source: davis-1975-interstellar
+  quote: The first, "Mars," is appropriately warlike, with Coltrane screaming up and down his drummer's tough and dark rhythmic
+    terrain, wailing in minor keys, playing programmatic themes which set the boundaries for the rest of the set.
+  why: The first Rolling Stone review hears "Mars" as warlike, the tenor screaming over Ali's dark terrain.
+  track: mars
+- id: davis-venus
+  source: davis-1975-interstellar
+  quote: '"Venus" is more gentle, with a melodious song as a major theme. Though the sensibility here is pure Coltrane, he
+    quotes thoughts from Debussy and Ravel'
+  why: In 1975 "Venus" stands out as the gentle, song-like track.
+  track: venus
+- id: davis-vulcanism
+  source: davis-1975-interstellar
+  quote: If Elvin Jones was the perfectly inventive percussionist for the intricacies of the great Coltrane quartet of the
+    Sixties, Ali is the perfect partner for the one-on-one spiritual games of these duet tapes. He outlandishly returns the
+    unrelenting outpour of energy spewing from Trane, and the result is a two-man vulcanism in which Ali provides the subterranean
+    rumblings through which the tenor explodes in showers of notes.
+  why: Davis compares Ali with Elvin Jones and hears the drums as the ground under the tenor.
+- id: christgau-annoyance
+  source: christgau-1974-interstellar
+  quote: These duets between Coltrane on tenor (and bells) and Rashied Ali on drums sound like an annoyance until you concentrate
+    on them, at which point the interactions take on pace and shape
+  why: 'A Village Voice critic in 1974: the duets make sense only when you concentrate.'
+- id: kuntz-mars
+  source: kuntz-nd-interstellar
+  quote: “Mars” is red-hot, theme and improvisation inseparable. Trane’s statement is virtually overwhelming, as phrases of
+    striking rhythmic contrast are laid on top of transmuted “sheets of sound”
+  why: Kuntz hears no border between theme and solo in "Mars".
+  track: mars
+  concepts:
+  - sheets-of-sound
+- id: kuntz-saturn
+  source: kuntz-nd-interstellar
+  quote: “Saturn” suffers at the beginning from a bare discontinuity between Ali’s introduction and the opening of Trane’s
+    thematic statement, but from there the piece flows with ease
+  why: Kuntz hears a seam where Ali's opening solo hands over to the saxophone theme.
+  track: saturn
+- id: litweiler-saturn
+  source: litweiler-1984-freedom
+  page: p. 102
+  quote: in “Saturn” and “Leo,” amid long, compulsive fire storms, Coltrane sings in longer note values, disassociated and
+    unperturbed.
+  why: Listen in "Saturn" for long, sung notes that stand inside the fast storms.
+  track: saturn
+- id: litweiler-ali-pulse
+  source: litweiler-1984-freedom
+  page: p. 103
+  quote: Ali’s polyrhythms in Interstellar Space eliminate specific timekeeping, yet tempo arises from his varicolored activity
+  why: Ali keeps no beat, yet a tempo comes out of what he plays.
+  concepts:
+  - pulse
+  - polyrhythm
+- id: litweiler-venus-pulse
+  source: litweiler-1984-freedom
+  page: p. 104
+  quote: accents Coltrane’s lush lines as the tenor moves in and out of pulse in “Venus.”
+  why: In "Venus" the tenor goes in and out of a pulse, and Ali follows with accents.
+  track: venus
+  concepts:
+  - pulse
+- id: porter-starting-place
+  source: porter-1998-coltrane
+  page: p. 277
+  quote: These duets are an ideal starting place for the listener who wants to understand Coltrane’s last music—it’s so easy
+    to hear what he’s doing. I would guess that he intended these pieces to comprise a suite. Each one begins with a theme,
+    moves away from it, and returns to it at the end.
+  why: 'Porter''s map for every track: theme, departure, return.'
+  concepts:
+  - head
+  - suite
+- id: porter-mars-arch
+  source: porter-1998-coltrane
+  page: p. 277
+  quote: Of the group, “Mars” has the most literal arch form in that some ideas leading up to the climax occur in reverse
+    after the climax, on the way back to the theme.
+  why: In "Mars" ideas heard before the climax come back in reverse order after it.
+  track: mars
+- id: porter-scales
+  source: porter-1998-coltrane
+  page: p. 278
+  quote: Coltrane is really attempting to create an orchestral effect with these scales. He wants to give the listener an
+    impression that the top notes are the melody, and the scales are the accompaniment.
+  why: In the fast repeated scales of "Jupiter", listen to the top notes as a melody.
+  track: jupiter
+  concepts:
+  - sheets-of-sound
+- id: porter-venus-unclassifiable
+  source: porter-1998-coltrane
+  page: p. 276
+  quote: So, while some pieces are clearly ballads because they retain the slow feeling most of the way through (such as “Reverend
+    King” from February 1966), many are unclassifiable because they move quickly away from a ballad pace (such as “Venus”).
+  why: '"Venus" opens like a ballad but soon leaves the ballad pace.'
+  track: venus
+  concepts:
+  - ballad
+  - rubato
+- id: porter-venus-themes
+  source: porter-1998-coltrane
+  page: p. 279
+  quote: At the outset there are seven brief theme statements labeled A, all different, some contracted or expanded.
+  why: '"Venus" opens with a short theme stated seven times, each one different.'
+  track: venus
+  concepts:
+  - head
+- id: porter-venus-climax
+  source: porter-1998-coltrane
+  page: p. 281
+  quote: Coltrane continues his chromatic ascent into the extremes of the altissimo register. In this passage the emotional
+    tone becomes intensely violent, aggressive, even frenzied.
+  why: The climax of "Venus" climbs step by step into the altissimo.
+  track: venus
+  concepts:
+  - altissimo
+  - register
+- id: porter-venus-dynamics
+  source: porter-1998-coltrane
+  page: p. 288
+  quote: For someone who was accused of playing loud, noisy music during his last years, what impresses most is his incredible
+    control of dynamics, from a whisper to a holler.
+  why: Porter answers the "noise" charge with the dynamic range of "Venus".
+  track: venus
+  concepts:
+  - dynamics
+- id: porter-venus-choruses
+  source: porter-1998-coltrane
+  page: p. 288
+  quote: Coltrane has succeeded, precisely because he gave up chord changes and the restriction of a steady beat, in creating
+    a seamless musical construction, not divisible into choruses.
+  why: 'No chords, no steady beat, no choruses: "Venus" is one continuous form.'
+  track: venus
+  concepts:
+  - chorus
+  - changes
+  - pulse
+- id: porter-ali-coloristic
+  source: porter-1998-coltrane
+  page: p. 268
+  quote: And in fact, Ali’s playing with Coltrane is tasteful and coloristic, shimmering and suggestive—not at all the “noise”
+    one might have been led to expect.
+  why: Porter hears colour and shimmer in Ali, not noise.
+- id: kahn-coltrane-ali
+  source: kahn-2006-impulse
+  page: p. 262
+  quote: The way [Rashied Ali] plays allows the soloist maximum freedom. I can really choose just about any direction at just
+    about any time in the confidence that it will be compatible with what he’s doing— You see, he’s laying down multi-directional
+    rhythms all the time.
+  why: Coltrane's own words on why Ali's drumming freed the soloist.
+  concepts:
+  - polyrhythm
+- id: kahn-ware-pulse
+  source: kahn-2006-impulse
+  page: p. 263
+  quote: But once you break pulse, I guarantee you, you’re going to lose half of your people.
+  why: 'David S. Ware: once the steady pulse breaks, half the listeners go.'
+  concepts:
+  - pulse
+- id: ratliff-bells-intro
+  source: ratliff-2007-coltrane
+  page: p. 112
+  quote: “What are we playing? Is it fast? Is it slow?” “Whatever you want it to be. Come on. I’m going to ring some bells.
+    You can do an 8-bar intro.” They cut the record in one take.
+  why: 'Ali''s account of the session: no tempo given, bells, a drum intro, one take.'
+  concepts:
+  - little-instruments
+  - introduction
+- id: ratliff-monastic
+  source: ratliff-2007-coltrane
+  page: p. 112
+  quote: Coltrane directs the music, beginning and ending at a place of calm, even though the music reaches frenetic states
+    in between. It isn’t show business, even hippie show business. It’s an almost monastic record. Each piece begins and ends
+    with bells, shaken by Coltrane.
+  why: Listen for the bells at the start and the end of each track, framing calm.
+  concepts:
+  - little-instruments
+- id: ratliff-jupiter-scales
+  source: ratliff-2007-coltrane
+  page: p. 174
+  quote: and again in “Jupiter,” from Interstellar Space—one of the most remarkable gestures of his final year—can sound like
+    someone frantically, powerfully gathering something, scooping it up, bringing it closer.
+  why: Ratliff singles out the huge falling scales of "Jupiter".
+  track: jupiter
+- id: ratliff-ali-one
+  source: ratliff-2007-coltrane
+  page: p. 104
+  quote: With Rashied Ali—who didn’t articulate a “one,” either, and in fact largely did not play in any fixed time with Coltrane,
+    but instead suggested the tides
+  why: Ali marks no first beat and no fixed time; he suggests motion.
+  concepts:
+  - pulse
+- id: ratliff-countdown
+  source: ratliff-2007-coltrane
+  page: p. 52
+  quote: the smart arrangement idea of beginning with a drum solo and ending, after a furious two minutes and twenty-one seconds,
+    with the tune’s melodic theme.
+  why: '"Countdown" (1959) also starts from the drums alone: compare its opening with the duo.'
+- id: giddins-countdown
+  source: giddins-1998-visions
+  page: p. 481
+  quote: Coltrane’s duet with drummer Art Taylor on “Countdown” has new implications in light of his work with Rashied Ali
+    on Expression and Interstellar Space
+  why: Giddins links the 1959 "Countdown" duet with Art Taylor to the 1967 duo.
+- id: penguin-pulse
+  source: cook-2008-penguin
+  page: p. 292
+  quote: The records after Africa/Brass are largely devoted to a search for the time beyond time, an uncountable pulse which
+    would represent a pure musical experience not chopped into bars and choruses. Only with the induction of the unconventionally
+    tutored Rashied Ali did such a thing become practically possible.
+  why: 'Cook and Morton: Ali made an uncountable pulse possible.'
+  concepts:
+  - pulse
+- id: penguin-venus
+  source: cook-2008-penguin
+  page: p. 292
+  quote: ‘Venus’ is appropriately quieter, amorous and almost delicate, with Ali barely scuffing his cymbals with wire brushes.
+  why: In "Venus" listen for Ali's brushes on the cymbals.
+  track: venus
+  concepts:
+  - brushes
+- id: wilmer-ali-open
+  source: wilmer-1977-serious
+  page: p. 231
+  quote: I try to leave so many things open by playing so open that the soloist can choose just about any direction he wants
+    to take. Like, he can play very slow or if he wants to, play fast, or medium.
+  why: 'Ali''s aim: drumming open enough that the soloist picks the speed.'
+  concepts:
+  - pulse
+- id: wilmer-ali-note-for-note
+  source: wilmer-1977-serious
+  page: p. 231
+  quote: Sometimes I can get as close as playing what he plays before he plays it — I mean, not before, but when he comes
+    out with it, I’m right on it and I might play it note for note.
+  why: Ali says he sometimes plays the soloist's figure at the same moment.
+- id: wilmer-interplay
+  source: wilmer-1977-serious
+  page: p. 231
+  quote: The unique interplay that they established can be heard on Interstellar Space, a duo album issued after the saxophonist’s
+    death.
+  why: Wilmer names this album as the record of the Coltrane-Ali interplay.
+- id: wilmer-ali-higher
+  source: wilmer-1977-serious
+  page: p. 231
+  quote: Every time they make a move, I feel — if 1 could just do something to heighten it, make ’em really try different
+    things and move in a different role! Like if a horn player's playing as high as he can play, I try to play something to
+    make him play higher than that.
+  why: Ali describes how he pushes a soloist, in his own words.
+- id: wilmer-sanders-flow
+  source: wilmer-1977-serious
+  page: p. 47
+  quote: 'Pharoah Sandets said something that echoed his feelings about Ali: “He makes the rhythm flow around what I’m doing.”'
+  why: Pharoah Sanders describes Ali's rhythm as flowing around the soloist.
+- id: wilmer-ali-murray
+  source: wilmer-1977-serious
+  page: p. 230
+  quote: The following year, he claims, Coltrane was influenced by listening to him and Sunny Murray playing together at the
+    Dom on St Mark’s Place with Albert Ayler. “He really dug that sound, that beat. The whole drum thing turned him on to
+    his new approach to music’
+  why: Ali's claim that free drummers, Murray and himself, changed Coltrane's approach.
+- id: wilmer-ali-rhythm-first
+  source: wilmer-1977-serious
+  page: p. 229
+  quote: The main idea of a group is the rhythm. If the front-line’s not correct, then the rhythm can sometimes save the show.
+    It can sweep up all the rough spots, smooth it right out and get it back in motion again, you dig?
+  why: 'Ali on the drummer''s role: the rhythm keeps a group in motion.'
+  concepts:
+  - rhythm-section
+- id: wilmer-ali-different-rhythm
+  source: wilmer-1977-serious
+  page: p. 210
+  quote: Everybody has to have a different kind of rhythm to make that different kind of sound on the horn get over, so consequently,
+    Elvin Jones had to play a very free type of drumming to play with the kind of music that Trane was playing.
+  why: 'Ali: each new horn sound needs its own kind of drumming.'
+- id: thomas-stretch-time
+  source: thomas-1975-chasin
+  page: p. 202
+  quote: AH was avant-garde, less concerned with basic pulsation than Jones and more involved with melodic improvisation.
+    He liked to stretch and contract the time, constantly shifting his rhythmic accents and sometimes playing more like a
+    bassist than a drummer.
+  why: 'Thomas: Ali stretches and contracts time and shifts his accents.'
+  concepts:
+  - pulse
+  - melodic-drumming
+- id: jost-ali-vitality
+  source: jost-1974-freejazz
+  page: p. 99
+  quote: What Elvin Jones’s rhythmic strength means for Coltrane’s music can perhaps be heard best on Coltrane’s last record,
+    Expression, where the new drummer, Rashied Ali, is left to his own devices. Ali may play more unconventionally than Jones,
+    and he may suit Coltrane’s new conception better, but he certainly does not surpass Jones’s vitality.
+  why: 'A 1974 dissent: Jost hears less vitality in Ali than in Elvin Jones.'
+- id: shteamer-spontaneous
+  source: shteamer-2017-interstellar
+  quote: “Everything was completely spontaneous except for at times I would ask [John] to give me some kind of clue as to
+    what was happening,” the drummer said. “Like, ‘Is this going to be slow like a ballad?’ or ‘Is this going to be in a certain
+    time, like 3/4 or 4/4?’ … Because, you know, he would just ring the bells, pick up his horn and start playing.”
+  why: 'Ali: the bells started each piece; he asked for tempo or metre only as a clue.'
+  concepts:
+  - little-instruments
+- id: shteamer-michel-title
+  source: shteamer-2017-interstellar
+  quote: To the best of Michel’s recollection, he was the one who decided to call the posthumous release Interstellar Space,
+    playing off the planetary-themed track titles listed on the tape box.
+  why: The album title is the producer Ed Michel's, not Coltrane's.
+- id: mandel1990-structure
+  source: mandel-1990-ali
+  quote: He would say what kind of song it is, if it is in three or four, if it was fast, if it was slow, if it was medium
+    and sometimes he would just say that we’d just play and we would just make things up. We’d play slow for a little while
+    and then I’d speed it up and play faster.
+  why: Ali on how they set metre and speed, or left them open.
+- id: mandel1990-not-tempo
+  source: mandel-1990-ali
+  quote: Just because I was just always keeping something going, you know. Not necessarily keeping a tempo. You know, just
+    wide open, just keeping it open so that he was free to play.
+  why: 'Ali''s definition of his job: keep motion going, not a tempo.'
+  concepts:
+  - pulse
+- id: mandel2026-saturn-intro
+  source: mandel-2026-interstellar
+  quote: There’s no decline of dynamic tension, either, when Ali solos, as on the two-and-a-half-minute intro to “Saturn,”
+    Interstellar‘s 11-and-a-half-minute climactic track.
+  why: '"Saturn" opens with about two and a half minutes of Ali alone.'
+  track: saturn
+  concepts:
+  - introduction
+- id: ogallagher-saturn-theme
+  source: ogallagher-2021-interstellar
+  page: p. 235
+  quote: Following an extended drum solo by Rashied Ali, Coltrane states the actual theme to ‘Saturn’ (02:27), structured
+    as a thirty-two bar C♯ minor blues with an AABA form in 3/4-metre.
+  why: 'After Ali''s solo the "Saturn" theme enters: a minor blues in three, AABA.'
+  track: saturn
+  t: 147.0
+  concepts:
+  - minor-blues
+  - aaba
+- id: ogallagher-saturn-end
+  source: ogallagher-2021-interstellar
+  page: p. 268
+  quote: After the climax, the music quickly settles as the ‘Saturn’ theme is stated for the final time, with the omission
+    of the bridge and closing ‘A’ section.
+  why: At the end of "Saturn" the theme returns shortened, without its bridge.
+  track: saturn
+  concepts:
+  - bridge
+- id: ogallagher-mars-drums
+  source: ogallagher-2021-interstellar
+  page: p. 206
+  quote: Finally, Rashied Ali ends ‘Mars’ by playing an extended drum solo (2’39’’).
+  why: '"Mars" ends with Ali alone for over two and a half minutes.'
+  track: mars
+- id: ogallagher-mars-no-theme
+  source: ogallagher-2021-interstellar
+  page: p. 226
+  quote: the pitch structure at the beginning and ending of ‘Mars’ is realised through entirely different means and conceptual
+    formulae, displaying none of the characteristics of a theme or recapitulation as has been suggested by scholars, such
+    as Medwin and Porter.
+  why: 'O''Gallagher disputes Porter: he hears no returning theme in "Mars".'
+  track: mars
+- id: ogallagher-jupiter-return
+  source: ogallagher-2021-interstellar
+  page: p. 128
+  quote: the corresponding ‘A2’ in ‘Jupiter’ (00:47) contains alterations in the (023) structure.
+  why: In "Jupiter" the theme returns at 0:47, with changes.
+  track: jupiter
+  t: 47.0
+  concepts:
+  - head
+- id: ogallagher-titles
+  source: ogallagher-2021-interstellar
+  page: p. 61
+  quote: the ABC–Paramount recording session log for Interstellar Space lists ‘Dream Chant’ as the original track title for
+    ‘Venus’, and ‘C major’ as the original track title for ‘Mars’
+  why: The session log gave "Venus" and "Mars" working titles, not planet names.
+- id: dyer-where-to-go
+  source: dyer-2014-interstellar
+  quote: Given the composition titles from the last studio duets recorded with drummer Rashied Ali in February 1967—“Mars,”
+    “Venus,” “Jupiter,” “Saturn”—and released posthumously on Interstellar Space, the question might reasonably be asked,
+    where was there left to go?
+  why: 'A sceptic''s view: Dyer hears the late music as a dead end.'
+- id: liner-subtitles
+  source: albumlinernotes-nd-interstellar
+  quote: '1. MARS (10:42) fourth from the sun: battlefield of the cosmic giants 2. LEO* (10:55) 3. VENUS (8:27) second from
+    the sun: love 4. JUPITER VARIATION* (6:45) 5. JUPITER (5:22) fifth from the sun: supreme wisdom 6. SATURN (11:36) sixth
+    from the sun: joy'
+  why: The reissue keeps the planet subtitles for the four LP tracks.
+- id: kuntz-advantage
+  source: kuntz-nd-interstellar
+  page: ''
+  quote: Ali, for his part, has not been heard to greater advantage on record
+  why: Kuntz hears Ali at his best on record here.
+- id: kuntz-profound
+  source: kuntz-nd-interstellar
+  page: ''
+  quote: But it is one of the most profound recordings John Coltrane ever made.
+  why: Kuntz's verdict on the whole album.
+- id: shteamer-subgenre
+  source: shteamer-2017-interstellar
+  page: ''
+  quote: Interstellar Space‘s saxophone/drums instrumentation – rare at the time the album was recorded, and never before
+    featured on an entire LP – has grown into its own jazz subgenre.
+  why: The tenor-and-drums duo became a format of its own after this record.

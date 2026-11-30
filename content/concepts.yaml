@@ -1532,3 +1532,90 @@
     start: 112.0
     end: 140.0
     label: 'XTU: Shipp climbs into the treble and back'
+
+# --- Rashied Ali records (trane-a83) ---
+- id: two-drummers
+  name: Two drummers
+  tier: concept
+  aliases:
+  - two drummers
+  - second drummer
+  clip: {album: meditations, track: love, start: 364.0, end: 380.0, label: "Love: the bass drops out, and Jones's tom-toms lean right"}
+  short: Two drum kits in one band, each with its own player. They can share a beat, split the work, or pull against each other.
+  body: |
+    Most jazz bands have one drummer, who keeps the time. On Coltrane's *Meditations* (November 1965), Elvin Jones and
+    Rashied Ali play side by side, on opposite sides of the stereo mix. Liebman hears much of the cymbal flutter as Ali
+    and the tom-toms as Jones (Liebman 1996, p. 176). The two did not get along, personally or musically, and each tried
+    to outplay the other (Porter 1998, p. 266). Two drummers need not share a beat at all.
+  listen: Hear the low drums and the cymbals as two voices, not one kit. Which side does each come from? Do they ever land on the same beat?
+
+- id: trill
+  name: Trill
+  tier: term
+  aliases:
+  - trill
+  - trills
+  short: A fast, even alternation between two neighbouring notes.
+
+- id: block-chords
+  name: Block chords
+  tier: term
+  aliases:
+  - block chords
+  - block chord
+  short: Full chords struck with both hands at once, so the piano moves in thick, heavy blocks of sound instead of single-note lines.
+
+- id: stereo-mix
+  name: Stereo mix
+  tier: term
+  aliases:
+  - stereo mix
+  - left channel
+  - right channel
+  short: A recording on two channels, left and right. Putting each player on one side lets a listener tell two similar instruments apart.
+
+- id: duo
+  name: Duo
+  tier: concept
+  aliases:
+  - duo
+  - duos
+  - duet
+  - duets
+  clip: {album: interstellar-space, track: mars, start: 208.0, end: 228.0, label: "“Mars”: tenor and drums, no beat"}
+  short: Two players alone. With no bass or piano, each one takes on jobs a whole band would share.
+  body: |
+    In a duo of horn and drums nobody plays the chords and nobody walks the bass. The horn carries the harmony in its
+    own line. The drummer decides whether to keep a beat at all. When one player stops, the other is the whole band.
+  listen: Hear the drums move all the time under the tenor without settling on a beat.
+
+- id: arch-form
+  name: Arch form
+  tier: term
+  aliases:
+  - arch form
+  short: A piece shaped like an arch. It climbs to a climax in the middle, then retraces its steps toward where it began.
+
+- id: melodic-sequence
+  name: Melodic sequence
+  tier: term
+  aliases:
+  - melodic sequence
+  - melodic sequences
+  short: A short figure repeated at a higher or lower pitch, step after step, so the line moves while the figure stays the same.
+
+- id: atonality
+  name: Atonality
+  tier: term
+  aliases:
+  - atonal
+  - atonality
+  short: Music with no home key. No note or chord sounds like the place to rest.
+
+- id: recapitulation
+  name: Recapitulation
+  tier: term
+  aliases:
+  - recapitulation
+  - reprise
+  short: The return of the opening theme after a piece has moved away from it, often changed or expanded.

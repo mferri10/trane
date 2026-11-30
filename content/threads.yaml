@@ -150,6 +150,24 @@
       line: 'September 1965. The horns stop, and Henry Grimes and Gary Peacock play a bass duet with no steady beat
         (Koloda 2022, ch. 14). Harrison heard the change: Coltrane''s two basses "still marked time", while these change
         speed and play their own lines (Harrison 1967, p. 14).'
+    - album: meditations
+      track: love
+      start: 163.5
+      end: 230.0
+      label: "Love: two drummers, no shared beat"
+      line: >-
+        November 1965, and the band has two drummers. Under the song on “Love”, Elvin Jones and Rashied Ali sit on
+        opposite sides of the stereo, and the steadiness curve stays low. The saxophonist David Liebman hears Ali keep
+        a steady cymbal colour while Jones plays without a metre (Liebman 1996, p. 176).
+    - album: interstellar-space
+      track: saturn
+      start: 116.0
+      end: 160.0
+      label: "Saturn: one drummer, then a blues in three"
+      line: >-
+        February 1967, and Ali is the only drummer, with Coltrane alone beside him. Ali's drums keep moving, yet the
+        steadiness curve sits at zero: he said he kept something going, not necessarily a tempo, so that Coltrane
+        was free to play (Mandel 1990). Then the tenor brings in a blues in 3/4 (O'Gallagher 2021, p. 235).
     - album: for-alto
       track: to-composer-john-cage
       start: 0.0
