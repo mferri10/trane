@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { albumItems, albumNeighbours, albumOrder, currentBlock, fmtDay, markTargets, noteWindow, pageItems, pageUrl, progress, share, stopOf, threadTally } from './pure';
+import { aboutWindows, albumItems, albumNeighbours, albumOrder, currentBlock, fmtDay, markTargets, noteWindow, pageItems, pageUrl, progress, share, stopOf, threadTally } from './pure';
 import type { Era, Marks, Note, Thread, TimelineRecord } from '../core/types';
 
 const rec = (id: string, year: number, role: TimelineRecord['role'], extra: Partial<TimelineRecord> = {}): TimelineRecord =>
@@ -168,5 +168,18 @@ describe('albumNeighbours', () => {
     expect(albumNeighbours(list, 'a').prev).toBeNull();
     expect(albumNeighbours(list, 'd').next).toBeNull();
     expect(albumNeighbours(list, 'nope')).toEqual({ prev: null, next: null });
+  });
+});
+
+describe('aboutWindows', () => {
+  const digest = 'time    bar\n   60.4 c1.10   horn\n   62.2 c1.11';
+  it('sits around the first dataset solo, and plays the digest from its first row', () => {
+    expect(aboutWindows([{ start: 382.3 }, { start: 65.8 }], 678, digest)).toEqual({ beats: [57.8, 81.8], notes: 53.8, truth: 65.8, reading: 60.4 });
+  });
+  it('sits 20 s in without a solo or a digest', () => {
+    expect(aboutWindows([], 300)).toEqual({ beats: [12, 36], notes: 8, truth: 20, reading: 20 });
+  });
+  it('stays inside the track', () => {
+    expect(aboutWindows([{ start: 5 }], 10)).toEqual({ beats: [0, 10], notes: 0, truth: 5, reading: 5 });
   });
 });

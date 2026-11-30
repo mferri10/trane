@@ -1,16 +1,16 @@
-// The page: one vertical surface at `#/`, `#/stops` and `#/stops/<id>` (docs/ux-map.md, "The path"). The manifesto is its
-// head; the twelve stops follow in recording order, one block each, with an era header where an era begins. The
+// The page: one vertical surface at `#/`, `#/stops` and `#/stops/<id>` (docs/ux-map.md, "The path"). A short head (the
+// manifesto's lead, the progress, the intro and About links; the manifesto itself is on the About tab since trane-a84);
+// the twelve stops follow in recording order, one block each, with an era header where an era begins. The
 // split pane docks beside the page on a desktop (sticky under the player bar) and is the bottom sheet on a phone; it
 // holds every long text. The document scrolls. The URL follows the scroll: the block that holds the point a third
 // down the viewport names it (`#/stops/<id>`, replacing the entry); a link to `#/stops/<id>` scrolls to its block. The
 // pane stack is `?p=`. A record card leads to its album page (trane-a64); an old `?open=` (the unfold of trane-a56)
 // drops from the URL on entry. The intro essay
-// opens in the pane from one line in the head (op1 A: the essay stays, read from the pane, the head is the
-// manifesto alone). Each manifesto section has its picture above the words (trane-a61, `manifesto-pictures.ts`). A return scrolls up to the earlier block and pushes its URL (op3 A). The rail (trane-a57) is
+// opens in the pane from one line in the head (op1 A: the essay stays, read from the pane). A return scrolls up to the earlier block and pushes its URL (op3 A). The rail (trane-a57) is
 // the column left of the page on a wide window and one sticky line under the bar below 900 px; the tab bar under
 // the brand switches to the Threads tab.
 
-import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, resource, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, afterRenderEffect, computed, effect, inject, input, resource, untracked } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataService } from '../core/data.service';
@@ -21,7 +21,6 @@ import { PanelService, parsePane } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
 import { splitAt } from '../shared/at';
 import { PageService } from './page.service';
-import { LandingPairComponent, LandingStripComponent, LandingThreadComponent, StopsMiniComponent } from './manifesto-pictures';
 import { RailComponent } from './rail';
 import { StopBlockComponent } from './stop-block';
 import { TabsComponent } from './tabs';
@@ -30,7 +29,7 @@ import type { Stop } from '../core/types';
 
 @Component({
   selector: 'app-page',
-  imports: [LandingPairComponent, LandingStripComponent, LandingThreadComponent, MdComponent, PanelComponent, ProgressComponent, RailComponent, StopBlockComponent, StopsMiniComponent, TabsComponent],
+  imports: [MdComponent, PanelComponent, ProgressComponent, RailComponent, StopBlockComponent, TabsComponent],
   template: `
     <app-rail tab="stops" [current]="page.current()"/>
     <div class="page">
@@ -40,24 +39,7 @@ import type { Stop } from '../core/types';
           <app-tabs tab="stops"/>
           <app-md class="lead" [text]="v.L.lead"/>
           <app-progress tab="stops"/>
-          <button type="button" class="fold" [attr.aria-expanded]="manifesto()" (click)="manifesto.set(!manifesto())">The manifesto <span class="caret">{{ manifesto() ? '▴' : '▾' }}</span></button>
-          @if (manifesto()) {<div class="sections">
-            @for (s of v.L.panes; track s.id) {
-              <section class="pane" [attr.data-section]="s.id">
-                <div class="pic">
-                  @switch (s.id) {
-                    @case ('pairing') {@if (v.L.pairing) {<app-landing-pair [id]="v.L.pairing"/>}}
-                    @case ('strip') {@if (v.L.strip) {<app-landing-strip [s]="v.L.strip"/>}}
-                    @case ('thread') {@if (v.L.thread) {<app-landing-thread [id]="v.L.thread"/>}}
-                    @case ('page') {<app-stops-mini [records]="v.T.records" [eras]="v.T.eras"/>}
-                  }
-                </div>
-                <h2>{{ s.title }}</h2>
-                <app-md class="body" [text]="s.body"/>
-              </section>
-            }
-          </div>}
-          <button type="button" class="intro" data-pane="text:intro">Read the intro →</button>
+          <div class="links"><button type="button" class="intro" data-pane="text:intro">Read the intro →</button><a class="intro" href="#/about">About Trane →</a></div>
         </header>
         @for (it of items(); track it.kind === 'era' ? 'era:' + it.era.id : it.r.id) {
           @if (it.kind === 'era') {
@@ -94,15 +76,9 @@ import type { Stop } from '../core/types';
     .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; }
     .brand span { color: var(--accent); }
     .lead { font-size: 19px; line-height: 1.4; max-width: 60ch; }
-    /* The four sections as the landing's cards (trane-a48): picture, heading, words; two by two, one column on a phone. */
-    .sections { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .pane { display: grid; grid-template-rows: auto auto 1fr; gap: 6px; min-width: 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: var(--shadow); }
-    .pic { min-width: 0; display: grid; align-content: center; overflow: hidden; }
-    .pane h2 { font: 600 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 8px 0 0; color: var(--ink); }
-    .pane .body { font-size: 16px; line-height: 1.45; color: var(--muted); }
-    /* The manifesto's four sections are folded by default (trane-a67); the lead stays. */
-    .fold { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-    .intro { justify-self: start; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    /* The intro essay opens in the pane; the manifesto lives on the About tab (trane-a84). */
+    .links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+    .intro { text-decoration: none; border: 0; background: none; padding: 6px 0; cursor: pointer; color: var(--accent); font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     .era { position: sticky; top: calc(var(--bar-h, 0px) + var(--rail-h, 0px)); z-index: 3; text-align: left; border: 0; border-bottom: 1px solid var(--rule); background: var(--bg); padding: 14px 0 8px; margin-top: 18px; cursor: pointer; font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
     .era { display: flex; align-items: baseline; gap: 10px; }
     .era .num { color: var(--muted); flex: none; }
@@ -117,8 +93,6 @@ import type { Stop } from '../core/types';
       .page { padding: 16px 16px 120px; gap: 16px; }
       .brand { font-size: 36px; }
       .lead { font-size: 17px; }
-      .sections { grid-template-columns: 1fr; gap: 14px; }
-      .pane { padding: 14px; }
       .era .long { display: none; }
       .era .short { display: inline; }
     }
@@ -141,7 +115,7 @@ export class PageComponent {
   readonly p = input<string>();
   private readonly panes = syncPanes(() => this.p());
 
-  // The manifesto, the timeline and every stop load together, once: the page renders whole, so a scroll is exact.
+  // The manifesto's lead, the timeline and every stop load together, once: the page renders whole, so a scroll is exact.
   readonly load = resource({
     loader: async () => {
       const [L, T] = await Promise.all([this.data.landing(), this.data.timeline()]);
@@ -153,8 +127,6 @@ export class PageComponent {
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
   readonly items = computed(() => { const v = this.v(); return v ? pageItems(v.T.records, v.T.eras) : []; });
   readonly byId = computed(() => new Map((this.v()?.T.records || []).map((r) => [r.id, r])));
-  /** The manifesto's four sections: folded until a tap opens them (trane-a67). */
-  readonly manifesto = signal(false);
 
   /** The stops this page wrote to the URL itself (null: the head), still in flight: the URL effect does not scroll to
    * them. A fast scroll writes several before the router answers the first; the last one wins and clears the rest. */

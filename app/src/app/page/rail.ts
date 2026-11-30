@@ -113,6 +113,7 @@ export class RailComponent {
     const id = this.current();
     if (this.tab() === 'stops') { const r = id ? this.stops().find((x) => x.id === id) : null; return r ? `${r.year} · ${r.title}` : 'Stops'; }
     if (this.tab() === 'albums') { const r = id ? this.albums().find((x) => x.id === id) : null; return r ? `${r.year} · ${r.title}` : 'Albums'; }
+    if (this.tab() === 'about') return 'About';
     return (id && this.threads().find((x) => x.id === id)?.title) || 'Threads';
   });
 

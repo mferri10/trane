@@ -15,7 +15,7 @@ export function useProgress(): () => Progress | null {
   return computed(() => { const t = targets(); return t && marks.user() ? progress(marks.marks(), t) : null; });
 }
 
-const WORD: Record<Tab, [keyof Omit<Progress, 'pct'>, string]> = { stops: ['stops', 'stops'], threads: ['clips', 'thread clips'], albums: ['albums', 'albums'] };
+const WORD: Partial<Record<Tab, [keyof Omit<Progress, 'pct'>, string]>> = { stops: ['stops', 'stops'], threads: ['clips', 'thread clips'], albums: ['albums', 'albums'] };
 
 @Component({
   selector: 'app-progress',
@@ -26,5 +26,5 @@ const WORD: Record<Tab, [keyof Omit<Progress, 'pct'>, string]> = { stops: ['stop
 export class ProgressComponent {
   readonly tab = input.required<Tab>();
   private readonly p = useProgress();
-  readonly line = computed(() => { const p = this.p(); if (!p) return null; const [k, word] = WORD[this.tab()]; return { ...p[k], word, pct: p.pct }; });
+  readonly line = computed(() => { const p = this.p(), w = WORD[this.tab()]; if (!p || !w) return null; const [k, word] = w; return { ...p[k], word, pct: p.pct }; });
 }

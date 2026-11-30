@@ -506,6 +506,40 @@ def load_landing() -> dict | None:
     return _cached(("landing", path), stamp, lambda: parse_landing(path.read_text()))
 
 
+# How a track is annotated (trane-a84): the About tab's steps, in the order of the `## ` sections of content/about.md.
+ABOUT_STEPS = ("recording", "stems", "beats", "notes", "truth", "reading", "literature", "note")
+EMPTY_ABOUT = {"album": None, "track": None, "note": None, "excerpt": None, "digest": "", "lead": "", "steps": []}
+
+
+def parse_about(text: str) -> dict:
+    """The About tab's annotation part: a front matter with the track its pictures use, a lead, one `## ` section
+    per step. `album`, `track`: the one track every picture shows. `note`: the note of the last step. `excerpt`: the
+    literature excerpt of the literature step. `digest`: rows of `trane.listen` for that track, as the model reads them."""
+    front = {}
+    m = _FRONT.match(text)
+    if m:
+        front = parse_yaml(m.group(1)) or {}
+        text = text[m.end():]
+    parts = re.split(r"^## +", text, flags=re.M)
+    steps = []
+    for i, part in enumerate(parts[1:]):
+        title, _, body = part.partition("\n")
+        sid = ABOUT_STEPS[i] if i < len(ABOUT_STEPS) else f"step{i + 1}"
+        steps.append({"id": sid, "title": title.strip(), "body": body.strip()})
+    return {"album": front.get("album"), "track": front.get("track"), "note": front.get("note"),
+            "excerpt": front.get("excerpt"), "digest": (front.get("digest") or "").rstrip(),
+            "lead": parts[0].strip(), "steps": steps}
+
+
+def load_about() -> dict | None:
+    """The About tab's annotation part from content/about.md, or None when there is no file."""
+    path = CONTENT / "about.md"
+    stamp = _stamp(path)
+    if stamp is None:
+        return None
+    return _cached(("about", path), stamp, lambda: parse_about(path.read_text()))
+
+
 def stop_id(record: dict, records: list):
     """The classic whose stop a record belongs to: itself, the classic of its cousin, or its `stop_of`."""
     if record["role"] == "classic":

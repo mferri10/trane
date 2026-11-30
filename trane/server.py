@@ -308,6 +308,7 @@ PRELOAD = r"""<meta name="trane-v" content="%(v)s"><script>(function(){var V="%(
 if((m=/^#\/album\/([^/?]+)/.exec(h)))u.push("record/"+m[1]+".json");
 else if(/^(#\/?(stops\b.*|\?.*)?)?$/.test(h)){u.push("timeline.json","landing.json");S.forEach(function(i){u.push("stop/"+i+".json")})}
 else if(/^#\/threads\b/.test(h))u.push("timeline.json","landing.json");
+else if(/^#\/about\b/.test(h))u.push("timeline.json","landing.json","about.json");
 u.forEach(function(p){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/content/"+p+"?v="+V;document.head.appendChild(l)})})()</script>"""
 
 

@@ -2,7 +2,7 @@
 
 import { Injectable, signal } from '@angular/core';
 import { contentUrl, getJSON, key, setBundleV } from './util';
-import type { Album, Analysis, Concept, ConceptUses, CoverWidth, Evidence, Landing, Library, Stop, TextPane, Timeline } from './types';
+import type { About, Album, Analysis, Concept, ConceptUses, CoverWidth, Evidence, Landing, Library, Stop, TextPane, Timeline } from './types';
 
 @Injectable({ providedIn: 'root' })
 export class DataService {
@@ -17,6 +17,7 @@ export class DataService {
   private readonly uses = new Map<string, Promise<ConceptUses>>();
   private readonly index = new Map<string, Promise<Timeline>>();
   private readonly landings = new Map<string, Promise<Landing>>();
+  private readonly abouts = new Map<string, Promise<About>>();
 
   async loadLibrary(): Promise<Library> {
     if (!this.lib()) this.lib.set(await getJSON<Library>(contentUrl('library.json')));
@@ -43,6 +44,11 @@ export class DataService {
   /** The landing's text and the ids its pictures use. */
   landing(): Promise<Landing> {
     return this.cached(this.landings, 'landing', () => getJSON<Landing>(contentUrl('landing.json')));
+  }
+
+  /** The About tab's annotation part: the track its pictures use, the steps (trane-a84). */
+  about(): Promise<About> {
+    return this.cached(this.abouts, 'about', () => getJSON<About>(contentUrl('about.json')));
   }
 
   /** The intro or an era in full. */

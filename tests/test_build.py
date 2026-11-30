@@ -17,7 +17,7 @@ def test_build_writes_every_view(library):
     out = library / "data" / "build"
     written = build.build(out, check=False)
     assert files(out) == [
-        "concept/chorus.json", "landing.json", "library.json", "manifest.json",
+        "about.json", "concept/chorus.json", "landing.json", "library.json", "manifest.json",
         "record/alpha.json", "record/beta.json",
         "stop/alpha.json", "stop/delta.json",
         "text/early.json", "text/intro.json", "text/late.json",
@@ -93,6 +93,21 @@ def test_landing_file(library):
     assert landing["panes"][1] == {"id": "strip", "title": "Two", "body": "Body **two**."}
 
 
+def test_about_file(library):
+    out = library / "data" / "build"
+    (library / "content" / "about.md").write_text("---\nalbum: alpha\ntrack: side-one\nnote: early\nexcerpt: x\ndigest: |\n  time\n---\nLead.\n\n## One\nBody.\n")
+    build.build(out, check=False)
+    about = json.loads((out / "about.json").read_text())
+    assert about == {"album": "alpha", "track": "side-one", "note": "early", "excerpt": "x", "digest": "time", "lead": "Lead.",
+                     "steps": [{"id": "recording", "title": "One", "body": "Body."}]}
+
+
+def test_about_missing_is_empty(library):
+    out = library / "data" / "build"
+    build.build(out, check=False)
+    assert json.loads((out / "about.json").read_text()) == content.EMPTY_ABOUT
+
+
 def test_landing_missing_is_empty(library):
     out = library / "data" / "build"
     build.build(out, check=False)
@@ -122,7 +137,7 @@ def test_build_replaces_the_old_bundle_whole(library):
 def test_main_prints_the_count(library, capsys):
     out = library / "data" / "build"
     build.main(["--out", str(out), "--no-check"])
-    assert capsys.readouterr().out.startswith("11 files (0 covers), ")
+    assert capsys.readouterr().out.startswith("12 files (0 covers), ")
 
 
 def _age(path, seconds=2):

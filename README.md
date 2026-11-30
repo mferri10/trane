@@ -61,7 +61,8 @@ content/
   sources.yaml    bibliographic records of the literature
   literature/*.yaml  per album: short verified quotes, each with a source and a target
   intro.md        optional: the text before the first stop
-  landing.md      the manifesto, the page head: a front matter with three ids the check proves, a lead, four sections, 120 words at most
+  landing.md      the manifesto, on the About tab: a front matter with three ids the check proves, a lead, four sections, 120 words at most
+  about.md        how a track is annotated, on the About tab: one track's ids, a digest, a lead, eight steps
 data/
   analysis/       generated, gitignored. Rebuild with `uv run python -m trane.analyze`
   overrides.json  timings nudged in Edit mode (committed; this is hand-checked data)
@@ -97,9 +98,11 @@ The page is trane-p5. The Status column of `docs/ux-map.md` says which rows are 
 
 | Path | What |
 |---|---|
-| `/#/` | the page: the manifesto head, then the twelve stops in recording order as blocks, era headers between them; `/#/stops` is the same page |
+| `/#/` | the page: a short head (the manifesto's lead), then the twelve stops in recording order as blocks, era headers between them; `/#/stops` is the same page |
 | `/#/stops/<id>?p=<panes>` | the page scrolled to one stop; `p` the pane stack (excerpt, concept, thread, pair, text, ask) |
 | `/#/threads`, `/#/threads/<id>` | the Threads tab: the six threads; one unfolds to its clips in order, each linking to its stop |
+| `/#/albums` | the Albums tab: every record in recording order |
+| `/#/about` | the About tab: the manifesto, and how a track is annotated, step by step, with pictures from one track |
 | `/#/album/<id>` | the album page: its head, every track whole, the VERBATIM band of excerpts at the bottom |
 | `/#/album/<id>/<track>?t=90` | the album page scrolled to that track, optionally at a time |
 | `/#/stop/<id>`, `/#/pair/<id>`, `/#/thread/<id>`, `/#/concept/<id>`, `/#/board` | redirect into the page or the Threads tab (`docs/ux-map.md`, Routes) |

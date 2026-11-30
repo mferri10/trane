@@ -195,6 +195,7 @@ def views(cover_map: dict | None = None) -> dict:
     for tid, data in text_views().items():
         out[f"text/{tid}.json"] = data
     out["landing.json"] = content.load_landing() or content.EMPTY_LANDING
+    out["about.json"] = content.load_about() or content.EMPTY_ABOUT
     out.update(record_and_stop_views(albums, records, sources))
     return out
 

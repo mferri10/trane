@@ -19,6 +19,10 @@ SOURCES = ("analysis", "dataset", "literature")
 ANCHOR_BY = ("dataset", "chart", "downbeat", "repeat")
 QUOTE_WORDS = 80
 LANDING_WORDS = 120
+# The About tab's annotation steps (trane-a84): each one short, under its picture.
+ABOUT_STEP_WORDS = 80
+ABOUT_STEP_SENTENCES = 5
+ABOUT_LEAD_WORDS = 60
 # The copy rules (docs/annotation-guide.md, "The stop texts"; trane-a78).
 INTRO_WORDS = 130
 SHORT_FIELDS = ("reception", "importance")
@@ -659,6 +663,44 @@ def check_landing(landing, albums, pairings, threads, out):
         out.append(f"landing: strip names missing note {s['album']}/{s['track']}/{s['note']}")
 
 
+def check_about(about, albums, srcs, out):
+    """The About tab (content/about.md; none is no problem, as for the landing): one section per step, the track, note and excerpt its pictures use, the digest, short steps,
+    and the names rule over the whole page (the players of the track's album, the authors of sources.yaml)."""
+    if about is None:
+        return
+    n, want = len(about["steps"]), len(content.ABOUT_STEPS)
+    if n != want:
+        out.append(f"about: {n} sections; the About tab has {want} steps ({', '.join(content.ABOUT_STEPS)})")
+    if words(about["lead"]) > ABOUT_LEAD_WORDS:
+        out.append(f"about: the lead has {words(about['lead'])} words; the limit is {ABOUT_LEAD_WORDS}")
+    for st in about["steps"]:
+        if not st["body"]:
+            out.append(f"about {st['id']}: the step has no text")
+        if words(st["body"]) > ABOUT_STEP_WORDS:
+            out.append(f"about {st['id']}: {words(st['body'])} words; the limit is {ABOUT_STEP_WORDS}")
+        if sentences(st["body"]) > ABOUT_STEP_SENTENCES:
+            out.append(f"about {st['id']}: {sentences(st['body'])} sentences; the limit is {ABOUT_STEP_SENTENCES}")
+    if not about["digest"].strip():
+        out.append("about: the digest is empty; paste rows of `trane.listen` for the track")
+    a = albums.get(about["album"] or "")
+    if a is None:
+        out.append(f"about: unknown album {about['album']!r}")
+        return
+    t = next((x for x in a.get("tracks") or [] if isinstance(x, dict) and x.get("id") == about["track"]), None)
+    if t is None:
+        out.append(f"about: album {a['id']} has no track {about['track']!r}")
+        return
+    if about["note"] not in {x.get("id") for x in t.get("notes") or []}:
+        out.append(f"about: track {a['id']}/{t['id']} has no note {about['note']!r}")
+    if about["excerpt"] not in {e.get("id") for e in content.load_literature(a["id"]) or []}:
+        out.append(f"about: literature {a['id']} has no excerpt {about['excerpt']!r}")
+    names = {k: set(v) for k, v in people(s["author"] for s in srcs.values()).items()}
+    for k, v in people(_player(p) for p in a.get("personnel") or [] if isinstance(p, str)).items():
+        names.setdefault(k, set()).update(v)
+    titles = [x.get("title") for x in a.get("tracks") or [] if isinstance(x, dict)]
+    check_names("about", [about["lead"]] + [st["body"] for st in about["steps"]], names, out, titles)
+
+
 def problems(unverified=None) -> list:
     out = []
     albums = content.load_albums()
@@ -678,6 +720,7 @@ def problems(unverified=None) -> list:
              "album": set(albums), "concept": concept_ids}
     check_records(records, eras, albums, content.music_folders(), out, pairings, srcs, pages)
     check_copy(albums, records, srcs, out)
+    check_about(content.load_about(), albums, srcs, out)
     check_eras(eras, out)
     check_sources(srcs, out)
     check_literature(albums, srcs, concept_ids, durations, {e["id"] for e in eras}, out,

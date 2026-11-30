@@ -123,3 +123,14 @@ export function noteWindow(notes: Note[], id: string, duration: number, lead = 8
   const next = authored[i + 1];
   return [Math.max(0, authored[i].t - lead), next ? next.t : duration];
 }
+
+/** The moments the About tab's pictures show (trane-a84), around the start `s` of the track's first dataset solo:
+ * the bar lines from 8 s before it to 16 s after; the machine notes 12 s before it (the theme); the switch from
+ * machine to dataset notes at it (the note roll's playhead); the digest's first row. Without a dataset solo the
+ * pictures sit 20 s in. Every time stays inside the track. */
+export function aboutWindows(solos: { start: number }[], duration: number, digest = ''): { beats: [number, number]; notes: number; truth: number; reading: number } {
+  const clamp = (t: number) => Math.min(Math.max(0, t), Math.max(0, duration));
+  const s = solos.length ? Math.min(...solos.map((x) => x.start)) : 20;
+  const row = /^\s*(\d+(?:\.\d+)?)\s/m.exec(digest.split('\n').slice(1).join('\n'));
+  return { beats: [clamp(s - 8), clamp(s + 16)], notes: clamp(s - 12), truth: clamp(s), reading: clamp(row ? +row[1] : s) };
+}

@@ -302,6 +302,23 @@ export interface Landing {
   words: number;
 }
 
+/** The About tab's annotation part (trane-a84): one track, the steps from the recording to the note. */
+export interface AboutStep {
+  id: 'recording' | 'stems' | 'beats' | 'notes' | 'truth' | 'reading' | 'literature' | 'note' | string;
+  title: string;
+  body: string;
+}
+
+export interface About {
+  album: string | null;
+  track: string | null;
+  note: string | null;
+  excerpt: string | null;
+  digest: string;
+  lead: string;
+  steps: AboutStep[];
+}
+
 export interface UseNote {
   album: string;
   albumTitle: string;

@@ -412,3 +412,88 @@ def test_thin_text_counts_as_wanted_and_untested(clean_lit, capsys):
     unverified = []
     assert check.problems(unverified) == []
     assert unverified == ["alpha/whole"]
+
+
+# ---------------- the About tab (trane-a84) ----------------
+
+ABOUT = """\
+---
+album: alpha
+track: side-one
+note: early
+excerpt: motif
+digest: |
+  time    bar
+     5.0 c1.01
+---
+A model cannot hear. It reads evidence.
+
+## The recording
+The stereo mix.
+
+## Six parts
+Six parts from one mix.
+
+## Beats
+Beats and bars.
+
+## Machine notes
+Machine notes.
+
+## Truth
+Hand-made truth.
+
+## The reading
+The table.
+
+## Quotes
+The quote.
+
+## The note
+The note.
+"""
+
+
+@pytest.fixture
+def about(clean_lit):
+    (clean_lit / "content" / "about.md").write_text(ABOUT)
+    return clean_lit
+
+
+def test_about_parses():
+    a = content.parse_about(ABOUT)
+    assert (a["album"], a["track"], a["note"], a["excerpt"]) == ("alpha", "side-one", "early", "motif")
+    assert a["lead"] == "A model cannot hear. It reads evidence."
+    assert a["digest"] == "time    bar\n   5.0 c1.01"
+    assert [s["id"] for s in a["steps"]] == list(content.ABOUT_STEPS)
+    assert a["steps"][1] == {"id": "stems", "title": "Six parts", "body": "Six parts from one mix."}
+
+
+def test_clean_about_passes(about):
+    assert check.problems() == []
+
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        ("\n## The note\nThe note.\n", "\n", "about: 7 sections; the About tab has 8 steps (recording, stems, beats, notes, truth, reading, literature, note)"),
+        ("album: alpha", "album: nope", "about: unknown album 'nope'"),
+        ("track: side-one", "track: gone", "about: album alpha has no track 'gone'"),
+        ("note: early", "note: nope", "about: track alpha/side-one has no note 'nope'"),
+        ("excerpt: motif", "excerpt: nope", "about: literature alpha has no excerpt 'nope'"),
+        ("digest: |\n  time    bar\n     5.0 c1.01\n", "", "about: the digest is empty; paste rows of `trane.listen` for the track"),
+        ("Machine notes.\n", " ".join(["w"] * 81) + "\n", "about notes: 81 words; the limit is 80"),
+        ("Machine notes.\n", "One. Two. Three. Four. Five. Six.\n", "about notes: 6 sentences; the limit is 5"),
+        ("It reads evidence.", " ".join(["w"] * 60), "about: the lead has 64 words; the limit is 60"),
+        ("The quote.", "Here Schuller hears a frame.", "about: 'Schuller' comes before a full name (Gunther Schuller)"),
+        ("## Six parts\nSix parts from one mix.", "## Six parts\n", "about stems: the step has no text"),
+    ],
+)
+def test_each_about_fault(about, old, new, expected):
+    edit(about, "about.md", old, new)
+    assert check.problems() == [expected]
+
+
+def test_about_with_a_full_name_passes(about):
+    edit(about, "about.md", "The quote.", "Here the composer Gunther Schuller hears a frame. Schuller says so.")
+    assert check.problems() == []
