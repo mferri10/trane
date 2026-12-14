@@ -926,3 +926,9 @@
    note: "Stored copy: the 1982 Coward, McCann & Geoghegan edition, with a new foreword. Interviews taped in 1968–1972 (Davis, Gillespie, Blakey, Simone, ...). A scan with OCR, via acad (job d8b8efde-7952-48fb-a132-a12359e393ad)."}
 - {id: hodson-2007-interaction, author: Robert Hodson, title: "Interaction, Improvisation, and Interplay in Jazz", publisher: Routledge, year: 2007, kind: book, isbn: "0-415-97680-4",
    note: "A library scan with OCR, via acad (job df4f3bc7-ab07-41ba-9b2b-7005864b10c5)."}
+- {id: ellison-2001-living, author: Ralph Ellison, title: "Living with Music: Ralph Ellison's Jazz Writings", publisher: Modern Library, year: 2001, kind: book, isbn: "0-679-64034-7",
+   note: "Edited by Robert G. O'Meally. A scan with OCR, via acad (job 3e4dfc18-5724-4d20-8f23-1a3b0b67ff2e)."}
+- {id: berliner-1994-thinking, author: Paul F. Berliner, title: "Thinking in Jazz: The Infinite Art of Improvisation", publisher: University of Chicago Press, year: 1994, kind: book, isbn: "0-226-04381-9",
+   note: "1,124 PDF pages, born-digital text, via acad (job 219bc05b-f4e7-4192-865d-ba492a8e3cfd, by --md5 after a title fetch failed)."}
+- {id: anderson-2007-thisisourmusic, author: Iain Anderson, title: "This Is Our Music: Free Jazz, the Sixties, and American Culture", publisher: University of Pennsylvania Press, year: 2007, kind: book, isbn: "978-0-8122-3980-5",
+   note: "Born-digital text, via acad (job 89f46340-949d-4c21-b532-ad764cd5ccc6, by --md5 after a title fetch returned the wrong work)."}
