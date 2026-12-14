@@ -349,3 +349,10 @@ def test_search_prefers_the_plain_album(monkeypatch):
     monkeypatch.setattr(mb, "get", lambda path, params: {"release-groups": answers[params["query"].split('"')[1]]})
     assert mb.search_release_group("Giant Steps", "John Coltrane", 1959)["id"] == "album"
     assert mb.search_release_group("Something Else!!!!", "John Coltrane", 1958)["id"] == "long"
+
+
+def test_a_long_name_makes_a_short_slug():
+    long = "Mode D - Trio and Group Dancers / Stop! Look! And Sing Songs of Revolutions! " * 3
+    s = import_legacy.slug(long)
+    assert len(s) <= import_legacy.SLUG_MAX and s != import_legacy.slug(long + "x")
+    assert import_legacy.slug("So What") == "so-what"

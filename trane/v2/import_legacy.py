@@ -38,8 +38,15 @@ class Offline(Exception):
     pass
 
 
+SLUG_MAX = 60  # a tag slug is a file name in the bundle
+
+
 def slug(s: str) -> str:
-    return content.slug(mb.norm(s)) or "x"
+    """A tag slug from a name. A long name is cut at a word and keeps a short hash, so two long names stay apart."""
+    out = content.slug(mb.norm(s)) or "x"
+    if len(out) > SLUG_MAX:
+        out = out[:SLUG_MAX - 7].rsplit("-", 1)[0] + "-" + hashlib.sha1(s.encode()).hexdigest()[:6]
+    return out
 
 
 # --- the shelf -------------------------------------------------------------------------------------------------
