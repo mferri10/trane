@@ -77,13 +77,12 @@ def cost(model: str, usage: dict) -> float:
     return usage.get("prompt_tokens", 0) * p[0] + usage.get("completion_tokens", 0) * p[1]
 
 
-def chat(model: str, messages: list, tools: list | None = None, tool_choice: str = "auto", max_tokens: int = 4000,
-         effort: str = "low") -> dict:
+def chat(model: str, messages: list, tools: list | None = None, tool_choice: str = "auto", effort: str = "low") -> dict:
     """One call. Returns {message, finish, usage, cost}. `message` is the assistant message as sent back.
 
-    The cheap models think before they answer, and the thinking counts against `max_tokens`. Low effort keeps it short.
+    No output cap (standing rule 34): the call gets everything the model allows. Low effort keeps the thinking short.
     """
-    body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": 0.2, "usage": {"include": True},
+    body = {"model": model, "messages": messages, "temperature": 0.2, "usage": {"include": True},
             "reasoning": {"effort": effort}}
     if tools:
         body |= {"tools": tools, "tool_choice": tool_choice}
