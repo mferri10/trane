@@ -104,6 +104,14 @@ class Import:
     # ---- helpers
 
     def mb(self, fn, *args):
+        """Call MusicBrainz. None when the cache misses offline, or when MusicBrainz stays down: the record stays
+        unresolved and a later run fills it."""
+        if not self.offline:
+            try:
+                return fn(*args)
+            except mb.Unavailable as e:
+                self.report["unresolved"].append(f"MusicBrainz not reached: {e}")
+                return None
         if self.offline:
             old = mb._fetch
             def refuse(url):
@@ -115,7 +123,6 @@ class Import:
                 return None
             finally:
                 mb._fetch = old
-        return fn(*args)
 
     def tag(self, tid: str, type_: str, name: str, **fields) -> str:
         store.upsert(self.conn, "tags", {"id": tid, "type": type_, "name": name, **fields})
