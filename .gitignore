@@ -20,3 +20,7 @@ data/ask/
 data/users.sqlite
 data/users.sqlite-*
 data/shelf.txt
+
+# The new version (trane-a90): the store, its snapshots and the MusicBrainz cache; the v2 bundle
+data/v2/
+data/build-v2/

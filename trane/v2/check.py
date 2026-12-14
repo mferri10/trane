@@ -1,0 +1,252 @@
+"""The check of the v2 store. The v2 build runs it first; a problem stops the build.
+
+`uv run python -m trane.v2.check [--db PATH]` prints the problems and the warnings, and exits 1 on a problem.
+
+Problems:
+- SQLite's integrity check and foreign-key check fail;
+- a tagging, a credit, a factor, a connection or a text names something that does not exist;
+- a tagging's origin does not match its reference (`quote` → `quote:<id>`, `measurement` → `feature:<id>`,
+  `discography` → `mb:…` or `legacy:…`);
+- a quote that is an origin or evidence is not found in the stored text of its source;
+- a factor has no evidence.
+
+Warnings: an outside id that is still unresolved (a record with no MusicBrainz release, a track with no recording,
+a person tag with no artist id), and a stored quote that is not found but that nothing uses.
+"""
+
+import argparse
+import functools
+import json
+import re
+import sqlite3
+import sys
+from pathlib import Path
+
+from trane import content, sources as legacy_sources
+from trane.v2 import store
+
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+ORIGIN_PREFIX = {"quote": ("quote:",), "measurement": ("feature:",), "discography": ("mb:", "legacy:")}
+
+
+class Refs:
+    """Resolves the references the store uses: `quote:`, `source:`, `feature:`, `tagging:`, `credit:`, `mb:`, `legacy:`."""
+
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+        self.quotes = {r["id"]: r["found"] for r in conn.execute("SELECT id, found FROM quotes")}
+        self.sources = {r["id"] for r in conn.execute("SELECT id FROM sources")}
+        self.features = {r["id"] for r in conn.execute("SELECT id FROM features")}
+        self.taggings = {r["id"] for r in conn.execute("SELECT id FROM taggings")}
+        self.records = {r["id"] for r in conn.execute("SELECT id FROM records")}
+        self.tracks = {r["id"] for r in conn.execute("SELECT id FROM tracks")}
+        self.mb = {
+            "release": {r[0] for r in conn.execute("SELECT mb_release FROM records WHERE mb_release IS NOT NULL")},
+            "release-group": {r[0] for r in conn.execute("SELECT mb_release_group FROM records WHERE mb_release_group IS NOT NULL")},
+            "recording": {r[0] for r in conn.execute("SELECT mb_recording FROM tracks WHERE mb_recording IS NOT NULL")},
+            "work": {r[0] for r in conn.execute("SELECT mb_work FROM track_works")},
+        }
+        self.used_quotes: set = set()
+
+    @functools.cached_property
+    def legacy(self) -> dict:
+        records = {r["id"]: r for r in content.load_records()}
+        albums = {}
+        for r in records.values():
+            if r.get("album"):
+                albums[r["album"]] = content.load_yaml(f"albums/{r['album']}.yaml", {}) or {}
+        return {"records": records, "albums": albums}
+
+    def problem(self, ref: str) -> str | None:
+        """None when the reference resolves, else why not."""
+        kind, _, rest = ref.partition(":")
+        if kind == "quote":
+            self.used_quotes.add(rest)
+            if rest not in self.quotes:
+                return "no such quote"
+            return None if self.quotes[rest] else "the quote is not found in its stored text"
+        if kind == "source":
+            return None if rest in self.sources else "no such source"
+        if kind == "feature":
+            return None if rest.isdigit() and int(rest) in self.features else "no such feature"
+        if kind == "tagging":
+            return None if rest.isdigit() and int(rest) in self.taggings else "no such tagging"
+        if kind == "record":
+            return None if rest in self.records else "no such record"
+        if kind == "track":
+            return None if rest in self.tracks else "no such track"
+        if kind == "mb":
+            entity, _, mbid = rest.partition("/")
+            if entity not in self.mb or not UUID.match(mbid):
+                return "not a MusicBrainz reference"
+            return None if mbid in self.mb[entity] else f"no {entity} of the store has this id"
+        if kind == "legacy":
+            return self._legacy(rest)
+        return "unknown reference kind"
+
+    def _legacy(self, rest: str) -> str | None:
+        parts = rest.split("/")
+        if len(parts) < 3 or parts[0] not in ("records", "albums"):
+            return "not a legacy reference"
+        table = self.legacy[parts[0]]
+        item = table.get(parts[1])
+        if item is None:
+            return f"no legacy {parts[0][:-1]} {parts[1]}"
+        field = parts[2]
+        if field == "personnel":
+            lines = item.get("personnel") or []
+            return None if len(parts) == 4 and parts[3].isdigit() and int(parts[3]) < len(lines) else "no such personnel line"
+        if field in ("year", "recorded"):
+            return None if item.get(field) else f"the legacy {field} is empty"
+        return "unknown legacy field"
+
+
+def _json(text, default):
+    try:
+        return json.loads(text) if text else default
+    except ValueError:
+        return None
+
+
+def problems(db: Path | None = None) -> tuple[list, list]:
+    """(problems, warnings) of the store."""
+    path = db or store.DB
+    if not path.exists():
+        return [f"no store at {path}"], []
+    conn = store.reader(path)
+    errs, warns = [], []
+    try:
+        if conn.execute("PRAGMA user_version").fetchone()[0] != len(store.MIGRATIONS):
+            errs.append("the store's schema is not current: run `uv run python -m trane.v2.store migrate`")
+            return errs, warns
+        ok = conn.execute("PRAGMA integrity_check").fetchone()[0]
+        if ok != "ok":
+            errs.append(f"integrity: {ok}")
+        for row in conn.execute("PRAGMA foreign_key_check"):
+            errs.append(f"foreign key: {row[0]} row {row[1]} -> {row[2]}")
+        refs = Refs(conn)
+
+        for g in conn.execute("SELECT * FROM taggings"):
+            where = f"tagging {g['id']} ({g['tag']} on {g['track'] or g['record']})"
+            if not g["origin_ref"].startswith(ORIGIN_PREFIX[g["origin"]]):
+                errs.append(f"{where}: origin {g['origin']} does not match {g['origin_ref']}")
+            why = refs.problem(g["origin_ref"])
+            if why:
+                errs.append(f"{where}: {g['origin_ref']}: {why}")
+            if g["track"] and not g["track"].startswith(g["record"] + "/"):
+                errs.append(f"{where}: the track is not on the record")
+
+        for c in conn.execute("SELECT rowid, * FROM credits"):
+            why = refs.problem(c["fact"])
+            if why:
+                errs.append(f"credit {c['rowid']} ({c['tag']} on {c['track'] or c['record']}): {c['fact']}: {why}")
+
+        for t in conn.execute("SELECT id, sources, clip FROM tags"):
+            for ref in _json(t["sources"], []) or []:
+                why = refs.problem(ref)
+                if why:
+                    errs.append(f"tag {t['id']}: source {ref}: {why}")
+            clip = _json(t["clip"], None)
+            if t["clip"] and clip is None:
+                errs.append(f"tag {t['id']}: the clip is not JSON")
+            elif clip and clip.get("track") not in refs.tracks:
+                errs.append(f"tag {t['id']}: the clip's track {clip.get('track')} is not in the store")
+
+        grain_ids = {"record": refs.records, "track": refs.tracks}
+        factors = {}
+        for f in conn.execute("SELECT * FROM factors"):
+            factors[f["id"]] = f
+            where = f"factor {f['id']} ({f['layer']}, {f['a']} – {f['b']})"
+            for side in ("a", "b"):
+                if f[side] not in grain_ids[f["grain"]]:
+                    errs.append(f"{where}: no {f['grain']} {f[side]}")
+            ev = _json(f["evidence"], None)
+            if not ev:
+                errs.append(f"{where}: no evidence")
+            for ref in ev or []:
+                why = refs.problem(ref)
+                if why:
+                    errs.append(f"{where}: evidence {ref}: {why}")
+
+        for c in conn.execute("SELECT * FROM connections"):
+            where = f"connection {c['grain']} {c['a']} – {c['b']}"
+            for side in ("a", "b"):
+                if c[side] not in grain_ids[c["grain"]]:
+                    errs.append(f"{where}: no {c['grain']} {c[side]}")
+            ids = _json(c["factors"], None)
+            if not ids:
+                errs.append(f"{where}: no factor")
+            for fid in ids or []:
+                f = factors.get(fid)
+                if f is None:
+                    errs.append(f"{where}: no factor {fid}")
+                elif (f["grain"], f["a"], f["b"]) != (c["grain"], c["a"], c["b"]):
+                    errs.append(f"{where}: factor {fid} joins {f['a']} – {f['b']}")
+
+        for t in conn.execute("SELECT id, kind, sources FROM texts"):
+            refs_list = _json(t["sources"], None)
+            if refs_list is None:
+                errs.append(f"text {t['id']}: sources is not a JSON list")
+            for ref in refs_list or []:
+                why = refs.problem(ref)
+                if why:
+                    errs.append(f"text {t['id']} ({t['kind']}): source {ref}: {why}")
+
+        for s in conn.execute("SELECT step.path, step.position, step.factor FROM path_steps step WHERE factor IS NOT NULL"):
+            if s["factor"] not in factors:
+                errs.append(f"path {s['path']} step {s['position']}: no factor {s['factor']}")
+
+        for q in conn.execute("SELECT id FROM quotes WHERE found = 0"):
+            if q["id"] not in refs.used_quotes:
+                warns.append(f"quote {q['id']}: not found in a stored text; nothing uses it")
+
+        for r in conn.execute("SELECT id, mb_note FROM records WHERE mb_release IS NULL"):
+            warns.append(f"record {r['id']}: no MusicBrainz release ({r['mb_note']})")
+        n = conn.execute("SELECT count(*) FROM tracks WHERE mb_recording IS NULL").fetchone()[0]
+        if n:
+            warns.append(f"{n} tracks with no MusicBrainz recording")
+        n = conn.execute("SELECT count(*) FROM tags WHERE type = 'person' AND mbid IS NULL").fetchone()[0]
+        if n:
+            warns.append(f"{n} person tags with no MusicBrainz artist")
+        for r in conn.execute("SELECT id FROM records WHERE id NOT IN (SELECT record FROM tracks)"):
+            warns.append(f"record {r['id']}: no tracks")
+    finally:
+        conn.close()
+    return errs, warns
+
+
+def verify_quotes(conn: sqlite3.Connection) -> int:
+    """Test every quote against its stored text again and set `found`. Returns the number that changed."""
+    changed = 0
+    texts: dict = {}
+    for q in conn.execute("SELECT id, source, quote, found FROM quotes").fetchall():
+        if q["source"] not in texts:
+            t = legacy_sources.text_of(q["source"])
+            texts[q["source"]] = t if t is not None and not legacy_sources.thin(t) else None
+        text = texts[q["source"]]
+        found = int(text is not None and legacy_sources.find(q["quote"], text) is not None)
+        if found != q["found"]:
+            conn.execute("UPDATE quotes SET found = ? WHERE id = ?", (found, q["id"]))
+            changed += 1
+    return changed
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description="Check the v2 store.")
+    ap.add_argument("--db", type=Path, default=None)
+    ap.add_argument("--quotes", action="store_true", help="test every quote against its stored text again first")
+    args = ap.parse_args(argv)
+    if args.quotes:
+        with store.writer(args.db) as conn:
+            print(f"{verify_quotes(conn)} quote(s) changed state")
+    errs, warns = problems(args.db)
+    for w in warns:
+        print(f"warning: {w}")
+    for e in errs:
+        print(e)
+    print(f"{len(errs)} problem(s), {len(warns)} warning(s)")
+    sys.exit(1 if errs else 0)
+
+
+if __name__ == "__main__":
+    main()

@@ -8,7 +8,7 @@ It shows annotations in time with the music. The phone is the primary screen.
 - One Python process serves everything. It is a Starlette app run by uvicorn.
 - Production is a VPS in Europe: OVHcloud VPS-1, Gravelines (France), Debian 13. Caddy in front of it serves `https://trane.marco-ferri.me`. See The cloud host.
 - Jellyfin, at home, keeps a second copy: the systemd user service `trane.service` runs this checkout on port 7070, on the tailnet, with the login off. Demucs and the analysis run there only.
-- The one database is `data/users.sqlite`: the users, their sessions and their listened marks (The login, Listened marks). There is no container. The only build is the Angular app's (`cd app && npm run build`).
+- Two databases: `data/users.sqlite` holds the users, their sessions and their listened marks (The login, Listened marks); `data/v2/trane.sqlite` is the store of the new version, at home only (The new version). There is no container. The only build is the Angular app's (`cd app && npm run build`).
 
 Environment variables:
 
@@ -42,6 +42,7 @@ Environment variables:
 | `trane/check.py` | Validates the content against itself and the music library |
 | `trane/covers.py` | Finds, caches and serves record covers |
 | `trane/sources.py` | The literature harvest CLI: search, fetch, ingest, quote verification. See Literature |
+| `trane/v2/` | The new version: the store (`store.py`), the legacy import (`import_legacy.py`), the MusicBrainz client (`musicbrainz.py`), the check (`check.py`) and the bundle build (`build.py`). See The new version |
 | `trane/ask/` | Ask more: the literature index, the tool loop, the citation check, the CLI and the eval. See `docs/ask.md` |
 | `data/ask/` | The Ask index (`index.sqlite`), the run log (`runs.jsonl`) and the eval answers. Git ignores it |
 | `bench/ask/questions.yaml` | The 15 Ask eval questions |
@@ -175,6 +176,7 @@ The bundle is served at `/content/<path>`. Asked with the current `?v=`, a JSON 
 | `GET /logout` | Ends the session, clears the cookie, 303 to `/login` |
 | `GET /api/me` | `{auth, name, marks}`: whether the login is on, whose marks these are (the session's user; with the login off, `TRANE_LISTENER`, default `marco`), and the marks, `{stop, clip, album}`, each `{id: day}`. `Cache-Control: no-store` |
 | `GET /content/{path}` | One file of the bundle (above), after `build.ensure()`. A `.json`: `application/json`, `Cache-Control: no-cache` (immutable with the current `?v=`), ETag, `Vary: Accept-Encoding`, sent as its `.br` or `.gz` twin with `Content-Encoding` when the client accepts it; 304 on a matching `If-None-Match`. A `.webp` cover: `image/webp`, `Cache-Control: max-age=31536000, immutable`. 404 for a missing file, a path outside the bundle, a twin by name or any other suffix |
+| `GET /content/v2/{path}` | One file of the v2 bundle (`data/build-v2/`, The new version). The same rules as `/content/`; `?v=` compares with the v2 manifest's `version`. The server never rebuilds it |
 | `GET /api/analysis/{album}/{track}` | Analysis JSON, `Cache-Control: max-age=3600`. 404 when the track is not analyzed |
 | `GET /api/evidence/{album}/{track}` | Slim evidence: `lanes` (`step`, `source`, one 0..1 list per `horn`, `piano`, `bass`, `drums`), `beats` (`beats`, `downbeats`, `tempo`, `meter`, `source`), `truth` (`chorusStarts`, `sections`) for a dataset-covered track, and `notes`, the solo lane: `items` (`[t, dur, pitch, dataset]`, sorted; `dataset` is 1 for a hand-transcribed note, 0 for a machine note), `solos` (`start`, `end`, `performer`, `instrument` of each transcribed solo) and `machine` (the machine source, or null). Dataset notes fill the transcribed solos; machine notes fill the rest. A missing stage is `null`. `Cache-Control: max-age=3600`, an ETag from the stage files' mtimes, 304 on a match. 404 when no lanes or beats exist |
 | `POST /api/edit/{album}/{track}/{item}` | Saves editable fields for one item, then rewrites the bundle's record and stop files. Answers `{ok, saved, v}`: `v` is the bundle's new version |
@@ -604,6 +606,72 @@ Reading never happens inside a block (`docs/ux-map.md`, "The split pane"). `Pane
 - `ask`: `AskComponent` with the context from `AskService.screen()`: on the page, the top pane with a subject (concept, thread, an excerpt's or a pairing's album), else the block in view (`PageService.current`); on the Threads tab, else the open thread; on the album page, else the track in view or the album. The server receives the same routes as before; no server change.
 - `SheetService` routes `openConcept` and `openAsk` to the panel on every route; the bottom sheet is gone (trane-a64).
 
+## The new version
+
+The new version (trane-a90 and the plan trane-p9) sits beside the legacy one and changes none of it. In the legacy version a session writes YAML in `content/`. In the new version a job writes the content when a record is ingested from the app, with no session present. So its content is generated data: one SQLite store, compiled into its own bundle. The working names: the Python package `trane/v2/`, the data folder `data/v2/` (gitignored), the bundle folder `data/build-v2/` (gitignored, served at `/content/v2/`), the app routes `#/v2/…`.
+
+The v2 bundle is a sibling of `data/build/`, not a folder inside it: the legacy build replaces all of `data/build/` with one rename, and the server rebuilds it by itself when a content YAML moves.
+
+### The store
+
+`data/v2/trane.sqlite`, `trane/v2/store.py`. WAL mode. One writer at a time: `store.writer()` takes an exclusive `flock` on `data/v2/trane.lock`, applies the missing migrations and opens one immediate transaction; it commits on a clean exit and rolls back on an exception. `store.reader()` opens the file read only and never waits. The schema grows by numbered migrations in `store.MIGRATIONS`; `PRAGMA user_version` holds the number. `uv run python -m trane.v2.store migrate` creates or migrates the store.
+
+| Table | One row is |
+|---|---|
+| `records` | A record: `id` (a slug), `title`, `artist`, `year` (the recording year), `recorded` (free text), `recorded_on` (first session, `YYYY-MM-DD`), `label`, `folder` (on the shelf), `jellyfin_id`, `mb_release_group`, `mb_release`, `mb_note` (how the release was matched, or why not), `featured` (a track id), `seed` (the words that brought the record in), `came_from` (`legacy` or `ingest:<job>`) |
+| `tracks` | A track: `id` = `<record>/<slug>`, `disc`, `position`, `title`, `duration`, `file` (inside the record folder), `jellyfin_id`, `mb_recording`. Every audio file on the shelf, not only the annotated ones |
+| `track_works` | A MusicBrainz work that a track performs. The work id, not the title, says that two tracks play one tune: Coltrane's "Saturn" and Sun Ra's "Saturn" are two works |
+| `credits` | Who plays on what: a person tag on a record or a track, with a `role` and the `fact` that states it (`mb:release/<id>`, `mb:recording/<id>`, `legacy:albums/<album>/personnel/<n>`) |
+| `sources` | A source, with its `stance` (Literature, Stance) and `text_file` (`data/sources/<id>.txt`) with its SHA-256 when a usable text is stored |
+| `quotes` | A stored quote: `source`, `quote` (verbatim), `page`, `url`, `why`, and what it is about: a `record`, a `track`, a moment `t`. `found` is 1 when the quote is found in the stored text of its source (`trane.sources.find`) |
+| `tags` | A typed thing with a panel text: `id` = `<type>:<slug>`; `type` is `person`, `label`, `place`, `era`, `style`, `term`, `tune` or `event`; `name`, `short`, `body` (light markdown), `aliases`, `mbid` (a MusicBrainz artist, label, place or work), `span_from` and `span_to` (an era), `clip` (`{record, track, start, end, label}`), `sources` (the `quote:` and `source:` refs the body was written from), `extra` (legacy fields with no column) |
+| `taggings` | One tag on one record, track (`track`) or moment (`t_start`, `t_end`). Every tagging has an **origin**: `quote` (`quote:<id>`), `measurement` (`feature:<id>`) or `discography` (`mb:…` or `legacy:…`). The table refuses a tagging with no origin, an unknown origin or an empty reference |
+| `features` | A measured value of a track: `name`, `value` or `data` (JSON), an optional span, the `method` that measured it. Filled by `trane-a87` |
+| `factors` | One link between two records or two tracks (`grain`) on one `layer`: `social`, `historical`, `sound`, `critical` or `tune`. `direction` (`aligned` or `oppositional`), `strength` (0 to 1), `evidence` (a JSON list of refs; the table refuses an empty one), optional `clip_a` and `clip_b`, a `line` made by code, `made_by`. `a < b`. Filled by `trane-a91` |
+| `connections` | The sum of the factors between two records or two tracks: `strength`, `direction`, `lines` (layer → one line), `factors` (ids). Filled by `trane-a91` |
+| `texts` | A written text: `kind` (`essay`, `featured`, `note`, `panel`, `path`), its target, `body`, `sources` (the refs it was written from), `written_by`. Filled by `trane-a92` and `trane-a93` |
+| `paths`, `path_steps` | A path and its steps (a track, a span, the factor that leads to it). Filled by `trane-a99` |
+| `jobs` | An ingest job: `stage`, `status` (`queued`, `running`, `done`, `failed`), `log`, `cost_usd`. Filled by `trane-a96` |
+
+A reference is a string `<kind>:<id>`: `quote:<id>`, `source:<id>`, `feature:<id>`, `tagging:<id>`, `record:<id>`, `track:<id>`, `mb:<entity>/<mbid>` (`release`, `release-group`, `recording`, `work`), and `legacy:<records|albums>/<id>/<personnel/<n>|year|recorded>`. A model's memory is never a reference. A legacy note is never an origin: sessions wrote the notes.
+
+**Backups.** `store.backup()` takes an online snapshot (SQLite's backup API) to `data/v2/backups/trane-<UTC time>.sqlite` and keeps the newest 14. The import takes one at its end; the ingest runner (`trane-a96`) takes one after each write job; `scripts/push-cloud.sh` takes one and copies it to the cloud host, which keeps its newest 14 in `app/data/v2/backups/`: the off-site copy. `uv run python -m trane.v2.store backup` takes one by hand. To restore, stop the writers and copy a snapshot over `data/v2/trane.sqlite` (remove the `-wal` and `-shm` files first).
+
+### The legacy import
+
+`uv run python -m trane.v2.import_legacy [--offline] [--only ID …]` (`trane/v2/import_legacy.py`). It reads `content/` and the shelf and never writes there. It runs in one write transaction and replaces the rows that came from legacy, so it runs again without harm; a failure writes nothing. It imports:
+
+- the records of `content/records.yaml`, and every audio file in each record's folder as a track. An annotated legacy track keeps its legacy id;
+- the sources of `content/sources.yaml` with their stance, and the excerpts of `content/literature/*.yaml` as quotes (`<record>:<excerpt id>`; `intro:<id>` and `eras:<id>` for the two files that belong to no album);
+- the concepts of `content/concepts.yaml` as `term` tags (`short`, `body`, `aliases`, `clip`; `tier`, `listen` and `later` in `extra`). An excerpt's `concepts` become term taggings with the quote as origin, on the excerpt's record, track or moment;
+- the eras of `content/eras.yaml` as `era` tags, each on the records whose recording year falls in its span (origin `legacy:records/<id>/year`);
+- persons: every artist credit of the matched MusicBrainz release and its recordings (players, leader, producer, engineer), and every legacy personnel line. A legacy name joins the credit of the same person (same surname; one name's words hold the other's) when exactly one credit fits; otherwise it is a person tag with no MusicBrainz id, listed in the report;
+- the labels of the release, the places where its recordings were made, and the works its recordings perform (`tune` tags), all from MusicBrainz.
+
+Legacy notes, sections, form spans, pairings and threads stay in legacy only.
+
+**MusicBrainz** (`trane/v2/musicbrainz.py`). One request per 1.1 s, with the User-Agent of the covers; up to 8 tries on a 429, a 5xx or a network failure, the pause doubling from 3 s to 60 s; then `Unavailable`. Every answer is cached in `data/v2/mb-cache/` by request; with the cache full, `--offline` imports with no network. The release group is the record's `mbid` when it has one, else the one search hit with the same normalised title and the artist in the credit (the nearest first-release year breaks a tie; an equal tie is no match). The release is the one of the group whose tracks hold every local track title; it looks closely at the eight likeliest (official, at least as many tracks as the shelf, fewest tracks, earliest date) and keeps the one with the smallest duration gap. A local track matches the release track with the same normalised title, the nearest duration among several. A name with no clear match stays unresolved and is listed in the report. No id is invented. The first import of the 37 records takes about an hour; the Jellyfin ids stay empty until `trane-a95` maps them.
+
+### The v2 check
+
+`uv run python -m trane.v2.check [--quotes]` (`trane/v2/check.py`) prints the problems and the warnings and exits 1 on a problem. `--quotes` first tests every quote against its stored text again. A problem: a failed integrity or foreign-key check; a tagging whose origin does not match its reference; any reference (a tagging origin, a credit fact, a tag source, a factor's evidence, a connection's factors, a text source, a path step's factor) that does not resolve; a quote used as an origin or as evidence that is not found in its stored text; a factor with no evidence. A warning: a record with no MusicBrainz release, tracks with no recording, person tags with no artist id, a quote not found that nothing uses.
+
+### The v2 bundle
+
+`uv run python -m trane.v2.build [--out DIR] [--db PATH] [--no-check]` (`trane/v2/build.py`) runs the v2 check first; a problem writes nothing and exits 1. It follows the legacy rules: a temp folder next to the target and one rename, `.br` and `.gz` twins from 1 KB, the covers from `data/covers/` as WebP at 160, 320 and 640 px with a hash in the name. The server never rebuilds it: the store changes only through the import or a job, and each ends with a build. The bundle is the data contract of the new app. The app reads the bundle, never the store. A shape change is an action.
+
+| File | Shape |
+|---|---|
+| `records.json` | `{records}`: one line per record, by first session date: `id, title, artist, year, recorded_on, label, featured, tracks` (a count), `connections` (a count of record connections), `cover` (`{"160", "320", "640"}` paths, or null) |
+| `record/<id>.json` | `record` (`id, title, artist, year, recorded, recorded_on, label, featured, jellyfin_id, mb_release_group, mb_release, seed, came_from`), `cover`, `tracks` (`id, slug, disc, position, title, duration, jellyfin_id, mb_recording, works: [{mbid, title, tag}]`), `personnel` (`tag, name, roles, facts, tracks`: the track ids, or null for the whole record), `tags` (`id, type, name, short, targets: [{track, start, end, origin, ref}]`), `quotes` (only the found ones: `id, quote, why, source, cite, href, stance, record, track, t`), `texts` (`id, kind, track, t, body, sources`), `connections` (`{records, tracks}` counts) |
+| `connections/<id>.json` | `{record, records, tracks}`. `records`: `{other, strength, direction, lines, factors}` per connected record, strongest first. `tracks`: the same per track pair, with `track` (this record's track) and `other`. A factor: `id, layer, direction, strength, line, evidence, clip_a, clip_b`. Empty until `trane-a91` |
+| `tags.json` | `{tags}`: `id, type, name, short, aliases, records` (a count), by type, then name. The glossary and the chips |
+| `tag/<type>/<slug>.json` | `tag` (`id, type, name, short, body, aliases, mbid, from, to, clip, extra`), `records` (`id, title, artist, year, targets` with `track_title`), `quotes` (the tag's source quotes and the quotes that are its origins, found ones only) |
+| `cover/<record>-<width>.<hash>.webp` | As in the legacy bundle |
+| `manifest.json` | `built, commit, schema` (the store's schema version), `version` (the first 12 hex of a SHA-1 over every file), `files` (path → bytes) |
+
+`GET /content/v2/<path>` serves it with the rules of `/content/` (twins, ETag, `no-cache`, immutable with `?v=` equal to the manifest's `version`).
+
 ## The cloud host
 
 One VPS: OVHcloud VPS-1 (2 vCores, 4 GB RAM, 40 GB NVMe), Gravelines, Debian 13, reached as `trane.marco-ferri.me`. The OVH console holds the account; the admin login is `debian` with sudo, by key only (jellyfin's ed25519 key). The push logs in as `trane`, which holds the same key. The DNS record is a plain A record at Cloudflare, not proxied: no Cloudflare and no Tailscale sit in the path, because both are unreliable from mainland China. `deploy/provision.sh <domain>` turns a fresh Debian into the host: Caddy, `uv`, the `trane` user, the systemd unit, SSH by key only, and a firewall that opens 22, 80 and 443 (TCP, and UDP for HTTP/3). It runs again without harm. Run it as `sudo bash provision.sh <domain>`: it gives `trane` the keys of the account that ran sudo, and writes `PasswordAuthentication no` into `/etc/ssh/sshd_config.d/00-trane.conf`, because sshd keeps the first value it reads and cloud images ship their own drop-in. `.python-version` pins 3.14: `requires-python = ">=3.14"` alone lets uv pick 3.15, for which `brotli` has no wheel, and the host has no compiler.
@@ -629,7 +697,7 @@ Measured on 2026-11-06 against the host (Globalping, free public probes; HTTPS `
 
 Every China probe got a 200: neither the name nor the address is blocked there. The total includes the probe's own DNS lookup (130–960 ms from China, cold, through Cloudflare's name servers); a browser pays it once. The China probes sit in data centres; a hotel or phone line is slower. Before the move, Brazil saw jellyfin at 249 ms and about 46 KB/s over Tailscale (11-03).
 
-What lives where. Jellyfin holds the truth for the code, the content, the audio, the evidence (with the Demucs stems), the analysis, the sources and the Ask index. `scripts/push-cloud.sh` copies them over with `rsync`: the code, the content, the built app and `deploy/`; `data/build`, `data/analysis`, `data/covers`, `data/sources`, `data/ask/index.sqlite`; only the JSON of `data/evidence` (31 MB of 2.3 GB: the server reads no stem); the shelf (`ls` of the music root) as `data/shelf.txt`; and the MP3s of the tracks in `content/albums/*.yaml` (149, 2.7 GB) under `/srv/trane/music`. It restarts the service only when Python moved. The host holds the truth for two files the push never touches: `data/overrides.json` (Edit mode) and `data/users.sqlite` (the users and their marks). `scripts/pull-cloud.sh` brings `overrides.json` home, so git keeps it; it refuses when the home copy has uncommitted edits.
+What lives where. Jellyfin holds the truth for the code, the content, the audio, the evidence (with the Demucs stems), the analysis, the sources, the Ask index and the v2 store. `scripts/push-cloud.sh` copies them over with `rsync`: the code, the content, the built app and `deploy/`; `data/build`, `data/build-v2` (when built), `data/analysis`, `data/covers`, `data/sources`, `data/ask/index.sqlite`; a fresh snapshot of the v2 store into `data/v2/backups/` (the host keeps the newest 14; the host's server never reads the store); only the JSON of `data/evidence` (31 MB of 2.3 GB: the server reads no stem); the shelf (`ls` of the music root) as `data/shelf.txt`; and the MP3s of the tracks in `content/albums/*.yaml` (149, 2.7 GB) under `/srv/trane/music`. It restarts the service only when Python moved. The host holds the truth for two files the push never touches: `data/overrides.json` (Edit mode) and `data/users.sqlite` (the users and their marks). `scripts/pull-cloud.sh` brings `overrides.json` home, so git keeps it; it refuses when the home copy has uncommitted edits.
 
 ## The login
 
@@ -676,6 +744,7 @@ Run `uv run pytest -q`. The suite lives in `tests/` and needs the uv `dev` group
 - `test_login.py` turns the login on (every other test runs with `TRANE_AUTH=0`, set by the autouse fixture, and a users database in `tmp_path`). It covers 401 on every API, bundle and audio path, the 303 to `/login`, the public login page with no outside URL, the invite (single use, short or unequal passwords), login and logout, `next` kept inside the app, the lockout and the ignored outside `X-Forwarded-For`, the unknown user, a new invite ending old sessions, a removed user, the fonts passing the gate, the gate off, the CLI and the database's mode, and the shelf file.
 - `test_marks.py` covers the listened marks (trane-a76): `clip_key`, `mark_ids`, the store (the first day kept, per user, `remove` drops them), `/api/me` and `/api/mark` (set, take off, 404 for an unknown kind or id), `TRANE_LISTENER` with the login off, and two logged-in users who each see only their own marks.
 - `test_cache.py` covers the versioned bundle (immutable with the current `v`, `no-cache` without or with an old one), an edit moving the version, the shell's version and stop list with its ETag, and the hour of freshness on analysis and evidence with the evidence's 304.
+- `test_v2_store.py` covers the v2 store (trane-a90): the migrations, the refusal of a tagging with no origin and of a factor with no evidence, the tag id and its type, one tagging once, the rollback, the snapshots; the import on the fixture with a faked MusicBrainz (records, every shelf track, ids, credits, each origin kind, a moment, quotes tested against the stored text, no legacy note as origin, a second run, `content/` untouched); the check (green after the import, broken references found); the build (every contract file, a red check that writes nothing, the legacy build leaving `data/build-v2/` alone) and the `/content/v2/` route. `mb._fetch` fails on use.
 - One test is a strict xfail: `POST /api/edit` with a non-numeric value returns 500, not 400.
 
 `bench/` measures analysis accuracy, not code correctness.

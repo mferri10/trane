@@ -5,6 +5,9 @@
 #   scripts/push-cloud.sh --env      # also (re)writes the host's .env with OPENROUTER_API_KEY only
 #   scripts/push-cloud.sh --dry-run  # shows what would move
 #
+# The v2 store (data/v2/trane.sqlite) stays home: the push takes a snapshot and copies it to the host as the
+# off-site copy, and copies the v2 bundle (data/build-v2/).
+#
 # The host owns three files and the push never touches them: data/overrides.json (Edit mode),
 # data/users.sqlite (the login), data/trace.json (heard). Pull the edits first: scripts/pull-cloud.sh.
 set -euo pipefail
@@ -31,6 +34,17 @@ moved=$("${RS[@]}" -R --delete --itemize-changes --exclude __pycache__ \
 
 # 2. Data the server reads. The evidence stems (Opus, PNG) stay home: the server reads only the JSON.
 "${RS[@]}" -R --delete data/build/ data/analysis/ "$HOST:app/"
+# The v2 bundle (trane.v2.build), when there is one. The v2 store stays home; its newest snapshot goes over as the
+# off-site copy, and the host keeps the newest 14 (trane-a90).
+if [ -f data/build-v2/manifest.json ]; then
+  "${RS[@]}" -R --delete data/build-v2/ "$HOST:app/"
+fi
+if [ -f data/v2/trane.sqlite ] && [ ${#DRY[@]} = 0 ]; then
+  snap=$(uv run --frozen python -m trane.v2.store backup)
+  ssh "$HOST" 'mkdir -p app/data/v2/backups'
+  "${RS[@]}" "$snap" "$HOST:app/data/v2/backups/"
+  ssh "$HOST" 'cd app/data/v2/backups && ls -1 trane-*.sqlite | head -n -14 | xargs -r rm --'
+fi
 "${RS[@]}" -R data/covers/ data/sources/ data/ask/index.sqlite "$HOST:app/"
 "${RS[@]}" -R --delete --include='*/' --include='*.json' --exclude='*' --prune-empty-dirs data/evidence/ "$HOST:app/"
 

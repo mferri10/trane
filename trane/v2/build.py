@@ -1,0 +1,256 @@
+"""Compile the v2 store into its bundle: JSON files under `data/build-v2/`, served at `/content/v2/`.
+
+`uv run python -m trane.v2.build [--out DIR] [--db PATH] [--no-check]` runs `trane.v2.check` first; a problem
+writes nothing and exits 1. It follows the rules of the legacy bundle (`trane.build`): the files go to a temp folder
+next to the target and one rename makes them live; every JSON file of 1 KB and more gets a `.br` and a `.gz` twin;
+the covers go in as WebP at three widths with a hash in the name; `manifest.json` carries a version.
+
+The bundle sits beside `data/build/`, not inside it: the legacy build replaces its whole folder with one rename.
+
+The shapes are the data contract of the new app (`trane-a97`). `docs/architecture.md`, "The v2 bundle", lists them.
+A shape change is an action.
+"""
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+from trane import build as legacy_build
+from trane import content
+from trane.v2 import check as checker
+from trane.v2 import store
+
+BUILD = content.ROOT / "data" / "build-v2"
+MANIFEST = "manifest.json"
+_LOCK = threading.Lock()
+
+
+class BuildError(Exception):
+    """The v2 check found problems; the bundle was not written."""
+
+
+def _rows(conn, sql, *args) -> list:
+    return [dict(r) for r in conn.execute(sql, args)]
+
+
+def _cite(src: dict, page: str = "") -> str:
+    legacy = {"kind": src["kind"], "title": src["title"], "author": src["author"], "in": src["venue"], "year": src["year"]}
+    return content.citation(legacy, page)
+
+
+def tag_path(tag_id: str) -> str:
+    """`person:bill-evans` → `tag/person/bill-evans.json`."""
+    type_, _, slug = tag_id.partition(":")
+    return f"tag/{type_}/{slug}.json"
+
+
+def views(conn, cover_map: dict) -> dict:
+    """Every file of the bundle but the covers and the manifest: path → JSON-able body."""
+    out: dict = {}
+    sources = {s["id"]: s for s in _rows(conn, "SELECT * FROM sources")}
+    tags = {t["id"]: t for t in _rows(conn, "SELECT * FROM tags")}
+    records = _rows(conn, "SELECT * FROM records ORDER BY coalesce(recorded_on, year || '-12-31'), title")
+    tracks = _rows(conn, "SELECT * FROM tracks ORDER BY record, disc, position")
+    by_record: dict = {}
+    for t in tracks:
+        by_record.setdefault(t["record"], []).append(t)
+    titles = {r["id"]: r for r in records}
+    track_titles = {t["id"]: t["title"] for t in tracks}
+
+    def quote_view(q: dict) -> dict:
+        s = sources.get(q["source"], {})
+        return {"id": q["id"], "quote": q["quote"], "why": q["why"], "source": q["source"],
+                "cite": _cite(s, q["page"]) if s else q["source"], "href": q["url"] or s.get("url", ""),
+                "stance": s.get("stance", "unset"), "record": q["record"], "track": q["track"], "t": q["t"]}
+
+    quotes = {q["id"]: q for q in _rows(conn, "SELECT * FROM quotes WHERE found = 1")}
+    taggings = _rows(conn, "SELECT * FROM taggings ORDER BY record, track, t_start, tag")
+    credits = _rows(conn, "SELECT * FROM credits ORDER BY record, tag, role")
+    works = _rows(conn, "SELECT * FROM track_works")
+    tune_of = {t["mbid"]: t["id"] for t in tags.values() if t["type"] == "tune" and t["mbid"]}
+    conns = _rows(conn, "SELECT * FROM connections ORDER BY strength DESC")
+    factors = {f["id"]: f for f in _rows(conn, "SELECT * FROM factors")}
+    texts = _rows(conn, "SELECT * FROM texts ORDER BY id")
+
+    def target(g: dict) -> dict:
+        return {"track": g["track"], "start": g["t_start"], "end": g["t_end"], "origin": g["origin"], "ref": g["origin_ref"]}
+
+    def tag_brief(t: dict) -> dict:
+        return {"id": t["id"], "type": t["type"], "name": t["name"], "short": t["short"]}
+
+    # ---- tags.json and one file per tag
+    counts: dict = {}
+    for g in taggings:
+        counts.setdefault(g["tag"], set()).add(g["record"])
+    out["tags.json"] = {"tags": [
+        {**tag_brief(t), "aliases": store.loads(t["aliases"]) or [], "records": len(counts.get(t["id"], ()))}
+        for t in sorted(tags.values(), key=lambda t: (t["type"], t["name"].lower()))
+    ]}
+    per_tag: dict = {}
+    for g in taggings:
+        per_tag.setdefault(g["tag"], {}).setdefault(g["record"], []).append(target(g))
+    for t in tags.values():
+        refs = store.loads(t["sources"]) or []
+        tag_quotes = [quote_view(quotes[r[6:]]) for r in refs if r.startswith("quote:") and r[6:] in quotes]
+        origin_quotes = {g["origin_ref"][6:] for g in taggings if g["tag"] == t["id"] and g["origin"] == "quote"}
+        tag_quotes += [quote_view(quotes[q]) for q in sorted(origin_quotes) if q in quotes]
+        out[tag_path(t["id"])] = {
+            "tag": {**tag_brief(t), "body": t["body"], "aliases": store.loads(t["aliases"]) or [], "mbid": t["mbid"],
+                    "from": t["span_from"], "to": t["span_to"], "clip": store.loads(t["clip"]),
+                    "extra": store.loads(t["extra"]) or {}},
+            "records": [
+                {"id": rid, "title": titles[rid]["title"], "artist": titles[rid]["artist"], "year": titles[rid]["year"],
+                 "targets": [{**x, "track_title": track_titles.get(x["track"])} for x in targets]}
+                for rid, targets in sorted(per_tag.get(t["id"], {}).items(), key=lambda kv: (titles[kv[0]]["year"] or 0, kv[0]))
+            ],
+            "quotes": tag_quotes,
+        }
+
+    # ---- connections per record
+    per_conn: dict = {}
+    for c in conns:
+        line = {"strength": c["strength"], "direction": c["direction"], "lines": store.loads(c["lines"]) or {},
+                "factors": [{k: (store.loads(f[k]) if k in ("evidence", "clip_a", "clip_b") else f[k])
+                             for k in ("id", "layer", "direction", "strength", "line", "evidence", "clip_a", "clip_b")}
+                            for f in (factors[i] for i in store.loads(c["factors"]) or [] if i in factors)]}
+        for me, other in ((c["a"], c["b"]), (c["b"], c["a"])):
+            rid = me.split("/")[0]
+            key = "records" if c["grain"] == "record" else "tracks"
+            row = {"other": other, **line}
+            if c["grain"] == "track":
+                row["track"] = me
+            per_conn.setdefault(rid, {"records": [], "tracks": []})[key].append(row)
+
+    # ---- records.json and one file per record
+    listing = []
+    for r in records:
+        rid = r["id"]
+        rtracks = by_record.get(rid, [])
+        rtags = [g for g in taggings if g["record"] == rid]
+        rconn = per_conn.get(rid, {"records": [], "tracks": []})
+        listing.append({"id": rid, "title": r["title"], "artist": r["artist"], "year": r["year"], "recorded_on": r["recorded_on"],
+                        "label": r["label"], "featured": r["featured"], "tracks": len(rtracks),
+                        "connections": len(rconn["records"]), "cover": cover_map.get(rid)})
+        personnel: dict = {}
+        for c in credits:
+            if c["record"] != rid:
+                continue
+            p = personnel.setdefault(c["tag"], {"tag": c["tag"], "name": tags[c["tag"]]["name"], "roles": [], "tracks": set(),
+                                                "whole": False, "facts": []})
+            if c["role"] and c["role"] not in p["roles"]:
+                p["roles"].append(c["role"])
+            if c["track"]:
+                p["tracks"].add(c["track"])
+            else:
+                p["whole"] = True
+            if c["fact"] not in p["facts"]:
+                p["facts"].append(c["fact"])
+        track_works: dict = {}
+        for w in works:
+            if w["track"].startswith(rid + "/"):
+                track_works.setdefault(w["track"], []).append({"mbid": w["mb_work"], "title": w["title"], "tag": tune_of.get(w["mb_work"])})
+        rtag_ids = sorted({g["tag"] for g in rtags}, key=lambda i: (tags[i]["type"], tags[i]["name"].lower()))
+        out[f"record/{rid}.json"] = {
+            "record": {k: r[k] for k in ("id", "title", "artist", "year", "recorded", "recorded_on", "label", "featured",
+                                          "jellyfin_id", "mb_release_group", "mb_release", "seed", "came_from")},
+            "cover": cover_map.get(rid),
+            "tracks": [{k: t[k] for k in ("id", "slug", "disc", "position", "title", "duration", "jellyfin_id", "mb_recording")}
+                       | {"works": track_works.get(t["id"], [])} for t in rtracks],
+            "personnel": [{**{k: v for k, v in p.items() if k not in ("tracks", "whole")},
+                           "tracks": None if p["whole"] and not p["tracks"] else sorted(p["tracks"])}
+                          for p in sorted(personnel.values(), key=lambda p: p["name"].lower())],
+            "tags": [{**tag_brief(tags[i]), "targets": [target(g) for g in rtags if g["tag"] == i]} for i in rtag_ids],
+            "quotes": [quote_view(q) for q in quotes.values() if q["record"] == rid],
+            "texts": [{k: (store.loads(t[k]) if k == "sources" else t[k]) for k in ("id", "kind", "track", "t", "body", "sources")}
+                      for t in texts if t["record"] == rid],
+            "connections": {"records": len(rconn["records"]), "tracks": len(rconn["tracks"])},
+        }
+        out[f"connections/{rid}.json"] = {"record": rid, **rconn}
+    out["records.json"] = {"records": listing}
+    return out
+
+
+def build(out: Path | None = None, db: Path | None = None, check: bool = True) -> dict:
+    """Write the whole bundle. With `check`, a problem raises BuildError and writes nothing."""
+    out = out or BUILD
+    path = db or store.DB
+    with _LOCK:
+        if check:
+            errs, _ = checker.problems(path)
+            if errs:
+                raise BuildError("\n".join(errs))
+        conn = store.reader(path)
+        try:
+            schema = conn.execute("PRAGMA user_version").fetchone()[0]
+            records = _rows(conn, "SELECT id FROM records")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            tmp = Path(tempfile.mkdtemp(prefix=".build-v2-", dir=out.parent))
+            try:
+                cover_map, files = legacy_build.write_covers(tmp, out, records)
+                data = views(conn, cover_map)
+                br = legacy_build.BR_DEPLOY if check else legacy_build.BR_LIVE
+                digest = hashlib.sha1()
+                for p in sorted(data):
+                    files[p] = legacy_build._dump(tmp / p, data[p], br)
+                    digest.update(p.encode() + b"\0" + (tmp / p).read_bytes())
+                for p in sorted(f for f in files if f.startswith("cover/")):
+                    digest.update(p.encode())
+                manifest = {
+                    "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                    "commit": legacy_build._commit(),
+                    "schema": schema,
+                    "version": digest.hexdigest()[:12],
+                    "files": files,
+                }
+                legacy_build._dump(tmp / MANIFEST, manifest)
+                old = out.with_name(out.name + ".old")
+                if old.exists():
+                    shutil.rmtree(old)
+                if out.exists():
+                    out.rename(old)
+                tmp.rename(out)
+                if old.exists():
+                    shutil.rmtree(old)
+            finally:
+                if tmp.exists():
+                    shutil.rmtree(tmp)
+        finally:
+            conn.close()
+        return files
+
+
+def version(out: Path | None = None) -> str:
+    """The version in the bundle's manifest, or an empty string with no bundle."""
+    m = (out or BUILD) / MANIFEST
+    try:
+        return json.loads(m.read_text()).get("version", "")
+    except (OSError, ValueError):
+        return ""
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description="Compile the v2 store into the v2 bundle.")
+    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--db", type=Path, default=None)
+    ap.add_argument("--no-check", action="store_true", help="skip trane.v2.check")
+    args = ap.parse_args(argv)
+    try:
+        files = build(args.out, args.db, check=not args.no_check)
+    except BuildError as e:
+        print(e)
+        print(f"{len(str(e).splitlines())} problem(s): nothing written", file=sys.stderr)
+        sys.exit(1)
+    total = sum(files.values())
+    ncov = sum(1 for f in files if f.startswith("cover/"))
+    print(f"{len(files)} files ({ncov} covers), {total / 1024:.0f} KB, in {os.path.relpath(args.out or BUILD, content.ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

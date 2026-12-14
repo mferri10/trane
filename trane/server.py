@@ -25,6 +25,7 @@ from starlette.responses import FileResponse, HTMLResponse, JSONResponse, PlainT
 from starlette.routing import Route
 
 from trane import build, content, covers, login, users
+from trane.v2 import build as v2_build
 from trane.ask import agent as ask_agent, index as ask_index
 from trane.analyze import OUT as ANALYSIS
 from trane.evidence.core import EVIDENCE, slim
@@ -93,8 +94,18 @@ def content_file(request):
     turns most of them into a 304. A cover carries a content hash in its name and is immutable for a year.
     """
     build.ensure()
-    f = (build.BUILD / request.path_params["path"]).resolve()
-    if not f.is_relative_to(build.BUILD.resolve()) or not f.is_file() or f.suffix not in CONTENT_TYPES:
+    return _bundle_file(request, build.BUILD, version())
+
+
+def content_v2_file(request):
+    """One file of the v2 bundle (`data/build-v2/`, written by `trane.v2.build`). Same rules as `/content/`, but the
+    server never rebuilds it: the store changes only through a job or an import, and each ends with a build."""
+    return _bundle_file(request, v2_build.BUILD, v2_build.version())
+
+
+def _bundle_file(request, root, current: str):
+    f = (root / request.path_params["path"]).resolve()
+    if not f.is_relative_to(root.resolve()) or not f.is_file() or f.suffix not in CONTENT_TYPES:
         raise HTTPException(404)
     media_type = CONTENT_TYPES[f.suffix]
     if f.suffix == ".webp":
@@ -103,7 +114,7 @@ def content_file(request):
     sent = f.with_name(f.name + {"br": ".br", "gzip": ".gz"}[coding]) if coding else f
     st = sent.stat()
     etag = '"' + hashlib.md5(f"{st.st_mtime_ns}-{st.st_size}".encode(), usedforsecurity=False).hexdigest() + '"'
-    fresh = request.query_params.get("v") == version()
+    fresh = bool(current) and request.query_params.get("v") == current
     headers = {"Cache-Control": IMMUTABLE if fresh else "no-cache", "ETag": etag, "Vary": "Accept-Encoding"}
     if coding:
         headers["Content-Encoding"] = coding
@@ -337,6 +348,7 @@ app = Starlette(
         Route("/login", login.login_post, methods=["POST"]),
         Route("/logout", login.logout),
         Route("/api/me", login.me),
+        Route("/content/v2/{path:path}", content_v2_file),
         Route("/content/{path:path}", content_file),
         Route("/api/analysis/{album}/{track}", analysis),
         Route("/api/evidence/{album}/{track}", evidence),

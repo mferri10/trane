@@ -1,0 +1,324 @@
+"""The v2 store (trane-a90): schema, the origin rule, the legacy import, the check, the build, the route."""
+
+import json
+import sqlite3
+
+import pytest
+
+import trane.content as content
+import trane.server as server
+from trane.v2 import build as v2_build
+from trane.v2 import check as v2_check
+from trane.v2 import import_legacy
+from trane.v2 import musicbrainz as mb
+from trane.v2 import store
+
+QUOTE = "The bass asks and the band answers in a plain form"
+SOURCE_TEXT = ("Some words before. " * 20) + QUOTE + ". " + ("Some words after. " * 20)
+
+ALPHA_PERSONNEL = """\
+personnel:
+  - Ann Tester — tenor saxophone
+  - Bob "Sticks" Drummer — drums (Side Two only)
+recorded: May 1, 1960 · A Studio, New York · Testlabel
+"""
+
+LITERATURE = f"""\
+- id: ask-answer
+  source: critic-1961
+  quote: "{QUOTE}"
+  why: The critic hears a call and an answer.
+  track: side-one
+  t: 12.5
+  concepts: [chorus]
+- id: lost
+  source: nobody-1999
+  quote: "Words that no stored text holds"
+  why: A quote with no text.
+"""
+
+SOURCES = """\
+- {id: critic-1961, author: Carl Critic, title: A Review, kind: review, in: Down Beat, year: 1961}
+- {id: nobody-1999, author: No Body, title: Lost, kind: article, year: 1999}
+"""
+
+RG = "11111111-1111-1111-1111-111111111111"
+REL = "22222222-2222-2222-2222-222222222222"
+REC1 = "33333333-3333-3333-3333-333333333333"
+WORK1 = "44444444-4444-4444-4444-444444444444"
+ANN = "55555555-5555-5555-5555-555555555555"
+LABEL = "66666666-6666-6666-6666-666666666666"
+
+FAKE_RELEASE = {
+    "id": REL,
+    "label-info": [{"label": {"id": LABEL, "name": "Testlabel"}}],
+    "artist-credit": [{"name": "Tester", "artist": {"id": ANN, "name": "Ann Tester"}}],
+    "relations": [],
+    "media": [{"position": 1, "tracks": [{
+        "position": 1, "title": "Side One!", "length": 100000,
+        "recording": {"id": REC1, "title": "Side One!", "length": 100000, "relations": [
+            {"target-type": "work", "type": "performance", "work": {"id": WORK1, "title": "Side One"}},
+            {"target-type": "artist", "type": "instrument", "attributes": ["tenor saxophone"],
+             "artist": {"id": ANN, "name": "Ann Tester"}},
+        ]},
+    }]}],
+}
+
+
+@pytest.fixture
+def v2(library, monkeypatch):
+    root = content.CONTENT
+    album = (root / "albums" / "alpha.yaml")
+    album.write_text(album.read_text().replace("blurb: The first album.\n", "blurb: The first album.\n" + ALPHA_PERSONNEL))
+    (root / "literature").mkdir(exist_ok=True)
+    (root / "literature" / "alpha.yaml").write_text(LITERATURE)
+    (root / "sources.yaml").write_text(SOURCES)
+    (root / "concepts.yaml").write_text(
+        "- {id: chorus, name: The chorus, short: One pass through the form., aliases: [chorus],"
+        " clip: {album: alpha, track: side-one, start: 1, end: 9, label: The head}}\n"
+    )
+    texts = library / "data" / "sources"
+    texts.mkdir(parents=True, exist_ok=True)
+    (texts / "critic-1961.txt").write_text(SOURCE_TEXT)
+
+    monkeypatch.setattr(store, "DB", library / "data" / "v2" / "trane.sqlite")
+    monkeypatch.setattr(store, "BACKUPS", library / "data" / "v2" / "backups")
+    monkeypatch.setattr(mb, "CACHE", library / "data" / "v2" / "mb-cache")
+    monkeypatch.setattr(v2_build, "BUILD", library / "data" / "build-v2")
+
+    def no_network(url):
+        raise AssertionError(f"network call in a test: {url}")
+
+    monkeypatch.setattr(mb, "_fetch", no_network)
+    monkeypatch.setattr(mb, "search_release_group",
+                        lambda title, artist, year=None: {"id": RG} if title == "Alpha" else None)
+    monkeypatch.setattr(mb, "match_release", lambda rg, local: (FAKE_RELEASE, "test") if rg == RG else (None, "no"))
+    return library
+
+
+def run_import():
+    with store.writer() as conn:
+        return import_legacy.Import(conn, log=lambda m: None).run()
+
+
+# ---- the schema ----------------------------------------------------------------------------------------------
+
+
+def test_migrate_sets_version_and_runs_again(v2):
+    with store.writer() as conn:
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == len(store.MIGRATIONS)
+    with store.writer() as conn:
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == len(store.MIGRATIONS)
+
+
+def _record(conn):
+    conn.execute("INSERT INTO records (id, title, artist, came_from) VALUES ('r', 'R', 'A', 'legacy')")
+    conn.execute("INSERT INTO tags (id, type, name) VALUES ('term:x', 'term', 'X')")
+
+
+@pytest.mark.parametrize("origin,ref", [("quote", ""), ("memory", "quote:a"), (None, "quote:a"), ("quote", None)])
+def test_a_tagging_without_an_origin_is_refused(v2, origin, ref):
+    with pytest.raises(sqlite3.IntegrityError):
+        with store.writer() as conn:
+            _record(conn)
+            conn.execute("INSERT INTO taggings (tag, record, origin, origin_ref) VALUES ('term:x', 'r', ?, ?)", (origin, ref))
+
+
+def test_a_factor_without_evidence_is_refused(v2):
+    with pytest.raises(sqlite3.IntegrityError):
+        with store.writer() as conn:
+            _record(conn)
+            conn.execute("INSERT INTO records (id, title, artist, came_from) VALUES ('s', 'S', 'A', 'legacy')")
+            conn.execute("INSERT INTO factors (layer, grain, a, b, direction, strength, evidence, made_by) "
+                         "VALUES ('social', 'record', 'r', 's', 'aligned', 0.5, '[]', 'test')")
+
+
+def test_a_tag_id_carries_its_type(v2):
+    with pytest.raises(sqlite3.IntegrityError):
+        with store.writer() as conn:
+            conn.execute("INSERT INTO tags (id, type, name) VALUES ('person:x', 'term', 'X')")
+
+
+def test_add_tagging_once(v2):
+    with store.writer() as conn:
+        _record(conn)
+        a = store.add_tagging(conn, "term:x", "r", "discography", "legacy:records/r/year")
+        b = store.add_tagging(conn, "term:x", "r", "discography", "legacy:records/r/year")
+        assert a == b
+        assert conn.execute("SELECT count(*) FROM taggings").fetchone()[0] == 1
+
+
+def test_a_failed_write_rolls_back(v2):
+    with pytest.raises(RuntimeError):
+        with store.writer() as conn:
+            _record(conn)
+            raise RuntimeError("stop")
+    conn = store.reader()
+    assert conn.execute("SELECT count(*) FROM records").fetchone()[0] == 0
+
+
+def test_backup_keeps_the_newest(v2):
+    with store.writer() as conn:
+        _record(conn)
+    for _ in range(4):
+        store.backup(keep=3)
+    snaps = sorted(store.BACKUPS.glob("trane-*.sqlite"))
+    assert len(snaps) == 3
+    assert store.latest_backup() == snaps[-1]
+    assert sqlite3.connect(snaps[-1]).execute("SELECT id FROM records").fetchall() == [("r",)]
+
+
+# ---- the import ----------------------------------------------------------------------------------------------
+
+
+def test_import_reads_records_tracks_and_ids(v2):
+    report = run_import()
+    conn = store.reader()
+    recs = {r["id"]: r for r in conn.execute("SELECT * FROM records")}
+    assert set(recs) == {"alpha", "beta", "gamma", "delta"}
+    assert recs["alpha"]["mb_release"] == REL and recs["alpha"]["label"] == "Testlabel"
+    assert recs["alpha"]["recorded_on"] == "1960-05-01"
+    tracks = conn.execute("SELECT * FROM tracks WHERE record = 'alpha'").fetchall()
+    assert [(t["id"], t["mb_recording"]) for t in tracks] == [("alpha/side-one", REC1)]
+    assert [tuple(r) for r in conn.execute("SELECT mb_work FROM track_works")] == [(WORK1,)]
+    assert any("beta: no audio" in u for u in report["unresolved"])
+
+
+def test_import_tags_have_origins(v2):
+    run_import()
+    conn = store.reader()
+    rows = {(r["tag"], r["origin"], r["origin_ref"]) for r in conn.execute("SELECT * FROM taggings WHERE record = 'alpha'")}
+    assert ("person:ann-tester", "discography", f"mb:release/{REL}") in rows
+    assert ("person:ann-tester", "discography", "legacy:albums/alpha/personnel/0") in rows
+    assert ("person:bob-sticks-drummer", "discography", "legacy:albums/alpha/personnel/1") in rows
+    assert ("label:testlabel", "discography", f"mb:release/{REL}") in rows
+    assert ("tune:side-one", "discography", f"mb:recording/{REC1}") in rows
+    assert ("term:chorus", "quote", "quote:alpha:ask-answer") in rows
+    assert ("era:late", "discography", "legacy:records/alpha/year") in rows
+    moment = conn.execute("SELECT track, t_start FROM taggings WHERE tag = 'term:chorus'").fetchone()
+    assert tuple(moment) == ("alpha/side-one", 12.5)
+    ann = conn.execute("SELECT mbid FROM tags WHERE id = 'person:ann-tester'").fetchone()
+    assert ann["mbid"] == ANN
+
+
+def test_import_quotes_are_tested_against_the_stored_text(v2):
+    report = run_import()
+    conn = store.reader()
+    found = dict(conn.execute("SELECT id, found FROM quotes").fetchall())
+    assert found == {"alpha:ask-answer": 1, "alpha:lost": 0}
+    assert report["missing_quotes"] == ["alpha:lost"]
+    src = conn.execute("SELECT stance, text_file FROM sources WHERE id = 'critic-1961'").fetchone()
+    assert src["stance"] == content.load_sources()["critic-1961"]["stance"]
+    assert src["text_file"] == "data/sources/critic-1961.txt"
+
+
+def test_import_keeps_legacy_notes_out(v2):
+    run_import()
+    conn = store.reader()
+    refs = [r[0] for r in conn.execute("SELECT origin_ref FROM taggings")]
+    assert not any("note" in r for r in refs)
+
+
+def test_import_runs_again_without_harm(v2):
+    run_import()
+    conn = store.reader()
+    first = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in ("records", "tracks", "quotes", "tags", "taggings", "credits")}
+    conn.close()
+    run_import()
+    conn = store.reader()
+    again = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in first}
+    assert again == first
+
+
+def test_import_never_writes_content(v2):
+    before = {p: p.read_bytes() for p in content.CONTENT.rglob("*") if p.is_file()}
+    run_import()
+    assert {p: p.read_bytes() for p in content.CONTENT.rglob("*") if p.is_file()} == before
+
+
+def test_same_person():
+    assert import_legacy.same_person("Julian Cannonball Adderley", "Cannonball Adderley")
+    assert not import_legacy.same_person("Bill Evans", "Gil Evans")
+    assert import_legacy.parse_personnel('Julian "Cannonball" Adderley — alto saxophone') == ("Julian Cannonball Adderley", "alto saxophone")
+
+
+# ---- the check -----------------------------------------------------------------------------------------------
+
+
+def test_check_is_green_after_the_import(v2):
+    run_import()
+    errs, warns = v2_check.problems()
+    assert errs == []
+    assert any("alpha:lost" in w for w in warns)
+
+
+def test_check_finds_a_broken_reference(v2):
+    run_import()
+    with store.writer() as conn:
+        conn.execute("UPDATE taggings SET origin_ref = 'quote:alpha:lost' WHERE tag = 'term:chorus'")
+        conn.execute("INSERT INTO taggings (tag, record, origin, origin_ref) VALUES ('era:late', 'alpha', 'quote', 'mb:release/x')")
+        conn.execute("INSERT INTO factors (layer, grain, a, b, direction, strength, evidence, made_by) "
+                     "VALUES ('social', 'record', 'alpha', 'beta', 'aligned', 0.5, '[\"tagging:9999\"]', 'test')")
+    errs, _ = v2_check.problems()
+    text = "\n".join(errs)
+    assert "not found in its stored text" in text
+    assert "origin quote does not match mb:release/x" in text
+    assert "evidence tagging:9999: no such tagging" in text
+
+
+# ---- the build and the route ---------------------------------------------------------------------------------
+
+
+def test_build_writes_the_contract(v2):
+    run_import()
+    files = v2_build.build()
+    out = v2_build.BUILD
+    for f in ("records.json", "tags.json", "record/alpha.json", "connections/alpha.json", "tag/person/ann-tester.json",
+              "tag/term/chorus.json", "manifest.json"):
+        assert (out / f).is_file(), f
+        assert f == "manifest.json" or f in files
+    rec = json.loads((out / "record/alpha.json").read_text())
+    assert rec["record"]["mb_release"] == REL
+    assert rec["tracks"][0]["works"] == [{"mbid": WORK1, "title": "Side One", "tag": "tune:side-one"}]
+    ann = next(p for p in rec["personnel"] if p["tag"] == "person:ann-tester")
+    assert "tenor saxophone" in ann["roles"] and ann["tracks"] == ["alpha/side-one"]
+    assert [q["id"] for q in rec["quotes"]] == ["alpha:ask-answer"]  # a quote not found stays out
+    chorus = json.loads((out / "tag/term/chorus.json").read_text())
+    assert chorus["tag"]["clip"]["track"] == "alpha/side-one"
+    assert chorus["records"][0]["targets"][0]["start"] == 12.5
+    assert chorus["quotes"][0]["cite"].startswith("Carl Critic")
+    listing = json.loads((out / "records.json").read_text())["records"]
+    assert [r["id"] for r in listing][:1] == ["gamma"]  # by recording date, then year
+    manifest = json.loads((out / "manifest.json").read_text())
+    assert manifest["version"] == v2_build.version() and len(manifest["version"]) == 12
+
+
+def test_a_red_check_writes_nothing(v2):
+    run_import()
+    with store.writer() as conn:
+        conn.execute("UPDATE taggings SET origin_ref = 'quote:nope' WHERE tag = 'term:chorus'")
+    with pytest.raises(v2_build.BuildError):
+        v2_build.build()
+    assert not v2_build.BUILD.exists()
+
+
+def test_the_legacy_build_leaves_the_v2_bundle_alone(v2):
+    import trane.build as legacy
+
+    run_import()
+    v2_build.build()
+    legacy.build(check=False)
+    assert (v2_build.BUILD / "manifest.json").is_file()
+
+
+def test_route_serves_the_v2_bundle(v2, client):
+    run_import()
+    v2_build.build()
+    r = client.get("/content/v2/record/alpha.json")
+    assert r.status_code == 200 and r.json()["record"]["id"] == "alpha"
+    assert r.headers["cache-control"] == "no-cache"
+    r = client.get(f"/content/v2/records.json?v={v2_build.version()}")
+    assert "immutable" in r.headers["cache-control"]
+    assert client.get("/content/v2/nope.json").status_code == 404
+    assert client.get("/content/v2/%2e%2e/build/manifest.json").status_code == 404
+    assert client.get("/content/library.json").status_code == 200  # the legacy bundle still answers

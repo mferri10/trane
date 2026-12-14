@@ -1,0 +1,259 @@
+"""MusicBrainz, read only: release groups, releases, recordings, works and artists.
+
+MusicBrainz allows one request per second per client and is sometimes down. Every answer is cached on disk
+under `data/v2/mb-cache/`, keyed by the request, so a second import makes no request. A failed request is
+retried with a growing pause; after the last try it raises `Unavailable`. A search that finds no clear match
+returns None. This module never invents an id.
+"""
+
+import hashlib
+import json
+import re
+import threading
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from trane import content
+
+BASE = "https://musicbrainz.org/ws/2/"
+USER_AGENT = "trane/0.2 (https://github.com/mferri10/trane)"
+CACHE = content.ROOT / "data" / "v2" / "mb-cache"
+GAP = 1.1  # seconds between two requests
+TRIES = 8
+CANDIDATES = 8  # releases of one release group looked up in full when matching the shelf
+
+_lock = threading.Lock()
+_last = 0.0
+
+
+class Unavailable(RuntimeError):
+    """MusicBrainz did not answer after every retry."""
+
+
+def _key(path: str, params: dict) -> str:
+    q = urllib.parse.urlencode(sorted(params.items()))
+    return hashlib.sha1(f"{path}?{q}".encode()).hexdigest()
+
+
+def _fetch(url: str) -> dict:
+    global _last
+    pause = 3.0
+    for attempt in range(TRIES):
+        with _lock:
+            wait = _last + GAP - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            _last = time.monotonic()
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return {"__missing__": True}
+            if e.code not in (429, 500, 502, 503, 504) or attempt == TRIES - 1:
+                raise Unavailable(f"{url}: HTTP {e.code}") from e
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == TRIES - 1:
+                raise Unavailable(f"{url}: {e}") from e
+        time.sleep(pause)
+        pause = min(pause * 2, 60.0)
+    raise Unavailable(url)
+
+
+def get(path: str, params: dict | None = None, cache: Path | None = None) -> dict | None:
+    """One MusicBrainz answer as JSON, from the disk cache when present. None for a 404."""
+    params = dict(params or {})
+    params["fmt"] = "json"
+    folder = cache or CACHE
+    file = folder / f"{_key(path, params)}.json"
+    if file.exists():
+        data = json.loads(file.read_text())
+    else:
+        data = _fetch(BASE + path + "?" + urllib.parse.urlencode(params))
+        folder.mkdir(parents=True, exist_ok=True)
+        tmp = file.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data))
+        tmp.rename(file)
+    return None if data.get("__missing__") else data
+
+
+def norm(s: str) -> str:
+    """A title or a name for comparison: lower case, no accents, no punctuation, `&` as `and`."""
+    s = unicodedata.normalize("NFKD", s or "").lower()
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = s.replace("&", " and ")
+    s = re.sub(r"\((take|alternate|alt|version|mono|stereo|remaster)[^)]*\)", " ", s)
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _quote(s: str) -> str:
+    return '"' + s.replace("\\", " ").replace('"', " ") + '"'
+
+
+# --- release groups and releases -------------------------------------------------------------------------------
+
+def search_release_group(title: str, artist: str, year: int | None = None) -> dict | None:
+    """The one album release group whose title and artist match, or None.
+
+    A match needs the same normalised title and an artist credit that contains the artist's normalised name.
+    When several match, the one whose first release year is nearest to `year` wins; a tie returns None.
+    """
+    q = f"releasegroup:{_quote(title)} AND artist:{_quote(artist)}"
+    data = get("release-group/", {"query": q, "limit": 25}) or {}
+    want_t, want_a = norm(title), norm(artist)
+    hits = []
+    for rg in data.get("release-groups", []):
+        credit = norm(" ".join(c.get("name", "") + " " + c.get("artist", {}).get("name", "")
+                               for c in rg.get("artist-credit", [])))
+        if norm(rg.get("title", "")) != want_t or want_a not in credit:
+            continue
+        hits.append(rg)
+    if not hits:
+        return None
+    if len(hits) == 1 or year is None:
+        return hits[0] if len(hits) == 1 else None
+
+    def dist(rg):
+        y = (rg.get("first-release-date") or "")[:4]
+        return abs(int(y) - year) if y.isdigit() else 999
+    hits.sort(key=dist)
+    if dist(hits[0]) == dist(hits[1]):
+        return None
+    return hits[0]
+
+
+def release_group(mbid: str) -> dict | None:
+    return get(f"release-group/{mbid}", {"inc": "releases+artist-credits"})
+
+
+def releases(rg_mbid: str) -> list:
+    """Every release of a release group, with its media and track counts."""
+    out, offset = [], 0
+    while True:
+        data = get("release/", {"release-group": rg_mbid, "inc": "media", "limit": 100, "offset": offset}) or {}
+        page = data.get("releases", [])
+        out += page
+        offset += len(page)
+        if not page or offset >= data.get("release-count", 0):
+            return out
+
+
+RELEASE_INC = "recordings+artist-credits+labels+recording-level-rels+work-rels+artist-rels+work-level-rels+place-rels"
+
+
+def release(mbid: str) -> dict | None:
+    """One release with its tracks, their recordings, the recordings' works and performer credits."""
+    return get(f"release/{mbid}", {"inc": RELEASE_INC})
+
+
+def recording(mbid: str) -> dict | None:
+    return get(f"recording/{mbid}", {"inc": "artist-rels+work-rels+place-rels+artist-credits"})
+
+
+def work(mbid: str) -> dict | None:
+    return get(f"work/{mbid}", {"inc": "artist-rels"})
+
+
+def artist(mbid: str) -> dict | None:
+    return get(f"artist/{mbid}")
+
+
+def tracks_of(rel: dict) -> list:
+    """The tracks of a release in order: `{position, disc, title, length, recording}` (length in seconds)."""
+    out = []
+    for medium in rel.get("media", []):
+        for t in medium.get("tracks", []):
+            rec = t.get("recording") or {}
+            length = t.get("length") or rec.get("length")
+            out.append({
+                "disc": medium.get("position", 1),
+                "position": t.get("position"),
+                "title": t.get("title") or rec.get("title", ""),
+                "length": length / 1000 if length else None,
+                "recording": rec,
+            })
+    return out
+
+
+def match_release(rg_mbid: str, local: list) -> tuple[dict | None, str]:
+    """The release of a release group that best fits the local tracks, and why.
+
+    `local` lists `{title, duration}` for the files on the shelf. A release fits when each local track finds a
+    track with the same normalised title. Among fitting releases, the smallest summed duration gap wins, then the
+    smallest track count (the plain LP before the deluxe set). No fitting release returns None and the reason.
+    """
+    best, best_key = None, None
+    want = [(norm(t["title"]), t.get("duration")) for t in local]
+    # A popular record has hundreds of releases. Look closely at the few likeliest: official ones that hold at
+    # least as many tracks as the shelf, fewest tracks first, then the earliest date.
+    def rank(r):
+        n = sum(m.get("track-count", 0) for m in r.get("media", []))
+        return (r.get("status") != "Official", n < len(want), abs(n - len(want)), r.get("date") or "9999")
+    for r in sorted(releases(rg_mbid), key=rank)[:CANDIDATES]:
+        full = release(r["id"])
+        if not full:
+            continue
+        tracks = tracks_of(full)
+        by_title: dict = {}
+        for t in tracks:
+            by_title.setdefault(norm(t["title"]), []).append(t)
+        gap, ok = 0.0, True
+        for title, dur in want:
+            cands = by_title.get(title)
+            if not cands:
+                ok = False
+                break
+            if dur:
+                gap += min(abs((c["length"] or dur) - dur) for c in cands)
+        if not ok:
+            continue
+        key = (round(gap), len(tracks))
+        if best_key is None or key < best_key:
+            best, best_key = full, key
+    if best is None:
+        return None, "no release of the release group holds every local track title"
+    return best, f"duration gap {best_key[0]} s over {len(want)} tracks"
+
+
+# --- people ----------------------------------------------------------------------------------------------------
+
+def performers(rel: dict) -> dict:
+    """Artist id -> {name, roles: set, recordings: set} from the release's and its recordings' artist relations."""
+    out: dict = {}
+
+    def add(rel_item, rec_id=None):
+        if rel_item.get("target-type") != "artist":
+            return
+        a = rel_item.get("artist") or {}
+        if not a.get("id"):
+            return
+        row = out.setdefault(a["id"], {"name": a.get("name", ""), "roles": set(), "recordings": set()})
+        role = rel_item.get("type", "")
+        attrs = [a for a in rel_item.get("attributes") or [] if a not in ("additional", "guest", "solo", "minor")]
+        if role in ("instrument", "vocal") and attrs:
+            role = ", ".join(attrs)  # "piano", "tenor saxophone", "lead vocals"
+        elif role == "vocal":
+            role = "vocals"
+        row["roles"].add(role)
+        if rec_id:
+            row["recordings"].add(rec_id)
+
+    for r in rel.get("relations", []):
+        add(r)
+    for t in tracks_of(rel):
+        rec = t["recording"]
+        for r in rec.get("relations", []):
+            add(r, rec.get("id"))
+    return out
+
+
+def works_of(rec: dict) -> list:
+    """The work ids a recording performs (`performance` relations)."""
+    return [r["work"]["id"] for r in rec.get("relations", [])
+            if r.get("target-type") == "work" and r.get("type") == "performance" and r.get("work", {}).get("id")]
