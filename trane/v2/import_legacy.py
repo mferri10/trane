@@ -267,13 +267,7 @@ class Import:
 
     @staticmethod
     def match_track(s: dict, title: str, mb_tracks: list):
-        cands = [t for t in mb_tracks if mb.norm(t["title"]) in (mb.norm(title), mb.norm(s["title"]))]
-        if not cands:
-            return None
-        if len(cands) == 1 or not s["duration"]:
-            return cands[0] if len(cands) == 1 else None
-        cands.sort(key=lambda t: abs((t["length"] or 0) - s["duration"]))
-        return cands[0]
+        return mb.find_track(title, s["duration"], mb_tracks) or mb.find_track(s["title"], s["duration"], mb_tracks)
 
     def tune(self, work: dict, track: str, record: str, recording: str) -> None:
         wid = work["id"]

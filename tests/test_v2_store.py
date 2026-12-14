@@ -322,3 +322,30 @@ def test_route_serves_the_v2_bundle(v2, client):
     assert client.get("/content/v2/nope.json").status_code == 404
     assert client.get("/content/v2/%2e%2e/build/manifest.json").status_code == 404
     assert client.get("/content/library.json").status_code == 200  # the legacy bundle still answers
+
+
+# ---- MusicBrainz matching ------------------------------------------------------------------------------------
+
+
+def _track(title, length):
+    return {"title": title, "length": length, "recording": {"id": title}}
+
+
+def test_find_track_exact_then_fuzzy_with_duration():
+    tracks = [_track("Ev'ry Time We Say Goodbye", 342.0), _track("Summertime", 690.0)]
+    assert mb.find_track("Everytime We Say Good Bye", 343.0, tracks)["title"] == "Ev'ry Time We Say Goodbye"
+    assert mb.find_track("Everytime We Say Good Bye", 500.0, tracks) is None  # the duration disagrees
+    assert mb.find_track("Summertime", None, tracks)["title"] == "Summertime"
+    assert mb.find_track("Saturn", 300.0, tracks) is None
+
+
+def test_search_prefers_the_plain_album(monkeypatch):
+    def hit(i, title, ptype, sec=None, date="1960"):
+        return {"id": i, "title": title, "primary-type": ptype, "secondary-types": sec or [], "first-release-date": date,
+                "artist-credit": [{"name": "John Coltrane", "artist": {"name": "John Coltrane"}}]}
+    answers = {"Giant Steps": [hit("album", "Giant Steps", "Album"), hit("ep", "Giant Steps", "EP")],
+               "Something Else!!!!": [hit("long", "Something Else!!!! The Music of Ornette Coleman", "Album"),
+                                      hit("comp", "Something Else!!!! and more", "Album", ["Compilation"])]}
+    monkeypatch.setattr(mb, "get", lambda path, params: {"release-groups": answers[params["query"].split('"')[1]]})
+    assert mb.search_release_group("Giant Steps", "John Coltrane", 1959)["id"] == "album"
+    assert mb.search_release_group("Something Else!!!!", "John Coltrane", 1958)["id"] == "long"

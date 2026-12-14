@@ -6,6 +6,7 @@ retried with a growing pause; after the last try it raises `Unavailable`. A sear
 returns None. This module never invents an id.
 """
 
+import difflib
 import hashlib
 import json
 import re
@@ -98,26 +99,41 @@ def _quote(s: str) -> str:
 
 # --- release groups and releases -------------------------------------------------------------------------------
 
+def _plain_album(rg: dict) -> bool:
+    return rg.get("primary-type") == "Album" and not rg.get("secondary-types")
+
+
 def search_release_group(title: str, artist: str, year: int | None = None) -> dict | None:
     """The one album release group whose title and artist match, or None.
 
-    A match needs the same normalised title and an artist credit that contains the artist's normalised name.
-    When several match, the one whose first release year is nearest to `year` wins; a tie returns None.
+    A hit needs an artist credit that holds the artist's normalised name, and the same normalised title. With no such
+    hit, a plain album whose title starts with ours ("Something Else!!!! The Music of Ornette Coleman") counts, when
+    it is the only one. Among several hits, plain albums (no compilation, no live tag) come first; then the first
+    release year nearest to `year` wins; an equal tie returns None.
     """
     q = f"releasegroup:{_quote(title)} AND artist:{_quote(artist)}"
     data = get("release-group/", {"query": q, "limit": 25}) or {}
     want_t, want_a = norm(title), norm(artist)
-    hits = []
+    exact, longer = [], []
     for rg in data.get("release-groups", []):
         credit = norm(" ".join(c.get("name", "") + " " + c.get("artist", {}).get("name", "")
                                for c in rg.get("artist-credit", [])))
-        if norm(rg.get("title", "")) != want_t or want_a not in credit:
+        if want_a not in credit:
             continue
-        hits.append(rg)
+        t = norm(rg.get("title", ""))
+        if t == want_t:
+            exact.append(rg)
+        elif t.startswith(want_t + " ") and _plain_album(rg):
+            longer.append(rg)
+    hits = exact or (longer if len(longer) == 1 else [])
     if not hits:
         return None
-    if len(hits) == 1 or year is None:
-        return hits[0] if len(hits) == 1 else None
+    albums = [rg for rg in hits if _plain_album(rg)]
+    hits = albums or hits
+    if len(hits) == 1:
+        return hits[0]
+    if year is None:
+        return None
 
     def dist(rg):
         y = (rg.get("first-release-date") or "")[:4]
@@ -181,44 +197,74 @@ def tracks_of(rel: dict) -> list:
     return out
 
 
+FUZZY = 0.85  # the least similarity of two squashed titles that still name one track
+FUZZY_GAP = 20.0  # seconds: a fuzzy title match must also agree on the duration
+
+
+def title_score(a: str, b: str) -> float:
+    """1.0 for the same normalised title; else the similarity of the two titles with no spaces and no apostrophes
+    ("Everytime We Say Good Bye" and "Ev'ry Time We Say Goodbye")."""
+    na, nb = norm(a), norm(b)
+    if na == nb:
+        return 1.0
+    sa, sb = na.replace(" ", ""), nb.replace(" ", "")
+    if sa == sb:
+        return 0.99
+    return difflib.SequenceMatcher(None, sa, sb).ratio()
+
+
+def find_track(title: str, duration: float | None, tracks: list) -> dict | None:
+    """The release track that is this local track: the same title, the nearest duration among several; else the
+    most similar title above FUZZY whose duration is within FUZZY_GAP. None when nothing fits."""
+    exact = [t for t in tracks if norm(t["title"]) == norm(title)]
+    if exact:
+        if len(exact) == 1 or not duration:
+            return exact[0] if len(exact) == 1 else None
+        return min(exact, key=lambda t: abs((t["length"] or 0) - duration))
+    scored = [(title_score(title, t["title"]), t) for t in tracks]
+    scored = [(sc, t) for sc, t in scored if sc >= FUZZY
+              and (not duration or not t["length"] or abs(t["length"] - duration) <= FUZZY_GAP)]
+    if not scored:
+        return None
+    scored.sort(key=lambda x: -x[0])
+    if len(scored) > 1 and scored[0][0] == scored[1][0]:
+        return None
+    return scored[0][1]
+
+
 def match_release(rg_mbid: str, local: list) -> tuple[dict | None, str]:
     """The release of a release group that best fits the local tracks, and why.
 
-    `local` lists `{title, duration}` for the files on the shelf. A release fits when each local track finds a
-    track with the same normalised title. Among fitting releases, the smallest summed duration gap wins, then the
-    smallest track count (the plain LP before the deluxe set). No fitting release returns None and the reason.
+    `local` lists `{title, duration}` for the files on the shelf. The release that holds the most local tracks wins
+    (`find_track`); it must hold at least half of them. Then the smallest summed duration gap wins, then the smallest
+    track count (the plain LP before the deluxe set). No fitting release returns None and the reason.
     """
     best, best_key = None, None
-    want = [(norm(t["title"]), t.get("duration")) for t in local]
     # A popular record has hundreds of releases. Look closely at the few likeliest: official ones that hold at
     # least as many tracks as the shelf, fewest tracks first, then the earliest date.
     def rank(r):
         n = sum(m.get("track-count", 0) for m in r.get("media", []))
-        return (r.get("status") != "Official", n < len(want), abs(n - len(want)), r.get("date") or "9999")
+        return (r.get("status") != "Official", n < len(local), abs(n - len(local)), r.get("date") or "9999")
     for r in sorted(releases(rg_mbid), key=rank)[:CANDIDATES]:
         full = release(r["id"])
         if not full:
             continue
         tracks = tracks_of(full)
-        by_title: dict = {}
-        for t in tracks:
-            by_title.setdefault(norm(t["title"]), []).append(t)
-        gap, ok = 0.0, True
-        for title, dur in want:
-            cands = by_title.get(title)
-            if not cands:
-                ok = False
-                break
-            if dur:
-                gap += min(abs((c["length"] or dur) - dur) for c in cands)
-        if not ok:
+        held, gap = 0, 0.0
+        for t in local:
+            hit = find_track(t["title"], t.get("duration"), tracks)
+            if hit:
+                held += 1
+                if t.get("duration") and hit["length"]:
+                    gap += abs(hit["length"] - t["duration"])
+        if held * 2 < len(local) or held == 0:
             continue
-        key = (round(gap), len(tracks))
+        key = (-held, round(gap), len(tracks))
         if best_key is None or key < best_key:
             best, best_key = full, key
     if best is None:
-        return None, "no release of the release group holds every local track title"
-    return best, f"duration gap {best_key[0]} s over {len(want)} tracks"
+        return None, "no release of the release group holds half of the local tracks"
+    return best, f"{-best_key[0]} of {len(local)} local tracks held, duration gap {best_key[1]} s"
 
 
 # --- people ----------------------------------------------------------------------------------------------------
