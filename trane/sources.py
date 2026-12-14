@@ -8,6 +8,7 @@ Run via `uv run python -m trane.sources <command>`:
     find <source-id> <quote>    Is the quote in the stored text? Prints the context
     verify [album]              Test every excerpt quote against its stored source text
     wanted                      Sources without a stored text: the list of things to fetch
+    stances [stance]            How many sources each stance and each rule holds; with a stance, those sources
 
 Every quote in content/literature/ must be found in its source text. The texts stay on this
 machine: data/sources/ is ignored by git.
@@ -15,6 +16,7 @@ machine: data/sources/ is ignored by git.
 
 import argparse
 import base64
+import collections
 import datetime
 import io
 import json
@@ -36,6 +38,7 @@ ENV_FILE = content.ROOT / ".env"
 OXYLABS = "https://realtime.oxylabs.io/v1/queries"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
 GOOGLE_HOPS = 5
+STANCE_RULES = ("work", "speaker", "author", "kind", "venue", "site", "none")  # content.stance_of, in order
 
 
 # ---------------- text ----------------
@@ -335,6 +338,8 @@ def main(argv=None):
     p = sub.add_parser("verify")
     p.add_argument("album", nargs="?")
     sub.add_parser("wanted")
+    p = sub.add_parser("stances")
+    p.add_argument("stance", nargs="?", choices=content.SOURCE_STANCES)
     a = ap.parse_args(argv)
 
     if a.cmd == "search":
@@ -374,6 +379,16 @@ def main(argv=None):
             mark = f" (thin: {s['thin']} words)" if s["thin"] is not None else ""
             ids = "".join(f" {k}:{s[k]}" for k in ("isbn", "doi") if s[k])
             print(f"{s['id']:28} {s['kind']:12} {s['author']}, {s['title']} ({s['year'] or 'n.d.'}){ids}{' ' + s['shelf'] if s['shelf'] else ''}{' ' + s['url'] if s['url'] else ''}{mark}")
+    elif a.cmd == "stances":
+        srcs = content.load_sources().values()
+        if a.stance:
+            for s in srcs:
+                if s["stance"] == a.stance:
+                    print(f"{s['id']:34} {s['stance_from']:8} {s['kind']:12} {s['author']}, {s['title']} ({s['year'] or 'n.d.'})")
+            return
+        for label, key, order in (("stance", "stance", content.SOURCE_STANCES), ("rule", "stance_from", STANCE_RULES)):
+            counts = collections.Counter(s[key] for s in srcs)
+            print(f"{label}: " + ", ".join(f"{k} {counts[k]}" for k in order if counts[k]))
 
 
 if __name__ == "__main__":

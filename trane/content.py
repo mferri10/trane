@@ -13,6 +13,7 @@ import re
 import threading
 import time
 import unicodedata
+import urllib.parse
 from pathlib import Path
 
 import yaml
@@ -236,14 +237,63 @@ def load_eras() -> list:
 
 SOURCE_KINDS = ("book", "chapter", "article", "liner", "review", "interview", "oral-history", "web")
 
+# The school a source speaks from (trane-a89). docs/architecture.md, Literature, says what each value means.
+SOURCE_STANCES = ("formal", "social", "interaction", "historiography", "idiom", "musician", "press", "reference", "unset")
+STANCE_TABLES = ("speakers", "authors", "kinds", "venues", "sites")
+
+
+def load_stance_rules() -> dict:
+    """The tables of content/stances.yaml. Author keys compare in lower case, without a "(...)" part or "Jr."."""
+    raw = load_yaml("stances.yaml", {}) or {}
+    raw = raw if isinstance(raw, dict) else {}
+    # A table that is not a map counts as empty here; trane.check reports it.
+    rules = {k: dict(raw[k]) if isinstance(raw.get(k), dict) else {} for k in STANCE_TABLES}
+    rules["authors"] = {_author_key(str(a)).lower(): v for a, v in rules["authors"].items()}
+    return rules
+
+
+def stance_of(source: dict, rules: dict) -> tuple:
+    """(stance, origin) of one source. The first rule that places it wins:
+
+    work      the record's own `stance` field: a per-work decision, `unset` included
+    speaker   the kind gives the words to the person interviewed (interview, oral history): before the author
+    author    the author table
+    kind      the kind table (a review is press)
+    venue     a venue-table name inside the `in` field
+    site      the host of the URL of a web source
+    none      no rule places it: `unset`. The rule never guesses.
+    """
+    if source.get("stance"):
+        return source["stance"], "work"
+    kind = source.get("kind")
+    if kind in rules["speakers"]:
+        return rules["speakers"][kind], "speaker"
+    author = _author_key(source.get("author") or "").lower()
+    if author in rules["authors"]:
+        return rules["authors"][author], "author"
+    if kind in rules["kinds"]:
+        return rules["kinds"][kind], "kind"
+    where = (source.get("in") or "").lower()
+    for venue, stance in rules["venues"].items():
+        if venue.lower() in where:
+            return stance, "venue"
+    if kind == "web" and source.get("url"):
+        host = urllib.parse.urlparse(source["url"]).netloc.lower().removeprefix("www.")
+        if host in rules["sites"]:
+            return rules["sites"][host], "site"
+    return "unset", "none"
+
 
 def load_sources() -> dict:
-    """Source id -> bibliographic record from content/sources.yaml."""
+    """Source id -> bibliographic record from content/sources.yaml, with its `stance` and `stance_from`."""
     sources = {}
+    rules = load_stance_rules()
     for s in load_yaml("sources.yaml", []) or []:
+        s = dict(s)  # the parsed file is cached: a derived stance must not read as the record's own next time
         for k in ("author", "title", "in", "publisher", "url", "shelf", "note", "isbn", "doi"):
             s.setdefault(k, "")
         s.setdefault("year", None)
+        s["stance"], s["stance_from"] = stance_of(s, rules)
         sources[s["id"]] = s
     return sources
 

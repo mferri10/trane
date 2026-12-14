@@ -1,0 +1,202 @@
+# The rule that gives every source in sources.yaml its stance: the school it speaks from (trane-a89).
+# Vocabulary: formal, social, interaction, historiography, idiom, musician, press, reference, unset.
+# The meaning of each value and the order of the tables: docs/architecture.md, Literature.
+# A source's own `stance` field wins over every table. Put one there when a work differs from its author's line,
+# or to keep a source `unset` that a table would place. A source that no table places stays `unset`: never guess.
+# `uv run python -m trane.sources stances` prints the counts and the sources each rule leaves unset.
+
+# The words belong to the person interviewed, not to the interviewer. Before the author table.
+speakers:
+  interview: musician
+  oral-history: musician
+
+authors:
+  # formal: the structure of the music. Harmony, form, motif, technique, the solo as a composition.
+  Gunther Schuller: formal
+  André Hodeir: formal
+  Martin Williams: formal
+  Ekkehard Jost: formal
+  Thomas Owens: formal
+  Lewis Porter: formal
+  Max Harrison: formal
+  Keith Waters: formal
+  Steven Block: formal
+  David Demsey: formal
+  Christopher E. Reyman: formal
+  Marc E. Hannaford: formal
+  John O'Gallagher: formal
+  Michael Cogswell: formal
+  Alexander James Hallenbeck: formal
+  Markiquis Jabbar McKnight: formal
+  Jennifer Beth Iles: formal
+  Thomas Andrew Babin: formal
+  Edward Green: formal
+  Matthias Heyman: formal
+  Lindsay Vickery and Stuart James: formal
+
+  # social: the music through race, politics, economy and community.
+  Amiri Baraka: social
+  A. B. Spellman: social
+  Frank Kofsky: social
+  Valerie Wilmer: social
+  Scott Saul: social
+  David H. Rosenthal: social
+  Charles Hersch: social
+  Alan Beckett: social
+  Andrew W. Bartlett: social
+  Fred Moten: social
+  Iain Anderson: social
+
+  # interaction: the band as a conversation; what the players do to each other.
+  Paul F. Berliner: interaction
+  Robert Hodson: interaction
+  Travis A. Jackson: interaction
+  Garrett Michaelsen: interaction
+
+  # historiography: the writing about jazz itself. How critics and historians made the canon and its categories.
+  John Gennari: historiography
+  Bernard Gendron: historiography
+  Gary Tomlinson: historiography
+  Robert Walser: historiography
+  Eric Porter: historiography
+  Ronald M. Radano: historiography
+  Mark Laver: historiography
+
+  # idiom: jazz as a blues-idiom art (Murray, Ellison; the line Crouch and Marsalis took up). Baraka's adversary.
+  Albert Murray: idiom
+  Ralph Ellison: idiom
+
+  # musician: the musicians' own words.
+  John Coltrane: musician
+  Charles Mingus: musician
+  Anthony Braxton: musician
+  Albert Ayler: musician
+  Sonny Rollins: musician
+  Steve Lacy: musician
+  Billy Strayhorn: musician
+  Bill Evans: musician
+  Matthew Shipp: musician
+  Benny Golson: musician
+  Kenny Dorham: musician
+  Bobby Jaspar: musician
+  Arthur Taylor: musician
+
+  # press: journalism and criticism written for readers of the day. Reviews, profiles, liner notes, news.
+  Nat Hentoff: press
+  Ralph J. Gleason: press
+  Leonard Feather: press
+  Ira Gitler: press
+  Whitney Balliett: press
+  Gary Giddins: press
+  John Litweiler: press
+  John B. Litweiler: press
+  Joe Goldberg: press
+  Stuart Nicholson: press
+  Orrin Keepnews: press
+  Don DeMicheal: press
+  Bob Blumenthal: press
+  Ben Ratliff: press
+  Nate Chinen: press
+  David R. Adler: press
+  Francis Davis: press
+  Robert Palmer: press
+  Bill Coss: press
+  Barry Ulanov: press
+  Robert Levin: press
+  Ashley Kahn: press
+  Richard Cook: press
+
+  # reference: surveys, guides, encyclopedias, discographies.
+  Ted Gioia: reference
+  Richard Cook and Brian Morton: reference
+  John Swenson: reference
+  "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild": reference
+
+kinds:
+  review: press
+
+# A name inside the `in` field. Checked in this order; the first that appears wins.
+venues:
+  Down Beat: press
+  DownBeat: press
+  JazzTimes: press
+  Jazzwise: press
+  Jazz Journal: press
+  Jazz Monthly: press
+  Coda: press
+  Metronome: press
+  The Jazz Review: press
+  All About Jazz: press
+  AllMusic: press
+  The Guardian: press
+  The Independent: press
+  The New York Times: press
+  The New Yorker: press
+  Village Voice: press
+  Rolling Stone: press
+  Pitchfork: press
+  PopMatters: press
+  NPR: press
+  uDiscover: press
+  Globe and Mail: press
+  National Observer: press
+  HiFi/Stereo Review: press
+  The Atlantic: press
+  The American Scholar: press
+  London Review of Books: press
+  New York Review of Books: press
+  NYR Daily: press
+  Publishers Weekly: press
+  Perfect Sound Forever: press
+  Burning Ambulance: press
+  Point of Departure: press
+  FIDELITY: press
+  Music Theory Spectrum: formal
+  Music Theory Online: formal
+  Annual Review of Jazz Studies: formal
+
+# The host of a web source's URL, without "www.".
+sites:
+  en.wikipedia.org: reference
+  de.wikipedia.org: reference
+  encyclopedia.com: reference
+  enciclopediadeljazz.wordpress.com: reference
+  jazzstandards.com: reference
+  standardrepertoire.com: reference
+  openrealb.com: reference
+  hooktheory.com: reference
+  discogs.com: reference
+  musicbrainz.org: reference
+  adp.library.ucsb.edu: reference
+  jazzdisco.org: reference
+  jazzdiscography.com: reference
+  tdwaw.ellingtonweb.ca: reference
+  ellingtonia.com: reference
+  thejazztome.info: reference
+  jazzomat.hfm-weimar.de: reference
+  allsolos.com: reference
+  loc.gov: reference
+  virtualexhibits.louisarmstronghouse.org: reference
+  allmusic.com: press
+  allaboutjazz.com: press
+  jazztimes.com: press
+  pitchfork.com: press
+  treblezine.com: press
+  albumism.com: press
+  aquariumdrunkard.com: press
+  burningambulance.com: press
+  pointofdeparture.org: press
+  theguardian.com: press
+  npr.org: press
+  magazine.waxpoetics.com: press
+  jazzhistoryonline.com: press
+  jazz.com: press
+  fidelity-magazine.com: press
+  tomhull.com: press
+  mosaicrecords.com: press
+  bluenote.com: press
+  craftrecordings.com: press
+  concord.com: press
+  ecmrecords.com: press
+  media.rhino.com: press
+  shorefire.com: press

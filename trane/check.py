@@ -565,6 +565,30 @@ def check_sources(srcs, out):
             out.append(f"{where}: isbn {s['isbn']!r} is not a valid ISBN-10 or ISBN-13 (quote it in YAML)")
         if s["doi"] and not (isinstance(s["doi"], str) and re.fullmatch(r"10\.\d{4,9}/\S+", s["doi"])):
             out.append(f"{where}: doi {s['doi']!r} must look like 10.NNNN/suffix, without https://doi.org/")
+        if s["stance"] not in content.SOURCE_STANCES:
+            out.append(f"{where}: stance {s['stance']!r} is not one of {', '.join(content.SOURCE_STANCES)}")
+    check_stance_rules(out)
+
+
+def check_stance_rules(out):
+    """content/stances.yaml: known tables, string keys, every value in the vocabulary."""
+    raw = content.load_yaml("stances.yaml", {}) or {}
+    if not isinstance(raw, dict):
+        out.append("stances: must be a map of tables")
+        return
+    for k in raw:
+        if k not in content.STANCE_TABLES:
+            out.append(f"stances: unknown table {k!r}; the tables are {', '.join(content.STANCE_TABLES)}")
+    for table in content.STANCE_TABLES:
+        rows = raw.get(table) or {}
+        if not isinstance(rows, dict):
+            out.append(f"stances {table}: must be a map")
+            continue
+        for key, stance in rows.items():
+            if not isinstance(key, str) or not key.strip():
+                out.append(f"stances {table}: key {key!r} must be a non-empty string")
+            if stance not in content.SOURCE_STANCES:
+                out.append(f"stances {table} {key}: stance {stance!r} is not one of {', '.join(content.SOURCE_STANCES)}")
 
 
 def _isbn_ok(isbn) -> bool:

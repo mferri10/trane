@@ -52,6 +52,7 @@ Environment variables:
 | `content/pairings.yaml` | A/B clip comparisons across albums |
 | `content/threads.yaml` | Threads: one concept followed across the albums, clip after clip |
 | `content/sources.yaml` | Bibliographic records of the literature |
+| `content/stances.yaml` | The rule that gives each source its stance: tables of kinds, authors, venues and sites |
 | `content/literature/*.yaml` | One file per album, plus `intro.yaml` and `eras.yaml`: excerpts from the literature |
 | `content/intro.md` | Optional. The essay before the first stop (the Hot Fives, 1928), read in the pane from "Read the intro →". Every direct quote in it is an entry in `content/literature/intro.yaml` |
 | `content/landing.md` | The manifesto, on the About tab (its lead also heads the page): a YAML front matter (`pairing`, `strip: {album, track, note}`, `thread`: three ids the check proves exist), a lead, and one `## ` section per pane in the order pairing, strip, thread, page. At most 120 words in the lead and the bodies; `trane.check` fails above that, on a missing section, or on an id that is not there |
@@ -115,7 +116,7 @@ An album appears in the app only when it has a YAML file. Folders in the library
   - `tier` is `concept` (the default; a full card) or `term` (a glossary term; it needs `short`).
   - `aliases` are the words that the glossary underlines in texts. Only aliases match, never the `name`. An ambiguous word gets a phrase alias (`the head`, not `head`).
   - `clip` is `{album, track, start, end, label}`. It plays when the listener taps "Hear it". A clip is set only where an existing note describes that moment. An entry without one has no "Hear it".
-- A **source** is one entry in `content/sources.yaml`: `id`, `title`, `kind` (`book`, `chapter`, `article`, `liner`, `review`, `interview`, `oral-history`, `web`), and optional `author`, `in` (the journal, magazine or book that holds it), `year`, `publisher`, `url`, `shelf`, `note`, `isbn`, `doi`. `isbn` is a quoted ISBN-10 or ISBN-13 whose check digit holds. `doi` is a bare DOI (`10.NNNN/suffix`), not a link. The harvest hands both to acad.
+- A **source** is one entry in `content/sources.yaml`: `id`, `title`, `kind` (`book`, `chapter`, `article`, `liner`, `review`, `interview`, `oral-history`, `web`), and optional `author`, `in` (the journal, magazine or book that holds it), `year`, `publisher`, `url`, `shelf`, `note`, `isbn`, `doi`. `isbn` is a quoted ISBN-10 or ISBN-13 whose check digit holds. `doi` is a bare DOI (`10.NNNN/suffix`), not a link. The harvest hands both to acad. A source may carry `stance`, the school it speaks from; without one, a rule in `content/stances.yaml` gives it (see Literature, Stance).
 - An **excerpt** is one entry in `content/literature/<album>.yaml`: `id`, `source`, `quote` (verbatim, at most 80 words), `why` (one line), and optional `page`, `url` (a deep link), `track`, `t` and `concepts`.
   - The target is the album when `track` is empty, the track when `t` is empty, else the moment.
   - Two files belong to no album: `content/literature/intro.yaml` (the intro) and `eras.yaml` (the eras). They take the same fields, but no `track` or `t`. An excerpt in `eras.yaml` may carry `era`, an id from `content/eras.yaml`. No album may have the id `intro` or `eras`. The record bundle does not carry these files, and nothing renders them.
@@ -334,6 +335,34 @@ The harvest is a Claude Code skill, `/harvest-literature <album>`. The `literatu
 The books, chapters and articles on the `wanted` list are fetched by hand into `~/Books/trane/`; `ingest` then stores their text.
 
 Ask more searches every stored text, not only the excerpts. It quotes only what its code check finds in a text (`docs/ask.md`).
+
+### Stance
+
+Every source has a `stance`: the school of criticism it speaks from (trane-a89). A stance is coarse, and it belongs to one work, not to its author. The values:
+
+| Stance | The source reads jazz through |
+|---|---|
+| `formal` | The structure of the music: harmony, form, motif, technique, the solo as a composition (Schuller, Hodeir, Martin Williams, Jost, Waters) |
+| `social` | Race, politics, economy and community (Baraka, Spellman, Kofsky, Wilmer, Saul, George Lewis 2008) |
+| `interaction` | The band as a conversation: what the players do to each other (Berliner, Monson 1996, Jackson, Givan 2016) |
+| `historiography` | The writing about jazz itself: how critics and historians made the canon (DeVeaux 1991, Gennari, Gendron, Tomlinson, George Lewis 1996) |
+| `idiom` | Jazz as a blues-idiom art: the line of Murray and Ellison, later Crouch and Marsalis. Baraka's adversary |
+| `musician` | The musicians' own words: interviews, oral histories, their own notes and essays |
+| `press` | Journalism and criticism for readers of the day: reviews, profiles, liner notes, news |
+| `reference` | Surveys, guides, encyclopedias, discographies, lead sheets |
+| `unset` | No rule places it. Most biographies and blogs stay here |
+
+`content.load_sources` sets `stance` and `stance_from` on every source. The first rule that places a source wins:
+
+1. `work`: the record's own `stance` field in `content/sources.yaml`. Use it when a work differs from its author's line, or to keep a source `unset` that a table would place.
+2. `speaker`: the `speakers` table. An interview or an oral history gives the words to the person interviewed, so it comes before the author.
+3. `author`: the `authors` table. Keys compare without a "(...)" part or "Jr.", in lower case.
+4. `kind`: the `kinds` table. A review is `press`.
+5. `venue`: the `venues` table, a name inside the `in` field.
+6. `site`: the `sites` table, the host of the URL of a `web` source.
+7. `none`: `unset`. The rule never guesses.
+
+`trane.check` refuses a stance outside the vocabulary, in a record or in a table, and an unknown table. `uv run python -m trane.sources stances` prints how many sources each stance and each rule holds; `stances <stance>` lists them with the rule that placed each. The app and the bundle do not use the field yet. The Ask index does not store it.
 
 In the app, the VERBATIM band of the album page carries the excerpts, one card at a time (trane-a64); the cards' "Album page →" lead to it. A timed excerpt is also a note of kind `literature` in its track: its title is the `why` line, its text is the quote and the citation. Edit mode cannot move it.
 

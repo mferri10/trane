@@ -497,3 +497,80 @@ def test_each_about_fault(about, old, new, expected):
 def test_about_with_a_full_name_passes(about):
     edit(about, "about.md", "The quote.", "Here the composer Gunther Schuller hears a frame. Schuller says so.")
     assert check.problems() == []
+
+
+# ---------------- stance (trane-a89) ----------------
+
+STANCES = """\
+speakers: {interview: musician}
+authors: {Gunther Schuller: formal, "Amiri Baraka": social, Nat Hentoff: press}
+kinds: {review: press}
+venues: {Down Beat: press, Music Theory Spectrum: formal}
+sites: {en.wikipedia.org: reference}
+"""
+
+STANCE_SOURCES = """\
+- {id: own, stance: idiom, author: Gunther Schuller, title: T, kind: article}
+- {id: kept-unset, stance: unset, author: Gunther Schuller, title: T, kind: article}
+- {id: talk, author: Nat Hentoff, title: T, kind: interview}
+- {id: by-author, author: "Amiri Baraka (LeRoi Jones)", title: T, kind: review}
+- {id: by-kind, author: Someone, title: T, kind: review}
+- {id: by-venue, author: Someone, title: T, in: "Down Beat, 3 May 1962", kind: article}
+- {id: by-site, author: Someone, title: T, kind: web, url: "https://www.en.wikipedia.org/wiki/X"}
+- {id: site-needs-web, author: Someone, title: T, kind: article, url: "https://en.wikipedia.org/wiki/X"}
+- {id: nothing, author: Someone, title: T, kind: book}
+"""
+
+
+@pytest.fixture
+def stances(lit):
+    (lit / "content" / "stances.yaml").write_text(STANCES)
+    (lit / "content" / "sources.yaml").write_text(STANCE_SOURCES)
+    return lit
+
+
+def test_stance_rule_order(stances):
+    got = {i: (s["stance"], s["stance_from"]) for i, s in content.load_sources().items()}
+    assert got == {
+        "own": ("idiom", "work"),
+        "kept-unset": ("unset", "work"),
+        "talk": ("musician", "speaker"),
+        "by-author": ("social", "author"),
+        "by-kind": ("press", "kind"),
+        "by-venue": ("press", "venue"),
+        "by-site": ("reference", "site"),
+        "site-needs-web": ("unset", "none"),
+        "nothing": ("unset", "none"),
+    }
+    # The parsed file is cached: a second load must not read a derived stance as the record's own.
+    assert content.load_sources()["talk"]["stance_from"] == "speaker"
+
+
+def test_no_rules_leaves_every_source_unset(lit):
+    assert {s["stance"] for s in content.load_sources().values()} == {"unset"}
+
+
+@pytest.mark.parametrize(
+    "name, old, new, expected",
+    [
+        ("sources.yaml", "stance: idiom", "stance: jazzy", "source own: stance 'jazzy' is not one of formal, social, interaction, historiography, idiom, musician, press, reference, unset"),
+        ("stances.yaml", "review: press", "review: gossip", "stances kinds review: stance 'gossip' is not one of formal, social, interaction, historiography, idiom, musician, press, reference, unset"),
+        ("stances.yaml", "sites:", "hosts: {}\nsites:", "stances: unknown table 'hosts'; the tables are speakers, authors, kinds, venues, sites"),
+        ("stances.yaml", "kinds: {review: press}", "kinds: [review]", "stances kinds: must be a map"),
+    ],
+)
+def test_each_stance_fault(stances, name, old, new, expected):
+    edit(stances, name, old, new)
+    out = []
+    check.check_sources(content.load_sources(), out)
+    assert expected in out
+
+
+def test_cli_stances(stances, capsys):
+    sources.main(["stances"])
+    out = capsys.readouterr().out.splitlines()
+    assert out == ["stance: social 1, idiom 1, musician 1, press 2, reference 1, unset 3",
+                   "rule: work 2, speaker 1, author 1, kind 1, venue 1, site 1, none 2"]
+    sources.main(["stances", "press"])
+    out = capsys.readouterr().out
+    assert "by-kind" in out and "by-venue" in out and "talk" not in out
