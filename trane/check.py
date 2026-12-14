@@ -725,6 +725,40 @@ def check_about(about, albums, srcs, out):
     check_names("about", [about["lead"]] + [st["body"] for st in about["steps"]], names, out, titles)
 
 
+CANON_SIZE = 100
+
+
+def check_canon(canon, records, out):
+    """content/canon.yaml (trane-a88): unique ids, the held records kept, a release group each, a known origin each."""
+    if canon is None:
+        return
+    from trane.canon import LISTS
+    list_ids = {lst["id"] for lst in LISTS}
+    ids = [c.get("id") for c in canon]
+    for i in _dupes(ids):
+        out.append(f"canon: duplicate id {i}")
+    if len(canon) != CANON_SIZE:
+        out.append(f"canon: {len(canon)} records, not {CANON_SIZE}")
+    held = {c["id"] for c in canon if c.get("held")}
+    for r in records:
+        if r["id"] not in held:
+            out.append(f"canon: the held record {r['id']} is missing")
+    for c in canon:
+        where = f"canon {c.get('id')}"
+        for field in ("artist", "title", "year"):
+            if not c.get(field):
+                out.append(f"{where}: no {field}")
+        if not c.get("mbid"):
+            out.append(f"{where}: no MusicBrainz release group id")
+        elif not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", c["mbid"]):
+            out.append(f"{where}: mbid is not a MusicBrainz id: {c['mbid']}")
+        unknown = set(c.get("lists") or []) - list_ids
+        if unknown:
+            out.append(f"{where}: unknown lists {sorted(unknown)}")
+        if not c.get("lists") and not c.get("by_hand") and not c.get("held"):
+            out.append(f"{where}: in no list and not marked by_hand")
+
+
 def problems(unverified=None) -> list:
     out = []
     albums = content.load_albums()
@@ -747,6 +781,7 @@ def problems(unverified=None) -> list:
     check_about(content.load_about(), albums, srcs, out)
     check_eras(eras, out)
     check_sources(srcs, out)
+    check_canon(content.load_yaml("canon.yaml", None), records, out)
     check_literature(albums, srcs, concept_ids, durations, {e["id"] for e in eras}, out,
                      unverified if unverified is not None else [])
     return out

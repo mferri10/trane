@@ -932,3 +932,17 @@
    note: "1,124 PDF pages, born-digital text, via acad (job 219bc05b-f4e7-4192-865d-ba492a8e3cfd, by --md5 after a title fetch failed)."}
 - {id: anderson-2007-thisisourmusic, author: Iain Anderson, title: "This Is Our Music: Free Jazz, the Sixties, and American Culture", publisher: University of Pennsylvania Press, year: 2007, kind: book, isbn: "978-0-8122-3980-5",
    note: "Born-digital text, via acad (job 89f46340-949d-4c21-b532-ad764cd5ccc6, by --md5 after a title fetch returned the wrong work)."}
+
+# --- The canon lists (trane-a88; trane/canon.py, LISTS). Only the lists are used, not the prose. ---
+- {id: cook-2008-core, author: Richard Cook and Brian Morton, title: "The Penguin Guide to Jazz Recordings, 9th edition: the Core Collection", publisher: Penguin Books, year: 2008, kind: web,
+   url: "https://muzieklijstjes.nl/JazzpenguinCoreCollection2008.htm", note: "The core collection list as transcribed on muzieklijstjes.nl; the guide itself is not stored."}
+- {id: ratliff-2002-essential, author: Ben Ratliff, title: "The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings", publisher: Times Books, year: 2002, kind: book}
+- {id: jazzwise-2006-shook, author: Jazzwise, title: "The 100 Jazz Albums That Shook the World", in: Jazzwise, year: 2006, kind: web,
+   url: "https://www.listchallenges.com/jazzwise-magazine-the-100-jazz-albums-that/list/3", note: "The list as transcribed on listchallenges.com, pages 1–3; the magazine is not stored."}
+- {id: harrison-1984-essential, author: Max Harrison, Charles Fox and Eric Thacker, title: "The Essential Jazz Records, Volume 1: Ragtime to Swing", publisher: Mansell, year: 1984, kind: book}
+- {id: harrison-1978-modern, author: Max Harrison, Alun Morgan, Ronald Atkins, Michael James and Jack Cooke, title: "Modern Jazz: The Essential Records 1945–70", publisher: Aquarius Books, year: 1978, kind: book,
+   isbn: "0-904619-01-X", note: "Stands in for The Essential Jazz Records vol. 2, which could not be got. OCR loses headings: 149 of its 200 entries were read."}
+- {id: wire-1998-fire, author: The Wire, title: "100 Records That Set the World on Fire (While No One Was Listening)", in: The Wire, year: 1998, kind: web,
+   url: "https://muzieklijstjes.nl/WireSetOnFire.htm", note: "The list as transcribed on muzieklijstjes.nl, without the later additions."}
+- {id: moore-1995-topten, author: Thurston Moore, title: "Top Ten from the Free Jazz Underground", in: Grand Royal, year: 1995, kind: web,
+   url: "https://www.organissimo.org/forum/topic/30574-top-ten-free-jazz-underground-records/", note: "Transcribed in a forum thread."}

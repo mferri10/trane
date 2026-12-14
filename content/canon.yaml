@@ -1,0 +1,956 @@
+# The canon of the new trane (trane-a88): 100 records counted from eight published lists.
+# `lists` names the lists that hold the record (trane/canon.py, LISTS). `by_hand`: added by Marco, in no list.
+# `held`: a record the legacy app already holds. Built by `uv run python -m trane.canon write`.
+- id: kind-of-blue
+  artist: Miles Davis
+  title: Kind of Blue
+  year: 1959
+  mbid: 8e8a594f-2175-38c7-a871-abb68ec363e7
+  lists:
+  - penguin-core
+  - ratliff
+  - jazzwise
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: a-love-supreme
+  artist: John Coltrane
+  title: A Love Supreme
+  year: 1964
+  mbid: 77cf47ba-58cd-3f3d-a5f9-79bf89860421
+  lists:
+  - penguin-core
+  - jazzwise
+  - ejr
+  - jost
+  - litweiler
+  - ratliff
+  by_hand: false
+  held: true
+- id: shape-of-jazz-to-come
+  artist: Ornette Coleman
+  title: The Shape of Jazz to Come
+  year: 1959
+  mbid: 5879cfca-e1d0-3ef4-8014-3b284832ed18
+  lists:
+  - ratliff
+  - jazzwise
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: point-of-departure
+  artist: Andrew Hill
+  title: Point of Departure
+  year: 1964
+  mbid: d7931540-f35c-3978-9bd8-6e77ab66334d
+  lists:
+  - penguin-core
+  - ratliff
+  - jazzwise
+  - ejr
+  by_hand: false
+  held: true
+- id: giant-steps
+  artist: John Coltrane
+  title: Giant Steps
+  year: 1959
+  mbid: 2cdca11d-3e45-3152-93e5-4d2a4ddb1bc6
+  lists:
+  - penguin-core
+  - jazzwise
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: body-and-soul
+  artist: Coleman Hawkins
+  title: Body and Soul
+  year: 1939
+  mbid: 9f87399c-8ed4-4911-b9a5-bc5f5cc0dd29
+  lists:
+  - penguin-core
+  - ratliff
+  - jazzwise
+  - ejr
+  by_hand: false
+  held: true
+- id: spiritual-unity
+  artist: Albert Ayler Trio
+  title: Spiritual Unity
+  year: 1964
+  mbid: 0299b455-5537-3b27-ba6e-396882bf3ef2
+  lists:
+  - penguin-core
+  - jazzwise
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: hot-fives-and-sevens
+  artist: Louis Armstrong
+  title: The Best of the Hot Five & Hot Seven Recordings
+  year: 1925
+  mbid: e894d97e-8f4f-35a6-b786-06b12709a6a2
+  lists:
+  - penguin-core
+  - ratliff
+  - jazzwise
+  - ejr
+  by_hand: false
+  held: true
+- id: out-to-lunch
+  artist: Eric Dolphy
+  title: Out to Lunch!
+  year: 1964
+  mbid: bc6c2573-bc7d-346a-8880-0e34b8fb7e50
+  lists:
+  - penguin-core
+  - jazzwise
+  - ejr
+  - litweiler
+  by_hand: false
+  held: true
+- id: saxophone-colossus
+  artist: Sonny Rollins
+  title: Saxophone Colossus
+  year: 1956
+  mbid: cf29d6a2-a18a-3bb6-a861-495148baee1f
+  lists:
+  - penguin-core
+  - jazzwise
+  - ejr
+  - litweiler
+  by_hand: false
+  held: true
+- id: never-no-lament
+  artist: Duke Ellington
+  title: 'Never No Lament: The Blanton-Webster Band'
+  year: 1940
+  mbid: 7f11a8e0-84d5-354a-867f-925573840966
+  lists:
+  - penguin-core
+  - ratliff
+  - jazzwise
+  - ejr
+  by_hand: false
+  held: true
+- id: spirits-rejoice
+  artist: Albert Ayler
+  title: Spirits Rejoice
+  year: 1965
+  mbid: 08842066-6bb8-3146-bf1c-fea470990daf
+  lists:
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: brilliant-corners
+  artist: Thelonious Monk
+  title: Brilliant Corners
+  year: 1956
+  mbid: 764d0d9e-68b1-39fe-b1d1-eda104926777
+  lists:
+  - penguin-core
+  - jazzwise
+  - ejr
+  by_hand: false
+  held: true
+- id: mingus-ah-um
+  artist: Charles Mingus
+  title: Mingus Ah Um
+  year: 1959
+  mbid: 48ec720b-2fc2-35dd-8130-5b186c4abcbc
+  lists:
+  - jazzwise
+  - ejr
+  - litweiler
+  by_hand: false
+  held: true
+- id: jazz-in-silhouette
+  artist: Sun Ra
+  title: Jazz in Silhouette
+  year: 1959
+  mbid: 9e656f56-9d0d-34fa-82f0-b31062305588
+  lists:
+  - penguin-core
+  - ratliff
+  - litweiler
+  by_hand: false
+  held: true
+- id: let-freedom-ring
+  artist: Jackie McLean
+  title: Let Freedom Ring
+  year: 1962
+  mbid: c62356a3-957a-3d7b-ad26-b47365d3faa5
+  lists:
+  - penguin-core
+  - jazzwise
+  - litweiler
+  by_hand: false
+  held: true
+- id: meditations
+  artist: John Coltrane
+  title: Meditations
+  year: 1965
+  mbid: 550090da-a050-3e18-9ace-af7d07089d7b
+  lists:
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: black-saint-and-the-sinner-lady
+  artist: Charles Mingus
+  title: The Black Saint and the Sinner Lady
+  year: 1963
+  mbid: 48070ee2-1865-3b11-ba36-360b1453a37a
+  lists:
+  - jazzwise
+  - jost
+  by_hand: false
+  held: true
+- id: our-man-in-jazz
+  artist: Sonny Rollins
+  title: Our Man in Jazz
+  year: 1962
+  mbid: 328c97ec-b028-3ce5-a908-9201374f1da2
+  lists:
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: live-at-birdland
+  artist: John Coltrane
+  title: Live at Birdland (or Crescent)
+  year: 1963
+  mbid: 74cd52d0-d51e-3915-991b-56ea216ca79c
+  lists:
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: interstellar-space
+  artist: John Coltrane
+  title: Interstellar Space
+  year: 1967
+  mbid: a7381ef3-498b-3ac8-b39c-78b7fc518c9a
+  lists:
+  - ratliff
+  - litweiler
+  by_hand: false
+  held: true
+- id: for-alto
+  artist: Anthony Braxton
+  title: For Alto
+  year: 1969
+  mbid: f688cf40-ddeb-3881-b3ee-a7df4939256f
+  lists:
+  - jazzwise
+  - litweiler
+  by_hand: false
+  held: true
+- id: something-else
+  artist: Ornette Coleman
+  title: Something Else!!!!
+  year: 1958
+  mbid: d47a1752-401e-3816-9bad-eddee69dfdb5
+  lists:
+  - jost
+  - litweiler
+  by_hand: false
+  held: true
+- id: my-favorite-things
+  artist: John Coltrane
+  title: My Favorite Things
+  year: 1960
+  mbid: b60cdf20-74b7-3bed-b233-0f4818235895
+  lists:
+  - jost
+  by_hand: false
+  held: true
+- id: jazz-advance
+  artist: Cecil Taylor
+  title: Jazz Advance
+  year: 1956
+  mbid: 7d93f21b-b8d5-3046-9426-e56abb96f354
+  lists:
+  - penguin-core
+  by_hand: false
+  held: true
+- id: urban-bushmen
+  artist: Art Ensemble of Chicago
+  title: Urban Bushmen
+  year: 1980
+  mbid: a226b5a8-e925-3065-8a02-783a705bdf32
+  lists:
+  - litweiler
+  by_hand: false
+  held: true
+- id: karma
+  artist: Pharoah Sanders
+  title: Karma
+  year: 1969
+  mbid: 22f978cb-26e6-3757-a13a-347970574eec
+  lists:
+  - jazzwise
+  by_hand: false
+  held: true
+- id: we-insist
+  artist: Max Roach
+  title: We Insist! Freedom Now Suite
+  year: 1960
+  mbid: 74a22423-bc30-3f20-8339-bcee59483819
+  lists:
+  - penguin-core
+  by_hand: false
+  held: true
+- id: live-at-the-village-vanguard
+  artist: John Coltrane
+  title: Live at the Village Vanguard
+  year: 1961
+  mbid: d68d17f9-78cf-3629-abbd-d721301dc812
+  lists: []
+  by_hand: false
+  held: true
+- id: freedom-suite
+  artist: Sonny Rollins
+  title: Freedom Suite
+  year: 1958
+  mbid: c0178fc2-3eb7-3391-b69d-6416ddbe77a3
+  lists: []
+  by_hand: false
+  held: true
+- id: jazz-at-massey-hall
+  artist: Charlie Parker et al.
+  title: Jazz at Massey Hall
+  year: 1953
+  mbid: f9afcb1d-6674-353e-8a8a-0dbff1054ed7
+  lists: []
+  by_hand: false
+  held: true
+- id: pastoral-composure
+  artist: Matthew Shipp
+  title: Pastoral Composure
+  year: 2000
+  mbid: fe589663-7be2-3aa7-9ee8-f2bcde9ba640
+  lists: []
+  by_hand: false
+  held: true
+- id: journey-in-satchidananda
+  artist: Alice Coltrane
+  title: Journey in Satchidananda
+  year: 1970
+  mbid: cf154081-2678-3778-95cf-cd31c4ea5dfe
+  lists: []
+  by_hand: false
+  held: true
+- id: reflections
+  artist: Steve Lacy
+  title: 'Reflections: Steve Lacy Plays Thelonious Monk'
+  year: 1958
+  mbid: 1c5b009d-89b0-38ea-97ca-0450a6508ed9
+  lists: []
+  by_hand: false
+  held: true
+- id: dolphy-in-europe
+  artist: Eric Dolphy
+  title: In Europe, Vol. 1
+  year: 1961
+  mbid: 0ac2d495-b3d8-312a-b47a-d3ec1b602669
+  lists: []
+  by_hand: false
+  held: true
+- id: new-orbit
+  artist: Matthew Shipp
+  title: New Orbit
+  year: 2000
+  mbid: abbdfeaa-6528-31c9-83e3-230ecea96b11
+  lists: []
+  by_hand: false
+  held: true
+- id: ahmed-play-monk
+  artist: Ahmed
+  title: Play Monk
+  year: 2025
+  mbid: e30b94e9-1a24-42dd-b3a9-3ced6e9281a6
+  lists: []
+  by_hand: false
+  held: true
+- id: free-jazz
+  artist: Ornette Coleman
+  title: Free Jazz
+  year: 1960
+  mbid: 8e921fc1-a775-3875-9f0e-55260c5f835e
+  lists:
+  - jazzwise
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+- id: charles-mingus-presents-charles-mingus
+  artist: Charles Mingus
+  title: Charles Mingus Presents Charles Mingus
+  year: 1960
+  mbid: 0bcac9b4-9ad2-3297-9a7d-a4c28cfb2f77
+  lists:
+  - penguin-core
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+- id: speak-no-evil
+  artist: Wayne Shorter
+  title: Speak No Evil
+  year: 1964
+  mbid: eae0c18f-f2fd-3b97-8631-3f682a2f3957
+  lists:
+  - penguin-core
+  - ratliff
+  - jazzwise
+  - ejr
+  by_hand: false
+- id: the-heliocentric-worlds-of-sun-ra-volume-1
+  artist: Sun Ra
+  title: The Heliocentric Worlds of Sun Ra, Volume 1
+  year: 1965
+  mbid: 03465cef-22bd-3b03-b0e4-1e922ce40691
+  lists:
+  - jazzwise
+  - ejr
+  - litweiler
+  - jost
+  by_hand: false
+- id: sound
+  artist: Roscoe Mitchell Sextet
+  title: Sound
+  year: 1966
+  mbid: 4e93c13e-131e-3620-9e90-f35d894aca5f
+  lists:
+  - ratliff
+  - jost
+  - litweiler
+  by_hand: false
+- id: sarah-vaughan
+  artist: Sarah Vaughan
+  title: Sarah Vaughan
+  year: 1954
+  mbid: 29cd2950-3d0f-3367-a2a7-25acf89ca2cf
+  lists:
+  - penguin-core
+  - ratliff
+  - jazzwise
+  by_hand: false
+- id: change-of-the-century
+  artist: Ornette Coleman
+  title: Change of the Century
+  year: 1959
+  mbid: a42656d2-87f7-31a3-99ca-b7ba7250255c
+  lists:
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+- id: birth-of-the-cool
+  artist: Miles Davis
+  title: Birth of the Cool
+  year: 1957
+  mbid: 903d5fe8-ab43-33b2-9411-6738af50de19
+  lists:
+  - jazzwise
+  - ejr
+  - litweiler
+  by_hand: false
+- id: unit-structures
+  artist: Cecil Taylor
+  title: Unit Structures
+  year: 1966
+  mbid: 370d6fb7-8a0b-3e3e-a5f4-d0fcdf2869a1
+  lists:
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+- id: looking-ahead
+  artist: The Cecil Taylor Quartet
+  title: Looking Ahead!
+  year: 1958
+  mbid: d52115e1-63b8-3894-b3ef-e217c008f665
+  lists:
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+- id: fire-music
+  artist: Archie Shepp
+  title: Fire Music
+  year: 1965
+  mbid: 31674ca5-3f86-36f5-a5e0-73c1ba037cda
+  lists:
+  - ratliff
+  - jost
+  - litweiler
+  by_hand: false
+- id: the-world-of-cecil-taylor
+  artist: Cecil Taylor
+  title: The World of Cecil Taylor
+  year: 1960
+  mbid: fc482883-efa2-4c59-820e-02a9b6009202
+  lists:
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+- id: complete-communion
+  artist: Don Cherry
+  title: Complete Communion
+  year: 1965
+  mbid: c60ca1d0-366c-315b-a15d-62100981795b
+  lists:
+  - ejr
+  - jost
+  - litweiler
+  by_hand: false
+- id: singin-the-blues
+  artist: Bix Beiderbecke
+  title: Singin' the Blues
+  year: 1927
+  mbid: f2927c6a-9803-4306-939f-03cef1d730a4
+  lists:
+  - penguin-core
+  - ratliff
+  - ejr
+  by_hand: false
+- id: four-for-trane
+  artist: Archie Shepp
+  title: Four for Trane
+  year: 1964
+  mbid: 33e408de-fcc3-3ab6-a49f-5a9868d9e5fb
+  lists:
+  - penguin-core
+  - jazzwise
+  - jost
+  by_hand: false
+- id: a-jackson-in-your-house
+  artist: Art Ensemble of Chicago
+  title: A Jackson in Your House
+  year: 1969
+  mbid: 3dcb8bc0-5df5-4ec1-8de1-379116206a29
+  lists:
+  - jazzwise
+  - jost
+  - litweiler
+  by_hand: false
+- id: liberation-music-orchestra
+  artist: Charlie Haden
+  title: Liberation Music Orchestra
+  year: 1970
+  mbid: 3e342e47-e33e-38cc-8ccd-6d8e17265ddd
+  lists:
+  - jazzwise
+  - ejr
+  - litweiler
+  by_hand: false
+- id: the-complete-decca-recordings
+  artist: Count Basie
+  title: The Complete Decca Recordings
+  year: 1937
+  mbid: e56f0a31-ffab-370d-a866-f2056661634c
+  lists:
+  - penguin-core
+  - ratliff
+  - ejr
+  by_hand: false
+- id: the-complete-aladdin-sessions
+  artist: Lester Young
+  title: The Complete Aladdin Sessions
+  year: 1942
+  mbid: 5393cd05-ed89-3f92-84bb-72243cd464f8
+  lists:
+  - penguin-core
+  - ratliff
+  - ejr
+  by_hand: false
+- id: the-jazz-workshop
+  artist: The George Russell Smalltet
+  title: The Jazz Workshop
+  year: 1957
+  mbid: 49b2a15d-fb81-3f54-803d-ddf817022aae
+  lists:
+  - penguin-core
+  - jazzwise
+  - ejr
+  by_hand: false
+- id: the-famous-1938-carnegie-hall-jazz-concert
+  artist: Benny Goodman
+  title: The Famous 1938 Carnegie Hall Jazz Concert
+  year: 1938
+  mbid: d986aa1d-42d2-308a-a54b-d0339339ae01
+  lists:
+  - penguin-core
+  - ratliff
+  - ejr
+  by_hand: false
+- id: lennie-tristano
+  artist: Lennie Tristano
+  title: Lennie Tristano
+  year: 1955
+  mbid: d417ecde-99a6-34ef-ab27-3e77a23dbe8e
+  lists:
+  - penguin-core
+  - jazzwise
+  by_hand: false
+- id: focus
+  artist: Stan Getz
+  title: Focus
+  year: 1961
+  mbid: e60ac23f-7b63-3015-8b23-cf16c6ca6725
+  lists:
+  - penguin-core
+  - jazzwise
+  by_hand: false
+- id: ming
+  artist: David Murray Octet
+  title: Ming
+  year: 1981
+  mbid: 07bd4b0c-d078-35ec-a974-0d2a922c3327
+  lists:
+  - penguin-core
+  - litweiler
+  by_hand: false
+- id: time-out
+  artist: The Dave Brubeck Quartet
+  title: Time Out
+  year: 1959
+  mbid: 035a7881-3e2c-39d2-b110-fe26a4de94e5
+  lists:
+  - penguin-core
+  - jazzwise
+  by_hand: false
+- id: milestones
+  artist: Miles Davis
+  title: Milestones
+  year: 1958
+  mbid: 89896a3e-e309-3ed3-a1a9-36be29ae76b0
+  lists:
+  - penguin-core
+  - jost
+  by_hand: false
+- id: city-of-glass
+  artist: Stan Kenton conducts Bob Graettinger
+  title: City of Glass
+  year: 1953
+  mbid: 24e550c2-2eb5-419f-9953-be9089c0dbab
+  lists:
+  - penguin-core
+  - wire
+  by_hand: false
+- id: pithecanthropus-erectus
+  artist: Charles Mingus
+  title: Pithecanthropus Erectus
+  year: 1956
+  mbid: c4d4589f-c6d0-31d1-a9cd-38e31e7cfa70
+  lists:
+  - penguin-core
+  - ejr
+  by_hand: false
+- id: song-for
+  artist: Joseph Jarman
+  title: Song For
+  year: 1967
+  mbid: 51db7b5c-c0f0-3b16-bbca-a30927663c03
+  lists:
+  - jost
+  - litweiler
+  by_hand: false
+- id: new-grass
+  artist: Albert Ayler
+  title: New Grass
+  year: 1968
+  mbid: ff2f01fe-66fb-3ee3-b29d-7560359c7879
+  lists:
+  - jost
+  - litweiler
+  by_hand: false
+- id: in-greenwich-village
+  artist: Albert Ayler
+  title: In Greenwich Village
+  year: 1962
+  mbid: 4cb33795-2768-376b-a464-8d00558174aa
+  lists:
+  - wire
+  - jost
+  by_hand: false
+- id: maiden-voyage
+  artist: Herbie Hancock
+  title: Maiden Voyage
+  year: 1965
+  mbid: c5e5e8ad-dc89-319e-8b2d-b3ff5e59fcea
+  lists:
+  - ratliff
+  - jazzwise
+  by_hand: false
+- id: aida
+  artist: Derek Bailey
+  title: Aida
+  year: 1982
+  mbid: 8014ab97-43c3-3b5a-a33f-5bc3936e9d49
+  lists:
+  - wire
+  - litweiler
+  by_hand: false
+- id: gerry-mulligan-quartet
+  artist: Gerry Mulligan Quartet
+  title: Gerry Mulligan Quartet
+  year: 1952
+  mbid: 1160b166-2af7-492a-8df9-9f60fab702f2
+  lists:
+  - jazzwise
+  - ejr
+  by_hand: false
+- id: new-york-art-quartet
+  artist: New York Art Quartet
+  title: New York Art Quartet
+  year: 1964
+  mbid: cd755782-87ab-3835-a475-38c5a9d1acb0
+  lists:
+  - ejr
+  - litweiler
+  by_hand: false
+- id: intents-and-purposes
+  artist: The Bill Dixon Orchestra
+  title: Intents and Purposes
+  year: 1967
+  mbid: 5724fa02-dc13-44a1-a886-d6f2f7b8d3a4
+  lists:
+  - wire
+  - litweiler
+  by_hand: false
+- id: levels-and-degrees-of-light
+  artist: Muhal Richard Abrams
+  title: Levels and Degrees of Light
+  year: 1968
+  mbid: ff4d3f44-79cf-3b6c-8fe6-ba89b97e32ad
+  lists:
+  - jost
+  - litweiler
+  by_hand: false
+- id: horace-silver-and-the-jazz-messengers
+  artist: Horace Silver and The Jazz Messengers
+  title: Horace Silver and the Jazz Messengers
+  year: 1954
+  mbid: ea8ca1bb-5a93-40d8-aa99-dec4fe715af1
+  lists:
+  - ratliff
+  - ejr
+  by_hand: false
+- id: a-night-at-the-village-vanguard
+  artist: Sonny Rollins
+  title: A Night at the Village Vanguard
+  year: 1957
+  mbid: 35cb5391-a144-31e9-853b-4728b9b2a511
+  lists:
+  - penguin-core
+  - litweiler
+  by_hand: false
+- id: our-man-in-paris
+  artist: Dexter Gordon
+  title: Our Man in Paris
+  year: 1963
+  mbid: 32a4aa6d-9e48-32ce-8cf9-deea48888023
+  lists:
+  - penguin-core
+  - ratliff
+  by_hand: false
+- id: the-tatum-group-masterpieces
+  artist: Art Tatum, Ben Webster, Red Callender & Bill Douglass
+  title: The Tatum Group Masterpieces
+  year: 1956
+  mbid: 88256a89-d25d-3cf1-ad58-9765d8d07249
+  lists:
+  - penguin-core
+  - ratliff
+  by_hand: false
+- id: thelonious-monk-with-john-coltrane
+  artist: Thelonious Monk with John Coltrane
+  title: Thelonious Monk with John Coltrane
+  year: 1957
+  mbid: 20052b09-e445-3bca-b8b5-110c0efd559f
+  lists:
+  - ratliff
+  - litweiler
+  by_hand: false
+- id: out-of-the-cool
+  artist: The Gil Evans Orchestra
+  title: Out of the Cool
+  year: 1960
+  mbid: 50440e61-2549-37df-bc02-b6436938b72d
+  lists:
+  - penguin-core
+  - ejr
+  by_hand: false
+- id: numbers-1-2
+  artist: Lester Bowie
+  title: Numbers 1 & 2
+  year: 1967
+  mbid: 148caab8-75f7-4eb4-8e92-136af22d4935
+  lists:
+  - jost
+  - litweiler
+  by_hand: false
+- id: air-song
+  artist: Air
+  title: Air Song
+  year: 1975
+  mbid: 592a7c73-1319-47e5-bfe4-c9b857225fb5
+  lists:
+  - penguin-core
+  - litweiler
+  by_hand: false
+- id: somethin-else
+  artist: Cannonball Adderley
+  title: Somethin’ Else
+  year: 1958
+  mbid: 495c22f5-90b3-3e87-8be1-2c55aef3ed82
+  lists:
+  - penguin-core
+  - jazzwise
+  by_hand: false
+- id: sunday-at-the-village-vanguard
+  artist: Bill Evans Trio featuring Scott LaFaro
+  title: Sunday at the Village Vanguard
+  year: 1961
+  mbid: 79a8fca9-2678-3c9c-a18f-b6f715d2375d
+  lists:
+  - ratliff
+  - jazzwise
+  by_hand: false
+- id: the-real-mccoy
+  artist: McCoy Tyner
+  title: The Real McCoy
+  year: 1967
+  mbid: 637892d3-1941-3905-9795-76564a7e4413
+  lists:
+  - penguin-core
+  - ratliff
+  by_hand: false
+- id: bitches-brew
+  artist: Miles Davis
+  title: Bitches Brew
+  year: 1970
+  mbid: a9e30282-5b37-3f92-b897-b9659a1a312b
+  lists:
+  - jazzwise
+  - litweiler
+  by_hand: false
+- id: on-the-corner
+  artist: Miles Davis
+  title: On the Corner
+  year: 1972
+  mbid: d8ced714-bc46-3657-9076-8577c9d50231
+  lists:
+  - wire
+  by_hand: false
+- id: machine-gun
+  artist: Peter Brötzmann Octet
+  title: Machine Gun
+  year: 1968
+  mbid: be1d0c36-59b0-3dc7-8bcf-4e5f4009ec85
+  lists:
+  - penguin-core
+  - jazzwise
+  by_hand: false
+- id: birth-of-the-hot
+  artist: Jelly Roll Morton
+  title: Birth of the Hot
+  year: 1926
+  mbid: 046a81bc-528c-3137-94d3-1ad5d6b6751c
+  lists:
+  - ratliff
+  - ejr
+  by_hand: false
+- id: the-complete-savoy-and-dial-studio-recordings
+  artist: Charlie Parker
+  title: The Complete Savoy and Dial Studio Recordings
+  year: 1945
+  mbid: 47f1e442-49e8-38f3-94b7-75680f7500f1
+  lists:
+  - ratliff
+  - jazzwise
+  by_hand: false
+- id: the-amazing-bud-powell
+  artist: Bud Powell
+  title: The Amazing Bud Powell
+  year: 1951
+  mbid: 34887975-3564-3094-831f-2476fe3b64e9
+  lists:
+  - penguin-core
+  by_hand: false
+- id: genius-of-modern-music-volume-1
+  artist: Thelonious Monk
+  title: Genius of Modern Music, Volume 1
+  year: 1947
+  mbid: 4ef4f9b3-f1e1-35fa-a117-ca9004b2a80c
+  lists:
+  - ratliff
+  - jazzwise
+  by_hand: false
+- id: space-is-the-place
+  artist: Sun Ra
+  title: Space Is the Place
+  year: 1973
+  mbid: d12aff28-a9e3-3be8-a36a-71e2f11bf575
+  lists: []
+  by_hand: true
+- id: lanquidity
+  artist: Sun Ra
+  title: Lanquidity
+  year: 1978
+  mbid: 8c575926-9dd6-3ac8-bcce-c6e096507061
+  lists: []
+  by_hand: true
+- id: lawrence-of-newark
+  artist: Larry Young
+  title: Lawrence of Newark
+  year: 1973
+  mbid: 0b43e7d1-1239-3b81-a986-22f017fceb75
+  lists: []
+  by_hand: true
+- id: o-neal-s-porch
+  artist: William Parker Quartet
+  title: O'Neal's Porch
+  year: 2001
+  mbid: f0d23142-0977-3318-9c02-9a513f4d0829
+  lists: []
+  by_hand: true
+- id: coin-coin-chapter-one-gens-de-couleur-libres
+  artist: Matana Roberts
+  title: 'Coin Coin Chapter One: Gens de couleur libres'
+  year: 2011
+  mbid: 30bb9be4-c39a-4803-b19f-eb171b88ab04
+  lists: []
+  by_hand: true
+- id: ten-freedom-summers
+  artist: Wadada Leo Smith
+  title: Ten Freedom Summers
+  year: 2012
+  mbid: b22bbe50-de0a-47d9-9e94-90e3e541d297
+  lists: []
+  by_hand: true
+- id: exit
+  artist: Fire! Orchestra
+  title: Exit!
+  year: 2013
+  mbid: a37b5400-c617-4774-908c-bc4c648887db
+  lists: []
+  by_hand: true
+- id: in-for-a-penny-in-for-a-pound
+  artist: Henry Threadgill Zooid
+  title: In for a Penny, In for a Pound
+  year: 2015
+  mbid: 0a3e461f-2b1a-428f-b0ed-f97c23572dd4
+  lists: []
+  by_hand: true

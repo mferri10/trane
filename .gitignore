@@ -24,3 +24,5 @@ data/shelf.txt
 # The new version (trane-a90): the store, its snapshots and the MusicBrainz cache; the v2 bundle
 data/v2/
 data/build-v2/
+# The canon count (trane-a88): parsed list rows and the MusicBrainz cache
+data/canon/
