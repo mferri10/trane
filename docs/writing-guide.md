@@ -93,7 +93,7 @@ Reader `deepseek/deepseek-v4.1-flash`, writer `openai/gpt-6.3-astra` at low effo
 - **One record costs 0.28 to 0.74 USD: 0.48 on average.** The estimate before the bench was 77,000 tokens in and 8,000 out per record. The writing alone takes 21,000 to 53,000 tokens in and 1,300 to 2,300 out. The reading takes far more tokens (148,000 in and 278,000 out on average) and costs less, because the reader is cheap.
 - **Astra spends no hidden reasoning at low effort:** 0 reasoning tokens in every writing call. The cheap reader spends most of its output on reasoning (84% of its output tokens), at 0.48 USD per million.
 - **The batch form halves the writing:** about 0.16 USD per record in place of 0.32. A hundred records then cost about 32 USD, 48 at the plain price.
-- **The check passed 24 of 27 first calls.** The three second calls all followed a false miss of the style check ("in short bursts" read as the filler "in short"), since corrected. No text failed twice. No name, date or number from outside a pack reached a text.
+- **The check passed 19 of 22 first calls.** The three second calls all followed a false miss of the style check ("in short bursts" read as the filler "in short"), since corrected. No text failed twice. No name, date or number from outside a pack reached a text.
 - **The writing is fast:** one record in 8 to 15 seconds, its calls in parallel. The cheap reader takes 3 to 15 minutes per record.
 
 ### The readers
@@ -113,9 +113,9 @@ Both readers of the brief read the same passages. Three cheaper or mid-price mod
 
 - **Astra finds about twice the claims, and three to four times the claims about a moment of a track.** It costs 17 to 30 times more: the cost is its output, one claim after the other, not the passages it reads.
 - **Astra was not run on Meditations.** It would have cost about 6 USD of the 15 USD budget.
-- **The cheap reader is the best of the cheap ones** by claims kept. It is slow, and it changes a quote now and then: code drops those claims (10% on the two large records).
+- **The cheap reader is the best of the cheap ones** by claims kept. It is slow, and it changes a quote now and then: code drops those claims (7% of its claims on the two large records).
 - **What the dearer reader buys shows in the notes, not in the essay.** The essays of the two packs say the same things. The round `1-astra` holds the texts of *Out to Lunch!* and *Play Monk* written from Astra's packs, to read beside round 1.
-- A reading of the hundred records with Astra costs about 300 USD at the batch price, by the two records measured. With the cheap reader it costs about 16 USD.
+- By the two records measured (1.05 and 6.38 USD), a reading of the hundred records with Astra costs about 370 USD at the plain price and about 185 in batch. With the cheap reader it costs about 16 USD.
 
 ### Limits found
 
