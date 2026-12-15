@@ -1,0 +1,1963 @@
+{
+ "version": "pack-1",
+ "record": "ahmed-play-monk",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-15T16:12:41+00:00",
+ "facts": {
+  "id": "ahmed-play-monk",
+  "title": "Play Monk",
+  "artist": "Ahmed",
+  "year": 2025,
+  "recorded": "March 1–2, 2025 · Fish Factory Studios, London · OTOROKU (released May 2026)",
+  "recorded_on": "2025-03-01",
+  "label": "OTOroku",
+  "tracks": [
+   {
+    "slug": "bye-ya-epistrophy",
+    "title": "Bye-Ya / Epistrophy",
+    "minutes": 20.7
+   },
+   {
+    "slug": "epistrophy",
+    "title": "Epistrophy",
+    "minutes": 7.6
+   },
+   {
+    "slug": "evidence",
+    "title": "Evidence",
+    "minutes": 29.5
+   },
+   {
+    "slug": "friday-thirteenth",
+    "title": "Friday Thirteenth",
+    "minutes": 26.0
+   },
+   {
+    "slug": "oska-t",
+    "title": "Oska T",
+    "minutes": 20.1
+   },
+   {
+    "slug": "round-midnight",
+    "title": "Round Midnight",
+    "minutes": 25.4
+   }
+  ],
+  "players": [
+   {
+    "name": "أحمد [Ahmed]",
+    "roles": [
+     "leader"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Pat Thomas",
+    "roles": [
+     "piano"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Seymour Wright",
+    "roles": [
+     "alto saxophone"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Joel Grip",
+    "roles": [
+     "double bass"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Antonin Gerbal",
+    "roles": [
+     "drums"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": "bye-ya-epistrophy",
+ "sources": {
+  "ahmed-2026-bandcamp": {
+   "short": "OTOROKU 2026",
+   "cite": "أحمد [Ahmed] / OTOROKU, *Play Monk (album page: about and credits)*, *Bandcamp (ahmedquartet.bandcamp.com)*, 2026",
+   "url": "https://ahmedquartet.bandcamp.com/album/play-monk",
+   "author": "أحمد [Ahmed] / OTOROKU",
+   "title": "Play Monk (album page: about and credits)",
+   "venue": "Bandcamp (ahmedquartet.bandcamp.com)",
+   "year": 2026,
+   "kind": "liner",
+   "stance": "musician",
+   "family": "author:أحمد [ahmed] / otoroku"
+  },
+  "amn-2026-playmonk": {
+   "short": "Mike 2026",
+   "cite": "Mike (Avant Music News), “AMN Reviews: أحمد [Ahmed] – Play Monk (2026; OTOROKU)”, *Avant Music News*, 2026",
+   "url": "https://avantmusicnews.com/2026/04/09/amn-reviews-%D8%A3%D8%AD%D9%85%D8%AF-ahmed-play-monk-2026-otoroku/",
+   "author": "Mike (Avant Music News)",
+   "title": "AMN Reviews: أحمد [Ahmed] – Play Monk (2026; OTOROKU)",
+   "venue": "Avant Music News",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:mike"
+  },
+  "cafeoto-2026-launch": {
+   "short": "OTO 2026",
+   "cite": "Cafe OTO, “MATINEE: أحمد [Ahmed] – 'Play Monk' & 'Writing' launch show”, *cafeoto.co.uk*, 2026",
+   "url": "https://www.cafeoto.co.uk/events/ahmed-matinee-2026/",
+   "author": "Cafe OTO",
+   "title": "MATINEE: أحمد [Ahmed] – 'Play Monk' & 'Writing' launch show",
+   "venue": "cafeoto.co.uk",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:cafe oto"
+  },
+  "dayan-2026-playmonk": {
+   "short": "Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/",
+   "author": "Levi Dayan",
+   "title": "أحمد [Ahmed]: Play Monk",
+   "venue": "Pitchfork",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:levi dayan"
+  },
+  "martinotti-2026-playmonk": {
+   "short": "Martinotti 2026",
+   "cite": "Ferruccio Martinotti, “[AHMED] - Play Monk (Otoroku, 2026)”, *The Free Jazz Collective*, 2026",
+   "url": "https://www.freejazzblog.org/2026/07/ahmed-play-monk-otoroku-2026.html",
+   "author": "Ferruccio Martinotti",
+   "title": "[AHMED] - Play Monk (Otoroku, 2026)",
+   "venue": "The Free Jazz Collective",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:ferruccio martinotti"
+  },
+  "rosenstein-2026-playmonk": {
+   "short": "Rosenstein 2026",
+   "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+   "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html",
+   "author": "Michael Rosenstein",
+   "title": "أحمد [Ahmed]: Play Monk (Otoroku ROKU047)",
+   "venue": "Point of Departure 95, Moment's Notice",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:michael rosenstein"
+  },
+  "sharpe-2026-playmonk": {
+   "short": "Sharpe 2026",
+   "cite": "John Sharpe, “حمد [Ahmed]: Play Monk”, *All About Jazz*, 2026",
+   "url": "https://www.allaboutjazz.com/play-monk-ahmed-otoroku",
+   "author": "John Sharpe",
+   "title": "حمد [Ahmed]: Play Monk",
+   "venue": "All About Jazz",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:john sharpe"
+  }
+ },
+ "claims": [
+  {
+   "text": "On Play Monk, the group turns to Thelonious Monk after six albums re-imagining Ahmed Abdul-Malik.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "amn-2026-playmonk",
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "After 6 albums re-imagining the work of Ahmed Abdul-Malik, أحمد [Ahmed] turn to the material of Malik’s bandmate Thelonious Monk in the group's ongoing search for future music.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "After six albums of reinterpreting the works of Ahmed Abdul-Malik, British outside-jazz quartet أحمد [Ahmed] has directed their efforts to those of Thelonious Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:mike"
+    },
+    {
+     "source": "cafeoto-2026-launch",
+     "quote": "After 6 albums re-imagining the work of Ahmed Abdul-Malik, أحمد [Ahmed] turn to the material of Malik’s bandmate Thelonious Monk in the group’s ongoing search for future music.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "But on their latest album, Play Monk, the group shifts their focus to Thelonious Monk",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "After six albums re-imagining Ahmed Abdul-Malik, the group turns to Thelonious Monk's material in its ongoing search for future music.",
+    "After six albums re-imagining the work of Ahmed Abdul-Malik, the group turns to the material of Malik's bandmate Thelonious Monk.",
+    "After six albums reinterpreting Ahmed Abdul-Malik's works, the quartet has directed its efforts to Thelonious Monk.",
+    "On Play Monk the group shifts its focus to Thelonious Monk."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "The group's music is based on rhythm, repetition and short motifs.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "amn-2026-playmonk",
+    "cafeoto-2026-launch",
+    "martinotti-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "أحمد [Ahmed] has a formula that involves repeating short melodies and motifs and varying their themes while giving band members room to stretch out modestly.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:mike"
+    },
+    {
+     "source": "cafeoto-2026-launch",
+     "quote": "أحمد [Ahmed] make music of heavy rhythm, repetition and syncopation, set deep into an understanding of jazz and the obscure depths of its history.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:cafe oto"
+    },
+    {
+     "source": "martinotti-2026-playmonk",
+     "quote": "This is the inspiration that is being tapped, being explored in this collaboration where rhythm is the basis for the sound.",
+     "pages": "",
+     "speaker": "Luke Stewart",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ferruccio martinotti"
+    }
+   ],
+   "said_as": [
+    "Luke Stewart says the inspiration being tapped in this collaboration is one where rhythm is the basis for the sound.",
+    "The group makes music of heavy rhythm, repetition and syncopation.",
+    "The group repeats short melodies and motifs and varies their themes while giving band members room to stretch out modestly."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "The record is a dense, heavy wall of sound.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "amn-2026-playmonk",
+    "martinotti-2026-playmonk",
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "There are no long-form solos, just a churning wall of sound.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:mike"
+    },
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Their self-imposed economy becomes a source of relentless impetus, a bludgeoning juggernaut that owes as much to doom metal and Black Sabbath as Steve Reich.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    },
+    {
+     "source": "martinotti-2026-playmonk",
+     "quote": "a “wall of sound” that Phil Spector would have liked to produce",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ferruccio martinotti"
+    }
+   ],
+   "said_as": [
+    "The reviewer calls the record a wall of sound that Phil Spector would have liked to produce.",
+    "The reviewer says the band's self-imposed economy becomes a bludgeoning juggernaut owing as much to doom metal and Black Sabbath as to Steve Reich.",
+    "There are no long-form solos on the record, just a churning wall of sound."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Antonin Gerbal's drumming maintains the Latin groove and momentum of 'Bye-Ya'.",
+   "about": "moment",
+   "track": "bye-ya-epistrophy",
+   "moment": "the opening",
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "dayan-2026-playmonk",
+    "rosenstein-2026-playmonk",
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "Bass and piano circle around the theme and Gerbal’s lithe drumming circles up to drive momentum.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    },
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Grip and Gerbal stick close to the Latin groove of \"Bye-Ya,\" and even when the digressions become inescapable, they maintain buoyancy.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Drummer Antonin Gerbal joins in with a tumbao-esque rhythm faithful to the tune’s Latin characteristics, followed by Seymour Wright on alto saxophone.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "Antonin Gerbal joins in with a tumbao-esque rhythm faithful to the tune's Latin characteristics, followed by Seymour Wright on alto saxophone.",
+    "Bass and piano circle around the theme and Gerbal's lithe drumming circles up to drive momentum.",
+    "Grip and Gerbal stick close to the Latin groove of \"Bye-Ya\" and maintain buoyancy even when the digressions become inescapable."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Round Midnight opens with Wright playing the tune's theme.",
+   "about": "moment",
+   "track": "round-midnight",
+   "moment": "introduction",
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "dayan-2026-playmonk",
+    "rosenstein-2026-playmonk",
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "“’Round Midnight” gets a relatively straightforward introduction with Wright intoning the theme over sinuous bass and cymbal splashes.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "It opens with Wright soulfully wailing four notes of the tune, but the remaining 25 minutes take things so far out that it would be hardly recognizable if heard out of context.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Wright tempers his caress of the familiar contours of \"'Round Midnight\" with distorted honks, shadowed by Grip's woozy arco asides and Gerbal's cymbal wash in a lovely intro",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [
+    "\"Round Midnight\" opens with Wright wailing four notes of the tune, and the reviewer says the remaining 25 minutes would be hardly recognizable if heard out of context.",
+    "In the intro to \"Round Midnight\", Wright tempers his caress of the tune's familiar contours with distorted honks, shadowed by Grip's arco asides and Gerbal's cymbal wash.",
+    "Round Midnight gets a relatively straightforward introduction with Wright intoning the theme over sinuous bass and cymbal splashes."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Joel Grip and Antonin Gerbal handle the rhythm.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "amn-2026-playmonk",
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "The rhythms get punctuated and jerky, aspects handled adeptly by double bassist Joel Grip and drummer Antonin Gerbal.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:mike"
+    },
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "They imbue steady tempos with a whiff of sulphur, in a supercharged velocity that snares head bangers and foot tappers alike.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [
+    "The reviewer finds Grip and Gerbal imbue steady tempos with a whiff of sulphur at a supercharged velocity.",
+    "The rhythms on the record are punctuated and jerky, handled by double bassist Joel Grip and drummer Antonin Gerbal."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Most of the album's tracks or improvisations are long, over 20 minutes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "amn-2026-playmonk",
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "This process is manifested as six tracks, four of which are over 20 minutes.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:mike"
+    },
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "Over two CDs, the quartet digs in, with improvisations that range between 20 and 30 minutes with the exception of a seven-minute extrapolation of “Epistrophy.”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [
+    "Over two CDs, the quartet's improvisations range between 20 and 30 minutes, except for a seven-minute extrapolation of Epistrophy.",
+    "The record consists of six tracks, four of which are over 20 minutes."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Play Monk was recorded during the same sessions as Sama'a (Audition).",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Play Monk, recorded in the same three-day London studio sessions as Sama’a (Audition), is the first released documentation of the group's versions of Monk’s music which began with a spontaneous interpretation of ‘Evidence’ in Novara, Italy, 2023.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "During that same session, the four took a slight detour to record Play Monk, a dive into deconstructions of six pieces by Thelonious Monk, all but one of which he recorded in the late 1950s when Abdul-Malik was part of his group.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [
+    "During the same session as Sama'a (Audition), the four recorded Play Monk, a dive into deconstructions of six pieces by Thelonious Monk, all but one of which Monk recorded in the late 1950s when Abdul-Malik was in his group.",
+    "Play Monk was recorded in the same three-day London studio sessions as Sama’a (Audition) and is the first released documentation of the group's versions of Monk's music, which began with a spontaneous interpretation of 'Evidence' in Novara, Italy, 2023."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Play Monk was released on May 8, 2026, and a matinee at Cafe OTO on May 9, 2026 marked its release.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "cafeoto-2026-launch"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "released May 8, 2026",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "cafeoto-2026-launch",
+     "quote": "for a special matinee show to mark the release of ‘Play Monk’ - a new 2CD on Otoroku",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:cafe oto"
+    }
+   ],
+   "said_as": [
+    "A matinee at Cafe OTO on Saturday 9 May 2026 marked the release of Play Monk, a new 2CD on Otoroku.",
+    "Play Monk was released on May 8, 2026."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "The album is expected to rank highly or be among the best of the year.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "martinotti-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "simply the best free jazz album this year.",
+     "pages": "",
+     "speaker": "danieldevitt",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "martinotti-2026-playmonk",
+     "quote": "It’s too easy to predict that this album will take no prisoners in our end-of-year Top Tens",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ferruccio martinotti"
+    }
+   ],
+   "said_as": [
+    "A listener calls it simply the best free jazz album this year.",
+    "The reviewer predicts the album will take no prisoners in the end-of-year Top Tens."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "The cover photograph is of Thelonious Monk at Fisherman's Wharf in San Francisco by Baroness Pannonica de Koenigswarter.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "martinotti-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Cover photograph of Thelonius Monk at Fisherman's Wharf in San Francisco in 1968 by Baroness Pannonica de Koenigswarter.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "martinotti-2026-playmonk",
+     "quote": "with a cover photo of the legendary pianist at Fisherman’s Wharf in San Francisco, portrayed by the lens of Baroness Pannonica de Koenigswarter",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ferruccio martinotti"
+    }
+   ],
+   "said_as": [
+    "The cover carries a photo of Monk at Fisherman's Wharf in San Francisco taken by Baroness Pannonica de Koenigswarter.",
+    "The cover photograph is of Thelonious Monk at Fisherman's Wharf in San Francisco in 1968 by Baroness Pannonica de Koenigswarter."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "The group deconstructs and rearranges Monk's music into new works while keeping it recognizable.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "amn-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "It’s remarkable how this band can disassemble and then reconstruct, rearrange, re-articulate and expand Monk’s music while still making it recognizable.",
+     "pages": "",
+     "speaker": "martelnine",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "uses ideas from these pieces, deconstructs them into building blocks, and rearranges the fragments into new works that can – through improvisation – be of any length",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:mike"
+    }
+   ],
+   "said_as": [
+    "A listener finds it remarkable how the band can disassemble and then reconstruct, rearrange, re-articulate and expand Monk's music while still making it recognizable.",
+    "The group uses ideas from Monk's pieces, deconstructs them into building blocks and rearranges the fragments into new works that can be of any length through improvisation."
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "The group leaves formal constraints on jazz music unravelled.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "amn-2026-playmonk",
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Over the course of two hours, they leave every formal constraint imposed on jazz music unravelled.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "as if the band was intentionally challenging the conventional wisdom that music needs to vary in dynamic range and have contrasting passages. The same philosophy applies to Play Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:mike"
+    }
+   ],
+   "said_as": [
+    "The reviewer says the same philosophy applies to Play Monk: the band intentionally challenges the conventional wisdom that music needs to vary in dynamic range and have contrasting passages.",
+    "The reviewer writes that over the course of two hours the group leaves every formal constraint imposed on jazz music unravelled."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "The record atomizes Monk's standards, transforming each composition into a shifting quantum time artifact.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "martinotti-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Across 2CDs, أحمد [Ahmed] atomize Monk’s ‘standards’ - transforming each composition into a shifting quantum time artifact.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "cafeoto-2026-launch",
+     "quote": "Across 2CDs, أحمد [Ahmed] atomize Monk’s ‘standards’ - transforming each composition into a shifting quantum time artifact.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "martinotti-2026-playmonk",
+     "quote": "transforming each composition into a shifting quantum time artifact",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ferruccio martinotti"
+    },
+    {
+     "source": "martinotti-2026-playmonk",
+     "quote": "6 standards (“Bye-Ya/Epistrophy,” “Friday Thirteenth,” “Round Midnight,” “Epistrophy,” “Evidence,” “Oskar T.)” are atomized in the particle accelerator",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ferruccio martinotti"
+    }
+   ],
+   "said_as": [
+    "Across two CDs the group atomizes Monk's standards, transforming each composition into a shifting quantum time artifact.",
+    "Across two CDs, the group atomizes Monk's standards, transforming each composition into a shifting quantum time artifact.",
+    "Otoroku's notes say the record transforms each composition into a shifting quantum time artifact.",
+    "The six standards are atomized in the particle accelerator."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "The record is not covers but reimaginings of Monk's tunes, using his songbook as a jumping-off point.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "amn-2026-playmonk",
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "Ultimately, أحمد [Ahmed] takes the music of Monk and turns it into the music of أحمد [Ahmed].",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:mike"
+    },
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "They share titles with Monk’s works, but are – generously – reimaginings of Monk’s tunes.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:mike"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "On Play Monk, Monk’s songbook presents a jumping-off point for further experimentation with the unknown, an approach both syncretic and forward-looking.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "The reviewer finds that on Play Monk Monk's songbook is a jumping-off point for further experimentation with the unknown, an approach both syncretic and forward-looking.",
+    "The reviewer says the group takes the music of Monk and turns it into its own music.",
+    "The reviewer says the record's 135 minutes across two CDs are not covers but reimaginings of Monk's tunes."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "The record is the foursome's first departure from Abdul-Malik's repertoire.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "dayan-2026-playmonk",
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "This outing marks the foursome's first departure from Abdul-Malik's repertoire.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:john sharpe"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Until now, they’ve exclusively performed compositions by Ahmed Abdul-Malik",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "Until this record the group had exclusively performed compositions by Ahmed Abdul-Malik."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "The reviewer describes intense interplay between Seymour Wright's saxophone and Pat Thomas's piano.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "amn-2026-playmonk",
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "Pianist Pat Thomas hammers the keys in evolving patterns, while alto saxophonist Seymour Wright produces pointillistic note patterns and outright wails.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:mike"
+    },
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "There is an insistent intensity as Wright’s notes pick and prod at Thomas’ skewed clusters, Grip’s free walking lines, and Gerbal’s churning free rhythms.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [
+    "Pat Thomas hammers the keys in evolving patterns while Seymour Wright produces pointillistic note patterns and outright wails.",
+    "The reviewer finds an insistent intensity as Wright's notes pick and prod at Thomas's skewed clusters, Grip's free walking lines, and Gerbal's churning free rhythms."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "The reviewer finds Ahmed's reworking of Monk's charts exceptional in its mastery and adventurousness.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "rosenstein-2026-playmonk",
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "While others have dedicated themselves to the reinterpretation of the music of Thelonious Monk, أحمد [Ahmed]’s Play Monk is distinctive in its mastery, fully absorbing his music into the collective rigor and artistry of this singular ensemble.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    },
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Few contemporary bands dismantle Thelonious Monk's charts with either the conviction or the discipline displayed by حمد [Ahmed] on Play Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    },
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Ahmed ventures farther than most, and returns with something that eschews repertory for uncompromising discovery.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [
+    "The reviewer finds Play Monk distinctive in its mastery, fully absorbing Monk's music into the collective rigor and artistry of this singular ensemble.",
+    "The reviewer finds few contemporary bands dismantle Monk's charts with the conviction or discipline that Ahmed display on Play Monk.",
+    "The reviewer says Ahmed venture farther than most and return with something that eschews repertory for uncompromising discovery."
+   ],
+   "id": "c18"
+  },
+  {
+   "text": "The reviewer finds Wright at his most surrealistic on the record, his saxophone providing a steady drip of plunky textures.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "dayan-2026-playmonk",
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Wright's foghorn blurts, rattling plosives and purposefully harsh tone forge a similarly treacherous path.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "In this performance he’s at his most surrealistic, with his saxophone providing a steady drip of plunky textures.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "The reviewer describes Wright's foghorn blurts, rattling plosives and purposefully harsh tone as forging a similarly treacherous path."
+   ],
+   "id": "c19"
+  },
+  {
+   "text": "The reviewer or listener finds the record exciting or exhilarating.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "amn-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "This is an especially exciting interpretation of some of his work, a fiery but tuneful free jazz homage.",
+     "pages": "",
+     "speaker": "Robert Castle",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "The result is exhilarating.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:mike"
+    }
+   ],
+   "said_as": [
+    "A listener finds it an especially exciting interpretation of some of Monk's work, a fiery but tuneful free jazz homage.",
+    "The reviewer calls the result exhilarating."
+   ],
+   "id": "c20"
+  },
+  {
+   "text": "Wright's stabbing alto picks apart the melody and the four launch off on a circuitous inquiry, dismantling Monk's tune into its constituent fragments and then reassembling them with constructivist abstraction.",
+   "about": "moment",
+   "track": "bye-ya-epistrophy",
+   "moment": "the opening",
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "dayan-2026-playmonk",
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "Wright’s stabbing alto picks apart the melody and the four launch off on a circuitous inquiry, dismantling Monk’s tune into its constituent fragments and then reassembling them with constructivist abstraction.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "he stops, stutters, and stammers his way through the tune, sounding like longtime Monk sideman Charlie Rouse filtered through a Burroughsian cut-up technique",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "The reviewer hears Wright stop, stutter and stammer his way through the tune, sounding like Charlie Rouse filtered through a Burroughsian cut-up technique."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "Evidence is driven by unrelenting piano, bass, and drums, with Wright's alto splintering the theme.",
+   "about": "track",
+   "track": "evidence",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "rosenstein-2026-playmonk",
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "\"Evidence\" unfurls from an unrelenting piano riff and rumbling bass and drums, before Wright splinters the theme.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    },
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "takes Monk’s stop-start theme and explodes it with relentless, spiraled piano phrases and the hurtling momentum of bass and drums driving Wright’s coruscating alto which prods and jabs with spiky dexterity.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [
+    "\"Evidence\" unfurls from an unrelenting piano riff and rumbling bass and drums before Wright splinters the theme.",
+    "Evidence takes Monk's stop-start theme and explodes it with relentless, spiraled piano phrases and the hurtling momentum of bass and drums driving Wright's coruscating alto which prods and jabs with spiky dexterity."
+   ],
+   "id": "c22"
+  },
+  {
+   "text": "On Friday Thirteenth, Thomas repeats the main theme/first phrase.",
+   "about": "track",
+   "track": "friday-thirteenth",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "dayan-2026-playmonk",
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Their take on “Friday the 13th” zeroes in on the serpentine nature of the melody, and Thomas’ repetition of the main theme is almost maddeningly hypnotic.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "Thomas insistently repeats the first phrase of the tune against Grip’s growling arco inversions.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [
+    "On \"Friday Thirteenth\" the group zeroes in on the serpentine nature of the melody, and Thomas's repetition of the main theme is almost maddeningly hypnotic.",
+    "On Friday Thirteenth, Thomas insistently repeats the first phrase of the tune against Grip's growling arco inversions."
+   ],
+   "id": "c23"
+  },
+  {
+   "text": "A listener calls it outstanding and says the Organic Soul Machine Monks-up Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "The Organic Soul Machine Monks-up Monk. Outstanding!",
+     "pages": "",
+     "speaker": "arcana",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Fielding Hope writes that أحمد [Ahmed] make music that sounds like it could float on forever.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "In flight from the numerical bind, أحمد [Ahmed] make music that sounds like it could float on forever.",
+     "pages": "",
+     "speaker": "Fielding Hope",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "Inside photographs of أحمد [Ahmed] are by Stefan Lacandler.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Inside photographs of حمد [Ahmed] by Stefan Lacandler.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "Into the fissures of Monk's form, the group pours its own play, colliding and dancing with Duke Ellington, Cecil Taylor, Caribbean diasporic music, European improvisation and Jah Shaka.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Into the fissures of Monk’s form, أحمد [Ahmed] pour their own play - colliding and dancing with Duke Ellington, Cecil Taylor, Caribbean diasporic music, European improvisation and Jah Shaka in their pursuit of future music.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "Most pieces emerge from some element of the tune.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Instead of full theme expositions, Ahmed subtly modulates every component—timbre, pitch and meter.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    },
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Most pieces emerge from some element of the tune.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [
+    "Instead of full theme expositions, Ahmed subtly modulate every component of timbre, pitch and meter."
+   ],
+   "id": "c28"
+  },
+  {
+   "text": "Play Monk arrives in a gatefold, reverse board 2CD designed by Maja Larrson.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Play Monk arrives in a gatefold, reverse board 2CD designed by Maja Larrson.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  },
+  {
+   "text": "The album was recorded and mixed by Benedic Lamdin on March 1 and 2, 2025 at Fish Factory Studios, London, mastered by Andreas LUPO Lubich, and produced by Seymour Wright/OTOROKU.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Recorded and mixed by Benedic Lamdin on Saturday 1st and Sunday 2nd March, 2025 at Fish Factory Studios, London. Mastered by Andreas LUPO Lubich. Produced by Seymour Wright/OTOROKU.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "The double CD veers between primal throb and cerebral cool.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "This double CD veers between primal throb and cerebral cool.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [],
+   "id": "c31"
+  },
+  {
+   "text": "The group had incorporated Monk tunes into live sets, but Play Monk is the first time they focused on his tunes on a recording.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "أحمد [Ahmed] has incorporated Monk tunes into their live sets but this is the first time they have focused on his tunes on a recording.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c32"
+  },
+  {
+   "text": "The melodic, harmonic, rhythmic and spatial gestures of each piece become complex vernacular forms, creating a dialogue in time and a shifting lens through which to view the present.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "The melodic, harmonic, rhythmic and spatial gestures of each piece become complex vernacular forms, creating a dialogue in time and a (red)shifting lens through which to view our material present.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "The record is played by Pat Thomas on piano, Seymour Wright on alto sax, Joel Grip on double bass and Antonin Gerbal on drums.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "martinotti-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "martinotti-2026-playmonk",
+     "quote": "Pat Thomas (piano), Seymour Wright (alto sax), Joel Grip (double bass), and Antonin Gerbal (drums)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ferruccio martinotti"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "The reviewer calls the record for the most part a remarkable feat of sustained focus, unbounded energy and spontaneous (re)composition.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "for the most part this is a remarkable feat of sustained focus, unbounded energy and spontaneous (re)composition",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [],
+   "id": "c35"
+  },
+  {
+   "text": "The reviewer finds Monk's asymmetrical melodies and abrupt rhythmic displacements lend themselves unusually well to Ahmed's method of incremental transformation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "Monk's asymmetrical melodies and abrupt rhythmic displacements lend themselves unusually well to Ahmed's method of incremental transformation.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  },
+  {
+   "text": "The reviewer finds that because the pieces are so well known, the group's teasing apart and restructuring of the underlying thematic kernels are more readily evident.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "Because the pieces covered are so well known, their teasing apart and restructuring of the underlying thematic kernels are more readily evident.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    },
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "These extended explorations allow the group to excavate the forms with a focused patience, zeroing in on and elucidating microscopic details, extricating them into the fundamental elements of penetrating improvisations.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [
+    "The reviewer finds the extended explorations allow the group to excavate the forms with focused patience, elucidating microscopic details into the fundamental elements of penetrating improvisations."
+   ],
+   "id": "c37"
+  },
+  {
+   "text": "The reviewer finds that while the quartet has not altered its strategies in switching source material, there is a significant shift in how one listens to this music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "While Thomas, Wright, Grip, and Gerbal have not altered their strategies in the switch of source material, there is one significant shift in the way one listens to this music.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c38"
+  },
+  {
+   "text": "The reviewer places Thomas's staccato delivery, fondness for dissonance and percussive attack in a lineage that includes Duke Ellington, Cecil Taylor and Mal Waldron.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "His staccato delivery, fondness for dissonance and percussive attack situate him firmly within a lineage that also takes in Duke Ellington, Cecil Taylor and Mal Waldron",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "The reviewer recommends Play Monk to fans of the group or anyone who appreciates structured jazz improv that is largely relentless.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "amn-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "Play Monk comes highly recommended to fans of أحمد [Ahmed], or anyone who appreciates structured jazz improv that is largely relentless.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:mike"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "Pat Thomas performs the Monk standard \"Bye-Ya\" with a delicate approach while Joel Grip plays a standard shuffle on his upright bass.",
+   "about": "moment",
+   "track": "bye-ya-epistrophy",
+   "moment": "the opening",
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Pianist Pat Thomas performs the Thelonious Monk standard “Bye-Ya” with a delicate approach, as Joel Grip plays a standard shuffle on his upright bass.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [],
+   "id": "c41"
+  },
+  {
+   "text": "Shards of Epistrophy are introduced into the mix by Grip and Thomas, slowly accruing with multifaceted erudition.",
+   "about": "track",
+   "track": "bye-ya-epistrophy",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "Shards of “Epistrophy” are introduced into the mix by Grip and Thomas, slowly accruing with multifaceted erudition.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c42"
+  },
+  {
+   "text": "The first phrases of the opening Bye-Ya / Epistrophy provide a glimpse of what is to come.",
+   "about": "moment",
+   "track": "bye-ya-epistrophy",
+   "moment": "the opening",
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "The first phrases of the opening “Bye-ya / Epistrophy” provide a glimpse of what is to come.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c43"
+  },
+  {
+   "text": "The reviewer hears occasional passages of treading water during the two-hour-plus program, such as in the transition from \"Bye-Ya\" to the first version of \"Epistrophy\".",
+   "about": "moment",
+   "track": "bye-ya-epistrophy",
+   "moment": "the transition from \"Bye-Ya\" to the first version of \"Epistrophy\"",
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "occasional passages of treading water unfold during the two-hour-plus program, like in the transition from \"Bye-Ya\" to the first version of \"Epistrophy\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [],
+   "id": "c44"
+  },
+  {
+   "text": "Wright's tone grows drawn-out and guttural, Thomas's lyrical touch gives way to percussive attack, the rhythm section picks up speed and the group hits a fever pitch.",
+   "about": "track",
+   "track": "bye-ya-epistrophy",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "As his tone grows more drawn-out and guttural, and Thomas’ lyrical touch gives way to percussive attack, the rhythm section ups the ante, picking up speed like a gathering tornado. Gradually and without warning, the group hits a fever pitch.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [],
+   "id": "c45"
+  },
+  {
+   "text": "A seven-minute scorching, stuttering run through Epistrophy serves as an interlude to an abstracted, cascading reading of Evidence.",
+   "about": "track",
+   "track": "epistrophy",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "A seven-minute scorching, stuttering run through “Epistrophy” serves as an interlude to an abstracted, cascading reading of “Evidence”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c46"
+  },
+  {
+   "text": "The reviewer finds the second version of \"Epistrophy\" dense and compressed, as if walking in halfway through an argument already going on.",
+   "about": "track",
+   "track": "epistrophy",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "sharpe-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "sharpe-2026-playmonk",
+     "quote": "the second version of \"Epistrophy\" is dense and compressed, as if walking in halfway through an argument that's been going on for some time",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john sharpe"
+    }
+   ],
+   "said_as": [],
+   "id": "c47"
+  },
+  {
+   "text": "A listener says Evidence kicks hard, like a giraffe.",
+   "about": "track",
+   "track": "evidence",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Evidence kicks hard, like a giraffe.",
+     "pages": "",
+     "speaker": "arcana",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c48"
+  },
+  {
+   "text": "The reviewer finds the 30-minute improvisation an engulfing exemplification of unflagging invention.",
+   "about": "track",
+   "track": "evidence",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "The 30-minute improvisation is an engulfing exemplification of unflagging invention.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c49"
+  },
+  {
+   "text": "Wright's keypad pops and Gerbal's open percussion build momentum and Wright unleashes spattered honks that open into a collective four-part splintering of the theme.",
+   "about": "track",
+   "track": "friday-thirteenth",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "Wright’s keypad pops and Gerbal’s open percussion build momentum and Wright unleashes spattered honks that open into a collective four-part splintering of the theme",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c50"
+  },
+  {
+   "text": "Oska T, structured around an obsessively cyclical riff, is a fitting conclusion to the release.",
+   "about": "track",
+   "track": "oska-t",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "Monk’s “Oska T.,” structured around an obsessively cyclical riff, is a fitting conclusion to the release.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c51"
+  },
+  {
+   "text": "The four players adroitly weave their lines in and out of the collective undercurrent with indefatigable ingenuity.",
+   "about": "track",
+   "track": "oska-t",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "The four players adroitly weave their lines in and out of the collective undercurrent with indefatigable ingenuity.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c52"
+  },
+  {
+   "text": "The quartet slows things down to a free shuffle with bass and alto arcing over the mutable pulse of piano and drums.",
+   "about": "track",
+   "track": "oska-t",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "rosenstein-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "rosenstein-2026-playmonk",
+     "quote": "The quartet slows things down to a free shuffle with bass and alto arcing over the mutable pulse of piano and drums.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael rosenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c53"
+  },
+  {
+   "text": "The reviewer likens the group's reimagining of \"Round Midnight\" to the deepest inversion of the modal vamping Coltrane and his quartet pioneered on \"My Favorite Things.\"",
+   "about": "track",
+   "track": "round-midnight",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Their reimagining of the standard feels like the deepest inversion of the modal vamping Coltrane and his quartet pioneered on “My Favorite Things,” pushing so deep inward collectively that it feels as though the music is condensed into pure dark matter.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [],
+   "id": "c54"
+  }
+ ],
+ "stats": {
+  "passages": 17,
+  "passage_words": 24378,
+  "sources_read": 16,
+  "claims_read": 90,
+  "claims_kept": 89,
+  "dropped": {
+   "a name or number from outside the passage": 1
+  },
+  "claims": 54,
+  "repeated": 23,
+  "sources_used": 7,
+  "failed": []
+ }
+}

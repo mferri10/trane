@@ -7,12 +7,12 @@ The legacy texts in `content/` keep the rules of `docs/annotation-guide.md`.
 ## The rules
 
 1. **The essay has at most 500 words.** It says what makes the record stand out: in sound, in culture, in society or in history.
-2. **What matters is what independent sources repeat.** The pack counts it. A fact that one source states once is a detail. A first matters: the first record of a player with a band. A third does not.
-3. **The writer may narrate, paraphrase and infer.** No sentence carries its own citation. The sources stand at the foot of the text: only those the text draws on, as author and year.
+2. **What matters is what independent sources repeat.** The pack counts it. A fact that one source states once is a detail. A first matters: the first record of a player with a band. A third does not. Every source repeats the discography (a date, a studio, a line-up, a label): such a fact is heavy and is still not what makes a record stand out. A text states it once, in passing, and never opens with it.
+3. **The writer may narrate, paraphrase and infer.** No sentence carries its own citation. The sources stand at the foot of the text, as author and year: only the sources whose words the writer saw under the claims the text used, and the sources of the words it lifted.
 4. **The language is dry.** Short declarative sentences, one idea each. No praise, no rhetoric, no figure of speech, no filler. A judgement is the judgement of the people who made it, never the writer's.
 5. **A critic's sentence is lifted only when it is good.** It is always verbatim, it stands in quotation marks, and the sentence names the speaker. An essay lifts two at most; a featured track and the notes of a track lift one.
 6. **The writer sees only the pack.** Code then checks every name, date and number of the text against the pack. One miss fails the text.
-7. **The featured track gets the most text, and not a flood:** 200 words at most. It is the track with the most independent sources.
+7. **The featured track gets the most text, and not a flood:** 200 words at most. It is the track with the most independent sources. The essay is about the record: it may say in one sentence why writers single the featured track out, and it does not describe what happens in it. The notes of the featured track are written after its text and do not say it again.
 8. **A note exists for one of two reasons.** A source speaks about that passage, or a measured value there is an outlier in the library. A note that only repeats the lanes is not written. A track has three notes at most, of 60 words at most. Most tracks have fewer. Many have none.
 9. **A hearing model's statement about the sound may enter a note.** Its statement about history or critics may not.
 10. **No teleology.** Charter rule 10 holds: no "led to", no "paved the way", no "finally", unless a quote of the pack says it.
@@ -46,7 +46,7 @@ uv run python -m trane.v2.write <pack.json> --out <texts.json> [--model M] [--ef
 ```
 
 - The model is a setting. The default is `openai/gpt-6.3-astra` at low reasoning effort.
-- The essay call sees the facts, the record claims (the 140 heaviest) and the track claims of weight 2 or more. A track call sees the facts and the claims of that track.
+- The essay call sees the facts, the record claims (the 140 heaviest) and the track claims of weight 2 or more. A track call sees the facts and the claims of that track. The notes call of the featured track also sees the text of that track.
 - Under each claim stand two quotes at most, from different sources, a liftable one first, with the author, the year, the kind and the stance of the source.
 - The rules above are the system prompt (`write.RULES`). Each kind of text adds its task (`write.KINDS`).
 - **The batch form.** A bulk run sends the same calls to `POST /api/v1/batches` at half the price (`write.batch_submit`, `batch_get`, `batch_replies`). The requests go inline in one JSON body with the plain model id; the answer comes within 24 hours. The id `openai/gpt-6.3-astra:batch` names the price row only: the chat endpoint refuses it. Proved with one request on 2026-12-15: accepted, done in under 30 minutes, billed 0.00032 USD against 0.00064 for the same call on the chat endpoint. Each result row carries its tokens (`response.body.usage`); the USD stands once, on the batch (`usage.cost`).
@@ -76,4 +76,49 @@ Limits of the check. It tests words, not statements: a false sentence made only 
 
 ## The bench
 
-`bench/writing/` holds the three records of the bench, the packs, each round of texts with the prompts that wrote it, and the ledger. `bench/README.md` gives the commands.
+`bench/writing/` holds the three records of the bench, the packs, each round of texts with the prompts that wrote it, and the ledger. `bench/README.md` gives the commands. Marco judges by reading: each round has one page per record, the new texts beside the present ones.
+
+The records: *Meditations* (heavy literature: 27 linked sources, 12 of them books), *Out to Lunch!* (medium: 16, mostly short texts) and *Play Monk* (thin: 9 reviews and interviews, no book).
+
+### What round 1 measured (2026-12-15)
+
+Reader `deepseek/deepseek-v4.1-flash`, writer `openai/gpt-6.3-astra` at low effort, through OpenRouter at the plain price. One clean build per pack, one writing per text; second calls after a failed check are in.
+
+| Record | Passages read | Reading: tokens in / out | Reading USD | Writing: tokens in / out | Writing USD | Record USD | Words written (present) | Notes (present) |
+|---|---|---|---|---|---|---|---|---|
+| Meditations | 244 (106,162 words, 94 sources) | 204,205 / 306,346 | 0.20 | 25,926 / 1,332 | 0.23 | 0.42 | 758 (2,583) | 9 (39) |
+| Out to Lunch! | 182 (94,900 words, 66 sources) | 192,562 / 433,046 | 0.21 | 53,458 / 2,332 | 0.52 | 0.74 | 943 (2,793) | 14 (51) |
+| Play Monk | 17 (24,378 words, 16 sources) | 46,782 / 94,137 | 0.06 | 21,270 / 1,392 | 0.22 | 0.28 | 552 (3,582) | 8 (62) |
+
+- **One record costs 0.28 to 0.74 USD: 0.48 on average.** The estimate before the bench was 77,000 tokens in and 8,000 out per record. The writing alone takes 21,000 to 53,000 tokens in and 1,300 to 2,300 out. The reading takes far more tokens (148,000 in and 278,000 out on average) and costs less, because the reader is cheap.
+- **Astra spends no hidden reasoning at low effort:** 0 reasoning tokens in every writing call. The cheap reader spends most of its output on reasoning (84% of its output tokens), at 0.48 USD per million.
+- **The batch form halves the writing:** about 0.16 USD per record in place of 0.32. A hundred records then cost about 32 USD, 48 at the plain price.
+- **The check passed 24 of 27 first calls.** The three second calls all followed a false miss of the style check ("in short bursts" read as the filler "in short"), since corrected. No text failed twice. No name, date or number from outside a pack reached a text.
+- **The writing is fast:** one record in 8 to 15 seconds, its calls in parallel. The cheap reader takes 3 to 15 minutes per record.
+
+### The readers
+
+Both readers of the brief read the same passages. Three cheaper or mid-price models read *Play Monk* too.
+
+| Record | Reader | Claims kept | Dropped by code | Points after grouping | Repeated by independent sources | On a track | On a moment | USD |
+|---|---|---|---|---|---|---|---|---|
+| Out to Lunch! | flash | 604 | 67 | 303 | 82 | 138 | 57 | 0.21 |
+| Out to Lunch! | astra | 1,089 | 45 | 662 | 162 | 332 | 189 | 6.38 |
+| Play Monk | flash | 89 | 1 | 54 | 23 | 19 | 6 | 0.06 |
+| Play Monk | astra | 149 | 1 | 111 | 24 | 44 | 25 | 1.05 |
+| Play Monk | `openai/gpt-6-luna` | 79 | 0 | 54 | 14 | 21 | 1 | 0.01 |
+| Play Monk | `openai/gpt-6.1-terra` | 67 | 1 | 50 | 10 | 20 | 8 | 0.10 |
+| Play Monk | `anthropic/claude-haiku-5.5` | 36 | 1 | 21 | 9 | 9 | 2 | 0.01 |
+| Meditations | flash | 264 | 61 | 168 | 33 | 39 | 2 | 0.20 |
+
+- **Astra finds about twice the claims, and three to four times the claims about a moment of a track.** It costs 17 to 30 times more: the cost is its output, one claim after the other, not the passages it reads.
+- **Astra was not run on Meditations.** It would have cost about 6 USD of the 15 USD budget.
+- **The cheap reader is the best of the cheap ones** by claims kept. It is slow, and it changes a quote now and then: code drops those claims (10% on the two large records).
+- **What the dearer reader buys shows in the notes, not in the essay.** The essays of the two packs say the same things. The round `1-astra` holds the texts of *Out to Lunch!* and *Play Monk* written from Astra's packs, to read beside round 1.
+- A reading of the hundred records with Astra costs about 300 USD at the batch price, by the two records measured. With the cheap reader it costs about 16 USD.
+
+### Limits found
+
+- **A note has a place in words, not in seconds.** `where` is the source's own term ("Tyner's solo", "the opening"), and a time only when the source prints one. The step that maps a place to a time is not built: it needs the measured sections of `trane-a87`.
+- **The essay of one pack changes from one writing to the next.** The same pack gave an essay with and without "Ali's first recording with Coltrane" until the rules said to state every first.
+- **The cheap reader finds few moments on a record whose literature sits in books** (2 on *Meditations*): its notes there lean on one source, Liebman's analysis.

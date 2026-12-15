@@ -28,7 +28,7 @@ from trane.ask import model
 from trane.v2 import ledger as ledger_mod
 from trane.v2 import textcheck
 
-VERSION = "write-2"
+VERSION = "write-3"
 WRITER = "openai/gpt-6.3-astra"
 LIMITS = {"essay": 500, "featured": 200, "note": 60}
 MAX_NOTES = 3            # notes of one track
@@ -49,7 +49,9 @@ You write from the pack only. No name, date, number, title or judgement enters t
 checks every name, every date and every number of your text against the pack, and rejects the text on one miss.
 
 What matters is what independent sources repeat. A claim of weight 1 is a detail: use it only when it explains a \
-heavier claim, or when the text is about that exact passage of the music.
+heavier claim, or when the text is about that exact passage of the music. The weight counts repetition, and every \
+source repeats the discography: a date, a studio, a line-up, a label. Such a fact is not what makes a record stand \
+out, however heavy it is. State it once, in passing, where the text needs it.
 
 How to write:
 - Dry, plain prose. Short declarative sentences. One idea per sentence. Past tense for what happened, present tense \
@@ -67,8 +69,8 @@ the foot.
 - A verbatim quote: only from a quote marked LIFT, copied exactly (a whole sentence, or one unbroken part of it), \
 inside “ ” marks, with the speaker named in the sentence in plain words. Lift only where the sentence says it \
 better than a paraphrase can. Never put words of your own inside “ ” marks. A track title stands in “ ” marks too.
-- No opening flourish and no closing summary. Start with the heaviest fact. Stop when the facts stop. A short text \
-from a thin pack is right; padding is wrong.
+- No opening flourish and no closing summary. Start with the heaviest claim about what the record is or does, not \
+with a date or a place. Stop when the facts stop. A short text from a thin pack is right; padding is wrong.
 - Plain paragraphs. No list, no heading, no bold.
 - Where the sources disagree, say that they disagree."""
 
@@ -135,7 +137,10 @@ def _claim_lines(c: dict, pack: dict) -> str:
 
 
 def short_name(sid: str, src: dict) -> str:
-    """Author and year. A stored text with no bibliographic record has only its id: "porter-2023-lovesupreme7" -> "Porter 2023"."""
+    """Author and year, the author in full: a surname alone turns "Blue Note Records" into "Records".
+    A stored text with no bibliographic record has only its id: "porter-2023-lovesupreme7" -> "Porter 2023"."""
+    if src.get("author"):
+        return f"{re.sub(r'\s*\(.*?\)', '', src['author']).strip()} {src.get('year') or 'n.d.'}"
     if src.get("short") and src["short"] != sid:
         return src["short"]
     m = re.match(r"([a-z]+)-(\d{4}|nd)-", sid)

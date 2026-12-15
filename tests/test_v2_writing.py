@@ -180,6 +180,11 @@ def test_style_and_citations_fail():
     assert textcheck.check("Critic wrote: “It is a masterpiece of restraint, and the drums take the piano's place.”", p)["ok"]
 
 
+def test_style_words_in_their_plain_sense_pass():
+    assert problems("Drummer plays in short bursts. Little changes after that. The cymbal resonates.") == []
+    assert [w for _, w in problems("In short, Tester plays alone.")] == ["filler: “In short,”"]
+
+
 def test_the_word_limit_and_a_title_with_a_mark():
     assert problems("Tester plays. " * 30, limit=20)[0] == ("limit", "60 words; the limit is 20")
     p = a_pack()
@@ -207,7 +212,7 @@ def test_a_failed_text_gets_one_more_call(tmp_path):
     assert out["ok"] and out["attempts"] == 2 and out["text"] == GOOD and out["used"] == ["c1"]         # c9 is no claim of the pack
     assert [p["kind"] for p in out["first_problems"]] == ["name", "name", "style"]
     assert "Miles" in seen[1]["messages"][-1]["content"] and seen[1]["messages"][-2]["role"] == "assistant"
-    assert [s["short"] for s in out["foot"]] == ["Critic 1961", "Writer 1990"]                          # the sources whose words it saw
+    assert [s["short"] for s in out["foot"]] == ["Carl Critic 1961", "Wendy Writer 1990"]                          # the sources whose words it saw
     assert write.short_name("porter-2023-lovesupreme7", {"short": "porter-2023-lovesupreme7"}) == "Porter 2023"
     assert "has a text of its own" in seen[0]["messages"][1]["content"]                                 # the essay leaves the featured track alone
     rows = ledger.rows(book)

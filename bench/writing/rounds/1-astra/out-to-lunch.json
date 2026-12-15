@@ -1,0 +1,838 @@
+{
+ "version": "write-3",
+ "record": "out-to-lunch",
+ "writer": "openai/gpt-6.3-astra",
+ "effort": "low",
+ "pack_version": "pack-1",
+ "reader": "openai/gpt-6.3-astra",
+ "limits": {
+  "essay": 500,
+  "featured": 200,
+  "note": 60
+ },
+ "max_notes": 3,
+ "written_at": "2026-12-15T16:17:37+00:00",
+ "essay": {
+  "kind": "essay",
+  "track": null,
+  "ok": true,
+  "attempts": 1,
+  "first_problems": [],
+  "text": "Many critics regard Out to Lunch! as Eric Dolphy’s foremost achievement. They disagree about how much of bop they hear in it. Some hear bop alongside the experiments of the jazz avant-garde. John Litweiler heard a complete break with bop and hard bop. Ted Gioia heard a reluctance to give up traditional forms, especially in Dolphy’s writing.\n\nDolphy wrote all five pieces. He gave each a definite structure and left the musicians considerable freedom to improvise. He considered everyone on the session a leader. Several writers hear the musicians developing their solos from the written melodies. For some parts Dolphy wrote out scales the players could use when improvising.\n\nMuch of that freedom concerns who keeps time. The pulse can fluctuate as a piece goes on. Different rhythms overlap. Dolphy drew a distinction between keeping time and playing the pulse, which was how he described the work of Tony Williams. The drummer was 18 when they made the record.\n\nBobby Hutcherson’s vibraphone takes the usual place of the piano alongside Williams and bassist Richard Davis. Dolphy explained his preference: “Bobby's vibes have a freer, more open sound than a piano.” All three respond to what Dolphy and trumpeter Freddie Hubbard play rather than maintain a steady beat behind them. Reviewers have noted how often Hutcherson places an accent where the soloist’s phrasing gives little reason to expect one. His accents can suggest a different pulse altogether.\n\nDolphy plays bass clarinet and flute on the first side. He reserves the alto saxophone for the second. His melodies make unusually wide jumps from low notes to high ones and back. Several writers hear a strong sense of melody even in passages where it becomes difficult to hear a key. The opening piece, “Hat and Beard”, was Dolphy’s tribute to Thelonious Monk.\n\nOut to Lunch! was Dolphy’s first and only album as a leader for Blue Note. He recorded it on February 25, 1964. It was his last studio recording as a leader. Blue Note released it later that year, after his death.",
+  "words": 340,
+  "used": [
+   "c4",
+   "c7",
+   "c12",
+   "c89",
+   "c11",
+   "c17",
+   "c27",
+   "c43",
+   "c112",
+   "c86",
+   "c29",
+   "c79",
+   "c41",
+   "c30",
+   "c60",
+   "c195",
+   "c3",
+   "c57",
+   "c59",
+   "c94",
+   "c18",
+   "c42",
+   "c80",
+   "c19",
+   "c56",
+   "c62",
+   "c2",
+   "c5",
+   "c1",
+   "c21",
+   "c10",
+   "c52"
+  ],
+  "lifts": [
+   {
+    "quote": "Bobby's vibes have a freer, more open sound than a piano.",
+    "source": "wikipedia-nd-outtolunch",
+    "claim": "c195"
+   }
+  ],
+  "foot": [
+   {
+    "id": "npr-2001-outtolunch",
+    "short": "A. B. Spellman and Murray Horwitz 2001",
+    "cite": "A. B. Spellman and Murray Horwitz, “Eric Dolphy: 'Out to Lunch' (NPR Basic Jazz Record Library)”, *NPR*, 2001",
+    "url": "https://www.npr.org/2011/06/17/4555368/eric-dolphy-out-to-lunch"
+   },
+   {
+    "id": "artrock-2014-outtolunch",
+    "short": "Artrock 2014",
+    "cite": "artrock-2014-outtolunch",
+    "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html"
+   },
+   {
+    "id": "ratliff-2002-essential",
+    "short": "Ben Ratliff 2002",
+    "cite": "Ben Ratliff, *The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings*, 2002",
+    "url": ""
+   },
+   {
+    "id": "bertolt-2021-outtolunch",
+    "short": "Bertolt 2021",
+    "cite": "bertolt-2021-outtolunch",
+    "url": "https://bertoltmusicblog.wordpress.com/2021/07/10/out-to-lunch-with-eric-dolphy-an-imaginatively-advanced-improviser/"
+   },
+   {
+    "id": "bluenote-2013-outtolunch",
+    "short": "Blue Note Records 2013",
+    "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+    "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/"
+   },
+   {
+    "id": "blumenthal-2000-oxford",
+    "short": "Bob Blumenthal 2000",
+    "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+    "url": ""
+   },
+   {
+    "id": "dipiero-2022-contingent",
+    "short": "Dan DiPiero 2022",
+    "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+    "url": "https://hdl.handle.net/2144/51510"
+   },
+   {
+    "id": "discogs-1964-outtolunch",
+    "short": "Discogs 1964",
+    "cite": "Discogs, “Eric Dolphy – Out To Lunch! (Blue Note BLP 4163, mono, 1964)”, *Discogs*, 1964",
+    "url": "https://www.discogs.com/release/662848-Eric-Dolphy-Out-To-Lunch"
+   },
+   {
+    "id": "furious-nd-dolphybook",
+    "short": "Furious n.d.",
+    "cite": "furious-nd-dolphybook",
+    "url": "https://www.furious.com/perfect/ericdolphybook.html"
+   },
+   {
+    "id": "litweiler-1984-freedom",
+    "short": "John Litweiler 1984",
+    "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+    "url": ""
+   },
+   {
+    "id": "swenson-1999-rolling",
+    "short": "John Swenson 1999",
+    "cite": "John Swenson (ed.), *The Rolling Stone Jazz & Blues Album Guide*, 1999",
+    "url": ""
+   },
+   {
+    "id": "grasse-2024-revolutionary",
+    "short": "Jonathon Grasse 2024",
+    "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+    "url": ""
+   },
+   {
+    "id": "gabbard-2016-mingus",
+    "short": "Krin Gabbard 2016",
+    "cite": "Krin Gabbard, *Better Git It in Your Soul: An Interpretive Biography of Charles Mingus*, 2016",
+    "url": "https://dokumen.pub/better-git-it-in-your-soul-an-interpretive-biography-of-charles-mingus-0520260376-9780520260375.html"
+   },
+   {
+    "id": "hannaford-2025-synthetic",
+    "short": "Marc E. Hannaford 2025",
+    "cite": "Marc E. Hannaford, “Eric Dolphy's and Yusef Lateef's Synthetic Formations”, *Music Theory Online 31.2*, 2025",
+    "url": "https://www.mtosmt.org/issues/mto.25.31.2/mto.25.31.2.hannaford.html"
+   },
+   {
+    "id": "cook-2005-dolphy",
+    "short": "Richard Cook 2005",
+    "cite": "Richard Cook, “Eric Dolphy”, *Richard Cook's Jazz Encyclopedia (2005), as reproduced on The Jazz Tome*, 2005",
+    "url": "https://thejazztome.info/glossary/hsj-eric-dolphy/"
+   },
+   {
+    "id": "allmusic-nd-outtolunch",
+    "short": "Steve Huey n.d.",
+    "cite": "Steve Huey, “Eric Dolphy: Out to Lunch! (review)”, *AllMusic*",
+    "url": "https://www.allmusic.com/album/out-to-lunch%21-mw0000241418"
+   },
+   {
+    "id": "gioia-2011-history",
+    "short": "Ted Gioia 2011",
+    "cite": "Ted Gioia, *The History of Jazz*, 2011",
+    "url": ""
+   },
+   {
+    "id": "cunniffe-nd-outtolunch",
+    "short": "Thomas Cunniffe n.d.",
+    "cite": "Thomas Cunniffe, “Eric Dolphy: Out To Lunch (Blue Note 84163/HD Tracks FLAC remaster)”, *Jazz History Online*",
+    "url": "https://jazzhistoryonline.com/eric-dolphy-out-to-lunch/"
+   },
+   {
+    "id": "tomsrecordclub-2025-outtolunch",
+    "short": "Tom 2025",
+    "cite": "Tom (Anime Sickos), “Record Club Vol. 9: Out to Lunch – Eric Dolphy (1964)”, *Tom's Record Club (Substack)*, 2025",
+    "url": "https://tomsrecordclub.substack.com/p/record-club-vol-9-out-to-lunch-eric"
+   },
+   {
+    "id": "simosko-1996-eric",
+    "short": "Vladimir Simosko and Barry Tepperman 1974",
+    "cite": "Vladimir Simosko and Barry Tepperman, *Eric Dolphy: A Musical Biography and Discography*, 1974",
+    "url": ""
+   },
+   {
+    "id": "sovetov-nd-dolphy",
+    "short": "Vladimir Sovetov, posts by Alan Saul and others n.d.",
+    "cite": "Vladimir Sovetov (ed.), posts by Alan Saul and others, “Eric Dolphy Memorial Barbecue: Notes and Comments”, *Weasels Ripped My Flesh (arf.ru)*",
+    "url": "https://www.arf.ru/Notes/Weasels/edol.html"
+   },
+   {
+    "id": "wikipedia-nd-outtolunch",
+    "short": "Wikipedia n.d.",
+    "cite": "Wikipedia, “Out to Lunch!”, *Wikipedia*",
+    "url": "https://en.wikipedia.org/wiki/Out_to_Lunch!"
+   }
+  ],
+  "problems": []
+ },
+ "featured": {
+  "kind": "featured",
+  "track": "hat-and-beard",
+  "ok": true,
+  "attempts": 1,
+  "first_problems": [],
+  "text": "“Hat and Beard” opens the album. Dolphy wrote it as a tribute to Thelonious Monk. The title refers to the beard and hat Monk often wore.\n\nThe piece begins with a sudden burst of sound. Dolphy counted the opening in 5/4 and the rest in 9/4 once the whole group came in. Todd Bishop disagreed about the opening. He counted in 9/4 from the start, with a few exceptions later in the piece.\n\nRichard Davis plays a descending line on bass. Dolphy joins him on bass clarinet, playing the same notes. Robin D. G. Kelley heard a resemblance to Monk’s “Friday the Thirteenth”. In both pieces, he wrote, the bass line sounds so forceful against the melody that it becomes the main theme.\n\nReviewers singled out the force of Dolphy’s entrance and the abandon of his bass clarinet playing. His solo begins at 1:26. Freddie Hubbard’s trumpet follows. After the horns fall silent, Bobby Hutcherson’s vibraphone and Tony Williams’s drums share a passage. The descending theme returns toward the end.",
+  "words": 170,
+  "used": [
+   "c2",
+   "c62",
+   "c139",
+   "c133",
+   "c35",
+   "c135",
+   "c491",
+   "c64",
+   "c34",
+   "c465",
+   "c137",
+   "c136",
+   "c456",
+   "c461",
+   "c134",
+   "c63"
+  ],
+  "lifts": [],
+  "foot": [
+   {
+    "id": "artrock-2014-outtolunch",
+    "short": "Artrock 2014",
+    "cite": "artrock-2014-outtolunch",
+    "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html"
+   },
+   {
+    "id": "bishop-2013-hatandbeard",
+    "short": "Bishop 2013",
+    "cite": "Todd Bishop, “Transcription: Tony Williams — Hat And Beard”, *Cruise Ship Drummer!*, 2013",
+    "url": "https://cruiseshipdrummer.com/2013/01/13/transcription-tony-williams-hat-and-beard/"
+   },
+   {
+    "id": "cunniffe-nd-outtolunch",
+    "short": "Cunniffe n.d.",
+    "cite": "Thomas Cunniffe, “Eric Dolphy: Out To Lunch (Blue Note 84163/HD Tracks FLAC remaster)”, *Jazz History Online*",
+    "url": "https://jazzhistoryonline.com/eric-dolphy-out-to-lunch/"
+   },
+   {
+    "id": "discogs-1964-outtolunch",
+    "short": "Discogs 1964",
+    "cite": "Discogs, “Eric Dolphy – Out To Lunch! (Blue Note BLP 4163, mono, 1964)”, *Discogs*, 1964",
+    "url": "https://www.discogs.com/release/662848-Eric-Dolphy-Out-To-Lunch"
+   },
+   {
+    "id": "ericdolphy-nd-music",
+    "short": "Ericdolphy n.d.",
+    "cite": "ericdolphy-nd-music",
+    "url": "https://ericdolphy.com/music.html"
+   },
+   {
+    "id": "furious-nd-dolphybook",
+    "short": "Furious n.d.",
+    "cite": "furious-nd-dolphybook",
+    "url": "https://www.furious.com/perfect/ericdolphybook.html"
+   },
+   {
+    "id": "allmusic-nd-outtolunch",
+    "short": "Huey n.d.",
+    "cite": "Steve Huey, “Eric Dolphy: Out to Lunch! (review)”, *AllMusic*",
+    "url": "https://www.allmusic.com/album/out-to-lunch%21-mw0000241418"
+   },
+   {
+    "id": "kelley-1999-bmrj",
+    "short": "Kelley 1999",
+    "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+    "url": "https://doi.org/10.2307/779339"
+   },
+   {
+    "id": "litweiler-1984-freedom",
+    "short": "Litweiler 1984",
+    "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+    "url": ""
+   },
+   {
+    "id": "cook-2008-penguin",
+    "short": "Morton 2008",
+    "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+    "url": ""
+   },
+   {
+    "id": "simosko-1996-eric",
+    "short": "Tepperman 1974",
+    "cite": "Vladimir Simosko and Barry Tepperman, *Eric Dolphy: A Musical Biography and Discography*, 1974",
+    "url": ""
+   },
+   {
+    "id": "tomsrecordclub-2025-outtolunch",
+    "short": "Tom 2025",
+    "cite": "Tom (Anime Sickos), “Record Club Vol. 9: Out to Lunch – Eric Dolphy (1964)”, *Tom's Record Club (Substack)*, 2025",
+    "url": "https://tomsrecordclub.substack.com/p/record-club-vol-9-out-to-lunch-eric"
+   },
+   {
+    "id": "wikipedia-nd-outtolunch",
+    "short": "Wikipedia n.d.",
+    "cite": "Wikipedia, “Out to Lunch!”, *Wikipedia*",
+    "url": "https://en.wikipedia.org/wiki/Out_to_Lunch!"
+   }
+  ],
+  "problems": []
+ },
+ "notes": {
+  "hat-and-beard": {
+   "kind": "notes",
+   "track": "hat-and-beard",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "The walking line grows quieter until only the vibraphone plays it. The band comes in with a short melodic phrase.",
+     "words": 20,
+     "used": [
+      "c494"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "litweiler-1984-freedom",
+       "short": "Litweiler 1984",
+       "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+       "url": ""
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "before Dolphy’s solo"
+    },
+    {
+     "text": "One reviewer heard the bass, drums and vibraphone play more closely together as Hubbard’s trumpet phrases speed up.",
+     "words": 18,
+     "used": [
+      "c498"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "furious-nd-dolphybook",
+       "short": "Furious n.d.",
+       "cite": "furious-nd-dolphybook",
+       "url": "https://www.furious.com/perfect/ericdolphybook.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "Hubbard’s solo"
+    },
+    {
+     "text": "Tony Williams changes the swing rhythm on drums. At the beginning he plays a long note followed by a short one. In the closing theme he gives the short note more time. Todd Bishop heard the change as deliberate.",
+     "words": 39,
+     "used": [
+      "c489",
+      "c500",
+      "c501"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "bishop-2013-hatandbeard",
+       "short": "Bishop 2013",
+       "cite": "Todd Bishop, “Transcription: Tony Williams — Hat And Beard”, *Cruise Ship Drummer!*, 2013",
+       "url": "https://cruiseshipdrummer.com/2013/01/13/transcription-tony-williams-hat-and-beard/"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the closing theme"
+    }
+   ],
+   "failed": []
+  },
+  "something-sweet-something-tender": {
+   "kind": "notes",
+   "track": "something-sweet-something-tender",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Eric Dolphy’s bass clarinet and Richard Davis’s bowed bass play in unison. Dolphy felt that these bars set the character of the whole piece.",
+     "words": 24,
+     "used": [
+      "c8",
+      "c71",
+      "c157"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "artrock-2014-outtolunch",
+       "short": "Artrock 2014",
+       "cite": "artrock-2014-outtolunch",
+       "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html"
+      },
+      {
+       "id": "ericdolphy-nd-music",
+       "short": "Ericdolphy n.d.",
+       "cite": "ericdolphy-nd-music",
+       "url": "https://ericdolphy.com/music.html"
+      },
+      {
+       "id": "furious-nd-dolphybook",
+       "short": "Furious n.d.",
+       "cite": "furious-nd-dolphybook",
+       "url": "https://www.furious.com/perfect/ericdolphybook.html"
+      },
+      {
+       "id": "cook-2008-penguin",
+       "short": "Morton 2008",
+       "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+       "url": ""
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening bars"
+    },
+    {
+     "text": "The rhythm section stays busy, but there’s little sense of a steady beat. Reviewers heard Dolphy playing at twice the pace of the preceding passage in parts of his solo.",
+     "words": 30,
+     "used": [
+      "c152",
+      "c156"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "harrison-1978-modern",
+       "short": "Harrison 1978",
+       "cite": "Max Harrison, *Modern Jazz: The Essential Records 1945–70*, 1978",
+       "url": ""
+      },
+      {
+       "id": "litweiler-1984-freedom",
+       "short": "Litweiler 1984",
+       "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+       "url": ""
+      },
+      {
+       "id": "simosko-1996-eric",
+       "short": "Tepperman 1974",
+       "cite": "Vladimir Simosko and Barry Tepperman, *Eric Dolphy: A Musical Biography and Discography*, 1974",
+       "url": ""
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "Dolphy’s solo"
+    },
+    {
+     "text": "Dolphy and Davis return to a written duet for bass clarinet and bowed bass. They close the piece by playing the theme together in a low register, in unison.",
+     "words": 29,
+     "used": [
+      "c150",
+      "c154"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "furious-nd-dolphybook",
+       "short": "Furious n.d.",
+       "cite": "furious-nd-dolphybook",
+       "url": "https://www.furious.com/perfect/ericdolphybook.html"
+      },
+      {
+       "id": "litweiler-1984-freedom",
+       "short": "Litweiler 1984",
+       "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+       "url": ""
+      },
+      {
+       "id": "simosko-1996-eric",
+       "short": "Tepperman 1974",
+       "cite": "Vladimir Simosko and Barry Tepperman, *Eric Dolphy: A Musical Biography and Discography*, 1974",
+       "url": ""
+      },
+      {
+       "id": "wikipedia-nd-outtolunch",
+       "short": "Wikipedia n.d.",
+       "cite": "Wikipedia, “Out to Lunch!”, *Wikipedia*",
+       "url": "https://en.wikipedia.org/wiki/Out_to_Lunch!"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "near the ending"
+    }
+   ],
+   "failed": []
+  },
+  "gazzelloni": {
+   "kind": "notes",
+   "track": "gazzelloni",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Dolphy’s flute and Bobby Hutcherson’s vibraphone play the fast, angular theme nearly in unison. The melody alternates wide leaps with a calmer passage. Freddie Hubbard accents the melody on the repeat. After about half a minute, the musicians begin to play independently.",
+     "words": 42,
+     "used": [
+      "c33",
+      "c128",
+      "c129",
+      "c432"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "artrock-2014-outtolunch",
+       "short": "Artrock 2014",
+       "cite": "artrock-2014-outtolunch",
+       "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html"
+      },
+      {
+       "id": "bertolt-2021-outtolunch",
+       "short": "Bertolt 2021",
+       "cite": "bertolt-2021-outtolunch",
+       "url": "https://bertoltmusicblog.wordpress.com/2021/07/10/out-to-lunch-with-eric-dolphy-an-imaginatively-advanced-improviser/"
+      },
+      {
+       "id": "furious-nd-dolphybook",
+       "short": "Furious n.d.",
+       "cite": "furious-nd-dolphybook",
+       "url": "https://www.furious.com/perfect/ericdolphybook.html"
+      },
+      {
+       "id": "grasse-2024-revolutionary",
+       "short": "Grasse 2024",
+       "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+       "url": ""
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the first 13 bars"
+    },
+    {
+     "text": "Dolphy holds a series of dissonant notes while Tony Williams breaks up the beat. After a brief pause, Dolphy resumes his flowing runs and the beat settles again.",
+     "words": 28,
+     "used": [
+      "c401"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "tomsrecordclub-2025-outtolunch",
+       "short": "Tom 2025",
+       "cite": "Tom (Anime Sickos), “Record Club Vol. 9: Out to Lunch – Eric Dolphy (1964)”, *Tom's Record Club (Substack)*, 2025",
+       "url": "https://tomsrecordclub.substack.com/p/record-club-vol-9-out-to-lunch-eric"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "at 2:20"
+    },
+    {
+     "text": "Dolphy sustains a long trill at the end of his flute solo. Hubbard begins his trumpet solo with a matching trill.",
+     "words": 21,
+     "used": [
+      "c396",
+      "c416"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "tomsrecordclub-2025-outtolunch",
+       "short": "Tom 2025",
+       "cite": "Tom (Anime Sickos), “Record Club Vol. 9: Out to Lunch – Eric Dolphy (1964)”, *Tom's Record Club (Substack)*, 2025",
+       "url": "https://tomsrecordclub.substack.com/p/record-club-vol-9-out-to-lunch-eric"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "2:48–2:58"
+    }
+   ],
+   "failed": []
+  },
+  "out-to-lunch": {
+   "kind": "notes",
+   "track": "out-to-lunch",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Tony Williams plays a march on the snare drum for four bars. He marks all four beats on the hi-hat. Eric Dolphy on alto saxophone and Freddie Hubbard on trumpet play the melody in unison.",
+     "words": 35,
+     "used": [
+      "c36",
+      "c15",
+      "c505"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "dipiero-2022-contingent",
+       "short": "DiPiero 2022",
+       "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+       "url": "https://hdl.handle.net/2144/51510"
+      },
+      {
+       "id": "allmusic-nd-outtolunch",
+       "short": "Huey n.d.",
+       "cite": "Steve Huey, “Eric Dolphy: Out to Lunch! (review)”, *AllMusic*",
+       "url": "https://www.allmusic.com/album/out-to-lunch%21-mw0000241418"
+      },
+      {
+       "id": "cook-2008-penguin",
+       "short": "Morton 2008",
+       "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+       "url": ""
+      },
+      {
+       "id": "bluenote-2013-outtolunch",
+       "short": "Records 2013",
+       "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+       "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening"
+    },
+    {
+     "text": "The rhythms behind Dolphy’s alto keep changing and overlapping. Dolphy said the musicians follow a common pulse even when the rhythm section breaks up the beat.",
+     "words": 26,
+     "used": [
+      "c67",
+      "c66"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "artrock-2014-outtolunch",
+       "short": "Artrock 2014",
+       "cite": "artrock-2014-outtolunch",
+       "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html"
+      },
+      {
+       "id": "cunniffe-nd-outtolunch",
+       "short": "Cunniffe n.d.",
+       "cite": "Thomas Cunniffe, “Eric Dolphy: Out To Lunch (Blue Note 84163/HD Tracks FLAC remaster)”, *Jazz History Online*",
+       "url": "https://jazzhistoryonline.com/eric-dolphy-out-to-lunch/"
+      },
+      {
+       "id": "furious-nd-dolphybook",
+       "short": "Furious n.d.",
+       "cite": "furious-nd-dolphybook",
+       "url": "https://www.furious.com/perfect/ericdolphybook.html"
+      },
+      {
+       "id": "simosko-1996-eric",
+       "short": "Tepperman 1974",
+       "cite": "Vladimir Simosko and Barry Tepperman, *Eric Dolphy: A Musical Biography and Discography*, 1974",
+       "url": ""
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "behind Dolphy’s alto"
+    },
+    {
+     "text": "After Richard Davis plays bass alone, Dolphy and Hubbard trade phrases with Williams. Davis keeps playing for a while. Dan DiPiero hears the musicians somewhere between taking turns and improvising together. Williams plays a drum solo before the melody returns.",
+     "words": 40,
+     "used": [
+      "c65",
+      "c140",
+      "c144",
+      "c149"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "cunniffe-nd-outtolunch",
+       "short": "Cunniffe n.d.",
+       "cite": "Thomas Cunniffe, “Eric Dolphy: Out To Lunch (Blue Note 84163/HD Tracks FLAC remaster)”, *Jazz History Online*",
+       "url": "https://jazzhistoryonline.com/eric-dolphy-out-to-lunch/"
+      },
+      {
+       "id": "dipiero-2022-contingent",
+       "short": "DiPiero 2022",
+       "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+       "url": "https://hdl.handle.net/2144/51510"
+      },
+      {
+       "id": "furious-nd-dolphybook",
+       "short": "Furious n.d.",
+       "cite": "furious-nd-dolphybook",
+       "url": "https://www.furious.com/perfect/ericdolphybook.html"
+      },
+      {
+       "id": "tomsrecordclub-2025-outtolunch",
+       "short": "Tom 2025",
+       "cite": "Tom (Anime Sickos), “Record Club Vol. 9: Out to Lunch – Eric Dolphy (1964)”, *Tom's Record Club (Substack)*, 2025",
+       "url": "https://tomsrecordclub.substack.com/p/record-club-vol-9-out-to-lunch-eric"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "when everyone returns after Davis"
+    }
+   ],
+   "failed": []
+  },
+  "straight-up-and-down": {
+   "kind": "notes",
+   "track": "straight-up-and-down",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "The melody keeps stopping and starting. Eric Dolphy said, “This one reminds me of a drunk walking, straight up and down I call it.”",
+     "words": 24,
+     "used": [
+      "c38",
+      "c657"
+     ],
+     "lifts": [
+      {
+       "quote": "This one reminds me of a drunk walking, straight up and down I call it.",
+       "source": "artrock-2014-outtolunch",
+       "claim": "c38"
+      }
+     ],
+     "foot": [
+      {
+       "id": "artrock-2014-outtolunch",
+       "short": "Artrock 2014",
+       "cite": "artrock-2014-outtolunch",
+       "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html"
+      },
+      {
+       "id": "litweiler-1984-freedom",
+       "short": "Litweiler 1984",
+       "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+       "url": ""
+      },
+      {
+       "id": "bluenote-2013-outtolunch",
+       "short": "Records 2013",
+       "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+       "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the theme"
+    },
+    {
+     "text": "Tony Williams shifts to a different swing tempo on drums. Richard Davis repeats a bass figure at the original tempo. For a few seconds the beats clash. Then Williams falls back in with Davis.",
+     "words": 34,
+     "used": [
+      "c614",
+      "c159",
+      "c162",
+      "c646"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "dipiero-2022-contingent",
+       "short": "DiPiero 2022",
+       "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+       "url": "https://hdl.handle.net/2144/51510"
+      },
+      {
+       "id": "gregor-2019-davis",
+       "short": "Gregor 2019",
+       "cite": "Evan Gregor, “Richard Davis: A Unique Voice in Bass Accompaniment”, *evangregor.com (thesis)*, 2019",
+       "url": "https://evangregor.com/project/richard-davis-a-unique-voice-in-bass-accompaniment/"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the beginning of the solo section (0:56)"
+    },
+    {
+     "text": "Dolphy’s alto saxophone sounds like a human voice. He slides upward from note to note. Some phrases break off short. Others stretch into higher tones.",
+     "words": 25,
+     "used": [
+      "c37",
+      "c72",
+      "c635",
+      "c636"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "ericdolphy-nd-music",
+       "short": "Ericdolphy n.d.",
+       "cite": "ericdolphy-nd-music",
+       "url": "https://ericdolphy.com/music.html"
+      },
+      {
+       "id": "furious-nd-dolphybook",
+       "short": "Furious n.d.",
+       "cite": "furious-nd-dolphybook",
+       "url": "https://www.furious.com/perfect/ericdolphybook.html"
+      },
+      {
+       "id": "litweiler-1984-freedom",
+       "short": "Litweiler 1984",
+       "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+       "url": ""
+      },
+      {
+       "id": "cook-2008-penguin",
+       "short": "Morton 2008",
+       "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+       "url": ""
+      },
+      {
+       "id": "simosko-1996-eric",
+       "short": "Tepperman 1974",
+       "cite": "Vladimir Simosko and Barry Tepperman, *Eric Dolphy: A Musical Biography and Discography*, 1974",
+       "url": ""
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "Dolphy’s solo"
+    }
+   ],
+   "failed": []
+  }
+ },
+ "round": "1-astra"
+}

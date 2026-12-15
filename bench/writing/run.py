@@ -83,9 +83,21 @@ def cmd_pack(args) -> None:
 
 
 def _reader_cost(record: str, reader: str) -> dict:
-    rows = [r for r in ledger_mod.rows(LEDGER) if r.get("record") == record and r.get("what") in ("read", "group")
-            and r.get("model") == READERS[reader]]
-    return ledger_mod.total(rows).get("all", {"calls": 0, "in": 0, "out": 0, "reasoning": 0, "usd": 0.0})
+    """The cost of one clean build of a pack: each reading batch and each grouping scope once, the newest call of each.
+
+    The ledger keeps every call, also those of a run that was stopped or built again. `spent()` counts them all.
+    """
+    seen, mine = set(), []
+    for r in reversed(ledger_mod.rows(LEDGER)):
+        if r.get("record") != record or r.get("model") != READERS[reader] or r.get("what") not in ("read", "group") or r.get("error"):
+            continue
+        if r["what"] == "group" and "scope" not in r:
+            continue  # the first form of the grouping: one call for all scopes, replaced
+        key = (r["what"], r.get("batch") if r["what"] == "read" else r.get("scope"))
+        if key not in seen:
+            seen.add(key)
+            mine.append(r)
+    return ledger_mod.total(mine).get("all", {"calls": 0, "in": 0, "out": 0, "reasoning": 0, "usd": 0.0})
 
 
 def compare_rows() -> list:
@@ -156,11 +168,15 @@ def rules_text(args) -> str:
 
 def record_cost(record: str, round_n: str | None = None, reader: str = "flash") -> dict:
     """Tokens and USD of one record: the reading (one reader) and the writing of one round (first calls and retries)."""
-    rows = [r for r in ledger_mod.rows(LEDGER) if r.get("record") == record]
-    reading = ledger_mod.total([r for r in rows if r["what"] in ("read", "group") and r["model"] == READERS[reader]]).get("all")
-    out = {"reading": reading or {"calls": 0, "in": 0, "out": 0, "reasoning": 0, "usd": 0.0}}
+    out = {"reading": _reader_cost(record, reader)}
     if round_n is not None:
-        mine = [r for r in rows if r["what"] in write.KINDS and r.get("round") == round_n]
+        # The newest call of each text and attempt: a text written again in the same round replaces its first writing.
+        seen, mine = set(), []
+        for r in reversed(ledger_mod.rows(LEDGER)):
+            key = (r.get("what"), r.get("track"), r.get("attempt"))
+            if r.get("record") == record and r.get("what") in write.KINDS and r.get("round") == round_n and key not in seen:
+                seen.add(key)
+                mine.append(r)
         out["writing"] = ledger_mod.total(mine).get("all", {"calls": 0, "in": 0, "out": 0, "reasoning": 0, "usd": 0.0})
     return out
 
@@ -205,11 +221,12 @@ def _md(text: str) -> str:
     return "\n".join(out)
 
 
-def _foot(item: dict) -> str:
-    if not item.get("foot"):
+def _foot(item: dict, pack: dict) -> str:
+    foot = write.foot(pack, item.get("used", []), item.get("lifts", []))  # built again: the rule of the foot may change after a round
+    if not foot:
         return ""
     names = " · ".join(f'<a href="{html.escape(s["url"])}">{html.escape(s["short"])}</a>' if s.get("url") else html.escape(s["short"])
-                       for s in item["foot"])
+                       for s in foot)
     return f'<div class="foot">Sources: {names}</div>'
 
 
@@ -261,7 +278,7 @@ def page(record: dict, texts: dict, pack: dict, album: dict, cost: dict, nav: st
 
     parts.append("<h2>The essay</h2>")
     parts.append('<div class="cols">'
-                 f'<div class="card new"><span class="tag">New · {essay.get("words", 0)} words</span>{_md(essay.get("text", ""))}{_foot(essay)}</div>'
+                 f'<div class="card new"><span class="tag">New · {essay.get("words", 0)} words</span>{_md(essay.get("text", ""))}{_foot(essay, pack)}</div>'
                  f'<div class="card old"><span class="tag">Present · {len((album.get("intro") or "").split())} words</span>{_md(album.get("intro", ""))}</div></div>')
     parts.append(_problems(essay, "Essay"))
 
@@ -270,7 +287,7 @@ def page(record: dict, texts: dict, pack: dict, album: dict, cost: dict, nav: st
         old = old_tracks.get(slug, {})
         parts.append(f"<h2>The featured track: {html.escape(title_of.get(slug, slug or ''))}</h2>")
         parts.append('<div class="cols">'
-                     f'<div class="card new"><span class="tag">New · {feat.get("words", 0)} words</span>{_md(feat.get("text", ""))}{_foot(feat)}</div>'
+                     f'<div class="card new"><span class="tag">New · {feat.get("words", 0)} words</span>{_md(feat.get("text", ""))}{_foot(feat, pack)}</div>'
                      f'<div class="card old"><span class="tag">Present · the track summary</span>{_md(old.get("summary", "")) or "<p class=empty>No summary.</p>"}</div></div>')
         parts.append(_problems(feat, "Featured track"))
 
@@ -280,7 +297,7 @@ def page(record: dict, texts: dict, pack: dict, album: dict, cost: dict, nav: st
         mine = texts["notes"].get(slug, {})
         old = old_tracks.get(slug, {})
         new_html = "".join(
-            f'<div class="note"><div class="where">{html.escape(n.get("where", ""))}</div>{_md(n["text"])}{_foot(n)}</div>'
+            f'<div class="note"><div class="where">{html.escape(n.get("where", ""))}</div>{_md(n["text"])}{_foot(n, pack)}</div>'
             for n in mine.get("notes", [])) or '<p class="empty">No note: no source speaks about a passage of this track.</p>'
         old_list = old.get("notes", [])
         old_html = "".join(
@@ -323,9 +340,27 @@ def cmd_pages(args) -> None:
              f"<title>Writing bench · round {args.round}</title><style>{CSS}</style></head><body><main><h1>Writing bench · round {args.round}</h1>"
              '<p class="meta">New texts on the left, present texts on the right. Tokens are in / out; the cost is in USD.</p>'
              "<table><tr><th>Record</th><th>Reading tokens</th><th>Reading USD</th><th>Writing tokens</th><th>Writing USD</th><th>Record USD</th></tr>"
-             + "".join(rows) + "</table></main></body></html>")
+             + "".join(rows) + "</table>" + _readers_table() + "</main></body></html>")
     (out / "index.html").write_text(index)
+    rounds = sorted(p.name for p in PAGES.iterdir() if p.is_dir() and (p / "index.html").exists())
+    (PAGES / "index.html").write_text(
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f"<title>Writing bench</title><style>{CSS}</style></head><body><main><h1>Writing bench</h1><nav>"
+        + "".join(f'<p><a href="{r}/index.html">{html.escape(r)}</a></p>' for r in rounds) + "</nav></main></body></html>")
     print(out)
+
+
+def _readers_table() -> str:
+    """The packs of every reader, in numbers: what each reader found in the same passages, and what it cost."""
+    rows = "".join(
+        f"<tr><td>{html.escape(r['record'])}</td><td>{html.escape(r['reader'])}</td><td>{r['words']:,}</td><td>{r['kept']}</td><td>{r['dropped']}</td>"
+        f"<td>{r['claims']}</td><td>{r['repeated']}</td><td>{r['top']}</td><td>{r['track']}</td><td>{r['moment']}</td><td>{r['sources']}</td>"
+        f"<td>{r['in']:,} / {r['out']:,}</td><td>{r['usd']:.2f}</td></tr>" for r in compare_rows())
+    return ("<h2>The readers</h2><p class=meta>Each reader read the same passages. Kept: claims whose quote code found in the passage. "
+            "Dropped: claims with a quote that is not there, or with a name or number from outside the passage. Points: claims after "
+            "grouping. Repeated: points that two or more independent sources make. Top: the most sources behind one point.</p>"
+            "<table><tr><th>Record</th><th>Reader</th><th>Words read</th><th>Kept</th><th>Dropped</th><th>Points</th><th>Repeated</th>"
+            "<th>Top</th><th>On a track</th><th>On a moment</th><th>Sources used</th><th>Tokens in / out</th><th>USD</th></tr>" + rows + "</table>")
 
 
 def main(argv=None) -> None:

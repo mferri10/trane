@@ -1,0 +1,6020 @@
+{
+ "version": "pack-1",
+ "record": "meditations",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-15T15:55:06+00:00",
+ "facts": {
+  "id": "meditations",
+  "title": "Meditations",
+  "artist": "John Coltrane",
+  "year": 1965,
+  "recorded": "23 November 1965 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-9110, released about September 1966",
+  "recorded_on": "1965-11-23",
+  "label": "impulse!",
+  "tracks": [
+   {
+    "slug": "the-father-and-the-son-and-the-holy-ghost",
+    "title": "The Father and the Son and the Holy Ghost",
+    "minutes": 12.8
+   },
+   {
+    "slug": "compassion",
+    "title": "Compassion",
+    "minutes": 6.8
+   },
+   {
+    "slug": "love",
+    "title": "Love",
+    "minutes": 8.2
+   },
+   {
+    "slug": "consequences",
+    "title": "Consequences",
+    "minutes": 9.2
+   },
+   {
+    "slug": "serenity",
+    "title": "Serenity",
+    "minutes": 3.5
+   }
+  ],
+  "players": [
+   {
+    "name": "Rashied Ali",
+    "roles": [
+     "drums"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "leader",
+     "tenor saxophone, percussion"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Jimmy Garrison",
+    "roles": [
+     "bass"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Elvin Jones",
+    "roles": [
+     "drums"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Pharoah Sanders",
+    "roles": [
+     "tenor saxophone, percussion"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "McCoy Tyner",
+    "roles": [
+     "piano"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": "the-father-and-the-son-and-the-holy-ghost",
+ "sources": {
+  "anderson-1996-favoritethings": {
+   "short": "Anderson 1996",
+   "cite": "Scott Anderson, “John Coltrane, Avant Garde Jazz & the Evolution of \"My Favorite Things\"”, *Honors thesis, Gustavus Adolphus College (coltrane.room34.com)*, 1996",
+   "url": "https://coltrane.room34.com/",
+   "author": "Scott Anderson",
+   "title": "John Coltrane, Avant Garde Jazz & the Evolution of \"My Favorite Things\"",
+   "venue": "Honors thesis, Gustavus Adolphus College (coltrane.room34.com)",
+   "year": 1996,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:scott anderson"
+  },
+  "anderson-2007-thisisourmusic": {
+   "short": "Anderson 2007",
+   "cite": "Iain Anderson, *This Is Our Music: Free Jazz, the Sixties, and American Culture*, 2007",
+   "url": "",
+   "author": "Iain Anderson",
+   "title": "This Is Our Music: Free Jazz, the Sixties, and American Culture",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:iain anderson"
+  },
+  "babin-2021-twobasses": {
+   "short": "Babin 2021",
+   "cite": "Thomas Andrew Babin, “Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)”, *University of California San Diego*, 2021",
+   "url": "https://escholarship.org/content/qt8bp8z2v0/qt8bp8z2v0_noSplash_eba3121d985ab6e580c60ba166052aca.pdf",
+   "author": "Thomas Andrew Babin",
+   "title": "Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)",
+   "venue": "University of California San Diego",
+   "year": 2021,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:thomas andrew babin"
+  },
+  "baraka-1963-coltrane": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": "",
+   "author": "Amiri Baraka",
+   "title": "A Jazz Great: John Coltrane",
+   "venue": "Metronome (1963); reprinted in Black Music (1967)",
+   "year": 1963,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "bierman-2015-sanders": {
+   "short": "Bierman 2015",
+   "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+   "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf",
+   "author": "Benjamin Bierman",
+   "title": "Pharoah Sanders, Straight-Ahead and Avant-Garde",
+   "venue": "Jazz Perspectives 9:1, 65-93",
+   "year": 2015,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:benjamin bierman"
+  },
+  "blumenthal-2000-oxford": {
+   "short": "Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": "",
+   "author": "Bob Blumenthal",
+   "title": "Pianists of the 1960s and 1970s",
+   "venue": "The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472",
+   "year": 2000,
+   "kind": "chapter",
+   "stance": "reference",
+   "family": "author:bob blumenthal"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "demicheal-1966-meditations66": {
+   "short": "DeMicheal 1966",
+   "cite": "Don DeMicheal, “Meditations (review, five stars)”, *Down Beat, 1 December 1966 ('Double Review—Trane's Meditations')*, 1966",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/66/Downbeat-1966-12-01.pdf",
+   "author": "Don DeMicheal",
+   "title": "Meditations (review, five stars)",
+   "venue": "Down Beat, 1 December 1966 ('Double Review—Trane's Meditations')",
+   "year": 1966,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:don demicheal"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "discogs-nd-meditations": {
+   "short": "Discogs n.d.",
+   "cite": "Discogs, “John Coltrane – Meditations (ABC/Impulse! AS-9110, 1972 repress)”, *discogs.com*",
+   "url": "https://www.discogs.com/release/3834472-John-Coltrane-Meditations",
+   "author": "Discogs",
+   "title": "John Coltrane – Meditations (ABC/Impulse! AS-9110, 1972 repress)",
+   "venue": "discogs.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:discogs"
+  },
+  "downbeat-1966-meditations66": {
+   "short": "Beat 1966",
+   "cite": "Down Beat (unsigned), “Who's On First? (news and views: Elvin Jones and McCoy Tyner leave Coltrane)”, *Down Beat, 10 March 1966, p. 8*, 1966",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/66/Downbeat-1966-03-10.pdf",
+   "author": "Down Beat (unsigned)",
+   "title": "Who's On First? (news and views: Elvin Jones and McCoy Tyner leave Coltrane)",
+   "venue": "Down Beat, 10 March 1966, p. 8",
+   "year": 1966,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:down beat"
+  },
+  "dyer-2014-interstellar": {
+   "short": "Dyer 2014",
+   "cite": "Geoff Dyer, “Catastrophic Coltrane”, *NYR Daily (The New York Review of Books online), 4 October 2014*, 2014",
+   "url": "https://www.nybooks.com/online/2014/10/04/catastrophic-coltrane/",
+   "author": "Geoff Dyer",
+   "title": "Catastrophic Coltrane",
+   "venue": "NYR Daily (The New York Review of Books online), 4 October 2014",
+   "year": 2014,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:geoff dyer"
+  },
+  "encyclopedia-nd-coltrane": {
+   "short": "Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr",
+   "author": "Lewis Porter",
+   "title": "Coltrane, John (William Jr.)",
+   "venue": "Encyclopedia.com (Baker's/Contemporary Musicians entry)",
+   "year": null,
+   "kind": "web",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "giddins-2002-coltrane": {
+   "short": "giddins-2002-coltrane",
+   "cite": "giddins-2002-coltrane",
+   "url": "https://www.jerryjazzmusician.com/conversations-with-gary-giddins-on-john-coltrane/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:giddins-2002-coltrane"
+  },
+  "harrison-1978-modern": {
+   "short": "Harrison 1978",
+   "cite": "Max Harrison, *Modern Jazz: The Essential Records 1945–70*, 1978",
+   "url": "",
+   "author": "Max Harrison",
+   "title": "Modern Jazz: The Essential Records 1945–70",
+   "venue": "",
+   "year": 1978,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:max harrison"
+  },
+  "jackson-2012-blowin": {
+   "short": "Jackson 2012",
+   "cite": "Travis A. Jackson, *Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene*, 2012",
+   "url": "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html",
+   "author": "Travis A. Jackson",
+   "title": "Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene",
+   "venue": "",
+   "year": 2012,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:travis a. jackson"
+  },
+  "jazzdisco-nd-coltrane": {
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “John Coltrane Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/john-coltrane/discography/",
+   "author": "jazzdisco.org",
+   "title": "John Coltrane Discography",
+   "venue": "Jazz Discography Project",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzdisco.org"
+  },
+  "jazztimes-2019-elvin": {
+   "short": "Kahn 2002",
+   "cite": "Ashley Kahn, “Elvin Jones: At This Point In Time (with the sidebar \"Ali on Jones\")”, *JazzTimes (first published 1 November 2002; web archive dated 9 September 2019)*, 2002",
+   "url": "https://www.jazztimes.com/archives/elvin-jones-at-this-point-in-time/",
+   "author": "Ashley Kahn",
+   "title": "Elvin Jones: At This Point In Time (with the sidebar \"Ali on Jones\")",
+   "venue": "JazzTimes (first published 1 November 2002; web archive dated 9 September 2019)",
+   "year": 2002,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:ashley kahn"
+  },
+  "jones-1966-meditations66": {
+   "short": "Jones 1966",
+   "cite": "Elvin Jones, “The Emancipation of Elvin Jones”, *Down Beat, 24 March 1966, pp. 23-24*, 1966",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/66/Downbeat-1966-03-24.pdf",
+   "author": "Elvin Jones",
+   "title": "The Emancipation of Elvin Jones",
+   "venue": "Down Beat, 24 March 1966, pp. 23-24",
+   "year": 1966,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:elvin jones"
+  },
+  "jost-1974-freejazz": {
+   "short": "Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": "",
+   "author": "Ekkehard Jost",
+   "title": "Free Jazz",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:ekkehard jost"
+  },
+  "kahn-2002-lovesupreme": {
+   "short": "Kahn 2002",
+   "cite": "Ashley Kahn, *A Love Supreme: The Story of John Coltrane's Signature Album*, 2002",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "A Love Supreme: The Story of John Coltrane's Signature Album",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "kofsky-1970-nationalism": {
+   "short": "Kofsky 1970",
+   "cite": "Frank Kofsky, *Black Nationalism and the Revolution in Music*, 1970",
+   "url": "",
+   "author": "Frank Kofsky",
+   "title": "Black Nationalism and the Revolution in Music",
+   "venue": "",
+   "year": 1970,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:frank kofsky"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "kuntz-nd-interstellar": {
+   "short": "Kuntz n.d.",
+   "cite": "Henry Kuntz, “John Coltrane: Interstellar Space”, *Bells (Berkeley free-music newsletter, 1973–1979), reprinted at bells.free-jazz.net*",
+   "url": "https://bells.free-jazz.net/bells-part-one/interstellar-space/",
+   "author": "Henry Kuntz",
+   "title": "John Coltrane: Interstellar Space",
+   "venue": "Bells (Berkeley free-music newsletter, 1973–1979), reprinted at bells.free-jazz.net",
+   "year": null,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:henry kuntz"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "liebman-1996-meditations": {
+   "short": "Liebman 1996",
+   "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+   "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf",
+   "author": "David Liebman",
+   "title": "John Coltrane's Meditations Suite: A Study in Symmetry",
+   "venue": "Annual Review of Jazz Studies 8 (1996), pp. 167–180",
+   "year": 1996,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:david liebman"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "mandel-2026-interstellar": {
+   "short": "Mandel 2026",
+   "cite": "Howard Mandel, “Oh Coltrane! at 100, my Coltrane . . .”, *Mandel's media diet (Substack), 23 September 2026*, 2026",
+   "url": "https://howardmandel.substack.com/p/oh-coltrane-at-100-my-coltrane",
+   "author": "Howard Mandel",
+   "title": "Oh Coltrane! at 100, my Coltrane . . .",
+   "venue": "Mandel's media diet (Substack), 23 September 2026",
+   "year": 2026,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:howard mandel"
+  },
+  "mcelfresh-1997-ayler": {
+   "short": "McElfresh 1997",
+   "cite": "Dave McElfresh, “The Truth Is Marching In (article on Albert Ayler)”, *Coda*, 1997",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/CODA/1997/CODA-1997-03-04.pdf",
+   "author": "Dave McElfresh",
+   "title": "The Truth Is Marching In (article on Albert Ayler)",
+   "venue": "Coda",
+   "year": 1997,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:dave mcelfresh"
+  },
+  "milkowski-2025-lovesupreme": {
+   "short": "milkowski-2025-lovesupreme",
+   "cite": "milkowski-2025-lovesupreme",
+   "url": "https://billmilkowski.substack.com/p/thoughts-on-a-love-supreme-turning",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:milkowski-2025-lovesupreme"
+  },
+  "monson-2007-freedomsounds": {
+   "short": "Monson 2007",
+   "cite": "Ingrid Monson, *Freedom Sounds: Civil Rights Call Out to Jazz and Africa*, 2007",
+   "url": "",
+   "author": "Ingrid Monson",
+   "title": "Freedom Sounds: Civil Rights Call Out to Jazz and Africa",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:ingrid monson"
+  },
+  "mound-2022-karma": {
+   "short": "Mound 2022",
+   "cite": "Josh Mound, “The Best Version Of ... Pharoah Sanders - Karma”, *Audiophile Style*, 2022",
+   "url": "https://audiophilestyle.com/ca/the-best-version-of/the-best-version-of-pharoah-sanders-karma-r1146/",
+   "author": "Josh Mound",
+   "title": "The Best Version Of ... Pharoah Sanders - Karma",
+   "venue": "Audiophile Style",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:josh mound"
+  },
+  "ogallagher-2021-interstellar": {
+   "short": "O'Gallagher 2021",
+   "cite": "John O'Gallagher, “Analysing Pitch Structure in Late-Period Recordings of John Coltrane (PhD thesis, Vol. 1)”, *Birmingham City University*, 2021",
+   "url": "https://www.open-access.bcu.ac.uk/13446/1/John%20O%27Gallagher_PhD%20Thesis%20Vol%201_Final%20Version_Submitted%20Mar%202021_Final%20Award%20Aug%202021.pdf",
+   "author": "John O'Gallagher",
+   "title": "Analysing Pitch Structure in Late-Period Recordings of John Coltrane (PhD thesis, Vol. 1)",
+   "venue": "Birmingham City University",
+   "year": 2021,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:john o'gallagher"
+  },
+  "porter-1998-coltrane": {
+   "short": "Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": "",
+   "author": "Lewis Porter",
+   "title": "John Coltrane: His Life and Music",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "porter-2023-lovesupreme7": {
+   "short": "porter-2023-lovesupreme7",
+   "cite": "porter-2023-lovesupreme7",
+   "url": "https://lewisporter.substack.com/p/coltrane-a-love-supreme7acknowledgement",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:porter-2023-lovesupreme7"
+  },
+  "ratliff-2007-coltrane": {
+   "short": "Ratliff 2007",
+   "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "Coltrane: The Story of a Sound",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "sanders-1967-meditations66": {
+   "short": "Sanders 1967",
+   "cite": "Pharoah Sanders, “Pharoah Sanders: A Philosophical Conversation”, *Coda, June-July 1967, pp. 4-6*, 1967",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/CODA/1967/CODA-1967-06-07.pdf",
+   "author": "Pharoah Sanders",
+   "title": "Pharoah Sanders: A Philosophical Conversation",
+   "venue": "Coda, June-July 1967, pp. 4-6",
+   "year": 1967,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:pharoah sanders"
+  },
+  "saul-2003-freedom": {
+   "short": "Saul 2003",
+   "cite": "Scott Saul, *Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties*, 2003",
+   "url": "",
+   "author": "Scott Saul",
+   "title": "Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties",
+   "venue": "",
+   "year": 2003,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:scott saul"
+  },
+  "shteamer-2003-ali": {
+   "short": "Shteamer 2003",
+   "cite": "Hank Shteamer, “Rashied Ali (interview)”, *All About Jazz / AAJ New York, 31 March 2003*, 2003",
+   "url": "https://www.allaboutjazz.com/rashied-ali-rashied-ali-by-hank-shteamer",
+   "author": "Hank Shteamer",
+   "title": "Rashied Ali (interview)",
+   "venue": "All About Jazz / AAJ New York, 31 March 2003",
+   "year": 2003,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:hank shteamer"
+  },
+  "stevens-2007-chasin": {
+   "short": "stevens-2007-chasin",
+   "cite": "stevens-2007-chasin",
+   "url": "https://www.journalofmusic.com/focus/chasin-trane",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:stevens-2007-chasin"
+  },
+  "swenson-1999-rolling": {
+   "short": "Swenson 1999",
+   "cite": "John Swenson (ed.), *The Rolling Stone Jazz & Blues Album Guide*, 1999",
+   "url": "",
+   "author": "John Swenson (ed.)",
+   "title": "The Rolling Stone Jazz & Blues Album Guide",
+   "venue": "",
+   "year": 1999,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:john swenson"
+  },
+  "thomas-1975-chasin": {
+   "short": "Thomas 1975",
+   "cite": "J. C. Thomas, *Chasin' the Trane: The Music and Mystique of John Coltrane*, 1975",
+   "url": "",
+   "author": "J. C. Thomas",
+   "title": "Chasin' the Trane: The Music and Mystique of John Coltrane",
+   "venue": "",
+   "year": 1975,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:j. c. thomas"
+  },
+  "warr-nd-trane": {
+   "short": "DBW n.d.",
+   "cite": "DBW (warr.org), “John Coltrane”, *warr.org*",
+   "url": "http://www.warr.org/trane.html",
+   "author": "DBW (warr.org)",
+   "title": "John Coltrane",
+   "venue": "warr.org",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:dbw"
+  },
+  "waxpoetics-2021-giantsteps": {
+   "short": "Amorosi 2021",
+   "cite": "A. D. Amorosi, “Leaps and Bounds: Ravi Coltrane on John Coltrane's evolutionary jump on the 1960 masterpiece Giant Steps”, *Wax Poetics*, 2021",
+   "url": "https://magazine.waxpoetics.com/article/john-coltrane-evolutionary-jump-1960-masterpiece-giant-steps/",
+   "author": "A. D. Amorosi",
+   "title": "Leaps and Bounds: Ravi Coltrane on John Coltrane's evolutionary jump on the 1960 masterpiece Giant Steps",
+   "venue": "Wax Poetics",
+   "year": 2021,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:a. d. amorosi"
+  },
+  "williams-1970-tradition": {
+   "short": "williams-1970-tradition",
+   "cite": "williams-1970-tradition",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:williams-1970-tradition"
+  },
+  "wilmer-1977-serious": {
+   "short": "Wilmer 1977",
+   "cite": "Valerie Wilmer, *As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977*, 1977",
+   "url": "",
+   "author": "Valerie Wilmer",
+   "title": "As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977",
+   "venue": "",
+   "year": 1977,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:valerie wilmer"
+  }
+ },
+ "claims": [
+  {
+   "text": "Elvin Jones and Rashied Ali both play drums on Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 9,
+   "sources": [
+    "babin-2021-twobasses",
+    "demicheal-1966-meditations66",
+    "discogs-nd-meditations",
+    "giddins-1998-visions",
+    "harrison-1978-modern",
+    "kuntz-nd-interstellar",
+    "liebman-1996-meditations",
+    "sanders-1967-meditations66",
+    "wilmer-1977-serious"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "Coltrane used 2 drummers on “Meditations”",
+     "pages": "pp. 12–14",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "kuntz-nd-interstellar",
+     "quote": "Rashied Ali joined the group as a second drummer.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:henry kuntz"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "With the two fairly well separated in the panning picture, it is apparent that much of the cymbal fluttering heard is Ali, while tom-toms are Jones.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "wilmer-1977-serious",
+     "quote": "Ali and Jones actually appeared side by side on Impulse Ag110, Meditations, recorded in New York on 23 November 1965, shortly after Kulu Se Mama.",
+     "pages": "pp. 64–65",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:valerie wilmer"
+    },
+    {
+     "source": "demicheal-1966-meditations66",
+     "quote": "Elvin Jones, Rashied Ali, drums.",
+     "pages": "p. 26",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Drums – Elvin Jones, Rashied Ali",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Coltrane was now using two drummers, Rashied Ali along with Jones, who soon got fed up and left.",
+     "pages": "pp. 501–502",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "harrison-1978-modern",
+     "quote": "Sanders had joined the band during its formative period, and with the addition of Rashied Ah Coltrane’s past and future regular drummers overlapped.",
+     "pages": "pp. 134–135",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:max harrison"
+    },
+    {
+     "source": "sanders-1967-meditations66",
+     "quote": "Trane then started to play with a larger group, two drummers, Elvin and Rashied Ali",
+     "pages": "p. 7",
+     "speaker": "Pharoah Sanders",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:pharoah sanders"
+    }
+   ],
+   "said_as": [
+    "Coltrane used two drummers on Meditations.",
+    "Coltrane was using two drummers, Rashied Ali along with Jones, who soon got fed up and left.",
+    "Elvin Jones and Rashied Ali played drums on Meditations.",
+    "Pharoah Sanders says Coltrane then started to play with a larger group with two drummers, Elvin Jones and Rashied Ali.",
+    "Rashied Ali and Elvin Jones played side by side on Meditations, recorded in New York on 23 November 1965, shortly after Kulu Se Mama.",
+    "Rashied Ali joined the group as a second drummer.",
+    "Sanders had joined the band during its formative period, and with the addition of Rashied Ali Coltrane's past and future regular drummers overlapped.",
+    "With the two drummers separated in the panning picture, much of the cymbal fluttering is Ali while tom-toms are Jones."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Meditations adds Pharoah Sanders and Rashied Ali to the quartet.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 6,
+   "sources": [
+    "bierman-2015-sanders",
+    "cook-2008-penguin",
+    "liebman-1996-meditations",
+    "mandel-2026-interstellar",
+    "ratliff-2007-coltrane",
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "It also marks the first appearance of drummer Rashied Ali and nearly the first session with saxophonist Pharoah Sanders, both of whom would stay with Coltrane until his death in 1967.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "the Coltrane album that featured his quartet with the addition of Sanders and drummer Rashied Ali",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "As above, except add Pharoah Sanders (ts); Rashied Ali (d).",
+     "pages": "pp. 307–308",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "mandel-2026-interstellar",
+     "quote": "Meditations, recorded with a second saxophonist and second drummer in September of that year",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:howard mandel"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "rerecorded the suite at the end of No- vember with Rashied Ali added on drums and Pharoah Sanders added on tenor saxophone.",
+     "pages": "pp. 122–123",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "warr-nd-trane",
+     "quote": "Instead, he shelved these takes and rerecorded most of the tunes - with Pharoah Sanders and Rashied Ali added - as Meditations.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [
+    "Coltrane rerecorded the suite at the end of November with Rashied Ali added on drums and Pharoah Sanders added on tenor saxophone.",
+    "Coltrane shelved the First Meditations takes and rerecorded most of the tunes as Meditations, with Pharoah Sanders and Rashied Ali added.",
+    "Meditations (1966) is the Coltrane album that featured his quartet with the addition of Sanders and drummer Rashied Ali.",
+    "Meditations adds Pharoah Sanders on tenor saxophone and Rashied Ali on drums to the quartet.",
+    "Meditations was recorded with a second saxophonist and second drummer in September of that year.",
+    "The record marks the first appearance of drummer Rashied Ali and nearly the first session with saxophonist Pharoah Sanders, both of whom stayed with Coltrane until his death in 1967."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Meditations is connected to A Love Supreme as an extension, companion, or spiritual sequel.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 6,
+   "sources": [
+    "cook-2008-penguin",
+    "kahn-2002-lovesupreme",
+    "kofsky-1970-nationalism",
+    "milkowski-2025-lovesupreme",
+    "ogallagher-2021-interstellar",
+    "williams-1970-tradition"
+   ],
+   "support": [
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "In that respect, [Meditations] is an extension of A Love Supreme, since my conception of that force keeps changing shape.",
+     "pages": "pp. 217–218",
+     "speaker": "John Coltrane",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "ogallagher-2021-interstellar",
+     "quote": "Coltrane’s Meditations is often referred to as the companion piece to A Love Supreme because it expresses a similar type of suite format and spiritual theme.",
+     "pages": "pp. 45–47",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:john o'gallagher"
+    },
+    {
+     "source": "williams-1970-tradition",
+     "quote": "The later Meditations was offered as an “extension” of A Love Supreme.",
+     "pages": "pp. 218–219",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:williams-1970-tradition"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "This is music that emerges directly out of A Love Supreme, tiny, motivic ideas, often stated by Garrison, generating huge, sprawling improvisations, scalar segments proliferating into enormous harmonic fissions.",
+     "pages": "pp. 307–308",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "kofsky-1970-nationalism",
+     "quote": "the line of musical development begun by Coltrane with A Love Supreme and extended (with the addition of Pharoah himself) on Meditations",
+     "pages": "pp. 171–173",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:frank kofsky"
+    },
+    {
+     "source": "milkowski-2025-lovesupreme",
+     "quote": "Meditations, which Coltrane intended to be a spiritual sequel to his A Love Supreme suite",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:milkowski-2025-lovesupreme"
+    }
+   ],
+   "said_as": [
+    "Coltrane intended Meditations to be a spiritual sequel to his A Love Supreme suite.",
+    "Coltrane said Meditations is an extension of A Love Supreme, since his conception of that force keeps changing shape.",
+    "Meditations extended the line of musical development begun by Coltrane with A Love Supreme, with the addition of Pharoah Sanders.",
+    "Meditations is often referred to as the companion piece to A Love Supreme because it expresses a similar suite format and spiritual theme.",
+    "Meditations was offered as an “extension” of A Love Supreme.",
+    "The reviewer describes Meditations as music that emerges directly out of A Love Supreme, with tiny motivic ideas often stated by Garrison generating huge, sprawling improvisations."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Elvin Jones left Coltrane in early 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 5,
+   "sources": [
+    "babin-2021-twobasses",
+    "jazztimes-2019-elvin",
+    "litweiler-1984-freedom",
+    "porter-1998-coltrane",
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "Elvin Jones moved in-and-out of the group from the recording of Meditations in November, 1965 until finally quitting permanently mid-gig in February 1966",
+     "pages": "pp. 105–106",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "jazztimes-2019-elvin",
+     "quote": "Rashied Ali, the Philadelphia upstart who sat in and eventually replaced Jones in Coltrane’s band in the last weeks of 1965.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "Jones left Coltrane shortly thereafter",
+     "pages": "pp. 104–105",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Jones left in January 1966 to accept an offer from Duke Ellington",
+     "pages": "p. 303",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "warr-nd-trane",
+     "quote": "Rashied Ali added on drums late 1965, Jones left March 1966",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones left Coltrane in January 1966 to accept an offer from Duke Ellington.",
+    "Elvin Jones moved in and out of the group from the recording of Meditations in November 1965 until he quit permanently mid-gig in February 1966.",
+    "Jones left Coltrane shortly after Meditations.",
+    "Rashied Ali sat in and eventually replaced Elvin Jones in Coltrane's band in the last weeks of 1965.",
+    "Rashied Ali was added on drums in late 1965 and Elvin Jones left in March 1966."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "The Meditations sextet was Coltrane, Pharoah Sanders, McCoy Tyner, Jimmy Garrison, Elvin Jones, and Rashied Ali.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 5,
+   "sources": [
+    "devito-2013-reference",
+    "jazzdisco-nd-coltrane",
+    "jost-1974-freejazz",
+    "kahn-2006-impulse",
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "It was the Meditations sextet—Coltrane, Sanders, Tyner, Garrison, Jones, and Ali.",
+     "pages": "p. 337",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "JOHN COLTRANE-MEDITATIONS: Impulse 9110 Coltrane, Pharoah Sanders (tenor sax); McCoy Tyner (piano); Jimmy Garrison (bass); Elvin Jones, Rashied Ali (drums).",
+     "pages": "pp. 279–280",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "JOHN COLTRANE SEXTET: John Coltrane, Pharoah Sanders (ts, perc); McCoy Tyner (p); Jimmy Garrison (b); Elvin Jones, Rashied Ali (dr) Suite: Meditations",
+     "pages": "pp. 739–740",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "jazzdisco-nd-coltrane",
+     "quote": "John Coltrane, left channel tenor sax, percussion; Pharoah Sanders, right channel tenor sax, tambourine, bells; McCoy Tyner, piano; Jimmy Garrison, bass; Rashied Ali, left channel drums; Elvin Jones, right channel drums.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "Meditations (1966), Impulse AS-9110 (with Sanders, Tyner, Garrison, Jones, Ali)",
+     "pages": "pp. 206–207",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    },
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "a sextet recording, Meditations [AS-9110], a five-part suite",
+     "pages": "pp. 191–193",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Meditations is a sextet recording and a five-part suite.",
+    "Meditations, Impulse AS-9110, was recorded with Sanders, Tyner, Garrison, Jones and Ali.",
+    "The Meditations session had Coltrane and Pharoah Sanders on tenor saxophone, McCoy Tyner on piano, Jimmy Garrison on bass, and Elvin Jones and Rashied Ali on drums.",
+    "The Meditations sextet was Coltrane, Sanders, Tyner, Garrison, Jones, and Ali.",
+    "The November 23, 1965 session was a John Coltrane Sextet with Coltrane on left-channel tenor sax and percussion, Pharoah Sanders on right-channel tenor sax, tambourine and bells, McCoy Tyner on piano, Jimmy Garrison on bass, Rashied Ali on left-channel drums, and Elvin Jones on right-channel drums.",
+    "The sextet on Meditations was Coltrane and Pharoah Sanders on tenor saxophone and percussion, McCoy Tyner on piano, Jimmy Garrison on bass, and Elvin Jones and Rashied Ali on drums."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Meditations is presented as continuous performances, with the movements or sides run together.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "cook-2008-penguin",
+    "devito-2013-reference",
+    "kahn-2002-lovesupreme",
+    "porter-2023-lovesupreme7"
+   ],
+   "support": [
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "The album Meditations (and the later release First Meditations , among the final sessions with the Classic Quartet) furthered Coltrane's trend to multisectioned constructions presented in continuous performance.",
+     "pages": "pp. 217–218",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "porter-2023-lovesupreme7",
+     "quote": "on Coltrane’s later suite Meditations, side 1 and side 2 each have just one number, even though there are several pieces on each side.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:porter-2023-lovesupreme7"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "The most important difference, apart from the addition of a second horn and of Ali’s liberated drumming, is that the movements are run together almost seamlessly",
+     "pages": "pp. 307–308",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "Tit les [a.]–[b.] and [c.]–[e.] (sides 1 an d 2, respective ly, of t he origina l LP) are continuous per - formances.",
+     "pages": "pp. 739–740",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [
+    "Meditations furthered Coltrane's trend to multisectioned constructions presented in continuous performance.",
+    "On Meditations the movements are run together almost seamlessly, unlike the distinct breaks on First Meditations.",
+    "On Meditations, side 1 and side 2 each have just one number, even though there are several pieces on each side.",
+    "The two sides of the original LP, titles a–b and c–e, are continuous performances."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Meditations was recorded by quartet and sextet.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "beta-2026-cosmic",
+    "ratliff-2007-coltrane",
+    "saul-2003-freedom",
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Coltrane had already made a first pass at a piece he titled Meditations but wasn’t satisfied with the result.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "For the second pass, he added Sanders to the frontline and brought Rashied Ali back to be second drummer.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "in September 1965, Coltrane recorded Meditations",
+     "pages": "pp. 122–123",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "He decided not to release it—this first version would not appear until 1977—",
+     "pages": "pp. 122–123",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "saul-2003-freedom",
+     "quote": "Meditations (recorded by quartet and sextet)",
+     "pages": "p. 269",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    },
+    {
+     "source": "warr-nd-trane",
+     "quote": "that album was first attempted with a quartet, then later with a larger group",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [
+    "Coltrane made a first pass at a piece he titled Meditations but was not satisfied with the result.",
+    "Coltrane recorded Meditations in September 1965.",
+    "For the second pass, Coltrane added Sanders to the frontline and brought Rashied Ali back as second drummer.",
+    "Meditations was first attempted with a quartet, then later with a larger group.",
+    "The first version of Meditations was not released and did not appear until 1977."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Meditations was recorded on November 23, 1965, at Van Gelder Studio in Englewood Cliffs, New Jersey.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "devito-2013-reference",
+    "discogs-nd-meditations",
+    "jazzdisco-nd-coltrane",
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "November 23. Englewood Cliffs, N.J. Recording for Impulse; Meditations.",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "65-1123 Tue sday, November 23, 1965. Van GelderStudio, Englewood Cliff s, NJ.",
+     "pages": "pp. 739–740",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Recorded At – Van Gelder Studio, Englewood Cliffs, New Jersey",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    },
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Recorded 23 November, 1965",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    },
+    {
+     "source": "jazzdisco-nd-coltrane",
+     "quote": "Van Gelder Studio, Englewood Cliffs, NJ, November 23, 1965",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    }
+   ],
+   "said_as": [
+    "Meditations was recorded at Van Gelder Studio in Englewood Cliffs, New Jersey.",
+    "Meditations was recorded on 23 November 1965.",
+    "Meditations was recorded on November 23 in Englewood Cliffs, N.J. for Impulse.",
+    "The Meditations suite was recorded on November 23, 1965, at Van Gelder Studio in Englewood Cliffs, New Jersey.",
+    "The record was made at Van Gelder Studio in Englewood Cliffs, New Jersey, on November 23, 1965."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "By early 1966, Meditations had been recorded but not yet released.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "devito-2013-reference",
+    "koloda-2022-holyghost",
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "By February 1966, Coltrane had already recorded his ma jor assaults on musical convention: Ascension, Meditations, Kulu Se Mama, Om, Live in Seattle, and others. But none had been issued.",
+     "pages": "pp. 345–346",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "Though he had recorded albums such as Ascension and Meditations the previous year, neither had yet been released",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "Ascension, Meditations, and Om had all been recorded, but not yet released",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [
+    "Ascension, Meditations and Om had all been recorded but not yet released.",
+    "By February 1966, Meditations had been recorded but had not been issued.",
+    "Coltrane had recorded Meditations the previous year and it had not yet been released."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Coltrane is quoted on the back of Meditations saying he believes in all religions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "porter-1998-coltrane",
+    "waxpoetics-2021-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "He is quoted on the back of Meditations saying, ‘‘I believe in all religions.’’",
+     "pages": "pp. 456–457",
+     "speaker": "John Coltrane",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "I believe in all religions.",
+     "pages": "p. 295",
+     "speaker": "John Coltrane",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "I believe in all religions.",
+     "pages": "",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "waxpoetics-2021-giantsteps",
+     "quote": "\"I believe in all religions,\" wrote the saxophonist in 1965",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:a. d. amorosi"
+    },
+    {
+     "source": "waxpoetics-2021-giantsteps",
+     "quote": "The liner notes for Coltrane's Meditations a year later opens that sacred declaration to something inclusive and omni-theistic.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:a. d. amorosi"
+    }
+   ],
+   "said_as": [
+    "Coltrane is quoted on the back of Meditations saying that he believes in all religions.",
+    "Coltrane wrote \"I believe in all religions\" in 1965.",
+    "On the back of Meditations, Coltrane is quoted saying, 'I believe in all religions.'",
+    "The liner notes to Meditations open Coltrane's earlier sacred declaration to something inclusive and omni-theistic."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "McCoy Tyner left and was replaced by Alice Coltrane.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "babin-2021-twobasses",
+    "giddins-1998-visions",
+    "kuntz-nd-interstellar"
+   ],
+   "support": [
+    {
+     "source": "kuntz-nd-interstellar",
+     "quote": "Claiming he was unable to hear himself over the two drummers, Tyner left the band shortly after the recording of Meditations.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:henry kuntz"
+    },
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "McCoy Tyner had been replaced by the newly-married Alice Coltrane",
+     "pages": "pp. 105–106",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Weeks later, Tyner was replaced by Alice McLeod Col- trane",
+     "pages": "pp. 501–502",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [
+    "McCoy Tyner had been replaced by Alice Coltrane by Coltrane's West Coast tour of February 1966.",
+    "Tyner left the band shortly after the recording of Meditations, claiming he was unable to hear himself over the two drummers.",
+    "Weeks later, Tyner was replaced by Alice McLeod Coltrane."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "Meditations contains 'The Father and the Son and the Holy Ghost', 'Compassion', 'Love', 'Consequences', and 'Serenity'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "demicheal-1966-meditations66",
+    "swenson-1999-rolling",
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "demicheal-1966-meditations66",
+     "quote": "John Coltrane MEDITATIONS—Impulse 9110: The Father and the Son and the Holy Ghost; Compassion; Love; Consequences; Serenity",
+     "pages": "p. 26",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "with their spare and lovely titles (\"The Father and the Son and the Holy Ghost,\" \"Love,\" \"Consequences,\" \"Serenity,\" \"Compassion\")",
+     "pages": "pp. 191–192",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    },
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "\"The Father and the Son and the Holy Ghost\"; \"Compassion\"; \"Love\"; \"Consequences\"; \"Serenity\" (November 23, 1965).",
+     "pages": "pp. 279–280",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [
+    "Meditations contains \"The Father and the Son and the Holy Ghost\", \"Compassion\", \"Love\", \"Consequences\" and \"Serenity\".",
+    "The guide calls the titles of Meditations spare and lovely and lists them as \"The Father and the Son and the Holy Ghost,\" \"Love,\" \"Consequences,\" \"Serenity,\" and \"Compassion.\""
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "Meditations was McCoy Tyner's and Elvin Jones's last recording with Coltrane.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "bierman-2015-sanders",
+    "liebman-1996-meditations",
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "one that McCoy Tyner and Elvin Jones were not particularly comfortable with, as evidenced by the fact that this was their last recording with the band.",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "The same could be said of McCoy Tyner, whose playing shines so brightly on this last recording.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Meditations was McCoy’s and Jones's last studio recording with Coltrane.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Of significance is that the full suite recorded November 23, 1965, marks the last known record date for both Elvin and McCoy with Coltrane.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "By Meditations, his final recording with the Coltrane group, his harmonic distances had become as free as they ever would, in passages of pure impressionism",
+     "pages": "pp. 240–241",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [
+    "By Meditations, Tyner's final recording with the Coltrane group, his harmonic distances had become as free as they ever would, in passages of pure impressionism.",
+    "Liebman finds McCoy Tyner's playing shines brightly on this last recording.",
+    "McCoy Tyner and Elvin Jones were not particularly comfortable with the free style, as evidenced by this being their last recording with the band.",
+    "Meditations was McCoy Tyner's and Elvin Jones's last studio recording with Coltrane.",
+    "The full suite recorded November 23, 1965, marks the last known record date for both Elvin Jones and McCoy Tyner with Coltrane."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "Meditations was recorded in 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "anderson-1996-favoritethings",
+    "chase-2019-freejazz",
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "anderson-1996-favoritethings",
+     "quote": "his 1965 album Meditations",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott anderson"
+    },
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Sun Ship, First Meditations, Kulu Se Mama, Selflessness, and Meditations, all of which were also recorded between August and November 1965",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "It is in this year that Meditations was recorded.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Meditations is a 1965 album.",
+    "Meditations was recorded between August and November 1965."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "Meditations was released by Impulse in 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "beta-2026-cosmic",
+    "devito-2013-reference",
+    "kahn-2002-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "Meditations was recorded on November 23 with the quartet plus Pharoah Sanders and Rashied Ali, and was released in late 1966.",
+     "pages": "pp. 302–303",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Nat Hentoff, liner notes for Meditations, Impulse, 1966, LP.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "Impulse! A(S) 9110 (Meditations, (( released ca. Sept. 1966)",
+     "pages": "pp. 739–740",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "recorded in late November 1965 and issued in early 1966",
+     "pages": "pp. 147–148",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Meditations was recorded in late November 1965 and issued in early 1966.",
+    "Meditations was recorded on November 23 with the quartet plus Pharoah Sanders and Rashied Ali, and was released in late 1966.",
+    "Meditations was released on Impulse! A(S) 9110 around September 1966.",
+    "Nat Hentoff wrote the liner notes for Meditations, released by Impulse in 1966."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Coltrane invited Pharoah Sanders to join the group in September 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "babin-2021-twobasses",
+    "kuntz-nd-interstellar"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "For Coltrane’s next week-long engagement, beginning September 19th in San Francisco, he invited saxophonist Pharoah Sanders and bassist Donald Garrett to join the group alongside the regular quartet members.",
+     "pages": "pp. 102–103",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "kuntz-nd-interstellar",
+     "quote": "After recording with the quartet over the next few months, Coltrane invited Pharoah Sanders to join the band in September 1965.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:henry kuntz"
+    }
+   ],
+   "said_as": [
+    "Coltrane invited Pharoah Sanders and bassist Donald Garrett to join the group for a week-long engagement beginning September 19 in San Francisco.",
+    "Coltrane invited Pharoah Sanders to join the band in September 1965."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "Coltrane said he sought to uplift people with Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "anderson-1996-favoritethings",
+    "kuntz-nd-interstellar"
+   ],
+   "support": [
+    {
+     "source": "anderson-1996-favoritethings",
+     "quote": "to uplift people, as much as I can. To inspire them to realize more and more of their capacities for living meaningful lives. Because there certainly is meaning to life.",
+     "pages": "",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott anderson"
+    },
+    {
+     "source": "kuntz-nd-interstellar",
+     "quote": "In his 1965 album Meditations, Coltrane wrote about uplifting people",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:henry kuntz"
+    }
+   ],
+   "said_as": [
+    "In Meditations Coltrane wrote about uplifting people.",
+    "In the liner notes to Meditations, Coltrane says he sought to uplift people and inspire them to realize more of their capacities for living meaningful lives."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "Coltrane wanted a larger group to obtain different sounds and multiple rhythms.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "downbeat-1966-meditations66",
+    "sanders-1967-meditations66"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1966-meditations66",
+     "quote": "Coltrane said he has been working with a group larger than his usual quartet in order to obtain multiple rhythms",
+     "pages": "p. 8",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:down beat"
+    },
+    {
+     "source": "sanders-1967-meditations66",
+     "quote": "He told me then that he was thinking about changing the group and chang¬ ing the music, to get different sounds. He asked me to play with him.",
+     "pages": "p. 7",
+     "speaker": "Pharoah Sanders",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:pharoah sanders"
+    }
+   ],
+   "said_as": [
+    "Coltrane said he had been working with a group larger than his usual quartet in order to obtain multiple rhythms.",
+    "Pharoah Sanders says Coltrane told him he was thinking about changing the group and the music to get different sounds and asked him to play with him."
+   ],
+   "id": "c18"
+  },
+  {
+   "text": "Elvin Jones's unhappiness was based somewhat on having to share the Coltrane drum department with a second drummer, Rashid Ali.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "downbeat-1966-meditations66",
+    "wilmer-1977-serious"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1966-meditations66",
+     "quote": "Jones’ unhappiness was based somewhat in having to share the Coltrane drum department with a second drummer, Rashid Ali.",
+     "pages": "p. 8",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:down beat"
+    },
+    {
+     "source": "wilmer-1977-serious",
+     "quote": "The tension between the two drummers continued, the idea being to see ‘who could outbash whom’, although eventually this subsided to a degree.",
+     "pages": "pp. 64–65",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:valerie wilmer"
+    }
+   ],
+   "said_as": [
+    "Tension between the two drummers continued, with the idea of seeing who could outbash whom, though it eventually subsided to a degree."
+   ],
+   "id": "c19"
+  },
+  {
+   "text": "Jones left in early 1966, dissatisfied by sharing drumming duties with Ali.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "kuntz-nd-interstellar",
+    "wilmer-1977-serious"
+   ],
+   "support": [
+    {
+     "source": "kuntz-nd-interstellar",
+     "quote": "Jones left in early 1966, dissatisfied by sharing drumming duties with Ali.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:henry kuntz"
+    },
+    {
+     "source": "wilmer-1977-serious",
+     "quote": "it was his presence that eventually led to Jones's decision to leave the group.",
+     "pages": "pp. 64–65",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:valerie wilmer"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones eventually decided to leave the group because of Rashied Ali’s presence."
+   ],
+   "id": "c20"
+  },
+  {
+   "text": "Meditations is described as having a spiritual or religious quality.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "liebman-1996-meditations",
+    "ogallagher-2021-interstellar"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "One should begin the discussion of what makes Meditations so unique with the nonmusical, spiritual underpinning which permeates the suite.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "I treat the performance of Meditations as a spiritual event, a celebration of Coltrane’s music and his massive effect upon me and so many musicians.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "the five titles for the suite undeniably portray a strong religious quality",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "ogallagher-2021-interstellar",
+     "quote": "record titles such as Om (1968), Ascension (1966a), and Meditations (1966c) reinforce this narrative",
+     "pages": "pp. 30–31",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john o'gallagher"
+    },
+    {
+     "source": "ogallagher-2021-interstellar",
+     "quote": "an original point of view by Voss (2014a) considers tripartite symbolism and Coltrane’s spirituality for their influence on the structure of ‘The Father, and the Son, and the Holy Ghost’ (1966g) and the overall Meditations suite.",
+     "pages": "pp. 45–47",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john o'gallagher"
+    }
+   ],
+   "said_as": [
+    "Liebman finds a nonmusical, spiritual underpinning permeates the suite.",
+    "Liebman finds the five titles portray a strong religious quality.",
+    "Liebman treats the performance of Meditations as a spiritual event, a celebration of Coltrane's music.",
+    "Meditations is among the record titles that reinforce the spiritual narrative surrounding Coltrane's late music.",
+    "Voss considers tripartite symbolism and Coltrane's spirituality for their influence on the structure of 'The Father and the Son and the Holy Ghost' and the overall Meditations suite."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "Nat Hentoff wrote the liner notes for Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "discogs-nd-meditations",
+    "kahn-2002-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Liner Notes – Nat Hentoff",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    },
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "Nat Hentoff, whose words grace the covers of myriad jazz albums, including Giant Steps, Live at the Village Vanguard, Crescent , and Meditations .",
+     "pages": "pp. 175–176",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Nat Hentoff's words grace the covers of albums including Meditations."
+   ],
+   "id": "c22"
+  },
+  {
+   "text": "Pharoah Sanders plays tenor saxophone on Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "demicheal-1966-meditations66",
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "demicheal-1966-meditations66",
+     "quote": "Pharoah Sanders» tenor saxophones",
+     "pages": "p. 26",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Tenor Saxophone – John Coltrane, Pharoah Sanders",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [
+    "John Coltrane and Pharoah Sanders played tenor saxophone on Meditations."
+   ],
+   "id": "c23"
+  },
+  {
+   "text": "Rudy Van Gelder engineered Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "discogs-nd-meditations",
+    "jackson-2012-blowin"
+   ],
+   "support": [
+    {
+     "source": "jackson-2012-blowin",
+     "quote": "Although the place of recording is not indicated on the compact disc, Rudy Van Gelder’s role as engineer makes his studio in Englewood Cliffs, New Jersey, a likely location.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:travis a. jackson"
+    },
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Engineer – Rudy Van Gelder",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [
+    "The place of recording is not indicated on the compact disc, though Rudy Van Gelder's role as engineer makes his Englewood Cliffs, New Jersey studio a likely location."
+   ],
+   "id": "c24"
+  },
+  {
+   "text": "The title Meditations is more general in its religious suggestion than specifically Christian.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "encyclopedia-nd-coltrane"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "Only ‘‘The Father and the Son and the Holy Ghost’’ is speciﬁcally Christian. Others, such as ‘‘Dear Lord’’ and Meditations, are more general",
+     "pages": "pp. 456–457",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "others such as “Dear Lord” and “Meditations” are more general",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "others such as “Dear Lord” and Meditations are more general",
+     "pages": "p. 295",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Among Coltrane's last compositions, Meditations is more general in its religious influences, while only \"The Father and the Son and the Holy Ghost\" is specifically Christian.",
+    "Among Coltrane's last compositions, the title Meditations is more general rather than specifically Christian."
+   ],
+   "id": "c25"
+  },
+  {
+   "text": "The titles of Ascension and Meditations link Coltrane's music with mystical universalism.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "anderson-2007-thisisourmusic",
+    "mound-2022-karma"
+   ],
+   "support": [
+    {
+     "source": "anderson-2007-thisisourmusic",
+     "quote": "As the titles imply, Coltrane linked the act of musical liberation with a mystical universalism.",
+     "pages": "pp. 121–122",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:iain anderson"
+    },
+    {
+     "source": "mound-2022-karma",
+     "quote": "The titles of the two 1966 studio albums that Sanders recorded with Coltrane, Ascension and Meditations, made clear that Coltrane’s new music with Sanders aimed to bridge the earthly and the astral planes.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:josh mound"
+    }
+   ],
+   "said_as": [
+    "The titles of Ascension and Meditations imply that Coltrane linked musical liberation with a mystical universalism.",
+    "The titles of Ascension and Meditations made clear that Coltrane's new music with Pharoah Sanders aimed to bridge the earthly and the astral planes."
+   ],
+   "id": "c26"
+  },
+  {
+   "text": "Love is a simple, diatonic, song-like melody.",
+   "about": "track",
+   "track": "love",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "His tunes became more and more spare, until, with ‘‘Dear Lord’’ and ‘‘Love’’ in 1965, a few well-chosen scale tones would suffice.",
+     "pages": "pp. 454–455",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "This piece represents the epitome of a diatonic, step, half-step melody which is completely song-like as a result.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "In 1965, Coltrane's tunes became more and more spare, until with \"Dear Lord\" and \"Love\" a few well-chosen scale tones would suffice.",
+    "Liebman finds Love is the epitome of a diatonic, step, half-step melody and is completely song-like."
+   ],
+   "id": "c27"
+  },
+  {
+   "text": "The music moves through changing tonal centres.",
+   "about": "track",
+   "track": "love",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "liebman-1996-meditations",
+    "ogallagher-2021-interstellar"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Tyner’s background to the melody is thapsodic and very scalar, albeit in various and changing key centers.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "ogallagher-2021-interstellar",
+     "quote": "Bruckner-Haring surveys the development of ‘Love’ from First Meditations to Meditations and the change in orientation from one tonality to changing tonal centres.",
+     "pages": "pp. 45–47",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john o'gallagher"
+    }
+   ],
+   "said_as": [
+    "Bruckner-Haring surveys the development of 'Love' from First Meditations to Meditations and the change in orientation from one tonality to changing tonal centres.",
+    "Tyner's background to the melody is rhapsodic and very scalar, in various and changing key centers."
+   ],
+   "id": "c28"
+  },
+  {
+   "text": "Albert Ayler said or wondered that Coltrane was the Father, Pharoah Sanders the Son, and Ayler the Holy Ghost.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "koloda-2022-holyghost",
+    "mcelfresh-1997-ayler"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "He was the father, Pharaoh was the son, and I was the holy ghost.",
+     "pages": "",
+     "speaker": "Albert Ayler",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    },
+    {
+     "source": "mcelfresh-1997-ayler",
+     "quote": "wondered aloud if Coltrane wasn't the Father, Pharoah Sanders the Son, and himself the Holy Ghost; and whether or not Coltrane hadn't purposely intended that very interpretation when titling his piece \"The Father And The Son And The Holy Ghost\" for 1966's Meditations",
+     "pages": "p. 21",
+     "speaker": "Albert Ayler",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:dave mcelfresh"
+    }
+   ],
+   "said_as": [
+    "Albert Ayler said Coltrane declared himself the father, Pharoah Sanders the son, and Ayler the holy ghost.",
+    "Albert Ayler wondered whether Coltrane was the Father, Pharoah Sanders the Son, and Ayler the Holy Ghost, and whether Coltrane intended that interpretation when titling \"The Father and the Son and the Holy Ghost\" for 1966's Meditations."
+   ],
+   "id": "c29"
+  },
+  {
+   "text": "Near the end, the initial texture or melody returns as the music winds down.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "bierman-2015-sanders",
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "With Trane up high also and the drummers burning, the first great peak of intensity has been reached, finally subsiding with a recapitulation of the melody and the same saxophone multiphonic from the beginning of the movement.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "this part returns with Sanders’s squealing drone and Coltrane alternating between his own drone and a few pieces of the melody (for example, 10:51) as the band gradually winds down",
+     "pages": "pp. 7–8",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [
+    "The initial texture returns with Sanders's squealing drone and Coltrane alternating between his own drone and a few pieces of the melody at 10:51 as the band gradually winds down.",
+    "With Coltrane up high and the drummers burning, the first great peak of intensity is reached, then subsides with a recapitulation of the melody and the same saxophone multiphonic from the beginning."
+   ],
+   "id": "c30"
+  },
+  {
+   "text": "Sanders's playing features a buzzing tone and ultrahigh altissimo shrieks.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "bierman-2015-sanders",
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "the solo largely consists of shrieks in the upper register, with little intention of being in any sort of pitch world.",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:benjamin bierman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Finally Sanders enters with his buzzing tone and ultrahigh altissimo shrieks.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Sanders enters with his buzzing tone and ultrahigh altissimo shrieks.",
+    "Sanders's solo largely consists of shrieks in the upper register, with little intention of being in any sort of pitch world."
+   ],
+   "id": "c31"
+  },
+  {
+   "text": "The opening of 'The Father and the Son and the Holy Ghost' features Coltrane and Sanders playing together in a free, rhythmically loose texture.",
+   "about": "moment",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": "the opening theme",
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "bierman-2015-sanders",
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "Coltrane and Sanders play together during the opening of “The Father and the Son and the Holy Ghost, ” the album ’s opening track.",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    },
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "They initially create a rhythmically and harmonically free texture with Sanders playing almost a light squealing drone",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "The opening theme appears to be a rhythm played by the two winds, with a firestorm of complex drumming burning around them.",
+     "pages": "p. 303",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Coltrane and Sanders play together during the opening of \"The Father and the Son and the Holy Ghost,\" the album's opening track.",
+    "The opening theme appears to be a rhythm played by the two winds, with complex drumming around them.",
+    "They initially create a rhythmically and harmonically free texture with Sanders playing almost a light squealing drone."
+   ],
+   "id": "c32"
+  },
+  {
+   "text": "The title 'The Father and the Son and the Holy Ghost' is specifically Christian or hymnlike among Coltrane's titles.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "encyclopedia-nd-coltrane",
+    "kahn-2002-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "only “The Father and the Son and the Holy Ghost” is specifically Christian",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "His explicitly hymnlike titles became an unbroken theme among the many tracks recorded in 1965—\"Dear Lord,\" \"Welcome,\" \"The Father, the Son and the Holy Ghost\"—and their meditative sonority a looser reflection of that on A Love Supreme .",
+     "pages": "pp. 217–218",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Only 'The Father and the Son and the Holy Ghost' is specifically Christian among the titles of Coltrane's last compositions.",
+    "The Father and the Son and the Holy Ghost is among the explicitly hymnlike titles recorded in 1965, whose meditative sonority is a looser reflection of that on A Love Supreme."
+   ],
+   "id": "c33"
+  },
+  {
+   "text": "'Pop Goes the Weasel' plays a significant role in Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "“Pop Goes the Weasel” plays a significant role in Meditations",
+     "pages": "pp. 500–501",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "A reviewer calls the album auditory art at its finest.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Auditory art at its finest.",
+     "pages": "",
+     "speaker": "dj_emby",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c35"
+  },
+  {
+   "text": "A reviewer finds the recording and pressing amazing, the ensemble's physicality can overwhelm, the material can seem obtuse, and the experience is invigorating.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Amazing recording and pressing. The sheer physicality of this ensemble can overwhelm at times, and although the material can seem obtuse, the experience is invigorating.",
+     "pages": "",
+     "speaker": "TheLateArthurDent",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  },
+  {
+   "text": "A reviewer says that to some the album is a brick wall of noise, while to others it is a free-flowing stream of creatively expressed emotion.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "To some it's a brick wall of noise. To others it's a free-flowing stream of creatively expressed emotion.",
+     "pages": "",
+     "speaker": "dj_emby",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c37"
+  },
+  {
+   "text": "A reviewer says the album is an experience whose value is up to the listener, positive or negative.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "This album is an experience. It's up to you what that experience is - positive or negative.",
+     "pages": "",
+     "speaker": "dj_emby",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c38"
+  },
+  {
+   "text": "After Tyner's departure following Meditations, Sanders and Garrison became Coltrane's supporting soloists.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "With Tyner’s departure after Meditations, Sanders and Garrison be- came Coltrane’s supporting soloists",
+     "pages": "pp. 501–502",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "Amiri Baraka's poem 'AM/TRAK' says that playing Meditations told him what to do: live and organize.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "last night I played Meditations & it told me what to do Live, you crazy mother Fucker! Live! & organize yr shit as rightly burning!",
+     "pages": "pp. 183–184",
+     "speaker": "Amiri Baraka",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "Bob Thiele produced Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Producer – Bob Thiele",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c41"
+  },
+  {
+   "text": "By the fall of 1965 Coltrane was regularly augmenting his group with Sanders and other free jazz musicians.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kuntz-nd-interstellar"
+   ],
+   "support": [
+    {
+     "source": "kuntz-nd-interstellar",
+     "quote": "By the fall of 1965, Coltrane was regularly augmenting his group with Sanders and other free jazz musicians.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:henry kuntz"
+    }
+   ],
+   "said_as": [],
+   "id": "c42"
+  },
+  {
+   "text": "By this point, Pharoah Sanders had found a home as second tenor in the group, with caustic, overblown primal screams on the horn.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "By this point, Pharoah Sanders and his caustic, overblown primal screams on the horn had found a home as second tenor in the group.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c43"
+  },
+  {
+   "text": "Caris Visentin transcribed all of the melodies of Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Caris Visentin, who painstakingly transcribed all of the melodies of Meditations",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c44"
+  },
+  {
+   "text": "Carlos Santana said he often played Meditations at four in the morning, the traditional time for meditation, and could hear God's mind in that music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ogallagher-2021-interstellar"
+   ],
+   "support": [
+    {
+     "source": "ogallagher-2021-interstellar",
+     "quote": "often play it [Meditations] at four in the morning, the traditional time for meditation. I could hear God’s mind in that music",
+     "pages": "pp. 31–33",
+     "speaker": "Carlos Santana",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john o'gallagher"
+    }
+   ],
+   "said_as": [],
+   "id": "c45"
+  },
+  {
+   "text": "Charles Shabacon did photography for the cover and liner notes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Photography By [Cover And Liner Notes] – Charles Shabacon",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c46"
+  },
+  {
+   "text": "Dave Liebman has offered an analysis of Meditations that links the exploration of symmetry with Coltrane's passionate quest for the spiritual.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "monson-2007-freedomsounds"
+   ],
+   "support": [
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "Saxophonist Dave Liebman has offered a similarly penetrating analysis of Meditations that also links the exploration of symmetry with Coltrane’s passionate quest for the spiritual.",
+     "pages": "pp. 309–310",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [],
+   "id": "c47"
+  },
+  {
+   "text": "David Liebman provides the most extensive analysis of Meditations, examining each of its tracks, interval structure, transpositional operations, group interplay, and chromatic and diatonic mediation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ogallagher-2021-interstellar"
+   ],
+   "support": [
+    {
+     "source": "ogallagher-2021-interstellar",
+     "quote": "David Liebman provides the most extensive analysis of Meditations, examining each of its tracks, interval structure, transpositional operations, group interplay, and chromatic and diatonic mediation.",
+     "pages": "pp. 45–47",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john o'gallagher"
+    }
+   ],
+   "said_as": [],
+   "id": "c48"
+  },
+  {
+   "text": "Don DeMichael's 1965 Down Beat review of Meditations focused on his own inner conversion.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "In a 1965 review of Meditations for Down Beat, Coltrane’s friend Don DeMichael—who had cowritten the excellent piece “Coltrane on Coltrane” with him several years earlier—focused on his own in- ~ ner conversion.",
+     "pages": "pp. 192–194",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c49"
+  },
+  {
+   "text": "Don DeMicheal gave the album five stars, while Bill Russo awarded only one.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "the former, Don DeMicheal, gave the album five stars (tops), while the latter, Bill Russo, awarded only one (bottom).",
+     "pages": "pp. 244–246",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [],
+   "id": "c50"
+  },
+  {
+   "text": "Don DeMicheal said he did not pretend to understand this music and doubted anyone, including the players, really understood it.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "I do not pretend to understand this music. I doubt if anyone, including those playing it, really understands it",
+     "pages": "pp. 244–246",
+     "speaker": "Don DeMicheal",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [],
+   "id": "c51"
+  },
+  {
+   "text": "Don DeMicheal said the music opens up a part of himself that normally is tightly closed.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "it opens up a part of my self that normally is tightly closed",
+     "pages": "pp. 244–246",
+     "speaker": "Don DeMicheal",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [],
+   "id": "c52"
+  },
+  {
+   "text": "For the released Meditations, Coltrane substituted 'The Father And The Son And The Holy Ghost' for the original opening movement and moved 'Love' to the start of the continuous second side.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "When he returned to the studio in November, the saxophonist substituted the turbulent ‘The Father And The Son And The Holy Ghost’ for the original opening movement, and moved ‘Love’ to what was the start of the continuous second side of the released LP.",
+     "pages": "pp. 307–308",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c53"
+  },
+  {
+   "text": "GG cites Meditations as a great transition.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "giddins-2002-coltrane"
+   ],
+   "support": [
+    {
+     "source": "giddins-2002-coltrane",
+     "quote": "It didn’t seem like a great transition in the sense that Ascension did, or Meditations, or even “Chasin’ the Trane” in 1961.",
+     "pages": "",
+     "speaker": "GG",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:giddins-2002-coltrane"
+    }
+   ],
+   "said_as": [],
+   "id": "c54"
+  },
+  {
+   "text": "In the album liner notes, Coltrane laid out his philosophy for the world, quoting the Platform Sutra.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "In the album liner notes, Coltrane laid out his philosophy for the world, quoting the Platform Sutra in the process",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c55"
+  },
+  {
+   "text": "In their speed of movement the horns reflect the ceaseless shifting of time-values in the drumming, and although Coltrane is the dominant figure, Sanders's work shows growing value.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "in their speed of movement the horns reflect the ceaseless shifting of time-values in the drumming, and although Coltrane is the dominant figure, one gets an idea of the powing value of Sanders’s work.",
+     "pages": "p. 135",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c56"
+  },
+  {
+   "text": "It had become clear that a change in the rhythm section was imminent.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "it had become clear that a change in the rhythm section was imminent.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c57"
+  },
+  {
+   "text": "Jazz educators emphasized Coltrane's pattern-based approach to chords and scales rather than his outside work on albums such as Ascension and Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "anderson-2007-thisisourmusic"
+   ],
+   "support": [
+    {
+     "source": "anderson-2007-thisisourmusic",
+     "quote": "rather than his “outside” work (on the albums Ascension and Meditations, for example)",
+     "pages": "pp. 171–173",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:iain anderson"
+    }
+   ],
+   "said_as": [],
+   "id": "c58"
+  },
+  {
+   "text": "Jimmy Garrison played bass on Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Bass – Jimmy Garrison",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c59"
+  },
+  {
+   "text": "Joe Lebow designed the liner.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Design [Liner] – Joe Lebow",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c60"
+  },
+  {
+   "text": "John Coltrane composed Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Composed By – John Coltrane",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c61"
+  },
+  {
+   "text": "Jones said he had been planning to make a change for some time without telling Coltrane.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-1966-meditations66"
+   ],
+   "support": [
+    {
+     "source": "jones-1966-meditations66",
+     "quote": "J had been planning to make a change for some time, though I'd said nothing to John about it",
+     "pages": "pp. 21–22",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones"
+    }
+   ],
+   "said_as": [],
+   "id": "c62"
+  },
+  {
+   "text": "Jones's mallet playing is heard to advantage in both Father and Love during cymbal and tom-tom rolls.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "his particular way of playing of playing mallets is heard to great advantage in both “Father” and “Love” during cymbal and tom-tom rolls.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c63"
+  },
+  {
+   "text": "Jones's thunderous floor tom-tom rolls are heard during these last recordings, often in rubato sections.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "the characteristic, thunderous floor tom-tom rolls heard so much during these last recordings, often in rubato sections.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c64"
+  },
+  {
+   "text": "Liebman finds Tyner found a way to enhance this new music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "there can be no doubt that Tyner found a way to enhance this new music as he has done so impeccably for the past years.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c65"
+  },
+  {
+   "text": "Liebman finds Tyner's contributions made a swirling, orchestral accompaniment perfectly matched to the late Coltrane dense style.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "All these contributed to a swirling, orchestral accompaniment perfectly matched to the late Coltrane dense style.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c66"
+  },
+  {
+   "text": "Liebman finds Tyner's harmonic and rhythmic concepts had evolved to make Coltrane's late music seem natural to him.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "both his harmonic and rhythmic concepts had evolved to a point where Coltrane’s late music seemed natural to him",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c67"
+  },
+  {
+   "text": "Liebman finds song form and modal forms were pushed into the background from this period until the end of Coltrane's life.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Seemingly, the song form (and by extension modal forms) were pushed into the background from this period until the end of Coltrane’s life.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c68"
+  },
+  {
+   "text": "Liebman finds that in Coltrane's last period melodies and ensuing improvisations are not necessarily directly related.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "This is one of the parameters of Coltrane’s last period, where melodies and ensuing improvisations are not necessarily directly related",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c69"
+  },
+  {
+   "text": "Liebman finds that nowhere during the performance does the piano play direct harmony to the melodies.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "nowhere during the performance does the piano play any direct harmony to the melodies",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c70"
+  },
+  {
+   "text": "Liebman finds the color spectrum was an assault upon the senses, especially to those used to the more traditional quartet sound.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "The color spectrum was in itself an assault upon the senses, especially to those who were used to the more traditional quartet sound.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c71"
+  },
+  {
+   "text": "Liebman finds the essential dichotomy of tension and release is taken to a higher level of contrast.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "the essential dichotomy of tension and release is not merely demonstrated as in any great art but is taken to an even higher level of contrast.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c72"
+  },
+  {
+   "text": "Liebman finds the familiar ups and downs of Coltrane's music receded, with usually a quick ascent after the opening statement.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "The familiar ups and downs of Coltrane’s music receded. Instead, there was usually a quick ascent after the opening statement, rather than the peaks and valleys of the older format.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c73"
+  },
+  {
+   "text": "Liebman finds the genius of Meditations lies in the extreme and poetic lyricism within the dense and dissonant overall color.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "And herein lies the genius of Meditations — within the dense and dissonant overall color of the recording lies the most extreme and poetic lyricism.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c74"
+  },
+  {
+   "text": "Liebman finds the melodies are extremely diatonic while the bass and piano harmonies and the improvisations are nontonal.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "By and large the melodies are extremely diatonic, while the harmonies played by the bass and piano are nontonal, as are the improvisations.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c75"
+  },
+  {
+   "text": "Liebman finds the melodies often suggest very strong harmonic implications.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "the melodies often suggest, to my ears, very strong harmonic implications.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c76"
+  },
+  {
+   "text": "Liebman finds the newer stylistic innovations of Coltrane's last period are nowhere as clearly presented and complete as in this suite.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Although some of the newer stylistic innovations developed during this last period of Coltrane (1965-67) were present in subsequent recordings, nowhere are they as clearly presented and as complete as in this suite.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c77"
+  },
+  {
+   "text": "Liebman finds the personal dynamics between the old and the new gave the rhythm its essential character on Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Quite possibly, it was the personal dynamics between the old and the new which gave the rhythm its essential character on Meditations.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c78"
+  },
+  {
+   "text": "Liebman finds the piece stands as a monument to Coltrane's vision of revelation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "This deep piece of music stands as a monument to John Coltrane’s vision of revelation which imbues his late period and, in particular, the Meditations Suite.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c79"
+  },
+  {
+   "text": "Liebman finds the rhythm became seamless, like prose without punctuation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "In other words, the rhythm became seamless—in a sense like prose without punctuation or paragraph markings.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c80"
+  },
+  {
+   "text": "Liebman finds the structure of the music gives it a unity and balance equal to the intensity in Coltrane's legacy.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Primarily this is due to the structure of the music, which gives it a unity and balance equal to the intensity that stands out in the Coltrane legacy.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c81"
+  },
+  {
+   "text": "Liebman found hearing Coltrane abandon eight-bar phrases and steady-time on Meditations cataclysmic.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "To hear Coltrane abandon eight-bar phrases and steady-time on Meditations was cataclysmic for me.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c82"
+  },
+  {
+   "text": "Liebman says Sanders's addition to the group mystified him.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "I had seen Sanders a few times with Coltrane, and his addition to the group mystified me.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c83"
+  },
+  {
+   "text": "Liebman views the form of the suite, in intensity, as an A-A-B-A-B shape, with A sections Father, Compassion, and Consequences and B sections Love and Serenity.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "the form of the suite can be viewed as an A-A-B-A-B shape. The A sections are the intense “Father,” “Compassion,” and “Consequences,” while B represents the more peaceful “Love” and “Serenity.”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c84"
+  },
+  {
+   "text": "Listeners who had followed Coltrane to the edge of the galaxy now had the added challenge of a player who appeared to have little contact with earth.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Those who had followed Coltrane to the edge of the galaxy now had the added challenge of a player who appeared to have little contact with earth.",
+     "pages": "pp. 501–502",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c85"
+  },
+  {
+   "text": "Many listeners widely consider Meditations, along with Ascension and Interstellar Space, a masterpiece, while some jazz listeners still consider the late Coltrane albums little more than cacophony.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kuntz-nd-interstellar"
+   ],
+   "support": [
+    {
+     "source": "kuntz-nd-interstellar",
+     "quote": "Although some jazz listeners still consider the late Coltrane albums to contain little more than cacophony, many of these late recordings — among them Ascension, Meditations and the posthumous Interstellar Space — are widely considered masterpieces.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:henry kuntz"
+    }
+   ],
+   "said_as": [],
+   "id": "c86"
+  },
+  {
+   "text": "McCoy Tyner played piano on Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Piano – McCoy Tyner",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c87"
+  },
+  {
+   "text": "McCoy Tyner said the basic chords were written out and they knew the general melodic structure, but most of the recording was freely improvised.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Tyner said that the basic chords were written out and they knew the general melodic structure, but most of the recording was freely improvised.",
+     "pages": "",
+     "speaker": "McCoy Tyner",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c88"
+  },
+  {
+   "text": "Meditations came out after The John Coltrane Quartet Plays, which followed A Love Supreme.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Meditations came out after an album called The John Coltrane Quartet Plays, which itself followed the acclaimed A Love Supreme.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c89"
+  },
+  {
+   "text": "Meditations is a larger, more complex canvas compared with Interstellar Space.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "larger, more complex canvases like Meditations and Expression",
+     "pages": "pp. 275–277",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c90"
+  },
+  {
+   "text": "Meditations is a similarly conceptualized but radically freer work.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "anderson-1996-favoritethings"
+   ],
+   "support": [
+    {
+     "source": "anderson-1996-favoritethings",
+     "quote": "ending with Meditations, a similarly conceptualized but radically freer work",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott anderson"
+    },
+    {
+     "source": "anderson-1996-favoritethings",
+     "quote": "a similarly conceptualized but radically freer work",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott anderson"
+    }
+   ],
+   "said_as": [
+    "Meditations is a similarly conceptualized but radically freer work that closed out Coltrane's year of transition in 1965."
+   ],
+   "id": "c91"
+  },
+  {
+   "text": "Meditations is in the style of Free Jazz, Post Bop, and Modal.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Style: Free Jazz, Post Bop, Modal",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c92"
+  },
+  {
+   "text": "Meditations raised the question of whether Coltrane was consciously following in his own footsteps.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2002-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "Meditations also elicited questions as to whether he was consciously following in his own footsteps.",
+     "pages": "pp. 217–218",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c93"
+  },
+  {
+   "text": "Meditations represents the final, absolute split between Coltrane and the rhythm of bebop.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "As it is, Meditations and its Ur-text represent the final — and this time absolute — split between Coltrane and the rhythm of bebop.",
+     "pages": "pp. 307–308",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c94"
+  },
+  {
+   "text": "Meditations was Coltrane's next Impulse release after Kulu Se Mama.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "After Kulu Se Mama, Coltrane’s next Impulse release was a sextet recording, Meditations [AS-9110]",
+     "pages": "pp. 191–193",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c95"
+  },
+  {
+   "text": "Meditations was published by Jowcol Music, BMI.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "All songs published by Jowcol Music, BMI.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c96"
+  },
+  {
+   "text": "Meditations was reviewed in the December 1, 1966, issue in a double discussion side by side.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "Meditations was reviewed by Dozen Beat in the December 1, 1966, issue, in a double discussion, side by side.",
+     "pages": "pp. 244–246",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [],
+   "id": "c97"
+  },
+  {
+   "text": "Most of the themes used in the suite Meditations belong to the category of rubato ballads.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "The majority of the compositions recorded by Coltrane from 1965 to 1967 belong in this category, among them Reverend King (dedicated to Martin Luther King), all the thematic material of Expression (Ogunde, To Be and Offering), and most of the themes used in the suite Meditations.",
+     "pages": "pp. 105–106",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [],
+   "id": "c98"
+  },
+  {
+   "text": "On Coltrane's original Meditations, the tracks are less integrated than on Liebman's version.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "‘The Father And The Son And The Holy Ghost’, ‘Compassion’, ‘Love’ and the somewhat shorter but climactic “Consequences? and ‘Serenity’ are integrated even more than on the original record",
+     "pages": "p. 907",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c99"
+  },
+  {
+   "text": "On Meditations, \"Compassion\" and \"Serenity\" together run less than eleven minutes, against almost sixteen on the early version.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "warr-nd-trane",
+     "quote": "comparing the albums side by side, \"Compassion\" and \"Serenity\" combine for almost sixteen minutes on the early version but less than eleven on the later one",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [],
+   "id": "c100"
+  },
+  {
+   "text": "On Meditations, Rashied Ali's rhythms are looser and more expansive than Jones's, allowing Trane to soar into the ether, though a little of the gripping tension is lost.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "swenson-1999-rolling"
+   ],
+   "support": [
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "On these, the rhythms ofpercussionist RashiedAli are looser, more expansive than Jones's, allowing Trane to soar into the ether (but a little ofthe gripping tension is lost).",
+     "pages": "pp. 191–192",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    }
+   ],
+   "said_as": [],
+   "id": "c101"
+  },
+  {
+   "text": "On this record the shape of Coltrane's new music became clear for the first time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "On Meditations the shape of this music became clear for the first time.",
+     "pages": "pp. 134–135",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c102"
+  },
+  {
+   "text": "Rashied Ali appears with Pharoah Sanders on the revised version of Meditations recorded on November 23.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dyer-2014-interstellar"
+   ],
+   "support": [
+    {
+     "source": "dyer-2014-interstellar",
+     "quote": "(who appears, along with Pharoah Sanders, on the revised version of Meditations recorded on November 23)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:geoff dyer"
+    },
+    {
+     "source": "dyer-2014-interstellar",
+     "quote": "who appears, along with Pharoah Sanders, on the revised version of Meditations recorded on November 23",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:geoff dyer"
+    }
+   ],
+   "said_as": [
+    "Rashied Ali appears along with Pharoah Sanders on the revised version of Meditations recorded on November 23.",
+    "Rashied Ali appears, along with Pharoah Sanders, on the revised version of Meditations recorded on November 23."
+   ],
+   "id": "c103"
+  },
+  {
+   "text": "Rashied Ali likes the original Meditations better than his own recording of it.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "shteamer-2003-ali"
+   ],
+   "support": [
+    {
+     "source": "shteamer-2003-ali",
+     "quote": "I like the original Meditations better than mine",
+     "pages": "",
+     "speaker": "Rashied Ali",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:hank shteamer"
+    }
+   ],
+   "said_as": [],
+   "id": "c104"
+  },
+  {
+   "text": "Rashied Ali says Meditations was recorded like Interstellar Space, with Coltrane starting to play without giving clues.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "shteamer-2003-ali"
+   ],
+   "support": [
+    {
+     "source": "shteamer-2003-ali",
+     "quote": "Meditations was like that too, actually.",
+     "pages": "",
+     "speaker": "Rashied Ali",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:hank shteamer"
+    }
+   ],
+   "said_as": [],
+   "id": "c105"
+  },
+  {
+   "text": "Rashied Ali was not ready for the original Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "shteamer-2003-ali"
+   ],
+   "support": [
+    {
+     "source": "shteamer-2003-ali",
+     "quote": "I wasn't ready for the original Meditations",
+     "pages": "",
+     "speaker": "Rashied Ali",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:hank shteamer"
+    }
+   ],
+   "said_as": [],
+   "id": "c106"
+  },
+  {
+   "text": "Robert Quine, a young guitarist and Coltrane fan, was flummoxed by late albums such as Ascension and Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "A young guitarist named Robert Quine considered himself a Coltrane fan, but late albums like Ascension and Meditations had flummoxed him.",
+     "pages": "",
+     "speaker": "Robert Quine",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c107"
+  },
+  {
+   "text": "Sanders plays almost exclusively in the altissimo register and often employs a buzzing growl, increasing the music's density and tessitura extremes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Having Pharoah Sanders playing almost exclusively in the altissimo register as well as often employing a buzzing kind of growl to his normal sound and range, the sheer mass of the music grew both in density and extremes of tessitura.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c108"
+  },
+  {
+   "text": "Sanders's unique tone and the shape of his phrases are a distinctive complement to the leader's work on the record.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "Certainly his unique tone, the shape of his phrases, are here a distinctive complement to the leader’s work.",
+     "pages": "p. 135",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c109"
+  },
+  {
+   "text": "Serious listeners, regardless of taste, recognize the brave risk-taking and enduring value of this final work, particularly Meditations and Ascension.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "stevens-2007-chasin"
+   ],
+   "support": [
+    {
+     "source": "stevens-2007-chasin",
+     "quote": "serious listeners, regardless of their taste, recognise the brave risk-taking and enduring value of this final work, particularly Meditations and Ascension",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:stevens-2007-chasin"
+    }
+   ],
+   "said_as": [],
+   "id": "c110"
+  },
+  {
+   "text": "The John Coltrane Quartet's last performances came during a week-long engagement in Indianapolis at the beginning of September 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "babin-2021-twobasses"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "The last performances of the John Coltrane Quartet were during a week-long engagement in Indianapolis at the beginning of September, 1965",
+     "pages": "pp. 102–103",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    }
+   ],
+   "said_as": [],
+   "id": "c111"
+  },
+  {
+   "text": "The LP catches Coltrane's playing near the close of a transitional process in which, after returning to a variant of his old 'sheets of sound' approach, he had become increasingly affected by non-European procedures.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "This LP catches his playing near the close of a transitional process in which, after returning to a variant of his old ‘sheets of sound’ approach in an attempt to lower the speed of musical events imposed by conventional harmonic patterns, he had become, after completing No.174, increasingly affected by non-European procedures.",
+     "pages": "pp. 134–135",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c112"
+  },
+  {
+   "text": "The Meditations sessions bridge the end of the classic quartet and the opening phase of the augmented group with Sanders and Ali.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "These two related sessions, which cover essentially the same material, bridge the end of the classic quartet and the opening phase of the new, augmented group with Sanders and Ali.",
+     "pages": "pp. 307–308",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c113"
+  },
+  {
+   "text": "The cover was designed by Robert Flynn.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-nd-meditations"
+   ],
+   "support": [
+    {
+     "source": "discogs-nd-meditations",
+     "quote": "Design [Cover] – Robert Flynn (2)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c114"
+  },
+  {
+   "text": "The date captured the group's sense of constant change.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "This date captured that sense of constant change in the group.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c115"
+  },
+  {
+   "text": "The quartet with Tyner, Garrison, and Jones broke up in 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "the quartet with Tyner, Garrison, and Jones broke up’in 1965",
+     "pages": "pp. 192–194",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c116"
+  },
+  {
+   "text": "The record sounds like the Classic Quartet with an influx of new energy from two younger players.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "It’s the sound of the Classic Quartet but with the influx of a new energy in the form of these two younger players.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c117"
+  },
+  {
+   "text": "The record's spacious layout and overt emotional force are similar to those of No.174, and it likewise crosses the gap between the two sides with a solo from Garrison.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "The spacious layout and overt emotional force of Meditations are similar to those of No.174; this similarity extends even to crossing the gap between the two sides with a solo from Garrison.",
+     "pages": "p. 135",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c118"
+  },
+  {
+   "text": "The reviewer finds Meditations much harsher than the earlier version.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "warr-nd-trane",
+     "quote": "it's much harsher this time around",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [],
+   "id": "c119"
+  },
+  {
+   "text": "The reviewer finds a narrative in Meditations roughly the same as the one in First Meditations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "warr-nd-trane",
+     "quote": "There is a narrative, though, and it's roughly the same narrative from First Meditations, the pre-West Coast trip quartet recording of the suite.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [],
+   "id": "c120"
+  },
+  {
+   "text": "The reviewer held Meditations in awe for many years but did not enjoy listening to it, hearing no structure beneath the chaos.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "warr-nd-trane",
+     "quote": "For many years I held this record in awe but didn't actually enjoy listening to it: I couldn't hear any structure beneath the chaos, so it seemed directionless and unrewarding.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [],
+   "id": "c121"
+  },
+  {
+   "text": "The rhythmic movement on the record is dominated by Ali's looser kind of pulse, rich in rhythmic suggestion but resistant to definite statement.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "The rhythmic movement they produce here is dominated by Ah’s looser kind of pulse, rich in rhythmic suggestion but resistant to definite statement, to stabilising one particular rhythmic direction.",
+     "pages": "p. 135",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c122"
+  },
+  {
+   "text": "The sextet format of two tenor saxophones, two basses, piano and drums became Coltrane's core ensemble, with a few exceptions including Meditations, which the passage dates to October 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "babin-2021-twobasses"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "With a few exceptions including the album “Meditations”, recorded in October 1965, this sextet format with two tenor saxophones, two basses, piano and drums, became Coltrane’s core ensemble",
+     "pages": "pp. 105–106",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    }
+   ],
+   "said_as": [],
+   "id": "c123"
+  },
+  {
+   "text": "The thematic material follows Coltrane's usual pattern, with long, slow-moving yet boldly-shaped lines, shorn of vertical dimensions but rich in suspended rhythms, as stately preliminaries to the improvising.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "The thematic material follows what had by now become Coltrane’s usual pattern, and its long, slow-moving yet boldly-shaped lines, shorn of vertical dimensions but rich in suspended rhythms, were stately preliminaries to the spectacular action of the improvising.",
+     "pages": "p. 135",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c124"
+  },
+  {
+   "text": "The timings listed on the original LP issue are incorrect, with both the album jacket and the LP label listing side 1 as 18:06 and side 2 as 19:02.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Th e timings listed on the original LP issue are incorrect. Both the album jacket and the LP labelTh incorrectly list side 1 as 18:06 and side 2 as 19:02.",
+     "pages": "pp. 739–740",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c125"
+  },
+  {
+   "text": "There are no solos in Love or in the final Serenity.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "It should be noted that there are no solos in this movement or in the final “Serenity.”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c126"
+  },
+  {
+   "text": "There is a key relationship of fifths between Love (A♭), Compassion (D♭), and Serenity (G♭).",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "There is also an interesting key relationship of fifths between “Love” (Aj), “Compassion” (D,) and “Serenity” (G,) when these movements are viewed harmonically.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c127"
+  },
+  {
+   "text": "Though Meditations was released under Coltrane's name, Pharoah Sanders served as a co-equal soloist on it.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "mound-2022-karma"
+   ],
+   "support": [
+    {
+     "source": "mound-2022-karma",
+     "quote": "Though released under Coltrane’s name, Sanders served as a co-equal soloist on Meditations.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:josh mound"
+    }
+   ],
+   "said_as": [],
+   "id": "c128"
+  },
+  {
+   "text": "Tyner and Jones left their leader during this time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "stevens-2007-chasin"
+   ],
+   "support": [
+    {
+     "source": "stevens-2007-chasin",
+     "quote": "Tyner and Jones, who left their leader during this time",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:stevens-2007-chasin"
+    }
+   ],
+   "said_as": [],
+   "id": "c129"
+  },
+  {
+   "text": "Tyner and Jones said the music being produced was \"a lot of noise.\"",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "stevens-2007-chasin"
+   ],
+   "support": [
+    {
+     "source": "stevens-2007-chasin",
+     "quote": "said that the music being produced was ‘a lot of noise’",
+     "pages": "",
+     "speaker": "McCoy Tyner and Elvin Jones",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:stevens-2007-chasin"
+    }
+   ],
+   "said_as": [],
+   "id": "c130"
+  },
+  {
+   "text": "Tyner and Jones stayed on for a while, and their contributions were diluted by drummer Rashied Ali before both departed.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "dyer-2014-interstellar"
+   ],
+   "support": [
+    {
+     "source": "dyer-2014-interstellar",
+     "quote": "Tyner and Jones stayed on for a while, their contributions diluted by drummer Rashied Ali",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:geoff dyer"
+    }
+   ],
+   "said_as": [],
+   "id": "c131"
+  },
+  {
+   "text": "Tyner is sometimes uneasy on the record, and he contributes one of the finest solos of his career at the point where Jones briefly takes the initiative from Ali.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "Tyner is sometimes uneasy, and it is significant that although he contributes one of the finest solos of his career, he does so at the point where Jones briefly takes the initiative from Ali.",
+     "pages": "p. 135",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c132"
+  },
+  {
+   "text": "Tyner said that what Coltrane was doing was constructive for him but not as compatible to Tyner as before.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "downbeat-1966-meditations66"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1966-meditations66",
+     "quote": "is constructive for him, but not as com­ patible to me as before",
+     "pages": "p. 8",
+     "speaker": "McCoy Tyner",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:down beat"
+    }
+   ],
+   "said_as": [],
+   "id": "c133"
+  },
+  {
+   "text": "When Sanders first played with John Coltrane, he was a young player thrown into one of the most important groups in jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "When he ﬁrst played with John Coltrane, Sanders was a young player thrown into one of the most important groups in jazz.",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [],
+   "id": "c134"
+  },
+  {
+   "text": "With the addition of another tenor sax and drums, and Ali's tambourine and bells, the entire sound of the group changed.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "with the addition of another tenor sax and drums, as well as Ali’s adding tamborine and bells, the entire sound of the group changed.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c135"
+  },
+  {
+   "text": "With the leader's approval, Rashied Ali challenges the chief.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "With the approval of the leader, the new kid on the block (Rashied) challenges the chief.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c136"
+  },
+  {
+   "text": "Besides the 3/4 rhythm on Compassion, Jones plays arhythmic and nonmetrical with no clear cadential mark-off points.",
+   "about": "track",
+   "track": "compassion",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Besides the 3/4 rhythm on “Compassion,” which is typical of Jones’s style, he does indeed play arhythmic and nonmetrical with no clear cadential mark-off points.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c137"
+  },
+  {
+   "text": "Coltrane's recapitulation uses dramatic octave leaps.",
+   "about": "track",
+   "track": "compassion",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Coltrane’s recapitulation, as mentioned earlier, uses some dramatic octave leaps and lyrical altissmo playing before ending with a pause before the next movement.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "The use of octaves in the recapitulation after the solo gives a dramatic finale to this wonderful, haunting, and mysterious melody",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Coltrane's recapitulation uses dramatic octave leaps and lyrical altissimo playing before ending with a pause.",
+    "The use of octaves in the recapitulation after the solo gives a dramatic finale to the melody."
+   ],
+   "id": "c138"
+  },
+  {
+   "text": "Compassion features a minor-third melody.",
+   "about": "track",
+   "track": "compassion",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Elvin begins the rolling tom-tom oriented 3/4 thythm with Garrison’s bass line while Trane quickly plays the minor-third melody to “Compassion,” again with a dramatic use of vibrato and a very dark tone.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Except for occasional half-steps, fourths, and whole steps, the minor third permeates the piece.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Elvin begins the rolling tom-tom oriented 3/4 rhythm with Garrison's bass line while Coltrane quickly plays the minor-third melody to Compassion with dramatic vibrato and a very dark tone.",
+    "Except for occasional half-steps, fourths, and whole steps, the minor third permeates Compassion."
+   ],
+   "id": "c139"
+  },
+  {
+   "text": "Tyner's solo is full of over-the-pulse lines, sequences and ostinatos in the right hand along with thunderous block chords towards the end played right in the pulse.",
+   "about": "track",
+   "track": "compassion",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Tyner’s solo is full of over-the-pulse lines, sequences and ostinatos in the right hand along with thunderous block chords towards the end played right in the pulse",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c140"
+  },
+  {
+   "text": "The head of Consequences functions as a rhythmic and textural motif rather than a melody.",
+   "about": "track",
+   "track": "consequences",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "This movement is similar to other pieces from this late period in it n being so much a melody as a rhythmic motif which initiates a textural improvisation.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "where the sole function of the “head” is to suggest a rhythm and texture.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Liebman finds Consequences is more a rhythmic motif initiating a textural improvisation than a melody.",
+    "The sole function of the head in Consequences is to suggest a rhythm and texture."
+   ],
+   "id": "c141"
+  },
+  {
+   "text": "The performance has awesome/unbelievable physical energy/intensity.",
+   "about": "track",
+   "track": "consequences",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "“Consequences” is the “burn” of the suite, featuring at first Sanders playing intensely, screaming and appearing to rip the horn apart.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "The sheer physical energy here is awesome in itself, and its placement in the suite is crucial to the entire shape of the performance.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "When Trane joins in, the two saxophonists raise the intensity to an unbelievable level along with Jones and Ali.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Liebman finds Consequences is the burn of the suite, featuring Sanders playing intensely, screaming and appearing to rip the horn apart.",
+    "Liebman finds the sheer physical energy is awesome and its placement in the suite is crucial to the entire shape of the performance.",
+    "When Coltrane joins in, the two saxophonists raise the intensity to an unbelievable level along with Jones and Ali."
+   ],
+   "id": "c142"
+  },
+  {
+   "text": "Coltrane uses the ballad form of \"Love\" to spring the wild, exhausting sections \"Consequences\" and \"The Father and the Son and the Holy Ghost\".",
+   "about": "track",
+   "track": "love",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-coltrane"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "Trane’s Ballad Form (“Love”), he uses to spring the wild, exhausting sections (“Consequences” and the Ayler-like “The Father, The Son, The Holy Ghost”)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c143"
+  },
+  {
+   "text": "Garrison's solo introduction to Love in Meditations uses simple, song-like, diatonic melodies.",
+   "about": "track",
+   "track": "love",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "his simple, songlike melodies sometimes heard in the background but most clearly in Meditations during the solo introduction to “Love.”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Garrison takes one of his typical bass solos as an intro to “Love”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Garrison takes a typical bass solo as an intro to Love using simple diatonic arpeggios and closely knit melodies in character with the coming theme.",
+    "Garrison's simple, songlike melodies are most clearly heard in Meditations during the solo introduction to Love."
+   ],
+   "id": "c144"
+  },
+  {
+   "text": "Liebman finds much of the latter part of the melody may be spontaneous.",
+   "about": "track",
+   "track": "love",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "It seems here that much of the latter part of the melody may be spontaneous",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c145"
+  },
+  {
+   "text": "The climax closes with trills in A.",
+   "about": "track",
+   "track": "love",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Finally, the trills up and down A, major-seventh bring this dramatic section, the climax of the suite, to a close.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Toward the middle of the theme a sensitive moment occurs as Trane quiets the whole band down and begins to build to the climax of the melody before resolving diatonically in A,, concluding with rapid pianissimo trills.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "The trills up and down A major-seventh bring the section, the climax of the suite, to a close.",
+    "Toward the middle, Coltrane quiets the whole band and builds to the climax of the melody before resolving diatonically in A, concluding with rapid pianissimo trills."
+   ],
+   "id": "c146"
+  },
+  {
+   "text": "The melodic material is centered around A.",
+   "about": "track",
+   "track": "love",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Trane lightens the tension dramatically in the middle by what seems a shift to the relative C minor before rebuilding to what for me is the midpoint of the entire suite, the altissimo melodies centered around his A.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Though it seems to be centered around an A, tonality, the basic rising motif is transposed throughout",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Coltrane lightens the tension in the middle by a shift to the relative C minor before rebuilding to altissimo melodies centered around his A.",
+    "The basic rising motif is transposed throughout, though it seems centered around an A tonality."
+   ],
+   "id": "c147"
+  },
+  {
+   "text": "As in The Father, the accompaniment is not harmonically linked, so the melody appears not intended to be tonally based.",
+   "about": "track",
+   "track": "serenity",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "As in “The Father,” the accompaniment is not harmonically linked, so it appears on the surface that the melody was not intended to be tonally based.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c148"
+  },
+  {
+   "text": "The melody is diatonic-harmonic based.",
+   "about": "track",
+   "track": "serenity",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Finally, this tranquil and lyrical melody, based on what appears to be a phrygian motif, moves around several key centers in a V-I cycle when analyzed purely harmonically.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "once again the point arises as to how clever was the juxtaposition of a diatonic-harmonic based melody opposite the nontonal, swirling background",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Liebman finds the juxtaposition of a diatonic-harmonic based melody opposite the nontonal, swirling background is clever.",
+    "Serenity's tranquil and lyrical melody is based on what appears to be a phrygian motif and moves around several key centers in a V-I cycle."
+   ],
+   "id": "c149"
+  },
+  {
+   "text": "Carlos Santana said he had not heard anything higher than \"The Father and the Son and the Holy Ghost\" from the Meditations album.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "I haven't heard anything higher than \"The Father and the Son and the Holy Ghost\" from the Meditations album.",
+     "pages": "pp. 244–246",
+     "speaker": "Carlos Santana",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [],
+   "id": "c150"
+  },
+  {
+   "text": "Carlos Santana said he heard God or the Supreme One playing through John Coltrane's mind in that music.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "I heard the Supreme One playing music through John Coltrane's mind.",
+     "pages": "pp. 244–246",
+     "speaker": "Carlos Santana",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:j. c. thomas"
+    },
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "I could hear God's mind in that music",
+     "pages": "pp. 244–246",
+     "speaker": "Carlos Santana",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [
+    "Carlos Santana said he could hear God's mind in that music.",
+    "Carlos Santana said he heard the Supreme One playing music through John Coltrane's mind."
+   ],
+   "id": "c151"
+  },
+  {
+   "text": "Carlos Santana said he would often play the track at four in the morning, the traditional time for meditation.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "I would often play it at four in the morning, the traditional time for meditation.",
+     "pages": "pp. 244–246",
+     "speaker": "Carlos Santana",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [],
+   "id": "c152"
+  },
+  {
+   "text": "Coltrane and Sanders alternate solos, each dropping out while the other plays.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "Coltrane plays a solo over the same texture as Sanders drops out.",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    },
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "Sanders then re- enters for a solo as Coltrane drops out (6:28)",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [
+    "Coltrane plays a solo over the same texture as Sanders drops out.",
+    "Sanders re-enters for a solo as Coltrane drops out at 6:28."
+   ],
+   "id": "c153"
+  },
+  {
+   "text": "Coltrane joins in again as the free, intense, and roiling quality continues.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "Coltrane joins in again as the free, intense, and roiling quality continues.",
+     "pages": "pp. 7–8",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [],
+   "id": "c154"
+  },
+  {
+   "text": "Coltrane moves from a \"free\" feel into a straightforward melodic line at 0:47, sequenced through various keys by perfect fifths and minor 3rds, moving through all major keys except B and A♭.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "Coltrane moves from a “free” feel into a straightforward melodic line (0:47), primarily sequenced through various keys by the movement of perfect ﬁfths and minor 3rds, moving through all major keys except B and A ♭",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [],
+   "id": "c155"
+  },
+  {
+   "text": "Coltrane then transitions to a combination of the free texture and the melodic line at 2:11.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "Coltrane then transitions to a combination of the free texture and the melodic line (for example, 2:11).",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [],
+   "id": "c156"
+  },
+  {
+   "text": "Coltrane's solo begins with fast, repeated runs, lands in the altissimo, and ends with rapid high and low question/answer phrases.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "Trane’s solo begins with fast, repeated runs eventually landing in the altissimo, ending with a technique common to the late-period improvisations, which is the impression of duets with himself —rapid high and low question/answer phrases.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c157"
+  },
+  {
+   "text": "Even The Father and the Son and the Holy Ghost functions this way, though there is a motivic melody at the outset.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "In actuality, though, even “The Father and The Son and The Holy Ghost” functions this way, although there is a motivic melody in that section at the outset.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c158"
+  },
+  {
+   "text": "Liebman finds the simplistic melody does not appear trite because of the nonmatching bass and piano harmonic accompaniment and the flowing, nonmetrical rhythm underneath.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "what makes this simplistic melody not appear trite is the nonmatching bass and piano harmonic accompaniment as well as the flowing, nonmetrical rhythm undermeath",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c159"
+  },
+  {
+   "text": "Meditations opens with the composition 'The Father And The Son And The Holy Ghost.'",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "Coltrane's 1966 album Meditations opens with the composition 'The Father And The Son And The Holy Ghost.'",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [],
+   "id": "c160"
+  },
+  {
+   "text": "The first movement presents a major-key/triadic motif using scale degrees including the fifth, first, second, and third.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "The motif itself is unyielding and in its shape presents what must be the clearest example of tonality and melody in all musics—the 1,2,3,5 of the major key!",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "the first movement launches into a complete exposition of major triads beginning with the fifth as a pickup to the first, second, and third degree of the scales.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "Liebman finds the motif is the clearest example of tonality and melody in all musics, the 1,2,3,5 of the major key.",
+    "The first movement launches into a complete exposition of major triads beginning with the fifth as a pickup to the first, second, and third degree of the scales."
+   ],
+   "id": "c161"
+  },
+  {
+   "text": "The key centers descend by major thirds, except for a few cycles of fifths as the transposed motif evolves.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "For the most part, the key centers themselves descend by major thirds, except for a few cycles of fifths as the transposed motif evolves.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [],
+   "id": "c162"
+  },
+  {
+   "text": "The music quickly becomes rhythmically and harmonically free again and is in a free jazz or avant-garde style, a relatively new style for the quartet.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "The music quickly becomes rhythmically and harmo- nically free again and is in a free jazz or avant-garde style, a relatively new style for the quartet",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [],
+   "id": "c163"
+  },
+  {
+   "text": "The opening theme is a variation of 'Bless This House O Lord We Pray,' according to composer Noel Da Costa.",
+   "about": "moment",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": "the opening theme",
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "It is a variation of “Bless This House O Lord We Pray,” as composer Noel Da Costa points out",
+     "pages": "p. 303",
+     "speaker": "Noel Da Costa",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c164"
+  },
+  {
+   "text": "The piece begins with multiphonic colors on the tenor saxophones.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "liebman-1996-meditations"
+   ],
+   "support": [
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "After a preliminary multiphonic coloring on the tenors, Trane plays the triadic melody to “Father” using a wide and lush vibrato, as was common in the late period.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:david liebman"
+    },
+    {
+     "source": "liebman-1996-meditations",
+     "quote": "After beginning with some multiphonic colors peculiar to the tenor saxophone centered about Ay",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david liebman"
+    }
+   ],
+   "said_as": [
+    "After preliminary multiphonic coloring on the tenors, Coltrane plays the triadic melody to Father with a wide and lush vibrato.",
+    "The Father and the Son and the Holy Ghost begins with multiphonic colors peculiar to the tenor saxophone centered about A."
+   ],
+   "id": "c165"
+  },
+  {
+   "text": "The relatively peaceful \"Joy\" was dropped in favor of the scream-filled \"The Father, The Son And The Holy Ghost\".",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "warr-nd-trane",
+     "quote": "the relatively peaceful \"Joy\" was dropped in favor of the scream-filled \"The Father, The Son And The Holy Ghost\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [],
+   "id": "c166"
+  },
+  {
+   "text": "The reviewer hears Sanders on \"The Father, The Son And The Holy Ghost\" move from fairly melodic repeated figures to impassioned, abrasive overblowing and back down.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "warr-nd-trane"
+   ],
+   "support": [
+    {
+     "source": "warr-nd-trane",
+     "quote": "on \"The Father, The Son And The Holy Ghost\" he proceeds from fairly melodic repeated figures all the way to impassioned, abrasive overblowing before coming back down to Earth",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:dbw"
+    }
+   ],
+   "said_as": [],
+   "id": "c167"
+  },
+  {
+   "text": "The reviewer suggests that if the old and new drummers could have played together, 'Father/Son/Holy Ghost' might have produced something quite out of the ordinary.",
+   "about": "track",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Had the old and new drummers been able to play together, ‘Father/Son/Holy Ghost’ suggests that something quite out of the ordinary might have occurred.",
+     "pages": "pp. 307–308",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c168"
+  }
+ ],
+ "stats": {
+  "passages": 244,
+  "passage_words": 106162,
+  "sources_read": 94,
+  "claims_read": 325,
+  "claims_kept": 264,
+  "dropped": {
+   "quote not in the passage": 24,
+   "a name or number from outside the passage": 36,
+   "quote length or ellipsis": 1
+  },
+  "claims": 168,
+  "repeated": 33,
+  "sources_used": 50,
+  "failed": []
+ }
+}

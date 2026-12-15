@@ -29,7 +29,7 @@ COMMON = set("""
 a about above after again against all almost alone along already also although always among an and another any
 anyone are around as at away back because before behind below beside between beyond both but by can critics
 did do does down during each early earlier either elsewhere even every few first five for four from had half
-has have he her here his how however if in inside instead into is it its just last late later least less like
+has have he her here his how however if in inside instead into is it its just last late later least less like little
 many more most much neither never next no nobody none nor not nothing now of off often on once one only or
 other others our out outside over part perhaps players rather same second several she since six so some
 soon still such than that the their then there these they third this those though three through throughout
@@ -80,10 +80,10 @@ STYLE = {
               r"transcendent|visionary|breathtaking|stunning|unforgettable|must-hear|essential listening|tour de force|"
               r"magnum opus|landmarks?|classics?|genius|sublime|astonishing|dazzling|mesmeri[sz]ing|incendiary|searing)\b",
     "filler": r"\b(it is worth noting|it should be noted|needless to say|of course|indeed|arguably|undeniably|unquestionably|"
-              r"truly|in many ways|in short|in conclusion|in essence|ultimately|at its core|at the heart of|simply put|"
-              r"nothing short of|to be sure|make no mistake|suffice it to say)\b",
+              r"truly|in many ways|in short,|in conclusion|in essence|ultimately|at its core|at the heart of|simply put|"
+              r"nothing short of|to be sure|make no mistake|suffice it to say)(?!\w)",
     "figure": r"\b(testament to|tapestry|delves?|sonic (?:journey|landscape|world|palette)|musical (?:journey|landscape)|"
-              r"journey|realm|pushe[sd]? the boundaries|pushing the boundaries|boundaries|navigat\w+|resonat\w+|underscor\w+|"
+              r"journey|realm|pushe[sd]? the boundaries|pushing the boundaries|boundaries|navigat\w+|resonat\w+ with|underscor\w+|"
               r"showcas\w+|stands as|raw energy|sheer|vibrant|a study in|speaks to|speaks volumes|in the pantheon)\b",
     "contrast": r"\b(not (?:just|only|merely|simply)\b[^.?!]{0,80}?\bbut\b|more than (?:just|merely|simply)|"
                 r"it is no (?:accident|coincidence|surprise)|this is not\b[^.?!]{0,60}?[;,:] (?:it|this) is)",
