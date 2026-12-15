@@ -15,6 +15,11 @@ bass roots, and solo notes. It scores every method against the same truth set. T
 | `candidates/` | One runner per method. Each writes `data/bench/pred/<candidate>/<track>.json` |
 | `score.py` | Scores every candidate. Writes `data/bench/scores.json` |
 | `dataset_coverage.py` | Lists the tracks on disk with a title match in a dataset |
+| `clips.py` | Builds the clip set of the reader bench: 60 s clips, their edits and the truth of each |
+| `doctor.py` | The four edits of a clip (cut, speed, mute, swap) and what each does to the truth |
+| `candidates/audio_llm.py` | Sends the clips to hearing models (models that take audio in). Keeps a spend ledger |
+| `candidates/code_reader.py` | The code stack answers the same clips in the same shape |
+| `listen_score.py` | Scores every reader. Writes `data/bench/listen_scores.json` |
 
 Generated data lives in `data/bench/` (datasets, stems, predictions, sheets, model answers). Git ignores it.
 
@@ -39,6 +44,9 @@ Download into `data/bench/datasets/`:
 - `wjazzd.db` from https://jazzomat.hfm-weimar.de/download/downloads/wjazzd.db
 - `jsd/`: `git clone https://github.com/stefan-balke/jsd`
 - `jaah/`: `git clone https://github.com/MTG/JAAH`
+- `jazzsamba/JazzSAMBA/`: Zenodo record `10.5281/zenodo.24626406`. Take `JazzSAMBA-catalog.zip`,
+  `JazzSAMBA-async.zip` (10.8 GB) and `JazzSAMBA-async-derived.zip`, and unzip them into that one folder.
+  The licence is CC BY-NC-SA 4.0: the bench reads the files, and none of them enters git or the app.
 
 ## Run
 
@@ -51,9 +59,7 @@ uv run python candidates/baseline.py        # librosa and current
 uv run python candidates/stem_lanes.py      # stems, bassroot, bassroot-mix, bassroot-truthbars
 .venvs/ml/bin/python candidates/transcribe.py
 uv run python candidates/sheets.py          # sheets and digests for the blind reader
-OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py clip
-OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py full
-uv run python score.py
+uv run python score.py                      # hearing models: see "The reader bench" below
 ```
 
 The production stages (`trane/evidence`, since trane-a4) run as candidates too. From the repo root, with the
@@ -66,6 +72,47 @@ cd bench && uv run python score.py prod-beats prod-grid prod-lanes prod-notes ch
 
 Its evidence lands in `data/bench/evidence/<track>/`. `chart-phase` takes each tune's chart from the chords of
 the first truth chorus and the truth sections as spans; it uses no anchor.
+
+## The reader bench
+
+A reader is a way to get facts from audio: a hearing model, or the code stack. The reader bench asks
+which reader gives each fact that the connections need: the instruments, the leader, the pulse, the tempo,
+what the bass does, how fast the harmony moves, the form. Code is the judge; no ear is.
+
+```
+uv run python truth.py                                   # the truth files gain `chords` and `lineup_wjazzd`
+uv run python clips.py                                   # 106 clips into data/bench/clips/ (Demucs for the mutes)
+uv run python clips.py full                              # nine whole tracks
+OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py listen astra --edit base --sends 3
+OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py listen astra            # the edited clips, once
+OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py listen astra --titled --edit base --edit speed --edit swap --edit mute
+OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py listen astra --full
+uv run python candidates/audio_llm.py spend              # tokens and USD per minute of audio, per reader
+cd .. && uv run python bench/candidates/code_reader.py   # the code stack, about 40 s per clip
+cd bench && uv run python listen_score.py
+```
+
+- **Clips.** Three kinds of track, in `tracks.yaml`: `tracks` with dataset truth (three clips each), `samba`
+  (JazzSAMBA songs, two clips each) and the tracks with no truth (`no_truth` and `free`, two clips each).
+  A clip starts 20 s before a change of leader, where the truth knows one.
+- **Truth by construction.** A JazzSAMBA song is recorded one instrument at a time. Its mix is the plain sum
+  of its stems. So the bench knows when each instrument sounds, and a muted stem leaves nothing behind.
+- **Doctored audio.** The first clip of every track gets four edits. The edit is the truth: the answer to
+  the edited clip must differ from the answer to the base clip in the way the edit says. This test needs
+  no dataset, so it is the only test on a free track.
+  - `cut`: the first 10 s are gone. Every time moves by 10 s.
+  - `speed`: 5 % faster. The audio is resampled, so the pitch rises by 0.84 semitone. The tempo rises by 5 %.
+  - `mute`: one instrument is silent from 20 s to 50 s. On a record the stem comes from Demucs, and it bleeds.
+  - `swap`: the two halves change places.
+- **No title.** The prompt names no recording. A model that knows the title can answer from memory.
+- **Memory probe.** `--titled` sends the doctored clips again with the title. The score counts the answers
+  that go back to the original record.
+- **Repeatability.** `--sends 3` sends a clip three times. An answer that changes between sends is not a
+  measurement.
+- **Spend.** The ledger `data/bench/llm/spend.jsonl` records the tokens and the cost of every call. A run
+  stops before the total passes `CAP_USD`. No call caps the output tokens.
+- **The code stack** runs the production `stems`, `beats`, `curves` and `lanes` stages on each clip. Plain
+  rules turn them into the same answer. It names horns as one family, so its instrument scores fold the horns.
 
 ## Truth rules
 

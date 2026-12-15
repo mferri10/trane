@@ -1,7 +1,14 @@
 # The truth set. Audio paths are relative to TRANE_MUSIC (default /mnt/media1/Music).
 # style drives the per-style report. form_bars is the chorus length the grid candidates get. Dataset keys name the entries in each dataset.
+# form is the chorus form where a dataset names it; it is scored on whole tracks only. full marks the JazzSAMBA songs that also run whole.
+# title goes into the memory probe only (candidates/audio_llm.py). mute names the instrument that clips.py mutes in the doctored clip.
+# On a record, the muted instrument must have a loud Demucs stem: the piano stem of So What and of Brilliant Corners is near silence.
+# lineup on a track without a dataset comes from the album credits, entered by hand.
 tracks:
   - id: blue-7
+    form: blues
+    title: "Blue 7, Sonny Rollins, 1956"
+    mute: bass
     form_bars: 12
     audio: Sonny_Rollins__1956__Saxophone_Colossus/05 blue 7.mp3
     style: medium blues
@@ -9,6 +16,8 @@ tracks:
     jsd: SonnyRollins_BlueSeven_Orig
     jaah: blue_7
   - id: st-thomas
+    title: "St. Thomas, Sonny Rollins, 1956"
+    mute: drums
     form_bars: 16
     audio: Sonny_Rollins__1956__Saxophone_Colossus/01 st. thomas.mp3
     style: calypso to swing
@@ -16,12 +25,17 @@ tracks:
     jsd: SonnyRollins_St.Thomas_Orig
     jaah: st_thomas
   - id: so-what
+    form: AABA
+    title: "So What, Miles Davis, 1959"
+    mute: bass
     form_bars: 32
     audio: Miles_Davis__1959__Kind_of_Blue/01. So What.mp3
     style: modal
     wjazzd: [323, 233, 48]
     jsd: MilesDavis_SoWhat_Orig
   - id: giant-steps
+    title: "Giant Steps, John Coltrane, 1959"
+    mute: bass
     form_bars: 16
     audio: John_Coltrane__1959__Giant_Steps/01 giant steps.mp3
     style: fast swing
@@ -29,17 +43,56 @@ tracks:
     jsd: JohnColtrane_GiantSteps_Orig
     jaah: giant_steps
   - id: mr-pc
+    form: blues
+    title: "Mr. P.C., John Coltrane, 1959"
+    mute: bass
     form_bars: 12
     audio: John_Coltrane__1959__Giant_Steps/07 mr. p.c..mp3
     style: fast swing
     wjazzd: [226]
     jsd: JohnColtrane_Mr.P.C._Orig
   - id: ghosts
+    title: "Ghosts: First Variation, Albert Ayler, 1964"
+    mute: bass
+    lineup: [sax, bass, drums]
     audio: Albert_Ayler_Trio__1964__Spiritual_Unity/01 - Ghosts First Variation.mp3
     style: free
     no_truth: true  # no dataset covers it; candidates run, nothing is scored
   - id: brilliant-corners
+    title: "Brilliant Corners, Thelonious Monk, 1956"
+    mute: bass
+    lineup: [sax, piano, bass, drums]
     form_bars: 22
     audio: Thelonious_Monk__1957__Brilliant_Corners/01. Thelonious Monk - Brilliant Corners.mp3
     style: irregular form
     no_truth: true  # no dataset covers it; candidates run, nothing is scored
+
+# Free tracks of the library: no truth. Only the doctored clips and the repeat sends test a reader here.
+# They take no part in the other candidates (common.tracks() reads `tracks` only).
+free:
+  - id: venus
+    title: "Venus, John Coltrane, 1967 (Interstellar Space)"
+    audio: John_Coltrane__1974__Interstellar_Space/02 venus.mp3
+    style: free
+    mute: drums
+    lineup: [sax, drums, percussion]  # Coltrane shakes bells at the start
+  - id: father-son
+    title: "The Father and the Son and the Holy Ghost, John Coltrane, 1965 (Meditations)"
+    audio: John_Coltrane__1966__Meditations/01 The Father and the Son and the Holy Ghost.mp3
+    style: free
+    mute: drums
+    lineup: [sax, piano, bass, drums, percussion]  # two tenors, two drummers
+
+# JazzSAMBA (Zenodo 10.5281/zenodo.24626406, CC BY-NC-SA 4.0): standards recorded one instrument at a time.
+# The mix is the plain sum of the stems, so a muted stem leaves nothing behind. dir is the song folder
+# under data/bench/datasets/jazzsamba/JazzSAMBA/async/songs/. JazzSAMBA counts a tune that is played twice as one
+# chorus (Freddie Freeloader: 24 bars, ABAC). form_also and chorus_also add the answer for the tune played once.
+samba:
+  - {id: sb-impressions, dir: 20-impressions, mute: bass, full: true}
+  - {id: sb-lazy-bird, dir: 22-lazy_bird, mute: drums}
+  - {id: sb-freddie, dir: 14-freddie_freeloader, mute: piano, full: true, form_also: [blues], chorus_also: [12]}
+  - {id: sb-song-father, dir: 37-song_for_my_father, mute: bass}
+  - {id: sb-take-five, dir: 41-take_five, mute: piano, full: true}
+  - {id: sb-favorite, dir: 29-my_favorite_things, mute: bass}
+  - {id: sb-sunday, dir: 01-a_sunday_kind_of_love, mute: drums}
+  - {id: sb-blue-bossa, dir: 07-blue_bossa, mute: trumpet, full: true, form_also: [AB], chorus_also: [16]}

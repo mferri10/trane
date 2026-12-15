@@ -36,6 +36,7 @@
    ]
   }
  },
+ "lineup_wjazzd": "Miles Davis (tp); Cannonball Adderley (as); John Coltrane (ts); Bill Evans (p); Paul Chambers (b); James Cobb (dr)",
  "jsd_sections": [
   {
    "start": 0.848,
@@ -11021,6 +11022,104 @@
    "instrument": "as",
    "start": 316.642,
    "end": 426.531
+  }
+ ],
+ "chords": [
+  {
+   "t": 92.721,
+   "chord": "D-"
+  },
+  {
+   "t": 106.822,
+   "chord": "D-"
+  },
+  {
+   "t": 120.984,
+   "chord": "Eb-"
+  },
+  {
+   "t": 135.178,
+   "chord": "D-"
+  },
+  {
+   "t": 149.523,
+   "chord": "D-"
+  },
+  {
+   "t": 163.655,
+   "chord": "D-"
+  },
+  {
+   "t": 177.869,
+   "chord": "Eb-"
+  },
+  {
+   "t": 192.383,
+   "chord": "D-"
+  },
+  {
+   "t": 205.867,
+   "chord": "D-7"
+  },
+  {
+   "t": 219.905,
+   "chord": "D-7"
+  },
+  {
+   "t": 233.785,
+   "chord": "Eb-7"
+  },
+  {
+   "t": 247.52,
+   "chord": "D-7"
+  },
+  {
+   "t": 261.382,
+   "chord": "D-7"
+  },
+  {
+   "t": 275.159,
+   "chord": "D-7"
+  },
+  {
+   "t": 288.942,
+   "chord": "Eb-7"
+  },
+  {
+   "t": 302.765,
+   "chord": "D-7"
+  },
+  {
+   "t": 316.642,
+   "chord": "D-7"
+  },
+  {
+   "t": 330.443,
+   "chord": "D-7"
+  },
+  {
+   "t": 344.232,
+   "chord": "Eb-7"
+  },
+  {
+   "t": 357.871,
+   "chord": "D-7"
+  },
+  {
+   "t": 371.635,
+   "chord": "D-7"
+  },
+  {
+   "t": 385.505,
+   "chord": "D-7"
+  },
+  {
+   "t": 399.322,
+   "chord": "Eb-7"
+  },
+  {
+   "t": 413.148,
+   "chord": "D-7"
   }
  ]
 }

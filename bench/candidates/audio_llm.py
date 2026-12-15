@@ -1,116 +1,188 @@
-"""Audio language models as a second ear, through OpenRouter.
+"""Hearing models: models that take audio in, through OpenRouter.
 
-Run from bench/: OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py {clip|full} [model ...]
+Run from bench/:
+  OPENROUTER_API_KEY=… uv run python candidates/audio_llm.py listen <reader> [options]
+  uv run python candidates/audio_llm.py spend
 
-clip: three 60 s windows per track, each around a known change of leader. Scored here,
-      into data/bench/llm/clip_results.json.
-clipdigest: the same clips, plus the text digest of the local evidence (candidates/sheets.py).
-full: the whole track. The model returns a section map. Written to pred/llm-<model>/ and
-      scored by score.py like any other candidate.
+  listen   send clips of the clip set (clips.py) and keep every answer
+    --sends N      send each clip N times (default 1). Sends already on disk are kept
+    --clips RE     only clips whose id matches the regular expression
+    --edit NAME    only clips with this edit (base, cut, speed, swap, mute); repeat the flag for more
+    --titled       the memory probe: the prompt also names the recording
+    --full         whole tracks (clips.py full), with the section-map prompt
+    --jobs N       calls in flight at once (default 4)
+  spend    the ledger, per reader: calls, tokens, USD, and tokens and USD per minute of audio.
+           Whole tracks have their own row ("<reader> whole"): a long call has less overhead per minute
 
-A ledger (data/bench/llm/spend.jsonl) records the cost of every call. The run stops before
-the total passes CAP_USD. Clips and tracks are encoded as 64 kb/s mono mp3.
+A reader is a model with a reasoning setting (READERS). The prompt names no recording: a model
+that knows the title can answer from memory. Only the memory probe names it.
+
+Answers: data/bench/llm/answers/<reader>/<clip>.<send>.json (titled sends: <clip>.t<send>.json).
+The ledger (data/bench/llm/spend.jsonl) records the tokens and the cost of every call: audio,
+text, hidden reasoning and output. A run stops before the ledger passes CAP_USD. No call caps
+the output tokens (standing rule 34). Clips go out as 64 kb/s mono mp3.
 """
 
+import argparse
 import base64
 import json
 import os
 import re
-import subprocess
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import httpx
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from common import DATA, PRED, audio_path, load_truth, tracks, write_json  # noqa: E402
+from common import DATA, tracks, write_json  # noqa: E402
 
-MODELS = ["qwen/qwen3.8-omni-flash", "google/gemini-3.8-flash"]
 LLM = DATA / "llm"
 LEDGER = LLM / "spend.jsonl"
-CAP_USD = 4.5
-LEADS = ["head", "sax", "trumpet", "piano", "bass", "drums", "trade", "collective"]
+ANSWERS = LLM / "answers"
+CAP_USD = 40.0
+RESERVE_USD = 0.5  # calls in flight when the cap check runs
 
-CLIP_PROMPT = """You hear a {dur:.0f}-second excerpt of a jazz recording ("{title}").
-Answer only with one JSON object, no prose:
+# A reader: the model, and the reasoning setting sent with it (None: the model's default).
+READERS = {
+    "astra": {"model": "openai/gpt-6.3-astra"},
+    "astra-high": {"model": "openai/gpt-6.3-astra", "reasoning": {"effort": "high"}},
+    "hydrogen": {"model": "google/gemini-4-hydrogen"},
+    "hydrogen-low": {"model": "google/gemini-4-hydrogen", "reasoning": {"effort": "low"}},
+    "neon": {"model": "google/gemini-4-neon"},
+    "neon-low": {"model": "google/gemini-4-neon", "reasoning": {"effort": "low"}},
+    "carbon": {"model": "google/gemini-4-carbon"},
+    "carbon-low": {"model": "google/gemini-4-carbon", "reasoning": {"effort": "low"}},
+    "argon": {"model": "google/gemini-4-argon"},
+}
+
+INSTRUMENTS = ["sax", "trumpet", "trombone", "clarinet", "flute", "piano", "guitar", "vibes", "organ",
+               "bass", "drums", "voice", "percussion", "other"]
+LEADS = ["head", "sax", "trumpet", "trombone", "piano", "guitar", "vibes", "bass", "drums", "trade", "collective"]
+BASS = ["walking", "pedal", "ostinato", "absent", "other"]
+
+CLIP_PROMPT = """You hear a {dur:.0f}-second excerpt of a jazz recording.{title}
+Report only what you hear in this audio. Answer only with one JSON object, no prose:
 {{
- "instruments": [instruments you hear anywhere in the excerpt],
- "lead_changes": [{{"t": seconds from the excerpt start, "lead": one of {leads}}}],
- "tempo_bpm": the quarter-note tempo,
- "feel": "swing" | "latin" | "straight" | "ballad" | "free",
- "pulse": "steady" | "rubato" | "free",
- "chorus_starts": [seconds from the excerpt start where bar 1 of a chorus falls]
+ "instruments": [every instrument that sounds anywhere in the excerpt],
+ "windows": [one entry for each of these spans, in this order: {spans}.
+   {{"from": seconds, "to": seconds, "playing": [the instruments that sound in this span], "lead": who leads in this span, "bass": what the bass does in this span}}],
+ "lead_changes": [{{"t": seconds from the excerpt start, "lead": who leads from there}}],
+ "pulse": "steady" | "free",
+ "tempo_bpm": the quarter-note tempo, or null when there is no steady pulse,
+ "beats_per_bar": the number of beats in a bar, or null when there is no bar,
+ "chords_per_bar": the mean number of chord changes in a bar, or null when there are no chords to follow
 }}
-"lead" is who carries the music: "head" when the band plays the composed theme together,
-otherwise the soloist. The first lead_changes entry has t = 0 and names who leads at the start.
-Give times with one decimal. Report only what you hear."""
+Name instruments with these words only: {instruments}.
+"lead" is one of {leads}. "head": the band plays the composed theme. An instrument: that player
+improvises a solo. "trade": soloists exchange short phrases with the drummer. "collective": several
+players improvise together and nobody leads. The first lead_changes entry has t = 0.
+"bass" is one of {bass}. "walking": a new note on most beats. "pedal": one note held or repeated.
+"ostinato": a short figure repeated. "absent": no bass sounds.
+"chords_per_bar": 0 when one chord or one mode holds through the excerpt, 0.5 for a change every
+two bars, 1 for a change in every bar, 2 for two changes in a bar.
+Give times with one decimal."""
 
-FULL_PROMPT = """You hear a complete jazz recording ("{title}", {dur:.0f} seconds).
-Answer only with one JSON object, no prose:
+FULL_PROMPT = """You hear a complete jazz recording ({dur:.0f} seconds).{title}
+Report only what you hear in this audio. Answer only with one JSON object, no prose:
 {{
- "sections": [{{"start": seconds, "lead": one of {leads}}}],
- "form": the chorus form, for example "12-bar blues", "32-bar AABA", "16-bar", "modal AABA", "free",
- "tempo_bpm": the quarter-note tempo,
- "chorus_starts": [seconds where bar 1 of each chorus falls, for the whole track]
+ "sections": [{{"start": seconds, "lead": who leads from there}}],
+ "chorus_bars": the number of bars in one chorus, or null when there is no chorus,
+ "form": the form of one chorus as letters, for example "AABA", "ABAC", "AAB"; "blues" for a blues; "free" when there is no chorus,
+ "tempo_bpm": the quarter-note tempo, or null when there is no steady pulse,
+ "beats_per_bar": the number of beats in a bar, or null when there is no bar
 }}
-A section is a span with one leader. "lead" is "head" when the band plays the composed theme
-together, otherwise the soloist. Start the first section at 0. Give times with one decimal."""
+A section is a span with one leader. "lead" is one of {leads}. "head": the band plays the composed
+theme. An instrument: that player improvises a solo. "trade": soloists exchange short phrases with
+the drummer. "collective": several players improvise together and nobody leads.
+Start the first section at 0. Give times with one decimal."""
 
-TITLES = {"blue-7": "Blue 7, Sonny Rollins, 1956", "st-thomas": "St. Thomas, Sonny Rollins, 1956",
-          "so-what": "So What, Miles Davis, 1959", "giant-steps": "Giant Steps, John Coltrane, 1959",
-          "mr-pc": "Mr. P.C., John Coltrane, 1959", "ghosts": "Ghosts: First Variation, Albert Ayler, 1964",
-          "brilliant-corners": "Brilliant Corners, Thelonious Monk, 1956"}
+_lock = threading.Lock()
+
+
+def ledger() -> list[dict]:
+    if not LEDGER.exists():
+        return []
+    return [json.loads(line) for line in LEDGER.read_text().splitlines() if line.strip()]
 
 
 def spent() -> float:
-    if not LEDGER.exists():
-        return 0.0
-    return sum(json.loads(l).get("cost") or 0 for l in LEDGER.read_text().splitlines() if l.strip())
+    return sum(row.get("cost") or 0 for row in ledger())
 
 
-def encode(src: Path, start: float | None = None, dur: float | None = None) -> str:
-    cmd = ["ffmpeg", "-v", "error"]
-    if start is not None:
-        cmd += ["-ss", f"{start:.2f}", "-t", f"{dur:.2f}"]
-    cmd += ["-i", str(src), "-vn", "-map_metadata", "-1", "-ac", "1", "-b:a", "64k", "-f", "mp3", "-"]
-    return base64.b64encode(subprocess.run(cmd, check=True, capture_output=True).stdout).decode()
+def spans_text(dur: float) -> str:
+    edges = list(range(0, int(dur), 10)) + [round(dur)]
+    if len(edges) > 2 and edges[-1] - edges[-2] < 5:  # a short tail joins the span before it
+        edges.pop(-2)
+    return ", ".join(f"{a}-{b}" for a, b in zip(edges, edges[1:]))
 
 
-def ask(model: str, prompt: str, b64: str, tag: str) -> dict:
-    if spent() >= CAP_USD:
-        raise SystemExit(f"spend cap reached: {spent():.3f} USD")
-    body = {"model": model, "usage": {"include": True}, "temperature": 0,
+def prompt_for(clip: dict, titled: bool, full: bool) -> str:
+    title = f'\nThe recording is: {clip["title"]}.' if titled else ""
+    if full:
+        return FULL_PROMPT.format(dur=clip["dur"], title=title, leads=", ".join(LEADS))
+    return CLIP_PROMPT.format(dur=clip["dur"], title=title, spans=spans_text(clip["dur"]),
+                              instruments=", ".join(INSTRUMENTS), leads=", ".join(LEADS), bass=", ".join(BASS))
+
+
+def parse(text: str) -> dict:
+    m = re.search(r"\{.*\}", text or "", re.S)
+    try:
+        return json.loads(m.group(0)) if m else {}
+    except json.JSONDecodeError:
+        return {}
+
+
+def ask(reader: str, prompt: str, mp3: Path, tag: str, audio_s: float) -> dict:
+    cfg = READERS[reader]
+    body = {"model": cfg["model"], "usage": {"include": True}, "temperature": 0,
             "messages": [{"role": "user", "content": [
                 {"type": "text", "text": prompt},
-                {"type": "input_audio", "input_audio": {"data": b64, "format": "mp3"}}]}]}
-    t0 = time.time()
-    r = httpx.post("https://openrouter.ai/api/v1/chat/completions", json=body, timeout=600,
-                   headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"})
-    j = r.json()
-    secs = round(time.time() - t0, 1)
-    u = j.get("usage", {})
-    LLM.mkdir(parents=True, exist_ok=True)
-    with LEDGER.open("a") as fh:
-        fh.write(json.dumps({"model": model, "tag": tag, "cost": u.get("cost"), "secs": secs,
-                             "prompt_tokens": u.get("prompt_tokens"), "completion_tokens": u.get("completion_tokens")}) + "\n")
-    if "choices" not in j:
-        return {"error": json.dumps(j.get("error", j))[:300], "secs": secs}
-    text = j["choices"][0]["message"]["content"] or ""
-    m = re.search(r"\{.*\}", text, re.S)
-    try:
-        ans = json.loads(m.group(0)) if m else {}
-    except json.JSONDecodeError:
-        ans = {}
-    return {"answer": ans, "raw": text, "secs": secs, "cost": u.get("cost")}
+                {"type": "input_audio", "input_audio": {"data": base64.b64encode(mp3.read_bytes()).decode(), "format": "mp3"}}]}]}
+    if cfg.get("reasoning"):
+        body["reasoning"] = cfg["reasoning"]
+    out = {}
+    for attempt in range(3):
+        with _lock:
+            if spent() >= CAP_USD - RESERVE_USD:
+                raise SystemExit(f"spend cap reached: {spent():.2f} of {CAP_USD} USD")
+        t0 = time.time()
+        try:
+            j = httpx.post("https://openrouter.ai/api/v1/chat/completions", json=body, timeout=900,
+                           headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"}).json()
+        except (httpx.HTTPError, json.JSONDecodeError) as e:
+            j = {"error": {"message": f"{type(e).__name__}: {e}"}}
+        secs = round(time.time() - t0, 1)
+        u = j.get("usage") or {}
+        pd, cd = u.get("prompt_tokens_details") or {}, u.get("completion_tokens_details") or {}
+        ok = "choices" in j and bool(parse(j["choices"][0]["message"].get("content")))
+        row = {"reader": reader, "model": cfg["model"], "tag": tag, "ok": ok, "cost": u.get("cost"), "secs": secs,
+               "audio_s": audio_s, "prompt_tokens": u.get("prompt_tokens"), "audio_tokens": pd.get("audio_tokens"),
+               "completion_tokens": u.get("completion_tokens"), "reasoning_tokens": cd.get("reasoning_tokens")}
+        with _lock:
+            LLM.mkdir(parents=True, exist_ok=True)
+            with LEDGER.open("a") as fh:
+                fh.write(json.dumps(row) + "\n")
+        if "choices" in j:
+            text = j["choices"][0]["message"].get("content") or ""
+            out = {"answer": parse(text), "raw": text, "secs": secs, "usage": u, "provider": j.get("provider")}
+            if out["answer"]:
+                return out
+        else:
+            out = {"error": json.dumps(j.get("error", j))[:400], "secs": secs}
+        time.sleep(5 * (attempt + 1))
+    return out
 
 
-def short(model: str) -> str:
-    return model.split("/")[1]
+# ------------------------------------------------------------------ the blind sheet reader
+# candidates/sheets.py and candidates/reader.py (a Claude session that reads picture sheets, first
+# review) use these: the clip windows of the dataset tracks, their titles, and the clip score.
 
+TITLES = {t["id"]: t["title"] for t in tracks() if t.get("title")}
 
-# ---------------------------------------------------------------- clips
 
 def windows(tr: dict) -> list[tuple[float, float]]:
     """Three 60 s windows, each starting 20 s before a change of leader, spread over the track."""
@@ -166,71 +238,74 @@ def score_clip(tr: dict, start: float, dur: float, ans: dict) -> dict:
     return out
 
 
-DIGEST_NOTE = """
+# ------------------------------------------------------------------ run
 
-Below is a machine digest of the same excerpt from local analysis (separated stems, beat_this
-beats and bars, bass-stem notes). Its times are TRACK seconds; the excerpt starts at track second
-{start:.1f}, so subtract {start:.1f} to get excerpt seconds. Use it with what you hear. Answer in
-excerpt seconds, as asked above.
+def listen(args) -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    import clips
 
-{digest}"""
+    todo = clips.full_manifest() if args.full else clips.manifest()
+    if args.clips:
+        todo = [c for c in todo if re.search(args.clips, c["id"])]
+    if args.edit:
+        todo = [c for c in todo if c["edit"] in args.edit]
+    if args.titled:
+        todo = [c for c in todo if c.get("title")]
+    jobs = []
+    for c in todo:
+        for k in range(args.sends):
+            dest = ANSWERS / args.reader / f"{c['id']}.{'t' if args.titled else ''}{k}.json"
+            if not dest.exists():
+                jobs.append((c, k, dest))
 
+    def one(job):
+        c, k, dest = job
+        r = ask(args.reader, prompt_for(c, args.titled, args.full), clips.CLIPS / f"{c['id']}.mp3",
+                f"{'titled ' if args.titled else ''}{c['id']} {k}", c["dur"])
+        if r.get("answer"):
+            write_json(dest, {"reader": args.reader, "clip": c["id"], "send": k, "titled": args.titled, **r})
+        print(f"{args.reader} {dest.stem}: {'ok' if r.get('answer') else r.get('error') or 'no JSON'} "
+              f"{r.get('secs')}s {(r.get('usage') or {}).get('cost')}", flush=True)
 
-def run_clips(models, digest=False):
-    res_path = LLM / "clip_results.json"
-    res = json.loads(res_path.read_text()) if res_path.exists() else {}
-    for t in tracks():
-        try:
-            tr = load_truth(t["id"])
-        except FileNotFoundError:
-            continue
-        for start, dur in windows(tr):
-            b64 = encode(audio_path(t), start, dur)
-            prompt = CLIP_PROMPT.format(dur=dur, title=TITLES[t["id"]], leads=LEADS)
-            if digest:
-                dg = DATA / "sheets" / t["id"] / f"{start:.1f}.txt"
-                if not dg.exists():
-                    continue
-                prompt += DIGEST_NOTE.format(start=start, digest=dg.read_text())
-            for m in models:
-                key = f"{short(m)}{'+digest' if digest else ''}|{t['id']}|{start}"
-                if key in res and "answer" in res[key]:
-                    continue
-                r = ask(m, prompt, b64, f"clip {t['id']} {start}")
-                if "answer" in r:
-                    r["score"] = score_clip(tr, start, dur, r["answer"])
-                res[key] = r
-                write_json(res_path, res)
-                print(key, r.get("score") or r.get("error"), flush=True)
-    print(f"spent so far: {spent():.3f} USD")
+    print(f"{args.reader}: {len(jobs)} calls to make, {spent():.2f} USD spent so far")
+    with ThreadPoolExecutor(args.jobs) as pool:
+        list(pool.map(one, jobs))
+    print(f"spent so far: {spent():.2f} USD")
 
 
-# ---------------------------------------------------------------- full tracks
-
-def run_full(models):
-    for t in tracks():
-        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                                    str(audio_path(t))], capture_output=True, text=True).stdout)
-        b64 = encode(audio_path(t))
-        prompt = FULL_PROMPT.format(dur=dur, title=TITLES[t["id"]], leads=LEADS)
-        for m in models:
-            dest = PRED / f"llm-{short(m)}" / f"{t['id']}.json"
-            if dest.exists():
-                continue
-            r = ask(m, prompt, b64, f"full {t['id']}")
-            a = r.get("answer", {})
-            secs = [{"start": float(s["start"]), "kind": str(s.get("lead", "")).lower()}
-                    for s in a.get("sections", []) if isinstance(s, dict) and "start" in s]
-            write_json(dest, {
-                "sections": secs,
-                "chorus_starts": [float(c) for c in a.get("chorus_starts", []) if isinstance(c, (int, float))],
-                "tempo": a.get("tempo_bpm"), "form": a.get("form"),
-                "runtime_s": r.get("secs"), "cost_usd": r.get("cost"), "raw": r.get("raw") or r.get("error"),
-            })
-            print(f"{short(m)} {t['id']}: {len(secs)} sections, {r.get('secs')}s, {r.get('cost')} USD", flush=True)
-    print(f"spent so far: {spent():.3f} USD")
+def spend(_args=None) -> None:
+    by = {}
+    for row in ledger():
+        name = (row.get("reader") or row.get("model")) + (" whole" if ".full " in row.get("tag", "") else "")
+        b = by.setdefault(name, {"calls": 0, "failed": 0, "cost": 0.0, "audio_s": 0.0,
+                                                                  "prompt": 0, "audio": 0, "completion": 0, "reasoning": 0, "secs": 0.0})
+        b["calls"] += 1
+        b["failed"] += 0 if row.get("ok", True) else 1
+        b["cost"] += row.get("cost") or 0
+        b["audio_s"] += row.get("audio_s") or 0
+        b["secs"] += row.get("secs") or 0
+        for k, f in (("prompt", "prompt_tokens"), ("audio", "audio_tokens"), ("completion", "completion_tokens"), ("reasoning", "reasoning_tokens")):
+            b[k] += row.get(f) or 0
+    print(f"{'reader':18s}{'calls':>6s}{'fail':>5s}{'USD':>8s}{'audio min':>10s}{'in tok/min':>11s}{'out tok/min':>12s}{'reasoning':>10s}{'USD/min':>9s}{'s/call':>7s}")
+    for name, b in sorted(by.items()):
+        mins = b["audio_s"] / 60 or float("nan")
+        print(f"{name:18s}{b['calls']:6d}{b['failed']:5d}{b['cost']:8.2f}{mins:10.1f}{b['prompt'] / mins:11.0f}"
+              f"{b['completion'] / mins:12.0f}{b['reasoning'] / (b['completion'] or 1):10.0%}{b['cost'] / mins:9.4f}{b['secs'] / b['calls']:7.1f}")
+    print(f"total: {spent():.2f} of {CAP_USD} USD")
 
 
 if __name__ == "__main__":
-    mode, models = sys.argv[1], sys.argv[2:] or MODELS
-    {"clip": run_clips, "full": run_full, "clipdigest": lambda ms: run_clips(ms, digest=True)}[mode](models)
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="mode", required=True)
+    li = sub.add_parser("listen")
+    li.add_argument("reader", choices=sorted(READERS))
+    li.add_argument("--sends", type=int, default=1)
+    li.add_argument("--clips")
+    li.add_argument("--edit", action="append")
+    li.add_argument("--titled", action="store_true")
+    li.add_argument("--full", action="store_true")
+    li.add_argument("--jobs", type=int, default=4)
+    li.set_defaults(fn=listen)
+    sub.add_parser("spend").set_defaults(fn=spend)
+    a = ap.parse_args()
+    a.fn(a)

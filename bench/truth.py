@@ -16,6 +16,8 @@ Truth fields (seconds on our timeline):
   chorus_starts         bar 1 of each chorus
   sections              JSD segments with the soloist and the band
   bars                  bar start, chord root pitch class (from JAAH or WJazzD)
+  chords                every chord of every bar, on the beat it falls on (bars keeps the first only)
+  lineup_wjazzd         the line-up of the track, as WJazzD writes it
   bass                  per-beat bass pitch (WJazzD solo spans)
   solo_notes            the WJazzD transcription
 """
@@ -46,6 +48,9 @@ def wj_solo(melid: int) -> dict:
     info = db.execute(
         "select performer, title, instrument, chorus_count, key from solo_info where melid=?", (melid,)
     ).fetchone()
+    lineup = db.execute(
+        "select t.lineup from solo_info s join track_info t on s.trackid = t.trackid where s.melid=?", (melid,)
+    ).fetchone()
     notes = db.execute(
         "select onset, pitch, duration from melody where melid=? order by onset", (melid,)
     ).fetchall()
@@ -58,6 +63,7 @@ def wj_solo(melid: int) -> dict:
         "performer": info[0],
         "instrument": info[2],
         "choruses": info[3],
+        "lineup": lineup[0] if lineup else None,
         "notes": np.array(notes, dtype=float),
         "beats": beats,
     }
@@ -173,7 +179,7 @@ def _syms(p: dict) -> list[str]:
 
 
 def jaah_truth(d: dict, a: float, b: float) -> dict:
-    beats, downbeats, chorus_starts, bars, spans, parts = [], [], [], [], [], []
+    beats, downbeats, chorus_starts, bars, spans, parts, chords = [], [], [], [], [], [], []
     # The tune's form: the most common chart period over parts with a full chart.
     periods = [_period(_syms(p)) for p in d["parts"] if _syms(p) and not any(s.startswith("N") for s in _syms(p))]
     tune_form = max(set(periods), key=periods.count) if periods else None
@@ -203,12 +209,18 @@ def jaah_truth(d: dict, a: float, b: float) -> dict:
         elif "extra" not in p["name"].lower():
             chorus_starts.append(db[0])
         for i, t0 in enumerate(db):
-            sym = bar_syms[i % len(bar_syms)].split()[0] if bar_syms else "N"
+            syms = bar_syms[i % len(bar_syms)].split() if bar_syms else ["N"]
+            sym = syms[0]
             bars.append({"t": round(t0, 3), "root": root_pc(sym), "chord": sym})
+            # A bar with n chords: chord k starts on beat k * beats-per-bar / n.
+            for k, c in enumerate(syms):
+                bi = i * bpb + round(k * bpb / len(syms))
+                if bi < len(pb):
+                    chords.append({"t": round(pb[bi], 3), "chord": c})
         parts.append({"start": round(pb[0], 3), "name": p["name"]})
     return {
         "beats": beats, "downbeats": downbeats, "chorus_starts": chorus_starts,
-        "bars": bars, "beat_spans": _merge(spans), "parts": parts,
+        "bars": bars, "beat_spans": _merge(spans), "parts": parts, "chords": chords,
     }
 
 
@@ -333,13 +345,14 @@ def build(tid: str) -> None:
     duration = len(y) / SR
     truth = {"id": tid, "style": t["style"], "duration": round(duration, 3), "sources": [], "maps": {}}
     beats, downbeats, chorus_starts, bars, spans = [], [], [], [], []
-    bass, notes, solos = [], [], []
+    bass, notes, solos, chords = [], [], [], []
 
     if "wjazzd" in t:
         S = salience(y)
         rel = jsd_rel()
         _, aligned = wjazzd_part(t, S, rel)
         truth["sources"].append("wjazzd")
+        truth["lineup_wjazzd"] = aligned[0]["solo"]["lineup"]
         a_wj = aligned[0]["a"]
         truth["maps"]["wjazzd"] = [
             {"melid": x["solo"]["melid"], "a": round(x["a"], 5), "b": round(x["b"], 3), "score": round(x["score"], 2)}
@@ -360,6 +373,7 @@ def build(tid: str) -> None:
                 beats.append(t0)
                 if ch:
                     chord = ch
+                    chords.append({"t": round(t0, 3), "chord": ch})
                 if beat == 1:
                     downbeats.append(t0)
                     bars.append({"t": round(t0, 3), "root": root_pc(chord), "chord": chord})
@@ -427,6 +441,7 @@ def build(tid: str) -> None:
                 j["downbeats"] = [mv(x) for x in j["downbeats"]]
                 j["chorus_starts"] = [mv(x) for x in j["chorus_starts"]]
                 j["bars"] = [{**x, "t": round(mv(x["t"]), 3)} for x in j["bars"]]
+                j["chords"] = [{**x, "t": round(mv(x["t"]), 3)} for x in j["chords"]]
                 truth["maps"]["jaah"]["bar_shift_beats"] = -k
             elif ks != {0}:
                 # The datasets disagree in different directions. JAAH bar phase is unknown outside the solos.
@@ -445,9 +460,11 @@ def build(tid: str) -> None:
             downbeats = downbeats + [x for x in j["downbeats"] if not inside(x)]
             chorus_starts = chorus_starts + [x for x in j["chorus_starts"] if not inside(x)]
             bars = bars + [x for x in j["bars"] if not inside(x["t"])]
+            chords = chords + [x for x in j["chords"] if not inside(x["t"])]
             spans = spans + j["beat_spans"]
         else:
             beats, downbeats, chorus_starts, bars, spans = j["beats"], j["downbeats"], j["chorus_starts"], j["bars"], j["beat_spans"]
+            chords = j["chords"]
         truth["parts"] = j["parts"]
         truth["jaah_sections"] = jaah_sections(j["parts"], duration)
 
@@ -508,6 +525,7 @@ def build(tid: str) -> None:
         "beats": _r(beats), "downbeats": _r(downbeats), "chorus_starts": _r(merged),
         "beat_spans": _merge(spans), "bars": sorted(bars, key=lambda x: x["t"]), "bass": bass,
         "solo_notes": sorted(notes, key=lambda n: n["t"]), "solos": solos,
+        "chords": sorted(chords, key=lambda x: x["t"]),
     })
     write_json(TRUTH / f"{tid}.json", truth)
 

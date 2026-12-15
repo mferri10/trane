@@ -67,7 +67,7 @@ Environment variables:
 | `docs/annotation-guide.md` | The rules every annotation obeys: voice, note density, the evidence rule, the stop texts, the cost baseline |
 | `data/covers/` | Cached covers. Git ignores it |
 | `app/` | The Angular app: `src/app/core` (services, pure modules and their specs), `src/app/shared` (components and helpers), `src/app/page` (the page, the rail, the Threads tab, the redirects), `src/app/panel` (the split pane), `src/app/views` (the album page, its tab strip, the intro, the track sections and the VERBATIM band), `src/styles.css`. `npm run build` writes `app/dist/browser/`, which git ignores. See Frontend |
-| `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md` |
+| `bench/` | Listening bench: truth set, candidate methods, scoring. Its own uv project on Python 3.12. See `bench/README.md`. The reader bench (trane-a86) is part of it: a clip set with doctored audio (`clips.py`, `doctor.py`), hearing models and the code stack as readers (`candidates/audio_llm.py`, `candidates/code_reader.py`), one scorer (`listen_score.py`) |
 | `docs/pedagogy.md`, `docs/ux-map.md` | The learning charter, the route map and the stop template. Every screen obeys them |
 | `docs/listening-review.md` | Measured accuracy of each way to map a track, and the recommended stack |
 

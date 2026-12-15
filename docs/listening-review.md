@@ -1,7 +1,8 @@
 # Listening review: how the model maps a track
 
-The model cannot hear. It reads evidence that code extracts from the audio. This review measures each
+The annotating model cannot hear. It reads evidence that code extracts from the audio. This review measures each
 way to produce that evidence against known truth. It ends with one recommended stack and one rejected list.
+A hearing model (a model that takes audio in) is one such way. The reader bench (trane-a86) measures it fact by fact.
 
 The bench lives in `bench/` (see `bench/README.md`). Every number here comes from `bench/score.py`,
 `bench/clip_report.py` and `bench/validate.py`. A later change re-scores with the same scripts.
@@ -147,6 +148,7 @@ The stem adds 0.06 to 0.20 on every track. About three notes in five match. That
 No result here covers free playing or an irregular form. The truth set holds no such track.
 The recommended stack is therefore proven on swing, calypso, blues and modal tracks only.
 On *Ghosts* and *Brilliant Corners* it is untested. Treat its output there as unverified.
+The reader bench (trane-a86) runs doctored audio on four such tracks. It proves no reader there either.
 
 ## Cost on this box
 
@@ -182,7 +184,13 @@ The whole review spent 0.65 USD on audio models.
 4. **Picture sheets plus text digests** per 30 to 60 s window, read by the annotating Claude session. This is the most accurate reader measured.
 5. **basic-pitch on the horn stem** for the solo lane (trane-a12). Mark it approximate.
 6. **Imported truth** for the five covered tracks only.
-7. **Qwen 3.8 Omni Flash as an optional second ear** on clips, for who leads. It is cheap and independent of the stems. It is slow, so run it as a batch.
+7. **Gemini 4 Carbon at low reasoning as the hearing reader** (trane-a86), with no title in the prompt. It gives who leads
+   and when the leader changes (0.5 s median miss), which horns and which piano play, and the chorus length and form of a
+   whole track. One call per whole track costs 0.007 USD per minute of audio. It replaces Qwen 3.8 Omni Flash.
+8. **Code keeps the timing and the rhythm section**: tempo and beats from beat_this, bar 1 from downbeats and anchors,
+   bass and drums in or out from the stems. A hearing model is wrong on each of these.
+9. **Open facts**: the harmony rate, the bass state (walking or pedal), the pulse on a free track and the beats per bar
+   off 4/4. No reader is proven on them. See the reader bench.
 
 ## Bar 1 per span from the chord chart
 
@@ -242,6 +250,307 @@ code on the same truth. Means over the five dataset tracks.
 - Cost per track on this box: stems 95 to 217 s, beats 10 to 20 s, curves 13 to 35 s, lanes 5 to 12 s, notes 6 to 14 s.
   Stems take 8 to 16 MB per track as Opus (0.7 GB as WAV).
 
+## Reader bench (trane-a86)
+
+A reader is a way to get facts from audio. A hearing model is a model that takes audio in. The first review
+tested two hearing models for timing and rejected them. This bench asks a wider question: which reader gives
+each fact that the connections need? Code scores every reader. No ear is the judge.
+
+The bench is `bench/clips.py`, `bench/doctor.py`, `bench/candidates/audio_llm.py`,
+`bench/candidates/code_reader.py` and `bench/listen_score.py` (see `bench/README.md`). Run date: 2026-12-15.
+
+### Readers
+
+| Reader | What it is |
+|---|---|
+| Code stack | The production `stems`, `beats`, `curves` and `lanes` stages on each clip, plus plain rules |
+| GPT-6.3 Astra | `openai/gpt-6.3-astra`, default reasoning |
+| GPT-6.3 Astra, high | The same model with reasoning effort `high` |
+| Gemini 4 Carbon, low | `google/gemini-4-carbon` with reasoning effort `low`. It then spends almost no reasoning tokens |
+| Gemini 4 Neon, low | `google/gemini-4-neon` with reasoning effort `low` |
+
+All models run through OpenRouter, at temperature 0 where the model takes it. A first small run (six clips,
+five with truth) picked the two Gemini 4 models by price and score:
+
+| Reader | who | USD per minute of audio |
+|---|---|---|
+| Gemini 4 Carbon, low | 0.94 | 0.016 |
+| Gemini 4 Carbon, default | 0.91 | 0.146 |
+| Gemini 4 Neon, default | 0.92 | 0.187 |
+| Gemini 4 Neon, low | 0.84 | 0.029 |
+| Gemini 4 Hydrogen, low | 0.80 | 0.013 |
+| Gemini 4 Hydrogen, default | 0.78 | 0.054 |
+| Gemini 4 Argon | 0.71 | 0.015 |
+
+Default reasoning costs 5 to 9 times more on Carbon and Neon and adds nothing on these clips. Qwen 3.8 Omni
+Flash was not run again (Marco, 2026-12-15).
+
+### Clips and truth
+
+106 clips of 60 s, from 17 tracks. A model hears each clip as 64 kb/s mono mp3. The prompt names no
+recording: a model that knows the title can answer from memory.
+
+| Tracks | Clips | Truth |
+|---|---|---|
+| The five dataset tracks | 14 | WJazzD, JSD, JAAH: leader, beats, chords, bass notes, line-up |
+| Eight JazzSAMBA songs | 16 | By construction: every instrument has its own recording |
+| *Ghosts*, *Brilliant Corners*, *Venus*, *The Father and the Son and the Holy Ghost* | 8 | None |
+| The first clip of each track, with four edits | 68 | The edit |
+
+- **JazzSAMBA** (arXiv 2609.34931, Zenodo `10.5281/zenodo.24626406`, CC BY-NC-SA 4.0) holds 76 standards.
+  Each instrument is recorded alone, so the mix is the plain sum of the stems (checked: the rest is 73 dB down).
+  The bench knows when each instrument sounds. It also has timed bars, chords, sections and soloists.
+- The eight songs: *Impressions*, *Lazy Bird*, *Freddie Freeloader*, *Song for My Father*, *Take Five* (5/4),
+  *My Favorite Things* (3/4), *A Sunday Kind of Love* (75 bpm), *Blue Bossa*.
+- The truth files gained `chords` (every chord of every bar) and `lineup_wjazzd`. No other field moved.
+- Each base clip went three times to Astra, Carbon and Neon, and once to Astra at high reasoning.
+
+### Who leads, and when it changes
+
+30 clips with truth; 26 hold a change of leader. "who" counts the role: the head, or the soloist's instrument.
+
+| Reader | who | who (family) | change within 1 s | within 3 s | median miss | false changes per clip |
+|---|---|---|---|---|---|---|
+| Code stack | | 0.61 | 0.25 | 0.44 | 6.0 s | 0.90 |
+| **Gemini 4 Carbon, low** | **0.83** | **0.93** | **0.73** | 0.86 | **0.5 s** | 0.34 |
+| Gemini 4 Neon, low | 0.80 | 0.90 | 0.43 | 0.80 | 1.3 s | 0.34 |
+| GPT-6.3 Astra | 0.76 | 0.84 | 0.53 | 0.86 | 1.1 s | 0.24 |
+| GPT-6.3 Astra, high | 0.79 | 0.86 | 0.61 | 0.89 | 0.8 s | 0.20 |
+
+Whole tracks, one call per track (the five dataset tracks and four JazzSAMBA songs):
+
+| Reader | who | change within 3 s | median miss | false changes per track | chorus length right | form right |
+|---|---|---|---|---|---|---|
+| Gemini 4 Carbon, low | 0.92 | 0.92 | 0.4 s | 1.9 | 8 of 9 | 6 of 7 |
+| Gemini 4 Neon, low | 0.91 | 0.72 | 1.4 s | 2.2 | 8 of 9 | 7 of 7 |
+| GPT-6.3 Astra | 0.91 | 0.90 | 0.7 s | 1.6 | 8 of 9 | 6 of 7 |
+
+- **Winner: a hearing model, and Carbon is the best of them.** Carbon against Astra, clip by clip: who +0.08
+  (95 % interval −0.01 to +0.18), change within 1 s +0.20 (+0.06 to +0.34).
+- Astra at high reasoning is not measurably better than Astra (who +0.03, interval −0.04 to +0.10).
+- The first review measured a median miss of 3.1 s (Qwen 3.8, with the title in the prompt). Carbon misses by 0.5 s.
+- The code stack names a family only. It cannot tell the head from a solo, or a sax from a trumpet.
+- A model adds about two changes per track that the truth does not have.
+- The form result has a limit: a model may know a famous tune by ear. The bench cannot rule that out.
+- No reader was asked for bar 1. Bar 1 stays with the downbeats and the anchors.
+
+### Instruments
+
+| Reader | named and in the line-up | named set, F1 | by 10 s window, F1 | silent ones left out |
+|---|---|---|---|---|
+| Code stack | 0.85 | 0.77 | 0.78 | 0.09 |
+| Gemini 4 Carbon, low | 0.98 | 0.97 | 0.97 | 0.88 |
+| **Gemini 4 Neon, low** | **0.99** | **0.98** | **0.98** | **0.93** |
+| GPT-6.3 Astra | 0.94 | 0.94 | 0.95 | 0.80 |
+| GPT-6.3 Astra, high | 0.92 | 0.94 | 0.94 | 0.73 |
+
+The first column covers 30 clips. The others need the JazzSAMBA stems (16 clips). The code stack's scores
+count all horns as one family.
+
+- **Winner: a hearing model** for the horns and the piano: which play, and when they stop.
+- The mute test below limits this. A model does not notice a bass or a drum kit that stops.
+- The code rule (a stem less than 20 dB under the mix sounds) names almost every family all the time.
+
+### Pulse, tempo and beats per bar
+
+| Reader | steady clips called steady | tempo within 8 % | with half and double | beats per bar |
+|---|---|---|---|---|
+| **Code stack** | 0.57 | **0.82** | **0.96** | 0.61 |
+| Gemini 4 Carbon, low | 1.00 | 0.42 | 0.45 | 0.87 |
+| Gemini 4 Neon, low | 1.00 | 0.29 | 0.30 | 0.86 |
+| GPT-6.3 Astra | 1.00 | 0.39 | 0.48 | 0.81 |
+| GPT-6.3 Astra, high | 1.00 | 0.46 | 0.61 | 0.82 |
+
+- **Tempo: the code stack wins** (beat_this). A model's tempo is not a measurement: two sends of one clip
+  agree within 4 % only half of the time, and a 5 % speed change moves the answer in 12 to 31 % of the cases.
+- **Beats per bar: nobody is reliable off 4/4.** On JazzSAMBA, which has 3/4 and 5/4, Carbon scores 0.77
+  and the code stack 0.44.
+- **Pulse: no winner yet.** Every model calls a steady clip steady. The code rule (mean pulse steadiness of
+  0.7 or more) fails on 43 % of the steady clips: a drum solo pulls the value down. Its value still
+  separates in part: 0.06 to 0.49 on the eight clips with no truth, 0.77 at the median of the steady clips.
+  A third of the steady clips are under 0.5 too.
+  The free tracks have no truth, so the table below only reports what each reader says.
+
+### Bass and harmony
+
+| Reader | walking called walking | bass absent after a true mute | harmony: rank | harmony: class |
+|---|---|---|---|---|
+| Code stack | 0.91 | 0.78 | −0.25 | 0.17 |
+| Gemini 4 Carbon, low | 1.00 | 0.00 | 0.40 | 0.52 |
+| Gemini 4 Neon, low | 1.00 | 0.00 | 0.23 | 0.35 |
+| GPT-6.3 Astra | 0.91 | 0.00 | 0.17 | 0.35 |
+| GPT-6.3 Astra, high | 0.86 | 0.00 | 0.45 | 0.52 |
+
+- Walking: 22 windows with hand-transcribed bass notes (WJazzD). Every one is a walking bass. The truth holds
+  **no pedal**, so no reader is proven on walking against pedal.
+- Absent: three JazzSAMBA clips with the true bass stem muted for 30 s. **No model reports it.** The code
+  stack does, from the level of its bass stem.
+- Harmony: chord changes per bar on 23 clips, from 0.04 (*So What*) to 2.2. "rank" is the rank correlation
+  with the truth. "class" is one of four: static, slow, one a bar, fast.
+- **Nobody gives the harmony rate.** The best rank is 0.45. The code rule (best triad per half bar) is worse
+  than chance. This fact stays open for `trane-a87`.
+
+### Doctored audio
+
+`bench/doctor.py` changes one known thing in the first clip of each track. The answer to the edited clip
+must differ from the answer to the base clip as the edit says. 17 tracks.
+
+| Reader | cut: windows follow | cut: changes move | swap: follows | swap: keeps the old order | speed: tempo moves by 5 % | mute, true stem: gone | mute, Demucs stem: gone |
+|---|---|---|---|---|---|---|---|
+| Code stack | 0.67 | 0.47 | 0.78 | 0.14 | 0.59 | 0.72 | (1.00) |
+| Gemini 4 Carbon, low | 0.69 | 0.82 | 0.79 | 0.11 | 0.12 | 0.28 | 0.04 |
+| Gemini 4 Neon, low | 0.82 | 0.96 | 0.82 | 0.10 | 0.14 | 0.08 | 0.00 |
+| GPT-6.3 Astra | 0.53 | 0.92 | 0.69 | 0.19 | 0.31 | 0.29 | 0.18 |
+| GPT-6.3 Astra, high | 0.66 | 0.83 | 0.71 | 0.12 | 0.20 | 0.42 | 0.22 |
+
+- **Cut** (the first 10 s removed). "windows follow": a window of the edited clip holds the leader and the
+  bass state of the base window 10 s later. Two sends of one clip agree on about 0.83 of the windows, so
+  a reader cannot score much above that. "changes move": a leader change moves by 10 s, within 2 s.
+- **Swap** (the two halves change places). Counted on the windows where the swap changes the right answer.
+- **Speed** (5 % faster by resampling, so the pitch rises by 0.84 semitone). Counted when the tempo ratio
+  is 1.02 to 1.08.
+- **Mute** (one instrument silent from 20 s to 50 s). Counted on the windows where the base answer names
+  the instrument. The code stack's score on a Demucs mute is in brackets: its own separator made that mute.
+- **A model follows the cut and the swap. It does not follow the speed change or the mute.**
+
+The mute, clip by clip (share of the three muted windows where the instrument left the answer):
+
+| Clip | Muted | Code | Carbon | Neon | Astra | Astra, high |
+|---|---|---|---|---|---|---|
+| *Blue Bossa* (JazzSAMBA) | trumpet, true stem | 0.00 | 1.00 | 0.67 | 0.67 | 0.67 |
+| *Freddie Freeloader* (JazzSAMBA) | piano, true stem | | 1.00 | 0.00 | 0.67 | 0.67 |
+| *Take Five* (JazzSAMBA) | piano, true stem | | 1.00 | 0.00 | 0.33 | 0.33 |
+| *Lazy Bird* (JazzSAMBA) | drums, true stem | 1.00 | 0.00 | 0.00 | 0.33 | 1.00 |
+| *A Sunday Kind of Love* (JazzSAMBA) | drums, true stem | 1.00 | 0.00 | 0.00 | 0.33 | 0.67 |
+| *Impressions* (JazzSAMBA) | bass, true stem | 0.67 | 0.00 | 0.00 | 0.00 | 0.00 |
+| *Song for My Father* (JazzSAMBA) | bass, true stem | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| *My Favorite Things* (JazzSAMBA) | bass, true stem | 0.67 | 0.00 | 0.00 | 0.00 | 0.00 |
+| *Blue 7* | bass, Demucs | (1.00) | 0.33 | 0.00 | 1.00 | 0.67 |
+| *Mr. P.C.* | bass, Demucs | (1.00) | 0.00 | 0.00 | 0.67 | 0.67 |
+| *So What*, *Giant Steps*, *Ghosts*, *Brilliant Corners* | bass, Demucs | (1.00) | 0.00 | 0.00 | 0.00 | 0.00 |
+| *St. Thomas*, *Venus* | drums, Demucs | (1.00) | 0.00 | 0.00 | 0.00 | 0.33 |
+| *The Father and the Son and the Holy Ghost* | drums, Demucs | (1.00) | 0.00 | 0.00 | 0.00 | 0.00 |
+
+- A blank cell: the base answer never named the instrument. The code stack hears no piano on those two clips.
+- A model hears a trumpet or a piano that stops. It keeps a bass and a drum kit in the answer when they are
+  gone. So a model's list is in part what a jazz group has, not what sounds.
+- The code stack cannot see one horn stop while another plays: all horns share one stem.
+
+### Tracks with no truth
+
+No dataset covers these four. The table reports what each reader says over all sends of the two base clips.
+Nothing here is a score.
+
+| Track | Reader | pulse called free | names a bass | bass state by window |
+|---|---|---|---|---|
+| *Venus* (tenor and drums) | Code stack | 1.00 | 0.50 | absent 9, other 2, pedal 1 |
+| | Carbon | 1.00 | 0.33 | absent 24, other 12 |
+| | Neon | 0.83 | 0.67 | other 18, absent 12, walking 6 |
+| | Astra | 0.83 | 0.33 | absent 24, walking 6, other 6 |
+| | Astra, high | 1.00 | 0.50 | other 6, absent 6 |
+| *The Father and the Son and the Holy Ghost* | Code stack | 1.00 | 1.00 | walking 8, other 4 |
+| | Carbon | 1.00 | 1.00 | other 36 |
+| | Neon | 1.00 | 1.00 | other 36 |
+| | Astra | 0.50 | 1.00 | walking 18, other 18 |
+| | Astra, high | 0.50 | 1.00 | walking 6, other 6 |
+| *Ghosts* | Code stack | 1.00 | 1.00 | walking 6, other 6 |
+| | Carbon | 0.50 | 1.00 | other 36 |
+| | Neon | 0.17 | 1.00 | walking 12, other 24 |
+| | Astra | 0.17 | 1.00 | walking 18, other 18 |
+| | Astra, high | 0.00 | 1.00 | walking 6, other 6 |
+| *Brilliant Corners* | Code stack | 1.00 | 1.00 | walking 6, other 5, absent 1 |
+| | all four models | 0.00 | 1.00 | walking 29 or 30 of 36 |
+
+- *Venus* has no bass player. Each reader names a bass in a third to two thirds of its sends.
+- Astra reports a walking bass and a steady pulse on free tracks more often than Carbon does.
+- The doctored tests on these four: a model follows the cut on about half of the windows. No model reports
+  the muted instrument (0.08 at best). The swap test has nothing to count: each model gives the same answer
+  for both halves of the clip.
+- **A free track stays unproven for every reader.** The only hard result is negative: the mute.
+
+### Repeatability
+
+Three sends of each base clip (38 clips). The share of the answer on which two sends agree.
+
+| Reader | leader | change time | instruments | playing by window | bass | pulse | beats per bar | harmony class | tempo within 4 % |
+|---|---|---|---|---|---|---|---|---|---|
+| Gemini 4 Carbon, low | 0.94 | 0.2 s | 0.96 | 0.97 | 0.88 | 1.00 | 0.98 | 0.78 | 0.52 |
+| Gemini 4 Neon, low | 0.95 | 0.5 s | 0.96 | 0.96 | 0.92 | 0.96 | 0.96 | 0.91 | 0.46 |
+| GPT-6.3 Astra | 0.94 | 0.3 s | 0.95 | 0.96 | 0.88 | 0.96 | 0.90 | 0.86 | 0.52 |
+
+- The leader, the instruments and the pulse repeat. The tempo does not.
+- The code stack is deterministic: it gives one answer.
+- On the eight clips with no truth, Astra's pulse agrees on 0.83 and its tempo on 0.38. Carbon: 1.00 and 0.71.
+
+### Memory probe
+
+The doctored clips of the nine records went out again with the title in the prompt ("The recording is: So
+What, Miles Davis, 1959."). Everything else in the prompt stays the same.
+
+| Reader | prompt | who | harmony: rank | harmony: class | instruments in the line-up | speed: same tempo as the base clip |
+|---|---|---|---|---|---|---|
+| Gemini 4 Carbon, low | no title | 0.88 | 0.65 | 0.56 | 0.96 | 0.06 |
+| | title | 0.98 | 0.97 | 1.00 | 1.00 | 0.60 |
+| Gemini 4 Neon, low | no title | 0.93 | 0.85 | 0.67 | 0.97 | 0.00 |
+| | title | 0.95 | 0.96 | 0.56 | 1.00 | 0.17 |
+| GPT-6.3 Astra | no title | 0.83 | 0.65 | 0.56 | 0.95 | 0.25 |
+| | title | 0.95 | 0.99 | 0.67 | 1.00 | 0.00 |
+
+- **The title changes the answer.** The harmony rank goes from 0.65 to 0.97 or more. No model hears that:
+  without the title it does not.
+- With the title, Carbon gives the same tempo for the fast clip and the base clip in 3 of 5 cases. It states
+  the tempo of the record.
+- With the title, the muted instrument leaves the answer even less often (Astra: 0.18 to 0.11; Carbon: 0.04 to 0.00).
+- The swap is followed with and without the title (0.62 to 0.91).
+- So a model that gets the title answers in part from what it knows about the record. A statement about the
+  sound is admissible only from a prompt with no title.
+
+### Price
+
+Measured tokens per minute of audio, from the ledger of every call. The 60 s clips carry a long prompt
+(about 500 tokens) and a long answer. A whole track carries one short prompt and a short answer.
+
+| Reader | Unit | tokens in | tokens out | of which hidden reasoning | USD per minute | seconds per call |
+|---|---|---|---|---|---|---|
+| Gemini 4 Carbon, low | 60 s clip | 2,186 | 412 | 2 % | 0.0170 | 11 |
+| Gemini 4 Neon, low | 60 s clip | 2,149 | 1,463 | 72 % | 0.0284 | 16 |
+| GPT-6.3 Astra | 60 s clip | 1,711 | 560 | 38 % | 0.0342 | 10 |
+| GPT-6.3 Astra, high | 60 s clip | 1,716 | 2,419 | 82 % | 0.1139 | 50 |
+| Gemini 4 Carbon, low | whole track | 1,629 | 27 | 0 % | 0.0071 | 8 |
+| Gemini 4 Neon, low | whole track | 1,629 | 240 | 89 % | 0.0085 | 18 |
+| GPT-6.3 Astra | whole track | 1,262 | 47 | 65 % | 0.0145 | 12 |
+
+- **Audio alone: Astra bills 1,220 tokens per minute. Gemini 4 bills 1,590.** The unverified figure of
+  1,200 for Astra holds.
+- A record of 40 minutes as whole tracks: Astra 0.58 USD, Carbon 0.28 USD. As 60 s clips: 1.37 and 0.68 USD.
+- OpenRouter lists a batch price at half of these for both models. The bench did not use it.
+- The whole bench spent 35.27 USD of the 40 USD budget.
+
+### Verdict: the reader for each fact
+
+| Fact | Reader | Proven on |
+|---|---|---|
+| Who leads, and when the leader changes | Gemini 4 Carbon, low reasoning, no title | 30 clips, 9 whole tracks |
+| Which horns and which piano play, and when they stop | Gemini 4 Carbon or Neon, no title | 16 JazzSAMBA clips, true mutes |
+| Bass and drums: in or out | The stems (code) | True mutes |
+| Tempo | beat_this (code) | 28 clips, the speed edit |
+| Beats per bar | Nobody off 4/4 | JazzSAMBA 3/4 and 5/4 |
+| Pulse: steady or free | Open. A model never calls a steady clip free; the code rule needs a new threshold | Steady clips only |
+| Bass: walks or holds a pedal | Open. The truth has no pedal | |
+| How fast the harmony moves | Nobody | 23 clips |
+| Chorus length and form | A hearing model on the whole track | 9 tracks; it may know the tune |
+| Bar 1 | Downbeats and anchors (unchanged) | |
+
+Astra does not win. Carbon at low reasoning is equal or better on every scored fact, and it costs half.
+Timing stays with code, and a model does the describing: the split that the brief expected.
+
+Limits of this bench:
+
+- 30 clips carry the facts. A difference under 0.1 between two models is inside the noise.
+- The swing, blues, modal and Latin clips have truth. A free track has none.
+- A JazzSAMBA song is a studio recording of 2026. A model may read a 1928 side or a dense collective worse.
+- One prompt asks for every fact. A prompt for one fact may do better.
+
 ## Rejected
 
 | Method | Reason |
@@ -249,10 +558,20 @@ code on the same truth. Means over the five dataset tracks.
 | librosa beat tracker for the grid | Half-tempo errors on fast and calypso tracks. Downbeat F 0.24 |
 | One anchor per track | The grid drifts after any irregular chorus. Bar-1 hit 0.48 even with beat_this |
 | Bass root per bar as a form check | 0.27 overall. Even hand-transcribed bass matches the chart only 34 to 66 % of the time |
-| Audio models for timing or bar 1 | Bar-1 hit 0 to 12 %, change errors of 3 to 9 s |
+| Audio models for bar 1 | Bar-1 hit 0 to 12 % (first review). The 2026-12 models find a leader change within 0.5 s (reader bench), but no reader was asked for bar 1 again |
 | Gemini 3.8 Flash | Worse than Qwen on clips, fails a pitch test, costs about 1.5 to 3× more per call |
+| Qwen 3.8 Omni Flash as a second ear | Replaced by Gemini 4 Carbon (trane-a86). Not run again |
 | Inkling Small | No working audio path on OpenRouter |
 | Snapping anchors to the largest lane change | Bar-1 hit 0.15. Pickups and stem bleed mislead it |
 | Stem lanes as final labels | They name the instrument family, not the role. Bleed causes false entries |
 | Audio model + digest for Qwen | More false changes than audio alone |
 | Dataset import as a general source | Covers 5 of 94 jazz tracks on disk |
+| A hearing model for tempo (trane-a86) | Right within 8 % on 29 to 46 % of clips. Two sends agree half of the time. A 5 % speed change moves the answer in 12 to 31 % of the cases |
+| A hearing model for bass and drums in or out | It keeps a muted bass in the answer on 3 of 3 true mutes, and a muted drum kit on most |
+| A hearing model for the harmony rate | Rank correlation with the truth of 0.45 at best |
+| The title in the prompt of a hearing model | The answer then comes in part from memory of the record: harmony rank 0.65 without it, 0.97 with it |
+| GPT-6.3 Astra as the hearing reader | Not better than Gemini 4 Carbon on any scored fact, at twice the price. It reports a walking bass and a steady pulse on free tracks more often |
+| GPT-6.3 Astra at high reasoning | 3.3 times the price of Astra for no measurable gain |
+| Gemini 4 Carbon and Neon at default reasoning | 5 to 9 times the price of low reasoning, no gain on six clips |
+| Gemini 4 Hydrogen and Argon | Weaker on who leads in the small run (0.71 to 0.80 against 0.94) |
+| The code rules for instruments, pulse and harmony (`code_reader.py`) | Baselines only: every family named all the time, a third of steady clips called free, harmony worse than chance |
