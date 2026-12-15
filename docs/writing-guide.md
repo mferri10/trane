@@ -144,9 +144,9 @@ Marco approved four changes after round 2. A turn of the form is now the opening
 
 | Record | Sections (turns) | Notes round 3 (round 2, round 1, present) | From a source, placed by the map | From the form alone | Hearing USD | Notes USD |
 |---|---|---|---|---|---|---|
-| Meditations | 26 (10) | 16 (20, 9, 39) | 13 | 3 | 0.32 | 0.17 |
-| Out to Lunch! | 36 (14) | 22 (25, 14, 51) | 19 | 3 | 0.35 | 0.30 |
-| Play Monk | 80 (30) | 20 (27, 8, 62) | 10 | 10 | 0.95 | 0.21 |
+| Meditations | 26 (14) | 16 (20, 9, 39) | 13 | 3 | 0.32 | 0.17 |
+| Out to Lunch! | 36 (18) | 22 (25, 14, 51) | 19 | 3 | 0.35 | 0.30 |
+| Play Monk | 80 (22) | 20 (27, 8, 62) | 10 | 10 | 0.95 | 0.21 |
 
 - **The rule now selects:** 54 of 142 sections are turns (97 of 115 in round 2), and 4 of 16 tracks reach five notes (10 in round 2). The notes from the form alone fall from 29 to 16.
 - **A record with hearing costs 0.9 to 1.6 USD** at the plain price: reading 0.06 to 0.21, hearing 0.32 to 0.95, writing 0.24 to 0.52. The hearing is the largest part on a long record.
