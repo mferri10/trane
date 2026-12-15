@@ -6,7 +6,8 @@ reported as failed. The rules of the texts are in `docs/writing-guide.md`.
 
     essay      what makes the record stand out, LIMITS["essay"] words at most
     featured   the track with the most independent sources, LIMITS["featured"] words at most
-    notes      per track, only where a source speaks about that passage: MAX_NOTES at most, LIMITS["note"] words each
+    notes      per track, where a source speaks about a passage or the form turns: MAX_NOTES at most, MAX_FORM of
+               them from the form alone, LIMITS["note"] words each
 
 The model is a setting. The default is WRITER. A bulk run sends the same calls through OpenRouter's batch
 endpoint at half the price (`batch_submit`, `batch_get`): the answer comes within 24 hours.
@@ -31,7 +32,7 @@ from trane.v2 import textcheck
 VERSION = "write-5"
 WRITER = "openai/gpt-6.3-astra"
 LIMITS = {"essay": 500, "featured": 200, "note": 60}
-MAX_NOTES = 3            # notes of one track
+MAX_NOTES = 5            # notes of one track (round 1 of the bench, with no section map, used 3)
 MAX_LIFTS = {"essay": 2, "featured": 1, "notes": 1}
 ESSAY_CLAIMS = 140       # record claims shown to the essay call, heaviest first
 QUOTES_PER_CLAIM = 2

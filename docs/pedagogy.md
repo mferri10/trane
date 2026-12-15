@@ -99,7 +99,7 @@ The new version (`trane/v2/`) writes its texts by a job, with no session present
 - **The other half of rule 7 holds.** An unverifiable claim is cut: here, by code.
 - **What a text says is decided by a count.** What independent sources repeat gets the room. A fact that one source states once is a detail.
 - **The language is dry.** No praise, no rhetoric, no figure of speech. A judgement is the judgement of the people who made it. A critic's sentence is lifted only when it is good, and always verbatim.
-- **A note exists for a reason.** A source speaks about that passage, or a measured value there is an outlier in the library. A note that only describes the stems is not written.
+- **A note exists for a reason.** A source speaks about that passage, or the form of the track turns there: the opening, the theme, the first solo. A hearing model gives the time and what is heard; it names no tune and no player. A note that only describes the stems is not written. A third reason waits for the connection engine: a measured value that is an outlier in the library.
 - **Rule 10 holds, and code checks it.** No "led to", no "paved the way", no "finally", unless a quote of the pack says it.
 - **Rule 8 holds.** More in-app prose is not more learning: the essay has 500 words at most.
 

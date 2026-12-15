@@ -132,7 +132,7 @@ cd bench && uv run python listen_score.py
 uv run python bench/writing/run.py pack [--reader flash|astra] [--record ID] [--again]   # the source packs
 uv run python bench/writing/run.py compare                                              # the two readers, in numbers
 uv run python bench/writing/hear.py [--record ID] [--track SLUG]                        # the section maps of the hearing model
-uv run python bench/writing/run.py write --round N [--effort low] [--essay 500] [--featured 200] [--note 60] [--max-notes 3] [--only notes] [--hearing]
+uv run python bench/writing/run.py write --round N [--effort low] [--essay 500] [--featured 200] [--note 60] [--max-notes 5] [--max-form 2] [--only notes] [--hearing 2]
 uv run python bench/writing/run.py pages --round N                                      # the reading pages
 uv run python bench/writing/run.py cost                                                 # the ledger
 ```
