@@ -40,7 +40,10 @@ LEDGER = HERE / "ledger.jsonl"
 PAGES = ROOT / "data" / "bench" / "writing" / "pages"
 READS = ROOT / "data" / "bench" / "writing" / "reads"   # the verified claims of each reading, before the grouping
 CAP_USD = 15.0
-READERS = {"flash": pack_mod.READER, "astra": write.WRITER}
+# The readers of the bench. `flash` and `astra` are the two of the brief; `luna` and `haiku` are cheap models added
+# after the first numbers: flash found a third of Astra's claims, and Astra cost 100 times more.
+READERS = {"flash": pack_mod.READER, "astra": write.WRITER, "luna": "openai/gpt-6-luna", "haiku": "anthropic/claude-haiku-5.5",
+           "terra": "openai/gpt-6.1-terra"}
 
 
 def records() -> list:
@@ -125,9 +128,15 @@ def cmd_write(args) -> None:
         pack = json.loads(pack_path(r["id"], args.reader).read_text())
         print(f"{r['id']}: round {args.round}, writer {args.model}, effort {args.effort}", flush=True)
         texts = write.write_record(pack, writer=args.model, effort=args.effort, ledger=LEDGER, chat=capped_chat,
-                                   limits=limits(args), max_notes=args.max_notes, mark={"round": args.round})
+                                   limits=limits(args), max_notes=args.max_notes, mark={"round": args.round}, only=args.only)
         texts["round"] = args.round
-        (folder / f"{r['id']}.json").write_text(json.dumps(texts, ensure_ascii=False, indent=1) + "\n")
+        out = folder / f"{r['id']}.json"
+        if args.only and out.exists():  # write some texts again and keep the others of the round
+            old = json.loads(out.read_text())
+            for k in ("essay", "featured"):
+                texts[k] = texts[k] or old.get(k)
+            texts["notes"] = old.get("notes", {}) | texts["notes"]
+        out.write_text(json.dumps(texts, ensure_ascii=False, indent=1) + "\n")
     print(f"spent so far: {spent():.2f} USD of {CAP_USD}")
 
 
@@ -145,7 +154,7 @@ def rules_text(args) -> str:
 # ---------------- cost ----------------
 
 
-def record_cost(record: str, round_n: int | None = None, reader: str = "flash") -> dict:
+def record_cost(record: str, round_n: str | None = None, reader: str = "flash") -> dict:
     """Tokens and USD of one record: the reading (one reader) and the writing of one round (first calls and retries)."""
     rows = [r for r in ledger_mod.rows(LEDGER) if r.get("record") == record]
     reading = ledger_mod.total([r for r in rows if r["what"] in ("read", "group") and r["model"] == READERS[reader]]).get("all")
@@ -331,7 +340,7 @@ def main(argv=None) -> None:
     p.set_defaults(fn=cmd_pack)
     sub.add_parser("compare").set_defaults(fn=cmd_compare)
     p = sub.add_parser("write")
-    p.add_argument("--round", type=int, required=True)
+    p.add_argument("--round", required=True, help="a label: 1, 2, 1-astra")
     p.add_argument("--reader", choices=list(READERS), default="flash")
     p.add_argument("--model", default=write.WRITER)
     p.add_argument("--effort", default="low")
@@ -340,9 +349,10 @@ def main(argv=None) -> None:
     p.add_argument("--featured", type=int, default=write.LIMITS["featured"])
     p.add_argument("--note", type=int, default=write.LIMITS["note"])
     p.add_argument("--max-notes", type=int, default=write.MAX_NOTES)
+    p.add_argument("--only", nargs="*", choices=list(write.KINDS), help="write only these texts again; the round keeps the others")
     p.set_defaults(fn=cmd_write)
     p = sub.add_parser("pages")
-    p.add_argument("--round", type=int, required=True)
+    p.add_argument("--round", required=True)
     p.set_defaults(fn=cmd_pages)
     sub.add_parser("cost").set_defaults(fn=cmd_cost)
     args = ap.parse_args(argv)

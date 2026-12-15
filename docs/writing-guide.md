@@ -49,7 +49,7 @@ uv run python -m trane.v2.write <pack.json> --out <texts.json> [--model M] [--ef
 - The essay call sees the facts, the record claims (the 140 heaviest) and the track claims of weight 2 or more. A track call sees the facts and the claims of that track.
 - Under each claim stand two quotes at most, from different sources, a liftable one first, with the author, the year, the kind and the stance of the source.
 - The rules above are the system prompt (`write.RULES`). Each kind of text adds its task (`write.KINDS`).
-- **The batch form.** A bulk run sends the same calls to `POST /api/v1/batches` at half the price (`write.batch_submit`, `batch_get`, `batch_replies`). The requests go inline in one JSON body with the plain model id; the answer comes within 24 hours. The id `openai/gpt-6.3-astra:batch` names the price row only: the chat endpoint refuses it.
+- **The batch form.** A bulk run sends the same calls to `POST /api/v1/batches` at half the price (`write.batch_submit`, `batch_get`, `batch_replies`). The requests go inline in one JSON body with the plain model id; the answer comes within 24 hours. The id `openai/gpt-6.3-astra:batch` names the price row only: the chat endpoint refuses it. Proved with one request on 2026-12-15: accepted, done in under 30 minutes, billed 0.00032 USD against 0.00064 for the same call on the chat endpoint. Each result row carries its tokens (`response.body.usage`); the USD stands once, on the batch (`usage.cost`).
 
 ## The text check
 

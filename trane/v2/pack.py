@@ -485,8 +485,14 @@ def group(claims: list, reader: str, ledger: Path | None, record: str, effort: s
 
     def one(item):
         scope, ids = item
-        reply = ledger_mod.call(reader, group_messages(claims, ids), ledger=ledger, what="group", record=record, effort=effort,
-                                timeout=TIMEOUT, chat=chat, scope=scope or "record", claims=len(ids))
+        for attempt in (1, 2):  # a reasoning model now and then spends its whole output on thinking: one more try
+            try:
+                reply = ledger_mod.call(reader, group_messages(claims, ids), ledger=ledger, what="group", record=record,
+                                        effort=effort, timeout=TIMEOUT, chat=chat, scope=scope or "record", claims=len(ids))
+                break
+            except (model.ModelError, ledger_mod.ReplyError):
+                if attempt == 2:
+                    raise
         found = []
         for g in reply.get("groups") or []:
             if not isinstance(g, dict):

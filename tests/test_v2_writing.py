@@ -207,7 +207,9 @@ def test_a_failed_text_gets_one_more_call(tmp_path):
     assert out["ok"] and out["attempts"] == 2 and out["text"] == GOOD and out["used"] == ["c1"]         # c9 is no claim of the pack
     assert [p["kind"] for p in out["first_problems"]] == ["name", "name", "style"]
     assert "Miles" in seen[1]["messages"][-1]["content"] and seen[1]["messages"][-2]["role"] == "assistant"
-    assert [s["short"] for s in out["foot"]] == ["Critic 1961", "Writer 1990"]                          # the sources of the claim it used
+    assert [s["short"] for s in out["foot"]] == ["Critic 1961", "Writer 1990"]                          # the sources whose words it saw
+    assert write.short_name("porter-2023-lovesupreme7", {"short": "porter-2023-lovesupreme7"}) == "Porter 2023"
+    assert "has a text of its own" in seen[0]["messages"][1]["content"]                                 # the essay leaves the featured track alone
     rows = ledger.rows(book)
     assert [(r["what"], r["attempt"], r["round"], r["in"], r["out"], r["reasoning"]) for r in rows] == [("essay", 1, 3, 1000, 300, 120), ("essay", 2, 3, 1000, 300, 120)]
     assert ledger.total(rows)["all"] == {"calls": 2, "in": 2000, "out": 600, "reasoning": 240, "usd": 0.02}
@@ -251,6 +253,8 @@ def test_write_record_calls_once_per_text():
     out = write.write_record(a_pack(), writer="test/writer", chat=chat, log=lambda *_: None)
     assert out["essay"]["ok"] and out["featured"]["track"] == "love" and list(out["notes"]) == ["love"]
     assert len(calls) == 3                                               # the essay, the featured track, the notes of Love; Night Walk has no claim
+    # The notes of the featured track come last and see its text: a note must not say it again.
+    assert "Its text already exists" in calls[2] and GOOD in calls[2] and "Its text already exists" not in calls[0] + calls[1]
 
 
 # ---------------- the ledger and the shared call ----------------

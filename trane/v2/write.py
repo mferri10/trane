@@ -17,6 +17,7 @@ endpoint at half the price (`batch_submit`, `batch_get`): the answer comes withi
 import argparse
 import datetime
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -27,7 +28,7 @@ from trane.ask import model
 from trane.v2 import ledger as ledger_mod
 from trane.v2 import textcheck
 
-VERSION = "write-1"
+VERSION = "write-2"
 WRITER = "openai/gpt-6.3-astra"
 LIMITS = {"essay": 500, "featured": 200, "note": 60}
 MAX_NOTES = 3            # notes of one track
@@ -77,8 +78,11 @@ KINDS = {
 It says what makes this record stand out: in its sound, in culture, in society or in history. Give the most room to \
 what the most independent sources repeat. Leave out routine facts: a player's earlier sessions, catalogue numbers, \
 who produced it, unless the sources make them matter. A first matters (the first record of a player with this \
-band); a third does not. Do not walk through the tracks one by one: a track enters the essay only when the sources \
-single it out. At most {lifts} verbatim quotes.
+band, the first use of a form or of an instrument); a third does not. State every first that the pack holds about \
+the record.
+
+The essay is about the record, not about its tracks. Do not walk through the tracks. What happens at one moment of \
+a track belongs to the notes of that track, not here.{featured} At most {lifts} verbatim quotes.
 
 Reply with one JSON object: {{"text": "…", "used": ["c1", "c7"]}}. `used` lists the ids of the claims the text draws on.""",
     "featured": """Write the text of the featured track, “{title}”: {limit} words at most.
@@ -106,22 +110,36 @@ Reply with one JSON object: {{"notes": [{{"where": "…", "text": "…", "used":
 # ---------------- what the writer sees ----------------
 
 
-def _claim_lines(c: dict, pack: dict) -> str:
-    scope = "record" if c["about"] == "record" else c["track"] + (f", {c['moment']}" if c.get("moment") else "")
-    head = f"{c['id']} [weight {c['weight']}; {scope}; {c['topic']}; {c['kind']}] {c['text']}"
-    quotes = sorted(c["support"], key=lambda s: not s["lift"])
-    seen, lines = set(), [head]
-    for s in quotes:
-        if s["family"] in seen or len(seen) >= QUOTES_PER_CLAIM:
+def shown(c: dict) -> list:
+    """The quotes of a claim that the writer sees: QUOTES_PER_CLAIM at most, from different families, a liftable one first."""
+    seen, out = set(), []
+    for s in sorted(c["support"], key=lambda s: not s["lift"]):
+        if s["family"] in seen or len(out) >= QUOTES_PER_CLAIM:
             continue
         seen.add(s["family"])
+        out.append(s)
+    return out
+
+
+def _claim_lines(c: dict, pack: dict) -> str:
+    scope = "record" if c["about"] == "record" else c["track"] + (f", {c['moment']}" if c.get("moment") else "")
+    lines = [f"{c['id']} [weight {c['weight']}; {scope}; {c['topic']}; {c['kind']}] {c['text']}"]
+    for s in shown(c):
         src = pack["sources"][s["source"]]
-        who = src["author"] or src["short"]
+        who = src["author"] or short_name(s["source"], src)
         if s.get("speaker") and s["speaker"] not in who:
             who = f"{s['speaker']}, in {who}"
         tag = "LIFT " if s["lift"] else ""
         lines.append(f"    {tag}{who}, {src['year'] or 'n.d.'} ({src['kind']}, {src['stance']}): “{s['quote']}”")
     return "\n".join(lines)
+
+
+def short_name(sid: str, src: dict) -> str:
+    """Author and year. A stored text with no bibliographic record has only its id: "porter-2023-lovesupreme7" -> "Porter 2023"."""
+    if src.get("short") and src["short"] != sid:
+        return src["short"]
+    m = re.match(r"([a-z]+)-(\d{4}|nd)-", sid)
+    return f"{m.group(1).capitalize()} {m.group(2) if m.group(2) != 'nd' else 'n.d.'}" if m else sid
 
 
 def _facts_block(pack: dict) -> str:
@@ -153,10 +171,26 @@ def view(pack: dict, kind: str, track: str | None = None) -> str:
     return _facts_block(pack) + "\n\n" + body
 
 
-def messages(pack: dict, kind: str, track: str | None = None, limits: dict | None = None, max_notes: int = MAX_NOTES) -> list:
+ALREADY = """This is the featured track. Its text already exists and stands below. A note of this track must tell of a \
+moment that this text does not describe. Do not say again what it says. If the text covers every claim, reply with \
+an empty list.
+
+The text of the track:
+{text}"""
+
+
+def messages(pack: dict, kind: str, track: str | None = None, limits: dict | None = None, max_notes: int = MAX_NOTES,
+             already: str = "") -> list:
+    """The two messages of one call. `already` is the featured text of the track, for its notes call."""
     limits = limits or LIMITS
     title = next((t["title"] for t in pack["facts"]["tracks"] if t["slug"] == track), "")
-    task = KINDS[kind].format(limit=limits["note" if kind == "notes" else kind], lifts=MAX_LIFTS[kind], title=title, max_notes=max_notes)
+    feat = next((t["title"] for t in pack["facts"]["tracks"] if t["slug"] == pack.get("featured")), "")
+    featured = (f" The track “{feat}” has a text of its own under the essay: the essay may say in one sentence why writers "
+                "single it out, and does not describe what happens in it.") if feat else ""
+    task = KINDS[kind].format(limit=limits["note" if kind == "notes" else kind], lifts=MAX_LIFTS[kind], title=title, max_notes=max_notes,
+                              featured=featured)
+    if kind == "notes" and already:
+        task = ALREADY.format(text=already) + "\n\n" + task
     return [{"role": "system", "content": RULES}, {"role": "user", "content": view(pack, kind, track) + "\n\n" + task}]
 
 
@@ -164,19 +198,16 @@ def messages(pack: dict, kind: str, track: str | None = None, limits: dict | Non
 
 
 def foot(pack: dict, used: list, lifts: list) -> list:
-    """The sources a text draws on: those of the claims it used and of the words it lifted, as author and year."""
+    """The sources a text draws on, as author and year: the sources of the quotes that the writer saw under the
+    claims it used, and of the words it lifted. One line per author and year."""
     by_id = {c["id"]: c for c in pack["claims"]}
-    ids = []
-    for cid in used:
-        for sid in by_id.get(cid, {}).get("sources", []):
-            if sid not in ids:
-                ids.append(sid)
-    for l in lifts:
-        if l["source"] not in ids:
-            ids.append(l["source"])
-    out = [{"id": sid, "short": pack["sources"][sid]["short"], "cite": pack["sources"][sid]["cite"], "url": pack["sources"][sid]["url"]}
-           for sid in ids if sid in pack["sources"]]
-    return sorted(out, key=lambda s: s["short"])
+    ids = [s["source"] for cid in used if cid in by_id for s in shown(by_id[cid])] + [l["source"] for l in lifts]
+    out = {}
+    for sid in ids:
+        src = pack["sources"].get(sid)
+        if src:
+            out.setdefault(short_name(sid, src), {"id": sid, "short": short_name(sid, src), "cite": src["cite"], "url": src["url"]})
+    return [out[k] for k in sorted(out)]
 
 
 def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes: int) -> tuple:
@@ -211,14 +242,15 @@ def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes
 
 
 def write_one(pack: dict, kind: str, track: str | None = None, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None,
-              limits: dict | None = None, max_notes: int = MAX_NOTES, chat=None, corpus=None, mark: dict | None = None) -> dict:
+              limits: dict | None = None, max_notes: int = MAX_NOTES, chat=None, corpus=None, mark: dict | None = None,
+              already: str = "") -> dict:
     """One text (or the notes of one track): the call, the check, and one more call when the check fails.
 
     `mark` adds fields to the ledger lines of these calls (a bench round, a job id).
     """
     limits = limits or LIMITS
     corpus = corpus or textcheck.pack_corpus(pack)
-    msgs = messages(pack, kind, track, limits, max_notes)
+    msgs = messages(pack, kind, track, limits, max_notes, already)
     attempts, items, problems = [], [], []
     for attempt in (1, 2):
         reply = ledger_mod.call(writer, msgs, ledger=ledger, what=kind, record=pack["record"], effort=effort, timeout=TIMEOUT,
@@ -260,22 +292,25 @@ def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledge
     if only:
         jobs = [j for j in jobs if j[0] in only]
 
-    def one(job):
-        return write_one(pack, job[0], job[1], writer=writer, effort=effort, ledger=ledger, limits=limits, max_notes=max_notes,
-                         chat=chat, corpus=corpus, mark=mark)
+    def one(job, already=""):
+        try:
+            r = write_one(pack, job[0], job[1], writer=writer, effort=effort, ledger=ledger, limits=limits, max_notes=max_notes,
+                          chat=chat, corpus=corpus, mark=mark, already=already)
+        except (model.ModelError, ledger_mod.ReplyError) as e:
+            r = {"kind": job[0], "track": job[1], "ok": False, "error": str(e)[:300], "attempts": 0}
+        log(f"  {job[0]:8} {job[1] or '':44} {'ok' if r['ok'] else 'FAILED'} after {r['attempts']} call(s)"
+            + (f", {len(r.get('notes', []))} notes" if job[0] == "notes" else f", {r.get('words', 0)} words"))
+        return r
 
+    # The notes of the featured track wait for its text: a note must not say it again.
+    feat_notes = ("notes", pack.get("featured"))
+    first = [j for j in jobs if j != feat_notes]
     done = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        futures = {pool.submit(one, j): j for j in jobs}
-        for fut in concurrent.futures.as_completed(futures):
-            job = futures[fut]
-            try:
-                done[job] = fut.result()
-            except (model.ModelError, ledger_mod.ReplyError) as e:
-                done[job] = {"kind": job[0], "track": job[1], "ok": False, "error": str(e)[:300], "attempts": 0}
-            r = done[job]
-            log(f"  {job[0]:8} {job[1] or '':44} {'ok' if r['ok'] else 'FAILED'} after {r['attempts']} call(s)"
-                + (f", {len(r.get('notes', []))} notes" if job[0] == "notes" else f", {r.get('words', 0)} words"))
+        for job, r in zip(first, pool.map(one, first)):
+            done[job] = r
+    if feat_notes in jobs:
+        done[feat_notes] = one(feat_notes, (done.get(("featured", pack.get("featured"))) or {}).get("text", ""))
     return {
         "version": VERSION, "record": pack["record"], "writer": writer, "effort": effort, "pack_version": pack["version"],
         "reader": pack["reader"], "limits": limits or LIMITS, "max_notes": max_notes,
