@@ -40,7 +40,7 @@ LEDGER = HERE / "ledger.jsonl"
 PAGES = ROOT / "data" / "bench" / "writing" / "pages"
 HEARING = HERE / "hearing"                             # the section maps of the hearing model (hear.py)
 READS = ROOT / "data" / "bench" / "writing" / "reads"   # the verified claims of each reading, before the grouping
-CAP_USD = 15.0
+CAP_USD = 18.0   # 15 in the brief; Marco raised it by 3 on 2026-12-15, for the third round
 # The readers of the bench. `flash` and `astra` are the two of the brief; `luna` and `haiku` are cheap models added
 # after the first numbers: flash found a third of Astra's claims, and Astra cost 100 times more.
 READERS = {"flash": pack_mod.READER, "astra": write.WRITER, "luna": "openai/gpt-6-luna", "haiku": "anthropic/claude-haiku-5.5",
@@ -140,19 +140,19 @@ def cmd_write(args) -> None:
             continue
         pack = json.loads(pack_path(r["id"], args.reader).read_text())
         print(f"{r['id']}: round {args.round}, writer {args.model}, effort {args.effort}", flush=True)
-        heard = HEARING / f"{r['id']}.json"
+        heard = HEARING / str(args.hearing) / f"{r['id']}.json"
         hearing = json.loads(heard.read_text()) if args.hearing and heard.exists() else None
         texts = write.write_record(pack, writer=args.model, effort=args.effort, ledger=LEDGER, chat=capped_chat,
                                    limits=limits(args), max_notes=args.max_notes, mark={"round": args.round}, only=args.only,
-                                   hearing=hearing)
+                                   hearing=hearing, max_form=args.max_form)
         texts["round"] = args.round
-        texts["hearing"] = bool(hearing)
+        texts["hearing"] = args.hearing if hearing else ""
         out = folder / f"{r['id']}.json"
         if args.only and out.exists():  # write some texts again and keep the others of the round
             old = json.loads(out.read_text())
             for k in ("essay", "featured"):
                 texts[k] = texts[k] or old.get(k)
-            texts["hearing"] = texts["hearing"] or old.get("hearing", False)
+            texts["hearing"] = texts["hearing"] or old.get("hearing", "")
             texts["notes"] = old.get("notes", {}) | texts["notes"]
         out.write_text(json.dumps(texts, ensure_ascii=False, indent=1) + "\n")
     print(f"spent so far: {spent():.2f} USD of {CAP_USD}")
@@ -172,12 +172,13 @@ def rules_text(args) -> str:
 # ---------------- cost ----------------
 
 
-def record_cost(record: str, round_n: str | None = None, reader: str = "flash") -> dict:
+def record_cost(record: str, round_n: str | None = None, reader: str = "flash", hearing_version: str = "") -> dict:
     """Tokens and USD of one record: the reading (one reader) and the writing of one round (first calls and retries)."""
     out = {"reading": _reader_cost(record, reader)}
     seen, heard = set(), []
     for r in reversed(ledger_mod.rows(LEDGER)):  # the newest hearing of each track
-        if r.get("record") == record and r.get("what") == "hear" and not r.get("error") and r.get("track") not in seen:
+        if (r.get("record") == record and r.get("what") == "hear" and not r.get("error") and r.get("track") not in seen
+                and str(r.get("prompt", "1")) == (hearing_version or str(r.get("prompt", "1")))):
             seen.add(r.get("track"))
             heard.append(r)
     out["hearing"] = ledger_mod.total(heard).get("all", {"calls": 0, "in": 0, "out": 0, "reasoning": 0, "usd": 0.0})
@@ -278,7 +279,7 @@ def _map_html(sections: list | None) -> str:
     if not sections:
         return ""
     rows = "".join(
-        f"<tr><td>{write.clock(s['start'])}</td><td>{html.escape(s.get('kind', ''))}; {html.escape(s.get('lead', ''))}; {html.escape(s.get('pulse', ''))}"
+        f"<tr><td>{write.clock(s['start'])}</td><td>{html.escape('; '.join(x for x in (s.get('kind', ''), s.get('lead', ''), s.get('pulse', '')) if x))}"
         f"{' · <b>turn</b>' if turn else ''}</td><td>{html.escape(s.get('what', ''))}</td></tr>"
         for s, turn in zip(sections, write.turns(sections)))
     return (f'<details><summary>What the hearing model heard ({len(sections)} sections)</summary>'
@@ -368,9 +369,11 @@ def cmd_pages(args) -> None:
         texts = json.loads((folder / f"{r['id']}.json").read_text())
         reader = next(k for k, v in READERS.items() if v == texts["reader"])
         pack = json.loads(pack_path(r["id"], reader).read_text())
-        cost = record_cost(r["id"], args.round, reader)
-        heard = HEARING / f"{r['id']}.json"
-        hearing = json.loads(heard.read_text()) if texts.get("hearing") and heard.exists() else {}
+        hv = "1" if texts.get("hearing") is True else str(texts.get("hearing") or "")
+        cost = record_cost(r["id"], args.round, reader, hv)
+        version = "1" if texts.get("hearing") is True else str(texts.get("hearing") or "")   # round 2 wrote `true`
+        heard = HEARING / version / f"{r['id']}.json"
+        hearing = json.loads(heard.read_text()) if version and heard.exists() else {}
         (out / f"{r['id']}.html").write_text(page(r, texts, pack, albums.get(r["id"], {}), cost, nav, hearing))
         w, rd = cost.get("writing", {}), cost["reading"]
         rows.append(f'<tr><td><a href="{r["id"]}.html">{html.escape(r["title"])}</a> ({html.escape(r["literature"])})</td>'
@@ -425,7 +428,8 @@ def main(argv=None) -> None:
     p.add_argument("--note", type=int, default=write.LIMITS["note"])
     p.add_argument("--max-notes", type=int, default=write.MAX_NOTES)
     p.add_argument("--only", nargs="*", choices=["essay", "featured", "notes"], help="write only these texts again; the round keeps the others")
-    p.add_argument("--hearing", action="store_true", help="give the notes the section maps of hearing/<record>.json")
+    p.add_argument("--hearing", default="", help="give the notes the section maps of hearing/<version>/<record>.json: 1 or 2")
+    p.add_argument("--max-form", type=int, default=write.MAX_FORM, help="notes of one track from the audio alone, at most")
     p.set_defaults(fn=cmd_write)
     p = sub.add_parser("pages")
     p.add_argument("--round", required=True)

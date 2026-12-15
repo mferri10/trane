@@ -243,7 +243,7 @@ def test_notes_keep_only_the_ones_that_pass():
 SECTIONS = [
     {"start": 0.0, "kind": "intro", "lead": "drums", "pulse": "free", "change": [], "what": "Brushes on the drums, alone and soft."},
     {"start": 26.4, "kind": "theme", "lead": "tenor saxophone", "pulse": "steady", "change": ["theme", "pulse"], "what": "The tenor saxophone plays the melody over a steady pulse."},
-    {"start": 201.0, "kind": "solo", "lead": "tenor saxophone", "pulse": "steady", "change": ["density"], "what": "The drums play louder and denser."},
+    {"start": 201.0, "kind": "collective", "lead": "band", "change": ["density"], "what": "The drums play louder and denser."},
 ]
 
 
@@ -261,8 +261,25 @@ def test_a_note_takes_its_time_from_the_section_map():
     assert out["ok"] and [(n["clock"], n["t"], n["reason"], n["section"]) for n in out["notes"]] == [("0:00", 0.0, "source", 0), ("0:26", 26.4, "form", 1)]
     prompt = seen[0]["messages"][1]["content"]
     assert "[0:26] theme; tenor saxophone leads; pulse steady; new: theme, pulse. THE FORM TURNS HERE." in prompt
-    assert "[3:21] solo; tenor saxophone leads; pulse steady; new: density. The drums" in prompt      # louder is no turn of the form
+    assert "[3:21] collective; band leads; new: density. The drums" in prompt                          # louder is no turn of the form
     assert write.turns(SECTIONS) == [True, True, False]
+
+
+def test_what_turns_the_form():
+    kinds = [("intro", []), ("theme", ["theme"]), ("solo", ["lead"]), ("solo", ["lead"]), ("collective", ["lead", "entry"]),
+             ("theme", ["theme", "entry"]), ("ending", ["exit", "loudness"])]
+    sections = [{"start": float(i * 60), "kind": k, "change": c} for i, (k, c) in enumerate(kinds)]
+    # The opening, the theme, the first solo, the theme again. Not the second solo, the collective part or the fade.
+    assert write.turns(sections) == [True, True, True, False, False, True, False]
+
+
+def test_two_notes_from_the_audio_alone_at_most():
+    sections = SECTIONS + [{"start": 300.0, "kind": "theme", "lead": "tenor saxophone", "change": ["theme"], "what": "The tenor saxophone plays the melody again."}]
+    notes = [{"t": t, "reason": "form", "where": "x", "text": "The tenor saxophone plays the melody.", "used": []} for t in ("0:00", "0:26", "5:00")]
+    seen = []
+    out = write.write_one(a_pack(), "notes", "love", writer="test/writer", chat=fake_chat([{"notes": notes}] * 2, seen), sections=sections)
+    assert [n["clock"] for n in out["notes"]] == ["0:00", "0:26"] and len(out["failed"]) == 1 and len(seen) == 2
+    assert "2 such notes at most" in seen[0]["messages"][1]["content"]
 
 
 def test_a_note_with_no_reason_to_exist_fails():

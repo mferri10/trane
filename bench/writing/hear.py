@@ -7,7 +7,8 @@ Run from the repo root:
 One call per whole track to the hearing reader of the listening bench (`trane-a86`): Gemini 4 Carbon at low
 reasoning. The prompt names no record, no tune and no player: a model that knows the title can answer from
 memory. It gets only the list of instruments. The answer is a section map: where the music changes, who
-leads, and one plain sentence about what is heard. `hearing/<record>.json` keeps the maps (committed).
+leads, and one plain sentence about what is heard. `hearing/<version>/<record>.json` keeps the maps (committed);
+the version is the version of the prompt.
 
 The audio goes out as 64 kb/s mono mp3, as in the listening bench. The copies stay in `data/bench/writing/audio/`
 (git ignores them). Nothing is written to the music library. Every call writes a line in `ledger.jsonl`.
@@ -41,28 +42,35 @@ EFFORT = "low"
 HEARING = HERE / "hearing"
 AUDIO = ROOT / "data" / "bench" / "writing" / "audio"
 KINDS = ("intro", "theme", "solo", "collective", "trade", "interlude", "ending")
-CHANGES = ("lead", "theme", "pulse", "entry", "exit", "density", "loudness", "tempo")
+CHANGES = ("lead", "theme", "entry", "exit", "density", "loudness")
+VERSION = "2"
+# Version 1 also asked for the pulse and for what every instrument does. The listening bench proved no reader on the
+# pulse of a free track or on what the bass plays, and version 1 called the pulse of Meditations steady and its
+# bass walking. Version 2 keeps the model to the leader, the theme, and the horns and the piano.
 
 PROMPT = """You hear a complete jazz recording ({dur:.0f} seconds). The instruments on it: {instruments}.
 Report only what you hear in this audio. Do not name the recording, the tune, the composer or a player, even if you \
 recognise them. Answer only with one JSON object, no prose:
 {{
- "sections": [{{"start": seconds, "kind": the kind of section, "lead": who leads, "pulse": "steady" | "free",
+ "sections": [{{"start": seconds, "kind": the kind of section, "lead": who leads,
    "change": [what is new at the start of this section], "what": what a listener hears in it}}]
 }}
 A section is a span where the music keeps one character. Start a new section only where a listener hears a clear \
-change: a new leader, the theme enters or returns, a steady pulse sets in or dissolves, an instrument enters or \
-drops out and stays so, the density or the loudness shifts for good. A short dropout or a short fill is not a \
-section. A recording has at most one section per minute on average, and fewer when a long stretch keeps one character.
+change: a new leader, the theme enters or returns, a horn or the piano enters or drops out and stays so, the \
+density or the loudness shifts for good. A short dropout or a short fill is not a section.
+In the first two minutes, give its own section to each entry of a horn or of the piano and to the first statement \
+of the theme, however short. After the first two minutes a recording has at most one section per minute on \
+average, and fewer when a long stretch keeps one character.
 "kind" is one of: {kinds}. "theme": the band plays a composed melody. "solo": one player improvises and the \
 others accompany. "collective": several players improvise together and nobody leads. "trade": players exchange \
 short phrases in turn.
 "lead": the instrument that leads, by its name from the list above, or "band" when nobody leads.
 "change" is a list with any of: {changes}. "lead": a new leader. "theme": a composed melody enters or returns. \
-"pulse": a steady pulse sets in or dissolves. "entry": an instrument enters. "exit": an instrument drops out. \
-Use an empty list for the first section.
-"what": one or two plain sentences. Say which instruments sound, who leads, what each one does, and whether \
-the playing is loud or soft, dense or sparse. Name instruments, never people. No judgement, no image, no history.
+"entry": a horn or the piano enters. "exit": a horn or the piano drops out. Use an empty list for the first section.
+"what": one or two plain sentences about the instrument that leads and about the horns, the piano and the other \
+melody instruments: which of them sound, how they play (high or low, fast or slow, long notes or short, loud or \
+soft), and what changes. Do not say what the bass and the drums play, unless one of them leads. Do not say whether \
+the beat is steady or free. Name instruments, never people. No judgement, no image, no history.
 Start the first section at 0. Give times with one decimal."""
 
 
@@ -101,7 +109,6 @@ def clean(answer: dict, dur: float) -> list:
         if not 0 <= start < dur:
             continue
         out.append({"start": start, "kind": s.get("kind") if s.get("kind") in KINDS else "", "lead": str(s.get("lead") or "")[:40],
-                    "pulse": s.get("pulse") if s.get("pulse") in ("steady", "free") else "",
                     "change": [c for c in s.get("change") or [] if c in CHANGES], "what": str(s.get("what") or "").strip()})
     out.sort(key=lambda s: s["start"])
     if out:
@@ -116,8 +123,8 @@ def hear(record: dict, track: dict, f: dict) -> dict:
         {"type": "text", "text": prompt},
         {"type": "input_audio", "input_audio": {"data": base64.b64encode(mp3.read_bytes()).decode(), "format": "mp3"}}]}]
     answer = ledger_mod.call(HEARER, messages, ledger=run.LEDGER, what="hear", record=record["id"], effort=EFFORT, timeout=900,
-                             chat=run.capped_chat, track=track["slug"], audio_s=round(track["duration"]))
-    return {"hearer": HEARER, "effort": EFFORT, "duration": track["duration"], "sections": clean(answer, track["duration"])}
+                             chat=run.capped_chat, track=track["slug"], audio_s=round(track["duration"]), prompt=VERSION)
+    return {"hearer": HEARER, "effort": EFFORT, "prompt": VERSION, "duration": track["duration"], "sections": clean(answer, track["duration"])}
 
 
 def main(argv=None) -> None:
@@ -132,7 +139,7 @@ def main(argv=None) -> None:
             continue
         record = dict(conn.execute("SELECT id, folder FROM records WHERE id = ?", (r["id"],)).fetchone())
         f = pack_mod.facts(conn, r["id"])
-        out = HEARING / f"{r['id']}.json"
+        out = HEARING / VERSION / f"{r['id']}.json"
         maps = json.loads(out.read_text()) if out.exists() else {}
         for t in conn.execute("SELECT slug, file, duration FROM tracks WHERE record = ? ORDER BY disc, position", (r["id"],)):
             t = dict(t)
@@ -143,7 +150,7 @@ def main(argv=None) -> None:
             except (model.ModelError, ledger_mod.ReplyError) as e:
                 print(f"{r['id']}/{t['slug']}: FAILED {e}", flush=True)
                 continue
-            HEARING.mkdir(parents=True, exist_ok=True)
+            out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(maps, ensure_ascii=False, indent=1) + "\n")
             n = maps[t["slug"]]["sections"]
             print(f"{r['id']}/{t['slug']}: {len(n)} sections over {t['duration'] / 60:.1f} min; spent {run.spent():.2f} USD", flush=True)
