@@ -177,8 +177,9 @@ def held(text: str, corpus: Corpus) -> list:
     return miss
 
 
-def pack_corpus(pack: dict) -> Corpus:
-    """Everything the writer saw: the facts, the claims, their quotes, and the bibliographic lines of the sources."""
+def pack_corpus(pack: dict, extra: list | None = None) -> Corpus:
+    """Everything the writer saw: the facts, the claims, their quotes, and the bibliographic lines of the sources.
+    `extra` adds what one call saw beside the pack: the section map of a track."""
     f = pack["facts"]
     texts = [f["title"], f["artist"], f["recorded"], f["label"], str(f.get("year") or ""), f.get("recorded_on") or ""]
     texts += [t["title"] for t in f["tracks"]] + [str(t["minutes"]) for t in f["tracks"]]
@@ -188,7 +189,7 @@ def pack_corpus(pack: dict) -> Corpus:
         texts += [c["text"], c.get("moment") or ""] + [s["quote"] for s in c["support"]] + [s.get("speaker") or "" for s in c["support"]]
     for s in pack["sources"].values():
         texts += [s.get("author", ""), s.get("title", ""), s.get("venue", ""), str(s.get("year") or "")]
-    return Corpus(texts)
+    return Corpus(texts + list(extra or []))
 
 
 def _in_quote(span: str, quote: str) -> bool:

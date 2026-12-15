@@ -28,7 +28,7 @@ from trane.ask import model
 from trane.v2 import ledger as ledger_mod
 from trane.v2 import textcheck
 
-VERSION = "write-3"
+VERSION = "write-4"
 WRITER = "openai/gpt-6.3-astra"
 LIMITS = {"essay": 500, "featured": 200, "note": 60}
 MAX_NOTES = 3            # notes of one track
@@ -109,7 +109,64 @@ Reply with one JSON object: {{"notes": [{{"where": "…", "text": "…", "used":
 }
 
 
+KINDS["heard"] = """Write the notes of the track “{title}”: {max_notes} notes at most, {limit} words each at most.
+
+A note belongs to one moment of the track. It tells the listener what happens there and what to listen for. Under \
+the claims stands the section map of the track. A hearing model made it from the audio: its times are measured. It \
+names instruments, never players.
+
+A note has one of two reasons:
+- "source": a claim speaks about that passage. Place the note: find the section of the map that the claim describes, \
+and give the start of that section as the time. Add from the map what the listener hears there. When no section \
+fits, give the time that the claim prints, or no time for a claim about the whole performance.
+- "form": no claim speaks about it, but the form of the track turns there. Only the first section and a section \
+marked "the form turns here" can carry such a note. Describe it from the map.
+
+The best note has both: the map says when and what, a claim says why it matters.
+
+Write no note where there is nothing to tell. An instrument that drops out for a moment, one more handover in a row \
+of them, a section that goes on as the one before: no note. No note that only says who plays. A fact about the \
+tune, its title or its composer makes no note of its own; it may close a note that has a moment. Most tracks \
+deserve fewer than {max_notes} notes, and a short track one or two. An empty list is a good answer.
+
+In the text, write a time as the map writes it (0:26), and only a time of the map or of a claim. Name a player for \
+an instrument only when the facts list exactly one player of that instrument on this track; otherwise name the \
+instrument. Never mention the map, the hearing model, a curve or a stem: say what is heard. At most {lifts} \
+verbatim quote in all.
+
+Reply with one JSON object: {{"notes": [{{"t": "2:15", "reason": "source", "where": "the theme returns", "text": "…", \
+"used": ["c9"]}}]}}. `t` is a time of the map, a time that a claim prints, or null. `used` lists the claims the note \
+draws on; a "form" note may use none."""
+MAX_LIFTS["heard"] = MAX_LIFTS["notes"]
+FORM_TURNS = ("theme", "lead", "pulse")   # a change of one of these at a section start turns the form
+
+
 # ---------------- what the writer sees ----------------
+
+
+def clock(seconds: float) -> str:
+    return f"{int(seconds // 60)}:{int(seconds % 60):02d}"
+
+
+def turns(sections: list) -> list:
+    """Per section: can it carry a note with no source? The first one, and one where the theme, the leader or the pulse changes."""
+    return [i == 0 or bool(set(s.get("change") or []) & set(FORM_TURNS)) for i, s in enumerate(sections)]
+
+
+def map_block(sections: list) -> str:
+    lines = ["The section map of this track (start; kind; who leads; pulse; what changes at its start):"]
+    for s, turn in zip(sections, turns(sections)):
+        new = ", ".join(s.get("change") or []) or "nothing"
+        mark = " THE FORM TURNS HERE." if turn else ""
+        lines.append(f"[{clock(s['start'])}] {s.get('kind') or 'section'}; {s.get('lead') or 'nobody'} leads; pulse {s.get('pulse') or 'unknown'}; "
+                     f"new: {new}.{mark} {s.get('what', '')}")
+    return "\n".join(lines)
+
+
+def map_texts(sections: list) -> list:
+    """What a note may take from the map: its times and its words."""
+    return [clock(s["start"]) for s in sections] + [s.get("what", "") for s in sections] + [s.get("lead", "") for s in sections]
+
 
 
 def shown(c: dict) -> list:
@@ -185,18 +242,20 @@ The text of the track:
 
 
 def messages(pack: dict, kind: str, track: str | None = None, limits: dict | None = None, max_notes: int = MAX_NOTES,
-             already: str = "") -> list:
-    """The two messages of one call. `already` is the featured text of the track, for its notes call."""
+             already: str = "", sections: list | None = None) -> list:
+    """The two messages of one call. `already` is the featured text of the track, for its notes call.
+    `sections` is the section map of the track from a hearing model: the notes call then has two reasons for a note."""
     limits = limits or LIMITS
     title = next((t["title"] for t in pack["facts"]["tracks"] if t["slug"] == track), "")
     feat = next((t["title"] for t in pack["facts"]["tracks"] if t["slug"] == pack.get("featured")), "")
     featured = (f" The track “{feat}” has a text of its own under the essay: the essay may say in one sentence why writers "
                 "single it out, and does not describe what happens in it.") if feat else ""
-    task = KINDS[kind].format(limit=limits["note" if kind == "notes" else kind], lifts=MAX_LIFTS[kind], title=title, max_notes=max_notes,
-                              featured=featured)
+    task = KINDS["heard" if kind == "notes" and sections else kind].format(
+        limit=limits["note" if kind == "notes" else kind], lifts=MAX_LIFTS[kind], title=title, max_notes=max_notes, featured=featured)
     if kind == "notes" and already:
         task = ALREADY.format(text=already) + "\n\n" + task
-    return [{"role": "system", "content": RULES}, {"role": "user", "content": view(pack, kind, track) + "\n\n" + task}]
+    seen = view(pack, kind, track) + ("\n\n" + map_block(sections) if kind == "notes" and sections else "")
+    return [{"role": "system", "content": RULES}, {"role": "user", "content": seen + "\n\n" + task}]
 
 
 # ---------------- one text ----------------
@@ -215,7 +274,29 @@ def foot(pack: dict, used: list, lifts: list) -> list:
     return [out[k] for k in sorted(out)]
 
 
-def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes: int) -> tuple:
+def _placed(r: dict, used: list, sections: list, pack: dict, track: str) -> tuple:
+    """(fields, problems) of one note against the section map: its time and its reason."""
+    by_clock = {clock(s["start"]): i for i, s in enumerate(sections)}
+    t = str(r.get("t") or "").strip() or None
+    reason = r.get("reason") if r.get("reason") in ("source", "form") else ""
+    mine = {c["id"] for c in pack["claims"] if c["track"] == track}
+    printed = textcheck.Corpus([x for c in pack["claims"] if c["track"] == track
+                                for x in [c["text"], c.get("moment") or ""] + [q["quote"] for q in c["support"]]]).numbers
+    problems = []
+    if t is not None and t not in by_clock and t not in printed:
+        problems.append({"kind": "time", "what": f"{t} is no section start of the map and no time that a claim prints", "where": ""})
+    if not reason:
+        problems.append({"kind": "reason", "what": 'the reason must be "source" or "form"', "where": ""})
+    if reason == "source" and not set(used) & mine:
+        problems.append({"kind": "reason", "what": 'a "source" note must use a claim about this track', "where": ""})
+    if reason == "form" and (t not in by_clock or not turns(sections)[by_clock[t]]):
+        problems.append({"kind": "reason", "what": 'a "form" note needs the time of a section where the form turns', "where": ""})
+    section = by_clock.get(t)
+    return {"t": sections[section]["start"] if section is not None else None, "clock": t, "reason": reason, "section": section}, problems
+
+
+def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes: int, sections: list | None = None,
+             track: str | None = None) -> tuple:
     """(items, problems): the texts of one reply with their checks. A notes reply holds several texts."""
     ids = {c["id"] for c in pack["claims"]}
     raw = reply.get("notes") if kind == "notes" else [reply]
@@ -234,6 +315,11 @@ def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes
                 "ok": res["ok"], "problems": res["problems"]}
         if kind == "notes":
             item["where"] = str(r.get("where") or "").strip()
+            if sections:
+                fields, bad = _placed(r, used, sections, pack, track)
+                item |= fields
+                item["problems"] = res["problems"] = res["problems"] + bad
+                item["ok"] = not res["problems"]
             for p in res["problems"]:
                 problems.append(p | {"what": f"note {n + 1}: {p['what']}"})
         else:
@@ -248,19 +334,23 @@ def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes
 
 def write_one(pack: dict, kind: str, track: str | None = None, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None,
               limits: dict | None = None, max_notes: int = MAX_NOTES, chat=None, corpus=None, mark: dict | None = None,
-              already: str = "") -> dict:
+              already: str = "", sections: list | None = None) -> dict:
     """One text (or the notes of one track): the call, the check, and one more call when the check fails.
 
-    `mark` adds fields to the ledger lines of these calls (a bench round, a job id).
+    `mark` adds fields to the ledger lines of these calls (a bench round, a job id). `sections` is the section map
+    of the track from a hearing model: a note may then take its time and what is heard from the map.
     """
     limits = limits or LIMITS
+    sections = sections if kind == "notes" else None
+    if sections:
+        corpus = textcheck.pack_corpus(pack, extra=map_texts(sections))
     corpus = corpus or textcheck.pack_corpus(pack)
-    msgs = messages(pack, kind, track, limits, max_notes, already)
+    msgs = messages(pack, kind, track, limits, max_notes, already, sections)
     attempts, items, problems = [], [], []
     for attempt in (1, 2):
         reply = ledger_mod.call(writer, msgs, ledger=ledger, what=kind, record=pack["record"], effort=effort, timeout=TIMEOUT,
                                 chat=chat, track=track or "", attempt=attempt, **(mark or {}))
-        items, problems = _checked(pack, corpus, kind, reply, limits, max_notes)
+        items, problems = _checked(pack, corpus, kind, reply, limits, max_notes, sections, track)
         attempts.append({"attempt": attempt, "problems": problems, "reply": reply})
         if not problems:
             break
@@ -284,8 +374,12 @@ def write_one(pack: dict, kind: str, track: str | None = None, *, writer: str = 
 
 
 def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None, limits: dict | None = None,
-                 max_notes: int = MAX_NOTES, only: list | None = None, chat=None, log=print, mark: dict | None = None) -> dict:
-    """Every text of one record. Tracks with no claim get no call and no note."""
+                 max_notes: int = MAX_NOTES, only: list | None = None, chat=None, log=print, mark: dict | None = None,
+                 hearing: dict | None = None) -> dict:
+    """Every text of one record. A track with no claim and no section map gets no call and no note.
+
+    `hearing` is {track slug: {"sections": [...]}}: the section maps of a hearing model."""
+    hearing = hearing or {}
     import concurrent.futures
 
     corpus = textcheck.pack_corpus(pack)
@@ -293,14 +387,15 @@ def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledge
     if pack.get("featured"):
         jobs.append(("featured", pack["featured"]))
     with_claims = {c["track"] for c in pack["claims"] if c["track"]}
-    jobs += [("notes", t["slug"]) for t in pack["facts"]["tracks"] if t["slug"] in with_claims]
+    jobs += [("notes", t["slug"]) for t in pack["facts"]["tracks"] if t["slug"] in with_claims or (hearing.get(t["slug"]) or {}).get("sections")]
     if only:
         jobs = [j for j in jobs if j[0] in only]
 
     def one(job, already=""):
         try:
             r = write_one(pack, job[0], job[1], writer=writer, effort=effort, ledger=ledger, limits=limits, max_notes=max_notes,
-                          chat=chat, corpus=corpus, mark=mark, already=already)
+                          chat=chat, corpus=corpus, mark=mark, already=already,
+                          sections=(hearing.get(job[1]) or {}).get("sections") if job[0] == "notes" else None)
         except (model.ModelError, ledger_mod.ReplyError) as e:
             r = {"kind": job[0], "track": job[1], "ok": False, "error": str(e)[:300], "attempts": 0}
         log(f"  {job[0]:8} {job[1] or '':44} {'ok' if r['ok'] else 'FAILED'} after {r['attempts']} call(s)"

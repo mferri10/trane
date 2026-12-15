@@ -38,6 +38,7 @@ PACKS = HERE / "packs"
 ROUNDS = HERE / "rounds"
 LEDGER = HERE / "ledger.jsonl"
 PAGES = ROOT / "data" / "bench" / "writing" / "pages"
+HEARING = HERE / "hearing"                             # the section maps of the hearing model (hear.py)
 READS = ROOT / "data" / "bench" / "writing" / "reads"   # the verified claims of each reading, before the grouping
 CAP_USD = 15.0
 # The readers of the bench. `flash` and `astra` are the two of the brief; `luna` and `haiku` are cheap models added
@@ -139,14 +140,19 @@ def cmd_write(args) -> None:
             continue
         pack = json.loads(pack_path(r["id"], args.reader).read_text())
         print(f"{r['id']}: round {args.round}, writer {args.model}, effort {args.effort}", flush=True)
+        heard = HEARING / f"{r['id']}.json"
+        hearing = json.loads(heard.read_text()) if args.hearing and heard.exists() else None
         texts = write.write_record(pack, writer=args.model, effort=args.effort, ledger=LEDGER, chat=capped_chat,
-                                   limits=limits(args), max_notes=args.max_notes, mark={"round": args.round}, only=args.only)
+                                   limits=limits(args), max_notes=args.max_notes, mark={"round": args.round}, only=args.only,
+                                   hearing=hearing)
         texts["round"] = args.round
+        texts["hearing"] = bool(hearing)
         out = folder / f"{r['id']}.json"
         if args.only and out.exists():  # write some texts again and keep the others of the round
             old = json.loads(out.read_text())
             for k in ("essay", "featured"):
                 texts[k] = texts[k] or old.get(k)
+            texts["hearing"] = texts["hearing"] or old.get("hearing", False)
             texts["notes"] = old.get("notes", {}) | texts["notes"]
         out.write_text(json.dumps(texts, ensure_ascii=False, indent=1) + "\n")
     print(f"spent so far: {spent():.2f} USD of {CAP_USD}")
@@ -169,12 +175,18 @@ def rules_text(args) -> str:
 def record_cost(record: str, round_n: str | None = None, reader: str = "flash") -> dict:
     """Tokens and USD of one record: the reading (one reader) and the writing of one round (first calls and retries)."""
     out = {"reading": _reader_cost(record, reader)}
+    seen, heard = set(), []
+    for r in reversed(ledger_mod.rows(LEDGER)):  # the newest hearing of each track
+        if r.get("record") == record and r.get("what") == "hear" and not r.get("error") and r.get("track") not in seen:
+            seen.add(r.get("track"))
+            heard.append(r)
+    out["hearing"] = ledger_mod.total(heard).get("all", {"calls": 0, "in": 0, "out": 0, "reasoning": 0, "usd": 0.0})
     if round_n is not None:
         # The newest call of each text and attempt: a text written again in the same round replaces its first writing.
         seen, mine = set(), []
         for r in reversed(ledger_mod.rows(LEDGER)):
             key = (r.get("what"), r.get("track"), r.get("attempt"))
-            if r.get("record") == record and r.get("what") in write.KINDS and r.get("round") == round_n and key not in seen:
+            if r.get("record") == record and r.get("what") in ("essay", "featured", "notes") and r.get("round") == round_n and key not in seen:
                 seen.add(key)
                 mine.append(r)
         out["writing"] = ledger_mod.total(mine).get("all", {"calls": 0, "in": 0, "out": 0, "reasoning": 0, "usd": 0.0})
@@ -207,6 +219,7 @@ h3{font-size:1.05rem;margin:0 0 .4em}.meta,.foot,.tag,nav,table{font-family:syst
 .note{margin:0 0 1.1em}.note .where{font:600 .8rem system-ui,sans-serif;color:var(--soft)}
 .bad{color:var(--bad)}details{margin:.4em 0}summary{cursor:pointer;font:600 .85rem system-ui,sans-serif;color:var(--soft)}
 table{border-collapse:collapse;font-size:.85rem;width:100%}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}td:first-child,th:first-child{text-align:left}
+.why{font-weight:400;font-style:italic;margin-left:.6em}table.map td,table.map th{text-align:left;vertical-align:top;font-size:.8rem}
 nav a{color:var(--new);margin-right:1em}a{color:var(--new)}.empty{color:var(--soft);font-style:italic}
 """
 
@@ -252,7 +265,28 @@ def _clock(t) -> str:
     return f"{int(t // 60)}:{int(t % 60):02d}" if isinstance(t, (int, float)) else ""
 
 
-def page(record: dict, texts: dict, pack: dict, album: dict, cost: dict, nav: str) -> str:
+REASONS = {("source", True): "a source, placed by the audio", ("source", False): "a source", ("form", True): "the audio: the form turns here"}
+
+
+def _note_head(n: dict) -> str:
+    head = " · ".join(x for x in (n.get("clock") or "", n.get("where", "")) if x)
+    why = REASONS.get((n.get("reason"), n.get("section") is not None), "")
+    return html.escape(head) + (f' <span class="why">{html.escape(why)}</span>' if why else "")
+
+
+def _map_html(sections: list | None) -> str:
+    if not sections:
+        return ""
+    rows = "".join(
+        f"<tr><td>{write.clock(s['start'])}</td><td>{html.escape(s.get('kind', ''))}; {html.escape(s.get('lead', ''))}; {html.escape(s.get('pulse', ''))}"
+        f"{' · <b>turn</b>' if turn else ''}</td><td>{html.escape(s.get('what', ''))}</td></tr>"
+        for s, turn in zip(sections, write.turns(sections)))
+    return (f'<details><summary>What the hearing model heard ({len(sections)} sections)</summary>'
+            f'<table class="map"><tr><th>At</th><th>Section</th><th>Heard</th></tr>{rows}</table></details>')
+
+
+def page(record: dict, texts: dict, pack: dict, album: dict, cost: dict, nav: str, hearing: dict | None = None) -> str:
+    hearing = hearing or {}
     f = pack["facts"]
     title_of = {t["slug"]: t["title"] for t in f["tracks"]}
     old_tracks = {t["id"]: t for t in album.get("tracks", [])}
@@ -273,6 +307,8 @@ def page(record: dict, texts: dict, pack: dict, album: dict, cost: dict, nav: st
              f"<tr><td>Notes</td><td>{new_notes}</td><td>{old_notes}</td></tr>"
              f"<tr><td>Reading: tokens in / out, USD</td><td>{rd['in']:,} / {rd['out']:,} · {rd['usd']:.3f}</td><td></td></tr>"
              f"<tr><td>Writing: tokens in / out, USD</td><td>{w.get('in', 0):,} / {w.get('out', 0):,} · {w.get('usd', 0):.3f}</td><td></td></tr>"
+             + (f"<tr><td>Hearing: tokens in / out, USD</td><td>{cost['hearing']['in']:,} / {cost['hearing']['out']:,} · {cost['hearing']['usd']:.3f}</td><td></td></tr>"
+                if texts.get("hearing") else "") +
              f"<tr><td>Pack</td><td>{pack['stats']['claims']} claims from {pack['stats']['sources_used']} sources; "
              f"{pack['stats']['repeated']} repeated by independent sources</td><td></td></tr></table>"]
 
@@ -297,8 +333,10 @@ def page(record: dict, texts: dict, pack: dict, album: dict, cost: dict, nav: st
         mine = texts["notes"].get(slug, {})
         old = old_tracks.get(slug, {})
         new_html = "".join(
-            f'<div class="note"><div class="where">{html.escape(n.get("where", ""))}</div>{_md(n["text"])}{_foot(n, pack)}</div>'
-            for n in mine.get("notes", [])) or '<p class="empty">No note: no source speaks about a passage of this track.</p>'
+            f'<div class="note"><div class="where">{_note_head(n)}</div>{_md(n["text"])}{_foot(n, pack)}</div>'
+            for n in sorted(mine.get("notes", []), key=lambda n: (n.get("t") is None, n.get("t") or 0))
+        ) or '<p class="empty">No note: nothing to tell on this track.</p>'
+        new_html += _map_html((hearing.get(slug) or {}).get("sections"))
         old_list = old.get("notes", [])
         old_html = "".join(
             f'<div class="note"><div class="where">{_clock(n.get("t"))} · {html.escape(n.get("title", ""))}</div>{_md(n.get("text", ""))}</div>'
@@ -331,7 +369,9 @@ def cmd_pages(args) -> None:
         reader = next(k for k, v in READERS.items() if v == texts["reader"])
         pack = json.loads(pack_path(r["id"], reader).read_text())
         cost = record_cost(r["id"], args.round, reader)
-        (out / f"{r['id']}.html").write_text(page(r, texts, pack, albums.get(r["id"], {}), cost, nav))
+        heard = HEARING / f"{r['id']}.json"
+        hearing = json.loads(heard.read_text()) if texts.get("hearing") and heard.exists() else {}
+        (out / f"{r['id']}.html").write_text(page(r, texts, pack, albums.get(r["id"], {}), cost, nav, hearing))
         w, rd = cost.get("writing", {}), cost["reading"]
         rows.append(f'<tr><td><a href="{r["id"]}.html">{html.escape(r["title"])}</a> ({html.escape(r["literature"])})</td>'
                     f"<td>{rd['in']:,} / {rd['out']:,}</td><td>{rd['usd']:.3f}</td><td>{w.get('in', 0):,} / {w.get('out', 0):,}</td><td>{w.get('usd', 0):.3f}</td>"
@@ -384,7 +424,8 @@ def main(argv=None) -> None:
     p.add_argument("--featured", type=int, default=write.LIMITS["featured"])
     p.add_argument("--note", type=int, default=write.LIMITS["note"])
     p.add_argument("--max-notes", type=int, default=write.MAX_NOTES)
-    p.add_argument("--only", nargs="*", choices=list(write.KINDS), help="write only these texts again; the round keeps the others")
+    p.add_argument("--only", nargs="*", choices=["essay", "featured", "notes"], help="write only these texts again; the round keeps the others")
+    p.add_argument("--hearing", action="store_true", help="give the notes the section maps of hearing/<record>.json")
     p.set_defaults(fn=cmd_write)
     p = sub.add_parser("pages")
     p.add_argument("--round", required=True)

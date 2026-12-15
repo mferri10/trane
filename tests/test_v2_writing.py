@@ -240,6 +240,56 @@ def test_notes_keep_only_the_ones_that_pass():
     assert out["ok"] and out["notes"] == [] and len(seen) == 1
 
 
+SECTIONS = [
+    {"start": 0.0, "kind": "intro", "lead": "drums", "pulse": "free", "change": [], "what": "Brushes on the drums, alone and soft."},
+    {"start": 26.4, "kind": "theme", "lead": "tenor saxophone", "pulse": "steady", "change": ["theme", "pulse"], "what": "The tenor saxophone plays the melody over a steady pulse."},
+    {"start": 201.0, "kind": "solo", "lead": "tenor saxophone", "pulse": "steady", "change": ["density"], "what": "The drums play louder and denser."},
+]
+
+
+def heard(notes):
+    seen = []
+    out = write.write_one(a_pack(), "notes", "love", writer="test/writer", chat=fake_chat([{"notes": notes}] * 2, seen), sections=SECTIONS)
+    return out, seen
+
+
+def test_a_note_takes_its_time_from_the_section_map():
+    out, seen = heard([
+        {"t": "0:00", "reason": "source", "where": "the opening", "text": "Bob Drummer opens alone with brushes, soft.", "used": ["c3"]},
+        {"t": "0:26", "reason": "form", "where": "the melody", "text": "At 0:26 the tenor saxophone plays the melody and a steady pulse sets in.", "used": []},
+    ])
+    assert out["ok"] and [(n["clock"], n["t"], n["reason"], n["section"]) for n in out["notes"]] == [("0:00", 0.0, "source", 0), ("0:26", 26.4, "form", 1)]
+    prompt = seen[0]["messages"][1]["content"]
+    assert "[0:26] theme; tenor saxophone leads; pulse steady; new: theme, pulse. THE FORM TURNS HERE." in prompt
+    assert "[3:21] solo; tenor saxophone leads; pulse steady; new: density. The drums" in prompt      # louder is no turn of the form
+    assert write.turns(SECTIONS) == [True, True, False]
+
+
+def test_a_note_with_no_reason_to_exist_fails():
+    out, _ = heard([
+        {"t": "3:21", "reason": "form", "where": "louder", "text": "The drums play louder and denser.", "used": []},              # nothing turns there
+        {"t": "1:10", "reason": "source", "where": "somewhere", "text": "Bob Drummer plays brushes.", "used": ["c3"]},            # no such time
+        {"t": "0:26", "reason": "source", "where": "the melody", "text": "The tenor saxophone plays the melody.", "used": ["c1"]},  # c1 is about the record
+        {"t": "0:26", "reason": "form", "where": "the melody", "text": "At 0:41 the tenor saxophone plays the melody.", "used": []},  # 0:41 is in no map
+    ])
+    assert out["notes"] == [] and not out["ok"]
+    assert [[p["kind"] for p in f["problems"]] for f in out["failed"]] == [["reason"], ["time"], ["reason"], ["number"]]
+
+
+def test_a_track_with_a_map_and_no_claim_still_gets_its_notes():
+    calls = []
+
+    def chat(model_id, messages, **kw):
+        calls.append(messages[1]["content"])
+        return {"message": {"content": json.dumps({"text": GOOD, "used": ["c1"], "notes": []})}, "finish": "stop", "cost": 0.01,
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+
+    out = write.write_record(a_pack(), writer="test/writer", chat=chat, log=lambda *_: None, only=["notes"],
+                             hearing={"night-walk": {"sections": SECTIONS}})
+    assert list(out["notes"]) == ["love", "night-walk"]
+    assert "The section map" in calls[0] + calls[1] and sum("The section map" in c for c in calls) == 1   # Love has no map: the plain task
+
+
 def test_the_writer_sees_weights_and_lift_marks():
     text = write.view(a_pack(), "essay")
     assert "c1 [weight 2; record; sound; fact] The record has no piano." in text
