@@ -131,7 +131,8 @@ cd bench && uv run python listen_score.py
 ```
 uv run python bench/writing/run.py pack [--reader flash|astra] [--record ID] [--again]   # the source packs
 uv run python bench/writing/run.py compare                                              # the two readers, in numbers
-uv run python bench/writing/run.py write --round N [--effort low] [--essay 500] [--featured 200] [--note 60] [--max-notes 3]
+uv run python bench/writing/hear.py [--record ID] [--track SLUG]                        # the section maps of the hearing model
+uv run python bench/writing/run.py write --round N [--effort low] [--essay 500] [--featured 200] [--note 60] [--max-notes 3] [--only notes] [--hearing]
 uv run python bench/writing/run.py pages --round N                                      # the reading pages
 uv run python bench/writing/run.py cost                                                 # the ledger
 ```
@@ -144,6 +145,8 @@ uv run python bench/writing/run.py cost                                         
 | `writing/rounds/<N>/<record>.json` | The texts of a round, with the result of the check of each |
 | `writing/rounds/<N>/rules.md` | The prompts and the limits that wrote the round |
 | `writing/ledger.jsonl` | One line per model call: tokens in, tokens out, reasoning tokens, USD |
+| `writing/hear.py` | Sends each track once to the hearing reader (Gemini 4 Carbon, low reasoning; no title in the prompt) for a section map |
+| `writing/hearing/<record>.json` | The section maps (committed). `write --hearing` gives them to the notes |
 
 A reader is the model that extracts the claims of a pack: `flash` (`deepseek/deepseek-v4.1-flash`) or `astra` (`openai/gpt-6.3-astra`). Both read the same passages. The verified claims of each reading stay in `data/bench/writing/reads/` (ignored by git), so a pack can be grouped again with no new reading. The reading pages are generated into `data/bench/writing/pages/round-<N>/` (ignored by git): one page per record, the new texts on the left and the present texts on the right, and the cost of the record on top.
 

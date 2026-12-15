@@ -1,0 +1,780 @@
+{
+ "version": "write-4",
+ "record": "meditations",
+ "writer": "openai/gpt-6.3-astra",
+ "effort": "low",
+ "pack_version": "pack-1",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "limits": {
+  "essay": 500,
+  "featured": 200,
+  "note": 60
+ },
+ "max_notes": 5,
+ "written_at": "2026-12-15T16:38:30+00:00",
+ "essay": {
+  "kind": "essay",
+  "track": null,
+  "ok": true,
+  "attempts": 1,
+  "first_problems": [],
+  "text": "Elvin Jones and Rashied Ali play drums together on Meditations. It was Ali’s first recording with John Coltrane. Pharoah Sanders joined Coltrane on tenor saxophone. Coltrane said he wanted a larger group so he could have several rhythms going at once.\n\nColtrane had already recorded the suite in September 1965 with his quartet of McCoy Tyner on piano, Jimmy Garrison on bass and Jones on drums. On 23 November he recorded it again with Sanders and Ali added to the quartet. Max Harrison heard the shape of Coltrane’s new music clearly for the first time on this recording.\n\nHarrison heard Ali’s looser pulse predominate. He found that Ali suggested several rhythms without settling on any one of them. The speed of the saxophone phrases changes with the rhythms of the drums. Ali also plays tambourine and bells. Sanders often plays at the very top of the tenor’s range, with a buzz in his tone.\n\nThe movements run together in a continuous performance on each side of the LP. Tyner recalled that the musicians had the basic chords in writing and knew the general shape of the melodies. They improvised most of the music freely.\n\nColtrane described Meditations as an extension of A Love Supreme. Writers have paired the records for their suite form and their spiritual theme. Of the titles on Meditations, only “The Father and the Son and the Holy Ghost” is specifically Christian. On the back cover Coltrane said, “I believe in all religions.”\n\nMeditations was the last recording Tyner and Jones made with Coltrane. Tyner said he couldn’t hear himself over the drummers. He left shortly after the session, and Alice Coltrane replaced him. Jones was unhappy about sharing the drumming with Ali. Accounts differ on when Ali replaced him. Ashley Kahn put the change in the last weeks of 1965. Thomas Andrew Babin said Jones continued to play intermittently with the group until February 1966. Impulse released Meditations later that year.",
+  "words": 325,
+  "used": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "c7",
+   "c8",
+   "c10",
+   "c11",
+   "c13",
+   "c15",
+   "c18",
+   "c19",
+   "c20",
+   "c23",
+   "c25",
+   "c33",
+   "c56",
+   "c88",
+   "c101",
+   "c102",
+   "c108",
+   "c122",
+   "c135"
+  ],
+  "lifts": [
+   {
+    "quote": "I believe in all religions.",
+    "source": "blumenthal-2000-oxford",
+    "claim": "c10"
+   }
+  ],
+  "foot": [
+   {
+    "id": "beta-2026-cosmic",
+    "short": "Andy Beta 2026",
+    "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+    "url": ""
+   },
+   {
+    "id": "kahn-2002-lovesupreme",
+    "short": "Ashley Kahn 2002",
+    "cite": "Ashley Kahn, *A Love Supreme: The Story of John Coltrane's Signature Album*, 2002",
+    "url": ""
+   },
+   {
+    "id": "ratliff-2007-coltrane",
+    "short": "Ben Ratliff 2007",
+    "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+    "url": ""
+   },
+   {
+    "id": "bierman-2015-sanders",
+    "short": "Benjamin Bierman 2015",
+    "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+    "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf"
+   },
+   {
+    "id": "blumenthal-2000-oxford",
+    "short": "Bob Blumenthal 2000",
+    "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+    "url": ""
+   },
+   {
+    "id": "devito-2013-reference",
+    "short": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild 2013",
+    "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+    "url": ""
+   },
+   {
+    "id": "liebman-1996-meditations",
+    "short": "David Liebman 1996",
+    "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+    "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+   },
+   {
+    "id": "discogs-nd-meditations",
+    "short": "Discogs n.d.",
+    "cite": "Discogs, “John Coltrane – Meditations (ABC/Impulse! AS-9110, 1972 repress)”, *discogs.com*",
+    "url": "https://www.discogs.com/release/3834472-John-Coltrane-Meditations"
+   },
+   {
+    "id": "demicheal-1966-meditations66",
+    "short": "Don DeMicheal 1966",
+    "cite": "Don DeMicheal, “Meditations (review, five stars)”, *Down Beat, 1 December 1966 ('Double Review—Trane's Meditations')*, 1966",
+    "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/66/Downbeat-1966-12-01.pdf"
+   },
+   {
+    "id": "downbeat-1966-meditations66",
+    "short": "Down Beat 1966",
+    "cite": "Down Beat (unsigned), “Who's On First? (news and views: Elvin Jones and McCoy Tyner leave Coltrane)”, *Down Beat, 10 March 1966, p. 8*, 1966",
+    "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/66/Downbeat-1966-03-10.pdf"
+   },
+   {
+    "id": "kuntz-nd-interstellar",
+    "short": "Henry Kuntz n.d.",
+    "cite": "Henry Kuntz, “John Coltrane: Interstellar Space”, *Bells (Berkeley free-music newsletter, 1973–1979), reprinted at bells.free-jazz.net*",
+    "url": "https://bells.free-jazz.net/bells-part-one/interstellar-space/"
+   },
+   {
+    "id": "thomas-1975-chasin",
+    "short": "J. C. Thomas 1975",
+    "cite": "J. C. Thomas, *Chasin' the Trane: The Music and Mystique of John Coltrane*, 1975",
+    "url": ""
+   },
+   {
+    "id": "ogallagher-2021-interstellar",
+    "short": "John O'Gallagher 2021",
+    "cite": "John O'Gallagher, “Analysing Pitch Structure in Late-Period Recordings of John Coltrane (PhD thesis, Vol. 1)”, *Birmingham City University*, 2021",
+    "url": "https://www.open-access.bcu.ac.uk/13446/1/John%20O%27Gallagher_PhD%20Thesis%20Vol%201_Final%20Version_Submitted%20Mar%202021_Final%20Award%20Aug%202021.pdf"
+   },
+   {
+    "id": "swenson-1999-rolling",
+    "short": "John Swenson 1999",
+    "cite": "John Swenson (ed.), *The Rolling Stone Jazz & Blues Album Guide*, 1999",
+    "url": ""
+   },
+   {
+    "id": "porter-1998-coltrane",
+    "short": "Lewis Porter 1998",
+    "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+    "url": ""
+   },
+   {
+    "id": "encyclopedia-nd-coltrane",
+    "short": "Lewis Porter n.d.",
+    "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr"
+   },
+   {
+    "id": "harrison-1978-modern",
+    "short": "Max Harrison 1978",
+    "cite": "Max Harrison, *Modern Jazz: The Essential Records 1945–70*, 1978",
+    "url": ""
+   },
+   {
+    "id": "sanders-1967-meditations66",
+    "short": "Pharoah Sanders 1967",
+    "cite": "Pharoah Sanders, “Pharoah Sanders: A Philosophical Conversation”, *Coda, June-July 1967, pp. 4-6*, 1967",
+    "url": "https://www.worldradiohistory.com/Archive-All-Music/CODA/1967/CODA-1967-06-07.pdf"
+   },
+   {
+    "id": "porter-2023-lovesupreme7",
+    "short": "Porter 2023",
+    "cite": "porter-2023-lovesupreme7",
+    "url": "https://lewisporter.substack.com/p/coltrane-a-love-supreme7acknowledgement"
+   },
+   {
+    "id": "babin-2021-twobasses",
+    "short": "Thomas Andrew Babin 2021",
+    "cite": "Thomas Andrew Babin, “Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)”, *University of California San Diego*, 2021",
+    "url": "https://escholarship.org/content/qt8bp8z2v0/qt8bp8z2v0_noSplash_eba3121d985ab6e580c60ba166052aca.pdf"
+   },
+   {
+    "id": "wilmer-1977-serious",
+    "short": "Valerie Wilmer 1977",
+    "cite": "Valerie Wilmer, *As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977*, 1977",
+    "url": ""
+   }
+  ],
+  "problems": []
+ },
+ "featured": {
+  "kind": "featured",
+  "track": "the-father-and-the-son-and-the-holy-ghost",
+  "ok": true,
+  "attempts": 1,
+  "first_problems": [],
+  "text": "John Coltrane and Pharoah Sanders play their tenor saxophones together at the opening of “The Father and the Son and the Holy Ghost”. The rhythm is loose. At 0:47 Coltrane begins a short melody that he repeats in different keys. By 2:11 he alternates parts of the melody with the freer playing of the opening.\n\nSanders drops out for Coltrane’s solo. Coltrane begins with fast, repeated runs and moves into the upper register. Toward the end of his solo he alternates high and low phrases in quick succession. Sanders solos in turn. His tone buzzes and much of his solo consists of very high shrieks.\n\nColtrane rejoins Sanders. As the music subsides, the opening returns. Sanders sustains a high, squealing note while Coltrane alternates a drone of his own with fragments of the melody.\n\nLewis Porter singled out the title as explicitly Christian. Composer Noel Da Costa heard the opening theme as a variation on “Bless This House O Lord We Pray”. Albert Ayler suggested that Coltrane was the Father, Sanders the Son and Ayler himself the Holy Ghost.",
+  "words": 179,
+  "used": [
+   "c32",
+   "c155",
+   "c156",
+   "c153",
+   "c157",
+   "c31",
+   "c154",
+   "c30",
+   "c33",
+   "c164",
+   "c29"
+  ],
+  "lifts": [
+   {
+    "quote": "Bless This House O Lord We Pray",
+    "source": "porter-1998-coltrane",
+    "claim": "c164"
+   }
+  ],
+  "foot": [
+   {
+    "id": "bierman-2015-sanders",
+    "short": "Bierman 2015",
+    "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+    "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf"
+   },
+   {
+    "id": "kahn-2002-lovesupreme",
+    "short": "Kahn 2002",
+    "cite": "Ashley Kahn, *A Love Supreme: The Story of John Coltrane's Signature Album*, 2002",
+    "url": ""
+   },
+   {
+    "id": "koloda-2022-holyghost",
+    "short": "Koloda 2022",
+    "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+    "url": ""
+   },
+   {
+    "id": "liebman-1996-meditations",
+    "short": "Liebman 1996",
+    "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+    "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+   },
+   {
+    "id": "mcelfresh-1997-ayler",
+    "short": "McElfresh 1997",
+    "cite": "Dave McElfresh, “The Truth Is Marching In (article on Albert Ayler)”, *Coda*, 1997",
+    "url": "https://www.worldradiohistory.com/Archive-All-Music/CODA/1997/CODA-1997-03-04.pdf"
+   },
+   {
+    "id": "porter-1998-coltrane",
+    "short": "Porter 1998",
+    "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+    "url": ""
+   },
+   {
+    "id": "encyclopedia-nd-coltrane",
+    "short": "Porter n.d.",
+    "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+    "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr"
+   }
+  ],
+  "problems": []
+ },
+ "notes": {
+  "the-father-and-the-son-and-the-holy-ghost": {
+   "kind": "notes",
+   "track": "the-father-and-the-son-and-the-holy-ghost",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "The two tenor saxophones play high, rapid trills that overlap. At times each horn sounds several notes at once. The horns play loosely against the fast, steady pulse of the two drum kits.",
+     "words": 33,
+     "used": [
+      "c32",
+      "c165"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "bierman-2015-sanders",
+       "short": "Benjamin Bierman 2015",
+       "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+       "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf"
+      },
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      },
+      {
+       "id": "porter-1998-coltrane",
+       "short": "Lewis Porter 1998",
+       "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+       "url": ""
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "The tenors slow down and play the same melody together. Listen for the short phrase repeated in different keys. The drums keep up the pace of the opening. Composer Noel Da Costa heard the theme as a variation on “Bless This House O Lord We Pray”.",
+     "words": 46,
+     "used": [
+      "c155",
+      "c162",
+      "c164"
+     ],
+     "lifts": [
+      {
+       "quote": "Bless This House O Lord We Pray",
+       "source": "porter-1998-coltrane",
+       "claim": "c164"
+      }
+     ],
+     "foot": [
+      {
+       "id": "bierman-2015-sanders",
+       "short": "Benjamin Bierman 2015",
+       "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+       "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf"
+      },
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      },
+      {
+       "id": "porter-1998-coltrane",
+       "short": "Lewis Porter 1998",
+       "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+       "url": ""
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening theme",
+     "t": 47.5,
+     "clock": "0:47",
+     "reason": "source",
+     "section": 1
+    },
+    {
+     "text": "One tenor drops out. The other repeats fast runs that climb into the horn’s highest register. Toward the end of the solo, high and low phrases alternate so quickly that David Liebman heard what sounded like a duet.",
+     "words": 38,
+     "used": [
+      "c153",
+      "c157"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "bierman-2015-sanders",
+       "short": "Benjamin Bierman 2015",
+       "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+       "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf"
+      },
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the first tenor solo",
+     "t": 115.0,
+     "clock": "1:55",
+     "reason": "source",
+     "section": 2
+    },
+    {
+     "text": "The other tenor takes over. Listen for the buzz in the tone and the shrieks high above it. The piano, bass and drums keep the same fast pulse underneath.",
+     "words": 29,
+     "used": [
+      "c31",
+      "c153"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "bierman-2015-sanders",
+       "short": "Benjamin Bierman 2015",
+       "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+       "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf"
+      },
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the second tenor solo",
+     "t": 389.0,
+     "clock": "6:29",
+     "reason": "source",
+     "section": 3
+    },
+    {
+     "text": "The slow melody returns over the fast accompaniment. Listen for the high, squealing drone of the opening alongside fragments of the tune. The horns resume their rapid overlapping figures before the band grows quieter.",
+     "words": 34,
+     "used": [
+      "c30"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "bierman-2015-sanders",
+       "short": "Benjamin Bierman 2015",
+       "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+       "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf"
+      },
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the theme returns",
+     "t": 651.0,
+     "clock": "10:51",
+     "reason": "source",
+     "section": 5
+    }
+   ],
+   "failed": []
+  },
+  "compassion": {
+   "kind": "notes",
+   "track": "compassion",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "The two tenor saxophones play the melody together. Listen for the minor third in the tune and the vibrato on the notes. The tom-toms play a rolling 3/4 rhythm against Jimmy Garrison’s steady bass line.",
+     "words": 35,
+     "used": [
+      "c139"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening theme",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "The tenors drop out. McCoy Tyner’s right hand plays fast runs and repeats short patterns over the beat. Towards the end of the solo he plays loud chords squarely on the beat.",
+     "words": 32,
+     "used": [
+      "c140"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the piano solo",
+     "t": 53.0,
+     "clock": "0:53",
+     "reason": "source",
+     "section": 1
+    },
+    {
+     "text": "The two tenors return to the opening melody. Listen for the leaps of an octave and the notes high in the tenor’s range.",
+     "words": 23,
+     "used": [
+      "c138"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the theme returns",
+     "t": 265.0,
+     "clock": "4:25",
+     "reason": "source",
+     "section": 2
+    },
+    {
+     "text": "The tenors stop. The band repeats a rhythmic pattern that gets quieter and sparser. The piano plays short chords while the bass, drums and percussion keep the beat steady.",
+     "words": 29,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the rhythmic interlude",
+     "t": 325.0,
+     "clock": "5:25",
+     "reason": "form",
+     "section": 3
+    },
+    {
+     "text": "The steady beat disappears as the piano returns with runs and chords. Cymbals crash over low notes that the bass and piano hold until they fade.",
+     "words": 26,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the ending",
+     "t": 388.0,
+     "clock": "6:28",
+     "reason": "form",
+     "section": 5
+    }
+   ],
+   "failed": []
+  },
+  "love": {
+   "kind": "notes",
+   "track": "love",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Jimmy Garrison plays alone, without a steady beat. He alternates plucked melodies with low notes and short chords. David Liebman heard a simple, song-like quality in these bass melodies.",
+     "words": 29,
+     "used": [
+      "c144"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the bass introduction",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "The tenor plays a slow melody that moves in small steps. Bob Blumenthal noted how few notes of the scale the tune uses. Listen for the changes of key in McCoy Tyner’s piano accompaniment.",
+     "words": 34,
+     "used": [
+      "c27",
+      "c28"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "blumenthal-2000-oxford",
+       "short": "Bob Blumenthal 2000",
+       "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+       "url": ""
+      },
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      },
+      {
+       "id": "ogallagher-2021-interstellar",
+       "short": "John O'Gallagher 2021",
+       "cite": "John O'Gallagher, “Analysing Pitch Structure in Late-Period Recordings of John Coltrane (PhD thesis, Vol. 1)”, *Birmingham City University*, 2021",
+       "url": "https://www.open-access.bcu.ac.uk/13446/1/John%20O%27Gallagher_PhD%20Thesis%20Vol%201_Final%20Version_Submitted%20Mar%202021_Final%20Award%20Aug%202021.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the tenor states the theme",
+     "t": 144.3,
+     "clock": "2:24",
+     "reason": "source",
+     "section": 1
+    },
+    {
+     "text": "Garrison settles into a slow walking beat. The piano alternates chords and runs as the tenor climbs into its high register. David Liebman heard the high phrases centre on A. The passage closes with trills.",
+     "words": 35,
+     "used": [
+      "c147",
+      "c146"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "a steady pulse sets in",
+     "t": 182.8,
+     "clock": "3:02",
+     "reason": "source",
+     "section": 2
+    },
+    {
+     "text": "The steady beat falls away. The tenor holds the notes of the melody over soft piano chords, cymbals and bass. At 7:25 a second tenor joins. The lead tenor breaks into rapid runs over repeated piano chords and crashing drums.",
+     "words": 40,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the theme returns",
+     "t": 417.0,
+     "clock": "6:57",
+     "reason": "form",
+     "section": 3
+    }
+   ],
+   "failed": []
+  },
+  "consequences": {
+   "kind": "notes",
+   "track": "consequences",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "The tenor saxophone alternates rapid lines with high cries. The drums, percussion, piano and bass play loudly without a fixed pulse. David Liebman heard the opening theme as a rhythmic figure rather than a melody.",
+     "words": 35,
+     "used": [
+      "c141"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening tenor solo",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "Both tenor saxophones now improvise together. Listen for the overlap of their lines high in the same register. The accompaniment stays loud and dense.",
+     "words": 24,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the second tenor enters",
+     "t": 74.5,
+     "clock": "1:14",
+     "reason": "form",
+     "section": 1
+    },
+    {
+     "text": "The remaining tenor drops out. McCoy Tyner takes the lead with fast runs and thick chords. The bass, drums and percussion continue at full volume.",
+     "words": 25,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the piano takes the lead",
+     "t": 321.5,
+     "clock": "5:21",
+     "reason": "form",
+     "section": 3
+    }
+   ],
+   "failed": []
+  },
+  "serenity": {
+   "kind": "notes",
+   "track": "serenity",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Two tenor saxophones play a slow melody together without a steady beat. Listen to the melody apart from the loud piano chords and rolling cymbals. David Liebman heard it move through several keys even though the accompaniment doesn’t follow those changes.",
+     "words": 41,
+     "used": [
+      "c148",
+      "c149"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "liebman-1996-meditations",
+       "short": "David Liebman 1996",
+       "cite": "David Liebman, “John Coltrane's Meditations Suite: A Study in Symmetry”, *Annual Review of Jazz Studies 8 (1996), pp. 167–180*, 1996",
+       "url": "http://davidliebman.com/home/wp-content/uploads/2015/02/meditations.pdf"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening theme",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "The slow melody gives way to fast runs and high notes from a single tenor. The piano, bass, drums and percussion continue without a steady beat.",
+     "words": 26,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the first tenor solo",
+     "t": 49.0,
+     "clock": "0:49",
+     "reason": "form",
+     "section": 1
+    },
+    {
+     "text": "Both tenors return to the slow melody. The accompaniment gradually grows quieter and less dense. Listen for the long notes the tenors hold over soft piano arpeggios, bass and cymbals.",
+     "words": 30,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the theme returns",
+     "t": 127.0,
+     "clock": "2:07",
+     "reason": "form",
+     "section": 3
+    }
+   ],
+   "failed": []
+  }
+ },
+ "round": "2",
+ "hearing": true
+}

@@ -1,0 +1,701 @@
+{
+ "version": "write-4",
+ "record": "ahmed-play-monk",
+ "writer": "openai/gpt-6.3-astra",
+ "effort": "low",
+ "pack_version": "pack-1",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "limits": {
+  "essay": 500,
+  "featured": 200,
+  "note": 60
+ },
+ "max_notes": 5,
+ "written_at": "2026-12-15T16:42:32+00:00",
+ "essay": {
+  "kind": "essay",
+  "track": null,
+  "ok": true,
+  "attempts": 1,
+  "first_problems": [],
+  "text": "After six albums of reinterpreting the music of Ahmed Abdul-Malik, Ahmed turned to the compositions of his bandmate Thelonious Monk. Play Monk was the quartet’s first departure on record from Abdul-Malik’s repertoire. The group had begun playing Monk’s music in concert with a spontaneous interpretation of “Evidence” in Novara, Italy, in 2023. Play Monk was the first release to document those performances of Monk’s music in the studio. The quartet recorded it during the same London sessions as Sama’a (Audition).\n\nAhmed takes short phrases from Monk’s tunes and repeats them over a heavy, syncopated rhythm. Rather than play the melody in full, the quartet varies the sound of the notes, their pitch and the rhythm of the phrase a little at a time. The players rearrange the fragments as they improvise. Much of Monk’s music remains recognizable. Michael Rosenstein found that knowing the tunes made it easier to hear how the quartet took them apart and put them back together.\n\nMost of the improvisations last more than 20 minutes. The players seldom vary the volume or break up the music with contrasting passages. Mike of Avant Music News described the effect: “There are no long-form solos, just a churning wall of sound.”\n\nDouble bassist Joel Grip and drummer Antonin Gerbal keep the tempo steady even as they give the rhythm a jerky, uneven emphasis. Pat Thomas strikes the piano keys hard in patterns that change as he repeats them. Against the groups of notes Thomas sounds together, alto saxophonist Seymour Wright plays short, sharply separated notes and sustained wails. Reviewers heard much of the intensity of the playing in the exchanges between Wright and Thomas.",
+  "words": 275,
+  "used": [
+   "c1",
+   "c16",
+   "c8",
+   "c32",
+   "c2",
+   "c28",
+   "c12",
+   "c37",
+   "c7",
+   "c13",
+   "c3",
+   "c6",
+   "c17",
+   "c19"
+  ],
+  "lifts": [
+   {
+    "quote": "There are no long-form solos, just a churning wall of sound.",
+    "source": "amn-2026-playmonk",
+    "claim": "c3"
+   }
+  ],
+  "foot": [
+   {
+    "id": "cafeoto-2026-launch",
+    "short": "Cafe OTO 2026",
+    "cite": "Cafe OTO, “MATINEE: أحمد [Ahmed] – 'Play Monk' & 'Writing' launch show”, *cafeoto.co.uk*, 2026",
+    "url": "https://www.cafeoto.co.uk/events/ahmed-matinee-2026/"
+   },
+   {
+    "id": "sharpe-2026-playmonk",
+    "short": "John Sharpe 2026",
+    "cite": "John Sharpe, “حمد [Ahmed]: Play Monk”, *All About Jazz*, 2026",
+    "url": "https://www.allaboutjazz.com/play-monk-ahmed-otoroku"
+   },
+   {
+    "id": "dayan-2026-playmonk",
+    "short": "Levi Dayan 2026",
+    "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+    "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+   },
+   {
+    "id": "rosenstein-2026-playmonk",
+    "short": "Michael Rosenstein 2026",
+    "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+    "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+   },
+   {
+    "id": "amn-2026-playmonk",
+    "short": "Mike 2026",
+    "cite": "Mike (Avant Music News), “AMN Reviews: أحمد [Ahmed] – Play Monk (2026; OTOROKU)”, *Avant Music News*, 2026",
+    "url": "https://avantmusicnews.com/2026/04/09/amn-reviews-%D8%A3%D8%AD%D9%85%D8%AF-ahmed-play-monk-2026-otoroku/"
+   },
+   {
+    "id": "ahmed-2026-bandcamp",
+    "short": "أحمد [Ahmed] / OTOROKU 2026",
+    "cite": "أحمد [Ahmed] / OTOROKU, *Play Monk (album page: about and credits)*, *Bandcamp (ahmedquartet.bandcamp.com)*, 2026",
+    "url": "https://ahmedquartet.bandcamp.com/album/play-monk"
+   }
+  ],
+  "problems": []
+ },
+ "featured": {
+  "kind": "featured",
+  "track": "bye-ya-epistrophy",
+  "ok": true,
+  "attempts": 1,
+  "first_problems": [],
+  "text": "Antonin Gerbal’s drumming keeps the Latin rhythm of “Bye-Ya” going even as Seymour Wright breaks up the melody. On alto saxophone, Wright plays short phrases, stops and starts again. The four players take the tune apart and rearrange the fragments.\n\nWright draws out his notes and his tone grows guttural. Pat Thomas shifts from a light touch on the piano to a percussive attack. Joel Grip and Gerbal pick up speed.\n\nMichael Rosenstein heard Grip and Thomas gradually introduce fragments of “Epistrophy” on bass and piano. John Sharpe thought the group lost momentum during the transition between the tunes.",
+  "words": 99,
+  "used": [
+   "c4",
+   "c21",
+   "c41",
+   "c45",
+   "c42",
+   "c44"
+  ],
+  "lifts": [],
+  "foot": [
+   {
+    "id": "dayan-2026-playmonk",
+    "short": "Dayan 2026",
+    "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+    "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+   },
+   {
+    "id": "rosenstein-2026-playmonk",
+    "short": "Rosenstein 2026",
+    "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+    "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+   },
+   {
+    "id": "sharpe-2026-playmonk",
+    "short": "Sharpe 2026",
+    "cite": "John Sharpe, “حمد [Ahmed]: Play Monk”, *All About Jazz*, 2026",
+    "url": "https://www.allaboutjazz.com/play-monk-ahmed-otoroku"
+   }
+  ],
+  "problems": []
+ },
+ "notes": {
+  "bye-ya-epistrophy": {
+   "kind": "notes",
+   "track": "bye-ya-epistrophy",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Antonin Gerbal keeps the Latin rhythm of “Bye-Ya” going with soft, widely spaced drum strokes. Listen for the syncopated chords Pat Thomas plays against Joel Grip’s steady walking bass.",
+     "words": 29,
+     "used": [
+      "c4",
+      "c41"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "sharpe-2026-playmonk",
+       "short": "John Sharpe 2026",
+       "cite": "John Sharpe, “حمد [Ahmed]: Play Monk”, *All About Jazz*, 2026",
+       "url": "https://www.allaboutjazz.com/play-monk-ahmed-otoroku"
+      },
+      {
+       "id": "dayan-2026-playmonk",
+       "short": "Levi Dayan 2026",
+       "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+       "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+      },
+      {
+       "id": "rosenstein-2026-playmonk",
+       "short": "Michael Rosenstein 2026",
+       "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+       "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the piano opening",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "Seymour Wright comes in loud on alto saxophone. He breaks the melody into short phrases, stopping and starting while the bass and drums keep the pulse steady.",
+     "words": 27,
+     "used": [
+      "c21",
+      "c4"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "sharpe-2026-playmonk",
+       "short": "John Sharpe 2026",
+       "cite": "John Sharpe, “حمد [Ahmed]: Play Monk”, *All About Jazz*, 2026",
+       "url": "https://www.allaboutjazz.com/play-monk-ahmed-otoroku"
+      },
+      {
+       "id": "dayan-2026-playmonk",
+       "short": "Levi Dayan 2026",
+       "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+       "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+      },
+      {
+       "id": "rosenstein-2026-playmonk",
+       "short": "Michael Rosenstein 2026",
+       "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+       "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the alto enters with the theme",
+     "t": 21.8,
+     "clock": "0:21",
+     "reason": "source",
+     "section": 1
+    },
+    {
+     "text": "Wright repeats low figures amid longer, denser lines. His notes grow more drawn out and guttural. Thomas strikes the piano chords more percussively as Grip and Gerbal pick up speed.",
+     "words": 30,
+     "used": [
+      "c45"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "dayan-2026-playmonk",
+       "short": "Levi Dayan 2026",
+       "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+       "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the alto begins to improvise",
+     "t": 100.2,
+     "clock": "1:40",
+     "reason": "source",
+     "section": 2
+    },
+    {
+     "text": "The alto and piano drop out. Grip plucks fast lines alongside Gerbal’s loud, dense drumming. Listen for how freely the bass and drums now move against each other without a steady beat.",
+     "words": 32,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the steady pulse gives way",
+     "t": 1051.5,
+     "clock": "17:31",
+     "reason": "form",
+     "section": 8
+    },
+    {
+     "text": "The piano falls silent. Grip repeats a rhythmic figure against the sustained sound of the cymbals. Both fade to silence.",
+     "words": 20,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the ending",
+     "t": 1143.0,
+     "clock": "19:03",
+     "reason": "form",
+     "section": 10
+    }
+   ],
+   "failed": []
+  },
+  "epistrophy": {
+   "kind": "notes",
+   "track": "epistrophy",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "John Sharpe heard this second version of “Epistrophy” as dense and compressed. Listen for how closely the alto saxophone, piano and double bass play the fast melody in unison. The drums keep a light, steady pulse.",
+     "words": 36,
+     "used": [
+      "c47"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "sharpe-2026-playmonk",
+       "short": "John Sharpe 2026",
+       "cite": "John Sharpe, “حمد [Ahmed]: Play Monk”, *All About Jazz*, 2026",
+       "url": "https://www.allaboutjazz.com/play-monk-ahmed-otoroku"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening theme",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "The steady pulse gives way to continuous drum fills. Seymour Wright plays rapid phrases that rise high on the alto. Pat Thomas strikes groups of notes together as Joel Grip plays fast lines on the bass. The band gets much louder.",
+     "words": 41,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the alto solo begins",
+     "t": 40.5,
+     "clock": "0:40",
+     "reason": "form",
+     "section": 1
+    },
+    {
+     "text": "The alto drops out. The piano repeats a soft two-note figure over quiet cymbals and plucked bass notes. Listen for the bass to continue alone after the piano and drums stop.",
+     "words": 31,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the ending",
+     "t": 417.0,
+     "clock": "6:57",
+     "reason": "form",
+     "section": 3
+    }
+   ],
+   "failed": []
+  },
+  "evidence": {
+   "kind": "notes",
+   "track": "evidence",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Seymour Wright breaks up the stop-start theme of “Evidence” into short, disconnected phrases. Behind him, Pat Thomas keeps repeating the opening single-note figure on piano. Joel Grip and Antonin Gerbal maintain a steady pulse on bass and drums.",
+     "words": 38,
+     "used": [
+      "c22"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "sharpe-2026-playmonk",
+       "short": "John Sharpe 2026",
+       "cite": "John Sharpe, “حمد [Ahmed]: Play Monk”, *All About Jazz*, 2026",
+       "url": "https://www.allaboutjazz.com/play-monk-ahmed-otoroku"
+      },
+      {
+       "id": "rosenstein-2026-playmonk",
+       "short": "Michael Rosenstein 2026",
+       "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+       "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the alto enters",
+     "t": 21.8,
+     "clock": "0:21",
+     "reason": "source",
+     "section": 1
+    },
+    {
+     "text": "The beat disappears beneath loud clusters of piano notes. Listen for the rough sound of several notes at once from Wright’s alto. At 5:33 the bass, drums and piano chords pick up a fast, steady beat.",
+     "words": 36,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the steady pulse disappears",
+     "t": 300.0,
+     "clock": "5:00",
+     "reason": "form",
+     "section": 3
+    },
+    {
+     "text": "Wright holds piercing high notes as the steady beat disappears again. The piano, bass and drums play almost continuously beneath him. The music stays loud and dense until the beat returns at 21:40.",
+     "words": 33,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the beat disappears again",
+     "t": 1150.0,
+     "clock": "19:10",
+     "reason": "form",
+     "section": 8
+    },
+    {
+     "text": "The pulse falls away as the band slows down and grows quieter. Listen for Wright holding a low note alongside a few separate bass notes and the lingering sound of the cymbals.",
+     "words": 32,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the band slows down",
+     "t": 1751.0,
+     "clock": "29:11",
+     "reason": "form",
+     "section": 12
+    }
+   ],
+   "failed": []
+  },
+  "friday-thirteenth": {
+   "kind": "notes",
+   "track": "friday-thirteenth",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Pat Thomas repeats the first phrase of the tune in descending chords. Joel Grip holds low notes with the bow against those chords, then switches to a fast plucked pattern.",
+     "words": 30,
+     "used": [
+      "c23"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "dayan-2026-playmonk",
+       "short": "Levi Dayan 2026",
+       "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+       "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+      },
+      {
+       "id": "rosenstein-2026-playmonk",
+       "short": "Michael Rosenstein 2026",
+       "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+       "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening piano phrase",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "The alto saxophone drops out. Thomas keeps repeating the descending figure, but Grip now plays a walking bass line. Listen for the handclaps that join the drums.",
+     "words": 27,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the piano interlude",
+     "t": 152.0,
+     "clock": "2:32",
+     "reason": "form",
+     "section": 2
+    },
+    {
+     "text": "Seymour Wright returns with rapid runs and short, sharply separated notes. Listen to how the sound of the alto changes as he overblows. Late in the solo he sustains long, wailing notes.",
+     "words": 32,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the long alto saxophone solo",
+     "t": 197.5,
+     "clock": "3:17",
+     "reason": "form",
+     "section": 3
+    },
+    {
+     "text": "Wright comes back in with fast phrases high on the alto. Thomas continues his percussive runs at the piano. Neither gives way to the other as all four improvise together.",
+     "words": 30,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the start of the collective improvisation",
+     "t": 1317.0,
+     "clock": "21:57",
+     "reason": "form",
+     "section": 5
+    },
+    {
+     "text": "The steady pulse breaks up. Fast piano runs, high alto notes and plucked bass sound over drum rolls. The band stops abruptly. A cymbal keeps ringing.",
+     "words": 26,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the ending",
+     "t": 1538.0,
+     "clock": "25:38",
+     "reason": "form",
+     "section": 6
+    }
+   ],
+   "failed": []
+  },
+  "oska-t": {
+   "kind": "notes",
+   "track": "oska-t",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Seymour Wright plays the sharp, angular tune over the walking bass and the steady beat of the brushes. Listen for the short riff that keeps repeating. Michael Rosenstein heard it as the basis of the whole performance.",
+     "words": 37,
+     "used": [
+      "c51"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "rosenstein-2026-playmonk",
+       "short": "Michael Rosenstein 2026",
+       "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+       "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the alto introduces the theme",
+     "t": 67.4,
+     "clock": "1:07",
+     "reason": "source",
+     "section": 1
+    },
+    {
+     "text": "The bass stops walking. Joel Grip plucks fast, irregular notes as Antonin Gerbal rolls across the drums and crashes the cymbals. Wright repeats a wailing two-note phrase above heavy groups of low piano notes.",
+     "words": 34,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the steady beat breaks up",
+     "t": 830.0,
+     "clock": "13:50",
+     "reason": "form",
+     "section": 4
+    },
+    {
+     "text": "The saxophone, piano and bass all stop. Gerbal keeps up a loud, continuous roll. Listen for the changes in pitch as he moves between the snare and the toms.",
+     "words": 29,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the drums play alone",
+     "t": 962.5,
+     "clock": "16:02",
+     "reason": "form",
+     "section": 5
+    },
+    {
+     "text": "Wright draws out fragments of the repeating riff. The tune is back, but the steady beat is still absent. Gerbal continues to roll and crash behind the alto.",
+     "words": 28,
+     "used": [
+      "c51"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "rosenstein-2026-playmonk",
+       "short": "Michael Rosenstein 2026",
+       "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+       "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the theme returns",
+     "t": 1072.5,
+     "clock": "17:52",
+     "reason": "source",
+     "section": 7
+    },
+    {
+     "text": "A slower beat returns. Michael Rosenstein heard a free shuffle here. Listen to the quiet two-note phrases on alto and the descending bowed bass line against the sparse piano chords and light taps on cymbal and snare. The bass plays the last notes alone.",
+     "words": 44,
+     "used": [
+      "c53"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "rosenstein-2026-playmonk",
+       "short": "Michael Rosenstein 2026",
+       "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+       "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the quartet slows down",
+     "t": 1134.5,
+     "clock": "18:54",
+     "reason": "source",
+     "section": 8
+    }
+   ],
+   "failed": []
+  },
+  "round-midnight": {
+   "kind": "notes",
+   "track": "round-midnight",
+   "ok": true,
+   "attempts": 1,
+   "first_problems": [],
+   "notes": [
+    {
+     "text": "Seymour Wright opens with four notes of the theme of “Round Midnight” on alto saxophone. Joel Grip bows long, low notes beneath him. Piano chords and soft cymbal swells come in without a fixed beat.",
+     "words": 35,
+     "used": [
+      "c5"
+     ],
+     "lifts": [],
+     "foot": [
+      {
+       "id": "dayan-2026-playmonk",
+       "short": "Levi Dayan 2026",
+       "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+       "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+      },
+      {
+       "id": "rosenstein-2026-playmonk",
+       "short": "Michael Rosenstein 2026",
+       "cite": "Michael Rosenstein, “أحمد [Ahmed]: Play Monk (Otoroku ROKU047)”, *Point of Departure 95, Moment's Notice*, 2026",
+       "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html"
+      }
+     ],
+     "ok": true,
+     "problems": [],
+     "where": "the opening theme",
+     "t": 0.0,
+     "clock": "0:00",
+     "reason": "source",
+     "section": 0
+    },
+    {
+     "text": "Grip switches from bowing to plucking a repeating bass figure. Pat Thomas repeats chords on the piano. Antonin Gerbal plays with brushes. Together they set a steady beat under Wright’s solo.",
+     "words": 31,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the steady beat begins",
+     "t": 135.5,
+     "clock": "2:15",
+     "reason": "form",
+     "section": 1
+    },
+    {
+     "text": "Wright breaks off his fast lines to repeat a two-note phrase. The piano, bass and drums keep up the pace underneath.",
+     "words": 21,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the repeated two-note phrase",
+     "t": 968.0,
+     "clock": "16:08",
+     "reason": "form",
+     "section": 4
+    },
+    {
+     "text": "Wright returns to short, repeated two-note phrases after another stretch of rapid improvisation. The accompaniment stays at the faster tempo.",
+     "words": 20,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the two-note phrases return",
+     "t": 1094.0,
+     "clock": "18:14",
+     "reason": "form",
+     "section": 6
+    },
+    {
+     "text": "Thomas stops playing. The bass and drums keep moving fast but no longer mark a steady beat. Wright plays quick, jagged phrases over them.",
+     "words": 24,
+     "used": [],
+     "lifts": [],
+     "foot": [],
+     "ok": true,
+     "problems": [],
+     "where": "the steady beat falls away",
+     "t": 1178.0,
+     "clock": "19:38",
+     "reason": "form",
+     "section": 7
+    }
+   ],
+   "failed": []
+  }
+ },
+ "round": "2",
+ "hearing": true
+}

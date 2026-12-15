@@ -1,0 +1,648 @@
+{
+ "round-midnight": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 1523.331,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [],
+    "what": "The alto saxophone leads with slow, sustained notes and short phrases while the double bass bows long low tones. Sparse piano chords and soft cymbal swells join in without a fixed beat."
+   },
+   {
+    "start": 135.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "pulse",
+     "tempo",
+     "density"
+    ],
+    "what": "A steady medium-tempo groove begins with a plucked ostinato on the double bass, repeated chords on the piano, and brush playing on the drums. The alto saxophone improvises over this sparse accompaniment."
+   },
+   {
+    "start": 236.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "The drums switch to sticks on the ride cymbal, making the groove louder and denser as the double bass walks and the piano comps rhythmically. The alto saxophone continues its solo with louder, more active phrasing."
+   },
+   {
+    "start": 745.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The piano plays denser, louder chord clusters and fast runs while the double bass walks briskly and the drums play energetic fills. The alto saxophone plays loud, fast lines and high notes over the intense backing."
+   },
+   {
+    "start": 968.0,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "theme"
+    ],
+    "what": "The alto saxophone plays a repeated two-note melodic motif over a driving rhythm from the piano, double bass, and drums."
+   },
+   {
+    "start": 1052.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "tempo",
+     "density"
+    ],
+    "what": "The tempo accelerates into a fast, dense section where the alto saxophone improvises rapid lines over fast piano chords, a brisk walking double bass, and driving drums."
+   },
+   {
+    "start": 1094.0,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "theme"
+    ],
+    "what": "The alto saxophone returns to repeating short two-note motifs over the fast, loud accompaniment of the piano, double bass, and drums."
+   },
+   {
+    "start": 1178.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [
+     "pulse",
+     "exit"
+    ],
+    "what": "The piano drops out and the steady pulse dissolves into a fast, free-flowing texture. The alto saxophone improvises rapid, jagged phrases accompanied by fast, free playing on the double bass and drums."
+   },
+   {
+    "start": 1335.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [
+     "entry",
+     "density",
+     "loudness"
+    ],
+    "what": "The piano re-enters with loud, dense chordal runs alongside the free-flowing double bass and drums, while the alto saxophone plays loud, sustained high cries and rapid flurries."
+   },
+   {
+    "start": 1396.0,
+    "kind": "ending",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "The piano drops out and the loudness and density decrease as the alto saxophone plays slower melodic fragments over bowed double bass and soft drums. All instruments fade out, leaving soft brush strokes on the drums until the end."
+   }
+  ]
+ },
+ "bye-ya-epistrophy": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 1244.091,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "piano",
+    "pulse": "steady",
+    "change": [],
+    "what": "The piano plays syncopated chords over a steady walking double bass and soft, sparse drums."
+   },
+   {
+    "start": 21.8,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "entry",
+     "lead",
+     "theme",
+     "loudness"
+    ],
+    "what": "The alto saxophone enters loudly to play the melody, accompanied by piano chords, a walking double bass, and steady drums."
+   },
+   {
+    "start": 100.2,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "density"
+    ],
+    "what": "The alto saxophone improvises dense, loud lines and repeated low figures over energetic piano chords, a fast-walking double bass, and driving drums."
+   },
+   {
+    "start": 681.5,
+    "kind": "solo",
+    "lead": "double bass",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "exit",
+     "loudness",
+     "density"
+    ],
+    "what": "The alto saxophone drops out, and the double bass leads a sparse, soft solo accompanied by light drums and occasional piano chords."
+   },
+   {
+    "start": 715.2,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "entry",
+     "lead",
+     "loudness",
+     "density"
+    ],
+    "what": "The alto saxophone re-enters to lead a loud, dense improvisation, supported by rhythmic piano chords, a walking double bass, and active drums."
+   },
+   {
+    "start": 884.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "The band drops in volume and density as the alto saxophone plays softer, fragmented phrases over sparse piano chords, a walking double bass, and light drums."
+   },
+   {
+    "start": 929.5,
+    "kind": "solo",
+    "lead": "piano",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The alto saxophone and drums drop out, leaving the piano to play sparse, soft melodic lines over a steady plucked double bass."
+   },
+   {
+    "start": 965.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "entry",
+     "lead",
+     "loudness",
+     "density"
+    ],
+    "what": "The alto saxophone and drums re-enter, and the saxophone leads a loud, dense solo with long held low notes over piano, double bass, and drums."
+   },
+   {
+    "start": 1051.5,
+    "kind": "solo",
+    "lead": "double bass",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "exit",
+     "pulse",
+     "density"
+    ],
+    "what": "The alto saxophone and piano drop out as the double bass plays fast plucked lines alongside dense, loud, free-flowing drums."
+   },
+   {
+    "start": 1105.0,
+    "kind": "collective",
+    "lead": "band",
+    "pulse": "free",
+    "change": [
+     "entry",
+     "lead"
+    ],
+    "what": "The piano re-enters with arpeggiated figures, joining the double bass and drums in a dense, free collective improvisation."
+   },
+   {
+    "start": 1143.0,
+    "kind": "ending",
+    "lead": "double bass",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "exit",
+     "loudness",
+     "density"
+    ],
+    "what": "The piano drops out, and the double bass plays repeated rhythmic figures against shimmering cymbals, gradually fading to silence."
+   }
+  ]
+ },
+ "epistrophy": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 455.595,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "theme",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [],
+    "what": "Alto saxophone, piano, and double bass play a fast, intricate melody in unison while the drums keep a light, steady pulse. The texture is moderately dense and the volume is moderate."
+   },
+   {
+    "start": 40.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "pulse",
+     "density",
+     "loudness"
+    ],
+    "what": "Alto saxophone improvises rapid, intense phrases, rising into high registers and overblowing. Piano plays percussive clusters, double bass plays fast, free lines, and drums play dense, continuous fills, building to a very loud and dense texture."
+   },
+   {
+    "start": 395.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "The volume and density drop sharply as the alto saxophone plays slower, quieter melodic phrases. Piano plays sparse chords, double bass plucks quiet notes, and drums play softly on cymbals."
+   },
+   {
+    "start": 417.0,
+    "kind": "ending",
+    "lead": "band",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "exit",
+     "loudness",
+     "density"
+    ],
+    "what": "Alto saxophone drops out while piano repeats soft two-note figures over quiet cymbal washes and plucked double bass notes. Piano and drums stop, leaving the double bass to play a few sparse, quiet notes until silence."
+   }
+  ]
+ },
+ "evidence": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 1770.531,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "piano",
+    "pulse": "steady",
+    "change": [],
+    "what": "The piano leads with a repeating single-note figure at moderate loudness, joined quickly by the double bass and drums establishing a steady pulse."
+   },
+   {
+    "start": 21.8,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "entry",
+     "lead"
+    ],
+    "what": "The alto saxophone enters and leads with disjointed melodic phrases while the piano, double bass, and drums maintain a dense, steady ostinato."
+   },
+   {
+    "start": 109.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "density"
+    ],
+    "what": "The piano shifts from its repeating figure to rhythmic chords, while the alto saxophone continues leading with loud, sustained, and repeated low notes over the steady double bass and drums."
+   },
+   {
+    "start": 300.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [
+     "pulse",
+     "density",
+     "loudness"
+    ],
+    "what": "The steady pulse dissolves into a loud, dense, and free texture as the alto saxophone plays raspy multiphonics and overblown cries over turbulent piano clusters, double bass, and drums."
+   },
+   {
+    "start": 333.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "pulse"
+    ],
+    "what": "A fast, steady pulse returns in the double bass, drums, and piano chords while the alto saxophone leads with loud, rhythmic phrases and repeated low notes."
+   },
+   {
+    "start": 470.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "density"
+    ],
+    "what": "The piano shifts to continuous, dense, rolling patterns in the middle and upper registers while the alto saxophone leads with staccato phrases and repeated motifs over the driving double bass and drums."
+   },
+   {
+    "start": 680.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "density"
+    ],
+    "what": "The piano switches to sharp, percussive, staccato chords synchronized with the alto saxophone's repeated short blasts, backed by a steady pulse from the double bass and drums."
+   },
+   {
+    "start": 886.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "The alto saxophone leads with loud, long, raspy low notes and piercing high-register cries as the piano, double bass, and drums build a very dense and loud accompaniment."
+   },
+   {
+    "start": 1150.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [
+     "pulse",
+     "loudness",
+     "density"
+    ],
+    "what": "The steady meter gives way to a free, extremely loud, and dense wall of sound, with the alto saxophone sustaining piercing high-register notes over continuous, rolling piano, double bass, and drums."
+   },
+   {
+    "start": 1300.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "pulse"
+    ],
+    "what": "A driving steady pulse re-emerges in the double bass, drums, and percussive piano chords while the alto saxophone leads with rhythmic high-register squeals and loud, honking low-register motifs."
+   },
+   {
+    "start": 1595.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "The loudness and density drop slightly to a brisk, steady swing feel as the alto saxophone plays boppish melodic lines over walking double bass, ride cymbal, and comping piano."
+   },
+   {
+    "start": 1685.0,
+    "kind": "collective",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "density"
+    ],
+    "what": "The alto saxophone drops out briefly and then re-enters with low, breathy, sustained tones, blending into a dense collective texture with rolling piano chords, double bass, and drums."
+   },
+   {
+    "start": 1751.0,
+    "kind": "ending",
+    "lead": "band",
+    "pulse": "free",
+    "change": [
+     "pulse",
+     "loudness",
+     "density"
+    ],
+    "what": "The pulse dissolves and the music slows and softens rapidly, ending on a quiet, sustained low note from the alto saxophone alongside sparse double bass notes and cymbal washes."
+   }
+  ]
+ },
+ "friday-thirteenth": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 1559.715,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "piano",
+    "pulse": "steady",
+    "change": [],
+    "what": "The piano leads with a repeating descending chordal figure while the bowed double bass plays sustained low notes and the drums enter with steady cymbal hits and snare accents. The playing is moderately loud and builds from sparse to dense as the double bass switches to a fast plucked ostinato at 37 seconds."
+   },
+   {
+    "start": 88.8,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "The alto saxophone enters and leads with a sharp, angular melody over the driving ostinato of the piano, plucked double bass, and drums. The music is loud and dense, with all four instruments maintaining an intense, steady momentum."
+   },
+   {
+    "start": 152.0,
+    "kind": "interlude",
+    "lead": "piano",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "exit",
+     "loudness"
+    ],
+    "what": "The alto saxophone drops out, leaving the piano to lead with its repeating descending figure over a walking double bass and crisp drum accompaniment. Rhythmic handclaps join the steady groove around 168 seconds, keeping the texture moderately loud and driving."
+   },
+   {
+    "start": 197.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "entry",
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone re-enters to lead a long, energetic improvisation filled with rapid runs, staccato phrases, and raw, overblown tones. The piano plays percussive chords, the double bass maintains a fast pulse, and the drums drive relentlessly, creating a loud and dense sound that peaks in sustained, wailing saxophone cries around 1140 seconds."
+   },
+   {
+    "start": 1249.0,
+    "kind": "solo",
+    "lead": "piano",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The alto saxophone drops out and the piano takes the lead with dense, percussive chordal clusters and fast, cascading runs across the keyboard. The double bass plays a driving pulse and the drums provide busy, loud accompaniment."
+   },
+   {
+    "start": 1317.0,
+    "kind": "collective",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "entry",
+     "density"
+    ],
+    "what": "The alto saxophone re-enters with rapid, high-register phrases while the piano continues its dense, percussive runs, so neither instrument leads alone. Together with the fast double bass and driving drums, the band plays loudly and densely in a continuous four-way improvisation."
+   },
+   {
+    "start": 1538.0,
+    "kind": "ending",
+    "lead": "band",
+    "pulse": "free",
+    "change": [
+     "pulse"
+    ],
+    "what": "The steady pulse dissolves into a brief, loud flurry of cascading piano runs, high saxophone notes, plucked bass, and drum rolls before coming to an abrupt stop with a decaying cymbal ring."
+   }
+  ]
+ },
+ "oska-t": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 1203.795,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [],
+    "what": "The drums play a soft, steady brush pattern on the snare. At 13 seconds, the piano enters with a repeating two-chord figure, and at 30 seconds, the double bass joins with a plucked walking line, keeping the texture sparse."
+   },
+   {
+    "start": 67.4,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "entry",
+     "lead",
+     "theme",
+     "loudness"
+    ],
+    "what": "The alto saxophone enters to lead with a sharp, angular melody at a moderate loudness. The piano plays rhythmic chords, the double bass walks, and the drums keep time with brushes."
+   },
+   {
+    "start": 222.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone improvises with repeated notes, short motifs, and occasional high-pitched squeals while the drums switch from brushes to sticks on the ride cymbal, making the music louder and denser. The piano comps with percussive chords and the double bass plays a steady walking line."
+   },
+   {
+    "start": 446.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone plays loud, insistent phrases and sustained multiphonics over heavy snare drum accents and crashing cymbals. The piano plays dense, loud block chords and the double bass continues walking beneath the dense texture."
+   },
+   {
+    "start": 830.0,
+    "kind": "collective",
+    "lead": "band",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "pulse",
+     "density",
+     "loudness"
+    ],
+    "what": "The steady pulse dissolves into a very loud, dense collective improvisation where the alto saxophone repeats short, wailing two-note figures over continuous, rolling drum fills and crashing cymbals. The piano hammers heavy low clusters and the double bass plays fast, irregular plucked notes."
+   },
+   {
+    "start": 962.5,
+    "kind": "solo",
+    "lead": "drums",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "exit",
+     "density"
+    ],
+    "what": "The alto saxophone, piano, and double bass drop out, leaving the drums to lead with a fast, continuous, and loud roll across the snare and toms."
+   },
+   {
+    "start": 1042.0,
+    "kind": "collective",
+    "lead": "band",
+    "pulse": "free",
+    "change": [
+     "entry",
+     "lead",
+     "density"
+    ],
+    "what": "The piano and double bass re-enter with fast, loud, and dense rumbling chords and bowed low notes underneath the ongoing drum rolls."
+   },
+   {
+    "start": 1072.5,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "pulse": "free",
+    "change": [
+     "entry",
+     "lead",
+     "theme"
+    ],
+    "what": "The alto saxophone re-enters playing loud, drawn-out fragments of the repeating theme figure while the drums crash and roll freely, accompanied by heavy piano chords and double bass."
+   },
+   {
+    "start": 1134.5,
+    "kind": "ending",
+    "lead": "alto saxophone",
+    "pulse": "steady",
+    "change": [
+     "pulse",
+     "loudness",
+     "density",
+     "tempo"
+    ],
+    "what": "A slower steady pulse returns as the music grows softer and sparser, with the alto saxophone playing short, quiet, repeating two-note phrases over light cymbal and snare hits, sparse piano chords, and a descending bowed double bass line that plays the final solo notes."
+   }
+  ]
+ }
+}

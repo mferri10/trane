@@ -1,0 +1,330 @@
+{
+ "the-father-and-the-son-and-the-holy-ghost": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 770.655,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [],
+    "what": "Two tenor saxophones play rapid, overlapping high-register trills and figures over a fast, steady pulse driven by two drum kits, percussion, bass, and piano. The texture is loud and very dense."
+   },
+   {
+    "start": 47.5,
+    "kind": "theme",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [
+     "theme"
+    ],
+    "what": "Both tenor saxophones play a slow, sustained unison melody while the piano plays wide chords and the bass, two drum kits, and percussion keep a fast, dense rhythmic accompaniment. The playing remains loud and full."
+   },
+   {
+    "start": 115.0,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "One tenor saxophone drops out and the remaining tenor saxophone improvises fast, continuous lines, moving from rapid runs into high-register shrieks and rough multiphonics. The piano, bass, two drum kits, and percussion maintain a loud, dense, fast accompaniment."
+   },
+   {
+    "start": 389.0,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "pulse": "steady",
+    "change": [
+     "lead"
+    ],
+    "what": "The second tenor saxophone takes the lead with harsh, overblown phrases, piercing altissimo screams, and ragged cries. The piano, bass, two drum kits, and percussion continue their loud, dense, driving pulse underneath."
+   },
+   {
+    "start": 629.0,
+    "kind": "collective",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "Both tenor saxophones play rapid, overlapping high-register trills and figures together over the fast pulse of the piano, bass, two drum kits, and percussion. The full band plays loudly and densely."
+   },
+   {
+    "start": 651.0,
+    "kind": "theme",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [
+     "theme"
+    ],
+    "what": "The two tenor saxophones return to the slow, sustained unison melody against the fast, dense accompaniment of piano, bass, two drum kits, and percussion. The dynamic stays loud."
+   },
+   {
+    "start": 681.5,
+    "kind": "ending",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "Both tenor saxophones resume rapid, intertwining high-register figures over the driving rhythm section of piano, bass, two drum kits, and percussion. In the final twenty-five seconds, the band gradually thins out and fades in volume while keeping the pulse."
+   }
+  ]
+ },
+ "compassion": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 409.118,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "pulse": "steady",
+    "change": [],
+    "what": "Two tenor saxophones play the composed melody together in a loud and dense texture. Piano plays chords, bass plays a steady line, and drums and percussion keep a fast, dense beat."
+   },
+   {
+    "start": 53.0,
+    "kind": "solo",
+    "lead": "piano",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The tenor saxophones drop out and piano leads with fast improvised runs and dense chords. Bass, drums, and percussion maintain the loud and active accompaniment."
+   },
+   {
+    "start": 265.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "The two tenor saxophones re-enter to play the composed melody loudly. Piano, bass, drums, and percussion accompany densely."
+   },
+   {
+    "start": 325.0,
+    "kind": "interlude",
+    "lead": "band",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "exit",
+     "loudness"
+    ],
+    "what": "The tenor saxophones drop out and the band plays a repetitive rhythmic groove that gradually gets softer and sparser. Piano plays short chords while bass, drums, and percussion keep a steady beat."
+   },
+   {
+    "start": 368.0,
+    "kind": "solo",
+    "lead": "bass",
+    "pulse": "steady",
+    "change": [
+     "lead",
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "Piano drops out and bass leads with fast plucked notes in a soft and sparse texture. Drums and percussion accompany lightly with brushes and shakers."
+   },
+   {
+    "start": 388.0,
+    "kind": "ending",
+    "lead": "band",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "pulse",
+     "entry",
+     "loudness",
+     "density"
+    ],
+    "what": "The steady pulse dissolves as piano re-enters with sweeping runs and chords. Drums crash cymbals loudly while bass and piano sustain low notes that fade out."
+   }
+  ]
+ },
+ "love": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 489.01,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "bass",
+    "pulse": "free",
+    "change": [],
+    "what": "The bass plays alone in free time, plucking melodic lines, low notes, and short chords. The sound is soft and sparse."
+   },
+   {
+    "start": 144.3,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "A tenor saxophone enters to state a slow, lyrical melody while the bass, piano, and drums enter one by one with soft, sparse backing in free time."
+   },
+   {
+    "start": 182.8,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "pulse": "steady",
+    "change": [
+     "pulse",
+     "density",
+     "loudness"
+    ],
+    "what": "A steady slow pulse sets in as the tenor saxophone improvises expressive lines over walking bass, piano chords and runs, and drums. The music grows louder and denser, peaking in high saxophone phrases before easing back."
+   },
+   {
+    "start": 417.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [
+     "theme",
+     "pulse",
+     "density",
+     "loudness"
+    ],
+    "what": "The steady pulse dissolves as the tenor saxophone plays slow, sustained melodic phrases over soft, sparse piano chords, cymbal washes, and bass."
+   },
+   {
+    "start": 445.0,
+    "kind": "ending",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "A second tenor saxophone joins while the lead tenor saxophone plays rapid, wailing runs in free time over loud, dense piano tremolos, bass, and crashing drums and percussion."
+   }
+  ]
+ },
+ "consequences": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 552.172,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [],
+    "what": "A tenor saxophone improvises rapid lines and high-register cries over a dense, loud, and free accompaniment of two drums, percussion, piano, and bass."
+   },
+   {
+    "start": 74.5,
+    "kind": "collective",
+    "lead": "band",
+    "pulse": "free",
+    "change": [
+     "entry",
+     "lead",
+     "density"
+    ],
+    "what": "A second tenor saxophone enters and both saxophones improvise together in the high register while the piano, bass, two drums, and percussion play loudly and densely."
+   },
+   {
+    "start": 274.5,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [
+     "exit",
+     "lead"
+    ],
+    "what": "One tenor saxophone drops out while the remaining tenor saxophone continues to improvise rapid phrases over the loud, dense rhythm section of piano, bass, drums, and percussion."
+   },
+   {
+    "start": 321.5,
+    "kind": "solo",
+    "lead": "piano",
+    "pulse": "free",
+    "change": [
+     "exit",
+     "lead"
+    ],
+    "what": "The tenor saxophone drops out and the piano takes the lead with fast runs and thick chords, accompanied loudly by bass, drums, and percussion."
+   },
+   {
+    "start": 438.5,
+    "kind": "solo",
+    "lead": "piano",
+    "pulse": "free",
+    "change": [
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "The bass, drums, and percussion fade out completely, leaving the piano to play alone with wide-ranging arpeggios, chords, and lyrical phrases that gradually become softer and sparser until the end."
+   }
+  ]
+ },
+ "serenity": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "duration": 208.878,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [],
+    "what": "Two tenor saxophones play a slow, rubato melody together in the lead while piano, bass, drums, and percussion provide a dense, loud accompaniment of rolling cymbals, sweeping chords, and bowed or plucked bass notes."
+   },
+   {
+    "start": 49.0,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "One tenor saxophone improvises a dense, loud solo with fast runs and high notes over continuous, swirling accompaniment from piano, bass, drums, and percussion."
+   },
+   {
+    "start": 87.5,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [
+     "lead"
+    ],
+    "what": "The other tenor saxophone takes the lead, starting with melodic phrases at moderate loudness and building into loud, dense, high-register improvisation while piano, bass, drums, and percussion keep up an active, non-metrical accompaniment."
+   },
+   {
+    "start": 127.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "pulse": "free",
+    "change": [
+     "theme",
+     "entry",
+     "loudness",
+     "density"
+    ],
+    "what": "Both tenor saxophones return to play the slow melody together as the loudness and density gradually subside, ending with long sustained notes over soft piano arpeggios, bass, and shimmering cymbals and percussion."
+   }
+  ]
+ }
+}

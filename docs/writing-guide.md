@@ -13,11 +13,14 @@ The legacy texts in `content/` keep the rules of `docs/annotation-guide.md`.
 5. **A critic's sentence is lifted only when it is good.** It is always verbatim, it stands in quotation marks, and the sentence names the speaker. An essay lifts two at most; a featured track and the notes of a track lift one.
 6. **The writer sees only the pack.** Code then checks every name, date and number of the text against the pack. One miss fails the text.
 7. **The featured track gets the most text, and not a flood:** 200 words at most. It is the track with the most independent sources. The essay is about the record: it may say in one sentence why writers single the featured track out, and it does not describe what happens in it. The notes of the featured track are written after its text and do not say it again.
-8. **A note exists for one of two reasons.** A source speaks about that passage, or a measured value there is an outlier in the library. A note that only repeats the lanes is not written. A track has three notes at most, of 60 words at most. Most tracks have fewer. Many have none.
-9. **A hearing model's statement about the sound may enter a note.** Its statement about history or critics may not.
+8. **A note exists for a reason.** Round 1 knew two: a source speaks about that passage, or a measured value there is an outlier in the library. Marco then found that some notes written from the stems were good and should stay (2026-12-15): the line runs between a note that has something to tell and one that has not, not between the literature and the stems. Round 2 tests this rule, and Marco reads it to settle it:
+   - **source:** a claim speaks about that passage. A section map from a hearing model says when, and what is heard there.
+   - **form:** no claim speaks about it, but the form of the track turns there: the first section, or a section where the theme enters or returns, the leader changes, or a steady pulse sets in or dissolves. An instrument that drops out, or a passage that gets louder, turns nothing: no note.
+   - A note that only repeats the lanes is not written. A track has five notes at most in round 2 (three in round 1), of 60 words at most.
+9. **A hearing model's statement about the sound may enter a note.** Its statement about history or critics may not. The model hears the audio with no title, no tune and no player's name; it gets the list of instruments only.
 10. **No teleology.** Charter rule 10 holds: no "led to", no "paved the way", no "finally", unless a quote of the pack says it.
 
-The outlier reason of rule 8 waits for the connection engine (`trane-a91`). Until then a note has the literature reason only.
+The outlier reason waits for the connection engine (`trane-a91`).
 
 ## The source pack
 
@@ -49,6 +52,7 @@ uv run python -m trane.v2.write <pack.json> --out <texts.json> [--model M] [--ef
 - The essay call sees the facts, the record claims (the 140 heaviest) and the track claims of weight 2 or more. A track call sees the facts and the claims of that track. The notes call of the featured track also sees the text of that track.
 - Under each claim stand two quotes at most, from different sources, a liftable one first, with the author, the year, the kind and the stance of the source.
 - The rules above are the system prompt (`write.RULES`). Each kind of text adds its task (`write.KINDS`).
+- **The notes with a section map.** `write_record(..., hearing={track: {"sections": [...]}})` gives the notes call of a track its section map: per section the start, the kind, who leads, the pulse, what changes at its start, and one or two sentences on what is heard. The call then uses the task `write.KINDS["heard"]`. A note carries `t` (a time of the map, a time that a claim prints, or none), `reason` (`source` or `form`) and `where`. Code refuses a time that is in neither the map nor a claim, a `source` note that uses no claim of the track, and a `form` note on a section where nothing turns (`write.turns`, `write.FORM_TURNS`). The times and the words of the map join the pack for the check of that call, so "at 0:26" passes only when the map or a claim holds 0:26. A track with a map and no claim still gets its call. The writer names a player for an instrument only when the facts list one player of it on the track: two tenors stay "one tenor" and "the other".
 - **The batch form.** A bulk run sends the same calls to `POST /api/v1/batches` at half the price (`write.batch_submit`, `batch_get`, `batch_replies`). The requests go inline in one JSON body with the plain model id; the answer comes within 24 hours. The id `openai/gpt-6.3-astra:batch` names the price row only: the chat endpoint refuses it. Proved with one request on 2026-12-15: accepted, done in under 30 minutes, billed 0.00032 USD against 0.00064 for the same call on the chat endpoint. Each result row carries its tokens (`response.body.usage`); the USD stands once, on the batch (`usage.cost`).
 
 ## The text check
@@ -117,8 +121,25 @@ Both readers of the brief read the same passages. Three cheaper or mid-price mod
 - **What the dearer reader buys shows in the notes, not in the essay.** The essays of the two packs say the same things. The round `1-astra` holds the texts of *Out to Lunch!* and *Play Monk* written from Astra's packs, to read beside round 1.
 - By the two records measured (1.05 and 6.38 USD), a reading of the hundred records with Astra costs about 370 USD at the plain price and about 185 in batch. With the cheap reader it costs about 16 USD.
 
+### Round 2: notes with a section map (2026-12-15)
+
+`bench/writing/hear.py` sent each of the 16 tracks once to the hearing reader of `trane-a86` (Gemini 4 Carbon, low reasoning) and kept the section maps in `bench/writing/hearing/`. Round 2 keeps the essays and the featured tracks of round 1 and writes the notes again with the maps.
+
+| Record | Audio | Hearing: tokens in / out | Hearing USD | Notes: tokens in / out | Notes USD | Notes round 2 (round 1, present) | From a source, placed by the map | From the form alone |
+|---|---|---|---|---|---|---|---|---|
+| Meditations | 40.5 min | 71,419 / 2,243 | 0.33 | 12,454 / 1,340 | 0.18 | 20 (9, 39) | 13 | 7 |
+| Out to Lunch! | 42.3 min | 75,562 / 3,089 | 0.36 | 23,265 / 1,902 | 0.31 | 25 (14, 51) | 20 | 5 |
+| Play Monk | 129.3 min | 210,759 / 4,373 | 0.93 | 13,672 / 1,750 | 0.21 | 27 (8, 62) | 10 | 17 |
+
+- **The hearing costs 0.007 to 0.009 USD per minute of audio,** as `trane-a86` measured. It adds 0.33 to 0.93 USD to a record: more than the reading and the writing together on a long record.
+- **All 16 calls passed the check at once.** No note has a time from outside its map or its claims.
+- **The rule selects too little.** The hearing model marks 97 of its 115 sections as a turn of the form, so almost every section may carry a note, and 10 of the 16 tracks reach the limit of five. The limit selects, not the rule. Two notes of "Round Midnight" (16:08 and 18:14) say the same thing about a two-note phrase.
+- **The map says more than the listening bench proved.** `trane-a86` proved the hearing reader on who leads, where the leader changes, and the form. It proved no reader on what the bass does. The maps say "the bass walks" and "a steady pulse", and such words reached notes ("Davis keeps a steady walking beat" on "Hat and Beard"). Nobody checked them.
+- **A long track gets coarse sections.** "Round Midnight" (25 minutes) has 10 sections; its opening is one section of 2:15, so the note cannot say "at 0:05" and "at 0:26" as the legacy note does.
+- **A fact about the tune does not reach a note** when the pack holds none: the passages about Monk's tune name other recordings, and the reader skips them. The tune's own panel (`trane-a93`) is the place for it.
+
 ### Limits found
 
-- **A note has a place in words, not in seconds.** `where` is the source's own term ("Tyner's solo", "the opening"), and a time only when the source prints one. The step that maps a place to a time is not built: it needs the measured sections of `trane-a87`.
+- **Without a section map a note has a place in words, not in seconds** (round 1): `where` is the source's own term ("Tyner's solo", "the opening"), and a time only when the source prints one. The section map of round 2 gives the time. In the pipeline the map comes from the `features` stage (`trane-a87`).
 - **The essay of one pack changes from one writing to the next.** The same pack gave an essay with and without "Ali's first recording with Coltrane" until the rules said to state every first.
 - **The cheap reader finds few moments on a record whose literature sits in books** (2 on *Meditations*): its notes there lean on one source, Liebman's analysis.
