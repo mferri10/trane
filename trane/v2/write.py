@@ -1,0 +1,354 @@
+"""The writer of the new version: the essay, the featured track and the notes of one record, from its pack.
+
+One model call per text. The writer sees the pack (`trane.v2.pack`) and nothing else. Code then checks the text
+(`trane.v2.textcheck`): a failed text gets one more call that names the misses; a second failure is kept and
+reported as failed. The rules of the texts are in `docs/writing-guide.md`.
+
+    essay      what makes the record stand out, LIMITS["essay"] words at most
+    featured   the track with the most independent sources, LIMITS["featured"] words at most
+    notes      per track, only where a source speaks about that passage: MAX_NOTES at most, LIMITS["note"] words each
+
+The model is a setting. The default is WRITER. A bulk run sends the same calls through OpenRouter's batch
+endpoint at half the price (`batch_submit`, `batch_get`): the answer comes within 24 hours.
+
+    uv run python -m trane.v2.write <pack.json> --out <texts.json> [--model M] [--effort E] [--ledger FILE] [--only essay]
+"""
+
+import argparse
+import datetime
+import json
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from trane import sources
+from trane.ask import model
+from trane.v2 import ledger as ledger_mod
+from trane.v2 import textcheck
+
+VERSION = "write-1"
+WRITER = "openai/gpt-6.3-astra"
+LIMITS = {"essay": 500, "featured": 200, "note": 60}
+MAX_NOTES = 3            # notes of one track
+MAX_LIFTS = {"essay": 2, "featured": 1, "notes": 1}
+ESSAY_CLAIMS = 140       # record claims shown to the essay call, heaviest first
+QUOTES_PER_CLAIM = 2
+TIMEOUT = 900
+BATCH_URL = "https://openrouter.ai/api/v1/batches"
+
+RULES = """You write for trane, a listening guide to jazz records. The reader is one curious listener: not a \
+musicologist, not a player.
+
+You get the source pack of one record: the facts of its discography, and claims taken from the stored literature. \
+Each claim has a weight: the number of independent sources that state it. Under a claim stand the words of its \
+sources.
+
+You write from the pack only. No name, date, number, title or judgement enters the text from your memory. Code \
+checks every name, every date and every number of your text against the pack, and rejects the text on one miss.
+
+What matters is what independent sources repeat. A claim of weight 1 is a detail: use it only when it explains a \
+heavier claim, or when the text is about that exact passage of the music.
+
+How to write:
+- Dry, plain prose. Short declarative sentences. One idea per sentence. Past tense for what happened, present tense \
+for what the music does.
+- You may narrate, paraphrase, and connect two facts of the pack. State a judgement as the judgement of the people \
+who made it ("reviewers of the time heard…"), never as your own.
+- No praise. No rhetoric. No rhetorical question, no exclamation, no "not just X but Y", no image or figure of \
+speech, no filler ("indeed", "of course", "arguably", "ultimately"). These words are rejected by code outside a \
+verbatim quote: masterpiece, seminal, landmark, classic, iconic, legendary, groundbreaking, timeless, visionary, \
+genius, journey, tapestry, landscape, testament, boundaries, showcase, resonate, vibrant.
+- No teleology: a record does not "lead to" or "pave the way" for another, and nothing happens "finally", unless a \
+quote of the pack says so.
+- No citation in the text: no "(Porter 1998)", no page, no "according to the sources". Code prints the sources at \
+the foot.
+- A verbatim quote: only from a quote marked LIFT, copied exactly (a whole sentence, or one unbroken part of it), \
+inside “ ” marks, with the speaker named in the sentence in plain words. Lift only where the sentence says it \
+better than a paraphrase can. Never put words of your own inside “ ” marks. A track title stands in “ ” marks too.
+- No opening flourish and no closing summary. Start with the heaviest fact. Stop when the facts stop. A short text \
+from a thin pack is right; padding is wrong.
+- Plain paragraphs. No list, no heading, no bold.
+- Where the sources disagree, say that they disagree."""
+
+KINDS = {
+    "essay": """Write the essay of the record: {limit} words at most.
+
+It says what makes this record stand out: in its sound, in culture, in society or in history. Give the most room to \
+what the most independent sources repeat. Leave out routine facts: a player's earlier sessions, catalogue numbers, \
+who produced it, unless the sources make them matter. A first matters (the first record of a player with this \
+band); a third does not. Do not walk through the tracks one by one: a track enters the essay only when the sources \
+single it out. At most {lifts} verbatim quotes.
+
+Reply with one JSON object: {{"text": "…", "used": ["c1", "c7"]}}. `used` lists the ids of the claims the text draws on.""",
+    "featured": """Write the text of the featured track, “{title}”: {limit} words at most.
+
+It says what the sources say about this one track: how it is built, what happens in it, why writers single it out. \
+The essay of the record already exists and holds the claims listed under "The record" below: do not repeat them. \
+At most {lifts} verbatim quote.
+
+Reply with one JSON object: {{"text": "…", "used": ["c3"]}}. `used` lists the ids of the claims the text draws on.""",
+    "notes": """Write the notes of the track “{title}”: {max_notes} notes at most, {limit} words each at most.
+
+A note belongs to one passage of the track. Write a note only where a claim speaks about a moment of this track, or \
+about something the listener can hear in it and place. No note that only says who plays. No note that repeats the \
+essay. No note for a claim about the track's history, its title or its composer unless it changes what one hears. \
+Most tracks deserve fewer than {max_notes} notes. An empty list is a good answer. At most {lifts} verbatim quote \
+in all.
+
+`where` says where in the track the note belongs, in the words of the source ("the opening", "the bass solo", \
+"at 3:20"). Use "whole track" when the claim is about the whole performance.
+
+Reply with one JSON object: {{"notes": [{{"where": "…", "text": "…", "used": ["c9"]}}]}}.""",
+}
+
+
+# ---------------- what the writer sees ----------------
+
+
+def _claim_lines(c: dict, pack: dict) -> str:
+    scope = "record" if c["about"] == "record" else c["track"] + (f", {c['moment']}" if c.get("moment") else "")
+    head = f"{c['id']} [weight {c['weight']}; {scope}; {c['topic']}; {c['kind']}] {c['text']}"
+    quotes = sorted(c["support"], key=lambda s: not s["lift"])
+    seen, lines = set(), [head]
+    for s in quotes:
+        if s["family"] in seen or len(seen) >= QUOTES_PER_CLAIM:
+            continue
+        seen.add(s["family"])
+        src = pack["sources"][s["source"]]
+        who = src["author"] or src["short"]
+        if s.get("speaker") and s["speaker"] not in who:
+            who = f"{s['speaker']}, in {who}"
+        tag = "LIFT " if s["lift"] else ""
+        lines.append(f"    {tag}{who}, {src['year'] or 'n.d.'} ({src['kind']}, {src['stance']}): “{s['quote']}”")
+    return "\n".join(lines)
+
+
+def _facts_block(pack: dict) -> str:
+    f = pack["facts"]
+    lines = [f"Record: {f['title']}, by {f['artist']}", f"Recorded: {f['recorded']}", f"Label: {f['label']}", "Tracks:"]
+    lines += [f"  {t['position'] if 'position' in t else i}. “{t['title']}” [{t['slug']}], {t['minutes']} min" for i, t in enumerate(f["tracks"], 1)]
+    lines.append("Players:")
+    for p in f["players"]:
+        on = f" (on: {', '.join(p['tracks'])})" if p["tracks"] else ""
+        lines.append(f"  {p['name']}: {'; '.join(p['roles'])}{on}")
+    return "\n".join(lines)
+
+
+def view(pack: dict, kind: str, track: str | None = None) -> str:
+    """The part of the pack that one call sees, as text."""
+    claims = pack["claims"]
+    if kind == "essay":
+        record = [c for c in claims if c["about"] == "record"][:ESSAY_CLAIMS]
+        tracks = [c for c in claims if c["about"] != "record" and c["weight"] >= 2]
+        body = "Claims about the record, heaviest first:\n\n" + "\n".join(_claim_lines(c, pack) for c in record)
+        if tracks:
+            body += "\n\nClaims about single tracks that two or more independent sources state:\n\n" + "\n".join(_claim_lines(c, pack) for c in tracks)
+    else:
+        mine = [c for c in claims if c["track"] == track]
+        body = "Claims about this track:\n\n" + ("\n".join(_claim_lines(c, pack) for c in mine) or "(none)")
+        if kind == "featured":
+            top = [c for c in claims if c["about"] == "record" and c["weight"] >= 2][:12]
+            body += "\n\nThe record (already in the essay; do not repeat):\n\n" + "\n".join(f"{c['id']} {c['text']}" for c in top)
+    return _facts_block(pack) + "\n\n" + body
+
+
+def messages(pack: dict, kind: str, track: str | None = None, limits: dict | None = None, max_notes: int = MAX_NOTES) -> list:
+    limits = limits or LIMITS
+    title = next((t["title"] for t in pack["facts"]["tracks"] if t["slug"] == track), "")
+    task = KINDS[kind].format(limit=limits["note" if kind == "notes" else kind], lifts=MAX_LIFTS[kind], title=title, max_notes=max_notes)
+    return [{"role": "system", "content": RULES}, {"role": "user", "content": view(pack, kind, track) + "\n\n" + task}]
+
+
+# ---------------- one text ----------------
+
+
+def foot(pack: dict, used: list, lifts: list) -> list:
+    """The sources a text draws on: those of the claims it used and of the words it lifted, as author and year."""
+    by_id = {c["id"]: c for c in pack["claims"]}
+    ids = []
+    for cid in used:
+        for sid in by_id.get(cid, {}).get("sources", []):
+            if sid not in ids:
+                ids.append(sid)
+    for l in lifts:
+        if l["source"] not in ids:
+            ids.append(l["source"])
+    out = [{"id": sid, "short": pack["sources"][sid]["short"], "cite": pack["sources"][sid]["cite"], "url": pack["sources"][sid]["url"]}
+           for sid in ids if sid in pack["sources"]]
+    return sorted(out, key=lambda s: s["short"])
+
+
+def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes: int) -> tuple:
+    """(items, problems): the texts of one reply with their checks. A notes reply holds several texts."""
+    ids = {c["id"] for c in pack["claims"]}
+    raw = reply.get("notes") if kind == "notes" else [reply]
+    items, problems = [], []
+    for n, r in enumerate(raw if isinstance(raw, list) else []):
+        if not isinstance(r, dict):
+            continue
+        text = str(r.get("text") or "").strip()
+        used = [u for u in r.get("used") or [] if u in ids]
+        res = textcheck.check(text, pack, limits["note" if kind == "notes" else kind], corpus)
+        lifts_allowed = MAX_LIFTS[kind]
+        if kind != "notes" and len(res["lifts"]) > lifts_allowed:
+            res["problems"].append({"kind": "quote", "what": f"{len(res['lifts'])} verbatim quotes; the most is {lifts_allowed}", "where": ""})
+            res["ok"] = False
+        item = {"text": text, "words": res["words"], "used": used, "lifts": res["lifts"], "foot": foot(pack, used, res["lifts"]),
+                "ok": res["ok"], "problems": res["problems"]}
+        if kind == "notes":
+            item["where"] = str(r.get("where") or "").strip()
+            for p in res["problems"]:
+                problems.append(p | {"what": f"note {n + 1}: {p['what']}"})
+        else:
+            problems += res["problems"]
+        items.append(item)
+    if kind == "notes" and len(items) > max_notes:
+        problems.append({"kind": "limit", "what": f"{len(items)} notes; the most is {max_notes}", "where": ""})
+    if kind != "notes" and not items:
+        problems.append({"kind": "limit", "what": "no text in the reply", "where": ""})
+    return items, problems
+
+
+def write_one(pack: dict, kind: str, track: str | None = None, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None,
+              limits: dict | None = None, max_notes: int = MAX_NOTES, chat=None, corpus=None, mark: dict | None = None) -> dict:
+    """One text (or the notes of one track): the call, the check, and one more call when the check fails.
+
+    `mark` adds fields to the ledger lines of these calls (a bench round, a job id).
+    """
+    limits = limits or LIMITS
+    corpus = corpus or textcheck.pack_corpus(pack)
+    msgs = messages(pack, kind, track, limits, max_notes)
+    attempts, items, problems = [], [], []
+    for attempt in (1, 2):
+        reply = ledger_mod.call(writer, msgs, ledger=ledger, what=kind, record=pack["record"], effort=effort, timeout=TIMEOUT,
+                                chat=chat, track=track or "", attempt=attempt, **(mark or {}))
+        items, problems = _checked(pack, corpus, kind, reply, limits, max_notes)
+        attempts.append({"attempt": attempt, "problems": problems, "reply": reply})
+        if not problems:
+            break
+        msgs = msgs + [
+            {"role": "assistant", "content": json.dumps(reply, ensure_ascii=False)},
+            {"role": "user", "content": "Code rejected this text. Each line names one miss:\n" + textcheck.tell(problems) +
+             "\n\nWrite it again in the same JSON shape. A name or a number that the pack does not hold must go: remove the "
+             "sentence or say it with what the pack holds. Words in “ ” marks must be an exact copy from a quote of the pack. "
+             "Keep what was right."},
+        ]
+    out = {"kind": kind, "track": track, "ok": not problems, "attempts": len(attempts), "first_problems": attempts[0]["problems"]}
+    if kind == "notes":
+        # A note that still fails is not shown as a note. It stays on the record as failed.
+        out["notes"] = [i for i in items if i["ok"]][:max_notes]
+        out["failed"] = [i for i in items if not i["ok"]]
+        out["ok"] = not out["failed"]
+    else:
+        out |= items[0] if items else {"text": "", "words": 0, "used": [], "lifts": [], "foot": [], "problems": problems}
+        out["ok"] = not problems
+    return out
+
+
+def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None, limits: dict | None = None,
+                 max_notes: int = MAX_NOTES, only: list | None = None, chat=None, log=print, mark: dict | None = None) -> dict:
+    """Every text of one record. Tracks with no claim get no call and no note."""
+    import concurrent.futures
+
+    corpus = textcheck.pack_corpus(pack)
+    jobs = [("essay", None)]
+    if pack.get("featured"):
+        jobs.append(("featured", pack["featured"]))
+    with_claims = {c["track"] for c in pack["claims"] if c["track"]}
+    jobs += [("notes", t["slug"]) for t in pack["facts"]["tracks"] if t["slug"] in with_claims]
+    if only:
+        jobs = [j for j in jobs if j[0] in only]
+
+    def one(job):
+        return write_one(pack, job[0], job[1], writer=writer, effort=effort, ledger=ledger, limits=limits, max_notes=max_notes,
+                         chat=chat, corpus=corpus, mark=mark)
+
+    done = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(one, j): j for j in jobs}
+        for fut in concurrent.futures.as_completed(futures):
+            job = futures[fut]
+            try:
+                done[job] = fut.result()
+            except (model.ModelError, ledger_mod.ReplyError) as e:
+                done[job] = {"kind": job[0], "track": job[1], "ok": False, "error": str(e)[:300], "attempts": 0}
+            r = done[job]
+            log(f"  {job[0]:8} {job[1] or '':44} {'ok' if r['ok'] else 'FAILED'} after {r['attempts']} call(s)"
+                + (f", {len(r.get('notes', []))} notes" if job[0] == "notes" else f", {r.get('words', 0)} words"))
+    return {
+        "version": VERSION, "record": pack["record"], "writer": writer, "effort": effort, "pack_version": pack["version"],
+        "reader": pack["reader"], "limits": limits or LIMITS, "max_notes": max_notes,
+        "written_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "essay": done.get(("essay", None)),
+        "featured": done.get(("featured", pack.get("featured"))),
+        "notes": {j[1]: done[j] for j in jobs if j[0] == "notes"},
+    }
+
+
+# ---------------- the batch form ----------------
+
+
+def _api(url: str, body: dict | None = None, method: str | None = None) -> dict:
+    req = urllib.request.Request(
+        url, data=json.dumps(body).encode() if body is not None else None, method=method,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {sources.env('OPENROUTER_API_KEY')}", "X-Title": "trane write"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise model.ModelError(f"OpenRouter {e.code}: {e.read()[:400].decode('utf-8', 'replace')}") from e
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise model.ModelError(f"OpenRouter unreachable: {e}") from e
+
+
+def batch_submit(requests: list, writer: str = WRITER, effort: str = "low") -> dict:
+    """Send many calls as one batch at half the price. `requests` is [(custom_id, messages)]. Returns the batch object.
+
+    The model id is the plain one: the batch endpoint picks the batch form. `requests` must be the last key of the body.
+    """
+    body = {"endpoint": "/v1/chat/completions", "model": writer, "completion_window": "24h", "requests": [
+        {"custom_id": cid, "body": {"model": writer, "messages": msgs, "reasoning": {"effort": effort},
+                                    "response_format": {"type": "json_object"}, "usage": {"include": True}}}
+        for cid, msgs in requests]}
+    return _api(BATCH_URL, body)
+
+
+def batch_get(batch_id: str) -> dict:
+    """The batch object. Its `status` ends as completed, failed, expired or cancelled; `results` then holds one row per call."""
+    return _api(f"{BATCH_URL}/{batch_id}")
+
+
+def batch_replies(batch: dict) -> dict:
+    """custom_id -> the parsed JSON reply, or an error string, for a finished batch."""
+    out = {}
+    for row in batch.get("results") or []:
+        body = (row.get("response") or {}).get("body") or {}
+        try:
+            out[row["custom_id"]] = ledger_mod.parse_json(body["choices"][0]["message"]["content"])
+        except (KeyError, IndexError, TypeError, ledger_mod.ReplyError) as e:
+            out[row["custom_id"]] = {"error": str(row.get("error") or e)[:300]}
+    return out
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("pack", type=Path)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--model", default=WRITER)
+    ap.add_argument("--effort", default="low")
+    ap.add_argument("--ledger", type=Path)
+    ap.add_argument("--only", nargs="*", choices=list(KINDS))
+    args = ap.parse_args(argv)
+    pack = json.loads(args.pack.read_text())
+    texts = write_record(pack, writer=args.model, effort=args.effort, ledger=args.ledger, only=args.only)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(texts, ensure_ascii=False, indent=1) + "\n")
+    bad = [k for k in ("essay", "featured") if texts.get(k) and not texts[k]["ok"]] + [t for t, n in texts["notes"].items() if not n["ok"]]
+    if bad:
+        print("failed the check:", ", ".join(bad))
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

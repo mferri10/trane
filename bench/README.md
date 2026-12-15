@@ -123,3 +123,28 @@ cd bench && uv run python listen_score.py
   solos are not scored (`downbeat_uncertain`).
 - Sections: WJazzD solo spans first, then JAAH parts, then JSD segments. Where JAAH and JSD name a
   different leader outside the WJazzD solos, the span is `disputed` and not scored.
+
+## The writing bench
+
+`bench/writing/` tests the writing of the new version on three records with heavy, medium and thin stored literature (`records.yaml`). Marco is the judge: he reads the new texts beside the present ones. The rules are in `docs/writing-guide.md`. Run from the repo root, with the main environment (no bench environment is needed):
+
+```
+uv run python bench/writing/run.py pack [--reader flash|astra] [--record ID] [--again]   # the source packs
+uv run python bench/writing/run.py compare                                              # the two readers, in numbers
+uv run python bench/writing/run.py write --round N [--effort low] [--essay 500] [--featured 200] [--note 60] [--max-notes 3]
+uv run python bench/writing/run.py pages --round N                                      # the reading pages
+uv run python bench/writing/run.py cost                                                 # the ledger
+```
+
+| Path | Role |
+|---|---|
+| `writing/records.yaml` | The three records |
+| `writing/run.py` | The runner and the reading page |
+| `writing/packs/<record>.<reader>.json` | The source packs (committed) |
+| `writing/rounds/<N>/<record>.json` | The texts of a round, with the result of the check of each |
+| `writing/rounds/<N>/rules.md` | The prompts and the limits that wrote the round |
+| `writing/ledger.jsonl` | One line per model call: tokens in, tokens out, reasoning tokens, USD |
+
+A reader is the model that extracts the claims of a pack: `flash` (`deepseek/deepseek-v4.1-flash`) or `astra` (`openai/gpt-6.3-astra`). Both read the same passages. The verified claims of each reading stay in `data/bench/writing/reads/` (ignored by git), so a pack can be grouped again with no new reading. The reading pages are generated into `data/bench/writing/pages/round-<N>/` (ignored by git): one page per record, the new texts on the left and the present texts on the right, and the cost of the record on top.
+
+No call starts once the ledger holds `CAP_USD` (15 USD, the budget of trane-a92).

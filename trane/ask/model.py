@@ -24,17 +24,17 @@ class ModelError(RuntimeError):
 RETRY_CODES = (502, 503, 504)
 
 
-def _post(body: dict) -> dict:
+def _post(body: dict, timeout: float = TIMEOUT) -> dict:
     """POST once; a provider 502, 503 or 504 gets one retry (the eval saw Google time out now and then)."""
     try:
-        return _post_once(body)
+        return _post_once(body, timeout)
     except ModelError as e:
         if getattr(e, "code", None) in RETRY_CODES:
-            return _post_once(body)
+            return _post_once(body, timeout)
         raise
 
 
-def _post_once(body: dict) -> dict:
+def _post_once(body: dict, timeout: float = TIMEOUT) -> dict:
     req = urllib.request.Request(
         URL,
         data=json.dumps(body).encode(),
@@ -45,7 +45,7 @@ def _post_once(body: dict) -> dict:
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         err = ModelError(f"OpenRouter {e.code}: {e.read()[:300].decode('utf-8', 'replace')}")
@@ -77,18 +77,31 @@ def cost(model: str, usage: dict) -> float:
     return usage.get("prompt_tokens", 0) * p[0] + usage.get("completion_tokens", 0) * p[1]
 
 
-def chat(model: str, messages: list, tools: list | None = None, tool_choice: str = "auto", effort: str = "low") -> dict:
+def chat(model: str, messages: list, tools: list | None = None, tool_choice: str = "auto", effort: str = "low",
+         timeout: float = TIMEOUT, json_reply: bool = False) -> dict:
     """One call. Returns {message, finish, usage, cost}. `message` is the assistant message as sent back.
 
     No output cap (standing rule 34): the call gets everything the model allows. Low effort keeps the thinking short.
+    `timeout` is the wait in seconds: Ask keeps 45; a long text or a long reading needs more. `json_reply` asks
+    for one JSON object as the reply.
     """
     body = {"model": model, "messages": messages, "temperature": 0.2, "usage": {"include": True},
             "reasoning": {"effort": effort}}
     if tools:
         body |= {"tools": tools, "tool_choice": tool_choice}
-    r = _post(body)
+    if json_reply:
+        body["response_format"] = {"type": "json_object"}
+    r = _post(body, timeout)
     if "choices" not in r or not r["choices"]:
         raise ModelError(f"OpenRouter returned no choice: {json.dumps(r)[:300]}")
     choice = r["choices"][0]
     usage = r.get("usage") or {}
     return {"message": choice["message"], "finish": choice.get("finish_reason"), "usage": usage, "cost": cost(model, usage)}
+
+
+def tokens(usage: dict) -> dict:
+    """The token counts of one call: in, out, and the hidden reasoning inside out (billed as output)."""
+    details = usage.get("completion_tokens_details") or {}
+    cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
+    return {"in": usage.get("prompt_tokens", 0), "out": usage.get("completion_tokens", 0),
+            "reasoning": details.get("reasoning_tokens") or 0, "cached": cached}

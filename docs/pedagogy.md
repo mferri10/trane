@@ -90,3 +90,17 @@ The listener is one person: not a musicologist, not a player. The app teaches th
 - The listener marks what they listened to, with their own tap. The app never marks anything on its own.
 - The completion % counts only those marks (Marco asked for it, trane-a76). It is a place in the material, not a score: nothing rewards it, nothing ranks listeners by it.
 - Nothing from the "learning solutions" school: no engagement metrics, no nudges, no notifications.
+
+## The texts of the new version
+
+The new version (`trane/v2/`) writes its texts by a job, with no session present (trane-a92). Marco found the legacy texts a collage: each sentence carried its own citation, and no section flowed. The new texts obey this charter with one rule replaced.
+
+- **Rule 7 changes for a claim about history.** A legacy text gives each such claim a citation the listener can check. A new text gives none inside the sentence. In its place: the writer sees only a pack of claims taken from the stored literature, each with a verbatim quote that code found in its source. Code then checks every name, date and number of the text against that pack, and one miss fails the text. The sources stand at the foot of the text. The listener still checks: the foot names where to read.
+- **The other half of rule 7 holds.** An unverifiable claim is cut: here, by code.
+- **What a text says is decided by a count.** What independent sources repeat gets the room. A fact that one source states once is a detail.
+- **The language is dry.** No praise, no rhetoric, no figure of speech. A judgement is the judgement of the people who made it. A critic's sentence is lifted only when it is good, and always verbatim.
+- **A note exists for a reason.** A source speaks about that passage, or a measured value there is an outlier in the library. A note that only describes the stems is not written.
+- **Rule 10 holds, and code checks it.** No "led to", no "paved the way", no "finally", unless a quote of the pack says it.
+- **Rule 8 holds.** More in-app prose is not more learning: the essay has 500 words at most.
+
+The rules in full, the tools and the measured cost: `docs/writing-guide.md`. The legacy texts keep rule 7 as written.

@@ -1,0 +1,6 @@
+# The three records of the writing bench (trane-a92). Marco picked them on the pre-brief, 2026-12-15.
+# `literature` says how much stored literature a record has: the bench must hold for a thin record too.
+records:
+  - {id: meditations, title: "Meditations", literature: "heavy: 27 linked sources, 12 of them books"}
+  - {id: out-to-lunch, title: "Out to Lunch!", literature: "medium: 16 linked sources, mostly short texts"}
+  - {id: ahmed-play-monk, title: "Play Monk", literature: "thin: 9 reviews and interviews, no book"}
