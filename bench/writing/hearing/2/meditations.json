@@ -1,0 +1,289 @@
+{
+ "the-father-and-the-son-and-the-holy-ghost": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 770.655,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "band",
+    "change": [],
+    "what": "Two tenor saxophones play a fast, loud, repeated figure in their high register while the piano plays loud chords."
+   },
+   {
+    "start": 48.0,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "theme"
+    ],
+    "what": "Two tenor saxophones play a slow, loud melody in long notes together while the piano plays dense chords."
+   },
+   {
+    "start": 115.0,
+    "kind": "interlude",
+    "lead": "band",
+    "change": [
+     "density"
+    ],
+    "what": "Two tenor saxophones return to the fast, loud, repeated high-register figure while the piano plays loud chords."
+   },
+   {
+    "start": 128.0,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "One tenor saxophone improvises loud, fast phrases across all registers with frequent high notes, while the other tenor saxophone drops out and the piano plays loud, dense chords."
+   },
+   {
+    "start": 395.0,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "change": [
+     "lead"
+    ],
+    "what": "A second tenor saxophone takes the lead with loud, high-pitched cries, multiphonics, and rapid bursts, while the piano plays fast, dense clusters."
+   },
+   {
+    "start": 625.0,
+    "kind": "interlude",
+    "lead": "band",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The other tenor saxophone re-enters and both tenor saxophones play the fast, loud, repeated high-register figure together with loud piano chords."
+   },
+   {
+    "start": 652.0,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "theme"
+    ],
+    "what": "Two tenor saxophones play the slow, loud melody in long notes together while the piano plays loud chords."
+   },
+   {
+    "start": 681.0,
+    "kind": "ending",
+    "lead": "band",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "Two tenor saxophones return to the fast, repeated high-register figure with the piano, starting loud and gradually becoming softer and sparser until the end."
+   }
+  ]
+ },
+ "compassion": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 409.118,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "change": [],
+    "what": "Two tenor saxophones play a loud, sweeping melody together, moving from middle-register phrases up to high, sustained notes and back down. The piano plays dense, loud chords underneath them."
+   },
+   {
+    "start": 51.5,
+    "kind": "solo",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The tenor saxophones drop out and the piano takes the lead with fast, cascading runs in the high register and sharp, loud chordal stabs. Later in the solo, the piano alternates between heavy, repeated block chords and rapid single-note lines across the keyboard."
+   },
+   {
+    "start": 265.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "Both tenor saxophones re-enter loudly to restate the broad, lyrical melody, climbing into the high register with sustained, intense tones while the piano plays thick chords."
+   },
+   {
+    "start": 324.0,
+    "kind": "ending",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "exit",
+     "loudness"
+    ],
+    "what": "The saxophones drop out and the piano plays a repetitive, rhythmic chordal figure that gradually softens and thins out into sparse single notes. At the very end, the piano plays a sudden loud, sweeping glissando and holds low, resonant chords as the sound fades."
+   }
+  ]
+ },
+ "love": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 489.01,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "bass",
+    "change": [],
+    "what": "The bass plays alone, alternating plucked single-note phrases in the middle and high registers with low rolled double stops. No horns or piano sound."
+   },
+   {
+    "start": 144.2,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "A tenor saxophone enters in the middle register and states a slow, quiet melody in medium-length notes, rising toward the end. The piano enters softly near 180 seconds with sparse chords and high arpeggios."
+   },
+   {
+    "start": 184.5,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The tenor saxophone improvises over an increasingly dense accompaniment, moving from medium-register phrases to fast runs and loud, high-register cries. The piano plays full, rolling chords and rapid runs underneath."
+   },
+   {
+    "start": 412.5,
+    "kind": "ending",
+    "lead": "tenor saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The music drops in loudness as the tenor saxophone repeats a slow, descending phrase over soft piano arpeggios, then builds back into loud, sustained high wails and fast runs while the piano plays dense, repeated high chords."
+   }
+  ]
+ },
+ "consequences": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 552.172,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "change": [],
+    "what": "One tenor saxophone improvises loud, fast phrases across its middle and high registers, rising into high shrieks around forty seconds while the piano plays loud, fast chords and runs."
+   },
+   {
+    "start": 100.5,
+    "kind": "collective",
+    "lead": "band",
+    "change": [
+     "lead",
+     "entry",
+     "density"
+    ],
+    "what": "A second tenor saxophone enters and both saxophones improvise together at high volume with fast runs, long high cries, and rough low notes while the piano plays dense chords underneath."
+   },
+   {
+    "start": 274.5,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "change": [
+     "lead",
+     "exit",
+     "density"
+    ],
+    "what": "One tenor saxophone drops out and the remaining tenor saxophone leads with fast, rough phrases in the middle and low registers, interspersed with high cries, over loud piano chords."
+   },
+   {
+    "start": 321.5,
+    "kind": "solo",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "exit",
+     "density"
+    ],
+    "what": "The tenor saxophone drops out and the piano takes the lead with fast, continuous runs and loud block chords across the keyboard, accompanied by light high percussion."
+   },
+   {
+    "start": 442.0,
+    "kind": "solo",
+    "lead": "piano",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The other instruments drop out, leaving the piano alone to play slower, softer chords and melodic lines that swell into fast, sweeping arpeggios before settling into quiet, sustained chords at the end."
+   }
+  ]
+ },
+ "serenity": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 208.878,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "change": [],
+    "what": "One tenor saxophone states a slow melody of held notes punctuated by fast trills and short runs, while the piano plays arpeggios and chords underneath."
+   },
+   {
+    "start": 48.0,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The second tenor saxophone enters and improvises in the middle and low registers with short, gruff phrases, rising once to a loud high cry while the piano plays active chords and runs."
+   },
+   {
+    "start": 88.2,
+    "kind": "solo",
+    "lead": "tenor saxophone",
+    "change": [
+     "lead"
+    ],
+    "what": "A tenor saxophone improvises, starting with medium-paced phrases in the middle register and building to fast, loud runs and sustained high notes while the piano plays dense chords and runs."
+   },
+   {
+    "start": 127.0,
+    "kind": "theme",
+    "lead": "tenor saxophone",
+    "change": [
+     "theme",
+     "entry"
+    ],
+    "what": "A tenor saxophone returns to the slow melody of long notes and fast trills, joined at moments by the second tenor saxophone on brief low phrases, while the piano plays sweeping arpeggios."
+   },
+   {
+    "start": 161.0,
+    "kind": "ending",
+    "lead": "band",
+    "change": [
+     "lead",
+     "loudness",
+     "density"
+    ],
+    "what": "The piano plays continuous high, shimmering arpeggios while a tenor saxophone enters near the end with a long, rising line that holds a soft, high note until the sound fades out."
+   }
+  ]
+ }
+}

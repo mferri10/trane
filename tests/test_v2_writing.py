@@ -182,7 +182,8 @@ def test_style_and_citations_fail():
 
 def test_style_words_in_their_plain_sense_pass():
     assert problems("Drummer plays in short bursts. Little changes after that. The cymbal resonates.") == []
-    assert [w for _, w in problems("In short, Tester plays alone.")] == ["filler: “In short,”"]
+    assert problems("The melody moves in short, sharp phrases.") == []
+    assert [w for _, w in problems("Drummer stops. In short, Tester plays alone.")] == ["summing: “In short,”"]
 
 
 def test_the_word_limit_and_a_title_with_a_mark():

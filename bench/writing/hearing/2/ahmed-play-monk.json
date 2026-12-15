@@ -120,5 +120,720 @@
     "what": "The piano drops out and the music becomes sparse and quieter as the alto saxophone plays fragmented, short phrases over bowed double bass. At twenty-four minutes and fifteen seconds, the alto saxophone stops, leaving soft bowed double bass and quiet percussion to fade out."
    }
   ]
+ },
+ "bye-ya-epistrophy": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 1244.091,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "piano",
+    "change": [],
+    "what": "The piano leads with loud, syncopated block chords in the middle register. No horn plays."
+   },
+   {
+    "start": 21.8,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "The alto saxophone enters and plays the theme with short, punchy phrases in the middle register. The piano accompanies with rhythmic chords."
+   },
+   {
+    "start": 42.1,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [],
+    "what": "The alto saxophone improvises with repetitive short motifs and fast runs in the middle and high registers, while the piano plays punchy chords."
+   },
+   {
+    "start": 225.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone drops into its low register, playing loud, rough, repeated figures and long held notes, then climbs into piercing high notes. The piano plays dense, loud chords behind it."
+   },
+   {
+    "start": 623.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone plays a persistent, short two-note figure in its low register, answered by sharp chords on the piano. Near the end of the span, the saxophone rises briefly for a few short phrases."
+   },
+   {
+    "start": 679.0,
+    "kind": "solo",
+    "lead": "double bass",
+    "change": [
+     "lead",
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone and piano drop out, leaving the double bass to lead with soft, plucked notes in its low and middle registers."
+   },
+   {
+    "start": 695.0,
+    "kind": "solo",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The piano enters to lead with repeated mid-register chords, while the alto saxophone stays silent."
+   },
+   {
+    "start": 717.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The alto saxophone re-enters softly with short, detached phrases, gradually building in loudness and speed into low honks and fast runs. The piano accompanies with sparse chords that grow denser."
+   },
+   {
+    "start": 885.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The music grows much softer and sparser as the alto saxophone plays quiet, short phrases with wide pauses, accompanied lightly by the piano, before both instruments fade out."
+   },
+   {
+    "start": 930.0,
+    "kind": "interlude",
+    "lead": "double bass",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The double bass plays a quiet, steady plucked figure alone, and soon the piano joins with soft, sparse high notes while the alto saxophone remains out."
+   },
+   {
+    "start": 965.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "entry",
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone enters with fast, angular phrases in the middle and high registers, accompanied by active chords and runs on the piano. Later in the section, the saxophone plays loud, sustained low notes and short repeated motifs."
+   },
+   {
+    "start": 1051.0,
+    "kind": "solo",
+    "lead": "double bass",
+    "change": [
+     "lead",
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone and piano drop out, and the double bass leads with plucked melodic lines and rapid figures."
+   },
+   {
+    "start": 1085.0,
+    "kind": "solo",
+    "lead": "drums",
+    "change": [
+     "lead",
+     "loudness"
+    ],
+    "what": "The drums take the lead with loud, fast rolls and cymbal crashes while the piano and alto saxophone remain silent."
+   },
+   {
+    "start": 1106.0,
+    "kind": "interlude",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The piano enters and plays a repetitive, dark figure in its low and middle registers, with no alto saxophone."
+   },
+   {
+    "start": 1143.0,
+    "kind": "ending",
+    "lead": "band",
+    "change": [
+     "lead",
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "The piano drops out, leaving the double bass and drums to play quiet, sustained textures that slowly fade to silence."
+   }
+  ]
+ },
+ "epistrophy": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 455.595,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "piano",
+    "change": [],
+    "what": "The piano plays a fast, continuous stream of notes in its low and middle registers, while the alto saxophone is silent."
+   },
+   {
+    "start": 21.8,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "The alto saxophone enters with short, jagged phrases in its middle register over the piano's continuous fast figures."
+   },
+   {
+    "start": 100.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone improvises loudly with fast runs, repeated figures, and high-register cries while the piano plays dense chords and rapid runs underneath."
+   },
+   {
+    "start": 394.5,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "change": [
+     "theme",
+     "density",
+     "loudness"
+    ],
+    "what": "The loudness and density drop suddenly as the alto saxophone plays sparse, quiet phrases in its middle register over soft chords from the piano."
+   },
+   {
+    "start": 416.8,
+    "kind": "ending",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The alto saxophone drops out and the piano repeats a soft two-chord figure until it too stops, leaving the double bass to play a few quiet, isolated low notes to the end."
+   }
+  ]
+ },
+ "evidence": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 1770.531,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "piano",
+    "change": [],
+    "what": "The piano plays a fast, repeated single-note figure in the middle register."
+   },
+   {
+    "start": 23.2,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "The alto saxophone enters with short, sharp melodic phrases while the piano continues its repeated figure."
+   },
+   {
+    "start": 69.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone improvises loudly with fast, jagged phrases, repeated low notes, and long, rough tones. The piano plays dense, loud chords and repeated rhythmic figures."
+   },
+   {
+    "start": 302.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone plays very loud, low, raspy sustained notes and repeated rhythmic blasts while the piano plays fast, dense clusters across the keyboard."
+   },
+   {
+    "start": 476.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone plays fast, staccato repeated notes and short melodic fragments while the piano plays rapid, dense runs."
+   },
+   {
+    "start": 569.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone plays rapid, continuous staccato repetitions on single pitches, shifting between registers, while the piano plays a insistent repeated chordal figure."
+   },
+   {
+    "start": 702.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone plays spaced, short, sharp blasts and sustained rough notes, punctuated by loud piano chords that mirror its rhythm."
+   },
+   {
+    "start": 880.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "The alto saxophone holds long, loud, raspy notes in the lower and middle registers while the piano plays heavy, repeated chords."
+   },
+   {
+    "start": 973.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone plays fast, repeated staccato notes in the high register and rapid runs, accompanied by dense piano chords."
+   },
+   {
+    "start": 1080.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "The alto saxophone plays very high, loud, piercing cries, glissandos, and sustained screams while the piano plays dense, loud clusters and tremolos."
+   },
+   {
+    "start": 1310.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone shifts to short, rhythmic high phrases and descending figures, then moves to lower, raspy rhythmic phrases as the piano plays spaced chords."
+   },
+   {
+    "start": 1465.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone repeats short, insistent two-note and single-note figures in the middle and high registers over a steady, repeated piano chordal pattern."
+   },
+   {
+    "start": 1585.0,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "change": [
+     "theme",
+     "density"
+    ],
+    "what": "The alto saxophone returns to the short, angular phrases of the theme and brief improvised fragments while the piano plays sparse chords and echoes the melody."
+   },
+   {
+    "start": 1700.0,
+    "kind": "ending",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone plays long, low, raspy sustained tones and slow descending figures, ending with soft, breathy low flutters while the piano plays sparse, quiet chords before stopping."
+   }
+  ]
+ },
+ "friday-thirteenth": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 1559.715,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "double bass",
+    "change": [],
+    "what": "The double bass plays a low, slow bowed descending line while the piano plays descending chords softly."
+   },
+   {
+    "start": 7.6,
+    "kind": "intro",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "density"
+    ],
+    "what": "The piano leads with a repeated descending chord pattern at medium loudness, without the alto saxophone."
+   },
+   {
+    "start": 88.2,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "theme",
+     "entry",
+     "loudness"
+    ],
+    "what": "The alto saxophone enters loudly with short, detached phrases over the piano's repeated descending chords, then shifts to longer repeated notes."
+   },
+   {
+    "start": 152.0,
+    "kind": "interlude",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "exit",
+     "loudness"
+    ],
+    "what": "The alto saxophone drops out and the piano continues its descending chord pattern at medium loudness."
+   },
+   {
+    "start": 197.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "entry",
+     "loudness"
+    ],
+    "what": "The alto saxophone enters with short, percussive low notes and fast phrases while the piano accompanies with rhythmic chords."
+   },
+   {
+    "start": 261.5,
+    "kind": "solo",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "density"
+    ],
+    "what": "The piano plays loud, percussive repeated chords and descending patterns while the alto saxophone plays very short, soft, clipped notes."
+   },
+   {
+    "start": 388.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "loudness"
+    ],
+    "what": "The alto saxophone takes the lead with louder, fast low phrases and rough multiphonic sounds over piano chords."
+   },
+   {
+    "start": 456.0,
+    "kind": "interlude",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The alto saxophone drops out and the piano plays loud, insistent repeated chords."
+   },
+   {
+    "start": 484.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The alto saxophone re-enters with low, harsh sustained notes and short bursts while the piano plays sparse chords and single-note patterns."
+   },
+   {
+    "start": 544.0,
+    "kind": "collective",
+    "lead": "band",
+    "change": [
+     "lead",
+     "density"
+    ],
+    "what": "The piano plays fast, dense chordal runs in the middle register while the alto saxophone interjects short, clipped phrases."
+   },
+   {
+    "start": 608.0,
+    "kind": "collective",
+    "lead": "band",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone repeats a short low figure and then high squeaks against dense, rhythmic piano chords."
+   },
+   {
+    "start": 692.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead"
+    ],
+    "what": "The alto saxophone leads with fast, fragmented runs in the low and middle registers, accompanied by percussive piano chords."
+   },
+   {
+    "start": 838.5,
+    "kind": "collective",
+    "lead": "band",
+    "change": [
+     "lead",
+     "density",
+     "loudness"
+    ],
+    "what": "The piano plays loud, fast chromatic chord clusters up and down the keyboard while the alto saxophone plays short, sharp notes."
+   },
+   {
+    "start": 904.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "density",
+     "loudness"
+    ],
+    "what": "The loudness drops as the alto saxophone plays sparse, quiet low notes over repeated piano chords, gradually building in speed and volume."
+   },
+   {
+    "start": 977.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "loudness",
+     "density"
+    ],
+    "what": "The alto saxophone plays loud, rough low notes, harsh sustained tones, and insistent high cries over dense piano chords."
+   },
+   {
+    "start": 1068.5,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone plays fast, tumbling low-register lines that climb into high, loud sustained screams while the piano plays dense chords and fast runs."
+   },
+   {
+    "start": 1144.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "loudness"
+    ],
+    "what": "The alto saxophone holds long, loud, piercing multiphonic screams over crashing piano chords and fast runs."
+   },
+   {
+    "start": 1208.0,
+    "kind": "collective",
+    "lead": "band",
+    "change": [
+     "lead",
+     "density"
+    ],
+    "what": "The alto saxophone plays fast, jagged phrases across its range while the piano plays equally dense, rapid runs and loud chords."
+   },
+   {
+    "start": 1283.0,
+    "kind": "solo",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The alto saxophone drops out and the piano leads with loud, rhythmic repeated chords in the high and middle registers."
+   },
+   {
+    "start": 1317.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The alto saxophone re-enters with fast phrases and short, clipped rhythmic notes over percussive piano chords."
+   },
+   {
+    "start": 1372.0,
+    "kind": "solo",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "density"
+    ],
+    "what": "The piano leads with cascading high-register runs and dense chords while the alto saxophone plays soft, short percussive sounds."
+   },
+   {
+    "start": 1453.5,
+    "kind": "collective",
+    "lead": "band",
+    "change": [
+     "lead",
+     "loudness"
+    ],
+    "what": "The alto saxophone returns to the foreground with low, rough phrases and high, fast runs alongside dense, rapid piano playing."
+   },
+   {
+    "start": 1532.0,
+    "kind": "ending",
+    "lead": "band",
+    "change": [
+     "density"
+    ],
+    "what": "The alto saxophone and piano play frantic, loud, overlapping runs across their ranges, ending abruptly on a sustained low piano chord."
+   }
+  ]
+ },
+ "oska-t": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 1203.795,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "drums",
+    "change": [],
+    "what": "The drums play alone with soft, dry brushwork. Neither the alto saxophone nor the piano sounds."
+   },
+   {
+    "start": 14.3,
+    "kind": "intro",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The piano enters with a pair of low, short chords repeated at intervals. The alto saxophone is silent."
+   },
+   {
+    "start": 66.8,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "The alto saxophone enters and states the theme in its middle and low range with short, clipped phrases and held notes, answered by short low chords on the piano."
+   },
+   {
+    "start": 203.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone improvises louder and denser lines, repeating single notes, jumping into the high register and holding rough, split tones. The piano plays louder, fuller chords underneath."
+   },
+   {
+    "start": 445.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone grows louder and faster, playing insistent repeated two-note figures, sharp high cries and long held notes, while the piano hammers thick chords."
+   },
+   {
+    "start": 616.0,
+    "kind": "interlude",
+    "lead": "piano",
+    "change": [
+     "lead",
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone drops out and the music turns quieter and sparser. The piano plays single spaced chords in its middle range."
+   },
+   {
+    "start": 631.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "entry"
+    ],
+    "what": "The alto saxophone re-enters at moderate volume with repeated low notes and short motifs, building again in loudness as the piano answers with steady chords."
+   },
+   {
+    "start": 785.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The alto saxophone locks onto a loud, insistent two-note riff in the low register, repeating it over and over with growing force while the piano pounds heavy chords."
+   },
+   {
+    "start": 965.0,
+    "kind": "solo",
+    "lead": "drums",
+    "change": [
+     "lead",
+     "exit",
+     "density"
+    ],
+    "what": "The alto saxophone and the piano drop out, leaving the drums to play a fast, continuous roll that slowly builds in loudness. Near the end of the stretch the piano re-enters with fast, loud runs."
+   },
+   {
+    "start": 1072.0,
+    "kind": "theme",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "theme",
+     "entry",
+     "loudness"
+    ],
+    "what": "The alto saxophone returns very loudly with a slow, heavy two-note motif in long held tones, matched by crashing low chords on the piano."
+   },
+   {
+    "start": 1135.0,
+    "kind": "ending",
+    "lead": "alto saxophone",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The band drops in loudness and density as the alto saxophone repeats the short low motif more softly over sparse piano chords, then trails off in the low register as the piano falls silent."
+   }
+  ]
  }
 }

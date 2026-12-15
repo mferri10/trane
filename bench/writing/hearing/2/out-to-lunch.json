@@ -1,0 +1,423 @@
+{
+ "hat-and-beard": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 504.867,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "bass",
+    "change": [],
+    "what": "The bass plays a repeating low figure. The bass clarinet, trumpet, and vibraphone answer twice with short, soft phrases."
+   },
+   {
+    "start": 16.5,
+    "kind": "theme",
+    "lead": "bass clarinet",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "The bass clarinet plays a low, slow, repeating melodic line in unison with the bass. It grows softer in its second half while the other horns and the vibraphone stay silent."
+   },
+   {
+    "start": 47.6,
+    "kind": "theme",
+    "lead": "vibraphone",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "The bass clarinet drops out and the vibraphone takes over the repeating melody in a high register with clear, ringing notes."
+   },
+   {
+    "start": 57.1,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "lead",
+     "entry",
+     "loudness",
+     "density"
+    ],
+    "what": "The trumpet and alto saxophone enter loudly to play a punchy, syncopated melody together, with the vibraphone doubling parts of their phrases."
+   },
+   {
+    "start": 71.8,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "density",
+     "loudness"
+    ],
+    "what": "The flute, bass clarinet, and vibraphone play a softer, staccato rising and falling figure together while the trumpet and alto saxophone drop out."
+   },
+   {
+    "start": 87.0,
+    "kind": "solo",
+    "lead": "bass clarinet",
+    "change": [
+     "lead",
+     "exit",
+     "loudness"
+    ],
+    "what": "The bass clarinet improvises alone, leaping wildly between low growls and loud, high shrieks in fast runs. The vibraphone plays sparse, quiet chords in the background."
+   },
+   {
+    "start": 195.2,
+    "kind": "solo",
+    "lead": "trumpet",
+    "change": [
+     "lead",
+     "entry",
+     "exit",
+     "loudness"
+    ],
+    "what": "The bass clarinet stops and the trumpet enters to lead, starting with medium-paced, lyrical phrases and high bent notes before building into fast, loud runs in the upper register. The vibraphone accompanies softly."
+   },
+   {
+    "start": 321.0,
+    "kind": "solo",
+    "lead": "vibraphone",
+    "change": [
+     "lead",
+     "exit",
+     "loudness",
+     "density"
+    ],
+    "what": "The trumpet drops out and the vibraphone leads with sparse, ringing phrases that gradually build into fast runs, rapid tremolos, and percussive, damped notes. No horns play."
+   },
+   {
+    "start": 450.2,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "lead",
+     "theme",
+     "entry",
+     "loudness",
+     "density"
+    ],
+    "what": "The trumpet and alto saxophone return loudly with the punchy, syncopated theme, joined by the vibraphone. Halfway through, they give way to the flute, bass clarinet, and vibraphone playing the soft staccato figure."
+   },
+   {
+    "start": 477.0,
+    "kind": "ending",
+    "lead": "bass clarinet",
+    "change": [
+     "lead",
+     "exit",
+     "loudness",
+     "density"
+    ],
+    "what": "The other melody instruments drop out, leaving the bass clarinet to play the low, slow opening line with the bass, gradually fading into silence."
+   }
+  ]
+ },
+ "something-sweet-something-tender": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 363.893,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "bass clarinet",
+    "change": [],
+    "what": "The bass clarinet leads with slow, wide-ranging phrases from high to very low, with no other horns or vibraphone."
+   },
+   {
+    "start": 62.5,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "lead",
+     "theme",
+     "entry",
+     "density"
+    ],
+    "what": "Alto saxophone, trumpet, flute, and vibraphone enter to play a slow, sustained melody in harmony."
+   },
+   {
+    "start": 129.0,
+    "kind": "solo",
+    "lead": "bass clarinet",
+    "change": [
+     "lead",
+     "exit",
+     "density"
+    ],
+    "what": "The other horns drop out and the bass clarinet improvises fast, wide-leaping runs while the vibraphone plays sparse chords."
+   },
+   {
+    "start": 195.0,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "lead",
+     "theme",
+     "entry",
+     "density"
+    ],
+    "what": "Alto saxophone, trumpet, and flute return to play the slow, harmonized melody with the vibraphone."
+   },
+   {
+    "start": 262.0,
+    "kind": "solo",
+    "lead": "bass clarinet",
+    "change": [
+     "lead",
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "Every other instrument drops out and the bass clarinet plays alone, with slow, quiet, low-register phrases separated by pauses."
+   },
+   {
+    "start": 344.5,
+    "kind": "ending",
+    "lead": "band",
+    "change": [
+     "lead",
+     "entry",
+     "density"
+    ],
+    "what": "Flute, bass clarinet, and vibraphone enter together on a rising figure and hold a soft high chord that fades out."
+   }
+  ]
+ },
+ "gazzelloni": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 443.0,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "theme",
+    "lead": "band",
+    "change": [],
+    "what": "Flute, bass clarinet, and vibraphone play a fast, angular melody together in unison and octaves. At 17 seconds, trumpet joins them to repeat the fast melody louder."
+   },
+   {
+    "start": 32.5,
+    "kind": "solo",
+    "lead": "flute",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "Flute plays a fast, high solo with rapid runs, leaps, and shrill overblown notes. Vibraphone plays sparse, short chords underneath while the other horns stay out."
+   },
+   {
+    "start": 178.5,
+    "kind": "solo",
+    "lead": "trumpet",
+    "change": [
+     "lead",
+     "entry",
+     "exit"
+    ],
+    "what": "Flute drops out and trumpet enters with a fast, loud solo full of wide leaps, rapid notes, and high bursts. Vibraphone plays occasional short chords in the background."
+   },
+   {
+    "start": 252.5,
+    "kind": "solo",
+    "lead": "vibraphone",
+    "change": [
+     "lead",
+     "exit"
+    ],
+    "what": "Trumpet drops out and vibraphone leads with fast, bright lines, rapid repeated notes, and sharp chords while all horns remain silent."
+   },
+   {
+    "start": 338.0,
+    "kind": "solo",
+    "lead": "bass",
+    "change": [
+     "lead"
+    ],
+    "what": "Vibraphone drops out and bass leads with a plucked solo in its middle and low registers, playing short, distinct phrases and fast runs with light drum accompaniment."
+   },
+   {
+    "start": 387.5,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "Flute, bass clarinet, and vibraphone re-enter to play the fast, angular melody together, joined by trumpet halfway through for a louder repetition."
+   },
+   {
+    "start": 417.5,
+    "kind": "ending",
+    "lead": "band",
+    "change": [
+     "density"
+    ],
+    "what": "Flute, alto saxophone, trumpet, bass clarinet, and vibraphone hold long, loud, high notes that slowly slide down and fade into a quiet, low chord."
+   }
+  ]
+ },
+ "out-to-lunch": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 729.293,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "intro",
+    "lead": "drums",
+    "change": [],
+    "what": "The drums play crisp snare rolls alone with no horns or vibraphone."
+   },
+   {
+    "start": 8.0,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "Alto saxophone, trumpet and vibraphone enter together and state the melody twice, mixing held notes and quick runs while the vibraphone plays bright chords."
+   },
+   {
+    "start": 43.3,
+    "kind": "solo",
+    "lead": "bass clarinet",
+    "change": [
+     "lead",
+     "entry",
+     "exit"
+    ],
+    "what": "The bass clarinet takes the lead across a wide range, diving to rough low notes and leaping to high squeals and fast runs while the vibraphone adds sparse chords; alto saxophone and trumpet stay out."
+   },
+   {
+    "start": 188.8,
+    "kind": "solo",
+    "lead": "trumpet",
+    "change": [
+     "lead",
+     "entry",
+     "exit"
+    ],
+    "what": "The bass clarinet drops out and the trumpet enters with rapid high lines, sharp staccato bursts and long held notes, accompanied by chords and figures on the vibraphone."
+   },
+   {
+    "start": 344.2,
+    "kind": "solo",
+    "lead": "vibraphone",
+    "change": [
+     "lead",
+     "exit",
+     "loudness"
+    ],
+    "what": "The trumpet drops out and the vibraphone leads at a softer level, moving from sparse high phrases to fast runs and tremolos before breaking into short separated bursts."
+   },
+   {
+    "start": 495.5,
+    "kind": "solo",
+    "lead": "bass",
+    "change": [
+     "lead",
+     "exit",
+     "density"
+    ],
+    "what": "All other instruments drop out and the plucked bass plays alone, alternating walking figures, quick runs and repeated rhythmic notes."
+   },
+   {
+    "start": 600.0,
+    "kind": "trade",
+    "lead": "drums",
+    "change": [
+     "lead",
+     "entry",
+     "density",
+     "loudness"
+    ],
+    "what": "The drums take over at high loudness, trading short rapid bursts in turn with the bass clarinet, the trumpet and the alto saxophone before playing alone and settling back into the opening snare pattern."
+   },
+   {
+    "start": 687.5,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "lead",
+     "theme",
+     "entry"
+    ],
+    "what": "Alto saxophone, trumpet and vibraphone re-enter together to restate the melody twice and end on a ringing vibraphone chord."
+   }
+  ]
+ },
+ "straight-up-and-down": {
+  "hearer": "google/gemini-4-carbon",
+  "effort": "low",
+  "prompt": "2",
+  "duration": 499.04,
+  "sections": [
+   {
+    "start": 0.0,
+    "kind": "theme",
+    "lead": "band",
+    "change": [],
+    "what": "Alto saxophone, trumpet, flute, bass clarinet, and vibraphone play an angular melody together with wide leaps, alternating short sharp phrases and loud sustained notes."
+   },
+   {
+    "start": 60.0,
+    "kind": "solo",
+    "lead": "alto saxophone",
+    "change": [
+     "lead",
+     "exit",
+     "density"
+    ],
+    "what": "The other horns drop out as the alto saxophone improvises wide-ranging, fast runs and high cries, while the vibraphone plays sparse, ringing chords underneath."
+   },
+   {
+    "start": 191.5,
+    "kind": "solo",
+    "lead": "trumpet",
+    "change": [
+     "lead",
+     "entry",
+     "exit"
+    ],
+    "what": "The alto saxophone exits and the trumpet takes the lead, beginning with mid-register phrases before building into rapid, high-pitched flurries accompanied by sparse vibraphone chords."
+   },
+   {
+    "start": 353.8,
+    "kind": "solo",
+    "lead": "vibraphone",
+    "change": [
+     "lead",
+     "exit",
+     "density",
+     "loudness"
+    ],
+    "what": "The trumpet drops out and the music becomes softer as the vibraphone leads with fast, cascading runs, ringing chords, and percussive single-note lines."
+   },
+   {
+    "start": 451.7,
+    "kind": "theme",
+    "lead": "band",
+    "change": [
+     "lead",
+     "theme",
+     "entry",
+     "density",
+     "loudness"
+    ],
+    "what": "Alto saxophone, trumpet, flute, and bass clarinet re-enter loudly with the vibraphone to restate the angular melody, ending on a long, quiet sustained chord with soft vibraphone notes."
+   }
+  ]
+ }
+}

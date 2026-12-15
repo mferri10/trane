@@ -80,13 +80,15 @@ STYLE = {
               r"transcendent|visionary|breathtaking|stunning|unforgettable|must-hear|essential listening|tour de force|"
               r"magnum opus|landmarks?|classics?|genius|sublime|astonishing|dazzling|mesmeri[sz]ing|incendiary|searing)\b",
     "filler": r"\b(it is worth noting|it should be noted|needless to say|of course|indeed|arguably|undeniably|unquestionably|"
-              r"truly|in many ways|in short,|in conclusion|in essence|ultimately|at its core|at the heart of|simply put|"
+              r"truly|in many ways|in conclusion|in essence|ultimately|at its core|at the heart of|simply put|"
               r"nothing short of|to be sure|make no mistake|suffice it to say)(?!\w)",
     "figure": r"\b(testament to|tapestry|delves?|sonic (?:journey|landscape|world|palette)|musical (?:journey|landscape)|"
               r"journey|realm|pushe[sd]? the boundaries|pushing the boundaries|boundaries|navigat\w+|resonat\w+ with|underscor\w+|"
               r"showcas\w+|stands as|raw energy|sheer|vibrant|a study in|speaks to|speaks volumes|in the pantheon)\b",
     "contrast": r"\b(not (?:just|only|merely|simply)\b[^.?!]{0,80}?\bbut\b|more than (?:just|merely|simply)|"
                 r"it is no (?:accident|coincidence|surprise)|this is not\b[^.?!]{0,60}?[;,:] (?:it|this) is)",
+    # Only where it opens a sentence: "in short, sharp phrases" is plain description. Twice a false miss in the bench.
+    "summing": re.compile(r"(?:^|(?<=[.!?:;]\s)|(?<=\n))In short,"),
     "question": r"\?",
     "exclamation": r"!",
 }
@@ -256,7 +258,7 @@ def check(text: str, pack: dict, limit: int | None = None, corpus: Corpus | None
         if re.search(r"[?!]", t):
             plain = plain.replace(t, re.sub(r"[?!]", " ", t))
     for name, rx in STYLE.items():
-        for m in re.finditer(rx, plain, re.I):
+        for m in (rx.finditer(plain) if isinstance(rx, re.Pattern) else re.finditer(rx, plain, re.I)):
             add("style", f"{name}: “{m.group().strip()}”", m.start())
     said = " ".join(q for q, _, _ in all_quotes).lower()
     for m in re.finditer(TELEOLOGY, plain, re.I):

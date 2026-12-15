@@ -13,11 +13,11 @@ The legacy texts in `content/` keep the rules of `docs/annotation-guide.md`.
 5. **A critic's sentence is lifted only when it is good.** It is always verbatim, it stands in quotation marks, and the sentence names the speaker. An essay lifts two at most; a featured track and the notes of a track lift one.
 6. **The writer sees only the pack.** Code then checks every name, date and number of the text against the pack. One miss fails the text.
 7. **The featured track gets the most text, and not a flood:** 200 words at most. It is the track with the most independent sources. The essay is about the record: it may say in one sentence why writers single the featured track out, and it does not describe what happens in it. The notes of the featured track are written after its text and do not say it again.
-8. **A note exists for a reason.** Round 1 knew two: a source speaks about that passage, or a measured value there is an outlier in the library. Marco then found that some notes written from the stems were good and should stay (2026-12-15): the line runs between a note that has something to tell and one that has not, not between the literature and the stems. Round 2 tests this rule, and Marco reads it to settle it:
+8. **A note exists for a reason.** Round 1 knew two: a source speaks about that passage, or a measured value there is an outlier in the library. Marco then found that some notes written from the stems were good and should stay (2026-12-15): the line runs between a note that has something to tell and one that has not, not between the literature and the stems. The rule since round 3, which Marco reads to settle it:
    - **source:** a claim speaks about that passage. A section map from a hearing model says when, and what is heard there.
-   - **form:** no claim speaks about it, but the form of the track turns there: the first section, or a section where the theme enters or returns, the leader changes, or a steady pulse sets in or dissolves. An instrument that drops out, or a passage that gets louder, turns nothing: no note.
-   - A note that only repeats the lanes is not written. A track has five notes at most in round 2 (three in round 1), of 60 words at most.
-9. **A hearing model's statement about the sound may enter a note.** Its statement about history or critics may not. The model hears the audio with no title, no tune and no player's name; it gets the list of instruments only.
+   - **form:** no claim speaks about it, but the form of the track turns there: the opening, the theme where it enters or returns, the first solo. A later solo, an instrument that drops out, a passage that gets louder: these turn nothing, and get a note only when a source speaks about them. A track has two such notes at most.
+   - No note says again what an earlier note of the track says. A note that only repeats the lanes is not written. A track has five notes at most (three in round 1), of 60 words at most.
+9. **A hearing model's statement about the sound may enter a note.** Its statement about history or critics may not. The model hears the audio with no title, no tune and no player's name; it gets the list of instruments only. It speaks only of what the listening bench proved or left to the ear: who leads, the theme, and how the horns and the piano play. It does not say what the bass and the drums play, nor whether the beat is steady: no reader is proven on those (`docs/listening-review.md`).
 10. **No teleology.** Charter rule 10 holds: no "led to", no "paved the way", no "finally", unless a quote of the pack says it.
 
 The outlier reason waits for the connection engine (`trane-a91`).
@@ -52,7 +52,7 @@ uv run python -m trane.v2.write <pack.json> --out <texts.json> [--model M] [--ef
 - The essay call sees the facts, the record claims (the 140 heaviest) and the track claims of weight 2 or more. A track call sees the facts and the claims of that track. The notes call of the featured track also sees the text of that track.
 - Under each claim stand two quotes at most, from different sources, a liftable one first, with the author, the year, the kind and the stance of the source.
 - The rules above are the system prompt (`write.RULES`). Each kind of text adds its task (`write.KINDS`).
-- **The notes with a section map.** `write_record(..., hearing={track: {"sections": [...]}})` gives the notes call of a track its section map: per section the start, the kind, who leads, the pulse, what changes at its start, and one or two sentences on what is heard. The call then uses the task `write.KINDS["heard"]`. A note carries `t` (a time of the map, a time that a claim prints, or none), `reason` (`source` or `form`) and `where`. Code refuses a time that is in neither the map nor a claim, a `source` note that uses no claim of the track, and a `form` note on a section where nothing turns (`write.turns`, `write.FORM_TURNS`). The times and the words of the map join the pack for the check of that call, so "at 0:26" passes only when the map or a claim holds 0:26. A track with a map and no claim still gets its call. The writer names a player for an instrument only when the facts list one player of it on the track: two tenors stay "one tenor" and "the other".
+- **The notes with a section map.** `write_record(..., hearing={track: {"sections": [...]}})` gives the notes call of a track its section map: per section the start, the kind, who leads, the pulse, what changes at its start, and one or two sentences on what is heard. The call then uses the task `write.KINDS["heard"]`. A note carries `t` (a time of the map, a time that a claim prints, or none), `reason` (`source` or `form`) and `where`. Code refuses a time that is in neither the map nor a claim, a `source` note that uses no claim of the track, a `form` note on a section where nothing turns (`write.turns`), and a third `form` note of one track (`write.MAX_FORM`). The times and the words of the map join the pack for the check of that call, so "at 0:26" passes only when the map or a claim holds 0:26. A track with a map and no claim still gets its call. The writer names a player for an instrument only when the facts list one player of it on the track: two tenors stay "one tenor" and "the other".
 - **The batch form.** A bulk run sends the same calls to `POST /api/v1/batches` at half the price (`write.batch_submit`, `batch_get`, `batch_replies`). The requests go inline in one JSON body with the plain model id; the answer comes within 24 hours. The id `openai/gpt-6.3-astra:batch` names the price row only: the chat endpoint refuses it. Proved with one request on 2026-12-15: accepted, done in under 30 minutes, billed 0.00032 USD against 0.00064 for the same call on the chat endpoint. Each result row carries its tokens (`response.body.usage`); the USD stands once, on the batch (`usage.cost`).
 
 ## The text check
@@ -137,6 +137,22 @@ Both readers of the brief read the same passages. Three cheaper or mid-price mod
 - **The map says more than the listening bench proved.** `trane-a86` proved the hearing reader on who leads, where the leader changes, and the form. It proved no reader on what the bass does. The maps say "the bass walks" and "a steady pulse", and such words reached notes ("Davis keeps a steady walking beat" on "Hat and Beard"). Nobody checked them.
 - **A long track gets coarse sections.** "Round Midnight" (25 minutes) has 10 sections; its opening is one section of 2:15, so the note cannot say "at 0:05" and "at 0:26" as the legacy note does.
 - **A fact about the tune does not reach a note** when the pack holds none: the passages about Monk's tune name other recordings, and the reader skips them. The tune's own panel (`trane-a93`) is the place for it.
+
+### Round 3: a narrower rule (2026-12-15)
+
+Marco approved four changes after round 2. A turn of the form is now the opening, the theme where it enters or returns, and the first solo. A track has two notes from the audio alone at most. The hearing prompt (version 2, `bench/writing/hearing/2/`) says nothing about the bass, the drums or the pulse, and asks for finer sections in the first two minutes. One change went further than the recommendation: the pulse is no turn of the form, because no reader is proven on it and version 1 called the pulse of *Meditations* steady.
+
+| Record | Sections (turns) | Notes round 3 (round 2, round 1, present) | From a source, placed by the map | From the form alone | Hearing USD | Notes USD |
+|---|---|---|---|---|---|---|
+| Meditations | 26 (10) | 16 (20, 9, 39) | 13 | 3 | 0.32 | 0.17 |
+| Out to Lunch! | 36 (14) | 22 (25, 14, 51) | 19 | 3 | 0.35 | 0.30 |
+| Play Monk | 80 (30) | 20 (27, 8, 62) | 10 | 10 | 0.95 | 0.21 |
+
+- **The rule now selects:** 54 of 142 sections are turns (97 of 115 in round 2), and 4 of 16 tracks reach five notes (10 in round 2). The notes from the form alone fall from 29 to 16.
+- **A record with hearing costs 0.9 to 1.6 USD** at the plain price: reading 0.06 to 0.21, hearing 0.32 to 0.95, writing 0.24 to 0.52. The hearing is the largest part on a long record.
+- **The model did not split the first two minutes** where asked: the opening of "Round Midnight" is still one section of 2:15.
+- **Two hearings of one track differ.** On "Round Midnight" version 1 has an alto solo from 12:25; version 2 has the piano in the lead from 12:29. The prompts differ too, so this is no clean repeat test; `trane-a86` measured the repeats.
+- One second call in 16, after a false miss of the style check ("in short, sharp phrases"), since corrected.
 
 ### Limits found
 
