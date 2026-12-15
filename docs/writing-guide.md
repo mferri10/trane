@@ -149,7 +149,7 @@ Marco approved four changes after round 2. A turn of the form is now the opening
 | Play Monk | 80 (22) | 20 (27, 8, 62) | 10 | 10 | 0.95 | 0.21 |
 
 - **The rule now selects:** 54 of 142 sections are turns (97 of 115 in round 2), and 4 of 16 tracks reach five notes (10 in round 2). The notes from the form alone fall from 29 to 16.
-- **A record with hearing costs 0.9 to 1.6 USD** at the plain price: reading 0.06 to 0.21, hearing 0.32 to 0.95, writing 0.24 to 0.52. The hearing is the largest part on a long record.
+- **A record with hearing costs 0.85 to 1.34 USD** at the plain price (1.11 on average): reading 0.06 to 0.21, hearing 0.32 to 0.95, writing 0.33 to 0.57. The hearing is the largest part on a long record.
 - **The model did not split the first two minutes** where asked: the opening of "Round Midnight" is still one section of 2:15.
 - **Two hearings of one track differ.** On "Round Midnight" version 1 has an alto solo from 12:25; version 2 has the piano in the lead from 12:29. The prompts differ too, so this is no clean repeat test; `trane-a86` measured the repeats.
 - One second call in 16, after a false miss of the style check ("in short, sharp phrases"), since corrected.
