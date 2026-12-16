@@ -81,6 +81,9 @@ def test_pulse_tells_a_steady_beat_from_a_free_one():
     free = F.pulse(np.cumsum(rng.uniform(0.2, 1.2, 400)), 280.0)
     assert free["beat_steady"]["value"] < 0.5 and free["grid_share"]["value"] < 0.1 and free["tempo_spread"]["value"] > 0.3
     assert free["tempo"]["value"] is None and free["tempo"]["absent"] == "no steady beat"   # tracked beats on a free track are no tempo
+    assert free["tempo_spread"]["value"] <= 1.0 and not F.has_tempo(np.cumsum(rng.uniform(0.2, 1.2, 400)))
+    wander = np.cumsum(np.r_[np.full(200, 0.5), np.full(200, 1.3)])       # every beat steady, and the tempo wanders: no tempo
+    assert F.steady_beats(wander).mean() > 0.9 and not F.has_tempo(wander) and F.has_tempo(np.arange(400) * 0.5)
     none = F.pulse([], 100.0)
     assert none["tempo"]["value"] is None and none["tempo"]["absent"] == "no beat" and none["grid_share"]["value"] == 0
 

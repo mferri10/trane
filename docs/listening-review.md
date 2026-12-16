@@ -597,7 +597,12 @@ Mean of *Blue 7*, *St. Thomas*, *So What*, *Giant Steps* and *Mr. P.C.*; all can
 
 | Candidate | who (family) | note F | note F, shift-free | bass root on truth bars | Speed on ayler | Graphics memory |
 |---|---|---|---|---|---|---|
-TODO-SEPTABLE
+| `htdemucs_6s` | 0.768 | 0.547 | 0.607 | 0.281 | 42.2x the speed of the music | 1.6 GB |
+| `htdemucs_6s-s10` | 0.793 | 0.544 | 0.609 | 0.295 | 2.2x the speed of the music (run beside other jobs) | 3.4 GB |
+| `htdemucs_ft` | no piano stem | 0.485 | 0.540 | 0.311 | 10.7x the speed of the music | 8.6 GB |
+| **`bs-roformer-sw`** | 0.915 | 0.545 | 0.611 | 0.411 | 6.6x the speed of the music | 4.0 GB |
+| `mvsep-mega53` | 0.866 | 0.539 | 0.609 | 0.403 | 6.1x the speed of the music | 11.2 GB |
+| The mix, no separator | | 0.430 | 0.483 | | | |
 
 - **who (family)** is the share of time where the leader hint of the lanes names the right family.
   **bass root** is the share of truth bars where pYIN on the bass stem finds the root (the pitch tracking alone).
@@ -609,7 +614,11 @@ TODO-SEPTABLE
   with Demucs, 0.32 and 0.38 with BS-RoFormer. With Demucs the bass has a pitch on 10 % and 4 % of the beats
   there; the measured features then say that the bass does not walk on *Giant Steps* (walk share 0.06 against 1.00).
 - **Demucs between two runs** differs by 0.02 on who (family) (0.788 and 0.768): it shifts the audio at random.
-- A track of 40 minutes takes TODO-TIME.
+- **Ten passes of Demucs add nothing**: who (family) 0.793, inside the run-to-run noise; notes and bass the same.
+  **The fine-tuned Demucs** has no piano stem: its melody part holds the piano, and its notes are worse (0.540).
+- A record of 40 minutes takes about 6 minutes with BS-RoFormer on ayler (40 / 6.6), about 1 minute with Demucs
+  there, about 11 minutes with Demucs on the processor at home (40 / 3.5), and about 4 hours with BS-RoFormer on a
+  processor (40 x 6.4 minutes).
 
 ### Against the true stems
 
@@ -619,8 +628,13 @@ the signal-to-distortion ratio in dB, and the onset F (50 ms) of the stem agains
 
 | Candidate | drums | bass | piano | horns | horns + piano | saxophone | trumpet |
 |---|---|---|---|---|---|---|---|
-TODO-SDRTABLE
+| `htdemucs_6s` | 14.0 dB, 0.96 | 16.2 dB, 0.70 | 6.1 dB, 0.83 | 10.5 dB, 0.61 | 13.3 dB, 0.83 |  |  |
+| `htdemucs_ft` | 14.5 dB, 0.97 | 17.2 dB, 0.75 |  | 3.9 dB, 0.47 | 16.9 dB, 0.85 |  |  |
+| **`bs-roformer-sw`** | 16.9 dB, 0.98 | 17.9 dB, 0.81 | 16.4 dB, 0.97 | 18.0 dB, 0.85 | 18.3 dB, 0.94 |  |  |
+| `mvsep-mega53` | 4.4 dB, 0.81 | 20.9 dB, 0.78 | 16.7 dB, 0.96 | 20.2 dB, 0.83 | 20.9 dB, 0.93 | 15.2 dB, 0.70 | 13.8 dB, 0.80 |
 
+- Each cell: the SDR, then the onset F. The horn column of `htdemucs_ft` scores its melody part, which holds the
+  piano too, against the horns alone.
 - **Demucs gives a weak piano (6 dB) and weak horns (10 dB).** BS-RoFormer gives 16 and 18 dB. Onsets: the
   horn onsets of the true stem are found again at 0.61 in the Demucs stem and at 0.85 in the BS-RoFormer stem.
 - **The 53-stem model has the best bass and horns, and no cymbals.** It has no cymbal stem, and its `drums`
@@ -633,8 +647,8 @@ TODO-SDRTABLE
 ### The horns in two
 
 Only the 53-stem model splits the horns. With a reed lane (`woodwind`) and a brass lane (`brass`), the lanes name
-the right horn on **0.937** of the time inside the solos of a saxophone or a trumpet (per track: 1.00, 1.00, 0.98,
-0.88, 0.84). Its who (family) is 0.871 with the split and 0.866 without. This is a new result. It does not
+the right horn on **0.942** of the time inside the solos of a saxophone or a trumpet (per track: 1.00, 1.00, 0.96,
+0.88, 0.87). Its who (family) is 0.873 with the split and 0.866 without. This is a new result. It does not
 enter the switch rule.
 
 ### Tracks with no truth
@@ -655,7 +669,11 @@ six stems as Demucs, so no stage after `stems` changes. Its cost is the machine:
 On ayler it runs 6.6 times faster than the music plays; on 16 processor cores it runs 6.4 times slower (measured
 on a clip of 60 s: 6 min 22 s). Demucs at home runs 3.5 times faster than the music plays.
 
-TODO-VERDICT
+**Marco's ruling, 2026-12-16:** "let's use ayler, that's what it's there for". The `stems` stage takes
+BS-RoFormer SW. Its stems are made on ayler and taken in at home (`TRANE_STEMS_FROM`). Demucs is the fallback
+behind `TRANE_SEPARATOR=htdemucs_6s`. The 53-stem model is not the separator: no cymbals, 11 GB of graphics
+memory, no stated licence. Its split of the horns is the one thing no other candidate gives; a later action
+may add it as a stage of its own.
 
 ## Measured features (trane-a87)
 
@@ -700,21 +718,76 @@ Every measure "per beat" needs the quarter note. The tracker (beat_this) gives i
 - **A time grid of 20 ms.** The median beat length gives 300.0 for 289. The tempo is the median length of eight
   beats in a row.
 
-TODO-TEMPO
+With these, the tempo is within 4 % of the truth on **13 of 13** truth tracks (mean error 0.926 beats a minute; 0.142 on the eight songs with a click), and on 30 of the 33 made clips. Before them it was within 4 % on 10 of 13.
+Three made clips miss, all of *Impressions* at 250: two with even eighths, where the tracker follows the half note and even pairs give no sign,
+and the one with the bass muted for 30 s, where the tracker loses the beat and the track gets no tempo.
+
+- **A free track has beats too.** The tracker gives beats on *Ghosts*, *Venus* and *The Father and the Son and the Holy Ghost*. They are no tempo.
+  `has_tempo` says so when under 60 % of the beats are steady, or when the length of eight beats moves by more than half inside the track
+  (`tempo_spread`). The steady bench tracks are at 0.24 or under on that spread; the free ones at 1.05 or over. Every measure "per beat" is then absent: "no steady beat".
 
 The tracked bar length is not used: the reader bench found no reader for beats per bar off 4/4.
 
 ### Results
 
-TODO-FEATTABLE
+Stems of BS-RoFormer SW. "Rank" is the Spearman rank correlation with the truth; "mean error" is the mean absolute error.
+
+| Measure | Truth | Result | Reads |
+|---|---|---|---|
+| `tempo` | The click of JazzSAMBA; the median truth beat | within 4 % on 13 of 13 tracks; mean error 0.926 beats a minute | the beats |
+| `swing_ratio` | The ride strokes of the true drum MIDI (8 songs) | per track: mean error **0.072**; per window of 20 s: 0.109 on 89 windows; a value in 93 % of the windows that the truth has | the mix |
+|  | Made ratios 1.0 to 3.5 at 135, 170 and 250 beats a minute (24 clips) | mean error **0.06**, rank 0.99, on 22 clips; absent on 2 (250, even eighths) |  |
+| `bass_move` | The hand-transcribed bass pitch of each beat (WJazzD) | mean error **0.065** on 47 windows (Demucs: 0.07 on 32: it loses the bass on the fast tracks) | the bass stem |
+| `bass_hold` | The same | mean error **0.047** on 47 windows |  |
+|  | A made pedal and a made two-note ostinato, at 135 and 170 | move: mean error 0.014; hold: 0.0, on 4 clips. At 250 the made clips give no value: absent |  |
+| `bass_out` | When the true bass stem is silent (JazzSAMBA); a bass muted for 30 s (3 made clips) | right on 100 % of 149 windows and on 100 % of 12 made windows. The reader bench found the same rule right on 0.78 of true mutes | the bass stem, the mix |
+| `density.piano` | The notes of the true piano MIDI per beat | rank **0.93** over 146 windows, 0.88 over the 8 songs; it counts 72 % of the notes | the piano stem |
+| `density.drums` | The hits of the true drum MIDI per beat | rank **0.9** over 150 windows, 1.0 over the 8 songs; it counts 69 % of the hits | the drum stem |
+| `rate.piano`, `rate.drums` | The same notes per second | rank **0.93** and **0.86** over the windows; 0.93 and 0.86 over the songs | the stems; no beat |
+| `harmony_rate` | Chord changes per four beats (JazzSAMBA chords, JAAH, WJazzD) | rank **0.8** over 13 tracks; only 0.48 over 230 windows | the piano and bass stems |
+| `grid_share`, `tempo_spread` | Steady tracks against free tracks (the styles of `tracks.yaml`) | 13 steady tracks: grid 0.35 to 1.00, spread 0.01 to 0.22. Three free tracks: grid 0.01 to 0.05, spread above 1 | the beats |
+| `lead_share` | The truth sections of the reader bench (9 whole tracks) | error 0.10 (see Section map) | the section map |
+
+- **The swing ratio needs no stem.** The mix above 5 kHz gives the same value as the true drum stem (per track 0.072 against 0.064). No bar grid and no beat phase enters: only the length of a beat.
+- **A count is a rank, not a count.** The onset detector finds about 70 % of the notes of a piano or of a drum kit. More notes still give more onsets.
+- **Values on the records** (no truth there): *So What* swings at 2.90, *Blue 7* at 2.68, *Mr. P.C.* at 1.76, *Giant Steps* at 1.66, at 289 beats a minute. The ratio falls as the tempo rises, as the literature on swing says. The free tracks have no swing ratio.
 
 ### What stays out
 
-TODO-OUT
+| Measure | Why |
+|---|---|
+| Horn note density | Against the hand-transcribed solos: rank 0.58 over 40 windows, and it counts 58 % of the notes. The onsets of a legato horn line are not its notes |
+| The curve of the harmony rate | Rank 0.48 per window of 20 s. The stage keeps the value of the track and leaves the curve out |
+| `beat_steady` (the share of steady beats) | A second encoding of one free track moved it from 0.42 to 0.67: the beats of a free track are arbitrary. `grid_share` and `tempo_spread` hold |
+| `tempo_drift` | A click has no drift, and the measure gave 0.12 on one of the eight click songs (a slow ballad with brushes, where the tracker wanders) |
+| The bass state at 250 beats a minute | The made pedal and the made ostinato at that tempo give no value. Real fast tracks have values (*Giant Steps*: move 0.91); no truth has a fast pedal |
+| Horn tone: vibrato rate and width, noise | Not benched. The brief asked for a report only, and the session ran out of room: an open item |
+| The swing ratio of a tune in even eighths that the tracker follows at half tempo | Absent (2 of 24 made clips). Even pairs give no sign of the level |
 
 ### Stability
 
-TODO-STAB
+Five dataset tracks ran three times through each separator. Nine records got a second encoding (the five, and four with no truth).
+
+| Measure | Three runs, BS-RoFormer | Three runs, Demucs: largest difference, mean (worst) | Second encoding, BS-RoFormer: difference, mean (worst) |
+|---|---|---|---|
+| `tempo` | the same | the same | 0.449 (worst 1.752) |
+| `tempo_spread` | the same | the same | 0.004 (worst 0.013) |
+| `grid_share` | the same | the same | 0.022 (worst 0.104) |
+| `swing_ratio` | the same | the same | 0.036 (worst 0.098), 1 flip |
+| `density.piano` | the same | 0.015 (0.032) | 0.015 (worst 0.058) |
+| `density.drums` | the same | 0.02 (0.035) | 0.026 (worst 0.064) |
+| `rate.piano` | the same | 0.042 (0.069) | 0.034 (worst 0.072) |
+| `rate.drums` | the same | 0.09 (0.134) | 0.174 (worst 0.516) |
+| `bass_out` | the same | 0.039 (0.143) | 0.009 (worst 0.077) |
+| `bass_move` | the same | 0.038 (0.119) | 0.007 (worst 0.027) |
+| `bass_hold` | the same | 0.025 (0.083) | 0.003 (worst 0.007) |
+| `bass_walk` | the same | 0.017 (0.039) | 0.04 (worst 0.118) |
+| `bass_pedal` | the same | 0.007 (0.024) | 0.008 (worst 0.025) |
+| `harmony_rate` | the same | 0.02 (0.048) | 0.012 (worst 0.016) |
+
+- **BS-RoFormer gives the same stems every time.** Demucs shifts the audio at random, so its stems and every measure on them move a little between runs.
+- **The second encoding keeps every value that ships.** The one flip: *So What* has a swing ratio of 2.90 with a spread of 0.70, near the limit of 0.8; its second encoding is over the limit and has no value.
+- The tempo is in beats a minute, the rates in onsets a second; the rest are shares or ratios.
 
 ## Section map (trane-a87)
 

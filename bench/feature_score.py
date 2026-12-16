@@ -10,6 +10,8 @@ The truth of each measure, per 20 s window (the step of a curve) and per track:
                   same rule as the audio: three strokes in a row that span one beat
   density.piano, density.drums
                   JazzSAMBA: the notes of the true MIDI per beat of the click; notes within 30 ms count once
+  rate.piano, rate.drums
+                  the same notes per second
   density.horn    the dataset tracks: the hand-transcribed solo notes (WJazzD) per truth beat, inside the solos
   bass_move, bass_hold
                   the dataset tracks: the hand-transcribed bass pitch of each beat (WJazzD), inside the solos.
@@ -18,6 +20,9 @@ The truth of each measure, per 20 s window (the step of a curve) and per track:
   harmony_rate    chord changes per four beats: JazzSAMBA `chords.csv`; the dataset tracks: JAAH and WJazzD chords
   tempo           JazzSAMBA: the tempo of the click. The dataset tracks: the median truth beat
   grid_share      the share of the track that the truth beats cover
+
+Also writes data/bench/feature_stability.json: the difference of each measure between three runs of a separator,
+and between a track and its second encoding (`stability`).
 
 Scores: `mae` is the mean absolute error, `rank` the Spearman rank correlation, over the windows (`w_`) or
 over the tracks (`t_`). `n` counts what was scored.
@@ -133,6 +138,8 @@ def samba_truth(t: dict, dur: float) -> dict:
                 "swing_ratio": per_window(dur, swing),
                 "density.drums": per_window(dur, lambda a, b: count_per_beat(hits, beats, a, b)),
                 "density.piano": per_window(dur, lambda a, b: count_per_beat(keys, beats, a, b)),
+                "rate.drums": per_window(dur, lambda a, b: float(((hits >= a) & (hits < b)).sum() / (b - a))),
+                "rate.piano": per_window(dur, lambda a, b: float(((keys >= a) & (keys < b)).sum() / (b - a)) if ((keys >= a) & (keys < b)).any() else None),
                 "bass_move_weak": [m[0] if m else None for m in moves], "bass_hold_weak": [m[1] if m else None for m in moves],
                 "bass_out": per_window(dur, out),
                 "harmony_rate": per_window(dur, lambda a, b: harmony_truth(chords, beats, a, b, chords[0][0], bars[-1][1]))}}
@@ -211,7 +218,7 @@ def score_source(preds: dict, truth: dict) -> dict:
                 got = [(a, b) for a, b in zip(tw, ew) if a is not None and b is not None]
                 for a, b in got:
                     add(pairs_w, name, a, b)
-                if key in ("harmony_rate", "density.drums", "density.piano", "density.horn") and got:
+                if key in ("harmony_rate", "density.drums", "density.piano", "density.horn", "rate.drums", "rate.piano") and got:
                     add(pairs_t, name, float(np.mean([a for a, _ in got])), float(np.mean([b for _, b in got])))
         if "swing_made" in tr:
             ev = m["swing_ratio"]["value"]
@@ -245,7 +252,7 @@ def score_source(preds: dict, truth: dict) -> dict:
             x, y = np.array([a for a, _ in ps], float), np.array([b for _, b in ps], float)
             row = out.setdefault(key, {})
             row[pre + "n"], row[pre + "mae"], row[pre + "rank"] = len(ps), round(float(np.abs(x - y).mean()), 3), rank(x, y)
-            if key in ("density.drums", "density.piano", "density.horn"):
+            if key in ("density.drums", "density.piano", "density.horn", "rate.drums", "rate.piano"):
                 row[pre + "ratio"] = round(float(np.median(y / np.maximum(x, 1e-6))), 2)
             if key in ("tempo", "tempo_made"):
                 row["within_4pc"] = round(float(np.mean(np.abs(y - x) / x <= 0.04)), 2)
@@ -255,16 +262,68 @@ def score_source(preds: dict, truth: dict) -> dict:
     return out
 
 
+STABLE = ("tempo", "tempo_spread", "beat_steady", "grid_share", "swing_ratio", "density.piano", "density.drums", "density.horn",
+          "rate.piano", "rate.drums",
+          "bass_out", "bass_move", "bass_hold", "bass_walk", "bass_pedal", "harmony_rate")
+
+
+def stability(all_preds: dict) -> dict:
+    """Two tests per measure and separator.
+      runs    over the tracks that ran three times (<separator>, .run2, .run3): the largest difference between
+              two runs, as the mean and the worst track; `flips` counts the tracks where one run has a value and
+              another has none
+      second  over the tracks with a second encoding (second-<track>): the difference between the two, the same way
+    """
+    def value(preds, tid, k):
+        return ((preds.get(tid) or {}).get("measures", {}).get(k) or {}).get("value")
+    out = {}
+    for sep in sorted(s for s in all_preds if ".run" not in s and s not in ("true",)):
+        runs = [all_preds[sep]] + [all_preds[r] for r in sorted(all_preds) if r.startswith(sep + ".run")]
+        row = {}
+        for k in STABLE:
+            d, flips = [], 0
+            if len(runs) >= 3:
+                for tid in runs[1]:
+                    vals = [value(r, tid, k) for r in runs]
+                    if all(v is not None for v in vals):
+                        d.append(max(vals) - min(vals))
+                    elif any(v is not None for v in vals):
+                        flips += 1
+            d2, flips2 = [], 0
+            for tid in all_preds[sep]:
+                if tid.startswith("second-"):
+                    a, b = value(all_preds[sep], tid[7:], k), value(all_preds[sep], tid, k)
+                    if a is not None and b is not None:
+                        d2.append(abs(a - b))
+                    elif (a is None) != (b is None):
+                        flips2 += 1
+            if d or d2 or flips or flips2:
+                row[k] = {"runs_n": len(d), "runs_mean": round(float(np.mean(d)), 3) if d else None, "runs_max": round(float(np.max(d)), 3) if d else None,
+                          "runs_flips": flips, "second_n": len(d2), "second_mean": round(float(np.mean(d2)), 3) if d2 else None,
+                          "second_max": round(float(np.max(d2)), 3) if d2 else None, "second_flips": flips2}
+        if row:
+            out[sep] = row
+    return out
+
+
 def main(sources) -> None:
     sources = sources or sorted(p.name.split("@", 1)[1] for p in PRED.glob("features@*"))
-    res, tr_cache = {}, None
+    res, tr_cache, all_preds = {}, None, {}
     for s in sources:
-        preds = {p.stem: json.loads(p.read_text()) for p in (PRED / f"features@{s}").glob("*.json")}
+        preds = all_preds[s] = {p.stem: json.loads(p.read_text()) for p in (PRED / f"features@{s}").glob("*.json")}
+        if ".run" in s:
+            continue
         if tr_cache is None or set(preds) - set(tr_cache["dur"]):
             dur = {**(tr_cache["dur"] if tr_cache else {}), **{k: v["duration"] for k, v in preds.items()}}
             tr_cache = {"dur": dur, "truth": truths(dur)}
         res[s] = score_source(preds, tr_cache["truth"])
+    stab = stability(all_preds)
     write_json(DATA / "feature_scores.json", res)
+    write_json(DATA / "feature_stability.json", stab)
+    for sep, row in stab.items():
+        print(f"\nstability of {sep}: three runs (n, mean, worst, flips) | second encoding (n, mean, worst, flips)")
+        for k, v in row.items():
+            print(f"  {k:16s} {v['runs_n']:2d} {v['runs_mean']!s:7s} {v['runs_max']!s:7s} {v['runs_flips']}  |  {v['second_n']:2d} {v['second_mean']!s:7s} {v['second_max']!s:7s} {v['second_flips']}")
     keys = sorted({k for r in res.values() for k in r})
     for k in keys:
         print(f"\n{k}")

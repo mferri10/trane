@@ -219,6 +219,24 @@ def density(y: np.ndarray, mix: np.ndarray, beats, duration: float | None = None
     return measure(counts / nbeats, curve, nbeats)
 
 
+def rate(y: np.ndarray, mix: np.ndarray, duration: float | None = None) -> dict:
+    """Onsets per second of one stem, over the windows where the stem sounds. It needs no beat, so a free track
+    has it too."""
+    duration = duration or len(mix) / SR
+    on = onset_times(y)
+    curve, counts, secs = [], 0, 0.0
+    for a, e in windows(duration):
+        if level_db(y, mix, a, e) < QUIET_DB:
+            curve.append(None)
+            continue
+        c = int(((on >= a) & (on < e)).sum())
+        curve.append(c / (e - a))
+        counts, secs = counts + c, secs + (e - a)
+    if secs < WINDOW:
+        return measure(None, curve, 0, "the part does not sound")
+    return measure(counts / secs, curve, counts)
+
+
 # ------------------------------------------------------------------ bass
 
 BASS_FMIN, BASS_FMAX = "E1", "G3"
@@ -387,6 +405,24 @@ STEADY_MIN = 0.6     # under this share of steady beats a track has no tempo: th
 #                      its steady ones at 0.79 or over
 
 
+SPREAD_MAX = 0.5     # a tempo that moves more than this inside the track is no tempo: steady bench tracks are at 0.24 or
+#                      under, free ones at 1.05 or over, and a second encoding keeps each on its side
+
+
+def tempo_spread(beats) -> float:
+    """The 10th to 90th percentile range of the length of eight beats in a row, over its median."""
+    b = np.asarray(beats, dtype=float)
+    eight = (b[8:] - b[:-8]) / 8
+    return float((np.percentile(eight, 90) - np.percentile(eight, 10)) / np.median(eight))
+
+
+def has_tempo(beats) -> bool:
+    """True when the tracked beats are a tempo. The tracker gives beats on a free track too; there under 60 % of
+    them are steady, or the tempo wanders."""
+    b = np.asarray(beats if beats is not None else [], dtype=float)
+    return len(b) >= 16 and steady_beats(b).mean() >= STEADY_MIN and tempo_spread(b) <= SPREAD_MAX
+
+
 def steady_beats(beats) -> np.ndarray:
     """One flag per beat length: within 10 % (30 ms at least) of the median of the eight around it."""
     b = np.asarray(beats, dtype=float)
@@ -399,12 +435,12 @@ def steady_beats(beats) -> np.ndarray:
 def pulse(beats, duration: float) -> dict:
     """Facts about the beat, from the beats alone.
       tempo        beats per minute: the median length of eight beats in a row, over eight. The tracker gives
-                   times on a grid of 20 ms, so one beat is too coarse a ruler. Absent when under 60 % of the
-                   beats are steady: the tracker gives beats on a free track too
+                   times on a grid of 20 ms, so one beat is too coarse a ruler. Absent when the beats are no
+                   tempo (`has_tempo`): the tracker gives beats on a free track too
       tempo_drift  the tempo of the last quarter of the beats over the tempo of the first quarter, minus 1
                    (0.05 is 5 % faster at the end)
       tempo_spread the 10th to 90th percentile range of the length of eight beats, over its median: how far
-                   the tempo moves inside the track
+                   the tempo moves inside the track. Cut at 1: above that the number means only "no tempo"
       beat_steady  the share of beats whose length is within 10 % (30 ms at least) of the eight beats around them
       grid_share   the share of the track inside runs of 16 or more steady beats"""
     res = {}
@@ -419,13 +455,13 @@ def pulse(beats, duration: float) -> dict:
     mid = (b[:-1] + b[1:]) / 2
     ok = steady_beats(b)
     q = max(2, len(eight) // 4)
-    if ok.mean() < STEADY_MIN:  # the tracker gives beats on a free track too: they are no tempo
+    if not has_tempo(b):  # the tracker gives beats on a free track too: they are no tempo
         res["tempo"] = measure(None, absent="no steady beat", n=len(ibi))
         res["tempo_drift"] = measure(None, absent="no steady beat", n=len(ibi))
     else:
         res["tempo"] = measure(60 / np.median(eight), n=len(ibi))
         res["tempo_drift"] = measure(np.median(eight[:q]) / np.median(eight[-q:]) - 1, n=len(ibi))
-    res["tempo_spread"] = measure((np.percentile(eight, 90) - np.percentile(eight, 10)) / np.median(eight), n=len(ibi))
+    res["tempo_spread"] = measure(min(1.0, tempo_spread(b)), n=len(ibi))
     curve = []
     for a, e in windows(duration):
         w = ok[(mid >= a) & (mid < e)]
@@ -467,12 +503,13 @@ EMBEDDER = "mert"  # the embedding model of the `embed` stage; the bench chose i
 ABOUT = {
     "beat_level": ("the tracked beats at one level, doubled when swing pairs fit half a beat", "mix, beats"),
     "tempo": ("the median length of eight beats in a row", "beats"),
-    "tempo_spread": ("the 10th to 90th percentile range of the length of eight beats, over its median", "beats"),
-    "beat_steady": ("the share of beats within 10 % (30 ms at least) of the eight beats around them", "beats"),
+    "tempo_spread": ("the 10th to 90th percentile range of the length of eight beats, over its median; cut at 1", "beats"),
     "grid_share": ("the share of the track inside runs of 16 or more steady beats", "beats"),
     "swing_ratio": ("the long part over the short part of three cymbal onsets in a row that span one beat; the median", "mix above 5 kHz, beats"),
     "density.piano": ("onsets per beat where the stem sounds on a steady beat (spectral flux)", "piano stem, beats"),
     "density.drums": ("onsets per beat where the stem sounds on a steady beat (spectral flux)", "drum stem, beats"),
+    "rate.piano": ("onsets per second where the stem sounds (spectral flux); no beat needed", "piano stem"),
+    "rate.drums": ("onsets per second where the stem sounds (spectral flux); no beat needed", "drum stem"),
     "harmony_rate": ("triad changes per four beats: chroma per beat, 24 triads, a decoder that is slow to change", "piano and bass stems, beats"),
     "bass_out": ("the share of the track where the stem is 20 dB under the mix", "bass stem, mix"),
     "bass_move": ("the share of beats that bring a new pitch (pYIN, one pitch per beat)", "bass stem, beats"),
@@ -519,18 +556,26 @@ def measures(stems: dict, mix: np.ndarray, beats, duration: float | None = None,
     if "bass" in stems:
         f0, times = bass_f0(stems["bass"])
     b, factor, why = beat_level(beats, cym)
-    m = {"beat_level": {"value": factor, "why": why}, "swing_ratio": swing_ratio(None, b, duration, onsets=cym)}
+    # A measure "per beat" needs a tempo. On a free track the tracker's beats are arbitrary (a second encoding of
+    # one track gave other beats), so those measures are absent there: "no steady beat".
+    pb = b if has_tempo(b) else None
+    m = {"beat_level": {"value": factor, "why": why}, "swing_ratio": swing_ratio(None, pb, duration, onsets=cym)}
     if "drums" in stems:
-        m["swing_ratio_drums"] = swing_ratio(stems["drums"], b, duration)
+        m["swing_ratio_drums"] = swing_ratio(stems["drums"], pb, duration)
     for k in FAMILIES:
         if k in stems:
-            m[f"density.{k}"] = density(stems[k], mix, b, duration)
+            m[f"density.{k}"] = density(stems[k], mix, pb, duration)
+            m[f"rate.{k}"] = rate(stems[k], mix, duration)
     if horn_notes is not None and "horn" in stems:
-        m["density.horn_notes"] = density(stems["horn"], mix, b, duration, onsets=horn_notes)
+        m["density.horn_notes"] = density(stems["horn"], mix, pb, duration, onsets=horn_notes)
     if "bass" in stems:
-        m.update(bass(stems["bass"], mix, b, duration, f0=f0, times=times))
+        m.update(bass(stems["bass"], mix, pb, duration, f0=f0, times=times))
         harm = stems["bass"] + stems["piano"] if "piano" in stems else stems["bass"] + stems["horn"]
-        m["harmony_rate"] = harmony_rate(harm, b, duration)
+        m["harmony_rate"] = harmony_rate(harm, pb, duration)
+    if pb is None and len(b) >= 16:
+        for v in m.values():
+            if v.get("absent") == "no beat":
+                v["absent"] = "no steady beat"
     m.update(pulse(b, duration))
     if sections:
         m["lead_share"] = {"value": None, "shares": lead_share(sections, duration), "n": len(sections)}
