@@ -50,8 +50,15 @@ def _resample_curve(values, frame_times, duration):
     return np.interp(grid, frame_times, values).round(3).tolist()
 
 
-def load_mix(t: Track) -> np.ndarray:
-    return librosa.load(t.audio, sr=SR, mono=True)[0]
+def load_mix(t: Track, sr: int = SR) -> np.ndarray:
+    """The audio of the track, mono. A file that the reader gives up on (an mp3 with a damaged frame) goes
+    through ffmpeg first, which skips the damage."""
+    try:
+        return librosa.load(t.audio, sr=sr, mono=True)[0]
+    except Exception:  # noqa: BLE001  (libsndfile and audioread raise their own kinds)
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(t.audio), "-vn", "-ac", "1", f"{tmp}/track.wav"], check=True)
+            return librosa.load(f"{tmp}/track.wav", sr=sr, mono=True)[0]
 
 
 def stem_file(t: Track, name: str) -> Path:
@@ -358,7 +365,7 @@ def features(t: Track) -> dict:
     be measured is absent with its reason, never zero."""
     from trane.evidence import features as F
 
-    mix = librosa.load(t.audio, sr=F.SR, mono=True)[0]
+    mix = load_mix(t, F.SR)
     fam = families(t)
     n = min([len(mix)] + [len(y) for y in fam.values()])
     mix, fam = mix[:n], {k: y[:n] for k, y in fam.items()}

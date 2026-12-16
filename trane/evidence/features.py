@@ -416,11 +416,44 @@ def tempo_spread(beats) -> float:
     return float((np.percentile(eight, 90) - np.percentile(eight, 10)) / np.median(eight))
 
 
-def has_tempo(beats) -> bool:
-    """True when the tracked beats are a tempo. The tracker gives beats on a free track too; there under 60 % of
-    them are steady, or the tempo wanders."""
+GRID_MIN = 0.35      # a track with this share on a grid has a beat: the steady bench tracks are at 0.35 or over, the free
+                     # ones at 0.05 or under
+NO_STEADY = "no steady beat"
+NO_ONE_TEMPO = "no one tempo: the tempo changes inside the track"
+
+
+def grid_seconds(b: np.ndarray, ok: np.ndarray) -> float:
+    """The seconds inside runs of 16 or more steady beats."""
+    covered, i = 0.0, 0
+    while i < len(ok):
+        j = i
+        while j < len(ok) and ok[j]:
+            j += 1
+        if j - i >= 16:
+            covered += b[j] - b[i]
+        i = max(j, i + 1)
+    return covered
+
+
+def no_tempo(beats) -> str | None:
+    """Why the tracked beats are not one tempo, or None when they are. The tracker gives beats on a free track
+    too; there under 60 % of them are steady, or the tempo wanders and no long run is steady: "no steady beat".
+    A track with long steady runs can still have no one tempo: a suite, a ballad that the tracker follows at two
+    levels, a tune that changes its tempo."""
     b = np.asarray(beats if beats is not None else [], dtype=float)
-    return len(b) >= 16 and steady_beats(b).mean() >= STEADY_MIN and tempo_spread(b) <= SPREAD_MAX
+    if len(b) < 16:
+        return "no beat"
+    ok = steady_beats(b)
+    if ok.mean() < STEADY_MIN:
+        return NO_STEADY
+    if tempo_spread(b) <= SPREAD_MAX:
+        return None
+    return NO_ONE_TEMPO if grid_seconds(b, ok) / (b[-1] - b[0]) >= GRID_MIN else NO_STEADY
+
+
+def has_tempo(beats) -> bool:
+    """True when the tracked beats are one tempo (see `no_tempo`)."""
+    return no_tempo(beats) is None
 
 
 def steady_beats(beats) -> np.ndarray:
@@ -456,8 +489,8 @@ def pulse(beats, duration: float) -> dict:
     ok = steady_beats(b)
     q = max(2, len(eight) // 4)
     if not has_tempo(b):  # the tracker gives beats on a free track too: they are no tempo
-        res["tempo"] = measure(None, absent="no steady beat", n=len(ibi))
-        res["tempo_drift"] = measure(None, absent="no steady beat", n=len(ibi))
+        res["tempo"] = measure(None, absent=no_tempo(b), n=len(ibi))
+        res["tempo_drift"] = measure(None, absent=no_tempo(b), n=len(ibi))
     else:
         res["tempo"] = measure(60 / np.median(eight), n=len(ibi))
         res["tempo_drift"] = measure(np.median(eight[:q]) / np.median(eight[-q:]) - 1, n=len(ibi))
@@ -467,15 +500,7 @@ def pulse(beats, duration: float) -> dict:
         w = ok[(mid >= a) & (mid < e)]
         curve.append(float(w.mean()) if len(w) >= 4 else None)
     res["beat_steady"] = measure(ok.mean(), curve, len(ok))
-    covered, i = 0.0, 0
-    while i < len(ok):
-        j = i
-        while j < len(ok) and ok[j]:
-            j += 1
-        if j - i >= 16:
-            covered += b[j] - b[i]
-        i = max(j, i + 1)
-    res["grid_share"] = measure(min(1.0, covered / duration), n=len(ok))
+    res["grid_share"] = measure(min(1.0, grid_seconds(b, ok) / duration), n=len(ok))
     return res
 
 
@@ -557,7 +582,7 @@ def measures(stems: dict, mix: np.ndarray, beats, duration: float | None = None,
         f0, times = bass_f0(stems["bass"])
     b, factor, why = beat_level(beats, cym)
     # A measure "per beat" needs a tempo. On a free track the tracker's beats are arbitrary (a second encoding of
-    # one track gave other beats), so those measures are absent there: "no steady beat".
+    # one track gave other beats), so those measures are absent there, with the reason of `no_tempo`.
     pb = b if has_tempo(b) else None
     m = {"beat_level": {"value": factor, "why": why}, "swing_ratio": swing_ratio(None, pb, duration, onsets=cym)}
     if "drums" in stems:
@@ -575,7 +600,7 @@ def measures(stems: dict, mix: np.ndarray, beats, duration: float | None = None,
     if pb is None and len(b) >= 16:
         for v in m.values():
             if v.get("absent") == "no beat":
-                v["absent"] = "no steady beat"
+                v["absent"] = no_tempo(b)
     m.update(pulse(b, duration))
     if sections:
         m["lead_share"] = {"value": None, "shares": lead_share(sections, duration), "n": len(sections)}

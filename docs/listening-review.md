@@ -195,7 +195,7 @@ The whole review spent 0.65 USD on audio models.
    and what is heard. One call per track, 0.009 USD per minute. On a long free track one hearing is one opinion.
 10. **Measured features from code** (trane-a87): tempo, the share of the track on a steady grid, the swing ratio,
     the bass state (out, moving, held, walking, pedal), the note rate of piano and drums, and the harmony rate of
-    a whole track. Each met a truth. A track with no steady beat has no measure "per beat": absent, never zero.
+    a whole track. Each met a truth. A track with no steady beat or with no one tempo has no measure "per beat": absent, never zero.
 11. **MERT-v1-95M embeddings** (trane-a87) of the mix and of each stem family. They find tracks that sound alike;
     they give no words.
 12. **Open facts**: the beats per bar off 4/4, the horn note density, the horn tone (vibrato, noise), the harmony
@@ -733,7 +733,7 @@ and the one with the bass muted for 30 s, where the tracker loses the beat and t
 
 - **A free track has beats too.** The tracker gives beats on *Ghosts*, *Venus* and *The Father and the Son and the Holy Ghost*. They are no tempo.
   `has_tempo` says so when under 60 % of the beats are steady, or when the length of eight beats moves by more than half inside the track
-  (`tempo_spread`). The steady bench tracks are at 0.24 or under on that spread; the free ones at 1.05 or over. Every measure "per beat" is then absent: "no steady beat".
+  (`tempo_spread`). The steady bench tracks are at 0.24 or under on that spread; the free ones at 1.05 or over. Every measure "per beat" is then absent, with one of two reasons (see On the library): "no steady beat", or "no one tempo: the tempo changes inside the track".
 
 The tracked bar length is not used: the reader bench found no reader for beats per bar off 4/4.
 
@@ -797,6 +797,33 @@ Five dataset tracks ran three times through each separator. Nine records got a s
 - **BS-RoFormer gives the same stems every time.** Demucs shifts the audio at random, so its stems and every measure on them move a little between runs.
 - **The second encoding keeps every value that ships.** The one flip: *So What* has a swing ratio of 2.90 with a spread of 0.70, near the limit of 0.8; its second encoding is over the limit and has no value.
 - The tempo is in beats a minute, the rates in onsets a second; the rest are shares or ratios.
+
+### On the library
+
+The stage ran on the 323 tracks of the 37 records, on BS-RoFormer stems. No truth here: this is what the
+connections will find.
+
+| | Tracks |
+|---|---|
+| One tempo: every measure "per beat" can have a value | 236 |
+| "no steady beat" | 66 |
+| "no one tempo: the tempo changes inside the track" | 20 |
+| "no beat" (the tracker found under 16 beats) | 1 |
+
+- **Five records have no steady beat on any track**: *For Alto*, *Interstellar Space*, *New Orbit*, *Spirits
+  Rejoice*, *Spiritual Unity*. Eleven records have one tempo on every track.
+- **"No one tempo" is not "free".** The 20 tracks are suites and tunes that change their tempo (*The Freedom
+  Suite*, "Open Letter to Duke", "Oleo" over 25 minutes, three parts of *The Black Saint and the Sinner Lady*) and
+  ballads that the tracker follows at two levels ("Naima", "Embraceable You"). Their beat is steady in long runs
+  (`grid_share` of 0.35 or more). A connection that says "free" must read `grid_share` and `tempo_spread`, which
+  always have a value, not the absence of the tempo.
+- **The swing ratio has a value on 92 tracks**, 39 % of the tracks with one tempo. On 101 tracks the cymbal
+  strokes make no steady pattern, on 43 there are too few offbeat strokes. The old recordings lose most: 9 of
+  the 72 Ellington sides of 1940 to 1942 with a tempo have a value, 4 of 18 Armstrong sides. Their cymbals do not
+  reach the band above 5 kHz that the measure reads. The values go from 1.04 to 3.60.
+- **The bass facts** have a value on 213 tracks; on 22 more the bass lays out. The piano rate has a value on 240
+  tracks, the drum rate on 270: the part does not sound on the others.
+- One measure changed its reason after this run: before it, a track with a changing tempo said "no steady beat".
 
 ## Section map (trane-a87)
 
@@ -895,19 +922,81 @@ fact explains.
   era: the room, the tape, the mastering.
 - **MERT follows the record first** (88 % of the neighbours are on the same record), then the players (five
   times chance). The year explains 8 %.
-- **Most of the distance follows none of the three facts**: 79 to 98 %. It may be the music, or it may be
-  noise. TODO-EMBEDMEASURES
+- **Most of the distance follows none of the three facts**: 79 to 98 %. The next table asks if it follows the
+  measured features.
 - An embedding finds; it does not say what to listen for. A link made from it has no words.
+
+### Does the distance follow the measures?
+
+Over every pair of tracks of two different records: the rank correlation of the embedding distance with the
+difference of a measure of the `features` stage, and the share of the variance of the distance ranks that a fit
+explains. The fit takes the 167 tracks that have all nine of these measures: `tempo`, `tempo_spread`,
+`grid_share`, `rate.piano`, `rate.drums`, `bass_out`, `bass_walk`, `bass_pedal`, `harmony_rate`. They are the
+tracks with a steady beat, a piano and drums. The unit here is the track; in the table above it is the record.
+
+| Model (the mix) | The three facts | The nine measures | Both | The measures that it follows most (rank correlation, all tracks that have the measure) |
+|---|---|---|---|---|
+| CLAP | 0 % | 1 % | 1 % | none above 0.08 |
+| MERT | 9 % | 6 % | 15 % | `tempo` 0.20, `bass_out` 0.13, `rate.drums` 0.12, `harmony_rate` 0.12 |
+| MuQ | 22 % | 25 % | 44 % | `tempo` 0.45, `grid_share` 0.34, `tempo_spread` 0.28, `rate.drums` 0.19 |
+
+- **MuQ follows the tempo and the steadiness of the beat**, beside the year. Almost half of its distance has a name.
+- **MERT follows them a little.** 85 % of its distance has no name that we hold. It is not the encoding (see the
+  next test). It may be the room and the instruments of one session: 88 % of its neighbours are on the same record.
+
+### A second encoding
+
+The third test of the rule for a measure. `second.py` makes a second encoding of nine tracks (more treble, less
+bass, quieter, a new mp3 at 96 kb/s). `embed_score.py --second` looks for the recording of each among the 323
+library tracks.
+
+| Model | Its own recording is the nearest | Cosine with it, mean (lowest) | Cosine with the nearest other track |
+|---|---|---|---|
+| CLAP | 2 of 9 | 0.505 (-0.105) | 0.901 |
+| MERT | 9 of 9 | 0.952 (0.924) | 0.718 |
+| MuQ | 9 of 9 | 0.966 (0.936) | 0.728 |
+
+MERT and MuQ survive. CLAP does not: a change of tone and bit rate moves its vector past other tracks.
 
 ### Per family of stems
 
-TODO-EMBEDSTEMS
+The `embed` stage makes one MERT vector for the mix and one for each family of the BS-RoFormer stems (the Opus
+stems of the stage). A family that is silent on a whole track has no vector: 68 tracks have no piano vector, and 9
+records have none on any track. The nearest neighbour on another record, with chance in brackets, and the share of the distance between
+records that the three facts explain together:
+
+| Part | Tracks with a vector | Neighbour on the same record | Same artist | Shares a player | Years apart, median | The three facts explain |
+|---|---|---|---|---|---|---|
+| The mix | 323 | 88 % | 0.11 (0.01) | 0.19 (0.04) | 11 (19) | 15 % |
+| Horns | 312 | 80 % | 0.12 (0.01) | 0.26 (0.04) | 6 (18) | 30 % |
+| Piano | 255 | 81 % | 0.08 (0.01) | 0.10 (0.04) | 16 (18) | 20 % |
+| Bass | 275 | 77 % | 0.06 (0.01) | 0.14 (0.05) | 10 (14) | 4 % |
+| Drums | 283 | 84 % | 0.06 (0.02) | 0.19 (0.05) | 6 (14) | 18 % |
+
+- **The horn stem follows the player most**: the neighbour shares a player 0.26 of the time, six times chance, and
+  the line-up explains 21 % of the distance between records. This is the vector for "sounds like this horn".
+- **The piano stem follows the line-up** (20 %), not the year (4 %).
+- **The drum stem follows the year** (15 %): the sound of a drum kit on tape dates a record.
+- **The bass stem follows nothing that we can name** (4 %). The measures explain 7 % of it between tracks, the
+  `tempo` most (0.21).
+- The measured features explain 6 to 10 % of the distance of a stem between tracks (the fit of the section above).
 
 ### Verdict
 
-**MERT-v1-95M** is the model of the `embed` stage: it follows the year least and the players most, and it runs on
-a processor (about 10 times faster than the music plays, over five parts: 3 to 4 minutes for a track of 7 minutes).
-The revision is pinned, because MERT loads model code from the hub.
+**MERT-v1-95M** is the model of the `embed` stage: it follows the year least and the players most, it survives a
+second encoding, and it runs on a processor (about 10 times faster than the music plays, over five parts: 3 to 4
+minutes for a track of 7 minutes). The revision is pinned, because MERT loads model code from the hub.
+
+**The case for MuQ is open.** Its distance has more names: the year, the tempo and the steadiness of the beat
+explain 44 % of it, against 15 % for MERT. The sound layer already holds the tempo and the beat as measures, and
+the year is the historical layer; an embedding that says them again adds little. MERT says something else, and we
+cannot name it. The proof of the connections (`trane-a91`) will show if its links are worth a look. If they are
+not, `TRANE_EMBEDDER=muq` changes the model; MuQ needs the graphics card.
+
+The library vectors were made on ayler from the stems of the stage (`candidates/embed.py --evidence`), about 17 s
+per track while the separator ran. One mp3 of the library has a damaged frame near its end ("I Could Write a Book",
+*Our Man in Jazz*): the reader of the beat tracker and libsndfile give up on it. The `beats` stage, the mix of the
+`features` stage and the embedding now send such a file through ffmpeg.
 
 ## Rejected
 

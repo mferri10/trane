@@ -151,7 +151,13 @@ tracks of its three records. `TRANE_HEARING_BUDGET_USD` is the budget: no budget
 
 `candidates/embed.py --model mert|muq|clap --list library-tracks.tsv` computes one vector per library track on the
 machine with the graphics card, and with `--stems <folder> --separator <name>` one per family of stems.
+With `--evidence <evidence root>` it makes the vectors of the `embed` stage from the Opus stems of the stage
+(`data/bench/embed/<model>@stage/`): copy them home and name the folder in `TRANE_EMBED_FROM`.
 `embed_score.py` then asks what the nearest neighbours follow: the recording year, the line-up or the player.
+With `TRANE_EVIDENCE` on an evidence root that holds the `features` stage, it also asks if the distance follows
+the measured features. `embed_score.py --second` is the test of a second encoding: the vectors of the nine files
+of `second.py` go to `data/bench/embed-second/<model>/<bench id>.json`, and the score says if the recording of
+each one is its nearest library track (`data/bench/embed_second.json`).
 
 ## The reader bench
 

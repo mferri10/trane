@@ -70,10 +70,17 @@ def stems(audio: str, out: str, separator: str = "htdemucs_6s") -> None:
 
 
 def beats(audio: str, out: str) -> None:
-    """beat_this (CPJKU 2024), final0 checkpoint, no DBN."""
+    """beat_this (CPJKU 2024), final0 checkpoint, no DBN. A file that its reader cannot decode (an mp3 with a
+    damaged frame) goes through ffmpeg first."""
     from beat_this.inference import File2Beats
 
-    b, d = File2Beats(checkpoint_path="final0", device="cpu", dbn=False)(audio)
+    track = File2Beats(checkpoint_path="final0", device="cpu", dbn=False)
+    try:
+        b, d = track(audio)
+    except RuntimeError:
+        with tempfile.TemporaryDirectory() as tmp:
+            decode(audio, Path(tmp) / "track.wav")
+            b, d = track(str(Path(tmp) / "track.wav"))
     Path(out).write_text(json.dumps({
         "beats": [round(float(x), 3) for x in b],
         "downbeats": [round(float(x), 3) for x in d],
