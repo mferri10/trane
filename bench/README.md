@@ -20,6 +20,15 @@ bass roots, and solo notes. It scores every method against the same truth set. T
 | `candidates/audio_llm.py` | Sends the clips to hearing models (models that take audio in). Keeps a spend ledger |
 | `candidates/code_reader.py` | The code stack answers the same clips in the same shape |
 | `listen_score.py` | Scores every reader. Writes `data/bench/listen_scores.json` |
+| `candidates/stems.py` | One runner for every separator of the separator bench. Runs on the machine with the graphics card |
+| `sep_score.py` | Scores each separator against the true stems of the JazzSAMBA songs. Writes `data/bench/sep_scores.json` |
+| `made.py` | Builds 33 clips with a made truth: a made swing ratio, a made pedal bass, a muted bass |
+| `second.py` | Builds a second encoding of each record of the bench, for the test "a measure survives another pressing" |
+| `candidates/features.py` | The measured features (`trane/evidence/features.py`) on the bench tracks, per source of stems |
+| `feature_score.py` | Scores the measures against their truth. Writes `data/bench/feature_scores.json` |
+| `hearing_bench.py` | The section map of the hearing reader: its truth test and its repeat test. Keeps a spend ledger |
+| `candidates/embed.py` | Embeddings of the library tracks with each candidate model |
+| `embed_score.py` | Asks what the nearest neighbours of an embedding follow. Writes `data/bench/embed_scores.json` |
 
 Generated data lives in `data/bench/` (datasets, stems, predictions, sheets, model answers). Git ignores it.
 
@@ -54,10 +63,10 @@ Download into `data/bench/datasets/`:
 uv run python truth.py                      # truth for the dataset tracks
 uv run python validate.py                   # alignment check
 uv run python candidates/baseline.py        # librosa and current
-.venvs/ml/bin/python candidates/stems.py    # Demucs, ~3 min per long track
+.venvs/ml/bin/python candidates/stems.py --separator htdemucs_6s   # Demucs on the processor, ~3 min per long track
 .venvs/ml/bin/python candidates/beat_this_run.py
-uv run python candidates/stem_lanes.py      # stems, bassroot, bassroot-mix, bassroot-truthbars
-.venvs/ml/bin/python candidates/transcribe.py
+.venvs/ml/bin/python candidates/stem_lanes.py --separator htdemucs_6s   # lanes@…, bassroot-truthbars@…
+.venvs/ml/bin/python candidates/transcribe.py --separator htdemucs_6s   # notes@…, notes-mix
 uv run python candidates/sheets.py          # sheets and digests for the blind reader
 uv run python score.py                      # hearing models: see "The reader bench" below
 ```
@@ -72,6 +81,77 @@ cd bench && uv run python score.py prod-beats prod-grid prod-lanes prod-notes ch
 
 Its evidence lands in `data/bench/evidence/<track>/`. `chart-phase` takes each tune's chart from the chords of
 the first truth chorus and the truth sections as spans; it uses no anchor.
+
+## The separator bench (trane-a87)
+
+It asks if another separator gives better stems than Demucs `htdemucs_6s`. `candidates/stems.py --list` names the
+candidates, with the source and the licence of each. The stems of a candidate go to
+`data/bench/stems/<separator>/<track>/<stem>.flac` (mono, 44.1 kHz), with `run.json`: the run time and the peak
+memory of the graphics card.
+
+- **One decode.** ffmpeg decodes every track once, and every tool reads that WAV. Demucs reads an mp3 by itself
+  without the skip of the encoder delay; its stems then come 25 ms late, and that lag raised its note score.
+- **The machine.** The candidates run on ayler (a graphics card with 16 GB). ayler is NixOS: the Python comes from
+  nix, and the wheels find their libraries through `LD_LIBRARY_PATH` (`/run/opengl-driver/lib`, the gcc library,
+  zlib). One environment per tool, because their pins differ:
+
+```
+uv venv --python <nix python3.12> venv-demucs && VIRTUAL_ENV=venv-demucs uv pip install torch torchaudio demucs soundfile librosa pyyaml
+uv venv --python <nix python3.12> venv-sep    && VIRTUAL_ENV=venv-sep uv pip install "audio-separator[gpu]" audioread pyyaml   # needs gcc for diffq
+git clone https://github.com/ZFTurbo/Music-Source-Separation-Training msst                       # the 53-stem model
+uv venv --python <nix python3.12> venv-msst   && VIRTUAL_ENV=venv-msst uv pip install torch torchaudio numpy soundfile ml_collections tqdm omegaconf beartype rotary_embedding_torch einops librosa pyyaml scipy pandas matplotlib loralib
+uv venv --python <nix python3.12> venv-embed  && VIRTUAL_ENV=venv-embed uv pip install torch torchaudio "transformers<5" muq nnAudio soundfile librosa pyyaml
+```
+
+  `TRANE_DEMUCS_PY`, `TRANE_SEP_BIN`, `TRANE_MSST`, `TRANE_MSST_PY` and `TRANE_WEIGHTS` name them for `stems.py`;
+  `TRANE_MUSIC` names the copy of the bench audio. The checkpoint of the 53-stem model comes from the release
+  `v1.0.21` of the MSST repository.
+- **The run.** On ayler, from `bench/`: `python candidates/stems.py --separator <name> --device cuda`. Copy
+  `data/bench/stems/<name>/` home with rsync. At home, in the ML venv:
+
+```
+<ml python> candidates/stem_lanes.py --separator <name>     # lanes@<name>, and lanes@<name>+split when the horns split
+<ml python> candidates/transcribe.py --separator <name>     # notes@<name>
+<ml python> score.py                                         # who_acc_h, who_split, note_f, note_f_al, root_acc
+<ml python> sep_score.py                                     # SDR and onset F against the true stems of JazzSAMBA
+```
+
+- **The whole library.** `python candidates/stems.py --separator <name> --device cuda --tracks library-tracks.tsv`
+  separates every track of the store. The list comes from the store at home:
+  `sqlite3 -separator $'\t' data/v2/trane.sqlite "select t.id, r.folder || '/' || t.file from tracks t join records r on r.id = t.record"`.
+  At home, `TRANE_STEMS_FROM=<that folder> uv run python -m trane.evidence --store --stages stems` takes them in.
+
+## The measured features (trane-a87)
+
+A measure is a named number of a track that a listener can hear. The bench proves each one against a truth before
+it enters the `features` stage (`trane/evidence/features.py`; `ABOUT` lists what ships).
+
+```
+<ml python> made.py && <ml python> second.py                  # from bench/: the made clips, the second encodings
+uv run python bench/candidates/features.py                    # from the repo root: every source of stems, `true`, `mix`
+<ml python> bench/feature_score.py                            # the scores
+```
+
+- **Sources.** A measure that reads a stem runs once per separator, and on the true stems of JazzSAMBA (`true`).
+  A measure that reads only the mix and the beats (the swing ratio, the tempo) runs as `mix`.
+- **Truth.** The header of `feature_score.py` names the truth of each measure: the ground-truth drum and piano
+  MIDI of JazzSAMBA, the hand-transcribed bass and solos of WJazzD, the chords of JAAH, and the made clips.
+- **Three tests.** A measure stays when it agrees with its truth, when three runs give the same value
+  (`stems.py --run 2`, `--run 3`), and when the second encoding gives the same value (`second-<track>`).
+- The beats are the production `beats` stage on the bench audio (`data/bench/evidence/<track>/`).
+
+## The section map (trane-a87)
+
+`hearing_bench.py` sends 13 whole tracks three times to the hearing reader, with the prompt of the `hearing` stage.
+Nine have the truth of the reader bench (who leads, and when); four have none and take part in the repeat test only.
+`hearing_bench.py library` compares the maps of the writing bench with the maps of the stage, for the 16 long
+tracks of its three records. `TRANE_HEARING_BUDGET_USD` is the budget: no budget, no call.
+
+## The embeddings (trane-a87)
+
+`candidates/embed.py --model mert|muq|clap --list library-tracks.tsv` computes one vector per library track on the
+machine with the graphics card, and with `--stems <folder> --separator <name>` one per family of stems.
+`embed_score.py` then asks what the nearest neighbours follow: the recording year, the line-up or the player.
 
 ## The reader bench
 

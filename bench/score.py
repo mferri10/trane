@@ -13,8 +13,14 @@ Metrics, all on our timeline:
   sect_f        section boundary F-measure, 3 s window. A section is a change of part or soloist
   who_acc       share of time where the predicted section kind matches the truth kind
   who_acc_h     the same, with sax, trumpet, head and trade folded into 'horn' (instrument family)
+  who_split     inside the truth solos of a saxophone or a trumpet: share of time where the prediction
+                names that same horn. Only a prediction that splits the horns has it
   root_acc      share of truth bars where the predicted bass root pitch class is right
   note_f        note F-measure (onset 50 ms, pitch within 50 cents) inside the WJazzD solos
+  note_f_al     the same after the best constant time shift of the predicted notes (-60 to +60 ms, steps of
+                5 ms), with that shift as note_shift_ms. A constant delay of a decoder or of a transcriber
+                costs nothing here: the hand-made notes sit about 25 ms after basic-pitch's onsets, and
+                Demucs alone decodes an mp3 25 ms late, which flattered it in note_f (trane-a87)
 """
 
 import sys
@@ -128,6 +134,10 @@ def score_track(tr: dict, pr: dict) -> dict:
             hits_h = [HORN.get(kind_at(tr["sections"], g)) == HORN.get(kind_at(pr["sections"], g)) for g in grid
                       if kind_at(tr["sections"], g) is not None]
             out["who_acc_h"] = float(np.mean(hits_h)) if hits_h else None
+            if any(s.get("kind") in ("sax", "trumpet") for s in pr["sections"]):
+                split = [kind_at(pr["sections"], g) == kind_at(tr["sections"], g) for g in grid
+                         if kind_at(tr["sections"], g) in ("sax", "trumpet")]
+                out["who_split"] = float(np.mean(split)) if split else None
 
     if tr.get("bars") and pr.get("roots"):
         pt = np.array([r["t"] for r in pr["roots"]])
@@ -150,11 +160,15 @@ def score_track(tr: dict, pr: dict) -> dict:
             rp = mir_eval.util.midi_to_hz(np.array([n["pitch"] for n in rn], float))
             ei = np.array([[n["t"], n["t"] + max(n.get("dur", 0.1), 0.05)] for n in en])
             ep = mir_eval.util.midi_to_hz(np.array([n["pitch"] for n in en], float))
-            out["note_f"] = mir_eval.transcription.precision_recall_f1_overlap(ri, rp, ei, ep, offset_ratio=None)[2]
+            f_at = lambda d: mir_eval.transcription.precision_recall_f1_overlap(ri, rp, ei + d, ep, offset_ratio=None)[2]  # noqa: E731
+            out["note_f"] = f_at(0.0)
+            shifts = [d / 1000 for d in range(-60, 61, 5)]
+            fs = [f_at(d) for d in shifts]
+            out["note_f_al"], out["note_shift_ms"] = max(fs), shifts[int(np.argmax(fs))] * 1000
     return {k: (round(float(v), 3) if v is not None else None) for k, v in out.items()}
 
 
-METRICS = ["beat_f", "beat_amlt", "down_f", "bar1_hit", "bar1_err", "sect_f", "who_acc", "who_acc_h", "root_acc", "note_f", "runtime_s"]
+METRICS = ["beat_f", "beat_amlt", "down_f", "bar1_hit", "bar1_err", "sect_f", "who_acc", "who_acc_h", "who_split", "root_acc", "note_f", "note_f_al", "note_shift_ms", "runtime_s"]
 
 
 def main(cands):

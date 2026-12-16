@@ -1,13 +1,15 @@
 """Lead-line transcription with basic-pitch (Spotify, ONNX backend), scored on the WJazzD solos.
 
-Run from bench/ in the ML venv: .venvs/ml/bin/python candidates/transcribe.py [track-id ...]
+Run from bench/ in the ML venv: <ml python> candidates/transcribe.py [--separator NAME] [track-id ...]
 
-Writes two candidates, each reduced to one line (the loudest note at a time, horn range):
-  notes-stem  basic-pitch on the horn stem (Demucs other + vocals)
-  notes-mix   basic-pitch on the full mix
+Writes these candidates, each reduced to one line (the loudest note at a time, horn range):
+  notes@<separator>        basic-pitch on the horn part of that separator (`families` in stems.py)
+  notes@<separator>+parts  the same on its narrow horn parts, when the separator splits the horns
+  notes-mix                basic-pitch on the full mix
 Only the WJazzD solo spans are transcribed: that is where the note truth lives.
 """
 
+import argparse
 import sys
 import tempfile
 import time
@@ -17,10 +19,20 @@ import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from common import DATA, PRED, load_truth, tracks, write_json  # noqa: E402
+from common import PRED, load_truth, tracks, write_json  # noqa: E402
 
-STEMS = DATA / "stems"
+from candidates.stems import OUT as STEMS, SEPARATORS  # noqa: E402
+
 SR = 22050
+
+
+def horn_parts(sep: str) -> dict[str, list[str]]:
+    """Candidate name -> the stems that make its horn signal."""
+    fam = SEPARATORS[sep]["families"]
+    out = {f"notes@{sep}": fam.get("notes", fam["horn"])}
+    if "sax" in fam:
+        out[f"notes@{sep}+parts"] = fam["sax"] + fam["brass"]
+    return out
 
 
 def one_line(events) -> list[dict]:
@@ -35,7 +47,7 @@ def one_line(events) -> list[dict]:
     return sorted(out, key=lambda n: n["t"])
 
 
-def main(ids):
+def main(sep, ids):
     import librosa
     from basic_pitch import ICASSP_2022_MODEL_PATH
     from basic_pitch.inference import Model, predict
@@ -49,12 +61,14 @@ def main(ids):
             solos = load_truth(tid)["solos"]
         except FileNotFoundError:
             continue
-        if not solos or not (STEMS / tid / "run.json").exists():
+        if not solos or not (STEMS / sep / tid / "run.json").exists():
             continue
-        horn = sum(librosa.load(STEMS / tid / f"{s}.wav", sr=SR, mono=True)[0] for s in ("other", "vocals"))
         from common import load_audio
-        mix = load_audio(t)
-        for name, y in (("notes-stem", horn), ("notes-mix", mix)):
+        signals = {name: sum(librosa.load(STEMS / sep / tid / f"{s}.flac", sr=SR, mono=True)[0] for s in stems)
+                   for name, stems in horn_parts(sep).items()}
+        if not (PRED / "notes-mix" / f"{tid}.json").exists():
+            signals["notes-mix"] = load_audio(t)
+        for name, y in signals.items():
             t0, notes = time.time(), []
             for so in solos:
                 a, b = max(0, so["start"] - 1), so["end"] + 1
@@ -69,4 +83,8 @@ def main(ids):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("ids", nargs="*")
+    ap.add_argument("--separator", default="htdemucs_6s", choices=sorted(SEPARATORS))
+    a = ap.parse_args()
+    main(a.separator, a.ids)

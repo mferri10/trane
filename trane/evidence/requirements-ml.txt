@@ -16,3 +16,13 @@ onnxruntime
 pretty_midi
 resampy
 mido
+
+# --- Optional: the separator BS-RoFormer SW (TRANE_SEPARATOR=bs-roformer-sw). It needs a graphics card.
+#   VIRTUAL_ENV=~/.local/share/trane/ml uv pip install "audio-separator[gpu]" audioread      (a C compiler builds diffq)
+#
+# --- The embedding model of the `embed` stage has its own venv (TRANE_ML_EMBED_PYTHON): transformers 4 pins an
+# older huggingface-hub than Demucs takes.
+#   uv venv --python 3.12 ~/.local/share/trane/ml-embed
+#   VIRTUAL_ENV=~/.local/share/trane/ml-embed uv pip install torch torchaudio "transformers<5" nnAudio soundfile numpy
+#   (and `muq` for TRANE_EMBEDDER=muq)
+# The weights come from the model hub at the first run (MERT-v1-95M: CC BY-NC 4.0). They never enter the repo.

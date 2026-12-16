@@ -1,20 +1,23 @@
-"""Who plays now, from Demucs stems; bass roots per bar, from the bass stem.
+"""Who plays now, from the stems of one separator; bass roots per bar, from its bass stem.
 
-Run from bench/: uv run python candidates/stem_lanes.py [track-id ...]
-Needs data/bench/stems/<track>/ (candidates/stems.py) and pred/beat_this/ for the bars.
+Run from bench/: <ml python> candidates/stem_lanes.py [--separator NAME] [track-id ...]
+Needs data/bench/stems/<separator>/<track>/ (candidates/stems.py), and pred/beat_this/ for the tracked bars.
 
-Writes three candidates:
-  stems        lanes per stem (0.5 s), a leader per moment, sections where the leader changes
-  bassroot     bass stem -> pYIN pitch -> one root per bar (beat_this downbeats)
-  bassroot-mix the same on the full mix, to measure what the stem adds
-  bassroot-truthbars  the bass stem on the truth bars: pitch accuracy alone
-  basscqt      low-register chroma of the bass stem per bar (no pitch tracker); also -truthbars
+Writes these candidates (`families` in stems.py says which stems make a family):
+  lanes@<separator>        lanes per family (0.5 s), a leader per moment, sections where the leader changes.
+                           Not written for a separator with no piano stem: its horn part holds the piano
+  lanes@<separator>+split  the same with the horns in two lanes, sax and brass, when the separator splits them
+  bassroot-truthbars@<separator>, basscqt-truthbars@<separator>
+                           the bass stem on the truth bars: pitch accuracy alone
+  bassroot@…, bassroot-mix, basscqt@…  the same on tracked bars, when pred/beat_this/ exists
 
-The leader rule is plain: a horn (other + vocals + guitar) that sounds above its own quiet level
-leads; else the piano; else the louder of bass and drums. Stems cannot tell sax from trumpet,
-so the leader is 'horn'. score.py reports who_acc_h, which treats sax, trumpet and head as horn.
+The leader rule is plain: a horn that sounds above its own quiet level leads; else the piano; else the
+louder of bass and drums. Six-stem separators cannot tell sax from trumpet, so the leader is 'horn'.
+score.py reports who_acc_h, which treats sax, trumpet and head as horn. With split horns the louder of
+the two that sounds leads, and score.py reports who_split inside the solos of a saxophone or a trumpet.
 """
 
+import argparse
 import sys
 import time
 from pathlib import Path
@@ -24,22 +27,25 @@ import numpy as np
 from scipy.ndimage import median_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from common import DATA, PRED, SR, load_audio, load_pred, load_truth, tracks, write_json  # noqa: E402
+from common import PRED, SR, load_audio, load_pred, load_truth, tracks, write_json  # noqa: E402
+
+from candidates.stems import OUT as STEMS, SEPARATORS  # noqa: E402
 
 STEP = 0.5
-STEMS = DATA / "stems"
 
 
-def stem_rms(tid: str) -> dict[str, np.ndarray]:
-    out = {}
-    for name in ["drums", "bass", "piano", "other", "vocals", "guitar"]:
-        y, _ = librosa.load(STEMS / tid / f"{name}.wav", sr=SR, mono=True)
-        hop = int(STEP * SR)
-        out[name] = librosa.feature.rms(y=y, frame_length=2 * hop, hop_length=hop)[0]
+def stem_rms(sep: str, tid: str, families: list[str]) -> dict[str, np.ndarray]:
+    """Loudness per family: the stems of a family add in power."""
+    hop, out = int(STEP * SR), {}
+    for fam in families:
+        parts = []
+        for name in SEPARATORS[sep]["families"][fam]:
+            y, _ = librosa.load(STEMS / sep / tid / f"{name}.flac", sr=SR, mono=True)
+            parts.append(librosa.feature.rms(y=y, frame_length=2 * hop, hop_length=hop)[0])
+        n = min(len(p) for p in parts)
+        out[fam] = np.sqrt(sum(p[:n] ** 2 for p in parts))
     n = min(len(v) for v in out.values())
-    out = {k: v[:n] for k, v in out.items()}
-    out["horn"] = np.sqrt(out.pop("other") ** 2 + out.pop("vocals") ** 2 + out.pop("guitar") ** 2)
-    return out
+    return {k: v[:n] for k, v in out.items()}
 
 
 def lanes(rms: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
@@ -54,10 +60,12 @@ def lanes(rms: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
 
 def leader(act: dict[str, np.ndarray]) -> list[str]:
     sm = {k: median_filter(v, size=9) for k, v in act.items()}  # 4.5 s smoothing
-    n = len(sm["horn"])
+    n = len(sm["piano"])
     lead = []
     for i in range(n):
-        if sm["horn"][i] > 0.55:
+        if "sax" in sm and max(sm["sax"][i], sm["brass"][i]) > 0.55:
+            lead.append("sax" if sm["sax"][i] >= sm["brass"][i] else "trumpet")
+        elif "horn" in sm and sm["horn"][i] > 0.55:
             lead.append("horn")
         elif sm["piano"][i] > 0.55:
             lead.append("piano")
@@ -134,45 +142,61 @@ def roots_cqt(y: np.ndarray, downbeats: list[float]) -> list[dict]:
     return out
 
 
-def main(ids):
+def bass_signal(sep: str, tid: str) -> np.ndarray:
+    return sum(librosa.load(STEMS / sep / tid / f"{s}.flac", sr=SR, mono=True)[0] for s in SEPARATORS[sep]["families"]["bass"])
+
+
+def main(sep, ids):
+    fam = SEPARATORS[sep]["families"]
     for t in tracks():
         tid = t["id"]
         if ids and tid not in ids:
             continue
-        if not (STEMS / tid / "run.json").exists():
+        if not (STEMS / sep / tid / "run.json").exists():
             print(f"{tid}: no stems yet")
             continue
-        t0 = time.time()
-        act = lanes(stem_rms(tid))
-        secs = leader(act)
-        rt = round(time.time() - t0, 1)
-        write_json(PRED / "stems" / f"{tid}.json", {
-            "sections": secs, "runtime_s": rt, "step": STEP,
-            "lanes": {k: np.round(v, 2).tolist() for k, v in act.items()},
-        })
+        views = {}
+        if "piano" in fam:
+            views[f"lanes@{sep}"] = ["horn", "piano", "bass", "drums"]
+        if "sax" in fam:
+            views[f"lanes@{sep}+split"] = ["sax", "brass", "piano", "bass", "drums"]
+        n_secs = 0
+        for name, families in views.items():
+            t0 = time.time()
+            act = lanes(stem_rms(sep, tid, families))
+            secs = leader(act)
+            n_secs = n_secs or len(secs)
+            write_json(PRED / name / f"{tid}.json", {
+                "sections": secs, "runtime_s": round(time.time() - t0, 1), "step": STEP,
+                "lanes": {k: np.round(v, 2).tolist() for k, v in act.items()},
+            })
         try:
             tb = load_truth(tid)["downbeats"]
         except FileNotFoundError:
             tb = []
+        y = bass_signal(sep, tid) if tb or load_pred("beat_this", tid) else None
         if tb:  # truth bars isolate the pitch tracking from bar errors
-            y = librosa.load(STEMS / tid / "bass.wav", sr=SR, mono=True)[0]
-            write_json(PRED / "bassroot-truthbars" / f"{tid}.json", {"roots": roots(y, tb)})
-            write_json(PRED / "basscqt-truthbars" / f"{tid}.json", {"roots": roots_cqt(y, tb)})
+            write_json(PRED / f"bassroot-truthbars@{sep}" / f"{tid}.json", {"roots": roots(y, tb)})
+            write_json(PRED / f"basscqt-truthbars@{sep}" / f"{tid}.json", {"roots": roots_cqt(y, tb)})
         bt = load_pred("beat_this", tid)
         if bt:
             t0 = time.time()
-            y = librosa.load(STEMS / tid / "bass.wav", sr=SR, mono=True)[0]
-            write_json(PRED / "basscqt" / f"{tid}.json", {"roots": roots_cqt(y, bt["downbeats"]),
-                                                          "runtime_s": round(time.time() - t0, 1)})
-            for name, src in (("bassroot", "stem"), ("bassroot-mix", "mix")):
+            write_json(PRED / f"basscqt@{sep}" / f"{tid}.json", {"roots": roots_cqt(y, bt["downbeats"]),
+                                                                 "runtime_s": round(time.time() - t0, 1)})
+            t0 = time.time()
+            write_json(PRED / f"bassroot@{sep}" / f"{tid}.json", {"roots": roots(y, bt["downbeats"]),
+                                                                  "runtime_s": round(time.time() - t0, 1)})
+            if not (PRED / "bassroot-mix" / f"{tid}.json").exists():  # the mix, low-passed to the bass register
                 t0 = time.time()
-                y = librosa.load(STEMS / tid / "bass.wav", sr=SR, mono=True)[0] if src == "stem" else load_audio(t)
-                if src == "mix":  # the mix, low-passed to the bass register
-                    y = librosa.effects.preemphasis(y, coef=-0.95)
-                write_json(PRED / name / f"{tid}.json", {"roots": roots(y, bt["downbeats"]),
-                                                         "runtime_s": round(time.time() - t0, 1)})
-        print(f"{tid}: {len(secs)} sections, lanes {rt}s", flush=True)
+                mix = librosa.effects.preemphasis(load_audio(t), coef=-0.95)
+                write_json(PRED / "bassroot-mix" / f"{tid}.json", {"roots": roots(mix, bt["downbeats"]),
+                                                                   "runtime_s": round(time.time() - t0, 1)})
+        print(f"{sep} {tid}: {n_secs} sections", flush=True)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("ids", nargs="*")
+    ap.add_argument("--separator", default="htdemucs_6s", choices=sorted(SEPARATORS))
+    a = ap.parse_args()
+    main(a.separator, a.ids)

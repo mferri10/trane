@@ -1,6 +1,7 @@
 """The evidence stages. Each returns the JSON that `core.run` writes to <stage>.json.
 
-stems   Demucs htdemucs_6s (ML venv). Six mono Opus files under stems/. The WAV is deleted.
+stems   six parts from one mix (ML venv): Demucs htdemucs_6s, or the separator that TRANE_SEPARATOR names.
+        Six mono Opus files under stems/. The WAV is deleted.
 beats   beat_this beats and downbeats (ML venv), plus tempo and meter.
 curves  librosa on the mix: waveform peaks, energy, pulse clarity, local tempo, percussive share.
 lanes   who plays: activity 0..1 per stem family in 0.5 s steps, and a leader hint.
@@ -8,9 +9,16 @@ notes   basic-pitch on the horn stem, one line. Approximate.
 truth   imported dataset truth for the few tracks a dataset covers (bench/truth), with the
         hand-transcribed solo notes (WJazzD), aligned to our audio.
 phase   candidate bar-1 phases per span from a known chord chart. See phase.py.
+hearing the section map of a hearing model: where the music changes, who leads, what is heard. See hearing.py.
+        A paid stage: one model call per track. It runs only when it is named, with a budget in
+        TRANE_HEARING_BUDGET_USD.
+features the measured features: named measures that a listener can hear, each as one value and a curve, with its
+        method and its source. Only the measures that the bench proved. See features.py.
+embed   one embedding of the mix and of each family of stems (ML venv). Its own file. See _ml.py.
 """
 
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -23,6 +31,7 @@ import yaml
 from trane import content
 from trane.content import ROOT
 from trane.evidence import phase as phase_mod
+from trane.evidence import core as core_mod
 from trane.evidence.core import Track, load, ml, stage
 
 SR = 22050
@@ -48,17 +57,40 @@ def stem_file(t: Track, name: str) -> Path:
     return t.dir / "stems" / f"{name}.opus"
 
 
-@stage("stems", 1)
+SEPARATOR = "htdemucs_6s"  # the default; TRANE_SEPARATOR names another one of _ml.SEPARATORS
+
+
+def separator() -> str:
+    return os.environ.get("TRANE_SEPARATOR", SEPARATOR)
+
+
+def stems_from(t: Track) -> Path | None:
+    """The folder with stems of this track that another machine made (TRANE_STEMS_FROM/<track key>/), if any.
+    The stems of a separator that needs a graphics card come this way: bench/candidates/stems.py makes them on
+    that machine, and its run.json names the separator."""
+    root = os.environ.get("TRANE_STEMS_FROM")
+    d = Path(root) / t.key if root else None
+    return d if d and (d / "run.json").exists() and all(list(d.glob(f"{n}.*")) for n in STEM_NAMES) else None
+
+
+@stage("stems", 2)
 def stems(t: Track) -> dict:
-    wav = t.dir / "stems-wav"
-    ml("stems", str(t.audio), str(wav))
+    """Version 2 (trane-a87): the audio is decoded once, by ffmpeg, before the separator reads it. The stems of
+    version 1 came 25 ms after the audio on every mp3 file."""
+    made = stems_from(t)
+    if made:
+        src, model = made, json.loads((made / "run.json").read_text())["separator"]
+    else:
+        src, model = t.dir / "stems-wav", separator()
+        ml("stems", str(t.audio), str(src), model)
     dest = t.dir / "stems"
     dest.mkdir(parents=True, exist_ok=True)
     for name in STEM_NAMES:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav / f"{name}.wav"),
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(next(src.glob(f"{name}.*"))),
                         "-ac", "1", "-c:a", "libopus", "-b:a", "40k", str(stem_file(t, name))], check=True)
-    shutil.rmtree(wav)
-    return {"model": "htdemucs_6s", "stems": STEM_NAMES, "format": "opus mono 40k"}
+    if not made:
+        shutil.rmtree(src)
+    return {"model": model, "stems": STEM_NAMES, "format": "opus mono 40k", "decode": "ffmpeg"}
 
 
 def tempo_meter(beats: list[float], downbeats: list[float]) -> tuple[float | None, int | None]:
@@ -278,3 +310,75 @@ def phase(t: Track) -> dict:
         for c in phase_mod.candidates(chroma, ct, grid, meter, sp["chords"], [(sp["start"], end)]):
             out.append({"span": sp["id"], "grid": "downbeats" if on_downbeats else "beats", **c})
     return {"applicable": True, "source": "chart-chroma", "spans": out}
+
+
+@stage("hearing", 1, paid=True)
+def hearing(t: Track) -> dict:
+    """One call to the hearing reader for the section map of the whole track. The instrument list comes from the
+    credits of the store of the new version. The call writes a line in data/evidence/hearing-ledger.jsonl, and no
+    call starts once that ledger holds the budget."""
+    from trane.evidence import core, hearing as H
+    from trane.v2 import store
+
+    cap = H.budget()
+    if cap <= 0:
+        raise core.Stop("the hearing stage costs money: set TRANE_HEARING_BUDGET_USD to its budget in USD")
+    return H.hear(t.audio, H.audio_seconds(t.audio), H.track_instruments(store.reader(), t.key), ledger=H.ledger_path(), cap=cap, key=t.key)
+
+
+FAMILY_STEMS = {"horn": ("other", "vocals", "guitar"), "piano": ("piano",), "bass": ("bass",), "drums": ("drums",)}
+
+
+def families(t: Track) -> dict[str, np.ndarray]:
+    """The four families of stems as signals at the sample rate of the measures."""
+    from trane.evidence import features as F
+
+    out = {}
+    for fam, names in FAMILY_STEMS.items():
+        ys = [librosa.load(stem_file(t, n), sr=F.SR, mono=True)[0] for n in names]
+        n = min(len(y) for y in ys)
+        out[fam] = sum(y[:n] for y in ys)
+    return out
+
+
+@stage("features", 1, needs=("stems", "beats"), wants=("hearing", "notes"))
+def features(t: Track) -> dict:
+    """The measures of trane/evidence/features.py that the bench proved (`features.PROVEN`). The section map of
+    the `hearing` stage gives the lead shares, when it is there; without it they are absent. A value that cannot
+    be measured is absent with its reason, never zero."""
+    from trane.evidence import features as F
+
+    mix = librosa.load(t.audio, sr=F.SR, mono=True)[0]
+    fam = families(t)
+    n = min([len(mix)] + [len(y) for y in fam.values()])
+    mix, fam = mix[:n], {k: y[:n] for k, y in fam.items()}
+    hear, notes, b = load(t, "hearing"), load(t, "notes"), load(t, "beats")
+    m = F.measures(fam, mix, np.array(b["beats"]), n / F.SR, sections=(hear or {}).get("sections"),
+                   horn_notes=[x["t"] for x in notes["notes"]] if notes else None)
+    if "lead_share" not in m:
+        m["lead_share"] = {"value": None, "absent": "no section map: the hearing stage did not run"}
+    return {"duration": round(n / F.SR, 2), "separator": (load(t, "stems") or {}).get("model"), "sr": F.SR,
+            "measures": {k: v | F.about(k) for k, v in m.items() if F.proven(k)}}
+
+
+def embedder() -> str:
+    from trane.evidence import features as F
+
+    return os.environ.get("TRANE_EMBEDDER", F.EMBEDDER)
+
+
+@stage("embed", 1, needs=("stems",))
+def embed(t: Track) -> dict:
+    """One vector for the mix and one for each family of stems, from the open music model that the bench chose
+    (`features.EMBEDDER`; TRANE_EMBEDDER names another one of _ml.EMBEDDERS). A family that is silent on the
+    whole track has no vector."""
+    import soundfile as sf
+
+    with tempfile.TemporaryDirectory() as tmp:
+        args = [f"mix={t.audio}"]
+        for fam, y in families(t).items():
+            sf.write(f"{tmp}/{fam}.wav", y, 22050)
+            args.append(f"{fam}={tmp}/{fam}.wav")
+        out = Path(tmp) / "embed.json"
+        ml("embed", embedder(), str(out), *args, python=core_mod.ML_EMBED_PYTHON)
+        return json.loads(out.read_text())

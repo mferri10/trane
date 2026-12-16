@@ -29,7 +29,7 @@ NOTE = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
 
 
 def bass_notes(tid: str, a: float, b: float):
-    y = librosa.load(DATA / "stems" / tid / "bass.wav", sr=SR, mono=True, offset=a, duration=b - a)[0]
+    y = librosa.load(DATA / "stems" / "htdemucs_6s" / tid / "bass.flac", sr=SR, mono=True, offset=a, duration=b - a)[0]
     f0, v, _ = librosa.pyin(y, fmin=35, fmax=330, sr=SR, hop_length=512, frame_length=4096)
     t = a + librosa.times_like(f0, sr=SR, hop_length=512)
     return t, np.where(v, f0, np.nan)
@@ -37,7 +37,7 @@ def bass_notes(tid: str, a: float, b: float):
 
 def render(t: dict, start: float, dur: float) -> None:
     tid = t["id"]
-    st, bt = load_pred("stems", tid), load_pred("beat_this", tid)
+    st, bt = load_pred("lanes@htdemucs_6s", tid), load_pred("beat_this", tid)
     y = load_audio(t)
     a, b = start, start + dur
     seg = y[int(a * SR):int(b * SR)]
@@ -105,7 +105,7 @@ def main(ids):
             tr = load_truth(t["id"])
         except FileNotFoundError:
             continue
-        if not load_pred("stems", t["id"]) or not load_pred("beat_this", t["id"]):
+        if not load_pred("lanes@htdemucs_6s", t["id"]) or not load_pred("beat_this", t["id"]):
             print(f"{t['id']}: needs stems and beat_this first")
             continue
         for start, dur in windows(tr):
