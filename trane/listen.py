@@ -126,7 +126,7 @@ def digest(t: core.Track, a: float = 0.0, b: float | None = None) -> str:
             head.append(f"#   {sp['id']} {sp['start']}-{end}: {sp['kind']}{grid}{by}")
     else:
         head.append("# form: none. Rows are 2 s.")
-    head.append("# active: stem families above half their own range (Demucs). Family, not role: a head and a sax solo look alike; stems bleed.")
+    head.append("# active: stem families above half their own range (the separated stems). Family, not role: a head and a sax solo look alike; stems bleed.")
     head.append("# lead: a plain hint from the lanes, merged over 8 s. energy, pulse: 0..1 (pulse = steadiness of the beat).")
     if notes:
         head.append("# notes: horn-stem notes in the row (basic-pitch, approximate: about 3 in 5 match a hand transcription).")

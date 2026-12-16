@@ -180,7 +180,9 @@ The whole review spent 0.65 USD on audio models.
 1. **beat_this** for beats and downbeats. It replaces the librosa beat tracker in the grid.
 2. **Form spans with one anchor each** (trane-a5). Bars come from beat_this downbeats. The anchor needs sub-bar precision.
    For a tune with a varied chord chart, the chart chroma finds it about half the time (11 of 22 sections). See Bar 1 per span.
-3. **Demucs htdemucs_6s stems**, run as a batch. Keep the lanes (who plays, 0.5 s steps) and the horn stem. Delete the WAV files after use, or keep them compressed.
+3. **BS-RoFormer SW stems** (trane-a87), made on ayler and taken in at home. The same six stems as Demucs
+   htdemucs_6s, which is the fallback (`TRANE_SEPARATOR=htdemucs_6s`). Keep the lanes (who plays, 0.5 s steps) and
+   the stems as Opus. See the separator bench.
 4. **Picture sheets plus text digests** per 30 to 60 s window, read by the annotating Claude session. This is the most accurate reader measured.
 5. **basic-pitch on the horn stem** for the solo lane (trane-a12). Mark it approximate.
 6. **Imported truth** for the five covered tracks only.
@@ -189,8 +191,15 @@ The whole review spent 0.65 USD on audio models.
    whole track. One call per whole track costs 0.007 USD per minute of audio. It replaces Qwen 3.8 Omni Flash.
 8. **Code keeps the timing and the rhythm section**: tempo and beats from beat_this, bar 1 from downbeats and anchors,
    bass and drums in or out from the stems. A hearing model is wrong on each of these.
-9. **Open facts**: the harmony rate, the bass state (walking or pedal), the pulse on a free track and the beats per bar
-   off 4/4. No reader is proven on them. See the reader bench.
+9. **The section map of a whole track from the hearing reader** (trane-a87): where the music changes, who leads
+   and what is heard. One call per track, 0.009 USD per minute. On a long free track one hearing is one opinion.
+10. **Measured features from code** (trane-a87): tempo, the share of the track on a steady grid, the swing ratio,
+    the bass state (out, moving, held, walking, pedal), the note rate of piano and drums, and the harmony rate of
+    a whole track. Each met a truth. A track with no steady beat has no measure "per beat": absent, never zero.
+11. **MERT-v1-95M embeddings** (trane-a87) of the mix and of each stem family. They find tracks that sound alike;
+    they give no words.
+12. **Open facts**: the beats per bar off 4/4, the horn note density, the horn tone (vibrato, noise), the harmony
+    rate inside a track, and the bass state at 250 beats a minute. No reader and no measure is proven on them.
 
 ## Bar 1 per span from the chord chart
 
@@ -924,3 +933,10 @@ The revision is pinned, because MERT loads model code from the hub.
 | Gemini 4 Carbon and Neon at default reasoning | 5 to 9 times the price of low reasoning, no gain on six clips |
 | Gemini 4 Hydrogen and Argon | Weaker on who leads in the small run (0.71 to 0.80 against 0.94) |
 | The code rules for instruments, pulse and harmony (`code_reader.py`) | Baselines only: every family named all the time, a third of steady clips called free, harmony worse than chance |
+| Demucs htdemucs_6s as the separator (trane-a87) | BS-RoFormer SW is better on every stem against the true stems (piano +10 dB, horns +7.5 dB) and on who plays (0.92 against 0.77). Demucs stays as the fallback with no graphics card |
+| Demucs with ten shifted passes, and htdemucs_ft | Ten passes: who (family) 0.793 against 0.768, inside the run-to-run noise of Demucs, at ten times the work. htdemucs_ft: four stems, no piano; note F 0.540 against 0.607 |
+| The 53-stem MVSep model as the separator | No cymbals, 11 GB of graphics memory, no stated licence. Its split of the horns (saxophone, brass) is good: 0.94 |
+| SAM Audio, and the instrument models of the MVSep site | Not run: gated weights; no public weights |
+| Demucs reading an mp3 itself | Its stems are 25 ms late against the audio. ffmpeg decodes once for every tool (stage `stems` version 2) |
+| CLAP (music) and MuQ as the embedding | CLAP: neighbours at chance on every fact. MuQ: the nearest record is one made within 2 years; it hears the era |
+| Horn note density, `beat_steady`, `tempo_drift`, the curve of the harmony rate | Each failed its truth or the second encoding. See What stays out |

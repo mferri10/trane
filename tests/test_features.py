@@ -113,6 +113,17 @@ def test_only_proven_measures_ship():
 
 # ---- the stage cache: wanted and paid stages -----------------------------------------------------------------
 
+def test_the_lanes_name_the_separator_of_their_stems(tmp_path):
+    from trane.evidence import stages
+
+    t = core.Track("x/y", tmp_path / "a.mp3", tmp_path)
+    assert stages.made_by(t) == "demucs"  # no stems file: the stems of before trane-a87
+    (tmp_path / "stems.json").write_text(json.dumps({"model": "bs-roformer-sw"}))
+    assert stages.made_by(t) == "bs-roformer-sw"
+    (tmp_path / "stems.json").write_text(json.dumps({"model": "htdemucs_6s"}))
+    assert stages.made_by(t) == "demucs"
+
+
 @pytest.fixture
 def paid_stages(monkeypatch):
     calls = {"free": 0, "paid": 0, "user": 0}

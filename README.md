@@ -10,7 +10,7 @@ How the app teaches, and the one path through it: `docs/pedagogy.md` (the learni
 `docs/ux-map.md` (routes and the stop template).
 
 Served at **https://trane.marco-ferri.me**, a small VPS in Europe (OVHcloud VPS-1, Gravelines, France), behind its own login.
-Jellyfin, at home, does the heavy work (Demucs, analysis) and pushes the results there. The home service on the
+Jellyfin, at home, does the heavy work (the analysis; the stems come from a machine with a graphics card) and pushes the results there. The home service on the
 tailnet, on port 7070, runs without the login as a fallback. No Docker.
 Designed for the phone first.
 

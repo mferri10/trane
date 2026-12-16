@@ -254,11 +254,17 @@ def leader(act: dict[str, np.ndarray], step: float = LANE_STEP) -> list[dict]:
     return [{"start": round(a * step, 2), "kind": k} for a, b, k in runs]
 
 
+def made_by(t: Track) -> str:
+    """The separator that made the stems of this track: "demucs" as before trane-a87, or the name of the other model."""
+    model = (load(t, "stems") or {}).get("model") or "htdemucs_6s"
+    return "demucs" if model.startswith("htdemucs") else model
+
+
 @stage("lanes", 1, needs=("stems",))
 def lanes(t: Track) -> dict:
     act = activity(stem_rms(t))
     return {"step": LANE_STEP, "lanes": {k: np.round(act[k], 2).tolist() for k in LANES},
-            "leader": leader(act), "source": "demucs"}
+            "leader": leader(act), "source": made_by(t)}
 
 
 @stage("notes", 1, needs=("stems",))
