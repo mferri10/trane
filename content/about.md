@@ -20,7 +20,7 @@ The notes are written by a model, and a model cannot hear. Code turns each recor
 Each track starts as the stereo mix that was released. This is “Blue 7”, eleven minutes of it, as a waveform. Tap it to play from that point.
 
 ## Six parts from one mix
-Demucs, a separation model, splits the mix into six parts on an ordinary processor, with no graphics card. From the parts, code measures who plays at each moment: horn, piano, bass, drums. The parts bleed into each other, so one lane alone is a hint, not a fact.
+BS-RoFormer, a separation model, splits the mix into six parts. It runs on a graphics card. From the parts, code measures who plays at each moment: horn, piano, bass, drums. The parts bleed into each other, so one lane alone is a hint, not a fact.
 
 ## Beats, bars and tempo
 A beat tracker, beat_this, finds every beat and the start of every bar. Code then measures the loudness, the tempo and how steady the beat is. Here the bar lines run under the end of the theme and the start of the first solo by the saxophonist Sonny Rollins.

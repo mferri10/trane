@@ -471,7 +471,9 @@ ABOUT = {
     "beat_steady": ("the share of beats within 10 % (30 ms at least) of the eight beats around them", "beats"),
     "grid_share": ("the share of the track inside runs of 16 or more steady beats", "beats"),
     "swing_ratio": ("the long part over the short part of three cymbal onsets in a row that span one beat; the median", "mix above 5 kHz, beats"),
-    "density.piano": ("onsets per beat where the stem sounds (spectral flux)", "piano stem, beats"),
+    "density.piano": ("onsets per beat where the stem sounds on a steady beat (spectral flux)", "piano stem, beats"),
+    "density.drums": ("onsets per beat where the stem sounds on a steady beat (spectral flux)", "drum stem, beats"),
+    "harmony_rate": ("triad changes per four beats: chroma per beat, 24 triads, a decoder that is slow to change", "piano and bass stems, beats"),
     "bass_out": ("the share of the track where the stem is 20 dB under the mix", "bass stem, mix"),
     "bass_move": ("the share of beats that bring a new pitch (pYIN, one pitch per beat)", "bass stem, beats"),
     "bass_hold": ("the share of beats on the most common pitch class of each 16 beats", "bass stem, beats"),
@@ -482,8 +484,18 @@ ABOUT = {
 }
 
 
+# A measure whose value ranks tracks, and whose curve over the track did not pass the bench: the stage keeps
+# the value and leaves the curve out.
+NO_CURVE = ("harmony_rate",)
+
+
 def proven(name: str) -> bool:
     return name in ABOUT
+
+
+def shipped(name: str, m: dict) -> dict:
+    """The measure as the stage stores it: with its method and source, without a curve that is not proven."""
+    return {k: v for k, v in m.items() if not (k == "curve" and name in NO_CURVE)} | about(name)
 
 
 def about(name: str) -> dict:

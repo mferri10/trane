@@ -102,6 +102,10 @@ def test_lead_share_from_a_section_map():
 def test_only_proven_measures_ship():
     assert F.proven("swing_ratio") and F.proven("bass_move") and not F.proven("no_such_measure")
     assert F.about("tempo")["method"].startswith(f"features@{F.VERSION}: ") and F.about("tempo")["source"] == "beats"
+    assert not F.proven("density.horn")                                   # failed its bench: it stays out of the stage
+    kept = F.shipped("harmony_rate", {"value": 0.4, "curve": {"step": 20.0, "values": [0.4]}, "n": 9})
+    assert "curve" not in kept and kept["value"] == 0.4 and kept["source"]      # the value ranks tracks; its curve is not proven
+    assert "curve" in F.shipped("swing_ratio", {"value": 2.0, "curve": {"step": 20.0, "values": [2.0]}})
 
 
 # ---- the stage cache: wanted and paid stages -----------------------------------------------------------------

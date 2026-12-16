@@ -424,7 +424,7 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 | Stage | Needs | Output | Time per track |
 |---|---|---|---|
-| `stems` | | Six parts from one mix: six mono Opus files (40 kbit/s) under `stems/`: drums, bass, piano, guitar, vocals, other. The WAV is deleted. The separator is Demucs `htdemucs_6s`, or the one that `TRANE_SEPARATOR` names (see The separator). Version 2 since trane-a87: ffmpeg decodes the audio once, before the separator reads it | 100 to 200 s with Demucs on the processor (about 3.5x faster than real time) |
+| `stems` | | Six parts from one mix: six mono Opus files (40 kbit/s) under `stems/`: drums, bass, piano, guitar, vocals, other. The WAV is deleted. The separator is BS-RoFormer SW, made on the machine with the graphics card, or the one that `TRANE_SEPARATOR` names (see The separator). Version 2 since trane-a87: ffmpeg decodes the audio once, before the separator reads it | About 10 s to take in stems from that machine; 100 to 200 s with Demucs on the processor |
 | `beats` | | beat_this beats and downbeats, `tempo`, `meter` | 8 to 18 s |
 | `curves` | | The librosa curves of the analysis, plus librosa's own beats as a fallback | 15 to 35 s |
 | `lanes` | `stems` | Activity 0..1 per family (`horn` = other + vocals + guitar, `piano`, `bass`, `drums`) in 0.5 s steps, and `leader`: a hint, not a label | 2 to 6 s |
@@ -450,8 +450,10 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 
 | `TRANE_SEPARATOR` | What | Where it runs |
 |---|---|---|
-| `htdemucs_6s` (default) | Demucs, six stems | At home on the processor: about 3.5 times faster than the music plays |
-| `bs-roformer-sw` | BS-RoFormer SW through `python-audio-separator` | It needs a graphics card. On ayler it runs 6.6 times faster than the music plays; on 16 processor cores 6.4 times slower |
+| `bs-roformer-sw` (default since trane-a87) | BS-RoFormer SW through `python-audio-separator` | It needs a graphics card. On ayler it runs 6.6 times faster than the music plays; on 16 processor cores 6.4 times slower |
+| `htdemucs_6s` | Demucs, six stems: the separator until trane-a87, and the fallback | At home on the processor: about 3.5 times faster than the music plays |
+
+- **The default needs the other machine.** The ML venv at home does not hold BS-RoFormer. With no stems from the machine with the graphics card, the stage stops with a message that names the two ways on: `TRANE_STEMS_FROM`, or `TRANE_SEPARATOR=htdemucs_6s`. It never changes the separator by itself. `stems.json` records the separator of each track as `model`.
 
 - **Stems from another machine.** `TRANE_STEMS_FROM=<folder>` makes the stage take the stems of a track from `<folder>/<record>/<slug>/` when they are there, instead of separating. `bench/candidates/stems.py --separator <name> --device cuda --tracks <list>` makes that folder on the machine with the graphics card; its `run.json` names the separator, and `stems.json` records it as `model`.
 - **One decode.** Before version 2 Demucs read an mp3 by itself. It does not skip the delay of the mp3 encoder, so its stems came 1,105 samples (25 ms) after the audio that librosa and a browser decode. The lanes have a step of 0.5 s and did not show it; the notes of the `notes` stage were 25 ms late. Since version 2 ffmpeg decodes once and every separator reads that WAV.

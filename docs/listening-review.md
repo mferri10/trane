@@ -551,6 +551,282 @@ Limits of this bench:
 - A JazzSAMBA song is a studio recording of 2026. A model may read a 1928 side or a dense collective worse.
 - One prompt asks for every fact. A prompt for one fact may do better.
 
+## Separator bench (trane-a87)
+
+Does another separator give better stems than Demucs `htdemucs_6s`? The stems feed the lanes, the horn notes and,
+since trane-a87, the measured features. The bench is `bench/candidates/stems.py` (one runner for every separator),
+`candidates/stem_lanes.py`, `candidates/transcribe.py`, `score.py` and `sep_score.py` (see `bench/README.md`).
+Run date: 2026-12-16. Machine: ayler, a laptop with one graphics card (16 GB), on NixOS.
+
+### Candidates
+
+| Name | What | Stems | Licence of the weights |
+|---|---|---|---|
+| `htdemucs_6s` | Demucs, one pass: production until now | drums, bass, piano, guitar, vocals, other | MIT |
+| `htdemucs_6s-s10` | The same with ten shifted passes and an overlap of 0.5 | the same six | MIT |
+| `htdemucs_ft` | Demucs fine-tuned, four stems | drums, bass, vocals, other: no piano | MIT |
+| `bs-roformer-sw` | BS-RoFormer SW (jarredou), through `python-audio-separator` | the same six as Demucs | Not stated by the author |
+| `mvsep-mega53` | MVSep Mega, BS-RoFormer with 53 stems (ZFTurbo, MSST release v1.0.21) | saxophone, trumpet, brass, woodwind, wind, double bass, harp, sitar and more | The repository is MIT; the release states none for the weights |
+
+Not run:
+
+- **SAM Audio** (Meta). Its weights sit behind a manual gate on the model hub. A session has no account there.
+  Marco's account must ask for access.
+- **The instrument models of the MVSep site** (saxophone, brass, wind). The site publishes no weights for them.
+  The 53-stem model is the published one, and its release note says that it is weaker per stem than the site's models.
+
+### One decode, and a fault in production
+
+Demucs reads an mp3 by itself and does not skip the delay of the mp3 encoder. Its stems came **1,105 samples
+(25 ms) after the audio** that librosa and a browser decode. The production stems of every mp3 had that lag
+(measured on *Blue 7*: the production stem and the ayler stem both lag the mix by 1,105 samples). All 323
+library files are mp3. The lanes have a step of 0.5 s and do not show it. The machine notes of the solo lane
+were 25 ms late.
+
+The lag also bent the note score. The hand-made notes of the truth sit about 25 ms after the onsets that
+basic-pitch reports, on every candidate and on the mix. Demucs alone was 25 ms late, so it alone matched. With
+the raw score, Demucs looked 0.04 better than the others; with one decode for all, the difference is gone.
+
+- The bench now gives every tool one WAV that ffmpeg decoded.
+- `score.py` has `note_f_al`: note F after the best constant shift of the predicted notes (-60 to +60 ms).
+- The `stems` stage is at version 2: ffmpeg decodes first (`docs/architecture.md`, The separator).
+
+### Results on the five dataset tracks
+
+Mean of *Blue 7*, *St. Thomas*, *So What*, *Giant Steps* and *Mr. P.C.*; all candidates on the same decode.
+
+| Candidate | who (family) | note F | note F, shift-free | bass root on truth bars | Speed on ayler | Graphics memory |
+|---|---|---|---|---|---|---|
+TODO-SEPTABLE
+
+- **who (family)** is the share of time where the leader hint of the lanes names the right family.
+  **bass root** is the share of truth bars where pYIN on the bass stem finds the root (the pitch tracking alone).
+- **The horn notes are equal.** The stem adds 0.12 over the mix on every candidate (mix: 0.483 shift-free).
+  No separator changes that. The transcriber is the limit, not the stem.
+- **BS-RoFormer names the leader's family better**: 0.915 against 0.768. It is lower on one track, *So What*
+  (0.636 against 0.737): the quiet piano there gets a near-silent stem from every candidate.
+- **Demucs loses the bass on the two fast tracks.** Bass root on *Giant Steps* and *Mr. P.C.*: 0.07 and 0.005
+  with Demucs, 0.32 and 0.38 with BS-RoFormer. With Demucs the bass has a pitch on 10 % and 4 % of the beats
+  there; the measured features then say that the bass does not walk on *Giant Steps* (walk share 0.06 against 1.00).
+- **Demucs between two runs** differs by 0.02 on who (family) (0.788 and 0.768): it shifts the audio at random.
+- A track of 40 minutes takes TODO-TIME.
+
+### Against the true stems
+
+A JazzSAMBA song is recorded one instrument at a time, and its mix is the plain sum of its stems (checked: the
+residual is at -67 dB). So the true signal of each family is known. `sep_score.py`, median of the eight songs:
+the signal-to-distortion ratio in dB, and the onset F (50 ms) of the stem against the true stem.
+
+| Candidate | drums | bass | piano | horns | horns + piano | saxophone | trumpet |
+|---|---|---|---|---|---|---|---|
+TODO-SDRTABLE
+
+- **Demucs gives a weak piano (6 dB) and weak horns (10 dB).** BS-RoFormer gives 16 and 18 dB. Onsets: the
+  horn onsets of the true stem are found again at 0.61 in the Demucs stem and at 0.85 in the BS-RoFormer stem.
+- **The 53-stem model has the best bass and horns, and no cymbals.** It has no cymbal stem, and its `drums`
+  part (4 dB) lacks them. Its parts overlap: `bass` is right (16 to 22 dB) where `double-bass` is not (2 to 4 dB);
+  `wind` holds the horns (20 dB); `woodwind` and `brass` split them (15 and 14 dB).
+- "Beyond SDR" (arXiv 2609.04224) tested four separators on pop and rock: the onsets stay in place (F 0.91 on
+  drums for Demucs, within 50 ms), the attack shape does not. It tested no six-stem model and no jazz, and no
+  timing finer than 50 ms. The onset F above agrees for drums (0.96 to 0.98) and shows the loss on the horns.
+
+### The horns in two
+
+Only the 53-stem model splits the horns. With a reed lane (`woodwind`) and a brass lane (`brass`), the lanes name
+the right horn on **0.937** of the time inside the solos of a saxophone or a trumpet (per track: 1.00, 1.00, 0.98,
+0.88, 0.84). Its who (family) is 0.871 with the split and 0.866 without. This is a new result. It does not
+enter the switch rule.
+
+### Tracks with no truth
+
+*Ghosts*, *Brilliant Corners*, *Venus* and *The Father and the Son and the Holy Ghost* ran through every
+candidate with no crash and no silent family. One fault of the tool, not of a model: the 53-stem runner writes a
+stem that peaks above full scale as WAV, whatever its `--flac_file` says. `stems.py` reads both. Before that fix
+the loudest stems of three tracks were missing (drums and saxophone on *So What*).
+
+### Verdict
+
+The rule of the brief: switch when note F rises by 0.05 on the mean, falls on one track at most, and who
+(family) does not fall. **By that rule nobody wins**: note F does not move (0.607 to 0.611, shift-free).
+
+The stems now feed more than the notes, and there BS-RoFormer SW is better on every score: who (family) +0.15,
+the bass found on the fast tracks, the piano +10 dB and the horns +7.5 dB against the true stems, and the same
+six stems as Demucs, so no stage after `stems` changes. Its cost is the machine: it needs a graphics card.
+On ayler it runs 6.6 times faster than the music plays; on 16 processor cores it runs 6.4 times slower (measured
+on a clip of 60 s: 6 min 22 s). Demucs at home runs 3.5 times faster than the music plays.
+
+TODO-VERDICT
+
+## Measured features (trane-a87)
+
+A measure is a named number of a track that a listener can hear. The sound layer of the connections reads
+them. Each measure met a truth before it entered the `features` stage. The code is `trane/evidence/features.py`;
+the bench is `bench/candidates/features.py`, `bench/feature_score.py`, `bench/made.py` and `bench/second.py`.
+
+### The rule
+
+A measure stays when it passes three tests:
+
+1. It agrees with its truth.
+2. Three runs give the same value.
+3. A second encoding of the same recording gives the same value. The library holds no recording in two
+   pressings (no MusicBrainz recording sits on two tracks). So the bench makes a stand-in: 4 dB more treble, 3 dB
+   less bass, 6 dB quieter, a new mp3 at 96 kb/s. It is not a different pressing: the tape and the speed are the same.
+
+A value that cannot be measured is a result. The stage stores it as absent with its reason, never as zero.
+
+### Truth
+
+| Truth | What it holds |
+|---|---|
+| JazzSAMBA, 8 songs | True stems; ground-truth drum and piano MIDI; a click, so every beat and the tempo are known; chords per bar |
+| WJazzD, 5 tracks | The hand-transcribed bass pitch of every beat and the solo notes, inside the solos |
+| JAAH and WJazzD chords | Chord changes on the five dataset tracks |
+| Made clips, 33 (`made.py`) | Real stems of three JazzSAMBA songs with one part replaced by code: a ride pattern at a made swing ratio (1.0 to 3.5), a pedal bass, a two-note ostinato, a bass muted for 30 s |
+
+The JazzSAMBA drummer swings at 1.83 to 2.04 on five songs and plays even eighths (1.07, 1.10) on two. No
+dataset holds a ratio of 1.5 or of 3. The made clips fill that range.
+
+### The beat first
+
+Every measure "per beat" needs the quarter note. The tracker (beat_this) gives it wrong in three ways, and
+`features.py` mends each before it measures:
+
+- **A level change inside a track.** The tracker follows the quarter note, then the half note. `one_level`
+  puts a beat in the middle of a beat of twice the median length, and drops every other beat of a run at half.
+- **A fast swing tune at half its tempo** (*Impressions* at 130 for 250, *Lazy Bird* at 120 for 240).
+  `beat_level` doubles the beats when 30 or more swing pairs fit half the tracked beat and the pairs at the
+  tracked beat are even. A swing pair spans one quarter note; three quarter notes in a row are even.
+- **A time grid of 20 ms.** The median beat length gives 300.0 for 289. The tempo is the median length of eight
+  beats in a row.
+
+TODO-TEMPO
+
+The tracked bar length is not used: the reader bench found no reader for beats per bar off 4/4.
+
+### Results
+
+TODO-FEATTABLE
+
+### What stays out
+
+TODO-OUT
+
+### Stability
+
+TODO-STAB
+
+## Section map (trane-a87)
+
+The `hearing` stage asks the hearing reader of the reader bench (Gemini 4 Carbon, low reasoning) for the section
+map of a whole track: where the music changes, who leads, and what is heard. The prompt is version 2 of the
+writing bench: no title, no tune, no player; the instrument list only; nothing about the bass, the drums or the
+beat. `bench/hearing_bench.py` tests it. Run date: 2026-12-16.
+
+### Against truth, and three hearings
+
+13 whole tracks, three hearings each. Nine have truth (who leads, and when): the five dataset tracks and four
+JazzSAMBA songs. Four have none: *Ghosts*, *Brilliant Corners*, *Venus*, *The Father and the Son and the Holy Ghost*.
+
+| | Value | On |
+|---|---|---|
+| The map names the true leader (a `theme` section is the head) | 0.862 | 27 hearings of 9 tracks |
+| The same with horns as one family | 0.875 | |
+| A true change of leader has a section start within 3 s | 0.852, median miss 1.7 s | |
+| Error of the lead shares (0: the same shares, 1: nothing in common) | 0.103 | |
+| Sections per track; changes of leader in the map; true changes | 7.7; 6.1; 4.7 | |
+| Two hearings name the same leader | 0.940 of the time | 27 pairs, tracks with truth |
+| | 0.962 | 12 pairs, tracks with no truth |
+| A change of leader of one hearing is within 3 s in the other | 0.946; 0.879 | with truth; with no truth |
+| Difference of the lead shares between two hearings | 0.033; 0.033 | |
+
+- Per track the leader is right on 0.70 to 0.99 of the time. The weak ones: *Blue Bossa* 0.70, *Freddie
+  Freeloader* 0.71 (JazzSAMBA), *Mr. P.C.* 0.76.
+- **The opening is split.** A map has 3.4 sections in the first two minutes; the truth has 2.8 leaders there.
+  The fault of the writing bench (one section of 2:15 at the start of "Round Midnight") does not show on these tracks.
+
+### Long tracks: the repeat is weaker
+
+The writing bench heard 16 tracks of three records with the same prompt (`bench/writing/hearing/2/`). The stage
+heard them again. `hearing_bench.py library` compares the two maps of each track.
+
+| | Value |
+|---|---|
+| Two hearings name the same leader | 0.826 of the time (0.52 to 1.00 per track) |
+| A change of leader of one hearing is within 3 s in the other | 0.644 |
+| Difference of the lead shares | 0.124 |
+
+- *Out to Lunch* repeats well (leader 0.71 to 0.99). The six tracks of *[Ahmed] plays Monk*, 8 to 30 minutes
+  each, repeat at 0.52 to 0.87; "Friday the Thirteenth" got 23 sections in one hearing and 14 in the other.
+- The two hearings did not get the same instrument list: the stage builds it from the credits of the track.
+  So this is no clean repeat. It is the repeat that the pipeline will see.
+- **What the notes may trust.** On a track of standard form the leader and the times of the map hold between
+  hearings. On a long free track one hearing is one opinion: a note that rests on one section of such a track
+  is not safe. Nothing scores `what`, the sentence of a section.
+
+### Cost
+
+The stage heard the 323 tracks of the library once: 2,010 minutes, 18.53 USD, **0.0092 USD per minute**; no call
+failed. The bench cost 2.09 USD (0.0074 per minute on its longer tracks). A short track costs more per minute:
+each call carries about 620 tokens of prompt and about 510 tokens of answer. Gemini 4 Carbon bills 1,950 tokens
+per minute of audio at 4 USD per million, and the answer at 20 USD per million. The whole of trane-a87 spent
+20.62 USD on hearing, of a budget of 25.
+
+## Embeddings (trane-a87)
+
+An embedding is a list of numbers that a neural network computes from audio. Two tracks with close lists sound
+alike to that network. Nobody knows what "alike" means inside jazz. `bench/embed_score.py` asks what the
+closeness follows, on the 323 tracks of the 37 records: the recording year, the line-up, or the player.
+
+### Candidates
+
+| Model | Weights | Licence | Size of a vector |
+|---|---|---|---|
+| MERT-v1-95M | `m-a-p/MERT-v1-95M` | CC BY-NC 4.0 | 768 |
+| MuQ large | `OpenMuQ/MuQ-large-msd-iter` | CC BY-NC 4.0 | 1,024 |
+| CLAP, the music checkpoint | `laion/larger_clap_music` | Apache 2.0 | 512 |
+
+Marco allowed a non-commercial licence (pre-brief, 2026-12-16). One vector per track: the mean over windows of
+30 s (10 s for CLAP) that sound. The mean vector of the library is taken off, and the cosine is the closeness.
+
+### What the neighbours follow (the mix)
+
+The nearest neighbour of each track among the tracks of the other records, with chance in brackets.
+
+| Model | Neighbour on the same record | Same artist (0.01) | Shares a player (0.04) | Line-up overlap (0.24) | Years apart, median (19) |
+|---|---|---|---|---|---|
+| CLAP | 53 % | 0.02 | 0.07 | 0.24 | 16 |
+| MERT | 88 % | 0.12 | 0.20 | 0.30 | 11 |
+| MuQ | 78 % | 0.10 | 0.23 | 0.30 | 2 |
+
+Between the 37 records (the mean vector of each): the share of the variance of the distance ranks that each
+fact explains.
+
+| Model | Years | Line-up | No shared player | All three |
+|---|---|---|---|---|
+| CLAP | 1 % | 1 % | 1 % | 2 % |
+| MERT | 8 % | 11 % | 4 % | 15 % |
+| MuQ | 17 % | 9 % | 5 % | 21 % |
+
+- **CLAP follows nothing that we can name.** Its neighbours are at chance on every fact.
+- **MuQ follows the year.** The nearest record is one made within 2 years (median). It hears the sound of an
+  era: the room, the tape, the mastering.
+- **MERT follows the record first** (88 % of the neighbours are on the same record), then the players (five
+  times chance). The year explains 8 %.
+- **Most of the distance follows none of the three facts**: 79 to 98 %. It may be the music, or it may be
+  noise. TODO-EMBEDMEASURES
+- An embedding finds; it does not say what to listen for. A link made from it has no words.
+
+### Per family of stems
+
+TODO-EMBEDSTEMS
+
+### Verdict
+
+**MERT-v1-95M** is the model of the `embed` stage: it follows the year least and the players most, and it runs on
+a processor (about 10 times faster than the music plays, over five parts: 3 to 4 minutes for a track of 7 minutes).
+The revision is pinned, because MERT loads model code from the hub.
+
 ## Rejected
 
 | Method | Reason |

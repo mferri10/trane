@@ -53,8 +53,12 @@ def stems(audio: str, out: str, separator: str = "htdemucs_6s") -> None:
             for f in (Path(tmp) / separator).glob("*.wav"):
                 f.replace(Path(out) / f.name)
         else:
-            res = Path(tmp) / "out"
-            subprocess.run([str(Path(sys.executable).parent / "audio-separator"), "-m", "BS-Roformer-SW.ckpt", "--output_dir", str(res),
+            res, tool = Path(tmp) / "out", Path(sys.executable).parent / "audio-separator"
+            if not tool.exists():
+                raise SystemExit(f"{separator} is not installed in this venv ({tool}). Make the stems on the machine with the graphics "
+                                 "card (bench/candidates/stems.py) and name their folder in TRANE_STEMS_FROM, or set "
+                                 "TRANE_SEPARATOR=htdemucs_6s for Demucs on this machine. See docs/architecture.md, The separator")
+            subprocess.run([str(tool), "-m", "BS-Roformer-SW.ckpt", "--output_dir", str(res),
                             "--output_format", "FLAC", str(wav)], check=True)
             for f in res.glob("*.flac"):
                 a, b = f.stem.find("_("), f.stem.find(")_")
@@ -112,10 +116,14 @@ def notes(out: str, *paths: str) -> None:
 # An embedding is a list of numbers that a neural network computes from audio. Two recordings with close lists
 # sound alike to that network. Each entry: the weights on the model hub, the sample rate the model takes, the
 # seconds of one window, and the licence of the weights.
+# `rev` pins the revision on the hub: MERT loads model code from there, and a pinned revision cannot change.
 EMBEDDERS = {
-    "mert": {"hub": "m-a-p/MERT-v1-95M", "sr": 24000, "window": 30, "licence": "CC BY-NC 4.0"},
-    "muq": {"hub": "OpenMuQ/MuQ-large-msd-iter", "sr": 24000, "window": 30, "licence": "CC BY-NC 4.0"},
-    "clap": {"hub": "laion/larger_clap_music", "sr": 48000, "window": 10, "licence": "Apache 2.0"},
+    "mert": {"hub": "m-a-p/MERT-v1-95M", "rev": "12af15fef9d0ac838c3f475bfbbf26d2060dd4f5", "sr": 24000, "window": 30,
+             "licence": "CC BY-NC 4.0"},
+    "muq": {"hub": "OpenMuQ/MuQ-large-msd-iter", "rev": "0562a57814f6f8bbd9fdea0a25921a2fce1a841a", "sr": 24000, "window": 30,
+            "licence": "CC BY-NC 4.0"},
+    "clap": {"hub": "laion/larger_clap_music", "rev": "a0b4534a14f58e20944452dff00a22a06ce629d1", "sr": 48000, "window": 10,
+             "licence": "Apache 2.0"},
 }
 EMBED_FLOOR_DB = -50.0  # a window under this level is silence: a part that lays out adds nothing
 _LOADED: dict = {}
@@ -138,8 +146,8 @@ def _embedder(name: str):
     if name == "mert":
         from transformers import AutoModel, Wav2Vec2FeatureExtractor
 
-        model = AutoModel.from_pretrained(spec["hub"], trust_remote_code=True).to(dev).eval()
-        fe = Wav2Vec2FeatureExtractor.from_pretrained(spec["hub"], trust_remote_code=True)
+        model = AutoModel.from_pretrained(spec["hub"], revision=spec["rev"], trust_remote_code=True).to(dev).eval()
+        fe = Wav2Vec2FeatureExtractor.from_pretrained(spec["hub"], revision=spec["rev"], trust_remote_code=True)
 
         def run(x):
             inputs = fe(list(x), sampling_rate=spec["sr"], return_tensors="pt", padding=True)
@@ -150,7 +158,7 @@ def _embedder(name: str):
     elif name == "muq":
         from muq import MuQ
 
-        model = MuQ.from_pretrained(spec["hub"]).to(dev).eval()
+        model = MuQ.from_pretrained(spec["hub"], revision=spec["rev"]).to(dev).eval()
 
         def run(x):
             with torch.no_grad():
@@ -159,8 +167,8 @@ def _embedder(name: str):
     else:
         from transformers import ClapModel, ClapProcessor
 
-        model = ClapModel.from_pretrained(spec["hub"]).to(dev).eval()
-        proc = ClapProcessor.from_pretrained(spec["hub"])
+        model = ClapModel.from_pretrained(spec["hub"], revision=spec["rev"]).to(dev).eval()
+        proc = ClapProcessor.from_pretrained(spec["hub"], revision=spec["rev"])
 
         def run(x):
             inputs = proc(audio=list(x), sampling_rate=spec["sr"], return_tensors="pt")
@@ -198,7 +206,8 @@ def embed(name: str, out: str, *pairs: str) -> None:
     for pair in pairs:
         part, path = pair.split("=", 1)
         res[part] = embed_file(name, path)
-    Path(out).write_text(json.dumps({"model": name, "hub": EMBEDDERS[name]["hub"], "parts": res}))
+    spec = EMBEDDERS[name]
+    Path(out).write_text(json.dumps({"model": name, "hub": spec["hub"], "rev": spec["rev"], "licence": spec["licence"], "parts": res}))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """The evidence stages. Each returns the JSON that `core.run` writes to <stage>.json.
 
-stems   six parts from one mix (ML venv): Demucs htdemucs_6s, or the separator that TRANE_SEPARATOR names.
+stems   six parts from one mix: BS-RoFormer SW, made on the machine with the graphics card and taken from
+        TRANE_STEMS_FROM, or the separator that TRANE_SEPARATOR names (htdemucs_6s runs at home, in the ML venv).
         Six mono Opus files under stems/. The WAV is deleted.
 beats   beat_this beats and downbeats (ML venv), plus tempo and meter.
 curves  librosa on the mix: waveform peaks, energy, pulse clarity, local tempo, percussive share.
@@ -57,7 +58,10 @@ def stem_file(t: Track, name: str) -> Path:
     return t.dir / "stems" / f"{name}.opus"
 
 
-SEPARATOR = "htdemucs_6s"  # the default; TRANE_SEPARATOR names another one of _ml.SEPARATORS
+# The separator since trane-a87 (Marco, 2026-12-16: "let's use ayler, that's what it's there for"). It needs a
+# graphics card, so its stems come from that machine (TRANE_STEMS_FROM). TRANE_SEPARATOR=htdemucs_6s goes back to
+# Demucs, which runs at home on the processor.
+SEPARATOR = "bs-roformer-sw"
 
 
 def separator() -> str:
@@ -358,7 +362,7 @@ def features(t: Track) -> dict:
     if "lead_share" not in m:
         m["lead_share"] = {"value": None, "absent": "no section map: the hearing stage did not run"}
     return {"duration": round(n / F.SR, 2), "separator": (load(t, "stems") or {}).get("model"), "sr": F.SR,
-            "measures": {k: v | F.about(k) for k, v in m.items() if F.proven(k)}}
+            "measures": {k: F.shipped(k, v) for k, v in m.items() if F.proven(k)}}
 
 
 def embedder() -> str:
@@ -371,9 +375,16 @@ def embedder() -> str:
 def embed(t: Track) -> dict:
     """One vector for the mix and one for each family of stems, from the open music model that the bench chose
     (`features.EMBEDDER`; TRANE_EMBEDDER names another one of _ml.EMBEDDERS). A family that is silent on the
-    whole track has no vector."""
+    whole track has no vector. On the processor the model runs about 10 times faster than the music plays, over
+    five parts. TRANE_EMBED_FROM names a folder of vectors that a machine with a graphics card made from the same
+    stems (`<track key>.json`); the stage takes a track from there when it is there."""
     import soundfile as sf
 
+    made = os.environ.get("TRANE_EMBED_FROM")
+    if made and (Path(made) / f"{t.key}.json").exists():  # bench/candidates/embed.py --evidence, on a graphics card
+        d = json.loads((Path(made) / f"{t.key}.json").read_text())
+        if d.get("model") == embedder():
+            return d
     with tempfile.TemporaryDirectory() as tmp:
         args = [f"mix={t.audio}"]
         for fam, y in families(t).items():
