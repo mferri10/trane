@@ -465,14 +465,16 @@ The model cannot hear. It reads evidence that code extracts from the audio. `doc
 | Measure | What it says | Reads |
 |---|---|---|
 | `beat_level` | 1, or 2 when the tracked beats were doubled: the tracker follows some fast swing tunes at half their tempo | the mix, the beats |
-| `tempo`, `tempo_spread` | Beats per minute at the quarter note; how far the tempo moves inside the track | the beats |
-| `beat_steady`, `grid_share` | The share of beats of even length; the share of the track inside runs of 16 steady beats. A free track is low on both | the beats |
+| `tempo` | Beats per minute at the quarter note. Absent on a track with no tempo | the beats |
+| `tempo_spread`, `grid_share` | How far the tempo moves inside the track (cut at 1: no tempo); the share of the track inside runs of 16 steady beats. A free track is near 1 and near 0 | the beats |
 | `swing_ratio` | The long part over the short part of the cymbal eighth notes: 1 is even, 2 a triplet feel, 3 a dotted feel | the mix above 5 kHz, the beats |
-| `density.piano` | Piano onsets per beat where the piano sounds | the piano stem |
+| `density.piano`, `density.drums` | Onsets per beat where the part sounds. They rank tracks; they find about 70 % of the notes | the piano stem, the drum stem |
+| `rate.piano`, `rate.drums` | The same per second. They need no beat, so a free track has them | the stems |
 | `bass_out`, `bass_move`, `bass_hold`, `bass_walk`, `bass_pedal`, `states` | Where the bass lays out; the share of beats with a new pitch; the share of beats on one pitch class; the share of the track in a walk and on a pedal; the timeline of states | the bass stem |
+| `harmony_rate` | Triad changes per four beats: a modal tune is near 0.25, a tune with two chords a bar near 0.7. A value only, no curve: it ranks tracks and is no chord count | the piano and bass stems |
 | `lead_share` | `shares`: the share of the track that each instrument leads, and `band` | the section map |
 
-The measures work on the beats of the `beats` stage brought to one level first (`features.one_level`, `features.beat_level`). They never use the tracked bar length: no reader gives it off 4/4.
+The measures work on the beats of the `beats` stage brought to one level first (`features.one_level`, `features.beat_level`). They never use the tracked bar length: no reader gives it off 4/4. The tracker gives beats on a free track too. `features.has_tempo` tells: under 60 % of steady beats, or a tempo that moves by more than half inside the track, is no tempo. Every measure per beat (the swing ratio, the densities, the bass facts, the harmony rate) is then absent with "no steady beat".
 
 **The embeddings** (`embed`). An embedding is a list of numbers that a neural network computes from audio; two recordings with close lists sound alike to that network. `parts` holds `mix`, `horn`, `piano`, `bass` and `drums`, each `{vector, windows, of}`: the mean over the windows of 30 s that sound. A family that is silent on the whole track has a null vector. The model is `features.EMBEDDER` (`TRANE_EMBEDDER` names another one of `_ml.EMBEDDERS`); the weights come from the model hub at the first run and never enter the repo.
 
