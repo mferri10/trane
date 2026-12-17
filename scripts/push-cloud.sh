@@ -2,7 +2,7 @@
 # Push the live checkout to the cloud host. Run on jellyfin, from the checkout, after the merge and the build.
 #
 #   scripts/push-cloud.sh            # code, app, data, audio; restarts only when Python moved
-#   scripts/push-cloud.sh --env      # also (re)writes the host's .env with OPENROUTER_API_KEY only
+#   scripts/push-cloud.sh --env      # also (re)writes the host's .env: OPENROUTER_API_KEY and the home link
 #   scripts/push-cloud.sh --dry-run  # shows what would move
 #
 # The v2 store (data/v2/trane.sqlite) stays home: the push takes a snapshot and copies it to the host as the
@@ -63,15 +63,19 @@ print(f"{len(out)} tracks", file=sys.stderr)
 PY
 "${RS[@]}" --files-from="$tmp/files.txt" "$MUSIC/" "$HOST:music/"
 
-# 4. Secrets: only the Ask key, mode 600.
+# 4. Secrets, mode 600: the Ask key, and the home link (trane-a95): the shared token and the Funnel URL of the home
+#    process, which the home .env holds as TRANE_HOME_PUBLIC_URL. Never the Jellyfin key: the host never calls Jellyfin.
 if [ $ENV = 1 ] && [ ${#DRY[@]} = 0 ]; then
-  grep -E '^OPENROUTER_API_KEY=' .env | ssh "$HOST" 'umask 077; cat > app/.env'
-  echo "host .env written (OPENROUTER_API_KEY)"
+  { grep -E '^(OPENROUTER_API_KEY|TRANE_HOME_TOKEN)=' .env
+    sed -n 's/^TRANE_HOME_PUBLIC_URL=/TRANE_HOME_URL=/p' .env
+    echo TRANE_SOURCE=cloud; } | ssh "$HOST" 'umask 077; cat > app/.env'
+  ENV_WRITTEN=1
+  echo "host .env written (OPENROUTER_API_KEY, TRANE_HOME_TOKEN, TRANE_HOME_URL, TRANE_SOURCE)"
 fi
 
-# 5. Python moved → sync the venv and restart. Content and app changes need no restart.
+# 5. Python moved, or a new .env → sync the venv and restart. Content and app changes need no restart.
 if [ ${#DRY[@]} = 0 ]; then
-  if [ -n "$moved" ] || ! ssh "$HOST" 'sudo systemctl is-active trane' >/dev/null 2>&1; then
+  if [ -n "$moved" ] || [ "${ENV_WRITTEN:-0}" = 1 ] || ! ssh "$HOST" 'sudo systemctl is-active trane' >/dev/null 2>&1; then
     ssh "$HOST" 'cd app && uv sync --frozen --no-dev -q && sudo systemctl restart trane && sleep 3 && sudo systemctl is-active trane'
   fi
 fi

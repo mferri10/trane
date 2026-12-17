@@ -1,0 +1,21 @@
+# The home process (trane-a95): the one door from a trane server to Jellyfin. A systemd USER unit on jellyfin,
+# beside the home service `trane` (port 7070). It listens on 127.0.0.1:7071 only; one Funnel path leads the cloud
+# host to it:  sudo tailscale funnel --bg --set-path /trane-home http://127.0.0.1:7071/trane-home
+#
+#   install -m 644 deploy/trane-home.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now trane-home
+#
+# The settings come from the checkout's .env: TRANE_JELLYFIN_KEY and TRANE_HOME_TOKEN.
+[Unit]
+Description=Trane home process: Jellyfin search, play reports, ingest requests (127.0.0.1:7071)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/programming/apps/personal/trane
+ExecStart=%h/.local/bin/uv run python -m trane.home
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

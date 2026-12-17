@@ -8,7 +8,8 @@ It shows annotations in time with the music. The phone is the primary screen.
 - One Python process serves everything. It is a Starlette app run by uvicorn.
 - Production is a VPS in Europe: OVHcloud VPS-1, Gravelines (France), Debian 13. Caddy in front of it serves `https://trane.marco-ferri.me`. See The cloud host.
 - Jellyfin, at home, keeps a second copy: the systemd user service `trane.service` runs this checkout on port 7070, on the tailnet, with the login off. The analysis runs there only; the stems come from the machine with the graphics card (see The separator).
-- Two databases: `data/users.sqlite` holds the users, their sessions and their listened marks (The login, Listened marks); `data/v2/trane.sqlite` is the store of the new version, at home only (The new version). There is no container. The only build is the Angular app's (`cd app && npm run build`).
+- The home process (`trane/home.py`, the user unit `trane-home`, `127.0.0.1:7071`) is the only door to Jellyfin: library search, play reports and ingest requests. The cloud host reaches it through one Funnel path on jellyfin; the home service on loopback. See The Jellyfin link.
+- Three databases: `data/users.sqlite` holds the users, their sessions, their listened marks, their Jellyfin users and the play queue (The login, Listened marks, The Jellyfin link); `data/v2/trane.sqlite` is the store of the new version, at home only (The new version); `data/home.sqlite` holds the plays and the ingest requests that reached home (The Jellyfin link). There is no container. The only build is the Angular app's (`cd app && npm run build`).
 
 Environment variables:
 
@@ -23,6 +24,15 @@ Environment variables:
 | `TRANE_LISTENER` | `marco` | Whose listened marks the server reads and writes when the login is off (the home service) |
 | `TRANE_URL` | `http://localhost:7070` | The public base URL; the invite links start with it |
 | `TRANE_SHELF` | unset | A file of folder names, one a line: the home library's shelf, on a host that holds only the annotated albums |
+| `TRANE_HOME_TOKEN` | unset | The shared token of the home link. Unset: the link is off, plays wait in the queue, the library routes answer 503 |
+| `TRANE_HOME_URL` | `http://127.0.0.1:7071/trane-home` | The home process with its prefix. On the cloud host, the Funnel URL (written by `push-cloud.sh --env` from the home `.env`'s `TRANE_HOME_PUBLIC_URL`) |
+| `TRANE_SOURCE` | the host name | This server's name in the home log: `cloud` on the cloud host |
+| `TRANE_JELLYFIN_URL` | `http://127.0.0.1:8096` | Jellyfin. Home only |
+| `TRANE_JELLYFIN_KEY` | unset | A Jellyfin API key named `trane`, made in the Jellyfin dashboard. Home only |
+| `TRANE_JELLYFIN_ROOT` | `TRANE_MUSIC` | The music root as Jellyfin sees it |
+| `TRANE_HOME_PORT`, `TRANE_HOME_DB` | `7071`, `data/home.sqlite` | The home process's port (always on `127.0.0.1`) and store |
+
+Every variable may also sit in the checkout's `.env`; the environment wins.
 
 ## Components
 
@@ -31,8 +41,11 @@ Environment variables:
 | `trane/server.py` | HTTP routes: JSON API, audio streaming, the app shell. Content handlers run in the threadpool; JSON goes out gzipped. See Request path |
 | `trane/content.py` | Loads the YAML content through one mtime-stamped cache. Merges browser edits from `data/overrides.json` |
 | `trane/users.py` | The users, sessions, invites and listened marks in `data/users.sqlite`; scrypt hashes; the login rate limit; the CLI. See The login, Listened marks |
+| `trane/jellyfin.py` | The Jellyfin client: search, the tracks of an album, the path map, play reports; `python -m trane.jellyfin users|search|map`. See The Jellyfin link |
+| `trane/home.py` | The home process: the only door to Jellyfin, behind the shared token; the sender that delivers plays. See The Jellyfin link |
+| `trane/homelink.py` | A server's side of the home link: `call()`, and the forwarder that sends the play queue home |
 | `trane/login.py` | The gate in front of every route, the login page, `/logout`, `/api/me`, `listener` (whose marks a request reads). See The login |
-| `deploy/` | The cloud host: `provision.sh` (a fresh Debian to a running host), `Caddyfile`, `trane.service`. See The cloud host |
+| `deploy/` | The cloud host: `provision.sh` (a fresh Debian to a running host), `Caddyfile`, `trane.service`. See The cloud host. And `trane-home.service`, the user unit of the home process on jellyfin |
 | `scripts/push-cloud.sh`, `scripts/pull-cloud.sh` | Jellyfin → host: code, app, bundle, data, audio. Host → jellyfin: `data/overrides.json` |
 | `data/users.sqlite` | The users, sessions and listened marks. Mode 600. Each server keeps its own. Git ignores it |
 | `trane/analyze.py` | Packs the evidence stages `beats` and `curves` into the analysis JSON the browser draws. One file per track |
@@ -63,7 +76,7 @@ Environment variables:
 | `data/evidence/` | Evidence per track: one JSON per stage, Opus stems, picture sheets. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
 | `data/sources/` | Plain text of every source the harvest read, plus a `.json` with where it came from. Quotes are verified against it. Git ignores it |
-| `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest, `OPENROUTER_API_KEY` for Ask more. Git ignores it |
+| `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest, `OPENROUTER_API_KEY` for Ask more; at home `TRANE_JELLYFIN_KEY`, `TRANE_HOME_TOKEN` and `TRANE_HOME_PUBLIC_URL` (The Jellyfin link). Git ignores it |
 | `docs/annotation-guide.md` | The rules every annotation obeys: voice, note density, the evidence rule, the stop texts, the cost baseline |
 | `data/covers/` | Cached covers. Git ignores it |
 | `app/` | The Angular app: `src/app/core` (services, pure modules and their specs), `src/app/shared` (components and helpers), `src/app/page` (the page, the rail, the Threads tab, the redirects), `src/app/panel` (the split pane), `src/app/views` (the album page, its tab strip, the intro, the track sections and the VERBATIM band), `src/styles.css`. `npm run build` writes `app/dist/browser/`, which git ignores. See Frontend |
@@ -184,6 +197,11 @@ The bundle is served at `/content/<path>`. Asked with the current `?v=`, a JSON 
 | `GET /api/owned` | Folder names in the music library |
 | `POST /api/mark/{kind}/{id}` | Marks a stop, a thread clip or an album as listened by the user, today. A mark already there keeps its first day. Answers `{marks}`. 404 for an unknown kind or id (`content.mark_ids`), 403 with no user. See Listened marks |
 | `DELETE /api/mark/{kind}/{id}` | Takes the user's mark off. Answers `{marks}` |
+| `POST /api/play` | A play report of a full track: `{album, track, event, position, duration}` for a legacy track, or `{record, track, …}` with the v2 track id (its Jellyfin item comes from the v2 bundle). `event` is `start` or `stop`. 202 when queued; 204 when the user has no Jellyfin user (nothing is kept); 400 for another event or a bad number; 404 for an unknown track; 409 for a v2 track with no Jellyfin item. See The Jellyfin link |
+| `GET /api/library/search?q=` | Albums in the Jellyfin library, through home: `{albums: [{id, title, artist, year, folder, tracks}]}`. 403 for a user with no Jellyfin user; 503 with the home link off; 502 or 504 when home fails or is away |
+| `GET /api/library/album/{id}` | One Jellyfin album and its tracks (`id, title, disc, number, seconds, path`), through home. 404 for an id that is not hex |
+| `POST /api/library/ingest` | `{album, seed}`: an ingest request, stored at home. 201 with the request (`id, album, title, artist, folder, seed, user, status`). The ingest job is `trane-a96` |
+| `GET /api/library/ingest/{id}` | The request and its status |
 | `GET /api/cover/{record}` | The record's cover. A placeholder SVG when none is found |
 | `GET /audio/{album}/{track}` | The audio file, with its type from the extension (mp3, flac, m4a, ogg, wav, aiff). Range requests work |
 | `POST /api/ask` | Starts an Ask run for `{question, context}`. Returns `{run}`. 400 for an empty or too long question, 503 without the index. See `docs/ask.md` |
@@ -582,6 +600,7 @@ Rendered markdown reaches the DOM through `[innerHTML]`. Its rules (`.md`, `.at-
 - `nextTrack()` and `prevTrack()` move through the album. `prevTrack()` goes back to 0:00 when more than 3 s have played. A paused player stays paused on the new track.
 - When the player moves on from a track by itself or by a track button, `from()` names that track (`<album>/<track>`). Any other load clears it.
 - Media Session: metadata with the record cover, play, pause, seek, and previous and next track.
+- Play reports (trane-a95): the first play of a full track sends `start` to `POST /api/play`; the end of the track, another track, a clip or a closing page sends `stop` with the position. A clip never reports. The server keeps the event only for a user mapped to a Jellyfin user (The Jellyfin link).
 - `localStorage` holds the last position per track (`trane-pos`) and the last track (`trane-last`). On load, `restore()` cues the last track at its position, paused. Browsers block autoplay.
 - A track section follows the player while the player holds its track, and keeps that place when the player leaves it. Otherwise it keeps its own position (from `?t=`, else the saved position), and Play loads the track there. When `from` names a track of the album page, the album page opens the tab of the track the player moved to (see "The album page").
 - The pairing view plays each side as a clip. "Play A, then B" is a chain of two clips.
@@ -745,7 +764,7 @@ One VPS: OVHcloud VPS-1 (2 vCores, 4 GB RAM, 40 GB NVMe), Gravelines, Debian 13,
 
 - Caddy (`deploy/Caddyfile`) gets the certificate from Let's Encrypt, speaks HTTP/2 and HTTP/3, compresses, sends HSTS, and proxies to `127.0.0.1:7070` with no buffering (the Ask stream).
 - `trane.service` (`deploy/trane.service`) runs `uv run --frozen --no-dev python -m trane.server` as `trane` from `/srv/trane/app`, on loopback, with `TRANE_MUSIC=/srv/trane/music` and `TRANE_SHELF=/srv/trane/app/data/shelf.txt`. `/etc/default/trane` holds `TRANE_URL`. The `trane` user may restart it and read its journal through sudo, nothing else.
-- `/srv/trane/app/.env` (mode 600) holds `OPENROUTER_API_KEY` only. The host never fetches sources: the Oxylabs keys stay home.
+- `/srv/trane/app/.env` (mode 600) holds `OPENROUTER_API_KEY` and the home link (`TRANE_HOME_TOKEN`, `TRANE_HOME_URL`, `TRANE_SOURCE`). The host never fetches sources: the Oxylabs keys stay home. It never calls Jellyfin: the Jellyfin key stays home (The Jellyfin link).
 
 Measured on 2026-11-06 against the host (Globalping, free public probes; HTTPS `GET /login`, a fresh connection each; ms):
 
@@ -764,7 +783,39 @@ Measured on 2026-11-06 against the host (Globalping, free public probes; HTTPS `
 
 Every China probe got a 200: neither the name nor the address is blocked there. The total includes the probe's own DNS lookup (130–960 ms from China, cold, through Cloudflare's name servers); a browser pays it once. The China probes sit in data centres; a hotel or phone line is slower. Before the move, Brazil saw jellyfin at 249 ms and about 46 KB/s over Tailscale (11-03).
 
-What lives where. Jellyfin holds the truth for the code, the content, the audio, the evidence (with the stems), the analysis, the sources, the Ask index and the v2 store. `scripts/push-cloud.sh` copies them over with `rsync`: the code, the content, the built app and `deploy/`; `data/build`, `data/build-v2` (when built), `data/analysis`, `data/covers`, `data/sources`, `data/ask/index.sqlite`; a fresh snapshot of the v2 store into `data/v2/backups/` (the host keeps the newest 14; the host's server never reads the store); only the JSON of `data/evidence` (52 MB of 3.1 GB since trane-a87, for 323 tracks: the server reads no stem); the shelf (`ls` of the music root) as `data/shelf.txt`; and the MP3s of the tracks in `content/albums/*.yaml` (149, 2.7 GB) under `/srv/trane/music`. It restarts the service only when Python moved. The host holds the truth for two files the push never touches: `data/overrides.json` (Edit mode) and `data/users.sqlite` (the users and their marks). `scripts/pull-cloud.sh` brings `overrides.json` home, so git keeps it; it refuses when the home copy has uncommitted edits.
+What lives where. Jellyfin holds the truth for the code, the content, the audio, the evidence (with the stems), the analysis, the sources, the Ask index and the v2 store. `scripts/push-cloud.sh` copies them over with `rsync`: the code, the content, the built app and `deploy/`; `data/build`, `data/build-v2` (when built), `data/analysis`, `data/covers`, `data/sources`, `data/ask/index.sqlite`; a fresh snapshot of the v2 store into `data/v2/backups/` (the host keeps the newest 14; the host's server never reads the store); only the JSON of `data/evidence` (52 MB of 3.1 GB since trane-a87, for 323 tracks: the server reads no stem); the shelf (`ls` of the music root) as `data/shelf.txt`; and the MP3s of the tracks in `content/albums/*.yaml` (149, 2.7 GB) under `/srv/trane/music`. It restarts the service only when Python moved. The host holds the truth for two files the push never touches: `data/overrides.json` (Edit mode) and `data/users.sqlite` (the users, their marks, their Jellyfin users and the play queue). `scripts/pull-cloud.sh` brings `overrides.json` home, so git keeps it; it refuses when the home copy has uncommitted edits.
+
+## The Jellyfin link
+
+Trane counts Marco's plays in his Jellyfin, and searches his Jellyfin library (trane-a95). The cloud host keeps its own copies of the audio and serves them itself: no listener's path goes through home. Only a trane server talks to home, and only home talks to Jellyfin.
+
+```
+browser ──/api/play──▶ cloud trane ─ plays_out ─▶ Funnel ─▶ home process ─ plays ─▶ Jellyfin
+                       home trane (7070) ─ plays_out ─▶ loopback ─┘
+```
+
+**The home process.** `trane/home.py`, run by the user unit `trane-home` (`deploy/trane-home.service`) from the live checkout, on `127.0.0.1:7071`, never on another address. Every route sits under `/trane-home`. Every route but `/health` needs `Authorization: Bearer <TRANE_HOME_TOKEN>` (compared in constant time); with no token set, they answer 503. Routes: `GET /search?q=`, `GET /album/<id>`, `POST /plays`, `POST /ingest`, `GET /ingest/<id>`. The home service on port 7070 runs with the login off, so it is never the door: the cloud host reaches only these routes.
+
+**The Funnel path.** jellyfin publishes `https://<jellyfin's tailnet name>/trane-home` with Tailscale Funnel: `sudo tailscale funnel --bg --set-path /trane-home http://127.0.0.1:7071/trane-home`. The cloud host calls it as any public URL. It does not join the tailnet, and the tailnet policy has no rule for it (pre-brief q1 A). The rig's `/v1` shares the same Funnel host. `tailscale serve status` shows both.
+
+**Users.** A trane user reports plays only when `jellyfin_users` in `data/users.sqlite` maps it to a Jellyfin user (a name or an id): `uv run python -m trane.users jellyfin marco <jellyfin user>`. Each server keeps its own map: the cloud host's and the home service's. Today only Marco is mapped. The library routes answer 403 for an unmapped user.
+
+**A play.** The player reports a full track only; a clip never reports (pre-brief q3 A). It sends `start` on the first play of a track, and `stop` when the track ends, when another track or a clip loads, or when the page goes away (`fetch` with `keepalive`). A pause is not a stop. The server resolves the track to its file under the music root (legacy: the album's `dir` and the track's `file`) and writes the event into `plays_out`. A server task, the forwarder (`trane/homelink.py`), sends the queue home in order, wakes on each new event and every minute, and deletes an event only when home names it as stored. After a failure it waits 30 s, doubling up to 10 minutes. So the queue survives a home outage, a Funnel outage and a restart.
+
+**At home.** `POST /plays` stores each event in `data/home.sqlite`, once per source and source id (`UNIQUE (source, source_id)`), so a lost answer never counts a play twice. The sender thread delivers the queued plays to Jellyfin in order:
+
+- the item: the event's own, else the path map (`Client.item_for`: every audio item's path under `TRANE_JELLYFIN_ROOT`, cached for an hour, read again on a miss at most once a minute). No item: `skipped`;
+- a `start` younger than 10 minutes is reported to `/Sessions/Playing`, so the dashboard shows trane as playing; an older one is not reported;
+- a `stop` younger than 10 minutes is reported to `/Sessions/Playing/Stopped`. When its position reaches Jellyfin's played share of the item's runtime (`MaxResumePct` in the server configuration, 90 % by default), the item is marked played for the user on the date of the play: `POST /UserPlayedItems/<item>?userId=&datePlayed=`. Jellyfin adds one to the play count and sets the last played date. Status `counted`;
+- a Jellyfin failure keeps the play queued and ends the round; five failures mark it `failed`.
+
+FIRST-TEST
+
+**The map.** `uv run python -m trane.jellyfin map` fills `jellyfin_id` in the v2 store: a track by its path, a record by the album most of its tracks belong to. It prints the tracks with no item. Run it after the legacy import: the import replaces the legacy rows.
+
+**Ingest requests.** `POST /ingest` stores the request (the Jellyfin album, its folder, the seed words, the user) as `queued` in `ingest_requests`. The ingest job (`trane-a96`) takes it from there.
+
+**Secrets.** The Jellyfin key lives in the home `.env` only. The cloud host's `.env` holds `TRANE_HOME_TOKEN`, `TRANE_HOME_URL` and `TRANE_SOURCE=cloud`, written by `push-cloud.sh --env`. A new token: write it into the home `.env`, restart `trane-home` and `trane`, run `push-cloud.sh --env`.
 
 ## The login
 
@@ -781,7 +832,8 @@ Every route sits behind `login.Gate`, a pure ASGI middleware, so audio ranges an
 ## Operations
 
 - Cloud host: after a merge at home, `scripts/pull-cloud.sh` first (commit a changed `data/overrides.json`), then the build, then `scripts/push-cloud.sh` (`--env` writes the host's `.env`; `--dry-run` shows what would move). Logs: `ssh trane@trane.marco-ferri.me sudo journalctl -u trane -n 50`.
-- Python change: `systemctl --user restart trane`.
+- Python change: `systemctl --user restart trane trane-home`.
+- The home link: `systemctl --user status trane-home`, `journalctl --user -u trane-home`. The plays that reached home: `sqlite3 data/home.sqlite "SELECT source, event, status, note FROM plays ORDER BY id DESC LIMIT 20"`. The queue on the cloud host: `sqlite3 app/data/users.sqlite "SELECT count(*), max(error) FROM plays_out"`.
 - YAML change: no restart, no build: the server rebuilds the bundle before the next read. The deploy still runs `uv run python -m trane.build` after a merge, so the check runs once. `app/` change: `cd app && npm run build`, no restart.
 - `uv run python -m trane.build` prints the file and cover counts and the size (`234 files (99 covers), 4075 KB`), or the check's problems and exits 1.
 - Logs: `journalctl --user -u trane`.
