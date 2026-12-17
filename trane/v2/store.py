@@ -27,6 +27,7 @@ ORIGINS = ("quote", "measurement", "discography")
 LAYERS = ("social", "historical", "sound", "critical", "tune")
 DIRECTIONS = ("aligned", "oppositional")
 TEXT_KINDS = ("essay", "featured", "note", "panel", "path")
+CLASS_RELATIONS = ("likens", "contrasts", "names")
 
 
 def _in(col: str, values: tuple) -> str:
@@ -223,6 +224,39 @@ MIGRATIONS = [
     CREATE INDEX factors_a ON factors(grain, a);
     CREATE INDEX factors_b ON factors(grain, b);
     CREATE INDEX features_track ON features(track, name);
+    """,
+    # 2: the connection engine (trane-a91).
+    f"""
+    ALTER TABLE factors ADD COLUMN kind TEXT NOT NULL DEFAULT '';   -- what makes it: person:<slug>, measure:<name>, work:<mbid>
+    ALTER TABLE factors ADD COLUMN data TEXT NOT NULL DEFAULT '{{}}' CHECK (json_valid(data));   -- JSON: what the factor shows
+    CREATE UNIQUE INDEX factors_key ON factors(grain, a, b, layer, kind);
+    ALTER TABLE connections ADD COLUMN aligned REAL NOT NULL DEFAULT 0;        -- the sum of the aligned layer scores
+    ALTER TABLE connections ADD COLUMN oppositional REAL NOT NULL DEFAULT 0;   -- the contrast plus the common ground; 0: not oppositional
+    ALTER TABLE connections ADD COLUMN layers TEXT NOT NULL DEFAULT '{{}}';    -- JSON: layer -> aligned, oppositional, own
+    CREATE TABLE ranks (                      -- the place of a measured value in the library
+        track TEXT NOT NULL REFERENCES tracks(id) ON DELETE CASCADE,
+        name TEXT NOT NULL,
+        value REAL NOT NULL,
+        place INTEGER NOT NULL,               -- 1: the highest value
+        of INTEGER NOT NULL,                  -- how many tracks have the measure
+        share REAL NOT NULL,                  -- the share of those tracks with a lower value, 0 to 1
+        feature INTEGER NOT NULL REFERENCES features(id) ON DELETE CASCADE,
+        t_start REAL,                         -- the window where the value holds; only for a value in a tail
+        t_end REAL,
+        PRIMARY KEY (track, name)
+    );
+    CREATE TABLE classes (                    -- what a model said that one linking quote or passage does with a pair
+        key TEXT PRIMARY KEY,                 -- critical.key(a, b, text)
+        grain TEXT NOT NULL,
+        a TEXT NOT NULL,
+        b TEXT NOT NULL,
+        ref TEXT NOT NULL,                    -- quote:<id> or source:<id>
+        text TEXT NOT NULL,
+        relation TEXT NOT NULL CHECK ({_in('relation', CLASS_RELATIONS)}),
+        words TEXT NOT NULL DEFAULT '',       -- the words of the text that show it, verbatim
+        model TEXT NOT NULL,
+        at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+    );
     """,
 ]
 

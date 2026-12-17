@@ -1,0 +1,506 @@
+"""The connection engine (trane-a91): the layers, the sum, the store, the clips, the model class, the proof."""
+
+import json
+import urllib.request
+
+import numpy as np
+import pytest
+
+import trane.ask.index as ask_index
+import trane.sources as sources
+from trane.v2 import build as v2_build
+from trane.v2 import check as v2_check
+from trane.v2 import store
+from trane.v2.connect import aggregate, classify, clips, critical, historical, review, social, sound, texts, tune
+from trane.v2.connect import settings as S
+from trane.v2.connect.core import Library, layer_score, noisy_or, rarity
+
+REL = {r: f"0000000{i}-0000-0000-0000-000000000000" for i, r in enumerate(("alpha", "beta", "gamma", "delta"), 1)}
+WORK = "99999999-0000-0000-0000-000000000000"
+RECORDS = [  # id, title, artist, year, first session
+    ("alpha", "Alpha Suite", "Ann Tester", 1960, "1960-05-01"),
+    ("beta", "Beta Blues", "Ann Tester", 1960, "1960-11-01"),
+    ("gamma", "Gamma Rays Forever", "Bob Other", 1975, "1975-03-03"),
+    ("delta", "Delta", "Dee Solo", 1985, "1985-01-01"),
+]
+# The grid share of the eight tracks: two per record. alpha is free, gamma is steady.
+GRID = {"alpha/one": 0.01, "alpha/two": 0.03, "beta/one": 0.50, "beta/two": 0.52, "gamma/one": 0.99, "gamma/two": 0.97,
+        "delta/one": 0.55, "delta/two": 0.45}
+
+
+@pytest.fixture
+def db(library, monkeypatch):
+    path = library / "data" / "v2" / "trane.sqlite"
+    monkeypatch.setattr(store, "DB", path)
+    monkeypatch.setattr(store, "DIR", path.parent)
+    monkeypatch.setattr(v2_build, "BUILD", library / "data" / "build-v2")
+    monkeypatch.setattr(review, "MARKS", path.parent / "review" / "marks.json")
+    monkeypatch.setattr(classify, "LEDGER", path.parent / "connect-ledger.jsonl")
+    with store.writer() as conn:
+        for rid, title, artist, year, on in RECORDS:
+            conn.execute("INSERT INTO records (id, title, artist, year, recorded_on, mb_release, came_from) VALUES (?, ?, ?, ?, ?, ?, 'ingest:1')",
+                         (rid, title, artist, year, on, REL[rid]))
+            for n, slug in enumerate(("one", "two"), 1):
+                conn.execute("INSERT INTO tracks (id, record, slug, position, title, duration) VALUES (?, ?, ?, ?, ?, 200)",
+                             (f"{rid}/{slug}", rid, slug, n, f"{title} part {slug}"))
+        for tag, name in (("person:ann-tester", "Ann Tester"), ("person:carl-drums", "Carl Drums"), ("person:pat-producer", "Pat Producer"),
+                          ("person:bob-other", "Bob Other"), ("person:dee-solo", "Dee Solo")):
+            conn.execute("INSERT INTO tags (id, type, name) VALUES (?, 'person', ?)", (tag, name))
+        credits = [("alpha", "person:ann-tester", "leader"), ("alpha", "person:ann-tester", "tenor saxophone"),
+                   ("beta", "person:ann-tester", "leader"), ("beta", "person:ann-tester", "tenor saxophone"),
+                   ("alpha", "person:carl-drums", "drums (drum set)"), ("gamma", "person:carl-drums", "drums (drum set)"),
+                   ("gamma", "person:bob-other", "leader"), ("delta", "person:dee-solo", "leader"),
+                   ("alpha", "person:pat-producer", "producer"), ("delta", "person:pat-producer", "producer")]
+        for rid, tag, role in credits:
+            conn.execute("INSERT INTO credits (record, tag, role, fact) VALUES (?, ?, ?, ?)", (rid, tag, role, f"mb:release/{REL[rid]}"))
+        for track, value in GRID.items():
+            conn.execute("INSERT INTO features (track, name, value, data, method) VALUES (?, 'grid_share', ?, '{}', 'test')", (track, value))
+    return path
+
+
+def lib_of(path=None):
+    return Library(store.reader(path))
+
+
+def feature(conn, track, name, value, data=None):
+    conn.execute("INSERT INTO features (track, name, value, data, method) VALUES (?, ?, ?, ?, 'test')", (track, name, value, json.dumps(data or {})))
+
+
+# ---- small rules ---------------------------------------------------------------------------------------------
+
+
+def test_rarity_and_the_sum_under_one():
+    assert rarity(2, 37) == 1.0
+    assert rarity(37, 37) == 0.0
+    assert 0 < rarity(12, 37) < rarity(4, 37) < 1
+    assert noisy_or([0.5, 0.5]) == 0.75
+    assert noisy_or([]) == 0.0
+
+
+def test_a_layer_counts_the_strongest_factor_of_a_family(db):
+    lib = lib_of()
+    fs = [f for f in historical.factors(lib) if f.pair == ("alpha", "beta")]
+    assert [f.kind for f in fs] == ["date"]
+    twice = fs + [type(fs[0])(**{**fs[0].__dict__, "kind": "era:x", "strength": 0.2})]
+    assert layer_score(twice, "aligned") == pytest.approx(fs[0].strength)   # the date and the era are one family
+
+
+# ---- social --------------------------------------------------------------------------------------------------
+
+
+def test_a_shared_player_is_weighted_by_the_role(db):
+    fs = {(f.pair, f.kind): f for f in social.factors(lib_of())}
+    lead = fs[(("alpha", "beta"), "person:ann-tester")]
+    assert lead.strength == 1.0 and lead.line == "Ann Tester leads both"
+    assert lead.evidence == [f"mb:release/{REL['alpha']}", f"mb:release/{REL['beta']}"]
+    side = fs[(("alpha", "gamma"), "person:carl-drums")]
+    assert side.strength == pytest.approx(S.ROLE["rhythm"]) and "drums" in side.line
+
+
+def test_a_producer_is_no_player(db):
+    fs = [f for f in social.factors(lib_of()) if f.pair == ("alpha", "delta")]
+    assert [f.kind for f in fs] == ["producer:pat-producer"]
+    assert fs[0].strength == pytest.approx(S.PRODUCER)   # two records of four: as rare as it gets
+
+
+def test_a_player_on_few_tracks_is_a_guest(db):
+    with store.writer() as conn:
+        conn.execute("INSERT INTO tags (id, type, name) VALUES ('person:gus-guest', 'person', 'Gus Guest')")
+        conn.execute("INSERT INTO credits (record, track, tag, role, fact) VALUES ('alpha', 'alpha/one', 'person:gus-guest', 'trumpet', ?)", (f"mb:release/{REL['alpha']}",))
+        for n in range(3, 6):
+            conn.execute("INSERT INTO tracks (id, record, slug, position, title, duration) VALUES (?, 'alpha', ?, ?, 'More', 100)", (f"alpha/m{n}", f"m{n}", n))
+    who = social.people(lib_of())
+    assert who["alpha"]["person:gus-guest"]["cls"] == "guest"
+    assert who["alpha"]["person:carl-drums"]["cls"] == "rhythm"
+    assert who["alpha"]["person:pat-producer"]["cls"] is None
+
+
+# ---- historical ----------------------------------------------------------------------------------------------
+
+
+def test_the_date_factor_falls_to_nothing_at_the_span(db):
+    fs = {f.pair: f for f in historical.factors(lib_of())}
+    assert fs[("alpha", "beta")].strength == pytest.approx(1 - 184 / S.DATE_SPAN_DAYS, abs=1e-3)
+    assert "6 months apart" in fs[("alpha", "beta")].line
+    assert ("alpha", "gamma") not in fs   # fifteen years
+    assert all(f.direction == "aligned" for f in fs.values())
+
+
+# ---- sound ---------------------------------------------------------------------------------------------------
+
+
+def test_places_and_depths():
+    v = np.array([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9])
+    assert sound.places(v)[0] == pytest.approx(0.05) and sound.places(v)[-1] == pytest.approx(0.95)
+    d = sound.depths(v, noise=0.01)
+    assert d[0] == pytest.approx(-0.75) and d[1] == pytest.approx(-0.25) and d[-1] == pytest.approx(0.75)
+    assert list(d[2:8]) == [0.0] * 6   # the middle three fifths make no factor
+    tied = sound.places(np.array([0.0, 0.0, 0.0, 0.0, 1.0]))
+    assert tied[0] == tied[3] == pytest.approx(0.4)   # equal values share the middle of their places
+    assert np.isnan(sound.depths(np.array([np.nan, 1.0, 2.0]), 0.01)[0])
+
+
+def test_a_value_inside_the_noise_makes_no_depth():
+    v = np.array([1.00, 1.01, 1.02, 1.03, 1.04, 1.05, 1.06, 1.07, 1.08, 1.09])
+    assert not sound.depths(v, noise=0.1).any()   # the whole library moves less than a second encoding does
+
+
+def test_two_tracks_in_one_tail_align_and_two_in_opposite_tails_oppose(db):
+    snd = sound.Sound(lib_of())
+    same = snd.pair("track", "gamma/one", "gamma/two")
+    assert not same or all(f.direction == "aligned" for f in same)
+    apart = snd.pair("track", "alpha/one", "gamma/one")
+    assert [(f.kind, f.direction) for f in apart] == [("measure:grid_share", "oppositional")]
+    f = apart[0]
+    assert f.audible and f.data["a"]["value"] == 0.01 and f.data["b"]["value"] == 0.99
+    assert "almost no steady beat" in f.line and "a steady beat all through" in f.line
+    assert f.evidence[0].startswith("feature:") and len(f.evidence) == 2
+    assert snd.pair("track", "beta/one", "delta/one") == []   # both in the middle
+
+
+def test_an_absent_value_makes_no_factor(db):
+    with store.writer() as conn:
+        conn.execute("UPDATE features SET value = NULL, data = ? WHERE track = 'gamma/one'", (json.dumps({"absent": "no beat"}),))
+    snd = sound.Sound(lib_of())
+    assert snd.pair("track", "alpha/one", "gamma/one") == []
+
+
+def test_a_record_is_the_mean_of_its_tracks(db):
+    snd = sound.Sound(lib_of())
+    fs = snd.pair("record", "alpha", "gamma")
+    assert [(f.kind, f.direction) for f in fs] == [("measure:grid_share", "oppositional")]
+    assert fs[0].data["a"]["tracks"] == 2 and fs[0].clip_a is None
+    # One free track and one steady track: the record has no depth, so no factor.
+    with store.writer() as conn:
+        conn.execute("UPDATE features SET value = 0.98 WHERE track = 'alpha/two'")
+    assert sound.Sound(lib_of()).pair("record", "alpha", "gamma") == []
+
+
+def test_an_embedding_links_mutual_neighbours_only(db):
+    rng = np.random.default_rng(1)
+    base = rng.normal(size=16)
+    with store.writer() as conn:
+        for t in GRID:
+            v = rng.normal(size=16)
+            if t in ("alpha/one", "delta/one"):
+                v = base + 0.01 * rng.normal(size=16)
+            feature(conn, t, "embed.horn", None, {"vector": list(map(float, v))})
+    snd = sound.Sound(lib_of())
+    fs = [f for f in snd.pair("track", "alpha/one", "delta/one") if f.kind == "embed:horn"]
+    assert len(fs) == 1 and fs[0].direction == "aligned" and fs[0].strength == pytest.approx(S.EMBED)
+    assert not fs[0].audible and fs[0].clip_a is None
+    assert fs[0].data["a"] == 1 and fs[0].data["b"] == 1   # each is the nearest of the other
+
+
+# ---- the sum -------------------------------------------------------------------------------------------------
+
+
+def run(**kw):
+    return aggregate.run(log=lambda m: None, **kw)
+
+
+def test_one_shared_player_alone_is_no_connection(db):
+    res = run()
+    pairs = {c.pair: c for c in res.connections if c.grain == "record"}
+    assert ("alpha", "delta") not in pairs          # one layer: the producer
+    assert ("alpha", "beta") in pairs               # the leader and the date
+    c = pairs[("alpha", "beta")]
+    assert set(c.layers) >= {"social", "historical"} and c.direction == "aligned"
+    assert c.aligned == pytest.approx(sum(v["aligned"] for v in c.layers.values()), abs=1e-3)
+
+
+def test_an_oppositional_connection_needs_common_ground_and_a_far_measure(db):
+    res = run()
+    c = {c.pair: c for c in res.connections if c.grain == "record"}[("alpha", "gamma")]
+    # Carl Drums is the common ground; the grid share is far apart.
+    assert c.oppositional > 0 and c.direction == "oppositional"
+    assert c.oppositional == pytest.approx(S.CONTRAST_WEIGHT * c.layers["sound"]["oppositional"] + min(c.aligned, S.GROUND_CAP), abs=1e-3)
+    assert "steady beat" in c.lines["sound"]
+    # With no shared player there is no ground: the far measure alone is one layer, and no connection.
+    with store.writer() as conn:
+        conn.execute("DELETE FROM credits WHERE tag = 'person:carl-drums'")
+    assert ("alpha", "gamma") not in {c.pair for c in run().connections}
+
+
+def test_a_track_connection_counts_the_layers_of_its_records(db, monkeypatch):
+    monkeypatch.setitem(S.FLOOR, "track", {"aligned": 1.0, "oppositional": 1.0})
+    res = run()
+    tracks = {c.pair: c for c in res.connections if c.grain == "track"}
+    c = tracks[("alpha/one", "gamma/one")]
+    assert c.layers["sound"]["own"] and not c.layers["social"]["own"]
+    assert [f.layer for f in c.factors] == ["sound"]         # its own factors only
+    assert "Carl Drums" in c.lines["social"]
+    assert not any(a.split("/")[0] == b.split("/")[0] for a, b in tracks)   # never two tracks of one record
+    assert ("beta/one", "delta/one") not in tracks           # no factor of its own
+
+
+def test_a_factor_keeps_its_id_and_a_gone_factor_goes(db):
+    run()
+    conn = store.reader()
+    before = {(r["grain"], r["a"], r["b"], r["layer"], r["kind"]): r["id"] for r in conn.execute("SELECT * FROM factors")}
+    conn.close()
+    assert before
+    run()
+    conn = store.reader()
+    after = {(r["grain"], r["a"], r["b"], r["layer"], r["kind"]): r["id"] for r in conn.execute("SELECT * FROM factors")}
+    assert after == before
+    conn.close()
+    # A path step holds one factor; the others of a pair that breaks are deleted.
+    gone = [i for k, i in before.items() if k[1:3] == ("alpha", "beta")]
+    with store.writer() as conn:
+        conn.execute("INSERT INTO paths (id, title) VALUES ('p', 'P')")
+        conn.execute("INSERT INTO path_steps (path, position, track, factor) VALUES ('p', 1, 'alpha/one', ?)", (gone[0],))
+        conn.execute("UPDATE records SET recorded_on = '1990-01-01', year = 1990 WHERE id = 'beta'")
+        conn.execute("DELETE FROM credits WHERE record = 'beta'")
+    run()
+    conn = store.reader()
+    left = {r["id"] for r in conn.execute("SELECT id FROM factors")}
+    assert gone[0] in left and not (set(gone[1:]) & left)
+    assert ("record", "alpha", "beta") not in {(r["grain"], r["a"], r["b"]) for r in conn.execute("SELECT * FROM connections")}
+
+
+def test_the_store_passes_its_check_and_the_bundle_carries_both_sums(db):
+    run()
+    errs, _ = v2_check.problems()
+    assert errs == []
+    v2_build.build(check=False)
+    data = json.loads((v2_build.BUILD / "connections" / "alpha.json").read_text())
+    row = next(r for r in data["records"] if r["other"] == "gamma")
+    assert row["oppositional"] > 0 and set(row["layers"]) == {"social", "sound"}
+    f = next(f for f in row["factors"] if f["layer"] == "sound")
+    assert f["kind"] == "measure:grid_share" and f["data"]["measure"] == "grid_share"
+
+
+def test_ranks_and_the_featured_track(db, monkeypatch):
+    monkeypatch.setitem(S.FLOOR, "track", {"aligned": 1.0, "oppositional": 1.0})
+    res = run(packs={"beta": "two"})
+    conn = store.reader()
+    top = conn.execute("SELECT * FROM ranks WHERE name = 'grid_share' AND place = 1").fetchone()
+    assert top["track"] == "gamma/one" and top["of"] == 8 and top["share"] > 0.9
+    assert conn.execute("SELECT featured FROM records WHERE id = 'beta'").fetchone()[0] == "beta/two"   # the pack names it
+    assert res.featured["alpha"] == ("alpha/one", "connections")                                           # the most connections
+    assert conn.execute("SELECT featured FROM records WHERE id = 'delta'").fetchone()[0] is None           # no connection, no pack
+
+
+# ---- clips ---------------------------------------------------------------------------------------------------
+
+
+def test_a_clip_is_the_window_where_the_value_holds(db):
+    with store.writer() as conn:
+        feature(conn, "alpha/one", "swing_ratio", 2.0, {"curve": {"step": 20.0, "values": [None, 1.2, 2.1, 3.0]}})
+        feature(conn, "alpha/one", "states", None, {"states": [[0.0, "other"], [40.0, "walk"], [150.0, "pedal"]]})
+        feature(conn, "alpha/one", "sections", None, {"sections": [{"start": 0, "kind": "intro", "lead": "piano"},
+                                                                  {"start": 12.0, "kind": "theme", "lead": "tenor saxophone"},
+                                                                  {"start": 70.0, "kind": "solo", "lead": "piano"}]})
+    lib = lib_of()
+    assert clips.of_measure(lib, "alpha/one", "swing_ratio", True) == {"start": 35.0, "end": 65.0}   # the window at 2.1, 5 s each side
+    assert clips.of_measure(lib, "alpha/one", "bass_walk", True) == {"start": 80.0, "end": 110.0}     # the middle of the walk
+    assert clips.of_measure(lib, "alpha/one", "lead_share.piano", True) == {"start": 70.0, "end": 100.0}
+    assert clips.of_theme(lib, "alpha/one") == {"start": 12.0, "end": 42.0}
+    assert clips.of_measure(lib, "alpha/one", "harmony_rate", True) is None
+    assert clips.of_theme(lib, "alpha/two") is None
+    assert clips.clip(190, 230, 200) == {"start": 190.0, "end": 200.0}
+    assert clips.clip(198, 230, 200) is None
+
+
+def test_the_steady_runs_come_from_the_tracked_beats(db, library):
+    folder = library / "data" / "evidence" / "alpha" / "one"
+    folder.mkdir(parents=True)
+    steady = [i * 0.5 for i in range(100)]                       # 0 to 49.5 s on a grid
+    free = [50 + x for x in np.cumsum(np.random.default_rng(2).uniform(0.2, 1.4, 60))]
+    (folder / "beats.json").write_text(json.dumps({"beats": steady + free}))
+    runs = clips.steady_runs("alpha/one")
+    assert runs and runs[0][0] == 0.0 and 45 < runs[0][1] < 52
+    lib = lib_of()
+    hi = clips.of_measure(lib, "alpha/one", "grid_share", True)
+    lo = clips.of_measure(lib, "alpha/one", "grid_share", False)
+    assert hi["end"] <= 52 and lo["start"] >= 45
+    assert clips.steady_runs("alpha/two") is None                # no beats file: no clip
+
+
+# ---- tune ----------------------------------------------------------------------------------------------------
+
+
+def test_the_same_work_joins_two_tracks_of_two_records(db):
+    with store.writer() as conn:
+        for t in ("alpha/one", "alpha/two", "delta/one"):
+            conn.execute("INSERT INTO track_works (track, mb_work, title) VALUES (?, ?, 'Old Tune')", (t, WORK))
+        feature(conn, "alpha/one", "sections", None, {"sections": [{"start": 5.0, "kind": "theme", "lead": "band"}]})
+        feature(conn, "delta/one", "sections", None, {"sections": [{"start": 0.0, "kind": "theme", "lead": "band"}]})
+    fs = tune.factors(lib_of())
+    tracks = {f.pair: f for f in fs if f.grain == "track"}
+    assert set(tracks) == {("alpha/one", "delta/one"), ("alpha/two", "delta/one")}   # never the two takes of one record
+    f = tracks[("alpha/one", "delta/one")]
+    assert f.kind == f"work:{WORK}" and f.evidence == [f"mb:work/{WORK}"] and f.audible
+    assert f.clip_a == {"start": 5.0, "end": 35.0} and f.clip_b == {"start": 0.0, "end": 30.0}
+    assert tracks[("alpha/two", "delta/one")].clip_a is None    # one side has no theme: no clips at all
+    rec = [f for f in fs if f.grain == "record"]
+    assert [(f.pair, f.strength) for f in rec] == [(("alpha", "delta"), S.WORK_RECORD)]
+
+
+# ---- critical ------------------------------------------------------------------------------------------------
+
+
+def with_texts(library, texts_: dict):
+    """Stored texts with a row in `sources`, and the Ask index over them."""
+    sources.SOURCES.mkdir(parents=True, exist_ok=True)
+    with store.writer() as conn:
+        for sid, (author, text) in texts_.items():
+            (sources.SOURCES / f"{sid}.txt").write_text(text)
+            conn.execute("INSERT INTO sources (id, kind, title, author, stance) VALUES (?, 'book', ?, ?, 'formal')", (sid, f"Book {sid}", author))
+    ask_index.build(log=lambda m: None)
+
+
+FILL = "The band played on through the night and nobody in the room said a word about it. " * 6
+
+
+def test_two_records_named_in_one_passage(db, library):
+    with_texts(library, {
+        "crit-a": ("Carl Critic", FILL + "Ann Tester made Alpha Suite in the spring, and then Beta Blues went further into the same idea. " + FILL),
+        "crit-b": ("Carl Critic", FILL + "After Alpha Suite, Tester made Beta Blues, which is a rougher record. " + FILL),
+        "crit-c": ("Dora Other", FILL + "Tester's Alpha Suite is not at all like Beta Blues: the one is loose where the other is strict. " + FILL),
+        "list-d": ("Eve Lister", "Discography. Ann Tester: Alpha Suite, 1960, Testlabel TL 100; Beta Blues, 1960, Testlabel TL 101; Live, 1961."),
+    })
+    lib = lib_of()
+    links = critical.pool(lib)
+    items = links[("record", "alpha", "beta")]
+    assert sorted(i["family"] for i in items) == ["author:carl critic", "author:dora other"]   # one per author; the list is no passage
+    fs = [f for f in critical.factors(lib, None, links) if f.pair == ("alpha", "beta")]
+    assert [(f.kind, f.direction) for f in fs] == [("passage", "aligned")]
+    assert fs[0].strength == pytest.approx(1 - S.PASSAGE_BASE ** 2) and fs[0].data["sources"] == 2
+    assert all(e.startswith("source:crit-") for e in fs[0].evidence)
+    assert "Alpha Suite" in fs[0].data["passages"][0]["text"] and fs[0].data["passages"][0]["stance"] == "formal"
+    # With the class of a model, the contrast becomes an oppositional factor that says a model classed it.
+    dora = next(i for i in items if i["family"] == "author:dora other")
+    classes = {critical.key("alpha", "beta", dora["text"]): {"relation": "contrasts", "words": "is not at all like", "model": "m"}}
+    fs = {f.kind: f for f in critical.factors(lib, classes, critical.pool(lib)) if f.pair == ("alpha", "beta")}
+    assert fs["contrast"].direction == "oppositional" and fs["contrast"].data["classed"]
+    assert "is not at all like" in fs["contrast"].line
+    assert fs["passage"].strength == pytest.approx((1 - S.PASSAGE_BASE) * S.CLASS_WEIGHT["names"])   # the other one has no class: it only names
+
+
+def test_a_title_needs_a_person_of_its_record(db, library):
+    with_texts(library, {"crit-e": ("Carl Critic", FILL + "The singer loved the Delta and its blues, and Alpha Suite by Tester was on the radio. " + FILL)})
+    lib = lib_of()
+    names = texts.Names(lib)
+    text = "The singer loved the Delta and its blues, and Alpha Suite by Tester was on the radio."
+    assert names.names_record("alpha", text)
+    assert names.names_record("delta", text) == []                    # "Delta" with no Solo near it is a river
+    assert names.names_record("delta", "Dee Solo cut Delta in a day.")
+    assert names.names_record("gamma", "I heard Gamma Rays Forever once.")   # three words, no tune: the title is enough
+    assert ("record", "alpha", "delta") not in critical.pool(lib, names)
+    assert texts.variants("Reflections: Steve Lacy Plays Thelonious Monk")[-1] == "Reflections"
+    assert texts.prose_share("Alpha Suite, 1960, TL 100; Beta Blues, 1960, TL 101") < S.PROSE_MIN < texts.prose_share(text)
+
+
+def test_a_quote_about_one_record_that_names_the_other(db):
+    with store.writer() as conn:
+        conn.execute("INSERT INTO sources (id, kind, title, author, stance) VALUES ('rev', 'review', 'A Review', 'Carl Critic', 'press')")
+        conn.execute("INSERT INTO quotes (id, source, quote, record, found) VALUES ('beta:q1', 'rev', 'It is the plain sister of Alpha Suite.', 'beta', 1)")
+        conn.execute("INSERT INTO quotes (id, source, quote, record, found) VALUES ('gamma:q1', 'rev', 'Nothing here recalls Alpha Suite.', 'gamma', 1)")
+    lib = lib_of()
+    fs = {f.pair: f for f in critical.factors(lib, None, critical.pool(lib)) if f.kind == "quote"}
+    assert set(fs) == {("alpha", "beta")}        # same artist: the title is hers. A quote about Bob Other's record names no Tester
+    assert fs[("alpha", "beta")].evidence == ["quote:beta:q1"] and fs[("alpha", "beta")].strength == pytest.approx(S.QUOTE)
+    assert "Carl Critic, on *Beta Blues*, names *Alpha Suite*" == fs[("alpha", "beta")].line
+
+
+def test_shared_terms_count_by_how_rare_they_are(db, monkeypatch):
+    with store.writer() as conn:
+        conn.execute("INSERT INTO sources (id, kind, title, author) VALUES ('rev', 'review', 'A Review', 'Carl Critic')")
+        conn.execute("INSERT INTO tags (id, type, name) VALUES ('term:vamp', 'term', 'Vamp'), ('term:head', 'term', 'Head')")
+        for rid, _, _, _, _ in RECORDS:
+            conn.execute("INSERT INTO quotes (id, source, quote, record, found) VALUES (?, 'rev', 'Words about it.', ?, 1)", (f"{rid}:t", rid))
+            store.add_tagging(conn, "term:head", rid, "quote", f"quote:{rid}:t")       # on every record
+        for rid in ("alpha", "gamma"):
+            store.add_tagging(conn, "term:vamp", rid, "quote", f"quote:{rid}:t")
+    monkeypatch.setattr(S, "TERM_MAX_SHARE", 0.5)
+    fs = [f for f in critical.factors(lib_of(), None, {}) if f.kind == "terms"]
+    assert [f.pair for f in fs] == [("alpha", "gamma")]     # "head" is on every record: no factor
+    assert fs[0].strength == pytest.approx(S.TERM_UNIT) and "vamp" in fs[0].line and fs[0].evidence[0].startswith("tagging:")
+
+
+# ---- the class of a model ------------------------------------------------------------------------------------
+
+
+def test_a_class_needs_its_words_in_the_text():
+    text = "The second record is not at all like the first."
+    assert classify.verified({"relation": "contrasts", "words": "not at all like"}, text) == {"relation": "contrasts", "words": "not at all like"}
+    assert classify.verified({"relation": "contrasts", "words": "a famous rivalry"}, text)["relation"] == "names"   # from memory
+    assert classify.verified({"relation": "likens", "words": ""}, text)["relation"] == "names"
+    assert classify.verified({"relation": "rivals", "words": "not at all like"}, text)["relation"] == "names"
+    assert classify.verified({"relation": "names", "words": "x"}, text) == {"relation": "names", "words": ""}
+
+
+def test_classify_stores_classes_once_and_stops_at_the_budget(db, library):
+    with_texts(library, {
+        "crit-a": ("Carl Critic", FILL + "Ann Tester made Alpha Suite in the spring, and then Beta Blues went further into the same idea. " + FILL),
+        "crit-c": ("Dora Other", FILL + "Tester's Alpha Suite is not at all like Beta Blues: the one is loose where the other is strict. " + FILL),
+    })
+    calls = []
+
+    def chat(model_id, messages, effort="low", timeout=600, json_reply=False):
+        calls.append(messages[1]["content"])
+        apart = "not at all like" in messages[1]["content"]
+        reply = {"relation": "contrasts", "words": "is not at all like Beta Blues"} if apart else {"relation": "likens", "words": "went further into the same idea"}
+        return {"message": {"content": json.dumps(reply)}, "finish": "stop", "usage": {"prompt_tokens": 10, "completion_tokens": 5}, "cost": 0.4}
+
+    first = classify.run(0.5, chat=chat, log=lambda m: None)                      # one call costs 0.4: a second would cross the budget
+    assert first["stopped"] and first["done"] == 1 and len(calls) == 1
+    counts = classify.run(5, chat=chat, log=lambda m: None)
+    assert counts["todo"] == 1 and counts["done"] == 1
+    assert "A: Alpha Suite (Ann Tester)" in calls[0] and "Passage:" in calls[0]
+    conn = store.reader()
+    assert sorted(r[0] for r in conn.execute("SELECT relation FROM classes")) == ["contrasts", "likens"]
+    conn.close()
+    assert classify.run(5, chat=chat, log=lambda m: None)["todo"] == 0           # a text with a class is not sent again
+    assert len(calls) == 2
+    res = run()
+    c = {c.pair: c for c in res.connections}[("alpha", "beta")]
+    assert {f.kind for f in c.factors if f.layer == "critical"} == {"passage", "contrast"}
+    plain = run(use_classes=False)
+    c = {c.pair: c for c in plain.connections}[("alpha", "beta")]
+    assert {f.kind for f in c.factors if f.layer == "critical"} == {"passage"}   # with no class, every link is aligned
+    errs, _ = v2_check.problems()
+    assert errs == []
+
+
+# ---- the proof -----------------------------------------------------------------------------------------------
+
+
+def test_marks_page_and_report(db, library, tmp_path):
+    (library / "content" / "pairings.yaml").write_text(
+        "- {id: stop-one, title: One, a: {album: alpha, track: one, start: 0, end: 9}, b: {album: gamma, track: one, start: 0, end: 9}}\n")
+    run()
+    k = review.key("oppositional", "record", "alpha", "gamma")
+    srv = review.serve(0, host="127.0.0.1")
+    import threading
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    try:
+        page = urllib.request.urlopen(base + "/").read().decode()
+        assert f'data-k="{k}"' in page and "Gamma Rays Forever" in page and "<button data-v=wrong" in page
+
+        def post(body):
+            req = urllib.request.Request(base + "/mark", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+            try:
+                return urllib.request.urlopen(req).status
+            except urllib.error.HTTPError as e:
+                return e.code
+
+        assert post({"key": k, "mark": "good"}) == 200
+        assert post({"key": k, "mark": "superb"}) == 400
+        assert post({"key": "x", "mark": "good"}) == 400
+        assert json.loads(urllib.request.urlopen(base + "/marks").read()) == {k: "good"}
+        assert post({"key": k, "mark": None}) == 200 and review.load_marks() == {}
+        assert post({"key": k, "mark": "wrong"}) == 200
+    finally:
+        srv.shutdown()
+    out = tmp_path / "review.md"
+    out.write_text(f"# Review\n\nWords by hand.\n\n{review.START}\nold numbers\n{review.END}\n\nMore words.\n")
+    review.report(out)
+    text = out.read_text()
+    assert "Words by hand." in text and "More words." in text and "old numbers" not in text
+    assert "| stop-one |" in text and "1 of 1 pairs of records stand among the five best" in text
+    assert "| records, oppositional | 0 | 0 | 1 |" in text and "Marked wrong:" in text
+    assert "social + sound" in text

@@ -8,7 +8,10 @@ Problems:
 - a tagging's origin does not match its reference (`quote` → `quote:<id>`, `measurement` → `feature:<id>`,
   `discography` → `mb:…` or `legacy:…`);
 - a quote that is an origin or evidence is not found in the stored text of its source;
-- a factor has no evidence.
+- a factor has no evidence, no kind, or a clip that is not a span; a connection has fewer than two layers, or joins
+  two tracks of one record;
+- the featured track of a record is not a track of that record;
+- the class of a model points at a quote or a source that does not exist.
 
 Warnings: an outside id that is still unresolved (a record with no MusicBrainz release, a track with no recording,
 a person tag with no artist id), and a stored quote that is not found but that nothing uses.
@@ -163,6 +166,15 @@ def problems(db: Path | None = None) -> tuple[list, list]:
             ev = _json(f["evidence"], None)
             if not ev:
                 errs.append(f"{where}: no evidence")
+            if not f["kind"]:
+                errs.append(f"{where}: no kind")
+            for side in ("clip_a", "clip_b"):
+                clip = _json(f[side], None)
+                if f[side] and not (isinstance(clip, dict) and isinstance(clip.get("start"), (int, float))
+                                    and isinstance(clip.get("end"), (int, float)) and clip["start"] < clip["end"]):
+                    errs.append(f"{where}: {side} is not a span")
+            if bool(f["clip_a"]) != bool(f["clip_b"]):
+                errs.append(f"{where}: a clip on one side only")
             for ref in ev or []:
                 why = refs.problem(ref)
                 if why:
@@ -176,12 +188,25 @@ def problems(db: Path | None = None) -> tuple[list, list]:
             ids = _json(c["factors"], None)
             if not ids:
                 errs.append(f"{where}: no factor")
+            layers = _json(c["layers"], None)
+            if not isinstance(layers, dict) or len(layers) < 2:
+                errs.append(f"{where}: fewer than two layers")
+            if c["grain"] == "track" and c["a"].split("/")[0] == c["b"].split("/")[0]:
+                errs.append(f"{where}: two tracks of one record")
             for fid in ids or []:
                 f = factors.get(fid)
                 if f is None:
                     errs.append(f"{where}: no factor {fid}")
                 elif (f["grain"], f["a"], f["b"]) != (c["grain"], c["a"], c["b"]):
                     errs.append(f"{where}: factor {fid} joins {f['a']} – {f['b']}")
+
+        for r in conn.execute("SELECT id, featured FROM records WHERE featured IS NOT NULL"):
+            if r["featured"] not in refs.tracks or not r["featured"].startswith(r["id"] + "/"):
+                errs.append(f"record {r['id']}: the featured track {r['featured']} is not a track of the record")
+        for c in conn.execute("SELECT key, ref FROM classes"):
+            why = refs.problem(c["ref"])
+            if why:
+                errs.append(f"class {c['key']}: {c['ref']}: {why}")
 
         for t in conn.execute("SELECT id, kind, sources FROM texts"):
             refs_list = _json(t["sources"], None)
