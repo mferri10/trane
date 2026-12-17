@@ -7,6 +7,7 @@ from pathlib import Path
 from trane.v2 import store
 from trane.v2.connect import aggregate, classify
 from trane.v2.connect import settings as S
+from trane.v2.connect.core import passes
 
 
 def packs_in(folder: Path | None) -> dict:
@@ -33,7 +34,7 @@ def show(record: str, tracks: bool) -> None:
     for direction in ("aligned", "oppositional"):
         print(f"== {direction}")
         for c in sorted(rows, key=lambda c: -c[direction]):
-            if c[direction] < S.FLOOR[grain][direction]:
+            if not passes(grain, direction, c[direction], json.loads(c["layers"])):
                 continue
             print(f"  {c[direction]:.2f}  {c['a']} — {c['b']}")
             for layer, line in json.loads(c["lines"]).items():

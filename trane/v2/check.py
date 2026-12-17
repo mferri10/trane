@@ -10,8 +10,8 @@ Problems:
 - a work credit whose work is played by no track, or whose fact does not state that work;
 - an entry of `content/works-manual.yaml` that is not well formed;
 - a quote that is an origin or evidence is not found in the stored text of its source;
-- a factor has no evidence, no kind, or a clip that is not a span; a connection has fewer than two layers, or joins
-  two tracks of one record;
+- a factor has no evidence, no kind, or a clip that is not a span; a connection has fewer than two layers (a pair of records
+  with a strong tie on the tunes needs one), or joins two tracks of one record;
 - the featured track of a record is not a track of that record;
 - the class of a model points at a quote or a source that does not exist.
 
@@ -29,6 +29,7 @@ from pathlib import Path
 
 from trane import content, sources as legacy_sources
 from trane.v2 import store, works_manual
+from trane.v2.connect.core import tune_alone
 
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 ORIGIN_PREFIX = {"quote": ("quote:",), "measurement": ("feature:",), "discography": ("mb:", "legacy:", "manual:")}
@@ -215,8 +216,8 @@ def problems(db: Path | None = None) -> tuple[list, list]:
             if not ids:
                 errs.append(f"{where}: no factor")
             layers = _json(c["layers"], None)
-            if not isinstance(layers, dict) or len(layers) < 2:
-                errs.append(f"{where}: fewer than two layers")
+            if not isinstance(layers, dict) or (len(layers) < 2 and not tune_alone(c["grain"], layers)):
+                errs.append(f"{where}: fewer than two layers")   # a strong tie on the tunes is one by itself (trane-a103)
             if c["grain"] == "track" and c["a"].split("/")[0] == c["b"].split("/")[0]:
                 errs.append(f"{where}: two tracks of one record")
             for fid in ids or []:

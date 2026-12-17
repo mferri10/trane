@@ -29,7 +29,7 @@ from trane import content
 from trane.v2 import store
 from trane.v2.connect import aggregate, critical
 from trane.v2.connect import settings as S
-from trane.v2.connect.core import Library
+from trane.v2.connect.core import Library, passes, tune_alone
 
 MARKS = store.DIR / "review" / "marks.json"
 SESSION = content.ROOT / "bench" / "connections"   # marks-session-*.json: the marks of a session, kept in git
@@ -116,7 +116,7 @@ def stored(conn) -> dict:
 
 def best(conns: dict, grain: str, item: str, direction: str, most: int | None = BEST) -> list:
     """The connections of one record or track that pass the floor in one direction, the strongest first."""
-    mine = [c for (g, a, b), c in conns.items() if g == grain and item in (a, b) and c[direction] >= S.FLOOR[grain][direction]]
+    mine = [c for (g, a, b), c in conns.items() if g == grain and item in (a, b) and passes(grain, direction, c[direction], c["layers"])]
     mine.sort(key=lambda c: (-c[direction], c["a"], c["b"]))
     return mine[:most] if most else mine
 
@@ -130,7 +130,7 @@ def to_mark(conn, conns: dict | None = None) -> list:
             out.append({"grain": "record", "item": r["id"], "direction": direction, "connections": best(conns, "record", r["id"], direction),
                         "all": len(best(conns, "record", r["id"], direction, None))})
     for direction in ("aligned", "oppositional"):
-        mine = [c for (g, _, _), c in conns.items() if g == "track" and c[direction] >= S.FLOOR["track"][direction]]
+        mine = [c for (g, _, _), c in conns.items() if g == "track" and passes("track", direction, c[direction], c["layers"])]
         mine.sort(key=lambda c: (-c[direction], c["a"], c["b"]))
         # One pair of records gives one row: its strongest pair of tracks.
         seen, top = set(), []
@@ -246,7 +246,7 @@ def sweep(conn) -> list:
     for grain, dirs in SWEEP.items():
         for d, floors in dirs.items():
             for fl in floors:
-                mine = [(a, b) for (g, a, b), c in rows.items() if g == grain and c[d] >= fl]
+                mine = [(a, b) for (g, a, b), c in rows.items() if g == grain and (c[d] >= fl or (d == "aligned" and tune_alone(g, c["layers"])))]
                 per = collections.Counter(x for pair in mine for x in pair)
                 out.append((grain, d, fl, len(mine), max(per.values(), default=0), len(legacy[grain] & set(mine)), len(legacy[grain])))
     return out
@@ -311,8 +311,11 @@ def numbers(db_path=None, marks_path=None) -> str:
           f"(of {n_rec * (n_rec - 1) // 2} pairs) and {len(trk)} between tracks.\n")
         w("| | Records | Tracks |\n|---|---|---|")
         for d in ("aligned", "oppositional"):
-            w(f"| Connections over the {d} floor ({S.FLOOR['record'][d]}; {S.FLOOR['track'][d]}) | "
-              f"{sum(c[d] >= S.FLOOR['record'][d] for c in rec.values())} | {sum(c[d] >= S.FLOOR['track'][d] for c in trk.values())} |")
+            w(f"| Connections that show {d} (floor {S.FLOOR['record'][d]}; {S.FLOOR['track'][d]}) | "
+              f"{sum(passes('record', d, c[d], c['layers']) for c in rec.values())} | {sum(passes('track', d, c[d], c['layers']) for c in trk.values())} |")
+        carried = sum(1 for c in rec.values() if tune_alone("record", c["layers"])
+                      and (c["aligned"] < S.FLOOR["record"]["aligned"] or len(c["layers"]) < S.MIN_LAYERS))
+        w(f"| Of these: the tunes alone carry it (a tune layer of {S.TUNE_ALONE} or more; one layer, or under the floor) | {carried} | – |")
         w(f"| Of all connections: one person leads both records | {sum(1 for c in rec.values() if c['same_leader'])} | "
           f"{sum(1 for c in trk.values() if c['same_leader'])} |")
         for layer in store.LAYERS:
@@ -387,7 +390,7 @@ def numbers(db_path=None, marks_path=None) -> str:
             for k, v in sess.items():
                 d, g, a_, b_ = k.split("|")
                 c = conns.get((g, a_, b_))
-                if not (c and c[d] >= S.FLOOR[g][d]):
+                if not (c and passes(g, d, c[d], c["layers"])):
                     gone[k] = v
             n = collections.Counter(v["mark"] for v in sess.values())
             w(f"A session marked {len(sess)} connections: {n['good']} good, {n['obvious']} obvious, {n['wrong']} wrong. Each mark has a reason in "

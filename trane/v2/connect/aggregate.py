@@ -6,7 +6,9 @@ unit. A connection keeps two sums:
   oppositional   the sum of the oppositional scores (the contrast), times `CONTRAST_WEIGHT`, plus the common
                  ground (the aligned sum, up to `GROUND_CAP`). It counts only with common ground of `GROUND_MIN`
                  and a contrast of `CONTRAST_MIN` on the sound layer: one audible measure that is far apart
-A connection needs `MIN_LAYERS` layers with a score of `LAYER_MIN` or more: one shared player alone is none.
+A connection needs `MIN_LAYERS` layers with a score of `LAYER_MIN` or more: one shared player alone is none. One
+exception: a pair of records whose tune layer reaches `TUNE_ALONE` is a connection by itself, and passes the aligned
+floor (`core.tune_alone`, trane-a103). Its aligned sum stays the sum of its layers.
 A direction belongs to a factor. The `direction` of a connection only says which of its two sums is the reading
 to show first: oppositional when it passes its floor and the sound layer says "apart" more than "alike".
 
@@ -33,7 +35,7 @@ import numpy as np
 from trane.v2 import store
 from trane.v2.connect import critical, historical, social, sound, texts, tune
 from trane.v2.connect import settings as S
-from trane.v2.connect.core import Library, layer_score
+from trane.v2.connect.core import Library, layer_score, passes, tune_alone
 
 MADE_BY = f"connect@{S.VERSION}"
 # The layers of the two records that a pair of tracks counts. Not the tune: a tune belongs to two tracks, and a
@@ -61,7 +63,7 @@ class Connection:
         return (self.a, self.b)
 
     def shows(self, direction: str) -> bool:
-        return getattr(self, direction) >= S.FLOOR[self.grain][direction]
+        return passes(self.grain, direction, getattr(self, direction), self.layers)
 
 
 @dataclasses.dataclass
@@ -107,7 +109,8 @@ def connection(grain: str, a: str, b: str, factors: list, ground: Connection | N
                 layers[layer] = {**ground.layers[layer], "own": False}
                 lines[layer] = ground.lines.get(layer, "")
     present = [k for k, v in layers.items() if max(v["aligned"], v["oppositional"]) >= S.LAYER_MIN]
-    if len(present) < S.MIN_LAYERS:
+    alone = tune_alone(grain, layers)   # a strong tie on the tunes is a connection by itself
+    if len(present) < S.MIN_LAYERS and not alone:
         return None
     aligned = sum(layers[k]["aligned"] for k in present)
     contrast = sum(layers[k]["oppositional"] for k in present)
@@ -121,11 +124,11 @@ def connection(grain: str, a: str, b: str, factors: list, ground: Connection | N
     eligible = (apart >= S.CONTRAST_MIN[grain] or said) and common >= S.GROUND_MIN
     oppositional = S.CONTRAST_WEIGHT * contrast + min(aligned, S.GROUND_CAP) if eligible else 0.0
     floor = S.FLOOR[grain]
-    if aligned < floor["aligned"] and oppositional < floor["oppositional"]:
+    if aligned < floor["aligned"] and oppositional < floor["oppositional"] and not alone:
         return None
     first = "oppositional" if oppositional >= floor["oppositional"] and (apart > layers.get("sound", {}).get("aligned", 0.0) or (said and not apart)) \
         else "aligned"
-    if first == "aligned" and aligned < floor["aligned"]:
+    if first == "aligned" and aligned < floor["aligned"] and not alone:
         first = "oppositional"
     by = collections.defaultdict(list)
     for f in factors:

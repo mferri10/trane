@@ -10,6 +10,10 @@ VERSION = 1
 
 LAYER_MIN = 0.1          # a layer counts for a connection from this score
 MIN_LAYERS = 2           # a connection needs factors on this many layers
+# A pair of records with a tune layer of this score or more is a connection by itself: it needs no second layer and
+# passes the aligned floor (trane-a103, Marco: *Play Monk* plays six Monk tunes and shares nothing else with
+# *Reflections*). Its aligned sum stays the sum of its layers. A pair of tracks keeps its rules.
+TUNE_ALONE = 0.8
 # The date is context, not a reason. Two records made in one season have a connection only when another layer gives
 # a reason of this strength; and the common ground of an oppositional connection does not count the date.
 CONTEXT = ("historical",)

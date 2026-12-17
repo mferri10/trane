@@ -77,6 +77,18 @@ def layer_score(factors: list, direction: str) -> float:
     return round(noisy_or(best.values()), 4)
 
 
+def tune_alone(grain: str, layers: dict) -> bool:
+    """True for a pair of records whose tune layer reaches `TUNE_ALONE`: a connection by itself (trane-a103).
+    `layers` maps a layer to its scores, as a connection holds them."""
+    return grain == "record" and (layers.get("tune") or {}).get("aligned", 0.0) >= S.TUNE_ALONE
+
+
+def passes(grain: str, direction: str, value: float, layers: dict) -> bool:
+    """True when a connection shows in one direction: its sum reaches the floor, or a strong tie on the tunes
+    carries it (aligned only)."""
+    return value >= S.FLOOR[grain][direction] or (direction == "aligned" and tune_alone(grain, layers))
+
+
 def listing(names: list, most: int = 3) -> str:
     """“A, B and C”, or “A, B, C and 2 more”."""
     names = list(names)

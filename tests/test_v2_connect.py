@@ -494,6 +494,27 @@ def test_a_composer_factor_passes_the_check(db):
     assert v2_check.problems()[0] == []
 
 
+
+def test_a_strong_tie_on_the_tunes_is_a_connection_by_itself(db, monkeypatch):
+    with store.writer() as conn:
+        _writes(conn, "person:mo-composer", "Mo Composer", {"gamma/one": _w(1), "gamma/two": _w(2), "delta/one": _w(3), "delta/two": _w(4)})
+    c = {c.pair: c for c in run().connections if c.grain == "record"}[("delta", "gamma")]
+    assert set(c.layers) == {"tune"} and c.aligned == 1.0 and c.direction == "aligned"   # one layer, and it shows
+    assert c.shows("aligned") and not c.shows("oppositional")
+    assert [g["connections"] for g in review.to_mark(store.reader()) if g["item"] == "delta" and g["direction"] == "aligned"][0]
+    assert v2_check.problems()[0] == []                                                 # the check knows the rule
+    # Under the aligned floor (0.9) the tie still carries it; its sum stays the sum of its layers.
+    monkeypatch.setitem(S.FLOOR, "record", {"aligned": 1.5, "oppositional": 1.2})
+    c = {c.pair: c for c in run().connections if c.grain == "record"}[("delta", "gamma")]
+    assert c.aligned == 1.0 and c.shows("aligned")
+    monkeypatch.setattr(S, "TUNE_ALONE", 1.01)                                          # a weaker tie needs a second layer
+    assert ("delta", "gamma") not in {c.pair for c in run().connections if c.grain == "record"}
+    monkeypatch.setattr(S, "TUNE_ALONE", 0.8)
+    assert not aggregate.connection("track", "delta/one", "gamma/one", [], None)         # tracks keep their rules
+    from trane.v2.connect.core import passes, tune_alone
+    assert not tune_alone("track", {"tune": {"aligned": 1.0}}) and not passes("track", "aligned", 1.0, {"tune": {"aligned": 1.0}})
+
+
 # ---- critical ------------------------------------------------------------------------------------------------
 
 

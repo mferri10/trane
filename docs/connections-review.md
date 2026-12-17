@@ -149,11 +149,14 @@ factor are listed under "The links of the embeddings", for a later look.
   other pairs among them have one leader on both records (Coltrane, Mingus, Ornette Coleman), and the factor
   leaves those out. A standard makes no factor: Gershwin has 2 of 4 tracks of *My Favorite Things*, and no other
   record passes the floor for him or for any other writer of standards.
-- ***Play Monk* still has no connection.** Its recordings carry no work in MusicBrainz, so its six tracks have
-  hand-made links (`content/works-manual.yaml`). With them it has a composer factor with *Reflections* (1.0) and
-  *Brilliant Corners* (0.8), and its "Bye-Ya" plays the work of the "Bye-Ya" of *Reflections*. But the tune is
-  its only layer with each record: it was made sixty years later, by other players, and no stored text names both.
-  A connection needs two layers.
+- ***Play Monk* connects on its tunes alone** (trane-a103). Its recordings carry no work in MusicBrainz, so its six
+  tracks have hand-made links (`content/works-manual.yaml`). With them it has a composer factor with *Reflections*
+  (1.0) and *Brilliant Corners* (0.8), and its "Bye-Ya" plays the work of the "Bye-Ya" of *Reflections*. The tune
+  is its only layer with each record: it was made sixty years later, by other players, and no stored text names
+  both. A connection needs two layers, with one exception (Marco, 2026-12-17): a pair of records with a tune layer
+  of 0.8 or more (`settings.TUNE_ALONE`) is a connection by itself, and passes the aligned floor. *Play Monk* now
+  shows *Reflections* (1.0) and *Brilliant Corners* (0.8); both are marked good. No other pair changed. In the
+  table of other floors, the rule also keeps *Brilliant Corners* – *Reflections* (1.4) at the floor of 1.5.
 - **Slow against fast still leads the oppositional lists of tracks.** It counts once now, but a ballad against a
   fast tune is true on almost any common ground. "Pannonica" (63 beats a minute) is in many of them.
 - **The glossary terms are legacy data.** A session chose them for the legacy quotes. `trane-a93` makes the tags
@@ -171,20 +174,21 @@ factor are listed under "The links of the embeddings", for a later look.
 
 <!-- numbers: start (written by `python -m trane.v2.connect.review report`) -->
 
-The store holds 37 records and 323 tracks. The engine keeps 80 connections between records (of 666 pairs) and 548 between tracks.
+The store holds 37 records and 323 tracks. The engine keeps 82 connections between records (of 666 pairs) and 548 between tracks.
 
 | | Records | Tracks |
 |---|---|---|
-| Connections over the aligned floor (0.9; 1.8) | 80 | 388 |
-| Connections over the oppositional floor (1.2; 2.4) | 18 | 206 |
+| Connections that show aligned (floor 0.9; 1.8) | 82 | 388 |
+| Connections that show oppositional (floor 1.2; 2.4) | 18 | 206 |
+| Of these: the tunes alone carry it (a tune layer of 0.8 or more; one layer, or under the floor) | 2 | – |
 | Of all connections: one person leads both records | 27 | 194 |
 | Factors on the social layer | 115 | 0 |
 | Factors on the historical layer | 93 | 0 |
 | Factors on the sound layer | 89 | 1482 |
 | Factors on the critical layer | 123 | 5 |
-| Factors on the tune layer | 2 | 1 |
+| Factors on the tune layer | 5 | 1 |
 
-A record shows 4 aligned connections at the middle (from 0 to 13) and 1 oppositional ones (from 0 to 6). 5 record(s) show none: *Play Monk*, *Body and Soul*, *Hot Fives & Sevens*, *Never No Lament (Blanton–Webster Band)*, *Urban Bushmen*.
+A record shows 4 aligned connections at the middle (from 0 to 13) and 1 oppositional ones (from 0 to 6). 4 record(s) show none: *Body and Soul*, *Hot Fives & Sevens*, *Never No Lament (Blanton–Webster Band)*, *Urban Bushmen*.
 
 ### The legacy stops
 
@@ -193,7 +197,7 @@ A record shows 4 aligned connections at the middle (from 0 to 13) and 1 oppositi
 | time-vs-pulse | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
 | theme-as-material | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
 | who-holds-the-floor | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
-| room-without-piano | *Brilliant Corners* – *Reflections: Steve Lacy Plays Thelonious Monk*: aligned 1.4, oppositional 0.0 | critical, historical, tune | aligned 4 of 7 for *Brilliant Corners*; aligned 1 of 3 for *Reflections: Steve Lacy Plays Thelonious Monk* | none |
+| room-without-piano | *Brilliant Corners* – *Reflections: Steve Lacy Plays Thelonious Monk*: aligned 1.4, oppositional 0.0 | critical, historical, tune | aligned 4 of 8 for *Brilliant Corners*; aligned 1 of 4 for *Reflections: Steve Lacy Plays Thelonious Monk* | none |
 | two-altos-at-the-bridge | *Jazz at Massey Hall* – *Something Else!!!!*: no connection | – | – | none |
 | who-takes-the-rhythm-bridge | *Never No Lament (Blanton–Webster Band)* – *Jazz at Massey Hall*: no connection | – | – | none |
 | perdido-last-bridge | *Never No Lament (Blanton–Webster Band)* – *Jazz at Massey Hall*: no connection | – | – | none |
@@ -215,11 +219,11 @@ The floor is a setting. This table shows what each floor keeps, with the same ru
 
 | | Floor | Connections | The most on one record or track | Legacy pairs kept |
 |---|---|---|---|---|
-| records, aligned | 0.6 | 102 | 15 | 5 of 13 |
-| records, aligned | 0.8 | 84 | 14 | 5 of 13 |
-| records, aligned | 1.0 | 72 | 13 | 4 of 13 |
-| records, aligned | 1.2 | 63 | 11 | 3 of 13 |
-| records, aligned | 1.5 | 44 | 8 | 2 of 13 |
+| records, aligned | 0.6 | 104 | 15 | 5 of 13 |
+| records, aligned | 0.8 | 86 | 14 | 5 of 13 |
+| records, aligned | 1.0 | 74 | 13 | 4 of 13 |
+| records, aligned | 1.2 | 65 | 11 | 3 of 13 |
+| records, aligned | 1.5 | 47 | 8 | 3 of 13 |
 | records, oppositional | 0.8 | 23 | 6 | 0 of 13 |
 | records, oppositional | 1.0 | 21 | 6 | 0 of 13 |
 | records, oppositional | **1.2** | 18 | 6 | 0 of 13 |
@@ -238,14 +242,15 @@ Between records:
 
 | Layers | Connections | Share |
 |---|---|---|
-| critical + historical + social + sound | 24 | 30% |
-| critical + social + sound | 11 | 14% |
+| critical + historical + social + sound | 24 | 29% |
+| critical + social + sound | 11 | 13% |
 | critical + historical + social | 9 | 11% |
 | critical + social | 9 | 11% |
 | critical + historical + sound | 8 | 10% |
-| critical + historical | 6 | 8% |
+| critical + historical | 6 | 7% |
 | historical + social | 4 | 5% |
 | historical + sound | 4 | 5% |
+| tune | 2 | 2% |
 | historical + social + sound | 2 | 2% |
 | historical + tune | 1 | 1% |
 | critical + historical + tune | 1 | 1% |
@@ -270,12 +275,12 @@ The classes in the store: 38 contrasts, 58 likens, 219 names.
 
 | | With no class | With the classes |
 |---|---|---|
-| Connections between records | 85 | 80 |
+| Connections between records | 87 | 82 |
 | Connections between tracks | 591 | 548 |
 | Aligned critical factors between records | 115 | 107 |
 | Contrast factors between records | 0 | 16 |
 
-Of the lists of five (one per record and direction), 20 are the same in both runs and 31 differ. 5 connection(s) between records exist only with no class, 0 only with the classes.
+Of the lists of five (one per record and direction), 21 are the same in both runs and 31 differ. 5 connection(s) between records exist only with no class, 0 only with the classes.
 
 The contrasts that the model found, each with the words of its source:
 
@@ -323,11 +328,11 @@ The contrasts that the model found, each with the words of its source:
 
 ### The marks of the session
 
-A session marked 194 connections: 88 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 131 marks now; 131 of them have one.
+A session marked 196 connections: 90 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 133 marks now; 133 of them have one.
 
 | | Good | Obvious | Wrong | Not marked |
 |---|---|---|---|---|
-| records, aligned | 34 | 32 | 7 | 0 |
+| records, aligned | 36 | 32 | 7 | 0 |
 | records, oppositional | 12 | 2 | 4 | 0 |
 | tracks, aligned | 13 | 6 | 1 | 0 |
 | tracks, oppositional | 14 | 3 | 3 | 0 |
