@@ -24,7 +24,7 @@ BOOK_TEXT = ("A long history of the saxophone in many chapters, with much on oth
 
 PAGES = {
     "https://jazzpaper.example/quiet-hours-review": REVIEW,
-    "https://shop.example/ann-tester": LISTING,
+    "https://listings.example/ann-tester": LISTING,
     "https://elsewhere.example/page": ELSEWHERE,
     "https://wall.example/quiet": THIN,
 }
@@ -33,7 +33,7 @@ HITS = {
         {"title": "Quiet Hours review | Jazz Paper", "url": "https://jazzpaper.example/quiet-hours-review/?utm_source=x", "desc": "Quiet Hours"},
         {"title": "Quiet Hours", "url": "https://www.amazon.com/dp/123", "desc": "Buy Quiet Hours"},
         {"title": "Old review", "url": "http://www.oldpaper.example/review", "desc": ""},
-        {"title": "Ann Tester discography", "url": "https://shop.example/ann-tester", "desc": ""},
+        {"title": "Ann Tester discography", "url": "https://listings.example/ann-tester", "desc": ""},
     ],
     '"Quiet Hours" Ann Tester liner notes': [
         {"title": "The Tenor in Jazz - Wendy Writer - Google Books", "url": "https://books.google.com/books?id=abc", "desc": ""},
@@ -98,7 +98,7 @@ VERDICTS = {
     "https://jazzpaper.example/quiet-hours-review": {"discusses": True, "why": "a review of the record", "author": "Carl Critic",
                                                     "title": "Quiet Hours review", "venue": "Jazz Paper", "year": 2019, "kind": "review"},
     "http://www.oldpaper.example/review": {"discusses": True, "why": "names the session", "author": "Olga Old", "kind": "review"},
-    "https://shop.example/ann-tester": {"discusses": False, "why": "a listing"},
+    "https://listings.example/ann-tester": {"discusses": False, "why": "a listing"},
 }
 
 
@@ -121,6 +121,11 @@ def test_the_deny_list_and_the_wanted_hosts():
     assert harvest.wanted_kind("https://www.google.com/books/edition/X/1") == "book"
     assert harvest.wanted_kind("https://www.jstor.org/stable/1") == "article"
     assert harvest.wanted_kind("https://jazztimes.com/x") is None
+    # Shops on any host: a store subdomain, a product path, a shop path.
+    assert harvest.denied("https://store.bluenote.com/products/x") and harvest.denied("https://lunarecords.example/products/x")
+    assert harvest.denied("https://www.cafeoto.co.uk/shop/ahmed-play-monk/") and harvest.denied("https://squidco.com/x")
+    assert not harvest.denied("https://www.cafeoto.co.uk/events/ahmed-matinee-2026/")
+    assert not harvest.denied("https://www.bluenote.com/spotlight/out-to-lunch")
 
 
 def test_a_title_loses_its_site():
@@ -173,12 +178,35 @@ def test_a_name_or_a_year_stays_only_when_the_text_states_it():
     assert bib["author"] == "" and bib["year"] is None and bib["kind"] == "web"
     page["meta"] = {"author": "Carl Critic", "date": "2019-05-02"}
     assert harvest.bibliography({}, page, text)["author"] == "Carl Critic"
+    # The record's own year stands in any text about it: it needs the page's date or its URL.
+    assert harvest.bibliography({"year": 1961}, page, text, record_year=1961)["year"] == 2019
+    page["meta"] = {}
+    assert harvest.bibliography({"year": 1961}, page, text, record_year=1961)["year"] is None
+    page["url"] = "https://x.example/1961/review"
+    assert harvest.bibliography({"year": 1961}, page, text, record_year=1961)["year"] == 1961
+
+
+def test_a_search_is_cached_for_its_days(db, monkeypatch):
+    calls = []
+    search = lambda q: calls.append(q) or [{"url": "https://x.example/a", "title": "A", "desc": ""}]  # noqa: E731
+    assert harvest.cached_search("q", search) == harvest.cached_search("q", search) and calls == ["q"]
+    path = next((harvest.home() / "searches").glob("*.json"))
+    old = json.loads(path.read_text()) | {"at": "2000-01-01"}
+    path.write_text(json.dumps(old))
+    harvest.cached_search("q", search)
+    assert calls == ["q", "q"]
 
 
 def test_ids_follow_the_legacy_form():
     taken = {"critic-2019-quiet"}
     assert harvest.new_id({"author": "Carl Critic", "year": 2019, "title": "Quiet Hours review"}, "x.org", taken) == "critic-2019-quiet-2"
     assert harvest.new_id({"author": "", "year": None, "title": "The Review"}, "jazzpaper.example", taken) == "jazzpaper-nd"
+    # The site without its suffix; an author that is no person gives way to the site; the artist is no title word.
+    assert harvest.new_id({"author": "", "year": None, "title": "Play Monk"}, "cafeoto.co.uk", taken) == "cafeoto-nd-play"
+    assert harvest.new_id({"author": "Rovi Staff", "year": 1966, "title": "Meditations Review"}, "allmusic.com", taken) == "allmusic-1966-meditations"
+    assert harvest.new_id({"author": "Rédaction PAN M 360", "year": 2026, "title": "FIMAV"}, "panm360.com", taken) == "panm360-2026-fimav"
+    assert harvest.new_id({"author": "Graham Reid", "year": 2021, "title": "John Coltrane: First Meditations"}, "x.org", taken,
+                          skip=("John Coltrane",)) == "reid-2021-first"
 
 
 def test_the_excerpt_keeps_the_opening_and_the_named_chunks():
@@ -203,7 +231,7 @@ def test_the_job_finds_stores_selects_and_ties(db, library):
     new = [s for s in report["selected"] if s["new"]]
     assert len(new) == 1 and new[0]["ids"] == ["critic-2019-quiet"]
     assert {i for s in report["selected"] for i in s["ids"]} == {"critic-2019-quiet", "old-1961-review"}
-    assert [r["url"] for r in report["rejected"]] == ["https://shop.example/ann-tester"]
+    assert [r["url"] for r in report["rejected"]] == ["https://listings.example/ann-tester"]
     # The new text is in the library and the store, with its stance; the rejected one is not in the library.
     assert sources.text_of("critic-2019-quiet").count("Quiet Hours") == 8
     assert not list(sources.SOURCES.glob("*discography*")) and len(list(sources.SOURCES.glob("*.txt"))) == 3
@@ -229,7 +257,7 @@ def test_a_second_run_fetches_nothing_and_asks_nothing_twice(db):
     again = Fakes(VERDICTS)
     report = run(again, searches=2)
     assert again.fetches == ["https://gone.example/x"]   # only the failed fetch is tried again
-    assert again.calls == ["https://shop.example/ann-tester"]   # the rejected page is asked again; the tied ones are not
+    assert again.calls == ["https://listings.example/ann-tester"]   # the rejected page is asked again; the tied ones are not
     assert report["counts"]["tied already"] == 2 and report["selected"] == [] and report["index"] == []
 
 
