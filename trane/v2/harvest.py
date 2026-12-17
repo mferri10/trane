@@ -454,14 +454,19 @@ def harvest(record: str, *, ledger: Path | None = None, selector: str = SELECTOR
     counts = report["counts"]
     log(f"{record}: harvest {VERSION}, limits {lim}")
 
-    # 1-2. search
-    results = []
-    for q in queries(f)[: lim["searches"]]:
+    # 1-2. search: in parallel (one Oxylabs search takes about a minute), in the order of the queries
+    def one_search(q):
         try:
-            hits = search(q)
+            return q, search(q), ""
         except Exception as e:  # noqa: BLE001: one failed search must not stop the job
-            hits = []
-            report["failed"].append({"stage": "search", "query": q, "error": str(e)[:200]})
+            return q, [], str(e)[:200]
+
+    results = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        done = list(pool.map(one_search, queries(f)[: lim["searches"]]))
+    for q, hits, err in done:
+        if err:
+            report["failed"].append({"stage": "search", "query": q, "error": err})
         counts["searches"] += 1
         results.append((q, hits))
         report["queries"].append({"query": q, "hits": len(hits)})
