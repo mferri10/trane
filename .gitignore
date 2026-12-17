@@ -19,6 +19,9 @@ data/ask/
 # The login (trane-a75): users and sessions; the shelf the push writes on the host
 data/users.sqlite
 data/users.sqlite-*
+# the home process: plays and ingest requests (trane-a95)
+data/home.sqlite
+data/home.sqlite-*
 data/shelf.txt
 
 # The new version (trane-a90): the store, its snapshots and the MusicBrainz cache; the v2 bundle

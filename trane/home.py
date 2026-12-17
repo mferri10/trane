@@ -219,7 +219,6 @@ class Sender:
         self.stopping = threading.Event()
         self.thread: threading.Thread | None = None
         self.users: dict = {}
-        self.pct: float | None = None
         self._session: tuple | None = None
 
     def poke(self) -> None:
@@ -257,12 +256,6 @@ class Sender:
         sc, owner = self._session
         return sc if sc and owner == user else None
 
-    def played_pct(self, c: jellyfin.Client) -> float:
-        if self.pct is None:
-            conf = c.call("GET", "/System/Configuration") or {}
-            self.pct = float(conf.get("MaxResumePct") or jellyfin.PLAYED_PCT)
-        return self.pct
-
     def round(self) -> int:
         """Deliver every queued play, oldest first. Returns the number handled."""
         c = client()
@@ -290,11 +283,11 @@ class Sender:
 def deliver(c: jellyfin.Client, p: dict, s: "Sender") -> tuple[str, dict]:
     """Send one play to Jellyfin. Returns the status and a note.
 
-    A live play (younger than LIVE_S) of the user who owns the session token goes through that session: start,
-    progress, stop. Jellyfin counts the stop by its own rule (MaxResumePct) and Playback Reporting logs the play, as
-    for any client. A late play cannot be a session any more: its stop, when it reaches the played share of the
-    runtime, marks the item played on the date of the play, which adds one to the play count. A late start or
-    progress is dropped.
+    Jellyfin counts an audio play when its session starts: one more play, and the last played date is now. trane
+    follows that rule on both paths (trane-a101). A live play (younger than LIVE_S) of the user who owns the session
+    token goes through that session: start, progress, stop; the start counts, and Playback Reporting logs the play
+    as for any client. A late play cannot be a session any more: its start marks the item played on the date of the
+    start, which counts it; its progress and its stop are dropped. A stop never counts.
     """
     item = p["item"] or (c.item_for(p["path"]) if p["path"] else None)
     if not item:
@@ -307,22 +300,19 @@ def deliver(c: jellyfin.Client, p: dict, s: "Sender") -> tuple[str, dict]:
     if p["event"] == "start":
         if live:
             session.report_start(item, p["position"])
-        return ("sent" if live else "skipped"), {"item": item, "note": None if live else "late start"}
-    if p["event"] == "progress":
-        if live:
-            session.report_progress(item, p["position"])
-        return ("sent" if live else "skipped"), {"item": item, "note": None if live else "late progress"}
-    runtime = c.user_data(user, item)["runtime"] or p["duration"] or 0
-    played = bool(runtime) and p["position"] >= runtime * s.played_pct(c) / 100
-    if live:
-        session.report_stop(item, p["position"])
-    elif played:
+            return "counted", {"item": item, "note": "live"}
         c.mark_played(user, item, p["at"])
-    note = "live" if live else "late: marked played on its date" if played else "late"
-    return ("counted" if played else "sent"), {"item": item, "note": f"{note}; stopped at {p['position']:.0f} of {runtime:.0f} s"}
+        return "counted", {"item": item, "note": "late: marked played on the date of the start"}
+    if not live:
+        return "skipped", {"item": item, "note": f"late {p['event']}"}
+    if p["event"] == "progress":
+        session.report_progress(item, p["position"])
+    else:
+        session.report_stop(item, p["position"])
+    return "sent", {"item": item, "note": f"live; at {p['position']:.0f} s"}
 
 
-# A play older than this is late: no session report, only the mark on its date.
+# A play older than this is late: no session report; its start is marked played on its own date.
 LIVE_S = 600
 
 SENDER = Sender()

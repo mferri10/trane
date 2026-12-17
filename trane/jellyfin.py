@@ -36,8 +36,6 @@ from trane.content import ROOT
 
 TICKS = 10_000_000  # Jellyfin counts time in 100 ns ticks.
 CLIENT = 'MediaBrowser Client="trane", Device="trane", DeviceId="trane-home", Version="1"'
-# Jellyfin's own rule: a stop at 90 % of the runtime or later marks the item played (MaxResumePct).
-PLAYED_PCT = 90
 MAP_TTL_S = 3600
 ITEM_ID = re.compile(r"^[0-9a-fA-F-]{1,64}$")
 
@@ -253,14 +251,9 @@ class Client:
         self.call("POST", "/Sessions/Playing/Stopped", body={"ItemId": item, "PositionTicks": int(position * TICKS)})
 
     def mark_played(self, user: str, item: str, when: float) -> None:
-        """Mark an item played on the date of the play. Jellyfin adds one to the play count."""
+        """Mark an item played on a date. Jellyfin adds one to the play count and sets the last played date."""
         date = datetime.datetime.fromtimestamp(when, datetime.UTC).strftime("%Y-%m-%dT%H:%M:%S.000Z")
         self.call("POST", f"/UserPlayedItems/{item}", {"userId": user, "datePlayed": date})
-
-
-def counts(position: float, duration: float) -> bool:
-    """Jellyfin's rule for a stop: played when the position reaches 90 % of the runtime."""
-    return duration > 0 and position >= duration * PLAYED_PCT / 100
 
 
 def store_map(client: Client, db: Path | None = None) -> dict:
