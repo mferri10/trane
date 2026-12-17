@@ -1,0 +1,103 @@
+{
+ "tag": "person:rashied-ali",
+ "verdict": "write",
+ "why": "on 3 records; 31 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 2,
+ "first_problems": [
+  {
+   "kind": "style",
+   "what": "figure: “Journey”",
+   "where": "Ali also played drums on Alice Coltrane’s Journey in Satchidananda."
+  }
+ ],
+ "text": "Rashied Ali was a drummer from Philadelphia. John Coltrane encouraged him to move to New York, where he could find musicians who shared his preference for rhythmic freedom.\n\nAli joined Coltrane onstage in 1965 as a second drummer. He later replaced Elvin Jones. In 1966 he played in Coltrane’s group with Alice Coltrane on piano, Jimmy Garrison on bass and Pharoah Sanders on saxophone.\n\nOn Interstellar Space, Ali and John Coltrane play as a duo. Ali also recorded with Alice Coltrane on harp and piano and Pharoah Sanders on woodwinds.",
+ "words": 90,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c5",
+  "c6",
+  "c7",
+  "c8"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "acousticsounds-2026-satchidananda",
+   "short": "Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series) 2026",
+   "cite": "“Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series)”, *Acoustic Sounds*, 2026",
+   "url": "https://store.acousticsounds.com/detail.cfm?title_id=174595&print=t&n=Alice_Coltrane-Journey_In_Satchidananda-180_Gram_Vinyl_Record"
+  },
+  {
+   "id": "albumism-2026-satchidananda",
+   "short": "Alice Coltrane's 'Journey In Satchidananda' Turns 55 2026",
+   "cite": "“Alice Coltrane's 'Journey In Satchidananda' Turns 55”, *Albumism*, 2026",
+   "url": "https://albumism.com/features/alice-coltrane-journey-in-satchidananda"
+  },
+  {
+   "id": "beta-2026-cosmic",
+   "short": "Andy Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": ""
+  },
+  {
+   "id": "kahn-2006-impulse",
+   "short": "Ashley Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": ""
+  },
+  {
+   "id": "ratliff-2007-coltrane",
+   "short": "Ben Ratliff 2007",
+   "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+   "url": ""
+  },
+  {
+   "id": "giddins-1998-visions",
+   "short": "Gary Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": ""
+  },
+  {
+   "id": "litweiler-1984-freedom",
+   "short": "John Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": ""
+  },
+  {
+   "id": "porter-1998-coltrane",
+   "short": "Lewis Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": ""
+  },
+  {
+   "id": "encyclopedia-nd-coltrane",
+   "short": "Lewis Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr"
+  },
+  {
+   "id": "cook-2008-penguin",
+   "short": "Richard Cook and Brian Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": ""
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "broomer-1967-free",
+   "short": "Stu Broomer 1967",
+   "cite": "Stu Broomer, “Albert Ayler on Record: Free Spiritual Music, Part 1”, *Coda*, 1967",
+   "url": "http://www.ayler.co.uk/html/article2.html"
+  }
+ ],
+ "problems": []
+}

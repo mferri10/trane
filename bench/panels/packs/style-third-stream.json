@@ -1,0 +1,2093 @@
+{
+ "version": "pack-1",
+ "record": "style:third-stream",
+ "tag": "style:third-stream",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T16:16:04+00:00",
+ "facts": {
+  "id": "style:third-stream",
+  "type": "style",
+  "name": "Third stream",
+  "aliases": [
+   "third stream"
+  ],
+  "mbid": null,
+  "span": null,
+  "records": [
+   {
+    "id": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "artist": "Charles Mingus",
+    "year": 1963,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Third stream",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady/solo-dancer",
+    "title": "Track A – Solo Dancer",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady/duet-solo-dancers",
+    "title": "Track B – Duet Solo Dancers",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady/group-dancers",
+    "title": "Track C – Group Dancers",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady/modes-d-e-f",
+    "title": "Mode D / Mode E / Mode F",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Charles Mingus",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "anderson-2007-thisisourmusic": {
+   "short": "Anderson 2007",
+   "cite": "Iain Anderson, *This Is Our Music: Free Jazz, the Sixties, and American Culture*, 2007",
+   "url": "",
+   "author": "Iain Anderson",
+   "title": "This Is Our Music: Free Jazz, the Sixties, and American Culture",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:iain anderson"
+  },
+  "babin-2021-twobasses": {
+   "short": "Babin 2021",
+   "cite": "Thomas Andrew Babin, “Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)”, *University of California San Diego*, 2021",
+   "url": "https://escholarship.org/content/qt8bp8z2v0/qt8bp8z2v0_noSplash_eba3121d985ab6e580c60ba166052aca.pdf",
+   "author": "Thomas Andrew Babin",
+   "title": "Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)",
+   "venue": "University of California San Diego",
+   "year": 2021,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:thomas andrew babin"
+  },
+  "bailey-2005-massey": {
+   "short": "Bailey 2005",
+   "cite": "C. Michael Bailey, “Bud Powell: The Complete Jazz at Massey Hall”, *All About Jazz*, 2005",
+   "url": "https://www.allaboutjazz.com/the-complete-jazz-at-massey-hall-by-c-michael-bailey",
+   "author": "C. Michael Bailey",
+   "title": "Bud Powell: The Complete Jazz at Massey Hall",
+   "venue": "All About Jazz",
+   "year": 2005,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:c. michael bailey"
+  },
+  "baraka-1963-blues": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka (LeRoi Jones), *Blues People: Negro Music in White America*, 1963",
+   "url": "",
+   "author": "Amiri Baraka (LeRoi Jones)",
+   "title": "Blues People: Negro Music in White America",
+   "venue": "",
+   "year": 1963,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "baraka-1963-coltrane": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": "",
+   "author": "Amiri Baraka",
+   "title": "A Jazz Great: John Coltrane",
+   "venue": "Metronome (1963); reprinted in Black Music (1967)",
+   "year": 1963,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "berkman-2010-monument": {
+   "short": "Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html",
+   "author": "Franya J. Berkman",
+   "title": "Monument Eternal: The Music of Alice Coltrane",
+   "venue": "Wesleyan University Press",
+   "year": 2010,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:franya j. berkman"
+  },
+  "blumenthal-2000-oxford": {
+   "short": "Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": "",
+   "author": "Bob Blumenthal",
+   "title": "Pianists of the 1960s and 1970s",
+   "venue": "The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472",
+   "year": 2000,
+   "kind": "chapter",
+   "stance": "reference",
+   "family": "author:bob blumenthal"
+  },
+  "cogswell-nd-harmolodics": {
+   "short": "Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf",
+   "author": "Michael Cogswell",
+   "title": "Melodic organization in four solos by Ornette Coleman (MM thesis)",
+   "venue": "University of North Texas",
+   "year": 1989,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:michael cogswell"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "escholarship-nd-dissertation": {
+   "short": "Hallenbeck 2023",
+   "cite": "Alexander James Hallenbeck, “Sounds on Recordings, Notes on Paper: Transcribing Popular Music in the Rock Era (PhD dissertation; chapter 2 on Schuller's 1961 Coleman transcriptions)”, *University of California, Los Angeles*, 2023",
+   "url": "https://escholarship.org/content/qt1w30h16p/qt1w30h16p_noSplash_61d0f443c4909b81b5bb221d21a7374e.pdf",
+   "author": "Alexander James Hallenbeck",
+   "title": "Sounds on Recordings, Notes on Paper: Transcribing Popular Music in the Rock Era (PhD dissertation; chapter 2 on Schuller's 1961 Coleman transcriptions)",
+   "venue": "University of California, Los Angeles",
+   "year": 2023,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:alexander james hallenbeck"
+  },
+  "gabbard-2016-mingus": {
+   "short": "Gabbard 2016",
+   "cite": "Krin Gabbard, *Better Git It in Your Soul: An Interpretive Biography of Charles Mingus*, 2016",
+   "url": "https://dokumen.pub/better-git-it-in-your-soul-an-interpretive-biography-of-charles-mingus-0520260376-9780520260375.html",
+   "author": "Krin Gabbard",
+   "title": "Better Git It in Your Soul: An Interpretive Biography of Charles Mingus",
+   "venue": "",
+   "year": 2016,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:krin gabbard"
+  },
+  "gennari-2006-blowin": {
+   "short": "Gennari 2006",
+   "cite": "John Gennari, *Blowin' Hot and Cool: Jazz and Its Critics*, 2006",
+   "url": "",
+   "author": "John Gennari",
+   "title": "Blowin' Hot and Cool: Jazz and Its Critics",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:john gennari"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "gioia-2011-history": {
+   "short": "Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": "",
+   "author": "Ted Gioia",
+   "title": "The History of Jazz",
+   "venue": "",
+   "year": 2011,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "givan-2014-full": {
+   "short": "Givan 2014",
+   "cite": "Benjamin Givan, “Gunther Schuller and the Challenge of Sonny Rollins (full text)”, *Journal of the American Musicological Society*, 2014",
+   "url": "https://doi.org/10.1525/jams.2014.67.1.167",
+   "author": "Benjamin Givan",
+   "title": "Gunther Schuller and the Challenge of Sonny Rollins (full text)",
+   "venue": "Journal of the American Musicological Society",
+   "year": 2014,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:benjamin givan"
+  },
+  "goldberg-1965-fifties": {
+   "short": "Goldberg 1965",
+   "cite": "Joe Goldberg, *Jazz Masters of the Fifties*, 1965",
+   "url": "",
+   "author": "Joe Goldberg",
+   "title": "Jazz Masters of the Fifties",
+   "venue": "",
+   "year": 1965,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:joe goldberg"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "harrison-1978-modern": {
+   "short": "Harrison 1978",
+   "cite": "Max Harrison, *Modern Jazz: The Essential Records 1945–70*, 1978",
+   "url": "",
+   "author": "Max Harrison",
+   "title": "Modern Jazz: The Essential Records 1945–70",
+   "venue": "",
+   "year": 1978,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:max harrison"
+  },
+  "hawkins-2020-poetic": {
+   "short": "Hawkins 2020",
+   "cite": "Seton Hawkins, “Matthew Shipp: Poetic Connection”, *All About Jazz, 21 May 2020*, 2020",
+   "url": "https://www.allaboutjazz.com/matthew-shipp-poetic-connection-matthew-shipp",
+   "author": "Seton Hawkins",
+   "title": "Matthew Shipp: Poetic Connection",
+   "venue": "All About Jazz, 21 May 2020",
+   "year": 2020,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:seton hawkins"
+  },
+  "hentoff-1966-ayler": {
+   "short": "Hentoff 1966",
+   "cite": "Nat Hentoff, “The Truth Is Marching In”, *Down Beat*, 1966",
+   "url": "http://www.ayler.co.uk/html/interview1.html",
+   "author": "Nat Hentoff",
+   "title": "The Truth Is Marching In",
+   "venue": "Down Beat",
+   "year": 1966,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:nat hentoff"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "lewis-2008-power": {
+   "short": "Lewis 2008",
+   "cite": "George E. Lewis, *A Power Stronger Than Itself: The AACM and American Experimental Music*, 2008",
+   "url": "http://www.ayler.co.uk/assets/images/A_POWER_STRONGER_THAN_ITSELF.pdf",
+   "author": "George E. Lewis",
+   "title": "A Power Stronger Than Itself: The AACM and American Experimental Music",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:george e. lewis"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "litweiler-1992-harmolodic": {
+   "short": "litweiler-1992-harmolodic",
+   "cite": "litweiler-1992-harmolodic",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:litweiler-1992-harmolodic"
+  },
+  "mathieu-1963-blacksaint": {
+   "short": "Mathieu 1963",
+   "cite": "Bill Mathieu, “Charlie Mingus: Town Hall Concert / The Black Saint and the Sinner Lady”, *Down Beat, 7 November 1963*, 1963",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/63/DB%201963-11-07.pdf",
+   "author": "Bill Mathieu",
+   "title": "Charlie Mingus: Town Hall Concert / The Black Saint and the Sinner Lady",
+   "venue": "Down Beat, 7 November 1963",
+   "year": 1963,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:bill mathieu"
+  },
+  "mathieu-1964-ineurope": {
+   "short": "Mathieu 1964",
+   "cite": "Bill Mathieu (B.M.), “Eric Dolphy In Europe, Vol. I (record review)”, *Down Beat 31:22, 30 July 1964, p. 27*, 1964",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/64/Downbeat-1964-07-30.pdf",
+   "author": "Bill Mathieu (B.M.)",
+   "title": "Eric Dolphy In Europe, Vol. I (record review)",
+   "venue": "Down Beat 31:22, 30 July 1964, p. 27",
+   "year": 1964,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:bill mathieu"
+  },
+  "musicaficionado-2022-candid": {
+   "short": "Aficionado 2022",
+   "cite": "Music Aficionado, “A Year in Music - 1960 Jazz: Candid Records”, *musicaficionado.blog*, 2022",
+   "url": "https://musicaficionado.blog/2022/07/26/1960-jazz-candid-records/",
+   "author": "Music Aficionado",
+   "title": "A Year in Music - 1960 Jazz: Candid Records",
+   "venue": "musicaficionado.blog",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:music aficionado"
+  },
+  "nicholson-2021-dolphy": {
+   "short": "Nicholson 2021",
+   "cite": "Stuart Nicholson, “Eric Dolphy: Conversations with the Unseen”, *Jazzwise*, 2021",
+   "url": "https://www.jazzwise.com/content/features/eric-dolphy-conversations-with-the-unseen",
+   "author": "Stuart Nicholson",
+   "title": "Eric Dolphy: Conversations with the Unseen",
+   "venue": "Jazzwise",
+   "year": 2021,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:stuart nicholson"
+  },
+  "nisenson-2000-opensky": {
+   "short": "Nisenson 2000",
+   "cite": "Eric Nisenson, *Open Sky: Sonny Rollins and His World of Improvisation*, 2000",
+   "url": "",
+   "author": "Eric Nisenson",
+   "title": "Open Sky: Sonny Rollins and His World of Improvisation",
+   "venue": "",
+   "year": 2000,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:eric nisenson"
+  },
+  "owens-1995-bebop": {
+   "short": "Owens 1995",
+   "cite": "Thomas Owens, *Bebop: The Music and Its Players*, 1995",
+   "url": "https://docdrop.org/download_annotation_doc/Owens---1995---Bebop-The-Music-and-its-Players-koi0y.pdf",
+   "author": "Thomas Owens",
+   "title": "Bebop: The Music and Its Players",
+   "venue": "",
+   "year": 1995,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:thomas owens"
+  },
+  "priestley-1982-mingus": {
+   "short": "Priestley 1982",
+   "cite": "Brian Priestley, *Mingus: A Critical Biography*, 1982",
+   "url": "",
+   "author": "Brian Priestley",
+   "title": "Mingus: A Critical Biography",
+   "venue": "",
+   "year": 1982,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:brian priestley"
+  },
+  "saul-2003-freedom": {
+   "short": "Saul 2003",
+   "cite": "Scott Saul, *Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties*, 2003",
+   "url": "",
+   "author": "Scott Saul",
+   "title": "Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties",
+   "venue": "",
+   "year": 2003,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:scott saul"
+  },
+  "simosko-1996-eric": {
+   "short": "Tepperman 1974",
+   "cite": "Vladimir Simosko and Barry Tepperman, *Eric Dolphy: A Musical Biography and Discography*, 1974",
+   "url": "",
+   "author": "Vladimir Simosko and Barry Tepperman",
+   "title": "Eric Dolphy: A Musical Biography and Discography",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:vladimir simosko and barry tepperman"
+  }
+ },
+ "claims": [
+  {
+   "text": "Third Stream is a fusion or merger of jazz and classical music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 10,
+   "sources": [
+    "anderson-2007-thisisourmusic",
+    "babin-2021-twobasses",
+    "baraka-1963-coltrane",
+    "cogswell-nd-harmolodics",
+    "goldberg-1965-fifties",
+    "litweiler-1992-harmolodic",
+    "mathieu-1964-ineurope",
+    "musicaficionado-2022-candid",
+    "nisenson-2000-opensky",
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "anderson-2007-thisisourmusic",
+     "quote": "a possible rapprochement between jazz and classical music",
+     "pages": "pp. 33–35",
+     "speaker": "Gunther Schuller",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:iain anderson"
+    },
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "The movement was a well-intentioned and whole-hearted attempt to mix elements of American “jazz” music with European “classical music”.",
+     "pages": "pp. 19–20",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "another so-called “new music,” called by some of my more serious colleagues, Third Stream, which seeks to invest jazz with as much “classical” music as blatantly as possible.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:amiri baraka"
+    },
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "a fusion of jazz and avant-garde classical styles",
+     "pages": "pp. 153–154",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    },
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "is actually the latest in a long line of attempts to effect a fusion of jazz and classical music",
+     "pages": "pp. 145–146",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:joe goldberg"
+    },
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "third stream music—deliberate attempts to fuse jazz ORNETTE COLEMAN 17 and separate, distinctive traditions from around the world—both composed and improvised.",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    },
+    {
+     "source": "mathieu-1964-ineurope",
+     "quote": "It was hoped the mixing of concert music with jazz, two streams of mu- sical thought, would produce a con- fluence— the Third Stream",
+     "pages": "p. 23",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bill mathieu"
+    },
+    {
+     "source": "musicaficionado-2022-candid",
+     "quote": "Third Stream music—i.e . a true synthesis of material from jazz and contemporary classical music.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "nisenson-2000-opensky",
+     "quote": "the “third stream” movement, which attempted to fuse jazz with the tradition of European classical music.",
+     "pages": "pp. 112–113",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:eric nisenson"
+    },
+    {
+     "source": "owens-1995-bebop",
+     "quote": "attempted to blend jazz and European concert music and create a new music",
+     "pages": "pp. 251–252",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [
+    "Schuller envisioned Third Stream as a possible rapprochement between jazz and classical music.",
+    "The Third Stream is the latest in a long line of attempts to effect a fusion of jazz and classical music.",
+    "The movement was a well-intentioned and whole-hearted attempt to mix elements of American jazz music with European classical music.",
+    "The third stream movement attempted to fuse jazz with the tradition of European classical music.",
+    "Third Stream is a so-called new music that seeks to invest jazz with as much classical music as blatantly as possible.",
+    "Third Stream music is a true synthesis of material from jazz and contemporary classical music.",
+    "Third Stream was the hoped-for confluence of concert music and jazz, two streams of musical thought.",
+    "Third stream music is a fusion of jazz and avant-garde classical styles.",
+    "Third stream music is deliberate attempts to fuse jazz and separate, distinctive traditions from around the world, both composed and improvised.",
+    "Third-stream music consists of works that attempted to blend jazz and European concert music and create a new music."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "The term Third Stream was coined or attributed to Gunther Schuller to describe a merger of jazz and classical music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 5,
+   "sources": [
+    "giddins-1998-visions",
+    "gioia-2011-history",
+    "litweiler-1984-freedom",
+    "mathieu-1964-ineurope",
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "The phrase was coined by Gunther Schuller in an attempt to describe a merger of techniques from the streams of jazz and classical music.",
+     "pages": "p. 406",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "gioia-2011-history",
+     "quote": "coined the term Third Stream in 1957 to describe a merging of the most promising and progressive currents in jazz and contemporary classical music",
+     "pages": "p. 320",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "devised the term “third stream music” for the kind of composition that joined the streams of jazz and classical music.",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "mathieu-1964-ineurope",
+     "quote": "the Third Stream, an unfor- tunate term attributed to Schuller.",
+     "pages": "p. 23",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bill mathieu"
+    },
+    {
+     "source": "owens-1995-bebop",
+     "quote": "Gunther Schuller, a major composer and central figure in the idiom, labeled it third-stream music.",
+     "pages": "pp. 251–252",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [
+    "Gunther Schuller coined the phrase to describe a merger of techniques from the streams of jazz and classical music.",
+    "Gunther Schuller, a major composer and central figure in the idiom, labeled the music third-stream music.",
+    "The term Third Stream is called unfortunate and is attributed to Schuller.",
+    "The term Third Stream was coined in 1957 to describe a merging of the most promising and progressive currents in jazz and contemporary classical music.",
+    "The term “third stream music” was devised for the kind of composition that joined the streams of jazz and classical music."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Gunther Schuller and John Lewis were central figures in Third Stream.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "giddins-1998-visions",
+    "mathieu-1963-blacksaint",
+    "nicholson-2021-dolphy",
+    "simosko-1996-eric"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "the vogue for third-stream music, a briefly fashionable movement in which Lewis emerged as a major figure",
+     "pages": "p. 406",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "mathieu-1963-blacksaint",
+     "quote": "Of the Gunther Schuller-John Lewis attempts to fuse jazz and other serious music",
+     "pages": "pp. 14–15",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bill mathieu"
+    },
+    {
+     "source": "nicholson-2021-dolphy",
+     "quote": "another Third Stream endeavour, this time with Gunther Schuller",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:stuart nicholson"
+    },
+    {
+     "source": "nicholson-2021-dolphy",
+     "quote": "entered the orbit of John Lewis and Third Stream experimentation",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:stuart nicholson"
+    },
+    {
+     "source": "simosko-1996-eric",
+     "quote": "Dolphy's affiliation with the group of musicians involved with the Third Stream, had at its focus the aggregations led by Gunther Schuller and John Lewis",
+     "pages": "pp. 32–33",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:vladimir simosko and barry tepperman"
+    }
+   ],
+   "said_as": [
+    "A Third Stream endeavour involved Gunther Schuller.",
+    "The group of musicians involved with Third Stream had at its focus the aggregations led by Gunther Schuller and John Lewis.",
+    "Third Stream experimentation refers to Gunther Schuller and John Lewis's attempts to fuse jazz and other serious music.",
+    "Third Stream experimentation was associated with John Lewis.",
+    "Third stream was a briefly fashionable movement in which Lewis emerged as a major figure."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "John Lewis and the Modern Jazz Quartet were prominent in Third Stream.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "anderson-2007-thisisourmusic",
+    "blumenthal-2000-oxford",
+    "musicaficionado-2022-candid"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "Orchestra U.S.A., a third stream ensemble founded by John Lewis in 1962, disbanded three years later",
+     "pages": "pp. 368–369",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "anderson-2007-thisisourmusic",
+     "quote": "frequently invoked the MJQ as the quintessential example of Third Stream music, a concept he spent much of the 1950s and 1960s promoting.",
+     "pages": "pp. 33–35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:iain anderson"
+    },
+    {
+     "source": "musicaficionado-2022-candid",
+     "quote": "attempts at third stream music, to which we will go deep in the next article in this series, with recordings by John Lewis and the Modern Jazz Quartet.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    }
+   ],
+   "said_as": [
+    "Attempts at third stream music include recordings by John Lewis and the Modern Jazz Quartet.",
+    "Gunther Schuller frequently invoked the Modern Jazz Quartet as the quintessential example of Third Stream music, a concept he promoted in the 1950s and 1960s.",
+    "Orchestra U.S.A. was a third stream ensemble founded by John Lewis in 1962 and disbanded three years later."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "New England Conservatory had a Third Stream department, with Ran Blake as director or chair.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "gabbard-2016-mingus",
+    "hawkins-2020-poetic"
+   ],
+   "support": [
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "Gunther Schuller helped establish a Third Stream Music department at the New England Conservatory, with Ran Blake as its director",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:krin gabbard"
+    },
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "who chaired the third stream de- partment of the New England Conservatory of Music from 1973",
+     "pages": "pp. 368–369",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "hawkins-2020-poetic",
+     "quote": "New England Conservatory's creation of the Third Stream Department and its idea of codifying a new language of the music",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:seton hawkins"
+    }
+   ],
+   "said_as": [
+    "Gunther Schuller helped establish a Third Stream Music department at the New England Conservatory, with Ran Blake as its director.",
+    "New England Conservatory created a Third Stream Department with the idea of codifying a new language of the music.",
+    "Ran Blake chaired the third stream department of the New England Conservatory of Music from 1973."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Third Stream continued beyond its early period, into later decades and to the present.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "cook-2008-penguin",
+    "gabbard-2016-mingus"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "The third stream movement continues to this day",
+     "pages": "pp. 368–369",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Third Stream is by no means a time-locked or redundant genre in Blake’s perception",
+     "pages": "p. 147",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "In 1992 the name of the program was changed to Contemporary Improvisation, and it is still attracting students today",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:krin gabbard"
+    },
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "many highly imaginative mixed-media pieces, including Michael Gibbs’s Seven Songs for Quartet and Chamber Orchestra(Gary Burton; ECM, 1973), Claus Ogerman’s Symbiosis (Bill Evans; MPS, 1974) and Keith Jarrett’s Arbour Zena (ECM, 1975), continued to be premiered and recorded well into the ’70s",
+     "pages": "pp. 368–369",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [
+    "In Ran Blake's perception, Third Stream is not a time-locked or redundant genre.",
+    "Many mixed-media pieces associated with third stream continued to be premiered and recorded into the 1970s.",
+    "The Third Stream program's name was changed to Contemporary Improvisation in 1992, and it still attracts students.",
+    "The third stream movement continues to this day."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "In the case of third stream jazz, the quality of the expression has been, in most instances, unimpressive.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "baraka-1963-blues",
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-blues",
+     "quote": "Most third stream jazz, it seems, has tended to canonize classical techniques rather than use them to shape the expressive fab- ric of a “new” jazz music.",
+     "pages": "pp. 243–244",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:amiri baraka"
+    },
+    {
+     "source": "baraka-1963-blues",
+     "quote": "in the case of third stream jazz the quality of the expression has been, in most instances, unimpressive.",
+     "pages": "pp. 243–244",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:amiri baraka"
+    },
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "with Robert Palmer noting that the 'sterile and pretentious' fledgling genre was 'perhaps more controversial than Ornette's music.'",
+     "pages": "",
+     "speaker": "Robert Palmer",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [
+    "Most third stream jazz has tended to canonize classical techniques rather than use them to shape the expressive fabric of a new jazz music.",
+    "Robert Palmer noted that the 'sterile and pretentious' fledgling genre was 'perhaps more controversial than Ornette's music.'"
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Most third-stream music joined a jazz group with a chamber ensemble or orchestra.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "babin-2021-twobasses",
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "led to there being often two bassists – a “classical” one who played with a bow and performed as part of a kind of orchestral string ensemble with little or no improvisation, and a “jazz” one who accompanied the soloists and improvised.",
+     "pages": "pp. 19–20",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "This mixing of the two potentially contradictory practices most often involved the use of large ensembles with an alternation between highly orchestrated composed sections and proscribed sections dedicated to improvised solos.",
+     "pages": "pp. 19–20",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "owens-1995-bebop",
+     "quote": "Most of it joined a jazz group with a chamber ensemble or orchestra.",
+     "pages": "pp. 251–252",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [
+    "The interest in having an orchestra mixed with a small group led to there often being two bassists: a classical one who played with a bow in an orchestral string ensemble with little or no improvisation, and a jazz one who accompanied soloists and improvised.",
+    "This mixing of the two potentially contradictory practices most often involved large ensembles alternating between highly orchestrated composed sections and proscribed sections for improvised solos."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Some worthwhile music has been produced by using both idioms in one composition.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "mathieu-1964-ineurope",
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "mathieu-1964-ineurope",
+     "quote": "there has been some worthwhile music produced by using both idioms in one composition.",
+     "pages": "p. 23",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bill mathieu"
+    },
+    {
+     "source": "owens-1995-bebop",
+     "quote": "But occasionally efforts to fuse the two traditions have worked.",
+     "pages": "pp. 251–252",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [
+    "Occasionally efforts to fuse the two traditions in third-stream music have worked."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "The Brandeis Festival or Modern Jazz Concert in 1957 was a notable Third Stream occasion.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "babin-2021-twobasses",
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "Arguably the most influential, if not most famous, of the “Third Stream” events is the “Modern Jazz Concert”, organized at Brandeis University in 1957 by George Russell and Gunther Schuller, featuring compositions by Schuller, Russell and Charles Mingus.",
+     "pages": "pp. 19–20",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "harrison-1978-modern",
+     "quote": "The results, as here, were stimulating at their best, possibly far-reaching in their final effect, but restricted by practical difficulties to occasions like this Brandeis Festival, to the recording studios, and to occasional concerts.",
+     "pages": "pp. 139–140",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [
+    "Arguably the most influential, if not most famous, Third Stream event is the Modern Jazz Concert, organized at Brandeis University in 1957 by George Russell and Gunther Schuller, featuring compositions by Schuller, Russell, and Charles Mingus.",
+    "The results were stimulating at their best, possibly far-reaching in their final effect, but restricted by practical difficulties to occasions like the Brandeis Festival, to the recording studios, and to occasional concerts."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "The controversy over Third Stream and whether its hoped-for fusion occurred was debated.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "baraka-1963-blues",
+    "mathieu-1964-ineurope"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-blues",
+     "quote": "The controversy over whether this music is jazz or not seems foolish and academic, since the genre does not determine the quality of the expression.",
+     "pages": "pp. 243–244",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:amiri baraka"
+    },
+    {
+     "source": "mathieu-1964-ineurope",
+     "quote": "Whether it has or not is still debated",
+     "pages": "p. 23",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bill mathieu"
+    }
+   ],
+   "said_as": [
+    "The controversy over whether this music is jazz or not seems foolish and academic, since the genre does not determine the quality of the expression.",
+    "Whether the hoped-for Third Stream confluence has occurred is still debated."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "The term Third Stream was cynically said to have been invented to get work for Gunther Schuller.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "gennari-2006-blowin",
+    "goldberg-1965-fifties"
+   ],
+   "support": [
+    {
+     "source": "gennari-2006-blowin",
+     "quote": "One musician cynically characterized “Third Stream” as “a term invented to get work for Gunther Schuller.”",
+     "pages": "pp. 239–240",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john gennari"
+    },
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "a phrase so bitterly discussed that one pianist characterized as a Third Stream musician called it 'a term invented to get work for Gunther Schuller'",
+     "pages": "pp. 145–146",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:joe goldberg"
+    }
+   ],
+   "said_as": [
+    "One musician cynically characterized 'Third Stream' as a term invented to get work for Gunther Schuller.",
+    "The phrase was so bitterly discussed that one pianist characterized as a Third Stream musician called it 'a term invented to get work for Gunther Schuller.'"
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "The term Third Stream was disliked and likened to a gimmick.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "kahn-2006-impulse",
+    "priestley-1982-mingus"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "I hate that term.",
+     "pages": "pp. 184–185",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "priestley-1982-mingus",
+     "quote": "I admit it was only a gimmick like ‘Third Stream’.",
+     "pages": "pp. 138–139",
+     "speaker": "Mingus",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:brian priestley"
+    }
+   ],
+   "said_as": [
+    "A speaker in the passage hates the term Third Stream.",
+    "Mingus likened Third Stream to a gimmick."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "Third Stream is listed among jazz subtypes or styles.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "bailey-2005-massey",
+    "berkman-2010-monument"
+   ],
+   "support": [
+    {
+     "source": "bailey-2005-massey",
+     "quote": "Be Bop gave way to such subtypes as \"Cool,\" \"Hard Bop,\" \"Third Stream,\" and \"Soul Jazz,\" all considered reactions to Be Bop's frenetic, nervous nature.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:c. michael bailey"
+    },
+    {
+     "source": "berkman-2010-monument",
+     "quote": "musicians playing divergent jazz styles (modal jazz, hard-bop, cool, third stream, and the much contested avant-garde experimentation of Ornette Coleman and his sidemen) were all competing for limited resources and venues.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:franya j. berkman"
+    }
+   ],
+   "said_as": [
+    "Third Stream is listed among subtypes that Be Bop gave way to, all considered reactions to Be Bop's frenetic, nervous nature.",
+    "Third stream is listed among divergent jazz styles whose musicians were competing for limited resources and venues."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "Third Stream music can include improvisational spontaneity.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "anderson-2007-thisisourmusic",
+    "musicaficionado-2022-candid"
+   ],
+   "support": [
+    {
+     "source": "anderson-2007-thisisourmusic",
+     "quote": "jazz contributed ‘‘improvisational spontaneity and rhythmic vital- ity’’ and classical brought ‘‘compositional formal procedures.’’",
+     "pages": "pp. 33–35",
+     "speaker": "Gunther Schuller",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:iain anderson"
+    },
+    {
+     "source": "musicaficionado-2022-candid",
+     "quote": "spontaneous, improvised Third Stream music",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    }
+   ],
+   "said_as": [
+    "In Schuller's vision, jazz contributed improvisational spontaneity and rhythmic vitality while classical music brought compositional formal procedures.",
+    "Third Stream music can be spontaneous and improvised."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Third Stream was a brief, short-lived movement.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "babin-2021-twobasses",
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "the brief “Third Stream” movement of the late 1950s and early 1960s",
+     "pages": "pp. 19–20",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "the trend was short-lived and left hardly a ripple as the tides of free jazz and new music inundated the decade",
+     "pages": "p. 406",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [
+    "The trend was short-lived and left hardly a ripple as the tides of free jazz and new music inundated the decade.",
+    "Third Stream was a brief movement of the late 1950s and early 1960s."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "A New York Times critic described Third Stream as a metaphor for jazz reaching outside itself and incorporating other elements, to broaden and diversify.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "lewis-2008-power"
+   ],
+   "support": [
+    {
+     "source": "lewis-2008-power",
+     "quote": "a metaphor for jazz reaching outside itself and incorporating other elements, to broaden and diversify",
+     "pages": "pp. 408–409",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:george e. lewis"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "A speaker says that if there was any crossover between classical and jazz in the Third Stream thing, it succeeded because the composer wrote for the strings and woodwinds naturally, in the way they would normally play.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "That Third Stream thing, if there was any crossover between classical and jazz, it succeeded because he wrote for the strings and the wood- winds naturally, in the way that they would nor- mally play.",
+     "pages": "pp. 184–185",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Andre Previn did not participate in third-stream music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "owens-1995-bebop",
+     "quote": "In the 1950s perhaps the only bebop musician who was truly bimusical was pianist Andre Previn, and he did not participate in third-stream music.",
+     "pages": "pp. 251–252",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "By the time Schuller began institutionalizing Third Stream at NEC, Miles Davis and Gil Evans were playing music that sounded more like rock 'n' roll than classical music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "gabbard-2016-mingus"
+   ],
+   "support": [
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "But by the time Schuller had begun institutionalizing Third Stream at the NEC, Miles Davis and Gil Evans had plugged in and were playing what sounded more like rock ’n’ roll than classical music",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:krin gabbard"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Carla Bley said Third Stream practice meant that the old forms of jazz were put together with the old forms of the other.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "lewis-2008-power"
+   ],
+   "support": [
+    {
+     "source": "lewis-2008-power",
+     "quote": "the old forms of jazz were put together with the old forms of the other.",
+     "pages": "pp. 408–409",
+     "speaker": "Carla Bley",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:george e. lewis"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "In 1988 Wynton Marsalis classified Third Stream as 'nonjazz,' the same subgenre as rock and pop.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "gabbard-2016-mingus"
+   ],
+   "support": [
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "In 1988, when Wynton Marsalis was at his most combative about what was and was not jazz, he went so far as to dump Third Stream into the same subgenre where he put rock and pop—“nonjazz.”",
+     "pages": "",
+     "speaker": "Wynton Marsalis",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:krin gabbard"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "In third-stream music, jazz musicians often had to deal with foreign structures, harmonies, and melodies, while European-oriented musicians had to cope with unfamiliar rhythms, phrasings, and articulations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "owens-1995-bebop",
+     "quote": "Often the jazz musicians had to deal with structures, harmonies, and melodies that were foreign to their idiom, while the European-oriented musicians had to cope with equally unfamiliar rhythms, phrasings, and articulations.",
+     "pages": "pp. 251–252",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Jazz itself was a third stream drawing on Europe and Africa.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Yet jazz itself was a third stream drawing on Europe and Africa",
+     "pages": "p. 406",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Michel Samson says the third stream does not mean much to him.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "hentoff-1966-ayler"
+   ],
+   "support": [
+    {
+     "source": "hentoff-1966-ayler",
+     "quote": "A large orchestra that is just put there to let some jazz guys play with it, that is not the real brotherhood.",
+     "pages": "",
+     "speaker": "Michel Samson",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:nat hentoff"
+    },
+    {
+     "source": "hentoff-1966-ayler",
+     "quote": "The third stream doesn’t mean much to me.",
+     "pages": "",
+     "speaker": "Michel Samson",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:nat hentoff"
+    }
+   ],
+   "said_as": [
+    "Michel Samson says a large orchestra that is just put there to let some jazz guys play with it is not the real brotherhood."
+   ],
+   "id": "c25"
+  },
+  {
+   "text": "One of Third Stream's pioneers was a label owned by two black artists whose later work would be known for its militancy and passion.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "saul-2003-freedom"
+   ],
+   "support": [
+    {
+     "source": "saul-2003-freedom",
+     "quote": "one of the music’s pioneers was a label owned by two black artists whose later work would be known for its militancy and passion",
+     "pages": "pp. 168–169",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "One of the movement's aims was to involve such composers with jazz musicians in an attempt further to cross-fertilise the various idioms.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "One of its aims was to involve such composers with jazz musicians",
+     "pages": "pp. 139–140",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "Purists on both sides posit that this blending of musical cultures was at best a packaging of conflicting genres and traditions, an inauthentic manipulation branding divergent authenticities in work that was more false than true.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "this blending of musical cultures was at best a packaging of conflicting genres and traditions, an inauthentic manipulation branding divergent authenticities in work that was more false than true",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "Robert Ehle, writing in 1972, finds third stream completely separate from the fusion of popular music and jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "escholarship-nd-dissertation"
+   ],
+   "support": [
+    {
+     "source": "escholarship-nd-dissertation",
+     "quote": "Thus, a third stream composer may be a serious artist and a dedicated individual not just a commercial opportunity",
+     "pages": "pp. 122–123",
+     "speaker": "Robert Ehle",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:alexander james hallenbeck"
+    },
+    {
+     "source": "escholarship-nd-dissertation",
+     "quote": "true third stream composers are always deeply involved and thoroughly committed to a jazz esthetic separate from popular music",
+     "pages": "pp. 122–123",
+     "speaker": "Robert Ehle",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:alexander james hallenbeck"
+    },
+    {
+     "source": "escholarship-nd-dissertation",
+     "quote": "he finds it completely separate from the fusion of popular music and jazz",
+     "pages": "pp. 122–123",
+     "speaker": "Robert Ehle",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:alexander james hallenbeck"
+    }
+   ],
+   "said_as": [
+    "Robert Ehle writes that a third stream composer may be a serious artist and a dedicated individual, not just a commercial opportunity.",
+    "Robert Ehle writes that true third stream composers are always deeply involved and thoroughly committed to a jazz esthetic separate from popular music."
+   ],
+   "id": "c29"
+  },
+  {
+   "text": "Schuller and old Third Stream enthusiasts should be gratified that jazz and classical are now profoundly intertwined in at least some quarters of contemporary music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "gabbard-2016-mingus"
+   ],
+   "support": [
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "Nevertheless, Schuller and the old Third Stream enthusiasts should be gratified that jazz and classical are now profoundly intertwined in at least some quarters of contemporary music",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:krin gabbard"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "Schuller championed third-stream composition and juxtaposed jazz and classical music on concert programs years before such presentations became common.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "society",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "givan-2014-full"
+   ],
+   "support": [
+    {
+     "source": "givan-2014-full",
+     "quote": "in terms that unabashedly proclaimed the values, and even the slogans, associated with the liberal integrationist moment in American social policy",
+     "pages": "p. 4",
+     "speaker": "Richard Taruskin",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:benjamin givan"
+    },
+    {
+     "source": "givan-2014-full",
+     "quote": "championing third-stream composition and juxtaposing jazz and classical music",
+     "pages": "p. 4",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin givan"
+    }
+   ],
+   "said_as": [
+    "Richard Taruskin observes that Schuller advocated for third stream composition in terms that unabashedly proclaimed the values, and even the slogans, associated with the liberal integrationist moment in American social policy."
+   ],
+   "id": "c31"
+  },
+  {
+   "text": "Schuller composed several third stream pieces, including Variations on a Theme by Thelonious Monk (Criss Cross).",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "nisenson-2000-opensky"
+   ],
+   "support": [
+    {
+     "source": "nisenson-2000-opensky",
+     "quote": "later composed several works, including some third stream pieces such as “Variations on a Theme by Thelonious Monk” (“Criss Cross”).",
+     "pages": "pp. 112–113",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:eric nisenson"
+    }
+   ],
+   "said_as": [],
+   "id": "c32"
+  },
+  {
+   "text": "Schuller remarks that it would be best to forget all labels and categories and approach these pieces simply as a music written today.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "goldberg-1965-fifties"
+   ],
+   "support": [
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "it would be best to forget all labels and categories, to approach these pieces simply as a music written today",
+     "pages": "pp. 145–146",
+     "speaker": "Gunther Schuller",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:joe goldberg"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "Schuller's Third Stream experiments encouraged Miles Davis to work.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "anderson-2007-thisisourmusic"
+   ],
+   "support": [
+    {
+     "source": "anderson-2007-thisisourmusic",
+     "quote": "his Third Stream experiments encouraged Miles Davis to work",
+     "pages": "pp. 33–35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:iain anderson"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "Some people lump the efforts of Coleman and Taylor into the third-stream category, much as bop was called progressive jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-blues"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-blues",
+     "quote": "there are people who are lumping the efforts of men like Coleman and Taylor into the third-stream category in much the same way as bop was called progressive jazz.",
+     "pages": "pp. 243–244",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c35"
+  },
+  {
+   "text": "The Third Stream movement had offered atonality with a smiling face, dressed up in top hat and tails.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "gioia-2011-history"
+   ],
+   "support": [
+    {
+     "source": "gioia-2011-history",
+     "quote": "The Third Stream movement had offered atonality with a smiling face, dressed up in top hat and tails.",
+     "pages": "p. 320",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  },
+  {
+   "text": "The jazz audience probably sides with Jackson.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "goldberg-1965-fifties"
+   ],
+   "support": [
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "In the middle, there's always twenty-four bars of blues.",
+     "pages": "pp. 145–146",
+     "speaker": "Jackson",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:joe goldberg"
+    },
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "does not feel that a fusion has been achieved",
+     "pages": "pp. 145–146",
+     "speaker": "Jackson",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:joe goldberg"
+    },
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "the jazz audience probably sides with Jackson",
+     "pages": "pp. 145–146",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:joe goldberg"
+    }
+   ],
+   "said_as": [
+    "Jackson does not feel that a fusion has been achieved.",
+    "Jackson sums up his feeling toward the advances these works strive for by saying, 'In the middle, there's always twenty-four bars of blues.'"
+   ],
+   "id": "c37"
+  },
+  {
+   "text": "The results of third-stream music sometimes made the listener wish the jazz group would play a jazz tune alone and the chamber group or orchestra play Bartok.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "owens-1995-bebop",
+     "quote": "The results sometimes made the listener wish the jazz group would simply play a jazz tune alone, and then let the chamber group or orchestra play some Bartok.",
+     "pages": "pp. 251–252",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [],
+   "id": "c38"
+  },
+  {
+   "text": "The results were perhaps inhibited by too much publicity and by the resulting swings of fashion.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "Perhaps, also, they were inhibited by too much publicity and by the resulting swings of fashion.",
+     "pages": "pp. 139–140",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "The third stream model involves relative complexity of harmonic language and formal structure.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "blumenthal-2000-oxford"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "the third stream model only in the relative complexity of their harmonic language and formal structure",
+     "pages": "pp. 368–369",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "The third stream scene is described as a rarefied arena of chamber-jazz royalty.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "In this rarefied arena of third stream chamber-jazz royalty",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [],
+   "id": "c41"
+  },
+  {
+   "text": "Third Stream did not succeed and is now confined to a few paragraphs in jazz history books.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "gabbard-2016-mingus"
+   ],
+   "support": [
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "Ultimately, Third Stream did not succeed in transforming jazz, and it certainly did not bring back the audiences that had drifted away after the decline of the big bands and the rise of bebop in the late 1940s",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:krin gabbard"
+    },
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "Third Stream is now confined to a few paragraphs in the jazz history books",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:krin gabbard"
+    }
+   ],
+   "said_as": [
+    "Third Stream did not succeed in transforming jazz or bringing back audiences lost after the decline of the big bands and the rise of bebop.",
+    "Third Stream is now confined to a few paragraphs in jazz history books."
+   ],
+   "id": "c42"
+  },
+  {
+   "text": "Third Stream efforts would later be derided as feeble “white” versions of jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "saul-2003-freedom"
+   ],
+   "support": [
+    {
+     "source": "saul-2003-freedom",
+     "quote": "Third Stream efforts would later be derided as feeble “white” versions of jazz",
+     "pages": "pp. 168–169",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [],
+   "id": "c43"
+  },
+  {
+   "text": "Third stream composition was appearing in 1958.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "in 1958, when Something Else! was recorded, when cool and West Coast jazz lingered, third stream composition was appearing",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c44"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 16000,
+  "sources_read": 40,
+  "claims_read": 119,
+  "claims_kept": 87,
+  "dropped": {
+   "quote not in the passage": 14,
+   "a name or number from outside the passage": 17,
+   "quote length or ellipsis": 1
+  },
+  "claims": 44,
+  "repeated": 16,
+  "sources_used": 33,
+  "independent": 31,
+  "failed": []
+ }
+}

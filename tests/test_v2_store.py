@@ -50,6 +50,7 @@ ANN = "55555555-5555-5555-5555-555555555555"
 LABEL = "66666666-6666-6666-6666-666666666666"
 COLE = "77777777-7777-7777-7777-777777777777"
 WORK2 = "88888888-8888-8888-8888-888888888888"
+FIRST_LABEL = "99999999-9999-9999-9999-999999999999"
 
 FAKE_RELEASE = {
     "id": REL,
@@ -99,6 +100,9 @@ def v2(library, monkeypatch):
     monkeypatch.setattr(mb, "search_release_group",
                         lambda title, artist, year=None: {"id": RG} if title == "Alpha" else None)
     monkeypatch.setattr(mb, "match_release", lambda rg, local: (FAKE_RELEASE, "test") if rg == RG else (None, "no"))
+    # The first release of the group is an LP on another label than the reissue on the shelf (trane-a93).
+    monkeypatch.setattr(mb, "first_label", lambda rg: ({"id": FIRST_LABEL, "name": "Firstlabel"}, {"id": "first", "date": "1960"})
+                        if rg == RG else None)
     return library
 
 
@@ -182,7 +186,7 @@ def test_import_reads_records_tracks_and_ids(v2):
     conn = store.reader()
     recs = {r["id"]: r for r in conn.execute("SELECT * FROM records")}
     assert set(recs) == {"alpha", "beta", "gamma", "delta"}
-    assert recs["alpha"]["mb_release"] == REL and recs["alpha"]["label"] == "Testlabel"
+    assert recs["alpha"]["mb_release"] == REL and recs["alpha"]["label"] == "Firstlabel"   # the first release, not the reissue
     assert recs["alpha"]["recorded_on"] == "1960-05-01"
     tracks = conn.execute("SELECT * FROM tracks WHERE record = 'alpha'").fetchall()
     assert [(t["id"], t["mb_recording"]) for t in tracks] == [("alpha/side-one", REC1)]
@@ -197,10 +201,11 @@ def test_import_tags_have_origins(v2):
     assert ("person:ann-tester", "discography", f"mb:release/{REL}") in rows
     assert ("person:ann-tester", "discography", "legacy:albums/alpha/personnel/0") in rows
     assert ("person:bob-sticks-drummer", "discography", "legacy:albums/alpha/personnel/1") in rows
-    assert ("label:testlabel", "discography", f"mb:release/{REL}") in rows
+    assert ("label:firstlabel", "discography", f"mb:release-group/{RG}") in rows
+    assert not any(t == "label:testlabel" for t, _, _ in rows)
     assert ("tune:side-one", "discography", f"mb:recording/{REC1}") in rows
     assert ("term:chorus", "quote", "quote:alpha:ask-answer") in rows
-    assert ("era:late", "discography", "legacy:records/alpha/year") in rows
+    assert not any(t.startswith("era:") for t, _, _ in rows)   # no era by the recording year (trane-a93)
     moment = conn.execute("SELECT track, t_start FROM taggings WHERE tag = 'term:chorus'").fetchone()
     assert tuple(moment) == ("alpha/side-one", 12.5)
     ann = conn.execute("SELECT mbid FROM tags WHERE id = 'person:ann-tester'").fetchone()

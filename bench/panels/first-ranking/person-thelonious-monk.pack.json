@@ -1,0 +1,1675 @@
+{
+ "version": "pack-1",
+ "record": "person:thelonious-monk",
+ "tag": "person:thelonious-monk",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:21:00+00:00",
+ "facts": {
+  "id": "person:thelonious-monk",
+  "type": "person",
+  "name": "Thelonious Monk",
+  "aliases": [],
+  "mbid": "8e8c7417-c905-46b1-b42a-5260b4274ed4",
+  "span": null,
+  "records": [
+   {
+    "id": "brilliant-corners",
+    "title": "Brilliant Corners",
+    "artist": "Thelonious Monk",
+    "year": 1956,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "piano",
+   "celesta",
+   "leader",
+   "piano; celeste on Pannonica"
+  ],
+  "led": [
+   "Brilliant Corners"
+  ],
+  "wrote": [
+   {
+    "title": "52nd Street Theme",
+    "role": "composer"
+   },
+   {
+    "title": "Brilliant Corners",
+    "role": "composer"
+   },
+   {
+    "title": "Ba‐lue Bolivar Ba‐lues‐are",
+    "role": "composer"
+   },
+   {
+    "title": "Pannonica",
+    "role": "composer"
+   },
+   {
+    "title": "Pannonica",
+    "role": "writer"
+   },
+   {
+    "title": "Bemsha Swing",
+    "role": "composer"
+   },
+   {
+    "title": "Four in One",
+    "role": "composer"
+   },
+   {
+    "title": "Reflections",
+    "role": "composer"
+   },
+   {
+    "title": "Hornin’ In",
+    "role": "composer"
+   },
+   {
+    "title": "Bye‐Ya",
+    "role": "composer"
+   },
+   {
+    "title": "Let’s Call This",
+    "role": "composer"
+   },
+   {
+    "title": "Ask Me Now",
+    "role": "composer"
+   },
+   {
+    "title": "Skippy",
+    "role": "composer"
+   },
+   {
+    "title": "Bye-Ya",
+    "role": "composer"
+   },
+   {
+    "title": "Epistrophy",
+    "role": "composer"
+   },
+   {
+    "title": "Evidence",
+    "role": "composer"
+   },
+   {
+    "title": "Friday the 13th",
+    "role": "composer"
+   },
+   {
+    "title": "Oska T",
+    "role": "composer"
+   },
+   {
+    "title": "'Round Midnight",
+    "role": "composer"
+   }
+  ],
+  "writers": [],
+  "title": "Thelonious Monk",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "brilliant-corners",
+    "title": "Brilliant Corners",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Thelonious Monk",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "ahmed-2026-bandcamp": {
+   "short": "OTOROKU 2026",
+   "cite": "أحمد [Ahmed] / OTOROKU, *Play Monk (album page: about and credits)*, *Bandcamp (ahmedquartet.bandcamp.com)*, 2026",
+   "url": "https://ahmedquartet.bandcamp.com/album/play-monk",
+   "author": "أحمد [Ahmed] / OTOROKU",
+   "title": "Play Monk (album page: about and credits)",
+   "venue": "Bandcamp (ahmedquartet.bandcamp.com)",
+   "year": 2026,
+   "kind": "liner",
+   "stance": "musician",
+   "family": "author:أحمد [ahmed] / otoroku"
+  },
+  "ake-1998-remasculating": {
+   "short": "ake-1998-remasculating",
+   "cite": "ake-1998-remasculating",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:ake-1998-remasculating"
+  },
+  "amn-2026-playmonk": {
+   "short": "Mike 2026",
+   "cite": "Mike (Avant Music News), “AMN Reviews: أحمد [Ahmed] – Play Monk (2026; OTOROKU)”, *Avant Music News*, 2026",
+   "url": "https://avantmusicnews.com/2026/04/09/amn-reviews-%D8%A3%D8%AD%D9%85%D8%AF-ahmed-play-monk-2026-otoroku/",
+   "author": "Mike (Avant Music News)",
+   "title": "AMN Reviews: أحمد [Ahmed] – Play Monk (2026; OTOROKU)",
+   "venue": "Avant Music News",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:mike"
+  },
+  "bailey-2011-somethingelse": {
+   "short": "bailey-2011-somethingelse",
+   "cite": "bailey-2011-somethingelse",
+   "url": "https://www.allaboutjazz.com/ornette-coleman-something-else-ornette-coleman-by-c-michael-bailey",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:bailey-2011-somethingelse"
+  },
+  "baraka-1963-blues": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka (LeRoi Jones), *Blues People: Negro Music in White America*, 1963",
+   "url": "",
+   "author": "Amiri Baraka (LeRoi Jones)",
+   "title": "Blues People: Negro Music in White America",
+   "venue": "",
+   "year": 1963,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "baraka-1963-coltrane": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": "",
+   "author": "Amiri Baraka",
+   "title": "A Jazz Great: John Coltrane",
+   "venue": "Metronome (1963); reprinted in Black Music (1967)",
+   "year": 1963,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "bluenote-2013-outtolunch": {
+   "short": "Records 2013",
+   "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/",
+   "author": "Blue Note Records",
+   "title": "Out To Lunch With Eric Dolphy",
+   "venue": "bluenote.com Spotlight",
+   "year": 2013,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:blue note records"
+  },
+  "blumenthal-1992-prestige": {
+   "short": "Blumenthal 1992",
+   "cite": "Bob Blumenthal, *Sonny Rollins: The Complete Prestige Recordings*, 1992",
+   "url": "https://jazzprofiles.blogspot.com/2017/09/sonny-rollins-prestige-years-from.html",
+   "author": "Bob Blumenthal",
+   "title": "Sonny Rollins: The Complete Prestige Recordings",
+   "venue": "",
+   "year": 1992,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:bob blumenthal"
+  },
+  "blumenthal-2010-artsfuse": {
+   "short": "Elman 2010",
+   "cite": "Steve Elman, “Jazz Colossus at 80: Bob Blumenthal on Sonny Rollins”, *The Arts Fuse*, 2010",
+   "url": "https://artsfuse.org/11829/music-interview-jazz-colossus-at-80-bob-blumenthal-on-sonny-rollins/",
+   "author": "Steve Elman",
+   "title": "Jazz Colossus at 80: Bob Blumenthal on Sonny Rollins",
+   "venue": "The Arts Fuse",
+   "year": 2010,
+   "kind": "interview",
+   "stance": "press",
+   "family": "author:steve elman"
+  },
+  "bowie-nd-cootie": {
+   "short": "bowie-nd-cootie",
+   "cite": "bowie-nd-cootie",
+   "url": "https://jazzhistoryonline.com/concerto-for-cootie-by-steven-c-bowie/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:bowie-nd-cootie"
+  },
+  "cafeoto-2026-launch": {
+   "short": "OTO 2026",
+   "cite": "Cafe OTO, “MATINEE: أحمد [Ahmed] – 'Play Monk' & 'Writing' launch show”, *cafeoto.co.uk*, 2026",
+   "url": "https://www.cafeoto.co.uk/events/ahmed-matinee-2026/",
+   "author": "Cafe OTO",
+   "title": "MATINEE: أحمد [Ahmed] – 'Play Monk' & 'Writing' launch show",
+   "venue": "cafeoto.co.uk",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:cafe oto"
+  },
+  "campbell-2026-chicago": {
+   "short": "Campbell 2026",
+   "cite": "Robert L. Campbell (with Christopher Trent and Robert Pruter), “From Sonny Blount to Sun Ra: The Chicago Years”, 2026",
+   "url": "https://campber.people.clemson.edu/sunra.html",
+   "author": "Robert L. Campbell (with Christopher Trent and Robert Pruter)",
+   "title": "From Sonny Blount to Sun Ra: The Chicago Years",
+   "venue": "",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:robert l. campbell"
+  },
+  "chambertloir-2022-monk40": {
+   "short": "Chambert-Loir 2022",
+   "cite": "Antoine Chambert-Loir, “Monk40: 40 compositions by Thelonious Monk”, 2022",
+   "url": "https://webusers.imj-prg.fr/~antoine.chambert-loir/Musique/Monk40.html",
+   "author": "Antoine Chambert-Loir",
+   "title": "Monk40: 40 compositions by Thelonious Monk",
+   "venue": "",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:antoine chambert-loir"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "citizenjazz-2004-reflections": {
+   "short": "Hatteau 2004",
+   "cite": "Bob Hatteau, “Reflections - Steve Lacy Plays Thelonious Monk”, *Citizen Jazz*, 2004",
+   "url": "https://www.citizenjazz.com/Reflections-Steve-Lacy-Plays.html",
+   "author": "Bob Hatteau",
+   "title": "Reflections - Steve Lacy Plays Thelonious Monk",
+   "venue": "Citizen Jazz",
+   "year": 2004,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:bob hatteau"
+  },
+  "cogswell-nd-harmolodics": {
+   "short": "Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf",
+   "author": "Michael Cogswell",
+   "title": "Melodic organization in four solos by Ornette Coleman (MM thesis)",
+   "venue": "University of North Texas",
+   "year": 1989,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:michael cogswell"
+  },
+  "coleman-2022-sundays": {
+   "short": "Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf",
+   "author": "Rodger Coleman",
+   "title": "Sun Ra Sundays",
+   "venue": "Grand Forks: The Digital Press at the University of North Dakota",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:rodger coleman"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "davis-1985-permanent": {
+   "short": "Davis 1985",
+   "cite": "Francis Davis, “Ornette's Permanent Revolution”, *The Atlantic Monthly, September 1985*, 1985",
+   "url": "https://www.theatlantic.com/past/docs/unbound/jazz/dornette.htm",
+   "author": "Francis Davis",
+   "title": "Ornette's Permanent Revolution",
+   "venue": "The Atlantic Monthly, September 1985",
+   "year": 1985,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:francis davis"
+  },
+  "dayan-2026-playmonk": {
+   "short": "Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/",
+   "author": "Levi Dayan",
+   "title": "أحمد [Ahmed]: Play Monk",
+   "venue": "Pitchfork",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:levi dayan"
+  },
+  "demicheal-1964-basics": {
+   "short": "Welding 1964",
+   "cite": "Don DeMicheal and Pete Welding, “Jazz Basics, Part V: a continuing history of jazz on record”, *Down Beat, April 9, 1964*, 1964",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/64/Downbeat-1964-04-09.pdf",
+   "author": "Don DeMicheal and Pete Welding",
+   "title": "Jazz Basics, Part V: a continuing history of jazz on record",
+   "venue": "Down Beat, April 9, 1964",
+   "year": 1964,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:don demicheal and pete welding"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "dgmono-2017-reflections": {
+   "short": "Capeless 2017",
+   "cite": "Richard Capeless, “Vinyl Spotlight: Reflections: Steve Lacy Plays Thelonious Monk (New Jazz 8206)”, *Deep Groove Mono*, 2017",
+   "url": "https://dgmono.com/2017/03/28/vinyl-spotlight-reflections-steve-lacy-plays-thelonious-monk-new-jazz-8206/",
+   "author": "Richard Capeless",
+   "title": "Vinyl Spotlight: Reflections: Steve Lacy Plays Thelonious Monk (New Jazz 8206)",
+   "venue": "Deep Groove Mono",
+   "year": 2017,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:richard capeless"
+  },
+  "dipiero-2022-contingent": {
+   "short": "DiPiero 2022",
+   "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+   "url": "https://hdl.handle.net/2144/51510",
+   "author": "Dan DiPiero",
+   "title": "Contingent Encounters: Improvisation in Music and Everyday Life",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:dan dipiero"
+  },
+  "discogs-1959-reflections": {
+   "short": "Discogs 1959",
+   "cite": "Discogs, “Steve Lacy – Reflections (New Jazz 8206, 1959)”, *Discogs*, 1959",
+   "url": "https://www.discogs.com/release/2880692-Steve-Lacy-Reflections",
+   "author": "Discogs",
+   "title": "Steve Lacy – Reflections (New Jazz 8206, 1959)",
+   "venue": "Discogs",
+   "year": 1959,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:discogs"
+  }
+ },
+ "claims": [
+  {
+   "text": "Thelonious Monk was a pianist.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 5,
+   "sources": [
+    "bailey-2011-somethingelse",
+    "baraka-1963-blues",
+    "blumenthal-1992-prestige",
+    "chambertloir-2022-monk40",
+    "demicheal-1964-basics"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "The pianist and composer Thelonious Monk died on February 17th, 1982 – 40 years ago.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "bailey-2011-somethingelse",
+     "quote": "pianist and composer Thelonious Monk",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:bailey-2011-somethingelse"
+    },
+    {
+     "source": "baraka-1963-blues",
+     "quote": "Gillespie, pianist Thelonius Monk, guitarist Charlie Christian",
+     "pages": "pp. 212–213",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    },
+    {
+     "source": "blumenthal-1992-prestige",
+     "quote": "John Lewis, Monk, and Horace Silver among the pianists",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "demicheal-1964-basics",
+     "quote": "Thelonious Monk, Walter Bishop Jr., or Lewis, piano",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don demicheal and pete welding"
+    }
+   ],
+   "said_as": [
+    "Thelonious Monk is listed among the pianists.",
+    "Thelonious Monk was a pianist and composer and died on February 17th, 1982.",
+    "Thelonious Monk was a pianist and composer.",
+    "Thelonious Monk was one of the pianists on The Essential Charlie Parker."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Thelonious Monk's style was percussive, angular, and jarring.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 3,
+   "sources": [
+    "amn-2026-playmonk",
+    "bailey-2011-somethingelse",
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "amn-2026-playmonk",
+     "quote": "Monk pioneered the percussive, angular, and bursty style that أحمد [Ahmed] has employed over the last decade.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:mike"
+    },
+    {
+     "source": "bailey-2011-somethingelse",
+     "quote": "must have sounded as jarring and wrong, at the time, as pianist and composer Thelonious Monk did with his groundbreaking",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:bailey-2011-somethingelse"
+    },
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "the jagged mosaic piano of Thelonious Monk",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [
+    "Thelonious Monk pioneered a percussive, angular, and bursty style.",
+    "Thelonious Monk's groundbreaking work sounded jarring and wrong at the time.",
+    "Thelonious Monk's piano is described as a jagged mosaic."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Ahmed Abdul-Malik worked with Thelonious Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "cafeoto-2026-launch"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Ahmed Abdul-Malik worked in Thelonious Monk’s late 1950’s quartets",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "cafeoto-2026-launch",
+     "quote": "Malik’s bandmate Thelonious Monk",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:cafe oto"
+    }
+   ],
+   "said_as": [
+    "Ahmed Abdul-Malik worked in Thelonious Monk's late 1950s quartets.",
+    "Thelonious Monk was a bandmate of Ahmed Abdul-Malik."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Pat Patrick worked with Thelonious Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "campbell-2026-chicago",
+    "coleman-2022-sundays"
+   ],
+   "support": [
+    {
+     "source": "campbell-2026-chicago",
+     "quote": "Pat Patrick playing tenor sax (as he did with Thelonious Monk, among others, but not with the Arkestra)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robert l. campbell"
+    },
+    {
+     "source": "coleman-2022-sundays",
+     "quote": "but he also worked with such lu - minaries as Duke Ellington, John Coltrane, Thelonious Monk, and Mongo Santamaria",
+     "pages": "pp. 60–62",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:rodger coleman"
+    }
+   ],
+   "said_as": [
+    "Pat Patrick played tenor sax with Thelonious Monk, among others, but not with the Arkestra.",
+    "Pat Patrick worked with Thelonious Monk, among others."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Reflections is a composition by Thelonious Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "chambertloir-2022-monk40",
+    "dgmono-2017-reflections"
+   ],
+   "support": [
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "“Reflections” is the title of a lesser-known Monk composition",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard capeless"
+    },
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "a beautiful song composed by Thelonious Monk, with lyrics by Jon Hendricks: Reflections",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "This melody had been first recorded in trio by Thelonious Monk in 1952, with Max Roach on drums and Gary Mbapp on bass, first issued in 1956, at a medium tempo.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [
+    "\"Reflections\" is a lesser-known composition by Thelonious Monk.",
+    "Reflections is a beautiful song composed by Thelonious Monk, with lyrics by Jon Hendricks.",
+    "Thelonious Monk first recorded Reflections in trio in 1952, with Max Roach on drums and Gary Mbapp on bass; it was first issued in 1956 at a medium tempo."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Steve Lacy recorded Thelonious Monk compositions, including an album of Monk tunes played with soprano sax.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "dgmono-2017-reflections",
+    "discogs-1959-reflections"
+   ],
+   "support": [
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "the combination of Monk’s music being played with soprano sax is a treat in and of itself",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard capeless"
+    },
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "An album of Monk compositions played with soprano sax?",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard capeless"
+    },
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "Lacy had chosen more obscure, challenging Monk tunes for the album.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard capeless"
+    },
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "Lacy and session pianist Mal Waldron are clearly big fans of Monk’s, each having recorded Monk tunes numerous times throughout their careers.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard capeless"
+    },
+    {
+     "source": "discogs-1959-reflections",
+     "quote": "Composed By – Thelonious Monk",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [
+    "An album consists of Monk compositions played with soprano sax.",
+    "Lacy chose more obscure, challenging Monk tunes for the album.",
+    "Steve Lacy and Mal Waldron recorded Monk tunes numerous times throughout their careers.",
+    "The combination of Monk's music played with soprano sax is a treat.",
+    "Thelonious Monk is credited as composer on Steve Lacy's Reflections."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Thelonious Monk had a quartet with John Coltrane.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ahmed-2026-bandcamp",
+    "blumenthal-2010-artsfuse"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "appearing on seminal Monk recordings: Thelonious In Action (1958) and Misterioso (1958), and the more recently unearthed Thelonious Monk Quartet with John Coltrane at Carnegie Hall (2005).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "blumenthal-2010-artsfuse",
+     "quote": "Thelonious Monk Quartet with John Coltrane",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:steve elman"
+    }
+   ],
+   "said_as": [
+    "Thelonious Monk made the recordings Thelonious In Action (1958), Misterioso (1958), and Thelonious Monk Quartet with John Coltrane at Carnegie Hall (2005)."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Thelonious Monk was a bebop pioneer in the mid-1940s.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "davis-1985-permanent",
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "davis-1985-permanent",
+     "quote": "Ornette Coleman is doing the only really new thing in jazz since the innovations in the mid-forties of Dizzy Gillespie, Charlie Parker, and those of Thelonious Monk",
+     "pages": "",
+     "speaker": "John Lewis",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:francis davis"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "1944–49: Bebop ■ Pioneeers: Charlie Parker, Dizzy Gillespie, Kenny Clarke, Thelonious Monk.",
+     "pages": "pp. 25–26",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [
+    "John Lewis said that Ornette Coleman was doing the only really new thing in jazz since the mid-forties innovations of Dizzy Gillespie, Charlie Parker, and Thelonious Monk.",
+    "Thelonious Monk was a pioneer of bebop in 1944–49."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Thelonious Monk's quartet included Charlie Rouse, Larry Gales, and Ben Riley.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "chambertloir-2022-monk40",
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Thelonious Monk is on piano, with Charlie Rouse on saxophone, Ben Riley on drums, Larry Gales on bass.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Monk (p), Charlie Rouse (ts), Larry Gales (b) and Ben Riley (d)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "longtime Monk sideman Charlie Rouse",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "Charlie Rouse was a longtime sideman of Thelonious Monk.",
+    "Monk played piano with Charlie Rouse on tenor saxophone, Larry Gales on bass, and Ben Riley on drums.",
+    "Thelonious Monk is on piano with Charlie Rouse on saxophone, Ben Riley on drums, and Larry Gales on bass."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "There was a tribute to Thelonious Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "citizenjazz-2004-reflections",
+    "dgmono-2017-reflections"
+   ],
+   "support": [
+    {
+     "source": "citizenjazz-2004-reflections",
+     "quote": "c’est un hommage à l’un des génies du siècle dernier, Thelonious Monk",
+     "pages": "",
+     "speaker": "Bob Hatteau",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bob hatteau"
+    },
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "I saw the Lincoln Center Jazz Orchestra pay tribute to Monk at Town Hall in New York City in 2016",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard capeless"
+    }
+   ],
+   "said_as": [
+    "The Lincoln Center Jazz Orchestra paid tribute to Monk at Town Hall in New York City in 2016.",
+    "The reviewer calls Thelonious Monk one of the geniuses of the last century and says the album is a tribute to him."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "A printed musical example of a Thelonious Monk solo tells almost nothing except the futility of formal musicology when dealing with jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-coltrane"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "A printed musical example of an Armstrong solo, or of a Thelonious Monk solo, tells us almost nothing except the futility of formal musicology when dealing with jazz.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "Antoine Chambert-Loir proposes listening to 40 compositions by Thelonious Monk, either by or with him or in more recent interpretations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "I propose you to listen to 40 compositions of this great jazz master, either by/with him or more recent interpretations.",
+     "pages": "",
+     "speaker": "Antoine Chambert-Loir",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Antoine Chambert-Loir writes that family was important for Thelonious.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Family was important for Thelonious",
+     "pages": "",
+     "speaker": "Antoine Chambert-Loir",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Antoine Chambert-Loir writes that like many of Monk's tunes, the original version of Round midnight was a kind of twisted dance.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Like many of Monk’s tunes, the original version was a kind of twisted dance",
+     "pages": "",
+     "speaker": "Antoine Chambert-Loir",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Barbara was also the name of Thelonious Monk's mother.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Barbara was also the name of T’s mother.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Bassist Henry Grimes had played extensively with Thelonious Monk, as seen in the Newport Festival documentary Jazz on a Summer's Day.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Bassist Henry Grimes (b. 1935) had played extensively with Gerry Mulligan, Thelonious Monk (as seen in the Newport Festival documentary Jazz on a Summer's Day), and Sonny Rollins",
+     "pages": "p. 5",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "Billy Higgins worked as a sideman on recordings of Thelonious Monk from roughly the same time period.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ake-1998-remasculating"
+   ],
+   "support": [
+    {
+     "source": "ake-1998-remasculating",
+     "quote": "his work as a sideman on the recordings of Dexter Gordon or Thelonious Monk from roughly the same time period",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:ake-1998-remasculating"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Buell Neidlinger played with Monk and Cecil Taylor.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "citizenjazz-2004-reflections"
+   ],
+   "support": [
+    {
+     "source": "citizenjazz-2004-reflections",
+     "quote": "il a joué avec Monk et Cecil Taylor",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob hatteau"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Cootie Williams's band used Thelonious Monk's “Epistrophy,” recorded as “Fly Right,” as its first theme song.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bowie-nd-cootie"
+   ],
+   "support": [
+    {
+     "source": "bowie-nd-cootie",
+     "quote": "his band’s first theme song was Thelonious Monk‘s “Epistrophy”—recorded as “Fly Right”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:bowie-nd-cootie"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Eric Dolphy described Thelonious Monk as so musical no matter what he is doing, even if he is just walking around.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bluenote-2013-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "so musical no matter what he’s doing, even if he’s just walking around.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:blue note records"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Music by Thelonious Monk was among the materials in Eric Dolphy's collection.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dipiero-2022-contingent"
+   ],
+   "support": [
+    {
+     "source": "dipiero-2022-contingent",
+     "quote": "music from a list that reads like a who’s who of the mixed avant-garde: Gunther Schuller, Randy Weston, Helen Parker, Milton Babbitt, Sonny Simmons, Charles Mingus, Miles Davis, Thelonious Monk, Edgard Varèse, Charles Ives, John Coltrane, J. S. Bach",
+     "pages": "pp. 70–71",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:dan dipiero"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Ornette Coleman memorized many compositions by major bebop performers, including Thelonious Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cogswell-nd-harmolodics"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "He memorized many compositions by major bebop performers, including Bud Powell, Thelonious Monk, and Charlie Parker.",
+     "pages": "pp. 11–14",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "The Thelonious Monk quartet performed Blue Monk in a recording made in Norway in 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Thelonious Monk quartet, Blue Monk, 1966",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Recorded in Norway, 1966.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [
+    "The Thelonious Monk quartet performed Blue Monk in 1966.",
+    "The recording was made in Norway in 1966."
+   ],
+   "id": "c23"
+  },
+  {
+   "text": "The Thelonious Monk quartet performed Boo Boo's Birthday in 1967.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Thelonious Monk quartet, 1967, Boo Boo’s Birthday",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "The author said Monk's music contorts into an ecstatic dance, more befitting a ritual trance state than a night at the Five Spot.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Monk’s music contorts into an ecstatic dance, one more befitting of a ritual trance state than a night at the Five Spot.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "The melodic, harmonic, rhythmic and spatial gestures of each of Thelonious Monk's pieces become complex vernacular forms.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cafeoto-2026-launch"
+   ],
+   "support": [
+    {
+     "source": "cafeoto-2026-launch",
+     "quote": "The melodic, harmonic, rhythmic and spatial gestures of each piece become complex vernacular forms",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:cafe oto"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "The quartet أحمد [Ahmed] turns to Thelonious Monk's material.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cafeoto-2026-launch"
+   ],
+   "support": [
+    {
+     "source": "cafeoto-2026-launch",
+     "quote": "أحمد [Ahmed] atomize Monk’s ‘standards’ - transforming each composition into a shifting quantum time artifact.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:cafe oto"
+    },
+    {
+     "source": "cafeoto-2026-launch",
+     "quote": "أحمد [Ahmed] turn to the material of Malik’s bandmate Thelonious Monk in the group's ongoing search for future music.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:cafe oto"
+    }
+   ],
+   "said_as": [
+    "The quartet أحمد [Ahmed] atomizes Thelonious Monk's standards, transforming each composition into a shifting quantum time artifact.",
+    "The quartet أحمد [Ahmed] turns to the material of Thelonious Monk in its ongoing search for future music."
+   ],
+   "id": "c27"
+  },
+  {
+   "text": "The speaker discussed recording jazz ballads by Thelonious Monk, Billy Strayhorn, and Jimmy Rowles.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "jazz ballads by Thelonious Monk, Billy Strayhorn and Jimmy Rowles",
+     "pages": "p. 14",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "Thelonious Monk stimulated his partners by the boldness of his harmonies.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-blues"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-blues",
+     "quote": "Monk stimulated his part- ners by the boldness of his harmonies",
+     "pages": "pp. 212–213",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  },
+  {
+   "text": "Thelonious Monk was in a group with Dizzy Gillespie, Charlie Christian, Kenny Clarke, and Charlie Parker.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-blues"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-blues",
+     "quote": "Gillespie, pianist Thelonius Monk, guitarist Charlie Christian (who died before the group's efforts bore fruit), drummer Kenny Clarke, and saxophonist Charlie Parker.",
+     "pages": "pp. 212–213",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "Thelonious Monk was poor, unknown, and unprepossessing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-blues"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-blues",
+     "quote": "Except for Christian, they were poor, un- known, and unprepossessing",
+     "pages": "pp. 212–213",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c31"
+  },
+  {
+   "text": "Thelonious Monk wrote only 50-some compositions and is second only to Ellington as the most-recorded composer in jazz history.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Monk wrote only 50-some compositions",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "a particularly impressive feat considering Monk wrote only 50-some compositions",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "who is second only to Ellington as the most-recorded composer in the history of jazz",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "Monk wrote only 50-some compositions.",
+    "The author called Monk's status as second only to Ellington as the most-recorded composer in jazz history a particularly impressive feat, considering he wrote only 50-some compositions.",
+    "Thelonious Monk is second only to Ellington as the most-recorded composer in the history of jazz."
+   ],
+   "id": "c32"
+  },
+  {
+   "text": "Thelonious Monk's children were Thelonious Jr, who became a drummer, and Barbara, called Boo Boo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "his children Thelonious Jr <@tsmonkofficial> (who became a drummer) and Barbara — Boo Boo",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "Thelonious Monk's compositions are classic standards.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "the Thelonious Monk standard “Bye-Ya”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "the work of Thelonious Monk, expanding classic compositions",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "Bye-Ya is a Thelonious Monk standard.",
+    "The author described Thelonious Monk's compositions as classic."
+   ],
+   "id": "c34"
+  },
+  {
+   "text": "Thelonious Monk's music engages with time in non-linear ways.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Monk’s music is not played so much as grasped, condensed and catapulted through the vagaries of time",
+     "pages": "",
+     "speaker": "Fielding Hope",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Abdul-Malik and Monk share a critical engagement with time - specifically in challenging its linear trajectory and offering sites and modes of synthesis and rupture instead.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    },
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "In their music, fragments of time are scattered and re-arranged in the present",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [
+    "Fielding Hope writes that Thelonious Monk's music is not played so much as grasped, condensed and catapulted through the vagaries of time.",
+    "In Thelonious Monk's music, fragments of time are scattered and re-arranged in the present.",
+    "Thelonious Monk and Ahmed Abdul-Malik shared a critical engagement with time, challenging its linear trajectory and offering sites and modes of synthesis and rupture."
+   ],
+   "id": "c35"
+  },
+  {
+   "text": "Thelonious Monk's wife Nellie supported him all his life.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "his wife Nellie (we’ll hear about her later), who supported him all his life",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15849,
+  "sources_read": 40,
+  "claims_read": 81,
+  "claims_kept": 62,
+  "dropped": {
+   "a name or number from outside the passage": 17,
+   "quote not in the passage": 2
+  },
+  "claims": 36,
+  "repeated": 10,
+  "sources_used": 26,
+  "independent": 25,
+  "failed": []
+ }
+}

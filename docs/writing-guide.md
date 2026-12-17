@@ -1,6 +1,6 @@
 # Writing guide: the texts of the new version
 
-The new version (`trane/v2/`) writes three kinds of text for a record: the essay, the featured track and the notes. A job writes them when a record is ingested. No session reads them first. This guide states the rules, the tools that apply them, and what the bench measured. The charter is `docs/pedagogy.md`; its section "The texts of the new version" says which charter rule these rules replace.
+The new version (`trane/v2/`) writes three kinds of text for a record: the essay, the featured track and the notes. It writes a fourth for a tag: its panel. A job writes them when a record is ingested. No session reads them first. This guide states the rules, the tools that apply them, and what the bench measured. The charter is `docs/pedagogy.md`; its section "The texts of the new version" says which charter rule these rules replace.
 
 The legacy texts in `content/` keep the rules of `docs/annotation-guide.md`.
 
@@ -55,6 +55,18 @@ uv run python -m trane.v2.write <pack.json> --out <texts.json> [--model M] [--ef
 - **The notes with a section map.** `write_record(..., hearing={track: {"sections": [...]}})` gives the notes call of a track its section map: per section the start, the kind, who leads, the pulse, what changes at its start, and one or two sentences on what is heard. The call then uses the task `write.KINDS["heard"]`. A note carries `t` (a time of the map, a time that a claim prints, or none), `reason` (`source` or `form`) and `where`. Code refuses a time that is in neither the map nor a claim, a `source` note that uses no claim of the track, a `form` note on a section where nothing turns (`write.turns`), and a third `form` note of one track (`write.MAX_FORM`). The times and the words of the map join the pack for the check of that call, so "at 0:26" passes only when the map or a claim holds 0:26. A track with a map and no claim still gets its call. The writer names a player for an instrument only when the facts list one player of it on the track: two tenors stay "one tenor" and "the other".
 - **The batch form.** A bulk run sends the same calls to `POST /api/v1/batches` at half the price (`write.batch_submit`, `batch_get`, `batch_replies`). The requests go inline in one JSON body with the plain model id; the answer comes within 24 hours. The id `openai/gpt-6.3-astra:batch` names the price row only: the chat endpoint refuses it. Proved with one request on 2026-12-15: accepted, done in under 30 minutes, billed 0.00032 USD against 0.00064 for the same call on the chat endpoint. Each result row carries its tokens (`response.body.usage`); the USD stands once, on the batch (`usage.cost`).
 
+## The panel of a tag
+
+A tag is a chip: `hard bop`, `vamp`, `thelonious monk`. A click opens its panel (trane-a93). The rules of the texts above hold, with these changes:
+
+1. **A panel has at most 120 words.** It says what the tag is. A person: who the musician is, the instrument, with whom they worked, what writers single out. A label: who ran it, when, what it recorded. An era or a style: what the name covers, who used it, what the music sounds like, where writers disagree. A term: what it means and how one hears it. A tune: who wrote it, how it is built, who recorded it first.
+2. **The panel has its own pack** (`pack.build_tag`): the passages about the tag itself from every stored text, read and counted like the pack of a record (Architecture, The writing). A biography comes from that pack, never from a model's memory; the text check applies unchanged. The facts of the tag (its roles, the records it leads, the works it wrote, the records and tracks that carry it) join the pack.
+3. **The panel does not list the records that carry the tag.** Code lists them under it, with a "Hear it" clip where one exists. The panel names a record only where a claim about it explains the tag.
+4. **Not every tag gets a written panel** (pre-brief, 2026-12-17): a person who leads a record or plays on two, and every label, era, style, term and tune, when the pack holds two independent sources or more. Tunes joined after the bench, where the two tune panels were the strongest. Any other tag gets a plain panel: its facts, its records, its links. A legacy text (the seven eras, 57 terms, modal jazz) stays as it is.
+5. **A panel is written when its tag first qualifies, and again when its pack has doubled:** twice the independent sources it was written from.
+
+`write.write_panel(pack)`: one call, the check, one more call on a miss. The system prompt is `write.PANEL_RULES` (the rules above with the opening of a panel); the task is `write.KINDS["panel"]`.
+
 ## The text check
 
 `trane/v2/textcheck.py`. Code decides; no model checks a model. A text fails on:
@@ -63,7 +75,7 @@ uv run python -m trane.v2.write <pack.json> --out <texts.json> [--model M] [--ef
 |---|---|
 | `name` | A capitalised word that the pack does not hold: a person, a place, a label, a month. The pack is the facts, the claims, their quotes and the bibliographic lines of the sources |
 | `number` | A year, a date or a number that the pack does not hold. Number words from "two" on count ("four players" needs a 4). "The 1960s" needs one year of that decade |
-| `quote` | Words in quotation marks that are not verbatim inside a quote of the pack. A track title passes |
+| `quote` | Words in quotation marks that are not verbatim inside a quote of the pack. A title passes: of the record, of a track in the facts, or a title that a claim or a quote of the pack prints in quotation marks (`textcheck.pack_titles`). Case, a curly apostrophe and a comma at the end do not count (“My Favorite Things,”) |
 | `citation` | A citation in the sentence: "(Porter 1998, p. 265)" |
 | `style` | Praise, filler, figures, "not just X but Y", a question mark, an exclamation mark (`textcheck.STYLE`); teleology that no quote of the pack states |
 | `limit` | More words than the limit |
@@ -159,3 +171,15 @@ Marco approved four changes after round 2. A turn of the form is now the opening
 - **Without a section map a note has a place in words, not in seconds** (round 1): `where` is the source's own term ("Tyner's solo", "the opening"), and a time only when the source prints one. The section map of round 2 gives the time. In the pipeline the map comes from the `features` stage (`trane-a87`).
 - **The essay of one pack changes from one writing to the next.** The same pack gave an essay with and without "Ali's first recording with Coltrane" until the rules said to state every first.
 - **The cheap reader finds few moments on a record whose literature sits in books** (2 on *Meditations*): its notes there lean on one source, Liebman's analysis.
+
+## The panel bench
+
+`bench/panels/` (trane-a93, 2026-12-17): the packs and panels of 25 tags (8 persons, 4 labels, 5 styles, 6 terms, 2 tunes), written with Astra at the plain price, read by the session. `round-1.md` holds them; `first-ranking/` keeps the three person panels of the first passage ranking.
+
+- **All 25 passed the check,** 23 at the first or second call. Every pack held 6 independent sources or more (impulse! 6, the median about 25), so the two-source gate refused none of them.
+- **Persons:** the first ranking took any passage that names the person, and three panels became lists of sidemen (Monk, Elvin Jones, Jimmy Garrison). Ranked by how often a passage names the person, with lists and discographies left out, the same three tell how the musician plays: Monk's adjacent keys and silences, Jones's displaced accents, Garrison's phrasing "rather than to walk".
+- **Labels** are thin where the literature speaks of records, not of the label: impulse! got 49 words. A short text from a thin pack is right.
+- **Tunes** were the strongest panels: who wrote it, how it is built, who first recorded it. Marco added tunes to the written panels.
+- **Two failures in round 1 were titles** in quotation marks that the facts did not hold ("Chasin' the Trane"). The check now takes the titles that the pack prints, and the facts of a tag hold every track of its records.
+- **The reader's output ceiling:** a batch of 6,000 words, and now and then one of 3,000, ran out of output in hidden reasoning. A failed batch is now read again once, in two halves.
+- **Cost per written panel,** plain price: reading and grouping about 0.05 USD (median; Monk 0.27), writing 0.054 USD (mean). About 0.10 to 0.13 USD a panel; batch halves the writing part. On 37 records the type rule adds about three written panels per new record (2.7 over the last 20 in recording order), about 0.35 USD per record. The bench spent 3.64 USD of 5, with the classes of eras and styles (0.39).

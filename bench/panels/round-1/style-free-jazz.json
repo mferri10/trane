@@ -1,0 +1,79 @@
+{
+ "tag": "style:free-jazz",
+ "verdict": "write",
+ "why": "style; 19 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Free jazz is a style of improvisation in which musicians can dispense with a set tune and chord changes. Some groups work out the harmony and rhythm together as they play. Everyone may solo at once, with no clear distinction between soloist and accompanist.\n\nWriters differ over how much free jazz abandoned. Some describe a break with familiar forms. Others hear bebop in Ornette Coleman’s early free playing.\n\nColeman’s 1961 album Free Jazz gave the movement its name. Two quartets play simultaneously on the record. The movement spread from America to Europe and beyond. Some critics heard aggression in the music and found it off-putting.",
+ "words": 105,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c18"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "ake-1998-remasculating",
+   "short": "Ake 1998",
+   "cite": "ake-1998-remasculating",
+   "url": ""
+  },
+  {
+   "id": "beta-2026-cosmic",
+   "short": "Andy Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": ""
+  },
+  {
+   "id": "bailey-2011-somethingelse",
+   "short": "Bailey 2011",
+   "cite": "bailey-2011-somethingelse",
+   "url": "https://www.allaboutjazz.com/ornette-coleman-something-else-ornette-coleman-by-c-michael-bailey"
+  },
+  {
+   "id": "ratliff-2002-essential",
+   "short": "Ben Ratliff 2002",
+   "cite": "Ben Ratliff, *The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings*, 2002",
+   "url": ""
+  },
+  {
+   "id": "szwed-1997-space",
+   "short": "John F. Szwed 1997",
+   "cite": "John F. Szwed, *Space Is the Place: The Lives and Times of Sun Ra*, *New York: Pantheon*, 1997",
+   "url": "https://monoskop.org/images/a/a2/Szwed_John_F_Space_Is_The_Place_The_Lives_And_Times_of_Sun_Ra.pdf"
+  },
+  {
+   "id": "grasse-2024-revolutionary",
+   "short": "Jonathon Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": ""
+  },
+  {
+   "id": "berliner-1994-thinking",
+   "short": "Paul F. Berliner 1994",
+   "cite": "Paul F. Berliner, *Thinking in Jazz: The Infinite Art of Improvisation*, 1994",
+   "url": ""
+  },
+  {
+   "id": "cook-2001-bluenotebook",
+   "short": "Richard Cook 2001",
+   "cite": "Richard Cook, *Blue Note Records: The Biography*, 2001",
+   "url": ""
+  },
+  {
+   "id": "babin-2021-twobasses",
+   "short": "Thomas Andrew Babin 2021",
+   "cite": "Thomas Andrew Babin, “Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)”, *University of California San Diego*, 2021",
+   "url": "https://escholarship.org/content/qt8bp8z2v0/qt8bp8z2v0_noSplash_eba3121d985ab6e580c60ba166052aca.pdf"
+  }
+ ],
+ "problems": []
+}

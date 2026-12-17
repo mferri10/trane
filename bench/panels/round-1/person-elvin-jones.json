@@ -1,0 +1,106 @@
+{
+ "tag": "person:elvin-jones",
+ "verdict": "write",
+ "why": "on 6 records; 34 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Elvin Jones was a jazz drummer. He played around Detroit before moving to New York in 1955. In 1957 he played with Sonny Rollins at the Village Vanguard.\n\nJones often accents beats where other musicians least expect them. Some soloists found it hard to improvise freely with him at fast tempos. Pat LaBarbera said, “He makes you rely on yourself.”\n\nJones joined John Coltrane’s group in 1960. Coltrane valued his ability to vary the rhythms behind him. Writers heard Jones and pianist McCoy Tyner match each other in intensity. By the time Jones left in 1966, Ted Gioia considered him one of the most influential drummers in jazz.",
+ "words": 108,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c8",
+  "c10",
+  "c11",
+  "c15",
+  "c16"
+ ],
+ "lifts": [
+  {
+   "quote": "He makes you rely on yourself.",
+   "source": "blumenthal-2000-oxford",
+   "claim": "c15"
+  }
+ ],
+ "foot": [
+  {
+   "id": "chase-2019-freejazz",
+   "short": "Allan Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf"
+  },
+  {
+   "id": "shipton-2010-smithsonian",
+   "short": "Alyn Shipton 2010",
+   "cite": "Alyn Shipton, *Jazz: The Smithsonian Anthology*, 2010",
+   "url": "https://folkways-media.si.edu/docs/folkways/artwork/SFW40820.pdf"
+  },
+  {
+   "id": "kahn-2006-impulse",
+   "short": "Ashley Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": ""
+  },
+  {
+   "id": "ratliff-2007-coltrane",
+   "short": "Ben Ratliff 2007",
+   "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+   "url": ""
+  },
+  {
+   "id": "coss-1961-favoritethings",
+   "short": "Bill Coss 1961",
+   "cite": "Bill Coss, *My Favorite Things (liner notes, closing paragraph)*, *Atlantic 1361; fan transcription on Instagram (franz__stella, 1 Nov 2024)*, 1961",
+   "url": "https://www.instagram.com/p/DB1rJObAlV6/"
+  },
+  {
+   "id": "blumenthal-2000-oxford",
+   "short": "Bob Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": ""
+  },
+  {
+   "id": "litweiler-1984-freedom",
+   "short": "John Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": ""
+  },
+  {
+   "id": "mcknight-2023-elvin",
+   "short": "Markiquis Jabbar McKnight 2023",
+   "cite": "Markiquis Jabbar McKnight, “Elvin Jones: The Evolution of Modern Jazz Drumming”, *DMA thesis, University of Illinois Urbana-Champaign*, 2023",
+   "url": "https://www.ideals.illinois.edu/items/126522/bitstreams/413623/data.pdf"
+  },
+  {
+   "id": "harrison-1978-modern",
+   "short": "Max Harrison 1978",
+   "cite": "Max Harrison, *Modern Jazz: The Essential Records 1945–70*, 1978",
+   "url": ""
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "gioia-2011-history",
+   "short": "Ted Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": ""
+  },
+  {
+   "id": "owens-1995-bebop",
+   "short": "Thomas Owens 1995",
+   "cite": "Thomas Owens, *Bebop: The Music and Its Players*, 1995",
+   "url": "https://docdrop.org/download_annotation_doc/Owens---1995---Bebop-The-Music-and-its-Players-koi0y.pdf"
+  }
+ ],
+ "problems": []
+}

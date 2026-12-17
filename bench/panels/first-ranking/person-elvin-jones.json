@@ -1,0 +1,102 @@
+{
+ "tag": "person:elvin-jones",
+ "verdict": "write",
+ "why": "on 6 records; 21 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": false,
+ "attempts": 2,
+ "first_problems": [
+  {
+   "kind": "quote",
+   "what": "not verbatim in a quote of the pack: “Softly As in a Morning Sunrise,”",
+   "where": "On the Coltrane quartet’s version of “Softly As in a Morning Sunrise,” Jones plays with brushes."
+  },
+  {
+   "kind": "quote",
+   "what": "not verbatim in a quote of the pack: “Alabama,”",
+   "where": "On “Alabama,” J."
+  }
+ ],
+ "text": "Elvin Jones was the drummer in John Coltrane’s quartet with McCoy Tyner on piano and Jimmy Garrison on bass. Jones joined Coltrane’s group while it was on tour in Denver. On the 1960 recording of “My Favorite Things,” Tyner was at the piano and Steve Davis played bass.\n\nIn 1958 Jones played drums on Steve Lacy’s Reflections, an album of tunes by Thelonious Monk. The group recorded it at Van Gelder Studio in Hackensack, New Jersey.\n\nJones plays with brushes on the Coltrane quartet’s version of “Softly As in a Morning Sunrise”. J. F. Grandchamps heard anger in Jones’s drumming on “Alabama”.",
+ "words": 102,
+ "used": [
+  "c1",
+  "c3",
+  "c4",
+  "c10",
+  "c12",
+  "c14",
+  "c24"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "baraka-1963-coltrane",
+   "short": "Amiri Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": ""
+  },
+  {
+   "id": "citizenjazz-2004-reflections",
+   "short": "Bob Hatteau 2004",
+   "cite": "Bob Hatteau, “Reflections - Steve Lacy Plays Thelonious Monk”, *Citizen Jazz*, 2004",
+   "url": "https://www.citizenjazz.com/Reflections-Steve-Lacy-Plays.html"
+  },
+  {
+   "id": "discogs-1959-reflections",
+   "short": "Discogs 1959",
+   "cite": "Discogs, “Steve Lacy – Reflections (New Jazz 8206, 1959)”, *Discogs*, 1959",
+   "url": "https://www.discogs.com/release/2880692-Steve-Lacy-Reflections"
+  },
+  {
+   "id": "berkman-2010-monument",
+   "short": "Franya J. Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html"
+  },
+  {
+   "id": "grandchamps-nd-civilrights",
+   "short": "J. F. Grandchamps n.d.",
+   "cite": "J. F. Grandchamps, “Jazz and Civil Rights (Mellon paper)”, *Hunter College*",
+   "url": "https://s29068.pcdn.co/wp-content/uploads/grandchamps-mellon-final.pdf"
+  },
+  {
+   "id": "encyclopedia-nd-coltrane",
+   "short": "Lewis Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr"
+  },
+  {
+   "id": "analogplanet-2022-vanguard",
+   "short": "Michael Fremer 2022",
+   "cite": "Michael Fremer, “Coltrane \"Live\" At The Village Vanguard Lives Again!”, *AnalogPlanet*, 2022",
+   "url": "https://www.analogplanet.com/content/coltrane-live-village-vanguard-lives-again"
+  },
+  {
+   "id": "dgmono-2017-reflections",
+   "short": "Richard Capeless 2017",
+   "cite": "Richard Capeless, “Vinyl Spotlight: Reflections: Steve Lacy Plays Thelonious Monk (New Jazz 8206)”, *Deep Groove Mono*, 2017",
+   "url": "https://dgmono.com/2017/03/28/vinyl-spotlight-reflections-steve-lacy-plays-thelonious-monk-new-jazz-8206/"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "fitterling-1997-monk",
+   "short": "Thomas Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": ""
+  }
+ ],
+ "problems": [
+  {
+   "kind": "quote",
+   "what": "not verbatim in a quote of the pack: “Softly As in a Morning Sunrise”",
+   "where": "Jones plays with brushes on the Coltrane quartet’s version of “Softly As in a Morning Sunrise”."
+  }
+ ]
+}

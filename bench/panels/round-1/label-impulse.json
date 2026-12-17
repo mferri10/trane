@@ -1,0 +1,32 @@
+{
+ "tag": "label:impulse",
+ "verdict": "write",
+ "why": "label; 6 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "impulse! was a jazz label whose roster John Coltrane led. Sonny Rollins, Charles Mingus, Duke Ellington and Keith Jarrett also recorded for the label.\n\nBob Simpson often recorded Bob Thiele’s impulse! sessions when Van Gelder was absent. These included sessions with Mingus, Archie Shepp, Albert Ayler and Oliver Nelson.",
+ "words": 49,
+ "used": [
+  "c14",
+  "c1"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "kahn-2006-impulse",
+   "short": "Ashley Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": ""
+  },
+  {
+   "id": "londonjazzcollector-2022-karma",
+   "short": "Pharoah Sanders: Karma (1969) Impulse 2022",
+   "cite": "“Pharoah Sanders: Karma (1969) Impulse”, *LondonJazzCollector*, 2022",
+   "url": "https://londonjazzcollector.wordpress.com/2022/11/25/pharoah-sanders-karma-1969-impulse/"
+  }
+ ],
+ "problems": []
+}

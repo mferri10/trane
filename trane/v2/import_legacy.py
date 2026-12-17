@@ -7,13 +7,15 @@ there, and fills the store with:
 - the MusicBrainz ids: release group, release, recordings, works, artists, labels, places;
 - the sources of `content/sources.yaml` with their stance, and the excerpts of `content/literature/` as quotes;
 - tags: persons and labels and places (MusicBrainz credits, else the legacy personnel and recording lines), the
-  138 concepts as term tags, the eras as era tags, and the works as tune tags;
+  concepts as term tags (two of them as style tags: `LEGACY_STYLES`), the eras as era tags with no record, and the
+  works as tune tags. The label is the label of the first release of the record (`mb.first_label`);
 - who wrote each work (`work_credits`): the composer, writer and lyricist relations of the works of the release,
   each a person tag with its MusicBrainz artist id;
 - the hand-made work links of `content/works-manual.yaml` (`trane.v2.works_manual`), for tracks that MusicBrainz
   links to no work;
 - taggings, each with its origin: a stored quote (`quote:<id>`), a MusicBrainz credit (`mb:release/<id>`,
-  `mb:recording/<id>`) or a legacy discography line (`legacy:records/<id>/personnel/<n>`, `…/year`, `…/recorded`).
+  `mb:recording/<id>`) or a legacy discography line (`legacy:records/<id>/personnel/<n>`, `…/recorded`).
+  Eras and styles go onto records by `trane.v2.tags`, from quotes only.
 
 Legacy notes, sections, form spans, pairings and threads stay in legacy. A legacy note is never an origin.
 
@@ -37,6 +39,10 @@ from trane.v2 import works_manual
 
 AUDIO_EXT = {".mp3", ".flac", ".m4a", ".mp4", ".ogg", ".opus", ".wav", ".aiff"}
 EXTRA_LITERATURE = ("intro", "eras")
+# Legacy concepts that name a style, not a term (trane-a93). They keep their texts, aliases and clips as style tags.
+# The concepts of the excerpts do not tag a record with them: a style stands on a record only where a quote names the
+# record so (`trane.v2.tags`).
+LEGACY_STYLES = {"modal": "style:modal-jazz", "stride": "style:stride"}
 
 
 class Offline(Exception):
@@ -110,8 +116,9 @@ class Import:
         self.conn = conn
         self.offline = offline
         self.log = log
-        self.report = {"unresolved": [], "merged": [], "missing_quotes": [], "unknown_concepts": []}
+        self.report = {"unresolved": [], "merged": [], "missing_quotes": [], "unknown_concepts": [], "style_concepts": []}
         self.person_by_mbid: dict = {}
+        self.first_label: dict = {}
 
     # ---- helpers
 
@@ -198,10 +205,12 @@ class Import:
         if not shelf:
             self.report["unresolved"].append(f"{rid}: no audio on the shelf at {album.get('dir')}")
         rg_id, rel, note = self.resolve_release(r, album, shelf)
-        label = ""
+        label, first = "", None
         if rel:
+            first = self.mb(mb.first_label, rg_id) if rg_id else None
             infos = rel.get("label-info") or []
-            label = next((i["label"]["name"] for i in infos if i.get("label")), "")
+            label = first[0]["name"] if first else next((i["label"]["name"] for i in infos if i.get("label")), "")
+        self.first_label[rid] = first
         self.conn.execute(
             """INSERT INTO records (id, title, artist, year, recorded, recorded_on, label, folder, mb_release_group, mb_release,
                mb_note, came_from) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'legacy')""",
@@ -250,6 +259,9 @@ class Import:
             qid = f"{rid}:{e['id']}"
             self.quote(qid, e, rid, track)
             for c in e.get("concepts") or []:
+                if c in LEGACY_STYLES:
+                    self.report["style_concepts"].append(f"{qid}: {c} (left to the style rule of trane.v2.tags)")
+                    continue
                 tagid = f"term:{c}"
                 if not self.conn.execute("SELECT 1 FROM tags WHERE id = ?", (tagid,)).fetchone():
                     self.report["unknown_concepts"].append(f"{qid}: {c}")
@@ -365,16 +377,25 @@ class Import:
             self.tagging(tag, rid, "discography", ref)
 
     def places_and_labels(self, rid: str, album: dict, rel: dict | None) -> None:
+        """The label of the first release of the group (`mb.first_label`), not of the reissue on the shelf: a matched
+        release of "Brilliant Corners" is an Original Jazz Classics CD, its first release a Riverside LP. With no first
+        release in reach, the labels of the matched release."""
         if not rel:
             return
+        first = self.first_label.get(rid)
+        rg = self.conn.execute("SELECT mb_release_group FROM records WHERE id = ?", (rid,)).fetchone()[0]
+        if first and rg:
+            # The fact is the group: its first release is no release of the store.
+            labels, ref = [first[0]], f"mb:release-group/{rg}"
+        else:
+            labels, ref = [i.get("label") or {} for i in rel.get("label-info") or []], f"mb:release/{rel['id']}"
         seen = set()
-        for info in rel.get("label-info") or []:
-            lab = info.get("label") or {}
+        for lab in labels:
             if lab.get("id") and lab["id"] not in seen:
                 seen.add(lab["id"])
                 row = self.conn.execute("SELECT id FROM tags WHERE type = 'label' AND mbid = ?", (lab["id"],)).fetchone()
                 tid = row["id"] if row else self.tag(f"label:{slug(lab.get('name', ''))}", "label", lab.get("name", ""), mbid=lab["id"])
-                self.tagging(tid, rid, "discography", f"mb:release/{rel['id']}")
+                self.tagging(tid, rid, "discography", ref)
         for t in mb.tracks_of(rel):
             for p in t["recording"].get("relations", []):
                 place = p.get("place") or {}
@@ -394,7 +415,8 @@ class Import:
                         "track": f"{self.album_record.get(clip['album'], clip['album'])}/{clip['track']}",
                         "start": clip.get("start"), "end": clip.get("end"), "label": clip.get("label", "")}
             extra = {k: c[k] for k in ("tier", "listen", "later") if c.get(k)}
-            self.tag(f"term:{c['id']}", "term", c.get("name", c["id"]), short=(c.get("short") or "").strip(),
+            tid = LEGACY_STYLES.get(c["id"], f"term:{c['id']}")
+            self.tag(tid, tid.split(":")[0], c.get("name", c["id"]), short=(c.get("short") or "").strip(),
                      body=(c.get("body") or "").strip(), aliases=store.dumps(c.get("aliases") or []),
                      clip=store.dumps(clip) if clip else None, extra=store.dumps(extra))
 
@@ -409,10 +431,8 @@ class Import:
             tid = self.tag(f"era:{e['id']}", "era", e["title"], short=(e.get("short") or "").strip(), body=(e.get("body") or "").strip(),
                            span_from=e.get("from"), span_to=e.get("to"), sources=store.dumps(era_quotes.get(e["id"], [])),
                            extra=store.dumps({k: e[k] for k in ("places", "people", "sources") if e.get(k)}))
-            for r in records:
-                y = r.get("year")
-                if y is not None and e["from"] <= y and (e.get("to") is None or y <= e["to"]):
-                    self.tagging(tid, r["id"], "discography", f"legacy:records/{r['id']}/year")
+            # No tagging by the recording year (trane-a93): an era stands on a record only where a stored quote names
+            # the record so (`trane.v2.tags`).
         for e in content.load_yaml("literature/intro.yaml", []) or []:
             self.quote(f"intro:{e['id']}", e, None, None)
 
@@ -445,6 +465,11 @@ class Import:
             self.conn.execute("DELETE FROM work_credits")   # every row comes from the import: it writes them again
             self.conn.execute("DELETE FROM tags WHERE id NOT IN (SELECT tag FROM taggings) AND id NOT IN (SELECT tag FROM credits) "
                               "AND type IN ('person', 'label', 'place', 'tune')")
+            # A concept that became a style (LEGACY_STYLES) leaves its old term tag behind in an older store.
+            old = [f"term:{c}" for c in LEGACY_STYLES]
+            marks = ", ".join("?" for _ in old)
+            self.conn.execute(f"DELETE FROM taggings WHERE tag IN ({marks})", old)
+            self.conn.execute(f"DELETE FROM tags WHERE id IN ({marks}) AND id NOT IN (SELECT tag FROM texts WHERE tag IS NOT NULL)", old)
 
 
 def main(argv=None) -> None:

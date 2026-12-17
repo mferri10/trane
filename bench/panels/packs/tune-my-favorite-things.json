@@ -1,0 +1,1354 @@
+{
+ "version": "pack-1",
+ "record": "tune:my-favorite-things",
+ "tag": "tune:my-favorite-things",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T16:01:17+00:00",
+ "facts": {
+  "id": "tune:my-favorite-things",
+  "type": "tune",
+  "name": "My Favorite Things",
+  "aliases": [],
+  "mbid": "edf0bfbc-c9e4-3b7d-9765-e8b86d9febbc",
+  "span": null,
+  "records": [
+   {
+    "id": "my-favorite-things",
+    "title": "My Favorite Things",
+    "artist": "John Coltrane",
+    "year": 1960,
+    "tracks": [
+     "My Favorite Things"
+    ],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [
+   {
+    "name": "Oscar Hammerstein II",
+    "role": "lyricist"
+   },
+   {
+    "name": "Richard Rodgers",
+    "role": "composer"
+   }
+  ],
+  "title": "My Favorite Things",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "my-favorite-things",
+    "title": "My Favorite Things",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things/My Favorite Things",
+    "title": "My Favorite Things",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Oscar Hammerstein II",
+    "roles": [
+     "lyricist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Richard Rodgers",
+    "roles": [
+     "composer"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "allan-2020-coltrane": {
+   "short": "Allan 2020",
+   "cite": "Jennifer Lucy Allan, “Alice Coltrane: where to start in her back catalogue”, *The Guardian*, 2020",
+   "url": "https://www.theguardian.com/music/2020/mar/26/alice-coltrane-jazz-spiritual-back-catalogue",
+   "author": "Jennifer Lucy Allan",
+   "title": "Alice Coltrane: where to start in her back catalogue",
+   "venue": "The Guardian",
+   "year": 2020,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:jennifer lucy allan"
+  },
+  "baraka-1963-coltrane": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": "",
+   "author": "Amiri Baraka",
+   "title": "A Jazz Great: John Coltrane",
+   "venue": "Metronome (1963); reprinted in Black Music (1967)",
+   "year": 1963,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "berkman-2010-monument": {
+   "short": "Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html",
+   "author": "Franya J. Berkman",
+   "title": "Monument Eternal: The Music of Alice Coltrane",
+   "venue": "Wesleyan University Press",
+   "year": 2010,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:franya j. berkman"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "broomer-1967-free": {
+   "short": "Broomer 1967",
+   "cite": "Stu Broomer, “Albert Ayler on Record: Free Spiritual Music, Part 1”, *Coda*, 1967",
+   "url": "http://www.ayler.co.uk/html/article2.html",
+   "author": "Stu Broomer",
+   "title": "Albert Ayler on Record: Free Spiritual Music, Part 1",
+   "venue": "Coda",
+   "year": 1967,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:stu broomer"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "dayan-2026-playmonk": {
+   "short": "Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/",
+   "author": "Levi Dayan",
+   "title": "أحمد [Ahmed]: Play Monk",
+   "venue": "Pitchfork",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:levi dayan"
+  },
+  "demichael-1962-answer": {
+   "short": "DeMicheal 1962",
+   "cite": "Don DeMicheal, “John Coltrane and Eric Dolphy Answer the Jazz Critics”, *DownBeat (12 April 1962), reprinted at downbeat.com*, 1962",
+   "url": "https://downbeat.com/microsites/prestige/dolphy-interview.html",
+   "author": "Don DeMicheal",
+   "title": "John Coltrane and Eric Dolphy Answer the Jazz Critics",
+   "venue": "DownBeat (12 April 1962), reprinted at downbeat.com",
+   "year": 1962,
+   "kind": "article",
+   "stance": "musician",
+   "family": "author:don demicheal"
+  },
+  "demsey-1991-thirds": {
+   "short": "Demsey 1991",
+   "cite": "David Demsey, “Chromatic Third Relations in the Music of John Coltrane”, *Annual Review of Jazz Studies 5 (academia.edu page)*, 1991",
+   "url": "https://www.academia.edu/5766646/Demsey_Chromatic_Third_Relations_1_CHROMATIC_THIRD_RELATIONS_IN_THE_MUSIC_OF_JOHN_COLTRANE",
+   "author": "David Demsey",
+   "title": "Chromatic Third Relations in the Music of John Coltrane",
+   "venue": "Annual Review of Jazz Studies 5 (academia.edu page)",
+   "year": 1991,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:david demsey"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "encyclopedia-nd-coltrane": {
+   "short": "Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr",
+   "author": "Lewis Porter",
+   "title": "Coltrane, John (William Jr.)",
+   "venue": "Encyclopedia.com (Baker's/Contemporary Musicians entry)",
+   "year": null,
+   "kind": "web",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "jazzdisco-nd-coltrane": {
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “John Coltrane Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/john-coltrane/discography/",
+   "author": "jazzdisco.org",
+   "title": "John Coltrane Discography",
+   "venue": "Jazz Discography Project",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzdisco.org"
+  },
+  "jazzdisco-nd-dolphy": {
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “Eric Dolphy Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/eric-dolphy/discography/",
+   "author": "jazzdisco.org",
+   "title": "Eric Dolphy Discography",
+   "venue": "Jazz Discography Project",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzdisco.org"
+  },
+  "jazztimes-2011-chasin": {
+   "short": "Chinen 2011",
+   "cite": "Nate Chinen, “Still Searching, Still Chasin’: John Coltrane’s Village Vanguard Recordings”, *JazzTimes*, 2011",
+   "url": "https://jazztimes.com/features/columns/still-searching-still-chasin-john-coltranes-village-vanguard-recordings/",
+   "author": "Nate Chinen",
+   "title": "Still Searching, Still Chasin’: John Coltrane’s Village Vanguard Recordings",
+   "venue": "JazzTimes",
+   "year": 2011,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:nate chinen"
+  },
+  "jost-1974-freejazz": {
+   "short": "Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": "",
+   "author": "Ekkehard Jost",
+   "title": "Free Jazz",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:ekkehard jost"
+  },
+  "kahn-2000-kind": {
+   "short": "kahn-2000-kind",
+   "cite": "kahn-2000-kind",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:kahn-2000-kind"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "nisenson-2000-opensky": {
+   "short": "Nisenson 2000",
+   "cite": "Eric Nisenson, *Open Sky: Sonny Rollins and His World of Improvisation*, 2000",
+   "url": "",
+   "author": "Eric Nisenson",
+   "title": "Open Sky: Sonny Rollins and His World of Improvisation",
+   "venue": "",
+   "year": 2000,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:eric nisenson"
+  },
+  "note-nd-giantsteps": {
+   "short": "note-nd-giantsteps",
+   "cite": "note-nd-giantsteps",
+   "url": "https://note.com/royal_tiger4882/n/n705a3360d068?hl=en",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:note-nd-giantsteps"
+  },
+  "owens-1995-bebop": {
+   "short": "Owens 1995",
+   "cite": "Thomas Owens, *Bebop: The Music and Its Players*, 1995",
+   "url": "https://docdrop.org/download_annotation_doc/Owens---1995---Bebop-The-Music-and-its-Players-koi0y.pdf",
+   "author": "Thomas Owens",
+   "title": "Bebop: The Music and Its Players",
+   "venue": "",
+   "year": 1995,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:thomas owens"
+  },
+  "porter-1998-coltrane": {
+   "short": "Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": "",
+   "author": "Lewis Porter",
+   "title": "John Coltrane: His Life and Music",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "ratliff-2007-coltrane": {
+   "short": "Ratliff 2007",
+   "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "Coltrane: The Story of a Sound",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "rush-2012-shape": {
+   "short": "Rush 2012",
+   "cite": "Stephen Rush, “\"Shape of Jazz to Come\"--Ornette Coleman (1959)”, *Library of Congress, National Recording Registry essay*, 2012",
+   "url": "https://www.loc.gov/static/programs/national-recording-preservation-board/documents/ShapeOfJazzToCome.pdf",
+   "author": "Stephen Rush",
+   "title": "\"Shape of Jazz to Come\"--Ornette Coleman (1959)",
+   "venue": "Library of Congress, National Recording Registry essay",
+   "year": 2012,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:stephen rush"
+  },
+  "saul-1999-giantsteps": {
+   "short": "Saul 1999",
+   "cite": "Scott Saul, “Giant Steps (review of Lewis Porter, John Coltrane: His Life and Music, and The John Coltrane Companion)”, *Boston Review*, 1999",
+   "url": "https://www.bostonreview.net/articles/scott-saul-review-books-coltrane/",
+   "author": "Scott Saul",
+   "title": "Giant Steps (review of Lewis Porter, John Coltrane: His Life and Music, and The John Coltrane Companion)",
+   "venue": "Boston Review",
+   "year": 1999,
+   "kind": "review",
+   "stance": "social",
+   "family": "author:scott saul"
+  }
+ },
+ "claims": [
+  {
+   "text": "My Favorite Things was a commercial success for Coltrane.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 5,
+   "sources": [
+    "jazztimes-2011-chasin",
+    "levy-2022-colossus",
+    "nisenson-2000-opensky",
+    "ratliff-2007-coltrane",
+    "saul-1999-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "jazztimes-2011-chasin",
+     "quote": "Just one year after leaving his secure perch in the Miles Davis Quintet, he had his own unimpeachable band and a successful record in “My Favorite Things.”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:nate chinen"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "at least as many as Coltrane’s My Favorite Things had sold in its first year.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    },
+    {
+     "source": "nisenson-2000-opensky",
+     "quote": "It caused a sensation and made Coltrane a jazz superstar.",
+     "pages": "pp. 168–169",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:eric nisenson"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "after his radio hit, “My Favorite Things.”",
+     "pages": "pp. 14–15",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "saul-1999-giantsteps",
+     "quote": "The album went gold.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [
+    "Coltrane's My Favorite Things had sold in its first year.",
+    "Coltrane's version of My Favorite Things caused a sensation and made him a jazz superstar.",
+    "John Coltrane had a successful record in My Favorite Things one year after leaving the Miles Davis Quintet.",
+    "My Favorite Things was a radio hit for Coltrane.",
+    "The album My Favorite Things went gold."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Coltrane played My Favorite Things on soprano saxophone.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "demsey-1991-thirds",
+    "devito-2013-reference",
+    "note-nd-giantsteps",
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "demsey-1991-thirds",
+     "quote": "like his more well-known adaptation of \" My Favorite Things \" (1961), features Coltrane on soprano saxophone (an instrument that he championed) in a fast jazz waltz.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david demsey"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "culminating in “My Favorite Things,” on which Coltrane played the soprano instead of the tenor saxophone.",
+     "pages": "pp. 213–214",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "note-nd-giantsteps",
+     "quote": "“My Favorite Things” (1961) — A Masterpiece Performance on Soprano Saxophone",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:note-nd-giantsteps"
+    },
+    {
+     "source": "owens-1995-bebop",
+     "quote": "which he played on soprano saxophone, his second instrument during the 1960s.",
+     "pages": "pp. 114–115",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [
+    "Coltrane played My Favorite Things on soprano saxophone, his second instrument during the 1960s.",
+    "Coltrane's more well-known adaptation of 'My Favorite Things' (1961) features him on soprano saxophone in a fast jazz waltz.",
+    "On 'My Favorite Things,' Coltrane played soprano instead of tenor saxophone.",
+    "The author calls My Favorite Things (1961) a masterpiece performance on soprano saxophone."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "My Favorite Things is a waltz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "kahn-2006-impulse",
+    "litweiler-1984-freedom",
+    "saul-1999-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "His version of “My Favorite Things,” a waltz number from the musical The Sound of Music",
+     "pages": "pp. 60–61",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "This solo is “My Favorite Things,” a Broadway waltz whose changes Coltrane and pianist Tyner abandon as they play.",
+     "pages": "pp. 95–96",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "saul-1999-giantsteps",
+     "quote": "had a bouncy lilt that came from its waltz-time",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [
+    "My Favorite Things had a bouncy lilt that came from its waltz-time.",
+    "My Favorite Things is a Broadway waltz.",
+    "My Favorite Things is a waltz number from the musical The Sound of Music."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "My Favorite Things reintroduced the soprano saxophone to jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "encyclopedia-nd-coltrane",
+    "kahn-2006-impulse",
+    "saul-1999-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "his recording of “My Favorite Things” that October re-established the soprano, rarely used in modern jazz, as a favored jazz instrument.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "proved a radio and retail sensation and reintroduced the reedy sound of the soprano saxophone to the world.",
+     "pages": "pp. 60–61",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "saul-1999-giantsteps",
+     "quote": "My Favorite Things (1960), which reintroduced the soprano sax to jazz",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [
+    "Coltrane's recording of 'My Favorite Things' that October re-established the soprano, rarely used in modern jazz, as a favored jazz instrument.",
+    "Coltrane's version of My Favorite Things proved a radio and retail sensation and reintroduced the reedy sound of the soprano saxophone to the world.",
+    "My Favorite Things reintroduced the soprano sax to jazz."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "My Favorite Things uses modal vamping and drone-like accompaniment built on two prolonged chords.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "dayan-2026-playmonk",
+    "kahn-2000-kind",
+    "rush-2012-shape"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "the modal vamping Coltrane and his quartet pioneered on “My Favorite Things”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "kahn-2000-kind",
+     "quote": "“This piece is built, during several measures, on two chords, but we have prolonged the two chords for the whole piece.”",
+     "pages": "pp. 185–186",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:kahn-2000-kind"
+    },
+    {
+     "source": "rush-2012-shape",
+     "quote": "drone-like accompaniment used just a bit later in time by John Coltrane on “My Favorite Things.”",
+     "pages": "pp. 1–2",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:stephen rush"
+    }
+   ],
+   "said_as": [
+    "Coltrane and his quartet pioneered modal vamping on 'My Favorite Things'.",
+    "Coltrane said My Favorite Things is built, during several measures, on two chords, but they prolonged the two chords for the whole piece.",
+    "John Coltrane used drone-like accompaniment on My Favorite Things."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "My Favorite Things was recorded by John Coltrane with McCoy Tyner, Steve Davis, and Elvin Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "baraka-1963-coltrane",
+    "jazzdisco-nd-coltrane",
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "My Favorite Things (Atlantic 1361). Coltrane, soprano and tenor sax; McCoy Tyner, piano; Steve Davis, bass; Elvin Jones, drums.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    },
+    {
+     "source": "jazzdisco-nd-coltrane",
+     "quote": "John Coltrane Quartet John Coltrane, soprano, tenor sax; McCoy Tyner, piano; Steve Davis, bass; Elvin Jones, drums. Atlantic Studios, NYC, October 21, 1960 5118Village BluesAtlantic LP 1354 -Village Blues (alternate take)Rhino R2 71984 5119EquinoxAtlantic rejected 5120My Favorite Things",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "In October 1960 he recorded My Favorite Things, with musicians who were to become pillars of the Coltrane Quartet for",
+     "pages": "pp. 27–29",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [
+    "John Coltrane recorded My Favorite Things in October 1960 with musicians who would become pillars of the Coltrane Quartet.",
+    "My Favorite Things was recorded by the John Coltrane Quartet, with John Coltrane on soprano and tenor sax, McCoy Tyner on piano, Steve Davis on bass, and Elvin Jones on drums, at Atlantic Studios, NYC, on October 21, 1960.",
+    "The album My Favorite Things (Atlantic 1361) lists John Coltrane on soprano and tenor sax, McCoy Tyner on piano, Steve Davis on bass, and Elvin Jones on drums."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "My Favorite Things was recorded in 1960.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "deveaux-2009-jazz",
+    "litweiler-1984-freedom",
+    "saul-1999-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "“My Favorite Things” was recorded at the first of four sessions which occurred over six October days",
+     "pages": "pp. 95–96",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "1960 ■ Davis and Evans record Sketches of Spain. ■ Coltrane records “My Favorite Things.”",
+     "pages": "pp. 298–299",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "saul-1999-giantsteps",
+     "quote": "My Favorite Things (1960)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [
+    "Coltrane recorded 'My Favorite Things' in 1960.",
+    "My Favorite Things is dated 1960.",
+    "My Favorite Things was recorded at the first of four sessions over six October days."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Coltrane and Tyner improvise on scales and abandon the changes on My Favorite Things.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "beta-2026-cosmic",
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Davis and Jones played the rhythm as a waltz, while Tyner toggled between E minor and E major, never fully resolving to the original’s G major.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "Instead, they improvise on the minor scale that con- cludes the theme and the major scale of a bridge interlude.",
+     "pages": "pp. 95–96",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "whose changes Coltrane and pianist Tyner abandon as they play",
+     "pages": "pp. 95–96",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [
+    "Coltrane and Tyner improvise on the minor scale that concludes the theme and the major scale of a bridge interlude.",
+    "Coltrane and pianist Tyner abandon the changes of My Favorite Things as they play.",
+    "On 'My Favorite Things,' Davis and Jones played the rhythm as a waltz, while Tyner toggled between E minor and E major, never fully resolving to the original's G major."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Coltrane worked passages of My Favorite Things into his solos.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "koloda-2022-holyghost",
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "Coltrane inserted it amid a squalling solo, played with more than a few deep knee-bends, and the shock of recognition elicited an explosion of approval.",
+     "pages": "",
+     "speaker": "Gary Giddins",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "In later years Coltrane often worked such passages into his solos—as on “My Favorite Things’—and in fact his ease at jumping across registers, requiring the opening and closing of the octave key, is remarkable.",
+     "pages": "pp. 101–102",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "According to Gary Giddins, Coltrane inserted a snatch of My Favorite Things amid a squalling solo, played with more than a few deep knee-bends, and the shock of recognition elicited an explosion of approval.",
+    "Coltrane often worked such passages into his solos, as on My Favorite Things."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Coltrane's My Favorite Things is a subversion of the familiar material.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "broomer-1967-free",
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "broomer-1967-free",
+     "quote": "And yet what he played was not exactly the same.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:stu broomer"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "as significant a subversion of familiar and homely material as Coltrane’s ‘My Favorite Things’.",
+     "pages": "p. 69",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [
+    "Coltrane's 'My Favorite Things' is a subversion of familiar and homely material.",
+    "What Coltrane played on 'My Favorite Things' was not exactly the same."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Coltrane's group played My Favorite Things at length.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "demichael-1962-answer",
+    "encyclopedia-nd-coltrane"
+   ],
+   "support": [
+    {
+     "source": "demichael-1962-answer",
+     "quote": "One of the tunes that Coltrane’s group plays at length is “My Favorite Things,”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "demichael-1962-answer",
+     "quote": "a song, as played by the group, that can exert an intriguingly hypnotic effect, though sometimes it seems too long.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "essentially, he took one chorus of the song and extending it",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "As played by Coltrane's group, 'My Favorite Things' can exert an intriguingly hypnotic effect, though sometimes it seems too long.",
+    "Coltrane's arranging concept on 'My Favorite Things' took one chorus of the song and extended it.",
+    "Coltrane's group plays 'My Favorite Things' at length."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "My Favorite Things was written by Richard Rodgers and Oscar Hammerstein II.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "beta-2026-cosmic",
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "The American musical tandem of composer Richard Rodgers and lyricist Oscar Hammerstein II had a new hit show on Broadway, The Sound of Music, and one number, titled “My Favorite Things,” had piqued Coltrane’s interest.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "Except for a snatch of ‘My Favorite Things,’ melodies were not apparent, though the Rodgers and Hammerstein echo was itself momentous.",
+     "pages": "",
+     "speaker": "Gary Giddins",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [
+    "Gary Giddins identifies My Favorite Things as a Rodgers and Hammerstein tune.",
+    "Richard Rodgers and Oscar Hammerstein II wrote 'My Favorite Things' for the Broadway show The Sound of Music."
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "Alice Coltrane chose to overdub her own playing on John Coltrane's signature recording of 'My Favorite Things,' which angered many in the jazz establishment.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "berkman-2010-monument"
+   ],
+   "support": [
+    {
+     "source": "berkman-2010-monument",
+     "quote": "her choice to overdub her own playing on his signature recording of “My Favorite Things” angered many in the jazz establishment.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:franya j. berkman"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Coltrane and Tyner explored beneath the surface of My Favorite Things.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "With Tyner, they dug beneath its cheerful chord changes to find something deeper.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "But in its E minor opening Coltrane heard something worth exploring at length.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [
+    "Coltrane and Tyner dug beneath the cheerful chord changes of 'My Favorite Things' to find something deeper.",
+    "Coltrane heard something worth exploring at length in the E minor opening of 'My Favorite Things'."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "Coltrane and drummer Elvin Jones stretched bebop to the breaking point in concert recordings of My Favorite Things.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "owens-1995-bebop",
+     "quote": "He and the brilliant, powerful drummer Elvin Jones stretched bebop to the breaking point in concert recordings of My Favorite Things,*1",
+     "pages": "pp. 114–115",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Miles Davis commented in 1988 that only Coltrane could do that and make it work, referring to the tune's modal section.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kahn-2000-kind"
+   ],
+   "support": [
+    {
+     "source": "kahn-2000-kind",
+     "quote": "“Only he could do that and make it work,” commented Miles in 1988, referring to the tune’s modal section.",
+     "pages": "pp. 185–186",
+     "speaker": "Miles Davis",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:kahn-2000-kind"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "My Favorite Things was John Coltrane's swan song on Atlantic.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazztimes-2011-chasin"
+   ],
+   "support": [
+    {
+     "source": "jazztimes-2011-chasin",
+     "quote": "But that had been his swan song on Atlantic; he was at Impulse! now",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nate chinen"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "My Favorite Things was performed in November 1961.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-dolphy"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-dolphy",
+     "quote": "Concertgebouw, Amsterdam, Holland, November 19, 1961 Blue Trainrejected Ev'ry Time We Say Goodbye- Impressions- Naima- My Favorite Things-",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-dolphy",
+     "quote": "Falkoner Centret, Copenhagen, Denmark, November 20, 1961 DelilahMagnetic (Luxembourgian) MRCD 116 Everytime We Say Goodbye- Impressions- Naima- My Favorite Things (Included two false starts)-",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-dolphy",
+     "quote": "Konserthuset, Goteborg, Sweden, November 21, 1961 My Favorite Thingsrejected unknown titles-",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-dolphy",
+     "quote": "Kulttuuritalo, Helsinki, Finland, November 22, 1961 Blue TrainOlkMen Records (Tibetan) OMR-092 I Want To Talk About You- Impressions- My Favorite Things-",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-dolphy",
+     "quote": "Kurhaus, Scheveningen, The Hague, Holland, November 19, 1961 So Whatrejected I Want To Talk About You- Blue Train- My Favorite Things-",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-dolphy",
+     "quote": "L'Olympia, Paris, France, 2nd concert, November 18, 1961 Blue TrainMagnetic (Luxembourgian) MRCD 114/15 I Want To Talk About You- My Favorite Things",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    }
+   ],
+   "said_as": [
+    "My Favorite Things was performed at Concertgebouw, Amsterdam, Holland, on November 19, 1961.",
+    "My Favorite Things was performed at Falkoner Centret, Copenhagen, Denmark, on November 20, 1961, and the recording included two false starts.",
+    "My Favorite Things was performed at Konserthuset, Goteborg, Sweden, on November 21, 1961, and was rejected.",
+    "My Favorite Things was performed at Kulttuuritalo, Helsinki, Finland, on November 22, 1961.",
+    "My Favorite Things was performed at Kurhaus, Scheveningen, The Hague, Holland, on November 19, 1961.",
+    "My Favorite Things was performed at L'Olympia, Paris, France, on November 18, 1961."
+   ],
+   "id": "c18"
+  },
+  {
+   "text": "Ralph J. Gleason gives the set list as 'Equinox,' followed by 'Naima,' and closing with 'My Favorite Things'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Gleason gives the set list as “Equinox,” followed by “Naima,” and closing with “My Favorite Th ings”",
+     "pages": "pp. 213–214",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "The album My Favorite Things includes the track 'My Favorite Things'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-coltrane"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "“My Favorite Things,” “Everytime We Say Goodbye,” “Summertime,” “But Not for Me.”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "The second mode of My Favorite Things is structured around a bright major vamp.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "saul-1999-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "saul-1999-giantsteps",
+     "quote": "an optimism that shone through its second mode, structured around a bright major vamp",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:scott saul"
+    },
+    {
+     "source": "saul-1999-giantsteps",
+     "quote": "second mode, structured around a bright major vamp",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [
+    "My Favorite Things had an optimism that shone through its second mode, structured around a bright major vamp."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "World Galaxy includes Alice Coltrane's renderings of two of John Coltrane's signature tunes, including 'My Favorite Things'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "allan-2020-coltrane"
+   ],
+   "support": [
+    {
+     "source": "allan-2020-coltrane",
+     "quote": "World Galaxy includes Alice’s renderings of two of John’s signature tunes – it was not the first or the last time she did this, but there is a ferocious power and emotion in these versions of A Love Supreme and My Favorite Things.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jennifer lucy allan"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15996,
+  "sources_read": 40,
+  "claims_read": 78,
+  "claims_kept": 53,
+  "dropped": {
+   "a name or number from outside the passage": 21,
+   "quote not in the passage": 4
+  },
+  "claims": 22,
+  "repeated": 12,
+  "sources_used": 28,
+  "independent": 26,
+  "failed": []
+ }
+}

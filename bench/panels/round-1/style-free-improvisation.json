@@ -1,0 +1,58 @@
+{
+ "tag": "style:free-improvisation",
+ "verdict": "write",
+ "why": "style; 17 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Free improvisation is a way of making music in which players can dispense with a fixed sequence of chords. In a group, listen for how the players respond to one another. George Lewis saw the task of each player as fitting an individual voice into the group’s music. He heard this approach in European free improvisation and in downtown New York.\n\nThe English guitarist Derek Bailey pioneered free improvised music in England and elsewhere from the 1960s on. He argued that trying to understand a free improvisation by studying a written transcription missed the point.",
+ "words": 95,
+ "used": [
+  "c8",
+  "c2",
+  "c1",
+  "c6"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "chase-2019-freejazz",
+   "short": "Allan Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf"
+  },
+  {
+   "id": "corbett-2016-microgroove",
+   "short": "Corbett 2016",
+   "cite": "corbett-2016-microgroove",
+   "url": "https://dokumen.pub/microgroove-forays-into-other-music-978-0-8223-5870-1-978-0-8223-5900-5.html"
+  },
+  {
+   "id": "michaelsen-2013-interaction",
+   "short": "Garrett Michaelsen 2013",
+   "cite": "Garrett Michaelsen, “Analyzing Musical Interaction in Jazz Improvisations of the 1960s”, 2013",
+   "url": ""
+  },
+  {
+   "id": "weiss-2006-lacy",
+   "short": "Jason Weiss 2006",
+   "cite": "Jason Weiss (ed.), *Steve Lacy: Conversations*, 2006",
+   "url": ""
+  },
+  {
+   "id": "cogswell-nd-harmolodics",
+   "short": "Michael Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf"
+  },
+  {
+   "id": "odwyer-2012-composing",
+   "short": "Timothy J. O'Dwyer 2012",
+   "cite": "Timothy J. O'Dwyer, “Composing with Improvised Music”, *PhD thesis, Queensland University of Technology*, 2012",
+   "url": "https://eprints.qut.edu.au/63329/1/Timothy_O%27Dwyer_Thesis.pdf"
+  }
+ ],
+ "problems": []
+}

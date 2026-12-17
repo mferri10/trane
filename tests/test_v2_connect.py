@@ -296,13 +296,37 @@ def test_the_date_alone_is_no_reason(db, monkeypatch):
     assert ("alpha", "delta") in {c.pair for c in run().connections}
 
 
+def _named(conn, tag, rid, authors, track=None, dissent=None):
+    """Quotes of these authors that name the record with the tag (trane-a93: an era or a style comes from quotes)."""
+    for author in authors:
+        sid = f"src-{author.lower()}"
+        conn.execute("INSERT OR IGNORE INTO sources (id, kind, title, author) VALUES (?, 'book', 'A Book', ?)", (sid, author))
+        qid = f"q-{tag}-{rid}-{author}-{track or ''}"
+        conn.execute("INSERT INTO quotes (id, source, quote, record, found) VALUES (?, ?, 'words', ?, 1)", (qid, sid, rid))
+        store.add_tagging(conn, tag, rid, "quote", f"quote:{qid}", track, named_by="critic", dissent=dissent)
+
+
 def test_an_era_joins_only_records_of_ten_years(db):
     with store.writer() as conn:
         conn.execute("INSERT INTO tags (id, type, name) VALUES ('era:late', 'era', 'Late and after')")
         for rid in ("alpha", "gamma", "delta"):   # 1960, 1975, 1985
-            store.add_tagging(conn, "era:late", rid, "discography", f"mb:release/{REL[rid]}")
+            _named(conn, "era:late", rid, ["Smith", "Jones"])
     eras = {f.pair for f in historical.factors(lib_of()) if f.kind == "era:late"}
     assert eras == {("delta", "gamma")}   # ten years; alpha is 15 and 25 years away
+
+
+def test_a_style_counts_with_two_independent_sources_on_the_whole_record(db):
+    with store.writer() as conn:
+        conn.execute("INSERT INTO tags (id, type, name) VALUES ('style:free', 'style', 'Free jazz')")
+        _named(conn, "style:free", "alpha", ["Smith", "Jones"])
+        _named(conn, "style:free", "gamma", ["Smith", "Jones"])
+        _named(conn, "style:free", "beta", ["Smith"])                            # one source: a detail
+        _named(conn, "style:free", "delta", ["Smith", "Jones"], track="delta/one")  # one track does not speak for the record
+    pairs = {f.pair for f in historical.factors(lib_of()) if f.kind == "style:free"}
+    assert pairs == {("alpha", "gamma")}
+    with store.writer() as conn:
+        _named(conn, "style:free", "beta", ["Brown"], dissent="denies")          # a dissent is no second source
+    assert {f.pair for f in historical.factors(lib_of()) if f.kind == "style:free"} == {("alpha", "gamma")}
 
 
 def test_one_track_in_a_tail_does_not_speak_for_a_record(db):

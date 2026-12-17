@@ -1,0 +1,72 @@
+{
+ "tag": "tune:round-midnight",
+ "verdict": "write",
+ "why": "a tune, for a look",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "“’Round Midnight” is a jazz standard Thelonious Monk wrote in his youth. Cootie Williams shares the composer credit. Bernie Hanighen wrote the lyrics about the sadness of a troubled love affair.\n\nCritics hear a lonely, late-night mood in the ballad. Monk often played it at a medium tempo. He first recorded it as a leader on November 21, 1947. He recorded it more often than any of his other compositions.\n\nMiles Davis helped introduce the tune to a wider jazz audience with his performance at the 1955 Newport Jazz Festival and his 1956 recording for Round About Midnight.",
+ "words": 98,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "monkzone-nd-compositions",
+   "short": "Compositions n.d.",
+   "cite": "“Compositions”, *monkzone.com (Thelonious Monk Institute)*",
+   "url": "http://www.monkzone.com/silent/compositions.htm"
+  },
+  {
+   "id": "jazzstandards-nd-roundmidnight",
+   "short": "JazzStandards.com n.d.",
+   "cite": "JazzStandards.com, “'Round Midnight”, *JazzStandards.com*",
+   "url": "https://www.jazzstandards.com/compositions-0/roundmidnight.htm"
+  },
+  {
+   "id": "litweiler-1984-freedom",
+   "short": "John Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": ""
+  },
+  {
+   "id": "kahn-2000-kind",
+   "short": "Kahn 2000",
+   "cite": "kahn-2000-kind",
+   "url": ""
+  },
+  {
+   "id": "dayan-2026-playmonk",
+   "short": "Levi Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+  },
+  {
+   "id": "campbell-2026-chicago",
+   "short": "Robert L. Campbell 2026",
+   "cite": "Robert L. Campbell (with Christopher Trent and Robert Pruter), “From Sonny Blount to Sun Ra: The Chicago Years”, 2026",
+   "url": "https://campber.people.clemson.edu/sunra.html"
+  },
+  {
+   "id": "kelley-1999-monastery",
+   "short": "Robin D. G. Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "http://www.monkzone.com/revanaly/Kelley%20New%20Monastery.htm"
+  },
+  {
+   "id": "jackson-2012-blowin",
+   "short": "Travis A. Jackson 2012",
+   "cite": "Travis A. Jackson, *Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene*, 2012",
+   "url": "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html"
+  }
+ ],
+ "problems": []
+}

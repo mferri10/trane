@@ -59,6 +59,8 @@ SESSION = 0.8            # the same first session date and a shared player
 DATE_SPAN_DAYS = 3 * 365.25   # two first sessions this far apart, or more, make no factor
 ERA = 0.4                     # a shared era tag, times how rare the era is
 ERA_MAX_YEARS = 10            # an era joins two records made this many years apart at most: the last era has no end
+STYLE = 0.4                   # a shared style tag, times how rare the style is
+STYLE_MIN_SOURCES = 2         # an era or a style counts on a record that this many independent sources name so (trane-a93)
 
 # ---------------------------------------------------------------- critical
 

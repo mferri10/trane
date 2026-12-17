@@ -1,0 +1,99 @@
+{
+ "tag": "person:paul-chambers",
+ "verdict": "write",
+ "why": "on 3 records; 27 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Paul Chambers played double bass in Miles Davis’s group. He also recorded with Thelonious Monk and John Coltrane. Jazz writers heard Jimmy Blanton’s influence in Chambers’s playing, as they did in the work of Ray Brown and Charles Mingus.\n\nDavis said Chambers used the spaces between notes to solo and accompany himself at the same time. On Kind of Blue, Chambers takes a bass solo on “Freddie Freeloader”. Pianist Bill Evans credited Chambers with writing the theme of “So What”.\n\nChambers was known as Mr. P.C. The minor blues “Mr. P.C.” was named for him.",
+ "words": 95,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c8",
+  "c10",
+  "c12",
+  "c14"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "allsolos-nd-giantsteps",
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “Giant Steps – John Coltrane”, *allsolos.com*",
+   "url": "https://www.allsolos.com/album/20/giant-steps"
+  },
+  {
+   "id": "givan-2014-full",
+   "short": "Benjamin Givan 2014",
+   "cite": "Benjamin Givan, “Gunther Schuller and the Challenge of Sonny Rollins (full text)”, *Journal of the American Musicological Society*, 2014",
+   "url": "https://doi.org/10.1525/jams.2014.67.1.167"
+  },
+  {
+   "id": "hein-2023-bemsha",
+   "short": "Ethan Hein 2023",
+   "cite": "Ethan Hein, “Bemsha Swing”, *ethanhein.com*, 2023",
+   "url": "https://www.ethanhein.com/wp/2023/bemsha-swing/"
+  },
+  {
+   "id": "allsolos-nd-freddie",
+   "short": "Freddie Freeloader n.d.",
+   "cite": "“Freddie Freeloader”, *AllSolos*",
+   "url": "https://www.allsolos.com/recording/39/freddie-freeloader"
+  },
+  {
+   "id": "jazzcom-nd-blanton",
+   "short": "Jazz.com encyclopedia n.d.",
+   "cite": "Jazz.com encyclopedia, “Jimmy Blanton”, *jazz.com*",
+   "url": "https://jazz.com/encyclopedia/blanton-jimmy-james-h-jr"
+  },
+  {
+   "id": "gonerrecords-nd-speed",
+   "short": "Miles Davis - Kind of Blue (Speed Corrected) n.d.",
+   "cite": "“Miles Davis - Kind of Blue (Speed Corrected)”, *Goner Records shop listing*",
+   "url": "https://goner-records.com/products/miles-davis-kind-of-blue-speed-corrected"
+  },
+  {
+   "id": "hentoff-1958-afternoon",
+   "short": "Nat Hentoff 1958",
+   "cite": "Nat Hentoff, “An Afternoon with Miles Davis”, *The Jazz Review, Vol. 1 No. 2 (December 1958), pp. 9–12*, 1958",
+   "url": "https://www.jazzstudiesonline.org/resource/jazz-review-vol1-no2-dec-1958"
+  },
+  {
+   "id": "hentoff-1960-giantsteps",
+   "short": "Nat Hentoff 1960",
+   "cite": "Nat Hentoff, *Giant Steps (liner notes)*, *Atlantic SD 1311, text as reproduced on AlbumLinerNotes.com (Atlantic 1311-2 CD)*, 1960",
+   "url": "http://albumlinernotes.com/Giant_Steps.html"
+  },
+  {
+   "id": "barrett-2006-economy",
+   "short": "Samuel Barrett 2006",
+   "cite": "Samuel Barrett, “Kind of Blue and the economy of modal jazz”, *Popular Music 25/2, pp. 185–200*, 2006",
+   "url": "https://www.repository.cam.ac.uk/bitstreams/7fb53866-ccef-44ec-9046-7bc172cc191b/download"
+  },
+  {
+   "id": "gioia-2011-history",
+   "short": "Ted Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": ""
+  },
+  {
+   "id": "fitterling-1997-monk",
+   "short": "Thomas Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": ""
+  },
+  {
+   "id": "altrockchick-2025-brilliant",
+   "short": "altrockchick 2025",
+   "cite": "altrockchick, “Thelonious Monk – Brilliant Corners – Classic Music Review”, *altrockchick.com*, 2025",
+   "url": "https://altrockchick.com/2025/05/25/thelonious-monk-brilliant-corners-classic-music-review/"
+  }
+ ],
+ "problems": []
+}

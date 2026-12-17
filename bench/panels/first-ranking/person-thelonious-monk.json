@@ -1,0 +1,111 @@
+{
+ "tag": "person:thelonious-monk",
+ "verdict": "write",
+ "why": "a leader; 25 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 2,
+ "first_problems": [
+  {
+   "kind": "name",
+   "what": "Bailey",
+   "where": "Bailey wrote that it must have sounded jarring at the time.\n\nMonk led a quartet with John Coltrane at Carnegie Hall."
+  }
+ ],
+ "text": "Thelonious Monk was a pianist and composer. He was among the pioneers of bebop in the mid-1940s. Critics described his piano playing as percussive and angular. One reviewer wrote that it must have sounded jarring at the time.\n\nMonk led a quartet with John Coltrane at Carnegie Hall. Ahmed Abdul-Malik played in Monk’s quartets in the late 1950s. Another quartet included Charlie Rouse on saxophone, Larry Gales on bass and Ben Riley on drums. Pat Patrick also played tenor saxophone with Monk.\n\nSteve Lacy recorded an album of Monk’s compositions on soprano saxophone. Jon Hendricks wrote lyrics for Monk’s “Reflections”.",
+ "words": 100,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c9"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "chambertloir-2022-monk40",
+   "short": "Antoine Chambert-Loir 2022",
+   "cite": "Antoine Chambert-Loir, “Monk40: 40 compositions by Thelonious Monk”, 2022",
+   "url": "https://webusers.imj-prg.fr/~antoine.chambert-loir/Musique/Monk40.html"
+  },
+  {
+   "id": "bailey-2011-somethingelse",
+   "short": "Bailey 2011",
+   "cite": "bailey-2011-somethingelse",
+   "url": "https://www.allaboutjazz.com/ornette-coleman-something-else-ornette-coleman-by-c-michael-bailey"
+  },
+  {
+   "id": "cafeoto-2026-launch",
+   "short": "Cafe OTO 2026",
+   "cite": "Cafe OTO, “MATINEE: أحمد [Ahmed] – 'Play Monk' & 'Writing' launch show”, *cafeoto.co.uk*, 2026",
+   "url": "https://www.cafeoto.co.uk/events/ahmed-matinee-2026/"
+  },
+  {
+   "id": "discogs-1959-reflections",
+   "short": "Discogs 1959",
+   "cite": "Discogs, “Steve Lacy – Reflections (New Jazz 8206, 1959)”, *Discogs*, 1959",
+   "url": "https://www.discogs.com/release/2880692-Steve-Lacy-Reflections"
+  },
+  {
+   "id": "davis-1985-permanent",
+   "short": "Francis Davis 1985",
+   "cite": "Francis Davis, “Ornette's Permanent Revolution”, *The Atlantic Monthly, September 1985*, 1985",
+   "url": "https://www.theatlantic.com/past/docs/unbound/jazz/dornette.htm"
+  },
+  {
+   "id": "dayan-2026-playmonk",
+   "short": "Levi Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+  },
+  {
+   "id": "amn-2026-playmonk",
+   "short": "Mike 2026",
+   "cite": "Mike (Avant Music News), “AMN Reviews: أحمد [Ahmed] – Play Monk (2026; OTOROKU)”, *Avant Music News*, 2026",
+   "url": "https://avantmusicnews.com/2026/04/09/amn-reviews-%D8%A3%D8%AD%D9%85%D8%AF-ahmed-play-monk-2026-otoroku/"
+  },
+  {
+   "id": "dgmono-2017-reflections",
+   "short": "Richard Capeless 2017",
+   "cite": "Richard Capeless, “Vinyl Spotlight: Reflections: Steve Lacy Plays Thelonious Monk (New Jazz 8206)”, *Deep Groove Mono*, 2017",
+   "url": "https://dgmono.com/2017/03/28/vinyl-spotlight-reflections-steve-lacy-plays-thelonious-monk-new-jazz-8206/"
+  },
+  {
+   "id": "campbell-2026-chicago",
+   "short": "Robert L. Campbell 2026",
+   "cite": "Robert L. Campbell (with Christopher Trent and Robert Pruter), “From Sonny Blount to Sun Ra: The Chicago Years”, 2026",
+   "url": "https://campber.people.clemson.edu/sunra.html"
+  },
+  {
+   "id": "coleman-2022-sundays",
+   "short": "Rodger Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "blumenthal-2010-artsfuse",
+   "short": "Steve Elman 2010",
+   "cite": "Steve Elman, “Jazz Colossus at 80: Bob Blumenthal on Sonny Rollins”, *The Arts Fuse*, 2010",
+   "url": "https://artsfuse.org/11829/music-interview-jazz-colossus-at-80-bob-blumenthal-on-sonny-rollins/"
+  },
+  {
+   "id": "ahmed-2026-bandcamp",
+   "short": "أحمد [Ahmed] / OTOROKU 2026",
+   "cite": "أحمد [Ahmed] / OTOROKU, *Play Monk (album page: about and credits)*, *Bandcamp (ahmedquartet.bandcamp.com)*, 2026",
+   "url": "https://ahmedquartet.bandcamp.com/album/play-monk"
+  }
+ ],
+ "problems": []
+}

@@ -1,0 +1,86 @@
+{
+ "tag": "term:ostinato",
+ "verdict": "write",
+ "why": "term; 57 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 2,
+ "first_problems": [
+  {
+   "kind": "quote",
+   "what": "not verbatim in a quote of the pack: “My Favorite Things,”",
+   "where": "On “My Favorite Things,” the piano plays the ostinato while John Coltrane plays the melody."
+  },
+  {
+   "kind": "quote",
+   "what": "not verbatim in a quote of the pack: “Part 1: Acknowledgement,”",
+   "where": "On “Part 1: Acknowledgement,” the bass plays the ostinato."
+  },
+  {
+   "kind": "name",
+   "what": "Beneath",
+   "where": "Beneath the repeating piano phrase, the bass stays on a single note, E."
+  }
+ ],
+ "text": "An ostinato is a short musical phrase that repeats over and over. In the bass, its regular repetition gives a soloist a steady rhythm to improvise against.\n\nOn “My Favorite Things”, the piano plays the ostinato while John Coltrane plays the melody. The bass stays on a single note, E. That note is called a pedal point.\n\nOn “Part 1: Acknowledgement”, the bass plays the ostinato. As Coltrane improvises, he takes the same short phrase through every key while the bass keeps repeating its pattern.",
+ "words": 85,
+ "used": [
+  "c1",
+  "c2",
+  "c5",
+  "c6"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "kahn-2002-lovesupreme",
+   "short": "Ashley Kahn 2002",
+   "cite": "Ashley Kahn, *A Love Supreme: The Story of John Coltrane's Signature Album*, 2002",
+   "url": ""
+  },
+  {
+   "id": "mathieu-1964-ineurope",
+   "short": "Bill Mathieu 1964",
+   "cite": "Bill Mathieu (B.M.), “Eric Dolphy In Europe, Vol. I (record review)”, *Down Beat 31:22, 30 July 1964, p. 27*, 1964",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/64/Downbeat-1964-07-30.pdf"
+  },
+  {
+   "id": "jazztome-2023-blacksaint",
+   "short": "Jazztome 2023",
+   "cite": "jazztome-2023-blacksaint",
+   "url": "https://thejazztome.info/charles-mingus-the-black-saint-and-the-sinner-lady/"
+  },
+  {
+   "id": "kahn-2000-kind",
+   "short": "Kahn 2000",
+   "cite": "kahn-2000-kind",
+   "url": ""
+  },
+  {
+   "id": "anderson-1996-favoritethings",
+   "short": "Scott Anderson 1996",
+   "cite": "Scott Anderson, “John Coltrane, Avant Garde Jazz & the Evolution of \"My Favorite Things\"”, *Honors thesis, Gustavus Adolphus College (coltrane.room34.com)*, 1996",
+   "url": "https://coltrane.room34.com/"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "saul-2003-freedom",
+   "short": "Scott Saul 2003",
+   "cite": "Scott Saul, *Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties*, 2003",
+   "url": ""
+  },
+  {
+   "id": "wikipedia-nd-coltranechanges",
+   "short": "Wikipedia n.d.",
+   "cite": "wikipedia-nd-coltranechanges",
+   "url": "https://en.wikipedia.org/wiki/Coltrane_changes"
+  }
+ ],
+ "problems": []
+}

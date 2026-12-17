@@ -1,0 +1,103 @@
+{
+ "tag": "person:thelonious-monk",
+ "verdict": "write",
+ "why": "a leader; 34 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Thelonious Monk was a jazz pianist and composer. He took part in the jam sessions at Minton’s Playhouse that helped shape bebop. He played in a trio with Percy Heath and Art Blakey. Saxophonist Charlie Rouse was a longtime member of his quartet.\n\nAt the piano, Monk sometimes strikes adjacent keys together. His chords are spare and often dissonant. He plays jagged melodies in short, detached notes and uses silences to shape the rhythm. Critics singled out the percussive quality of his playing.\n\nBrilliant Corners was his first Riverside album devoted to his own compositions. On “Pannonica” he plays both piano and celeste.",
+ "words": 103,
+ "used": [
+  "c14",
+  "c2",
+  "c10",
+  "c4",
+  "c22",
+  "c1",
+  "c3"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "shipton-2010-smithsonian",
+   "short": "Alyn Shipton 2010",
+   "cite": "Alyn Shipton, *Jazz: The Smithsonian Anthology*, 2010",
+   "url": "https://folkways-media.si.edu/docs/folkways/artwork/SFW40820.pdf"
+  },
+  {
+   "id": "chambertloir-2022-monk40",
+   "short": "Antoine Chambert-Loir 2022",
+   "cite": "Antoine Chambert-Loir, “Monk40: 40 compositions by Thelonious Monk”, 2022",
+   "url": "https://webusers.imj-prg.fr/~antoine.chambert-loir/Musique/Monk40.html"
+  },
+  {
+   "id": "seacoastjazz-nd-brilliant",
+   "short": "Brilliant Corners n.d.",
+   "cite": "“Brilliant Corners”, *Seacoast Jazz Society*",
+   "url": "https://www.seacoastjazz.org/brilliant-corners.html"
+  },
+  {
+   "id": "aaj-2021-bemsha",
+   "short": "Chris May 2021",
+   "cite": "Chris May, “Ten Tiptop Albums Which Include Thelonious Monk & Denzil Best's Totally Rocking \"Bemsha Swing\"”, *All About Jazz*, 2021",
+   "url": "https://www.allaboutjazz.com/top-10-albums-with-compelling-versions-of-thelonious-monk-and-denzil-bests-totally-rocking-bemsha-swing"
+  },
+  {
+   "id": "giddins-1998-visions",
+   "short": "Gary Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": ""
+  },
+  {
+   "id": "giddins-2002-monk",
+   "short": "Gary Giddins 2002",
+   "cite": "Gary Giddins, “Interview Archive: Gary Giddins on Thelonious Monk”, *Jerry Jazz Musician*, 2002",
+   "url": "https://www.jerryjazzmusician.com/interview-archive-gary-giddins-on-thelonious-monk/"
+  },
+  {
+   "id": "dayan-2026-playmonk",
+   "short": "Levi Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+  },
+  {
+   "id": "musicaficionado-2018-brilliant",
+   "short": "Music Aficionado 2018",
+   "cite": "Music Aficionado, “Brilliant Corners, by Thelonious Monk”, *Music Aficionado blog*, 2018",
+   "url": "https://musicaficionado.blog/2018/01/08/brilliant-corners-by-thelonious-monk/"
+  },
+  {
+   "id": "keepnews-1957-brilliant",
+   "short": "Orrin Keepnews 1957",
+   "cite": "Orrin Keepnews, *Brilliant Corners (liner notes)*, *Riverside RLP 12-226*, 1957",
+   "url": "http://albumlinernotes.com/Brilliant_Corners.html"
+  },
+  {
+   "id": "cook-2008-penguin",
+   "short": "Richard Cook and Brian Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": ""
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "fitterling-1997-monk",
+   "short": "Thomas Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": ""
+  },
+  {
+   "id": "altrockchick-2025-brilliant",
+   "short": "altrockchick 2025",
+   "cite": "altrockchick, “Thelonious Monk – Brilliant Corners – Classic Music Review”, *altrockchick.com*, 2025",
+   "url": "https://altrockchick.com/2025/05/25/thelonious-monk-brilliant-corners-classic-music-review/"
+  }
+ ],
+ "problems": []
+}

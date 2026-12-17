@@ -1,0 +1,1359 @@
+{
+ "version": "pack-1",
+ "record": "person:rudy-van-gelder",
+ "tag": "person:rudy-van-gelder",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:49:17+00:00",
+ "facts": {
+  "id": "person:rudy-van-gelder",
+  "type": "person",
+  "name": "Rudy van Gelder",
+  "aliases": [],
+  "mbid": "f0707f1d-55e1-46b6-8a9c-05d508e09a73",
+  "span": null,
+  "records": [
+   {
+    "id": "saxophone-colossus",
+    "title": "Saxophone Colossus",
+    "artist": "Sonny Rollins",
+    "year": 1956,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "reflections",
+    "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+    "artist": "Steve Lacy",
+    "year": 1958,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "artist": "John Coltrane",
+    "year": 1963,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "artist": "Eric Dolphy",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "a-love-supreme",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "interstellar-space",
+    "title": "Interstellar Space",
+    "artist": "John Coltrane",
+    "year": 1967,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "recording",
+   "mastering"
+  ],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Rudy van Gelder",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "saxophone-colossus",
+    "title": "Saxophone Colossus",
+    "minutes": ""
+   },
+   {
+    "slug": "reflections",
+    "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "minutes": ""
+   },
+   {
+    "slug": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme",
+    "title": "A Love Supreme",
+    "minutes": ""
+   },
+   {
+    "slug": "interstellar-space",
+    "title": "Interstellar Space",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Sonny Rollins",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Steve Lacy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "acousticsounds-nd-blacksaint": {
+   "short": "acousticsounds-nd-blacksaint",
+   "cite": "acousticsounds-nd-blacksaint",
+   "url": "https://store.acousticsounds.com/d/162866/Charles_Mingus-The_Black_Saint_And_The_Sinner_Lady-180_Gram_Vinyl_Record",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:acousticsounds-nd-blacksaint"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "bluenote-2013-outtolunch": {
+   "short": "Records 2013",
+   "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/",
+   "author": "Blue Note Records",
+   "title": "Out To Lunch With Eric Dolphy",
+   "venue": "bluenote.com Spotlight",
+   "year": 2013,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:blue note records"
+  },
+  "citizenjazz-2004-reflections": {
+   "short": "Hatteau 2004",
+   "cite": "Bob Hatteau, “Reflections - Steve Lacy Plays Thelonious Monk”, *Citizen Jazz*, 2004",
+   "url": "https://www.citizenjazz.com/Reflections-Steve-Lacy-Plays.html",
+   "author": "Bob Hatteau",
+   "title": "Reflections - Steve Lacy Plays Thelonious Monk",
+   "venue": "Citizen Jazz",
+   "year": 2004,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:bob hatteau"
+  },
+  "coleman-2014-quintet": {
+   "short": "Coleman 2014",
+   "cite": "Kwami Taín Coleman, “The \"Second Quintet\": Miles Davis, the Jazz Avant-Garde, and Change, 1959–68”, *PhD dissertation, Stanford University*, 2014",
+   "url": "https://stacks.stanford.edu/file/druid:vw492fh1838/kcoleman.dissertation.FINAL-augmented.pdf",
+   "author": "Kwami Taín Coleman",
+   "title": "The \"Second Quintet\": Miles Davis, the Jazz Avant-Garde, and Change, 1959–68",
+   "venue": "PhD dissertation, Stanford University",
+   "year": 2014,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:kwami taín coleman"
+  },
+  "coltrane-1964-linernotes": {
+   "short": "Coltrane 1964",
+   "cite": "John Coltrane, *A Love Supreme: liner notes and poem*, *A Love Supreme (Impulse! A-77), as reprinted with the 1995 Impulse!/GRP CD*, 1964",
+   "url": "http://albumlinernotes.com/A_Love_Supreme.html",
+   "author": "John Coltrane",
+   "title": "A Love Supreme: liner notes and poem",
+   "venue": "A Love Supreme (Impulse! A-77), as reprinted with the 1995 Impulse!/GRP CD",
+   "year": 1964,
+   "kind": "liner",
+   "stance": "musician",
+   "family": "author:john coltrane"
+  },
+  "cook-2001-bluenotebook": {
+   "short": "Cook 2001",
+   "cite": "Richard Cook, *Blue Note Records: The Biography*, 2001",
+   "url": "",
+   "author": "Richard Cook",
+   "title": "Blue Note Records: The Biography",
+   "venue": "",
+   "year": 2001,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:richard cook"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "coreyspins-nd-vanguard": {
+   "short": "Brown n.d.",
+   "cite": "Corey Brown, “Coltrane: \"Live\" At The Village Vanguard”, *Corey Spins (Discogs release 2007855 data)*",
+   "url": "https://coreyspins.com/albums/coltrane-live-at-the-village-vanguard/",
+   "author": "Corey Brown",
+   "title": "Coltrane: \"Live\" At The Village Vanguard",
+   "venue": "Corey Spins (Discogs release 2007855 data)",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:corey brown"
+  },
+  "dipiero-2022-contingent": {
+   "short": "DiPiero 2022",
+   "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+   "url": "https://hdl.handle.net/2144/51510",
+   "author": "Dan DiPiero",
+   "title": "Contingent Encounters: Improvisation in Music and Everyday Life",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:dan dipiero"
+  },
+  "furious-nd-dolphybook": {
+   "short": "furious-nd-dolphybook",
+   "cite": "furious-nd-dolphybook",
+   "url": "https://www.furious.com/perfect/ericdolphybook.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:furious-nd-dolphybook"
+  },
+  "gabbard-2016-mingus": {
+   "short": "Gabbard 2016",
+   "cite": "Krin Gabbard, *Better Git It in Your Soul: An Interpretive Biography of Charles Mingus*, 2016",
+   "url": "https://dokumen.pub/better-git-it-in-your-soul-an-interpretive-biography-of-charles-mingus-0520260376-9780520260375.html",
+   "author": "Krin Gabbard",
+   "title": "Better Git It in Your Soul: An Interpretive Biography of Charles Mingus",
+   "venue": "",
+   "year": 2016,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:krin gabbard"
+  },
+  "givan-2014-full": {
+   "short": "Givan 2014",
+   "cite": "Benjamin Givan, “Gunther Schuller and the Challenge of Sonny Rollins (full text)”, *Journal of the American Musicological Society*, 2014",
+   "url": "https://doi.org/10.1525/jams.2014.67.1.167",
+   "author": "Benjamin Givan",
+   "title": "Gunther Schuller and the Challenge of Sonny Rollins (full text)",
+   "venue": "Journal of the American Musicological Society",
+   "year": 2014,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:benjamin givan"
+  },
+  "jazzdisco-nd-impulse6364": {
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “Impulse Records Discography: 1963-1964”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/impulse-records/discography-1963-1964/",
+   "author": "jazzdisco.org",
+   "title": "Impulse Records Discography: 1963-1964",
+   "venue": "Jazz Discography Project",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzdisco.org"
+  },
+  "jazzdisco-nd-rollins": {
+   "short": "Sonny Rollins Discography n.d.",
+   "cite": "“Sonny Rollins Discography”, *jazzdisco.org*",
+   "url": "https://www.jazzdisco.org/sonny-rollins/discography/",
+   "author": "",
+   "title": "Sonny Rollins Discography",
+   "venue": "jazzdisco.org",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:jazzdisco-nd-rollins"
+  },
+  "jazzdisco-nd-sanders": {
+   "short": "Pharoah Sanders Discography n.d.",
+   "cite": "“Pharoah Sanders Discography”, *jazzdisco.org*",
+   "url": "https://www.jazzdisco.org/pharoah-sanders/discography/",
+   "author": "",
+   "title": "Pharoah Sanders Discography",
+   "venue": "jazzdisco.org",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:jazzdisco-nd-sanders"
+  },
+  "jazzword-2014-outtolunch": {
+   "short": "jazzword-2014-outtolunch",
+   "cite": "jazzword-2014-outtolunch",
+   "url": "https://thejazzword.wordpress.com/2014/04/03/back-to-blue-eric-dolphys-out-to-lunch-1964/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:jazzword-2014-outtolunch"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "ljc-2013-outtolunch": {
+   "short": "LondonJazzCollector 2013",
+   "cite": "LondonJazzCollector, “Eric Dolphy: Out to Lunch (1964) Blue Note”, *LondonJazzCollector*, 2013",
+   "url": "https://londonjazzcollector.wordpress.com/2013/05/04/eric-dolphy-out-to-lunch-1964-blue-note/",
+   "author": "LondonJazzCollector",
+   "title": "Eric Dolphy: Out to Lunch (1964) Blue Note",
+   "venue": "LondonJazzCollector",
+   "year": 2013,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:londonjazzcollector"
+  },
+  "milkowski-2025-lovesupreme": {
+   "short": "milkowski-2025-lovesupreme",
+   "cite": "milkowski-2025-lovesupreme",
+   "url": "https://billmilkowski.substack.com/p/thoughts-on-a-love-supreme-turning",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:milkowski-2025-lovesupreme"
+  },
+  "mueller-2024-ahum": {
+   "short": "Mueller 2024",
+   "cite": "Darren Mueller, *At the Vanguard of Vinyl: A Cultural History of the Long-Playing Record in Jazz, ch. 6 \"Mingus Ah Um: The Avant-Garde Record Making of Charles Mingus\"*, *Duke University Press*, 2024",
+   "url": "https://archive.org/download/atvanguardofviny00muel/atvanguardofviny00muel_djvu.txt",
+   "author": "Darren Mueller",
+   "title": "At the Vanguard of Vinyl: A Cultural History of the Long-Playing Record in Jazz, ch. 6 \"Mingus Ah Um: The Avant-Garde Record Making of Charles Mingus\"",
+   "venue": "Duke University Press",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:darren mueller"
+  },
+  "porter-1998-coltrane": {
+   "short": "Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": "",
+   "author": "Lewis Porter",
+   "title": "John Coltrane: His Life and Music",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "porter-2023-lovesupreme3": {
+   "short": "Porter 2023",
+   "cite": "Lewis Porter, “Coltrane: A Love Supreme, Part 3, for his Birthday—Overdubbing”, *Playback with Lewis Porter! (Substack)*, 2023",
+   "url": "https://lewisporter.substack.com/p/coltrane-a-love-supreme-part-3overdubbing",
+   "author": "Lewis Porter",
+   "title": "Coltrane: A Love Supreme, Part 3, for his Birthday—Overdubbing",
+   "venue": "Playback with Lewis Porter! (Substack)",
+   "year": 2023,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "rosenthal-1992-hardbop": {
+   "short": "Rosenthal 1992",
+   "cite": "David H. Rosenthal, *Hard Bop: Jazz and Black Music 1955–1965*, 1992",
+   "url": "",
+   "author": "David H. Rosenthal",
+   "title": "Hard Bop: Jazz and Black Music 1955–1965",
+   "venue": "",
+   "year": 1992,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:david h. rosenthal"
+  },
+  "thomas-1975-chasin": {
+   "short": "Thomas 1975",
+   "cite": "J. C. Thomas, *Chasin' the Trane: The Music and Mystique of John Coltrane*, 1975",
+   "url": "",
+   "author": "J. C. Thomas",
+   "title": "Chasin' the Trane: The Music and Mystique of John Coltrane",
+   "venue": "",
+   "year": 1975,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:j. c. thomas"
+  },
+  "wikipedia-nd-outtolunch": {
+   "short": "Wikipedia n.d.",
+   "cite": "Wikipedia, “Out to Lunch!”, *Wikipedia*",
+   "url": "https://en.wikipedia.org/wiki/Out_to_Lunch!",
+   "author": "Wikipedia",
+   "title": "Out to Lunch!",
+   "venue": "Wikipedia",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:wikipedia"
+  },
+  "wikipedia-nd-vanguard61": {
+   "short": "Wikipedia n.d.",
+   "cite": "Wikipedia, “Coltrane \"Live\" at the Village Vanguard”, *Wikipedia*",
+   "url": "https://en.wikipedia.org/wiki/Coltrane_%22Live%22_at_the_Village_Vanguard",
+   "author": "Wikipedia",
+   "title": "Coltrane \"Live\" at the Village Vanguard",
+   "venue": "Wikipedia",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:wikipedia"
+  }
+ },
+ "claims": [
+  {
+   "text": "Van Gelder's studio was in Englewood Cliffs, New Jersey.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 6,
+   "sources": [
+    "bluenote-2013-outtolunch",
+    "dipiero-2022-contingent",
+    "ljc-2013-outtolunch",
+    "milkowski-2025-lovesupreme",
+    "porter-2023-lovesupreme3",
+    "wikipedia-nd-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "The recording took place on February 25, 1964 at engineer Rudy Van Gelder’s Englewood Cliffs, N.J., studio—the home base where most of the Blue Note catalog was being documented.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "dipiero-2022-contingent",
+     "quote": "at Rudy Van Gelder’s famous Englewood Cliffs, New Jersey, studio",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:dan dipiero"
+    },
+    {
+     "source": "ljc-2013-outtolunch",
+     "quote": "recorded Rudy Van Gelder Studio, Englewood Cliffs, NJ, February 25, 1964",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:londonjazzcollector"
+    },
+    {
+     "source": "milkowski-2025-lovesupreme",
+     "quote": "at Van Gelder Studio in Englewood Cliffs, New Jersey",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:milkowski-2025-lovesupreme"
+    },
+    {
+     "source": "porter-2023-lovesupreme3",
+     "quote": "Van Gelder’s famous studio in Englewood Cliffs, N.J.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "wikipedia-nd-outtolunch",
+     "quote": "Van Gelder Studio, Englewood Cliffs, New Jersey",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [
+    "Rudy Van Gelder Studio was in Englewood Cliffs, NJ.",
+    "Rudy Van Gelder was an engineer whose Englewood Cliffs, N.J., studio was the home base where most of the Blue Note catalog was documented.",
+    "Rudy Van Gelder's studio in Englewood Cliffs, New Jersey, is famous.",
+    "Van Gelder Studio was in Englewood Cliffs, New Jersey.",
+    "Van Gelder's studio was famous and in Englewood Cliffs, N.J."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "John Coltrane recorded at Van Gelder's studio.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "jazzdisco-nd-impulse6364",
+    "jazzdisco-nd-sanders",
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-impulse6364",
+     "quote": "Van Gelder Studio, Englewood Cliffs, NJ, December 9, 1964",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-sanders",
+     "quote": "Van Gelder Studio, Englewood Cliffs, NJ, February 15, 1967",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzdisco-nd-sanders"
+    },
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "He visited Van Gelder’s four times, twice in late spring and twice in early December, delivering only two albums.",
+     "pages": "pp. 132–133",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "In 1964, John Coltrane visited Van Gelder's four times, twice in late spring and twice in early December.",
+    "The John Coltrane Quartet recorded at Van Gelder Studio in Englewood Cliffs, NJ, on December 9, 1964.",
+    "The John Coltrane Quintet recorded at Van Gelder Studio in Englewood Cliffs, NJ, on February 15, 1967."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Rudy Van Gelder was a recording engineer.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "coltrane-1964-linernotes",
+    "givan-2014-full",
+    "porter-2023-lovesupreme3"
+   ],
+   "support": [
+    {
+     "source": "coltrane-1964-linernotes",
+     "quote": "Recording Engineer: Rudy Van Gelder",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john coltrane"
+    },
+    {
+     "source": "givan-2014-full",
+     "quote": "audio engineer Rudy Van Gelder",
+     "pages": "p. 5",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin givan"
+    },
+    {
+     "source": "porter-2023-lovesupreme3",
+     "quote": "Rudy Van Gelder, the recording engineer",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Rudy Van Gelder was an audio engineer.",
+    "Rudy Van Gelder was the recording engineer for A Love Supreme.",
+    "Rudy Van Gelder was the recording engineer."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Van Gelder's studio was in Hackensack, New Jersey.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "givan-2014-full",
+    "levy-2022-colossus",
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "givan-2014-full",
+     "quote": "Rudy Van Gelder’s Hackensack, New Jersey, home studio",
+     "pages": "p. 5",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin givan"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "They drove out to Rudy Van Gelder’s in Hackensack with Bob Weinstock",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Hackensack, N.J. (original location of Rudy van Gelder studio)",
+     "pages": "pp. 388–389",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Rudy Van Gelder had a home studio in Hackensack, New Jersey.",
+    "Rudy Van Gelder's studio was in Hackensack.",
+    "The original location of Rudy van Gelder's studio was Hackensack, N.J."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "McCoy Tyner recorded at Van Gelder's studio.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "beta-2026-cosmic",
+    "jazzdisco-nd-impulse6364"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "drove out to Van Gelder’s studio and cut McCoy Tyner Plays Ellington",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "jazzdisco-nd-impulse6364",
+     "quote": "Van Gelder Studio, Englewood Cliffs, NJ, December 8, 1964",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-impulse6364",
+     "quote": "Van Gelder Studio, Englewood Cliffs, NJ, December 7, 1964",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    }
+   ],
+   "said_as": [
+    "The McCoy Tyner Quintet recorded at Van Gelder Studio in Englewood Cliffs, NJ, on December 8, 1964.",
+    "The McCoy Tyner Trio recorded at Van Gelder Studio in Englewood Cliffs, NJ, on December 7, 1964.",
+    "Van Gelder had a studio where McCoy Tyner recorded McCoy Tyner Plays Ellington."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Rudy Van Gelder recorded Eric Dolphy's Out To Lunch on February 25, 1964.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "furious-nd-dolphybook",
+    "jazzword-2014-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "Williams was barely eighteen when on Tuesday, February 25 [1964], he walked into Rudy Van Gelder's studio with Eric, Richard Davis, Bobby Hutcherson, and Freddie Hubbard to make the record.",
+     "pages": "",
+     "speaker": "Jonathon Grasse",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:furious-nd-dolphybook"
+    },
+    {
+     "source": "jazzword-2014-outtolunch",
+     "quote": "Rudy Van Gelder committed it to tape",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzword-2014-outtolunch"
+    }
+   ],
+   "said_as": [
+    "Rudy Van Gelder committed Eric Dolphy's Out To Lunch to tape.",
+    "Rudy Van Gelder's studio was where Tony Williams walked on February 25, 1964, with Eric Dolphy, Richard Davis, Bobby Hutcherson, and Freddie Hubbard to make a record."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Rudy van Gelder did a masterful engineering job and was indispensable.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "cook-2008-penguin",
+    "mueller-2024-ahum"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "recorded under the tutelage of Rudy van Gelder, who virtually wrote the book",
+     "pages": "p. 971",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "mueller-2024-ahum",
+     "quote": "a masterful engineering job by the indispensable Rudy van Gelder",
+     "pages": "",
+     "speaker": "Leonard Feather",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:darren mueller"
+    }
+   ],
+   "said_as": [
+    "The recording was made under the tutelage of Rudy van Gelder, who virtually wrote the book."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Rudy van Gelder's recording techniques are distinctive and oft-imitated.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "cook-2001-bluenotebook",
+    "rosenthal-1992-hardbop"
+   ],
+   "support": [
+    {
+     "source": "cook-2001-bluenotebook",
+     "quote": "Rudy van Gelder's distinctive, oft-imitated recording techniques",
+     "pages": "pp. 308–312",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    },
+    {
+     "source": "rosenthal-1992-hardbop",
+     "quote": "the distinctive \"Blue Note sound\" 120 H A R D B O P achieved by engineer Rudy van Gelder, contributed to the label's mystique in the fifties and sixties",
+     "pages": "pp. 134–135",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david h. rosenthal"
+    }
+   ],
+   "said_as": [
+    "Rudy van Gelder was an engineer whose distinctive 'Blue Note sound' contributed to Blue Note's mystique in the fifties and sixties."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "A reviewer says the piano on this record sounds sharper than what one would get with a van Gelder recording.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "acousticsounds-nd-blacksaint"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-nd-blacksaint",
+     "quote": "The piano sounds a little sharper than what you'd get with a van Gelder recording.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:acousticsounds-nd-blacksaint"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Bob Hatteau considers Van Gelder an emblematic figure of jazz for sound recording.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "citizenjazz-2004-reflections"
+   ],
+   "support": [
+    {
+     "source": "citizenjazz-2004-reflections",
+     "quote": "deux figures emblématiques du jazz, l’un pour la prise de son, l’autre pour la musicologie",
+     "pages": "",
+     "speaker": "Bob Hatteau",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bob hatteau"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "Creed Taylor and Bob Thiele made sure that most of the music they released was recorded at Rudy van Gelder's studio.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "gabbard-2016-mingus"
+   ],
+   "support": [
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "The producers Creed Taylor and Bob Thiele made sure that most of the music they released was recorded at the state-of-the-art studio of Rudy van Gelder",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:krin gabbard"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "One of Van Gelder's first recordings, in 1954, was Bobby Sherwood and his All-Bobby Sherwood Orchestra.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-2023-lovesupreme3"
+   ],
+   "support": [
+    {
+     "source": "porter-2023-lovesupreme3",
+     "quote": "back in 1954, one of his first recordings was an album called Bobby Sherwood and his All-Bobby Sherwood Orchestra",
+     "pages": "",
+     "speaker": "Rudy Van Gelder",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Rudy Van Gelder worked on Coltrane 'Live' At The Village Vanguard.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "coreyspins-nd-vanguard"
+   ],
+   "support": [
+    {
+     "source": "coreyspins-nd-vanguard",
+     "quote": "Lacquer Cut By: Rudy Van Gelder",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:corey brown"
+    },
+    {
+     "source": "coreyspins-nd-vanguard",
+     "quote": "Mastered By: Rudy Van Gelder",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:corey brown"
+    },
+    {
+     "source": "coreyspins-nd-vanguard",
+     "quote": "Engineer: Rudy Van Gelder",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:corey brown"
+    }
+   ],
+   "said_as": [
+    "Rudy Van Gelder cut the lacquer for Coltrane \"Live\" At The Village Vanguard.",
+    "Rudy Van Gelder mastered Coltrane \"Live\" At The Village Vanguard.",
+    "Rudy Van Gelder was the engineer for Coltrane \"Live\" At The Village Vanguard."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "Rudy van Gelder had a studio to which musicians were taken to record.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "waiting to be taken to Rudy van Gelder's studio to record",
+     "pages": "pp. 79–80",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Rudy van Gelder had a studio where Cecil Taylor recorded Unit Structures on May 16, 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "coleman-2014-quintet"
+   ],
+   "support": [
+    {
+     "source": "coleman-2014-quintet",
+     "quote": "On May 16, 1966, Cecil Taylor entered Rudy van Gelder’s studio to record Unit Structures for Blue Note Records",
+     "pages": "pp. 117–119",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:kwami taín coleman"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Rudy van Gelder suggested the title 'Chasin' the Trane' for the previously untitled piece partly because he had to scramble to maintain good microphone placement while Coltrane swung his saxophone and stalked the small stage of the basement club.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wikipedia-nd-vanguard61"
+   ],
+   "support": [
+    {
+     "source": "wikipedia-nd-vanguard61",
+     "quote": "Rudy van Gelder was a study in near-perpetual motion, following Coltrane around as closely as a bill collector and keeping one of his microphones just inches from the leader's tenor saxophone at all times, even though he had to climb over half the customers to do it.",
+     "pages": "",
+     "speaker": "J. C. Thomas",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:wikipedia"
+    },
+    {
+     "source": "wikipedia-nd-vanguard61",
+     "quote": "Van Gelder suggested the title \"Chasin' the Trane\" for the previously untitled piece partly as a result of his having to scramble to maintain good microphone placement \"with Coltrane swinging his saxophone and stalking the small stage of the basement club.\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [
+    "J. C. Thomas described Rudy van Gelder as a study in near-perpetual motion, following Coltrane around as closely as a bill collector and keeping one of his microphones just inches from Coltrane's tenor saxophone at all times, even though he had to climb over half the customers to do it."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "The Don Cherry Quartet recorded at Van Gelder Studio in Englewood Cliffs, NJ, on November 11, 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-sanders"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-sanders",
+     "quote": "Van Gelder Studio, Englewood Cliffs, NJ, November 11, 1966",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzdisco-nd-sanders"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "The Miles Davis Quintet recorded at Van Gelder Studio in Hackensack, NJ, on March 16, 1956.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-rollins"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-rollins",
+     "quote": "Van Gelder Studio, Hackensack, NJ, March 16, 1956",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzdisco-nd-rollins"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "The Pharoah Sanders Sextet recorded at Van Gelder Studio in Englewood Cliffs, NJ, on November 15, 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-sanders"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-sanders",
+     "quote": "Van Gelder Studio, Englewood Cliffs, NJ, November 15, 1966",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzdisco-nd-sanders"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Van Gelder had a most famous recording.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "porter-2023-lovesupreme3"
+   ],
+   "support": [
+    {
+     "source": "porter-2023-lovesupreme3",
+     "quote": "his most famous recording",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Van Gelder recorded the album Reflections in 1958.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "citizenjazz-2004-reflections"
+   ],
+   "support": [
+    {
+     "source": "citizenjazz-2004-reflections",
+     "quote": "enregistré en 1958 par Van Gelder",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob hatteau"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Van Gelder said there was overdubbing on A Love Supreme.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-2023-lovesupreme3"
+   ],
+   "support": [
+    {
+     "source": "porter-2023-lovesupreme3",
+     "quote": "I listened again to the end of ‘A Love Supreme’ and you’re right, we did do some overdubbing.",
+     "pages": "",
+     "speaker": "Rudy Van Gelder",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "porter-2023-lovesupreme3",
+     "quote": "from that day on, Van Gelder mentioned the overdubbing when interviewed about A Love Supreme",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "From that day on, Van Gelder mentioned the overdubbing when interviewed about A Love Supreme.",
+    "Van Gelder said he listened again to the end of 'A Love Supreme' and that they did do some overdubbing."
+   ],
+   "id": "c22"
+  },
+  {
+   "text": "Van Gelder was a cantankerous sort.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "porter-2023-lovesupreme3"
+   ],
+   "support": [
+    {
+     "source": "porter-2023-lovesupreme3",
+     "quote": "Van Gelder was also a cantankerous sort",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Van Gelder was a pioneer of overdubbing in jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-2023-lovesupreme3"
+   ],
+   "support": [
+    {
+     "source": "porter-2023-lovesupreme3",
+     "quote": "he had been a pioneer of overdubbing in jazz",
+     "pages": "",
+     "speaker": "Rudy Van Gelder",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15938,
+  "sources_read": 40,
+  "claims_read": 51,
+  "claims_kept": 44,
+  "dropped": {
+   "a name or number from outside the passage": 6,
+   "quote not in the passage": 1
+  },
+  "claims": 24,
+  "repeated": 8,
+  "sources_used": 28,
+  "independent": 26,
+  "failed": []
+ }
+}

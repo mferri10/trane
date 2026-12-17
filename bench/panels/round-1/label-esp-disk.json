@@ -1,0 +1,111 @@
+{
+ "tag": "label:esp-disk",
+ "verdict": "write",
+ "why": "label; 21 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "ESP‐Disk’ was an American record label founded by Bernard Stollman, a lawyer, to promote the international language Esperanto. Its first record was Let’s Sing in Esperanto.\n\nIn late 1963 Stollman heard Albert Ayler play a solo concert in Harlem. After the concert he asked Ayler to be the label’s first jazz artist. Ayler recorded for ESP‐Disk’ in 1964.\n\nThe label went on to record dozens of musicians from New York’s free jazz avant-garde. It released Pharoah Sanders’s first album, Sun Ra’s Heliocentric Worlds albums and selections from Ornette Coleman’s 1962 Town Hall concert.",
+ "words": 93,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c8",
+  "c9",
+  "c10"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "chase-2019-freejazz",
+   "short": "Allan Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf"
+  },
+  {
+   "id": "katzenstein-2023-escaping",
+   "short": "Andrew Katzenstein 2023",
+   "cite": "Andrew Katzenstein, “Escaping from Notes to Sounds”, *The New York Review of Books*, 2023",
+   "url": "https://www.nybooks.com/articles/2023/05/11/escaping-from-notes-to-sounds-spirits-rejoice-albert-ayler/"
+  },
+  {
+   "id": "beta-2026-cosmic",
+   "short": "Andy Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": ""
+  },
+  {
+   "id": "ratliff-2002-essential",
+   "short": "Ben Ratliff 2002",
+   "cite": "Ben Ratliff, *The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings*, 2002",
+   "url": ""
+  },
+  {
+   "id": "burke-2025-kopelowicz",
+   "short": "Brandon Burke 2025",
+   "cite": "Brandon Burke, “Guy Kopelowicz in conversation with Brandon Burke”, *Point of Departure*, 2025",
+   "url": "https://pointofdeparture.org/PoD93/PoD93Kopelowicz.html"
+  },
+  {
+   "id": "may-2022-afrofuturist",
+   "short": "Chris May 2022",
+   "cite": "Chris May, “Sun Ra: Ten Great AfroFuturist Albums”, *All About Jazz*, 2022",
+   "url": "https://www.allaboutjazz.com/sun-ra-ten-afrofuturist-masterpieces-sun-ra"
+  },
+  {
+   "id": "grasse-2024-revolutionary",
+   "short": "Jonathon Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": ""
+  },
+  {
+   "id": "litweiler-1992-harmolodic",
+   "short": "Litweiler 1992",
+   "cite": "litweiler-1992-harmolodic",
+   "url": ""
+  },
+  {
+   "id": "west-2022-sanders",
+   "short": "Michael J. West 2022",
+   "cite": "Michael J. West, “Pharoah Sanders 1940–2022”, *JazzTimes, 26 September 2022*, 2022",
+   "url": "https://www.jazztimes.com/features/tributes-and-obituaries/pharoah-sanders-1940-2022/"
+  },
+  {
+   "id": "rocksalted-2018-shape",
+   "short": "Rocksalted 2018",
+   "cite": "rocksalted-2018-shape",
+   "url": "https://rocksalted.com/2018/03/the-shape-of-jazz-to-come-a-guide-to-the-music-of-ornette-coleman/"
+  },
+  {
+   "id": "coleman-2022-sundays",
+   "short": "Rodger Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "broomer-1965-ayler",
+   "short": "Stu Broomer 1965",
+   "cite": "Stu Broomer, “Spiritual Unity”, *Coda*, 1965",
+   "url": "http://www.ayler.co.uk/html/record1a.html"
+  },
+  {
+   "id": "wilmer-1977-serious",
+   "short": "Valerie Wilmer 1977",
+   "cite": "Valerie Wilmer, *As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977*, 1977",
+   "url": ""
+  }
+ ],
+ "problems": []
+}

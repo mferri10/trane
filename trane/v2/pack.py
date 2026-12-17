@@ -414,20 +414,32 @@ def verify(raw: list, batch: list, f: dict, dropped: collections.Counter, exampl
     return kept
 
 
-def read(f: dict, found: list, reader: str, ledger: Path | None, effort: str = "low", workers: int = 8, chat=None, log=print):
-    """Read every batch. Returns {claims, dropped, examples, failed}."""
+def read(f: dict, found: list, reader: str, ledger: Path | None, effort: str = "low", workers: int = 8, chat=None, log=print,
+         messages_fn=None, batch_words: int = BATCH_WORDS):
+    """Read every batch. Returns {claims, dropped, examples, failed}. `messages_fn` builds the call (the tag pack has its own)."""
+    messages_fn = messages_fn or read_messages
     import concurrent.futures
 
     catalogue = content.load_sources()
     dropped, failed, claims, examples = collections.Counter(), [], [], []
 
-    def one(i_batch):
+    def one(i_batch, split=True):
+        """The claims of one batch. A batch that fails (the reader's hidden reasoning can fill its whole output) is read
+        again once, in two halves."""
         i, batch = i_batch
-        reply = ledger_mod.call(reader, read_messages(f, batch, catalogue), ledger=ledger, what="read", record=f["id"],
-                                effort=effort, timeout=TIMEOUT, chat=chat, batch=i, passages=len(batch))
+        try:
+            reply = ledger_mod.call(reader, messages_fn(f, batch, catalogue), ledger=ledger, what="read", record=f["id"],
+                                    effort=effort, timeout=TIMEOUT, chat=chat, batch=i, passages=len(batch))
+        except (model.ModelError, ledger_mod.ReplyError):
+            if not split or len(batch) < 2:
+                raise
+            half = len(batch) // 2
+            log(f"  batch {i}: failed; read again in two halves")
+            a, b = one((f"{i}a", batch[:half]), False), one((f"{i}b", batch[half:]), False)
+            return (a or []) + (b or [])
         return reply.get("claims")
 
-    todo = list(enumerate(batches(found)))
+    todo = list(enumerate(batches(found, batch_words)))
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(one, b): b for b in todo}
         for fut in concurrent.futures.as_completed(futures):
@@ -469,15 +481,16 @@ def scopes(claims: list) -> dict:
     return dict(out)
 
 
-def group_messages(claims: list, ids: list) -> list:
+def group_messages(claims: list, ids: list, system: str | None = None) -> list:
     lines = []
     for n, i in enumerate(ids, 1):
         c = claims[i]
         lines.append(f"{n}. " + (f"[{c['moment']}] " if c.get("moment") else "") + c["text"])
-    return [{"role": "system", "content": GROUP_SYSTEM}, {"role": "user", "content": "\n".join(lines)}]
+    return [{"role": "system", "content": system or GROUP_SYSTEM}, {"role": "user", "content": "\n".join(lines)}]
 
 
-def group(claims: list, reader: str, ledger: Path | None, record: str, effort: str = "low", chat=None, log=print) -> tuple:
+def group(claims: list, reader: str, ledger: Path | None, record: str, effort: str = "low", chat=None, log=print,
+          system: str | None = None) -> tuple:
     """One grouping call per scope. Returns (groups as lists of claim indexes with their point, failures)."""
     import concurrent.futures
 
@@ -487,7 +500,7 @@ def group(claims: list, reader: str, ledger: Path | None, record: str, effort: s
         scope, ids = item
         for attempt in (1, 2):  # a reasoning model now and then spends its whole output on thinking: one more try
             try:
-                reply = ledger_mod.call(reader, group_messages(claims, ids), ledger=ledger, what="group", record=record,
+                reply = ledger_mod.call(reader, group_messages(claims, ids, system), ledger=ledger, what="group", record=record,
                                         effort=effort, timeout=TIMEOUT, chat=chat, scope=scope or "record", claims=len(ids))
                 break
             except (model.ModelError, ledger_mod.ReplyError):
@@ -648,6 +661,274 @@ def summary(pack: dict) -> str:
             f"  claims: {s['claims_read']} read, {s['claims_kept']} kept, dropped {s['dropped']}\n"
             f"  pack: {s['claims']} claims ({dict(by)}), {s['repeated']} with two or more independent sources, {s['sources_used']} sources used\n"
             f"  featured: {pack['featured']}; failed batches: {len(s['failed'])}\n{top}")
+
+
+# ---------------- the pack of a tag (trane-a93) ----------------
+#
+# The panel of a tag is written from its own pack: what the stored literature says about the person, the label, the
+# era or style, the term or the tune itself. The keys of a record pack stay, so the text check and the writer read it
+# unchanged: `facts` holds the tag and the records and tracks that carry it.
+
+PROSE_MIN = 0.45         # a chunk with a smaller share of plain lower-case words is a list or a discography: not read
+
+
+def prose_share(text: str) -> float:
+    """The share of plain lower-case words (`trane.v2.connect.texts.prose_share`)."""
+    tokens = re.findall(r"[^\W_]+", text)
+    return sum(1 for t in tokens if t.isalpha() and t.islower()) / len(tokens) if tokens else 0.0
+
+
+TAG_MAX_CHUNKS = 40      # index chunks per tag (80 cost about 0.25 USD of reading on the bench)
+TAG_PER_SOURCE = 6       # index chunks of one text
+TAG_BATCH_WORDS = 3000   # passages in one reading call: a passage about a tag gives many claims, and 6000 words of them
+                         # ran past the reader's output ceiling
+LABEL_WORDS = re.compile(r"(?<!\w)(label|labels|Records|imprint|recorded for|signed|catalogue|catalog|issued|reissued)(?!\w)")
+TUNE_WORDS = re.compile(r"(?<!\w)(tune|tunes|composition|composed|wrote|written|standard|ballad|theme|melody|recorded|version|changes)(?!\w)")
+
+
+def tag_facts(conn, tag: str) -> dict:
+    """What the store knows about the tag, in the shape of the facts of a record (`facts`)."""
+    t = conn.execute("SELECT * FROM tags WHERE id = ?", (tag,)).fetchone()
+    if t is None:
+        raise KeyError(f"no tag {tag!r} in the store")
+    records = collections.OrderedDict()
+    for g in conn.execute(
+            "SELECT g.record, g.track, g.origin, r.title, r.artist, r.year, k.title AS track_title FROM taggings g "
+            "JOIN records r ON r.id = g.record LEFT JOIN tracks k ON k.id = g.track WHERE g.tag = ? AND g.dissent IS NULL "
+            "ORDER BY coalesce(r.recorded_on, r.year), g.record", (tag,)):
+        r = records.setdefault(g["record"], {"id": g["record"], "title": g["title"], "artist": g["artist"], "year": g["year"],
+                                             "tracks": [], "how": []})
+        if g["track_title"] and g["track_title"] not in r["tracks"]:
+            r["tracks"].append(g["track_title"])
+        if g["origin"] not in r["how"]:
+            r["how"].append(g["origin"])
+    roles = collections.Counter()
+    led = []
+    for c in conn.execute("SELECT c.record, c.role, r.title FROM credits c JOIN records r ON r.id = c.record WHERE c.tag = ?", (tag,)):
+        for role in c["role"].split(","):
+            roles[role.strip()] += 1
+        if c["role"] == "leader" and c["title"] not in led:
+            led.append(c["title"])
+    wrote = [dict(w) for w in conn.execute(
+        "SELECT DISTINCT w.title, c.role FROM work_credits c JOIN track_works w ON w.mb_work = c.mb_work WHERE c.tag = ?", (tag,))]
+    writers = []
+    if t["type"] == "tune" and t["mbid"]:
+        writers = [dict(w) for w in conn.execute(
+            "SELECT g.name, c.role FROM work_credits c JOIN tags g ON g.id = c.tag WHERE c.mb_work = ?", (t["mbid"],))]
+    titles = [{"slug": rid, "title": r["title"], "minutes": ""} for rid, r in records.items()]
+    # Every track of a record that carries the tag is a fact the panel may name, in quotation marks.
+    for rid in records:
+        titles += [{"slug": t["id"], "title": t["title"], "minutes": ""}
+                   for t in conn.execute("SELECT id, title FROM tracks WHERE record = ? ORDER BY disc, position", (rid,))]
+    players = [{"name": r["artist"], "roles": ["artist"], "tracks": []} for r in records.values()]
+    players += [{"name": w["name"], "roles": [w["role"]], "tracks": []} for w in writers]
+    return {
+        "id": t["id"], "type": t["type"], "name": t["name"], "aliases": store.loads(t["aliases"]) or [], "mbid": t["mbid"],
+        "span": [t["span_from"], t["span_to"]] if t["span_from"] else None, "records": list(records.values()),
+        "roles": [r for r, _ in roles.most_common(6)], "led": led, "wrote": wrote, "writers": writers,
+        # the keys of the facts of a record, for the text check
+        "title": t["name"], "artist": "", "recorded": "", "label": "", "year": None, "recorded_on": None,
+        "tracks": titles, "players": players, "staff": [],
+    }
+
+
+# One-word aliases that mean something else in most sentences: they find no passage ("the head", never "head").
+AMBIGUOUS = set("""walking walks swing swinging heads head comp comps quote quotes trade trades trading break breaks register
+registers tag space form out inside outside strain strains mute cell doubling inversion march marches duo duos duet duets
+reprise suite suites riff riffs vibes unison interlude introduction pulse dynamics bridge blues coda waltz shuffle scat
+stride ballad ballads chorus choruses""".split())
+
+
+def _alias_ok(a: str) -> bool:
+    """An alias that finds passages: several words, or one word that is no AMBIGUOUS word."""
+    words = re.findall(r"[^\W_]+", a)
+    if len(words) != 1:
+        return bool(words)
+    return len(words[0]) > 3 and words[0].lower() not in AMBIGUOUS and words[0].lower() not in textcheck.COMMON
+
+
+def _alias_rx(a: str) -> re.Pattern:
+    """Several words in any case; one word as written, so "march" is not "March 1959"."""
+    one = len(re.findall(r"[^\W_]+", a)) == 1
+    return re.compile(rf"(?<![\w-]){re.escape(a)}(?![\w-])", 0 if one else re.I)
+
+
+def tag_search(f: dict) -> tuple:
+    """(phrases for the index, accept(text) -> points): how to find the passages about the tag."""
+    from trane.v2 import tags as tags_mod
+    name, type_ = f["name"], f["type"]
+    titles = [_title_re(r["title"], bare=True) for r in f["records"]]
+
+    def any_title(text):
+        return any(rx.search(text) for rx in titles)
+
+    if type_ == "person":
+        full = _title_re(name, bare=True)
+        surname = _surname_list([name])
+        sur = _names_re(surname) if surname else None
+
+        def accept(text):
+            # The more often a passage names the person, the more it is about them: a biography beats a credit line.
+            n_full, n_sur = len(full.findall(text)), len(sur.findall(text)) if sur else 0
+            if n_full:
+                return 2 * n_full + n_sur
+            return n_sur if n_sur and any_title(text) else 0
+        return [name] + surname, accept
+    if type_ in ("era", "style"):
+        entry = next((e for e in tags_mod.VOCAB if e["id"] == f["id"]), None)
+        rxs = tags_mod.patterns(entry) if entry else [_alias_rx(a) for a in f["aliases"] if _alias_ok(a)]
+        phrases = tags_mod.phrases(entry) if entry else [a for a in f["aliases"] if _alias_ok(a)]
+        return phrases, lambda text: sum(len(rx.findall(text)) for rx in rxs)
+    if type_ == "label":
+        bare = re.sub(r"[’'!‐-]", " ", name).strip()
+        rx = _title_re(bare, bare=True)
+
+        def accept(text):
+            return len(rx.findall(text)) + 1 if rx.search(text) and (LABEL_WORDS.search(text) or any_title(text)) else 0
+        return [bare], accept
+    if type_ == "tune":
+        title = name.strip("'’‘ ")
+        one = len(re.findall(r"[\w'’]+", title)) == 1
+        rx = _title_re(title, bare=not one)
+        people = _names_re(_surname_list([w["name"] for w in f["writers"]] + [r["artist"] for r in f["records"]]) or ["\uffff"])
+
+        def accept(text):
+            return len(rx.findall(text)) + 1 if rx.search(text) and (people.search(text) or TUNE_WORDS.search(text)) else 0
+        return [title], accept
+    aliases = [a for a in [name] + f["aliases"] if _alias_ok(a)]
+    rxs = [_alias_rx(a) for a in aliases]
+    return aliases, lambda text: sum(len(rx.findall(text)) for rx in rxs)
+
+
+def tag_passages(f: dict, db=None) -> list:
+    """The index chunks about the tag: TAG_PER_SOURCE per text, TAG_MAX_CHUNKS in all, the best chunk of every text first."""
+    phrases, accept = tag_search(f)
+    terms = " OR ".join(dict.fromkeys(p for p in ('"' + " ".join(re.findall(r"\w+", x)) + '"' for x in phrases if re.findall(r"\w+", x))))
+    if not terms:
+        return []
+    own = db is None
+    db = db or index.connect()
+    try:
+        rows = [dict(r) for r in db.execute(
+            "SELECT c.id, c.source, c.n, c.page_from, c.page_to, c.text FROM fts JOIN chunks c ON c.rowid = fts.rowid WHERE fts MATCH ?", (terms,))]
+    finally:
+        if own:
+            db.close()
+    first = _same_text(sorted({r["source"] for r in rows}))
+    by_source, seen = collections.defaultdict(list), set()
+    for r in rows:
+        if first.get(r["source"], r["source"]) != r["source"]:
+            continue
+        points = accept(r["text"])
+        key = _words(r["text"])[:300]
+        if not points or key in seen or prose_share(r["text"]) < PROSE_MIN:
+            continue
+        seen.add(key)
+        by_source[r["source"]].append({"id": r["id"], "source": r["source"], "twins": [], "pages": index.pages(r), "why": ["tag"],
+                                       "points": points, "n": r["n"], "words": len(r["text"].split()), "text": r["text"]})
+    for sid in by_source:
+        by_source[sid] = sorted(by_source[sid], key=lambda h: (-h["points"], h["n"]))[:TAG_PER_SOURCE]
+    found = _fair(by_source, TAG_MAX_CHUNKS)
+    found.sort(key=lambda p: (p["source"], p["n"]))
+    return found
+
+
+TAG_READ_SYSTEM = """You read passages from the jazz literature about one {kind}: {name}. You extract what the passages \
+say about {name} itself. You add nothing from your own memory: a claim holds only what its passage states.
+
+Write one claim for each statement that a passage makes about {name}: {about}
+
+Skip a statement about a record, a tune or a person that says nothing about {name} itself. Many passages name {name} \
+only in passing: take what they say about it and nothing else. A passage that says nothing about {name} gives no claim.
+
+Each claim is an object with these fields:
+- "text": one plain, dry sentence in your own words that states the thing itself. Never open with "The passage \
+states", "The author says" or "The source notes". No praise and no image of your own; the quote keeps the passage's \
+phrasing. For an opinion, say whose it is in general terms. Use only names, dates and numbers that stand in the passage \
+or in the facts.
+- "topic": "sound", "culture", "society", "history", "reception", "session" or "other".
+- "kind": "fact", or "judgement" for an opinion of the author or of the speaker.
+- "speaker": the name of the person whose words the passage reports, or null.
+- "quote": the words of the passage that state the claim. Copy them exactly, as one run of 4 to 60 words, with no \
+ellipsis and no correction.
+- "passage": the id of the passage.
+- "lift": true when the quote is a sentence good enough to print as it stands: one complete thought, clear without its \
+context. Most quotes are not.
+
+Reply with one JSON object: {{"claims": [...]}}. An empty list is a good answer."""
+
+TAG_ABOUT = {
+    "person": "who the musician is: the instrument, where and when they worked, with whom, what their playing or their "
+              "writing does, what writers single out in it, how it changed.",
+    "label": "who founded and ran it, when, where, what and whom it recorded, how it worked, what set it apart.",
+    "place": "what the place is, where, when, who played or recorded there, what happened there.",
+    "era": "what the name covers, when, who coined or used it, what the music sounds like, who plays it, where writers "
+           "disagree about it or reject it.",
+    "style": "what the name covers, when, who coined or used it, what the music sounds like, who plays it, where writers "
+             "disagree about it or reject it.",
+    "term": "what it means, how a listener hears it in a performance, how players use it, where it comes from.",
+    "theory": "what it means, how a listener hears it in a performance, how players use it, where it comes from.",
+    "tune": "who wrote it, when, how it is built, who recorded it first, how players treat it.",
+    "event": "what happened, when, where, who took part, what it changed.",
+}
+
+TAG_GROUP_SYSTEM = GROUP_SYSTEM.replace("numbered claims about one jazz record", "numbered claims about one subject of jazz")
+
+
+def tag_read_messages(f: dict, batch: list, catalogue: dict) -> list:
+    parts = []
+    for p in batch:
+        head = f"[passage {p['id']}] {_source_line(p['source'], catalogue)}" + (f", {p['pages']}" if p["pages"] else "")
+        parts.append(f"{head}\n{p['text']}")
+    facts = {k: f[k] for k in ("name", "type", "aliases", "roles", "led", "wrote", "writers") if f.get(k)}
+    facts["records"] = [f"{r['title']} ({r['artist']}, {r['year'] or 'n.d.'})" for r in f["records"]]
+    system = TAG_READ_SYSTEM.format(kind=f["type"], name=f["name"], about=TAG_ABOUT.get(f["type"], ""))
+    user = "The facts:\n" + json.dumps(facts, ensure_ascii=False, indent=1) + "\n\nThe passages:\n\n" + "\n\n".join(parts)
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+def build_tag(tag: str, reader: str = READER, ledger: Path | None = None, effort: str = "low", conn=None, chat=None, log=print,
+              read_file: Path | None = None, found: list | None = None) -> dict:
+    """The pack of one tag. `stats.independent` counts its independent sources: the measure of the panel rules
+    (`trane.v2.tags.due`)."""
+    conn = conn or store.reader()
+    f = tag_facts(conn, tag)
+    if found is None:
+        found = tag_passages(f)
+    log(f"{tag}: {len(found)} passages, {sum(p['words'] for p in found):,} words, {len({p['source'] for p in found})} sources")
+    if read_file and read_file.exists():
+        got = json.loads(read_file.read_text())
+    else:
+        got = read(f, found, reader, ledger, effort=effort, chat=chat, log=log, messages_fn=tag_read_messages,
+                   batch_words=TAG_BATCH_WORDS) if found else \
+            {"claims": [], "dropped": {}, "examples": [], "failed": []}
+        if read_file and not got["failed"]:   # a reading with a failed batch is read again next time
+            read_file.parent.mkdir(parents=True, exist_ok=True)
+            read_file.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
+    claims, dropped, failed = got["claims"], got["dropped"], list(got["failed"])
+    catalogue = content.load_sources()
+    groups, group_failed = group(claims, reader, ledger, tag, effort=effort, chat=chat, log=log, system=TAG_GROUP_SYSTEM)
+    failed += group_failed
+    merged = merge(claims, groups, catalogue, {})
+    used = sorted({s["source"] for c in merged for s in c["support"]})
+    src = {}
+    for sid in used:
+        info, s = index.source_info(sid, catalogue), catalogue.get(sid) or {}
+        src[sid] = {"short": info["short"], "cite": info["cite"], "url": info["href"], "author": s.get("author", ""),
+                    "title": s.get("title", ""), "venue": s.get("in", ""), "year": s.get("year"), "kind": s.get("kind", ""),
+                    "stance": s.get("stance", "unset"), "family": family(sid, catalogue, {})}
+    families = {s["family"] for c in merged for s in c["support"]}
+    return {
+        "version": VERSION, "record": tag, "tag": tag, "reader": reader, "grouper": reader, "effort": effort,
+        "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "facts": f, "featured": None, "sources": src, "claims": merged,
+        "stats": {
+            "passages": len(found), "passage_words": sum(p["words"] for p in found), "sources_read": len({p["source"] for p in found}),
+            "claims_read": len(claims) + sum(dropped.values()), "claims_kept": len(claims), "dropped": dropped,
+            "claims": len(merged), "repeated": sum(1 for c in merged if c["weight"] > 1), "sources_used": len(used),
+            "independent": len(families), "failed": failed,
+        },
+    }
 
 
 def main(argv=None) -> None:

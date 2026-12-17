@@ -1,0 +1,93 @@
+{
+ "tag": "style:third-stream",
+ "verdict": "write",
+ "why": "style; 31 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Third stream combines jazz and classical music. Gunther Schuller coined the term in 1957. He and John Lewis were central figures in the movement. Schuller often cited the Modern Jazz Quartet as an example.\n\nMost third stream music pairs a jazz group with a chamber ensemble or orchestra. Often there are two bassists. One plays with a bow in the string section. The other accompanies the soloists and improvises.\n\nCritics disagreed about how well the two traditions mixed. Amiri Baraka thought most third stream composers treated classical techniques with too much reverence. Bill Mathieu and Thomas Owens thought the combination sometimes worked.",
+ "words": 102,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c7",
+  "c8",
+  "c9",
+  "c11",
+  "c15"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "baraka-1963-blues",
+   "short": "Amiri Baraka 1963",
+   "cite": "Amiri Baraka (LeRoi Jones), *Blues People: Negro Music in White America*, 1963",
+   "url": ""
+  },
+  {
+   "id": "mathieu-1963-blacksaint",
+   "short": "Bill Mathieu 1963",
+   "cite": "Bill Mathieu, “Charlie Mingus: Town Hall Concert / The Black Saint and the Sinner Lady”, *Down Beat, 7 November 1963*, 1963",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/63/DB%201963-11-07.pdf"
+  },
+  {
+   "id": "mathieu-1964-ineurope",
+   "short": "Bill Mathieu 1964",
+   "cite": "Bill Mathieu (B.M.), “Eric Dolphy In Europe, Vol. I (record review)”, *Down Beat 31:22, 30 July 1964, p. 27*, 1964",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/64/Downbeat-1964-07-30.pdf"
+  },
+  {
+   "id": "blumenthal-2000-oxford",
+   "short": "Bob Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": ""
+  },
+  {
+   "id": "giddins-1998-visions",
+   "short": "Gary Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": ""
+  },
+  {
+   "id": "anderson-2007-thisisourmusic",
+   "short": "Iain Anderson 2007",
+   "cite": "Iain Anderson, *This Is Our Music: Free Jazz, the Sixties, and American Culture*, 2007",
+   "url": ""
+  },
+  {
+   "id": "grasse-2024-revolutionary",
+   "short": "Jonathon Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": ""
+  },
+  {
+   "id": "musicaficionado-2022-candid",
+   "short": "Music Aficionado 2022",
+   "cite": "Music Aficionado, “A Year in Music - 1960 Jazz: Candid Records”, *musicaficionado.blog*, 2022",
+   "url": "https://musicaficionado.blog/2022/07/26/1960-jazz-candid-records/"
+  },
+  {
+   "id": "gioia-2011-history",
+   "short": "Ted Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": ""
+  },
+  {
+   "id": "babin-2021-twobasses",
+   "short": "Thomas Andrew Babin 2021",
+   "cite": "Thomas Andrew Babin, “Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)”, *University of California San Diego*, 2021",
+   "url": "https://escholarship.org/content/qt8bp8z2v0/qt8bp8z2v0_noSplash_eba3121d985ab6e580c60ba166052aca.pdf"
+  },
+  {
+   "id": "owens-1995-bebop",
+   "short": "Thomas Owens 1995",
+   "cite": "Thomas Owens, *Bebop: The Music and Its Players*, 1995",
+   "url": "https://docdrop.org/download_annotation_doc/Owens---1995---Bebop-The-Music-and-its-Players-koi0y.pdf"
+  }
+ ],
+ "problems": []
+}

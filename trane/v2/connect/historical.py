@@ -3,16 +3,23 @@
 Factors, between records, all aligned:
   date         the distance between the first session dates: 1 on the same day, 0 from `DATE_SPAN_DAYS` on
   era:<slug>   the same era tag, weighted by how rare the era is, for two records made ten years apart at most
+  style:<slug> the same style tag, weighted by how rare the style is
 
-The date and the era say one thing twice: they are one family, so the layer counts the stronger of the two.
-A style, a place or an event tag will make its own family when the store holds such tags (`trane-a93`).
-A distance in time is no opposition: this layer makes no oppositional factor.
+An era or a style stands on a record where stored sentences name the record so (`trane.v2.tags`). The layer reads
+a record that `STYLE_MIN_SOURCES` independent sources name so, as a whole record, with no dissent: one sentence is a
+detail, and a name given to one track does not speak for the record.
+
+The date and the era say one thing twice: they are one family, so the layer counts the stronger of the two. The
+styles are a family of their own. A distance in time is no opposition: this layer makes no oppositional factor.
 """
+
+import collections
 
 import datetime
 import itertools
 
 from trane.v2.connect import settings as S
+from trane.v2.connect import texts
 from trane.v2.connect.core import Library, factor, rarity
 
 LAYER = "historical"
@@ -55,7 +62,7 @@ def factors(lib: Library) -> list:
         out.append(factor(LAYER, "record", x, y, "date", strength, [f"record:{x}", f"record:{y}"],
                           f"recorded {_apart(days)} ({'–'.join(map(str, years))}){about}",
                           family=FAMILY, data={"days": days}, sides=(dx.isoformat(), dy.isoformat())))
-    for tag, on in sorted(lib.tagged("era").items()):
+    for tag, on in sorted(named(lib, "era").items()):
         name = lib.tags[tag]["name"]
         for x, y in itertools.combinations(sorted(on), 2):
             yx, yy = lib.records[x]["year"], lib.records[y]["year"]
@@ -64,4 +71,32 @@ def factors(lib: Library) -> list:
             out.append(factor(LAYER, "record", x, y, f"era:{tag.split(':', 1)[1]}", S.ERA * rarity(len(on), lib.n),
                               [f"tagging:{on[x][0]}", f"tagging:{on[y][0]}"], f"both belong to the era “{name}”",
                               family=FAMILY, data={"era": tag, "name": name, "records": len(on)}))
+    for tag, on in sorted(named(lib, "style").items()):
+        name = lib.tags[tag]["name"]
+        for x, y in itertools.combinations(sorted(on), 2):
+            out.append(factor(LAYER, "record", x, y, f"style:{tag.split(':', 1)[1]}", S.STYLE * rarity(len(on), lib.n),
+                              [f"tagging:{on[x][0]}", f"tagging:{on[y][0]}"], f"sources name both “{name.lower()}”",
+                              family="style", data={"style": tag, "name": name, "records": len(on)}))
+    return out
+
+
+def named(lib: Library, type_: str) -> dict:
+    """tag id -> {record: [tagging ids]}: the eras or styles that STYLE_MIN_SOURCES independent sources give to the
+    whole record, from stored quotes, with no dissent."""
+    source_of = {q["id"]: q["source"] for q in lib.quotes}
+    found = collections.defaultdict(lambda: collections.defaultdict(list))
+    families = collections.defaultdict(set)
+    for g in lib.taggings:
+        if lib.tags[g["tag"]]["type"] != type_ or g["origin"] != "quote" or g["track"] or g.get("dissent"):
+            continue
+        sid = source_of.get(g["origin_ref"][6:])
+        if sid is None:
+            continue
+        found[g["tag"]][g["record"]].append(g["id"])
+        families[(g["tag"], g["record"])].add(texts.family(lib, sid))
+    out = {}
+    for tag, on in found.items():
+        kept = {rid: ids for rid, ids in on.items() if len(families[(tag, rid)]) >= S.STYLE_MIN_SOURCES}
+        if len(kept) >= 2:
+            out[tag] = kept
     return out

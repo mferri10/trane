@@ -1,0 +1,85 @@
+{
+ "tag": "label:blue-note",
+ "verdict": "write",
+ "why": "label; 20 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Blue Note was a New York jazz label. In 1947, Alfred and Lorraine Lion owned it. The label released recordings by Sidney Bechet and Bud Powell.\n\nBy 1964, Blue Note was recording most of its sessions at engineer Rudy Van Gelder’s studio in Englewood Cliffs, New Jersey. Alfred Lion produced Eric Dolphy’s Out to Lunch! there for the label.",
+ "words": 59,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c20"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "downbeat-1940-0515",
+   "short": "Barrelhouse Dan 1940",
+   "cite": "Barrelhouse Dan, “Record reviews: Duke Ellington, Ko-Ko / Conga Brava (Victor 26577)”, *Down Beat, 15 May 1940*, 1940",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/40/Down-Beat-1940-05-15-7-10.pdf"
+  },
+  {
+   "id": "bluenote-2013-outtolunch",
+   "short": "Blue Note Records 2013",
+   "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/"
+  },
+  {
+   "id": "blumenthal-1992-prestige",
+   "short": "Bob Blumenthal 1992",
+   "cite": "Bob Blumenthal, *Sonny Rollins: The Complete Prestige Recordings*, 1992",
+   "url": "https://jazzprofiles.blogspot.com/2017/09/sonny-rollins-prestige-years-from.html"
+  },
+  {
+   "id": "davis-1989-miles",
+   "short": "Davis 1989",
+   "cite": "davis-1989-miles",
+   "url": ""
+  },
+  {
+   "id": "discogs-1964-outtolunch",
+   "short": "Discogs 1964",
+   "cite": "Discogs, “Eric Dolphy – Out To Lunch! (Blue Note BLP 4163, mono, 1964)”, *Discogs*, 1964",
+   "url": "https://www.discogs.com/release/662848-Eric-Dolphy-Out-To-Lunch"
+  },
+  {
+   "id": "demicheal-1964-basics",
+   "short": "Don DeMicheal and Pete Welding 1964",
+   "cite": "Don DeMicheal and Pete Welding, “Jazz Basics, Part V: a continuing history of jazz on record”, *Down Beat, April 9, 1964*, 1964",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/64/Downbeat-1964-04-09.pdf"
+  },
+  {
+   "id": "furious-nd-dolphybook",
+   "short": "Furious n.d.",
+   "cite": "furious-nd-dolphybook",
+   "url": "https://www.furious.com/perfect/ericdolphybook.html"
+  },
+  {
+   "id": "evensmo-2026-gilmore",
+   "short": "Jan Evensmo 2026",
+   "cite": "Jan Evensmo, “The Tenorsax of John Gilmore (solography)”, *jazzarcheology.com*, 2026",
+   "url": "http://www.jazzarcheology.com/artists/john_gilmore.pdf"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "altrockchick-2025-brilliant",
+   "short": "altrockchick 2025",
+   "cite": "altrockchick, “Thelonious Monk – Brilliant Corners – Classic Music Review”, *altrockchick.com*, 2025",
+   "url": "https://altrockchick.com/2025/05/25/thelonious-monk-brilliant-corners-classic-music-review/"
+  }
+ ],
+ "problems": []
+}

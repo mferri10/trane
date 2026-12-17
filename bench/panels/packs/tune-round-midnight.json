@@ -1,0 +1,1220 @@
+{
+ "version": "pack-1",
+ "record": "tune:round-midnight",
+ "tag": "tune:round-midnight",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:58:04+00:00",
+ "facts": {
+  "id": "tune:round-midnight",
+  "type": "tune",
+  "name": "'Round Midnight",
+  "aliases": [],
+  "mbid": "f99aa87a-d665-3d56-8df6-1fb072ab2042",
+  "span": null,
+  "records": [
+   {
+    "id": "ahmed-play-monk",
+    "title": "Play Monk",
+    "artist": "Ahmed",
+    "year": 2025,
+    "tracks": [
+     "Round Midnight"
+    ],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [
+   {
+    "name": "Bernie Hanighen",
+    "role": "lyricist"
+   },
+   {
+    "name": "Cootie Williams",
+    "role": "composer"
+   },
+   {
+    "name": "Thelonious Monk",
+    "role": "composer"
+   }
+  ],
+  "title": "'Round Midnight",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "ahmed-play-monk",
+    "title": "Play Monk",
+    "minutes": ""
+   },
+   {
+    "slug": "ahmed-play-monk/Round Midnight",
+    "title": "Round Midnight",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Ahmed",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Bernie Hanighen",
+    "roles": [
+     "lyricist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Cootie Williams",
+    "roles": [
+     "composer"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Thelonious Monk",
+    "roles": [
+     "composer"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "campbell-2026-chicago": {
+   "short": "Campbell 2026",
+   "cite": "Robert L. Campbell (with Christopher Trent and Robert Pruter), “From Sonny Blount to Sun Ra: The Chicago Years”, 2026",
+   "url": "https://campber.people.clemson.edu/sunra.html",
+   "author": "Robert L. Campbell (with Christopher Trent and Robert Pruter)",
+   "title": "From Sonny Blount to Sun Ra: The Chicago Years",
+   "venue": "",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:robert l. campbell"
+  },
+  "dayan-2026-playmonk": {
+   "short": "Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/",
+   "author": "Levi Dayan",
+   "title": "أحمد [Ahmed]: Play Monk",
+   "venue": "Pitchfork",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:levi dayan"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "giddins-2002-monk": {
+   "short": "Giddins 2002",
+   "cite": "Gary Giddins, “Interview Archive: Gary Giddins on Thelonious Monk”, *Jerry Jazz Musician*, 2002",
+   "url": "https://www.jerryjazzmusician.com/interview-archive-gary-giddins-on-thelonious-monk/",
+   "author": "Gary Giddins",
+   "title": "Interview Archive: Gary Giddins on Thelonious Monk",
+   "venue": "Jerry Jazz Musician",
+   "year": 2002,
+   "kind": "interview",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "gioia-2011-history": {
+   "short": "Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": "",
+   "author": "Ted Gioia",
+   "title": "The History of Jazz",
+   "venue": "",
+   "year": 2011,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "givan-2014-full": {
+   "short": "Givan 2014",
+   "cite": "Benjamin Givan, “Gunther Schuller and the Challenge of Sonny Rollins (full text)”, *Journal of the American Musicological Society*, 2014",
+   "url": "https://doi.org/10.1525/jams.2014.67.1.167",
+   "author": "Benjamin Givan",
+   "title": "Gunther Schuller and the Challenge of Sonny Rollins (full text)",
+   "venue": "Journal of the American Musicological Society",
+   "year": 2014,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:benjamin givan"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "haddix-2013-bird": {
+   "short": "haddix-2013-bird",
+   "cite": "haddix-2013-bird",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:haddix-2013-bird"
+  },
+  "jackson-2012-blowin": {
+   "short": "Jackson 2012",
+   "cite": "Travis A. Jackson, *Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene*, 2012",
+   "url": "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html",
+   "author": "Travis A. Jackson",
+   "title": "Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene",
+   "venue": "",
+   "year": 2012,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:travis a. jackson"
+  },
+  "jazzdisco-nd-miles": {
+   "short": "Miles Davis Discography n.d.",
+   "cite": "“Miles Davis Discography”, *jazzdisco.org*",
+   "url": "https://www.jazzdisco.org/miles-davis/discography/",
+   "author": "",
+   "title": "Miles Davis Discography",
+   "venue": "jazzdisco.org",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:jazzdisco-nd-miles"
+  },
+  "jazzdisco-nd-monk": {
+   "short": "Thelonious Monk Discography n.d.",
+   "cite": "“Thelonious Monk Discography”, *jazzdisco.org*",
+   "url": "https://www.jazzdisco.org/thelonious-monk/discography/",
+   "author": "",
+   "title": "Thelonious Monk Discography",
+   "venue": "jazzdisco.org",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:jazzdisco-nd-monk"
+  },
+  "jazzjournal-1958-monk": {
+   "short": "Goodwin 1958",
+   "cite": "Keith Goodwin, “Thelonious Monk: Brilliant Corners (London LTZ-U 15097)”, *Jazz Journal, April 1958*, 1958",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/Jazz-Journal/50s/Jazz-Journal-1958-04.pdf",
+   "author": "Keith Goodwin",
+   "title": "Thelonious Monk: Brilliant Corners (London LTZ-U 15097)",
+   "venue": "Jazz Journal, April 1958",
+   "year": 1958,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:keith goodwin"
+  },
+  "jazzjournal-1961-monk": {
+   "short": "Lascelles 1961",
+   "cite": "Gerald Lascelles, “Thelonious Monk: Brilliant Corners (Riverside RLP 12-226)”, *Jazz Journal, November 1961*, 1961",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/Jazz-Journal/60s/Jazz-Journal-1961-11.pdf",
+   "author": "Gerald Lascelles",
+   "title": "Thelonious Monk: Brilliant Corners (Riverside RLP 12-226)",
+   "venue": "Jazz Journal, November 1961",
+   "year": 1961,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:gerald lascelles"
+  },
+  "jazzstandards-nd-dearlybeloved": {
+   "short": "Dearly Beloved n.d.",
+   "cite": "“Dearly Beloved”, *JazzStandards.com*",
+   "url": "https://www.jazzstandards.com/compositions-5/dearlybeloved.htm",
+   "author": "",
+   "title": "Dearly Beloved",
+   "venue": "JazzStandards.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:jazzstandards-nd-dearlybeloved"
+  },
+  "jazzstandards-nd-roundmidnight": {
+   "short": "JazzStandards.com n.d.",
+   "cite": "JazzStandards.com, “'Round Midnight”, *JazzStandards.com*",
+   "url": "https://www.jazzstandards.com/compositions-0/roundmidnight.htm",
+   "author": "JazzStandards.com",
+   "title": "'Round Midnight",
+   "venue": "JazzStandards.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzstandards.com"
+  },
+  "kahn-2000-kind": {
+   "short": "kahn-2000-kind",
+   "cite": "kahn-2000-kind",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:kahn-2000-kind"
+  },
+  "keepnews-1988-view": {
+   "short": "Keepnews 1988",
+   "cite": "Orrin Keepnews, *The View from Within: Jazz Writings, 1948–1987*, 1988",
+   "url": "",
+   "author": "Orrin Keepnews",
+   "title": "The View from Within: Jazz Writings, 1948–1987",
+   "venue": "",
+   "year": 1988,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:orrin keepnews"
+  },
+  "kelley-1999-monastery": {
+   "short": "Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "http://www.monkzone.com/revanaly/Kelley%20New%20Monastery.htm",
+   "author": "Robin D. G. Kelley",
+   "title": "New Monastery: Monk and the Jazz Avant-Garde",
+   "venue": "Black Music Research Journal",
+   "year": 1999,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:robin d. g. kelley"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "martinotti-2026-playmonk": {
+   "short": "Martinotti 2026",
+   "cite": "Ferruccio Martinotti, “[AHMED] - Play Monk (Otoroku, 2026)”, *The Free Jazz Collective*, 2026",
+   "url": "https://www.freejazzblog.org/2026/07/ahmed-play-monk-otoroku-2026.html",
+   "author": "Ferruccio Martinotti",
+   "title": "[AHMED] - Play Monk (Otoroku, 2026)",
+   "venue": "The Free Jazz Collective",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:ferruccio martinotti"
+  },
+  "monkzone-nd-compositions": {
+   "short": "Compositions n.d.",
+   "cite": "“Compositions”, *monkzone.com (Thelonious Monk Institute)*",
+   "url": "http://www.monkzone.com/silent/compositions.htm",
+   "author": "",
+   "title": "Compositions",
+   "venue": "monkzone.com (Thelonious Monk Institute)",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:monkzone-nd-compositions"
+  },
+  "musicaficionado-2018-brilliant": {
+   "short": "Aficionado 2018",
+   "cite": "Music Aficionado, “Brilliant Corners, by Thelonious Monk”, *Music Aficionado blog*, 2018",
+   "url": "https://musicaficionado.blog/2018/01/08/brilliant-corners-by-thelonious-monk/",
+   "author": "Music Aficionado",
+   "title": "Brilliant Corners, by Thelonious Monk",
+   "venue": "Music Aficionado blog",
+   "year": 2018,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:music aficionado"
+  },
+  "owens-1995-bebop": {
+   "short": "Owens 1995",
+   "cite": "Thomas Owens, *Bebop: The Music and Its Players*, 1995",
+   "url": "https://docdrop.org/download_annotation_doc/Owens---1995---Bebop-The-Music-and-its-Players-koi0y.pdf",
+   "author": "Thomas Owens",
+   "title": "Bebop: The Music and Its Players",
+   "venue": "",
+   "year": 1995,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:thomas owens"
+  }
+ },
+ "claims": [
+  {
+   "text": "'Round Midnight is a Monk standard regarded as synonymous with jazz or the 'National Anthem of Jazz'; [Ahmed] includes it among six Monk standards.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "dayan-2026-playmonk",
+    "jazzstandards-nd-roundmidnight",
+    "kahn-2000-kind",
+    "martinotti-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "The centerpiece is their take on “Round Midnight,” a Monk standard so omnipresent it’s practically synonymous with jazz itself.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "One critic has called it the “National Anthem of Jazz.”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "kahn-2000-kind",
+     "quote": "the Monk standard “’Round Midnight,”",
+     "pages": "pp. 46–47",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:kahn-2000-kind"
+    },
+    {
+     "source": "martinotti-2026-playmonk",
+     "quote": "6 standards (“Bye-Ya/Epistrophy,” “Friday Thirteenth,” “Round Midnight,” “Epistrophy,” “Evidence,” “Oskar T.)” are atomized in the particle accelerator",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ferruccio martinotti"
+    }
+   ],
+   "said_as": [
+    "'Round Midnight' is a Monk standard.",
+    "One critic called 'Round Midnight the 'National Anthem of Jazz.'",
+    "The reviewer calls their take on 'Round Midnight' the centerpiece and describes it as a Monk standard so omnipresent that it is practically synonymous with jazz itself.",
+    "[Ahmed] includes 'Round Midnight among six Monk standards that they atomize in a particle accelerator."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Monk composed 'Round Midnight in his youth and had already written it by his first recording as a leader on November 21, 1947, and by signing with Riverside in 1955.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "jazzstandards-nd-roundmidnight",
+    "kelley-1999-monastery",
+    "litweiler-1984-freedom",
+    "musicaficionado-2018-brilliant"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "Monk first recorded it as a leader on November 21, 1947.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "Although he did not record as a leader until 1947 (he was 30 years old), by that time he had already penned some of the most distinctive compositions in the history of modern jazz, including \"Round Midnight,\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "the loneliness of his dark rooms in “Round Midnight,” which he composed in his youth.",
+     "pages": "pp. 23–25",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "Monk already wrote many of his best loved compositions by that time, including ‘Round Midnight, Off Minor, Straight No Chaser and Blue Monk to name a few",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    }
+   ],
+   "said_as": [
+    "Monk composed 'Round Midnight in his youth.",
+    "Monk first recorded 'Round Midnight as a leader on November 21, 1947.",
+    "Monk had already written 'Round Midnight by the time he first recorded as a leader in 1947.",
+    "Monk had already written 'Round Midnight by the time he signed with Riverside in 1955, and it was among his best loved compositions."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "'Round Midnight is a darkly beautiful ballad with an after-hours, lonely mood, though Monk often played it at a medium tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 3,
+   "sources": [
+    "jazzstandards-nd-roundmidnight",
+    "litweiler-1984-freedom",
+    "monkzone-nd-compositions"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "“’Round Midnight” is best characterized as a “darkly beautiful” ballad with an “after-hours” feel that manages to sound fresh and original decade after decade.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "the loneliness of his dark rooms in “Round Midnight,”",
+     "pages": "pp. 23–25",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "We might also include ‘Round Midnight, except that he often played it at a medium tempo.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:monkzone-nd-compositions"
+    }
+   ],
+   "said_as": [
+    "'Round Midnight is best characterized as a darkly beautiful ballad with an after-hours feel that sounds fresh and original decade after decade.",
+    "The author associates 'Round Midnight with the loneliness of dark rooms.",
+    "The author suggests 'Round Midnight might also be counted among Monk's most beautiful ballads, except that Monk often played it at a medium tempo."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Monk recorded 'Round Midnight frequently, leaving numerous takes and alternate takes such as those on The Complete Riverside Recordings and the April 5 tape boxes identified as Selection 3; Blue Monk was recorded more than any other composition besides 'Round Midnight.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "jackson-2012-blowin",
+    "keepnews-1988-view",
+    "monkzone-nd-compositions"
+   ],
+   "support": [
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "Monk recorded “Blue Monk” more than any other composition besides “‘Round Midnight.”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:monkzone-nd-compositions"
+    },
+    {
+     "source": "jackson-2012-blowin",
+     "quote": "use Thelonious Monk’s numerous takes of “ ’Round Midnight” on Thelonious Monk: The Complete Riverside Recordings as a basis for understanding jazz improvisation as practice and process.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:travis a. jackson"
+    },
+    {
+     "source": "keepnews-1988-view",
+     "quote": "tape boxes bearing that date contain several alternate takes—for “Ghost of a Chance,” “I Should Care,” and “ Round Midnight,” respectively identified on tape as Selections 1, 2, and 3.",
+     "pages": "pp. 147–148",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:orrin keepnews"
+    }
+   ],
+   "said_as": [
+    "Monk recorded Blue Monk more than any other composition besides 'Round Midnight.",
+    "Tape boxes bearing April 5 contain alternate takes for 'Round Midnight identified as Selection 3.",
+    "Thelonious Monk's numerous takes of 'Round Midnight' on Thelonious Monk: The Complete Riverside Recordings can be used as a basis for understanding jazz improvisation as practice and process."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "'Round Midnight is credited to Hanighen, Monk, and Williams, with Hanighen writing lyrics about a rocky love affair and sadness.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "campbell-2026-chicago",
+    "jazzstandards-nd-roundmidnight"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "Bernie Hanighen wrote the poignant lyrics about a rocky love affair and the resulting sadness,",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "campbell-2026-chicago",
+     "quote": "'Round Midnight (Hanighen-Monk-Williams) -4 Saturn (unknown), Saturn SR 512, Evidence 22014 [CD]",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robert l. campbell"
+    }
+   ],
+   "said_as": [
+    "Bernie Hanighen wrote the lyrics of 'Round Midnight about a rocky love affair and the resulting sadness.",
+    "The discography entry credits 'Round Midnight' to Hanighen, Monk, and Williams."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Miles Davis's 1955 Newport Jazz Festival performance and 1956 Round About Midnight LP recording were important/definitive for 'Round Midnight.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "jazzstandards-nd-roundmidnight",
+    "kahn-2000-kind"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "Davis’ performance at Newport and his subsequent recording played a large part in introducing this song to the jazz public at large.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "A major turning point for “’Round Midnight,” for Miles Davis, and also for the world of jazz was Davis’ show-stopping performance of the song at the 1955 Newport Jazz Festival.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "kahn-2000-kind",
+     "quote": "He walked on unannounced, proceeded to blow low and cool on three tunes, including the Monk standard “’Round Midnight,” and received a standing ovation.",
+     "pages": "pp. 46–47",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:kahn-2000-kind"
+    },
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "the release of one of the definitive recordings of “‘Round Midnight” on his 1956 ‘Round About Midnight LP with John Coltrane (ts), Red Garland (p), Paul Chambers (b), and Philly Joe Jones (d).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [
+    "Davis's Newport performance and subsequent recording played a large part in introducing 'Round Midnight to the jazz public at large.",
+    "Davis's performance of 'Round Midnight at the 1955 Newport Jazz Festival was a major turning point for the song, for Davis, and for jazz.",
+    "Miles Davis played 'Round Midnight low and cool as one of three tunes at the 1955 Newport Jazz Festival.",
+    "One of the definitive recordings of 'Round Midnight was released on Miles Davis's 1956 'Round About Midnight LP with John Coltrane, Red Garland, Paul Chambers, and Philly Joe Jones."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "The arrangement of 'Round Midnight is based on the 1948 Dizzy Gillespie Orchestra version, and its introduction has Gillespie alluding to Monk's 'Round Midnight.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "devito-2013-reference",
+    "haddix-2013-bird"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "the arrangement seems to be largely based on the 1948 Dizzy Gillespie Orchestra version.",
+     "pages": "pp. 435–436",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "haddix-2013-bird",
+     "quote": "In the intr oduction, Gillespie alludes to Thelonius Monk’s “Round Midnight. ”",
+     "pages": "pp. 197–198",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:haddix-2013-bird"
+    }
+   ],
+   "said_as": [
+    "In the introduction, Gillespie alludes to Thelonious Monk's 'Round Midnight.",
+    "The arrangement of 'Round Midnight' seems largely based on the 1948 Dizzy Gillespie Orchestra version."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "There are many great versions of 'Round Midnight, including Cleo Laine's outstanding version.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "giddins-2002-monk",
+    "jazzjournal-1961-monk"
+   ],
+   "support": [
+    {
+     "source": "giddins-2002-monk",
+     "quote": "There are many great versions of that song.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "jazzjournal-1961-monk",
+     "quote": "Her versions of Monk’s “Midnight” and _ Ellington’s “Hand Me Down Love” are outstanding",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gerald lascelles"
+    }
+   ],
+   "said_as": [
+    "Cleo Laine's version of Monk's 'Round Midnight' is outstanding.",
+    "There are many great versions of 'Round Midnight'."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "'Round Midnight was performed on a radio broadcast, Bandstand USA, at the Spotlight Lounge in Washington, DC, on June 30, 1958.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-miles"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-miles",
+     "quote": "radio broadcast, Bandstand USA, Spotlight Lounge, Washington, DC, June 30, 1958 Walkin'Jazz Music Yesterday (It) ME 6402 All Of You- 'Round Midnight-",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzdisco-nd-miles"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "'Round Midnight was ranked 4 in 1944.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-dearlybeloved"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-dearlybeloved",
+     "quote": "1944 4 “'Round Midnight”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzstandards-nd-dearlybeloved"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "'Round Midnight was recorded at the Spotlight Lounge in Washington, DC, in May-June 1946.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-monk"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-monk",
+     "quote": "Spotlight Lounge, Washington, DC, May-June, 1946 1.Our DelightHi-Fly H 01 2.Ray's Idea- 3.Cool Breeze- 4.One Bass Hit- 5.Groovin' High- 6.Second Balcony Jump- 7.unknown title- 8.'Round Midnight-",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzdisco-nd-monk"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "'Round Midnight's overtones are nearly tangible.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-roundmidnight"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "Its haunting overtones are nearly tangible.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "A February 1956 recording of 'Round Midnight' is among Sonny Rollins's 1950s recordings and contains instances of cell A that Example 13 transcribes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "givan-2014-full"
+   ],
+   "support": [
+    {
+     "source": "givan-2014-full",
+     "quote": "each of cell A’s sixty-four occurrences on his 1950s recordings, and Example 13 transcribes instances from a February 1956 recording of“’Round Midnight”",
+     "pages": "pp. 50–51",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin givan"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "A performer of 'Round Midnight' must make something new and personal of its too familiar melody.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "must make something new and personal of its too familiar melody.",
+     "pages": "p. 102",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "George Russell's avant-garde scoring of the introduction leads Eric Dolphy in from special-effects-filled passages.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "Russell’s avant-garde scoring of the introduction leads Dolphy in from special-effects-filled passages,",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Hawkins improvised over the chord changes of Monk's 'Round Midnight'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "gioia-2011-history"
+   ],
+   "support": [
+    {
+     "source": "gioia-2011-history",
+     "quote": "Hawkins’s improvisation over the chord changes of Monk’s “‘Round Midnight”",
+     "pages": "pp. 171–172",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "John Clayton's arco tone when he plays 'Round Midnight is luscious, singing, and awe-inspiring.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "owens-1995-bebop",
+     "quote": "Clayton's luscious, singing arco tone when he plays 'Round Midnight and Django is awe-inspiring",
+     "pages": "pp. 7–9",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "June Christy recorded a treatment of 'Round Midnight.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzjournal-1958-monk"
+   ],
+   "support": [
+    {
+     "source": "jazzjournal-1958-monk",
+     "quote": "Listening to her treatment of “Day Dream”, “Round Midnight” and ten other excel-",
+     "pages": "p. 3",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:keith goodwin"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "On the recording, Bird played obbligato under Miles's plaintive rendition of the melody, and Sonny wailed.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "They played with great feeling—Bird on obbligato under Miles’s plaintive rendition of the melody, Sonny wailing with the weight of a man who had just been released from prison.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "The author considers 'Round Midnight among the most distinctive compositions in the history of modern jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-monastery"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "some of the most distinctive compositions in the history of modern jazz, including \"Round Midnight,\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "The cadenza for the big band arrangement became popular and is now a standard part of 'Round Midnight, with Monk adding an altered version to his own performance.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-roundmidnight"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "cadenza for his big band arrangement, which proved so popular that Monk added it (albeit an altered version) to his own performance",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "It is now a standard part of the song.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [
+    "A cadenza for a big band arrangement proved so popular that Monk added an altered version to his own performance.",
+    "The cadenza is now a standard part of 'Round Midnight."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "The last note of 'Midnight' coincided with the clock hitting 6:00.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "At the last note of ‘Midnight’ the clock on the wall hit 6:00.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "The reviewer says their 'Round Midnight' opens with Wright wailing four notes of the tune, then spends the remaining 25 minutes so far out that it would be hardly recognizable out of context.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "It opens with Wright soulfully wailing four notes of the tune, but the remaining 25 minutes take things so far out that it would be hardly recognizable if heard out of context.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "The reviewer says their reimagining of 'Round Midnight' feels like the deepest inversion of the modal vamping Coltrane and his quartet pioneered on 'My Favorite Things'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Their reimagining of the standard feels like the deepest inversion of the modal vamping Coltrane and his quartet pioneered on “My Favorite Things,”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15986,
+  "sources_read": 40,
+  "claims_read": 56,
+  "claims_kept": 41,
+  "dropped": {
+   "quote not in the passage": 5,
+   "a name or number from outside the passage": 10
+  },
+  "claims": 24,
+  "repeated": 8,
+  "sources_used": 25,
+  "independent": 24,
+  "failed": []
+ }
+}

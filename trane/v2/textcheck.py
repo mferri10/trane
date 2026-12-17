@@ -194,6 +194,31 @@ def pack_corpus(pack: dict, extra: list | None = None) -> Corpus:
     return Corpus(texts + list(extra or []))
 
 
+SINGLE_QUOTED = re.compile(r"(?<!\w)[‘']([A-Z][^’'\n]{1,60})[’'](?!\w)")   # a reader writes 'My Favorite Things'
+SMALL_WORDS = set("a an and as at by for from in into of on or the to with".split())
+
+
+def title_key(s: str) -> str:
+    """A title as the check compares it: lower case, one apostrophe, no punctuation at the end ("My Favorite Things,")."""
+    return content.norm(s).replace("’", "'").replace("‘", "'").strip(" .,;:!?'\"").strip()
+
+
+def _title_like(span: str) -> bool:
+    words = re.findall(r"[^\W\d_][\w'’]*", span)
+    return bool(words) and len(words) <= 10 and all(w[0].isupper() or w.lower() in SMALL_WORDS for w in words) and words[0][0].isupper()
+
+
+def pack_titles(pack: dict) -> set:
+    """The titles that the claims and quotes of the pack print in quotation marks: a panel of a tag names tracks of
+    records it has no facts about ("Chasin' the Trane")."""
+    out = set()
+    for c in pack["claims"]:
+        for text in [c["text"]] + [x["quote"] for x in c["support"]]:
+            spans = [(m.group(1) or m.group(2)).strip() for m in QUOTED.finditer(text)] + SINGLE_QUOTED.findall(text)
+            out |= {title_key(x) for x in spans if _title_like(x)}
+    return out
+
+
 def _in_quote(span: str, quote: str) -> bool:
     return sources.find(span, quote) is not None
 
@@ -230,11 +255,11 @@ def check(text: str, pack: dict, limit: int | None = None, corpus: Corpus | None
         add("limit", "the text is empty")
 
     # Quotation marks: a title of the record, or verbatim words of a pack quote.
-    titles = {content.norm(pack["facts"]["title"])} | {content.norm(t["title"]) for t in pack["facts"]["tracks"]}
+    titles = {title_key(pack["facts"]["title"])} | {title_key(t["title"]) for t in pack["facts"]["tracks"]} | pack_titles(pack)
     all_quotes = [(s["quote"], s["source"], c["id"]) for c in pack["claims"] for s in c["support"]]
     for m in QUOTED.finditer(text):
         span = (m.group(1) or m.group(2)).strip()
-        if content.norm(span) in titles:
+        if title_key(span) in titles:
             continue
         hit = next(((q, sid, cid) for q, sid, cid in all_quotes if _in_quote(span, q)), None)
         if hit:

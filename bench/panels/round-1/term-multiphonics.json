@@ -1,0 +1,105 @@
+{
+ "tag": "term:multiphonics",
+ "verdict": "write",
+ "why": "term; 29 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Multiphonics is a technique for sounding more than one pitch at a time on a wind instrument. Sometimes you can hear the separate pitches clearly. Sometimes you hear what sounds like a single note with a richer tone.\n\nSaxophonists use special fingerings and adjust their lips to produce the sound. John Coltrane used multiphonics in his solos. He described what he listened for as he played: “Only this time you listen for the note to split and you allow it to split, see?”\n\nOther saxophonists who used multiphonics in avant-garde jazz included Eric Dolphy, John Gilmore and Pharoah Sanders.",
+ "words": 99,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c12",
+  "c24"
+ ],
+ "lifts": [
+  {
+   "quote": "Only this time you listen for the note to split and you allow it to split, see?",
+   "source": "porter-1998-coltrane",
+   "claim": "c12"
+  }
+ ],
+ "foot": [
+  {
+   "id": "allsolos-nd-chasin",
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “Chasin' the Trane”, *allsolos.com*",
+   "url": "https://www.allsolos.com/tune/549/chasin-the-trane"
+  },
+  {
+   "id": "chase-2019-freejazz",
+   "short": "Allan Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf"
+  },
+  {
+   "id": "kahn-2002-lovesupreme",
+   "short": "Ashley Kahn 2002",
+   "cite": "Ashley Kahn, *A Love Supreme: The Story of John Coltrane's Signature Album*, 2002",
+   "url": ""
+  },
+  {
+   "id": "bierman-2015-sanders",
+   "short": "Benjamin Bierman 2015",
+   "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+   "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf"
+  },
+  {
+   "id": "furious-nd-dolphybook",
+   "short": "Furious n.d.",
+   "cite": "furious-nd-dolphybook",
+   "url": "https://www.furious.com/perfect/ericdolphybook.html"
+  },
+  {
+   "id": "szwed-1997-space",
+   "short": "John F. Szwed 1997",
+   "cite": "John F. Szwed, *Space Is the Place: The Lives and Times of Sun Ra*, *New York: Pantheon*, 1997",
+   "url": "https://monoskop.org/images/a/a2/Szwed_John_F_Space_Is_The_Place_The_Lives_And_Times_of_Sun_Ra.pdf"
+  },
+  {
+   "id": "grasse-2024-revolutionary",
+   "short": "Jonathon Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": ""
+  },
+  {
+   "id": "mound-2022-karma",
+   "short": "Josh Mound 2022",
+   "cite": "Josh Mound, “The Best Version Of ... Pharoah Sanders - Karma”, *Audiophile Style*, 2022",
+   "url": "https://audiophilestyle.com/ca/the-best-version-of/the-best-version-of-pharoah-sanders-karma-r1146/"
+  },
+  {
+   "id": "porter-1998-coltrane",
+   "short": "Lewis Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": ""
+  },
+  {
+   "id": "coleman-2022-sundays",
+   "short": "Rodger Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "stevens-2007-chasin",
+   "short": "Stevens 2007",
+   "cite": "stevens-2007-chasin",
+   "url": "https://www.journalofmusic.com/focus/chasin-trane"
+  }
+ ],
+ "problems": []
+}

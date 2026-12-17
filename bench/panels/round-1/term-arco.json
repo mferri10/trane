@@ -1,0 +1,58 @@
+{
+ "tag": "term:arco",
+ "verdict": "write",
+ "why": "term; 28 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Arco means playing the bass with a bow rather than plucking the strings with the fingers. On a low note you can hear the hair of the bow rubbing against the string and the sound change as the bow shifts.\n\nIn Duke Ellington’s band, Wellman Braud played bowed bass parts alongside the wind instruments. He sometimes bowed the theme, then switched to plucking a pattern. Slam Stewart often used the bow to improvise bass lines. Gunther Schuller called him a pioneer of bowed bass in jazz.",
+ "words": 86,
+ "used": [
+  "c1",
+  "c7",
+  "c2",
+  "c5"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "artrock-2014-outtolunch",
+   "short": "Artrock 2014",
+   "cite": "artrock-2014-outtolunch",
+   "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html"
+  },
+  {
+   "id": "dipiero-2022-contingent",
+   "short": "Dan DiPiero 2022",
+   "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+   "url": "https://hdl.handle.net/2144/51510"
+  },
+  {
+   "id": "giddins-1998-visions",
+   "short": "Gary Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": ""
+  },
+  {
+   "id": "schuller-1989-swing",
+   "short": "Gunther Schuller 1989",
+   "cite": "Gunther Schuller, *The Swing Era: The Development of Jazz, 1930–1945*, 1989",
+   "url": ""
+  },
+  {
+   "id": "berliner-1994-thinking",
+   "short": "Paul F. Berliner 1994",
+   "cite": "Paul F. Berliner, *Thinking in Jazz: The Infinite Art of Improvisation*, 1994",
+   "url": ""
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  }
+ ],
+ "problems": []
+}

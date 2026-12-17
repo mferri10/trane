@@ -1,0 +1,1155 @@
+{
+ "version": "pack-1",
+ "record": "term:tonal-centre",
+ "tag": "term:tonal-centre",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T16:08:11+00:00",
+ "facts": {
+  "id": "term:tonal-centre",
+  "type": "term",
+  "name": "Tonal centre",
+  "aliases": [
+   "tonal centre",
+   "home key"
+  ],
+  "mbid": null,
+  "span": null,
+  "records": [
+   {
+    "id": "jazz-advance",
+    "title": "Jazz Advance",
+    "artist": "Cecil Taylor",
+    "year": 1956,
+    "tracks": [
+     "Bemsha Swing"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "my-favorite-things",
+    "title": "My Favorite Things",
+    "artist": "John Coltrane",
+    "year": 1960,
+    "tracks": [
+     "My Favorite Things",
+     "Summertime"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "a-love-supreme",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "year": 1964,
+    "tracks": [
+     "Part 1: Acknowledgement",
+     "Part 4: Psalm"
+    ],
+    "how": [
+     "quote"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Tonal centre",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "jazz-advance",
+    "title": "Jazz Advance",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things",
+    "title": "My Favorite Things",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme",
+    "title": "A Love Supreme",
+    "minutes": ""
+   },
+   {
+    "slug": "jazz-advance/Bemsha Swing",
+    "title": "Bemsha Swing",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things/My Favorite Things",
+    "title": "My Favorite Things",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things/Summertime",
+    "title": "Summertime",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme/Part 1: Acknowledgement",
+    "title": "Part 1: Acknowledgement",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme/Part 4: Psalm",
+    "title": "Part 4: Psalm",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Cecil Taylor",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "barrett-2006-economy": {
+   "short": "Barrett 2006",
+   "cite": "Samuel Barrett, “Kind of Blue and the economy of modal jazz”, *Popular Music 25/2, pp. 185–200*, 2006",
+   "url": "https://www.repository.cam.ac.uk/bitstreams/7fb53866-ccef-44ec-9046-7bc172cc191b/download",
+   "author": "Samuel Barrett",
+   "title": "Kind of Blue and the economy of modal jazz",
+   "venue": "Popular Music 25/2, pp. 185–200",
+   "year": 2006,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:samuel barrett"
+  },
+  "block-1997-bemsha": {
+   "short": "Block 1997",
+   "cite": "Steven Block, “\"Bemsha Swing\": The Transformation of a Bebop Classic to Free Jazz”, *Music Theory Spectrum 19/2, pp. 206–231*, 1997",
+   "url": "https://doi.org/10.2307/745754",
+   "author": "Steven Block",
+   "title": "\"Bemsha Swing\": The Transformation of a Bebop Classic to Free Jazz",
+   "venue": "Music Theory Spectrum 19/2, pp. 206–231",
+   "year": 1997,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:steven block"
+  },
+  "cogswell-nd-harmolodics": {
+   "short": "Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf",
+   "author": "Michael Cogswell",
+   "title": "Melodic organization in four solos by Ornette Coleman (MM thesis)",
+   "venue": "University of North Texas",
+   "year": 1989,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:michael cogswell"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "gordon-1986-westcoast": {
+   "short": "Gordon 1986",
+   "cite": "Robert Gordon, “Jazz West Coast: The Los Angeles Jazz Scene of the 1950s (excerpt)”, *JazzProfiles blog*, 1986",
+   "url": "https://jazzprofiles.blogspot.com/2019/12/robert-gordon-jazz-west-coast-los_18.html",
+   "author": "Robert Gordon",
+   "title": "Jazz West Coast: The Los Angeles Jazz Scene of the 1950s (excerpt)",
+   "venue": "JazzProfiles blog",
+   "year": 1986,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:robert gordon"
+  },
+  "iverson-2010-mystic": {
+   "short": "Iverson 2010",
+   "cite": "Ethan Iverson, “Ornette 2: This Is Our Mystic”, *Do the Math / ethaniverson.com*, 2010",
+   "url": "https://ethaniverson.com/rhythm-and-blues/this-is-our-mystic/",
+   "author": "Ethan Iverson",
+   "title": "Ornette 2: This Is Our Mystic",
+   "venue": "Do the Math / ethaniverson.com",
+   "year": 2010,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan iverson"
+  },
+  "iverson-2017-centennial": {
+   "short": "Iverson 2017",
+   "cite": "Ethan Iverson, “Thelonious Sphere Monk Centennial: Primary and Secondary Documents”, *Do the Math*, 2017",
+   "url": "https://ethaniverson.com/thelonious-sphere-monk-centennial-primary-and-secondary-documents/",
+   "author": "Ethan Iverson",
+   "title": "Thelonious Sphere Monk Centennial: Primary and Secondary Documents",
+   "venue": "Do the Math",
+   "year": 2017,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan iverson"
+  },
+  "jazzjournal-2023-somethingelse": {
+   "short": "Ansell 2023",
+   "cite": "Derek Ansell, “Ornette Coleman: Something Else!!!!”, *Jazz Journal*, 2023",
+   "url": "https://jazzjournal.co.uk/2023/07/24/ornette-coleman-something-else/",
+   "author": "Derek Ansell",
+   "title": "Ornette Coleman: Something Else!!!!",
+   "venue": "Jazz Journal",
+   "year": 2023,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:derek ansell"
+  },
+  "jazzstandards-nd-bodysoul": {
+   "short": "JazzStandards.com n.d.",
+   "cite": "JazzStandards.com, “Body and Soul (1930)”, *JazzStandards.com*",
+   "url": "https://www.jazzstandards.com/compositions-0/bodyandsoul.htm",
+   "author": "JazzStandards.com",
+   "title": "Body and Soul (1930)",
+   "venue": "JazzStandards.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzstandards.com"
+  },
+  "jost-1974-freejazz": {
+   "short": "Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": "",
+   "author": "Ekkehard Jost",
+   "title": "Free Jazz",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:ekkehard jost"
+  },
+  "litweiler-1992-harmolodic": {
+   "short": "litweiler-1992-harmolodic",
+   "cite": "litweiler-1992-harmolodic",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:litweiler-1992-harmolodic"
+  },
+  "ogallagher-2021-interstellar": {
+   "short": "O'Gallagher 2021",
+   "cite": "John O'Gallagher, “Analysing Pitch Structure in Late-Period Recordings of John Coltrane (PhD thesis, Vol. 1)”, *Birmingham City University*, 2021",
+   "url": "https://www.open-access.bcu.ac.uk/13446/1/John%20O%27Gallagher_PhD%20Thesis%20Vol%201_Final%20Version_Submitted%20Mar%202021_Final%20Award%20Aug%202021.pdf",
+   "author": "John O'Gallagher",
+   "title": "Analysing Pitch Structure in Late-Period Recordings of John Coltrane (PhD thesis, Vol. 1)",
+   "venue": "Birmingham City University",
+   "year": 2021,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:john o'gallagher"
+  },
+  "porter-1985-lovesupreme": {
+   "short": "Porter 1985",
+   "cite": "Lewis Porter, “John Coltrane's A Love Supreme: Jazz Improvisation as Composition”, *Journal of the American Musicological Society 38, no. 3*, 1985",
+   "url": "https://www.jstor.org/stable/831480",
+   "author": "Lewis Porter",
+   "title": "John Coltrane's A Love Supreme: Jazz Improvisation as Composition",
+   "venue": "Journal of the American Musicological Society 38, no. 3",
+   "year": 1985,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "porter-1998-coltrane": {
+   "short": "Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": "",
+   "author": "Lewis Porter",
+   "title": "John Coltrane: His Life and Music",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "ratliff-2002-essential": {
+   "short": "Ratliff 2002",
+   "cite": "Ben Ratliff, *The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings*, 2002",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "saul-2003-freedom": {
+   "short": "Saul 2003",
+   "cite": "Scott Saul, *Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties*, 2003",
+   "url": "",
+   "author": "Scott Saul",
+   "title": "Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties",
+   "venue": "",
+   "year": 2003,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:scott saul"
+  }
+ },
+ "claims": [
+  {
+   "text": "A bass line can establish D as the tonal centre of a D Dorian scale, and a bassist can provide a tonal centre over which other voices improvise.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "barrett-2006-economy",
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "barrett-2006-economy",
+     "quote": "establishing D as the tonal centre of a D Dorian scale by outlining its dominant ( A minor ) before coming to rest on the D",
+     "pages": "pp. 8–10",
+     "speaker": "Samuel Barrett",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:samuel barrett"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "the bassist is put in the position of providing a rhythmic and tonal centre over which the other voices improvise",
+     "pages": "p. 383",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [
+    "A bass line can establish D as the tonal centre of a D Dorian scale by outlining its dominant before coming to rest on D.",
+    "A bassist can be put in the position of providing a rhythmic and tonal centre over which other voices improvise."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "A tonal centre can act like an imaginary pedal point, present subliminally when seemingly cancelled by dissonant intervals, and a listener can hear the music all over an F even when F is not sounded.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "jost-1974-freejazz",
+    "porter-1985-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "It acts like an imaginary pedal point: Coleman’s melodies proceed from it, are oriented toward it, and it is even present subliminally when seemingly cancelled by dissonant intervals.",
+     "pages": "pp. 51–52",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    },
+    {
+     "source": "porter-1985-lovesupreme",
+     "quote": "But the music always returns to F, and the listener tends to hear this all over an F, even when it is not sounded.",
+     "pages": "pp. 15–17",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "A listener tends to hear the music all over an F even when F is not sounded.",
+    "The tonal centre acts like an imaginary pedal point: melodies proceed from it, are oriented toward it, and it is present subliminally when seemingly cancelled by dissonant intervals."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Coltrane's harmonic excursions are not usually analyzable as being in a particular contrasting key, so dissonance rather than polytonality is appropriate, and the pieces do not make a journey from a home key to an away key and back.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "porter-1998-coltrane",
+    "ratliff-2002-essential"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Coltrane’s harmonic excursions are not usually analyzable as being in a particular contrasting key, one reason that dissonance is the appropriate word here and not polytonality.",
+     "pages": "pp. 258–259",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "ratliff-2002-essential",
+     "quote": "they don’t make a journey, traveling from a home key to an away key and back.",
+     "pages": "pp. 190–191",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Coltrane's harmonic excursions are not usually analyzable as being in a particular contrasting key, so dissonance rather than polytonality is the appropriate term.",
+    "The pieces do not make a journey, traveling from a home key to an away key and back."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Motives that imply tonalities unrelated to G major or A minor are momentary excursions from the home key, and an alto solo can be mostly in the home key with casual tangents to weird II-V’s.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "cogswell-nd-harmolodics",
+    "iverson-2010-mystic"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "Those motives that imply tonalities not related to either G major or A minor are considered by Schuller to be momentary excursions from the home key.",
+     "pages": "pp. 70–72",
+     "speaker": "Gunther Schuller",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael cogswell"
+    },
+    {
+     "source": "iverson-2010-mystic",
+     "quote": "This has a great laid-back alto solo mostly in the home key with casual tangents to weird II-V’s.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [
+    "An alto solo is mostly in the home key with casual tangents to weird II-V’s.",
+    "Motives that imply tonalities not related to G major or A minor are considered by Schuller to be momentary excursions from the home key."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Repetition and rhythmic placement can reinforce the centricity of C, and accented reiteration of scale steps I and 5 can emphasize the home key.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "block-1997-bemsha",
+    "porter-1985-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "block-1997-bemsha",
+     "quote": "both melodic units clearly reinforce the centricity of C through repetition and rhythmic placement",
+     "pages": "p. 19",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:steven block"
+    },
+    {
+     "source": "porter-1985-lovesupreme",
+     "quote": "The home key is further empha- sized by the reiteration of scale steps I and 5 in accented positions.",
+     "pages": "pp. 5–7",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Melodic units can reinforce the centricity of C through repetition and rhythmic placement.",
+    "The home key is emphasized when scale steps I and 5 are reiterated in accented positions."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "The sense of a tonal centre can be diffuse, and the tune 'Invisible' has a deliberately vague tonal centre.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "barrett-2006-economy",
+    "gordon-1986-westcoast"
+   ],
+   "support": [
+    {
+     "source": "gordon-1986-westcoast",
+     "quote": "'Invisible' has a deliberately vague tonal centre (it's in D flat, one of Ornette's favorite keys);",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:robert gordon"
+    },
+    {
+     "source": "barrett-2006-economy",
+     "quote": "the sense of a tonal centre is equally diffuse",
+     "pages": "pp. 7–8",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:samuel barrett"
+    }
+   ],
+   "said_as": [
+    "The sense of a tonal centre can be diffuse.",
+    "The tune 'Invisible' has a deliberately vague tonal centre."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "A key centre can be retained long enough to be established as a point of reference and then destroyed by shifting the melodic shape to a dissonant key.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "The second choice is made here, but in expanded form so that a key centre is retained long enough to be established as point of reference then destroyed by the shifting of the melodic shape to a dissonant key.",
+     "pages": "pp. 88–89",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c7"
+  },
+  {
+   "text": "Both the tonal centre and modal improvising led to a dissolution of functional harmonic progressions, but neither infringed upon the formal designs at the start.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "while both led to a dissolution of functional harmonic progressions, neither infringed upon the formal designs at the start",
+     "pages": "pp. 52–54",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [],
+   "id": "c8"
+  },
+  {
+   "text": "By November 1961, Coltrane frequently went out of the home key altogether, and by late 1961, performing with Eric Dolphy, he interpolated whole phrases outside the key.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "By November of 1961, Coltrane frequently ventured out of the home key altogether, playing in another key than his accompanists for a measure or more.",
+     "pages": "pp. 258–259",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "By late 1961, when Coltrane was per- forming with Eric Dolphy—no doubt encouraged by Dolphy’s example—he interpolated whole phrases that were outside the key.",
+     "pages": "pp. 258–259",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "By November 1961, Coltrane frequently went out of the home key altogether, playing in another key than his accompanists for a measure or more.",
+    "By late 1961, when performing with Eric Dolphy, Coltrane interpolated whole phrases that were outside the key."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Coltrane transposed and adjusted melodic patterns so they led out of the key, often using two patterns as a doorway out of the home key to another key center, as a vehicle for playing outside the modal key center.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "He trans- posed melodic patterns around the instrument, altered and adjusted patterns so that they led out of the key (as in b, where measure 5 leads off to the sharp side, almost F-sharp minor), and sometimes actually suggested a specific con- trasting key (such as G major over G minor in example a).",
+     "pages": "pp. 258–259",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "There are two in particular which Coltrane often uses as a “doorway” out of the home key to another key center.",
+     "pages": "pp. 260–261",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "These patterns also appear in numerous in- stances during “Impressions,” appearing almost exclusively as a vehicle for playing “outside” of the modal key center.",
+     "pages": "pp. 260–261",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Coltrane often uses two patterns in particular as a doorway out of the home key to another key center.",
+    "Coltrane transposed melodic patterns around the instrument and altered and adjusted patterns so that they led out of the key, sometimes suggesting a specific contrasting key.",
+    "The patterns appear almost exclusively as a vehicle for playing outside of the modal key center."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Coltrane's transpositions are usually constrained by patterns, such as sequences by fifths, to retain the connection with the home key.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1985-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "porter-1985-lovesupreme",
+     "quote": "As we shall see, Coltrane's transposi- tions are usually constrained by patterns, such as sequences by fifths, so as to retain the connection with the home key.",
+     "pages": "pp. 15–17",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "During late 1960 and early 1961, Coltrane briefly moved to a scale a half step away or a third away, as in a thirds shift from C to A-flat via E-flat where the third of C moves to the root of E-flat and the root of C moves to the seventh of E-flat.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "At first, during late 1960 and early 1961, he briefly moved to a scale a half step away or a third away from that on which the piece was based.",
+     "pages": "pp. 258–259",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "In a thirds shift from the key of C to the key of A-flat via E-flat”, the third of C (E-natural) moves to the root of the E-flat’; the root of C moves to the seventh of E-flat (D-flat) etc.",
+     "pages": "pp. 260–261",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "During late 1960 and early 1961, Coltrane briefly moved to a scale a half step away or a third away from the scale on which the piece was based.",
+    "In a thirds shift from the key of C to the key of A-flat via E-flat, the third of C moves to the root of the E-flat, and the root of C moves to the seventh of E-flat."
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "George Russell says atonality is the complete negation of tonal centers, either vertically or horizontally.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "Atonality, as I understand it, is the complete negation of tonal centers, either vertically or horizontally.",
+     "pages": "pp. 88–89",
+     "speaker": "George Russell",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "In Mingus's music at the time, the tonal centre was pitched low.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "the tonal centre pitched low",
+     "pages": "p. 398",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "the tonal centre pitched low",
+     "pages": "p. 398",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "In the bridge of “Body and Soul,” the first 4 bars are in the key a half-tone above the home key and the next 4 bars are a half-tone below the home key.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-bodysoul"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-bodysoul",
+     "quote": "The first 4 bars are in the key that’s a half-tone above the home key",
+     "pages": "",
+     "speaker": "William Zinnser",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "jazzstandards-nd-bodysoul",
+     "quote": "the next 4 bars are a half-tone below the home key",
+     "pages": "",
+     "speaker": "William Zinnser",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [
+    "In the bridge of “Body and Soul,” the first 4 bars are in the key a half-tone above the home key.",
+    "The next 4 bars are a half-tone below the home key."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Ornette Coleman overcomes the tonal centre’s monotonous tendency by motivic improvisation leading to temporary shifts to secondary tonal centres, and there is a danger of stagnation in both the tonal centre and modal methods that depends on the player’s expressive potential.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "Ornette Coleman overcomes the tonal centre’s monotonous tendency by two stylistic elements that are closely connected with one another: (1) a new kind of motivic im- provisation leading to (2) temporary shifts to secondary tonal centres.",
+     "pages": "pp. 52–54",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    },
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "There is a danger of stagnation in both methods, and the degree to which this is compensated depends on the expressive potential of the player.",
+     "pages": "pp. 52–54",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [
+    "Ornette Coleman overcomes the tonal centre’s monotonous tendency by a new kind of motivic improvisation leading to temporary shifts to secondary tonal centres.",
+    "There is a danger of stagnation in both the tonal centre and modal methods, and the degree to which this is compensated depends on the expressive potential of the player."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "Ornette Coleman told Nat Hentoff for the sleeve note that working with a tonal centre would hold until he and his men felt entire freedom, and he felt tunes with a tonal centre were more practical at that time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzjournal-2023-somethingelse"
+   ],
+   "support": [
+    {
+     "source": "jazzjournal-2023-somethingelse",
+     "quote": "At this time Coleman was still working on tunes with a tonal centre which, he felt at the time, were more practical.",
+     "pages": "",
+     "speaker": "Ornette Coleman",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:derek ansell"
+    },
+    {
+     "source": "jazzjournal-2023-somethingelse",
+     "quote": "This would hold until – he told Nat Hentoff for the sleeve note – he and his men feel “the entire freedom they are striving towards”.",
+     "pages": "",
+     "speaker": "Ornette Coleman",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:derek ansell"
+    }
+   ],
+   "said_as": [
+    "Coleman told Nat Hentoff for the sleeve note that working with a tonal centre would hold until he and his men feel the entire freedom they are striving towards.",
+    "Ornette Coleman felt that tunes with a tonal centre were more practical at that time."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "Polytonality divides the centre between a restricted number of tonalities, usually two or three.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "division of centre between a restricted num- ber of tonalities, usually two or three",
+     "pages": "pp. 88–89",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "The announcement is punctuated by an emphatic return to the minor home key.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "saul-2003-freedom"
+   ],
+   "support": [
+    {
+     "source": "saul-2003-freedom",
+     "quote": "punctuated by an emphatic return to the minor home key: “But no freedom for me.”",
+     "pages": "pp. 26–27",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "The contrapuntal interaction between bass and saxophone, including Coleman and his bassist, can create ambiguous tonal centres, making assignments of tonal centres misleading.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cogswell-nd-harmolodics"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "Because the contrapuntal interaction and the panmodal approach favored by Coleman and his bassist create tonal centers which are, in fact, quite ambiguous, the assignment of tonal centers has the potential to be misleading.",
+     "pages": "pp. 70–72",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michael cogswell"
+    },
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "His implied tonal centers are indeed accurate for Coleman's motives individually, but, are not correct descriptions of the contrapuntal interaction between the bass and saxophone.",
+     "pages": "pp. 70–72",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:michael cogswell"
+    }
+   ],
+   "said_as": [
+    "Implied tonal centers can be accurate for motives individually but not correct descriptions of the contrapuntal interaction between bass and saxophone.",
+    "The contrapuntal interaction and panmodal approach favored by Coleman and his bassist create tonal centers that are quite ambiguous, so assigning tonal centers can be misleading."
+   ],
+   "id": "c20"
+  },
+  {
+   "text": "The home key is hidden for two bars before everything else is in D-flat.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "iverson-2017-centennial"
+   ],
+   "support": [
+    {
+     "source": "iverson-2017-centennial",
+     "quote": "Home key is hidden for two bars before everything else is in D-flat.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "The term “tonal centre” was coined in the jazz literature of the Sixties for the focal tone of a kind of fundamental sound.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "for whose focal tone the term “tonal centre’’ was coined in the jazz literature of the Sixties",
+     "pages": "pp. 51–52",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Tonality is restriction to a single tonal centre, or key, as a fulcrum point.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "TONALITY: restriction to a single tonal centre (“key”) as ful- crum point.",
+     "pages": "pp. 88–89",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Unlike modality, which chooses a set material obeying an inner order, the tonal centre does not imply a fixed material and permits a much broader scope.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "whereas modality, in choosing a scale, chooses a set material which obeys an inner order, the tonal centre does not imply a fixed material, and thus permits a much broader scope",
+     "pages": "pp. 52–54",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Waters lists that motives often rely on transposition, which is often independent of a tonal centre.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ogallagher-2021-interstellar"
+   ],
+   "support": [
+    {
+     "source": "ogallagher-2021-interstellar",
+     "quote": "that motives often rely on transposition (which is often independent of a tonal centre)",
+     "pages": "pp. 36–38",
+     "speaker": "Waters",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john o'gallagher"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 16000,
+  "sources_read": 27,
+  "claims_read": 47,
+  "claims_kept": 40,
+  "dropped": {
+   "a name or number from outside the passage": 6,
+   "quote not in the passage": 1
+  },
+  "claims": 25,
+  "repeated": 6,
+  "sources_used": 16,
+  "independent": 14,
+  "failed": []
+ }
+}

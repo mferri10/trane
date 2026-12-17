@@ -1,0 +1,740 @@
+{
+ "version": "pack-1",
+ "record": "label:impulse",
+ "tag": "label:impulse",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:50:04+00:00",
+ "facts": {
+  "id": "label:impulse",
+  "type": "label",
+  "name": "impulse!",
+  "aliases": [],
+  "mbid": "93c3b044-2b4e-4239-a73b-8fb76f3e6ca9",
+  "span": null,
+  "records": [
+   {
+    "id": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "artist": "John Coltrane",
+    "year": 1961,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "artist": "Charles Mingus",
+    "year": 1963,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "artist": "John Coltrane",
+    "year": 1963,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "a-love-supreme",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "meditations",
+    "title": "Meditations",
+    "artist": "John Coltrane",
+    "year": 1965,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "interstellar-space",
+    "title": "Interstellar Space",
+    "artist": "John Coltrane",
+    "year": 1967,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "karma",
+    "title": "Karma",
+    "artist": "Pharoah Sanders",
+    "year": 1969,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "artist": "Alice Coltrane",
+    "year": 1970,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "impulse!",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme",
+    "title": "A Love Supreme",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations",
+    "title": "Meditations",
+    "minutes": ""
+   },
+   {
+    "slug": "interstellar-space",
+    "title": "Interstellar Space",
+    "minutes": ""
+   },
+   {
+    "slug": "karma",
+    "title": "Karma",
+    "minutes": ""
+   },
+   {
+    "slug": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Charles Mingus",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Pharoah Sanders",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Alice Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "acousticsounds-2026-satchidananda": {
+   "short": "Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series) 2026",
+   "cite": "“Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series)”, *Acoustic Sounds*, 2026",
+   "url": "https://store.acousticsounds.com/detail.cfm?title_id=174595&print=t&n=Alice_Coltrane-Journey_In_Satchidananda-180_Gram_Vinyl_Record",
+   "author": "",
+   "title": "Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series)",
+   "venue": "Acoustic Sounds",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:acousticsounds-2026-satchidananda"
+  },
+  "albumlinernotes-nd-birdland": {
+   "short": "Jones 1996",
+   "cite": "Michael Cuscuna (reissue notes) / LeRoi Jones (original notes), *Live At Birdland*, *AlbumLinerNotes.com (Impulse! IMPD-198 CD, 1996)*, 1996",
+   "url": "http://albumlinernotes.com/Live_At_Birdland.html",
+   "author": "Michael Cuscuna (reissue notes) / LeRoi Jones (original notes)",
+   "title": "Live At Birdland",
+   "venue": "AlbumLinerNotes.com (Impulse! IMPD-198 CD, 1996)",
+   "year": 1996,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:michael cuscuna / leroi jones"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "londonjazzcollector-2022-karma": {
+   "short": "Pharoah Sanders: Karma (1969) Impulse 2022",
+   "cite": "“Pharoah Sanders: Karma (1969) Impulse”, *LondonJazzCollector*, 2022",
+   "url": "https://londonjazzcollector.wordpress.com/2022/11/25/pharoah-sanders-karma-1969-impulse/",
+   "author": "",
+   "title": "Pharoah Sanders: Karma (1969) Impulse",
+   "venue": "LondonJazzCollector",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:londonjazzcollector-2022-karma"
+  },
+  "rees-2013-blacksaint": {
+   "short": "rees-2013-blacksaint",
+   "cite": "rees-2013-blacksaint",
+   "url": "https://nickguyrees.wordpress.com/2013/05/05/production-content-and-reception-of-charles-minguss-the-black/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:rees-2013-blacksaint"
+  }
+ },
+ "claims": [
+  {
+   "text": "Bob Simpson recorded Impulse sessions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "londonjazzcollector-2022-karma"
+   ],
+   "support": [
+    {
+     "source": "londonjazzcollector-2022-karma",
+     "quote": "Sound engineer Bob Simpson frequently recorded Bob Thiele’s Impulse sessions where Van Gelder is absent, including with Mingus, Archie Shepp, Albert Ayler, Oliver Nelson, Chico Hamilton, and Elvin Jones.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:londonjazzcollector-2022-karma"
+    },
+    {
+     "source": "londonjazzcollector-2022-karma",
+     "quote": "Simpson is associated with RCA Studio A, New York, (attributed by Discogs) though the studio is never mentioned in Impulse credits, reason unknown, possibly ABC didn’t want to credit rival RCA.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:londonjazzcollector-2022-karma"
+    }
+   ],
+   "said_as": [
+    "Bob Simpson frequently recorded Bob Thiele's Impulse sessions when Van Gelder was absent, including sessions with Mingus, Archie Shepp, Albert Ayler, Oliver Nelson, Chico Hamilton, and Elvin Jones.",
+    "Simpson is associated with RCA Studio A, New York, though the studio is never mentioned in Impulse credits, possibly because ABC didn't want to credit rival RCA."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Impulse Records has tried to remain true to the original recordings in sound quality and design and has not changed content, spelling or grammar from the original text.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "albumlinernotes-nd-birdland"
+   ],
+   "support": [
+    {
+     "source": "albumlinernotes-nd-birdland",
+     "quote": "In our continuing attempt to remain true to the original recordings (in both sound quality and design). We at Impulse Records have not made any changes in content, spelling or grammar to the original text.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cuscuna / leroi jones"
+    }
+   ],
+   "said_as": [],
+   "id": "c2"
+  },
+  {
+   "text": "Impulse released Benny Carter's Further Definitions as Impulse A(S)-12.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "Benny Carter/Further Definitions / Impulse A(S)-12",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c3"
+  },
+  {
+   "text": "Impulse released Curtis Fuller's Cabin in the Sky as Impulse A(S)-22.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "Curtis Fuller / Cabin in the Sky / Impulse A(S)-22",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c4"
+  },
+  {
+   "text": "Impulse released Freddie Hubbard's The Artistry of Freddie Hubbard as Impulse A(S)-27.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "Freddie Hubbard / The Artistry of Freddie Hubbard / Impulse A(S)-27",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c5"
+  },
+  {
+   "text": "Impulse released Gil Evans's Out of the Cool as Impulse A(S)-4.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "Gil Evans / Out of the Cool / Impulse A(S)-4",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c6"
+  },
+  {
+   "text": "Impulse released John Coltrane and Johnny Hartman's album as an Impulse release.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "John Coltrane and Johnny Hartman / Impulse",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c7"
+  },
+  {
+   "text": "Impulse released John Coltrane's Africa/Brass as Impulse A(S)-6.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "John Coltrane /Africa/Brass / Impulse A(S)-6",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c8"
+  },
+  {
+   "text": "Impulse released John Coltrane's Live at the Village Vanguard as Impulse A(S)-10.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "John Coltrane /Live at the Village Vanguard / Impulse A(S)-10",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Impulse released McCoy Tyner's Inception as Impulse A(S)-18.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "McCoy Tyner /Inception / Impulse A(S)-18",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "Impulse released Oliver Nelson's The Blues and the Abstract Truth as Impulse A(S)-5.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "Oliver Nelson / The Blues and the Abstract Truth / Impulse A(S)-5",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "Impulse released Pharoah Sanders's Karma in 1969.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "londonjazzcollector-2022-karma"
+   ],
+   "support": [
+    {
+     "source": "londonjazzcollector-2022-karma",
+     "quote": "Pharoah Sanders: Karma (1969) Impulse",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:londonjazzcollector-2022-karma"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Impulse released Ray Charles's Genius + Soul = Jazz as Impulse A(S)-3.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "Ray Charles / Genius + Soul = Jazz / Impulse A(S)-3",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Impulse's roster was led by John Coltrane and also included Sonny Rollins, Charles Mingus, Duke Ellington, and Keith Jarrett, among many others.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "With a roster led by John Coltrane that also included Sonny Rollins, Charles Mingus, Duke Ellington, and Keith Jarrett, among many others.",
+     "pages": "pp. 1–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Journey in Satchidananda was issued as impulse! AS 9203.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "acousticsounds-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "It was issued as impulse! AS 9203.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:acousticsounds-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "The back cover of the October 1963 issue of Th Jazz (U.S. magazine) was a full-page announcement for the European tour of the John Coltrane Quartet and listed impulse! Records.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Th e back cover of Th Jazz (U.S. magazine), October 1963, consisted of a full-pa ge announcement for this tour: “Announcing the European Tour of the JOHN COLTRANE QUARTET Featurin g McCoy Ty ner, Elvin Jones & Jimmy Garrison / Starting October 22 through November 5, 1963 / impulse! Records",
+     "pages": "p. 292",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "There were two impulse! records in 1963.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "rees-2013-blacksaint"
+   ],
+   "support": [
+    {
+     "source": "rees-2013-blacksaint",
+     "quote": "both of the 1963 impulse! records",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:rees-2013-blacksaint"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15717,
+  "sources_read": 40,
+  "claims_read": 23,
+  "claims_kept": 18,
+  "dropped": {
+   "a name or number from outside the passage": 2,
+   "quote not in the passage": 3
+  },
+  "claims": 17,
+  "repeated": 0,
+  "sources_used": 6,
+  "independent": 6,
+  "failed": []
+ }
+}

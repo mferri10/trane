@@ -8,6 +8,7 @@ reported as failed. The rules of the texts are in `docs/writing-guide.md`.
     featured   the track with the most independent sources, LIMITS["featured"] words at most
     notes      per track, where a source speaks about a passage or the form turns: MAX_NOTES at most, MAX_FORM of
                them from the form alone, LIMITS["note"] words each
+    panel      the text of a tag, from the pack of the tag (`trane.v2.pack.build_tag`), LIMITS["panel"] words at most
 
 The model is a setting. The default is WRITER. A bulk run sends the same calls through OpenRouter's batch
 endpoint at half the price (`batch_submit`, `batch_get`): the answer comes within 24 hours.
@@ -31,9 +32,10 @@ from trane.v2 import textcheck
 
 VERSION = "write-5"
 WRITER = "openai/gpt-6.3-astra"
-LIMITS = {"essay": 500, "featured": 200, "note": 60}
+LIMITS = {"essay": 500, "featured": 200, "note": 60, "panel": 120}
 MAX_NOTES = 5            # notes of one track (round 1 of the bench, with no section map, used 3)
-MAX_LIFTS = {"essay": 2, "featured": 1, "notes": 1}
+MAX_LIFTS = {"essay": 2, "featured": 1, "notes": 1, "panel": 1}
+PANEL_CLAIMS = 60        # tag claims shown to the panel call, heaviest first
 ESSAY_CLAIMS = 140       # record claims shown to the essay call, heaviest first
 QUOTES_PER_CLAIM = 2
 TIMEOUT = 900
@@ -141,6 +143,79 @@ Reply with one JSON object: {{"notes": [{{"t": "2:15", "reason": "source", "wher
 "used": ["c9"]}}]}}. `t` is a time of the map, a time that a claim prints, or null. `used` lists the claims the note \
 draws on; a "form" note may use none."""
 MAX_LIFTS["heard"] = MAX_LIFTS["notes"]
+
+# The panel of a tag (trane-a93): the text a listener reads when they click `hard bop`, `vamp` or `thelonious monk`.
+PANEL_RULES = RULES.replace(
+    "You get the source pack of one record: the facts of its discography, and claims taken from the stored literature.",
+    "You get the source pack of one tag (a person, a label, an era or a style, a term, a tune): the facts that the store "
+    "holds about it, and claims taken from the stored literature.")
+assert PANEL_RULES != RULES
+PANEL_RULES = PANEL_RULES.replace(
+    "Start with the heaviest claim about what the record is or does, not with a date or a place.",
+    "Start with what the tag is, not with a date or a place.")
+
+KINDS["panel"] = """Write the panel of the {type} “{name}”: {limit} words at most.
+
+A listener clicks the tag while a record plays, and reads this. It says what the tag is: {about} Give the most room to \
+what the most independent sources repeat.
+
+The list of the records and tracks that carry the tag stands under the panel: do not list them. Name a record only \
+where a claim about it explains the tag. A biography holds only what the claims state. At most {lifts} verbatim quote.
+
+Reply with one JSON object: {{"text": "…", "used": ["c3"]}}. `used` lists the ids of the claims the text draws on."""
+
+PANEL_ABOUT = {
+    "person": "who the musician is, the instrument, with whom and where they worked, what writers single out in the playing or the writing.",
+    "label": "who ran it, when and where, what it recorded, what set it apart.",
+    "place": "what the place is, and what happened there.",
+    "era": "what the name covers, who used it and when, what the music sounds like, where writers disagree about it.",
+    "style": "what the name covers, who used it and when, what the music sounds like, where writers disagree about it.",
+    "term": "what it means, and how a listener hears it in a performance.",
+    "theory": "what it means, and how a listener hears it in a performance.",
+    "tune": "who wrote it and when, how it is built, who recorded it first, how players treat it.",
+    "event": "what happened, when and where, who took part.",
+}
+
+
+def panel_view(pack: dict) -> str:
+    f = pack["facts"]
+    lines = [f"Tag: {f['name']} ({f['type']})"]
+    if f.get("aliases"):
+        lines.append("Also written: " + ", ".join(f["aliases"]))
+    if f.get("span"):
+        lines.append(f"Years: {f['span'][0]}–{f['span'][1] or ''}")
+    if f.get("roles"):
+        lines.append("Credited as: " + ", ".join(f["roles"]))
+    if f.get("led"):
+        lines.append("Leader of: " + "; ".join(f["led"]))
+    if f.get("wrote"):
+        lines.append("Wrote: " + "; ".join(f"“{w['title']}” ({w['role']})" for w in f["wrote"]))
+    if f.get("writers"):
+        lines.append("Written by: " + "; ".join(f"{w['name']} ({w['role']})" for w in f["writers"]))
+    lines.append("Records in this library that carry the tag: " + "; ".join(
+        f"{r['title']} ({r['artist']}, {r['year'] or 'n.d.'})" + (f": {', '.join('“' + t + '”' for t in r['tracks'])}" if r["tracks"] else "")
+        for r in f["records"]))
+    claims = pack["claims"][:PANEL_CLAIMS]
+    body = "Claims about the tag, heaviest first:\n\n" + ("\n".join(_claim_lines(c, pack) for c in claims) or "(none)")
+    return "\n".join(lines) + "\n\n" + body
+
+
+def panel_messages(pack: dict, limits: dict | None = None) -> list:
+    f = pack["facts"]
+    task = KINDS["panel"].format(type=f["type"], name=f["name"], limit=(limits or LIMITS)["panel"], lifts=MAX_LIFTS["panel"],
+                                 about=PANEL_ABOUT.get(f["type"], ""))
+    return [{"role": "system", "content": PANEL_RULES}, {"role": "user", "content": panel_view(pack) + "\n\n" + task}]
+
+
+def panel_corpus(pack: dict) -> textcheck.Corpus:
+    """What a panel may name: the pack, and the facts of the tag (its roles, its works, the records that carry it)."""
+    f = pack["facts"]
+    extra = [f["name"]] + f.get("aliases", []) + f.get("roles", []) + f.get("led", [])
+    extra += [w["title"] for w in f.get("wrote", [])] + [w["name"] for w in f.get("writers", [])]
+    extra += [x for r in f["records"] for x in [r["title"], r["artist"], str(r["year"] or "")] + r["tracks"]]
+    if f.get("span"):
+        extra += [str(y) for y in f["span"] if y]
+    return textcheck.pack_corpus(pack, extra=extra)
 MAX_FORM = 2   # notes of one track that no source backs
 
 
@@ -365,7 +440,11 @@ def write_one(pack: dict, kind: str, track: str | None = None, *, writer: str = 
     if sections:
         corpus = textcheck.pack_corpus(pack, extra=map_texts(sections))
     corpus = corpus or textcheck.pack_corpus(pack)
-    msgs = messages(pack, kind, track, limits, max_notes, already, sections, max_form)
+    if kind == "panel":
+        corpus = panel_corpus(pack)
+        msgs = panel_messages(pack, limits)
+    else:
+        msgs = messages(pack, kind, track, limits, max_notes, already, sections, max_form)
     attempts, items, problems = [], [], []
     for attempt in (1, 2):
         reply = ledger_mod.call(writer, msgs, ledger=ledger, what=kind, record=pack["record"], effort=effort, timeout=TIMEOUT,
@@ -390,6 +469,14 @@ def write_one(pack: dict, kind: str, track: str | None = None, *, writer: str = 
     else:
         out |= items[0] if items else {"text": "", "words": 0, "used": [], "lifts": [], "foot": [], "problems": problems}
         out["ok"] = not problems
+    return out
+
+
+def write_panel(pack: dict, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None, chat=None,
+                mark: dict | None = None) -> dict:
+    """The panel of one tag from its pack (`trane.v2.pack.build_tag`): one call, the check, one more call on a miss."""
+    out = write_one(pack, "panel", writer=writer, effort=effort, ledger=ledger, chat=chat, mark=mark)
+    out["tag"] = pack["tag"]
     return out
 
 

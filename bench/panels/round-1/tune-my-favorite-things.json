@@ -1,0 +1,111 @@
+{
+ "tag": "tune:my-favorite-things",
+ "verdict": "write",
+ "why": "a tune, for a look",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "“My Favorite Things” is a waltz from the Broadway musical The Sound of Music. Richard Rodgers wrote the music and Oscar Hammerstein II the lyrics.\n\nJohn Coltrane recorded it in 1960 on soprano saxophone. Bassist Steve Davis and drummer Elvin Jones keep the waltz rhythm. Coltrane and pianist McCoy Tyner set aside the song’s chord progression. They take two chords that last a few measures in the original and extend them over the whole performance. They improvise on a minor scale and a major scale.\n\nThe recording sold well and got wide radio play. It helped bring the soprano saxophone back into use in modern jazz.",
+ "words": 106,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c12"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "levy-2022-colossus",
+   "short": "Aidan Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": ""
+  },
+  {
+   "id": "baraka-1963-coltrane",
+   "short": "Amiri Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": ""
+  },
+  {
+   "id": "beta-2026-cosmic",
+   "short": "Andy Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": ""
+  },
+  {
+   "id": "kahn-2006-impulse",
+   "short": "Ashley Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": ""
+  },
+  {
+   "id": "devito-2013-reference",
+   "short": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": ""
+  },
+  {
+   "id": "demsey-1991-thirds",
+   "short": "David Demsey 1991",
+   "cite": "David Demsey, “Chromatic Third Relations in the Music of John Coltrane”, *Annual Review of Jazz Studies 5 (academia.edu page)*, 1991",
+   "url": "https://www.academia.edu/5766646/Demsey_Chromatic_Third_Relations_1_CHROMATIC_THIRD_RELATIONS_IN_THE_MUSIC_OF_JOHN_COLTRANE"
+  },
+  {
+   "id": "litweiler-1984-freedom",
+   "short": "John Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": ""
+  },
+  {
+   "id": "kahn-2000-kind",
+   "short": "Kahn 2000",
+   "cite": "kahn-2000-kind",
+   "url": ""
+  },
+  {
+   "id": "dayan-2026-playmonk",
+   "short": "Levi Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/"
+  },
+  {
+   "id": "encyclopedia-nd-coltrane",
+   "short": "Lewis Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr"
+  },
+  {
+   "id": "jazztimes-2011-chasin",
+   "short": "Nate Chinen 2011",
+   "cite": "Nate Chinen, “Still Searching, Still Chasin’: John Coltrane’s Village Vanguard Recordings”, *JazzTimes*, 2011",
+   "url": "https://jazztimes.com/features/columns/still-searching-still-chasin-john-coltranes-village-vanguard-recordings/"
+  },
+  {
+   "id": "koloda-2022-holyghost",
+   "short": "Richard Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": ""
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "jazzdisco-nd-coltrane",
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “John Coltrane Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/john-coltrane/discography/"
+  }
+ ],
+ "problems": []
+}

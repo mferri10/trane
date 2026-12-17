@@ -1,0 +1,2537 @@
+{
+ "version": "pack-1",
+ "record": "person:eric-dolphy",
+ "tag": "person:eric-dolphy",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:36:48+00:00",
+ "facts": {
+  "id": "person:eric-dolphy",
+  "type": "person",
+  "name": "Eric Dolphy",
+  "aliases": [],
+  "mbid": "badda5cf-f2c5-4dc2-b3d3-07467bdf0f71",
+  "span": null,
+  "records": [
+   {
+    "id": "dolphy-in-europe",
+    "title": "In Europe, Vol. 1",
+    "artist": "Eric Dolphy",
+    "year": 1961,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "artist": "John Coltrane",
+    "year": 1961,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "artist": "Eric Dolphy",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "point-of-departure",
+    "title": "Point of Departure",
+    "artist": "Andrew Hill",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "bass clarinet",
+   "alto saxophone",
+   "flute",
+   "flute (Hi-Fly",
+   "Glad to Be Unhappy)",
+   "bass clarinet (God Bless the Child"
+  ],
+  "led": [
+   "Out to Lunch!"
+  ],
+  "wrote": [
+   {
+    "title": "Hat and Beard",
+    "role": "composer"
+   },
+   {
+    "title": "Something Sweet, Something Tender",
+    "role": "composer"
+   },
+   {
+    "title": "Gazzelloni",
+    "role": "composer"
+   },
+   {
+    "title": "Out to Lunch",
+    "role": "composer"
+   },
+   {
+    "title": "Straight Up and Down",
+    "role": "composer"
+   }
+  ],
+  "writers": [],
+  "title": "Eric Dolphy",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "dolphy-in-europe",
+    "title": "In Europe, Vol. 1",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "minutes": ""
+   },
+   {
+    "slug": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "minutes": ""
+   },
+   {
+    "slug": "point-of-departure",
+    "title": "Point of Departure",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Andrew Hill",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "allmusic-nd-outtolunch": {
+   "short": "Huey n.d.",
+   "cite": "Steve Huey, “Eric Dolphy: Out to Lunch! (review)”, *AllMusic*",
+   "url": "https://www.allmusic.com/album/out-to-lunch%21-mw0000241418",
+   "author": "Steve Huey",
+   "title": "Eric Dolphy: Out to Lunch! (review)",
+   "venue": "AllMusic",
+   "year": null,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:steve huey"
+  },
+  "allsolos-nd-spiritual": {
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “Spiritual (1961)”, *allsolos.com*",
+   "url": "https://www.allsolos.com/recording/616/spiritual",
+   "author": "AllSolos",
+   "title": "Spiritual (1961)",
+   "venue": "allsolos.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:allsolos"
+  },
+  "analogplanet-2022-vanguard": {
+   "short": "Fremer 2022",
+   "cite": "Michael Fremer, “Coltrane \"Live\" At The Village Vanguard Lives Again!”, *AnalogPlanet*, 2022",
+   "url": "https://www.analogplanet.com/content/coltrane-live-village-vanguard-lives-again",
+   "author": "Michael Fremer",
+   "title": "Coltrane \"Live\" At The Village Vanguard Lives Again!",
+   "venue": "AnalogPlanet",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:michael fremer"
+  },
+  "arf-nd-dolphy": {
+   "short": "arf-nd-dolphy",
+   "cite": "arf-nd-dolphy",
+   "url": "https://www.arf.ru/Notes/Weasels/edol.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:arf-nd-dolphy"
+  },
+  "artrock-2014-outtolunch": {
+   "short": "artrock-2014-outtolunch",
+   "cite": "artrock-2014-outtolunch",
+   "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:artrock-2014-outtolunch"
+  },
+  "baraka-1963-coltrane": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": "",
+   "author": "Amiri Baraka",
+   "title": "A Jazz Great: John Coltrane",
+   "venue": "Metronome (1963); reprinted in Black Music (1967)",
+   "year": 1963,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "berkman-2010-monument": {
+   "short": "Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html",
+   "author": "Franya J. Berkman",
+   "title": "Monument Eternal: The Music of Alice Coltrane",
+   "venue": "Wesleyan University Press",
+   "year": 2010,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:franya j. berkman"
+  },
+  "bertolt-2021-outtolunch": {
+   "short": "bertolt-2021-outtolunch",
+   "cite": "bertolt-2021-outtolunch",
+   "url": "https://bertoltmusicblog.wordpress.com/2021/07/10/out-to-lunch-with-eric-dolphy-an-imaginatively-advanced-improviser/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:bertolt-2021-outtolunch"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "bishop-2013-hatandbeard": {
+   "short": "Bishop 2013",
+   "cite": "Todd Bishop, “Transcription: Tony Williams — Hat And Beard”, *Cruise Ship Drummer!*, 2013",
+   "url": "https://cruiseshipdrummer.com/2013/01/13/transcription-tony-williams-hat-and-beard/",
+   "author": "Todd Bishop",
+   "title": "Transcription: Tony Williams — Hat And Beard",
+   "venue": "Cruise Ship Drummer!",
+   "year": 2013,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:todd bishop"
+  },
+  "bluenote-2013-outtolunch": {
+   "short": "Records 2013",
+   "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/",
+   "author": "Blue Note Records",
+   "title": "Out To Lunch With Eric Dolphy",
+   "venue": "bluenote.com Spotlight",
+   "year": 2013,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:blue note records"
+  },
+  "broomer-1965-ayler": {
+   "short": "Broomer 1965",
+   "cite": "Stu Broomer, “Spiritual Unity”, *Coda*, 1965",
+   "url": "http://www.ayler.co.uk/html/record1a.html",
+   "author": "Stu Broomer",
+   "title": "Spiritual Unity",
+   "venue": "Coda",
+   "year": 1965,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:stu broomer"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "cogswell-nd-harmolodics": {
+   "short": "Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf",
+   "author": "Michael Cogswell",
+   "title": "Melodic organization in four solos by Ornette Coleman (MM thesis)",
+   "venue": "University of North Texas",
+   "year": 1989,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:michael cogswell"
+  },
+  "cook-2005-dolphy": {
+   "short": "Cook 2005",
+   "cite": "Richard Cook, “Eric Dolphy”, *Richard Cook's Jazz Encyclopedia (2005), as reproduced on The Jazz Tome*, 2005",
+   "url": "https://thejazztome.info/glossary/hsj-eric-dolphy/",
+   "author": "Richard Cook",
+   "title": "Eric Dolphy",
+   "venue": "Richard Cook's Jazz Encyclopedia (2005), as reproduced on The Jazz Tome",
+   "year": 2005,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:richard cook"
+  },
+  "coreyspins-nd-vanguard": {
+   "short": "Brown n.d.",
+   "cite": "Corey Brown, “Coltrane: \"Live\" At The Village Vanguard”, *Corey Spins (Discogs release 2007855 data)*",
+   "url": "https://coreyspins.com/albums/coltrane-live-at-the-village-vanguard/",
+   "author": "Corey Brown",
+   "title": "Coltrane: \"Live\" At The Village Vanguard",
+   "venue": "Corey Spins (Discogs release 2007855 data)",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:corey brown"
+  },
+  "cunniffe-nd-outtolunch": {
+   "short": "Cunniffe n.d.",
+   "cite": "Thomas Cunniffe, “Eric Dolphy: Out To Lunch (Blue Note 84163/HD Tracks FLAC remaster)”, *Jazz History Online*",
+   "url": "https://jazzhistoryonline.com/eric-dolphy-out-to-lunch/",
+   "author": "Thomas Cunniffe",
+   "title": "Eric Dolphy: Out To Lunch (Blue Note 84163/HD Tracks FLAC remaster)",
+   "venue": "Jazz History Online",
+   "year": null,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:thomas cunniffe"
+  },
+  "davis-1985-permanent": {
+   "short": "Davis 1985",
+   "cite": "Francis Davis, “Ornette's Permanent Revolution”, *The Atlantic Monthly, September 1985*, 1985",
+   "url": "https://www.theatlantic.com/past/docs/unbound/jazz/dornette.htm",
+   "author": "Francis Davis",
+   "title": "Ornette's Permanent Revolution",
+   "venue": "The Atlantic Monthly, September 1985",
+   "year": 1985,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:francis davis"
+  },
+  "davis-1989-miles": {
+   "short": "davis-1989-miles",
+   "cite": "davis-1989-miles",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:davis-1989-miles"
+  },
+  "demichael-1962-answer": {
+   "short": "DeMicheal 1962",
+   "cite": "Don DeMicheal, “John Coltrane and Eric Dolphy Answer the Jazz Critics”, *DownBeat (12 April 1962), reprinted at downbeat.com*, 1962",
+   "url": "https://downbeat.com/microsites/prestige/dolphy-interview.html",
+   "author": "Don DeMicheal",
+   "title": "John Coltrane and Eric Dolphy Answer the Jazz Critics",
+   "venue": "DownBeat (12 April 1962), reprinted at downbeat.com",
+   "year": 1962,
+   "kind": "article",
+   "stance": "musician",
+   "family": "author:don demicheal"
+  },
+  "deruyter-1964-interview": {
+   "short": "Ruyter 1964",
+   "cite": "Michiel de Ruyter, “Eric Dolphy interview, Amsterdam, 10/11 April 1964 (VARA Radio Jazzmagazine, broadcast 22 April 1964)”, *adale.org (Alan Saul's Dolphy site)*, 1964",
+   "url": "http://adale.org/Discographies/deRuyter.html",
+   "author": "Michiel de Ruyter",
+   "title": "Eric Dolphy interview, Amsterdam, 10/11 April 1964 (VARA Radio Jazzmagazine, broadcast 22 April 1964)",
+   "venue": "adale.org (Alan Saul's Dolphy site)",
+   "year": 1964,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:michiel de ruyter"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "dipiero-2022-contingent": {
+   "short": "DiPiero 2022",
+   "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+   "url": "https://hdl.handle.net/2144/51510",
+   "author": "Dan DiPiero",
+   "title": "Contingent Encounters: Improvisation in Music and Everyday Life",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:dan dipiero"
+  },
+  "discogs-1964-outtolunch": {
+   "short": "Discogs 1964",
+   "cite": "Discogs, “Eric Dolphy – Out To Lunch! (Blue Note BLP 4163, mono, 1964)”, *Discogs*, 1964",
+   "url": "https://www.discogs.com/release/662848-Eric-Dolphy-Out-To-Lunch",
+   "author": "Discogs",
+   "title": "Eric Dolphy – Out To Lunch! (Blue Note BLP 4163, mono, 1964)",
+   "venue": "Discogs",
+   "year": 1964,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:discogs"
+  },
+  "encyclopedia-nd-coltrane": {
+   "short": "Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr",
+   "author": "Lewis Porter",
+   "title": "Coltrane, John (William Jr.)",
+   "venue": "Encyclopedia.com (Baker's/Contemporary Musicians entry)",
+   "year": null,
+   "kind": "web",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "fitterling-1997-monk": {
+   "short": "Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": "",
+   "author": "Thomas Fitterling",
+   "title": "Thelonious Monk: His Life and Music",
+   "venue": "",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:thomas fitterling"
+  },
+  "furious-nd-dolphybook": {
+   "short": "furious-nd-dolphybook",
+   "cite": "furious-nd-dolphybook",
+   "url": "https://www.furious.com/perfect/ericdolphybook.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:furious-nd-dolphybook"
+  },
+  "gabbard-2016-mingus": {
+   "short": "Gabbard 2016",
+   "cite": "Krin Gabbard, *Better Git It in Your Soul: An Interpretive Biography of Charles Mingus*, 2016",
+   "url": "https://dokumen.pub/better-git-it-in-your-soul-an-interpretive-biography-of-charles-mingus-0520260376-9780520260375.html",
+   "author": "Krin Gabbard",
+   "title": "Better Git It in Your Soul: An Interpretive Biography of Charles Mingus",
+   "venue": "",
+   "year": 2016,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:krin gabbard"
+  },
+  "giddins-2002-monk": {
+   "short": "Giddins 2002",
+   "cite": "Gary Giddins, “Interview Archive: Gary Giddins on Thelonious Monk”, *Jerry Jazz Musician*, 2002",
+   "url": "https://www.jerryjazzmusician.com/interview-archive-gary-giddins-on-thelonious-monk/",
+   "author": "Gary Giddins",
+   "title": "Interview Archive: Gary Giddins on Thelonious Monk",
+   "venue": "Jerry Jazz Musician",
+   "year": 2002,
+   "kind": "interview",
+   "stance": "press",
+   "family": "author:gary giddins"
+  }
+ },
+ "claims": [
+  {
+   "text": "Eric Dolphy played or worked with Charles Mingus.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 6,
+   "sources": [
+    "arf-nd-dolphy",
+    "cook-2005-dolphy",
+    "cunniffe-nd-outtolunch",
+    "davis-1985-permanent",
+    "furious-nd-dolphybook",
+    "gabbard-2016-mingus"
+   ],
+   "support": [
+    {
+     "source": "cunniffe-nd-outtolunch",
+     "quote": "Dolphy had returned to the Charles Mingus Jazz Workshop after several months of free-lancing, and the two men were expanding the horizons of their free musical conversations.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:thomas cunniffe"
+    },
+    {
+     "source": "davis-1985-permanent",
+     "quote": "The iconoclastic bassist Charles Mingus (initially one of Coleman's antagonists) was leading a pianoless quartet featuring the alto saxophonist Eric Dolphy and the trumpeter Ted Curson, whose open-ended dialogues rivaled in abandon those of Coleman and Cherry.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:francis davis"
+    },
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "he made his mark not only with Charles Mingus and John Coltrane but also his own records as a band leader",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:furious-nd-dolphybook"
+    },
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "played with Charles Mingus and Ornette Coleman among others",
+     "pages": "",
+     "speaker": "Michael Gushulak",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    },
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "In 1959 he settled in New York and joined Charles Mingus.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook"
+    },
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "Eric Dolphy, and Jimmy Knepper, three key musicians with whom he worked closely",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:krin gabbard"
+    }
+   ],
+   "said_as": [
+    "Charles Mingus was leading a pianoless quartet featuring alto saxophonist Eric Dolphy and trumpeter Ted Curson, whose open-ended dialogues rivaled in abandon those of Coleman and Cherry.",
+    "Eric Dolphy had returned to the Charles Mingus Jazz Workshop after several months of free-lancing, and the two men were expanding the horizons of their free musical conversations.",
+    "Eric Dolphy made his mark with Charles Mingus and John Coltrane and with his own records as a band leader.",
+    "Eric Dolphy played with Charles Mingus and Ornette Coleman among others.",
+    "Eric Dolphy was one of three key musicians with whom Charles Mingus worked closely.",
+    "In 1959 Eric Dolphy settled in New York and joined Charles Mingus."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Eric Dolphy died in 1964 at age 36.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "arf-nd-dolphy",
+    "bluenote-2013-outtolunch",
+    "davis-1989-miles",
+    "furious-nd-dolphybook"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "At the age of 36, the Los Angeles native and New York emigrant tragically died on June 29, 1964 in Berlin after setting off on tour to Europe with longtime friend/collective collaborator Charles Mingus as a member of the bassist’s sextet.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "he died in 1964 at the age of 36",
+     "pages": "",
+     "speaker": "Michael Gushulak",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    },
+    {
+     "source": "davis-1989-miles",
+     "quote": "around 1964 when Eric Dolphy died",
+     "pages": "pp. 147–148",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:davis-1989-miles"
+    },
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "Sadly passing away at only 36 years old in 1964",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:furious-nd-dolphybook"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy died around 1964.",
+    "Eric Dolphy died at 36 years old in 1964.",
+    "Eric Dolphy died in 1964 at the age of 36.",
+    "Eric Dolphy was a Los Angeles native and New York emigrant who died at age 36 on June 29, 1964 in Berlin after setting off on tour to Europe with longtime friend and collaborator Charles Mingus as a member of Mingus's sextet."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Eric Dolphy joined John Coltrane's group.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "analogplanet-2022-vanguard",
+    "beta-2026-cosmic",
+    "demichael-1962-answer",
+    "encyclopedia-nd-coltrane"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "John Coltrane and his quintet (he had just brought fellow saxophonist Eric Dolphy into the band) had just started their residency at the Showboat.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "demichael-1962-answer",
+     "quote": "Last summer Dolphy joined Coltrane’s group for a tour.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "analogplanet-2022-vanguard",
+     "quote": "Coltrane had in September of 1961 added the then “chancy” Eric Dolphy to the newly minted lineup featuring McCoy",
+     "pages": "",
+     "speaker": "Michael Fremer",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:michael fremer"
+    },
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "But his detractors grew louder with the addition of Eric Dolphy to the group for most of 1961.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy was added to John Coltrane's group for most of 1961.",
+    "In September 1961, Coltrane added the then 'chancy' Eric Dolphy to his newly minted lineup.",
+    "John Coltrane had just brought fellow saxophonist Eric Dolphy into his quintet, which had just started a residency at the Showboat.",
+    "Last summer Dolphy joined Coltrane's group for a tour."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Eric Dolphy planned to stay and stayed in Europe.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "bluenote-2013-outtolunch",
+    "chase-2019-freejazz",
+    "deruyter-1964-interview"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "He had already made that plan while recording Out to Lunch, sharing with the album’s original liner note writer A.B. Spellman that he was going to live in Europe for a spell",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "Much to Mingus’s chagrin, Dolphy told him while on tour that he was staying put on the continent.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "deruyter-1964-interview",
+     "quote": "I'll be staying in Paris.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michiel de ruyter"
+    },
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "because I can get more work there playing my own music, and because if you try to do anything different in this country, people put you down for it.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Eric Dolphy stayed in Europe at the end of his 1964 tour with Charles Mingus, and traveled around playing with pick-up rhythm sections, including this Dutch trio.",
+     "pages": "pp. 15–16",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "deruyter-1964-interview",
+     "quote": "I will stay in Europe for a while, play around, you know, something I wanted. Want to play a lot.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michiel de ruyter"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy had already made the plan to live in Europe for a spell while recording Out to Lunch, sharing it with A.B. Spellman.",
+    "Eric Dolphy said he would be staying in Paris.",
+    "Eric Dolphy said he would stay in Europe for a while and play around, something he wanted, and that he wanted to play a lot.",
+    "Eric Dolphy stayed in Europe at the end of his 1964 tour with Charles Mingus and traveled around playing with pick-up rhythm sections, including a Dutch trio.",
+    "Eric Dolphy told A.B. Spellman he could get more work in Europe playing his own music, and that if you try to do anything different in this country, people put you down for it.",
+    "Eric Dolphy told Charles Mingus while on tour that he was staying put on the continent, to Mingus's chagrin."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Eric Dolphy used wide intervals or leaps.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "allmusic-nd-outtolunch",
+    "arf-nd-dolphy",
+    "bertolt-2021-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "allmusic-nd-outtolunch",
+     "quote": "Much has been written about Dolphy's odd time signatures, wide-interval leaps, and flirtations with atonality.",
+     "pages": "",
+     "speaker": "Steve Huey",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:steve huey"
+    },
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "Dolphy is noted for the large intervals he used, playing some form of the changes typically but the sevenths and thirteenths more than the tonics and dominants",
+     "pages": "",
+     "speaker": "Alan Saul",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    },
+    {
+     "source": "bertolt-2021-outtolunch",
+     "quote": "He juggles with the theory behind jazz harmony by using unusual wide intervals.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:bertolt-2021-outtolunch"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy is noted for the large intervals he used, playing some form of the changes but emphasizing sevenths and thirteenths more than tonics and dominants.",
+    "Eric Dolphy juggles with the theory behind jazz harmony by using unusual wide intervals.",
+    "Much has been written about Eric Dolphy's odd time signatures, wide-interval leaps, and flirtations with atonality."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Eric Dolphy was an avant-garde or free jazz musician associated with the 'new thing'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "artrock-2014-outtolunch",
+    "bluenote-2013-outtolunch",
+    "demichael-1962-answer"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "Breaking away from the clichés of postbop jazz and speaking boldly on his array of instruments (flute and alto sax as well as bass clarinet, seldom heard at the time but sounding profoundly visceral in his hands), Dolphy displayed the avant-garde modus operandi to expect the unexpected.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "czyli gatunków, w jakich, opierając się na tradycji i bopie, celował i z gracją poruszał się niczym dolphin/delfin w oceanie właśnie Dolphy",
+     "pages": "",
+     "speaker": "Krzysztof Niweliński",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    },
+    {
+     "source": "demichael-1962-answer",
+     "quote": "Coltrane’s cohort Eric Dolphy, a member of that group of musicians who play what has been dubbed the “new thing.”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy broke away from postbop clichés and spoke boldly on flute, alto sax, and bass clarinet, which was seldom heard at the time but sounded profoundly visceral in his hands, displaying an avant-garde approach of expecting the unexpected.",
+    "Eric Dolphy excelled and moved with grace in free and avant-garde jazz, based on tradition and bop.",
+    "Eric Dolphy was Coltrane's cohort and a member of the group of musicians who play what has been dubbed the \"new thing.\""
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Out to Lunch contains five Eric Dolphy compositions, and Eric Dolphy wrote the music and tracks on it.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "allmusic-nd-outtolunch",
+    "bluenote-2013-outtolunch",
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "Out to Lunch, comprising five Dolphy compositions, proved to be his finale as a leader.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "allmusic-nd-outtolunch",
+     "quote": "its five Dolphy originals",
+     "pages": "",
+     "speaker": "Steve Huey",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:steve huey"
+    },
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Alto Saxophone, Flute, Bass Clarinet, Written By – Eric Dolphy",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    },
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "A1Hat And Beard Written-By – Eric Dolphy 8:24 A2Something Sweet, Something Tender Written-By – Dolphy* 6:02 A3Gazzelloni Written-By – Dolphy* 7:22 B1Out To Lunch Written-By – Eric Dolphy 12:06 B2Straight Up And Down Written-By – Dolphy* 8:19",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy played alto saxophone, flute, and bass clarinet, and wrote the music on Out to Lunch!",
+    "Eric Dolphy wrote the tracks 'Hat and Beard', 'Something Sweet, Something Tender', 'Gazzelloni', 'Out to Lunch', and 'Straight Up and Down'.",
+    "Out to Lunch comprised five Dolphy compositions and proved to be his finale as a leader.",
+    "Out to Lunch contains five originals by Eric Dolphy."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Downbeat's editor invited Coltrane and Eric Dolphy to defend the record in print.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "analogplanet-2022-vanguard",
+    "encyclopedia-nd-coltrane"
+   ],
+   "support": [
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "Coltrane and Dolphy responded with an article in Down Beat published April 12, 1962.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "analogplanet-2022-vanguard",
+     "quote": "Downbeat’s editor at the time invited Coltrane and Eric Dolphy to “defend” it in print.",
+     "pages": "",
+     "speaker": "Michael Fremer",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael fremer"
+    }
+   ],
+   "said_as": [
+    "Coltrane and Dolphy responded with an article in Down Beat published April 12, 1962."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Eric Dolphy played on a John Coltrane live recording.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "berkman-2010-monument",
+    "coreyspins-nd-vanguard"
+   ],
+   "support": [
+    {
+     "source": "berkman-2010-monument",
+     "quote": "an earlier live recording that he had made with his Classic Quintet, with the addition of Eric Dolphy on reeds",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:franya j. berkman"
+    },
+    {
+     "source": "coreyspins-nd-vanguard",
+     "quote": "Eric DolphyBass Clarinet Elvin JonesDrums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:corey brown"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy played bass clarinet on John Coltrane's Live at the Village Vanguard.",
+    "Eric Dolphy was added on reeds to an earlier live recording by Coltrane's Classic Quintet."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Eric Dolphy recorded in the late 1950s and early 1960s, making Outward Bound, Out There, and Far Cry! for New Jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "arf-nd-dolphy",
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "who recorded in the late '50s and early '60s",
+     "pages": "",
+     "speaker": "Michael Gushulak",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    },
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "In the same period, he made Outward Bound; Out There and Far Cry! (all 1960) for New Jazz, and after leaving Mingus formed a quintet with the equally star-crossed Booker Little.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy recorded in the late 1950s and early 1960s.",
+    "In the same period, Eric Dolphy made Outward Bound, Out There, and Far Cry! for New Jazz, and after leaving Mingus he formed a quintet with Booker Little."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Eric Dolphy recorded with Tony Williams, Bobby Hutcherson, and Freddie Hubbard.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "bluenote-2013-outtolunch",
+    "furious-nd-dolphybook"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "the mercurial Dolphy concocted with his youthful quintet—two relatively new-on-the-scene cats, trumpeter Freddie Hubbard and vibraphonist Bobby Hutcherson; wunderkind drummer Tony Williams, who was 18 at the time",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "on Tuesday, February 25 [1964], he walked into Rudy Van Gelder's studio with Eric, Richard Davis, Bobby Hutcherson, and Freddie Hubbard to make the record",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:furious-nd-dolphybook"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy recorded with Tony Williams, Richard Davis, Bobby Hutcherson, and Freddie Hubbard at Rudy Van Gelder's studio on February 25, 1964.",
+    "Eric Dolphy was mercurial and worked with a youthful quintet that included trumpeter Freddie Hubbard, vibraphonist Bobby Hutcherson, and drummer Tony Williams, who was 18."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "Eric Dolphy used a vocal approach on saxophone.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "cogswell-nd-harmolodics",
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "The vocal approach also began to be used by Coleman's friends and contemporaries, including Eric Dolphy and John Coltrane, and eventually, during the 1960s, became an accepted aspect of free jazz performance.",
+     "pages": "pp. 25–27",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    },
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "His alto sound, with its eerie leaping between intervals, can remind the listener equally of human speech and birdsong, vocalized as few saxophones are.",
+     "pages": "",
+     "speaker": "Richard Cook",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy was among Ornette Coleman's friends and contemporaries who began to use the vocal approach, which became an accepted aspect of free jazz performance in the 1960s.",
+    "Richard Cook writes that Eric Dolphy's alto sound, with its eerie leaping between intervals, can remind the listener equally of human speech and birdsong, vocalized as few saxophones are."
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "Eric Dolphy was a major or original jazz figure.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "bertolt-2021-outtolunch",
+    "furious-nd-dolphybook"
+   ],
+   "support": [
+    {
+     "source": "bertolt-2021-outtolunch",
+     "quote": "In the jazz of the 1960s, Eric Dolphy was an original: a hero to some, but also a mystery, a virtuosic improviser",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:bertolt-2021-outtolunch"
+    },
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "A biography about a towering jazz figure like Eric Dolphy has been long overdue",
+     "pages": "",
+     "speaker": "Jonathon Grasse",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:furious-nd-dolphybook"
+    }
+   ],
+   "said_as": [
+    "In the jazz of the 1960s, Eric Dolphy was an original, a hero to some and a mystery, a virtuosic improviser.",
+    "Jonathon Grasse calls Eric Dolphy a towering jazz figure."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "Eric Dolphy was a pioneer in using the bass clarinet as a solo instrument and in inventing its jazz vocabulary.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "arf-nd-dolphy",
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "He was noted for being the first to use the bass clarinet as a solo instrument",
+     "pages": "",
+     "speaker": "Michael Gushulak",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    },
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "On bass clarinet, he all but invented the jazz vocabulary, extending his alto approach into a thick, cello-like rotundity.",
+     "pages": "",
+     "speaker": "Richard Cook",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy was noted for being the first to use the bass clarinet as a solo instrument.",
+    "Richard Cook writes that on bass clarinet Eric Dolphy all but invented the jazz vocabulary, extending his alto approach into a thick, cello-like rotundity."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "From childhood Eric Dolphy showed musical talent and learned instruments, starting on clarinet at six and taking up alto and oboe in high school.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "artrock-2014-outtolunch",
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "od dziecka wykazywał nawet nie tyle duże, ile ogromne talenta muzyczne, dzięki czemu prędko i łatwo uczył się grać na rozmaitych instrumentach",
+     "pages": "",
+     "speaker": "Krzysztof Niweliński",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    },
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "Born in Los Angeles, he started on clarinet at six, and took up alto and oboe in high school.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy was born in Los Angeles, started on clarinet at six, and took up alto and oboe in high school.",
+    "From childhood Eric Dolphy showed huge musical talents, quickly and easily learning to play various instruments."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Out to Lunch is Eric Dolphy's magnum opus or pinnacle work and one of his most celebrated albums.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "allmusic-nd-outtolunch",
+    "furious-nd-dolphybook"
+   ],
+   "support": [
+    {
+     "source": "allmusic-nd-outtolunch",
+     "quote": "Out to Lunch stands as Eric Dolphy's magnum opus, an absolute pinnacle of avant-garde jazz in any form or era.",
+     "pages": "",
+     "speaker": "Steve Huey",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:steve huey"
+    },
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "Certainly one of his most celebrated albums was 1964's Out to Lunch! (on Blue Note)",
+     "pages": "",
+     "speaker": "Jonathon Grasse",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:furious-nd-dolphybook"
+    },
+    {
+     "source": "allmusic-nd-outtolunch",
+     "quote": "And those preoccupations reach their peak on Out to Lunch",
+     "pages": "",
+     "speaker": "Steve Huey",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:steve huey"
+    },
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "There is always something new to hear in Out To Lunch! Dolphy's pinnacle work",
+     "pages": "",
+     "speaker": "Jonathon Grasse",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:furious-nd-dolphybook"
+    }
+   ],
+   "said_as": [
+    "Out to Lunch! is Eric Dolphy's pinnacle work.",
+    "Out to Lunch! is one of Eric Dolphy's most celebrated albums.",
+    "Steve Huey considers Out to Lunch Eric Dolphy's magnum opus and an absolute pinnacle of avant-garde jazz.",
+    "Steve Huey states that Dolphy's preoccupations reach their peak on Out to Lunch."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "Alan Saul says there are wonderful examples of Eric Dolphy's rhythmic complexity.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "arf-nd-dolphy"
+   ],
+   "support": [
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "although there are wonderful examples of his rhythmic complexity",
+     "pages": "",
+     "speaker": "Alan Saul",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:arf-nd-dolphy"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Charles Mingus characterized Eric Dolphy's bass clarinet, then scarcely used in jazz, as 'that silly thing'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "Mingus characterized Dolphy's bass clarinet, then scarcely used in jazz, as 'that silly thing'",
+     "pages": "",
+     "speaker": "Charles Mingus",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Charles Mingus praised Eric Dolphy as a complete musician who mastered instruments and could fit in anywhere, including classical ensemble and big band.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "artrock-2014-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "Równie dobrze mógł nim być w zespole grającym muzykę klasyczną.",
+     "pages": "",
+     "speaker": "Charles Mingus",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    },
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "Był świetnym alcistą prowadzącym w big bandzie.",
+     "pages": "",
+     "speaker": "Charles Mingus",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    },
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "W istocie, na wszystkich mógł zagrać więcej, aniżeli wydawało się, że da się zagrać.",
+     "pages": "",
+     "speaker": "Charles Mingus",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    },
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "Ujarzmił jazz. I ujarzmił każdy instrument, na którym grał.",
+     "pages": "",
+     "speaker": "Charles Mingus",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    },
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "Był muzykiem kompletnym. Mógł się wszędzie wpasować.",
+     "pages": "",
+     "speaker": "Charles Mingus",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    }
+   ],
+   "said_as": [
+    "Charles Mingus said Dolphy could equally well be that in a classical music ensemble.",
+    "Charles Mingus said Dolphy mastered jazz and every instrument he played.",
+    "Charles Mingus said Eric Dolphy was a complete musician who could fit in anywhere.",
+    "Charles Mingus said Eric Dolphy was an excellent lead alto saxophonist in a big band.",
+    "Charles Mingus said that on all of them Dolphy could play more than it seemed possible to play."
+   ],
+   "id": "c19"
+  },
+  {
+   "text": "Charles Mingus said Dolphy was completely independent when he played as a soloist.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "artrock-2014-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "No i, oczywiście, był całkowicie niezależny, kiedy grał jako solista",
+     "pages": "",
+     "speaker": "Charles Mingus",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Dolphy's playing has been praised and damned since his national jazz-scene arrival about two years ago.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "demichael-1962-answer"
+   ],
+   "support": [
+    {
+     "source": "demichael-1962-answer",
+     "quote": "Dolphy’s playing has been praised and damned since his national jazz-scene arrival about two years ago.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Eric Dolphy also played works by Varèse and his ilk in live performance.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "Dolphy also played works by Varèse and his ilk in live performance",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Eric Dolphy contributes a bass clarinet solo of remarkable expressiveness, his instrument's dark, reedy voice adding an almost vocal quality that suits the piece's devotional character.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "allsolos-nd-spiritual"
+   ],
+   "support": [
+    {
+     "source": "allsolos-nd-spiritual",
+     "quote": "Eric Dolphy contributes a bass clarinet solo of remarkable expressiveness, his instrument's dark, reedy voice adding an almost vocal quality that suits the piece's devotional character.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:allsolos"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Eric Dolphy declared that everyone was a leader in the session.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bertolt-2021-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bertolt-2021-outtolunch",
+     "quote": "Everyone’s a leader in this session",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:bertolt-2021-outtolunch"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Eric Dolphy did not stay with John Coltrane's group.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "encyclopedia-nd-coltrane"
+   ],
+   "support": [
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "Neither Montgomery nor Dolphy stayed",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "Eric Dolphy explained that he tried to incorporate what he hears, saying he hears other resolutions on the basic harmonic patterns and tries to use them.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bertolt-2021-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bertolt-2021-outtolunch",
+     "quote": "I hear other resolutions on the basic harmonic patterns, and I try to use them.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:bertolt-2021-outtolunch"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "Eric Dolphy is among the young musicians who acknowledge and constantly demonstrate a large debt to Thelonious Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-coltrane"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "Young musicians like Cecil Taylor, Archie Shepp, Ornette Coleman, Don Cherry, Eric Dolphy and so many others acknowledge and constantly demonstrate their large debt to Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "Eric Dolphy is listed in the liner notes of Freak Out! as one of the people who contributed materially to the Mothers' music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "arf-nd-dolphy"
+   ],
+   "support": [
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "He is listed in the liner notes of \"Freak Out!\" as one of the people who \"contributed materially in many ways to make [the Mothers'] music what it is.\"",
+     "pages": "",
+     "speaker": "Michael Gushulak",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "Eric Dolphy is the artist of the album Out to Lunch!",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Eric Dolphy – Out To Lunch!",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  },
+  {
+   "text": "Eric Dolphy often kept the rhythmic structure simple to provide a basis from which to take harmonic leaps.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "arf-nd-dolphy"
+   ],
+   "support": [
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "He often kept the rhythmic structure simple in order to provide a basis from which to take harmonic leaps",
+     "pages": "",
+     "speaker": "Alan Saul",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "Eric Dolphy performs by courtesy of FM Records.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Eric Dolphy performs by courtesy of FM Records.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c31"
+  },
+  {
+   "text": "Eric Dolphy played in bands before he had recorded features, including Roy Porter's band, Gerald Wilson's and Buddy Collette's bands, and Chico Hamilton's Quintet in 1958.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "After study at Los Angeles City College he joined Roy Porter's band on alto but then served in the US Navy before returning to Los Angeles.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook"
+    },
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "He practised, played at jam sessions and worked in bands led by Gerald Wilson and Buddy Collette, but he didn't get himself any recorded features until joining Chico Hamilton's Quintet in 1958.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [
+    "After studying at Los Angeles City College, Eric Dolphy joined Roy Porter's band on alto, then served in the US Navy before returning to Los Angeles.",
+    "Eric Dolphy practised, played at jam sessions, and worked in bands led by Gerald Wilson and Buddy Collette, but he had no recorded features until he joined Chico Hamilton's Quintet in 1958."
+   ],
+   "id": "c32"
+  },
+  {
+   "text": "Eric Dolphy returned to Van Gelder Studio less than a month later as a sideman on Andrew Hill's Point of Departure on Blue Note.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bluenote-2013-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "Dolphy returned to Van Gelder Studio less than a month later as a sideman on Andrew Hill’s Point of Departure on Blue Note",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:blue note records"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "Eric Dolphy said Tony Williams does not play time but plays pulse.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "furious-nd-dolphybook"
+   ],
+   "support": [
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "Dolphy said he 'doesn't play time, he plays pulse,'",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:furious-nd-dolphybook"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "Eric Dolphy said he dug playing with Coltrane and the whole group.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "deruyter-1964-interview"
+   ],
+   "support": [
+    {
+     "source": "deruyter-1964-interview",
+     "quote": "I dug playing with Coltrane, that's for sure and the whole group.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:michiel de ruyter"
+    },
+    {
+     "source": "deruyter-1964-interview",
+     "quote": "I like to play with Mingus. Well the thing is there are two different bags. Coltrane is another type of playing and Mingus is another type of playing and so like each of them have something very interesting and something to go after.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:michiel de ruyter"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy said he liked to play with Mingus, and that Coltrane and Mingus were two different bags, each with something very interesting and something to go after."
+   ],
+   "id": "c35"
+  },
+  {
+   "text": "Eric Dolphy said that every chance he could, if they were anywhere around, he would go and play with them.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "deruyter-1964-interview"
+   ],
+   "support": [
+    {
+     "source": "deruyter-1964-interview",
+     "quote": "every chance I can, if there's anywhere around I go and play with them.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:michiel de ruyter"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  },
+  {
+   "text": "Eric Dolphy said, 'Can you touch the beauty in this ugliness?'",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "broomer-1965-ayler"
+   ],
+   "support": [
+    {
+     "source": "broomer-1965-ayler",
+     "quote": "Can you touch the beauty in this ugliness?",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:stu broomer"
+    }
+   ],
+   "said_as": [],
+   "id": "c37"
+  },
+  {
+   "text": "Eric Dolphy veered into the contrarian zone in his musical approach on his one and only Blue Note album, Out to Lunch.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bluenote-2013-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "Free-flying Eric Dolphy veered into the contrarian zone in his musical approach on his one and only Blue Note album, Out to Lunch.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:blue note records"
+    }
+   ],
+   "said_as": [],
+   "id": "c38"
+  },
+  {
+   "text": "Eric Dolphy was a jazz multi-instrumentalist who played alto sax, flute, and bass clarinet.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "arf-nd-dolphy"
+   ],
+   "support": [
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "Eric Dolphy was a jazz multi-instrumentalist (alto sax, flute, and bass clarinet)",
+     "pages": "",
+     "speaker": "Michael Gushulak",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "Eric Dolphy was on the Five Spot recordings made by Mai Waldron with Booker Little.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "fitterling-1997-monk"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "the Five Spot recordings made by Mai Waldron, with Eric Dolphy and Booker Little",
+     "pages": "pp. 101–102",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "Eric Dolphy wrote in the liner notes that the tune opens in 5/4, but once the whole group is in, the basic count is really 9/4.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bishop-2013-hatandbeard"
+   ],
+   "support": [
+    {
+     "source": "bishop-2013-hatandbeard",
+     "quote": "[The tune] opens in 5/4, but once the whole group is in, the basic count is really 9/4.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:todd bishop"
+    }
+   ],
+   "said_as": [],
+   "id": "c41"
+  },
+  {
+   "text": "Eric Dolphy's bass clarinet solo is a 4/4 waltz in C minor at 114 bpm.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "allsolos-nd-spiritual"
+   ],
+   "support": [
+    {
+     "source": "allsolos-nd-spiritual",
+     "quote": "Eric Dolphy - Bass Clarinet solo 4/4 waltz in C minor at 114 bpm",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allsolos"
+    }
+   ],
+   "said_as": [],
+   "id": "c42"
+  },
+  {
+   "text": "Eric Dolphy's father was a car dealer.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "arf-nd-dolphy"
+   ],
+   "support": [
+    {
+     "source": "arf-nd-dolphy",
+     "quote": "his father was a car dealer",
+     "pages": "",
+     "speaker": "Alan Saul",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:arf-nd-dolphy"
+    }
+   ],
+   "said_as": [],
+   "id": "c43"
+  },
+  {
+   "text": "Eric Dolphy's tunes are atmospheric and retain a magical spell over the session.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "furious-nd-dolphybook"
+   ],
+   "support": [
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "Dolphy's atmospheric tunes retain a magical spell over the entire session's proceedings",
+     "pages": "",
+     "speaker": "Jonathon Grasse",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:furious-nd-dolphybook"
+    }
+   ],
+   "said_as": [],
+   "id": "c44"
+  },
+  {
+   "text": "Eric Dolphy's unique compositional style is present throughout Out To Lunch!.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bertolt-2021-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bertolt-2021-outtolunch",
+     "quote": "Dolphy’s unique compositional style is present throughout the album.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:bertolt-2021-outtolunch"
+    }
+   ],
+   "said_as": [],
+   "id": "c45"
+  },
+  {
+   "text": "For his composition Gazzelloni, Eric Dolphy instructed the band to hold to the construction for the first 13 bars, then freedom.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bertolt-2021-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bertolt-2021-outtolunch",
+     "quote": "hold to the construction for the first 13 bars, then – freedom.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:bertolt-2021-outtolunch"
+    }
+   ],
+   "said_as": [],
+   "id": "c46"
+  },
+  {
+   "text": "John Coltrane may have spent time with Eric Dolphy in Los Angeles in June or July 1954.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "June or July 1954, then, might be when Coltrane spent time with Eric Dolphy in Los Angeles, before returning to Philadelphia",
+     "pages": "pp. 103–104",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c47"
+  },
+  {
+   "text": "Krzysztof Niweliński says Eric Dolphy is an artist known rather exclusively to jazz enthusiasts.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "artrock-2014-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "O Ericu Dolphym, artyście znanym raczej wyłącznie miłośnikom jazzu",
+     "pages": "",
+     "speaker": "Krzysztof Niweliński",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:artrock-2014-outtolunch"
+    }
+   ],
+   "said_as": [],
+   "id": "c48"
+  },
+  {
+   "text": "Leonard Feather picked up the anti-jazz term and used it as a basis for critical essays of Coltrane, Dolphy, Ornette Coleman and the \"new thing\" in general in DownBeat and Show.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "demichael-1962-answer"
+   ],
+   "support": [
+    {
+     "source": "demichael-1962-answer",
+     "quote": "The anti-jazz term was picked up by Leonard Feather and used as a basis for critical essays of Coltrane, Dolphy, Ornette Coleman and the “new thing” in general in DownBeat and Show.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    }
+   ],
+   "said_as": [],
+   "id": "c49"
+  },
+  {
+   "text": "Miles Davis famously said he would like to stomp on the saxophonist's head.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bluenote-2013-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "Miles Davis famously said that he’d like to stomp on the saxophonist’s head",
+     "pages": "",
+     "speaker": "Miles Davis",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:blue note records"
+    }
+   ],
+   "said_as": [],
+   "id": "c50"
+  },
+  {
+   "text": "Oliver Nelson wrote for Eric Dolphy.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-2002-monk"
+   ],
+   "support": [
+    {
+     "source": "giddins-2002-monk",
+     "quote": "unless he was writing for someone like Eric Dolphy",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c51"
+  },
+  {
+   "text": "On this tour, Coltrane and Dolphy came under the withering fire of DownBeat associate editor John Tynan, the first critic to take a strong and public stand against what they were playing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "demichael-1962-answer"
+   ],
+   "support": [
+    {
+     "source": "demichael-1962-answer",
+     "quote": "Coltrane and Dolphy seem intent on deliberately destroying [swing].",
+     "pages": "",
+     "speaker": "John Tynan",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "demichael-1962-answer",
+     "quote": "I listened to a horrifying demonstration of what appears to be a growing anti-jazz trend exemplified by these foremost proponents [Coltrane and Dolphy] of what is termed avant-garde music.",
+     "pages": "",
+     "speaker": "John Tynan",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "demichael-1962-answer",
+     "quote": "They seem bent on pursuing an anarchistic course in their music that can but be termed anti-jazz.",
+     "pages": "",
+     "speaker": "John Tynan",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "demichael-1962-answer",
+     "quote": "It was on this tour that Coltrane and Dolphy came under the withering fire of DownBeat associate editor John Tynan, the first critic to take a strong—and public—stand against what Coltrane and Dolphy were playing.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    },
+    {
+     "source": "demichael-1962-answer",
+     "quote": "the nihilistic exercises of the two horns",
+     "pages": "",
+     "speaker": "John Tynan",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:don demicheal"
+    }
+   ],
+   "said_as": [
+    "John Tynan wrote that Coltrane and Dolphy seemed intent on deliberately destroying swing.",
+    "John Tynan wrote that he listened to a horrifying demonstration of what appeared to be a growing anti-jazz trend exemplified by Coltrane and Dolphy as foremost proponents of avant-garde music.",
+    "John Tynan wrote that the two horns' exercises were nihilistic.",
+    "John Tynan wrote that they seemed bent on pursuing an anarchistic course in their music that could be termed anti-jazz."
+   ],
+   "id": "c52"
+  },
+  {
+   "text": "Richard Cook writes that Eric Dolphy's flute playing was his most conventional and is sometimes charged as technically deficient.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "His flute playing was his most conventional, and is sometimes charged as technically deficient",
+     "pages": "",
+     "speaker": "Richard Cook",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c53"
+  },
+  {
+   "text": "Richard Cook writes that Eric Dolphy's legacy is an indecently rich jumble of great, fleeting moments.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "Dolphy's legacy is an indecently rich jumble of great, fleeting moments.",
+     "pages": "",
+     "speaker": "Richard Cook",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c54"
+  },
+  {
+   "text": "Richard Cook writes that for the next five years Eric Dolphy's career on record seemed at odds with his live work, as he created extraordinary music on almost every album date but struggled to find consistent public appearances.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "For the next five years, his career on record seemed peculiarly at odds with his live work: on almost every album date he played on he created extraordinary music, yet in terms of public appearances he struggled to find a consistent level of work.",
+     "pages": "",
+     "speaker": "Richard Cook",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c55"
+  },
+  {
+   "text": "Richard Cook writes that in each session Eric Dolphy improvised solos that were uniquely particularized as one man's synthesis of bebop, free playing, and the taut disciplines of 20th-century art music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2005-dolphy"
+   ],
+   "support": [
+    {
+     "source": "cook-2005-dolphy",
+     "quote": "In each session, he improvised solos which were uniquely particularized as one man's synthesis of bebop, free playing and the taut disciplines of 20th-century art music",
+     "pages": "",
+     "speaker": "Richard Cook",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c56"
+  },
+  {
+   "text": "The Library of Congress has scans of Eric Dolphy's work.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dipiero-2022-contingent"
+   ],
+   "support": [
+    {
+     "source": "dipiero-2022-contingent",
+     "quote": "Chamisa Redmond at the Library of Congress, for the scans of Dolphy’s work.",
+     "pages": "pp. 12–13",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:dan dipiero"
+    }
+   ],
+   "said_as": [],
+   "id": "c57"
+  },
+  {
+   "text": "The free movement of the group on Out To Lunch! resulted from Eric Dolphy's futuristic vision.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bertolt-2021-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bertolt-2021-outtolunch",
+     "quote": "The free movement of the group is a result of Eric Dolphy’s futuristic vision.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:bertolt-2021-outtolunch"
+    }
+   ],
+   "said_as": [],
+   "id": "c58"
+  },
+  {
+   "text": "Thomas Cunniffe noted a disparity between Eric Dolphy's compositions and his free solos.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cunniffe-nd-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "cunniffe-nd-outtolunch",
+     "quote": "I was turned off by the disparity between Dolphy’s evocative compositions and the seeming chaos of the free solos.",
+     "pages": "",
+     "speaker": "Thomas Cunniffe",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:thomas cunniffe"
+    },
+    {
+     "source": "cunniffe-nd-outtolunch",
+     "quote": "the very disparity I recognized was exactly what Dolphy wanted",
+     "pages": "",
+     "speaker": "Thomas Cunniffe",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas cunniffe"
+    }
+   ],
+   "said_as": [
+    "Thomas Cunniffe realized that the disparity between Eric Dolphy's compositions and free solos was exactly what Dolphy wanted.",
+    "Thomas Cunniffe was turned off by the disparity between Eric Dolphy's evocative compositions and the seeming chaos of the free solos."
+   ],
+   "id": "c59"
+  },
+  {
+   "text": "Todd Bishop says he does not know what Eric Dolphy was talking about in the liner notes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bishop-2013-hatandbeard"
+   ],
+   "support": [
+    {
+     "source": "bishop-2013-hatandbeard",
+     "quote": "I don’t know what the hell Dolphy was talking about in the liner notes",
+     "pages": "",
+     "speaker": "Todd Bishop",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:todd bishop"
+    }
+   ],
+   "said_as": [],
+   "id": "c60"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15955,
+  "sources_read": 40,
+  "claims_read": 124,
+  "claims_kept": 105,
+  "dropped": {
+   "a name or number from outside the passage": 19
+  },
+  "claims": 60,
+  "repeated": 16,
+  "sources_used": 29,
+  "independent": 29,
+  "failed": []
+ }
+}

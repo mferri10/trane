@@ -1,0 +1,84 @@
+{
+ "tag": "person:rudy-van-gelder",
+ "verdict": "write",
+ "why": "on 6 records; 26 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Rudy van Gelder was a recording engineer. He had a home studio in Hackensack, New Jersey, and a studio in Englewood Cliffs, New Jersey. John Coltrane and McCoy Tyner recorded at Englewood Cliffs. Van Gelder recorded most of Blue Note’s catalog there.\n\nDavid H. Rosenthal credited van Gelder with giving Blue Note records their distinctive sound in the fifties and sixties. Richard Cook wrote that other engineers often imitated van Gelder’s recording techniques.",
+ "words": 73,
+ "used": [
+  "c3",
+  "c4",
+  "c1",
+  "c2",
+  "c5",
+  "c8"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "levy-2022-colossus",
+   "short": "Aidan Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": ""
+  },
+  {
+   "id": "beta-2026-cosmic",
+   "short": "Andy Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": ""
+  },
+  {
+   "id": "givan-2014-full",
+   "short": "Benjamin Givan 2014",
+   "cite": "Benjamin Givan, “Gunther Schuller and the Challenge of Sonny Rollins (full text)”, *Journal of the American Musicological Society*, 2014",
+   "url": "https://doi.org/10.1525/jams.2014.67.1.167"
+  },
+  {
+   "id": "bluenote-2013-outtolunch",
+   "short": "Blue Note Records 2013",
+   "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/"
+  },
+  {
+   "id": "dipiero-2022-contingent",
+   "short": "Dan DiPiero 2022",
+   "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+   "url": "https://hdl.handle.net/2144/51510"
+  },
+  {
+   "id": "rosenthal-1992-hardbop",
+   "short": "David H. Rosenthal 1992",
+   "cite": "David H. Rosenthal, *Hard Bop: Jazz and Black Music 1955–1965*, 1992",
+   "url": ""
+  },
+  {
+   "id": "coltrane-1964-linernotes",
+   "short": "John Coltrane 1964",
+   "cite": "John Coltrane, *A Love Supreme: liner notes and poem*, *A Love Supreme (Impulse! A-77), as reprinted with the 1995 Impulse!/GRP CD*, 1964",
+   "url": "http://albumlinernotes.com/A_Love_Supreme.html"
+  },
+  {
+   "id": "jazzdisco-nd-sanders",
+   "short": "Pharoah Sanders Discography n.d.",
+   "cite": "“Pharoah Sanders Discography”, *jazzdisco.org*",
+   "url": "https://www.jazzdisco.org/pharoah-sanders/discography/"
+  },
+  {
+   "id": "cook-2001-bluenotebook",
+   "short": "Richard Cook 2001",
+   "cite": "Richard Cook, *Blue Note Records: The Biography*, 2001",
+   "url": ""
+  },
+  {
+   "id": "jazzdisco-nd-impulse6364",
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “Impulse Records Discography: 1963-1964”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/impulse-records/discography-1963-1964/"
+  }
+ ],
+ "problems": []
+}

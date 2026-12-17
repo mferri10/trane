@@ -237,3 +237,15 @@ uv run python bench/writing/run.py cost                                         
 A reader is the model that extracts the claims of a pack: `flash` (`deepseek/deepseek-v4.1-flash`) or `astra` (`openai/gpt-6.3-astra`). Both read the same passages. The verified claims of each reading stay in `data/bench/writing/reads/` (ignored by git), so a pack can be grouped again with no new reading. The reading pages are generated into `data/bench/writing/pages/round-<N>/` (ignored by git): one page per record, the new texts on the left and the present texts on the right, and the cost of the record on top.
 
 No call starts once the ledger holds `CAP_USD` (15 USD, the budget of trane-a92).
+
+## The panel bench (trane-a93)
+
+`bench/panels/`: the packs and the written panels of a sample of 25 tags (8 persons, 4 labels, 5 styles, 6 terms with no legacy text, 2 tunes for a look), for Marco to read. Budget 5 USD with the classes of eras and styles (`data/v2/tags-ledger.jsonl`); the run stops while one more tag fits under it.
+
+```
+uv run python bench/panels/run.py packs  [--only TAG ...]   # the pack of each tag; the reading is kept in reads/
+uv run python bench/panels/run.py write  [--only TAG ...]   # the panel of each tag that tags.due admits
+uv run python bench/panels/run.py report                    # round-1.md
+```
+
+`packs/<type>-<slug>.json`, `reads/` (a second run reads nothing; a reading with a failed batch is not kept), `round-1/<type>-<slug>.json` (the verdict, the text, its check, its foot), `ledger.jsonl`, `round-1.md`.

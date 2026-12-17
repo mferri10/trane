@@ -1,0 +1,1195 @@
+{
+ "version": "pack-1",
+ "record": "label:blue-note",
+ "tag": "label:blue-note",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:51:25+00:00",
+ "facts": {
+  "id": "label:blue-note",
+  "type": "label",
+  "name": "Blue Note",
+  "aliases": [],
+  "mbid": "713c4a95-6616-442b-9cf6-14e1ddfd5946",
+  "span": null,
+  "records": [
+   {
+    "id": "let-freedom-ring",
+    "title": "Let Freedom Ring",
+    "artist": "Jackie McLean",
+    "year": 1962,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "artist": "Eric Dolphy",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "point-of-departure",
+    "title": "Point of Departure",
+    "artist": "Andrew Hill",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Blue Note",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "let-freedom-ring",
+    "title": "Let Freedom Ring",
+    "minutes": ""
+   },
+   {
+    "slug": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "minutes": ""
+   },
+   {
+    "slug": "point-of-departure",
+    "title": "Point of Departure",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Jackie McLean",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Andrew Hill",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "altrockchick-2025-brilliant": {
+   "short": "altrockchick 2025",
+   "cite": "altrockchick, “Thelonious Monk – Brilliant Corners – Classic Music Review”, *altrockchick.com*, 2025",
+   "url": "https://altrockchick.com/2025/05/25/thelonious-monk-brilliant-corners-classic-music-review/",
+   "author": "altrockchick",
+   "title": "Thelonious Monk – Brilliant Corners – Classic Music Review",
+   "venue": "altrockchick.com",
+   "year": 2025,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:altrockchick"
+  },
+  "baraka-1963-coltrane": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": "",
+   "author": "Amiri Baraka",
+   "title": "A Jazz Great: John Coltrane",
+   "venue": "Metronome (1963); reprinted in Black Music (1967)",
+   "year": 1963,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "bertolt-2021-outtolunch": {
+   "short": "bertolt-2021-outtolunch",
+   "cite": "bertolt-2021-outtolunch",
+   "url": "https://bertoltmusicblog.wordpress.com/2021/07/10/out-to-lunch-with-eric-dolphy-an-imaginatively-advanced-improviser/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:bertolt-2021-outtolunch"
+  },
+  "bluenote-2013-outtolunch": {
+   "short": "Records 2013",
+   "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/",
+   "author": "Blue Note Records",
+   "title": "Out To Lunch With Eric Dolphy",
+   "venue": "bluenote.com Spotlight",
+   "year": 2013,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:blue note records"
+  },
+  "blumenthal-1992-prestige": {
+   "short": "Blumenthal 1992",
+   "cite": "Bob Blumenthal, *Sonny Rollins: The Complete Prestige Recordings*, 1992",
+   "url": "https://jazzprofiles.blogspot.com/2017/09/sonny-rollins-prestige-years-from.html",
+   "author": "Bob Blumenthal",
+   "title": "Sonny Rollins: The Complete Prestige Recordings",
+   "venue": "",
+   "year": 1992,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:bob blumenthal"
+  },
+  "burningambulance-2015-rollins": {
+   "short": "Freeman 2015",
+   "cite": "Phil Freeman, “Sonny Rollins (review of Complete Live at the Village Gate 1962)”, *Burning Ambulance*, 2015",
+   "url": "https://burningambulance.com/2015/06/02/sonny-rollins-2/",
+   "author": "Phil Freeman",
+   "title": "Sonny Rollins (review of Complete Live at the Village Gate 1962)",
+   "venue": "Burning Ambulance",
+   "year": 2015,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:phil freeman"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "cogswell-nd-harmolodics": {
+   "short": "Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf",
+   "author": "Michael Cogswell",
+   "title": "Melodic organization in four solos by Ornette Coleman (MM thesis)",
+   "venue": "University of North Texas",
+   "year": 1989,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:michael cogswell"
+  },
+  "davis-1989-miles": {
+   "short": "davis-1989-miles",
+   "cite": "davis-1989-miles",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:davis-1989-miles"
+  },
+  "demicheal-1964-basics": {
+   "short": "Welding 1964",
+   "cite": "Don DeMicheal and Pete Welding, “Jazz Basics, Part V: a continuing history of jazz on record”, *Down Beat, April 9, 1964*, 1964",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/64/Downbeat-1964-04-09.pdf",
+   "author": "Don DeMicheal and Pete Welding",
+   "title": "Jazz Basics, Part V: a continuing history of jazz on record",
+   "venue": "Down Beat, April 9, 1964",
+   "year": 1964,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:don demicheal and pete welding"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "dipiero-2022-contingent": {
+   "short": "DiPiero 2022",
+   "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+   "url": "https://hdl.handle.net/2144/51510",
+   "author": "Dan DiPiero",
+   "title": "Contingent Encounters: Improvisation in Music and Everyday Life",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:dan dipiero"
+  },
+  "discogs-1964-outtolunch": {
+   "short": "Discogs 1964",
+   "cite": "Discogs, “Eric Dolphy – Out To Lunch! (Blue Note BLP 4163, mono, 1964)”, *Discogs*, 1964",
+   "url": "https://www.discogs.com/release/662848-Eric-Dolphy-Out-To-Lunch",
+   "author": "Discogs",
+   "title": "Eric Dolphy – Out To Lunch! (Blue Note BLP 4163, mono, 1964)",
+   "venue": "Discogs",
+   "year": 1964,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:discogs"
+  },
+  "downbeat-1940-0515": {
+   "short": "Dan 1940",
+   "cite": "Barrelhouse Dan, “Record reviews: Duke Ellington, Ko-Ko / Conga Brava (Victor 26577)”, *Down Beat, 15 May 1940*, 1940",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/40/Down-Beat-1940-05-15-7-10.pdf",
+   "author": "Barrelhouse Dan",
+   "title": "Record reviews: Duke Ellington, Ko-Ko / Conga Brava (Victor 26577)",
+   "venue": "Down Beat, 15 May 1940",
+   "year": 1940,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:barrelhouse dan"
+  },
+  "downbeat-1940-1101": {
+   "short": "Beat 1940",
+   "cite": "Down Beat (byline lost in the scan), “A plea for tolerance in jazz criticism (hero worship and the hot solo)”, *Down Beat, 1 November 1940, p. 6*, 1940",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/40/Down-Beat-1940-11-01-7-21.pdf",
+   "author": "Down Beat (byline lost in the scan)",
+   "title": "A plea for tolerance in jazz criticism (hero worship and the hot solo)",
+   "venue": "Down Beat, 1 November 1940, p. 6",
+   "year": 1940,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:down beat"
+  },
+  "downbeat-1942-0401": {
+   "short": "downbeat-1942-0401",
+   "cite": "downbeat-1942-0401",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/42/Down-Beat-1942-04-01-9-7.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:downbeat-1942-0401"
+  },
+  "downbeat-1960-01-07": {
+   "short": "downbeat-1960-01-07",
+   "cite": "downbeat-1960-01-07",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/60/DB%201960-01-07.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:downbeat-1960-01-07"
+  },
+  "downbeat-1960-02-04": {
+   "short": "downbeat-1960-02-04",
+   "cite": "downbeat-1960-02-04",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/60/DB%201960-02-04.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:downbeat-1960-02-04"
+  },
+  "evensmo-2026-gilmore": {
+   "short": "Evensmo 2026",
+   "cite": "Jan Evensmo, “The Tenorsax of John Gilmore (solography)”, *jazzarcheology.com*, 2026",
+   "url": "http://www.jazzarcheology.com/artists/john_gilmore.pdf",
+   "author": "Jan Evensmo",
+   "title": "The Tenorsax of John Gilmore (solography)",
+   "venue": "jazzarcheology.com",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:jan evensmo"
+  },
+  "furious-nd-dolphybook": {
+   "short": "furious-nd-dolphybook",
+   "cite": "furious-nd-dolphybook",
+   "url": "https://www.furious.com/perfect/ericdolphybook.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:furious-nd-dolphybook"
+  }
+ },
+ "claims": [
+  {
+   "text": "Alfred Lion owned or was a partner in Blue Note Records.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "davis-1989-miles",
+    "downbeat-1942-0401"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "In 1947, he was introduced to the husband-and-wife team of Alfred and Lorraine Lion (later Lorraine Gordon), owners of Blue Note Records.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "davis-1989-miles",
+     "quote": "Alfred Lion's Blue Note label",
+     "pages": "p. 86",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:davis-1989-miles"
+    },
+    {
+     "source": "downbeat-1942-0401",
+     "quote": "Alfred W. Lion — 341 East 54th St., New York City. Partner with Francis Wolfe in the recording and issuing of Blue Note records up until recently.",
+     "pages": "p. 18",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:downbeat-1942-0401"
+    }
+   ],
+   "said_as": [
+    "Alfred W. Lion was a partner with Francis Wolfe in recording and issuing Blue Note records until recently.",
+    "Blue Note Records was owned by the husband-and-wife team of Alfred and Lorraine Lion.",
+    "Blue Note was Alfred Lion's label."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Blue Note recordings were made at Rudy Van Gelder Studio.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "bluenote-2013-outtolunch",
+    "discogs-1964-outtolunch",
+    "evensmo-2026-gilmore"
+   ],
+   "support": [
+    {
+     "source": "evensmo-2026-gilmore",
+     "quote": "Seven titles were recorded at Rudy Van Gelder Studio for Blue Note, issued as \"Blowing In From Chicago\"",
+     "pages": "pp. 4–5",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jan evensmo"
+    },
+    {
+     "source": "bluenote-2013-outtolunch",
+     "quote": "The recording took place on February 25, 1964 at engineer Rudy Van Gelder's Englewood Cliffs, N.J., studio—the home base where most of the Blue Note catalog was being documented.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:blue note records"
+    },
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Recorded By [Recording By] – Rudy Van Gelder",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    },
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Recorded At – Van Gelder Studio, Englewood Cliffs, New Jersey",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [
+    "Blue Note had seven titles recorded at Rudy Van Gelder Studio, issued as Blowing In From Chicago.",
+    "Most of the Blue Note catalog was documented at Rudy Van Gelder's Englewood Cliffs, N.J., studio.",
+    "Rudy Van Gelder recorded the Blue Note release Out To Lunch!.",
+    "The Blue Note release Out To Lunch! was recorded at Van Gelder Studio, Englewood Cliffs, New Jersey."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Blue Note released Bud Powell recordings.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "blumenthal-1992-prestige",
+    "demicheal-1964-basics"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-1992-prestige",
+     "quote": "actually cut his most important session as a teenager three months later (with Bud Powell on Blue Note)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "demicheal-1964-basics",
+     "quote": "The Amazing Bud Powell, Vol. I (Blue Note 1503)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don demicheal and pete welding"
+    }
+   ],
+   "said_as": [
+    "Blue Note released The Amazing Bud Powell, Vol. I (Blue Note 1503).",
+    "Blue Note was the label for a session with Bud Powell that Sonny Rollins recorded as a teenager."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Blue Note released Eric Dolphy's Out to Lunch!.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "discogs-1964-outtolunch",
+    "furious-nd-dolphybook"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Label: Blue Note – BLP 4163",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    },
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "Certainly one of his most celebrated albums was 1964's Out to Lunch! (on Blue Note), which came out only a few months after he died.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:furious-nd-dolphybook"
+    }
+   ],
+   "said_as": [
+    "Blue Note was the label for Eric Dolphy's Out To Lunch! (BLP 4163).",
+    "Eric Dolphy's 1964 album Out to Lunch! came out on Blue Note a few months after he died."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Blue Note released Sidney Bechet recordings.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "deveaux-2009-jazz",
+    "downbeat-1940-0515"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "The Best of Sidney Bechet (Blue Note B2-28891)",
+     "pages": "pp. 130–133",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "downbeat-1940-0515",
+     "quote": "by Blue Note, for which he cut four sides, two of them the 12-inch size",
+     "pages": "p. 12",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:barrelhouse dan"
+    }
+   ],
+   "said_as": [
+    "Blue Note released The Best of Sidney Bechet (Blue Note B2-28891).",
+    "Blue Note released four sides by Sidney Bechet, two of them 12-inch."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Alfred Lion was the producer of the Blue Note release Out To Lunch!.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Producer – Alfred Lion",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c6"
+  },
+  {
+   "text": "Blue Note Records Inc. was the record company.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Record Company – Blue Note Records Inc.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c7"
+  },
+  {
+   "text": "Blue Note Records had a silver record of recognition.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1960-01-07"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1960-01-07",
+     "quote": "Alfred Lion, owner of Blue Note Records, decided that a silver record of recognition was in order.",
+     "pages": "p. 13",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:downbeat-1960-01-07"
+    },
+    {
+     "source": "downbeat-1960-01-07",
+     "quote": "The first winner: Horace Silver.",
+     "pages": "p. 13",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:downbeat-1960-01-07"
+    }
+   ],
+   "said_as": [
+    "Alfred Lion owned Blue Note Records and decided that a silver record of recognition was in order.",
+    "Horace Silver was the first winner of Blue Note Records' silver record of recognition."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Blue Note announced signing trumpeter Donald Byrd and pianist Duke Pearson.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1960-02-04"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1960-02-04",
+     "quote": "Blue Note has announced signing trumpeter Donald Byrd and Byrd’s protege, pianist Duke Pearson, of Atlanta, Ga.",
+     "pages": "p. 37",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:downbeat-1960-02-04"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Blue Note labels had ® beneath the “E” in “BLUE NOTE”.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Labels have ® beneath the “E” in “BLUE NOTE”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "Blue Note recorded several Thelonious Monk compositions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "altrockchick-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "They recorded several Monk compositions that would eventually become classics but took a helluva long time to commit the recordings to shellac.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "Blue Note records featured Jackie McLean, Andrew Hill, and Wayne Shorter.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-coltrane"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "Some of the musicians in the Tolliver/Moncur groups have played together many times on those hip Blue Note records with Jackie McLean or Andrew Hill or Wayne Shorter, etc.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Blue Note released Cecil Taylor's record Conquistador.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Taylor's Blue Note record Conquistador",
+     "pages": "p. 8",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Blue Note released Love Call in 1968.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cogswell-nd-harmolodics"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "Love Call. Blue Note 84356, 1968.",
+     "pages": "pp. 151–153",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Blue Note released New York is Now!.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cogswell-nd-harmolodics"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "New York is Now!. Blue Note 84287, .",
+     "pages": "pp. 151–153",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Blue Note released The Empty Foxhole in 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cogswell-nd-harmolodics"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "The Empty Foxhole. Blue Note 84246, 1966.",
+     "pages": "pp. 151–153",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "Blue Note released The Ornette Coleman Trio at the Golden Circle in 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cogswell-nd-harmolodics"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "The Ornette Coleman Trio at the Golden Circle. Blue Note 84224-84225, 1965.",
+     "pages": "pp. 151–153",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Blue Note releases numbered 15 and 16 each sold for 1.50.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1940-1101"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1940-1101",
+     "quote": "The numbers are 15 and 16 and each sells for |1.50.",
+     "pages": "p. 14",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:down beat"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Blue Note was a label for many hard bop sessions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "burningambulance-2015-rollins"
+   ],
+   "support": [
+    {
+     "source": "burningambulance-2015-rollins",
+     "quote": "about a million hard bop sessions for Blue Note and other labels",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:phil freeman"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Blue Note's address was 43 West 61st, New York 23.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Blue Note address: 43 West 61st, New York 23",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Blue Note's best-selling record ever is Lee Morgan's The Sidewinder.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bertolt-2021-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "bertolt-2021-outtolunch",
+     "quote": "Lee Morgan released The Sidewinder, Blue Note's best-selling record ever.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:bertolt-2021-outtolunch"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Blue Note's inner sleeve had illustrated details of 72 other LP releases.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "with illustrated details of 72 other LP releases",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Blue Note's inner sleeve had the heading \"1939-1964 25 Years Blue Note The First Name In Jazz\".",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "1939-1964 25 Years Blue Note The First Name In Jazz",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Dizzy Reece recorded the main theme from the English movie Nowhere to Go for Blue Note, and the theme was retitled The Rake.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1960-02-04"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1960-02-04",
+     "quote": "Dizzy Reece recorded on Blue Note the main theme from the English movie, Nowhere to Go, for which he wrote the music several years ago.",
+     "pages": "p. 37",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:downbeat-1960-02-04"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Eric Dolphy signed with Blue Note Records.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dipiero-2022-contingent"
+   ],
+   "support": [
+    {
+     "source": "dipiero-2022-contingent",
+     "quote": "Dolphy finally signed with Blue Note Records",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:dan dipiero"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "The Blue Note release Out To Lunch! was lacquer cut at Van Gelder Studio, Englewood Cliffs, New Jersey.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Lacquer Cut At – Van Gelder Studio, Englewood Cliffs, New Jersey",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "The Blue Note release Out To Lunch! was pressed by Plastylite.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Pressed By – Plastylite",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "The Blue Note release Out To Lunch! was recorded on February 25, 1964.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1964-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "discogs-1964-outtolunch",
+     "quote": "Recorded on February 25, 1964",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "The Blue Note sides that were then off the catalogue had been a very important contribution to the furtherance of good jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "downbeat-1942-0401"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1942-0401",
+     "quote": "The now off the catalogue Blue Note sides have been a very important contribution to the furtherance of good jazz.",
+     "pages": "p. 18",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:downbeat-1942-0401"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15792,
+  "sources_read": 40,
+  "claims_read": 45,
+  "claims_kept": 38,
+  "dropped": {
+   "quote not in the passage": 1,
+   "a name or number from outside the passage": 6
+  },
+  "claims": 29,
+  "repeated": 5,
+  "sources_used": 20,
+  "independent": 20,
+  "failed": []
+ }
+}

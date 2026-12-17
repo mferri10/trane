@@ -85,7 +85,43 @@ def views(conn, cover_map: dict) -> dict:
     texts = _rows(conn, "SELECT * FROM texts ORDER BY id")
 
     def target(g: dict) -> dict:
-        return {"track": g["track"], "start": g["t_start"], "end": g["t_end"], "origin": g["origin"], "ref": g["origin_ref"]}
+        return {"track": g["track"], "start": g["t_start"], "end": g["t_end"], "origin": g["origin"], "ref": g["origin_ref"],
+                "named_by": g["named_by"], "dissent": g["dissent"]}
+
+    def author(sid: str) -> str:
+        """Two quotes of one author are one source (`trane.v2.pack.family`)."""
+        a = content._author_key((sources.get(sid) or {}).get("author") or "").lower()
+        return f"author:{a}" if a else f"source:{sid}"
+
+    def named(gs: list) -> dict | None:
+        """An era or a style on one record: how many independent sources name the record so, by whom, and how many
+        refuse the name."""
+        quoted = [g for g in gs if g["origin"] == "quote" and g["origin_ref"][6:] in quotes]
+        if not quoted:
+            return None
+        fams = lambda xs: len({author(quotes[g["origin_ref"][6:]]["source"]) for g in xs})  # noqa: E731
+        yes = [g for g in quoted if not g["dissent"]]
+        return {"sources": fams(yes), "critic": fams([g for g in yes if g["named_by"] != "artist"]),
+                "artist": fams([g for g in yes if g["named_by"] == "artist"]), "dissent": fams([g for g in quoted if g["dissent"]]),
+                "record": any(not g["track"] for g in yes)}
+
+    panels: dict = {}
+    for x in texts:
+        if x["kind"] == "panel" and x["tag"]:
+            panels[x["tag"]] = x   # the last one written
+
+    def hear(t: dict, gs: list):
+        """The "Hear it" clip of a tag: its own clip, else the window of a measured tagging, else the moment of a quote."""
+        own = store.loads(t["clip"])
+        if own:
+            return own
+        for origin in ("measurement", "quote"):
+            for g in gs:
+                if g["origin"] == origin and g["track"] and g["t_start"] is not None and not g["dissent"]:
+                    end = g["t_end"] if g["t_end"] is not None else g["t_start"] + 30
+                    return {"record": g["record"], "track": g["track"], "start": g["t_start"], "end": end,
+                            "label": track_titles.get(g["track"], "")}
+        return None
 
     def tag_brief(t: dict) -> dict:
         return {"id": t["id"], "type": t["type"], "name": t["name"], "short": t["short"]}
@@ -93,7 +129,8 @@ def views(conn, cover_map: dict) -> dict:
     # ---- tags.json and one file per tag
     counts: dict = {}
     for g in taggings:
-        counts.setdefault(g["tag"], set()).add(g["record"])
+        if not g["dissent"]:   # a quote that refuses the name puts no tag on a record
+            counts.setdefault(g["tag"], set()).add(g["record"])
     out["tags.json"] = {"tags": [
         {**tag_brief(t), "aliases": store.loads(t["aliases"]) or [], "records": len(counts.get(t["id"], ()))}
         for t in sorted(tags.values(), key=lambda t: (t["type"], t["name"].lower()))
@@ -101,8 +138,12 @@ def views(conn, cover_map: dict) -> dict:
     per_tag: dict = {}
     for g in taggings:
         per_tag.setdefault(g["tag"], {}).setdefault(g["record"], []).append(target(g))
+    tag_rows: dict = {}
+    for g in taggings:
+        tag_rows.setdefault(g["tag"], []).append(g)
     for t in tags.values():
         refs = store.loads(t["sources"]) or []
+        panel = panels.get(t["id"])
         tag_quotes = [quote_view(quotes[r[6:]]) for r in refs if r.startswith("quote:") and r[6:] in quotes]
         origin_quotes = {g["origin_ref"][6:] for g in taggings if g["tag"] == t["id"] and g["origin"] == "quote"}
         tag_quotes += [quote_view(quotes[q]) for q in sorted(origin_quotes) if q in quotes]
@@ -110,10 +151,16 @@ def views(conn, cover_map: dict) -> dict:
             "tag": {**tag_brief(t), "body": t["body"], "aliases": store.loads(t["aliases"]) or [], "mbid": t["mbid"],
                     "from": t["span_from"], "to": t["span_to"], "clip": store.loads(t["clip"]),
                     "extra": store.loads(t["extra"]) or {}},
+            # the written panel (trane-a93); null: the body is a legacy text, or the panel is plain
+            "panel": {"body": panel["body"], "sources": store.loads(panel["sources"]) or [], "written_by": panel["written_by"],
+                      "written_at": panel["written_at"], "basis": panel["basis"]} if panel else None,
+            "hear": hear(t, tag_rows.get(t["id"], [])),
             "records": [
                 {"id": rid, "title": titles[rid]["title"], "artist": titles[rid]["artist"], "year": titles[rid]["year"],
-                 "targets": [{**x, "track_title": track_titles.get(x["track"])} for x in targets]}
+                 "targets": [{**x, "track_title": track_titles.get(x["track"])} for x in targets],
+                 "named": named([g for g in tag_rows.get(t["id"], []) if g["record"] == rid]) if t["type"] in ("era", "style") else None}
                 for rid, targets in sorted(per_tag.get(t["id"], {}).items(), key=lambda kv: (titles[kv[0]]["year"] or 0, kv[0]))
+                if any(not x["dissent"] for x in targets)
             ],
             "quotes": tag_quotes,
             "works": sorted(wrote.get(t["id"], []), key=lambda w: (w["title"].lower(), w["role"])),
@@ -174,7 +221,9 @@ def views(conn, cover_map: dict) -> dict:
             "personnel": [{**{k: v for k, v in p.items() if k not in ("tracks", "whole")},
                            "tracks": None if p["whole"] and not p["tracks"] else sorted(p["tracks"])}
                           for p in sorted(personnel.values(), key=lambda p: p["name"].lower())],
-            "tags": [{**tag_brief(tags[i]), "targets": [target(g) for g in rtags if g["tag"] == i]} for i in rtag_ids],
+            "tags": [{**tag_brief(tags[i]), "targets": [target(g) for g in rtags if g["tag"] == i],
+                      "named": named([g for g in rtags if g["tag"] == i]) if tags[i]["type"] in ("era", "style") else None}
+                     for i in rtag_ids if any(not g["dissent"] for g in rtags if g["tag"] == i)],
             "quotes": [quote_view(q) for q in quotes.values() if q["record"] == rid],
             "texts": [{k: (store.loads(t[k]) if k == "sources" else t[k]) for k in ("id", "kind", "track", "t", "body", "sources")}
                       for t in texts if t["record"] == rid],

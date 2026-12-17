@@ -1,0 +1,72 @@
+{
+ "tag": "label:riverside",
+ "verdict": "write",
+ "why": "label; 22 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Riverside was an independent jazz label. Producer Orrin Keepnews was one of its founders. Keepnews and Bill Grauer wanted to give listeners time to get used to Thelonious Monk’s style. For his first two Riverside albums, they asked him to record jazz standards and familiar pieces by Duke Ellington and other composers. They waited until his third album, Brilliant Corners, in 1956 to let him record his own compositions. Sonny Rollins played saxophone on the album.",
+ "words": 76,
+ "used": [
+  "c3",
+  "c2",
+  "c6",
+  "c1",
+  "c4",
+  "c7"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "blumenthal-1992-prestige",
+   "short": "Bob Blumenthal 1992",
+   "cite": "Bob Blumenthal, *Sonny Rollins: The Complete Prestige Recordings*, 1992",
+   "url": "https://jazzprofiles.blogspot.com/2017/09/sonny-rollins-prestige-years-from.html"
+  },
+  {
+   "id": "downbeat-1960-01-21",
+   "short": "Downbeat 1960",
+   "cite": "downbeat-1960-01-21",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/60/DB%201960-01-21.pdf"
+  },
+  {
+   "id": "giddins-2002-monk",
+   "short": "Gary Giddins 2002",
+   "cite": "Gary Giddins, “Interview Archive: Gary Giddins on Thelonious Monk”, *Jerry Jazz Musician*, 2002",
+   "url": "https://www.jerryjazzmusician.com/interview-archive-gary-giddins-on-thelonious-monk/"
+  },
+  {
+   "id": "fordham-2010-monk",
+   "short": "John Fordham 2010",
+   "cite": "John Fordham, “50 great moments in jazz: The renaissance of Thelonious Monk”, *The Guardian*, 2010",
+   "url": "https://www.theguardian.com/music/musicblog/2010/apr/29/thelonious-monk"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "jazztome-nd-brilliant",
+   "short": "Thelonious Monk – Brilliant Corners (1957) 2023",
+   "cite": "“Thelonious Monk – Brilliant Corners (1957)”, *The Jazz Tome*, 2023",
+   "url": "https://thejazztome.info/thelonious-monk-brilliant-corners/"
+  },
+  {
+   "id": "jackson-2012-blowin",
+   "short": "Travis A. Jackson 2012",
+   "cite": "Travis A. Jackson, *Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene*, 2012",
+   "url": "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html"
+  },
+  {
+   "id": "altrockchick-2025-brilliant",
+   "short": "altrockchick 2025",
+   "cite": "altrockchick, “Thelonious Monk – Brilliant Corners – Classic Music Review”, *altrockchick.com*, 2025",
+   "url": "https://altrockchick.com/2025/05/25/thelonious-monk-brilliant-corners-classic-music-review/"
+  }
+ ],
+ "problems": []
+}

@@ -1,0 +1,2457 @@
+{
+ "version": "pack-1",
+ "record": "person:alice-coltrane",
+ "tag": "person:alice-coltrane",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:45:57+00:00",
+ "facts": {
+  "id": "person:alice-coltrane",
+  "type": "person",
+  "name": "Alice Coltrane",
+  "aliases": [],
+  "mbid": "d24fc285-7b2f-47da-8ac5-4070b08570b1",
+  "span": null,
+  "records": [
+   {
+    "id": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "artist": "Alice Coltrane",
+    "year": 1970,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "harp",
+   "piano",
+   "producer",
+   "harp; piano on Stopover Bombay and Something About John Coltrane",
+   "leader"
+  ],
+  "led": [
+   "Journey in Satchidananda"
+  ],
+  "wrote": [
+   {
+    "title": "Journey in Satchidananda",
+    "role": "composer"
+   },
+   {
+    "title": "Shiva-Loka",
+    "role": "composer"
+   },
+   {
+    "title": "Stopover Bombay",
+    "role": "composer"
+   },
+   {
+    "title": "Something About John Coltrane",
+    "role": "composer"
+   },
+   {
+    "title": "Isis and Osiris",
+    "role": "composer"
+   }
+  ],
+  "writers": [],
+  "title": "Alice Coltrane",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Alice Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "acousticsounds-2026-satchidananda": {
+   "short": "Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series) 2026",
+   "cite": "“Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series)”, *Acoustic Sounds*, 2026",
+   "url": "https://store.acousticsounds.com/detail.cfm?title_id=174595&print=t&n=Alice_Coltrane-Journey_In_Satchidananda-180_Gram_Vinyl_Record",
+   "author": "",
+   "title": "Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series)",
+   "venue": "Acoustic Sounds",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:acousticsounds-2026-satchidananda"
+  },
+  "albumism-2026-satchidananda": {
+   "short": "Alice Coltrane's 'Journey In Satchidananda' Turns 55 2026",
+   "cite": "“Alice Coltrane's 'Journey In Satchidananda' Turns 55”, *Albumism*, 2026",
+   "url": "https://albumism.com/features/alice-coltrane-journey-in-satchidananda",
+   "author": "",
+   "title": "Alice Coltrane's 'Journey In Satchidananda' Turns 55",
+   "venue": "Albumism",
+   "year": 2026,
+   "kind": "web",
+   "stance": "press",
+   "family": "source:albumism-2026-satchidananda"
+  },
+  "alicecoltrane-2026-satchidananda": {
+   "short": "AliceColtrane.com 2026",
+   "cite": "AliceColtrane.com, “Journey in Satchidananda”, *alicecoltrane.com (official site)*, 2026",
+   "url": "https://www.alicecoltrane.com/journey-in-satchidananda",
+   "author": "AliceColtrane.com",
+   "title": "Journey in Satchidananda",
+   "venue": "alicecoltrane.com (official site)",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:alicecoltrane.com"
+  },
+  "allan-2020-coltrane": {
+   "short": "Allan 2020",
+   "cite": "Jennifer Lucy Allan, “Alice Coltrane: where to start in her back catalogue”, *The Guardian*, 2020",
+   "url": "https://www.theguardian.com/music/2020/mar/26/alice-coltrane-jazz-spiritual-back-catalogue",
+   "author": "Jennifer Lucy Allan",
+   "title": "Alice Coltrane: where to start in her back catalogue",
+   "venue": "The Guardian",
+   "year": 2020,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:jennifer lucy allan"
+  },
+  "allmusic-2026-satchidananda": {
+   "short": "Jurek 2026",
+   "cite": "Thom Jurek, “Journey in Satchidananda review”, *AllMusic*, 2026",
+   "url": "https://www.allmusic.com/album/journey-in-satchidananda-mw0000204160",
+   "author": "Thom Jurek",
+   "title": "Journey in Satchidananda review",
+   "venue": "AllMusic",
+   "year": 2026,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:thom jurek"
+  },
+  "aquariumdrunkard-2020-satchidananda": {
+   "short": "Journeys In Satchidananda ~~ Versions 2020",
+   "cite": "“Journeys In Satchidananda ~~ Versions”, *Aquarium Drunkard*, 2020",
+   "url": "https://aquariumdrunkard.com/2020/04/28/journeys-in-satchidananda-versions/",
+   "author": "",
+   "title": "Journeys In Satchidananda ~~ Versions",
+   "venue": "Aquarium Drunkard",
+   "year": 2020,
+   "kind": "web",
+   "stance": "press",
+   "family": "source:aquariumdrunkard-2020-satchidananda"
+  },
+  "classicalbumsundays-2026-satchidananda": {
+   "short": "classicalbumsundays-2026-satchidananda",
+   "cite": "classicalbumsundays-2026-satchidananda",
+   "url": "https://classicalbumsundays.com/forgotten-classic-alice-coltrane-journey-in-satchidananda/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:classicalbumsundays-2026-satchidananda"
+  },
+  "coltranehome-2026-satchidananda": {
+   "short": "Journey in Satchidananda 2026",
+   "cite": "“Journey in Satchidananda”, *The John & Alice Coltrane Home*, 2026",
+   "url": "https://thecoltranehome.org/music-of-the-home/journey-in-satchidananda/",
+   "author": "",
+   "title": "Journey in Satchidananda",
+   "venue": "The John & Alice Coltrane Home",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:coltranehome-2026-satchidananda"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "discogs-1959-reflections": {
+   "short": "Discogs 1959",
+   "cite": "Discogs, “Steve Lacy – Reflections (New Jazz 8206, 1959)”, *Discogs*, 1959",
+   "url": "https://www.discogs.com/release/2880692-Steve-Lacy-Reflections",
+   "author": "Discogs",
+   "title": "Steve Lacy – Reflections (New Jazz 8206, 1959)",
+   "venue": "Discogs",
+   "year": 1959,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:discogs"
+  },
+  "discogs-1971-satchidananda": {
+   "short": "Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda (Impulse! AS 9203, US 1971) 1971",
+   "cite": "“Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda (Impulse! AS 9203, US 1971)”, *Discogs*, 1971",
+   "url": "https://www.discogs.com/release/549847-Alice-Coltrane-Featuring-Pharoah-Sanders-Journey-In-Satchidananda",
+   "author": "",
+   "title": "Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda (Impulse! AS 9203, US 1971)",
+   "venue": "Discogs",
+   "year": 1971,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:discogs-1971-satchidananda"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "giddins-2002-coltrane": {
+   "short": "giddins-2002-coltrane",
+   "cite": "giddins-2002-coltrane",
+   "url": "https://www.jerryjazzmusician.com/conversations-with-gary-giddins-on-john-coltrane/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:giddins-2002-coltrane"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "hein-2019-naima": {
+   "short": "Hein 2019",
+   "cite": "Ethan Hein, “Naima”, *ethanhein.com*, 2019",
+   "url": "https://www.ethanhein.com/wp/2019/naima/",
+   "author": "Ethan Hein",
+   "title": "Naima",
+   "venue": "ethanhein.com",
+   "year": 2019,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan hein"
+  },
+  "jazzdisco-nd-coleman": {
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “Ornette Coleman Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/ornette-coleman/discography/",
+   "author": "jazzdisco.org",
+   "title": "Ornette Coleman Discography",
+   "venue": "Jazz Discography Project",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzdisco.org"
+  },
+  "jazzdisco-nd-coltrane": {
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “John Coltrane Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/john-coltrane/discography/",
+   "author": "jazzdisco.org",
+   "title": "John Coltrane Discography",
+   "venue": "Jazz Discography Project",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzdisco.org"
+  },
+  "jazzlocal32-2019-satchidananda": {
+   "short": "jazzlocal32-2019-satchidananda",
+   "cite": "jazzlocal32-2019-satchidananda",
+   "url": "https://jazzlocal32.com/tag/julien-dyne/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:jazzlocal32-2019-satchidananda"
+  },
+  "jazztimes-2025-mcbee": {
+   "short": "jazztimes-2025-mcbee",
+   "cite": "jazztimes-2025-mcbee",
+   "url": "https://jazztimes.com/features/columns/bright-moments-with-cecil-mcbee/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:jazztimes-2025-mcbee"
+  },
+  "kalamu-2007-satchidananda": {
+   "short": "Salaam 2007",
+   "cite": "Kalamu ya Salaam, “ALICE COLTRANE / “Journey in Satchidananda””, *Breath of Life*, 2007",
+   "url": "https://www.kalamu.com/bol/2007/01/21/alice-coltrane-%E2%80%9Cjourney-in-satchidananda%E2%80%9D/",
+   "author": "Kalamu ya Salaam",
+   "title": "ALICE COLTRANE / “Journey in Satchidananda”",
+   "venue": "Breath of Life",
+   "year": 2007,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:kalamu ya salaam"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "litweiler-1992-harmolodic": {
+   "short": "litweiler-1992-harmolodic",
+   "cite": "litweiler-1992-harmolodic",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:litweiler-1992-harmolodic"
+  },
+  "monday-2018-satchidananda": {
+   "short": "Monday 2018",
+   "cite": "Sydnee Monday, “Meditating On The Healing Power Of Alice Coltrane's 'Journey In Satchidananda'”, *NPR*, 2018",
+   "url": "https://www.npr.org/2018/02/06/582178492/meditating-on-the-healing-power-of-alice-coltranes-journey-in-satchidananda",
+   "author": "Sydnee Monday",
+   "title": "Meditating On The Healing Power Of Alice Coltrane's 'Journey In Satchidananda'",
+   "venue": "NPR",
+   "year": 2018,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:sydnee monday"
+  },
+  "newstatesman-2026-satchidananda": {
+   "short": "newstatesman-2026-satchidananda",
+   "cite": "newstatesman-2026-satchidananda",
+   "url": "https://www.newstatesman.com/culture/music/2026/03/alice-coltranes-transcendant-score",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:newstatesman-2026-satchidananda"
+  },
+  "pitchfork-2019-satchidananda": {
+   "short": "Livingstone 2019",
+   "cite": "Josephine Livingstone, “Alice Coltrane: Journey in Satchidananda”, *Pitchfork*, 2019",
+   "url": "https://pitchfork.com/reviews/albums/alice-coltrane-journey-in-satchidananda/",
+   "author": "Josephine Livingstone",
+   "title": "Alice Coltrane: Journey in Satchidananda",
+   "venue": "Pitchfork",
+   "year": 2019,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:josephine livingstone"
+  }
+ },
+ "claims": [
+  {
+   "text": "Alice Coltrane replaced McCoy Tyner as pianist in John Coltrane's band.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "classicalbumsundays-2026-satchidananda",
+    "cook-2008-penguin",
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "Alice replaced McCoy Tyner as the pianist in John’s band",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "As John Coltrane forged ever farther into the avant-garde, he recruited his wife Alice Coltrane as pianist, 1966.",
+     "pages": "pp. 424–425",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "in 1966 she replaced McCoy Tyner as pianist in John’s band",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Replaced McCoy Tyner in husband John Coltrane’s group and contributed a floating, arpeggiated approach later heard in her own harp and organ work.",
+     "pages": "pp. 298–299",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane replaced McCoy Tyner in John Coltrane's group and contributed a floating, arpeggiated approach later heard in her own harp and organ work.",
+    "Alice replaced McCoy Tyner as the pianist in John's band.",
+    "In 1966 Alice Coltrane replaced McCoy Tyner as pianist in John Coltrane's band.",
+    "In 1966 John Coltrane recruited his wife Alice Coltrane as pianist as he moved further into the avant-garde."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Alice Coltrane studied with pianist Bud Powell in Paris.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "cook-2008-penguin",
+    "kalamu-2007-satchidananda",
+    "pitchfork-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Also known as Turiya and Sagittananda, Alice McLeod grew up in Detroit, studied classical music and took lessons with Bud Powell.",
+     "pages": "pp. 298–299",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "pitchfork-2019-satchidananda",
+     "quote": "In 1960, she moved to Paris and took up jazz under the mentorship of pianist Bud Powell.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:josephine livingstone"
+    },
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "by 1960, aged 23, she was in Paris playing piano with Bud Powell",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "In her early twenties she lived in Paris where she studied with pianist Bud Powell.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane, also known as Turiya and Sagittananda and born Alice McLeod, grew up in Detroit, studied classical music, and took lessons with Bud Powell.",
+    "By 1960, aged 23, she was in Paris playing piano with Bud Powell.",
+    "In 1960, Alice Coltrane moved to Paris and took up jazz under the mentorship of pianist Bud Powell.",
+    "In her early twenties, Alice Coltrane lived in Paris, where she studied with pianist Bud Powell."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Alice Coltrane played harp on Journey in Satchidananda.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "acousticsounds-2026-satchidananda",
+    "alicecoltrane-2026-satchidananda",
+    "coltranehome-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "For \"Isis and Osiris,\" recorded live July 4, 1970, at The Village Gate in New York City, the group was: Alice Coltrane. harp",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:acousticsounds-2026-satchidananda"
+    },
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "The band for the studio tracks included Alice Coltrane. piano, harp",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:acousticsounds-2026-satchidananda"
+    },
+    {
+     "source": "alicecoltrane-2026-satchidananda",
+     "quote": "Harp, Piano, Liner Notes, Composed by — Alice Coltrane",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alicecoltrane.com"
+    },
+    {
+     "source": "coltranehome-2026-satchidananda",
+     "quote": "Recorded at the home on November 8th, 1970 with Alice on piano and harp",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:coltranehome-2026-satchidananda"
+    },
+    {
+     "source": "discogs-1971-satchidananda",
+     "quote": "Harp, Piano, Liner Notes, Composed By – Alice Coltrane",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alicecoltrane.com"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane is credited on Journey In Satchidananda with harp, piano, liner notes, and composition.",
+    "Alice Coltrane played harp and piano, wrote liner notes, and composed the album.",
+    "Alice Coltrane played harp on the live track \"Isis and Osiris\".",
+    "Alice Coltrane played piano and harp on Journey in Satchidananda, recorded at the home on November 8, 1970.",
+    "Alice Coltrane played piano and harp on the studio tracks."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Alice Coltrane played with Terry Gibbs.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "classicalbumsundays-2026-satchidananda",
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "He watched her play vibraphone with Terry Gibbs and from there they fell in love and married.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    },
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "when she was playing in New York with the Terry Gibbs quartet",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Gibbs’s record, which earned an additional footnote in jazz as the debut recording of pianist Alice Coltrane (née McLeod)",
+     "pages": "pp. 662–663",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [
+    "A couple of years later she was playing in New York with the Terry Gibbs quartet.",
+    "Alice Coltrane, née McLeod, was a pianist, and a Terry Gibbs record was her debut recording.",
+    "John Coltrane watched Alice Coltrane play vibraphone with Terry Gibbs, and they fell in love and married."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Alice Coltrane studied and performed classical piano from a young age.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "kalamu-2007-satchidananda",
+    "pitchfork-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "Her teenage years in Detroit saw her add classical piano playing to her ever-growing list of talents",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "Alice began seriously studying piano at age seven and subsequently continued her music studies throughout high school and beyond.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    },
+    {
+     "source": "pitchfork-2019-satchidananda",
+     "quote": "But she performed classical piano at concerts around Detroit in her teens.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:josephine livingstone"
+    },
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "Her advanced studies included the music of Rachmaninoff, Beethoven, Stravinsky and Tschaikovsky.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane began seriously studying piano at age seven and continued her music studies throughout high school and beyond.",
+    "Alice Coltrane performed classical piano at concerts around Detroit in her teens.",
+    "Alice Coltrane's advanced studies included the music of Rachmaninoff, Beethoven, Stravinsky, and Tschaikovsky.",
+    "In her teenage years in Detroit she added classical piano playing to her talents."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Alice Coltrane was raised Christian and played organ/piano in her Baptist church.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "classicalbumsundays-2026-satchidananda",
+    "pitchfork-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "I was born into a Christian family",
+     "pages": "",
+     "speaker": "Alice Coltrane",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    },
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "Spirituality ran throughout her musical life from the time she started as a church organist and classical pianist before giving herself over to jazz as an expression of her own creativity.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    },
+    {
+     "source": "pitchfork-2019-satchidananda",
+     "quote": "Born Alice McLeod in the Detroit summer of 1937, she was a talent from the start, playing piano and organ in her local Baptist church.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:josephine livingstone"
+    },
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "by the age of 9 she was playing organ at the Mount Olive Baptist Church",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane said she was born into a Christian family.",
+    "Alice Coltrane was born Alice McLeod in Detroit in the summer of 1937 and played piano and organ in her local Baptist church.",
+    "By age 9 she was playing organ at Mount Olive Baptist Church.",
+    "Spirituality ran throughout Alice Coltrane's musical life from her start as a church organist and classical pianist before she gave herself over to jazz as an expression of her own creativity."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Alice Coltrane was the pianist and John Coltrane's wife in his group.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "koloda-2022-holyghost",
+    "levy-2022-colossus",
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "pianist (and John’s wife) Alice Coltrane",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "Alice Coltrane on piano",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "(Long a professional pianist, she was now also Mrs. John Coltrane.)",
+     "pages": "pp. 105–106",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane had long been a professional pianist and was now also Mrs. John Coltrane.",
+    "Alice Coltrane was on piano in John Coltrane's group at the Philharmonic Hall performance.",
+    "Alice Coltrane was the pianist and John Coltrane's wife in the group at the Lincoln Center performance."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "After John Coltrane's death, Alice Coltrane suffered grief/breakdown, visions, and weight loss.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "newstatesman-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "Grief fell on Alice with the weight of lead, as she found herself cast aside from the physical manifestation of her genius husband.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "Insomnia struck, visions assailed Alice and weight fell from her fragile frame",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "newstatesman-2026-satchidananda",
+     "quote": "Following her husband’s death, she suffered a breakdown so extreme that her weight fell to just under 7 stone and she underwent a series of visions – mostly of John – that she interpreted as an ascetic",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:newstatesman-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "After her husband's death, Alice Coltrane suffered a breakdown, her weight fell to just under 7 stone, and she had visions mostly of John that she interpreted as an ascetic.",
+    "Grief fell on Alice with the weight of lead, as she found herself cast aside from the physical manifestation of her genius husband.",
+    "Insomnia struck, visions assailed Alice and weight fell from her fragile frame."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Alice Coltrane and Ed Michel produced Journey in Satchidananda.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "acousticsounds-2026-satchidananda",
+    "alicecoltrane-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "Coltrane and Ed Michel produced the album.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:acousticsounds-2026-satchidananda"
+    },
+    {
+     "source": "alicecoltrane-2026-satchidananda",
+     "quote": "Producer — Alice Coltrane, Ed Michel",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alicecoltrane.com"
+    },
+    {
+     "source": "discogs-1971-satchidananda",
+     "quote": "Producer – Alice Coltrane, Ed Michel",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alicecoltrane.com"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane and Ed Michel produced the album.",
+    "Alice Coltrane produced Journey In Satchidananda with Ed Michel."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Alice Coltrane composed the music for Journey in Satchidananda.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "acousticsounds-2026-satchidananda",
+    "coltranehome-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "coltranehome-2026-satchidananda",
+     "quote": "Alice composed the music after travels to India and studies with Swami Satchidananda, a leader in the Hindu-influenced movements of the time.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:coltranehome-2026-satchidananda"
+    },
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "All songs were by Coltrane.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:acousticsounds-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane composed the music for Journey in Satchidananda after travels to India and studies with Swami Satchidananda, a leader in Hindu-influenced movements of the time.",
+    "All songs on the album were by Coltrane."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Alice Coltrane had a daughter from a previous marriage.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "kalamu-2007-satchidananda",
+    "newstatesman-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "While in Paris she was briefly married to singer Kenny “Pancho” Hagood and they had a daughter",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    },
+    {
+     "source": "newstatesman-2026-satchidananda",
+     "quote": "But she knew the free jazz pioneer John Coltrane for only four years. They met in 1963, married two years later, and by the time he died from liver cancer in 1967 they somehow had three children (they were also raising her daughter from a previous marriage).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:newstatesman-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane knew John Coltrane for only four years; they met in 1963, married two years later, and had three children by his death in 1967, also raising her daughter from a previous marriage.",
+    "While in Paris, Alice Coltrane was briefly married to singer Kenny “Pancho” Hagood, and they had a daughter."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "Alice Coltrane lived from 1937 to 2007.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "cook-2008-penguin",
+    "kalamu-2007-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Alice Coltrane (1937-2007) PIANO, HARP, ORGAN",
+     "pages": "pp. 298–299",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "Turiyasangitananda bka Alice Coltrane (August 27, 1937 – January 12, 2007)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane lived from 1937 to 2007 and played piano, harp, and organ.",
+    "Alice Coltrane, also called Turiyasangitananda, lived from August 27, 1937, to January 12, 2007."
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "Alice Coltrane met John Coltrane in 1963.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "classicalbumsundays-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "Alice moved to Paris where she studied jazz piano with Bud Powell and after returning to the States, she met John at the legendary New York City jazz venue Birdland.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    },
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "It was 1963 when Alice met the trailblazing saxophonist and composer John Coltrane and their connection was instant, deep-rooted and all-encompassing.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:albumism-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane moved to Paris, studied jazz piano with Bud Powell, and after returning to the States met John Coltrane at Birdland in New York City.",
+    "In 1963 Alice met John Coltrane and their connection was instant, deep-rooted and all-encompassing."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "Alice Coltrane met Swami Satchidananda and became his disciple.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "acousticsounds-2026-satchidananda",
+    "albumism-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "Alice Coltrane had become a disciple of Swami Satchidananda, which explains the title of her 1971 masterpiece Journey in Satchidananda",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:acousticsounds-2026-satchidananda"
+    },
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "In the depths of despair Alice met Swami Satchidananda and her recovery began",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane became a disciple of Swami Satchidananda.",
+    "In the depths of despair Alice met Swami Satchidananda and her recovery began."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "Alice Coltrane's harp playing is heavenly/celestial.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "jazzlocal32-2019-satchidananda",
+    "newstatesman-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "jazzlocal32-2019-satchidananda",
+     "quote": "out of nowhere, harp strings, Coltrane making them sing like a choir of celestial angels.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazzlocal32-2019-satchidananda"
+    },
+    {
+     "source": "newstatesman-2026-satchidananda",
+     "quote": "Heavenly harp, like a thousand silver coins on a spiral staircase. Groovy bass lines, shuffley snares and sax – from Pharoah Sanders – that seems to push upward and outward, in search of something.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:newstatesman-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane's sound features heavenly harp, groovy bass lines, shuffley snares, and sax from Pharoah Sanders that pushes upward and outward.",
+    "On Journey in Satchidananda, Coltrane makes harp strings sing like a choir of celestial angels."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Alice Coltrane's music is wildly esoteric/cosmic and beatific.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "allan-2020-coltrane",
+    "pitchfork-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "pitchfork-2019-satchidananda",
+     "quote": "Because the music she would go on to make is so cosmic, so beatific, it’s easy to mistake Alice Coltrane for somebody without rigorous musical training.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:josephine livingstone"
+    },
+    {
+     "source": "allan-2020-coltrane",
+     "quote": "how to navigate the wildly esoteric recordings of jazz pioneer Alice Coltrane",
+     "pages": "",
+     "speaker": "Jennifer Lucy Allan",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jennifer lucy allan"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane is a jazz pioneer whose recordings are wildly esoteric.",
+    "Alice Coltrane's music is cosmic and beatific, making it easy to mistake her for someone without rigorous musical training."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "Alice Coltrane's sound developed from bebop and spiritual jazz to a blend of American jazz and Eastern spiritual sounds.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "allan-2020-coltrane",
+    "coltranehome-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "coltranehome-2026-satchidananda",
+     "quote": "Coltrane expanded musical horizons for herself with the addition of new and unique instruments, and for listeners with the perfected blend of American jazz and Eastern spiritual sounds.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:coltranehome-2026-satchidananda"
+    },
+    {
+     "source": "allan-2020-coltrane",
+     "quote": "variations on the signature sound that developed from her beginnings in bebop jazz, through the spiritual free compositions of the Coltranes as a romantic and spiritual unit (John Coltrane died of liver cancer in 1967, four years after they met), to the transcendental sounds of her later divine music.",
+     "pages": "",
+     "speaker": "Jennifer Lucy Allan",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jennifer lucy allan"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane expanded musical horizons for herself with new and unique instruments and for listeners with a perfected blend of American jazz and Eastern spiritual sounds.",
+    "Her signature sound developed from her beginnings in bebop jazz, through the spiritual free compositions of the Coltranes as a romantic and spiritual unit, to the transcendental sounds of her later divine music."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "Alice McLeod was born in Detroit in 1937.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "kalamu-2007-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "Alice McLeod was born in Detroit in 1937",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "Alice Lucille McLeod Coltrane was born in Detroit, Michigan to Solon and Anne McLeod.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    }
+   ],
+   "said_as": [
+    "Alice Lucille McLeod Coltrane was born in Detroit, Michigan, to Solon and Anne McLeod."
+   ],
+   "id": "c18"
+  },
+  {
+   "text": "John and Alice Coltrane shared an interest in Eastern religions and meditation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "albumism-2026-satchidananda",
+    "classicalbumsundays-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "The relationship between John and Alice was partially based on a shared understanding of and interest in the divinity associated with Indian philosophies.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "He liked to meditate and we used to meditate together.",
+     "pages": "",
+     "speaker": "Alice Coltrane",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    },
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "It was John who taught her about Eastern religions and philosophies.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane recalled that John Coltrane liked to meditate and that they used to meditate together.",
+    "John Coltrane taught Alice Coltrane about Eastern religions and philosophies.",
+    "The relationship between John and Alice was partially based on a shared understanding of and interest in the divinity associated with Indian philosophies."
+   ],
+   "id": "c19"
+  },
+  {
+   "text": "Journey In Satchidananda was released in 1971.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "discogs-1959-reflections",
+    "monday-2018-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "monday-2018-satchidananda",
+     "quote": "Musician and spiritual leader Alice Coltrane Turiyasangitananda released Journey In Satchidananda, the album that would become synonymous with her sound, in 1971.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:sydnee monday"
+    },
+    {
+     "source": "discogs-1959-reflections",
+     "quote": "Journey In Satchidananda Alice Coltrane Featuring Pharoah Sanders 1971 US Vinyl — LP, Album, Stereo",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:discogs"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane Turiyasangitananda was a musician and spiritual leader who released Journey In Satchidananda in 1971, an album that became synonymous with her sound.",
+    "Alice Coltrane is featured with Pharoah Sanders on Journey In Satchidananda, a 1971 US vinyl LP album."
+   ],
+   "id": "c20"
+  },
+  {
+   "text": "Journey to Satchidananda reveals how far Alice Coltrane had come in the three years after John Coltrane's death.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "acousticsounds-2026-satchidananda",
+    "allmusic-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "allmusic-2026-satchidananda",
+     "quote": "Alice Coltrane's landmark Journey to Satchidananda reveals just how far the pianist and widow of John Coltrane had come in the three years after his death.",
+     "pages": "",
+     "speaker": "Thom Jurek",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:thom jurek"
+    },
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "Allmusic says the landmark Journey to Satchidananda reveals just how far the pianist and widow of John Coltrane had come in the three years after his death.",
+     "pages": "",
+     "speaker": "AllMusic",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:acousticsounds-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "AllMusic says Journey to Satchidananda reveals how far the pianist and widow of John Coltrane had come in the three years after his death.",
+    "Thom Jurek says Alice Coltrane's landmark Journey to Satchidananda reveals how far she had come in the three years after John Coltrane's death."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "Pharoah Sanders participated on Journey in Satchidananda.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "discogs-1971-satchidananda",
+    "jazztimes-2025-mcbee"
+   ],
+   "support": [
+    {
+     "source": "discogs-1971-satchidananda",
+     "quote": "Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:discogs-1971-satchidananda"
+    },
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "Through that association with Alice Coltrane in Detroit, she called me to do a recording called Journey in Satchidananda, and she introduced me to Pharoah Sanders, who participated in that album.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazztimes-2025-mcbee"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane called McBee to record Journey in Satchidananda and introduced him to Pharoah Sanders, who participated in the album.",
+    "Alice Coltrane is featured with Pharoah Sanders on Journey In Satchidananda."
+   ],
+   "id": "c22"
+  },
+  {
+   "text": "A 1971 session was credited to Alice Coltrane with String Quartet.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-coleman"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-coleman",
+     "quote": "1971 Alice Coltrane Trio With String Quartet",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-coleman",
+     "quote": "Alice Coltrane Quintet With String Quartet add Tulsi, tamboura; Clifford Jarvis, drums. A&R Studios, NYC, April 6, and May 14, 1971",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    }
+   ],
+   "said_as": [
+    "A 1971 session is credited to the Alice Coltrane Trio With String Quartet.",
+    "A session is credited to the Alice Coltrane Quintet With String Quartet, with Tulsi on tamboura and Clifford Jarvis on drums, at A&R Studios on April 6 and May 14, 1971."
+   ],
+   "id": "c23"
+  },
+  {
+   "text": "A live recording of Alice Coltrane's 1971 Carnegie Hall concert was about to be released, and she holds the musical centre.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzlocal32-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "jazzlocal32-2019-satchidananda",
+     "quote": "News that a live recording of Alice Coltrane’s previously unreleased 1971 Carnegie Hall concert was about to drop caused excitement in Jazz circles.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzlocal32-2019-satchidananda"
+    },
+    {
+     "source": "jazzlocal32-2019-satchidananda",
+     "quote": "We hear two sides of Alice Coltrane in this recording. Both are astonishing in different ways and there is never a moment of doubt about who holds the musical centre.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazzlocal32-2019-satchidananda"
+    }
+   ],
+   "said_as": [
+    "A live recording of Alice Coltrane's previously unreleased 1971 Carnegie Hall concert was about to be released.",
+    "In this recording, Alice Coltrane is heard in two sides, both astonishing, and she holds the musical centre."
+   ],
+   "id": "c24"
+  },
+  {
+   "text": "Alice Coltrane devoted much of her later life to meditation and devotions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Devoted much of her later life to meditation and devotions.",
+     "pages": "pp. 298–299",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "Alice Coltrane did not have the far-reaching impact of her husband and was often overshadowed by his greatness.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "classicalbumsundays-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "Alice Coltrane did not have the far-reaching impact of her husband and was often overshadowed by his greatness.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "Alice Coltrane had intense talent.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "pitchfork-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "pitchfork-2019-satchidananda",
+     "quote": "To suggest that the harp itself began her career would be to deny the intensity of her talent",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:josephine livingstone"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "Alice Coltrane is the pianist and widow of John Coltrane.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "allmusic-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "allmusic-2026-satchidananda",
+     "quote": "the pianist and widow of John Coltrane",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thom jurek"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "Alice Coltrane performed in a 1966 performance of Naima with Pharoah Sanders, Jimmy Garrison, Rashied Ali, and Emanuel Rahim.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "hein-2019-naima"
+   ],
+   "support": [
+    {
+     "source": "hein-2019-naima",
+     "quote": "Here’s a performance from 1966, with Pharoah Sanders, Alice Coltrane, Jimmy Garrison, Rashied Ali, and Emanuel Rahim.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan hein"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  },
+  {
+   "text": "Alice Coltrane played harp and tamboura in the John Coltrane Quartet + Alice Coltrane Group.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-coltrane"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-coltrane",
+     "quote": "John Coltrane Quartet + Alice Coltrane Group John Coltrane, tenor sax; Alice Coltrane, harp, tamboura; McCoy Tyner, piano; Joan Chapman, tamboura; Jimmy Garrison, bass; Elvin Jones, drums; Oran Coltrane, bells",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "Alice Coltrane said classical music was an extensive technical study and jazz allows creativity.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kalamu-2007-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "The classical artist must respectfully recreate the composer's meaning. Although, with jazz music, you are allowed to develop your own creativity, improvisation and expression.",
+     "pages": "",
+     "speaker": "Alice Coltrane",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:kalamu ya salaam"
+    },
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "Classical music for me, was an extensive, technical study for many years. At that time, I discovered it to be a truly profound music with a highly intellectual ambiance.",
+     "pages": "",
+     "speaker": "Alice Coltrane",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:kalamu ya salaam"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane said classical music was for her an extensive, technical study for many years and that she discovered it to be a truly profound music with a highly intellectual ambiance.",
+    "Alice Coltrane said the classical artist must respectfully recreate the composer's meaning, while jazz allows one to develop one's own creativity, improvisation, and expression."
+   ],
+   "id": "c31"
+  },
+  {
+   "text": "Alice Coltrane said the music is within your head, soul, and spirit, and that is all she did when she sat at the piano.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "classicalbumsundays-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "The music is within your head, your soul, your spirit, and this is all I did when I sat at the piano. I just go within.",
+     "pages": "",
+     "speaker": "Alice Coltrane",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c32"
+  },
+  {
+   "text": "Alice Coltrane studied at the Detroit Institute of Technology.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kalamu-2007-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "Alice studied at the Detroit Institute of Technology.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "Alice Coltrane was a spiritual jazz musician whose devotion to John and to a higher calling was in tension.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "newstatesman-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "newstatesman-2026-satchidananda",
+     "quote": "A biography of the spiritual jazz musician reveals the tension between her devotion to John and to a higher calling",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:newstatesman-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "Alice Coltrane was featured on the wide-open jam 'Selflessness,' recorded in October 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "‘Selflessness,’ a wide-open jam featuring Pharoah Sanders and Alice Coltrane, among others, was recorded in October of 1965",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [],
+   "id": "c35"
+  },
+  {
+   "text": "Alice Coltrane was on piano, and the speaker and other kids did not know about her.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-2002-coltrane"
+   ],
+   "support": [
+    {
+     "source": "giddins-2002-coltrane",
+     "quote": "Alice Coltrane was on piano, and nobody knew about her, at least us kids.",
+     "pages": "",
+     "speaker": "GG",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:giddins-2002-coltrane"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  },
+  {
+   "text": "Alice Coltrane was open to the mystical world from an early age and recalled regularly having out-of-body experiences at age nine.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "classicalbumsundays-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "From an early age, Alice was open to the mystical world and recalled regularly having out-of-body experiences at the age of nine.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c37"
+  },
+  {
+   "text": "Alice Coltrane was string arranger/composer on a session at A&R Studios on April 6, 1971.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzdisco-nd-coleman"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-coleman",
+     "quote": "Alice Coltrane, organ, harp; Jimmy Garrison, bass; Jack DeJohnette, drums; Alice Coltrane, string arranger; Ornette Coleman, transcriber. A&R Studios, NYC, April 6, 1971",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-coltrane",
+     "quote": "Alice Coltrane, string composer",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    }
+   ],
+   "said_as": [
+    "Alice Coltrane played organ and harp and was string arranger on a session at A&R Studios in NYC on April 6, 1971.",
+    "Alice Coltrane was string composer for the session."
+   ],
+   "id": "c38"
+  },
+  {
+   "text": "Alice Coltrane's \"Journey In Satchidananda\" has a smoky, mystical groove that has emerged as a go-to vehicle for musical travelers.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "aquariumdrunkard-2020-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "aquariumdrunkard-2020-satchidananda",
+     "quote": "In recent years, the smoky, mystical groove of Alice Coltrane's \"Journey In Satchidananda\" has emerged as a go-to vehicle for musical travelers of varying stripes.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:aquariumdrunkard-2020-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "Alice Coltrane's career as a bandleader took off in the years after John Coltrane's death, and her practice centered around the harp.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "pitchfork-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "pitchfork-2019-satchidananda",
+     "quote": "Since Alice’s career as a bandleader took off in the years after John’s death, and her practice centered around this silvery new instrument",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:josephine livingstone"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "Alice Coltrane's group played opposite the Ornette Coleman Quartet for a week at the Village Gate, and she joined the quartet to play harp on one of Ornette's compositions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "Among the Ornette Coleman Quartet’s few engagements that year was a week at the Village Gate opposite Alice Coltrane’s group; at one point she joined the quartet to play harp on one of Ornette’s compositions.",
+     "pages": "pp. 151–152",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c41"
+  },
+  {
+   "text": "Alice Coltrane's half-brother was Ernie Farrow, a noted bass player who recorded with Yusef Lateef and Terry Gibbs.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kalamu-2007-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "Her half-brother Ernie Farrow was a noted bass player who recorded with Yusef Lateef and Terry Gibbs.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    }
+   ],
+   "said_as": [],
+   "id": "c42"
+  },
+  {
+   "text": "Alice Coltrane's harp playing is an element of tonal expansion as much as a modal and melodic device.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "allmusic-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "allmusic-2026-satchidananda",
+     "quote": "Coltrane's harp playing, too, is an element of tonal expansion as much as it is a modal and melodic device.",
+     "pages": "",
+     "speaker": "Thom Jurek",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:thom jurek"
+    }
+   ],
+   "said_as": [],
+   "id": "c43"
+  },
+  {
+   "text": "Alice Coltrane's oeuvre remains separate from John Coltrane's, though their influences dovetail.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "pitchfork-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "pitchfork-2019-satchidananda",
+     "quote": "Though their influences dovetail, their oeuvres remain separate",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:josephine livingstone"
+    }
+   ],
+   "said_as": [],
+   "id": "c44"
+  },
+  {
+   "text": "Alice McLeod was a respected pianist in Detroit and held jam sessions in her parlor.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazztimes-2025-mcbee"
+   ],
+   "support": [
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "a lady in Detroit whose name was Alice McLeod, who was a celebrated pianist there amongst the many fine, great musicians that emanated from the Detroit area.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazztimes-2025-mcbee"
+    },
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "She was highly respected, and lived in a sizable Victorian house.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazztimes-2025-mcbee"
+    },
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "So a sizable place where her living room was—you wouldn’t believe how large it was, centered by a grand piano—and this was the lady who was eventually going to become Alice Coltrane.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazztimes-2025-mcbee"
+    },
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "And whoever was in town—Elvin Jones, Joe Henderson, Yusef Lateef—they would come there and touch base and check everybody out, find out what’s going on and play something.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazztimes-2025-mcbee"
+    },
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "Every Sunday, when appropriate, she would have jam sessions there in that parlor—we called it “the parlor.”",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazztimes-2025-mcbee"
+    }
+   ],
+   "said_as": [
+    "Alice McLeod was a celebrated pianist in Detroit among many fine, great musicians from the Detroit area.",
+    "Alice McLeod was highly respected and lived in a sizable Victorian house.",
+    "Her living room was large and centered by a grand piano; she was eventually going to become Alice Coltrane.",
+    "Musicians such as Elvin Jones, Joe Henderson, and Yusef Lateef would come to her parlor to play.",
+    "She held jam sessions every Sunday in her parlor."
+   ],
+   "id": "c45"
+  },
+  {
+   "text": "Before John Coltrane was officially divorced from Naima, he and Alice had two children.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "albumism-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "Before Coltrane was even officially divorced from his first wife, Naima, he and Alice had had two children",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c46"
+  },
+  {
+   "text": "By the following year, Alice Coltrane was performing as the intermission pianist at the Blue Note in Paris.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "pitchfork-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "pitchfork-2019-satchidananda",
+     "quote": "By the following year, she was performing as the intermission pianist at the Blue Note in Paris.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:josephine livingstone"
+    }
+   ],
+   "said_as": [],
+   "id": "c47"
+  },
+  {
+   "text": "Impulse designated 2024 The Year of Alice and planned other Alice projects.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzlocal32-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "jazzlocal32-2019-satchidananda",
+     "quote": "2024, designated by Impulse ‘The Year of Alice’, will see other Alice projects realised, and Shiva Loka is the opener.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzlocal32-2019-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c48"
+  },
+  {
+   "text": "Journey in Satchidananda was a rare moment of critical acclaim in Alice Coltrane's lifetime from the male jazz critics of Downbeat magazine.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "newstatesman-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "newstatesman-2026-satchidananda",
+     "quote": "It was a rare moment of critical acclaim in Coltrane’s lifetime from the male jazz critics of Downbeat magazine.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:newstatesman-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c49"
+  },
+  {
+   "text": "On the first two tracks she reigns as a peaceful goddess; on the last two she is the epicentre of an ecstatic storm.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazzlocal32-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "jazzlocal32-2019-satchidananda",
+     "quote": "On the first two tracks, she reigns as a peaceful goddess; on the last two, surrounded by an army of titans, she is the epicentre of an ecstatic storm.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazzlocal32-2019-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c50"
+  },
+  {
+   "text": "One can hear her late husband's influence on this music, and she wouldn't have had it any other way.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "acousticsounds-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "And while it's true that one can definitely hear her late husband's influence on this music, she wouldn't have had it any other way.",
+     "pages": "",
+     "speaker": "AllMusic",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:acousticsounds-2026-satchidananda"
+    },
+    {
+     "source": "allmusic-2026-satchidananda",
+     "quote": "And while it's true that one can definitely hear her late husband's influence on this music, she wouldn't have had it any other way.",
+     "pages": "",
+     "speaker": "Thom Jurek",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:acousticsounds-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "AllMusic says one can hear her late husband's influence on this music, and she wouldn't have had it any other way."
+   ],
+   "id": "c51"
+  },
+  {
+   "text": "Ornette Coleman is credited with transcribing Alice Coltrane's string arrangements, and his participation in the project apparently went no further.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "Ornette is credited with transcribing Ms. Coltrane’s string arrangements, and his participation in the project apparently went no further.",
+     "pages": "pp. 151–152",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c52"
+  },
+  {
+   "text": "She was once primarily regarded as the keeper of John's flame, but here she is revealed as the unrivalled queen of Spiritual Jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazzlocal32-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "jazzlocal32-2019-satchidananda",
+     "quote": "There was a time when she was primarily regarded as the keeper of John’s flame, but here, she is revealed as the unrivalled queen of Spiritual Jazz",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazzlocal32-2019-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c53"
+  },
+  {
+   "text": "The author judges Alice Coltrane's music as truly transcendental and the album as a great introduction to her mystical sound.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "classicalbumsundays-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "classicalbumsundays-2026-satchidananda",
+     "quote": "like John Coltrane’s A Love Supreme, Alice’s music was truly transcendental and this album is a great introduction to her mystical sound.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:classicalbumsundays-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c54"
+  },
+  {
+   "text": "The author judges the results, realized by some of the finest players in jazz alongside fellow Swami devotees, as stunning.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "coltranehome-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "coltranehome-2026-satchidananda",
+     "quote": "The results, as realized by some of the finest players in jazz alongside fellow Swami devotees, are stunning.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:coltranehome-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c55"
+  },
+  {
+   "text": "The compositions are wildly open and droning figures built on whole tones and minor modes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "acousticsounds-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "The compositions here are wildly open and droning figures built on whole tones and minor modes.",
+     "pages": "",
+     "speaker": "AllMusic",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:acousticsounds-2026-satchidananda"
+    },
+    {
+     "source": "allmusic-2026-satchidananda",
+     "quote": "The compositions here are wildly open and droning figures built on whole tones and minor modes.",
+     "pages": "",
+     "speaker": "Thom Jurek",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:acousticsounds-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "AllMusic describes the compositions as wildly open and droning figures built on whole tones and minor modes."
+   ],
+   "id": "c56"
+  },
+  {
+   "text": "There are no duds in Alice Coltrane's catalogue.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "allan-2020-coltrane"
+   ],
+   "support": [
+    {
+     "source": "allan-2020-coltrane",
+     "quote": "The first thing to understand about composer and musician Alice Coltrane’s catalogue is that there are no duds.",
+     "pages": "",
+     "speaker": "Jennifer Lucy Allan",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:jennifer lucy allan"
+    }
+   ],
+   "said_as": [],
+   "id": "c57"
+  },
+  {
+   "text": "These inspirations led Alice Coltrane down a path of rigorous study in spiritual and musical traditions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "coltranehome-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "coltranehome-2026-satchidananda",
+     "quote": "These inspirations lead Coltrane down a path of rigorous study in these spiritual and musical traditions.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:coltranehome-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c58"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15470,
+  "sources_read": 40,
+  "claims_read": 124,
+  "claims_kept": 106,
+  "dropped": {
+   "quote not in the passage": 3,
+   "a name or number from outside the passage": 15
+  },
+  "claims": 58,
+  "repeated": 22,
+  "sources_used": 28,
+  "independent": 27,
+  "failed": []
+ }
+}

@@ -161,6 +161,40 @@ def releases(rg_mbid: str) -> list:
             return out
 
 
+def first_label(rg_mbid: str) -> tuple[dict, dict] | None:
+    """(label, release): the label of the first release of the group, the original issue, not the reissue that the
+    shelf matched. The earliest dated release with a real label wins; an official one before any other on one date.
+    A first release with two labels (ABC Records and its imprint impulse!) gives the one on more releases of the
+    group; a holding, a distributor or a manufacturer only when nothing else is listed."""
+    found, offset = [], 0
+    while True:
+        data = get("release/", {"release-group": rg_mbid, "inc": "labels", "limit": 100, "offset": offset}) or {}
+        page = data.get("releases", [])
+        found += page
+        offset += len(page)
+        if not page or offset >= data.get("release-count", 0):
+            break
+    def real(rel):
+        out = [i["label"] for i in rel.get("label-info") or [] if (i.get("label") or {}).get("id")
+               and i["label"].get("name", "").lower() not in ("[no label]", "no label")]
+        trade = [lab for lab in out if lab.get("type") not in ("Holding", "Distributor", "Manufacturer")]
+        return trade or out
+
+    on = {}
+    for rel in found:
+        for lab_id in {lab["id"] for lab in real(rel)}:
+            on[lab_id] = on.get(lab_id, 0) + 1
+    best = None
+    for rel in found:
+        labels = sorted(real(rel), key=lambda lab: -on[lab["id"]])
+        if not labels or not rel.get("date"):
+            continue
+        key = (rel["date"].ljust(10, "9"), rel.get("status") != "Official", rel["id"])
+        if best is None or key < best[0]:
+            best = (key, labels[0], rel)
+    return (best[1], best[2]) if best else None
+
+
 RELEASE_INC = "recordings+artist-credits+labels+recording-level-rels+work-rels+artist-rels+work-level-rels+place-rels"
 
 

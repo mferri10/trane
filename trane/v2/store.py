@@ -29,6 +29,9 @@ DIRECTIONS = ("aligned", "oppositional")
 TEXT_KINDS = ("essay", "featured", "note", "panel", "path")
 CLASS_RELATIONS = ("likens", "contrasts", "names")
 WORK_ROLES = ("composer", "writer", "lyricist")
+NAMED_BY = ("critic", "artist")            # who names a record with an era or a style
+DISSENTS = ("denies", "artist rejects")    # a quote that refuses the name
+TAG_RELATIONS = ("applies", "denies", "artist rejects", "mentions")
 
 
 def _in(col: str, values: tuple) -> str:
@@ -274,6 +277,28 @@ MIGRATIONS = [
     );
     CREATE INDEX work_credits_tag ON work_credits(tag);
     """,
+    # 5: tags and their panels (trane-a93).
+    f"""
+    ALTER TABLE taggings ADD COLUMN named_by TEXT CHECK (named_by IS NULL OR {_in('named_by', NAMED_BY)});   -- an era or a style: who names the record so
+    ALTER TABLE taggings ADD COLUMN dissent TEXT CHECK (dissent IS NULL OR {_in('dissent', DISSENTS)});      -- the quote denies the name, or says the artist rejects it
+    ALTER TABLE texts ADD COLUMN basis INTEGER;   -- a panel: the independent sources of its pack when it was written
+    CREATE TABLE tag_classes (                    -- what a model said that one sentence does with a record and an era or style name
+        key TEXT PRIMARY KEY,                     -- tags.key(tag, record, text)
+        tag TEXT NOT NULL,
+        record TEXT NOT NULL,
+        track TEXT,                               -- the sentence names a track of the record, not the record
+        ref TEXT NOT NULL,                        -- quote:<id>, or passage:<source>#<chunk>
+        source TEXT NOT NULL,
+        pages TEXT NOT NULL DEFAULT '',
+        text TEXT NOT NULL,
+        relation TEXT NOT NULL CHECK ({_in('relation', TAG_RELATIONS)}),
+        named_by TEXT,
+        words TEXT NOT NULL DEFAULT '',           -- the words of the text that show it, verbatim
+        model TEXT NOT NULL,
+        at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+    );
+    CREATE INDEX texts_tag ON texts(tag);
+    """,
 ]
 
 
@@ -353,10 +378,11 @@ def upsert(conn: sqlite3.Connection, table: str, row: dict) -> None:
     conn.execute(f"INSERT INTO {table} ({keys}) VALUES ({marks}) ON CONFLICT(id) DO UPDATE SET {updates}", list(row.values()))
 
 
-def add_tagging(conn, tag: str, record: str, origin: str, ref: str, track=None, t=None, end=None) -> int:
+def add_tagging(conn, tag: str, record: str, origin: str, ref: str, track=None, t=None, end=None, named_by=None, dissent=None) -> int:
     """One tagging, once. SQLite's UNIQUE treats two NULLs as different, so the duplicate test is explicit (`IS`).
 
-    The origin is required: the table refuses an unknown origin kind and an empty reference.
+    The origin is required: the table refuses an unknown origin kind and an empty reference. `named_by` (an era or a
+    style: `critic` or `artist`) and `dissent` (`denies`, `artist rejects`) belong to a tagging from a quote.
     """
     row = conn.execute(
         "SELECT id FROM taggings WHERE tag = ? AND record = ? AND track IS ? AND t_start IS ? AND origin = ? AND origin_ref = ?",
@@ -365,8 +391,8 @@ def add_tagging(conn, tag: str, record: str, origin: str, ref: str, track=None, 
     if row:
         return row[0]
     return conn.execute(
-        "INSERT INTO taggings (tag, record, track, t_start, t_end, origin, origin_ref) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        (tag, record, track, t, end, origin, ref),
+        "INSERT INTO taggings (tag, record, track, t_start, t_end, origin, origin_ref, named_by, dissent) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (tag, record, track, t, end, origin, ref, named_by, dissent),
     ).lastrowid
 
 

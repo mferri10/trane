@@ -1,0 +1,99 @@
+{
+ "tag": "person:jimmy-garrison",
+ "verdict": "write",
+ "why": "on 4 records; 37 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Jimmy Garrison played double bass in John Coltrane’s quartet with pianist McCoy Tyner and drummer Elvin Jones. Coltrane hired Garrison after hearing him play with Ornette Coleman.\n\nAt the Village Vanguard in November 1961, Garrison sometimes played alongside Reggie Workman and sometimes was the only bassist. He replaced Workman in 1962.\n\nLewis Porter heard Garrison keeping the beat steady even when the group played most freely. Garrison said he had to learn “to phrase, rather than to walk”. He plays melodic lines that move freely around the beat. He also strums chords on the bass like a guitarist.",
+ "words": 98,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c5",
+  "c7",
+  "c8",
+  "c11",
+  "c12",
+  "c49"
+ ],
+ "lifts": [
+  {
+   "quote": "to phrase, rather than to walk",
+   "source": "ratliff-2007-coltrane",
+   "claim": "c11"
+  }
+ ],
+ "foot": [
+  {
+   "id": "levy-2022-colossus",
+   "short": "Aidan Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": ""
+  },
+  {
+   "id": "ratliff-2007-coltrane",
+   "short": "Ben Ratliff 2007",
+   "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+   "url": ""
+  },
+  {
+   "id": "michaelsen-2013-interaction",
+   "short": "Garrett Michaelsen 2013",
+   "cite": "Garrett Michaelsen, “Analyzing Musical Interaction in Jazz Improvisations of the 1960s”, 2013",
+   "url": ""
+  },
+  {
+   "id": "kuntz-nd-interstellar",
+   "short": "Henry Kuntz n.d.",
+   "cite": "Henry Kuntz, “John Coltrane: Interstellar Space”, *Bells (Berkeley free-music newsletter, 1973–1979), reprinted at bells.free-jazz.net*",
+   "url": "https://bells.free-jazz.net/bells-part-one/interstellar-space/"
+  },
+  {
+   "id": "grasse-2024-revolutionary",
+   "short": "Jonathon Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": ""
+  },
+  {
+   "id": "porter-1998-coltrane",
+   "short": "Lewis Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": ""
+  },
+  {
+   "id": "mcknight-2023-elvin",
+   "short": "Markiquis Jabbar McKnight 2023",
+   "cite": "Markiquis Jabbar McKnight, “Elvin Jones: The Evolution of Modern Jazz Drumming”, *DMA thesis, University of Illinois Urbana-Champaign*, 2023",
+   "url": "https://www.ideals.illinois.edu/items/126522/bitstreams/413623/data.pdf"
+  },
+  {
+   "id": "analogplanet-2022-vanguard",
+   "short": "Michael Fremer 2022",
+   "cite": "Michael Fremer, “Coltrane \"Live\" At The Village Vanguard Lives Again!”, *AnalogPlanet*, 2022",
+   "url": "https://www.analogplanet.com/content/coltrane-live-village-vanguard-lives-again"
+  },
+  {
+   "id": "anderson-1996-favoritethings",
+   "short": "Scott Anderson 1996",
+   "cite": "Scott Anderson, “John Coltrane, Avant Garde Jazz & the Evolution of \"My Favorite Things\"”, *Honors thesis, Gustavus Adolphus College (coltrane.room34.com)*, 1996",
+   "url": "https://coltrane.room34.com/"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "wikipedia-nd-birdland63",
+   "short": "Wikipedia n.d.",
+   "cite": "Wikipedia, “Live at Birdland (John Coltrane album)”, *Wikipedia*",
+   "url": "https://en.wikipedia.org/wiki/Live_at_Birdland_(John_Coltrane_album)"
+  }
+ ],
+ "problems": []
+}

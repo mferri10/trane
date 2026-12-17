@@ -1,0 +1,1491 @@
+{
+ "version": "pack-1",
+ "record": "person:jimmy-garrison",
+ "tag": "person:jimmy-garrison",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:42:39+00:00",
+ "facts": {
+  "id": "person:jimmy-garrison",
+  "type": "person",
+  "name": "Jimmy Garrison",
+  "aliases": [],
+  "mbid": "5af83c93-103f-433b-b759-ea3dca37315e",
+  "span": null,
+  "records": [
+   {
+    "id": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "artist": "John Coltrane",
+    "year": 1961,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "artist": "John Coltrane",
+    "year": 1963,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "a-love-supreme",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "meditations",
+    "title": "Meditations",
+    "artist": "John Coltrane",
+    "year": 1965,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "double bass",
+   "bass",
+   "bass (Chasin' the Trane; not credited on the LP)"
+  ],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Jimmy Garrison",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme",
+    "title": "A Love Supreme",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations",
+    "title": "Meditations",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "allsolos-nd-chasin": {
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “Chasin' the Trane”, *allsolos.com*",
+   "url": "https://www.allsolos.com/tune/549/chasin-the-trane",
+   "author": "AllSolos",
+   "title": "Chasin' the Trane",
+   "venue": "allsolos.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:allsolos"
+  },
+  "allsolos-nd-chasinsolo": {
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “John Coltrane Tenor Sax solo on Chasin' the Trane”, *allsolos.com*",
+   "url": "https://www.allsolos.com/solo/1696/john-coltrane-tenor-sax-solo-on-chasin-the-trane",
+   "author": "AllSolos",
+   "title": "John Coltrane Tenor Sax solo on Chasin' the Trane",
+   "venue": "allsolos.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:allsolos"
+  },
+  "allsolos-nd-spiritual": {
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “Spiritual (1961)”, *allsolos.com*",
+   "url": "https://www.allsolos.com/recording/616/spiritual",
+   "author": "AllSolos",
+   "title": "Spiritual (1961)",
+   "venue": "allsolos.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:allsolos"
+  },
+  "analogplanet-2022-vanguard": {
+   "short": "Fremer 2022",
+   "cite": "Michael Fremer, “Coltrane \"Live\" At The Village Vanguard Lives Again!”, *AnalogPlanet*, 2022",
+   "url": "https://www.analogplanet.com/content/coltrane-live-village-vanguard-lives-again",
+   "author": "Michael Fremer",
+   "title": "Coltrane \"Live\" At The Village Vanguard Lives Again!",
+   "venue": "AnalogPlanet",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:michael fremer"
+  },
+  "baraka-1963-coltrane": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": "",
+   "author": "Amiri Baraka",
+   "title": "A Jazz Great: John Coltrane",
+   "venue": "Metronome (1963); reprinted in Black Music (1967)",
+   "year": 1963,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "berkman-2010-monument": {
+   "short": "Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html",
+   "author": "Franya J. Berkman",
+   "title": "Monument Eternal: The Music of Alice Coltrane",
+   "venue": "Wesleyan University Press",
+   "year": 2010,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:franya j. berkman"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "cogswell-nd-harmolodics": {
+   "short": "Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf",
+   "author": "Michael Cogswell",
+   "title": "Melodic organization in four solos by Ornette Coleman (MM thesis)",
+   "venue": "University of North Texas",
+   "year": 1989,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:michael cogswell"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "demichael-1962-answer": {
+   "short": "DeMicheal 1962",
+   "cite": "Don DeMicheal, “John Coltrane and Eric Dolphy Answer the Jazz Critics”, *DownBeat (12 April 1962), reprinted at downbeat.com*, 1962",
+   "url": "https://downbeat.com/microsites/prestige/dolphy-interview.html",
+   "author": "Don DeMicheal",
+   "title": "John Coltrane and Eric Dolphy Answer the Jazz Critics",
+   "venue": "DownBeat (12 April 1962), reprinted at downbeat.com",
+   "year": 1962,
+   "kind": "article",
+   "stance": "musician",
+   "family": "author:don demicheal"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "encyclopedia-nd-coltrane": {
+   "short": "Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr",
+   "author": "Lewis Porter",
+   "title": "Coltrane, John (William Jr.)",
+   "venue": "Encyclopedia.com (Baker's/Contemporary Musicians entry)",
+   "year": null,
+   "kind": "web",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "gabbard-2016-mingus": {
+   "short": "Gabbard 2016",
+   "cite": "Krin Gabbard, *Better Git It in Your Soul: An Interpretive Biography of Charles Mingus*, 2016",
+   "url": "https://dokumen.pub/better-git-it-in-your-soul-an-interpretive-biography-of-charles-mingus-0520260376-9780520260375.html",
+   "author": "Krin Gabbard",
+   "title": "Better Git It in Your Soul: An Interpretive Biography of Charles Mingus",
+   "venue": "",
+   "year": 2016,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:krin gabbard"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "giddins-2002-coltrane": {
+   "short": "giddins-2002-coltrane",
+   "cite": "giddins-2002-coltrane",
+   "url": "https://www.jerryjazzmusician.com/conversations-with-gary-giddins-on-john-coltrane/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:giddins-2002-coltrane"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "hein-2019-naima": {
+   "short": "Hein 2019",
+   "cite": "Ethan Hein, “Naima”, *ethanhein.com*, 2019",
+   "url": "https://www.ethanhein.com/wp/2019/naima/",
+   "author": "Ethan Hein",
+   "title": "Naima",
+   "venue": "ethanhein.com",
+   "year": 2019,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan hein"
+  },
+  "hentoff-1962-vanguard": {
+   "short": "Hentoff 1962",
+   "cite": "Nat Hentoff, *Live at the Village Vanguard (liner notes)*, *Impulse! A-10*, 1962",
+   "url": "https://thejazztome.info/john-coltrane-live-at-the-village-vanguard/",
+   "author": "Nat Hentoff",
+   "title": "Live at the Village Vanguard (liner notes)",
+   "venue": "Impulse! A-10",
+   "year": 1962,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:nat hentoff"
+  },
+  "iverson-2010-mystic": {
+   "short": "Iverson 2010",
+   "cite": "Ethan Iverson, “Ornette 2: This Is Our Mystic”, *Do the Math / ethaniverson.com*, 2010",
+   "url": "https://ethaniverson.com/rhythm-and-blues/this-is-our-mystic/",
+   "author": "Ethan Iverson",
+   "title": "Ornette 2: This Is Our Mystic",
+   "venue": "Do the Math / ethaniverson.com",
+   "year": 2010,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan iverson"
+  },
+  "jazzdisco-nd-coltrane": {
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “John Coltrane Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/john-coltrane/discography/",
+   "author": "jazzdisco.org",
+   "title": "John Coltrane Discography",
+   "venue": "Jazz Discography Project",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzdisco.org"
+  },
+  "jazzdisco-nd-dolphy": {
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “Eric Dolphy Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/eric-dolphy/discography/",
+   "author": "jazzdisco.org",
+   "title": "Eric Dolphy Discography",
+   "venue": "Jazz Discography Project",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzdisco.org"
+  },
+  "jazzdisco-nd-rollins": {
+   "short": "Sonny Rollins Discography n.d.",
+   "cite": "“Sonny Rollins Discography”, *jazzdisco.org*",
+   "url": "https://www.jazzdisco.org/sonny-rollins/discography/",
+   "author": "",
+   "title": "Sonny Rollins Discography",
+   "venue": "jazzdisco.org",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:jazzdisco-nd-rollins"
+  },
+  "jazzlocal32-2019-satchidananda": {
+   "short": "jazzlocal32-2019-satchidananda",
+   "cite": "jazzlocal32-2019-satchidananda",
+   "url": "https://jazzlocal32.com/tag/julien-dyne/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:jazzlocal32-2019-satchidananda"
+  },
+  "jazzshelf-nd-coleman": {
+   "short": "Ornette Coleman reviews n.d.",
+   "cite": "“Ornette Coleman reviews”, *jazzshelf.org*",
+   "url": "http://www.jazzshelf.org/colemanreviews.html",
+   "author": "",
+   "title": "Ornette Coleman reviews",
+   "venue": "jazzshelf.org",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:jazzshelf-nd-coleman"
+  },
+  "jazztimes-2011-chasin": {
+   "short": "Chinen 2011",
+   "cite": "Nate Chinen, “Still Searching, Still Chasin’: John Coltrane’s Village Vanguard Recordings”, *JazzTimes*, 2011",
+   "url": "https://jazztimes.com/features/columns/still-searching-still-chasin-john-coltranes-village-vanguard-recordings/",
+   "author": "Nate Chinen",
+   "title": "Still Searching, Still Chasin’: John Coltrane’s Village Vanguard Recordings",
+   "venue": "JazzTimes",
+   "year": 2011,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:nate chinen"
+  },
+  "jost-1974-freejazz": {
+   "short": "Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": "",
+   "author": "Ekkehard Jost",
+   "title": "Free Jazz",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:ekkehard jost"
+  },
+  "kahn-2000-kind": {
+   "short": "kahn-2000-kind",
+   "cite": "kahn-2000-kind",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:kahn-2000-kind"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "kofsky-1966-coltrane": {
+   "short": "Kofsky 1966",
+   "cite": "Frank Kofsky, “Interview with John Coltrane (1966), transcript”, *Published in Kofsky, Black Nationalism and the Revolution in Music (1970); tape transcription by Brad Baker, hosted by Amber Habib*, 1966",
+   "url": "https://www.geocities.ws/a_habib/Jazz/coltrane.html",
+   "author": "Frank Kofsky",
+   "title": "Interview with John Coltrane (1966), transcript",
+   "venue": "Published in Kofsky, Black Nationalism and the Revolution in Music (1970); tape transcription by Brad Baker, hosted by Amber Habib",
+   "year": 1966,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:frank kofsky"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  }
+ },
+ "claims": [
+  {
+   "text": "Jimmy Garrison played bass in John Coltrane's later group with Pharoah Sanders and Rashied Ali, without McCoy Tyner.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "analogplanet-2022-vanguard",
+    "berkman-2010-monument",
+    "beta-2026-cosmic",
+    "hein-2019-naima"
+   ],
+   "support": [
+    {
+     "source": "berkman-2010-monument",
+     "quote": "John asked her to join his new group, featuring Rashied Ali on drums, Jimmy Garrison on bass, and Pharoah Sanders on woodwinds",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:franya j. berkman"
+    },
+    {
+     "source": "analogplanet-2022-vanguard",
+     "quote": "despite the credits, Garrison is on bass and Tyner is MIA",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael fremer"
+    },
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Left to right: John and Alice Coltrane, Pharoah Sanders, Jimmy Garrison, and Rashied Ali onstage at Sankei Hall on July 10, 1966, in Tokyo, Japan",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "hein-2019-naima",
+     "quote": "Here’s a performance from 1966, with Pharoah Sanders, Alice Coltrane, Jimmy Garrison, Rashied Ali, and Emanuel Rahim.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan hein"
+    }
+   ],
+   "said_as": [
+    "Despite the credits, Jimmy Garrison is on bass and McCoy Tyner is absent.",
+    "Jimmy Garrison was in a 1966 performance of Naima with Pharoah Sanders, Alice Coltrane, Rashied Ali, and Emanuel Rahim.",
+    "Jimmy Garrison was on bass in John Coltrane's new group, which featured Rashied Ali on drums and Pharoah Sanders on woodwinds.",
+    "Jimmy Garrison was onstage at Sankei Hall in Tokyo, Japan, on July 10, 1966, with John and Alice Coltrane, Pharoah Sanders, and Rashied Ali."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Jimmy Garrison played bass with Elvin Jones in John Coltrane's quartet.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "baraka-1963-coltrane",
+    "gabbard-2016-mingus",
+    "hein-2019-naima",
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "McCoy Tyner, piano; Jimmy Garrison, bass; Elvin Jones, drums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    },
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "specifically the band with McCoy Tyner (piano), Jimmy Garrison (bass), and Elvin Jones (drums).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:krin gabbard"
+    },
+    {
+     "source": "hein-2019-naima",
+     "quote": "Here’s a “classic quartet” version with McCoy Tyner, Jimmy Garrison and Elvin Jones from 1965.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan hein"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "they would later play together in the John Coltrane Quartet",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison and Elvin Jones would later play together in the John Coltrane Quartet.",
+    "Jimmy Garrison is listed on bass, with McCoy Tyner on piano and Elvin Jones on drums.",
+    "Jimmy Garrison was in a 1965 classic quartet version of Naima with McCoy Tyner and Elvin Jones.",
+    "Jimmy Garrison was the bassist in Coltrane's quartet with McCoy Tyner on piano and Elvin Jones on drums."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "The bass chair finally went to Jimmy Garrison at the end of 1961.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "deveaux-2009-jazz",
+    "encyclopedia-nd-coltrane",
+    "giddins-1998-visions",
+    "jazztimes-2011-chasin"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "(Th e quartet reached peak strength a year later with the addition of bassist Jimmy Garrison.)",
+     "pages": "p. 409",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "The bass chair changed around—Reggie Workman played for most of 1961, sometimes in tandem with Art Davis—and finally went to Jimmy Garrison at the end of 1961.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Bassist Jimmy Garrison (who took over from Workman and re- mained Coltrane’s bassist until the end)",
+     "pages": "pp. 491–492",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "jazztimes-2011-chasin",
+     "quote": "on a few tracks it’s just Garrison, meaning that the classic Coltrane rhythm section was locking into place.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nate chinen"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison was a bassist who took over from Workman and remained Coltrane's bassist until the end.",
+    "Jimmy Garrison was a bassist whose addition to the quartet a year later brought it to peak strength.",
+    "On a few tracks only Garrison plays, meaning the classic Coltrane rhythm section was locking into place."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Jimmy Garrison and Reggie Workman were both bassists in the band.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "analogplanet-2022-vanguard",
+    "jazztimes-2011-chasin",
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "analogplanet-2022-vanguard",
+     "quote": "Coltrane had in September of 1961 added the then “chancy” Eric Dolphy to the newly minted lineup featuring McCoy Tyner, Elvin Jones and Jimmy Garrison along with Reggie Workman",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael fremer"
+    },
+    {
+     "source": "jazztimes-2011-chasin",
+     "quote": "Reggie Workman was on his way out, Jimmy Garrison was on his way in, and they both appeared on the Vanguard stage.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nate chinen"
+    },
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "the presence of two bassists (Reggie Workman and Jimmy Garrison) in the rhythm section",
+     "pages": "pp. 34–35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison was in the newly minted lineup in September 1961, along with McCoy Tyner, Elvin Jones, and Reggie Workman.",
+    "Jimmy Garrison was on his way into the band's bass chair and appeared on the Vanguard stage with Reggie Workman.",
+    "Jimmy Garrison was one of two bassists, with Reggie Workman, in the rhythm section on India."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Jimmy Garrison played bass with Ornette Coleman.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "cogswell-nd-harmolodics",
+    "iverson-2010-mystic",
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "Garrison and Jones, best known for their work with John Coltrane, create an accompaniment that, although equally free in approach, significantly differs from Coleman's previous rhythm sections.",
+     "pages": "pp. 151–153",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    },
+    {
+     "source": "cogswell-nd-harmolodics",
+     "quote": "Personnel: Coleman (alto saxophone, trumpet, violin); Dewey Redman (tenor saxophone); Jimmy Garrison (bass) and Elvin Jones (drums).",
+     "pages": "pp. 151–153",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cogswell"
+    },
+    {
+     "source": "iverson-2010-mystic",
+     "quote": "David Izenzon, Charles Moffett, Bobby Bradford, Jimmy Garrison, Scott LaFaro and Denardo Coleman have also played with Ornette in a sympathetic way.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ethan iverson"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "in Ornette on Tenor he sounds wholly at ease.",
+     "pages": "pp. 48–49",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [
+    "In Ornette on Tenor, Jimmy Garrison sounds wholly at ease.",
+    "Jimmy Garrison and Elvin Jones, best known for their work with John Coltrane, create an accompaniment that is equally free in approach but significantly differs from Coleman's previous rhythm sections.",
+    "Jimmy Garrison played bass on Ornette Coleman's New York is Now!.",
+    "The author lists Jimmy Garrison among musicians who have also played with Ornette Coleman in a sympathetic way."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Jimmy Garrison played bass in a trio.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "allsolos-nd-chasinsolo",
+    "analogplanet-2022-vanguard"
+   ],
+   "support": [
+    {
+     "source": "allsolos-nd-chasinsolo",
+     "quote": "trio setting with only Jimmy Garrison on bass and Elvin Jones on drums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allsolos"
+    },
+    {
+     "source": "analogplanet-2022-vanguard",
+     "quote": "Garrison is on bass and Tyner is MIA. It’s a trio recording",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael fremer"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison played bass in a trio setting with Elvin Jones on drums.",
+    "The recording is a trio with Garrison on bass."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Jimmy Garrison played bass on John Coltrane's Live at the Village Vanguard.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "hentoff-1962-vanguard",
+    "jazzdisco-nd-coltrane"
+   ],
+   "support": [
+    {
+     "source": "hentoff-1962-vanguard",
+     "quote": "Bass Jimmy Garrison, Reggie Workman",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    },
+    {
+     "source": "jazzdisco-nd-coltrane",
+     "quote": "John Coltrane, tenor sax; Jimmy Garrison, bass; Elvin Jones, drums; on the last note only: Eric Dolphy, alto sax. 10576Chasin' The",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    },
+    {
+     "source": "jazzdisco-nd-coltrane",
+     "quote": "Eric Dolphy, alto sax; John Coltrane, tenor sax; McCoy Tyner, piano; Jimmy Garrison, bass; Elvin Jones, drums. Impressions (take one)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison is listed as bass on John Coltrane's Live at the Village Vanguard.",
+    "Jimmy Garrison played bass on Chasin' The Trane with John Coltrane and Elvin Jones, with Eric Dolphy on the last note only.",
+    "Jimmy Garrison played bass on Impressions (take one) with Eric Dolphy, John Coltrane, McCoy Tyner, and Elvin Jones."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Jimmy Garrison played bass on Sonny Rollins's East Broadway Run Down.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "jazzdisco-nd-rollins",
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "jazzdisco-nd-rollins",
+     "quote": "Sonny Rollins Quartet Freddie Hubbard, trumpet #3; Sonny Rollins, tenor sax; Jimmy Garrison, bass; Elvin Jones, drums. Van Gelder Studio, Englewood Cliffs, NJ, May 9, 1966",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzdisco-nd-rollins"
+    },
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "Sonny Rollins’s edginess on East Broadway Run Down (recorded in the company of Coltrane’s own sidemen—bassist Jimmy Garrison and drummer Elvin Jones).",
+     "pages": "pp. 18–19",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison played bass in the Sonny Rollins Quartet with Elvin Jones on drums at Van Gelder Studio, Englewood Cliffs, NJ, on May 9, 1966.",
+    "Jimmy Garrison was a bassist and one of John Coltrane's own sidemen, and he recorded with Sonny Rollins on East Broadway Run Down."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Jimmy Garrison played bass on Ted Curson's Plenty Of Horn session.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "grasse-2024-revolutionary",
+    "jazzdisco-nd-dolphy"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "Pianist Kenny Drew rounded out the first-class rhythm section of Haynes and Jimmy Garrison",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jonathon grasse"
+    },
+    {
+     "source": "jazzdisco-nd-dolphy",
+     "quote": "Ted Curson Quintet Ted Curson, trumpet; Eric Dolphy, flute; Kenny Drew, piano; Jimmy Garrison, bass; Dannie Richmond, drums. Bell Sound Studios, NYC, April 11, 1961",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzdisco.org"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison played bass in the Ted Curson Quintet with Ted Curson, Eric Dolphy, Kenny Drew, and Dannie Richmond at Bell Sound Studios, NYC, on April 11, 1961.",
+    "Jimmy Garrison was in the rhythm section for Ted Curson's Plenty Of Horn session, which the author calls first-class."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Jimmy Garrison replaced LaFaro during the winter of 1961.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "jazzshelf-nd-coleman",
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "Garrison replaced LaFaro during the winter of 1961",
+     "pages": "pp. 48–49",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "jazzshelf-nd-coleman",
+     "quote": "LaFaro had moved on, so new bassist Jimmy Garrison comes aboard for this record.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzshelf-nd-coleman"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison came aboard as the new bassist for this record after LaFaro had moved on."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Jimmy Garrison was at the Titans of the Tenor concert.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "giddins-2002-coltrane",
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "giddins-2002-coltrane",
+     "quote": "we were all sitting there expecting to see Jimmy Garrison, Elvin Jones, and McCoy Tyner.",
+     "pages": "",
+     "speaker": "GG",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:giddins-2002-coltrane"
+    },
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "Bassist Jimmy Garrison was the only member of the quartet to play that night, alongside drummers Rashied Ali and J.C. Moses",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [
+    "At the 'Titans of the Tenor' concert, the audience expected to see Jimmy Garrison, Elvin Jones, and McCoy Tyner.",
+    "Jimmy Garrison was a bassist and the only member of the quartet to play at the Titans Of The Tenor show at Lincoln Center's Philharmonic Hall on February 19, 1966."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "According to Ornette Coleman, bassist Jimmy Garrison actively disliked playing in the quartet's idiom.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "bassist Jimmy Garrison, according to Coleman’s report, actively disliked playing in the quartet’s idiom.",
+     "pages": "pp. 48–49",
+     "speaker": "Ornette Coleman",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Bill Evans would not form his first permanent group until 1959, initially with bassist Jimmy Garrison and drummer Kenny Dennis, both on Davis's recommendation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2000-kind"
+   ],
+   "support": [
+    {
+     "source": "kahn-2000-kind",
+     "quote": "he would not form his first permanent group until 1959 (initially with bassist Jimmy Garrison and drummer Kenny Dennis, both on Davis’s recommendation)",
+     "pages": "pp. 89–95",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:kahn-2000-kind"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Eric Dolphy says Jimmy Garrison is the bassist and that he and Elvin Jones play and solo and do something.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "demichael-1962-answer"
+   ],
+   "support": [
+    {
+     "source": "demichael-1962-answer",
+     "quote": "Or the way Elvin [Jones, drummer with the group] or Jimmy [Garrison, the bassist] play; they solo, they do something.",
+     "pages": "",
+     "speaker": "Eric Dolphy",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don demicheal"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Jimmy Garrison and Cecil McBee are listed on bass among the musicians.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzlocal32-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "jazzlocal32-2019-satchidananda",
+     "quote": "Jimmy Garrison and Cecil McBee on bass",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzlocal32-2019-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Jimmy Garrison instantly establishes a firm blues grid at a breakneck tempo of a measure per second.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Bassist Jimmy Garrison (who took over from Workman and re- mained Coltrane’s bassist until the end) instantly establishes a firm blues grid at a breakneck tempo: a measure per second.",
+     "pages": "pp. 491–492",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "Jimmy Garrison is listed as a bassist on the Bill Barron Modern Windows Suite session.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Eddie Khan, Jimmy. Garrison (b); Pete LaRoca, Frankie Dunlop (d). 2-6/61.",
+     "pages": "p. 102",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Jimmy Garrison played bass with Elvin Jones on drums in the rhythm section.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "allsolos-nd-chasin"
+   ],
+   "support": [
+    {
+     "source": "allsolos-nd-chasin",
+     "quote": "The rhythm section of Jimmy Garrison on bass and Elvin Jones on drums drives a hypnotic, propulsive foundation",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:allsolos"
+    },
+    {
+     "source": "allsolos-nd-spiritual",
+     "quote": "The rhythm section of Jimmy Garrison on bass and Elvin Jones on drums creates a churning, responsive backdrop",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:allsolos"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison on bass and Elvin Jones on drums formed the rhythm section that created a churning, responsive backdrop.",
+    "Jimmy Garrison played bass in the rhythm section with Elvin Jones, driving a hypnotic, propulsive foundation."
+   ],
+   "id": "c18"
+  },
+  {
+   "text": "Jimmy Garrison said he had no problem playing with Elvin Jones even then, and Jones never forgot.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "Even then I had no problem playing with Elvin, and he never forgot.",
+     "pages": "",
+     "speaker": "Jimmy Garrison",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Jimmy Garrison said the cats around Philly were good but not of the stature of Sonny Rollins and Elvin Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "The cats around Philly were good, but not of that stature. Sonny Rollins and Elvin Jones, man!",
+     "pages": "",
+     "speaker": "Jimmy Garrison",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Jimmy Garrison was terrified at the gig.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "Anyway, I made the gig, terrified, and got through it.",
+     "pages": "",
+     "speaker": "Jimmy Garrison",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "The bassist was “scared to death,” he recalled.",
+     "pages": "",
+     "speaker": "Jimmy Garrison",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [
+    "Jimmy Garrison recalled that he was scared to death.",
+    "Jimmy Garrison said he made the gig, terrified, and got through it."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "John Coltrane said that in clubs, someone might drop a glass or money right in the middle of Jimmy Garrison's solo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kofsky-1966-coltrane"
+   ],
+   "support": [
+    {
+     "source": "kofsky-1966-coltrane",
+     "quote": "somebody drop a - glass or - you know - glass or some money right in the middle of Jimmy Garrison's solo",
+     "pages": "",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:frank kofsky"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Sonny Rollins had a concert in Philadelphia, and Jimmy Garrison wound up sitting in.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "Sonny had a concert in Philadelphia, and Garrison wound up sitting in.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Sonny Rollins probably introduced Elvin Jones to a young Philadelphia bassist named Jimmy Garrison.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "It was probably at this time that Sonny introduced Elvin Jones to a young Philadelphia bassist named Jimmy Garrison",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "The bassists' patterns vary and add to rhythmic disorientation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "These patterns are of note because they are not used in a schematic way; they vary throughout the piece, therefore constantly giving new impulses to the rhythmic flow, and admittedly contributing to the listener's insecurity.",
+     "pages": "pp. 34–35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    },
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "The bassists add to the process of rhythmic disorientation by bringing in two-bar rhythmic patterns whose accent distribution often jeopardizes the fundamental rhythm",
+     "pages": "pp. 34–35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [
+    "The bassists' patterns vary throughout the piece, giving new impulses to the rhythmic flow and contributing to the listener's insecurity.",
+    "The bassists, including Garrison, add to rhythmic disorientation by bringing in two-bar rhythmic patterns whose accent distribution often jeopardizes the fundamental rhythm."
+   ],
+   "id": "c25"
+  },
+  {
+   "text": "The reviewer finds Garrison's thick, plunky sound goes well with the music, that he swings surely, and loves the bass break.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazzshelf-nd-coleman"
+   ],
+   "support": [
+    {
+     "source": "jazzshelf-nd-coleman",
+     "quote": "His thick, plunky sound goes well with the music, he swings surely, and I love the bass break in",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazzshelf-nd-coleman"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "These were Jimmy Garrison's first recordings with Coltrane, and he does not get credited on the album.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "analogplanet-2022-vanguard"
+   ],
+   "support": [
+    {
+     "source": "analogplanet-2022-vanguard",
+     "quote": "These were Workman’s final recordings with Coltrane and Garrison’s first, though the latter does not get credited on the album.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael fremer"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15840,
+  "sources_read": 40,
+  "claims_read": 65,
+  "claims_kept": 51,
+  "dropped": {
+   "quote not in the passage": 5,
+   "a name or number from outside the passage": 9
+  },
+  "claims": 27,
+  "repeated": 11,
+  "sources_used": 32,
+  "independent": 29,
+  "failed": []
+ }
+}

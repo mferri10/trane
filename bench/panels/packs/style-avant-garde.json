@@ -1,0 +1,2300 @@
+{
+ "version": "pack-1",
+ "record": "style:avant-garde",
+ "tag": "style:avant-garde",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:39:47+00:00",
+ "facts": {
+  "id": "style:avant-garde",
+  "type": "style",
+  "name": "Avant-garde jazz",
+  "aliases": [
+   "avant-garde jazz",
+   "jazz avant-garde",
+   "the avant-garde",
+   "avant-gardist"
+  ],
+  "mbid": null,
+  "span": null,
+  "records": [
+   {
+    "id": "shape-of-jazz-to-come",
+    "title": "The Shape of Jazz to Come",
+    "artist": "Ornette Coleman",
+    "year": 1959,
+    "tracks": [
+     "Lonely Woman",
+     "Eventually"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "we-insist",
+    "title": "We Insist! Freedom Now Suite",
+    "artist": "Max Roach",
+    "year": 1960,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "let-freedom-ring",
+    "title": "Let Freedom Ring",
+    "artist": "Jackie McLean",
+    "year": 1962,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "artist": "Charles Mingus",
+    "year": 1963,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "artist": "Eric Dolphy",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "a-love-supreme",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "meditations",
+    "title": "Meditations",
+    "artist": "John Coltrane",
+    "year": 1965,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "interstellar-space",
+    "title": "Interstellar Space",
+    "artist": "John Coltrane",
+    "year": 1967,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "for-alto",
+    "title": "For Alto",
+    "artist": "Anthony Braxton",
+    "year": 1969,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "artist": "Alice Coltrane",
+    "year": 1970,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "urban-bushmen",
+    "title": "Urban Bushmen",
+    "artist": "Art Ensemble of Chicago",
+    "year": 1980,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Avant-garde jazz",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "shape-of-jazz-to-come",
+    "title": "The Shape of Jazz to Come",
+    "minutes": ""
+   },
+   {
+    "slug": "we-insist",
+    "title": "We Insist! Freedom Now Suite",
+    "minutes": ""
+   },
+   {
+    "slug": "let-freedom-ring",
+    "title": "Let Freedom Ring",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "minutes": ""
+   },
+   {
+    "slug": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme",
+    "title": "A Love Supreme",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations",
+    "title": "Meditations",
+    "minutes": ""
+   },
+   {
+    "slug": "interstellar-space",
+    "title": "Interstellar Space",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto",
+    "title": "For Alto",
+    "minutes": ""
+   },
+   {
+    "slug": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "minutes": ""
+   },
+   {
+    "slug": "urban-bushmen",
+    "title": "Urban Bushmen",
+    "minutes": ""
+   },
+   {
+    "slug": "shape-of-jazz-to-come/Lonely Woman",
+    "title": "Lonely Woman",
+    "minutes": ""
+   },
+   {
+    "slug": "shape-of-jazz-to-come/Eventually",
+    "title": "Eventually",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Ornette Coleman",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Max Roach",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Jackie McLean",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Charles Mingus",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Anthony Braxton",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Alice Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Art Ensemble of Chicago",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "afropop-2011-monson": {
+   "short": "Monson 2011",
+   "cite": "Ingrid Monson, “Ingrid Monson (interview on Freedom Sounds)”, *Afropop Worldwide, 27 April 2011*, 2011",
+   "url": "https://www.afropop.org/articles/ingrid-monson",
+   "author": "Ingrid Monson",
+   "title": "Ingrid Monson (interview on Freedom Sounds)",
+   "venue": "Afropop Worldwide, 27 April 2011",
+   "year": 2011,
+   "kind": "interview",
+   "stance": "social",
+   "family": "author:ingrid monson"
+  },
+  "babin-2021-twobasses": {
+   "short": "Babin 2021",
+   "cite": "Thomas Andrew Babin, “Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)”, *University of California San Diego*, 2021",
+   "url": "https://escholarship.org/content/qt8bp8z2v0/qt8bp8z2v0_noSplash_eba3121d985ab6e580c60ba166052aca.pdf",
+   "author": "Thomas Andrew Babin",
+   "title": "Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)",
+   "venue": "University of California San Diego",
+   "year": 2021,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:thomas andrew babin"
+  },
+  "bartlett-1995-taylor": {
+   "short": "Bartlett 1995",
+   "cite": "Andrew W. Bartlett, “Cecil Taylor, Identity Energy, and the Avant-Garde African American Body”, *Perspectives of New Music 33/1-2 (Winter-Summer 1995), pp. 274-293*, 1995",
+   "url": "",
+   "author": "Andrew W. Bartlett",
+   "title": "Cecil Taylor, Identity Energy, and the Avant-Garde African American Body",
+   "venue": "Perspectives of New Music 33/1-2 (Winter-Summer 1995), pp. 274-293",
+   "year": 1995,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:andrew w. bartlett"
+  },
+  "berkman-2010-monument": {
+   "short": "Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html",
+   "author": "Franya J. Berkman",
+   "title": "Monument Eternal: The Music of Alice Coltrane",
+   "venue": "Wesleyan University Press",
+   "year": 2010,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:franya j. berkman"
+  },
+  "bierman-2015-sanders": {
+   "short": "Bierman 2015",
+   "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+   "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf",
+   "author": "Benjamin Bierman",
+   "title": "Pharoah Sanders, Straight-Ahead and Avant-Garde",
+   "venue": "Jazz Perspectives 9:1, 65-93",
+   "year": 2015,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:benjamin bierman"
+  },
+  "blumenthal-2000-oxford": {
+   "short": "Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": "",
+   "author": "Bob Blumenthal",
+   "title": "Pianists of the 1960s and 1970s",
+   "venue": "The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472",
+   "year": 2000,
+   "kind": "chapter",
+   "stance": "reference",
+   "family": "author:bob blumenthal"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "coleman-2014-quintet": {
+   "short": "Coleman 2014",
+   "cite": "Kwami Taín Coleman, “The \"Second Quintet\": Miles Davis, the Jazz Avant-Garde, and Change, 1959–68”, *PhD dissertation, Stanford University*, 2014",
+   "url": "https://stacks.stanford.edu/file/druid:vw492fh1838/kcoleman.dissertation.FINAL-augmented.pdf",
+   "author": "Kwami Taín Coleman",
+   "title": "The \"Second Quintet\": Miles Davis, the Jazz Avant-Garde, and Change, 1959–68",
+   "venue": "PhD dissertation, Stanford University",
+   "year": 2014,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:kwami taín coleman"
+  },
+  "deveaux-1997-bebop": {
+   "short": "DeVeaux 1997",
+   "cite": "Scott DeVeaux, *The Birth of Bebop: A Social and Musical History*, 1997",
+   "url": "https://docdrop.org/download_annotation_doc/Deveaux---1997---The-Birth-of-Bebop-dsoh7.pdf",
+   "author": "Scott DeVeaux",
+   "title": "The Birth of Bebop: A Social and Musical History",
+   "venue": "",
+   "year": 1997,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:scott deveaux"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "dippermouth-2008-creator": {
+   "short": "dippermouth-2008-creator",
+   "cite": "dippermouth-2008-creator",
+   "url": "https://dippermouth.blogspot.com/2008/04/creator-has-master-plan-unedited.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:dippermouth-2008-creator"
+  },
+  "escholarship-nd-dissertation": {
+   "short": "Hallenbeck 2023",
+   "cite": "Alexander James Hallenbeck, “Sounds on Recordings, Notes on Paper: Transcribing Popular Music in the Rock Era (PhD dissertation; chapter 2 on Schuller's 1961 Coleman transcriptions)”, *University of California, Los Angeles*, 2023",
+   "url": "https://escholarship.org/content/qt1w30h16p/qt1w30h16p_noSplash_61d0f443c4909b81b5bb221d21a7374e.pdf",
+   "author": "Alexander James Hallenbeck",
+   "title": "Sounds on Recordings, Notes on Paper: Transcribing Popular Music in the Rock Era (PhD dissertation; chapter 2 on Schuller's 1961 Coleman transcriptions)",
+   "venue": "University of California, Los Angeles",
+   "year": 2023,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:alexander james hallenbeck"
+  },
+  "gioia-2011-history": {
+   "short": "Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": "",
+   "author": "Ted Gioia",
+   "title": "The History of Jazz",
+   "venue": "",
+   "year": 2011,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "gioia-2012-standards": {
+   "short": "Gioia 2012",
+   "cite": "Ted Gioia, *The Jazz Standards: A Guide to the Repertoire*, 2012",
+   "url": "https://dokumen.pub/the-jazz-standards-a-guide-to-the-repertoire.html",
+   "author": "Ted Gioia",
+   "title": "The Jazz Standards: A Guide to the Repertoire",
+   "venue": "",
+   "year": 2012,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "kahn-2002-lovesupreme": {
+   "short": "Kahn 2002",
+   "cite": "Ashley Kahn, *A Love Supreme: The Story of John Coltrane's Signature Album*, 2002",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "A Love Supreme: The Story of John Coltrane's Signature Album",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "katzenstein-2023-escaping": {
+   "short": "Katzenstein 2023",
+   "cite": "Andrew Katzenstein, “Escaping from Notes to Sounds”, *The New York Review of Books*, 2023",
+   "url": "https://www.nybooks.com/articles/2023/05/11/escaping-from-notes-to-sounds-spirits-rejoice-albert-ayler/",
+   "author": "Andrew Katzenstein",
+   "title": "Escaping from Notes to Sounds",
+   "venue": "The New York Review of Books",
+   "year": 2023,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:andrew katzenstein"
+  },
+  "kelley-1999-bmrj": {
+   "short": "Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "https://doi.org/10.2307/779339",
+   "author": "Robin D. G. Kelley",
+   "title": "New Monastery: Monk and the Jazz Avant-Garde",
+   "venue": "Black Music Research Journal",
+   "year": 1999,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:robin d. g. kelley"
+  },
+  "kelley-1999-monastery": {
+   "short": "Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "http://www.monkzone.com/revanaly/Kelley%20New%20Monastery.htm",
+   "author": "Robin D. G. Kelley",
+   "title": "New Monastery: Monk and the Jazz Avant-Garde",
+   "venue": "Black Music Research Journal",
+   "year": 1999,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:robin d. g. kelley"
+  },
+  "kelley-2009-monk": {
+   "short": "Kelley 2009",
+   "cite": "Robin D. G. Kelley, *Thelonious Monk: The Life and Times of an American Original*, 2009",
+   "url": "",
+   "author": "Robin D. G. Kelley",
+   "title": "Thelonious Monk: The Life and Times of an American Original",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:robin d. g. kelley"
+  },
+  "kofsky-1970-nationalism": {
+   "short": "Kofsky 1970",
+   "cite": "Frank Kofsky, *Black Nationalism and the Revolution in Music*, 1970",
+   "url": "",
+   "author": "Frank Kofsky",
+   "title": "Black Nationalism and the Revolution in Music",
+   "venue": "",
+   "year": 1970,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:frank kofsky"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "lewis-2008-power": {
+   "short": "Lewis 2008",
+   "cite": "George E. Lewis, *A Power Stronger Than Itself: The AACM and American Experimental Music*, 2008",
+   "url": "http://www.ayler.co.uk/assets/images/A_POWER_STRONGER_THAN_ITSELF.pdf",
+   "author": "George E. Lewis",
+   "title": "A Power Stronger Than Itself: The AACM and American Experimental Music",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:george e. lewis"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "mathieu-1964-birdland": {
+   "short": "Mathieu 1964",
+   "cite": "Bill Mathieu, “Coltrane Live at Birdland (record review, four stars)”, *Down Beat, 9 April 1964, pp. 26–27*, 1964",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/64/Downbeat-1964-04-09.pdf",
+   "author": "Bill Mathieu",
+   "title": "Coltrane Live at Birdland (record review, four stars)",
+   "venue": "Down Beat, 9 April 1964, pp. 26–27",
+   "year": 1964,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:bill mathieu"
+  },
+  "monson-2007-freedomsounds": {
+   "short": "Monson 2007",
+   "cite": "Ingrid Monson, *Freedom Sounds: Civil Rights Call Out to Jazz and Africa*, 2007",
+   "url": "",
+   "author": "Ingrid Monson",
+   "title": "Freedom Sounds: Civil Rights Call Out to Jazz and Africa",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:ingrid monson"
+  },
+  "mueller-2024-ahum": {
+   "short": "Mueller 2024",
+   "cite": "Darren Mueller, *At the Vanguard of Vinyl: A Cultural History of the Long-Playing Record in Jazz, ch. 6 \"Mingus Ah Um: The Avant-Garde Record Making of Charles Mingus\"*, *Duke University Press*, 2024",
+   "url": "https://archive.org/download/atvanguardofviny00muel/atvanguardofviny00muel_djvu.txt",
+   "author": "Darren Mueller",
+   "title": "At the Vanguard of Vinyl: A Cultural History of the Long-Playing Record in Jazz, ch. 6 \"Mingus Ah Um: The Avant-Garde Record Making of Charles Mingus\"",
+   "venue": "Duke University Press",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:darren mueller"
+  },
+  "murray-2000-warburton": {
+   "short": "murray-2000-warburton",
+   "cite": "murray-2000-warburton",
+   "url": "https://www.paristransatlantic.com/magazine/interviews/murray.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:murray-2000-warburton"
+  },
+  "porter-2002-whatisthis": {
+   "short": "Porter 2002",
+   "cite": "Eric Porter, *What Is This Thing Called Jazz? African American Musicians as Artists, Critics, and Activists*, 2002",
+   "url": "",
+   "author": "Eric Porter",
+   "title": "What Is This Thing Called Jazz? African American Musicians as Artists, Critics, and Activists",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:eric porter"
+  },
+  "reitzes-1999-shipppsf": {
+   "short": "Reitzes 1999",
+   "cite": "Dave Reitzes, “Matthew Shipp interview (parts 1–3)”, *Perfect Sound Forever*, 1999",
+   "url": "https://www.furious.com/perfect/matthewshipp.html",
+   "author": "Dave Reitzes",
+   "title": "Matthew Shipp interview (parts 1–3)",
+   "venue": "Perfect Sound Forever",
+   "year": 1999,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:dave reitzes"
+  },
+  "saul-2003-freedom": {
+   "short": "Saul 2003",
+   "cite": "Scott Saul, *Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties*, 2003",
+   "url": "",
+   "author": "Scott Saul",
+   "title": "Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties",
+   "venue": "",
+   "year": 2003,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:scott saul"
+  },
+  "solis-2008-monksmusic": {
+   "short": "Solis 2008",
+   "cite": "Gabriel Solis, *Monk's Music: Thelonious Monk and Jazz History in the Making*, *University of California Press*, 2008",
+   "url": "https://dokumen.pub/monks-music-thelonious-monk-and-jazz-history-in-the-making-9780520940963.html",
+   "author": "Gabriel Solis",
+   "title": "Monk's Music: Thelonious Monk and Jazz History in the Making",
+   "venue": "University of California Press",
+   "year": 2008,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:gabriel solis"
+  }
+ },
+ "claims": [
+  {
+   "text": "The jazz avant-garde of the 1960s was also called 'free jazz' or the 'New Thing' (and other names).",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 5,
+   "sources": [
+    "babin-2021-twobasses",
+    "blumenthal-2000-oxford",
+    "deveaux-1997-bebop",
+    "kahn-2002-lovesupreme",
+    "kelley-1999-monastery"
+   ],
+   "support": [
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "critics who had comfortably employed terms like “avant-garde” for Mingus and “free” for Coleman threw up their hands, abandoned old vocabulary, and chose a catch-all name for the controversial sounds that flooded in after Coltrane: the “New Thing.”",
+     "pages": "pp. 98–99",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "the jazz avant-garde of the 1960s - musicians based in New York City whose music was variously termed “Free Jazz”, “The New Thing” ,”Anti-Jazz” or “Fire Music”",
+     "pages": "pp. 12–14",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "However haphazardly the term avant-garde might have been ap- plied to this music—the “new thing” was its other early name, “free jazz” would come a bit later on",
+     "pages": "pp. 460–461",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "deveaux-1997-bebop",
+     "quote": "what journalists called the ‘‘New Thing.’’",
+     "pages": "pp. 482–483",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux"
+    },
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "what has been called free jazz or the New Thing",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [
+    "Critics who had employed terms like 'avant-garde' for Mingus and 'free' for Coleman abandoned old vocabulary and chose a catch-all name for the controversial sounds that flooded in after Coltrane: the 'New Thing.'",
+    "Journalists called the avant-garde movement of the 1960s the 'New Thing.'",
+    "The jazz avant-garde has also been called 'free jazz' or the 'New Thing.'",
+    "The jazz avant-garde of the 1960s consisted of musicians based in New York City whose music was variously termed “Free Jazz,” “The New Thing,” “Anti-Jazz,” or “Fire Music.”",
+    "The term avant-garde was applied haphazardly to this music; “new thing” was its other early name, and “free jazz” came later."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Avant-garde musicians faced hostility and criticism from critics, the jazz establishment, fans, and music industry people.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "kelley-1999-bmrj",
+    "kofsky-1970-nationalism",
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-bmrj",
+     "quote": "white critics nervous about the presence of black nationalist sentiment in jazz directed most of their criticism at artists identified with the avant-garde",
+     "pages": "pp. 11–12",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kofsky-1970-nationalism",
+     "quote": "the intrepid defense of the avant-garde from the attacks of the jazz Establishment —those white writers who augment their income as record company executives",
+     "pages": "pp. 104–105",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:frank kofsky"
+    },
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "hostility from critics, fans, and people in the music industry in the position to make or break the careers of avantgarde musicians.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [
+    "Avant-garde musicians faced hostility from critics, fans, and music industry people who could make or break their careers.",
+    "The avant-garde was defended from attacks by the jazz Establishment, white writers who augment their income as record company executives.",
+    "White critics nervous about the presence of black nationalist sentiment in jazz directed most of their criticism at artists identified with the avant-garde."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Ornette Coleman, Eric Dolphy, Sun Ra, Charles Mingus, and Cecil Taylor were leaders, champions, or standard-bearers of the jazz avant-garde.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "gioia-2012-standards",
+    "grasse-2024-revolutionary",
+    "kahn-2002-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "gioia-2012-standards",
+     "quote": "Ornette Coleman, the most visible champion of the jazz avant-garde",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "honing his position as one of the leaders of the jazz avant-garde",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    },
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "Other standard-bearers had led the jazz avant-garde during, then out of the fifties: keyboardist/bandleader Sun Ra, bassist Charles Mingus, pianist Cecil Taylor, and of course Ornette Coleman.",
+     "pages": "pp. 98–99",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy was one of the leaders of the jazz avant-garde.",
+    "Ornette Coleman was the most visible champion of the jazz avant-garde.",
+    "Sun Ra, Charles Mingus, Cecil Taylor, and Ornette Coleman were standard-bearers who led the jazz avant-garde during and out of the fifties."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Avant-garde jazz did not appeal to a mass Black audience; the majority preferred soul music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "koloda-2022-holyghost",
+    "porter-2002-whatisthis"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "the majority of Black audiences preferred soul music to the avant-garde jazz they did not understand",
+     "pages": "",
+     "speaker": "A.B. Spellman",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard koloda"
+    },
+    {
+     "source": "porter-2002-whatisthis",
+     "quote": "increasingly aware that avant- garde jazz was not a music that appealed to a mass black audience",
+     "pages": "pp. 219–220",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:eric porter"
+    }
+   ],
+   "said_as": [
+    "A.B. Spellman noted that the majority of Black audiences preferred soul music to the avant-garde jazz they did not understand.",
+    "Avant-garde jazz did not appeal to a mass black audience."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Avant-garde players rejected or lacked traditional jazz elements and standards, including old song forms, harmonies, rhythms, and standard repertoire.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "bartlett-1995-taylor",
+    "gioia-2012-standards"
+   ],
+   "support": [
+    {
+     "source": "gioia-2012-standards",
+     "quote": "The avant-garde players who emerged in the late 1950s and shook up the jazz scene of the 1960s and 1970s found little sustenance in the existing standard repertoire.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "bartlett-1995-taylor",
+     "quote": "full-throttle improvisations lacking traditionally cohering elements such as recurring melodies or identifiable harmonies or equally timed rhythms",
+     "pages": "pp. 3–4",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andrew w. bartlett"
+    },
+    {
+     "source": "gioia-2012-standards",
+     "quote": "Almost everything about these old songs was anathema to them: the rigid 32-bar forms, the tonally centered progressions, the conventional bar lines, the lyrics about romance and courtship.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "gioia-2012-standards",
+     "quote": "They almost universally rejected the existing standards and seemed indiﬀerent, perhaps even hostile, to the idea of adding new ones of their own devising.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [
+    "Almost everything about old songs was anathema to avant-garde players: the rigid 32-bar forms, the tonally centered progressions, the conventional bar lines, and the lyrics about romance and courtship.",
+    "Avant-garde jazz improvisations lack traditionally cohering elements such as recurring melodies, identifiable harmonies, or equally timed rhythms.",
+    "Avant-garde players almost universally rejected existing standards and seemed indifferent, perhaps even hostile, to adding new ones of their own devising.",
+    "The avant-garde players who emerged in the late 1950s and shook up the jazz scene of the 1960s and 1970s found little sustenance in the existing standard repertoire."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "The avant-garde jazz audience became white and whiter, and Black avant-garde musicians had cultivated white audiences.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "society",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "koloda-2022-holyghost",
+    "monson-2007-freedomsounds"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "This presented a conundrum for Black avant-garde musicians who had cultivated white audiences but now had to remain relevant in contemporary Black culture.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    },
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "according to many ob- servers, the audiences for the New Thing became white and whiter.",
+     "pages": "pp. 277–278",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [
+    "According to many observers, the audiences for the New Thing became white and whiter.",
+    "Black avant-garde musicians had cultivated white audiences but now had to remain relevant in contemporary Black culture."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "A trope held that avant-garde jazz was something that white critics were raving about and fomenting.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "afropop-2011-monson"
+   ],
+   "support": [
+    {
+     "source": "afropop-2011-monson",
+     "quote": "There was this trope of avant-garde jazz being something that the white critics were raving about and fomenting.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [],
+   "id": "c7"
+  },
+  {
+   "text": "Albert Ayler revolutionized the avant-garde jazz scene almost immediately, drastically altering notions of what noises qualified as music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "katzenstein-2023-escaping"
+   ],
+   "support": [
+    {
+     "source": "katzenstein-2023-escaping",
+     "quote": "When the saxophonist Albert Ayler arrived in New York in 1963, after years of obscurity abroad, he revolutionized the avant-garde jazz scene almost immediately, drastically altering notions of what noises qualified as music.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andrew katzenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c8"
+  },
+  {
+   "text": "All of the most influential figures associated with the jazz avant-garde of the 1960s used two bassists in their bands for significant periods during that decade.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "babin-2021-twobasses"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "all of the most influential figures that are associated with the jazz avant-garde of the 1960s - musicians based in New York City whose music was variously termed “Free Jazz”, “The New Thing” ,”Anti-Jazz” or “Fire Music” - used two bassists in their bands for significant periods during that decade.",
+     "pages": "pp. 12–14",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Amiri Baraka became less enthusiastic about the jazz avant-garde by the late 1960s, believing it was just the music of another emerging middle class.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "society",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "escholarship-nd-dissertation"
+   ],
+   "support": [
+    {
+     "source": "escholarship-nd-dissertation",
+     "quote": "Baraka soon became much less enthusiastic about the jazz avant garde by the late 1960s, something he believed was “just the music of another emerging middle class”",
+     "pages": "pp. 138–139",
+     "speaker": "Amiri Baraka",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:alexander james hallenbeck"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "Amiri Baraka believed Coleman was part of avant-garde jazz because of its essential Blackness, an essence that could not be captured through musical notation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "escholarship-nd-dissertation"
+   ],
+   "support": [
+    {
+     "source": "escholarship-nd-dissertation",
+     "quote": "avant-garde jazz, which he believed Coleman part of, because of what he understood as its essential Blackness, an essence that—to him—could not be captured through musical notation.",
+     "pages": "pp. 138–139",
+     "speaker": "Amiri Baraka",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:alexander james hallenbeck"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "Another form of individualism should be considered with respect to jazz avant-garde jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "berkman-2010-monument"
+   ],
+   "support": [
+    {
+     "source": "berkman-2010-monument",
+     "quote": "another form of individualism should also be considered with respect to jazz avant-garde jazz",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:franya j. berkman"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Baraka celebrated the self-consciousness of the avant-garde as a validation of the role of creative intellectuals in black liberation struggles.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "porter-2002-whatisthis"
+   ],
+   "support": [
+    {
+     "source": "porter-2002-whatisthis",
+     "quote": "his celebration of the “self-consciousness” of the avant-garde a validation of the role of creative intellectuals in black liberation struggles.",
+     "pages": "pp. 219–220",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:eric porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Baraka defined the jazz avant-garde as young musicians who have started to utilize the most important ideas contained in bebop.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "Baraka defines the jazz avant-garde as “young musicians who have started to utilize the most important ideas contained in that startling music called bebop”",
+     "pages": "",
+     "speaker": "Baraka",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Cecil Taylor's first record placed him unmistakably among the jazz avant-garde.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "His very first record placed him unmistakably among the jazz avant-garde",
+     "pages": "pp. 202–204",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Coleman Hawkins criticized the jazz avant-garde, saying its musicians looked for a gimmick or short cut and that he heard only noise and crap.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "deveaux-1997-bebop"
+   ],
+   "support": [
+    {
+     "source": "deveaux-1997-bebop",
+     "quote": "These guys are looking for a gimmick, a short cut. There is no short cut.",
+     "pages": "pp. 482–483",
+     "speaker": "Coleman Hawkins",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:scott deveaux"
+    },
+    {
+     "source": "deveaux-1997-bebop",
+     "quote": "I don’t hear anything in what they’re playing, just noise and crap.",
+     "pages": "pp. 482–483",
+     "speaker": "Coleman Hawkins",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:scott deveaux"
+    }
+   ],
+   "said_as": [
+    "Coleman Hawkins said avant-garde musicians were looking for a gimmick, a short cut, and there is no short cut.",
+    "Coleman Hawkins said of the jazz avant-garde that he heard nothing in what they were playing, just noise and crap."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "Critic John Litweiler predicted that avant-garde music would be philosophically crucial to humanity as a whole and lead to a new consciousness that will deter mankind from its present catastrophic course.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "gioia-2011-history"
+   ],
+   "support": [
+    {
+     "source": "gioia-2011-history",
+     "quote": "avant-garde music would be “philosophically crucial to humanity as a whole” and “lead to a new consciousness that will deter mankind from its present catastrophic course.”",
+     "pages": "pp. 331–332",
+     "speaker": "John Litweiler",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Critics have called 'The Creator Has A Master Plan' the only hit generated by the avant-garde jazz movement.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "dippermouth-2008-creator"
+   ],
+   "support": [
+    {
+     "source": "dippermouth-2008-creator",
+     "quote": "Critics have called it the only ‘hit’ generated by the avant-garde jazz movement",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:dippermouth-2008-creator"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "David Such drops the discussion of historical linkages between the avant-garde and other music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "Such effectively drops the discussion of historical linkages between the avant-garde and other",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "David Such's favored label for jazz avant-gardism is out jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "his favored label for jazz avant-gardism",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Detroit had an avant-garde jazz scene in the mid-1960s, with John Sinclair inspired by and helping it become a breeding ground for free jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "saul-2003-freedom"
+   ],
+   "support": [
+    {
+     "source": "saul-2003-freedom",
+     "quote": "Sinclair’s largest source of inspiration in the mid-1960s was the jazz avant-garde",
+     "pages": "pp. 308–309",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott saul"
+    },
+    {
+     "source": "saul-2003-freedom",
+     "quote": "With Sinclair’s help, the Motor City also became a breeding ground for the avant-garde explorations of free jazz.",
+     "pages": "pp. 308–309",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott saul"
+    },
+    {
+     "source": "saul-2003-freedom",
+     "quote": "volatile mid-1960s De- troit, where he acted as a catalyst of that city’s radical arts community and its avant-garde jazz scene in particular.",
+     "pages": "pp. 308–309",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [
+    "Detroit had an avant-garde jazz scene in the mid-1960s.",
+    "John Sinclair's largest source of inspiration in the mid-1960s was the jazz avant-garde.",
+    "With Sinclair's help, Detroit became a breeding ground for avant-garde explorations of free jazz."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "ESP-Disk's later recordings featured dozens of members of the New York free jazz avant-garde.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Later recordings featured poetry readings, theater pieces, and satirical and psychedelic rock bands, as well as dozens of members of the New York free jazz avant-garde.",
+     "pages": "p. 6",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Evan Parker was later associated with the avant-garde.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "concertgoers later associated with the avant-garde, such as that of a seventeen-year-old Bristol lad named Evan Parker",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "In 1964, Bill Dixon organized a series of avant-garde jazz concerts at the Cellar Cafe on New York's Upper West Side.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-bmrj"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-bmrj",
+     "quote": "a series of avant-garde jazz concerts at the Cellar Cafe on New York's Upper West Side, which were organized by trum- peter Bill Dixon in 1964",
+     "pages": "pp. 11–12",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "In 1965, no widely distributed music was louder, angrier, or more aggressive than the avant-garde jazz on Impulse, especially with Coltrane in lead position.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "In 1965, five years before rock would get heavy, fifteen before rap would appear, no widely distributed music was louder, angrier, or more aggressive than the avant-garde jazz on Impulse especially with Coltrane in lead position.",
+     "pages": "pp. 145–146",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "In sixties jazz, Avant-Garde/Free Jazz is positioned against Hard-Bop, with Modal Jazz between them.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "coleman-2014-quintet"
+   ],
+   "support": [
+    {
+     "source": "coleman-2014-quintet",
+     "quote": "For jazz in the sixties, Avant-Garde or Free Jazz tends to be positioned against Hard-Bop",
+     "pages": "pp. 79–80",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:kwami taín coleman"
+    },
+    {
+     "source": "coleman-2014-quintet",
+     "quote": "Between Avant-Garde/Free Jazz and Hard-Bop is Modal Jazz",
+     "pages": "pp. 79–80",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:kwami taín coleman"
+    }
+   ],
+   "said_as": [
+    "For jazz in the sixties, Avant-Garde or Free Jazz tends to be positioned against Hard-Bop.",
+    "Modal Jazz is between Avant-Garde/Free Jazz and Hard-Bop."
+   ],
+   "id": "c26"
+  },
+  {
+   "text": "Jean Phillips was kind of like a mother to the avant-garde jazz community.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "murray-2000-warburton"
+   ],
+   "support": [
+    {
+     "source": "murray-2000-warburton",
+     "quote": "Jean was kind of like a mother to the avant-garde jazz community",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:murray-2000-warburton"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "John Coltrane repudiated the structures and harmonies of bop in favor of avant-garde jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "ultimately repudiated the structures and harmonies of bop in favor of avant- garde jazz",
+     "pages": "p. 351",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "Many free jazz bassists were equally at home in post-bebop modern jazz improvisation and in free or avant-garde jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Like many free jazz bassists (and few free jazz drummers, pianists, or wind players), he was equally at home in post-bebop modern jazz improvisation (based on predetermined song forms and complex tonal or modal harmony) and in free or avant-garde jazz.",
+     "pages": "p. 6",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  },
+  {
+   "text": "Many leading figures associated with the jazz avant-garde lived around Third Street, including Archie Shepp, Ornette Coleman, Giuseppi Logan, Sonny Simmons, Burton Greene, Henry Grimes, Charles Tyler, Charles Moffett, Sunny Murray, James Jackson, and Cecil Taylor.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-2009-monk"
+   ],
+   "support": [
+    {
+     "source": "kelley-2009-monk",
+     "quote": "many of the leading figures associated with the jazz avant-garde lived around Third Street, including Archie Shepp, Ornette Coleman, Giuseppi Logan, Sonny Simmons, Burton Greene, Henry Grimes, Charles Tyler, Charles Moffett, Sunny Murray, James Jackson, and Cecil Taylor",
+     "pages": "p. 549",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "Many musicians who defined 1960s jazz explored the middle ground between bebop and radical avant-gardism.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "exploring the middle ground between bebop and radical avant-gardism",
+     "pages": "p. 351",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c31"
+  },
+  {
+   "text": "More recent apologists for avant-garde jazz use constructions of historical continuity to legitimate nonmainstream performing styles.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "The recourse to constructions of historical continuity as a tool to legitimate nonmainstream performing styles is characteristic of the work of more recent apologists for avant-garde jazz as well.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [],
+   "id": "c32"
+  },
+  {
+   "text": "Peter Niklas Wilson wrote that avant-gardists like John Coltrane, Eric Dolphy and Ornette Coleman finally achieved timeless classic status.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "katzenstein-2023-escaping"
+   ],
+   "support": [
+    {
+     "source": "katzenstein-2023-escaping",
+     "quote": "timeless classic status, which avant-gardists like John Coltrane, Eric Dolphy and Ornette Coleman finally achieved.",
+     "pages": "",
+     "speaker": "Peter Niklas Wilson",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:andrew katzenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "Poggioli identifies the other traits of the avant-garde as Agonism, Futurism, Alienation, and Experimentalism.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "blumenthal-2000-oxford"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "Poggioli identiﬁes the other traits of the avant-garde as Agonism, an air of passionate, hyperbolic struggle; Futurism, the quest for the new as an absolute; Alienation, profound doubt about one’s relation to society as a whole and to the audience in particular; and Experimentalism",
+     "pages": "pp. 460–461",
+     "speaker": "Renato Poggioli",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "Previously revolutionary musics of the African diaspora were supplanted in their positions as avant-garde by the playing of Taylor.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bartlett-1995-taylor"
+   ],
+   "support": [
+    {
+     "source": "bartlett-1995-taylor",
+     "quote": "previously revolutionary musics of the African diaspora were supplanted in their positions as avant-garde by the playing of Taylor",
+     "pages": "pp. 3–4",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andrew w. bartlett"
+    }
+   ],
+   "said_as": [],
+   "id": "c35"
+  },
+  {
+   "text": "Radano argued that the jazz avant-garde's confrontational attitudes and campaign against opponents caused resistance and split the community.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "lewis-2008-power"
+   ],
+   "support": [
+    {
+     "source": "lewis-2008-power",
+     "quote": "the jazz avant-garde, bent on the recognition of its art, began an ambitious, hard- line campaign against all who opposed its mu- sic, a campaign that split the community into two hostile camps.",
+     "pages": "pp. 95–96",
+     "speaker": "Radano",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:george e. lewis"
+    },
+    {
+     "source": "lewis-2008-power",
+     "quote": "Had the new musicians not manifested these attitudes, the author claims, they could have presented their unusual music without any resistance from the main- stream.",
+     "pages": "pp. 95–96",
+     "speaker": "Radano",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:george e. lewis"
+    }
+   ],
+   "said_as": [
+    "According to Radano, the jazz avant-garde, bent on the recognition of its art, began an ambitious, hard-line campaign against all who opposed its music, a campaign that split the community into two hostile camps.",
+    "Radano claims that had the new musicians not manifested these attitudes, they could have presented their unusual music without resistance from the mainstream."
+   ],
+   "id": "c36"
+  },
+  {
+   "text": "Ronald Caro argued that the avant-garde saxophonist used honks and screams plus many other sounds.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "mathieu-1964-birdland"
+   ],
+   "support": [
+    {
+     "source": "mathieu-1964-birdland",
+     "quote": "the avant gardist utilized these sounds, plus many, many others.",
+     "pages": "pp. 8–10",
+     "speaker": "Ronald Caro",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bill mathieu"
+    }
+   ],
+   "said_as": [],
+   "id": "c37"
+  },
+  {
+   "text": "Salim Washington describes the jazz avant-garde as cultural practices or an attitude of constant innovation motivated by justice, not merely a musical style.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "mueller-2024-ahum"
+   ],
+   "support": [
+    {
+     "source": "mueller-2024-ahum",
+     "quote": "the push in the 1980s and 1990s to establish the bound- aries of an official jazz canon reduced the jazz avant-garde into a musical style rather than a set of cultural practices that imagined a more equitable future through music.",
+     "pages": "",
+     "speaker": "Salim Washington",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:darren mueller"
+    },
+    {
+     "source": "mueller-2024-ahum",
+     "quote": "a certain attitude towards constant innovation, motivated in part by the desire for greater justice in the world.",
+     "pages": "",
+     "speaker": "Salim Washington",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:darren mueller"
+    }
+   ],
+   "said_as": [
+    "Salim Washington argues that the push in the 1980s and 1990s to establish the boundaries of an official jazz canon reduced the jazz avant-garde into a musical style rather than a set of cultural practices that imagined a more equitable future through music.",
+    "Salim Washington describes the perpetual avant-garde as a certain attitude towards constant innovation, motivated in part by the desire for greater justice in the world."
+   ],
+   "id": "c38"
+  },
+  {
+   "text": "Sonny Rollins did not consider himself in the jazz avant-garde.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "I don’t consider myself in the jazz avant-garde",
+     "pages": "",
+     "speaker": "Sonny Rollins",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "Sonny Rollins said Eric Dolphy was well-regarded in the avant-garde circles.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "was well-regarded in the avant-garde circles",
+     "pages": "",
+     "speaker": "Sonny Rollins",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "Sonny Rollins was aware of the avant-garde at that time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "At that time, I was aware of the avant-garde",
+     "pages": "",
+     "speaker": "Sonny Rollins",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c41"
+  },
+  {
+   "text": "The avant-garde claimed Monk as an inspiration and progenitor.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-monastery"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "artists identified with the avant-garde found his music to be a major source of ideas and inspiration",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "defenders of the avant-garde often sought to claim Monk as one of their own",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "he helped give birth to the jazz avant-garde",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [
+    "Artists identified with the avant-garde found Monk's music to be a major source of ideas and inspiration.",
+    "Defenders of the avant-garde often sought to claim Monk as one of their own.",
+    "Monk helped give birth to the jazz avant-garde."
+   ],
+   "id": "c42"
+  },
+  {
+   "text": "The avant-garde jazz community used 'racism' as a watchword, branding opposition and the jazz establishment as racist.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "society",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "lewis-2008-power"
+   ],
+   "support": [
+    {
+     "source": "lewis-2008-power",
+     "quote": "Racism became the collective cry , the watchword for the avant- garde jazz community",
+     "pages": "pp. 95–96",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:george e. lewis"
+    },
+    {
+     "source": "lewis-2008-power",
+     "quote": "Any type of op- position, whether directed towards a group or an individual, met with the wrath of the jazz avant- garde, who branded as racist the entire jazz establishment.",
+     "pages": "pp. 95–96",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:george e. lewis"
+    },
+    {
+     "source": "lewis-2008-power",
+     "quote": "regardless of the topic, avant- garde spokesmen who appeared in print in jazz magazines inevitably seemed to base their arguments on racial op- pression by a dominant white society",
+     "pages": "pp. 95–96",
+     "speaker": "Radano",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:george e. lewis"
+    }
+   ],
+   "said_as": [
+    "'Racism' became the collective cry and watchword for the avant-garde jazz community.",
+    "Any type of opposition met with the wrath of the jazz avant-garde, who branded the entire jazz establishment as 'racist.'",
+    "Radano suggested that avant-garde spokesmen who appeared in print in jazz magazines inevitably seemed to base their arguments on racial oppression by a dominant white society."
+   ],
+   "id": "c43"
+  },
+  {
+   "text": "The avant-garde jazz musician/composer emerged as an intellectual commentator on the political present, first in earnest in the early and mid-1960s.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bartlett-1995-taylor"
+   ],
+   "support": [
+    {
+     "source": "bartlett-1995-taylor",
+     "quote": "The emergence of the avant-garde jazz musician/composer as an intel- lectual commentator on the political present",
+     "pages": "pp. 3–4",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andrew w. bartlett"
+    },
+    {
+     "source": "bartlett-1995-taylor",
+     "quote": "happens in earnest for the first time in the early and mid-1960s.",
+     "pages": "pp. 3–4",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andrew w. bartlett"
+    }
+   ],
+   "said_as": [
+    "The avant-garde jazz musician/composer emerged as an intellectual commentator on the political present.",
+    "The emergence of the avant-garde jazz musician/composer as an intellectual commentator on the political present happened in earnest for the first time in the early and mid-1960s."
+   ],
+   "id": "c44"
+  },
+  {
+   "text": "The average jazz listener unfamiliar with the avant-garde side may hear density and dissonance and think one is out of Cecil Taylor.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "reitzes-1999-shipppsf"
+   ],
+   "support": [
+    {
+     "source": "reitzes-1999-shipppsf",
+     "quote": "The average jazz listener who's not too familiar with the avant-garde side of it might hear it that way. Some people listen very superficially. They get out of it that there's a lot of density and dissonance.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:dave reitzes"
+    }
+   ],
+   "said_as": [],
+   "id": "c45"
+  },
+  {
+   "text": "The intense energy and superhuman virtuosity of Cecil Taylor's sixties music led to the energy music obsessions of the avant-garde mainstream.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "led to the energy music ob- sessions of the avant-garde mainstream",
+     "pages": "pp. 202–204",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [],
+   "id": "c46"
+  },
+  {
+   "text": "The jazz avant-garde emerged during the early 1960s.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-monastery"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "The emergence of the jazz avant-garde during the early 1960s did, indeed, change the field of reception for Monk as well as other musicians/composers",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "The emergence of the jazz avant-garde during the early 1960s",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [
+    "The emergence of the jazz avant-garde during the early 1960s changed the field of reception for Monk as well as other musicians and composers."
+   ],
+   "id": "c47"
+  },
+  {
+   "text": "The jazz avant-garde has been marginalized in controversies regarding the relative worth of various styles.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "certainly the jazz avant-garde, as well as other styles, have been marginalized",
+     "pages": "p. 5",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [],
+   "id": "c48"
+  },
+  {
+   "text": "The term 'avant-garde' obscures as much as it reveals.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-monastery"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "The term avant-garde obscures as much as it reveals.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c49"
+  },
+  {
+   "text": "The term avant-garde was borrowed from radical politics, which had borrowed it from the military.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "blumenthal-2000-oxford"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "The term itself was borrowed from radical politics, which had borrowed it from the military",
+     "pages": "pp. 460–461",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [],
+   "id": "c50"
+  },
+  {
+   "text": "There is a traditional divide between Mainstream and Avant-Garde Jazz in contemporary jazz studies, though one author deliberately blurs it.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "coleman-2014-quintet"
+   ],
+   "support": [
+    {
+     "source": "coleman-2014-quintet",
+     "quote": "I deliberately blur the sharp historiographical distinction between “mainstream” and “avant-garde” jazz",
+     "pages": "pp. 79–80",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:kwami taín coleman"
+    },
+    {
+     "source": "coleman-2014-quintet",
+     "quote": "the traditional divide between Mainstream and Avant-Garde Jazz in contemporary jazz studies",
+     "pages": "pp. 79–80",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:kwami taín coleman"
+    }
+   ],
+   "said_as": [
+    "The author deliberately blurs the sharp historiographical distinction between mainstream and avant-garde jazz.",
+    "There is a traditional divide between Mainstream and Avant-Garde Jazz in contemporary jazz studies."
+   ],
+   "id": "c51"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 16000,
+  "sources_read": 40,
+  "claims_read": 105,
+  "claims_kept": 77,
+  "dropped": {
+   "quote not in the passage": 6,
+   "a name or number from outside the passage": 22
+  },
+  "claims": 51,
+  "repeated": 6,
+  "sources_used": 34,
+  "independent": 29,
+  "failed": []
+ }
+}

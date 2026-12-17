@@ -1,0 +1,94 @@
+{
+ "tag": "person:eric-dolphy",
+ "verdict": "write",
+ "why": "a leader; 29 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Eric Dolphy played alto saxophone, bass clarinet and flute. He worked with Charles Mingus in the Jazz Workshop and joined John Coltrane’s group for a tour.\n\nWriters on free jazz single out the wide leaps from note to note in Dolphy’s solos. Richard Cook heard both human speech and birdsong in his alto playing. Critics credit Dolphy with developing the bass clarinet as a jazz solo instrument.\n\nDolphy wrote all five pieces on Out to Lunch! While recording it, he spoke of plans to live in Europe for a while. He toured Europe with Mingus’s sextet and stayed on. He died in Berlin in 1964 at 36.",
+ "words": 107,
+ "used": [
+  "c39",
+  "c1",
+  "c3",
+  "c6",
+  "c5",
+  "c12",
+  "c14",
+  "c7",
+  "c4",
+  "c2"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "beta-2026-cosmic",
+   "short": "Andy Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": ""
+  },
+  {
+   "id": "arf-nd-dolphy",
+   "short": "Arf n.d.",
+   "cite": "arf-nd-dolphy",
+   "url": "https://www.arf.ru/Notes/Weasels/edol.html"
+  },
+  {
+   "id": "artrock-2014-outtolunch",
+   "short": "Artrock 2014",
+   "cite": "artrock-2014-outtolunch",
+   "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html"
+  },
+  {
+   "id": "bluenote-2013-outtolunch",
+   "short": "Blue Note Records 2013",
+   "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/"
+  },
+  {
+   "id": "demichael-1962-answer",
+   "short": "Don DeMicheal 1962",
+   "cite": "Don DeMicheal, “John Coltrane and Eric Dolphy Answer the Jazz Critics”, *DownBeat (12 April 1962), reprinted at downbeat.com*, 1962",
+   "url": "https://downbeat.com/microsites/prestige/dolphy-interview.html"
+  },
+  {
+   "id": "davis-1985-permanent",
+   "short": "Francis Davis 1985",
+   "cite": "Francis Davis, “Ornette's Permanent Revolution”, *The Atlantic Monthly, September 1985*, 1985",
+   "url": "https://www.theatlantic.com/past/docs/unbound/jazz/dornette.htm"
+  },
+  {
+   "id": "cogswell-nd-harmolodics",
+   "short": "Michael Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf"
+  },
+  {
+   "id": "deruyter-1964-interview",
+   "short": "Michiel de Ruyter 1964",
+   "cite": "Michiel de Ruyter, “Eric Dolphy interview, Amsterdam, 10/11 April 1964 (VARA Radio Jazzmagazine, broadcast 22 April 1964)”, *adale.org (Alan Saul's Dolphy site)*, 1964",
+   "url": "http://adale.org/Discographies/deRuyter.html"
+  },
+  {
+   "id": "cook-2005-dolphy",
+   "short": "Richard Cook 2005",
+   "cite": "Richard Cook, “Eric Dolphy”, *Richard Cook's Jazz Encyclopedia (2005), as reproduced on The Jazz Tome*, 2005",
+   "url": "https://thejazztome.info/glossary/hsj-eric-dolphy/"
+  },
+  {
+   "id": "allmusic-nd-outtolunch",
+   "short": "Steve Huey n.d.",
+   "cite": "Steve Huey, “Eric Dolphy: Out to Lunch! (review)”, *AllMusic*",
+   "url": "https://www.allmusic.com/album/out-to-lunch%21-mw0000241418"
+  },
+  {
+   "id": "cunniffe-nd-outtolunch",
+   "short": "Thomas Cunniffe n.d.",
+   "cite": "Thomas Cunniffe, “Eric Dolphy: Out To Lunch (Blue Note 84163/HD Tracks FLAC remaster)”, *Jazz History Online*",
+   "url": "https://jazzhistoryonline.com/eric-dolphy-out-to-lunch/"
+  }
+ ],
+ "problems": []
+}

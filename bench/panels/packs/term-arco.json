@@ -1,0 +1,1490 @@
+{
+ "version": "pack-1",
+ "record": "term:arco",
+ "tag": "term:arco",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T16:00:40+00:00",
+ "facts": {
+  "id": "term:arco",
+  "type": "term",
+  "name": "Arco",
+  "aliases": [
+   "arco",
+   "bowed bass",
+   "the bow"
+  ],
+  "mbid": null,
+  "span": null,
+  "records": [
+   {
+    "id": "never-no-lament",
+    "title": "Never No Lament (Blanton–Webster Band)",
+    "artist": "Duke Ellington",
+    "year": 1940,
+    "tracks": [
+     "Body and Soul"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "shape-of-jazz-to-come",
+    "title": "The Shape of Jazz to Come",
+    "artist": "Ornette Coleman",
+    "year": 1959,
+    "tracks": [
+     "Peace"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "artist": "Eric Dolphy",
+    "year": 1964,
+    "tracks": [
+     "Something Sweet, Something Tender"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "spirits-rejoice",
+    "title": "Spirits Rejoice",
+    "artist": "Albert Ayler",
+    "year": 1965,
+    "tracks": [
+     "Angels"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "artist": "Alice Coltrane",
+    "year": 1970,
+    "tracks": [
+     "Shiva-Loka"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "urban-bushmen",
+    "title": "Urban Bushmen",
+    "artist": "Art Ensemble of Chicago",
+    "year": 1980,
+    "tracks": [
+     "Bush Magic"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "pastoral-composure",
+    "title": "Pastoral Composure",
+    "artist": "Matthew Shipp",
+    "year": 2000,
+    "tracks": [
+     "Gesture"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "new-orbit",
+    "title": "New Orbit",
+    "artist": "Matthew Shipp",
+    "year": 2000,
+    "tracks": [
+     "Paradox Y",
+     "Orbit 4",
+     "Orbit 3"
+    ],
+    "how": [
+     "quote"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Arco",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "never-no-lament",
+    "title": "Never No Lament (Blanton–Webster Band)",
+    "minutes": ""
+   },
+   {
+    "slug": "shape-of-jazz-to-come",
+    "title": "The Shape of Jazz to Come",
+    "minutes": ""
+   },
+   {
+    "slug": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "minutes": ""
+   },
+   {
+    "slug": "spirits-rejoice",
+    "title": "Spirits Rejoice",
+    "minutes": ""
+   },
+   {
+    "slug": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "minutes": ""
+   },
+   {
+    "slug": "urban-bushmen",
+    "title": "Urban Bushmen",
+    "minutes": ""
+   },
+   {
+    "slug": "pastoral-composure",
+    "title": "Pastoral Composure",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit",
+    "title": "New Orbit",
+    "minutes": ""
+   },
+   {
+    "slug": "never-no-lament/Body and Soul",
+    "title": "Body and Soul",
+    "minutes": ""
+   },
+   {
+    "slug": "shape-of-jazz-to-come/Peace",
+    "title": "Peace",
+    "minutes": ""
+   },
+   {
+    "slug": "out-to-lunch/Something Sweet, Something Tender",
+    "title": "Something Sweet, Something Tender",
+    "minutes": ""
+   },
+   {
+    "slug": "spirits-rejoice/Angels",
+    "title": "Angels",
+    "minutes": ""
+   },
+   {
+    "slug": "journey-in-satchidananda/Shiva-Loka",
+    "title": "Shiva-Loka",
+    "minutes": ""
+   },
+   {
+    "slug": "urban-bushmen/Bush Magic",
+    "title": "Bush Magic",
+    "minutes": ""
+   },
+   {
+    "slug": "pastoral-composure/Gesture",
+    "title": "Gesture",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/Paradox Y",
+    "title": "Paradox Y",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/Orbit 4",
+    "title": "Orbit 4",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/Orbit 3",
+    "title": "Orbit 3",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Duke Ellington",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Ornette Coleman",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Albert Ayler",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Alice Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Art Ensemble of Chicago",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Matthew Shipp",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Matthew Shipp",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "artrock-2014-outtolunch": {
+   "short": "artrock-2014-outtolunch",
+   "cite": "artrock-2014-outtolunch",
+   "url": "https://artrock.pl/recenzje/53058/dolphy_eric_out_to_lunch.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:artrock-2014-outtolunch"
+  },
+  "berkman-2010-monument": {
+   "short": "Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html",
+   "author": "Franya J. Berkman",
+   "title": "Monument Eternal: The Music of Alice Coltrane",
+   "venue": "Wesleyan University Press",
+   "year": 2010,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:franya j. berkman"
+  },
+  "berliner-1994-thinking": {
+   "short": "Berliner 1994",
+   "cite": "Paul F. Berliner, *Thinking in Jazz: The Infinite Art of Improvisation*, 1994",
+   "url": "",
+   "author": "Paul F. Berliner",
+   "title": "Thinking in Jazz: The Infinite Art of Improvisation",
+   "venue": "",
+   "year": 1994,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:paul f. berliner"
+  },
+  "blumenthal-2000-oxford": {
+   "short": "Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": "",
+   "author": "Bob Blumenthal",
+   "title": "Pianists of the 1960s and 1970s",
+   "venue": "The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472",
+   "year": 2000,
+   "kind": "chapter",
+   "stance": "reference",
+   "family": "author:bob blumenthal"
+  },
+  "campbell-2026-chicago": {
+   "short": "Campbell 2026",
+   "cite": "Robert L. Campbell (with Christopher Trent and Robert Pruter), “From Sonny Blount to Sun Ra: The Chicago Years”, 2026",
+   "url": "https://campber.people.clemson.edu/sunra.html",
+   "author": "Robert L. Campbell (with Christopher Trent and Robert Pruter)",
+   "title": "From Sonny Blount to Sun Ra: The Chicago Years",
+   "venue": "",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:robert l. campbell"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "chinen-2006-language": {
+   "short": "Chinen 2006",
+   "cite": "Nate Chinen, “Ornette Coleman: In His Own Language”, *JazzTimes (originally 1 November 2006)*, 2006",
+   "url": "https://jazztimes.com/features/profiles/ornette-coleman-in-his-own-language/",
+   "author": "Nate Chinen",
+   "title": "Ornette Coleman: In His Own Language",
+   "venue": "JazzTimes (originally 1 November 2006)",
+   "year": 2006,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:nate chinen"
+  },
+  "coleman-2022-sundays": {
+   "short": "Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf",
+   "author": "Rodger Coleman",
+   "title": "Sun Ra Sundays",
+   "venue": "Grand Forks: The Digital Press at the University of North Dakota",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:rodger coleman"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "dipiero-2022-contingent": {
+   "short": "DiPiero 2022",
+   "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+   "url": "https://hdl.handle.net/2144/51510",
+   "author": "Dan DiPiero",
+   "title": "Contingent Encounters: Improvisation in Music and Everyday Life",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:dan dipiero"
+  },
+  "downbeat-1940-1115": {
+   "short": "downbeat-1940-1115",
+   "cite": "downbeat-1940-1115",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/40/Down-Beat-1940-11-15-7-22.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:downbeat-1940-1115"
+  },
+  "downbeat-1960-02-04": {
+   "short": "downbeat-1960-02-04",
+   "cite": "downbeat-1960-02-04",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/60/DB%201960-02-04.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:downbeat-1960-02-04"
+  },
+  "gabbard-2016-mingus": {
+   "short": "Gabbard 2016",
+   "cite": "Krin Gabbard, *Better Git It in Your Soul: An Interpretive Biography of Charles Mingus*, 2016",
+   "url": "https://dokumen.pub/better-git-it-in-your-soul-an-interpretive-biography-of-charles-mingus-0520260376-9780520260375.html",
+   "author": "Krin Gabbard",
+   "title": "Better Git It in Your Soul: An Interpretive Biography of Charles Mingus",
+   "venue": "",
+   "year": 2016,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:krin gabbard"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "heyman-2019-stringbass": {
+   "short": "Heyman 2019",
+   "cite": "Matthias Heyman, “Composing the Jazz Bass Revolution: Duke Ellington’s Writing for the String Bass, 1925–1941”, *Jazz Perspectives (2019), author version*, 2019",
+   "url": "https://repository.uantwerpen.be/docman/irua/b3059a/163660_2020_11_01.pdf",
+   "author": "Matthias Heyman",
+   "title": "Composing the Jazz Bass Revolution: Duke Ellington’s Writing for the String Bass, 1925–1941",
+   "venue": "Jazz Perspectives (2019), author version",
+   "year": 2019,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:matthias heyman"
+  },
+  "iverson-2010-mystic": {
+   "short": "Iverson 2010",
+   "cite": "Ethan Iverson, “Ornette 2: This Is Our Mystic”, *Do the Math / ethaniverson.com*, 2010",
+   "url": "https://ethaniverson.com/rhythm-and-blues/this-is-our-mystic/",
+   "author": "Ethan Iverson",
+   "title": "Ornette 2: This Is Our Mystic",
+   "venue": "Do the Math / ethaniverson.com",
+   "year": 2010,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan iverson"
+  },
+  "jazzjournal-1958-monk": {
+   "short": "Goodwin 1958",
+   "cite": "Keith Goodwin, “Thelonious Monk: Brilliant Corners (London LTZ-U 15097)”, *Jazz Journal, April 1958*, 1958",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/Jazz-Journal/50s/Jazz-Journal-1958-04.pdf",
+   "author": "Keith Goodwin",
+   "title": "Thelonious Monk: Brilliant Corners (London LTZ-U 15097)",
+   "venue": "Jazz Journal, April 1958",
+   "year": 1958,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:keith goodwin"
+  },
+  "jazzlocal32-2019-satchidananda": {
+   "short": "jazzlocal32-2019-satchidananda",
+   "cite": "jazzlocal32-2019-satchidananda",
+   "url": "https://jazzlocal32.com/tag/julien-dyne/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:jazzlocal32-2019-satchidananda"
+  },
+  "jazzshelf-nd-coleman": {
+   "short": "Ornette Coleman reviews n.d.",
+   "cite": "“Ornette Coleman reviews”, *jazzshelf.org*",
+   "url": "http://www.jazzshelf.org/colemanreviews.html",
+   "author": "",
+   "title": "Ornette Coleman reviews",
+   "venue": "jazzshelf.org",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:jazzshelf-nd-coleman"
+  },
+  "jost-1974-freejazz": {
+   "short": "Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": "",
+   "author": "Ekkehard Jost",
+   "title": "Free Jazz",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:ekkehard jost"
+  },
+  "keepnews-1988-view": {
+   "short": "Keepnews 1988",
+   "cite": "Orrin Keepnews, *The View from Within: Jazz Writings, 1948–1987*, 1988",
+   "url": "",
+   "author": "Orrin Keepnews",
+   "title": "The View from Within: Jazz Writings, 1948–1987",
+   "venue": "",
+   "year": 1988,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:orrin keepnews"
+  },
+  "kelley-1999-bmrj": {
+   "short": "Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "https://doi.org/10.2307/779339",
+   "author": "Robin D. G. Kelley",
+   "title": "New Monastery: Monk and the Jazz Avant-Garde",
+   "venue": "Black Music Research Journal",
+   "year": 1999,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:robin d. g. kelley"
+  },
+  "radano-1993-figurations": {
+   "short": "Radano 1993",
+   "cite": "Ronald M. Radano, *New Musical Figurations: Anthony Braxton's Cultural Critique*, 1993",
+   "url": "https://dokumen.pub/new-musical-figurations-anthony-braxtons-cultural-critique-9780226701943.html",
+   "author": "Ronald M. Radano",
+   "title": "New Musical Figurations: Anthony Braxton's Cultural Critique",
+   "venue": "",
+   "year": 1993,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:ronald m. radano"
+  },
+  "schuller-1989-swing": {
+   "short": "Schuller 1989",
+   "cite": "Gunther Schuller, *The Swing Era: The Development of Jazz, 1930–1945*, 1989",
+   "url": "",
+   "author": "Gunther Schuller",
+   "title": "The Swing Era: The Development of Jazz, 1930–1945",
+   "venue": "",
+   "year": 1989,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:gunther schuller"
+  },
+  "szwed-1997-space": {
+   "short": "Szwed 1997",
+   "cite": "John F. Szwed, *Space Is the Place: The Lives and Times of Sun Ra*, *New York: Pantheon*, 1997",
+   "url": "https://monoskop.org/images/a/a2/Szwed_John_F_Space_Is_The_Place_The_Lives_And_Times_of_Sun_Ra.pdf",
+   "author": "John F. Szwed",
+   "title": "Space Is the Place: The Lives and Times of Sun Ra",
+   "venue": "New York: Pantheon",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:john f. szwed"
+  },
+  "wilmer-1977-serious": {
+   "short": "Wilmer 1977",
+   "cite": "Valerie Wilmer, *As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977*, 1977",
+   "url": "",
+   "author": "Valerie Wilmer",
+   "title": "As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977",
+   "venue": "",
+   "year": 1977,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:valerie wilmer"
+  }
+ },
+ "claims": [
+  {
+   "text": "Arco is a bass technique of playing with the bow.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "artrock-2014-outtolunch",
+    "berliner-1994-thinking",
+    "blumenthal-2000-oxford",
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "artrock-2014-outtolunch",
+     "quote": "odkładający na bok technikę arco, szarpiący struny palcami kontrabasista",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:artrock-2014-outtolunch"
+    },
+    {
+     "source": "berliner-1994-thinking",
+     "quote": "a little bit of arco [bowed bass]",
+     "pages": "pp. 434–435",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:paul f. berliner"
+    },
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "played arco (with the bow)",
+     "pages": "pp. 440–441",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "popularized the arco (or bowed) technique",
+     "pages": "pp. 289–290",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [
+    "Arco is a bowed technique.",
+    "Arco is a double bass technique that a bassist sets aside when plucking the strings with fingers.",
+    "Arco is bowed bass.",
+    "Arco means played with the bow."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Ellington's music used arco bass, including Wellman Braud's bowing and parts voiced with the winds.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "deveaux-2009-jazz",
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "With Ellington, Braud helped to develop the walking bass and popularized the arco (or bowed) technique, heard in tandem with the wind instruments.",
+     "pages": "pp. 289–290",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Braud employs the bow in the theme statement before plucking a pattern",
+     "pages": "pp. 123–124",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "prominent parts for arco bass, voiced with the winds",
+     "pages": "pp. 123–124",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [
+    "Braud employs the bow in the theme statement before plucking a pattern.",
+    "Ellington wrote prominent parts for arco bass, voiced with the winds.",
+    "With Ellington, Wellman Braud helped develop the walking bass and popularized the arco technique, which was heard in tandem with the wind instruments."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Mingus included an arco passage on bass.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "gabbard-2016-mingus"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "including a brief passage played arco (with the bow)",
+     "pages": "pp. 440–441",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "gabbard-2016-mingus",
+     "quote": "an arco passage where, departing from standard bigband practice, he applies his bow to his bass",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:krin gabbard"
+    }
+   ],
+   "said_as": [
+    "An arco passage is where a bassist applies his bow to his bass; Mingus did so departing from standard bigband practice.",
+    "Mingus included a brief passage played arco."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Ronnie Boykins had advanced arco/bow technique.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "campbell-2026-chicago",
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "campbell-2026-chicago",
+     "quote": "Ronnie Boykins already had full command of the ostinato and the bow.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:robert l. campbell"
+    },
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Here and on the next piece, he uses extended arco techniques rarely if ever heard in jazz up to this time.",
+     "pages": "p. 3",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [
+    "Ronnie Boykins already had full command of the ostinato and the bow.",
+    "Ronnie Boykins uses extended arco techniques that were rarely if ever heard in jazz up to that time."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Slam Stewart was a pioneering arco bassist.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "deveaux-2009-jazz",
+    "schuller-1989-swing"
+   ],
+   "support": [
+    {
+     "source": "schuller-1989-swing",
+     "quote": "But the real pioneer of arco bass playing in jazz was Slam Stewart",
+     "pages": "pp. 366–367",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:gunther schuller"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "improvise bass lines, which he often played with the bow.",
+     "pages": "pp. 289–290",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "schuller-1989-swing",
+     "quote": "Slam Stewart, who, after hearing Boston violinist Ray Perry in the mid-thirties play and sing in unison, developed his technique of singing an octave above his bowed bass work.",
+     "pages": "pp. 366–367",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gunther schuller"
+    }
+   ],
+   "said_as": [
+    "Slam Stewart developed his technique of singing an octave above his bowed bass work after hearing Boston violinist Ray Perry play and sing in unison in the mid-thirties.",
+    "Slam Stewart often played bass lines with the bow.",
+    "The real pioneer of arco bass playing in jazz was Slam Stewart."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "A bowed bass has a mellowness that an electric bass somewhat resembles.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1940-1115"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1940-1115",
+     "quote": "which resembles scmewhat the mellowness of a bowed bass",
+     "pages": "p. 4",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:downbeat-1940-1115"
+    }
+   ],
+   "said_as": [],
+   "id": "c6"
+  },
+  {
+   "text": "A bowed low E on the bass produces sounds that include the hair on the bow on the string, partials, and the bow shifting.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dipiero-2022-contingent"
+   ],
+   "support": [
+    {
+     "source": "dipiero-2022-contingent",
+     "quote": "the sound of the hair on the bow on the string, some of the partials sounding, the sound of the bow shifting",
+     "pages": "pp. 226–227",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:dan dipiero"
+    }
+   ],
+   "said_as": [],
+   "id": "c7"
+  },
+  {
+   "text": "Arco scrubbing effects are among the musical identities that four violin players explore in the middle and lower registers.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "berkman-2010-monument"
+   ],
+   "support": [
+    {
+     "source": "berkman-2010-monument",
+     "quote": "each of the four violin players (LeRoy Jenkins, Julius Brand, Joan Kalisch, and John Blair) explore different musical identities such as pizzicato, arco scrubbing effects Universal Consciousness / 83 in the middle and lower registers",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:franya j. berkman"
+    }
+   ],
+   "said_as": [],
+   "id": "c8"
+  },
+  {
+   "text": "Bowed solo passages were at that time still an extreme rarity.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "schuller-1989-swing"
+   ],
+   "support": [
+    {
+     "source": "schuller-1989-swing",
+     "quote": "These were at that time still an extreme rarity",
+     "pages": "pp. 366–367",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gunther schuller"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Calvin Hill says Richard Davis would switch to a little bit of arco.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "berliner-1994-thinking"
+   ],
+   "support": [
+    {
+     "source": "berliner-1994-thinking",
+     "quote": "Then, maybe, he’d switch to a little bit of arco [bowed bass]. It was very refreshing and very stimulating.",
+     "pages": "pp. 434–435",
+     "speaker": "Calvin Hill",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:paul f. berliner"
+    },
+    {
+     "source": "berliner-1994-thinking",
+     "quote": "Then, maybe, he’d switch to a little bit of arco [bowed bass].",
+     "pages": "pp. 434–435",
+     "speaker": "Calvin Hill",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:paul f. berliner"
+    }
+   ],
+   "said_as": [
+    "Calvin Hill found Richard Davis's switch to a little bit of arco refreshing and stimulating."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Chambers has an outstanding arco bit on Stroller.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "downbeat-1960-02-04"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1960-02-04",
+     "quote": "Chambers has an outstanding arco bit on Stroller",
+     "pages": "pp. 26–27",
+     "speaker": "D.DeM.",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:downbeat-1960-02-04"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "David Izenzon frequently used the bow.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "iverson-2010-mystic"
+   ],
+   "support": [
+    {
+     "source": "iverson-2010-mystic",
+     "quote": "Izenzon frequently used the bow",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Garrison played sweeping arco lines that diminished to a tremolo effect bouncing the bow on the strings.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "he played sweeping arco lines that diminished to a tremolo effect bouncing the bow on the strings.",
+     "pages": "pp. 365–366",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "In 'A House of Beauty,' arco bass is added for an exercise of counterpoint between the three instrumental voices.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "szwed-1997-space"
+   ],
+   "support": [
+    {
+     "source": "szwed-1997-space",
+     "quote": "adds arco bass for an exercise of counterpoint",
+     "pages": "pp. 241–242",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john f. szwed"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "In 'Beauty is a Rare Thing', Ornette starts with a long reverie over arco bass and soft tom rolls.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzshelf-nd-coleman"
+   ],
+   "support": [
+    {
+     "source": "jazzshelf-nd-coleman",
+     "quote": "Ornette starts with a long reverie over arco bass and soft tom rolls",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:jazzshelf-nd-coleman"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "In Composition 6A, the bowed bass line is abrupt, emotionally tense, and marchlike, and it becomes the work's stylistic fixture, supplying background accompaniment in the solo sections.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "radano-1993-figurations"
+   ],
+   "support": [
+    {
+     "source": "radano-1993-figurations",
+     "quote": "Abrupt, emotionally tense, and marchlike, the bowed bass line becomes the stylistic fixture of the work, supplying background accompaniment in the solo sections.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ronald m. radano"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "In Unit Structures, arco bass is used coloristically without melodic function.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "Bass clarinet and basses (arco) enter successively, forming with the others a stationary chord whose function is mainly coloristic.",
+     "pages": "pp. 82–83",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    },
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "one plays pizzicato in the low register, the other arco in the high register, mostly sounds without any melodic function.",
+     "pages": "pp. 82–83",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [
+    "In Unit Structures, bass clarinet and basses (arco) enter successively, forming with the others a stationary chord whose function is mainly coloristic.",
+    "In Unit Structures, one bass plays pizzicato in the low register, while the other plays arco in the high register, mostly sounds without any melodic function."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "Many early Crescent City bassists later pointed out that in the 1900s–1910s, their predecessors and themselves predominantly played with the bow, often in a two-beat feel.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "heyman-2019-stringbass"
+   ],
+   "support": [
+    {
+     "source": "heyman-2019-stringbass",
+     "quote": "Many early Crescent City bassists later pointed out that in the 1900s–1910s, their predecessors and themselves predominantly played with the bow, often in a two-beat feel",
+     "pages": "pp. 12–13",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:matthias heyman"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Monk insisted that his bassists not use the bow and wanted them to 'swing' all the time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-bmrj"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-bmrj",
+     "quote": "he also insisted that they not use the bow and wanted them to \"swing\" all the time.",
+     "pages": "pp. 18–19",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "On the second track, arco bass is among the instruments heard, along with arpeggiating harp, tiny percussion, and saxophones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzlocal32-2019-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "jazzlocal32-2019-satchidananda",
+     "quote": "Arpeggiating harp, arco bass, tiny percussion instruments and then the saxophones keening.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazzlocal32-2019-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Oscar Pettiford insisted on bowing an entire chorus of 'Tea for Two' as an introduction, even though he was unable to stay in tune.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "keepnews-1988-view"
+   ],
+   "support": [
+    {
+     "source": "keepnews-1988-view",
+     "quote": "Pettiford’s insistence on bowing an entire chorus of “Tea for Two” as an introduction, even though he was unable to stay in tune.",
+     "pages": "pp. 143–144",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:orrin keepnews"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Ronnie Boykins's bowed bass is a notable, expressive feature.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "coleman-2022-sundays"
+   ],
+   "support": [
+    {
+     "source": "coleman-2022-sundays",
+     "quote": "improvised con- certo for Ronnie Boykins’s bowed bass",
+     "pages": "pp. 67–70",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:rodger coleman"
+    },
+    {
+     "source": "coleman-2022-sundays",
+     "quote": "Ronnie Boykins’s forceful pizzicato and delightfully singing arco bass.",
+     "pages": "pp. 67–70",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:rodger coleman"
+    }
+   ],
+   "said_as": [
+    "\"Voice of Space\" is an improvised concerto for Ronnie Boykins's bowed bass.",
+    "Ronnie Boykins's arco bass is delightfully singing."
+   ],
+   "id": "c22"
+  },
+  {
+   "text": "Steve Wilson's arco/bow playing is distinctive.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "developing his own individual style of bass-playing, particularly with the bow.",
+     "pages": "p. 1535",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "his hypnotic arco work",
+     "pages": "p. 1535",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [
+    "Steve Wilson was developing his own individual style of bass-playing, particularly with the bow.",
+    "Steve Wilson's arco work is hypnotic."
+   ],
+   "id": "c23"
+  },
+  {
+   "text": "The New Orleans school of string bass playing varies the instrument’s timbre by fluently combining arco, pizzicato, and slap bass lines into a rhythmically invigorating whole.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "heyman-2019-stringbass"
+   ],
+   "support": [
+    {
+     "source": "heyman-2019-stringbass",
+     "quote": "simultaneously varying the instrument’s timbre by fluently combining arco, pizzicato, and slap bass lines into a rhythmically invigorating whole",
+     "pages": "pp. 12–13",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:matthias heyman"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "The reviewer's favourites include the gentle and delicate patterns Oscar creates in 'Flamingo', including Ray Brown's bowed bass playing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazzjournal-1958-monk"
+   ],
+   "support": [
+    {
+     "source": "jazzjournal-1958-monk",
+     "quote": "my own favourites are the gentle and delicate patterns Oscar creates in “Flamingo”, in- cluding Ray’s bowed bass _ playing",
+     "pages": "p. 24",
+     "speaker": "P.T.",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:keith goodwin"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "Tony Falanga played his bass with the bow.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chinen-2006-language"
+   ],
+   "support": [
+    {
+     "source": "chinen-2006-language",
+     "quote": "Ornette heard the way I play with the bow, especially in the higher register, and he was really taken with it",
+     "pages": "",
+     "speaker": "Tony Falanga",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:nate chinen"
+    },
+    {
+     "source": "chinen-2006-language",
+     "quote": "I’m going to look for a second bass player so that you can just stay with the bow.",
+     "pages": "",
+     "speaker": "Ornette Coleman",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nate chinen"
+    },
+    {
+     "source": "chinen-2006-language",
+     "quote": "Tony Falanga mostly bowed his, in a plangent tone.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:nate chinen"
+    }
+   ],
+   "said_as": [
+    "Ornette Coleman heard Tony Falanga's bow playing, especially in the higher register, and was taken with it.",
+    "Ornette Coleman said he would look for a second bass player so that Tony Falanga could stay with the bow.",
+    "Tony Falanga mostly bowed his bass, in a plangent tone."
+   ],
+   "id": "c26"
+  },
+  {
+   "text": "When Alan Silva decided to concentrate on the bow, he was able to develop certain arco techniques that fitted perfectly with Henry Grimes's intricate pizzicato.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wilmer-1977-serious"
+   ],
+   "support": [
+    {
+     "source": "wilmer-1977-serious",
+     "quote": "he was able to develop certain arco techniques that fitted perfectly with Henry Grimes’s intricate pizzicato.",
+     "pages": "pp. 87–88",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:valerie wilmer"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 16000,
+  "sources_read": 40,
+  "claims_read": 51,
+  "claims_kept": 42,
+  "dropped": {
+   "quote not in the passage": 3,
+   "a name or number from outside the passage": 6
+  },
+  "claims": 27,
+  "repeated": 5,
+  "sources_used": 28,
+  "independent": 28,
+  "failed": []
+ }
+}

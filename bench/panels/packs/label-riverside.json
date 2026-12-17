@@ -1,0 +1,1098 @@
+{
+ "version": "pack-1",
+ "record": "label:riverside",
+ "tag": "label:riverside",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:53:47+00:00",
+ "facts": {
+  "id": "label:riverside",
+  "type": "label",
+  "name": "Riverside",
+  "aliases": [],
+  "mbid": "fd9ac552-7dae-42e4-98bf-d3a634bded8a",
+  "span": null,
+  "records": [
+   {
+    "id": "brilliant-corners",
+    "title": "Brilliant Corners",
+    "artist": "Thelonious Monk",
+    "year": 1956,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "freedom-suite",
+    "title": "Freedom Suite",
+    "artist": "Sonny Rollins",
+    "year": 1958,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Riverside",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "brilliant-corners",
+    "title": "Brilliant Corners",
+    "minutes": ""
+   },
+   {
+    "slug": "freedom-suite",
+    "title": "Freedom Suite",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Thelonious Monk",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Sonny Rollins",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "altrockchick-2025-brilliant": {
+   "short": "altrockchick 2025",
+   "cite": "altrockchick, “Thelonious Monk – Brilliant Corners – Classic Music Review”, *altrockchick.com*, 2025",
+   "url": "https://altrockchick.com/2025/05/25/thelonious-monk-brilliant-corners-classic-music-review/",
+   "author": "altrockchick",
+   "title": "Thelonious Monk – Brilliant Corners – Classic Music Review",
+   "venue": "altrockchick.com",
+   "year": 2025,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:altrockchick"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "blumenthal-1992-prestige": {
+   "short": "Blumenthal 1992",
+   "cite": "Bob Blumenthal, *Sonny Rollins: The Complete Prestige Recordings*, 1992",
+   "url": "https://jazzprofiles.blogspot.com/2017/09/sonny-rollins-prestige-years-from.html",
+   "author": "Bob Blumenthal",
+   "title": "Sonny Rollins: The Complete Prestige Recordings",
+   "venue": "",
+   "year": 1992,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:bob blumenthal"
+  },
+  "campbell-2026-chicago": {
+   "short": "Campbell 2026",
+   "cite": "Robert L. Campbell (with Christopher Trent and Robert Pruter), “From Sonny Blount to Sun Ra: The Chicago Years”, 2026",
+   "url": "https://campber.people.clemson.edu/sunra.html",
+   "author": "Robert L. Campbell (with Christopher Trent and Robert Pruter)",
+   "title": "From Sonny Blount to Sun Ra: The Chicago Years",
+   "venue": "",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:robert l. campbell"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "downbeat-1958-fourstar": {
+   "short": "Beat 1958",
+   "cite": "Down Beat, “Four-star (or more) LP listing”, *Down Beat 25:24, 27 November 1958*, 1958",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-11-27-25-24.pdf",
+   "author": "Down Beat",
+   "title": "Four-star (or more) LP listing",
+   "venue": "Down Beat 25:24, 27 November 1958",
+   "year": 1958,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:down beat"
+  },
+  "downbeat-1958-westcoast": {
+   "short": "Gold 1958",
+   "cite": "Don Gold (ed.), “Music News: USA West (label release round-up)”, *Down Beat 25:18, 4 September 1958*, 1958",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-09-04-25-18.pdf",
+   "author": "Don Gold (ed.)",
+   "title": "Music News: USA West (label release round-up)",
+   "venue": "Down Beat 25:18, 4 September 1958",
+   "year": 1958,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:don gold"
+  },
+  "downbeat-1960-01-21": {
+   "short": "downbeat-1960-01-21",
+   "cite": "downbeat-1960-01-21",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/60/DB%201960-01-21.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:downbeat-1960-01-21"
+  },
+  "downbeat-1960-02-04": {
+   "short": "downbeat-1960-02-04",
+   "cite": "downbeat-1960-02-04",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/60/DB%201960-02-04.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:downbeat-1960-02-04"
+  },
+  "fitterling-1997-monk": {
+   "short": "Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": "",
+   "author": "Thomas Fitterling",
+   "title": "Thelonious Monk: His Life and Music",
+   "venue": "",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:thomas fitterling"
+  },
+  "fordham-2010-monk": {
+   "short": "Fordham 2010",
+   "cite": "John Fordham, “50 great moments in jazz: The renaissance of Thelonious Monk”, *The Guardian*, 2010",
+   "url": "https://www.theguardian.com/music/musicblog/2010/apr/29/thelonious-monk",
+   "author": "John Fordham",
+   "title": "50 great moments in jazz: The renaissance of Thelonious Monk",
+   "venue": "The Guardian",
+   "year": 2010,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:john fordham"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "giddins-2002-monk": {
+   "short": "Giddins 2002",
+   "cite": "Gary Giddins, “Interview Archive: Gary Giddins on Thelonious Monk”, *Jerry Jazz Musician*, 2002",
+   "url": "https://www.jerryjazzmusician.com/interview-archive-gary-giddins-on-thelonious-monk/",
+   "author": "Gary Giddins",
+   "title": "Interview Archive: Gary Giddins on Thelonious Monk",
+   "venue": "Jerry Jazz Musician",
+   "year": 2002,
+   "kind": "interview",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "gioia-2011-history": {
+   "short": "Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": "",
+   "author": "Ted Gioia",
+   "title": "The History of Jazz",
+   "venue": "",
+   "year": 2011,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "hentoff-1961-jazz": {
+   "short": "Hentoff 1961",
+   "cite": "Nat Hentoff, *The Jazz Life*, *chapter \"Charles Mingus\"*, 1961",
+   "url": "",
+   "author": "Nat Hentoff",
+   "title": "The Jazz Life",
+   "venue": "chapter \"Charles Mingus\"",
+   "year": 1961,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:nat hentoff"
+  },
+  "iverson-2017-centennial": {
+   "short": "Iverson 2017",
+   "cite": "Ethan Iverson, “Thelonious Sphere Monk Centennial: Primary and Secondary Documents”, *Do the Math*, 2017",
+   "url": "https://ethaniverson.com/thelonious-sphere-monk-centennial-primary-and-secondary-documents/",
+   "author": "Ethan Iverson",
+   "title": "Thelonious Sphere Monk Centennial: Primary and Secondary Documents",
+   "venue": "Do the Math",
+   "year": 2017,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan iverson"
+  },
+  "jackson-2012-blowin": {
+   "short": "Jackson 2012",
+   "cite": "Travis A. Jackson, *Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene*, 2012",
+   "url": "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html",
+   "author": "Travis A. Jackson",
+   "title": "Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene",
+   "venue": "",
+   "year": 2012,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:travis a. jackson"
+  },
+  "jarretthousenorth-2025-brilliant": {
+   "short": "Jarrett 2025",
+   "cite": "Tim Jarrett, “Thelonious Monk, Brilliant Corners”, *Jarrett House North*, 2025",
+   "url": "https://jarretthousenorth.com/2025/07/12/thelonious-monk-brilliant-corners/",
+   "author": "Tim Jarrett",
+   "title": "Thelonious Monk, Brilliant Corners",
+   "venue": "Jarrett House North",
+   "year": 2025,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:tim jarrett"
+  },
+  "jazzjournal-1961-monk": {
+   "short": "Lascelles 1961",
+   "cite": "Gerald Lascelles, “Thelonious Monk: Brilliant Corners (Riverside RLP 12-226)”, *Jazz Journal, November 1961*, 1961",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/Jazz-Journal/60s/Jazz-Journal-1961-11.pdf",
+   "author": "Gerald Lascelles",
+   "title": "Thelonious Monk: Brilliant Corners (Riverside RLP 12-226)",
+   "venue": "Jazz Journal, November 1961",
+   "year": 1961,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:gerald lascelles"
+  },
+  "jazzstandards-nd-cottontail": {
+   "short": "JazzStandards.com n.d.",
+   "cite": "JazzStandards.com, “Cottontail”, *JazzStandards.com*",
+   "url": "https://www.jazzstandards.com/compositions-2/cottontail.htm",
+   "author": "JazzStandards.com",
+   "title": "Cottontail",
+   "venue": "JazzStandards.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzstandards.com"
+  },
+  "jazztome-nd-brilliant": {
+   "short": "Thelonious Monk – Brilliant Corners (1957) 2023",
+   "cite": "“Thelonious Monk – Brilliant Corners (1957)”, *The Jazz Tome*, 2023",
+   "url": "https://thejazztome.info/thelonious-monk-brilliant-corners/",
+   "author": "",
+   "title": "Thelonious Monk – Brilliant Corners (1957)",
+   "venue": "The Jazz Tome",
+   "year": 2023,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:jazztome-nd-brilliant"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  }
+ },
+ "claims": [
+  {
+   "text": "Riverside had Thelonious Monk record standards and familiar pieces by established composers, including Duke Ellington, rather than his own compositions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "jackson-2012-blowin",
+    "jarretthousenorth-2025-brilliant",
+    "jazztome-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "The strategy employed by Orrin Keepnews and Bill Grauer was to have Monk record more familiar pieces written by established composers to allow the listening public to get used to his unconventional style.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "jackson-2012-blowin",
+     "quote": "Monk’s second session for Riverside produced another album of jazz standards, again at the request of Grauer and Keepnews.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:travis a. jackson"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "The owners suggested that Monk could begin by covering Duke Ellington",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "jackson-2012-blowin",
+     "quote": "we would start by avoiding bebop horns and intricate original tunes",
+     "pages": "",
+     "speaker": "Orrin Keepnews",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:travis a. jackson"
+    },
+    {
+     "source": "jarretthousenorth-2025-brilliant",
+     "quote": "the 1955 pair of standards albums (recorded as his first for Riverside Records)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:tim jarrett"
+    },
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "After releasing two albums of Thelonious Monk at work with trio instrumentation on standard tunes",
+     "pages": "",
+     "speaker": "Charles A. Robertson",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazztome-nd-brilliant"
+    }
+   ],
+   "said_as": [
+    "Monk's second session for Riverside produced another album of jazz standards, again at the request of Grauer and Keepnews.",
+    "Orrin Keepnews and Bill Grauer employed a strategy for Riverside to have Monk record more familiar pieces by established composers to make his unconventional style more accessible.",
+    "Orrin Keepnews said that he and Bill Grauer decided they would start by avoiding bebop horns and intricate original tunes.",
+    "Riverside released two albums of Thelonious Monk playing trio instrumentation on standard tunes.",
+    "Riverside's owners suggested that Monk could begin by covering Duke Ellington.",
+    "Thelonious Monk's first recordings for Riverside Records were a 1955 pair of standards albums."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Orrin Keepnews was a producer and founder of Riverside.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "downbeat-1960-01-21",
+    "giddins-2002-monk",
+    "jarretthousenorth-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1960-01-21",
+     "quote": "Orrin Keepnews of Riverside",
+     "pages": "p. 12",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:downbeat-1960-01-21"
+    },
+    {
+     "source": "giddins-2002-monk",
+     "quote": "Riverside Records producer Orrin Keepnews wrote",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "jarretthousenorth-2025-brilliant",
+     "quote": "producer and Riverside founder Orrin Keepnews",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:tim jarrett"
+    }
+   ],
+   "said_as": [
+    "Orrin Keepnews was a producer for Riverside Records.",
+    "Orrin Keepnews was of Riverside."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Riverside was an independent jazz label.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "deveaux-2009-jazz",
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "But new independent labels were delighted to take up the slack, among them Blue Note, Prestige, Contemporary, and Riverside.",
+     "pages": "pp. 346–347",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Then he went to Riverside, a startup label.",
+     "pages": "",
+     "speaker": "Cuscuna",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "unlike the many celebrated jazz independents like Blue Note and Riverside that struggled to distinction.",
+     "pages": "pp. 17–18",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Cuscuna called Riverside a startup label.",
+    "Riverside was among the new independent labels that took up the slack when major labels were disinclined to pursue hard bop.",
+    "Riverside was one of the celebrated jazz independents that struggled to distinction."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Thelonious Monk was not allowed to record his own compositions until his third Riverside release/recording in 1956.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "jackson-2012-blowin",
+    "jarretthousenorth-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Riverside had always planned to take Monk off the leash for the third album.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "complained that Riverside was “denying Monk the opportunity to record his own music” (Kelley).",
+     "pages": "",
+     "speaker": "Robin Kelley",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "jackson-2012-blowin",
+     "quote": "It was only with his third release that Monk was allowed to record his own compositions.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:travis a. jackson"
+    },
+    {
+     "source": "jarretthousenorth-2025-brilliant",
+     "quote": "his third recording for Riverside Records in 1956",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:tim jarrett"
+    }
+   ],
+   "said_as": [
+    "Critics complained that Riverside was denying Monk the opportunity to record his own music.",
+    "It was only with his third release that Monk was allowed to record his own compositions.",
+    "Riverside had always planned to take Monk off the leash for the third album.",
+    "Thelonious Monk made his third recording for Riverside Records in 1956."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Thelonious Monk's Riverside recordings, including Brilliant Corners, were important/classic.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "fitterling-1997-monk",
+    "gioia-2011-history",
+    "jarretthousenorth-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "The Riverside Years: Breakthrough",
+     "pages": "pp. 10–14",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    },
+    {
+     "source": "gioia-2011-history",
+     "quote": "setting down classic tracks for Blue Note, Prestige, Riverside, and Columbia.",
+     "pages": "pp. 230–231",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "jarretthousenorth-2025-brilliant",
+     "quote": "Riverside’s most important modern jazz LP to date.",
+     "pages": "",
+     "speaker": "Nat Hentoff",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:tim jarrett"
+    }
+   ],
+   "said_as": [
+    "Nat Hentoff called Brilliant Corners “Riverside’s most important modern jazz LP to date.”",
+    "Thelonious Monk recorded classic tracks for Riverside.",
+    "Thelonious Monk's Riverside years were a breakthrough."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Cuscuna said Riverside really hammered away at trying to get Monk recognition.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "jazztome-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Riverside really hammered away at trying to get Monk recognition.",
+     "pages": "",
+     "speaker": "Cuscuna",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "Riverside reveals the method to its planning: “a plot to seduce non-followers of Monk into giving him a hearing.”",
+     "pages": "",
+     "speaker": "Charles A. Robertson",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:jazztome-nd-brilliant"
+    }
+   ],
+   "said_as": [
+    "Riverside's plan was to seduce non-followers of Monk into giving him a hearing."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Sonny Rollins played with Thelonious Monk on Riverside in 1956, on Brilliant Corners.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "blumenthal-1992-prestige",
+    "fordham-2010-monk"
+   ],
+   "support": [
+    {
+     "source": "fordham-2010-monk",
+     "quote": "in December 1956 Riverside recorded Brilliant Corners, with Sonny Rollins and Ernie Henry on sax, Clark Terry on trumpet, Oscar Pettiford on bass and Max Roach on drums",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:john fordham"
+    },
+    {
+     "source": "blumenthal-1992-prestige",
+     "quote": "While 1956 would also find him making important studio appearances elsewhere—with Clifford Brown/Max Roach and the succeeding Roach quintet on EmArcy, with Thelonious Monk on Riverside, and on the first of his own Blue Note albums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [
+    "In 1956, Sonny Rollins made an important studio appearance with Thelonious Monk on Riverside.",
+    "In December 1956 Riverside recorded Brilliant Corners with Sonny Rollins and Ernie Henry on sax, Clark Terry on trumpet, Oscar Pettiford on bass and Max Roach on drums."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Thelonious Monk recorded for Riverside.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "downbeat-1958-westcoast",
+    "iverson-2017-centennial"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1958-westcoast",
+     "quote": "This genius of modern music is an exclusive Riter- side recording artist; he is brilliantly represented on Riiet side by these exceptional albums—",
+     "pages": "pp. 21–23",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don gold"
+    },
+    {
+     "source": "iverson-2017-centennial",
+     "quote": "The rich discography mostly divides neatly into label: Blue Note, Prestige, Riverside, Columbia, and Black Lion.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [
+    "Thelonious Monk was an exclusive Riverside recording artist.",
+    "Thelonious Monk's discography divides into labels including Riverside."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Chet Baker Plays the Best of Lerner & Loewe was on Riverside.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1960-02-04"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1960-02-04",
+     "quote": "from Chet Baker Plays the Best of Lerner & Loewe, Riverside",
+     "pages": "p. 31",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:downbeat-1960-02-04"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Chris Albertson recorded Ida Cox for Riverside.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzjournal-1961-monk"
+   ],
+   "support": [
+    {
+     "source": "jazzjournal-1961-monk",
+     "quote": "Chris Albertson recorded Ida Cox for Riverside",
+     "pages": "p. 25",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:gerald lascelles"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "Clark Terry assembled a group of mostly Ellington sidemen for a 1957 Riverside date.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-cottontail"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-cottontail",
+     "quote": "assembled a group of mostly Ellington sidemen for a 1957 Riverside date",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "Coleman Hawkins played as a sideman on a Thelonious Monk album for Riverside.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "hentoff-1961-jazz"
+   ],
+   "support": [
+    {
+     "source": "hentoff-1961-jazz",
+     "quote": "Hawkins played as a sideman on a Monk Riverside album.",
+     "pages": "pp. 203–204",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Ed Michel got his start producing jazz and blues albums at World Pacific and Riverside Records before moving to Impulse in 1969.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Ed Michel got his start producing jazz and blues albums at World Pacific and Riverside Records before moving over to Impulse in 1969.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "John Jenkins subsequently recorded for Prestige, Blue Note, and Riverside.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "campbell-2026-chicago"
+   ],
+   "support": [
+    {
+     "source": "campbell-2026-chicago",
+     "quote": "Jenkins subsequently recorded for Prestige, Blue Note, and Riverside.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:robert l. campbell"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Keepnews thought at first he would give Monk a fresh start on the new Riverside label.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "fordham-2010-monk"
+   ],
+   "support": [
+    {
+     "source": "fordham-2010-monk",
+     "quote": "thought at first he'd give Monk a fresh start on the new Riverside label",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john fordham"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Orrin Keepnews took a more hands-on approach in recording Thelonious Monk for Riverside.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jackson-2012-blowin"
+   ],
+   "support": [
+    {
+     "source": "jackson-2012-blowin",
+     "quote": "Orrin Keepnews, however, took a more hands-on approach in recording Thelonious Monk for Riverside",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:travis a. jackson"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "Riverside had faith in Ernie Henry, and his work on alto justified it.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazztome-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "Ernie Henry, whose work on alto justifies this label’s faith in him.",
+     "pages": "",
+     "speaker": "Charles A. Robertson",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazztome-nd-brilliant"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Riverside released Sonny Rollins's Freedom Suite as catalog 12-258.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1958-fourstar"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1958-fourstar",
+     "quote": "Sonny Rollins. Freedom Suite (Riverside 12-258).",
+     "pages": "p. 30",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:down beat"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Riverside was one of the labels Lewis recorded for.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "including Riverside, Blue Note, and Verve",
+     "pages": "p. 77",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "The authors call a collection a first-rate sampling of Kenny Drew's work for Riverside, with emphasis on trio work.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Collection is a first-rate sampling of Kenny’s work for Riverside; the emphasis is very much on trio work, with a couple of bonus tracks to please collectors.",
+     "pages": "pp. 419–420",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "These jazz artists were leaders only on Riverside LPs.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1958-westcoast"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1958-westcoast",
+     "quote": "these exceptional jazz artists leaders only on Riverside LPs",
+     "pages": "pp. 21–23",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:don gold"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15990,
+  "sources_read": 40,
+  "claims_read": 42,
+  "claims_kept": 38,
+  "dropped": {
+   "a name or number from outside the passage": 2,
+   "quote not in the passage": 2
+  },
+  "claims": 21,
+  "repeated": 8,
+  "sources_used": 23,
+  "independent": 22,
+  "failed": []
+ }
+}

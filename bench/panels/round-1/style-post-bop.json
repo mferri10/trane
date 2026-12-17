@@ -1,0 +1,84 @@
+{
+ "tag": "style:post-bop",
+ "verdict": "write",
+ "why": "style; 22 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Post-bop covers a range of jazz styles that kept the bebop vocabulary of Charlie Parker and his contemporaries as a reference point. In 1963 Amiri Baraka wrote, “Charlie Parker's influence is just as important to post-bop piano players as it is to saxophonists.”\n\nScott DeVeaux and Gary Giddins considered Miles Davis the central figure of the post-bop era. His quintet adapted some ideas from free jazz. Eric Dolphy took post-bop closer to free jazz.\n\nSoloists vary the rhythm of their phrases. On Filles de Kilimanjaro the phrases often linger. The form of a tune can change as the musicians improvise. Even a nine-bar tune with no chord changes was hardly unusual.",
+ "words": 111,
+ "used": [
+  "c1",
+  "c4",
+  "c3",
+  "c2",
+  "c6",
+  "c7"
+ ],
+ "lifts": [
+  {
+   "quote": "Charlie Parker's influence is just as important to post-bop piano players as it is to saxophonists.",
+   "source": "baraka-1963-coltrane",
+   "claim": "c1"
+  }
+ ],
+ "foot": [
+  {
+   "id": "baraka-1963-coltrane",
+   "short": "Amiri Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": ""
+  },
+  {
+   "id": "bluenote-2013-outtolunch",
+   "short": "Blue Note Records 2013",
+   "cite": "Blue Note Records, “Out To Lunch With Eric Dolphy”, *bluenote.com Spotlight*, 2013",
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/"
+  },
+  {
+   "id": "bailey-2011-shape",
+   "short": "C. Michael Bailey 2011",
+   "cite": "C. Michael Bailey, “Ornette Coleman: The Shape Of Jazz To Come”, *All About Jazz*, 2011",
+   "url": "https://www.allaboutjazz.com/ornette-coleman-the-shape-of-jazz-to-come-by-c-michael-bailey"
+  },
+  {
+   "id": "dipiero-2022-contingent",
+   "short": "Dan DiPiero 2022",
+   "cite": "Dan DiPiero, *Contingent Encounters: Improvisation in Music and Everyday Life*, 2022",
+   "url": "https://hdl.handle.net/2144/51510"
+  },
+  {
+   "id": "michaelsen-2013-interaction",
+   "short": "Garrett Michaelsen 2013",
+   "cite": "Garrett Michaelsen, “Analyzing Musical Interaction in Jazz Improvisations of the 1960s”, 2013",
+   "url": ""
+  },
+  {
+   "id": "tomlinson-1991-dialogics",
+   "short": "Gary Tomlinson 1991",
+   "cite": "Gary Tomlinson, “Cultural Dialogics and Jazz: A White Historian Signifies”, *Black Music Research Journal*, 1991",
+   "url": ""
+  },
+  {
+   "id": "grasse-2024-revolutionary",
+   "short": "Jonathon Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": ""
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "gioia-2011-history",
+   "short": "Ted Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": ""
+  }
+ ],
+ "problems": []
+}

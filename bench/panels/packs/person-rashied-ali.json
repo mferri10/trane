@@ -1,0 +1,1545 @@
+{
+ "version": "pack-1",
+ "record": "person:rashied-ali",
+ "tag": "person:rashied-ali",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:24:35+00:00",
+ "facts": {
+  "id": "person:rashied-ali",
+  "type": "person",
+  "name": "Rashied Ali",
+  "aliases": [],
+  "mbid": "6f1b3d92-a84b-40df-a111-6c0b189ca478",
+  "span": null,
+  "records": [
+   {
+    "id": "meditations",
+    "title": "Meditations",
+    "artist": "John Coltrane",
+    "year": 1965,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "interstellar-space",
+    "title": "Interstellar Space",
+    "artist": "John Coltrane",
+    "year": 1967,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "artist": "Alice Coltrane",
+    "year": 1970,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "drums (drum set)",
+   "drums"
+  ],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Rashied Ali",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "meditations",
+    "title": "Meditations",
+    "minutes": ""
+   },
+   {
+    "slug": "interstellar-space",
+    "title": "Interstellar Space",
+    "minutes": ""
+   },
+   {
+    "slug": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Alice Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "acousticsounds-2026-satchidananda": {
+   "short": "Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series) 2026",
+   "cite": "“Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series)”, *Acoustic Sounds*, 2026",
+   "url": "https://store.acousticsounds.com/detail.cfm?title_id=174595&print=t&n=Alice_Coltrane-Journey_In_Satchidananda-180_Gram_Vinyl_Record",
+   "author": "",
+   "title": "Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series)",
+   "venue": "Acoustic Sounds",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:acousticsounds-2026-satchidananda"
+  },
+  "albumism-2026-satchidananda": {
+   "short": "Alice Coltrane's 'Journey In Satchidananda' Turns 55 2026",
+   "cite": "“Alice Coltrane's 'Journey In Satchidananda' Turns 55”, *Albumism*, 2026",
+   "url": "https://albumism.com/features/alice-coltrane-journey-in-satchidananda",
+   "author": "",
+   "title": "Alice Coltrane's 'Journey In Satchidananda' Turns 55",
+   "venue": "Albumism",
+   "year": 2026,
+   "kind": "web",
+   "stance": "press",
+   "family": "source:albumism-2026-satchidananda"
+  },
+  "alicecoltrane-2026-satchidananda": {
+   "short": "AliceColtrane.com 2026",
+   "cite": "AliceColtrane.com, “Journey in Satchidananda”, *alicecoltrane.com (official site)*, 2026",
+   "url": "https://www.alicecoltrane.com/journey-in-satchidananda",
+   "author": "AliceColtrane.com",
+   "title": "Journey in Satchidananda",
+   "venue": "alicecoltrane.com (official site)",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:alicecoltrane.com"
+  },
+  "allmusic-2026-satchidananda": {
+   "short": "Jurek 2026",
+   "cite": "Thom Jurek, “Journey in Satchidananda review”, *AllMusic*, 2026",
+   "url": "https://www.allmusic.com/album/journey-in-satchidananda-mw0000204160",
+   "author": "Thom Jurek",
+   "title": "Journey in Satchidananda review",
+   "venue": "AllMusic",
+   "year": 2026,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:thom jurek"
+  },
+  "berkman-2010-monument": {
+   "short": "Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html",
+   "author": "Franya J. Berkman",
+   "title": "Monument Eternal: The Music of Alice Coltrane",
+   "venue": "Wesleyan University Press",
+   "year": 2010,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:franya j. berkman"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "broomer-1967-free": {
+   "short": "Broomer 1967",
+   "cite": "Stu Broomer, “Albert Ayler on Record: Free Spiritual Music, Part 1”, *Coda*, 1967",
+   "url": "http://www.ayler.co.uk/html/article2.html",
+   "author": "Stu Broomer",
+   "title": "Albert Ayler on Record: Free Spiritual Music, Part 1",
+   "venue": "Coda",
+   "year": 1967,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:stu broomer"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "coltranehome-2026-satchidananda": {
+   "short": "Journey in Satchidananda 2026",
+   "cite": "“Journey in Satchidananda”, *The John & Alice Coltrane Home*, 2026",
+   "url": "https://thecoltranehome.org/music-of-the-home/journey-in-satchidananda/",
+   "author": "",
+   "title": "Journey in Satchidananda",
+   "venue": "The John & Alice Coltrane Home",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:coltranehome-2026-satchidananda"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "discogs-1971-satchidananda": {
+   "short": "Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda (Impulse! AS 9203, US 1971) 1971",
+   "cite": "“Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda (Impulse! AS 9203, US 1971)”, *Discogs*, 1971",
+   "url": "https://www.discogs.com/release/549847-Alice-Coltrane-Featuring-Pharoah-Sanders-Journey-In-Satchidananda",
+   "author": "",
+   "title": "Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda (Impulse! AS 9203, US 1971)",
+   "venue": "Discogs",
+   "year": 1971,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:discogs-1971-satchidananda"
+  },
+  "encyclopedia-nd-coltrane": {
+   "short": "Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr",
+   "author": "Lewis Porter",
+   "title": "Coltrane, John (William Jr.)",
+   "venue": "Encyclopedia.com (Baker's/Contemporary Musicians entry)",
+   "year": null,
+   "kind": "web",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "giddins-2002-coltrane": {
+   "short": "giddins-2002-coltrane",
+   "cite": "giddins-2002-coltrane",
+   "url": "https://www.jerryjazzmusician.com/conversations-with-gary-giddins-on-john-coltrane/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:giddins-2002-coltrane"
+  },
+  "gioia-2011-history": {
+   "short": "Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": "",
+   "author": "Ted Gioia",
+   "title": "The History of Jazz",
+   "venue": "",
+   "year": 2011,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "gioia-2012-standards": {
+   "short": "Gioia 2012",
+   "cite": "Ted Gioia, *The Jazz Standards: A Guide to the Repertoire*, 2012",
+   "url": "https://dokumen.pub/the-jazz-standards-a-guide-to-the-repertoire.html",
+   "author": "Ted Gioia",
+   "title": "The Jazz Standards: A Guide to the Repertoire",
+   "venue": "",
+   "year": 2012,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "hein-2019-naima": {
+   "short": "Hein 2019",
+   "cite": "Ethan Hein, “Naima”, *ethanhein.com*, 2019",
+   "url": "https://www.ethanhein.com/wp/2019/naima/",
+   "author": "Ethan Hein",
+   "title": "Naima",
+   "venue": "ethanhein.com",
+   "year": 2019,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan hein"
+  },
+  "jost-1974-freejazz": {
+   "short": "Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": "",
+   "author": "Ekkehard Jost",
+   "title": "Free Jazz",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:ekkehard jost"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "kalamu-2007-satchidananda": {
+   "short": "Salaam 2007",
+   "cite": "Kalamu ya Salaam, “ALICE COLTRANE / “Journey in Satchidananda””, *Breath of Life*, 2007",
+   "url": "https://www.kalamu.com/bol/2007/01/21/alice-coltrane-%E2%80%9Cjourney-in-satchidananda%E2%80%9D/",
+   "author": "Kalamu ya Salaam",
+   "title": "ALICE COLTRANE / “Journey in Satchidananda”",
+   "venue": "Breath of Life",
+   "year": 2007,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:kalamu ya salaam"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "porter-1998-coltrane": {
+   "short": "Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": "",
+   "author": "Lewis Porter",
+   "title": "John Coltrane: His Life and Music",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "ratliff-2007-coltrane": {
+   "short": "Ratliff 2007",
+   "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "Coltrane: The Story of a Sound",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "rollingstone-2026-satchidananda": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, “Inside Alice Coltrane's Spiritual Jazz Awakening (excerpt from Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane)”, *Rolling Stone*, 2026",
+   "url": "https://www.rollingstone.com/music/music-features/alice-coltrane-journey-in-satchidananda-book-1235522140/",
+   "author": "Andy Beta",
+   "title": "Inside Alice Coltrane's Spiritual Jazz Awakening (excerpt from Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane)",
+   "venue": "Rolling Stone",
+   "year": 2026,
+   "kind": "chapter",
+   "stance": "press",
+   "family": "author:andy beta"
+  },
+  "saul-1999-giantsteps": {
+   "short": "Saul 1999",
+   "cite": "Scott Saul, “Giant Steps (review of Lewis Porter, John Coltrane: His Life and Music, and The John Coltrane Companion)”, *Boston Review*, 1999",
+   "url": "https://www.bostonreview.net/articles/scott-saul-review-books-coltrane/",
+   "author": "Scott Saul",
+   "title": "Giant Steps (review of Lewis Porter, John Coltrane: His Life and Music, and The John Coltrane Companion)",
+   "venue": "Boston Review",
+   "year": 1999,
+   "kind": "review",
+   "stance": "social",
+   "family": "author:scott saul"
+  },
+  "schwartz-1992-ayler": {
+   "short": "Schwartz 1992",
+   "cite": "Jeff Schwartz, *Albert Ayler: His Life and Music*, 1992",
+   "url": "https://www.oocities.org/jeff_l_schwartz/ayler.html",
+   "author": "Jeff Schwartz",
+   "title": "Albert Ayler: His Life and Music",
+   "venue": "",
+   "year": 1992,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jeff schwartz"
+  },
+  "szwed-1997-space": {
+   "short": "Szwed 1997",
+   "cite": "John F. Szwed, *Space Is the Place: The Lives and Times of Sun Ra*, *New York: Pantheon*, 1997",
+   "url": "https://monoskop.org/images/a/a2/Szwed_John_F_Space_Is_The_Place_The_Lives_And_Times_of_Sun_Ra.pdf",
+   "author": "John F. Szwed",
+   "title": "Space Is the Place: The Lives and Times of Sun Ra",
+   "venue": "New York: Pantheon",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:john f. szwed"
+  },
+  "thomas-1975-chasin": {
+   "short": "Thomas 1975",
+   "cite": "J. C. Thomas, *Chasin' the Trane: The Music and Mystique of John Coltrane*, 1975",
+   "url": "",
+   "author": "J. C. Thomas",
+   "title": "Chasin' the Trane: The Music and Mystique of John Coltrane",
+   "venue": "",
+   "year": 1975,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:j. c. thomas"
+  },
+  "waxpoetics-2021-giantsteps": {
+   "short": "Amorosi 2021",
+   "cite": "A. D. Amorosi, “Leaps and Bounds: Ravi Coltrane on John Coltrane's evolutionary jump on the 1960 masterpiece Giant Steps”, *Wax Poetics*, 2021",
+   "url": "https://magazine.waxpoetics.com/article/john-coltrane-evolutionary-jump-1960-masterpiece-giant-steps/",
+   "author": "A. D. Amorosi",
+   "title": "Leaps and Bounds: Ravi Coltrane on John Coltrane's evolutionary jump on the 1960 masterpiece Giant Steps",
+   "venue": "Wax Poetics",
+   "year": 2021,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:a. d. amorosi"
+  },
+  "wikipedia-2026-satchidananda": {
+   "short": "Journey in Satchidananda 2026",
+   "cite": "“Journey in Satchidananda”, *Wikipedia*, 2026",
+   "url": "https://en.wikipedia.org/wiki/Journey_in_Satchidananda",
+   "author": "",
+   "title": "Journey in Satchidananda",
+   "venue": "Wikipedia",
+   "year": 2026,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:wikipedia-2026-satchidananda"
+  }
+ },
+ "claims": [
+  {
+   "text": "Rashied Ali is credited/listed on drums on Alice Coltrane's Journey in Satchidananda.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 8,
+   "sources": [
+    "acousticsounds-2026-satchidananda",
+    "albumism-2026-satchidananda",
+    "alicecoltrane-2026-satchidananda",
+    "allmusic-2026-satchidananda",
+    "coltranehome-2026-satchidananda",
+    "cook-2008-penguin",
+    "kalamu-2007-satchidananda",
+    "wikipedia-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "Listen with your inner ear to Alice along with Pharoah Sanders, Charlie Haden, Rashied Ali, Cecil McBee, and others.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:acousticsounds-2026-satchidananda"
+    },
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "Rashied Ali, drums; Tulsi, tanpura",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:acousticsounds-2026-satchidananda"
+    },
+    {
+     "source": "albumism-2026-satchidananda",
+     "quote": "Alongside Alice’s beautiful harp and piano playing, are Sanders (on various woodwind instruments), Cecil McBee and Charlie Haden on bass, and Rashied Ali on drums.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:albumism-2026-satchidananda"
+    },
+    {
+     "source": "alicecoltrane-2026-satchidananda",
+     "quote": "Drums — Rashied Ali",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alicecoltrane.com"
+    },
+    {
+     "source": "allmusic-2026-satchidananda",
+     "quote": "With a tamboura player, Cecil McBee on bass, Rashied Ali on drums, and Majid Shabazz on bells and tambourine",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thom jurek"
+    },
+    {
+     "source": "coltranehome-2026-satchidananda",
+     "quote": "Recorded at the home on November 8th, 1970 with Alice on piano and harp, Pharoah Sanders on soprano saxophone and percussion, Cecil McBee on double bass (except “Isis and Osiris” which features Charlie Haden on bass), Rashied Ali on drums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:coltranehome-2026-satchidananda"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Rashied Ali (born 1935) , ¢ DRUMS",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "discogs-1971-satchidananda",
+     "quote": "Drums – Rashied Ali",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alicecoltrane.com"
+    },
+    {
+     "source": "kalamu-2007-satchidananda",
+     "quote": "The line up is Alice Coltrane on harp, Pharoah Sanders on sax, Cecil McBee on bass, Rashied Ali on drums, and Majid Shabazz on bells and tambourine.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:kalamu ya salaam"
+    },
+    {
+     "source": "wikipedia-2026-satchidananda",
+     "quote": "Coltrane is joined on the album by saxophonist Pharoah Sanders, bassists Cecil McBee and Charlie Haden, and drummer Rashied Ali.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:wikipedia-2026-satchidananda"
+    }
+   ],
+   "said_as": [
+    "Downbeat lists Rashied Ali among the musicians to listen to on Alice Coltrane's Journey in Satchidananda.",
+    "Rashied Ali is credited as the drummer on Journey in Satchidananda.",
+    "Rashied Ali is credited on drums for Journey In Satchidananda.",
+    "Rashied Ali is listed on drums for the recording of Journey in Satchidananda on November 8th, 1970.",
+    "Rashied Ali is listed on drums.",
+    "Rashied Ali is the drummer on Alice Coltrane's album Journey in Satchidananda, alongside Pharoah Sanders, Cecil McBee, and Charlie Haden.",
+    "Rashied Ali played drums in the lineup for “Journey in Satchidananda.”",
+    "Rashied Ali played drums on Alice Coltrane's Journey In Satchidananda.",
+    "Rashied Ali played drums on Journey in Satchidananda.",
+    "Rashied Ali played drums on the studio tracks of Alice Coltrane's Journey in Satchidananda."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Rashied Ali became John Coltrane's drummer, replacing Elvin Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 6,
+   "sources": [
+    "broomer-1967-free",
+    "deveaux-2009-jazz",
+    "devito-2013-reference",
+    "gioia-2011-history",
+    "jost-1974-freejazz",
+    "waxpoetics-2021-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "broomer-1967-free",
+     "quote": "Rashied Ali, his new drummer",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:stu broomer"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "He replaced Elvin Jones with Rashied Ali",
+     "pages": "pp. 413–414",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "Rashied Ali (who would eventually replace Elvin Jones)",
+     "pages": "pp. 318–319",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "gioia-2011-history",
+     "quote": "the ﬁ nal quartet with Alice Coltrane and Rashied Ali",
+     "pages": "pp. 287–288",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "Their places were taken by John Coltrane’s wife, harpist and pianist Alice McLeod Coltrane, and the drummer Rashied Ali.",
+     "pages": "p. 100",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    },
+    {
+     "source": "waxpoetics-2021-giantsteps",
+     "quote": "1966–’67 Coltrane drummer Rashied Ali",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:a. d. amorosi"
+    }
+   ],
+   "said_as": [
+    "Coltrane replaced Elvin Jones with Rashied Ali.",
+    "Rashied Ali was John Coltrane's drummer in 1966–’67.",
+    "Rashied Ali was John Coltrane's new drummer.",
+    "Rashied Ali was in John Coltrane's final quartet with Alice Coltrane.",
+    "Rashied Ali was the drummer who, along with Alice Coltrane, took the places of McCoy Tyner and Elvin Jones in John Coltrane's group.",
+    "Rashied Ali would eventually replace Elvin Jones."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Rashied Ali played with John Coltrane in 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "beta-2026-cosmic",
+    "encyclopedia-nd-coltrane",
+    "hein-2019-naima"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Left to right: John and Alice Coltrane, Pharoah Sanders, Jimmy Garrison, and Rashied Ali onstage at Sankei Hall on July 10, 1966, in Tokyo, Japan.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "Jimmy Garrison stayed with Coltrane through the summer of 1966 (although he returned for recording sessions) along with Sanders, Rashied Ali, and pianist Alice McLeod Coltrane",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "hein-2019-naima",
+     "quote": "Here’s a performance from 1966, with Pharoah Sanders, Alice Coltrane, Jimmy Garrison, Rashied Ali, and Emanuel Rahim.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan hein"
+    }
+   ],
+   "said_as": [
+    "A 1966 performance of 'Naima' included Rashied Ali along with Pharoah Sanders, Alice Coltrane, Jimmy Garrison, and Emanuel Rahim.",
+    "Rashied Ali appeared onstage with John and Alice Coltrane, Pharoah Sanders, and Jimmy Garrison at Sankei Hall in Tokyo on July 10, 1966.",
+    "Rashied Ali was among the musicians with John Coltrane through the summer of 1966."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "John Coltrane had two drummers, Rashied Ali and J.C. Moses.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "giddins-2002-coltrane",
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "giddins-2002-coltrane",
+     "quote": "He had two drummers, Rashied Ali and J.C. Moses",
+     "pages": "",
+     "speaker": "GG",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:giddins-2002-coltrane"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "he came out with Rashied Ali and J. C. Moses on drums, Alice Coltrane on piano, Jimmy Garrison on bass, and on the front line Pharoah Sanders",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [
+    "Rashied Ali appeared on drums with John Coltrane at a performance, along with J. C. Moses on drums."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Rashied Ali joined John Coltrane onstage in 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "kahn-2006-impulse",
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "his club and concert gigs in 1965 opened the door to a retinue of young improvisers who joined him onstage, including two future bandmembers, drummer Rashied Ali and saxophonist Pharoah Sanders.",
+     "pages": "pp. 148–149",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "beginning at the Village Gate in Manhattan in November 1965, he most often engaged Rashied Ali as the second player.",
+     "pages": "pp. 301–302",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Beginning at the Village Gate in Manhattan in November 1965, John Coltrane most often engaged Rashied Ali as the second player.",
+    "Rashied Ali was a drummer and future bandmember who joined John Coltrane onstage during club and concert gigs in 1965."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Rashied Ali moved to New York.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "cook-2008-penguin",
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "played R&B in his native to New York, where he became ae a hy sete and came within the orbit of John.",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "Ali had his own turnaround experience with Coltrane, who encouraged him to ‘move to New York, promising him that there were people there who played in the rhythmically free style he favored.",
+     "pages": "pp. 117–118",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Rashied Ali had his own turnaround experience with Coltrane, who encouraged him to move to New York and promised him that there were people there who played in the rhythmically free style he favored.",
+    "Rashied Ali played R&B and came to New York, where he came within the orbit of John."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Rashied Ali was from Philadelphia.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "deveaux-2009-jazz",
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "an- other Philadelphian, but one tutored almost exclusively in the avant-garde",
+     "pages": "pp. 413–414",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "the drummer Rashied Ali was getting ready to leave Philadelphia, where he was one of the hometown believers.",
+     "pages": "pp. 117–118",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Rashied Ali was a drummer who was getting ready to leave Philadelphia, where he was one of the hometown believers.",
+    "Rashied Ali was another Philadelphian."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Rashied Ali worked with John Coltrane on Interstellar Space.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "giddins-1998-visions",
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "his work with Rashied Ali on Expression and Interstellar Space",
+     "pages": "pp. 494–495",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "joined only by the wonderful percussionist Rashied Ali",
+     "pages": "pp. 106–107",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [
+    "John Coltrane worked with Rashied Ali on Expression and Interstellar Space.",
+    "Rashied Ali was the percussionist who joined John Coltrane on Interstellar Space."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Ali’s fire and concentration hold things together.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Ali’s fire and concentration hold things together.",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Coltrane began bridging out to a new generation of free jazzers—Pharaoh Sanders, Archie Shepp, Rashied Ali, and his new wife Alice Coltrane—that he had inspired.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "saul-1999-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "saul-1999-giantsteps",
+     "quote": "Coltrane began bridging out to a new generation of free jazzers—Pharaoh Sanders, Archie Shepp, Rashied Ali, his new wife Alice Coltrane—that he had inspired.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott saul"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "In the late 1950s, Rashied Ali sometimes sat in Fairmount Park across from Coltrane’s mother’s house on North Thirty-third Street in Strawberry Mansion, listening to Coltrane practice on the top floor.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "In the late 1950s he used to sometimes sit in Fairmount Park across from Coltrane’s mother’s house on North Thirty-third Street, in the Strawberry Mansion neighborhood, listening to the sound of Coltrane practicing on the top floor.",
+     "pages": "pp. 117–118",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "J. C. Thomas credits Rashied Ali with always knowing what time it is.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "Rashied Ali, who always knows what time it is.",
+     "pages": "pp. 8–14",
+     "speaker": "J. C. Thomas",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Rashied Ali played drums in a performance captured on 16mm color film, with Sanders on sax, Vishnu Wood on bass and oud, Reggie Workman on bass, and Alice Coltrane on upright piano.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "rollingstone-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "rollingstone-2026-satchidananda",
+     "quote": "with Sanders on sax, Rashied Ali on drums, and Vishnu Wood on bass and oud alongside bassist Reggie Workman and Alice on upright piano.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Rashied Ali played drums on the live track 'Isis and Osiris' recorded at The Village Gate.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "acousticsounds-2026-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "acousticsounds-2026-satchidananda",
+     "quote": "Rashied Ali, drums; and Vishnu Wood, oud",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:acousticsounds-2026-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Rashied Ali played drums with Albert Ayler's group during a memorable performance in early 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "During one memorable performance in early 1965, Ayler’s group played with drummer Rashied Ali",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Rashied Ali recorded 'Soul Eyes' over the course of several years.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "gioia-2012-standards"
+   ],
+   "support": [
+    {
+     "source": "gioia-2012-standards",
+     "quote": "Over the course of several years, “Soul Eyes” was recorded by Rashied Ali",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "Rashied Ali recorded New Directions In Modern Music with Carlos Ward, Fred Simmons, and Stafford James.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "New Directions In Modern Music Knitting Factory KFCD 3022 Ali; Carlos Ward (as); Fred Simmons (p); Stafford James (vn). 71.",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Rashied Ali recorded Swift Are The Winds Of Life with Leroy Jenkins.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Swift Are The Winds Of Life Knitting Factory KFCD 3026 Ali; Leroy Jenkins (vn). 9/75.",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Rashied Ali said that musicians went crazy.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "waxpoetics-2021-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "waxpoetics-2021-giantsteps",
+     "quote": "Ali said musicians went crazy.",
+     "pages": "",
+     "speaker": "Ravi Coltrane",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:a. d. amorosi"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Rashied Ali spoke about John Coltrane's development in a conversation recalled by Ravi Coltrane.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "waxpoetics-2021-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "waxpoetics-2021-giantsteps",
+     "quote": "Ravi recalled a conversation he once had with 1966–’67 Coltrane drummer Rashied Ali.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:a. d. amorosi"
+    },
+    {
+     "source": "waxpoetics-2021-giantsteps",
+     "quote": "During this chat, Ali spoke enthusiastically about the way John played in 1961 versus 1960.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:a. d. amorosi"
+    },
+    {
+     "source": "waxpoetics-2021-giantsteps",
+     "quote": "Rashied said that he, like his fellow players, had no indication as to how John got from there to here.",
+     "pages": "",
+     "speaker": "Ravi Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:a. d. amorosi"
+    },
+    {
+     "source": "waxpoetics-2021-giantsteps",
+     "quote": "Rashied spoke vividly about how John was already blowing people’s minds after Monk and during Miles—’58, ’59—then he makes Giant Steps in 1960, which was quickly a landmark, and turned heads immediately.",
+     "pages": "",
+     "speaker": "Ravi Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:a. d. amorosi"
+    }
+   ],
+   "said_as": [
+    "During that conversation, Rashied Ali spoke enthusiastically about how John Coltrane played in 1961 versus 1960.",
+    "Rashied Ali said that he, like his fellow players, had no indication as to how John Coltrane got from there to here.",
+    "Rashied Ali spoke vividly about how John Coltrane was already blowing people's minds after Monk and during Miles in 1958–59, then made Giant Steps in 1960, which was quickly a landmark and turned heads immediately.",
+    "Ravi Coltrane recalled a conversation he once had with Rashied Ali."
+   ],
+   "id": "c20"
+  },
+  {
+   "text": "Rashied Ali studied briefly with Philly Joe Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "studied briefly with Philly Chase JS 581 Listening Notes Spring 2004 p. 6 of 23 ©2002, 2004, Allan S. Chase Joe Jones (as did Rashied Ali)",
+     "pages": "pp. 5–6",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Rashied Ali was among Sun Ra’s first students and fellow travelers.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "szwed-1997-space"
+   ],
+   "support": [
+    {
+     "source": "szwed-1997-space",
+     "quote": "among his first students and fellow travelers were Dewey Johnson, Rashied Ali, Sonny Sharrock, and Marion Brown.",
+     "pages": "pp. 211–212",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john f. szwed"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Rashied Ali was born in 1935.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Rashied Ali (born 1935)",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Rashied Ali was drumming with the Coltrane quartet at Philharmonic Hall on the 19th, with Jimmy Garrison on bass and Alice Coltrane at the piano, for a concert titled “Titans of the Tenor.”",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "schwartz-1992-ayler"
+   ],
+   "support": [
+    {
+     "source": "schwartz-1992-ayler",
+     "quote": "On the 19th, at Philharmonic Hall, the Coltrane quartet, with Jimmy Garrison on bass, Alice Coltrane at the piano, and Rashied Ali drumming, was scheduled to play a concert titled \"Titans of the Tenor,\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jeff schwartz"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Rashied Ali was one of the sidemen on Alice Coltrane's albums for Impulse and Warner Brothers.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "berkman-2010-monument"
+   ],
+   "support": [
+    {
+     "source": "berkman-2010-monument",
+     "quote": "which she recorded for the Impulse and Warner Brothers labels with some of the giants of modal and free jazz—Pharoah Sanders, Leroy Jenkins, Rashied Ali, Roy Haynes, Cecil McBee, Reggie Workman, and Ron Carter— as her sidemen.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:franya j. berkman"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "Rashied Ali was tutored almost exclusively in the avant-garde.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "one tutored almost exclusively in the avant-garde",
+     "pages": "pp. 413–414",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "Rashied Ali worked in duo formats.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "After the iconic encounter of Interstellar Space, he seemed fated — some might say condemned — to work very often in duo formats.",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Duo Exchange Knitting Factory KFCD 3020 Ali; Frank Lowe (ts). 72.",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [
+    "After Interstellar Space, Rashied Ali seemed fated to work very often in duo formats.",
+    "Rashied Ali recorded Duo Exchange with Frank Lowe."
+   ],
+   "id": "c27"
+  },
+  {
+   "text": "Rashied Ali's New Directions was a live date with a bassless line-up.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "New Directions, a live date with an intriguing, bassless line-up",
+     "pages": "p. 35",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "The spelling of Rashied Ali's name varies: Rashied Ali inside the gatefold and Rashid Ali on the back cover.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "discogs-1971-satchidananda"
+   ],
+   "support": [
+    {
+     "source": "discogs-1971-satchidananda",
+     "quote": "Spelling variations: Rashied Ali inside gatefold / Rashid Ali on back cover",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:discogs-1971-satchidananda"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15631,
+  "sources_read": 40,
+  "claims_read": 70,
+  "claims_kept": 54,
+  "dropped": {
+   "a name or number from outside the passage": 15,
+   "quote not in the passage": 1
+  },
+  "claims": 29,
+  "repeated": 8,
+  "sources_used": 34,
+  "independent": 31,
+  "failed": []
+ }
+}

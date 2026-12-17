@@ -1,0 +1,71 @@
+{
+ "tag": "term:tonal-centre",
+ "verdict": "write",
+ "why": "term; 14 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "A tonal centre is a note you hear as a point of reference for the other notes. The bass can establish it while the other players improvise. A bass line that outlines A minor and then comes to rest on D can establish D as the centre.\n\nListen for notes that recur on accented beats. They can reinforce the sense of a home key. If the music keeps returning to F, you may still hear F as the centre even when nobody plays it.\n\nA soloist can stray from the home key without establishing another. In Coltrane’s solos, Lewis Porter usually heard dissonance rather than separate keys sounding at once.",
+ "words": 110,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c5",
+  "c23"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "ratliff-2002-essential",
+   "short": "Ben Ratliff 2002",
+   "cite": "Ben Ratliff, *The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings*, 2002",
+   "url": ""
+  },
+  {
+   "id": "jost-1974-freejazz",
+   "short": "Ekkehard Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": ""
+  },
+  {
+   "id": "porter-1985-lovesupreme",
+   "short": "Lewis Porter 1985",
+   "cite": "Lewis Porter, “John Coltrane's A Love Supreme: Jazz Improvisation as Composition”, *Journal of the American Musicological Society 38, no. 3*, 1985",
+   "url": "https://www.jstor.org/stable/831480"
+  },
+  {
+   "id": "porter-1998-coltrane",
+   "short": "Lewis Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": ""
+  },
+  {
+   "id": "litweiler-1992-harmolodic",
+   "short": "Litweiler 1992",
+   "cite": "litweiler-1992-harmolodic",
+   "url": ""
+  },
+  {
+   "id": "cook-2008-penguin",
+   "short": "Richard Cook and Brian Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": ""
+  },
+  {
+   "id": "barrett-2006-economy",
+   "short": "Samuel Barrett 2006",
+   "cite": "Samuel Barrett, “Kind of Blue and the economy of modal jazz”, *Popular Music 25/2, pp. 185–200*, 2006",
+   "url": "https://www.repository.cam.ac.uk/bitstreams/7fb53866-ccef-44ec-9046-7bc172cc191b/download"
+  },
+  {
+   "id": "block-1997-bemsha",
+   "short": "Steven Block 1997",
+   "cite": "Steven Block, “\"Bemsha Swing\": The Transformation of a Bebop Classic to Free Jazz”, *Music Theory Spectrum 19/2, pp. 206–231*, 1997",
+   "url": "https://doi.org/10.2307/745754"
+  }
+ ],
+ "problems": []
+}

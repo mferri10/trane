@@ -1,0 +1,145 @@
+{
+ "tag": "person:alice-coltrane",
+ "verdict": "write",
+ "why": "a leader; 27 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 2,
+ "first_problems": [
+  {
+   "kind": "style",
+   "what": "figure: “Journey”",
+   "where": "She wrote all the music for Journey in Satchidananda and played harp and piano on the record."
+  }
+ ],
+ "text": "Alice Coltrane was a pianist, harpist and composer. Born Alice McLeod in Detroit in 1937, she played piano and organ in her Baptist church. She studied classical piano from childhood and later took jazz piano lessons with Bud Powell in Paris.\n\nShe played with Terry Gibbs in New York. In 1966 she replaced McCoy Tyner as pianist in the band of her husband, John Coltrane.\n\nOn her 1971 album with Pharoah Sanders, she played harp and piano and wrote all the music. Reviewers described the sound of her harp as heavenly. Thom Jurek heard her use the harp to vary the sound of the group as much as to play melodies.",
+ "words": 111,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c10",
+  "c15",
+  "c18",
+  "c20",
+  "c22",
+  "c43"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "levy-2022-colossus",
+   "short": "Aidan Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": ""
+  },
+  {
+   "id": "acousticsounds-2026-satchidananda",
+   "short": "Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series) 2026",
+   "cite": "“Alice Coltrane - Journey In Satchidananda (Acoustic Sounds Series)”, *Acoustic Sounds*, 2026",
+   "url": "https://store.acousticsounds.com/detail.cfm?title_id=174595&print=t&n=Alice_Coltrane-Journey_In_Satchidananda-180_Gram_Vinyl_Record"
+  },
+  {
+   "id": "discogs-1971-satchidananda",
+   "short": "Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda (Impulse! AS 9203, US 1971) 1971",
+   "cite": "“Alice Coltrane Featuring Pharoah Sanders – Journey In Satchidananda (Impulse! AS 9203, US 1971)”, *Discogs*, 1971",
+   "url": "https://www.discogs.com/release/549847-Alice-Coltrane-Featuring-Pharoah-Sanders-Journey-In-Satchidananda"
+  },
+  {
+   "id": "albumism-2026-satchidananda",
+   "short": "Alice Coltrane's 'Journey In Satchidananda' Turns 55 2026",
+   "cite": "“Alice Coltrane's 'Journey In Satchidananda' Turns 55”, *Albumism*, 2026",
+   "url": "https://albumism.com/features/alice-coltrane-journey-in-satchidananda"
+  },
+  {
+   "id": "alicecoltrane-2026-satchidananda",
+   "short": "AliceColtrane.com 2026",
+   "cite": "AliceColtrane.com, “Journey in Satchidananda”, *alicecoltrane.com (official site)*, 2026",
+   "url": "https://www.alicecoltrane.com/journey-in-satchidananda"
+  },
+  {
+   "id": "classicalbumsundays-2026-satchidananda",
+   "short": "Classicalbumsundays 2026",
+   "cite": "classicalbumsundays-2026-satchidananda",
+   "url": "https://classicalbumsundays.com/forgotten-classic-alice-coltrane-journey-in-satchidananda/"
+  },
+  {
+   "id": "discogs-1959-reflections",
+   "short": "Discogs 1959",
+   "cite": "Discogs, “Steve Lacy – Reflections (New Jazz 8206, 1959)”, *Discogs*, 1959",
+   "url": "https://www.discogs.com/release/2880692-Steve-Lacy-Reflections"
+  },
+  {
+   "id": "jazztimes-2025-mcbee",
+   "short": "Jazztimes 2025",
+   "cite": "jazztimes-2025-mcbee",
+   "url": "https://jazztimes.com/features/columns/bright-moments-with-cecil-mcbee/"
+  },
+  {
+   "id": "pitchfork-2019-satchidananda",
+   "short": "Josephine Livingstone 2019",
+   "cite": "Josephine Livingstone, “Alice Coltrane: Journey in Satchidananda”, *Pitchfork*, 2019",
+   "url": "https://pitchfork.com/reviews/albums/alice-coltrane-journey-in-satchidananda/"
+  },
+  {
+   "id": "coltranehome-2026-satchidananda",
+   "short": "Journey in Satchidananda 2026",
+   "cite": "“Journey in Satchidananda”, *The John & Alice Coltrane Home*, 2026",
+   "url": "https://thecoltranehome.org/music-of-the-home/journey-in-satchidananda/"
+  },
+  {
+   "id": "kalamu-2007-satchidananda",
+   "short": "Kalamu ya Salaam 2007",
+   "cite": "Kalamu ya Salaam, “ALICE COLTRANE / “Journey in Satchidananda””, *Breath of Life*, 2007",
+   "url": "https://www.kalamu.com/bol/2007/01/21/alice-coltrane-%E2%80%9Cjourney-in-satchidananda%E2%80%9D/"
+  },
+  {
+   "id": "newstatesman-2026-satchidananda",
+   "short": "Newstatesman 2026",
+   "cite": "newstatesman-2026-satchidananda",
+   "url": "https://www.newstatesman.com/culture/music/2026/03/alice-coltranes-transcendant-score"
+  },
+  {
+   "id": "cook-2008-penguin",
+   "short": "Richard Cook and Brian Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": ""
+  },
+  {
+   "id": "koloda-2022-holyghost",
+   "short": "Richard Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": ""
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "monday-2018-satchidananda",
+   "short": "Sydnee Monday 2018",
+   "cite": "Sydnee Monday, “Meditating On The Healing Power Of Alice Coltrane's 'Journey In Satchidananda'”, *NPR*, 2018",
+   "url": "https://www.npr.org/2018/02/06/582178492/meditating-on-the-healing-power-of-alice-coltranes-journey-in-satchidananda"
+  },
+  {
+   "id": "allmusic-2026-satchidananda",
+   "short": "Thom Jurek 2026",
+   "cite": "Thom Jurek, “Journey in Satchidananda review”, *AllMusic*, 2026",
+   "url": "https://www.allmusic.com/album/journey-in-satchidananda-mw0000204160"
+  },
+  {
+   "id": "jazzlocal32-2019-satchidananda",
+   "short": "jazzlocal32-2019-satchidananda",
+   "cite": "jazzlocal32-2019-satchidananda",
+   "url": "https://jazzlocal32.com/tag/julien-dyne/"
+  }
+ ],
+ "problems": []
+}

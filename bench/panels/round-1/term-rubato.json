@@ -1,0 +1,59 @@
+{
+ "tag": "term:rubato",
+ "verdict": "write",
+ "why": "term; 20 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "Rubato means playing out of tempo. The performer delays the beat within a phrase, then often speeds up in a later phrase to make up for the delay. You can hear the music move in and out of a steady tempo.\n\nAt a Duke Ellington concert, Paul Bowles heard the passages between dance numbers played out of tempo. He thought Ellington changed the tempo too often within a piece. Bowles explained his objection: “If there is no regular beat, there can be no syncopation, and thus no tension, no jazz.”",
+ "words": 90,
+ "used": [
+  "c1",
+  "c2",
+  "c4",
+  "c7",
+  "c14"
+ ],
+ "lifts": [
+  {
+   "quote": "If there is no regular beat, there can be no syncopation, and thus no tension, no jazz.",
+   "source": "cohen-2010-duke",
+   "claim": "c14"
+  }
+ ],
+ "foot": [
+  {
+   "id": "cohen-2010-duke",
+   "short": "Cohen 2010",
+   "cite": "cohen-2010-duke",
+   "url": ""
+  },
+  {
+   "id": "thomas-1975-chasin",
+   "short": "J. C. Thomas 1975",
+   "cite": "J. C. Thomas, *Chasin' the Trane: The Music and Mystique of John Coltrane*, 1975",
+   "url": ""
+  },
+  {
+   "id": "williams-1993-tradition",
+   "short": "Martin Williams 1993",
+   "cite": "Martin Williams, *The Jazz Tradition (second revised edition)*, 1993",
+   "url": ""
+  },
+  {
+   "id": "fitterling-1997-monk",
+   "short": "Thomas Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": ""
+  },
+  {
+   "id": "tucker-1993-reader",
+   "short": "Tucker 1993",
+   "cite": "tucker-1993-reader",
+   "url": ""
+  }
+ ],
+ "problems": []
+}

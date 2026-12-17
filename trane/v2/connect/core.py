@@ -146,9 +146,10 @@ class Library:
         return {"id": r["id"], "value": r["value"], "data": json.loads(r["data"]) if r["data"] else {}} if r else None
 
     def tagged(self, type_: str, origin: str | None = None) -> dict:
-        """tag id -> {record: [tagging ids]} for the tags of one type."""
+        """tag id -> {record: [tagging ids]} for the tags of one type. A tagging whose quote refuses the name (`dissent`)
+        puts no tag on a record."""
         out = collections.defaultdict(lambda: collections.defaultdict(list))
         for g in self.taggings:
-            if self.tags[g["tag"]]["type"] == type_ and (origin is None or g["origin"] == origin):
+            if self.tags[g["tag"]]["type"] == type_ and (origin is None or g["origin"] == origin) and not g.get("dissent"):
                 out[g["tag"]][g["record"]].append(g["id"])
         return out

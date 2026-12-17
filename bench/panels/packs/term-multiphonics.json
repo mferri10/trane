@@ -1,0 +1,1643 @@
+{
+ "version": "pack-1",
+ "record": "term:multiphonics",
+ "tag": "term:multiphonics",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T16:05:42+00:00",
+ "facts": {
+  "id": "term:multiphonics",
+  "type": "term",
+  "name": "Multiphonics",
+  "aliases": [
+   "multiphonics",
+   "multiphonic"
+  ],
+  "mbid": null,
+  "span": null,
+  "records": [
+   {
+    "id": "dolphy-in-europe",
+    "title": "In Europe, Vol. 1",
+    "artist": "Eric Dolphy",
+    "year": 1961,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "karma",
+    "title": "Karma",
+    "artist": "Pharoah Sanders",
+    "year": 1969,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Multiphonics",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "dolphy-in-europe",
+    "title": "In Europe, Vol. 1",
+    "minutes": ""
+   },
+   {
+    "slug": "karma",
+    "title": "Karma",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Pharoah Sanders",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "allsolos-nd-chasin": {
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “Chasin' the Trane”, *allsolos.com*",
+   "url": "https://www.allsolos.com/tune/549/chasin-the-trane",
+   "author": "AllSolos",
+   "title": "Chasin' the Trane",
+   "venue": "allsolos.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:allsolos"
+  },
+  "allsolos-nd-chasinsolo": {
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “John Coltrane Tenor Sax solo on Chasin' the Trane”, *allsolos.com*",
+   "url": "https://www.allsolos.com/solo/1696/john-coltrane-tenor-sax-solo-on-chasin-the-trane",
+   "author": "AllSolos",
+   "title": "John Coltrane Tenor Sax solo on Chasin' the Trane",
+   "venue": "allsolos.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:allsolos"
+  },
+  "anderson-1996-favoritethings": {
+   "short": "Anderson 1996",
+   "cite": "Scott Anderson, “John Coltrane, Avant Garde Jazz & the Evolution of \"My Favorite Things\"”, *Honors thesis, Gustavus Adolphus College (coltrane.room34.com)*, 1996",
+   "url": "https://coltrane.room34.com/",
+   "author": "Scott Anderson",
+   "title": "John Coltrane, Avant Garde Jazz & the Evolution of \"My Favorite Things\"",
+   "venue": "Honors thesis, Gustavus Adolphus College (coltrane.room34.com)",
+   "year": 1996,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:scott anderson"
+  },
+  "bierman-2015-sanders": {
+   "short": "Bierman 2015",
+   "cite": "Benjamin Bierman, “Pharoah Sanders, Straight-Ahead and Avant-Garde”, *Jazz Perspectives 9:1, 65-93*, 2015",
+   "url": "https://www.benbierman.com/documents/Pharoah%20Sanders%20Straight-Ahead%20and%20Avant-Garde.pdf",
+   "author": "Benjamin Bierman",
+   "title": "Pharoah Sanders, Straight-Ahead and Avant-Garde",
+   "venue": "Jazz Perspectives 9:1, 65-93",
+   "year": 2015,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:benjamin bierman"
+  },
+  "blumenthal-2000-oxford": {
+   "short": "Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": "",
+   "author": "Bob Blumenthal",
+   "title": "Pianists of the 1960s and 1970s",
+   "venue": "The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472",
+   "year": 2000,
+   "kind": "chapter",
+   "stance": "reference",
+   "family": "author:bob blumenthal"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "coleman-2022-sundays": {
+   "short": "Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf",
+   "author": "Rodger Coleman",
+   "title": "Sun Ra Sundays",
+   "venue": "Grand Forks: The Digital Press at the University of North Dakota",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:rodger coleman"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "encyclopedia-nd-coltrane": {
+   "short": "Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr",
+   "author": "Lewis Porter",
+   "title": "Coltrane, John (William Jr.)",
+   "venue": "Encyclopedia.com (Baker's/Contemporary Musicians entry)",
+   "year": null,
+   "kind": "web",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "furious-nd-dolphybook": {
+   "short": "furious-nd-dolphybook",
+   "cite": "furious-nd-dolphybook",
+   "url": "https://www.furious.com/perfect/ericdolphybook.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:furious-nd-dolphybook"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "iles-2015-bassclarinet": {
+   "short": "Iles 2015",
+   "cite": "Jennifer Beth Iles, “The Changing Role of the Bass Clarinet: Support for Its Integration into the Modern Clarinet Studio”, *UNLV Theses, Dissertations, Professional Papers, and Capstones 2367*, 2015",
+   "url": "http://dx.doi.org/10.34917/7645923",
+   "author": "Jennifer Beth Iles",
+   "title": "The Changing Role of the Bass Clarinet: Support for Its Integration into the Modern Clarinet Studio",
+   "venue": "UNLV Theses, Dissertations, Professional Papers, and Capstones 2367",
+   "year": 2015,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:jennifer beth iles"
+  },
+  "jost-1974-freejazz": {
+   "short": "Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": "",
+   "author": "Ekkehard Jost",
+   "title": "Free Jazz",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:ekkehard jost"
+  },
+  "kahn-2002-lovesupreme": {
+   "short": "Kahn 2002",
+   "cite": "Ashley Kahn, *A Love Supreme: The Story of John Coltrane's Signature Album*, 2002",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "A Love Supreme: The Story of John Coltrane's Signature Album",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "litweiler-1992-harmolodic": {
+   "short": "litweiler-1992-harmolodic",
+   "cite": "litweiler-1992-harmolodic",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:litweiler-1992-harmolodic"
+  },
+  "lock-1999-blutopia": {
+   "short": "Lock 1999",
+   "cite": "Graham Lock, *Blutopia: Visions of the Future and Revisions of the Past in the Work of Sun Ra, Duke Ellington, and Anthony Braxton*, *Durham: Duke University Press*, 1999",
+   "url": "https://dokumen.pub/blutopia-visions-of-the-future-and-revisions-of-the-past-in-the-work-of-sun-ra-duke-ellington-and-anthony-braxton-9780822378471.html",
+   "author": "Graham Lock",
+   "title": "Blutopia: Visions of the Future and Revisions of the Past in the Work of Sun Ra, Duke Ellington, and Anthony Braxton",
+   "venue": "Durham: Duke University Press",
+   "year": 1999,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:graham lock"
+  },
+  "mance-1991-wkcr": {
+   "short": "Mance 1991",
+   "cite": "Junior Mance, “Junior Mance Musician Show (WKCR, 18 September 1991)”, *Today Is The Question (Ted Panken blog), posted 10 October 2016*, 1991",
+   "url": "https://tedpanken.wordpress.com/2016/10/",
+   "author": "Junior Mance",
+   "title": "Junior Mance Musician Show (WKCR, 18 September 1991)",
+   "venue": "Today Is The Question (Ted Panken blog), posted 10 October 2016",
+   "year": 1991,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:junior mance"
+  },
+  "monson-1996-saying": {
+   "short": "Monson 1996",
+   "cite": "Ingrid Monson, *Saying Something: Jazz Improvisation and Interaction*, 1996",
+   "url": "",
+   "author": "Ingrid Monson",
+   "title": "Saying Something: Jazz Improvisation and Interaction",
+   "venue": "",
+   "year": 1996,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:ingrid monson"
+  },
+  "mound-2022-karma": {
+   "short": "Mound 2022",
+   "cite": "Josh Mound, “The Best Version Of ... Pharoah Sanders - Karma”, *Audiophile Style*, 2022",
+   "url": "https://audiophilestyle.com/ca/the-best-version-of/the-best-version-of-pharoah-sanders-karma-r1146/",
+   "author": "Josh Mound",
+   "title": "The Best Version Of ... Pharoah Sanders - Karma",
+   "venue": "Audiophile Style",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:josh mound"
+  },
+  "nisenson-2000-opensky": {
+   "short": "Nisenson 2000",
+   "cite": "Eric Nisenson, *Open Sky: Sonny Rollins and His World of Improvisation*, 2000",
+   "url": "",
+   "author": "Eric Nisenson",
+   "title": "Open Sky: Sonny Rollins and His World of Improvisation",
+   "venue": "",
+   "year": 2000,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:eric nisenson"
+  },
+  "odwyer-2012-composing": {
+   "short": "O'Dwyer 2012",
+   "cite": "Timothy J. O'Dwyer, “Composing with Improvised Music”, *PhD thesis, Queensland University of Technology*, 2012",
+   "url": "https://eprints.qut.edu.au/63329/1/Timothy_O%27Dwyer_Thesis.pdf",
+   "author": "Timothy J. O'Dwyer",
+   "title": "Composing with Improvised Music",
+   "venue": "PhD thesis, Queensland University of Technology",
+   "year": 2012,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:timothy j. o'dwyer"
+  },
+  "pareles-2022-sanders": {
+   "short": "Pareles 2022",
+   "cite": "Jon Pareles, “Pharoah Sanders, Whose Saxophone Was a Force of Nature, Dies at 81”, *The New York Times, 24 September 2022*, 2022",
+   "url": "https://www.nytimes.com/2022/09/24/arts/music/pharoah-sanders-dead.html",
+   "author": "Jon Pareles",
+   "title": "Pharoah Sanders, Whose Saxophone Was a Force of Nature, Dies at 81",
+   "venue": "The New York Times, 24 September 2022",
+   "year": 2022,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:jon pareles"
+  },
+  "porter-1998-coltrane": {
+   "short": "Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": "",
+   "author": "Lewis Porter",
+   "title": "John Coltrane: His Life and Music",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "radano-1993-figurations": {
+   "short": "Radano 1993",
+   "cite": "Ronald M. Radano, *New Musical Figurations: Anthony Braxton's Cultural Critique*, 1993",
+   "url": "https://dokumen.pub/new-musical-figurations-anthony-braxtons-cultural-critique-9780226701943.html",
+   "author": "Ronald M. Radano",
+   "title": "New Musical Figurations: Anthony Braxton's Cultural Critique",
+   "venue": "",
+   "year": 1993,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:ronald m. radano"
+  },
+  "shipton-2010-smithsonian": {
+   "short": "Shipton 2010",
+   "cite": "Alyn Shipton, *Jazz: The Smithsonian Anthology*, 2010",
+   "url": "https://folkways-media.si.edu/docs/folkways/artwork/SFW40820.pdf",
+   "author": "Alyn Shipton",
+   "title": "Jazz: The Smithsonian Anthology",
+   "venue": "",
+   "year": 2010,
+   "kind": "liner",
+   "stance": "unset",
+   "family": "author:alyn shipton"
+  },
+  "stevens-2007-chasin": {
+   "short": "stevens-2007-chasin",
+   "cite": "stevens-2007-chasin",
+   "url": "https://www.journalofmusic.com/focus/chasin-trane",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:stevens-2007-chasin"
+  },
+  "szwed-1997-space": {
+   "short": "Szwed 1997",
+   "cite": "John F. Szwed, *Space Is the Place: The Lives and Times of Sun Ra*, *New York: Pantheon*, 1997",
+   "url": "https://monoskop.org/images/a/a2/Szwed_John_F_Space_Is_The_Place_The_Lives_And_Times_of_Sun_Ra.pdf",
+   "author": "John F. Szwed",
+   "title": "Space Is the Place: The Lives and Times of Sun Ra",
+   "venue": "New York: Pantheon",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:john f. szwed"
+  },
+  "thomas-1975-chasin": {
+   "short": "Thomas 1975",
+   "cite": "J. C. Thomas, *Chasin' the Trane: The Music and Mystique of John Coltrane*, 1975",
+   "url": "",
+   "author": "J. C. Thomas",
+   "title": "Chasin' the Trane: The Music and Mystique of John Coltrane",
+   "venue": "",
+   "year": 1975,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:j. c. thomas"
+  },
+  "watts-nd-bassclarinet": {
+   "short": "Watts n.d.",
+   "cite": "Sarah Watts, “A Personal Guide to Bass Clarinet Repertoire”, *sarahkwatts.co.uk (self-published PDF)*",
+   "url": "https://www.sarahkwatts.co.uk/ewExternalFiles/Sarah-Watts-Personal-guide-to-bass-clarinet-repertoire.pdf",
+   "author": "Sarah Watts",
+   "title": "A Personal Guide to Bass Clarinet Repertoire",
+   "venue": "sarahkwatts.co.uk (self-published PDF)",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:sarah watts"
+  },
+  "wikipedia-nd-outtolunch": {
+   "short": "Wikipedia n.d.",
+   "cite": "Wikipedia, “Out to Lunch!”, *Wikipedia*",
+   "url": "https://en.wikipedia.org/wiki/Out_to_Lunch!",
+   "author": "Wikipedia",
+   "title": "Out to Lunch!",
+   "venue": "Wikipedia",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:wikipedia"
+  },
+  "wikipedia-nd-vanguard61": {
+   "short": "Wikipedia n.d.",
+   "cite": "Wikipedia, “Coltrane \"Live\" at the Village Vanguard”, *Wikipedia*",
+   "url": "https://en.wikipedia.org/wiki/Coltrane_%22Live%22_at_the_Village_Vanguard",
+   "author": "Wikipedia",
+   "title": "Coltrane \"Live\" at the Village Vanguard",
+   "venue": "Wikipedia",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:wikipedia"
+  }
+ },
+ "claims": [
+  {
+   "text": "John Coltrane used multiphonics in his saxophone playing and solos.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 7,
+   "sources": [
+    "allsolos-nd-chasin",
+    "anderson-1996-favoritethings",
+    "jost-1974-freejazz",
+    "porter-1998-coltrane",
+    "stevens-2007-chasin",
+    "thomas-1975-chasin",
+    "wikipedia-nd-vanguard61"
+   ],
+   "support": [
+    {
+     "source": "stevens-2007-chasin",
+     "quote": "he went to technical extremes in his solos: not just the high-speed arpeggios, but multiphonics, stacked chords, split tones, and swift runs from the lowest to highest registers.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:stevens-2007-chasin"
+    },
+    {
+     "source": "allsolos-nd-chasin",
+     "quote": "an unrelenting display of cascading arpeggios, multiphonics, and the dense note clusters associated with his \"sheets of sound\" approach",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allsolos"
+    },
+    {
+     "source": "anderson-1996-favoritethings",
+     "quote": "his use of non-traditional saxophone sounds, including multiphonics and altissimo, is greatly increased",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott anderson"
+    },
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "not by playing multiphonics (as Coltrane or Sanders)",
+     "pages": "pp. 120–121",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Coltrane was to continue working on multiphonics, eventually integrating it into his improvising",
+     "pages": "pp. 140–141",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "using multiphonics, playing several notes or tones simultaneously",
+     "pages": "pp. 197–199",
+     "speaker": "David Baker",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:j. c. thomas"
+    },
+    {
+     "source": "wikipedia-nd-vanguard61",
+     "quote": "Coltrane also explores multiphonics and split tones",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [
+    "Coltrane and Sanders played multiphonics.",
+    "Coltrane continued working on multiphonics and eventually integrated it into his improvising.",
+    "Coltrane's use of non-traditional saxophone sounds, including multiphonics and altissimo, is greatly increased.",
+    "David Baker says John Coltrane's major contributions include using multiphonics, which is playing several notes or tones simultaneously.",
+    "John Coltrane explores multiphonics and split tones in his solo on 'Chasin' the Trane'.",
+    "John Coltrane's tenor saxophone performance includes multiphonics among cascading arpeggios and dense note clusters associated with his \"sheets of sound\" approach.",
+    "The author describes Coltrane as going to technical extremes in his solos, including multiphonics, stacked chords, split tones, and swift runs from the lowest to highest registers."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Multiphonics is the technique of producing more than one note or pitch at a time on a wind instrument.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 5,
+   "sources": [
+    "bierman-2015-sanders",
+    "deveaux-2009-jazz",
+    "kahn-2002-lovesupreme",
+    "levy-2022-colossus",
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Blowing intensely can result in complicated sounds, often containing more than one pitch: these are known as multiphonics",
+     "pages": "pp. 33–34",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Multiphonics (literally “many sounds”) is the technique of producing more than one note at a time from a wind instrument.",
+     "pages": "pp. 140–141",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "in this case referring to a saxophone technique that allows several pitches to sound at one time based upon the overtone series",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    },
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "multiphonics, the playing of several notes at once",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "reaching for more than one tone at a time",
+     "pages": "pp. 55–56",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "multiphonics—two notes at once",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [
+    "In this case, multiphonics refers to a saxophone technique that allows several pitches to sound at one time based upon the overtone series.",
+    "Multiphonics are complicated sounds, often containing more than one pitch, that can result from blowing intensely.",
+    "Multiphonics is the playing of several notes at once.",
+    "Multiphonics literally means many sounds and is the technique of producing more than one note at a time from a wind instrument.",
+    "Multiphonics means reaching for more than one tone at a time.",
+    "Multiphonics means two notes at once."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Avant-garde jazz saxophonists and improvisers use multiphonics as an extended technique.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "chase-2019-freejazz",
+    "deveaux-2009-jazz",
+    "shipton-2010-smithsonian"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Similar techniques -- overblowing, split tones, multiphonics, smears -- were used by avant-garde saxophonists like Albert Ayler",
+     "pages": "pp. 1–2",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "and are a valuable resource for avant-garde jazz.",
+     "pages": "pp. 33–34",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "utilizing blues-based riffs and extended techniques such as upper-register squeaks and multiphonics",
+     "pages": "p. 174",
+     "speaker": "George E. Lewis",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    }
+   ],
+   "said_as": [
+    "Multiphonics are a valuable resource for avant-garde jazz.",
+    "Techniques including overblowing, split tones, multiphonics, and smears were used by avant-garde saxophonists like Albert Ayler.",
+    "The improvisers utilize blues-based riffs and extended techniques such as upper-register squeaks and multiphonics."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Eric Dolphy used multiphonics in his saxophone playing and solos.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "furious-nd-dolphybook",
+    "grasse-2024-revolutionary",
+    "wikipedia-nd-outtolunch"
+   ],
+   "support": [
+    {
+     "source": "furious-nd-dolphybook",
+     "quote": "Dolphy visits overblowing, harmonics, multiphonics, trills and tremolos",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:furious-nd-dolphybook"
+    },
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "Dolphy used microtonal inflections and multiphonics",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    },
+    {
+     "source": "wikipedia-nd-outtolunch",
+     "quote": "Dolphy's solo contains swaggering, voice-like lines on which he employs multiphonics and smears.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [
+    "Eric Dolphy employs multiphonics and smears in his solo on 'Straight Up and Down'.",
+    "Eric Dolphy used microtonal inflections and multiphonics.",
+    "Eric Dolphy used multiphonics, along with overblowing, harmonics, trills, and tremolos."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Multiphonics are produced by special fingerings and embouchure or lip adjustments.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "grasse-2024-revolutionary",
+    "kahn-2002-lovesupreme",
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "multiphonics resulting from special fingering and embouchure methods",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    },
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "It’s done by false fingering and adjusting your lip.",
+     "pages": "pp. 55–56",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "usually I loosen mine [to bring out both sounds]",
+     "pages": "pp. 140–141",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "It’s made by a combination of fingerings",
+     "pages": "pp. 140–141",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Coltrane said he usually loosens his lip to bring out both sounds.",
+    "Coltrane said multiphonics is made by a combination of fingerings.",
+    "Multiphonics is done by false fingering and adjusting the lip.",
+    "Multiphonics result from special fingering and embouchure methods."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "John Gilmore played multiphonics on tenor saxophone.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "coleman-2022-sundays",
+    "szwed-1997-space"
+   ],
+   "support": [
+    {
+     "source": "coleman-2022-sundays",
+     "quote": "from the growling lowest register to altis- simo cries and multiphonic shrieks",
+     "pages": "pp. 36–37",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:rodger coleman"
+    },
+    {
+     "source": "szwed-1997-space",
+     "quote": "a ribbon of multiphonics from his tenor",
+     "pages": "pp. 307–309",
+     "speaker": "David Toop",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john f. szwed"
+    }
+   ],
+   "said_as": [
+    "John Gilmore played a ribbon of multiphonics from his tenor.",
+    "John Gilmore's tenor saxophone solo includes multiphonic shrieks."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Pharoah Sanders used multiphonics in his saxophone sound.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "bierman-2015-sanders",
+    "mound-2022-karma"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "including the use of mulitphonics",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    },
+    {
+     "source": "mound-2022-karma",
+     "quote": "drawing on extended techniques to create shrieking harmonics and imposing multiphonics",
+     "pages": "",
+     "speaker": "Jon Pareles",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:josh mound"
+    },
+    {
+     "source": "pareles-2022-sanders",
+     "quote": "drawing on extended techniques to create shrieking harmonics and imposing multiphonics",
+     "pages": "",
+     "speaker": "Jon Pareles",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:josh mound"
+    }
+   ],
+   "said_as": [
+    "Jon Pareles described Pharoah Sanders as drawing on extended techniques to create shrieking harmonics and imposing multiphonics.",
+    "Jon Pareles described Pharoah Sanders’s tenor saxophone sound as drawing on extended techniques to create shrieking harmonics and imposing multiphonics.",
+    "Pharoah Sanders's signature sound includes the use of multiphonics."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "A listener hears multiphonics as a note that seems to sit between two others.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2002-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "sounding a note that seems to sit between two others",
+     "pages": "pp. 55–56",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c8"
+  },
+  {
+   "text": "Albert Mangelsdorff had a distinctive multiphonic approach and style.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "offers a glimpse of Albert’s multiphonic approach.",
+     "pages": "p. 948",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "working in the same multiphonic territory Mangelsdorff has made his own",
+     "pages": "p. 948",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "His distinctive style merges old-fashioned blowing with multiphonics and other extended techniques.",
+     "pages": "p. 948",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [
+    "Albert Mangelsdorff had a multiphonic approach.",
+    "Albert Mangelsdorff made the multiphonic territory his own.",
+    "Albert Mangelsdorff's distinctive style merges old-fashioned blowing with multiphonics and other extended techniques."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Anthony Braxton lists Multiphonics as the sixth of his twelve Language Types.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "lock-1999-blutopia"
+   ],
+   "support": [
+    {
+     "source": "lock-1999-blutopia",
+     "quote": "(!» Intervallic Formings; (6) Multiphonics; (7) Short Attacks; (8) Angular Attacks",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:graham lock"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "Coltrane said Monk was one of the first to show him how to make two or three notes at a time on tenor.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Monk was one of the first to show me how'to make two or three notes at a time on tenor.",
+     "pages": "pp. 140–141",
+     "speaker": "John Coltrane",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "Coltrane said one listens for the note to split and allows it to split.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Only this time you listen for the note to split and you allow it to split, see?",
+     "pages": "pp. 140–141",
+     "speaker": "John Coltrane",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Eric Mandat's Chips Off the Ol' Block includes multiphonics and fingerings or suggestions for them.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "iles-2015-bassclarinet"
+   ],
+   "support": [
+    {
+     "source": "iles-2015-bassclarinet",
+     "quote": "He also includes fingerings and suggestions for multiphonic notes.",
+     "pages": "pp. 104–105",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jennifer beth iles"
+    },
+    {
+     "source": "iles-2015-bassclarinet",
+     "quote": "Multiphonics, altissimo and extremely-high notes are required",
+     "pages": "pp. 104–105",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jennifer beth iles"
+    }
+   ],
+   "said_as": [
+    "Eric Mandat includes fingerings and suggestions for multiphonic notes.",
+    "In Eric Mandat's Chips Off the Ol' Block, multiphonics are required."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "Glenn said Coltrane had developed multiphonics completely and told him he could do it chromatically all over the horn.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "He had developed it completely—he told me that he could do it chromatically all over the horn.",
+     "pages": "pp. 140–141",
+     "speaker": "John Glenn",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Glenn said Trane was struggling with multiphonics.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "And Trane was struggling with it.",
+     "pages": "pp. 140–141",
+     "speaker": "John Glenn",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Trane’s student picked it up before he did.",
+     "pages": "pp. 140–141",
+     "speaker": "John Glenn",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "Glenn said Trane's student picked up multiphonics before Trane did."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "In the formal plan of “Rip, Rig, and Panic,” multiphonics is marked as nonmetric.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "monson-1996-saying"
+   ],
+   "support": [
+    {
+     "source": "monson-1996-saying",
+     "quote": "d. Siren e. Multiphonics; nonmetric f. Castanets count off",
+     "pages": "pp. 135–136",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "In “1974,” one section develops multiphonics with vocal overtones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "radano-1993-figurations"
+   ],
+   "support": [
+    {
+     "source": "radano-1993-figurations",
+     "quote": "“1972” employs a free mix of multiphonics, key slaps, extreme high-register attacks, low-register distortions, and, most significantly, quiet tremolo attacks",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ronald m. radano"
+    },
+    {
+     "source": "radano-1993-figurations",
+     "quote": "(3) multiphonics with vocal overtones;",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ronald m. radano"
+    },
+    {
+     "source": "radano-1993-figurations",
+     "quote": "(4) multiphonic coloration of phrases;",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ronald m. radano"
+    }
+   ],
+   "said_as": [
+    "In “1972,” Braxton employs a free mix of multiphonics, key slaps, extreme high-register attacks, low-register distortions, and quiet tremolo attacks.",
+    "In “1979,” one section highlights multiphonic coloration of phrases."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "John Coltrane learned multiphonics from John Glenn.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Glenn could get three or even four notes at once, and Coltrane asked Glenn to show him how.",
+     "pages": "pp. 140–141",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    },
+    {
+     "source": "encyclopedia-nd-coltrane",
+     "quote": "he learned the specifics of it from John Glenn, a local Philadelphia player.",
+     "pages": "",
+     "speaker": "John Coltrane",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [
+    "John Coltrane learned the specifics of multiphonics from John Glenn, a local Philadelphia player.",
+    "John Glenn could get three or even four notes at once, and Coltrane asked Glenn to show him how."
+   ],
+   "id": "c18"
+  },
+  {
+   "text": "Modern composers of chamber music have studied the effects of multiphonics, and jazz people have picked them up.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "modern composers of chamber music have studied their effects, and jazz people have picked them up",
+     "pages": "pp. 140–141",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Multiphonic intervals or chords usually have a buzzy or squawky sound.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "These intervals or chords usually have a buzzy or squawky sound",
+     "pages": "pp. 140–141",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Multiphonic textures push the saxophone to its physical limits.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "allsolos-nd-chasinsolo"
+   ],
+   "support": [
+    {
+     "source": "allsolos-nd-chasinsolo",
+     "quote": "multiphonic textures that push the saxophone to its physical limits",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:allsolos"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Multiphonics are split tones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "in split tones (multiphonics)",
+     "pages": "pp. 120–121",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Multiphonics can be produced as a variation of the primary sound, especially when a single note is a drone within a territory.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "odwyer-2012-composing"
+   ],
+   "support": [
+    {
+     "source": "odwyer-2012-composing",
+     "quote": "Multiphonics can also be produced as a variation of the primary sound, especially in the case of a single note being a drone within a territory.",
+     "pages": "pp. 91–93",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:timothy j. o'dwyer"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Multiphonics can sound like one note, but richer, or can clearly sound like multiple pitches.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "These multiphonics can sound like one note, but richer, or can clearly sound like multiple pitches.",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Multiphonics is an all-purpose term.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bierman-2015-sanders"
+   ],
+   "support": [
+    {
+     "source": "bierman-2015-sanders",
+     "quote": "Multiphonics is an all-purpose term",
+     "pages": "pp. 6–7",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:benjamin bierman"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "Ornette Coleman often employed squeals and screams, a technique called multiphonics.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "nisenson-2000-opensky"
+   ],
+   "support": [
+    {
+     "source": "nisenson-2000-opensky",
+     "quote": "he often employed squeals and screams. This technique, called multiphonics",
+     "pages": "pp. 164–165",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:eric nisenson"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "Overblowing produces high harmonics and multiphonics based on the overtone series.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "odwyer-2012-composing"
+   ],
+   "support": [
+    {
+     "source": "odwyer-2012-composing",
+     "quote": "Over blowing that produces high harmonics and also multiphonics based on the overtone series",
+     "pages": "pp. 91–93",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:timothy j. o'dwyer"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "Ray Anderson wove multiphonics and overtones into the flow with a didgeridoo-like tone.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "mance-1991-wkcr"
+   ],
+   "support": [
+    {
+     "source": "mance-1991-wkcr",
+     "quote": "Anderson wove multiphonics and overtones into the flow with didgiridoo-like tone",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:junior mance"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "Sarah Watts revised sections of Vox in 2012 during her PhD research into multiphonics, replacing Henri Bok's multiphonic charts with new charts.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "watts-nd-bassclarinet"
+   ],
+   "support": [
+    {
+     "source": "watts-nd-bassclarinet",
+     "quote": "Originally this work used the Henri Bok multiphonic charts, but these sections were revised in 2012 during my PhD research into multiphonics",
+     "pages": "pp. 12–13",
+     "speaker": "Sarah Watts",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:sarah watts"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  },
+  {
+   "text": "The analysis legend lists multiphonic as a primary sound.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "odwyer-2012-composing"
+   ],
+   "support": [
+    {
+     "source": "odwyer-2012-composing",
+     "quote": "Milieu (primary sound) 0 Breath sound 1 Single pitched tone 2 Multiphonic",
+     "pages": "pp. 91–93",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:timothy j. o'dwyer"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "The meanings of multiphonics and similar techniques were implied by accompaniment, performance context, titles, artists' and critics' statements, audience response, and marketing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "but with very different meanings implied by the accompaniment, performance context, titles, artists' and critics' statements, audience response, and marketing",
+     "pages": "pp. 1–2",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [],
+   "id": "c31"
+  },
+  {
+   "text": "Trilling can produce a high partial sounded with mid-range multiphonic tones and lower fundamentals.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "odwyer-2012-composing"
+   ],
+   "support": [
+    {
+     "source": "odwyer-2012-composing",
+     "quote": "Where a high partial is sounded along with mid range multiphonic tones and lower fundamentals as a result of the trilling.",
+     "pages": "pp. 91–93",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:timothy j. o'dwyer"
+    }
+   ],
+   "said_as": [],
+   "id": "c32"
+  },
+  {
+   "text": "Yusef Lateef popularized the multiphonic technique of simultaneously singing and playing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "blumenthal-2000-oxford"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "Lateef explored more unconventional approaches to playing the instrument and popularized the multiphonic technique of simultaneously singing and playing.",
+     "pages": "pp. 667–669",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15875,
+  "sources_read": 40,
+  "claims_read": 68,
+  "claims_kept": 61,
+  "dropped": {
+   "a name or number from outside the passage": 4,
+   "quote not in the passage": 3
+  },
+  "claims": 33,
+  "repeated": 7,
+  "sources_used": 33,
+  "independent": 29,
+  "failed": []
+ }
+}

@@ -1,0 +1,1801 @@
+{
+ "version": "pack-1",
+ "record": "term:cadenza",
+ "tag": "term:cadenza",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T16:03:38+00:00",
+ "facts": {
+  "id": "term:cadenza",
+  "type": "term",
+  "name": "Cadenza",
+  "aliases": [
+   "cadenza",
+   "cadenzas"
+  ],
+  "mbid": null,
+  "span": null,
+  "records": [
+   {
+    "id": "hot-fives-and-sevens",
+    "title": "Hot Fives & Sevens",
+    "artist": "Louis Armstrong",
+    "year": 1928,
+    "tracks": [
+     "West End Blues"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "body-and-soul",
+    "title": "Body and Soul",
+    "artist": "Coleman Hawkins",
+    "year": 1939,
+    "tracks": [
+     "Body and Soul",
+     "Body and Soul (1956)"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "artist": "Charles Mingus",
+    "year": 1963,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Cadenza",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "hot-fives-and-sevens",
+    "title": "Hot Fives & Sevens",
+    "minutes": ""
+   },
+   {
+    "slug": "body-and-soul",
+    "title": "Body and Soul",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "minutes": ""
+   },
+   {
+    "slug": "hot-fives-and-sevens/West End Blues",
+    "title": "West End Blues",
+    "minutes": ""
+   },
+   {
+    "slug": "body-and-soul/Body and Soul",
+    "title": "Body and Soul",
+    "minutes": ""
+   },
+   {
+    "slug": "body-and-soul/Body and Soul (1956)",
+    "title": "Body and Soul (1956)",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Louis Armstrong",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Coleman Hawkins",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Charles Mingus",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "albertson-1973-greatest": {
+   "short": "Albertson 1973",
+   "cite": "Chris Albertson, “Gillespie and Parker: An Important Reissue (review of The Greatest Jazz Concert Ever, Prestige 24024)”, *Stereo Review, June 1973*, 1973",
+   "url": "https://www.worldradiohistory.com/Archive-All-Audio/Archive-HiFI-Stereo/70s/HiFi-Stereo-Review-1973-06.pdf",
+   "author": "Chris Albertson",
+   "title": "Gillespie and Parker: An Important Reissue (review of The Greatest Jazz Concert Ever, Prestige 24024)",
+   "venue": "Stereo Review, June 1973",
+   "year": 1973,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:chris albertson"
+  },
+  "bowen-2015-bodyandsoul": {
+   "short": "Bowen 2015",
+   "cite": "José Antonio Bowen, “Who Plays the Tune in “Body and Soul”? A Performance History Using Recorded Sources”, *Journal of the Society for American Music 9/3, pp. 259–292*, 2015",
+   "url": "https://www.cambridge.org/core/journals/journal-of-the-society-for-american-music/article/who-plays-the-tune-in-body-and-soul-a-performance-history-using-recorded-sources/E974C46CC41BCA382F5DD691FB13E673",
+   "author": "José Antonio Bowen",
+   "title": "Who Plays the Tune in “Body and Soul”? A Performance History Using Recorded Sources",
+   "venue": "Journal of the Society for American Music 9/3, pp. 259–292",
+   "year": 2015,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:josé antonio bowen"
+  },
+  "coleman-2022-sundays": {
+   "short": "Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf",
+   "author": "Rodger Coleman",
+   "title": "Sun Ra Sundays",
+   "venue": "Grand Forks: The Digital Press at the University of North Dakota",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:rodger coleman"
+  },
+  "cunniffe-2023-hothouse": {
+   "short": "Cunniffe 2023",
+   "cite": "Thomas Cunniffe, “Hot House: The Complete Massey Hall Recordings (Craft 684)”, *Jazz History Online*, 2023",
+   "url": "https://jazzhistoryonline.com/hot-house-the-complete-massey-hall-recordings-craft-684/",
+   "author": "Thomas Cunniffe",
+   "title": "Hot House: The Complete Massey Hall Recordings (Craft 684)",
+   "venue": "Jazz History Online",
+   "year": 2023,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:thomas cunniffe"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "downbeat-1940-0415": {
+   "short": "Beat 1940",
+   "cite": "Down Beat, “Record reviews: Duke Ellington, Morning Glory / Jack the Bear (Victor)”, *Down Beat, 15 April 1940*, 1940",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/40/Down-Beat-1940-04-15-7-8.pdf",
+   "author": "Down Beat",
+   "title": "Record reviews: Duke Ellington, Morning Glory / Jack the Bear (Victor)",
+   "venue": "Down Beat, 15 April 1940",
+   "year": 1940,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:down beat"
+  },
+  "downbeat-1940-0615": {
+   "short": "Dan 1940",
+   "cite": "Barrelhouse Dan, “Ellington Hits All-Time New High on ‘Cotton Tail’ Disc”, *Down Beat, 15 June 1940*, 1940",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/40s/40/Down-Beat-1940-06-15-7-12.pdf",
+   "author": "Barrelhouse Dan",
+   "title": "Ellington Hits All-Time New High on ‘Cotton Tail’ Disc",
+   "venue": "Down Beat, 15 June 1940",
+   "year": 1940,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:barrelhouse dan"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "giddins-2013-bird": {
+   "short": "Giddins 2013",
+   "cite": "Gary Giddins, *Celebrating Bird: The Triumph of Charlie Parker (revised edition)*, 2013",
+   "url": "https://dokumen.pub/celebrating-bird-the-triumph-of-charlie-parker-9780816690411-2013030843-0816690413.html",
+   "author": "Gary Giddins",
+   "title": "Celebrating Bird: The Triumph of Charlie Parker (revised edition)",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "gioia-2011-history": {
+   "short": "Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": "",
+   "author": "Ted Gioia",
+   "title": "The History of Jazz",
+   "venue": "",
+   "year": 2011,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "haddix-2013-bird": {
+   "short": "haddix-2013-bird",
+   "cite": "haddix-2013-bird",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:haddix-2013-bird"
+  },
+  "hasse-1993-beyond": {
+   "short": "hasse-1993-beyond",
+   "cite": "hasse-1993-beyond",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:hasse-1993-beyond"
+  },
+  "iles-2015-bassclarinet": {
+   "short": "Iles 2015",
+   "cite": "Jennifer Beth Iles, “The Changing Role of the Bass Clarinet: Support for Its Integration into the Modern Clarinet Studio”, *UNLV Theses, Dissertations, Professional Papers, and Capstones 2367*, 2015",
+   "url": "http://dx.doi.org/10.34917/7645923",
+   "author": "Jennifer Beth Iles",
+   "title": "The Changing Role of the Bass Clarinet: Support for Its Integration into the Modern Clarinet Studio",
+   "venue": "UNLV Theses, Dissertations, Professional Papers, and Capstones 2367",
+   "year": 2015,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:jennifer beth iles"
+  },
+  "iverson-2010-mystic": {
+   "short": "Iverson 2010",
+   "cite": "Ethan Iverson, “Ornette 2: This Is Our Mystic”, *Do the Math / ethaniverson.com*, 2010",
+   "url": "https://ethaniverson.com/rhythm-and-blues/this-is-our-mystic/",
+   "author": "Ethan Iverson",
+   "title": "Ornette 2: This Is Our Mystic",
+   "venue": "Do the Math / ethaniverson.com",
+   "year": 2010,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan iverson"
+  },
+  "iverson-2017-centennial": {
+   "short": "Iverson 2017",
+   "cite": "Ethan Iverson, “Thelonious Sphere Monk Centennial: Primary and Secondary Documents”, *Do the Math*, 2017",
+   "url": "https://ethaniverson.com/thelonious-sphere-monk-centennial-primary-and-secondary-documents/",
+   "author": "Ethan Iverson",
+   "title": "Thelonious Sphere Monk Centennial: Primary and Secondary Documents",
+   "venue": "Do the Math",
+   "year": 2017,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan iverson"
+  },
+  "jackson-2012-blowin": {
+   "short": "Jackson 2012",
+   "cite": "Travis A. Jackson, *Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene*, 2012",
+   "url": "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html",
+   "author": "Travis A. Jackson",
+   "title": "Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene",
+   "venue": "",
+   "year": 2012,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:travis a. jackson"
+  },
+  "jazzjournal-1961-monk": {
+   "short": "Lascelles 1961",
+   "cite": "Gerald Lascelles, “Thelonious Monk: Brilliant Corners (Riverside RLP 12-226)”, *Jazz Journal, November 1961*, 1961",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/Jazz-Journal/60s/Jazz-Journal-1961-11.pdf",
+   "author": "Gerald Lascelles",
+   "title": "Thelonious Monk: Brilliant Corners (Riverside RLP 12-226)",
+   "venue": "Jazz Journal, November 1961",
+   "year": 1961,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:gerald lascelles"
+  },
+  "jazzstandards-nd-roundmidnight": {
+   "short": "JazzStandards.com n.d.",
+   "cite": "JazzStandards.com, “'Round Midnight”, *JazzStandards.com*",
+   "url": "https://www.jazzstandards.com/compositions-0/roundmidnight.htm",
+   "author": "JazzStandards.com",
+   "title": "'Round Midnight",
+   "venue": "JazzStandards.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzstandards.com"
+  },
+  "jazzstandards-nd-tunisia": {
+   "short": "JazzStandards.com n.d.",
+   "cite": "JazzStandards.com, “A Night in Tunisia”, *JazzStandards.com*",
+   "url": "https://www.jazzstandards.com/compositions-0/nightintunisia.htm",
+   "author": "JazzStandards.com",
+   "title": "A Night in Tunisia",
+   "venue": "JazzStandards.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzstandards.com"
+  },
+  "jost-1974-freejazz": {
+   "short": "Jost 1974",
+   "cite": "Ekkehard Jost, *Free Jazz*, 1974",
+   "url": "",
+   "author": "Ekkehard Jost",
+   "title": "Free Jazz",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:ekkehard jost"
+  },
+  "kahn-2000-kind": {
+   "short": "kahn-2000-kind",
+   "cite": "kahn-2000-kind",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:kahn-2000-kind"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "lewis-1960-conversation": {
+   "short": "lewis-1960-conversation",
+   "cite": "lewis-1960-conversation",
+   "url": "https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREV3.3Full.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:lewis-1960-conversation"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "litweiler-1992-harmolodic": {
+   "short": "litweiler-1992-harmolodic",
+   "cite": "litweiler-1992-harmolodic",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:litweiler-1992-harmolodic"
+  },
+  "metronome-1941-08": {
+   "short": "metronome-1941-08",
+   "cite": "metronome-1941-08",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/Metronome/40s/Metronome-1941-08.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:metronome-1941-08"
+  },
+  "michaelsen-2013-interaction": {
+   "short": "Michaelsen 2013",
+   "cite": "Garrett Michaelsen, “Analyzing Musical Interaction in Jazz Improvisations of the 1960s”, 2013",
+   "url": "",
+   "author": "Garrett Michaelsen",
+   "title": "Analyzing Musical Interaction in Jazz Improvisations of the 1960s",
+   "venue": "",
+   "year": 2013,
+   "kind": "article",
+   "stance": "interaction",
+   "family": "author:garrett michaelsen"
+  },
+  "nisenson-2000-opensky": {
+   "short": "Nisenson 2000",
+   "cite": "Eric Nisenson, *Open Sky: Sonny Rollins and His World of Improvisation*, 2000",
+   "url": "",
+   "author": "Eric Nisenson",
+   "title": "Open Sky: Sonny Rollins and His World of Improvisation",
+   "venue": "",
+   "year": 2000,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:eric nisenson"
+  },
+  "schuller-1968-early": {
+   "short": "Schuller 1968",
+   "cite": "Gunther Schuller, *Early Jazz: Its Roots and Musical Development*, 1968",
+   "url": "https://archive.org/details/in.ernet.dli.2015.213843",
+   "author": "Gunther Schuller",
+   "title": "Early Jazz: Its Roots and Musical Development",
+   "venue": "",
+   "year": 1968,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:gunther schuller"
+  },
+  "schuller-1989-swing": {
+   "short": "Schuller 1989",
+   "cite": "Gunther Schuller, *The Swing Era: The Development of Jazz, 1930–1945*, 1989",
+   "url": "",
+   "author": "Gunther Schuller",
+   "title": "The Swing Era: The Development of Jazz, 1930–1945",
+   "venue": "",
+   "year": 1989,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:gunther schuller"
+  },
+  "williams-1970-tradition": {
+   "short": "williams-1970-tradition",
+   "cite": "williams-1970-tradition",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:williams-1970-tradition"
+  },
+  "williams-1993-tradition": {
+   "short": "Williams 1993",
+   "cite": "Martin Williams, *The Jazz Tradition (second revised edition)*, 1993",
+   "url": "",
+   "author": "Martin Williams",
+   "title": "The Jazz Tradition (second revised edition)",
+   "venue": "",
+   "year": 1993,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:martin williams"
+  }
+ },
+ "claims": [
+  {
+   "text": "Armstrong's opening cadenza on 'West End Blues' was sensational and made him famous.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "deveaux-2009-jazz",
+    "hasse-1993-beyond",
+    "schuller-1968-early"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Louis Armstrong, for example, ignited the 1920s with his cadenza on “West End Blues” (see Chapter 2).",
+     "pages": "pp. 356–357",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "hasse-1993-beyond",
+     "quote": "Armstrong electrified hsteners with his sensational opening cadenza and brilliant chorus.",
+     "pages": "pp. 120–122",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:hasse-1993-beyond"
+    },
+    {
+     "source": "schuller-1968-early",
+     "quote": "It made Armstrong a household name, and to many Europeans it epitomized jazz.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gunther schuller"
+    }
+   ],
+   "said_as": [
+    "Armstrong's introductory free-tempo cadenza made him a household name, and to many Europeans it epitomized jazz.",
+    "Louis Armstrong ignited the 1920s with his cadenza on “West End Blues”.",
+    "The author calls Armstrong's opening cadenza sensational and says it electrified listeners."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Rollins played long or extended cadenzas.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "nisenson-2000-opensky",
+    "williams-1970-tradition"
+   ],
+   "support": [
+    {
+     "source": "nisenson-2000-opensky",
+     "quote": "At the end he plays a long cadenza, full of quotes from other tunes that seem to rise out of the flurry of notes like bubbles in champagne.",
+     "pages": "pp. 27–28",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:eric nisenson"
+    },
+    {
+     "source": "williams-1970-tradition",
+     "quote": "There were also extended cadenzas in which Rollins would rapidly execute an entire thirty-two-bar theme on a series of two or three chords spontaneously offered him by his pianist",
+     "pages": "pp. 188–190",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:williams-1970-tradition"
+    },
+    {
+     "source": "williams-1993-tradition",
+     "quote": "There were also extended cadenzas in which Rollins would rapidly execute an entire thirty-two bar theme on a series of two or three chords spontaneously offered him by his pianist",
+     "pages": "pp. 199–200",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:williams-1970-tradition"
+    }
+   ],
+   "said_as": [
+    "Rollins played extended cadenzas in which he rapidly executed an entire thirty-two bar theme on a series of two or three chords spontaneously offered him by his pianist.",
+    "Rollins played extended cadenzas in which he rapidly executed an entire thirty-two-bar theme on a series of two or three chords spontaneously offered him by his pianist.",
+    "Sonny Rollins plays a long cadenza at the end, full of quotes from other tunes."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "A Jack Walrath trumpet cadenza recalls Armstrong's \"West End Blues\" at the top of \"Oldfotalk\".",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "a Jack Walrath trumpet cadenza that recalls Armstrong’s ‘““West End Blues” at the top of “Oldfotalk’",
+     "pages": "pp. 519–520",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c3"
+  },
+  {
+   "text": "A bass clarinet cadenza can be expressive and appear at the end of the last movement.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "iles-2015-bassclarinet"
+   ],
+   "support": [
+    {
+     "source": "iles-2015-bassclarinet",
+     "quote": "The end of the last movement includes an expressive bass clarinet cadenza.",
+     "pages": "pp. 100–101",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jennifer beth iles"
+    }
+   ],
+   "said_as": [],
+   "id": "c4"
+  },
+  {
+   "text": "A bass clarinet work can require musicality, including two cadenzas and several cadenza-like passages.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "iles-2015-bassclarinet"
+   ],
+   "support": [
+    {
+     "source": "iles-2015-bassclarinet",
+     "quote": "It requires a great deal of musicality on the part of the bass clarinetist, including two cadenzas and several cadenza-like passages.",
+     "pages": "pp. 100–101",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jennifer beth iles"
+    }
+   ],
+   "said_as": [],
+   "id": "c5"
+  },
+  {
+   "text": "A cadenza can be vivid, unaccompanied, and improvised.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1992-harmolodic"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "consists of his vivid, unaccompanied, im- provised cadenza",
+     "pages": "pp. 98–99",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [],
+   "id": "c6"
+  },
+  {
+   "text": "A cadenza should not be rushed or played at excessive speed.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "metronome-1941-08"
+   ],
+   "support": [
+    {
+     "source": "metronome-1941-08",
+     "quote": "Except where definitely indicated, do not rush the opening notes of the ca- denza, but play them deliberately slower than the rest.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    },
+    {
+     "source": "metronome-1941-08",
+     "quote": "In cadenzas which call for a display of technical skill, it is advisable not to take the passage at your greatest pos- sible speed, because this usually makes the passage sound blurred and uneven.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    },
+    {
+     "source": "metronome-1941-08",
+     "quote": "This does not mean that you are justified in racing carelessly through the middle of the cadenza in order to reach the last im- portant notes, as is a common unfor- tunate occurrence.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    },
+    {
+     "source": "metronome-1941-08",
+     "quote": "Remember that the quality of your tone will be severely criticized if you are foolish enough to sacrifice tone quality to speed.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    }
+   ],
+   "said_as": [
+    "Except where indicated, the opening notes of a cadenza should not be rushed but played deliberately slower than the rest.",
+    "In cadenzas that call for a display of technical skill, it is advisable not to take the passage at one's greatest possible speed, because this usually makes the passage sound blurred and uneven.",
+    "One is not justified in racing carelessly through the middle of a cadenza to reach the last important notes, which is a common unfortunate occurrence.",
+    "The quality of one's tone will be severely criticized if one sacrifices tone quality to speed."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "A cadenza should start with a confident, clean, solid attack.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "metronome-1941-08"
+   ],
+   "support": [
+    {
+     "source": "metronome-1941-08",
+     "quote": "Always start a cadenza with a confi- dent, clean and solid attack.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    },
+    {
+     "source": "metronome-1941-08",
+     "quote": "This is very essential in indicating to the audi- ence that you are confident of your ability.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    }
+   ],
+   "said_as": [
+    "Always start a cadenza with a confident, clean and solid attack.",
+    "Starting a cadenza with a confident attack is essential to indicate to the audience that you are confident of your ability."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "A guitar cadenza can close a chart and be quietly elegiac.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "lewis-1960-conversation"
+   ],
+   "support": [
+    {
+     "source": "lewis-1960-conversation",
+     "quote": "Ray Crawford's guitar closes the chart with a quietly elegiac cadenza.",
+     "pages": "p. 17",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:lewis-1960-conversation"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "A long introduction can feature sudden cadenzas and held split tones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "a long introduction featuring sudden cadenzas and held split tones",
+     "pages": "pp. 76–77",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "A trill is a musical device found in a cadenza; it is the rapid alternating effect produced by two tones at intervals of a tone or semitone.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "metronome-1941-08"
+   ],
+   "support": [
+    {
+     "source": "metronome-1941-08",
+     "quote": "Another musical device to be found in a cadenza is the trill, which is the rapid, alternating effect produced by the sound of two tones at intervals of either a tone or semi- tone.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:metronome-1941-08"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "According to Jeff Pressing, a referent could be the principles that guide the improvisation of a cadenza in a Classical concerto.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "michaelsen-2013-interaction"
+   ],
+   "support": [
+    {
+     "source": "michaelsen-2013-interaction",
+     "quote": "according to Pressing a referent could be the principles that guide the improvisation of a cadenza in a Classical concerto",
+     "pages": "pp. 104–106",
+     "speaker": "Jeff Pressing",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:garrett michaelsen"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Armstrong began with a clarion cadenza.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-2013-bird"
+   ],
+   "support": [
+    {
+     "source": "giddins-2013-bird",
+     "quote": "Armstrong began with a clarion cadenza",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Armstrong squeezes out a final high F at the end of the obligatory cadenza.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "schuller-1989-swing"
+   ],
+   "support": [
+    {
+     "source": "schuller-1989-swing",
+     "quote": "he squeezes out a final high F (although not with the force of earlier times) at the end of the obligatory cadenza.",
+     "pages": "pp. 206–207",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gunther schuller"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Armstrong's introduction is rhythmically free or rubato but in double time to the main tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "schuller-1968-early"
+   ],
+   "support": [
+    {
+     "source": "schuller-1968-early",
+     "quote": "into a cadenza that is free in tempo",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gunther schuller"
+    },
+    {
+     "source": "schuller-1968-early",
+     "quote": "Yet despite its rubato freedoms, the introduction is, in retrospect, clearly in double time to the main tempo of the piece.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gunther schuller"
+    }
+   ],
+   "said_as": [
+    "Armstrong's introduction is a cadenza that is free in tempo.",
+    "Despite its rubato freedoms, Armstrong's introduction is clearly in double time to the main tempo of the piece."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Brian Priestley wrote that the best part of the album is the five minutes following the last recapitulation of 'April,' a long cadenza stringing together a fantastic collection of rhythmic cliches and half-remembered melodies.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "the best part of the album is the five minutes following the last recapitulation of “April,” a long cadenza, stringing together a fantastic collection of rhythmic cliches and half-remembered melodies.",
+     "pages": "",
+     "speaker": "Brian Priestley",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "Cadenza technique can be improved through study and consideration of devices.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "metronome-1941-08"
+   ],
+   "support": [
+    {
+     "source": "metronome-1941-08",
+     "quote": "The following books are recommended for study in perfecting the cadenza: Louis De Santis's New Studies For Clarinet, contains paraphrasic-melodic studies on the cadenzas from the works of Thomas, Liszt, Tschaikowsky, and",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    },
+    {
+     "source": "metronome-1941-08",
+     "quote": "possible to greatly im prove our cadenza technique by con- sidering such devices as overcoming nervousness, understanding the mean- ing, manifold purpose and the composi- tion of a cadenza.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:metronome-1941-08"
+    }
+   ],
+   "said_as": [
+    "Books are recommended for study in perfecting the cadenza.",
+    "Cadenza technique can be improved by considering such devices as overcoming nervousness and understanding the meaning, manifold purpose, and composition of a cadenza."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "Dexter Gordon liked to start and end “Body and Soul” with a solo cadenza that led into a true ballad.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bowen-2015-bodyandsoul"
+   ],
+   "support": [
+    {
+     "source": "bowen-2015-bodyandsoul",
+     "quote": "Before considering Coltrane’s version as a potential model, Gordon liked to start and end “Body and Soul” with a solo cadenza that led into a true ballad.",
+     "pages": "pp. 14–15",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:josé antonio bowen"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Dick Katz says that soloing on one scale for an extended period in modal jazz is like a structured cadenza, where at the end of a piece you take one chord and run with it.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kahn-2000-kind"
+   ],
+   "support": [
+    {
+     "source": "kahn-2000-kind",
+     "quote": "it’s like a structured cadenza, where at the end ofa piece you take one chord and run with it.",
+     "pages": "pp. 71–72",
+     "speaker": "Dick Katz",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:kahn-2000-kind"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Every part of a cadenza should be played carefully and clearly, without groping for notes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "metronome-1941-08"
+   ],
+   "support": [
+    {
+     "source": "metronome-1941-08",
+     "quote": "Don't grope for your notes as though you are playing \" blind- man's bluff.\"",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    },
+    {
+     "source": "metronome-1941-08",
+     "quote": "Each part must be given due consideration and clarity.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:metronome-1941-08"
+    }
+   ],
+   "said_as": [
+    "Do not grope for notes in a cadenza as though playing blind man's bluff.",
+    "Each part of a cadenza must be given due consideration and clarity."
+   ],
+   "id": "c20"
+  },
+  {
+   "text": "Gillespie's introduction and cadenza became a standard and popular part of the song.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-roundmidnight"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "in 1946, Dizzy Gillespie added his famous introduction and cadenza for his big band arrangement",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "It is now a standard part of the song.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "which proved so popular that Monk added it (albeit an altered version) to his own performance",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [
+    "In 1946, Dizzy Gillespie added his famous introduction and cadenza to his big band arrangement.",
+    "The introduction and cadenza are now a standard part of the song.",
+    "The introduction and cadenza proved so popular that Monk added an altered version to his own performance."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "Gillespie’s dramatic cadenza takes the piece out and brings the audience to its feet.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cunniffe-2023-hothouse"
+   ],
+   "support": [
+    {
+     "source": "cunniffe-2023-hothouse",
+     "quote": "Gillespie’s dramatic cadenza takes the piece out and brings the audience to its feet.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas cunniffe"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Gordon abandoned his opening solo cadenza, substituting Coltrane’s opening vamp, but preserved his own final cadenza.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bowen-2015-bodyandsoul"
+   ],
+   "support": [
+    {
+     "source": "bowen-2015-bodyandsoul",
+     "quote": "Gordon abandons his opening solo cadenza, substituting Coltrane’s opening vamp, but he preserves his own ﬁnal cadenza.",
+     "pages": "pp. 14–15",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:josé antonio bowen"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Gordon’s cadenzas were already longer than Coltrane’s, and Gordon filled them with quotes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "bowen-2015-bodyandsoul"
+   ],
+   "support": [
+    {
+     "source": "bowen-2015-bodyandsoul",
+     "quote": "His cadenzas were already longer than Coltrane’s, but Gordon also ﬁlled them with quotes",
+     "pages": "pp. 14–15",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:josé antonio bowen"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Higgins plays a cymbal cadenza against Blackwell's super crisp swing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "Higgins’s cymbal cadenza against Blackwell’s super crisp swing",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "In \"Bugles in the Sky\", the last seven measures are hot cadenzas, with the band hitting full chords at \"hold\" marks.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1940-0615"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1940-0615",
+     "quote": "The last seven are hot cadenzas. tho band hitting full chords at \"hold\" marks.",
+     "pages": "p. 17",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:barrelhouse dan"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "In 'Black Saint and Sinner Lady', rhythmically free, late-Romantic-flavoured piano cadenzas are followed by an Ellington-inspired ballad on a steady beat.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jost-1974-freejazz"
+   ],
+   "support": [
+    {
+     "source": "jost-1974-freejazz",
+     "quote": "rhythmically free, late-Romantic- flavoured piano cadenzas are followed by an Ellington-inspired ballad on a steady beat",
+     "pages": "pp. 44–45",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ekkehard jost"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "In a cadenza, the rhythm is suspended.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "haddix-2013-bird"
+   ],
+   "support": [
+    {
+     "source": "haddix-2013-bird",
+     "quote": "the rhythm was suspended (as in a cadenza)",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:haddix-2013-bird"
+    }
+   ],
+   "said_as": [],
+   "id": "c28"
+  },
+  {
+   "text": "In a classical concerto, the cadenza is the star soloist's.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "gioia-2011-history"
+   ],
+   "support": [
+    {
+     "source": "gioia-2011-history",
+     "quote": "the star soloist’s cadenza in a classical concerto",
+     "pages": "pp. 49–50",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  },
+  {
+   "text": "Lionel Hampton's drumming often included cadenzas played on the heads of audience members who came on stage.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzjournal-1961-monk"
+   ],
+   "support": [
+    {
+     "source": "jazzjournal-1961-monk",
+     "quote": "cadenzas played on the heads of such members of the audience who have allowed excitement to lure them on stage",
+     "pages": "pp. 3–4",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gerald lascelles"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "Many cadenzas are made up of arpeggios and chromatic scales, so full command of these technicalities is important.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "metronome-1941-08"
+   ],
+   "support": [
+    {
+     "source": "metronome-1941-08",
+     "quote": "Since many cadenzas are made up of arpeggios and chromatic scales, it is of utmost importance that you have full command of these technicalities.",
+     "pages": "p. 36",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:metronome-1941-08"
+    }
+   ],
+   "said_as": [],
+   "id": "c31"
+  },
+  {
+   "text": "Most of Muhal Richard Abrams's improvisations were four- and eight-bar exchanges or dramatic cadenzas or parts in shifting combinations.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Most of the Muhal Richard Abrams 507 improvisations were four- and eight-bar exchanges or dramatic cadenzas or parts in shifting combinations",
+     "pages": "pp. 519–520",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c32"
+  },
+  {
+   "text": "No one has done as much with cadenzas as Rollins, who makes them an integral part of live and recorded performances.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "But no one has done as much with cadenzas as Rollins, who makes them an integral part of live and recorded performances.",
+     "pages": "pp. 356–357",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "Noah Baerman says the closing cadenzas by Wayne Shorter and Lee Morgan on Art Blakey and the Jazz Messengers' recording of 'A Night in Tunisia' are breathtaking.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-tunisia"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-tunisia",
+     "quote": "The solos are fiery, and the closing cadenzas by Shorter and Morgan are breathtaking.",
+     "pages": "",
+     "speaker": "Noah Baerman",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "Ornette gets a brief cadenza.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "iverson-2010-mystic"
+   ],
+   "support": [
+    {
+     "source": "iverson-2010-mystic",
+     "quote": "Ornette gets a brief cadenza.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [],
+   "id": "c35"
+  },
+  {
+   "text": "Rudy Wiedoeft amazed listeners by playing the unusually rapid Huw- I paria» Rhapsody cadenzas entirely staccato.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1940-0415"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1940-0415",
+     "quote": "He would amaze , nrteners, even in his early 20«, by L Flaying the unusually rapid Huw- I paria» Rhapsody cadenzas entirely I itaccato.",
+     "pages": "p. 9",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:down beat"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  },
+  {
+   "text": "Sonny Rollins imbued the piece with excitement through a kaleidoscopic cadenza, where he seemed to find that lost chord in a moment of catharsis as he brought the band back in.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "Sonny imbued the piece with excitement through a kaleidoscopic cadenza, where he seemed to find that lost chord in a moment of catharsis as he brought the band back in.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c37"
+  },
+  {
+   "text": "The Copenhagen concert, from its cadenzas to its collective improvisation, was at least as free as Sonny Rollins was on Our Man in Jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "From the cadenzas to the collective improvisation, the Copenhagen concert was at least as free as Sonny was on Our Man in Jazz",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c38"
+  },
+  {
+   "text": "The author calls a cadenza particularly moving and describes a listener fanning the singer afterward.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jackson-2012-blowin"
+   ],
+   "support": [
+    {
+     "source": "jackson-2012-blowin",
+     "quote": "after a particularly moving cadenza",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:travis a. jackson"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "The author calls a saxophone cadenza stunning and says it can decorate a standard.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "iverson-2017-centennial"
+   ],
+   "support": [
+    {
+     "source": "iverson-2017-centennial",
+     "quote": "usually decorated with a stunning saxophone cadenza",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "The band drops out during the second chorus, leaving Gilmore to blow an a cappella cadenza that holds the thread of the tune while overflowing with prodigious, risky invention.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "coleman-2022-sundays"
+   ],
+   "support": [
+    {
+     "source": "coleman-2022-sundays",
+     "quote": "the band drops out during the second chorus, leaving him to blow an a cappella cadenza that miraculously holds the thread of the tune while overflowing with prodigious, risky invention.",
+     "pages": "pp. 42–44",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:rodger coleman"
+    }
+   ],
+   "said_as": [],
+   "id": "c41"
+  },
+  {
+   "text": "The cadenza to the first movement of K. 495 ends with an unexpectedly vigorous phrase.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "albertson-1973-greatest"
+   ],
+   "support": [
+    {
+     "source": "albertson-1973-greatest",
+     "quote": "But why does the cadenza to the first movement of K. 495 end with such an unexpectedly vigorous phrase?",
+     "pages": "p. 120",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:chris albertson"
+    }
+   ],
+   "said_as": [],
+   "id": "c42"
+  },
+  {
+   "text": "The double-tones in the cadenza to K. 371 are even more startling and unlikely.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "albertson-1973-greatest"
+   ],
+   "support": [
+    {
+     "source": "albertson-1973-greatest",
+     "quote": "And the double-tones-actual, audible harmonic arrays produced simulta- neously -are even more startling and unlikely in the cadenza to K. 371.",
+     "pages": "p. 120",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:chris albertson"
+    }
+   ],
+   "said_as": [],
+   "id": "c43"
+  },
+  {
+   "text": "The reviewer finds that Civil has written his own cadenzas and that they are mostly acceptable.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "albertson-1973-greatest"
+   ],
+   "support": [
+    {
+     "source": "albertson-1973-greatest",
+     "quote": "Civil has written his own cadenzas, and they are, for the most part, acceptable.",
+     "pages": "p. 120",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:chris albertson"
+    }
+   ],
+   "said_as": [],
+   "id": "c44"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 16000,
+  "sources_read": 40,
+  "claims_read": 68,
+  "claims_kept": 57,
+  "dropped": {
+   "quote not in the passage": 6,
+   "a name or number from outside the passage": 5
+  },
+  "claims": 44,
+  "repeated": 2,
+  "sources_used": 34,
+  "independent": 29,
+  "failed": []
+ }
+}

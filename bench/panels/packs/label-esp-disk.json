@@ -1,0 +1,1174 @@
+{
+ "version": "pack-1",
+ "record": "label:esp-disk",
+ "tag": "label:esp-disk",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:56:34+00:00",
+ "facts": {
+  "id": "label:esp-disk",
+  "type": "label",
+  "name": "ESP‐Disk’",
+  "aliases": [],
+  "mbid": "8f200b94-5233-432a-9d7a-6347577dfc09",
+  "span": null,
+  "records": [
+   {
+    "id": "spiritual-unity",
+    "title": "Spiritual Unity",
+    "artist": "Albert Ayler Trio",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "spirits-rejoice",
+    "title": "Spirits Rejoice",
+    "artist": "Albert Ayler",
+    "year": 1965,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "ESP‐Disk’",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "spiritual-unity",
+    "title": "Spiritual Unity",
+    "minutes": ""
+   },
+   {
+    "slug": "spirits-rejoice",
+    "title": "Spirits Rejoice",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Albert Ayler Trio",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Albert Ayler",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "broomer-1965-ayler": {
+   "short": "Broomer 1965",
+   "cite": "Stu Broomer, “Spiritual Unity”, *Coda*, 1965",
+   "url": "http://www.ayler.co.uk/html/record1a.html",
+   "author": "Stu Broomer",
+   "title": "Spiritual Unity",
+   "venue": "Coda",
+   "year": 1965,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:stu broomer"
+  },
+  "burke-2025-kopelowicz": {
+   "short": "Burke 2025",
+   "cite": "Brandon Burke, “Guy Kopelowicz in conversation with Brandon Burke”, *Point of Departure*, 2025",
+   "url": "https://pointofdeparture.org/PoD93/PoD93Kopelowicz.html",
+   "author": "Brandon Burke",
+   "title": "Guy Kopelowicz in conversation with Brandon Burke",
+   "venue": "Point of Departure",
+   "year": 2025,
+   "kind": "interview",
+   "stance": "press",
+   "family": "author:brandon burke"
+  },
+  "campbell-2026-chicago": {
+   "short": "Campbell 2026",
+   "cite": "Robert L. Campbell (with Christopher Trent and Robert Pruter), “From Sonny Blount to Sun Ra: The Chicago Years”, 2026",
+   "url": "https://campber.people.clemson.edu/sunra.html",
+   "author": "Robert L. Campbell (with Christopher Trent and Robert Pruter)",
+   "title": "From Sonny Blount to Sun Ra: The Chicago Years",
+   "venue": "",
+   "year": 2026,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:robert l. campbell"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "coleman-2022-sundays": {
+   "short": "Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf",
+   "author": "Rodger Coleman",
+   "title": "Sun Ra Sundays",
+   "venue": "Grand Forks: The Digital Press at the University of North Dakota",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:rodger coleman"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "katzenstein-2023-escaping": {
+   "short": "Katzenstein 2023",
+   "cite": "Andrew Katzenstein, “Escaping from Notes to Sounds”, *The New York Review of Books*, 2023",
+   "url": "https://www.nybooks.com/articles/2023/05/11/escaping-from-notes-to-sounds-spirits-rejoice-albert-ayler/",
+   "author": "Andrew Katzenstein",
+   "title": "Escaping from Notes to Sounds",
+   "venue": "The New York Review of Books",
+   "year": 2023,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:andrew katzenstein"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "litweiler-1992-harmolodic": {
+   "short": "litweiler-1992-harmolodic",
+   "cite": "litweiler-1992-harmolodic",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:litweiler-1992-harmolodic"
+  },
+  "may-2022-afrofuturist": {
+   "short": "May 2022",
+   "cite": "Chris May, “Sun Ra: Ten Great AfroFuturist Albums”, *All About Jazz*, 2022",
+   "url": "https://www.allaboutjazz.com/sun-ra-ten-afrofuturist-masterpieces-sun-ra",
+   "author": "Chris May",
+   "title": "Sun Ra: Ten Great AfroFuturist Albums",
+   "venue": "All About Jazz",
+   "year": 2022,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:chris may"
+  },
+  "michaelsen-2013-interaction": {
+   "short": "Michaelsen 2013",
+   "cite": "Garrett Michaelsen, “Analyzing Musical Interaction in Jazz Improvisations of the 1960s”, 2013",
+   "url": "",
+   "author": "Garrett Michaelsen",
+   "title": "Analyzing Musical Interaction in Jazz Improvisations of the 1960s",
+   "venue": "",
+   "year": 2013,
+   "kind": "article",
+   "stance": "interaction",
+   "family": "author:garrett michaelsen"
+  },
+  "moore-1995-topten": {
+   "short": "Moore 1995",
+   "cite": "Thurston Moore, “Top Ten from the Free Jazz Underground”, *Grand Royal*, 1995",
+   "url": "https://www.organissimo.org/forum/topic/30574-top-ten-free-jazz-underground-records/",
+   "author": "Thurston Moore",
+   "title": "Top Ten from the Free Jazz Underground",
+   "venue": "Grand Royal",
+   "year": 1995,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:thurston moore"
+  },
+  "ratliff-2002-essential": {
+   "short": "Ratliff 2002",
+   "cite": "Ben Ratliff, *The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings*, 2002",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "rocksalted-2018-shape": {
+   "short": "rocksalted-2018-shape",
+   "cite": "rocksalted-2018-shape",
+   "url": "https://rocksalted.com/2018/03/the-shape-of-jazz-to-come-a-guide-to-the-music-of-ornette-coleman/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:rocksalted-2018-shape"
+  },
+  "west-2022-sanders": {
+   "short": "West 2022",
+   "cite": "Michael J. West, “Pharoah Sanders 1940–2022”, *JazzTimes, 26 September 2022*, 2022",
+   "url": "https://www.jazztimes.com/features/tributes-and-obituaries/pharoah-sanders-1940-2022/",
+   "author": "Michael J. West",
+   "title": "Pharoah Sanders 1940–2022",
+   "venue": "JazzTimes, 26 September 2022",
+   "year": 2022,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:michael j. west"
+  },
+  "wikipedia-2026-spiritsrejoice": {
+   "short": "Spirits Rejoice 2026",
+   "cite": "“Spirits Rejoice”, *Wikipedia*, 2026",
+   "url": "https://en.wikipedia.org/wiki/Spirits_Rejoice",
+   "author": "",
+   "title": "Spirits Rejoice",
+   "venue": "Wikipedia",
+   "year": 2026,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:wikipedia-2026-spiritsrejoice"
+  },
+  "wilmer-1977-serious": {
+   "short": "Wilmer 1977",
+   "cite": "Valerie Wilmer, *As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977*, 1977",
+   "url": "",
+   "author": "Valerie Wilmer",
+   "title": "As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977",
+   "venue": "",
+   "year": 1977,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:valerie wilmer"
+  }
+ },
+ "claims": [
+  {
+   "text": "Bernard Stollman founded or owned ESP-Disk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "chase-2019-freejazz",
+    "grasse-2024-revolutionary",
+    "litweiler-1992-harmolodic",
+    "wikipedia-2026-spiritsrejoice"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "ESP-Disk was a record label founded by Bernard Stollman, a lawyer whose clients included Dizzy Gillespie.",
+     "pages": "p. 6",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "the launch of Bernard Stollman’s ESP-Disk label",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    },
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "Stollman’s own record label, ESP-Disk",
+     "pages": "pp. 114–115",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    },
+    {
+     "source": "wikipedia-2026-spiritsrejoice",
+     "quote": "ESP founder Bernard Stollman recalled:",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:wikipedia-2026-spiritsrejoice"
+    }
+   ],
+   "said_as": [
+    "Bernard Stollman launched ESP-Disk.",
+    "Bernard Stollman was the founder of ESP.",
+    "Bernard Stollman, a lawyer with Dizzy Gillespie among his clients, founded the record label ESP-Disk.",
+    "ESP-Disk was Bernard Stollman's own record label."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "ESP-Disk was an American label that documented or presented avant-garde and new jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "broomer-1965-ayler",
+    "burke-2025-kopelowicz",
+    "grasse-2024-revolutionary",
+    "katzenstein-2023-escaping"
+   ],
+   "support": [
+    {
+     "source": "broomer-1965-ayler",
+     "quote": "IS A NEW American label started as a platform for the young avant-garde musicians of New York",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:stu broomer"
+    },
+    {
+     "source": "burke-2025-kopelowicz",
+     "quote": "exciting new jazz being released on American labels such as ESP-Disk’ and Impulse! Records.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:brandon burke"
+    },
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "which presented and documented an emerging second wave of free jazz musicians",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    },
+    {
+     "source": "katzenstein-2023-escaping",
+     "quote": "led to ESP becoming an important documenter of the 1960s jazz, rock, and literary avant-garde in New York",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:andrew katzenstein"
+    }
+   ],
+   "said_as": [
+    "ESP became an important documenter of the 1960s jazz, rock, and literary avant-garde in New York.",
+    "ESP-Disk presented and documented an emerging second wave of free jazz musicians.",
+    "ESP-Disk' was a new American label started as a platform for young avant-garde musicians in New York.",
+    "ESP-Disk' was among American labels releasing new jazz."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "ESP-Disk was connected to Esperanto.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "beta-2026-cosmic",
+    "chase-2019-freejazz",
+    "deveaux-2009-jazz",
+    "katzenstein-2023-escaping"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "ESP-Disk 1001 was Let's Sing in Esperanto (an invented \"universal language\").",
+     "pages": "p. 6",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "ESP-Disk’, the Esperanto-themed label from a local lawyer named Bernard Stollman.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "ESP-Disk’, the Esperanto-themed label from a local lawyer named Bernard Stollman.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "a tiny label created to spread the international language of Esperanto, ESP-Disk",
+     "pages": "pp. 446–447",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "katzenstein-2023-escaping",
+     "quote": "Stollman had just started the label ESP-Disk’ to release Esperanto-language material",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andrew katzenstein"
+    }
+   ],
+   "said_as": [
+    "Bernard Stollman started ESP-Disk’ to release Esperanto-language material.",
+    "ESP-Disk 1001 was Let's Sing in Esperanto, described as an invented universal language.",
+    "ESP-Disk was a tiny label created to spread the international language of Esperanto.",
+    "ESP-Disk' was an Esperanto-themed label from a local lawyer named Bernard Stollman."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "ESP-Disk's catalogue included many avant-garde artists and recordings.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "chase-2019-freejazz",
+    "moore-1995-topten",
+    "wilmer-1977-serious"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Later recordings featured poetry readings, theater pieces, and satirical and psychedelic rock bands, as well as dozens of members of the New York free jazz avant-garde.",
+     "pages": "p. 6",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "wilmer-1977-serious",
+     "quote": "A couple of years later, ESP-Disk launched their catalogue of recordings by artists in the avant-garde, each album proudly headlined with the message, “You Never Heard Such Sounds In Your Life!’\"",
+     "pages": "pp. 40–42",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:valerie wilmer"
+    },
+    {
+     "source": "moore-1995-topten",
+     "quote": "featuring recordings by Ayler, Ornette, Sonny Simmons, Sun Ra, Henry Grimes, Steve Lacy, Sunny Murray, Marzette Watts, Patty Waters, et al.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thurston moore"
+    }
+   ],
+   "said_as": [
+    "ESP-Disk launched a catalogue of recordings by artists in the avant-garde, each album headlined with the message 'You Never Heard Such Sounds In Your Life!'",
+    "ESP-Disk's 1000 series featured recordings by Ayler, Ornette, Sonny Simmons, Sun Ra, Henry Grimes, Steve Lacy, Sunny Murray, Marzette Watts, Patty Waters, et al.",
+    "Later ESP-Disk recordings included poetry readings, theater pieces, satirical and psychedelic rock bands, and dozens of New York free jazz avant-garde musicians."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "After hearing Albert Ayler play a solo concert in Harlem in late 1963, Stollman asked Ayler to be his first artist.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "chase-2019-freejazz",
+    "katzenstein-2023-escaping"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Stollman decided to record the New York free jazz artists after hearing Ayler play, and this was his label's first music release.",
+     "pages": "p. 6",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "katzenstein-2023-escaping",
+     "quote": "after the show he asked Ayler to be his first artist",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andrew katzenstein"
+    }
+   ],
+   "said_as": [
+    "After hearing Albert Ayler play, Bernard Stollman decided to record New York free jazz artists, and this was the label's first music release."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Albert Ayler made ESP-Disk records in 1964.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "deveaux-2009-jazz",
+    "ratliff-2002-essential"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "in 1964 issued an album that, among other things, transformed a tiny label created to spread the international language of Esperanto, ESP-Disk, into a major source for avant-garde jazz.",
+     "pages": "pp. 446–447",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "ratliff-2002-essential",
+     "quote": "the ESP-Disk records that Ayler made in 1964",
+     "pages": "pp. 202–204",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Albert Ayler issued an album in 1964 that transformed ESP-Disk into a major source for avant-garde jazz."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "ESP-Disk released Albert Ayler's Spiritual Unity.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "cook-2008-penguin",
+    "michaelsen-2013-interaction"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Prophecy was Ayler’s first session for the ESP label, though it was not released until after Spiritual Unity.",
+     "pages": "p. 69",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "michaelsen-2013-interaction",
+     "quote": "Ayler, Albert. 1965. Spiritual Unity. ESP-Disk, phonorecord.",
+     "pages": "pp. 260–262",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:garrett michaelsen"
+    }
+   ],
+   "said_as": [
+    "Albert Ayler's first session for the ESP label was Prophecy, which was released after Spiritual Unity.",
+    "ESP-Disk released Albert Ayler's Spiritual Unity in 1965."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "ESP-Disk released Pharoah Sanders's first album.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "beta-2026-cosmic",
+    "west-2022-sanders"
+   ],
+   "support": [
+    {
+     "source": "west-2022-sanders",
+     "quote": "With Sanders coming to prominence, ESP-Disk’ Records issued his 1964 debut recording session as Pharoah’s First.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:michael j. west"
+    },
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Pharoah Sanders’s first album on ESP-Disk’",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [
+    "ESP-Disk' released Pharoah Sanders's first album.",
+    "ESP-Disk’ Records issued Pharoah Sanders’s 1964 debut recording session as Pharoah’s First."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "ESP-Disk released Sun Ra records, including the Heliocentric Worlds albums.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "coleman-2022-sundays",
+    "may-2022-afrofuturist"
+   ],
+   "support": [
+    {
+     "source": "coleman-2022-sundays",
+     "quote": "These can include releases from the aforementioned labels Art Yard and Corbett v . Dempsey , as well as from ESP-Disk’, Cosmic Myth, Strut, Modern Harmonics, and Roaratorio.",
+     "pages": "pp. 22–24",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:rodger coleman"
+    },
+    {
+     "source": "may-2022-afrofuturist",
+     "quote": "ESP-Disk's release of the Heliocentric Worlds albums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris may"
+    },
+    {
+     "source": "may-2022-afrofuturist",
+     "quote": "Sun Ra and His Solar Arkestra The Heliocentric Worlds Of Sun Ra Volume 2 ESP-Disk, recorded and released 1965",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris may"
+    }
+   ],
+   "said_as": [
+    "ESP-Disk released the Heliocentric Worlds albums.",
+    "ESP-Disk' was among the labels whose Sun Ra releases could count as official, sanctioned or licensed by Sun Ra LLC.",
+    "Sun Ra and His Solar Arkestra's The Heliocentric Worlds Of Sun Ra Volume 2 was on ESP-Disk, recorded and released in 1965."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "ESP-Disk released selections from Ornette Coleman's Town Hall 1962 concert.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "litweiler-1992-harmolodic",
+    "rocksalted-2018-shape"
+   ],
+   "support": [
+    {
+     "source": "rocksalted-2018-shape",
+     "quote": "A selection of some of the performances then appeared on a single-disc album released by ESP-Disk’.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:rocksalted-2018-shape"
+    },
+    {
+     "source": "litweiler-1992-harmolodic",
+     "quote": "it appeared in record stores, minus “Taurus,” as one of the first releases on Stollman’s own record label, ESP-Disk,",
+     "pages": "pp. 114–115",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:litweiler-1992-harmolodic"
+    }
+   ],
+   "said_as": [
+    "A selection of some of the performances from Ornette Coleman's Town Hall 1962 concert appeared on a single-disc album released by ESP-Disk.",
+    "The Town Hall 1962 concert recording appeared in record stores, minus “Taurus,” as one of the first releases on ESP-Disk."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Albert Ayler complained in 1966 that he never saw record royalties and that the company did not tell him his album Ghosts won an award in Europe.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "katzenstein-2023-escaping"
+   ],
+   "support": [
+    {
+     "source": "katzenstein-2023-escaping",
+     "quote": "Record royalties? I never see any. One of my albums, Ghosts, won an award in Europe. And the company didn’t even tell me.",
+     "pages": "",
+     "speaker": "Albert Ayler",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:andrew katzenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "Because Stollman was a white man, he was able to get his foot in the door of the more adventurous end of the mainstream media for ESP-Disk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "society",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "may-2022-afrofuturist"
+   ],
+   "support": [
+    {
+     "source": "may-2022-afrofuturist",
+     "quote": "because Stollman was a white man, he was able to get his foot in the door of the more adventurous end of the mainstream media",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris may"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Bernard Stollman said ESP had a commitment to recognize the artist as the sole authority to determine the content of his work.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wikipedia-2026-spiritsrejoice"
+   ],
+   "support": [
+    {
+     "source": "wikipedia-2026-spiritsrejoice",
+     "quote": "I realized, to my chagrin, that I had violated our commitment to recognize the artist as the sole authority to determine the content of his work, and I vowed to myself that it would never happen again.",
+     "pages": "",
+     "speaker": "Bernard Stollman",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:wikipedia-2026-spiritsrejoice"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "ESP-Disk first released Albert Ayler's Spirits Rejoice.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wikipedia-2026-spiritsrejoice"
+   ],
+   "support": [
+    {
+     "source": "wikipedia-2026-spiritsrejoice",
+     "quote": "Spirits Rejoice is a live album by American free jazz saxophonist Albert Ayler recorded in New York City in 1965 and first released on the ESP-Disk label.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:wikipedia-2026-spiritsrejoice"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "ESP-Disk released Noah Howard's first release, catalog ESP 1031.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "moore-1995-topten"
+   ],
+   "support": [
+    {
+     "source": "moore-1995-topten",
+     "quote": "the great Noah Howard's first ESP-Disk release (ESP 1031)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thurston moore"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "ESP-Disk released the Bells concert as a one-sided clear red vinyl LP, ESP-Disk 1010.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "this concert was released on a one-sided clear red vinyl LP, ESP- Disk 1010.",
+     "pages": "p. 6",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "ESP-Disk was a by-the-bootstraps operation begun in 1963.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "save for a by-the-bootstraps operation called ESP-Disk begun in 1963",
+     "pages": "pp. 152–153",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "ESP-Disk was launched just months after Eric Dolphy died in June 1964.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "Dolphy passed in June 1964, just months before Bill Dixon’s October Revolution In Jazz festival and the launch of Bernard Stollman’s ESP-Disk label",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "ESP-Disk' released one LP by Ronnie Boykins as a leader.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "campbell-2026-chicago"
+   ],
+   "support": [
+    {
+     "source": "campbell-2026-chicago",
+     "quote": "made one LP as a leader, for ESP-Disk'",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robert l. campbell"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "ESP-Disk’ is the record label most closely associated with Albert Ayler and his music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "ESP-Disk’, the record label most closely associated with Ayler and his music",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "ESP-Disk’ organized the First Annual Albert Ayler Festival in July 2010 on Roosevelt Island, New York.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "The First Annual Albert Ayler Festival took place in July 2010 on Roosevelt Island, New York. It had been organized by ESP-Disk’",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "The label had little financial success and was notoriously dysfunctional.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "katzenstein-2023-escaping"
+   ],
+   "support": [
+    {
+     "source": "katzenstein-2023-escaping",
+     "quote": "though the label had little financial success and was notoriously dysfunctional",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:andrew katzenstein"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Unlike Saturn, ESP-Disk had some semblance of a distribution network, mainly in New York but also in London and other major European cities.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "may-2022-afrofuturist"
+   ],
+   "support": [
+    {
+     "source": "may-2022-afrofuturist",
+     "quote": "Unlike Saturn, ESP had some semblance of a distribution network, mainly in New York but also in London and other major European cities.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:chris may"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Within a year, more than a few performers from the October Revolution in Jazz cut a record for ESP-Disk'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Within a year, more than a few of the performers would cut a record for ESP-Disk’",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15805,
+  "sources_read": 38,
+  "claims_read": 49,
+  "claims_kept": 43,
+  "dropped": {
+   "a name or number from outside the passage": 6
+  },
+  "claims": 24,
+  "repeated": 10,
+  "sources_used": 21,
+  "independent": 21,
+  "failed": []
+ }
+}

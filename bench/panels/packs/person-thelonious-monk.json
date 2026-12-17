@@ -1,0 +1,4937 @@
+{
+ "version": "pack-1",
+ "record": "person:thelonious-monk",
+ "tag": "person:thelonious-monk",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T16:06:18+00:00",
+ "facts": {
+  "id": "person:thelonious-monk",
+  "type": "person",
+  "name": "Thelonious Monk",
+  "aliases": [],
+  "mbid": "8e8c7417-c905-46b1-b42a-5260b4274ed4",
+  "span": null,
+  "records": [
+   {
+    "id": "brilliant-corners",
+    "title": "Brilliant Corners",
+    "artist": "Thelonious Monk",
+    "year": 1956,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "piano",
+   "celesta",
+   "leader",
+   "piano; celeste on Pannonica"
+  ],
+  "led": [
+   "Brilliant Corners"
+  ],
+  "wrote": [
+   {
+    "title": "52nd Street Theme",
+    "role": "composer"
+   },
+   {
+    "title": "Brilliant Corners",
+    "role": "composer"
+   },
+   {
+    "title": "Ba‐lue Bolivar Ba‐lues‐are",
+    "role": "composer"
+   },
+   {
+    "title": "Pannonica",
+    "role": "composer"
+   },
+   {
+    "title": "Pannonica",
+    "role": "writer"
+   },
+   {
+    "title": "Bemsha Swing",
+    "role": "composer"
+   },
+   {
+    "title": "Four in One",
+    "role": "composer"
+   },
+   {
+    "title": "Reflections",
+    "role": "composer"
+   },
+   {
+    "title": "Hornin’ In",
+    "role": "composer"
+   },
+   {
+    "title": "Bye‐Ya",
+    "role": "composer"
+   },
+   {
+    "title": "Let’s Call This",
+    "role": "composer"
+   },
+   {
+    "title": "Ask Me Now",
+    "role": "composer"
+   },
+   {
+    "title": "Skippy",
+    "role": "composer"
+   },
+   {
+    "title": "Bye-Ya",
+    "role": "composer"
+   },
+   {
+    "title": "Epistrophy",
+    "role": "composer"
+   },
+   {
+    "title": "Evidence",
+    "role": "composer"
+   },
+   {
+    "title": "Friday the 13th",
+    "role": "composer"
+   },
+   {
+    "title": "Oska T",
+    "role": "composer"
+   },
+   {
+    "title": "'Round Midnight",
+    "role": "composer"
+   }
+  ],
+  "writers": [],
+  "title": "Thelonious Monk",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "brilliant-corners",
+    "title": "Brilliant Corners",
+    "minutes": ""
+   },
+   {
+    "slug": "brilliant-corners/brilliant-corners",
+    "title": "Brilliant Corners",
+    "minutes": ""
+   },
+   {
+    "slug": "brilliant-corners/ba-lue-bolivar-ba-lues-are",
+    "title": "Ba-Lue Bolivar Ba-Lues-Are",
+    "minutes": ""
+   },
+   {
+    "slug": "brilliant-corners/pannonica",
+    "title": "Pannonica",
+    "minutes": ""
+   },
+   {
+    "slug": "brilliant-corners/i-surrender-dear",
+    "title": "I Surrender, Dear",
+    "minutes": ""
+   },
+   {
+    "slug": "brilliant-corners/bemsha-swing",
+    "title": "Bemsha Swing",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Thelonious Monk",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "aaj-2021-bemsha": {
+   "short": "May 2021",
+   "cite": "Chris May, “Ten Tiptop Albums Which Include Thelonious Monk & Denzil Best's Totally Rocking \"Bemsha Swing\"”, *All About Jazz*, 2021",
+   "url": "https://www.allaboutjazz.com/top-10-albums-with-compelling-versions-of-thelonious-monk-and-denzil-bests-totally-rocking-bemsha-swing",
+   "author": "Chris May",
+   "title": "Ten Tiptop Albums Which Include Thelonious Monk & Denzil Best's Totally Rocking \"Bemsha Swing\"",
+   "venue": "All About Jazz",
+   "year": 2021,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:chris may"
+  },
+  "ahmed-2026-bandcamp": {
+   "short": "OTOROKU 2026",
+   "cite": "أحمد [Ahmed] / OTOROKU, *Play Monk (album page: about and credits)*, *Bandcamp (ahmedquartet.bandcamp.com)*, 2026",
+   "url": "https://ahmedquartet.bandcamp.com/album/play-monk",
+   "author": "أحمد [Ahmed] / OTOROKU",
+   "title": "Play Monk (album page: about and credits)",
+   "venue": "Bandcamp (ahmedquartet.bandcamp.com)",
+   "year": 2026,
+   "kind": "liner",
+   "stance": "musician",
+   "family": "author:أحمد [ahmed] / otoroku"
+  },
+  "altrockchick-2025-brilliant": {
+   "short": "altrockchick 2025",
+   "cite": "altrockchick, “Thelonious Monk – Brilliant Corners – Classic Music Review”, *altrockchick.com*, 2025",
+   "url": "https://altrockchick.com/2025/05/25/thelonious-monk-brilliant-corners-classic-music-review/",
+   "author": "altrockchick",
+   "title": "Thelonious Monk – Brilliant Corners – Classic Music Review",
+   "venue": "altrockchick.com",
+   "year": 2025,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:altrockchick"
+  },
+  "chambertloir-2022-monk40": {
+   "short": "Chambert-Loir 2022",
+   "cite": "Antoine Chambert-Loir, “Monk40: 40 compositions by Thelonious Monk”, 2022",
+   "url": "https://webusers.imj-prg.fr/~antoine.chambert-loir/Musique/Monk40.html",
+   "author": "Antoine Chambert-Loir",
+   "title": "Monk40: 40 compositions by Thelonious Monk",
+   "venue": "",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:antoine chambert-loir"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "dayan-2026-playmonk": {
+   "short": "Dayan 2026",
+   "cite": "Levi Dayan, “أحمد [Ahmed]: Play Monk”, *Pitchfork*, 2026",
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/",
+   "author": "Levi Dayan",
+   "title": "أحمد [Ahmed]: Play Monk",
+   "venue": "Pitchfork",
+   "year": 2026,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:levi dayan"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "dgmono-2017-reflections": {
+   "short": "Capeless 2017",
+   "cite": "Richard Capeless, “Vinyl Spotlight: Reflections: Steve Lacy Plays Thelonious Monk (New Jazz 8206)”, *Deep Groove Mono*, 2017",
+   "url": "https://dgmono.com/2017/03/28/vinyl-spotlight-reflections-steve-lacy-plays-thelonious-monk-new-jazz-8206/",
+   "author": "Richard Capeless",
+   "title": "Vinyl Spotlight: Reflections: Steve Lacy Plays Thelonious Monk (New Jazz 8206)",
+   "venue": "Deep Groove Mono",
+   "year": 2017,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:richard capeless"
+  },
+  "fitterling-1997-monk": {
+   "short": "Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": "",
+   "author": "Thomas Fitterling",
+   "title": "Thelonious Monk: His Life and Music",
+   "venue": "",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:thomas fitterling"
+  },
+  "giddins-1998-visions": {
+   "short": "Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": "",
+   "author": "Gary Giddins",
+   "title": "Visions of Jazz: The First Century",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "giddins-2002-monk": {
+   "short": "Giddins 2002",
+   "cite": "Gary Giddins, “Interview Archive: Gary Giddins on Thelonious Monk”, *Jerry Jazz Musician*, 2002",
+   "url": "https://www.jerryjazzmusician.com/interview-archive-gary-giddins-on-thelonious-monk/",
+   "author": "Gary Giddins",
+   "title": "Interview Archive: Gary Giddins on Thelonious Monk",
+   "venue": "Jerry Jazz Musician",
+   "year": 2002,
+   "kind": "interview",
+   "stance": "press",
+   "family": "author:gary giddins"
+  },
+  "gioia-2012-standards": {
+   "short": "Gioia 2012",
+   "cite": "Ted Gioia, *The Jazz Standards: A Guide to the Repertoire*, 2012",
+   "url": "https://dokumen.pub/the-jazz-standards-a-guide-to-the-repertoire.html",
+   "author": "Ted Gioia",
+   "title": "The Jazz Standards: A Guide to the Repertoire",
+   "venue": "",
+   "year": 2012,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "goldberg-1965-fifties": {
+   "short": "Goldberg 1965",
+   "cite": "Joe Goldberg, *Jazz Masters of the Fifties*, 1965",
+   "url": "",
+   "author": "Joe Goldberg",
+   "title": "Jazz Masters of the Fifties",
+   "venue": "",
+   "year": 1965,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:joe goldberg"
+  },
+  "harrison-1978-modern": {
+   "short": "Harrison 1978",
+   "cite": "Max Harrison, *Modern Jazz: The Essential Records 1945–70*, 1978",
+   "url": "",
+   "author": "Max Harrison",
+   "title": "Modern Jazz: The Essential Records 1945–70",
+   "venue": "",
+   "year": 1978,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:max harrison"
+  },
+  "iverson-2017-centennial": {
+   "short": "Iverson 2017",
+   "cite": "Ethan Iverson, “Thelonious Sphere Monk Centennial: Primary and Secondary Documents”, *Do the Math*, 2017",
+   "url": "https://ethaniverson.com/thelonious-sphere-monk-centennial-primary-and-secondary-documents/",
+   "author": "Ethan Iverson",
+   "title": "Thelonious Sphere Monk Centennial: Primary and Secondary Documents",
+   "venue": "Do the Math",
+   "year": 2017,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan iverson"
+  },
+  "jazzstandards-nd-roundmidnight": {
+   "short": "JazzStandards.com n.d.",
+   "cite": "JazzStandards.com, “'Round Midnight”, *JazzStandards.com*",
+   "url": "https://www.jazzstandards.com/compositions-0/roundmidnight.htm",
+   "author": "JazzStandards.com",
+   "title": "'Round Midnight",
+   "venue": "JazzStandards.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:jazzstandards.com"
+  },
+  "jazztome-nd-brilliant": {
+   "short": "Thelonious Monk – Brilliant Corners (1957) 2023",
+   "cite": "“Thelonious Monk – Brilliant Corners (1957)”, *The Jazz Tome*, 2023",
+   "url": "https://thejazztome.info/thelonious-monk-brilliant-corners/",
+   "author": "",
+   "title": "Thelonious Monk – Brilliant Corners (1957)",
+   "venue": "The Jazz Tome",
+   "year": 2023,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:jazztome-nd-brilliant"
+  },
+  "keepnews-1957-brilliant": {
+   "short": "Keepnews 1957",
+   "cite": "Orrin Keepnews, *Brilliant Corners (liner notes)*, *Riverside RLP 12-226*, 1957",
+   "url": "http://albumlinernotes.com/Brilliant_Corners.html",
+   "author": "Orrin Keepnews",
+   "title": "Brilliant Corners (liner notes)",
+   "venue": "Riverside RLP 12-226",
+   "year": 1957,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:orrin keepnews"
+  },
+  "kelley-1999-bmrj": {
+   "short": "Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "https://doi.org/10.2307/779339",
+   "author": "Robin D. G. Kelley",
+   "title": "New Monastery: Monk and the Jazz Avant-Garde",
+   "venue": "Black Music Research Journal",
+   "year": 1999,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:robin d. g. kelley"
+  },
+  "kelley-1999-monastery": {
+   "short": "Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "http://www.monkzone.com/revanaly/Kelley%20New%20Monastery.htm",
+   "author": "Robin D. G. Kelley",
+   "title": "New Monastery: Monk and the Jazz Avant-Garde",
+   "venue": "Black Music Research Journal",
+   "year": 1999,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:robin d. g. kelley"
+  },
+  "kelley-2009-monk": {
+   "short": "Kelley 2009",
+   "cite": "Robin D. G. Kelley, *Thelonious Monk: The Life and Times of an American Original*, 2009",
+   "url": "",
+   "author": "Robin D. G. Kelley",
+   "title": "Thelonious Monk: The Life and Times of an American Original",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:robin d. g. kelley"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "monkzone-nd-compositions": {
+   "short": "Compositions n.d.",
+   "cite": "“Compositions”, *monkzone.com (Thelonious Monk Institute)*",
+   "url": "http://www.monkzone.com/silent/compositions.htm",
+   "author": "",
+   "title": "Compositions",
+   "venue": "monkzone.com (Thelonious Monk Institute)",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:monkzone-nd-compositions"
+  },
+  "monson-2007-freedomsounds": {
+   "short": "Monson 2007",
+   "cite": "Ingrid Monson, *Freedom Sounds: Civil Rights Call Out to Jazz and Africa*, 2007",
+   "url": "",
+   "author": "Ingrid Monson",
+   "title": "Freedom Sounds: Civil Rights Call Out to Jazz and Africa",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:ingrid monson"
+  },
+  "musicaficionado-2018-brilliant": {
+   "short": "Aficionado 2018",
+   "cite": "Music Aficionado, “Brilliant Corners, by Thelonious Monk”, *Music Aficionado blog*, 2018",
+   "url": "https://musicaficionado.blog/2018/01/08/brilliant-corners-by-thelonious-monk/",
+   "author": "Music Aficionado",
+   "title": "Brilliant Corners, by Thelonious Monk",
+   "venue": "Music Aficionado blog",
+   "year": 2018,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:music aficionado"
+  },
+  "openrealb-nd-byeya": {
+   "short": "OpenRealBook n.d.",
+   "cite": "OpenRealBook, “Bye-Ya chord chart”, *openrealb.com*",
+   "url": "https://www.openrealb.com/en/sheet/xbxyzaaj-bye-ya",
+   "author": "OpenRealBook",
+   "title": "Bye-Ya chord chart",
+   "venue": "openrealb.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:openrealbook"
+  },
+  "openrealb-nd-fourinone": {
+   "short": "OpenRealBook n.d.",
+   "cite": "OpenRealBook, “Four In One chord chart”, *openrealb.com*",
+   "url": "https://www.openrealb.com/en/sheet/bvvqkg29-four-in-one",
+   "author": "OpenRealBook",
+   "title": "Four In One chord chart",
+   "venue": "openrealb.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:openrealbook"
+  },
+  "openrealb-nd-letscallthis": {
+   "short": "OpenRealBook n.d.",
+   "cite": "OpenRealBook, “Let's Call This chord chart”, *openrealb.com*",
+   "url": "https://www.openrealb.com/en/sheet/994gmta1-lets-call-this",
+   "author": "OpenRealBook",
+   "title": "Let's Call This chord chart",
+   "venue": "openrealb.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:openrealbook"
+  },
+  "ratliff-2002-essential": {
+   "short": "Ratliff 2002",
+   "cite": "Ben Ratliff, *The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings*, 2002",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "schuller-1958-monk": {
+   "short": "Schuller 1958",
+   "cite": "Gunther Schuller, “Thelonious Monk”, *The Jazz Review, Vol. 1 No. 1 (November 1958), pp. 22–23 of the PDF scan*, 1958",
+   "url": "http://www.monkzone.com/revanaly/Schuller%20on%20Monk%20(1958).htm",
+   "author": "Gunther Schuller",
+   "title": "Thelonious Monk",
+   "venue": "The Jazz Review, Vol. 1 No. 1 (November 1958), pp. 22–23 of the PDF scan",
+   "year": 1958,
+   "kind": "review",
+   "stance": "formal",
+   "family": "author:gunther schuller"
+  },
+  "seacoastjazz-nd-brilliant": {
+   "short": "Brilliant Corners n.d.",
+   "cite": "“Brilliant Corners”, *Seacoast Jazz Society*",
+   "url": "https://www.seacoastjazz.org/brilliant-corners.html",
+   "author": "",
+   "title": "Brilliant Corners",
+   "venue": "Seacoast Jazz Society",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:seacoastjazz-nd-brilliant"
+  },
+  "shipton-2010-smithsonian": {
+   "short": "Shipton 2010",
+   "cite": "Alyn Shipton, *Jazz: The Smithsonian Anthology*, 2010",
+   "url": "https://folkways-media.si.edu/docs/folkways/artwork/SFW40820.pdf",
+   "author": "Alyn Shipton",
+   "title": "Jazz: The Smithsonian Anthology",
+   "venue": "",
+   "year": 2010,
+   "kind": "liner",
+   "stance": "unset",
+   "family": "author:alyn shipton"
+  },
+  "solis-2008-monksmusic": {
+   "short": "Solis 2008",
+   "cite": "Gabriel Solis, *Monk's Music: Thelonious Monk and Jazz History in the Making*, *University of California Press*, 2008",
+   "url": "https://dokumen.pub/monks-music-thelonious-monk-and-jazz-history-in-the-making-9780520940963.html",
+   "author": "Gabriel Solis",
+   "title": "Monk's Music: Thelonious Monk and Jazz History in the Making",
+   "venue": "University of California Press",
+   "year": 2008,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:gabriel solis"
+  },
+  "suls-2024-titles": {
+   "short": "Suls 2024",
+   "cite": "Jerry Suls, “Monk's Song Titles: Guest Post by Jerry Suls”, *Lewis Porter (Substack)*, 2024",
+   "url": "https://lewisporter.substack.com/p/monks-song-titles-guest-post-by-jerry",
+   "author": "Jerry Suls",
+   "title": "Monk's Song Titles: Guest Post by Jerry Suls",
+   "venue": "Lewis Porter (Substack)",
+   "year": 2024,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:jerry suls"
+  },
+  "swenson-1999-rolling": {
+   "short": "Swenson 1999",
+   "cite": "John Swenson (ed.), *The Rolling Stone Jazz & Blues Album Guide*, 1999",
+   "url": "",
+   "author": "John Swenson (ed.)",
+   "title": "The Rolling Stone Jazz & Blues Album Guide",
+   "venue": "",
+   "year": 1999,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:john swenson"
+  },
+  "wiki-brilliant-corners": {
+   "short": "Brilliant Corners n.d.",
+   "cite": "“Brilliant Corners”, *Wikipedia*",
+   "url": "https://en.wikipedia.org/wiki/Brilliant_Corners",
+   "author": "",
+   "title": "Brilliant Corners",
+   "venue": "Wikipedia",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:wiki-brilliant-corners"
+  },
+  "wiki-monk-compositions": {
+   "short": "Wikipedia n.d.",
+   "cite": "Wikipedia, “List of compositions by Thelonious Monk”, *Wikipedia*",
+   "url": "https://en.wikipedia.org/wiki/List_of_compositions_by_Thelonious_Monk",
+   "author": "Wikipedia",
+   "title": "List of compositions by Thelonious Monk",
+   "venue": "Wikipedia",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:wikipedia"
+  },
+  "wtju-nd-geniusmodern": {
+   "short": "WTJU n.d.",
+   "cite": "WTJU, “Jazz at 100 Hour 28: The Genius of Modern Music — Thelonious Monk on Blue Note”, *WTJU*",
+   "url": "https://www.wtju.net/jazz-at-100-hour-28-the-genius-of-modern-music-thelonious-monk-on-blue-note/",
+   "author": "WTJU",
+   "title": "Jazz at 100 Hour 28: The Genius of Modern Music — Thelonious Monk on Blue Note",
+   "venue": "WTJU",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:wtju"
+  }
+ },
+ "claims": [
+  {
+   "text": "Critics complained that Riverside was denying Monk the chance to record his own music, but the label planned to let him do so on his third album, which became his first Riverside album of his own compositions; Keepnews realized his error and set Monk to perform his own compositions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "musicaficionado-2018-brilliant",
+    "wiki-brilliant-corners"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Riverside had always planned to take Monk off the leash for the third album.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "Keepnews realized his error and set Monk to do what he does best – perform his own compositions.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "the critics (including some who panned Monk’s early recordings of his originals) complained that Riverside was “denying Monk the opportunity to record his own music” (Kelley).",
+     "pages": "",
+     "speaker": "Robin Kelley",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "wiki-brilliant-corners",
+     "quote": "It was his third album for Riverside Records, and his first on the label to include his own compositions.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:wiki-brilliant-corners"
+    }
+   ],
+   "said_as": [
+    "Critics complained that Riverside was denying Monk the opportunity to record his own music.",
+    "It was Monk's third album for Riverside Records and his first on the label to include his own compositions.",
+    "Keepnews realized his error and set Monk to perform his own compositions.",
+    "Riverside had always planned to take Monk off the leash for the third album."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Gary Giddens writes that Art Blakey is one of Monk's finest collaborators.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 3,
+   "sources": [
+    "cook-2008-penguin",
+    "fitterling-1997-monk",
+    "wtju-nd-geniusmodern"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "The trios with Heath and Blakey remain among the best performances of his career, however, and should on no account be missed.",
+     "pages": "pp. 1036–1037",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "This disc collects the most important trio recordings that Monk made for Prestige.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:thomas fitterling"
+    },
+    {
+     "source": "wtju-nd-geniusmodern",
+     "quote": "Blakey, of course, requires more than parenthetical mention as one of Monk’s finest collaborators.",
+     "pages": "",
+     "speaker": "Gary Giddens",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:wtju"
+    },
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "Blakey’s accompaniment always illuminates Monk’s so- loing, which employs a wide range of devices, from single notes in the right hand to two-handed clusters of block chords.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas fitterling"
+    }
+   ],
+   "said_as": [
+    "Blakey's accompaniment always illuminates Monk's soloing, which employs a wide range of devices, from single notes in the right hand to two-handed clusters of block chords.",
+    "The disc collects the most important trio recordings that Monk made for Prestige.",
+    "The trios with Heath and Blakey remain among the best performances of Monk's career and should not be missed."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Monk played piano and celeste on “Pannonica.”",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "keepnews-1957-brilliant",
+    "seacoastjazz-nd-brilliant",
+    "wiki-brilliant-corners"
+   ],
+   "support": [
+    {
+     "source": "keepnews-1957-brilliant",
+     "quote": "Thelonious Monk, Piano (also Celeste on Pannonica)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:orrin keepnews"
+    },
+    {
+     "source": "seacoastjazz-nd-brilliant",
+     "quote": "Monk, piano and celeste; Henry (ensemble only), Rollins, Pettiford, Roach",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:seacoastjazz-nd-brilliant"
+    },
+    {
+     "source": "wiki-brilliant-corners",
+     "quote": "the latter featuring Monk playing celesta",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:wiki-brilliant-corners"
+    }
+   ],
+   "said_as": [
+    "Monk plays piano and celeste on 'Pannonica' with Henry, Rollins, Pettiford and Roach.",
+    "The recording 'Pannonica' features Monk playing celesta."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Monk's piano style featured dissonant, idiosyncratic chord voicings, adjacent keys, jagged melodic lines, staccato rhythms, and meaning in silence.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "deveaux-2009-jazz",
+    "shipton-2010-smithsonian",
+    "swenson-1999-rolling"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "At various points, he plays several adjacent keys (minor seconds) simultaneously— sometimes deliberately (as in the underlying harmony), but other times apparently from “sloppy” technique.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "His spare, open-chord voicings relished in dissonance",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:alyn shipton"
+    },
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "His fractured vocabulary resounds withjagged melodic lines, idiosyncratic voicings and chords, staccato rhythms, endowing even the silence and anticipation between notes with meaning and weight.",
+     "pages": "pp. 508–509",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    }
+   ],
+   "said_as": [
+    "At various points, Monk plays several adjacent keys simultaneously, sometimes deliberately and other times apparently from sloppy technique.",
+    "Monk's fractured vocabulary resounds with jagged melodic lines, idiosyncratic voicings and chords, staccato rhythms, and meaning in silence.",
+    "Monk's spare, open-chord voicings relished dissonance."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Monk's public image was that of a mysterious, eccentric, underground jazz genius, reinforced by his hats, sunglasses, beret, and stage behavior.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "shipton-2010-smithsonian",
+    "suls-2024-titles",
+    "swenson-1999-rolling"
+   ],
+   "support": [
+    {
+     "source": "suls-2024-titles",
+     "quote": "But Monk could be reasonably assured that his unusual name would draw attention, just as the eccentric hats, sunglasses with bamboo frames, etc., that he wore.",
+     "pages": "",
+     "speaker": "Jerry Suls",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:jerry suls"
+    },
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "In dark glasses and goatee, dancing a shuffle onstage during sidemen solos, Monk epitomized the eccentric, ofttimes misunderstoodjazz genius thatbecame his legend",
+     "pages": "pp. 508–509",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    },
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "In the uppermost circle ofjazz genius—where rule-defying originality, technical skill and universal appeal converge—Thelonious Monk's signature beret still hangs.",
+     "pages": "pp. 508–509",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    },
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "presenting him as a mysterious, eccentric, underground figure",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    }
+   ],
+   "said_as": [
+    "In dark glasses and goatee, dancing a shuffle onstage during sidemen solos, Monk epitomized the eccentric, often misunderstood jazz genius that became his legend.",
+    "Jerry Suls writes that Monk could be reasonably assured that his unusual name would draw attention, just as his eccentric hats and sunglasses did.",
+    "The press presented Monk as a mysterious, eccentric, underground figure.",
+    "Thelonious Monk's signature beret still hangs in the uppermost circle of jazz genius."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "A fire destroyed most of Monk's possessions, including his piano, in early 1956; afterward he composed at Pannonica de Koenigswarter's residence, which had a Steinway grand.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "musicaficionado-2018-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Halfway through the recording process, a fire in the Monk family’s apartment destroyed most of their possessions, including Monk’s piano.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "After a fire destroyed most of the possessions at his house in early 1956, his piano included, he started composing at the residence of the Baroness of Jazz Pannonica de Koenigswarter, equipped with a Steinway grand.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    }
+   ],
+   "said_as": [
+    "A fire in the Monk family's apartment destroyed most of their possessions, including Monk's piano.",
+    "After a fire destroyed most of his possessions, including his piano, in early 1956, Monk started composing at Pannonica de Koenigswarter's residence, which had a Steinway grand."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "At that time Monk was mainly known by bebop insiders, and the press had just begun to take notice of the thirty-year-old pianist and composer.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "shipton-2010-smithsonian",
+    "suls-2024-titles"
+   ],
+   "support": [
+    {
+     "source": "suls-2024-titles",
+     "quote": "At that time, Monk was mainly known by bebop insiders.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jerry suls"
+    },
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "The press had just begun to take notice of the thirty-year-old pianist/composer",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    }
+   ],
+   "said_as": [
+    "At that time, Monk was mainly known by bebop insiders.",
+    "The press had just begun to take notice of the thirty-year-old pianist and composer Monk."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Baroness Pannonica de Koenigswarter was Monk's longtime patron, chauffeured him to sessions, and was the subject of his composition 'Pannonica.'",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "musicaficionado-2018-brilliant",
+    "seacoastjazz-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "He also frequented many jazz sessions, chauffeured by aforementioned royalty.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "seacoastjazz-nd-brilliant",
+     "quote": "Monk’s longtime patron the Baroness Pannonica de Koenigswarter",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:seacoastjazz-nd-brilliant"
+    },
+    {
+     "source": "seacoastjazz-nd-brilliant",
+     "quote": "Monk’s paean to the Baroness",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:seacoastjazz-nd-brilliant"
+    }
+   ],
+   "said_as": [
+    "Baroness Pannonica de Koenigswarter was Monk's longtime patron.",
+    "Monk frequented many jazz sessions, chauffeured by Pannonica de Koenigswarter.",
+    "Monk wrote 'Pannonica' as a paean to the Baroness."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Brilliant Corners is considered Monk's most challenging work and his artistic peak.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "jazztome-nd-brilliant",
+    "seacoastjazz-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "seacoastjazz-nd-brilliant",
+     "quote": "Brilliant Corners represents Monk's artistic peak.",
+     "pages": "",
+     "speaker": "Robert Christgau",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:seacoastjazz-nd-brilliant"
+    },
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "Brilliant Corners finds him at his most challenging",
+     "pages": "",
+     "speaker": "Charles A. Robertson",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazztome-nd-brilliant"
+    }
+   ],
+   "said_as": [
+    "Robert Christgau declared that Brilliant Corners represents Monk's artistic peak.",
+    "Robertson said Brilliant Corners finds Monk at his most challenging."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Charlie Rouse, Larry Gales, and Ben Riley were members of Monk's quartet, with Rouse as a longtime sideman.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "chambertloir-2022-monk40",
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Thelonious Monk is on piano, with Charlie Rouse on saxophone, Ben Riley on drums, Larry Gales on bass. Recorded in Norway, 1966.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Same nice quartet as two days ago: Monk (p), Charlie Rouse (ts), Larry Gales (b) and Ben Riley (d).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "longtime Monk sideman Charlie Rouse",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "Charlie Rouse was a longtime Monk sideman.",
+    "Monk is on piano with Charlie Rouse, Ben Riley, and Larry Gales, recorded in Norway in 1966.",
+    "Monk, Charlie Rouse, Larry Gales, and Ben Riley are the quartet on the 1967 Underground recording."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Cootie Williams recorded Monk's 'Round Midnight' (and 'Epistrophy'), and 'Round Midnight' became the theme song for Cootie Williams's Orchestra.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "jazzstandards-nd-roundmidnight",
+    "wtju-nd-geniusmodern"
+   ],
+   "support": [
+    {
+     "source": "wtju-nd-geniusmodern",
+     "quote": "Monk was already known among musicians; he had written ‘Epistrophy’ and ‘Round Midnight,’ both recorded by Cootie Williams.",
+     "pages": "",
+     "speaker": "Ben",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:wtju"
+    },
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "Monk’s composition became the theme song for Williams’ Orchestra.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [
+    "Ben writes that Monk was already known among musicians and had written 'Epistrophy' and 'Round Midnight,' both recorded by Cootie Williams.",
+    "Monk’s “‘Round Midnight” became the theme song for Cootie Williams’s Orchestra."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "Hall Overton's big band arrangements recapitulated Monk's pianistic voicings and accompaniments, and Monk's solo from the first recording was played as a shout chorus by the horns.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "giddins-1998-visions",
+    "wiki-monk-compositions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "whose arrangements recapitulate Monk’s pianistic voicings and accompaniments",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "wiki-monk-compositions",
+     "quote": "where Monk's solo from the first played as a shout chorus by the horns in the big band",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [
+    "Hall Overton's arrangements recapitulate Monk's pianistic voicings and accompaniments.",
+    "Monk's solo from the first [recording] was played as a shout chorus by the horns in the big band."
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "Monk composed 'Four in One'; on it Frank Dunlop, like Rouse, was deeply in Monk's groove.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "giddins-1998-visions",
+    "openrealb-nd-fourinone"
+   ],
+   "support": [
+    {
+     "source": "openrealb-nd-fourinone",
+     "quote": "The tune Four in One is a composition by Thelonious Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:openrealbook"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "‘’Four in One” shows how deeply Dunlop, like Rouse, was in Monk’s groove.",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [
+    "Four in One shows how deeply Frank Dunlop, like Rouse, was in Monk's groove.",
+    "Monk composed 'Four in One'."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "Monk contributed to the bebop revolution, including through his jam sessions at Minton's Playhouse that helped birth bebop, and was marketed/anointed as the 'High Priest of Bebop.'",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "giddins-2002-monk",
+    "shipton-2010-smithsonian"
+   ],
+   "support": [
+    {
+     "source": "giddins-2002-monk",
+     "quote": "When Blue Note signed Monk, they employed some interesting marketing tactics. To describe him, they used the term “high priest of bebop” and “genius.”",
+     "pages": "",
+     "speaker": "JJM",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    },
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "as much as Monk contributed to the bebop revolution, he also charted a new course for modern music.",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:alyn shipton"
+    },
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "Anointed the “High Priest of Bebop,”",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    },
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "whose legendary jam sessions at Minton’s Playhouse helped birth bebop.",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    }
+   ],
+   "said_as": [
+    "Monk contributed to the bebop revolution and also charted a new course for modern music.",
+    "Monk was anointed the 'High Priest of Bebop'.",
+    "Monk's jam sessions at Minton's Playhouse helped birth bebop.",
+    "When Blue Note signed Monk, they employed marketing tactics and described him as high priest of bebop and genius."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "Monk died in 1982; some of his best work for Columbia was not released until long after his death.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "chambertloir-2022-monk40",
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "The pianist and composer Thelonious Monk died on February 17th, 1982 – 40 years ago.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "Some of his best work for the label was not released until long after his death in 1982",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [
+    "Some of Monk's best work for Columbia was not released until long after his death in 1982.",
+    "Thelonious Monk was a pianist and composer who died on February 17, 1982."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Monk is second only to Ellington as the most-recorded composer in jazz history, and his 'Round Midnight' is the most-recorded jazz standard written by any jazz musician.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "dayan-2026-playmonk",
+    "jazzstandards-nd-roundmidnight"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "“‘Round Midnight” is Thelonious Monk’s best-known jazz composition and carries the grand distinction of being the most-recorded jazz standard written by any jazz musician.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    },
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Thelonious Monk, who is second only to Ellington as the most-recorded composer in the history of jazz (a particularly impressive feat considering Monk wrote only 50-some compositions",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:levi dayan"
+    }
+   ],
+   "said_as": [
+    "Monk’s best-known jazz composition is “‘Round Midnight,” the most-recorded jazz standard written by any jazz musician.",
+    "Thelonious Monk is second only to Ellington as the most-recorded composer in jazz history, despite writing only 50-some compositions."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "Monk recorded two trio albums of well-known jazz tunes, the first with Duke Ellington material and the second with show tune standards.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "musicaficionado-2018-brilliant"
+   ],
+   "support": [
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "Thinking that Monk’s originals are too bizarre for the jazz audience at large, Keepnews pushed Monk to play familiar pieces with the hope that this will increase his record sales.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "Monk recorded two trio albums of well-known jazz tunes, the first with material from the Duke Ellington songbook, the second with show tune standards.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "The strategy employed by Orrin Keepnews and Bill Grauer was to have Monk record more familiar pieces written by established composers to allow the listening public to get used to his unconventional style.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "The owners suggested that Monk could begin by covering Duke Ellington, and as the Duke was one of Monk’s cherished heroes, they had no problem gaining his acceptance.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    }
+   ],
+   "said_as": [
+    "Keepnews thought Monk's originals were too bizarre for the jazz audience at large and pushed him to play familiar pieces to increase record sales.",
+    "Orrin Keepnews and Bill Grauer's strategy was to have Monk record more familiar pieces by established composers so the public could get used to his unconventional style.",
+    "The owners suggested Monk begin by covering Duke Ellington, and since Ellington was one of Monk's cherished heroes, they gained his acceptance."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "Monk was actively composing throughout the 1940s before he began recording, and had already written many of his best-loved compositions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "musicaficionado-2018-brilliant",
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "Monk already wrote many of his best loved compositions by that time, including ‘Round Midnight, Off Minor, Straight No Chaser and Blue Monk to name a few, but he had more material coming.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "Monk was actively composing throughout the 1940s, before he began recording",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [
+    "Monk had already written many of his best loved compositions by that time, including 'Round Midnight, Off Minor, Straight No Chaser, and Blue Monk, but he had more material coming.",
+    "Monk was actively composing throughout the 1940s before he began recording."
+   ],
+   "id": "c18"
+  },
+  {
+   "text": "Monk's albums did not sell well; the two trio albums flopped, though one achieved the goal of making him more accessible to borderline jazz fans.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "musicaficionado-2018-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Though the album wasn’t a best-seller, it did achieve the goal of making Monk a bit more accessible to borderline jazz fans.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "The genius of modern jazz was an esteemed musician to all who knew him, but his albums did not sell.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "The two albums, like the Prestige albums that preceded them, flopped.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    }
+   ],
+   "said_as": [
+    "Monk was an esteemed musician to all who knew him, but his albums did not sell.",
+    "The album was not a best-seller but achieved the goal of making Monk more accessible to borderline jazz fans.",
+    "The two albums flopped."
+   ],
+   "id": "c19"
+  },
+  {
+   "text": "Monk's mother was named Barbara; her death delayed a follow-up album and sent Monk into depression.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Barbara was also the name of T’s mother.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "The recording of the follow-up album was delayed when Monk’s mother passed away, which “sent Monk spiraling into depression” (Kelley).",
+     "pages": "",
+     "speaker": "Robin Kelley",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    }
+   ],
+   "said_as": [
+    "Barbara was also the name of Monk's mother.",
+    "The follow-up album's recording was delayed when Monk's mother passed away, which sent Monk spiraling into depression."
+   ],
+   "id": "c20"
+  },
+  {
+   "text": "Monk's music has a twisted, ecstatic dance quality, more like a ritual trance than a night at the Five Spot.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "chambertloir-2022-monk40",
+    "dayan-2026-playmonk"
+   ],
+   "support": [
+    {
+     "source": "dayan-2026-playmonk",
+     "quote": "Monk’s music contorts into an ecstatic dance, one more befitting of a ritual trance state than a night at the Five Spot.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:levi dayan"
+    },
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Like many of Monk’s tunes, the original version was a kind of twisted dance",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [
+    "Like many of Monk's tunes, the original version was a kind of twisted dance.",
+    "Monk's music contorts into an ecstatic dance, more befitting a ritual trance state than a night at the Five Spot."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "Monk's piano playing was intensely percussive, reconfiguring the piano as tuned drums.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "aaj-2021-bemsha",
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "aaj-2021-bemsha",
+     "quote": "Both were uncompromising outsiders, both shared a love of dissonance, both were intensely percussive, and both recorded sui generis originals together with turned-inside-out standards.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:chris may"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "exemplify his ability to reconfigure the piano as tuned drums",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [
+    "Both Cecil Taylor and Monk were uncompromising outsiders who shared a love of dissonance, were intensely percussive, and recorded sui generis originals and turned-inside-out standards.",
+    "Monk had an ability to reconfigure the piano as tuned drums."
+   ],
+   "id": "c22"
+  },
+  {
+   "text": "Monk's treatment of standards was remarkable; he returned to several standards throughout his career and played them with such originality that they became an extension of his work.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "cook-2008-penguin",
+    "wtju-nd-geniusmodern"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Monk’s treatment of standards is remarkable.",
+     "pages": "pp. 1036–1037",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    },
+    {
+     "source": "wtju-nd-geniusmodern",
+     "quote": "he has several standards that he returned to throughout his career, played with such originality that they became an extension of his work.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:wtju"
+    }
+   ],
+   "said_as": [
+    "Monk had several standards that he returned to throughout his career, played with such originality that they became an extension of his work.",
+    "Monk's treatment of standards is remarkable."
+   ],
+   "id": "c23"
+  },
+  {
+   "text": "Monk's uniqueness and importance lie in his compositions and his reinvention of the composer's role in jazz; more than any modern-age composer, his inventions resonate in today's jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "musicaficionado-2018-brilliant",
+    "swenson-1999-rolling"
+   ],
+   "support": [
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "Keepnews forgot that what makes Monk unique is not necessarily his performance or interpretation skills, its his compositions.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "More than any modern-age composer, Monk's inventions resonate in the recordings and repertoire oftoday's jazz world.",
+     "pages": "pp. 508–509",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    },
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "what had evolved by then were the ears ofjazz musicians and audiences alike, who had learned to look past Monk's peculiar melodies, titles and aloofbehavior and understand how he had almost single-handedly reinvented the role ofthe composer in jazz.",
+     "pages": "pp. 508–509",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    }
+   ],
+   "said_as": [
+    "By then the ears of jazz musicians and audiences had evolved, and they learned to look past Monk's peculiar melodies, titles and aloof behavior and understand how he had almost single-handedly reinvented the role of the composer in jazz.",
+    "More than any modern-age composer, Monk's inventions resonate in the recordings and repertoire of today's jazz world.",
+    "What makes Monk unique is not necessarily his performance or interpretation skills, but his compositions."
+   ],
+   "id": "c24"
+  },
+  {
+   "text": "Orrin Keepnews signed Monk to Riverside in 1955 after paying Bob Weinstock $108 to get him off his contract; the startup label worked hard to get Monk recognition.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "musicaficionado-2018-brilliant"
+   ],
+   "support": [
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "When producer Orrin Keepnews signed Thelonious Monk to his newly formed Riverside label in 1955, he had to come up with a plan.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Then he went to Riverside, a startup label. Riverside really hammered away at trying to get Monk recognition.",
+     "pages": "",
+     "speaker": "Cuscuna",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "He paid Bob Weinstock, president of Prestige records that had a contract with Monk, a mere $108 and got Monk off that contract.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    }
+   ],
+   "said_as": [
+    "Cuscuna notes that Monk then went to Riverside, a startup label, and that Riverside worked hard to get Monk recognition.",
+    "Keepnews paid Bob Weinstock $108 and got Monk off that contract.",
+    "Orrin Keepnews signed Thelonious Monk to his newly formed Riverside label in 1955."
+   ],
+   "id": "c25"
+  },
+  {
+   "text": "Reflections is a lesser-known Monk composition, composed by Thelonious Monk with lyrics by Jon Hendricks.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "chambertloir-2022-monk40",
+    "dgmono-2017-reflections"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "a beautiful song composed by Thelonious Monk, with lyrics by Jon Hendricks: Reflections.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "“Reflections” is the title of a lesser-known Monk composition",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard capeless"
+    }
+   ],
+   "said_as": [
+    "Reflections is the title of a lesser-known Monk composition.",
+    "Reflections was composed by Thelonious Monk, with lyrics by Jon Hendricks."
+   ],
+   "id": "c26"
+  },
+  {
+   "text": "Reflections is one of Monk's prettiest and most beautiful compositions, a medium-fast song.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "fitterling-1997-monk",
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "‘Reflections’ is a beautiful medium-fastMonk song",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas fitterling"
+    },
+    {
+     "source": "giddins-1998-visions",
+     "quote": "‘Friday the 13th” is one of his most naggingly memorable melodies and “Reflections,” one of his prettiest.",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [
+    "Friday the 13th is one of Monk's most naggingly memorable melodies and Reflections one of his prettiest.",
+    "Reflections is a beautiful medium-fast Monk song."
+   ],
+   "id": "c27"
+  },
+  {
+   "text": "Some Monk compositions were never recorded, including 'A Merrier Christmas,' composed in 1959 with lyrics and planned for the Underground sessions but prevented by his failing health.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "monkzone-nd-compositions",
+    "wiki-monk-compositions"
+   ],
+   "support": [
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "A few have never been recorded and therefore may not be familiar to Monk fans.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:monkzone-nd-compositions"
+    },
+    {
+     "source": "wiki-monk-compositions",
+     "quote": "A Christmas tune that Monk composed in the holiday of 1959 with lyrics, that was never recorded.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    },
+    {
+     "source": "wiki-monk-compositions",
+     "quote": "It was supposed to be recorded for the Underground sessions, but was never ultimately recorded due to Monk's failing health.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [
+    "A Merrier Christmas is a Christmas tune that Monk composed in the holiday of 1959 with lyrics, and it was never recorded.",
+    "A few of Monk's compositions have never been recorded and may not be familiar to Monk fans.",
+    "It was supposed to be recorded for the Underground sessions but was never ultimately recorded due to Monk's failing health."
+   ],
+   "id": "c28"
+  },
+  {
+   "text": "The title 'Ba-lue Bolivar Ba-lues-Are' is a phonetic rendering of Monk's exaggerated pronunciation of 'Blue Bolivar Blues.'",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "seacoastjazz-nd-brilliant",
+    "wiki-brilliant-corners"
+   ],
+   "support": [
+    {
+     "source": "seacoastjazz-nd-brilliant",
+     "quote": "Monk’s exaggerated pronunciation of “Blue Bolivar Blues”",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:seacoastjazz-nd-brilliant"
+    },
+    {
+     "source": "wiki-brilliant-corners",
+     "quote": "The former composition was titled as a phonetic rendering of Monk's exaggerated pronunciation of \"Blue Bolivar Blues\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:wiki-brilliant-corners"
+    }
+   ],
+   "said_as": [
+    "The composition 'Ba-lue Bolivar Ba-lues-Are' was titled as a phonetic rendering of Monk's exaggerated pronunciation of 'Blue Bolivar Blues.'",
+    "The title reflects Monk's exaggerated pronunciation of 'Blue Bolivar Blues'."
+   ],
+   "id": "c29"
+  },
+  {
+   "text": "These LPs document Monk's first chances to record as a leader, including his debut with Prestige.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "fitterling-1997-monk",
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "It also documents Monk’s debut with the label.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    },
+    {
+     "source": "harrison-1978-modern",
+     "quote": "They also represent his first chances to record as a leader and to develop his own material and methods.",
+     "pages": "pp. 35–36",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [
+    "It documents Monk's debut with Prestige.",
+    "The LPs represent Monk’s first chances to record as a leader and to develop his own material and methods."
+   ],
+   "id": "c30"
+  },
+  {
+   "text": "'Ask Me Now' is regarded as one of Monk's most beautiful ballads, along with 'Monk's Mood,' 'Ruby, My Dear,' 'Crepuscule with Nellie,' and 'Pannonica.'",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "monkzone-nd-compositions"
+   ],
+   "support": [
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "Ask Me Now-First recorded July 23, 1951 (Blue Note 1591), this is regarded as one of Monk’s most beautiful ballads, along with Monk’s Mood, Ruby, My Dear, Crepuscule with Nellie, and Pannonica.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:monkzone-nd-compositions"
+    }
+   ],
+   "said_as": [],
+   "id": "c31"
+  },
+  {
+   "text": "'Misterioso' was the first 12-bar blues that Monk wrote.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wiki-monk-compositions"
+   ],
+   "support": [
+    {
+     "source": "wiki-monk-compositions",
+     "quote": "\"Misterioso\" was the first 12-bar blues that Monk wrote",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [],
+   "id": "c32"
+  },
+  {
+   "text": "A common prejudice holds that Monk repeated himself so much after the 1950s.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ratliff-2002-essential"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2002-essential",
+     "quote": "There is a common prejudice that Thelonious Monk repeated himself so much after the 1950s",
+     "pages": "pp. 180–182",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "A third big band Monk concert was not recorded, nor was it anticipated.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "A third big band Monk concert was not recorded, nor was it antic- ipated.",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "Abdul-Malik and Monk share a critical engagement with time, challenging its linear trajectory and offering synthesis and rupture.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Abdul-Malik and Monk share a critical engagement with time - specifically in challenging its linear trajectory and offering sites and modes of synthesis and rupture instead.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c35"
+  },
+  {
+   "text": "According to Thomas Fitterling, Monk wrote “‘Round Midnight” when he was just 18.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-roundmidnight"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "Monk wrote “‘Round Midnight” when he was just 18.",
+     "pages": "",
+     "speaker": "Thomas Fitterling",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  },
+  {
+   "text": "Ahmed Abdul-Malik worked in Thelonious Monk's late 1950s quartets and appeared on Monk recordings including Thelonious In Action, Misterioso, and Thelonious Monk Quartet with John Coltrane at Carnegie Hall.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "Ahmed Abdul-Malik worked in Thelonious Monk’s late 1950’s quartets - appearing on seminal Monk recordings: Thelonious In Action (1958) and Misterioso (1958), and the more recently unearthed Thelonious Monk Quartet with John Coltrane at Carnegie Hall (2005).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c37"
+  },
+  {
+   "text": "Andre Hodeir said Monk had been tamed, classified, and given a niche.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-bmrj"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-bmrj",
+     "quote": "Monk's music no longer seemed quite so strange.",
+     "pages": "pp. 1–2",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-1999-bmrj",
+     "quote": "He has been tamed, classified, and given his niche",
+     "pages": "pp. 1–2",
+     "speaker": "Andre Hodeir",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [
+    "A 1972 press release said Monk’s music no longer seemed quite so strange in the early Sixties."
+   ],
+   "id": "c38"
+  },
+  {
+   "text": "Andre Hodeir said no twelve-tone sirens had lured Monk away from jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-monastery"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "no twelve-tone sirens have lured Monk away from jazz.",
+     "pages": "",
+     "speaker": "Andre Hodeir",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "Bemsha Swing is characteristic Monk with its 16-bar AABA structure and its deft references to blues tonality and changes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "fitterling-1997-monk"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "‘Bemsha Swing’ sounds rather simple, but is characteristic Monk with its 16-bar AABA structure and its deft references to blues tonality and changes.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:thomas fitterling"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "Ben writes that Monk was inventing a new kind of urbanity, one that challenged his audiences' assumptions by making them think he was playing one unconscionable error after another.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "wtju-nd-geniusmodern"
+   ],
+   "support": [
+    {
+     "source": "wtju-nd-geniusmodern",
+     "quote": "Monk was inventing a new kind of urbanity, one that challenged his audiences’ assumptions by making them think he was playing one unconscionable error after another.",
+     "pages": "",
+     "speaker": "Ben",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:wtju"
+    }
+   ],
+   "said_as": [],
+   "id": "c41"
+  },
+  {
+   "text": "Benjamin Givan suggested that the jarring parallel seconds on “These Foolish Things” from the Prestige Trio were Monk reacting to a particularly out-of-tune “F.”",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "iverson-2017-centennial"
+   ],
+   "support": [
+    {
+     "source": "iverson-2017-centennial",
+     "quote": "the suggestion that the jarring parallel seconds on “These Foolish Things” from Prestige Trio was Monk reacting to a particularly out-of-tune “F.”",
+     "pages": "",
+     "speaker": "Benjamin Givan",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [],
+   "id": "c42"
+  },
+  {
+   "text": "Bernice Reagon described Monk as a big brooding man with a darkness around him and said she was scared of him.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "monson-2007-freedomsounds"
+   ],
+   "support": [
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "I was sitting in front of him, and I was sort of scared of him.",
+     "pages": "pp. 215–216",
+     "speaker": "Bernice Reagon",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ingrid monson"
+    },
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "Thelonious Monk is this big brooding sort of [man]. And there’s a darkness around him if you’re close to him.",
+     "pages": "pp. 215–216",
+     "speaker": "Bernice Reagon",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [
+    "Bernice Reagon describes Monk as a big brooding sort of man with a darkness around him if you're close to him.",
+    "Bernice Reagon says she was sitting in front of Monk and was sort of scared of him."
+   ],
+   "id": "c43"
+  },
+  {
+   "text": "Billboard judged that the unorthodox Monk seemed more mature and valid than ever in his writing and playing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazztome-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "The unorthodox Monk, in his writing and playing, seems more mature and valid than ever.",
+     "pages": "",
+     "speaker": "Billboard",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:jazztome-nd-brilliant"
+    }
+   ],
+   "said_as": [],
+   "id": "c44"
+  },
+  {
+   "text": "Brilliant Corners is a 1957 studio album by the American jazz pianist Thelonious Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wiki-brilliant-corners"
+   ],
+   "support": [
+    {
+     "source": "wiki-brilliant-corners",
+     "quote": "Brilliant Corners is a 1957 studio album by the American jazz pianist Thelonious Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:wiki-brilliant-corners"
+    }
+   ],
+   "said_as": [],
+   "id": "c45"
+  },
+  {
+   "text": "By 1974, Monk had begun to curtail his activities.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "By 1974, Monk had begun to curtail his activities",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c46"
+  },
+  {
+   "text": "Bye-Ya is a distinctive Monk jazz tune, bright and playful on the surface yet intricate underneath.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "openrealb-nd-byeya"
+   ],
+   "support": [
+    {
+     "source": "openrealb-nd-byeya",
+     "quote": "The tune Bye-Ya is a jazz tune by Thelonious Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:openrealbook"
+    },
+    {
+     "source": "openrealb-nd-byeya",
+     "quote": "Bye-Ya remains a distinctive example of Monk's modern jazz language, bright and playful on the surface yet intricate underneath.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:openrealbook"
+    }
+   ],
+   "said_as": [
+    "Bye-Ya is a jazz tune by Thelonious Monk.",
+    "Bye-Ya remains a distinctive example of Monk's modern jazz language, bright and playful on the surface yet intricate underneath."
+   ],
+   "id": "c47"
+  },
+  {
+   "text": "Charles A. Robertson wrote that Monk’s unorthodox construction and approach demand the listener’s undivided attention.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazztome-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "his unorthodox construction and approach make a demand for the undivided attention of the listener.",
+     "pages": "",
+     "speaker": "Charles A. Robertson",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazztome-nd-brilliant"
+    }
+   ],
+   "said_as": [],
+   "id": "c48"
+  },
+  {
+   "text": "Close listening shows how much each musician relies on Monk's cues and comping, with Rouse's responses echoing and varying Monk's melodic suggestions in give and take.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Rouse improvises variations on the theme, but also echoes melodic suggestions played by Monk.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "close listening discloses how much each musi- cian relies on Monk’s cues and the demands of the piece.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Monk’s comping and Rouse’s responses ■ Monk’s dissonant minor seconds (half steps) and right-hand ostinato",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "responses provide countless moments of give and take with Monk’s comping.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [
+    "Close listening discloses how much each musician relies on Monk's cues and the demands of the piece.",
+    "Listeners should note Monk's comping and Rouse's responses, and Monk's dissonant minor seconds and right-hand ostinato.",
+    "Responses provide countless moments of give and take with Monk's comping.",
+    "Rouse improvises variations on the theme but also echoes melodic suggestions played by Monk."
+   ],
+   "id": "c49"
+  },
+  {
+   "text": "Critics and writers characterized Monk as an untrained, intuitive, unsullied subcultural artist, for whom formal music school was alien.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-monastery"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "jazz critics consistently characterized Monk as an untrained primitive whose musical knowledge is largely intuitive.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "alien to every breath of his life in jazz",
+     "pages": "",
+     "speaker": "John Mehegan",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "This is a central facet of Monk’s image -- the unsullied subcultural artist",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [
+    "Jazz critics consistently characterized Monk as an untrained primitive whose musical knowledge was largely intuitive.",
+    "John Mehegan said enrolling in music school was alien to every breath of Monk’s life in jazz.",
+    "The unsullied subcultural artist is a central facet of Monk’s image."
+   ],
+   "id": "c50"
+  },
+  {
+   "text": "During the session Davis and Monk were at odds, and Davis punched Monk on the shoulder; Monk later said Davis would have been killed if he had hit him.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "aaj-2021-bemsha"
+   ],
+   "support": [
+    {
+     "source": "aaj-2021-bemsha",
+     "quote": "\"Miles'd got killed if he hit me,\" said Monk.",
+     "pages": "",
+     "speaker": "Thelonious Monk",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:chris may"
+    },
+    {
+     "source": "aaj-2021-bemsha",
+     "quote": "Davis and Monk were at odds, with Davis telling Monk to lay out during his, Davis,' solos and punching Monk on the shoulder for emphasis.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris may"
+    }
+   ],
+   "said_as": [
+    "Davis and Monk were at odds during the session, with Davis telling Monk to lay out during Davis's solos and punching Monk on the shoulder.",
+    "Monk said that Miles Davis would have been killed if he had hit him."
+   ],
+   "id": "c51"
+  },
+  {
+   "text": "Earl Hines and Bill Evans rarely covered Monk compositions but tried their hands at Blue Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "gioia-2012-standards"
+   ],
+   "support": [
+    {
+     "source": "gioia-2012-standards",
+     "quote": "even Earl Hines and Bill Evans, two fellows who rarely covered Monk compositions but tried their hands at this one.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [],
+   "id": "c52"
+  },
+  {
+   "text": "Family was important for Thelonious; his wife Nellie supported him all his life, and his children were Thelonious Jr. and Barbara.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Family was important for Thelonious, his wife Nellie (we’ll hear about her later), who supported him all his life, and his children Thelonious Jr <@tsmonkofficial> (who became a drummer) and Barbara — Boo Boo.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c53"
+  },
+  {
+   "text": "Fielding Hope writes that Monk's music is not played so much as grasped, condensed, and catapulted through the vagaries of time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ahmed-2026-bandcamp"
+   ],
+   "support": [
+    {
+     "source": "ahmed-2026-bandcamp",
+     "quote": "“Monk’s music is not played so much as grasped, condensed and catapulted through the vagaries of time,” writes Fielding Hope.",
+     "pages": "",
+     "speaker": "Fielding Hope",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:أحمد [ahmed] / otoroku"
+    }
+   ],
+   "said_as": [],
+   "id": "c54"
+  },
+  {
+   "text": "In 1954 Monk recorded 'Bemsha Swing' as part of a Miles Davis-led quintet that also featured Milt Jackson, Percy Heath, and Kenny Clarke, with solos by Davis, Monk, and Jackson.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "aaj-2021-bemsha"
+   ],
+   "support": [
+    {
+     "source": "aaj-2021-bemsha",
+     "quote": "But in 1954, as part of a quintet led by trumpeter Miles Davis, he cut the version on this album",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris may"
+    },
+    {
+     "source": "aaj-2021-bemsha",
+     "quote": "but Monk and Jackson romp through their solos propelled by bassist Percy Heath and drummer Kenny Clarke.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:chris may"
+    },
+    {
+     "source": "aaj-2021-bemsha",
+     "quote": "allowing solos from Davis, Monk and vibraphonist Milt Jackson.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris may"
+    }
+   ],
+   "said_as": [
+    "In 1954, Monk cut a version of \"Bemsha Swing\" as part of a quintet led by trumpeter Miles Davis.",
+    "Monk and Milt Jackson romp through their solos, propelled by bassist Percy Heath and drummer Kenny Clarke.",
+    "The recording allowed solos from Davis, Monk, and vibraphonist Milt Jackson."
+   ],
+   "id": "c55"
+  },
+  {
+   "text": "In his teens, Monk adopted 'Sphere' as his middle name, after his maternal grandfather's first name.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "suls-2024-titles"
+   ],
+   "support": [
+    {
+     "source": "suls-2024-titles",
+     "quote": "(In his teens, Monk adopted \"Sphere\" as his middle name, after his maternal grandfather's first name).",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jerry suls"
+    }
+   ],
+   "said_as": [],
+   "id": "c56"
+  },
+  {
+   "text": "In late January 1963 Monk agreed to perform at an event where he came face to face with the SNCC Freedom Singers, which Bernice Reagon remembered after the Carnegie Hall concert.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "monson-2007-freedomsounds"
+   ],
+   "support": [
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "I remember Thelonious Monk after the Carnegie Hall concert.",
+     "pages": "pp. 215–216",
+     "speaker": "Bernice Reagon",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    },
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "Sometime in late January 1963 Thelonious Monk apparently agreed to perform.",
+     "pages": "pp. 215–216",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    },
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "Through the event Thelonious Monk came face to face with the SNCC Freedom Singers",
+     "pages": "pp. 215–216",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [
+    "Bernice Reagon remembers Thelonious Monk after the Carnegie Hall concert.",
+    "Sometime in late January 1963, Thelonious Monk apparently agreed to perform.",
+    "Through the event, Thelonious Monk came face to face with the SNCC Freedom Singers."
+   ],
+   "id": "c57"
+  },
+  {
+   "text": "In the process Monk devotes himself to the theme alone, accounting for the brevity of his interpretation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "fitterling-1997-monk"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "In the process he devotes himself to the theme alone, accounting for the brevity of his interpretation.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    }
+   ],
+   "said_as": [],
+   "id": "c58"
+  },
+  {
+   "text": "Jerry Suls thinks Monk wanted to put a stamp on his music; he chose titles for his compositions, often featuring his own name, such as 'Monk's Dream,' 'Monk's Mood,' and 'Thelonious.'",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "suls-2024-titles"
+   ],
+   "support": [
+    {
+     "source": "suls-2024-titles",
+     "quote": "But Monk’s titles appear to be his own, and he probably set the upper range for featuring his own name.",
+     "pages": "",
+     "speaker": "Jerry Suls",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:jerry suls"
+    },
+    {
+     "source": "suls-2024-titles",
+     "quote": "It seems to me that he wanted to put a stamp on his music.",
+     "pages": "",
+     "speaker": "Jerry Suls",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jerry suls"
+    },
+    {
+     "source": "suls-2024-titles",
+     "quote": "the titles that Thelonious chose for his compositions",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jerry suls"
+    },
+    {
+     "source": "suls-2024-titles",
+     "quote": "Of his 70-plus compositions, there are \"Monk’s Dream,\" \"Blue Monk,\" \"Monk's Mood,\" \"Thelonious,\" \"Monk's Point,\" and \"Blue Sphere.”\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jerry suls"
+    }
+   ],
+   "said_as": [
+    "Jerry Suls thinks Monk wanted to put a stamp on his music.",
+    "Jerry Suls writes that Monk's titles appear to be his own and that he probably set the upper range for featuring his own name.",
+    "Monk chose titles for his compositions.",
+    "Monk had more than 70 compositions, including 'Monk’s Dream,' 'Blue Monk,' 'Monk's Mood,' 'Thelonious,' 'Monk's Point,' and 'Blue Sphere.'"
+   ],
+   "id": "c59"
+  },
+  {
+   "text": "Joe Goldberg wrote that Coltrane was an uncompromising individualist like Monk and was steadily improving under Monk's discipline.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "He is as much the uncompromisin g individualist as Monk and, in his own way, he has a similar concept.",
+     "pages": "pp. 147–148",
+     "speaker": "Joe Goldberg",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "His work under Monk’s discipline is steadily improving",
+     "pages": "pp. 147–148",
+     "speaker": "Joe Goldberg",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [
+    "Joe Goldberg said Coltrane was as much an uncompromising individualist as Monk and had a similar concept in his own way.",
+    "Joe Goldberg wrote that Coltrane's work under Monk's discipline was steadily improving."
+   ],
+   "id": "c60"
+  },
+  {
+   "text": "Joe Goldberg wrote that Monk's current quartet, featuring John Coltrane, Ahmed Abdul-Malik, and Shadow Wilson, had been at the Five Spot since last summer and was the most musically exciting group in jazz today.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Monk’s current quartet is the most musically exciting group in jazz today.",
+     "pages": "pp. 147–148",
+     "speaker": "Joe Goldberg",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "Since last summer [Monk] has been at the Five Spot Café in New York with a re gular quartet which features John Coltrane, tenor; Ahmed Abdul-Malik, bass; and Shadow Wilson, drums.",
+     "pages": "pp. 147–148",
+     "speaker": "Joe Goldberg",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [
+    "Joe Goldberg called Monk's current quartet the most musically exciting group in jazz today.",
+    "Joe Goldberg wrote that since last summer Monk had been at the Five Spot Café in New York with a regular quartet featuring John Coltrane, Ahmed Abdul-Malik, and Shadow Wilson."
+   ],
+   "id": "c61"
+  },
+  {
+   "text": "Joe Goldberg wrote that Monk's own style had changed subtly, gotten deeper and more assured.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Monk’s own style has chan ged subtly, gotten deeper and more assured.",
+     "pages": "pp. 147–148",
+     "speaker": "Joe Goldberg",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c62"
+  },
+  {
+   "text": "Michael Cuscuna compared tempos of pieces from throughout Monk’s career.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "iverson-2017-centennial"
+   ],
+   "support": [
+    {
+     "source": "iverson-2017-centennial",
+     "quote": "comparing the tempos of pieces from throughout Monk’s career.",
+     "pages": "",
+     "speaker": "Michael Cuscuna",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [],
+   "id": "c63"
+  },
+  {
+   "text": "Monk accents the last note of the repeated three-note riff, doubling it in his left hand.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Monk continues the rhythm of the three-note riff, accenting the last note of each phrase.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "given extra weight by Monk, who doubles it in his left hand.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [
+    "Monk continues the rhythm of the three-note riff, accenting the last note of each phrase.",
+    "Monk gives extra weight to the last note of the repeated three-note riff by doubling it in his left hand."
+   ],
+   "id": "c64"
+  },
+  {
+   "text": "Monk added Dizzy Gillespie’s introduction and cadenza, in altered form, to his own performance.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-roundmidnight"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "Monk added it (albeit an altered version) to his own performance",
+     "pages": "",
+     "speaker": "monkzone.com",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [],
+   "id": "c65"
+  },
+  {
+   "text": "Monk appears with Art Blakey's Jazz Messengers on a record made for Atlantic.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "schuller-1958-monk"
+   ],
+   "support": [
+    {
+     "source": "schuller-1958-monk",
+     "quote": "The remaining record was made for Atlantic, featuring Monk with Art Blakey's Jazz Messengers.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:gunther schuller"
+    }
+   ],
+   "said_as": [],
+   "id": "c66"
+  },
+  {
+   "text": "Monk composed all the album's pieces except the standard 'I Surrender, Dear'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "seacoastjazz-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "seacoastjazz-nd-brilliant",
+     "quote": "All compositions were by Monk, except for the standard “I Surrender, Dear.”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:seacoastjazz-nd-brilliant"
+    }
+   ],
+   "said_as": [],
+   "id": "c67"
+  },
+  {
+   "text": "Monk did not rerecord \"Bemsha Swing\" under his own name for four years after its 1952 debut.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "aaj-2021-bemsha"
+   ],
+   "support": [
+    {
+     "source": "aaj-2021-bemsha",
+     "quote": "After its 1952 debut, Monk did not rerecord \"Bemsha Swing\" again under his own name for four years.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:chris may"
+    }
+   ],
+   "said_as": [],
+   "id": "c68"
+  },
+  {
+   "text": "Monk first recorded “‘Round Midnight” as a leader on November 21, 1947.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzstandards-nd-roundmidnight"
+   ],
+   "support": [
+    {
+     "source": "jazzstandards-nd-roundmidnight",
+     "quote": "Monk first recorded it as a leader on November 21, 1947.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazzstandards.com"
+    }
+   ],
+   "said_as": [],
+   "id": "c69"
+  },
+  {
+   "text": "Monk got up from the piano only twice, on 'Straight, No Chaser' and 'Evidence.'",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-2009-monk"
+   ],
+   "support": [
+    {
+     "source": "kelley-2009-monk",
+     "quote": "First, he got up from the piano only twice—on “Straight, No Chaser” and “Evidence.”",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c70"
+  },
+  {
+   "text": "Monk had a tenth grade composition book for Mr. Marks's English Class in 1933.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-2009-monk"
+   ],
+   "support": [
+    {
+     "source": "kelley-2009-monk",
+     "quote": "A page from Monk's tenth grade composition book for Mr. Marks’s English Class, 1933: “My Favorite Magazine.”",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c71"
+  },
+  {
+   "text": "Monk is usually thought of as one of the more apolitical jazz musicians.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "monson-2007-freedomsounds"
+   ],
+   "support": [
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "Thelonious Monk is usually thought of as one of the more apo- litical jazz musicians",
+     "pages": "pp. 215–216",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [],
+   "id": "c72"
+  },
+  {
+   "text": "Monk often performed Just a Gigolo alone.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "fitterling-1997-monk"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "Monk often performed this piece alone.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    }
+   ],
+   "said_as": [],
+   "id": "c73"
+  },
+  {
+   "text": "Monk performed a gig at the Five Spot.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "iverson-2017-centennial"
+   ],
+   "support": [
+    {
+     "source": "iverson-2017-centennial",
+     "quote": "some of both their best work was about Monk at the Five Spot: Baraka reviewing a gig",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan iverson"
+    }
+   ],
+   "said_as": [],
+   "id": "c74"
+  },
+  {
+   "text": "Monk performs his off-kilter interpretations in an especially declamatory manner, provoked by the disagreeable recording conditions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "fitterling-1997-monk"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "Monk performs his off-kilter inter- pretations in an especially declamatory manner, provoked by the disagreeable recording conditions.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    }
+   ],
+   "said_as": [],
+   "id": "c75"
+  },
+  {
+   "text": "Monk performs on piano on a track from the album Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "openrealb-nd-letscallthis"
+   ],
+   "support": [
+    {
+     "source": "openrealb-nd-letscallthis",
+     "quote": "Piano performance by Thelonious Monk from the album Monk",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:openrealbook"
+    }
+   ],
+   "said_as": [],
+   "id": "c76"
+  },
+  {
+   "text": "Monk plays piano on 'Brilliant Corners' with Ernie Henry, Sonny Rollins, Oscar Pettiford and Max Roach.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "seacoastjazz-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "seacoastjazz-nd-brilliant",
+     "quote": "Monk, piano; Ernie Henry, alto sax; Sonny Rollins, tenor sax; Oscar Pettiford, bass; Max Roach, drums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:seacoastjazz-nd-brilliant"
+    }
+   ],
+   "said_as": [],
+   "id": "c77"
+  },
+  {
+   "text": "Monk plays piano with Milt Jackson, John Simmons and Shadow Wilson.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "shipton-2010-smithsonian"
+   ],
+   "support": [
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "Thelonious Monk (piano); Milt Jackson (vibraphone); John Simmons (bass); Rossiere “Shadow” Wilson (drums)",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    }
+   ],
+   "said_as": [],
+   "id": "c78"
+  },
+  {
+   "text": "Monk plays the opening riff on solo piano.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Monk plays the opening riff on solo piano.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c79"
+  },
+  {
+   "text": "Monk plays the same dissonant chord on the downbeat/opening beat of the chorus.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Monk plays a dissonant chord that lands squarely on the opening beat of the chorus, then falls silent.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Monk plays the same chord, again falling on the downbeat.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [
+    "Monk plays a dissonant chord that lands on the opening beat of the chorus, then falls silent.",
+    "Monk plays the same chord again on the downbeat."
+   ],
+   "id": "c80"
+  },
+  {
+   "text": "Monk plays with thematic motifs as with building blocks and makes new connections between them with jump figures in the left hand.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "fitterling-1997-monk"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "He plays with the thematic motifs as with building blocks, and makes new connections be- tween them withjump figures in the left hand.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    }
+   ],
+   "said_as": [],
+   "id": "c81"
+  },
+  {
+   "text": "Monk recorded 'Misterioso' in summer 1948 in New York, less than eight months into his career as a bandleader.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "shipton-2010-smithsonian"
+   ],
+   "support": [
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "When Thelonious Monk recorded “Misterioso” in the summer of 1948, his recording career as a bandleader was less than eight months old.",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    },
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "RECORDED: July 2, 1948, in New York",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    }
+   ],
+   "said_as": [
+    "Monk recorded 'Misterioso' on July 2, 1948, in New York.",
+    "Monk's recording career as a bandleader was less than eight months old when he recorded 'Misterioso' in summer 1948."
+   ],
+   "id": "c82"
+  },
+  {
+   "text": "Monk recorded material for Prestige in 1953 and 1954.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "openrealb-nd-letscallthis"
+   ],
+   "support": [
+    {
+     "source": "openrealb-nd-letscallthis",
+     "quote": "which gathers material Monk recorded in 1953 and 1954 for Prestige.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:openrealbook"
+    }
+   ],
+   "said_as": [],
+   "id": "c83"
+  },
+  {
+   "text": "Monk recorded primarily his own compositions, including originals that became standards.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wtju-nd-geniusmodern"
+   ],
+   "support": [
+    {
+     "source": "wtju-nd-geniusmodern",
+     "quote": "While Monk recorded primarily music of his own composition",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wtju"
+    },
+    {
+     "source": "wtju-nd-geniusmodern",
+     "quote": "Monk’s third session for Blue Note, this time with a quintet, includes another set of original compositions that will become standards, including Round Midnight",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wtju"
+    }
+   ],
+   "said_as": [
+    "Monk recorded primarily music of his own composition.",
+    "Monk's third session for Blue Note, with a quintet, includes another set of original compositions that will become standards, including 'Round Midnight.'"
+   ],
+   "id": "c84"
+  },
+  {
+   "text": "Monk recorded with a quintet including Julius Watkins, Sonny Rollins, Percy Heath and Willie Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "openrealb-nd-letscallthis"
+   ],
+   "support": [
+    {
+     "source": "openrealb-nd-letscallthis",
+     "quote": "The track features Monk with a quintet that includes Julius Watkins on French horn and Sonny Rollins on tenor sax, along with Percy Heath and Willie Jones.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:openrealbook"
+    }
+   ],
+   "said_as": [],
+   "id": "c85"
+  },
+  {
+   "text": "Monk refracted and rebuilt the common jazz language while rooting his music in tradition, holding stylistic opposites in creative balance.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "swenson-1999-rolling"
+   ],
+   "support": [
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "Monk's compositions and performances—the two are inseparable parts of a singular vision—held stylistic opposites in a creative balance: playful and solemn, abnormal and accessible, simple as a nursery rhyme yet compositionally and rhythmically as complex as the bebop he first performed publicly.",
+     "pages": "pp. 508–509",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    },
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "Monk (1917-1982) refracted and rebuilt the common language of the idiom, while rooting his music firmly in the jazz tradition",
+     "pages": "pp. 508–509",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john swenson"
+    }
+   ],
+   "said_as": [
+    "Monk refracted and rebuilt the common language of the idiom while rooting his music firmly in the jazz tradition.",
+    "Monk's compositions and performances held stylistic opposites in a creative balance: playful and solemn, abnormal and accessible, simple yet complex."
+   ],
+   "id": "c86"
+  },
+  {
+   "text": "Monk remains one of the very few jazz artists to make the cover of Time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "swenson-1999-rolling"
+   ],
+   "support": [
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "he remains one ofthe very fewjazz artists to make the cover of Time",
+     "pages": "pp. 508–509",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john swenson"
+    }
+   ],
+   "said_as": [],
+   "id": "c87"
+  },
+  {
+   "text": "Monk said his music is his music, on his piano, too, and that is a criterion of something.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "goldberg-1965-fifties"
+   ],
+   "support": [
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "Anyway, my music is my music, on my piano, too. That’s a criterion of something.",
+     "pages": "pp. 62–63",
+     "speaker": "Thelonious Monk",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:joe goldberg"
+    }
+   ],
+   "said_as": [],
+   "id": "c88"
+  },
+  {
+   "text": "Monk said jazz is his adventure and he was after new chords, new ways of syncopating, new figurations, new runs, and how to use notes differently; he said he may have turned jazz another way and may be a major influence.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "goldberg-1965-fifties"
+   ],
+   "support": [
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "Jazz is my adventure. I'm after new chords, new ways of syncopating, new figurations, new runs. How to use notes differently. That’s it. Just how to use notes differently.",
+     "pages": "pp. 62–63",
+     "speaker": "Thelonious Monk",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:joe goldberg"
+    },
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "Maybe I’ve turned jazz another way. Maybe I'm a major influence. I don’t know.",
+     "pages": "pp. 62–63",
+     "speaker": "Thelonious Monk",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:joe goldberg"
+    }
+   ],
+   "said_as": [
+    "Monk said jazz is his adventure and he is after new chords, new ways of syncopating, new figurations, new runs, and how to use notes differently.",
+    "Monk said maybe he had turned jazz another way and maybe he was a major influence."
+   ],
+   "id": "c89"
+  },
+  {
+   "text": "Monk said that stuff is not gonna work, that it's important and he's here.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "society",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "monson-2007-freedomsounds"
+   ],
+   "support": [
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "He was like basically saying, ‘‘You all are gonna get yourselves killed walkin’ out here in these streets in front of these crazy white people, your local crazy white people, who’ve got guns.’’",
+     "pages": "pp. 215–216",
+     "speaker": "Bernice Reagon",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ingrid monson"
+    },
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "He just shook his head at that. It felt like, ‘‘I will support, in any way, my people coming together and or- ganizing, but you all are committing some kind of suicide, walking out here in front of these crazy white people.’’",
+     "pages": "pp. 215–216",
+     "speaker": "Bernice Reagon",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ingrid monson"
+    },
+    {
+     "source": "monson-2007-freedomsounds",
+     "quote": "And he said, ‘‘that stuff, it’s not gonna work. That stuff you all are talking about—it’s not gonna [work]. I mean, it’s important and I’m here.’’",
+     "pages": "pp. 215–216",
+     "speaker": "Bernice Reagon",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [
+    "Bernice Reagon says Monk shook his head and it felt like he would support his people coming together and organizing, but they are committing suicide.",
+    "Bernice Reagon says Monk was basically saying they are gonna get themselves killed walking out in front of crazy white people with guns."
+   ],
+   "id": "c90"
+  },
+  {
+   "text": "Monk said when he was a kid he felt something had to be done about all that jazz, so he had been doing it for twenty years.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "goldberg-1965-fifties"
+   ],
+   "support": [
+    {
+     "source": "goldberg-1965-fifties",
+     "quote": "When I was a kid, I felt something had to be done about all that jazz. So I've been doing it for twenty years.",
+     "pages": "pp. 62–63",
+     "speaker": "Thelonious Monk",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:joe goldberg"
+    }
+   ],
+   "said_as": [],
+   "id": "c91"
+  },
+  {
+   "text": "Monk said you learn most harmonics by experience, fool around and listen, and that most chord structure is practically arithmetic, so you just have to use common sense.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "You learn most harmonics by experience. You fool around and listen,” Monk said. “Most chord structure is practically arithmetic, anyway. You just have to use common sense.",
+     "pages": "",
+     "speaker": "Thelonious Monk",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c92"
+  },
+  {
+   "text": "Monk shares composer credit with Denzil Best for 'Bemsha Swing'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "seacoastjazz-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "seacoastjazz-nd-brilliant",
+     "quote": "Monk shares credit with Denzil Best for “Bemsha Swing.”",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:seacoastjazz-nd-brilliant"
+    }
+   ],
+   "said_as": [],
+   "id": "c93"
+  },
+  {
+   "text": "Monk shouldered on.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "altrockchick-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Once again, Monk shouldered on.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:altrockchick"
+    }
+   ],
+   "said_as": [],
+   "id": "c94"
+  },
+  {
+   "text": "Monk suggested a crucial change to 'Eronel'; Sulieman and Shihab felt his suggestions made the tune what it is and gave over composer's rights.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "Monk suggested a crucial change.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gabriel solis"
+    },
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "Sulieman and Shihab felt that Monk’s suggestions made the piece what it is, and therefore gave over the composer’s rights altogether",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [
+    "Monk suggested a crucial change to 'Eronel'.",
+    "Sulieman and Shihab felt Monk's suggestions made 'Eronel' what it is, so they gave over the composer's rights."
+   ],
+   "id": "c95"
+  },
+  {
+   "text": "Monk was energized by the crowd, wanted to deliver a great show, and was pleased with the results.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-2009-monk"
+   ],
+   "support": [
+    {
+     "source": "kelley-2009-monk",
+     "quote": "Monk was energized by the crowd and wanted to deliver a great show.",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-2009-monk",
+     "quote": "He was pleased with the results.",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [
+    "Monk was energized by the crowd and wanted to deliver a great show.",
+    "Monk was pleased with the results."
+   ],
+   "id": "c96"
+  },
+  {
+   "text": "Monk was importuned to play two pathetic pieces by his producer.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "for which Monk was importuned to play two pathetic pieces by his producer.",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c97"
+  },
+  {
+   "text": "Monk was not the first jazz composer to insert his or her name in a title.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "suls-2024-titles"
+   ],
+   "support": [
+    {
+     "source": "suls-2024-titles",
+     "quote": "Monk is not the first jazz composer to insert his or her name in a title.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:jerry suls"
+    }
+   ],
+   "said_as": [],
+   "id": "c98"
+  },
+  {
+   "text": "Monk wrote the jazz tune 'Let's Call This'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "openrealb-nd-letscallthis"
+   ],
+   "support": [
+    {
+     "source": "openrealb-nd-letscallthis",
+     "quote": "The tune Let's Call This is a jazz tune written by Thelonious Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:openrealbook"
+    }
+   ],
+   "said_as": [],
+   "id": "c99"
+  },
+  {
+   "text": "Monk's composition 'Thelonious' was recorded in October 1947 at his first session as a leader.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "suls-2024-titles"
+   ],
+   "support": [
+    {
+     "source": "suls-2024-titles",
+     "quote": "his composition \"Thelonious,\" which was recorded in October 1947 at his first session as a leader.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jerry suls"
+    }
+   ],
+   "said_as": [],
+   "id": "c100"
+  },
+  {
+   "text": "Monk's compositions are legendary for having alternate titles.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "monkzone-nd-compositions"
+   ],
+   "support": [
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "Monk’s compositions are legendary for having alternate titles.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:monkzone-nd-compositions"
+    }
+   ],
+   "said_as": [],
+   "id": "c101"
+  },
+  {
+   "text": "Monk's controversial period at Columbia started extremely well with Monk's Dream and the riveting Criss Cross.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "giddins-1998-visions"
+   ],
+   "support": [
+    {
+     "source": "giddins-1998-visions",
+     "quote": "The controversial period at Columbia started extremely well with Monk's Dream and the riveting Criss Cross",
+     "pages": "pp. 329–330",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c102"
+  },
+  {
+   "text": "Monk's first recruit for his next album was Ernie Henry.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "musicaficionado-2018-brilliant"
+   ],
+   "support": [
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "Monk’s first recruit for his next album was Ernie Henry, a forgotten alto saxophone player who, like so many other jazz musicians at the time, was",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    }
+   ],
+   "said_as": [],
+   "id": "c103"
+  },
+  {
+   "text": "Monk's music is copyrighted by Thelonious Music Corp., administered by Second Floor Music, and copyright dates give approximate composition dates.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "monkzone-nd-compositions"
+   ],
+   "support": [
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "All of Monk’s music is copyrighted by Thelonious Music Corp., administered by Second Floor Music.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:monkzone-nd-compositions"
+    },
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "Copyright dates give us an approximate date as to when Monk might have composed these works, but it is impossible to know for sure.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:monkzone-nd-compositions"
+    }
+   ],
+   "said_as": [
+    "All of Monk's music is copyrighted by Thelonious Music Corp., administered by Second Floor Music.",
+    "Copyright dates give an approximate date as to when Monk might have composed these works, but it is impossible to know for sure."
+   ],
+   "id": "c104"
+  },
+  {
+   "text": "Monk's sets were never pre-planned, and the band never knew what was next until Monk began, except for the opening and closing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-2009-monk"
+   ],
+   "support": [
+    {
+     "source": "kelley-2009-monk",
+     "quote": "Monk’s sets were never pre-planned, and, except for the opening and closing, the band never knew what was next until Monk began.",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c105"
+  },
+  {
+   "text": "Monk's soon-to-be standard \"Bemsha Swing\" was included on Cecil Taylor's debut album.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "aaj-2021-bemsha"
+   ],
+   "support": [
+    {
+     "source": "aaj-2021-bemsha",
+     "quote": "Taylor's set list includes Cole Porter's evergreen \"You'd Be So Nice To Come Home To\" and Monk's soon-to-be standard \"Bemsha Swing.\"",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris may"
+    }
+   ],
+   "said_as": [],
+   "id": "c106"
+  },
+  {
+   "text": "Musicians interested in learning more about Monk's music should consult the Thelonious Monk Fake Book, edited by Don Sickler.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "monkzone-nd-compositions"
+   ],
+   "support": [
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "Musicians and anyone interested in learning more about Monk’s music should consult the excellent Thelonious Monk Fake Book, edited by Don Sickler (Hal Leonard 2002).",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:monkzone-nd-compositions"
+    }
+   ],
+   "said_as": [],
+   "id": "c107"
+  },
+  {
+   "text": "On Friday, October 11, Joe Termini surprised Monk with a birthday celebration hosted by Oscar Pettiford, and every patron got a slice of Monk's birthday cake.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "On Friday, October 11, Joe Termini (owner of the Five Spot) surprised Monk with a birthday celebration hosted by Oscar Pettiford; every patron got a slice of Monk’s birthday cake.",
+     "pages": "pp. 147–148",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c108"
+  },
+  {
+   "text": "On October 15, Monk attempted the title track with the band in a four-hour session; its complexity required twenty-five takes and upset Henry and Pettiford.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wiki-brilliant-corners"
+   ],
+   "support": [
+    {
+     "source": "wiki-brilliant-corners",
+     "quote": "On October 15, Monk attempted to record the title track with the same band during a four-hour session.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:wiki-brilliant-corners"
+    },
+    {
+     "source": "wiki-brilliant-corners",
+     "quote": "The complexity of the composition became a challenge for the band, who attempted twenty-five takes, and Henry and Pettiford became upset with Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:wiki-brilliant-corners"
+    }
+   ],
+   "said_as": [
+    "On October 15, Monk attempted to record the title track with the same band during a four-hour session.",
+    "The complexity of the composition became a challenge for the band, who attempted twenty-five takes, and Henry and Pettiford became upset with Monk."
+   ],
+   "id": "c109"
+  },
+  {
+   "text": "Pee Wee Russell's whimsical collaboration with Monk from 1963 at Newport ranks among the most successful pairings of supposed opposites in the festival's long history.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "gioia-2012-standards"
+   ],
+   "support": [
+    {
+     "source": "gioia-2012-standards",
+     "quote": "whose whimsical collaboration with Monk from 1963 at Newport ranks among the most successful pairings of (supposed) opposites in the festival’s long history.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [],
+   "id": "c110"
+  },
+  {
+   "text": "Reviews were not favorable to these albums.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "musicaficionado-2018-brilliant"
+   ],
+   "support": [
+    {
+     "source": "musicaficionado-2018-brilliant",
+     "quote": "Reviews were not favorable to these albums.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:music aficionado"
+    }
+   ],
+   "said_as": [],
+   "id": "c111"
+  },
+  {
+   "text": "Robertson called the record one of Monk’s most important, representing a maturity and security he could not feel before.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazztome-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "It is one of his most important records, representing a maturity and security he could not feel before.",
+     "pages": "",
+     "speaker": "Charles A. Robertson",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazztome-nd-brilliant"
+    },
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "seems to have resulted in almost a spiritual rebirth for this molder of modern jazz.",
+     "pages": "",
+     "speaker": "Charles A. Robertson",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazztome-nd-brilliant"
+    }
+   ],
+   "said_as": [
+    "Robertson wrote that a carefully prepared outlet seems to have caused an almost spiritual rebirth for Monk, a molder of modern jazz."
+   ],
+   "id": "c112"
+  },
+  {
+   "text": "Robertson noted that Monk suggested a change of pace with his moody piano solo of “I Surrender Dear.”",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazztome-nd-brilliant"
+   ],
+   "support": [
+    {
+     "source": "jazztome-nd-brilliant",
+     "quote": "it was Monk who suggested a change of pace with his moody piano solo of I Surrender Dear.",
+     "pages": "",
+     "speaker": "Charles A. Robertson",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:jazztome-nd-brilliant"
+    }
+   ],
+   "said_as": [],
+   "id": "c113"
+  },
+  {
+   "text": "Some complained that the music was restrained, an assessment Robin Kelley attributed to Kenny Clarke's lackluster drumming.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "altrockchick-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "some complained that the music was “restrained,” a fair assessment that Robin Kelley attributed to Kenny Clarke’s lackluster performance on the drum kit.",
+     "pages": "",
+     "speaker": "Robin Kelley",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:altrockchick"
+    }
+   ],
+   "said_as": [],
+   "id": "c114"
+  },
+  {
+   "text": "Some musicians who knew Monk well affectionately describe him as possessing a childlike quality.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "Some musicians who knew Monk well describe him affectionately as possessing a childlike quality",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [],
+   "id": "c115"
+  },
+  {
+   "text": "Steve Lacy and Mal Waldron were big Monk fans; Lacy chose obscure, challenging Monk tunes for an album played on soprano sax.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "dgmono-2017-reflections"
+   ],
+   "support": [
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "Lacy and session pianist Mal Waldron are clearly big fans of Monk’s, each having recorded Monk tunes numerous times throughout their careers.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard capeless"
+    },
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "Lacy had chosen more obscure, challenging Monk tunes for the album.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:richard capeless"
+    },
+    {
+     "source": "dgmono-2017-reflections",
+     "quote": "just the combination of Monk’s music being played with soprano sax is a treat in and of itself.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard capeless"
+    }
+   ],
+   "said_as": [
+    "Lacy and Mal Waldron are clearly big fans of Monk's, each having recorded Monk tunes numerous times throughout their careers.",
+    "Steve Lacy chose more obscure, challenging Monk tunes for the album.",
+    "The combination of Monk's music being played with soprano sax is a treat in and of itself."
+   ],
+   "id": "c116"
+  },
+  {
+   "text": "The Donald Byrd/Lou Donaldson group was at the Five Spot during Monk's absence.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "The Donald Byrd/Lou Donaldson group was at the Five Spot during Monk’s absence.",
+     "pages": "pp. 147–148",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c117"
+  },
+  {
+   "text": "The LPs give a clear idea of the strength and variety of Monk's composing, and Monk is consistent within this variety and always concerned with logical musical development.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "Yet within this variety Monk is consistent: he is concerned always with the logical development of musical",
+     "pages": "pp. 35–36",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    },
+    {
+     "source": "harrison-1978-modern",
+     "quote": "First and foremost, they give us a feast of Monk’s composing: one gains a clear idea of the strength and variety of his work",
+     "pages": "pp. 35–36",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [
+    "Monk is consistent within this variety and is always concerned with logical musical development.",
+    "The LPs give a clear idea of the strength and variety of Monk’s composing."
+   ],
+   "id": "c118"
+  },
+  {
+   "text": "The Monk–Coltrane collaboration ended not long after this article was published.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "The Monk–Coltrane collaboration ended not long after this article was published.",
+     "pages": "pp. 147–148",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c119"
+  },
+  {
+   "text": "The chart site describes Monk's playing as having distinctive angular melodies and inventive harmonies.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "openrealb-nd-letscallthis"
+   ],
+   "support": [
+    {
+     "source": "openrealb-nd-letscallthis",
+     "quote": "it showcases Monk’s distinctive angular melodies and inventive harmonies within the jazz genre.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:openrealbook"
+    }
+   ],
+   "said_as": [],
+   "id": "c120"
+  },
+  {
+   "text": "The collection opens with Monk's celebrated blues Blue Monk, which Monk takes in medium-fast tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "fitterling-1997-monk"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "The first piece in the collection is Monk’s celebrated blues ‘Blue Monk.’",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:thomas fitterling"
+    },
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "Monk himselftakes it in medium-fast tempo.",
+     "pages": "pp. 142–144",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    }
+   ],
+   "said_as": [
+    "Monk himself takes Blue Monk in medium-fast tempo.",
+    "The first piece in the collection is Monk's celebrated blues Blue Monk."
+   ],
+   "id": "c121"
+  },
+  {
+   "text": "The end of Monk's Prestige period included remarkably inventive and adventurous music that is not always played as well as it deserves.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "The end of Monk’s Prestige period included some remarkably inventive and adventurous music, which isn’t always played as well as it deserves.",
+     "pages": "pp. 1036–1037",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c122"
+  },
+  {
+   "text": "The list is of all known original compositions by Thelonious Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "monkzone-nd-compositions"
+   ],
+   "support": [
+    {
+     "source": "monkzone-nd-compositions",
+     "quote": "Below is a list of all known original compositions by Thelonious Monk.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:monkzone-nd-compositions"
+    }
+   ],
+   "said_as": [],
+   "id": "c123"
+  },
+  {
+   "text": "The melody was first recorded in trio by Thelonious Monk in 1952, with Max Roach on drums and Gary Mbapp on bass, first issued in 1956 at a medium tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "This melody had been first recorded in trio by Thelonious Monk in 1952, with Max Roach on drums and Gary Mbapp on bass, first issued in 1956, at a medium tempo.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c124"
+  },
+  {
+   "text": "The performance is taken at a medium up-tempo, flowing through the introduction, theme, two choruses by Rouse, two choruses by Monk, theme, and coda.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Th is performance is taken at a medium up-tempo, ﬂ owing smoothly through the introduction, theme, two choruses by Rouse, two choruses by Monk, theme, and coda.",
+     "pages": "pp. 373–374",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c125"
+  },
+  {
+   "text": "The place was packed with admiring fans grateful to see Thelonious Monk in person.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-2009-monk"
+   ],
+   "support": [
+    {
+     "source": "kelley-2009-monk",
+     "quote": "The place was packed with admiring fans grateful to see the great Thelonious Monk in person.",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-2009-monk",
+     "quote": "Theloni- ous stands up during the bass and drum solos and makes a half-hearted stutter step but he apparently did not feel like dancing.”",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [
+    "Thelonious Monk stood up during the bass and drum solos and made a half-hearted stutter step, but he apparently did not feel like dancing."
+   ],
+   "id": "c126"
+  },
+  {
+   "text": "The tune 'Little Rootie Tootie' was retitled in dedication to Monk's son, 'Toot' Monk.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wiki-monk-compositions"
+   ],
+   "support": [
+    {
+     "source": "wiki-monk-compositions",
+     "quote": "It was later retitled \"Little Rootie Tootie\" in dedication to Monk's son, \"Toot\" Monk",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [],
+   "id": "c127"
+  },
+  {
+   "text": "The tune was later recorded with Monk's big band for the album The Thelonious Monk Orchestra at Town Hall.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wiki-monk-compositions"
+   ],
+   "support": [
+    {
+     "source": "wiki-monk-compositions",
+     "quote": "It was later recorded with Monk's big band for the album The Thelonious Monk Orchestra at Town Hall",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:wikipedia"
+    }
+   ],
+   "said_as": [],
+   "id": "c128"
+  },
+  {
+   "text": "The two LPs present most of Monk’s recorded output between October 1947 and May 1952.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "These two LPs present most of Monk’s recorded output between October 1947 and May 1952.",
+     "pages": "pp. 35–36",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c129"
+  },
+  {
+   "text": "Thelonious Monk Plays Duke Ellington earned Monk a few more plaudits from jazz critics.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "altrockchick-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Thelonious Monk Plays Duke Ellington earned Monk a few more plaudits from jazz critics",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    }
+   ],
+   "said_as": [],
+   "id": "c130"
+  },
+  {
+   "text": "Thelonious Monk was twenty-one years old in early spring 1939 and held his infant nephew Theolonious.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-2009-monk"
+   ],
+   "support": [
+    {
+     "source": "kelley-2009-monk",
+     "quote": "Twenty-one-year-old Thelonious Monk holds his infant nephew Theolonious. The photo was taken early spring 1939.",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c131"
+  },
+  {
+   "text": "Thelonious was in New York City circa 1922 with Thomas and Marion.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-2009-monk"
+   ],
+   "support": [
+    {
+     "source": "kelley-2009-monk",
+     "quote": "Left to right: Thomas, Marion, and Thelonious in New York City, circa 1922.",
+     "pages": "pp. 324–328",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c132"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 16000,
+  "sources_read": 40,
+  "claims_read": 264,
+  "claims_kept": 216,
+  "dropped": {
+   "a name or number from outside the passage": 36,
+   "quote not in the passage": 11,
+   "quote length or ellipsis": 1
+  },
+  "claims": 132,
+  "repeated": 30,
+  "sources_used": 39,
+  "independent": 34,
+  "failed": []
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "tag": "term:cadenza",
+ "verdict": "write",
+ "why": "term; 29 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": true,
+ "attempts": 1,
+ "first_problems": [],
+ "text": "A cadenza is a solo passage in which the player can set aside the steady beat. The player may improvise without accompaniment.\n\nLouis Armstrong opens “West End Blues” with a cadenza. He varies the pace freely before the band settles into the main tempo. The opening caused a sensation among listeners.\n\nSonny Rollins often played long cadenzas. At the end of a tune he sometimes quoted melodies from other tunes. At other times his pianist would offer two or three chords on the spot. Rollins would play an entire thirty-two-bar theme at speed over those chords.",
+ "words": 96,
+ "used": [
+  "c1",
+  "c2",
+  "c6",
+  "c15",
+  "c28",
+  "c33"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "nisenson-2000-opensky",
+   "short": "Eric Nisenson 2000",
+   "cite": "Eric Nisenson, *Open Sky: Sonny Rollins and His World of Improvisation*, 2000",
+   "url": ""
+  },
+  {
+   "id": "schuller-1968-early",
+   "short": "Gunther Schuller 1968",
+   "cite": "Gunther Schuller, *Early Jazz: Its Roots and Musical Development*, 1968",
+   "url": "https://archive.org/details/in.ernet.dli.2015.213843"
+  },
+  {
+   "id": "haddix-2013-bird",
+   "short": "Haddix 2013",
+   "cite": "haddix-2013-bird",
+   "url": ""
+  },
+  {
+   "id": "hasse-1993-beyond",
+   "short": "Hasse 1993",
+   "cite": "hasse-1993-beyond",
+   "url": ""
+  },
+  {
+   "id": "litweiler-1992-harmolodic",
+   "short": "Litweiler 1992",
+   "cite": "litweiler-1992-harmolodic",
+   "url": ""
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "williams-1970-tradition",
+   "short": "Williams 1970",
+   "cite": "williams-1970-tradition",
+   "url": ""
+  }
+ ],
+ "problems": []
+}

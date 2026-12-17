@@ -174,18 +174,18 @@ factor are listed under "The links of the embeddings", for a later look.
 
 <!-- numbers: start (written by `python -m trane.v2.connect.review report`) -->
 
-The store holds 37 records and 323 tracks. The engine keeps 82 connections between records (of 666 pairs) and 548 between tracks.
+The store holds 37 records and 323 tracks. The engine keeps 85 connections between records (of 666 pairs) and 551 between tracks.
 
 | | Records | Tracks |
 |---|---|---|
-| Connections that show aligned (floor 0.9; 1.8) | 82 | 388 |
-| Connections that show oppositional (floor 1.2; 2.4) | 18 | 206 |
+| Connections that show aligned (floor 0.9; 1.8) | 84 | 388 |
+| Connections that show oppositional (floor 1.2; 2.4) | 20 | 211 |
 | Of these: the tunes alone carry it (a tune layer of 0.8 or more; one layer, or under the floor) | 2 | – |
 | Of all connections: one person leads both records | 27 | 194 |
-| Factors on the social layer | 115 | 0 |
-| Factors on the historical layer | 93 | 0 |
-| Factors on the sound layer | 89 | 1482 |
-| Factors on the critical layer | 123 | 5 |
+| Factors on the social layer | 116 | 0 |
+| Factors on the historical layer | 60 | 0 |
+| Factors on the sound layer | 94 | 1489 |
+| Factors on the critical layer | 127 | 5 |
 | Factors on the tune layer | 5 | 1 |
 
 A record shows 4 aligned connections at the middle (from 0 to 13) and 1 oppositional ones (from 0 to 6). 4 record(s) show none: *Body and Soul*, *Hot Fives & Sevens*, *Never No Lament (Blanton–Webster Band)*, *Urban Bushmen*.
@@ -204,7 +204,7 @@ A record shows 4 aligned connections at the middle (from 0 to 13) and 1 oppositi
 | drums-over-one-ground | *Never No Lament (Blanton–Webster Band)* – *Jazz in Silhouette*: no connection | – | – | none |
 | floor-under-the-soloist | *Kind of Blue* – *Journey in Satchidananda*: no connection | – | – | none |
 | two-beats-or-none | *Giant Steps* – *The Shape of Jazz to Come*: aligned 1.75, oppositional 0.0 | critical, historical, sound | aligned 6 of 12 for *Giant Steps*; aligned 2 of 6 for *The Shape of Jazz to Come* | none |
-| who-keeps-the-form | *Live at the Village Vanguard* – *Out to Lunch!*: aligned 0.93, oppositional 0.0 | critical, historical, social | aligned 9 of 10 for *Live at the Village Vanguard*; aligned 4 of 4 for *Out to Lunch!* | none |
+| who-keeps-the-form | *Live at the Village Vanguard* – *Out to Lunch!*: aligned 0.93, oppositional 0.0 | critical, historical, social | aligned 9 of 10 for *Live at the Village Vanguard*; aligned 5 of 5 for *Out to Lunch!* | none |
 | when-the-bass-stops | *Mingus Ah Um* – *The Black Saint and the Sinner Lady*: aligned 1.72, oppositional 0.0 | critical, social | aligned 1 of 4 for *The Black Saint and the Sinner Lady*; aligned 2 of 5 for *Mingus Ah Um* | none |
 | everyone-at-once | *Hot Fives & Sevens* – *Urban Bushmen*: no connection | – | – | none |
 | one-horn-one-song | *Body and Soul* – *In Europe, Vol. 1*: no connection | – | – | none |
@@ -219,22 +219,22 @@ The floor is a setting. This table shows what each floor keeps, with the same ru
 
 | | Floor | Connections | The most on one record or track | Legacy pairs kept |
 |---|---|---|---|---|
-| records, aligned | 0.6 | 104 | 15 | 5 of 13 |
-| records, aligned | 0.8 | 86 | 14 | 5 of 13 |
-| records, aligned | 1.0 | 74 | 13 | 4 of 13 |
+| records, aligned | 0.6 | 104 | 14 | 6 of 13 |
+| records, aligned | 0.8 | 90 | 14 | 6 of 13 |
+| records, aligned | 1.0 | 75 | 13 | 4 of 13 |
 | records, aligned | 1.2 | 65 | 11 | 3 of 13 |
 | records, aligned | 1.5 | 47 | 8 | 3 of 13 |
-| records, oppositional | 0.8 | 23 | 6 | 0 of 13 |
-| records, oppositional | 1.0 | 21 | 6 | 0 of 13 |
-| records, oppositional | **1.2** | 18 | 6 | 0 of 13 |
-| records, oppositional | 1.5 | 17 | 6 | 0 of 13 |
+| records, oppositional | 0.8 | 25 | 6 | 0 of 13 |
+| records, oppositional | 1.0 | 23 | 6 | 0 of 13 |
+| records, oppositional | **1.2** | 20 | 6 | 0 of 13 |
+| records, oppositional | 1.5 | 18 | 6 | 0 of 13 |
 | tracks, aligned | 1.5 | 636 | 41 | 0 of 15 |
 | tracks, aligned | **1.8** | 388 | 26 | 0 of 15 |
-| tracks, aligned | 2.1 | 261 | 19 | 0 of 15 |
-| tracks, oppositional | 1.8 | 703 | 47 | 2 of 15 |
-| tracks, oppositional | 2.0 | 561 | 40 | 0 of 15 |
-| tracks, oppositional | **2.4** | 216 | 21 | 0 of 15 |
-| tracks, oppositional | 2.8 | 60 | 13 | 0 of 15 |
+| tracks, aligned | 2.1 | 254 | 19 | 0 of 15 |
+| tracks, oppositional | 1.8 | 709 | 47 | 2 of 15 |
+| tracks, oppositional | 2.0 | 567 | 40 | 0 of 15 |
+| tracks, oppositional | **2.4** | 221 | 21 | 0 of 15 |
+| tracks, oppositional | 2.8 | 61 | 13 | 0 of 15 |
 
 ### The mix of layers
 
@@ -242,14 +242,14 @@ Between records:
 
 | Layers | Connections | Share |
 |---|---|---|
-| critical + historical + social + sound | 24 | 29% |
-| critical + social + sound | 11 | 13% |
-| critical + historical + social | 9 | 11% |
-| critical + social | 9 | 11% |
-| critical + historical + sound | 8 | 10% |
+| critical + historical + social + sound | 21 | 25% |
+| critical + social + sound | 14 | 16% |
+| critical + social | 11 | 13% |
+| critical + historical + social | 8 | 9% |
+| critical + historical + sound | 8 | 9% |
 | critical + historical | 6 | 7% |
+| historical + sound | 6 | 7% |
 | historical + social | 4 | 5% |
-| historical + sound | 4 | 5% |
 | tune | 2 | 2% |
 | historical + social + sound | 2 | 2% |
 | historical + tune | 1 | 1% |
@@ -260,11 +260,11 @@ Between tracks:
 
 | Layers | Connections | Share |
 |---|---|---|
-| critical + historical + social + sound | 227 | 41% |
-| critical + social + sound | 103 | 19% |
+| critical + historical + social + sound | 204 | 37% |
+| critical + social + sound | 124 | 23% |
 | critical + historical + sound | 89 | 16% |
 | critical + sound | 58 | 11% |
-| historical + sound | 30 | 5% |
+| historical + sound | 35 | 6% |
 | historical + social + sound | 25 | 5% |
 | social + sound | 15 | 3% |
 | critical + historical + tune | 1 | 0% |
@@ -275,12 +275,12 @@ The classes in the store: 38 contrasts, 58 likens, 219 names.
 
 | | With no class | With the classes |
 |---|---|---|
-| Connections between records | 87 | 82 |
-| Connections between tracks | 591 | 548 |
-| Aligned critical factors between records | 115 | 107 |
+| Connections between records | 89 | 85 |
+| Connections between tracks | 594 | 551 |
+| Aligned critical factors between records | 117 | 111 |
 | Contrast factors between records | 0 | 16 |
 
-Of the lists of five (one per record and direction), 21 are the same in both runs and 31 differ. 5 connection(s) between records exist only with no class, 0 only with the classes.
+Of the lists of five (one per record and direction), 24 are the same in both runs and 29 differ. 4 connection(s) between records exist only with no class, 0 only with the classes.
 
 The contrasts that the model found, each with the words of its source:
 
@@ -328,16 +328,16 @@ The contrasts that the model found, each with the words of its source:
 
 ### The marks of the session
 
-A session marked 196 connections: 90 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 133 marks now; 133 of them have one.
+A session marked 196 connections: 90 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 137 marks now; 134 of them have one.
 
 | | Good | Obvious | Wrong | Not marked |
 |---|---|---|---|---|
-| records, aligned | 36 | 32 | 7 | 0 |
-| records, oppositional | 12 | 2 | 4 | 0 |
+| records, aligned | 36 | 32 | 7 | 2 |
+| records, oppositional | 12 | 2 | 5 | 1 |
 | tracks, aligned | 13 | 6 | 1 | 0 |
 | tracks, oppositional | 14 | 3 | 3 | 0 |
 
-52 marked connections are no longer shown: 11 good, 5 obvious, 36 wrong.
+51 marked connections are no longer shown: 11 good, 5 obvious, 35 wrong.
 
 What the session found wrong, by kind. A fault of one line is fixed in the line, so its connection can stay:
 
@@ -348,9 +348,9 @@ What the session found wrong, by kind. A fault of one line is fixed in the line,
 | the contrast is slow against fast, said several times | 15 | 8 | 9 |
 | an embedding carries part of the sum | 9 | 7 | 4 |
 | a line about a record that its own number contradicts | 8 | 0 | 8 |
-| the ground is an era with no end | 7 | 7 | 0 |
+| the ground is an era with no end | 7 | 7 | 1 |
 | "modal" said of a track that only has few chord changes per beat | 7 | 2 | 3 |
-| an opposition with no real common ground | 6 | 6 | 0 |
+| an opposition with no real common ground | 6 | 6 | 1 |
 | a player on one track counted as a member | 4 | 3 | 3 |
 | the model called a passage a contrast that is none | 3 | 3 | 2 |
 | the ground is a list or a remark beside the point | 3 | 2 | 2 |
@@ -362,7 +362,7 @@ What the session found wrong, by kind. A fault of one line is fixed in the line,
 | the real tie is the composer, which the store does not hold | 1 | 1 | 0 |
 | the sources compare the records; the track is not what they mean | 1 | 1 | 0 |
 
-Marked wrong and still shown (17):
+Marked wrong and still shown (18):
 
 - *A Love Supreme* – *Point of Departure* (aligned): Same year, an embedding, a remark on sales.
 - *A Love Supreme* – *Spirits Rejoice* (aligned): Nine months and glossary terms. The legacy stop saw more here than the engine shows.
@@ -374,6 +374,7 @@ Marked wrong and still shown (17):
 - *Giant Steps* – *Something Else!!!!* (aligned): Fifteen months, glossary terms, both fast.
 - “Part 3: Pursuance” (*A Love Supreme*) – “Everytime We Say Goodbye” (*My Favorite Things*) (aligned): A fast blues and a ballad; the bass line of the first is misread.
 - *Brilliant Corners* – *Giant Steps* (oppositional): A slow record against a fast one, on a ground of one guest and glossary terms.
+- *Interstellar Space* – *New Orbit* (oppositional): 33 years apart; the only ground is an era with no end.
 - *Karma* – *Live at the Village Vanguard* (oppositional): The source likens the two; the engine shows a piano contrast.
 - *Live at the Village Vanguard* – *Meditations* (oppositional): The words are about Meditations alone.
 - *Out to Lunch!* – *Point of Departure* (oppositional): Leader on one, sideman on the other: no contrast.

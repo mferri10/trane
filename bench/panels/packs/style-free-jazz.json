@@ -1,0 +1,1569 @@
+{
+ "version": "pack-1",
+ "record": "style:free-jazz",
+ "tag": "style:free-jazz",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:37:45+00:00",
+ "facts": {
+  "id": "style:free-jazz",
+  "type": "style",
+  "name": "Free jazz",
+  "aliases": [
+   "free jazz",
+   "free music",
+   "free playing"
+  ],
+  "mbid": null,
+  "span": null,
+  "records": [
+   {
+    "id": "jazz-advance",
+    "title": "Jazz Advance",
+    "artist": "Cecil Taylor",
+    "year": 1956,
+    "tracks": [
+     "Bemsha Swing"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "something-else",
+    "title": "Something Else!!!!",
+    "artist": "Ornette Coleman",
+    "year": 1958,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "artist": "John Coltrane",
+    "year": 1961,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "our-man-in-jazz",
+    "title": "Our Man in Jazz",
+    "artist": "Sonny Rollins",
+    "year": 1962,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "artist": "Eric Dolphy",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "point-of-departure",
+    "title": "Point of Departure",
+    "artist": "Andrew Hill",
+    "year": 1964,
+    "tracks": [
+     "Spectrum"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "spiritual-unity",
+    "title": "Spiritual Unity",
+    "artist": "Albert Ayler Trio",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "spirits-rejoice",
+    "title": "Spirits Rejoice",
+    "artist": "Albert Ayler",
+    "year": 1965,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "interstellar-space",
+    "title": "Interstellar Space",
+    "artist": "John Coltrane",
+    "year": 1967,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "karma",
+    "title": "Karma",
+    "artist": "Pharoah Sanders",
+    "year": 1969,
+    "tracks": [
+     "The Creator Has a Master Plan"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "for-alto",
+    "title": "For Alto",
+    "artist": "Anthony Braxton",
+    "year": 1969,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "artist": "Alice Coltrane",
+    "year": 1970,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "urban-bushmen",
+    "title": "Urban Bushmen",
+    "artist": "Art Ensemble of Chicago",
+    "year": 1980,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "pastoral-composure",
+    "title": "Pastoral Composure",
+    "artist": "Matthew Shipp",
+    "year": 2000,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "new-orbit",
+    "title": "New Orbit",
+    "artist": "Matthew Shipp",
+    "year": 2000,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "ahmed-play-monk",
+    "title": "Play Monk",
+    "artist": "Ahmed",
+    "year": 2025,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Free jazz",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "jazz-advance",
+    "title": "Jazz Advance",
+    "minutes": ""
+   },
+   {
+    "slug": "something-else",
+    "title": "Something Else!!!!",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "minutes": ""
+   },
+   {
+    "slug": "our-man-in-jazz",
+    "title": "Our Man in Jazz",
+    "minutes": ""
+   },
+   {
+    "slug": "out-to-lunch",
+    "title": "Out to Lunch!",
+    "minutes": ""
+   },
+   {
+    "slug": "point-of-departure",
+    "title": "Point of Departure",
+    "minutes": ""
+   },
+   {
+    "slug": "spiritual-unity",
+    "title": "Spiritual Unity",
+    "minutes": ""
+   },
+   {
+    "slug": "spirits-rejoice",
+    "title": "Spirits Rejoice",
+    "minutes": ""
+   },
+   {
+    "slug": "interstellar-space",
+    "title": "Interstellar Space",
+    "minutes": ""
+   },
+   {
+    "slug": "karma",
+    "title": "Karma",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto",
+    "title": "For Alto",
+    "minutes": ""
+   },
+   {
+    "slug": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "minutes": ""
+   },
+   {
+    "slug": "urban-bushmen",
+    "title": "Urban Bushmen",
+    "minutes": ""
+   },
+   {
+    "slug": "pastoral-composure",
+    "title": "Pastoral Composure",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit",
+    "title": "New Orbit",
+    "minutes": ""
+   },
+   {
+    "slug": "ahmed-play-monk",
+    "title": "Play Monk",
+    "minutes": ""
+   },
+   {
+    "slug": "jazz-advance/Bemsha Swing",
+    "title": "Bemsha Swing",
+    "minutes": ""
+   },
+   {
+    "slug": "point-of-departure/Spectrum",
+    "title": "Spectrum",
+    "minutes": ""
+   },
+   {
+    "slug": "karma/The Creator Has a Master Plan",
+    "title": "The Creator Has a Master Plan",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Cecil Taylor",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Ornette Coleman",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Sonny Rollins",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Andrew Hill",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Albert Ayler Trio",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Albert Ayler",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Pharoah Sanders",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Anthony Braxton",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Alice Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Art Ensemble of Chicago",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Matthew Shipp",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Matthew Shipp",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Ahmed",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "ake-1998-remasculating": {
+   "short": "ake-1998-remasculating",
+   "cite": "ake-1998-remasculating",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:ake-1998-remasculating"
+  },
+  "babin-2021-twobasses": {
+   "short": "Babin 2021",
+   "cite": "Thomas Andrew Babin, “Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)”, *University of California San Diego*, 2021",
+   "url": "https://escholarship.org/content/qt8bp8z2v0/qt8bp8z2v0_noSplash_eba3121d985ab6e580c60ba166052aca.pdf",
+   "author": "Thomas Andrew Babin",
+   "title": "Double Down!: The Use of Two Basses in the Jazz Avant-Garde of the 1960s (DMA dissertation)",
+   "venue": "University of California San Diego",
+   "year": 2021,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:thomas andrew babin"
+  },
+  "bailey-2011-somethingelse": {
+   "short": "bailey-2011-somethingelse",
+   "cite": "bailey-2011-somethingelse",
+   "url": "https://www.allaboutjazz.com/ornette-coleman-something-else-ornette-coleman-by-c-michael-bailey",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:bailey-2011-somethingelse"
+  },
+  "bartlett-1995-taylor": {
+   "short": "Bartlett 1995",
+   "cite": "Andrew W. Bartlett, “Cecil Taylor, Identity Energy, and the Avant-Garde African American Body”, *Perspectives of New Music 33/1-2 (Winter-Summer 1995), pp. 274-293*, 1995",
+   "url": "",
+   "author": "Andrew W. Bartlett",
+   "title": "Cecil Taylor, Identity Energy, and the Avant-Garde African American Body",
+   "venue": "Perspectives of New Music 33/1-2 (Winter-Summer 1995), pp. 274-293",
+   "year": 1995,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:andrew w. bartlett"
+  },
+  "berliner-1994-thinking": {
+   "short": "Berliner 1994",
+   "cite": "Paul F. Berliner, *Thinking in Jazz: The Infinite Art of Improvisation*, 1994",
+   "url": "",
+   "author": "Paul F. Berliner",
+   "title": "Thinking in Jazz: The Infinite Art of Improvisation",
+   "venue": "",
+   "year": 1994,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:paul f. berliner"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "blumenthal-2000-oxford": {
+   "short": "Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": "",
+   "author": "Bob Blumenthal",
+   "title": "Pianists of the 1960s and 1970s",
+   "venue": "The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472",
+   "year": 2000,
+   "kind": "chapter",
+   "stance": "reference",
+   "family": "author:bob blumenthal"
+  },
+  "cook-2001-bluenotebook": {
+   "short": "Cook 2001",
+   "cite": "Richard Cook, *Blue Note Records: The Biography*, 2001",
+   "url": "",
+   "author": "Richard Cook",
+   "title": "Blue Note Records: The Biography",
+   "venue": "",
+   "year": 2001,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:richard cook"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "freeman-2000-composure": {
+   "short": "freeman-2000-composure",
+   "cite": "freeman-2000-composure",
+   "url": "https://culturevulture.net/books-cds/matthew-shipp-quartet-pastoral-composure/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:freeman-2000-composure"
+  },
+  "furious-nd-mclean": {
+   "short": "furious-nd-mclean",
+   "cite": "furious-nd-mclean",
+   "url": "https://www.furious.com/perfect/jackiemclean2.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:furious-nd-mclean"
+  },
+  "gendron-2002-montmartre": {
+   "short": "Gendron 2002",
+   "cite": "Bernard Gendron, *Between Montmartre and the Mudd Club: Popular Music and the Avant-Garde*, 2002",
+   "url": "",
+   "author": "Bernard Gendron",
+   "title": "Between Montmartre and the Mudd Club: Popular Music and the Avant-Garde",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:bernard gendron"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "gregor-2019-davis": {
+   "short": "Gregor 2019",
+   "cite": "Evan Gregor, “Richard Davis: A Unique Voice in Bass Accompaniment”, *evangregor.com (thesis)*, 2019",
+   "url": "https://evangregor.com/project/richard-davis-a-unique-voice-in-bass-accompaniment/",
+   "author": "Evan Gregor",
+   "title": "Richard Davis: A Unique Voice in Bass Accompaniment",
+   "venue": "evangregor.com (thesis)",
+   "year": 2019,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:evan gregor"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "radano-1993-figurations": {
+   "short": "Radano 1993",
+   "cite": "Ronald M. Radano, *New Musical Figurations: Anthony Braxton's Cultural Critique*, 1993",
+   "url": "https://dokumen.pub/new-musical-figurations-anthony-braxtons-cultural-critique-9780226701943.html",
+   "author": "Ronald M. Radano",
+   "title": "New Musical Figurations: Anthony Braxton's Cultural Critique",
+   "venue": "",
+   "year": 1993,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:ronald m. radano"
+  },
+  "ratliff-2002-essential": {
+   "short": "Ratliff 2002",
+   "cite": "Ben Ratliff, *The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings*, 2002",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "ratliff-2007-coltrane": {
+   "short": "Ratliff 2007",
+   "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "Coltrane: The Story of a Sound",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "szwed-1997-space": {
+   "short": "Szwed 1997",
+   "cite": "John F. Szwed, *Space Is the Place: The Lives and Times of Sun Ra*, *New York: Pantheon*, 1997",
+   "url": "https://monoskop.org/images/a/a2/Szwed_John_F_Space_Is_The_Place_The_Lives_And_Times_of_Sun_Ra.pdf",
+   "author": "John F. Szwed",
+   "title": "Space Is the Place: The Lives and Times of Sun Ra",
+   "venue": "New York: Pantheon",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:john f. szwed"
+  }
+ },
+ "claims": [
+  {
+   "text": "Free jazz abandoned standard structures, standards, and chord changes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "berliner-1994-thinking",
+    "beta-2026-cosmic",
+    "levy-2022-colossus",
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Anything extraneous or old hat was chucked overboard: swing, harmony, chord changes, the head-improvisation-head pipeline.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    },
+    {
+     "source": "berliner-1994-thinking",
+     "quote": "Moreover, some groups reject altogether the use of pieces as formal structures guiding improvisation, depending rather on collective sensitivity to work out, in performance, a consensus concerning the music’s formal features of key, harmonic progression, and rhythmic organization.",
+     "pages": "pp. 415–416",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:paul f. berliner"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "In free jazz, Bley said, “We had gone from simple standard playing to totally free playing without doing standards that had some harmonic freedom in terms of their construction.",
+     "pages": "",
+     "speaker": "Paul Bley",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "But this was during the great proliferation of free jazz, where changes barely mattered.",
+     "pages": "pp. 180–181",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "During the great proliferation of free jazz, changes barely mattered.",
+    "Free jazz discarded swing, harmony, chord changes, and the head-improvisation-head pipeline.",
+    "Paul Bley said that in free jazz musicians had moved from simple standard playing to totally free playing without performing standards whose construction allowed harmonic freedom.",
+    "Some free jazz groups reject the use of pieces as formal structures guiding improvisation, depending instead on collective sensitivity to work out key, harmonic progression, and rhythmic organization in performance."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Free jazz provoked negative reactions such as aggression, outrage, and turnoffs.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "cook-2001-bluenotebook",
+    "cook-2008-penguin",
+    "ratliff-2002-essential"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2002-essential",
+     "quote": "Even the great Coltrane explored extremes that can be turnoffs in nonanalytical listening: of religion, of mysticism, of free playing.",
+     "pages": "pp. 186–188",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "cook-2001-bluenotebook",
+     "quote": "the sleeve-note writers for his albums welcomed as a respite from free-jazz aggression",
+     "pages": "pp. 198–199",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook"
+    },
+    {
+     "source": "cook-2008-penguin",
+     "quote": "even in the aftermath of so many kinds of free-jazz outrage",
+     "pages": "p. 554",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [
+    "Free playing is among the extremes that can be turnoffs in nonanalytical listening.",
+    "Sleeve-note writers for his albums welcomed a respite from free-jazz aggression.",
+    "There have been many kinds of free-jazz outrage."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Free jazz became an international movement, spreading to Europe and worldwide.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "babin-2021-twobasses",
+    "szwed-1997-space"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "In Europe, a Free Jazz revolution had begun shortly after the one in America, primarily centred in Western Germany, Amsterdam and London.",
+     "pages": "pp. 136–138",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    },
+    {
+     "source": "szwed-1997-space",
+     "quote": "Free jazz had become a kind of new internationalism.",
+     "pages": "pp. 259–260",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john f. szwed"
+    },
+    {
+     "source": "szwed-1997-space",
+     "quote": "Free jazz quickly expanded the vocabularies of musicians allover the world, but especially those in Russia and Eastern Europe, where \"freedom\" had special connotations, and where they saw within it the message of their own liberation.",
+     "pages": "pp. 259–260",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:john f. szwed"
+    }
+   ],
+   "said_as": [
+    "A Free Jazz revolution in Europe began shortly after the one in America, centered primarily in Western Germany, Amsterdam, and London.",
+    "Free jazz had become a kind of new internationalism.",
+    "Free jazz quickly expanded the vocabularies of musicians worldwide, especially in Russia and Eastern Europe, where 'freedom' had special connotations and they saw in it a message of their own liberation."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Free jazz can retain or be restrained by traditional harmonic and structural elements.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "bailey-2011-somethingelse",
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "bailey-2011-somethingelse",
+     "quote": "But Coleman's free jazz view was not revealed fully formed, but rather as a subtler development that initially retained the trappings of bebop while incorporating cross-sections of hard bop, slowing reforming itself over the five recordings preceding Free Jazz.",
+     "pages": "",
+     "speaker": "C. Michael Bailey",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:bailey-2011-somethingelse"
+    },
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "far more restrained methods of free playing, shaped by harmonic changes and predetermined structural elements",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [
+    "C. Michael Bailey wrote that Coleman's free jazz view was not revealed fully formed but developed subtly, initially retaining bebop trappings and incorporating hard bop.",
+    "Free playing can be restrained and shaped by harmonic changes and predetermined structural elements."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Free jazz emphasizes collectivity and minimizes distinctions between soloists and accompanists.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "babin-2021-twobasses",
+    "berliner-1994-thinking"
+   ],
+   "support": [
+    {
+     "source": "berliner-1994-thinking",
+     "quote": "Free jazz groups that express concern for democratizing jazz minimize or eliminate: the distinctions between soloists and accompanists, at times involving band members in constant simultaneous solos throughout performances.",
+     "pages": "pp. 415–416",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:paul f. berliner"
+    },
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "the focus, at least in these early days, is on collectivity and not necessarily expressing a musical lineage or focusing on the idea of the soloist and accompanist",
+     "pages": "pp. 136–138",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    }
+   ],
+   "said_as": [
+    "Early European Free Music focused on collectivity rather than expressing a musical lineage or focusing on the soloist and accompanist.",
+    "Free jazz groups that express concern for democratizing jazz minimize or eliminate distinctions between soloists and accompanists, at times involving band members in constant simultaneous solos."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Ornette Coleman is a starting point or birth moment for free jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ake-1998-remasculating",
+    "bailey-2011-somethingelse"
+   ],
+   "support": [
+    {
+     "source": "ake-1998-remasculating",
+     "quote": "These gigs and this recording are seen as a significant moment in-if not the actual birth of-\"free jazz,\" and all that went along with that movement.",
+     "pages": "pp. 2–3",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:ake-1998-remasculating"
+    },
+    {
+     "source": "bailey-2011-somethingelse",
+     "quote": "Because of his later, and more noteworthy Free Jazz (Atlantic, 1961), alto saxophonist and erstwhile trumpeter Ornette Coleman is a sensible starting point for the latter and most controversial response to the house that alto saxophonist Charlie Parker and trumpeter Dizzy Gillespie built.",
+     "pages": "",
+     "speaker": "C. Michael Bailey",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:bailey-2011-somethingelse"
+    }
+   ],
+   "said_as": [
+    "C. Michael Bailey wrote that Ornette Coleman is a sensible starting point for free jazz, the most controversial response to bebop.",
+    "Ornette Coleman's 1959 Five Spot appearances and The Shape of Jazz to Come are seen in jazz history narratives as a significant moment in, if not the actual birth of, free jazz and its movement."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Eric Dolphy, Archie Shepp, Albert Ayler, and Chicago avant-gardists including Roscoe Mitchell explored the horizons of free jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "blumenthal-2000-oxford"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "musicians such as multi-instrumentalist Eric Dolphy, tenor saxophonists Archie Shepp and Albert Ayler, and Chi- cago avant-gardists including Roscoe Mitchell were also exploring the horizons of free jazz",
+     "pages": "pp. 623–624",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [],
+   "id": "c7"
+  },
+  {
+   "text": "Free jazz is the most resolutely experimental and avant-garde popular music in this century.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "gendron-2002-montmartre"
+   ],
+   "support": [
+    {
+     "source": "gendron-2002-montmartre",
+     "quote": "free jazz, the most resolutely ex- perimental and avant-garde popular music in this century",
+     "pages": "pp. 250–251",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bernard gendron"
+    }
+   ],
+   "said_as": [],
+   "id": "c8"
+  },
+  {
+   "text": "Free jazz was a response or reaction to earlier jazz forms such as bebop, hard bop, and modal jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bailey-2011-somethingelse"
+   ],
+   "support": [
+    {
+     "source": "bailey-2011-somethingelse",
+     "quote": "Today, it is easy to say that free jazz occurred as an evolutionary response to the earlier more restrictive forms, because it is easy to write a story around a revolution that has already happened.",
+     "pages": "",
+     "speaker": "C. Michael Bailey",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:bailey-2011-somethingelse"
+    },
+    {
+     "source": "bailey-2011-somethingelse",
+     "quote": "These unfolding styles included hard bop—perhaps the most direct descendant of bebop; modal jazz, with its harmonic reliance on scales rather than chordal structures; and, finally, free jazz, the most violent reaction possible to all of the above.",
+     "pages": "",
+     "speaker": "C. Michael Bailey",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:bailey-2011-somethingelse"
+    }
+   ],
+   "said_as": [
+    "C. Michael Bailey wrote that free jazz occurred as an evolutionary response to earlier, more restrictive forms.",
+    "C. Michael Bailey wrote that free jazz was the most violent reaction possible to hard bop, modal jazz, and bebop."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Free jazz was associated with spiritual, nationalist, and political meanings.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "radano-1993-figurations"
+   ],
+   "support": [
+    {
+     "source": "radano-1993-figurations",
+     "quote": "Albert Ayler called attention to the emerging nationalist implications of the free-jazz movement.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ronald m. radano"
+    },
+    {
+     "source": "radano-1993-figurations",
+     "quote": "Coleman's early allusions to psychological and spiritual freedom prefigured-and may have even directly encouraged-commentary by others who drew direct associations between spiritualism, politics, and free jazz.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ronald m. radano"
+    },
+    {
+     "source": "radano-1993-figurations",
+     "quote": "after John Coltrane joined the free-jazz ranks. Through his influence, a new generation of young players would embrace spiritualist interpretations of jazz that linked free playing with the music of Africa and black America.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ronald m. radano"
+    },
+    {
+     "source": "radano-1993-figurations",
+     "quote": "a “free, spiritual music” that “frees the mind” and enables one to “find out more about yourself.”",
+     "pages": "",
+     "speaker": "Albert Ayler",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ronald m. radano"
+    }
+   ],
+   "said_as": [
+    "After John Coltrane joined the free-jazz ranks, a new generation of young players embraced spiritualist interpretations of jazz that linked free playing with the music of Africa and black America.",
+    "Albert Ayler called attention to the emerging nationalist implications of the free-jazz movement.",
+    "Albert Ayler described a free, spiritual music that frees the mind and enables one to find out more about oneself.",
+    "Commentary by others drew direct associations between spiritualism, politics, and free jazz, encouraged by Coleman's early allusions to psychological and spiritual freedom."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Free music is associated with the New Orleans tradition, as Ornette Coleman noted in liner notes.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "radano-1993-figurations"
+   ],
+   "support": [
+    {
+     "source": "radano-1993-figurations",
+     "quote": "Coleman makes reference to free music's association with the New Orleans tradition in his notes to This Is Our Music (1960) and (as told to Gary Kramer) Change of the Century (1959).",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ronald m. radano"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "In free jazz, the performer's choices are essentially limitless.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "gregor-2019-davis"
+   ],
+   "support": [
+    {
+     "source": "gregor-2019-davis",
+     "quote": "free jazz, in which the performer’s choices are essentially limitless",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:evan gregor"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Jackie McLean embraced free jazz but played it his way.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "furious-nd-mclean"
+   ],
+   "support": [
+    {
+     "source": "furious-nd-mclean",
+     "quote": "He embraced free jazz but played it his way.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:furious-nd-mclean"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Jacques Attali claimed that free jazz and its attendant discursive leaps amount to a cultural-economic reappropriation of music by the people for whom it has a meaning.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "society",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "bartlett-1995-taylor"
+   ],
+   "support": [
+    {
+     "source": "bartlett-1995-taylor",
+     "quote": "Attali claims free jazz, and its attendant discursive leaps, amount to \"a cultural-economic reappropriation of music by the people for whom it has a meaning\"",
+     "pages": "pp. 15–17",
+     "speaker": "Jacques Attali",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:andrew w. bartlett"
+    }
+   ],
+   "said_as": [],
+   "id": "c14"
+  },
+  {
+   "text": "Lennie Tristano's and Lee Konitz's early experiments anticipated or recorded early free music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "berliner-1994-thinking"
+   ],
+   "support": [
+    {
+     "source": "berliner-1994-thinking",
+     "quote": "we recorded the first totally free music",
+     "pages": "pp. 415–416",
+     "speaker": "Lee Konitz",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:paul f. berliner"
+    },
+    {
+     "source": "berliner-1994-thinking",
+     "quote": "Lennie Tristano’s early experiments, unusual at the time, anticipated such practices.",
+     "pages": "pp. 415–416",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:paul f. berliner"
+    }
+   ],
+   "said_as": [
+    "Lee Konitz states that they recorded the first totally free music.",
+    "Lennie Tristano's early experiments anticipated such free jazz practices."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Matthew Shipp became the preeminent pianist in the New York 'free' or 'avant' jazz scene.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "freeman-2000-composure"
+   ],
+   "support": [
+    {
+     "source": "freeman-2000-composure",
+     "quote": "Matthew Shipp has risen over the past eight years to become the preeminent pianist in the New York \"free\" or \"avant\" jazz scene.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "source:freeman-2000-composure"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "Ornette Coleman espoused free playing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "blumenthal-2000-oxford"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "the free playing es- poused by Coleman",
+     "pages": "pp. 623–624",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Ornette Coleman's Free Jazz album, featuring two quartets playing simultaneously, imparted the name to this new wave in jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Ornette Coleman’s Free Jazz album (featuring two quartets playing simultaneously) imparted the name to this new wave in jazz.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Punk-rock crowds found in free jazz an energy that the indie rock scene of the early-to-mid-1990s lacked.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "freeman-2000-composure"
+   ],
+   "support": [
+    {
+     "source": "freeman-2000-composure",
+     "quote": "punk-rock crowds who seemed to find the energy in free jazz that was so lacking in the enervated \"indie\" rock scene of the early-to-mid-90s.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:freeman-2000-composure"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Sun Ra distanced or differentiated himself from free jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "szwed-1997-space"
+   ],
+   "support": [
+    {
+     "source": "szwed-1997-space",
+     "quote": "Sun Ra, on the other hand, did his best not to be identified too closely with free jazz",
+     "pages": "pp. 259–260",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:john f. szwed"
+    },
+    {
+     "source": "szwed-1997-space",
+     "quote": "Actually I don't play free music, because there is no freedom in the universe.",
+     "pages": "pp. 259–260",
+     "speaker": "Sun Ra",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john f. szwed"
+    },
+    {
+     "source": "szwed-1997-space",
+     "quote": "What I do is based on the natural, while what they do is probably based on what they learned in school.",
+     "pages": "pp. 259–260",
+     "speaker": "Sun Ra",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john f. szwed"
+    }
+   ],
+   "said_as": [
+    "Sun Ra did his best not to be identified too closely with free jazz.",
+    "Sun Ra said he did not play free music because there is no freedom in the universe.",
+    "Sun Ra said his music was based on the natural, while free jazz musicians' music was probably based on what they learned in school."
+   ],
+   "id": "c20"
+  },
+  {
+   "text": "Sun Ra said free jazz composers write the melody and leave it to the rhythm section to put their own rhythm to the melody.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "szwed-1997-space"
+   ],
+   "support": [
+    {
+     "source": "szwed-1997-space",
+     "quote": "Their composers write the melody and leave it to the rhythm section to put their own rhythm to the melody.",
+     "pages": "pp. 259–260",
+     "speaker": "Sun Ra",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john f. szwed"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Sunny Murray and Milford Graves were crucial to the free playing of the time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2001-bluenotebook"
+   ],
+   "support": [
+    {
+     "source": "cook-2001-bluenotebook",
+     "quote": "Sunny Murray and Milford Graves, two drummers who were crucial to the free playing of the time",
+     "pages": "pp. 198–199",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "The force of Coltrane's imprimatur led many free-jazz musicians to shortchange themselves musically.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "Trane was elected as the dean of free music, because he was the only person that we related to",
+     "pages": "pp. 180–181",
+     "speaker": "Rashied Ali",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "However, the force of Coltrane’s imprimatur led many free-jazz musicians to shortchange themselves musically.",
+     "pages": "pp. 180–181",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Rashied Ali said Coltrane was elected dean of free music because he was the only person they related to."
+   ],
+   "id": "c23"
+  },
+  {
+   "text": "The greatest days of free jazz were between 1961 and 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "these were the greatest days of free Jazz: between 1961 and 1965",
+     "pages": "pp. 180–181",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "The group of musicians playing free music was fairly small.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "But the group of musicians playing free music was fairly small.",
+     "pages": "pp. 180–181",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "There was little funding for free jazz in America.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "society",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "babin-2021-twobasses"
+   ],
+   "support": [
+    {
+     "source": "babin-2021-twobasses",
+     "quote": "there was little funding for free jazz in America",
+     "pages": "pp. 136–138",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas andrew babin"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "There was resistance to free jazz, including from Cleveland musicians, leading Albert Ayler to consider moving to New York.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "Some people don’t want to be Free.",
+     "pages": "",
+     "speaker": "Albert Ayler",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard koloda"
+    },
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "the negativity Cleveland’s musicians showed toward free jazz made him consider moving to New York",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [
+    "Albert Ayler said some people don't want to be Free.",
+    "Cleveland musicians showed negativity toward free jazz, making Albert Ayler consider moving to New York."
+   ],
+   "id": "c27"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 16000,
+  "sources_read": 40,
+  "claims_read": 58,
+  "claims_kept": 46,
+  "dropped": {
+   "a name or number from outside the passage": 9,
+   "quote not in the passage": 3
+  },
+  "claims": 27,
+  "repeated": 6,
+  "sources_used": 20,
+  "independent": 19,
+  "failed": []
+ }
+}

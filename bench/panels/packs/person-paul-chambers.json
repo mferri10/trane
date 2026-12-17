@@ -1,0 +1,1443 @@
+{
+ "version": "pack-1",
+ "record": "person:paul-chambers",
+ "tag": "person:paul-chambers",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:27:49+00:00",
+ "facts": {
+  "id": "person:paul-chambers",
+  "type": "person",
+  "name": "Paul Chambers",
+  "aliases": [],
+  "mbid": "b6ff4fd0-03ae-41a6-942e-7de13124b970",
+  "span": null,
+  "records": [
+   {
+    "id": "brilliant-corners",
+    "title": "Brilliant Corners",
+    "artist": "Thelonious Monk",
+    "year": 1956,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "kind-of-blue",
+    "title": "Kind of Blue",
+    "artist": "Miles Davis",
+    "year": 1959,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "giant-steps",
+    "title": "Giant Steps",
+    "artist": "John Coltrane",
+    "year": 1959,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "double bass",
+   "bass",
+   "bass (Bemsha Swing)"
+  ],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Paul Chambers",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "brilliant-corners",
+    "title": "Brilliant Corners",
+    "minutes": ""
+   },
+   {
+    "slug": "kind-of-blue",
+    "title": "Kind of Blue",
+    "minutes": ""
+   },
+   {
+    "slug": "giant-steps",
+    "title": "Giant Steps",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Thelonious Monk",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Miles Davis",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "allsolos-nd-freddie": {
+   "short": "Freddie Freeloader n.d.",
+   "cite": "“Freddie Freeloader”, *AllSolos*",
+   "url": "https://www.allsolos.com/recording/39/freddie-freeloader",
+   "author": "",
+   "title": "Freddie Freeloader",
+   "venue": "AllSolos",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "source:allsolos-nd-freddie"
+  },
+  "allsolos-nd-giantsteps": {
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “Giant Steps – John Coltrane”, *allsolos.com*",
+   "url": "https://www.allsolos.com/album/20/giant-steps",
+   "author": "AllSolos",
+   "title": "Giant Steps – John Coltrane",
+   "venue": "allsolos.com",
+   "year": null,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:allsolos"
+  },
+  "altrockchick-2025-brilliant": {
+   "short": "altrockchick 2025",
+   "cite": "altrockchick, “Thelonious Monk – Brilliant Corners – Classic Music Review”, *altrockchick.com*, 2025",
+   "url": "https://altrockchick.com/2025/05/25/thelonious-monk-brilliant-corners-classic-music-review/",
+   "author": "altrockchick",
+   "title": "Thelonious Monk – Brilliant Corners – Classic Music Review",
+   "venue": "altrockchick.com",
+   "year": 2025,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:altrockchick"
+  },
+  "baraka-1963-coltrane": {
+   "short": "Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": "",
+   "author": "Amiri Baraka",
+   "title": "A Jazz Great: John Coltrane",
+   "venue": "Metronome (1963); reprinted in Black Music (1967)",
+   "year": 1963,
+   "kind": "article",
+   "stance": "social",
+   "family": "author:amiri baraka"
+  },
+  "barrett-2006-economy": {
+   "short": "Barrett 2006",
+   "cite": "Samuel Barrett, “Kind of Blue and the economy of modal jazz”, *Popular Music 25/2, pp. 185–200*, 2006",
+   "url": "https://www.repository.cam.ac.uk/bitstreams/7fb53866-ccef-44ec-9046-7bc172cc191b/download",
+   "author": "Samuel Barrett",
+   "title": "Kind of Blue and the economy of modal jazz",
+   "venue": "Popular Music 25/2, pp. 185–200",
+   "year": 2006,
+   "kind": "article",
+   "stance": "unset",
+   "family": "author:samuel barrett"
+  },
+  "berkman-2010-monument": {
+   "short": "Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html",
+   "author": "Franya J. Berkman",
+   "title": "Monument Eternal: The Music of Alice Coltrane",
+   "venue": "Wesleyan University Press",
+   "year": 2010,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:franya j. berkman"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "blumenthal-1992-prestige": {
+   "short": "Blumenthal 1992",
+   "cite": "Bob Blumenthal, *Sonny Rollins: The Complete Prestige Recordings*, 1992",
+   "url": "https://jazzprofiles.blogspot.com/2017/09/sonny-rollins-prestige-years-from.html",
+   "author": "Bob Blumenthal",
+   "title": "Sonny Rollins: The Complete Prestige Recordings",
+   "venue": "",
+   "year": 1992,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:bob blumenthal"
+  },
+  "chambertloir-2022-monk40": {
+   "short": "Chambert-Loir 2022",
+   "cite": "Antoine Chambert-Loir, “Monk40: 40 compositions by Thelonious Monk”, 2022",
+   "url": "https://webusers.imj-prg.fr/~antoine.chambert-loir/Musique/Monk40.html",
+   "author": "Antoine Chambert-Loir",
+   "title": "Monk40: 40 compositions by Thelonious Monk",
+   "venue": "",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:antoine chambert-loir"
+  },
+  "cook-2008-penguin": {
+   "short": "Morton 2008",
+   "cite": "Richard Cook and Brian Morton, *The Penguin Guide to Jazz Recordings (9th edition)*, 2008",
+   "url": "",
+   "author": "Richard Cook and Brian Morton",
+   "title": "The Penguin Guide to Jazz Recordings (9th edition)",
+   "venue": "",
+   "year": 2008,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:richard cook and brian morton"
+  },
+  "davis-1989-miles": {
+   "short": "davis-1989-miles",
+   "cite": "davis-1989-miles",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:davis-1989-miles"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "downbeat-1958-fourstar": {
+   "short": "Beat 1958",
+   "cite": "Down Beat, “Four-star (or more) LP listing”, *Down Beat 25:24, 27 November 1958*, 1958",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/50s/58/Down-Beat-1958-11-27-25-24.pdf",
+   "author": "Down Beat",
+   "title": "Four-star (or more) LP listing",
+   "venue": "Down Beat 25:24, 27 November 1958",
+   "year": 1958,
+   "kind": "article",
+   "stance": "press",
+   "family": "author:down beat"
+  },
+  "evans-1959-kindofblue": {
+   "short": "Evans 1959",
+   "cite": "Bill Evans, *Improvisation in Jazz (liner notes), as reprinted in the 1997 Columbia/Legacy CK 64935 booklet*, *Kind of Blue, Columbia CL 1355*, 1959",
+   "url": "http://albumlinernotes.com/Kind_of_Blue.html",
+   "author": "Bill Evans",
+   "title": "Improvisation in Jazz (liner notes), as reprinted in the 1997 Columbia/Legacy CK 64935 booklet",
+   "venue": "Kind of Blue, Columbia CL 1355",
+   "year": 1959,
+   "kind": "liner",
+   "stance": "musician",
+   "family": "author:bill evans"
+  },
+  "fitterling-1997-monk": {
+   "short": "Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": "",
+   "author": "Thomas Fitterling",
+   "title": "Thelonious Monk: His Life and Music",
+   "venue": "",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:thomas fitterling"
+  },
+  "gioia-2011-history": {
+   "short": "Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": "",
+   "author": "Ted Gioia",
+   "title": "The History of Jazz",
+   "venue": "",
+   "year": 2011,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "givan-2014-full": {
+   "short": "Givan 2014",
+   "cite": "Benjamin Givan, “Gunther Schuller and the Challenge of Sonny Rollins (full text)”, *Journal of the American Musicological Society*, 2014",
+   "url": "https://doi.org/10.1525/jams.2014.67.1.167",
+   "author": "Benjamin Givan",
+   "title": "Gunther Schuller and the Challenge of Sonny Rollins (full text)",
+   "venue": "Journal of the American Musicological Society",
+   "year": 2014,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:benjamin givan"
+  },
+  "gonerrecords-nd-speed": {
+   "short": "Miles Davis - Kind of Blue (Speed Corrected) n.d.",
+   "cite": "“Miles Davis - Kind of Blue (Speed Corrected)”, *Goner Records shop listing*",
+   "url": "https://goner-records.com/products/miles-davis-kind-of-blue-speed-corrected",
+   "author": "",
+   "title": "Miles Davis - Kind of Blue (Speed Corrected)",
+   "venue": "Goner Records shop listing",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "source:gonerrecords-nd-speed"
+  },
+  "grasse-2024-revolutionary": {
+   "short": "Grasse 2024",
+   "cite": "Jonathon Grasse, *Jazz Revolutionary: The Life and Music of Eric Dolphy*, 2024",
+   "url": "",
+   "author": "Jonathon Grasse",
+   "title": "Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "",
+   "year": 2024,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jonathon grasse"
+  },
+  "hein-2023-bemsha": {
+   "short": "Hein 2023",
+   "cite": "Ethan Hein, “Bemsha Swing”, *ethanhein.com*, 2023",
+   "url": "https://www.ethanhein.com/wp/2023/bemsha-swing/",
+   "author": "Ethan Hein",
+   "title": "Bemsha Swing",
+   "venue": "ethanhein.com",
+   "year": 2023,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:ethan hein"
+  },
+  "hentoff-1958-afternoon": {
+   "short": "Hentoff 1958",
+   "cite": "Nat Hentoff, “An Afternoon with Miles Davis”, *The Jazz Review, Vol. 1 No. 2 (December 1958), pp. 9–12*, 1958",
+   "url": "https://www.jazzstudiesonline.org/resource/jazz-review-vol1-no2-dec-1958",
+   "author": "Nat Hentoff",
+   "title": "An Afternoon with Miles Davis",
+   "venue": "The Jazz Review, Vol. 1 No. 2 (December 1958), pp. 9–12",
+   "year": 1958,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:nat hentoff"
+  },
+  "hentoff-1960-giantsteps": {
+   "short": "Hentoff 1960",
+   "cite": "Nat Hentoff, *Giant Steps (liner notes)*, *Atlantic SD 1311, text as reproduced on AlbumLinerNotes.com (Atlantic 1311-2 CD)*, 1960",
+   "url": "http://albumlinernotes.com/Giant_Steps.html",
+   "author": "Nat Hentoff",
+   "title": "Giant Steps (liner notes)",
+   "venue": "Atlantic SD 1311, text as reproduced on AlbumLinerNotes.com (Atlantic 1311-2 CD)",
+   "year": 1960,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:nat hentoff"
+  },
+  "hentoff-1961-jazz": {
+   "short": "Hentoff 1961",
+   "cite": "Nat Hentoff, *The Jazz Life*, *chapter \"Charles Mingus\"*, 1961",
+   "url": "",
+   "author": "Nat Hentoff",
+   "title": "The Jazz Life",
+   "venue": "chapter \"Charles Mingus\"",
+   "year": 1961,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:nat hentoff"
+  },
+  "hentoff-1998-giantstepsexp": {
+   "short": "hentoff-1998-giantstepsexp",
+   "cite": "hentoff-1998-giantstepsexp",
+   "url": "http://albumlinernotes.com/Giant_Steps__Expanded_.html",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:hentoff-1998-giantstepsexp"
+  },
+  "italianpiano-nd-flamenco": {
+   "short": "Piano n.d.",
+   "cite": "Italian Piano (Monday Notes no. 148), “Flamenco Sketches, modal jazz and open form”, *italianpiano.com*",
+   "url": "https://www.italianpiano.com/monday-notes/flamenco-sketches-modal-jazz-and-open-form/",
+   "author": "Italian Piano (Monday Notes no. 148)",
+   "title": "Flamenco Sketches, modal jazz and open form",
+   "venue": "italianpiano.com",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:italian piano"
+  },
+  "jackson-2012-blowin": {
+   "short": "Jackson 2012",
+   "cite": "Travis A. Jackson, *Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene*, 2012",
+   "url": "https://dokumen.pub/blowin-the-blues-away-performance-and-meaning-on-the-new-york-jazz-scene-9780520951921.html",
+   "author": "Travis A. Jackson",
+   "title": "Blowin' the Blues Away: Performance and Meaning on the New York Jazz Scene",
+   "venue": "",
+   "year": 2012,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:travis a. jackson"
+  },
+  "jarrett-2024-giantsteps": {
+   "short": "North 2024",
+   "cite": "Jarrett House North (blog), “John Coltrane, Giant Steps”, *jarretthousenorth.com*, 2024",
+   "url": "https://jarretthousenorth.com/2024/01/06/john-coltrane-giant-steps/",
+   "author": "Jarrett House North (blog)",
+   "title": "John Coltrane, Giant Steps",
+   "venue": "jarretthousenorth.com",
+   "year": 2024,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:jarrett house north"
+  },
+  "jarretthousenorth-2025-brilliant": {
+   "short": "Jarrett 2025",
+   "cite": "Tim Jarrett, “Thelonious Monk, Brilliant Corners”, *Jarrett House North*, 2025",
+   "url": "https://jarretthousenorth.com/2025/07/12/thelonious-monk-brilliant-corners/",
+   "author": "Tim Jarrett",
+   "title": "Thelonious Monk, Brilliant Corners",
+   "venue": "Jarrett House North",
+   "year": 2025,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:tim jarrett"
+  },
+  "jazzcom-nd-blanton": {
+   "short": "encyclopedia n.d.",
+   "cite": "Jazz.com encyclopedia, “Jimmy Blanton”, *jazz.com*",
+   "url": "https://jazz.com/encyclopedia/blanton-jimmy-james-h-jr",
+   "author": "Jazz.com encyclopedia",
+   "title": "Jimmy Blanton",
+   "venue": "jazz.com",
+   "year": null,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:jazz.com encyclopedia"
+  }
+ },
+ "claims": [
+  {
+   "text": "Paul Chambers was the bassist in Miles Davis's group.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 5,
+   "sources": [
+    "givan-2014-full",
+    "gonerrecords-nd-speed",
+    "hentoff-1961-jazz",
+    "italianpiano-nd-flamenco",
+    "jarrett-2024-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "givan-2014-full",
+     "quote": "Davis ’s bassist, Paul Chambers",
+     "pages": "pp. 61–62",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin givan"
+    },
+    {
+     "source": "gonerrecords-nd-speed",
+     "quote": "Davis played trumpet sublime with his ensemble sextet featuring pianist Bill Evans, drummer Jimmy Cobb, bassist Paul Chambers",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:gonerrecords-nd-speed"
+    },
+    {
+     "source": "hentoff-1961-jazz",
+     "quote": "I even listened to him with Paul Chambers, Miles Davis’ bass player.",
+     "pages": "pp. 236–237",
+     "speaker": "Roy Eldridge",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    },
+    {
+     "source": "italianpiano-nd-flamenco",
+     "quote": "the band’s bassist Paul Chambers",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:italian piano"
+    },
+    {
+     "source": "jarrett-2024-giantsteps",
+     "quote": "Trane’s bandmate from Miles’ group Paul Chambers on bass.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jarrett house north"
+    }
+   ],
+   "said_as": [
+    "Paul Chambers was John Coltrane's bandmate from Miles Davis's group and played bass.",
+    "Paul Chambers was Miles Davis's bass player.",
+    "Paul Chambers was Miles Davis's bassist.",
+    "Paul Chambers was the band's bassist.",
+    "Paul Chambers was the bassist in Miles Davis's ensemble sextet."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Paul Chambers played bass on recordings for Giant Steps in 1959.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "allsolos-nd-giantsteps",
+    "hentoff-1960-giantsteps",
+    "hentoff-1998-giantstepsexp",
+    "jarrett-2024-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "hentoff-1960-giantsteps",
+     "quote": "The alternate takes of Giant Steps and Naima (Tracks 8 and 9) were recorded on April 1st, 1959, with the following personnel: John Coltrane: Tenor Sax; Cedar Walton: Piano; Paul Chambers: Bass; Lex Humphries: Drums.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    },
+    {
+     "source": "hentoff-1960-giantsteps",
+     "quote": "The main take of Naima (Track 6) was recorded on December 2, 1959, with the following personnel: John Coltrane: Tenor Sax; Wynton Kelly: Piano; Paul Chambers: Bass; Jimmy Cobb: Drums.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    },
+    {
+     "source": "hentoff-1960-giantsteps",
+     "quote": "The main takes of Giant Steps, Cousin Mary, Countdown, Spiral, Syeeda’s Song Flute (Tracks 1 through 5) and Mr. P.C. (Track 7) were recorded on May 4, 1959, with the following personnel: John Coltrane: Tenor Sax; Tommy Flanagan: Piano; Paul Chambers: Bass; Art Taylor: Drums.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    },
+    {
+     "source": "allsolos-nd-giantsteps",
+     "quote": "Paul Chambers - Acoustic Bass solo - 1959 4/4 swing in A♭ major at 223 BPM",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allsolos"
+    },
+    {
+     "source": "allsolos-nd-giantsteps",
+     "quote": "Recorded primarily on May 4 and 5, 1959 at Atlantic Studios in New York with Tommy Flanagan on piano, Paul Chambers on bass, and Art Taylor on drums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allsolos"
+    },
+    {
+     "source": "hentoff-1960-giantsteps",
+     "quote": "The alternate takes of Cousin Mary, Countdown and Syeeda's Song Flute (Tracks 10, 11 and 12) were recorded ont eh same date with the same personnel.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    },
+    {
+     "source": "hentoff-1998-giantstepsexp",
+     "quote": "11. Countdown (Alternate Take) (By John Coltrane; Jowcol, BMI. Time: 7:02) John Coltrane – Tenor Sax Tommy Flanagan – Piano Paul Chambers – Bass Art Taylor – Drums Recorded at Atlantic Studios, New York City, May 5, 1959",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hentoff-1998-giantstepsexp"
+    },
+    {
+     "source": "hentoff-1998-giantstepsexp",
+     "quote": "10. Cousin Mary (Alternate Take) (By John Coltrane; Jowcol, BMI. Time: 5:54) John Coltrane – Tenor Sax Tommy Flanagan – Piano Paul Chambers – Bass Art Taylor – Drums Recorded at Atlantic Studios, New York City, May 5, 1959",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hentoff-1998-giantstepsexp"
+    },
+    {
+     "source": "hentoff-1998-giantstepsexp",
+     "quote": "15. Giant Steps (Alternate Take) (By John Coltrane; Jowcol, BMI. Time: 5:00) John Coltrane – Tenor Sax Tommy Flanagan – Piano Paul Chambers – Bass Art Taylor – Drums Recorded at Atlantic Studios, New York City, May 5, 1959",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hentoff-1998-giantstepsexp"
+    },
+    {
+     "source": "hentoff-1998-giantstepsexp",
+     "quote": "13. Giant Steps (Alternate Version 2) (By John Coltrane; Jowcol, BMI. Time: 3:32) John Coltrane – Tenor Sax Cedar Walton – Piano Paul Chambers – Bass Lex Humphries – Drums Recorded at Atlantic Studios, New York City, March 26, 1959",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hentoff-1998-giantstepsexp"
+    },
+    {
+     "source": "hentoff-1998-giantstepsexp",
+     "quote": "9. Naima (Alternate Version 1) (By John Coltrane; Jowcol, BMI. Time: 4:27) John Coltrane – Tenor Sax Cedar Walton – Piano Paul Chambers – Bass Lex Humphries – Drums Recorded at Atlantic Studios, New York City, March 26, 1959",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hentoff-1998-giantstepsexp"
+    },
+    {
+     "source": "hentoff-1998-giantstepsexp",
+     "quote": "14. Naima (Alternate Version 2) (By John Coltrane; Jowcol, BMI. Time: 3:37) John Coltrane – Tenor Sax Cedar Walton – Piano Paul Chambers – Bass Lex Humphries – Drums Recorded at Atlantic Studios, New York City, March 26, 1959",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hentoff-1998-giantstepsexp"
+    },
+    {
+     "source": "hentoff-1998-giantstepsexp",
+     "quote": "12. Syeeda’s Song Flute (Alternate Take) (By John Coltrane; Jowcol, BMI. Time: 7:02) John Coltrane – Tenor Sax Tommy Flanagan – Piano Paul Chambers – Bass Art Taylor – Drums Recorded at Atlantic Studios, New York City, May 5, 1959",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hentoff-1998-giantstepsexp"
+    },
+    {
+     "source": "hentoff-1998-giantstepsexp",
+     "quote": "Cedar Walton – Piano Paul Chambers – Bass Lex Humphries – Drums Recorded at Atlantic Studios, New York City, March 26, 1959",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hentoff-1998-giantstepsexp"
+    },
+    {
+     "source": "jarrett-2024-giantsteps",
+     "quote": "The band included Cedar Walton on piano, Lex Humphries on drums, and Trane’s bandmate from Miles’ group Paul Chambers on bass.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jarrett house north"
+    },
+    {
+     "source": "jarrett-2024-giantsteps",
+     "quote": "Trane returned to the studio two weeks after the last Kind of Blue sessions, on May 4 and 5, 1959, with Tommy Flanagan on piano and Art Taylor on drums alongside Chambers.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jarrett house north"
+    }
+   ],
+   "said_as": [
+    "Paul Chambers performs an acoustic bass solo on Cousin Mary in 1959 in 4/4 swing in A♭ major at 223 BPM.",
+    "Paul Chambers played bass in the band for the first Giant Steps sessions on April 1, 1959, with Cedar Walton on piano and Lex Humphries on drums.",
+    "Paul Chambers played bass on Countdown (Alternate Take), recorded at Atlantic Studios in New York City on May 5, 1959.",
+    "Paul Chambers played bass on Cousin Mary (Alternate Take), recorded at Atlantic Studios in New York City on May 5, 1959.",
+    "Paul Chambers played bass on Giant Steps (Alternate Take), recorded at Atlantic Studios in New York City on May 5, 1959.",
+    "Paul Chambers played bass on Giant Steps (Alternate Version 2), recorded at Atlantic Studios in New York City on March 26, 1959.",
+    "Paul Chambers played bass on Giant Steps, recorded primarily on May 4 and 5, 1959 at Atlantic Studios in New York with Tommy Flanagan on piano and Art Taylor on drums.",
+    "Paul Chambers played bass on Naima (Alternate Version 1), recorded at Atlantic Studios in New York City on March 26, 1959.",
+    "Paul Chambers played bass on Naima (Alternate Version 2), recorded at Atlantic Studios in New York City on March 26, 1959.",
+    "Paul Chambers played bass on Syeeda’s Song Flute (Alternate Take), recorded at Atlantic Studios in New York City on May 5, 1959.",
+    "Paul Chambers played bass on a recording at Atlantic Studios in New York City on March 26, 1959, with Cedar Walton on piano and Lex Humphries on drums.",
+    "Paul Chambers played bass on the May 4 and 5, 1959 Giant Steps sessions with Tommy Flanagan on piano and Art Taylor on drums.",
+    "Paul Chambers played bass on the alternate takes of Cousin Mary, Countdown, and Syeeda's Song Flute recorded on the same date with the same personnel.",
+    "Paul Chambers played bass on the alternate takes of Giant Steps and Naima recorded on April 1st, 1959.",
+    "Paul Chambers played bass on the main take of Naima recorded on December 2, 1959.",
+    "Paul Chambers played bass on the main takes of Giant Steps, Cousin Mary, Countdown, Spiral, Syeeda’s Song Flute, and Mr. P.C. recorded on May 4, 1959."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Paul Chambers played bass on Miles Davis's Kind of Blue.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "altrockchick-2025-brilliant",
+    "barrett-2006-economy",
+    "evans-1959-kindofblue"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "who would later link up with Miles Davis and make a major contribution to Kind of Blue",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "barrett-2006-economy",
+     "quote": "Four members of the sextet that recorded Kind of Blue in 1959 had the previous year recorded Milestones ( Miles Davis, Cannonball Adderley, John Coltrane and Paul Chambers ).",
+     "pages": "pp. 1–2",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:samuel barrett"
+    },
+    {
+     "source": "evans-1959-kindofblue",
+     "quote": "Paul Chambers—bass Jimmy Cobb—drums",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bill evans"
+    }
+   ],
+   "said_as": [
+    "Paul Chambers later linked up with Miles Davis and made a major contribution to Kind of Blue.",
+    "Paul Chambers was listed as bassist in the personnel for Miles Davis's Kind of Blue.",
+    "Paul Chambers was one of four members of the sextet that recorded Kind of Blue in 1959 and had recorded Milestones the previous year."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Paul Chambers played bass on Thelonious Monk's Brilliant Corners.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "fitterling-1997-monk",
+    "hein-2023-bemsha",
+    "jarretthousenorth-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "BRILLIANT CORNERS Clark Terry (tp), Sonny Rollins (ts), Monk (p), Paul Chambers (b), Max Roach (d, tympani)",
+     "pages": "pp. 156–158",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    },
+    {
+     "source": "hein-2023-bemsha",
+     "quote": "Monk is also backed by Sonny Rollins on tenor saxophone, Clark Terry on trumpet, and Paul Chambers on bass.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ethan hein"
+    },
+    {
+     "source": "jarretthousenorth-2025-brilliant",
+     "quote": "A follow-up session on December 7 saw trumpeter Clark Terry replacing Henry and bass giant Paul Chambers replacing Pettiford.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:tim jarrett"
+    }
+   ],
+   "said_as": [
+    "Paul Chambers played bass backing Thelonious Monk on the Brilliant Corners recording of 'Bemsha Swing'.",
+    "Paul Chambers played bass on Thelonious Monk's 'Brilliant Corners'.",
+    "Paul Chambers was the bassist who replaced Oscar Pettiford at the December 7, 1956 session for Thelonious Monk's Brilliant Corners."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Paul Chambers was among bass players who followed Jimmy Blanton and was known as 'Mr. P.C.'",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "gioia-2011-history",
+    "jazzcom-nd-blanton"
+   ],
+   "support": [
+    {
+     "source": "gioia-2011-history",
+     "quote": "his pervasive impact on virtually all of the leading jazz bassists of the 1940s and 1950s—including Oscar Pettiford, Ray Brown, Charles Mingus, Red Mitchell, Paul Chambers, and Red Callender.",
+     "pages": "p. 182",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "jazzcom-nd-blanton",
+     "quote": "The impact of Blanton's playing can aso be clearly heard in the generation of bass players who followed him, who include Charles Mingus, Ray Brown, Oscar Pettiford, and not \"Mr. J.B.,\" but \"Mr. P.C.,\" Paul Chambers.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jazz.com encyclopedia"
+    }
+   ],
+   "said_as": [
+    "Paul Chambers was among the bass players who followed Jimmy Blanton and was known as 'Mr. P.C.'",
+    "Paul Chambers was among the leading jazz bassists of the 1940s and 1950s influenced by Jimmy Blanton."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Paul Chambers was praised as a great bassist.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "chambertloir-2022-monk40",
+    "jarretthousenorth-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "Chambers’s bass sings marvelous lines",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:antoine chambert-loir"
+    },
+    {
+     "source": "jarretthousenorth-2025-brilliant",
+     "quote": "bass giant Paul Chambers replacing Pettiford",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:tim jarrett"
+    }
+   ],
+   "said_as": [
+    "Paul Chambers's bass sings marvelous lines.",
+    "The author calls Paul Chambers a bass giant."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "At 1'58\", Paul Chambers changes chords one measure before Bill Evans and already plays C.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "italianpiano-nd-flamenco"
+   ],
+   "support": [
+    {
+     "source": "italianpiano-nd-flamenco",
+     "quote": "at the end of the chorus played by Miles (1’58”) we can hear that the band’s bassist Paul Chambers changes chords one measure before pianist Bill Evans.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:italian piano"
+    },
+    {
+     "source": "italianpiano-nd-flamenco",
+     "quote": "Paul Chambers already plays C, the first measure of the new",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:italian piano"
+    }
+   ],
+   "said_as": [
+    "At 1'58\", at the end of Miles Davis's chorus, Paul Chambers changes chords one measure before pianist Bill Evans.",
+    "Paul Chambers already plays C, the first measure of the new."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Bill Evans claimed that Paul Chambers composed the theme of Miles Davis's 'So What'.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "givan-2014-full"
+   ],
+   "support": [
+    {
+     "source": "givan-2014-full",
+     "quote": "pianist Bill Evans claimed that Davis ’s bassist, Paul Chambers, composed the theme",
+     "pages": "pp. 61–62",
+     "speaker": "Bill Evans",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin givan"
+    }
+   ],
+   "said_as": [],
+   "id": "c8"
+  },
+  {
+   "text": "Jackie introduced Miles Davis to the bassist Paul Chambers.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "davis-1989-miles"
+   ],
+   "support": [
+    {
+     "source": "davis-1989-miles",
+     "quote": "Later, Jackie introduced me to the bassist Paul Chambers and the drummer Tony Williams.",
+     "pages": "p. 87",
+     "speaker": "Miles Davis",
+     "lift": false,
+     "kind": "fact",
+     "family": "source:davis-1989-miles"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Miles Davis said that Paul Chambers had started to play a new way, soloing and accompanying himself at the same time by using space well.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "hentoff-1958-afternoon"
+   ],
+   "support": [
+    {
+     "source": "hentoff-1958-afternoon",
+     "quote": "Paul Chambers, inciden- tally, has started to play a new way whereby he can svlo and accompany himself at the same time—by using space well.",
+     "pages": "p. 3",
+     "speaker": "Miles Davis",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:nat hentoff"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "Monk led a quartet in Philly that included Paul Chambers.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "altrockchick-2025-brilliant"
+   ],
+   "support": [
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "where he led a quartet that included Paul Chambers",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    },
+    {
+     "source": "altrockchick-2025-brilliant",
+     "quote": "Monk immediately offered Chambers the opportunity to pick up the vacant bass role and thankfully, Chambers agreed.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:altrockchick"
+    }
+   ],
+   "said_as": [
+    "Monk offered Chambers the opportunity to pick up the vacant bass role and Chambers agreed."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "Mr. P.C. is a minor blues named for Paul Chambers.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "allsolos-nd-giantsteps"
+   ],
+   "support": [
+    {
+     "source": "allsolos-nd-giantsteps",
+     "quote": "\"Mr. P.C.,\" a minor blues named for Paul Chambers",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allsolos"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Paul Chambers is among the second-generation bebop artists from Detroit who supplied New York clubs and record producers.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "berkman-2010-monument"
+   ],
+   "support": [
+    {
+     "source": "berkman-2010-monument",
+     "quote": "Detroit’s black musical community supplied New York’s clubs and record producers with a steady source of second-generation bebop artists: performers such as Betty Carter, Ron Carter, Paul Chambers, Tommy Flanagan, Barry Harris, Elvin and Thad Jones, Yusef Lateef, and Terry Pollard are only some of Detroit’s more famous sons and daughters.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:franya j. berkman"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Paul Chambers performed a bass solo on Freddie Freeloader.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "allsolos-nd-freddie"
+   ],
+   "support": [
+    {
+     "source": "allsolos-nd-freddie",
+     "quote": "his rich tone and rhythmic assurance evident throughout",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:allsolos-nd-freddie"
+    },
+    {
+     "source": "allsolos-nd-freddie",
+     "quote": "Paul Chambers closes the solo sequence with two choruses of bass",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:allsolos-nd-freddie"
+    },
+    {
+     "source": "allsolos-nd-freddie",
+     "quote": "Paul Chambers - Acoustic Bass solo 4/4 swing in B♭ major at 130 bpm",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:allsolos-nd-freddie"
+    }
+   ],
+   "said_as": [
+    "His rich tone and rhythmic assurance are evident throughout his bass solo on Freddie Freeloader.",
+    "Paul Chambers closes the solo sequence on Freddie Freeloader with two choruses of bass.",
+    "Paul Chambers performs an acoustic bass solo on Freddie Freeloader in 4/4 swing in B♭ major at 130 bpm."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "Paul Chambers played bass on a 1957 recording under Sonny Rollins's name with Thelonious Monk, Art Blakey, and Jay Jay Johnson.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "A 1957 recording under the name of Sonny Rollins (tenor sax), with Thelonious Monk on piano, Art Blakey on drums, Jay Jay Johnson on trombone and Paul Chambers on bass.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c15"
+  },
+  {
+   "text": "Paul Chambers played bass on a 9/63 session led by Adams with Thad Jones, Bennie Powell, Charles McPherson, Zoot Sims, Hank Jones, Bob Cranshaw, and Dannie Richmond.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cook-2008-penguin"
+   ],
+   "support": [
+    {
+     "source": "cook-2008-penguin",
+     "quote": "Adams; Thad Jones (t); Bennie Powell (tb); Charles McPherson (as); Zoot Sims (ts); Hank Jones (p); Paul Chambers, Bob Cranshaw (b); Dannie Richmond (d). 9/63.",
+     "pages": "p. 25",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard cook and brian morton"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "Paul Chambers played bass with John Coltrane, Wynton Kelly, and Jimmy Cobb on Coltrane Jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "baraka-1963-coltrane"
+   ],
+   "support": [
+    {
+     "source": "baraka-1963-coltrane",
+     "quote": "Coltrane, tenor sax; Wynton Kelly, piano; Paul Chambers, bass; Jimmy Cobb, drums.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:amiri baraka"
+    }
+   ],
+   "said_as": [],
+   "id": "c17"
+  },
+  {
+   "text": "Paul Chambers recorded on Art Pepper Meets The Rhythm Section with Red Garland and Philly Joe Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "downbeat-1958-fourstar"
+   ],
+   "support": [
+    {
+     "source": "downbeat-1958-fourstar",
+     "quote": "Art Pepper Meets The Rhythm Section, with Red Garland, Paul Chambers, and Philly Joe Jones.",
+     "pages": "p. 16",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:down beat"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "Paul Chambers reportedly was in New York City for a Donald Byrd recording session on September 29, 1955.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Paul Chambers reportedly was in New York City for a Donald Byrd recording session on Thursday,Th September 29, 1955",
+     "pages": "pp. 111–112",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Paul Chambers said he could not follow Ornette Coleman.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "hentoff-1961-jazz"
+   ],
+   "support": [
+    {
+     "source": "hentoff-1961-jazz",
+     "quote": "Paul said he couldn’t either.",
+     "pages": "pp. 236–237",
+     "speaker": "Roy Eldridge",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Paul Chambers was among recent high school graduates who were already stepping up.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Recent high school graduates like Bill Evans, Paul Chambers, Thad Jones, Barry Harris, Kenny Burrell, Tommy Flanagan, Curtis Fuller, and Donald Byrd were already stepping up.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  },
+  {
+   "text": "Paul Chambers was known to work a full night in Chicago, fly to New York for a recording date the following day, and fly back to work in Chicago that night.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Chambers was “known to work a full night in fl Chicago, fl y to New York for a recording date the following day, and flflfl y back to work in Chicago that night”",
+     "pages": "pp. 111–112",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "Paul Chambers's name appears on the original cover of Oliver Nelson's The Blues and the Abstract Truth.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "grasse-2024-revolutionary"
+   ],
+   "support": [
+    {
+     "source": "grasse-2024-revolutionary",
+     "quote": "with its original cover shouting out the names Bill Evans, Roy Haynes, Eric Dolphy, Oliver Nelson, Paul Chambers, and Freddie Hubbard.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jonathon grasse"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "Peter Bernstein included bassist Paul Chambers in his list of jazz influences.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jackson-2012-blowin"
+   ],
+   "support": [
+    {
+     "source": "jackson-2012-blowin",
+     "quote": "His list included guitarists Wes Montgomery, Grant Green, Kenny Burrell, Joe Pass, John Abercrombie, and Pat Metheny; trumpeter Miles Davis; pianists Duke Ellington, Wynton Kelly, and Keith Jarrett; saxophonists John Coltrane, Cannonball Adderley, Wayne Shorter, and David Murray; and bassist Paul Chambers.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:travis a. jackson"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "The empathy of Red Garland, Paul Chambers, and Philly Joe Jones inspired Sonny Rollins to some of his most relaxed and lyrical work.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "blumenthal-1992-prestige"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-1992-prestige",
+     "quote": "the empathy of Red Garland, Paul Chambers, and Philly Joe Jones inspired Rollins to some of his most relaxed and lyrical- work",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "The same melodic pattern appears in Paul Chambers's earlier recorded improvisations, such as his rendition of Jerome Kern's 'Yesterdays' on Bass on Top (1957), where it can be heard at 2:45.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "givan-2014-full"
+   ],
+   "support": [
+    {
+     "source": "givan-2014-full",
+     "quote": "the same melodic pattern in Chambers ’s earlier re- corded improvisations, such as his rendition of Jerome Kern ’s “Yesterdays” (Bass on Top [Blue Note 1569, 1957], rec. July 14, 1957), where it can be heard at 2:45.",
+     "pages": "pp. 61–62",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:benjamin givan"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15926,
+  "sources_read": 40,
+  "claims_read": 65,
+  "claims_kept": 55,
+  "dropped": {
+   "a name or number from outside the passage": 8,
+   "quote not in the passage": 2
+  },
+  "claims": 26,
+  "repeated": 6,
+  "sources_used": 29,
+  "independent": 27,
+  "failed": []
+ }
+}

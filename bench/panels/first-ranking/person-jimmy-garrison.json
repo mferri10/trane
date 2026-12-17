@@ -1,0 +1,129 @@
+{
+ "tag": "person:jimmy-garrison",
+ "verdict": "write",
+ "why": "on 4 records; 29 independent sources",
+ "kind": "panel",
+ "track": null,
+ "ok": false,
+ "attempts": 2,
+ "first_problems": [
+  {
+   "kind": "quote",
+   "what": "not verbatim in a quote of the pack: “Chasin’ the Trane,”",
+   "where": "On “Chasin’ the Trane,” Garrison and Jones accompany Coltrane without piano."
+  }
+ ],
+ "text": "Jimmy Garrison played double bass in John Coltrane’s quartet with pianist McCoy Tyner and drummer Elvin Jones. He took over from Reggie Workman at the end of 1961. Both bassists played at the Village Vanguard. On “Chasin' the Trane” Garrison and Jones accompany Coltrane without piano. Gary Giddins noted how Garrison establishes the blues pattern at once, at a pace of a measure per second.\n\nGarrison stayed with Coltrane in a later group with Pharoah Sanders and Rashied Ali, without Tyner. Garrison and Jones also played together with Ornette Coleman and on Sonny Rollins’s East Broadway Run Down.",
+ "words": 98,
+ "used": [
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7",
+  "c8",
+  "c16"
+ ],
+ "lifts": [],
+ "foot": [
+  {
+   "id": "allsolos-nd-chasinsolo",
+   "short": "AllSolos n.d.",
+   "cite": "AllSolos, “John Coltrane Tenor Sax solo on Chasin' the Trane”, *allsolos.com*",
+   "url": "https://www.allsolos.com/solo/1696/john-coltrane-tenor-sax-solo-on-chasin-the-trane"
+  },
+  {
+   "id": "baraka-1963-coltrane",
+   "short": "Amiri Baraka 1963",
+   "cite": "Amiri Baraka, “A Jazz Great: John Coltrane”, *Metronome (1963); reprinted in Black Music (1967)*, 1963",
+   "url": ""
+  },
+  {
+   "id": "kahn-2006-impulse",
+   "short": "Ashley Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": ""
+  },
+  {
+   "id": "iverson-2010-mystic",
+   "short": "Ethan Iverson 2010",
+   "cite": "Ethan Iverson, “Ornette 2: This Is Our Mystic”, *Do the Math / ethaniverson.com*, 2010",
+   "url": "https://ethaniverson.com/rhythm-and-blues/this-is-our-mystic/"
+  },
+  {
+   "id": "berkman-2010-monument",
+   "short": "Franya J. Berkman 2010",
+   "cite": "Franya J. Berkman, *Monument Eternal: The Music of Alice Coltrane*, *Wesleyan University Press*, 2010",
+   "url": "https://dokumen.pub/monument-eternal-the-music-of-alice-coltrane-9780819569240-9780819569257-9780819571069-0819571067.html"
+  },
+  {
+   "id": "giddins-1998-visions",
+   "short": "Gary Giddins 1998",
+   "cite": "Gary Giddins, *Visions of Jazz: The First Century*, 1998",
+   "url": ""
+  },
+  {
+   "id": "gabbard-2016-mingus",
+   "short": "Krin Gabbard 2016",
+   "cite": "Krin Gabbard, *Better Git It in Your Soul: An Interpretive Biography of Charles Mingus*, 2016",
+   "url": "https://dokumen.pub/better-git-it-in-your-soul-an-interpretive-biography-of-charles-mingus-0520260376-9780520260375.html"
+  },
+  {
+   "id": "encyclopedia-nd-coltrane",
+   "short": "Lewis Porter n.d.",
+   "cite": "Lewis Porter, “Coltrane, John (William Jr.)”, *Encyclopedia.com (Baker's/Contemporary Musicians entry)*",
+   "url": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/coltrane-john-william-jr"
+  },
+  {
+   "id": "cogswell-nd-harmolodics",
+   "short": "Michael Cogswell 1989",
+   "cite": "Michael Cogswell, “Melodic organization in four solos by Ornette Coleman (MM thesis)”, *University of North Texas*, 1989",
+   "url": "https://digital.library.unt.edu/ark:/67531/metadc501207/m2/1/high_res_d/1002779196-Cogswell.pdf"
+  },
+  {
+   "id": "analogplanet-2022-vanguard",
+   "short": "Michael Fremer 2022",
+   "cite": "Michael Fremer, “Coltrane \"Live\" At The Village Vanguard Lives Again!”, *AnalogPlanet*, 2022",
+   "url": "https://www.analogplanet.com/content/coltrane-live-village-vanguard-lives-again"
+  },
+  {
+   "id": "hentoff-1962-vanguard",
+   "short": "Nat Hentoff 1962",
+   "cite": "Nat Hentoff, *Live at the Village Vanguard (liner notes)*, *Impulse! A-10*, 1962",
+   "url": "https://thejazztome.info/john-coltrane-live-at-the-village-vanguard/"
+  },
+  {
+   "id": "jazztimes-2011-chasin",
+   "short": "Nate Chinen 2011",
+   "cite": "Nate Chinen, “Still Searching, Still Chasin’: John Coltrane’s Village Vanguard Recordings”, *JazzTimes*, 2011",
+   "url": "https://jazztimes.com/features/columns/still-searching-still-chasin-john-coltranes-village-vanguard-recordings/"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "short": "Scott DeVeaux and Gary Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": ""
+  },
+  {
+   "id": "jazzdisco-nd-rollins",
+   "short": "Sonny Rollins Discography n.d.",
+   "cite": "“Sonny Rollins Discography”, *jazzdisco.org*",
+   "url": "https://www.jazzdisco.org/sonny-rollins/discography/"
+  },
+  {
+   "id": "jazzdisco-nd-coltrane",
+   "short": "jazzdisco.org n.d.",
+   "cite": "jazzdisco.org, “John Coltrane Discography”, *Jazz Discography Project*",
+   "url": "https://www.jazzdisco.org/john-coltrane/discography/"
+  }
+ ],
+ "problems": [
+  {
+   "kind": "quote",
+   "what": "not verbatim in a quote of the pack: “Chasin' the Trane”",
+   "where": "On “Chasin' the Trane” Garrison and Jones accompany Coltrane without piano."
+  }
+ ]
+}

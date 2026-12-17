@@ -1,0 +1,1544 @@
+{
+ "version": "pack-1",
+ "record": "term:rubato",
+ "tag": "term:rubato",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T15:58:20+00:00",
+ "facts": {
+  "id": "term:rubato",
+  "type": "term",
+  "name": "Rubato",
+  "aliases": [
+   "out of tempo",
+   "out of time"
+  ],
+  "mbid": null,
+  "span": null,
+  "records": [
+   {
+    "id": "hot-fives-and-sevens",
+    "title": "Hot Fives & Sevens",
+    "artist": "Louis Armstrong",
+    "year": 1928,
+    "tracks": [
+     "West End Blues"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "body-and-soul",
+    "title": "Body and Soul",
+    "artist": "Coleman Hawkins",
+    "year": 1939,
+    "tracks": [],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "jazz-at-massey-hall",
+    "title": "Jazz at Massey Hall",
+    "artist": "Charlie Parker et al.",
+    "year": 1953,
+    "tracks": [
+     "52nd Street Theme"
+    ],
+    "how": [
+     "measurement"
+    ]
+   },
+   {
+    "id": "jazz-advance",
+    "title": "Jazz Advance",
+    "artist": "Cecil Taylor",
+    "year": 1956,
+    "tracks": [
+     "You'd be so nice to come home to"
+    ],
+    "how": [
+     "measurement"
+    ]
+   },
+   {
+    "id": "dolphy-in-europe",
+    "title": "In Europe, Vol. 1",
+    "artist": "Eric Dolphy",
+    "year": 1961,
+    "tracks": [
+     "God Bless the Child",
+     "Laura #2"
+    ],
+    "how": [
+     "measurement"
+    ]
+   },
+   {
+    "id": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "artist": "Charles Mingus",
+    "year": 1963,
+    "tracks": [
+     "Track A – Solo Dancer",
+     "Track C – Group Dancers"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "artist": "John Coltrane",
+    "year": 1963,
+    "tracks": [
+     "Alabama"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "spiritual-unity",
+    "title": "Spiritual Unity",
+    "artist": "Albert Ayler Trio",
+    "year": 1964,
+    "tracks": [
+     "Spirits",
+     "Ghosts: Second Variation",
+     "The Wizard"
+    ],
+    "how": [
+     "quote",
+     "measurement"
+    ]
+   },
+   {
+    "id": "a-love-supreme",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "year": 1964,
+    "tracks": [
+     "Part 4: Psalm"
+    ],
+    "how": [
+     "quote"
+    ]
+   },
+   {
+    "id": "spirits-rejoice",
+    "title": "Spirits Rejoice",
+    "artist": "Albert Ayler",
+    "year": 1965,
+    "tracks": [
+     "Spirits Rejoice",
+     "Angels",
+     "Prophet"
+    ],
+    "how": [
+     "quote",
+     "measurement"
+    ]
+   },
+   {
+    "id": "meditations",
+    "title": "Meditations",
+    "artist": "John Coltrane",
+    "year": 1965,
+    "tracks": [
+     "Love",
+     "Serenity"
+    ],
+    "how": [
+     "quote",
+     "measurement"
+    ]
+   },
+   {
+    "id": "interstellar-space",
+    "title": "Interstellar Space",
+    "artist": "John Coltrane",
+    "year": 1967,
+    "tracks": [
+     "Venus",
+     "Mars"
+    ],
+    "how": [
+     "quote",
+     "measurement"
+    ]
+   },
+   {
+    "id": "for-alto",
+    "title": "For Alto",
+    "artist": "Anthony Braxton",
+    "year": 1969,
+    "tracks": [
+     "Dedicated To Ann & Peter Allen",
+     "Dedicated to Multi-Instrumentalist Jack Gell",
+     "Dedicated to Multi-Instrumentalist Leroy Jenkins",
+     "Dedicated To Susan Axelrod",
+     "To Artist Murray De Pillars",
+     "To Composer John Cage",
+     "To My Friend Kenny McKenny",
+     "To Pianist Cecil Taylor "
+    ],
+    "how": [
+     "measurement"
+    ]
+   },
+   {
+    "id": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "artist": "Alice Coltrane",
+    "year": 1970,
+    "tracks": [
+     "Isis and Osiris"
+    ],
+    "how": [
+     "measurement"
+    ]
+   },
+   {
+    "id": "urban-bushmen",
+    "title": "Urban Bushmen",
+    "artist": "Art Ensemble of Chicago",
+    "year": 1980,
+    "tracks": [
+     "Ancestral Meditation",
+     "Bush Magic"
+    ],
+    "how": [
+     "quote",
+     "measurement"
+    ]
+   },
+   {
+    "id": "pastoral-composure",
+    "title": "Pastoral Composure",
+    "artist": "Matthew Shipp",
+    "year": 2000,
+    "tracks": [
+     "Inner Order",
+     "Merge",
+     "Prelude to a Kiss"
+    ],
+    "how": [
+     "measurement"
+    ]
+   },
+   {
+    "id": "new-orbit",
+    "title": "New Orbit",
+    "artist": "Matthew Shipp",
+    "year": 2000,
+    "tracks": [
+     "Maze Hint",
+     "New Orbit",
+     "Orbit 2",
+     "Orbit 3",
+     "Orbit 4",
+     "Syntax"
+    ],
+    "how": [
+     "measurement"
+    ]
+   }
+  ],
+  "roles": [],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Rubato",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "hot-fives-and-sevens",
+    "title": "Hot Fives & Sevens",
+    "minutes": ""
+   },
+   {
+    "slug": "body-and-soul",
+    "title": "Body and Soul",
+    "minutes": ""
+   },
+   {
+    "slug": "jazz-at-massey-hall",
+    "title": "Jazz at Massey Hall",
+    "minutes": ""
+   },
+   {
+    "slug": "jazz-advance",
+    "title": "Jazz Advance",
+    "minutes": ""
+   },
+   {
+    "slug": "dolphy-in-europe",
+    "title": "In Europe, Vol. 1",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady",
+    "title": "The Black Saint and the Sinner Lady",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "minutes": ""
+   },
+   {
+    "slug": "spiritual-unity",
+    "title": "Spiritual Unity",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme",
+    "title": "A Love Supreme",
+    "minutes": ""
+   },
+   {
+    "slug": "spirits-rejoice",
+    "title": "Spirits Rejoice",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations",
+    "title": "Meditations",
+    "minutes": ""
+   },
+   {
+    "slug": "interstellar-space",
+    "title": "Interstellar Space",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto",
+    "title": "For Alto",
+    "minutes": ""
+   },
+   {
+    "slug": "journey-in-satchidananda",
+    "title": "Journey in Satchidananda",
+    "minutes": ""
+   },
+   {
+    "slug": "urban-bushmen",
+    "title": "Urban Bushmen",
+    "minutes": ""
+   },
+   {
+    "slug": "pastoral-composure",
+    "title": "Pastoral Composure",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit",
+    "title": "New Orbit",
+    "minutes": ""
+   },
+   {
+    "slug": "hot-fives-and-sevens/West End Blues",
+    "title": "West End Blues",
+    "minutes": ""
+   },
+   {
+    "slug": "jazz-at-massey-hall/52nd Street Theme",
+    "title": "52nd Street Theme",
+    "minutes": ""
+   },
+   {
+    "slug": "jazz-advance/You'd be so nice to come home to",
+    "title": "You'd be so nice to come home to",
+    "minutes": ""
+   },
+   {
+    "slug": "dolphy-in-europe/God Bless the Child",
+    "title": "God Bless the Child",
+    "minutes": ""
+   },
+   {
+    "slug": "dolphy-in-europe/Laura #2",
+    "title": "Laura #2",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady/Track A – Solo Dancer",
+    "title": "Track A – Solo Dancer",
+    "minutes": ""
+   },
+   {
+    "slug": "black-saint-and-the-sinner-lady/Track C – Group Dancers",
+    "title": "Track C – Group Dancers",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland/Alabama",
+    "title": "Alabama",
+    "minutes": ""
+   },
+   {
+    "slug": "spiritual-unity/Spirits",
+    "title": "Spirits",
+    "minutes": ""
+   },
+   {
+    "slug": "spiritual-unity/Ghosts: Second Variation",
+    "title": "Ghosts: Second Variation",
+    "minutes": ""
+   },
+   {
+    "slug": "spiritual-unity/The Wizard",
+    "title": "The Wizard",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme/Part 4: Psalm",
+    "title": "Part 4: Psalm",
+    "minutes": ""
+   },
+   {
+    "slug": "spirits-rejoice/Spirits Rejoice",
+    "title": "Spirits Rejoice",
+    "minutes": ""
+   },
+   {
+    "slug": "spirits-rejoice/Angels",
+    "title": "Angels",
+    "minutes": ""
+   },
+   {
+    "slug": "spirits-rejoice/Prophet",
+    "title": "Prophet",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations/Love",
+    "title": "Love",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations/Serenity",
+    "title": "Serenity",
+    "minutes": ""
+   },
+   {
+    "slug": "interstellar-space/Venus",
+    "title": "Venus",
+    "minutes": ""
+   },
+   {
+    "slug": "interstellar-space/Mars",
+    "title": "Mars",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto/Dedicated To Ann & Peter Allen",
+    "title": "Dedicated To Ann & Peter Allen",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto/Dedicated to Multi-Instrumentalist Jack Gell",
+    "title": "Dedicated to Multi-Instrumentalist Jack Gell",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto/Dedicated to Multi-Instrumentalist Leroy Jenkins",
+    "title": "Dedicated to Multi-Instrumentalist Leroy Jenkins",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto/Dedicated To Susan Axelrod",
+    "title": "Dedicated To Susan Axelrod",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto/To Artist Murray De Pillars",
+    "title": "To Artist Murray De Pillars",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto/To Composer John Cage",
+    "title": "To Composer John Cage",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto/To My Friend Kenny McKenny",
+    "title": "To My Friend Kenny McKenny",
+    "minutes": ""
+   },
+   {
+    "slug": "for-alto/To Pianist Cecil Taylor ",
+    "title": "To Pianist Cecil Taylor ",
+    "minutes": ""
+   },
+   {
+    "slug": "journey-in-satchidananda/Isis and Osiris",
+    "title": "Isis and Osiris",
+    "minutes": ""
+   },
+   {
+    "slug": "urban-bushmen/Ancestral Meditation",
+    "title": "Ancestral Meditation",
+    "minutes": ""
+   },
+   {
+    "slug": "urban-bushmen/Bush Magic",
+    "title": "Bush Magic",
+    "minutes": ""
+   },
+   {
+    "slug": "pastoral-composure/Inner Order",
+    "title": "Inner Order",
+    "minutes": ""
+   },
+   {
+    "slug": "pastoral-composure/Merge",
+    "title": "Merge",
+    "minutes": ""
+   },
+   {
+    "slug": "pastoral-composure/Prelude to a Kiss",
+    "title": "Prelude to a Kiss",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/Maze Hint",
+    "title": "Maze Hint",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/New Orbit",
+    "title": "New Orbit",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/Orbit 2",
+    "title": "Orbit 2",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/Orbit 3",
+    "title": "Orbit 3",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/Orbit 4",
+    "title": "Orbit 4",
+    "minutes": ""
+   },
+   {
+    "slug": "new-orbit/Syntax",
+    "title": "Syntax",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Louis Armstrong",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Coleman Hawkins",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Charlie Parker et al.",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Cecil Taylor",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Eric Dolphy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Charles Mingus",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Albert Ayler Trio",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Albert Ayler",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Anthony Braxton",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Alice Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Art Ensemble of Chicago",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Matthew Shipp",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Matthew Shipp",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "chambertloir-2022-monk40": {
+   "short": "Chambert-Loir 2022",
+   "cite": "Antoine Chambert-Loir, “Monk40: 40 compositions by Thelonious Monk”, 2022",
+   "url": "https://webusers.imj-prg.fr/~antoine.chambert-loir/Musique/Monk40.html",
+   "author": "Antoine Chambert-Loir",
+   "title": "Monk40: 40 compositions by Thelonious Monk",
+   "venue": "",
+   "year": 2022,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:antoine chambert-loir"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "cohen-2010-duke": {
+   "short": "cohen-2010-duke",
+   "cite": "cohen-2010-duke",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:cohen-2010-duke"
+  },
+  "coleman-2022-sundays": {
+   "short": "Coleman 2022",
+   "cite": "Rodger Coleman, *Sun Ra Sundays*, *Grand Forks: The Digital Press at the University of North Dakota*, 2022",
+   "url": "https://thedigitalpress.org/wp-content/uploads/2022/11/coleman_byrd_sun_ra_sunday_2022.pdf",
+   "author": "Rodger Coleman",
+   "title": "Sun Ra Sundays",
+   "venue": "Grand Forks: The Digital Press at the University of North Dakota",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:rodger coleman"
+  },
+  "davis-1989-miles": {
+   "short": "davis-1989-miles",
+   "cite": "davis-1989-miles",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:davis-1989-miles"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "fitterling-1997-monk": {
+   "short": "Fitterling 1997",
+   "cite": "Thomas Fitterling, *Thelonious Monk: His Life and Music*, 1997",
+   "url": "",
+   "author": "Thomas Fitterling",
+   "title": "Thelonious Monk: His Life and Music",
+   "venue": "",
+   "year": 1997,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:thomas fitterling"
+  },
+  "hasse-1993-beyond": {
+   "short": "hasse-1993-beyond",
+   "cite": "hasse-1993-beyond",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:hasse-1993-beyond"
+  },
+  "jazzjournal-1961-monk": {
+   "short": "Lascelles 1961",
+   "cite": "Gerald Lascelles, “Thelonious Monk: Brilliant Corners (Riverside RLP 12-226)”, *Jazz Journal, November 1961*, 1961",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/Jazz-Journal/60s/Jazz-Journal-1961-11.pdf",
+   "author": "Gerald Lascelles",
+   "title": "Thelonious Monk: Brilliant Corners (Riverside RLP 12-226)",
+   "venue": "Jazz Journal, November 1961",
+   "year": 1961,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:gerald lascelles"
+  },
+  "kelley-1999-bmrj": {
+   "short": "Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "https://doi.org/10.2307/779339",
+   "author": "Robin D. G. Kelley",
+   "title": "New Monastery: Monk and the Jazz Avant-Garde",
+   "venue": "Black Music Research Journal",
+   "year": 1999,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:robin d. g. kelley"
+  },
+  "kelley-1999-monastery": {
+   "short": "Kelley 1999",
+   "cite": "Robin D. G. Kelley, “New Monastery: Monk and the Jazz Avant-Garde”, *Black Music Research Journal*, 1999",
+   "url": "http://www.monkzone.com/revanaly/Kelley%20New%20Monastery.htm",
+   "author": "Robin D. G. Kelley",
+   "title": "New Monastery: Monk and the Jazz Avant-Garde",
+   "venue": "Black Music Research Journal",
+   "year": 1999,
+   "kind": "article",
+   "stance": "historiography",
+   "family": "author:robin d. g. kelley"
+  },
+  "koloda-2022-holyghost": {
+   "short": "Koloda 2022",
+   "cite": "Richard Koloda, *Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler*, 2022",
+   "url": "",
+   "author": "Richard Koloda",
+   "title": "Holy Ghost: The Life and Death of Free Jazz Pioneer Albert Ayler",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:richard koloda"
+  },
+  "lewis-1960-conversation": {
+   "short": "lewis-1960-conversation",
+   "cite": "lewis-1960-conversation",
+   "url": "https://www.jazzstudiesonline.org/files/jso/resources/pdf/JREV3.3Full.pdf",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:lewis-1960-conversation"
+  },
+  "owens-1995-bebop": {
+   "short": "Owens 1995",
+   "cite": "Thomas Owens, *Bebop: The Music and Its Players*, 1995",
+   "url": "https://docdrop.org/download_annotation_doc/Owens---1995---Bebop-The-Music-and-its-Players-koi0y.pdf",
+   "author": "Thomas Owens",
+   "title": "Bebop: The Music and Its Players",
+   "venue": "",
+   "year": 1995,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:thomas owens"
+  },
+  "priestley-1982-mingus": {
+   "short": "Priestley 1982",
+   "cite": "Brian Priestley, *Mingus: A Critical Biography*, 1982",
+   "url": "",
+   "author": "Brian Priestley",
+   "title": "Mingus: A Critical Biography",
+   "venue": "",
+   "year": 1982,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:brian priestley"
+  },
+  "shipton-2010-smithsonian": {
+   "short": "Shipton 2010",
+   "cite": "Alyn Shipton, *Jazz: The Smithsonian Anthology*, 2010",
+   "url": "https://folkways-media.si.edu/docs/folkways/artwork/SFW40820.pdf",
+   "author": "Alyn Shipton",
+   "title": "Jazz: The Smithsonian Anthology",
+   "venue": "",
+   "year": 2010,
+   "kind": "liner",
+   "stance": "unset",
+   "family": "author:alyn shipton"
+  },
+  "solis-2008-monksmusic": {
+   "short": "Solis 2008",
+   "cite": "Gabriel Solis, *Monk's Music: Thelonious Monk and Jazz History in the Making*, *University of California Press*, 2008",
+   "url": "https://dokumen.pub/monks-music-thelonious-monk-and-jazz-history-in-the-making-9780520940963.html",
+   "author": "Gabriel Solis",
+   "title": "Monk's Music: Thelonious Monk and Jazz History in the Making",
+   "venue": "University of California Press",
+   "year": 2008,
+   "kind": "book",
+   "stance": "historiography",
+   "family": "author:gabriel solis"
+  },
+  "thomas-1975-chasin": {
+   "short": "Thomas 1975",
+   "cite": "J. C. Thomas, *Chasin' the Trane: The Music and Mystique of John Coltrane*, 1975",
+   "url": "",
+   "author": "J. C. Thomas",
+   "title": "Chasin' the Trane: The Music and Mystique of John Coltrane",
+   "venue": "",
+   "year": 1975,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:j. c. thomas"
+  },
+  "tucker-1993-reader": {
+   "short": "tucker-1993-reader",
+   "cite": "tucker-1993-reader",
+   "url": "",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:tucker-1993-reader"
+  },
+  "williams-1993-tradition": {
+   "short": "Williams 1993",
+   "cite": "Martin Williams, *The Jazz Tradition (second revised edition)*, 1993",
+   "url": "",
+   "author": "Martin Williams",
+   "title": "The Jazz Tradition (second revised edition)",
+   "venue": "",
+   "year": 1993,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:martin williams"
+  },
+  "wilmer-1977-serious": {
+   "short": "Wilmer 1977",
+   "cite": "Valerie Wilmer, *As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977*, 1977",
+   "url": "",
+   "author": "Valerie Wilmer",
+   "title": "As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977",
+   "venue": "",
+   "year": 1977,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:valerie wilmer"
+  }
+ },
+ "claims": [
+  {
+   "text": "Paul Bowles considered tampering with the tempo within a piece a dangerous tendency that showed itself far too many times.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "cohen-2010-duke",
+    "tucker-1993-reader"
+   ],
+   "support": [
+    {
+     "source": "tucker-1993-reader",
+     "quote": "This dangerous tendency to tamper with the tempo within a piece showed itself far too many times during the evening.",
+     "pages": "pp. 191–192",
+     "speaker": "Paul Bowles",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:tucker-1993-reader"
+    },
+    {
+     "source": "cohen-2010-duke",
+     "quote": "This dangerous tendency to tamper with the tempo within a piece showed itself far too many times",
+     "pages": "pp. 244–245",
+     "speaker": "Paul Bowles",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:cohen-2010-duke"
+    }
+   ],
+   "said_as": [
+    "Paul Bowles considered tampering with the tempo within a piece a dangerous tendency that showed itself far too many times during the evening.",
+    "Paul Bowles considered the tendency to tamper with the tempo within a piece dangerous and said it showed itself far too many times."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Rubato means out of tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "fitterling-1997-monk",
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "fitterling-1997-monk",
+     "quote": "Rubato is a feature of performance whereby the performer takes liberties with the prescribed tempo of a piece, delaying the beat within a phrase, and then (in recompense) often accelerating it in a subsequent phrase.",
+     "pages": "pp. 232–234",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:thomas fitterling"
+    },
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "rubato (out of tempo)",
+     "pages": "pp. 172–174",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [
+    "Rubato is a performance feature where the performer takes liberties with the prescribed tempo, delaying the beat within a phrase and often accelerating it in a subsequent phrase as compensation."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "A new group must answer how an ending is to be played, especially if it is out of tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "owens-1995-bebop",
+     "quote": "How is the ending to be played, especially if it is out of tempo?",
+     "pages": "pp. 221–223",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [],
+   "id": "c3"
+  },
+  {
+   "text": "At Duke Ellington's concert, symphonic bridges between dance numbers were played out of tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "cohen-2010-duke"
+   ],
+   "support": [
+    {
+     "source": "cohen-2010-duke",
+     "quote": "Between dance numbers there were “symphonic” bridges played out of tempo.",
+     "pages": "pp. 244–245",
+     "speaker": "Paul Bowles",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:cohen-2010-duke"
+    },
+    {
+     "source": "tucker-1993-reader",
+     "quote": "Between dance numbers there were \"symphonic\" bridges played out of tempo.",
+     "pages": "pp. 191–192",
+     "speaker": "Paul Bowles",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:cohen-2010-duke"
+    }
+   ],
+   "said_as": [
+    "Paul Bowles said that between dance numbers there were 'symphonic' bridges played out of tempo."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Autumn In New York is played in and out of tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazzjournal-1961-monk"
+   ],
+   "support": [
+    {
+     "source": "jazzjournal-1961-monk",
+     "quote": "Autumn In New York, played in and out of tempo",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gerald lascelles"
+    }
+   ],
+   "said_as": [],
+   "id": "c5"
+  },
+  {
+   "text": "Ayler drifts in and out of tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "koloda-2022-holyghost"
+   ],
+   "support": [
+    {
+     "source": "koloda-2022-holyghost",
+     "quote": "drifting in and out of tempo",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:richard koloda"
+    }
+   ],
+   "said_as": [],
+   "id": "c6"
+  },
+  {
+   "text": "Dick Katz wrote that Art Tatum's general patterns included movement into and out of tempo, along with opening ad lib and ornaments, and tended to be consistent.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "williams-1993-tradition"
+   ],
+   "support": [
+    {
+     "source": "williams-1993-tradition",
+     "quote": "the general patterns of opening ad lib (if there was one), of movement into and out of tempo, of certain ornaments and frills tended to be there consistently",
+     "pages": "pp. 104–105",
+     "speaker": "Dick Katz",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:martin williams"
+    }
+   ],
+   "said_as": [],
+   "id": "c7"
+  },
+  {
+   "text": "Ellington toys with the listener's sense of time by playing a blues seemingly out of tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "hasse-1993-beyond"
+   ],
+   "support": [
+    {
+     "source": "hasse-1993-beyond",
+     "quote": "Ellington toying with the listener's sense of time and harmony as he pays a slyly disguised blues seemingly out of tempo",
+     "pages": "pp. 392–393",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "source:hasse-1993-beyond"
+    }
+   ],
+   "said_as": [],
+   "id": "c8"
+  },
+  {
+   "text": "Gilmore drifts in and out of time with free abandon.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "coleman-2022-sundays"
+   ],
+   "support": [
+    {
+     "source": "coleman-2022-sundays",
+     "quote": "Gilmore drifts in and out of time with free abandon.",
+     "pages": "pp. 139–142",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:rodger coleman"
+    }
+   ],
+   "said_as": [],
+   "id": "c9"
+  },
+  {
+   "text": "Miles Davis said that if you didn't pay attention to Tony Williams, you'd be out of tempo and time and sound real bad.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "davis-1989-miles"
+   ],
+   "support": [
+    {
+     "source": "davis-1989-miles",
+     "quote": "you'd just be out of tempo and time and sound real bad",
+     "pages": "p. 145",
+     "speaker": "Miles Davis",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:davis-1989-miles"
+    }
+   ],
+   "said_as": [],
+   "id": "c10"
+  },
+  {
+   "text": "Monk's own music sometimes sounds out of time even though he has a perfect sense of time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "chambertloir-2022-monk40"
+   ],
+   "support": [
+    {
+     "source": "chambertloir-2022-monk40",
+     "quote": "sometimes it sounds out of tune, out of time (although he has a perfect sense of time)",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:antoine chambert-loir"
+    }
+   ],
+   "said_as": [],
+   "id": "c11"
+  },
+  {
+   "text": "Music may be suspended out of time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kelley-1999-bmrj"
+   ],
+   "support": [
+    {
+     "source": "kelley-1999-bmrj",
+     "quote": "the music may be sus- pended \"out of time\"",
+     "pages": "p. 4",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    },
+    {
+     "source": "kelley-1999-monastery",
+     "quote": "the music may be suspended out of time",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:robin d. g. kelley"
+    }
+   ],
+   "said_as": [],
+   "id": "c12"
+  },
+  {
+   "text": "Ornette Coleman's quartet seldom went out of tempo even as it more or less invented free jazz improvising.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "wilmer-1977-serious"
+   ],
+   "support": [
+    {
+     "source": "wilmer-1977-serious",
+     "quote": "this quartet more or less ‘invented’ free jazz improvising even if they seldom went out of tempo.",
+     "pages": "pp. 93–94",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:valerie wilmer"
+    }
+   ],
+   "said_as": [],
+   "id": "c13"
+  },
+  {
+   "text": "Paul Bowles held that if there is no regular beat, there can be no syncopation, and thus no tension, no jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cohen-2010-duke"
+   ],
+   "support": [
+    {
+     "source": "cohen-2010-duke",
+     "quote": "If there is no regular beat, there can be no syncopation, and thus no tension, no jazz.",
+     "pages": "pp. 244–245",
+     "speaker": "Paul Bowles",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:cohen-2010-duke"
+    },
+    {
+     "source": "tucker-1993-reader",
+     "quote": "If there is no regular beat, there can be no syncopation, and thus no tension, no jazz.",
+     "pages": "pp. 191–192",
+     "speaker": "Paul Bowles",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:cohen-2010-duke"
+    }
+   ],
+   "said_as": [
+    "Paul Bowles said that if there is no regular beat, there can be no syncopation, and thus no tension, no jazz."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "Perez played out of time/rubato.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "solis-2008-monksmusic"
+   ],
+   "support": [
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "Perez plays two measures out of time followed by the bridge of the piece",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gabriel solis"
+    },
+    {
+     "source": "solis-2008-monksmusic",
+     "quote": "Perez plays with a free rubato reminiscent of Monk’s own solo piano recordings of his compositions",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:gabriel solis"
+    }
+   ],
+   "said_as": [
+    "Perez plays two measures out of time followed by the bridge of the piece.",
+    "Perez plays with a free rubato reminiscent of Monk's own solo piano recordings of his compositions."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "Shorter plays pitches that are out of time and slightly flat before blending them back into a continuous line.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Shorter plays pitches that are out of time and slightly ﬂ at before blending them back in to a continuous line.",
+     "pages": "pp. 417–418",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c16"
+  },
+  {
+   "text": "The classic John Coltrane Quartet played rubato/out-of-time.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "chase-2019-freejazz"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "This is an early example (though not the first) of a rubato performance by the “classic” John Coltrane Quartet.",
+     "pages": "p. 10",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "Instead, it resembles jazz rubato ballad performance (for example, an introductory verse or chorus played out of time) a little more.",
+     "pages": "p. 10",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    }
+   ],
+   "said_as": [
+    "Dearly Beloved is an early example, though not the first, of a rubato performance by the classic John Coltrane Quartet.",
+    "The classic John Coltrane Quartet's free time resembled jazz rubato ballad performance, such as an introductory verse or chorus played out of time."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "The group's work included an out-of-tempo conversation between bass and bass-clarinet.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "priestley-1982-mingus"
+   ],
+   "support": [
+    {
+     "source": "priestley-1982-mingus",
+     "quote": "the out-of-tempo ‘conversation’ between bass and bass-clarinet",
+     "pages": "pp. 127–128",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:brian priestley"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "The opening duet by Evans and Chambers is tonally ambiguous and out of tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "shipton-2010-smithsonian"
+   ],
+   "support": [
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "The enigmatic opening duet—tonally ambiguous and out of tempo—played by pianist Evans and bassist Chambers",
+     "pages": "pp. 128–129",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "The reviewer calls the out of tempo passages on Solitaire grotesquely cold and exhibitionistic.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "lewis-1960-conversation"
+   ],
+   "support": [
+    {
+     "source": "lewis-1960-conversation",
+     "quote": "The out of tempo passages on Solitaire are grotesquely cold and exhibitionistic",
+     "pages": "p. 30",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:lewis-1960-conversation"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Unlike most free jazz before at least the mid-1960s, What Love spends most of its time going into and out of tempo.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "priestley-1982-mingus"
+   ],
+   "support": [
+    {
+     "source": "priestley-1982-mingus",
+     "quote": "unlike most ‘free’ jazz before at least the mid-1960s, the piece spends most of its time going into and out of tempo.",
+     "pages": "pp. 127–128",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:brian priestley"
+    }
+   ],
+   "said_as": [],
+   "id": "c21"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 16000,
+  "sources_read": 40,
+  "claims_read": 33,
+  "claims_kept": 28,
+  "dropped": {
+   "a name or number from outside the passage": 4,
+   "quote not in the passage": 1
+  },
+  "claims": 21,
+  "repeated": 2,
+  "sources_used": 21,
+  "independent": 20,
+  "failed": []
+ }
+}

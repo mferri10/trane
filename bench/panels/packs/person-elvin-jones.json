@@ -1,0 +1,3404 @@
+{
+ "version": "pack-1",
+ "record": "person:elvin-jones",
+ "tag": "person:elvin-jones",
+ "reader": "deepseek/deepseek-v4.1-flash",
+ "grouper": "deepseek/deepseek-v4.1-flash",
+ "effort": "low",
+ "built_at": "2026-12-17T16:10:44+00:00",
+ "facts": {
+  "id": "person:elvin-jones",
+  "type": "person",
+  "name": "Elvin Jones",
+  "aliases": [],
+  "mbid": "d5ac66e4-ea5d-4ebb-9e0d-bed4063208e7",
+  "span": null,
+  "records": [
+   {
+    "id": "reflections",
+    "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+    "artist": "Steve Lacy",
+    "year": 1958,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "my-favorite-things",
+    "title": "My Favorite Things",
+    "artist": "John Coltrane",
+    "year": 1960,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "artist": "John Coltrane",
+    "year": 1961,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "artist": "John Coltrane",
+    "year": 1963,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "a-love-supreme",
+    "title": "A Love Supreme",
+    "artist": "John Coltrane",
+    "year": 1964,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   },
+   {
+    "id": "meditations",
+    "title": "Meditations",
+    "artist": "John Coltrane",
+    "year": 1965,
+    "tracks": [],
+    "how": [
+     "discography"
+    ]
+   }
+  ],
+  "roles": [
+   "drums (drum set)",
+   "drums",
+   "gong",
+   "timpani"
+  ],
+  "led": [],
+  "wrote": [],
+  "writers": [],
+  "title": "Elvin Jones",
+  "artist": "",
+  "recorded": "",
+  "label": "",
+  "year": null,
+  "recorded_on": null,
+  "tracks": [
+   {
+    "slug": "reflections",
+    "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things",
+    "title": "My Favorite Things",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-the-village-vanguard",
+    "title": "Live at the Village Vanguard",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland",
+    "title": "Live at Birdland (or Crescent)",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme",
+    "title": "A Love Supreme",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations",
+    "title": "Meditations",
+    "minutes": ""
+   },
+   {
+    "slug": "reflections/four-in-one",
+    "title": "Four In One",
+    "minutes": ""
+   },
+   {
+    "slug": "reflections/reflections",
+    "title": "Reflections",
+    "minutes": ""
+   },
+   {
+    "slug": "reflections/hornin-in",
+    "title": "Hornin' In",
+    "minutes": ""
+   },
+   {
+    "slug": "reflections/bye-ya",
+    "title": "Bye-Ya",
+    "minutes": ""
+   },
+   {
+    "slug": "reflections/let-s-call-this",
+    "title": "Let's Call This",
+    "minutes": ""
+   },
+   {
+    "slug": "reflections/ask-me-now",
+    "title": "Ask Me Now",
+    "minutes": ""
+   },
+   {
+    "slug": "reflections/skippy",
+    "title": "Skippy",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things/my-favorite-things",
+    "title": "My Favorite Things",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things/everytime-we-say-goodbye",
+    "title": "Everytime We Say Goodbye",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things/summertime",
+    "title": "Summertime",
+    "minutes": ""
+   },
+   {
+    "slug": "my-favorite-things/but-not-for-me",
+    "title": "But Not for Me",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-the-village-vanguard/spiritual",
+    "title": "Spiritual",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-the-village-vanguard/softly-as-in-a-morning-sunrise",
+    "title": "Softly As In A Morning Sunrise",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-the-village-vanguard/chasin-the-trane",
+    "title": "Chasin' The Trane",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland/afro-blue",
+    "title": "Afro-Blue",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland/i-want-to-talk-about-you",
+    "title": "I Want To Talk About You",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland/the-promise",
+    "title": "The Promise",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland/alabama",
+    "title": "Alabama",
+    "minutes": ""
+   },
+   {
+    "slug": "live-at-birdland/your-lady",
+    "title": "Your Lady",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme/part-1-acknowledgement",
+    "title": "Part 1: Acknowledgement",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme/part-2-resolution",
+    "title": "Part 2: Resolution",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme/part-3-pursuance",
+    "title": "Part 3: Pursuance",
+    "minutes": ""
+   },
+   {
+    "slug": "a-love-supreme/part-4-psalm",
+    "title": "Part 4: Psalm",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations/the-father-and-the-son-and-the-holy-ghost",
+    "title": "The Father and the Son and the Holy Ghost",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations/compassion",
+    "title": "Compassion",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations/love",
+    "title": "Love",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations/consequences",
+    "title": "Consequences",
+    "minutes": ""
+   },
+   {
+    "slug": "meditations/serenity",
+    "title": "Serenity",
+    "minutes": ""
+   }
+  ],
+  "players": [
+   {
+    "name": "Steve Lacy",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "artist"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "featured": null,
+ "sources": {
+  "berliner-1994-thinking": {
+   "short": "Berliner 1994",
+   "cite": "Paul F. Berliner, *Thinking in Jazz: The Infinite Art of Improvisation*, 1994",
+   "url": "",
+   "author": "Paul F. Berliner",
+   "title": "Thinking in Jazz: The Infinite Art of Improvisation",
+   "venue": "",
+   "year": 1994,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:paul f. berliner"
+  },
+  "beta-2026-cosmic": {
+   "short": "Beta 2026",
+   "cite": "Andy Beta, *Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane*, 2026",
+   "url": "",
+   "author": "Andy Beta",
+   "title": "Cosmic Music: The Life, Art, and Transcendence of Alice Coltrane",
+   "venue": "",
+   "year": 2026,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:andy beta"
+  },
+  "blumenthal-2000-oxford": {
+   "short": "Blumenthal 2000",
+   "cite": "Bob Blumenthal, “Pianists of the 1960s and 1970s”, *The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472*, 2000",
+   "url": "",
+   "author": "Bob Blumenthal",
+   "title": "Pianists of the 1960s and 1970s",
+   "venue": "The Oxford Companion to Jazz, ed. Bill Kirchner, pp. 459-472",
+   "year": 2000,
+   "kind": "chapter",
+   "stance": "reference",
+   "family": "author:bob blumenthal"
+  },
+  "chase-2019-freejazz": {
+   "short": "Chase n.d.",
+   "cite": "Allan Chase, “Free Jazz CD Listening Notes”",
+   "url": "https://allan-chase.com/wp-content/uploads/2019/04/free-jazz-cd-listening-notes-chase.pdf",
+   "author": "Allan Chase",
+   "title": "Free Jazz CD Listening Notes",
+   "venue": "",
+   "year": null,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:allan chase"
+  },
+  "cook-2001-bluenotebook": {
+   "short": "Cook 2001",
+   "cite": "Richard Cook, *Blue Note Records: The Biography*, 2001",
+   "url": "",
+   "author": "Richard Cook",
+   "title": "Blue Note Records: The Biography",
+   "venue": "",
+   "year": 2001,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:richard cook"
+  },
+  "coss-1961-favoritethings": {
+   "short": "Coss 1961",
+   "cite": "Bill Coss, *My Favorite Things (liner notes, closing paragraph)*, *Atlantic 1361; fan transcription on Instagram (franz__stella, 1 Nov 2024)*, 1961",
+   "url": "https://www.instagram.com/p/DB1rJObAlV6/",
+   "author": "Bill Coss",
+   "title": "My Favorite Things (liner notes, closing paragraph)",
+   "venue": "Atlantic 1361; fan transcription on Instagram (franz__stella, 1 Nov 2024)",
+   "year": 1961,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:bill coss"
+  },
+  "deveaux-2009-jazz": {
+   "short": "Giddins 2009",
+   "cite": "Scott DeVeaux and Gary Giddins, *Jazz*, 2009",
+   "url": "",
+   "author": "Scott DeVeaux and Gary Giddins",
+   "title": "Jazz",
+   "venue": "",
+   "year": 2009,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:scott deveaux and gary giddins"
+  },
+  "devito-2013-reference": {
+   "short": "Wild 2013",
+   "cite": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter), *The John Coltrane Reference*, 2013",
+   "url": "",
+   "author": "Chris DeVito, Yasuhiro Fujioka, Wolf Schmaler, David Wild (ed. Lewis Porter)",
+   "title": "The John Coltrane Reference",
+   "venue": "",
+   "year": 2013,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+  },
+  "gioia-2011-history": {
+   "short": "Gioia 2011",
+   "cite": "Ted Gioia, *The History of Jazz*, 2011",
+   "url": "",
+   "author": "Ted Gioia",
+   "title": "The History of Jazz",
+   "venue": "",
+   "year": 2011,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:ted gioia"
+  },
+  "harrison-1978-modern": {
+   "short": "Harrison 1978",
+   "cite": "Max Harrison, *Modern Jazz: The Essential Records 1945–70*, 1978",
+   "url": "",
+   "author": "Max Harrison",
+   "title": "Modern Jazz: The Essential Records 1945–70",
+   "venue": "",
+   "year": 1978,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:max harrison"
+  },
+  "hentoff-1962-vanguard": {
+   "short": "Hentoff 1962",
+   "cite": "Nat Hentoff, *Live at the Village Vanguard (liner notes)*, *Impulse! A-10*, 1962",
+   "url": "https://thejazztome.info/john-coltrane-live-at-the-village-vanguard/",
+   "author": "Nat Hentoff",
+   "title": "Live at the Village Vanguard (liner notes)",
+   "venue": "Impulse! A-10",
+   "year": 1962,
+   "kind": "liner",
+   "stance": "press",
+   "family": "author:nat hentoff"
+  },
+  "jaspar-1959-elvin": {
+   "short": "Jaspar 1959",
+   "cite": "Bobby Jaspar, “Elvin Jones and Philly Joe Jones”, *The Jazz Review, Vol. 2 No. 2, February 1959, pp. 6–8*, 1959",
+   "url": "https://www.jazzstudiesonline.org/files/jso/resources/pdf/JazzReviewVolTwoNoTwoFeb59.pdf",
+   "author": "Bobby Jaspar",
+   "title": "Elvin Jones and Philly Joe Jones",
+   "venue": "The Jazz Review, Vol. 2 No. 2, February 1959, pp. 6–8",
+   "year": 1959,
+   "kind": "article",
+   "stance": "musician",
+   "family": "author:bobby jaspar"
+  },
+  "jazztimes-2025-mcbee": {
+   "short": "jazztimes-2025-mcbee",
+   "cite": "jazztimes-2025-mcbee",
+   "url": "https://jazztimes.com/features/columns/bright-moments-with-cecil-mcbee/",
+   "author": "",
+   "title": "",
+   "venue": "",
+   "year": null,
+   "kind": "",
+   "stance": "unset",
+   "family": "source:jazztimes-2025-mcbee"
+  },
+  "jazztome-2025-birdland": {
+   "short": "thejazztome.info 2025",
+   "cite": "thejazztome.info, “John Coltrane – Coltrane Live at Birdland (1964)”, *The Jazz Tome*, 2025",
+   "url": "https://thejazztome.info/john-coltrane-coltrane-live-at-birdland/",
+   "author": "thejazztome.info",
+   "title": "John Coltrane – Coltrane Live at Birdland (1964)",
+   "venue": "The Jazz Tome",
+   "year": 2025,
+   "kind": "web",
+   "stance": "reference",
+   "family": "author:thejazztome.info"
+  },
+  "jones-1966-meditations66": {
+   "short": "Jones 1966",
+   "cite": "Elvin Jones, “The Emancipation of Elvin Jones”, *Down Beat, 24 March 1966, pp. 23-24*, 1966",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/66/Downbeat-1966-03-24.pdf",
+   "author": "Elvin Jones",
+   "title": "The Emancipation of Elvin Jones",
+   "venue": "Down Beat, 24 March 1966, pp. 23-24",
+   "year": 1966,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:elvin jones"
+  },
+  "jones-2003-oralhistory": {
+   "short": "Brown 2003",
+   "cite": "Elvin Jones, interviewed by Anthony Brown, “NEA Jazz Master interview, 10–11 June 2003”, *Smithsonian Jazz Oral History Program*, 2003",
+   "url": "https://amhistory.si.edu/jazz/Jones-Elvin/Jones_Elvin_Transcript.pdf",
+   "author": "Elvin Jones, interviewed by Anthony Brown",
+   "title": "NEA Jazz Master interview, 10–11 June 2003",
+   "venue": "Smithsonian Jazz Oral History Program",
+   "year": 2003,
+   "kind": "interview",
+   "stance": "musician",
+   "family": "author:elvin jones, interviewed by anthony brown"
+  },
+  "kahn-2002-lovesupreme": {
+   "short": "Kahn 2002",
+   "cite": "Ashley Kahn, *A Love Supreme: The Story of John Coltrane's Signature Album*, 2002",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "A Love Supreme: The Story of John Coltrane's Signature Album",
+   "venue": "",
+   "year": 2002,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "kahn-2006-impulse": {
+   "short": "Kahn 2006",
+   "cite": "Ashley Kahn, *The House That Trane Built: The Story of Impulse Records*, 2006",
+   "url": "",
+   "author": "Ashley Kahn",
+   "title": "The House That Trane Built: The Story of Impulse Records",
+   "venue": "",
+   "year": 2006,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ashley kahn"
+  },
+  "levy-2022-colossus": {
+   "short": "Levy 2022",
+   "cite": "Aidan Levy, *Saxophone Colossus: The Life and Music of Sonny Rollins*, 2022",
+   "url": "",
+   "author": "Aidan Levy",
+   "title": "Saxophone Colossus: The Life and Music of Sonny Rollins",
+   "venue": "",
+   "year": 2022,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:aidan levy"
+  },
+  "litweiler-1984-freedom": {
+   "short": "Litweiler 1984",
+   "cite": "John Litweiler, *The Freedom Principle: Jazz After 1958*, 1984",
+   "url": "",
+   "author": "John Litweiler",
+   "title": "The Freedom Principle: Jazz After 1958",
+   "venue": "",
+   "year": 1984,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:john litweiler"
+  },
+  "mathieu-1963-blacksaint": {
+   "short": "Mathieu 1963",
+   "cite": "Bill Mathieu, “Charlie Mingus: Town Hall Concert / The Black Saint and the Sinner Lady”, *Down Beat, 7 November 1963*, 1963",
+   "url": "https://www.worldradiohistory.com/Archive-All-Music/DownBeat/60s/63/DB%201963-11-07.pdf",
+   "author": "Bill Mathieu",
+   "title": "Charlie Mingus: Town Hall Concert / The Black Saint and the Sinner Lady",
+   "venue": "Down Beat, 7 November 1963",
+   "year": 1963,
+   "kind": "review",
+   "stance": "press",
+   "family": "author:bill mathieu"
+  },
+  "mcknight-2023-elvin": {
+   "short": "McKnight 2023",
+   "cite": "Markiquis Jabbar McKnight, “Elvin Jones: The Evolution of Modern Jazz Drumming”, *DMA thesis, University of Illinois Urbana-Champaign*, 2023",
+   "url": "https://www.ideals.illinois.edu/items/126522/bitstreams/413623/data.pdf",
+   "author": "Markiquis Jabbar McKnight",
+   "title": "Elvin Jones: The Evolution of Modern Jazz Drumming",
+   "venue": "DMA thesis, University of Illinois Urbana-Champaign",
+   "year": 2023,
+   "kind": "article",
+   "stance": "formal",
+   "family": "author:markiquis jabbar mcknight"
+  },
+  "monson-1996-saying": {
+   "short": "Monson 1996",
+   "cite": "Ingrid Monson, *Saying Something: Jazz Improvisation and Interaction*, 1996",
+   "url": "",
+   "author": "Ingrid Monson",
+   "title": "Saying Something: Jazz Improvisation and Interaction",
+   "venue": "",
+   "year": 1996,
+   "kind": "book",
+   "stance": "interaction",
+   "family": "author:ingrid monson"
+  },
+  "mosaic-nd-hill": {
+   "short": "Cuscuna n.d.",
+   "cite": "Michael Cuscuna, “Andrew Hill (The Great Jazz Artists)”, *Mosaic Records*",
+   "url": "https://www.mosaicrecords.com/the-great-jazz-artists/andrew-hill/",
+   "author": "Michael Cuscuna",
+   "title": "Andrew Hill (The Great Jazz Artists)",
+   "venue": "Mosaic Records",
+   "year": null,
+   "kind": "web",
+   "stance": "press",
+   "family": "author:michael cuscuna"
+  },
+  "owens-1995-bebop": {
+   "short": "Owens 1995",
+   "cite": "Thomas Owens, *Bebop: The Music and Its Players*, 1995",
+   "url": "https://docdrop.org/download_annotation_doc/Owens---1995---Bebop-The-Music-and-its-Players-koi0y.pdf",
+   "author": "Thomas Owens",
+   "title": "Bebop: The Music and Its Players",
+   "venue": "",
+   "year": 1995,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:thomas owens"
+  },
+  "porter-1998-coltrane": {
+   "short": "Porter 1998",
+   "cite": "Lewis Porter, *John Coltrane: His Life and Music*, 1998",
+   "url": "",
+   "author": "Lewis Porter",
+   "title": "John Coltrane: His Life and Music",
+   "venue": "",
+   "year": 1998,
+   "kind": "book",
+   "stance": "formal",
+   "family": "author:lewis porter"
+  },
+  "ratliff-2007-coltrane": {
+   "short": "Ratliff 2007",
+   "cite": "Ben Ratliff, *Coltrane: The Story of a Sound*, 2007",
+   "url": "",
+   "author": "Ben Ratliff",
+   "title": "Coltrane: The Story of a Sound",
+   "venue": "",
+   "year": 2007,
+   "kind": "book",
+   "stance": "press",
+   "family": "author:ben ratliff"
+  },
+  "rosenthal-1992-hardbop": {
+   "short": "Rosenthal 1992",
+   "cite": "David H. Rosenthal, *Hard Bop: Jazz and Black Music 1955–1965*, 1992",
+   "url": "",
+   "author": "David H. Rosenthal",
+   "title": "Hard Bop: Jazz and Black Music 1955–1965",
+   "venue": "",
+   "year": 1992,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:david h. rosenthal"
+  },
+  "saul-2020-late61": {
+   "short": "Saul 2020",
+   "cite": "Alan Saul, “Eric Dolphy Discography: Late 1961: Mostly in Europe”, *adale.org*, 2020",
+   "url": "http://adale.org/Discographies/Late61.html",
+   "author": "Alan Saul",
+   "title": "Eric Dolphy Discography: Late 1961: Mostly in Europe",
+   "venue": "adale.org",
+   "year": 2020,
+   "kind": "web",
+   "stance": "unset",
+   "family": "author:alan saul"
+  },
+  "schwartz-1992-ayler": {
+   "short": "Schwartz 1992",
+   "cite": "Jeff Schwartz, *Albert Ayler: His Life and Music*, 1992",
+   "url": "https://www.oocities.org/jeff_l_schwartz/ayler.html",
+   "author": "Jeff Schwartz",
+   "title": "Albert Ayler: His Life and Music",
+   "venue": "",
+   "year": 1992,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:jeff schwartz"
+  },
+  "shipton-2010-smithsonian": {
+   "short": "Shipton 2010",
+   "cite": "Alyn Shipton, *Jazz: The Smithsonian Anthology*, 2010",
+   "url": "https://folkways-media.si.edu/docs/folkways/artwork/SFW40820.pdf",
+   "author": "Alyn Shipton",
+   "title": "Jazz: The Smithsonian Anthology",
+   "venue": "",
+   "year": 2010,
+   "kind": "liner",
+   "stance": "unset",
+   "family": "author:alyn shipton"
+  },
+  "simosko-1996-eric": {
+   "short": "Tepperman 1974",
+   "cite": "Vladimir Simosko and Barry Tepperman, *Eric Dolphy: A Musical Biography and Discography*, 1974",
+   "url": "",
+   "author": "Vladimir Simosko and Barry Tepperman",
+   "title": "Eric Dolphy: A Musical Biography and Discography",
+   "venue": "",
+   "year": 1974,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:vladimir simosko and barry tepperman"
+  },
+  "swenson-1999-rolling": {
+   "short": "Swenson 1999",
+   "cite": "John Swenson (ed.), *The Rolling Stone Jazz & Blues Album Guide*, 1999",
+   "url": "",
+   "author": "John Swenson (ed.)",
+   "title": "The Rolling Stone Jazz & Blues Album Guide",
+   "venue": "",
+   "year": 1999,
+   "kind": "book",
+   "stance": "reference",
+   "family": "author:john swenson"
+  },
+  "thomas-1975-chasin": {
+   "short": "Thomas 1975",
+   "cite": "J. C. Thomas, *Chasin' the Trane: The Music and Mystique of John Coltrane*, 1975",
+   "url": "",
+   "author": "J. C. Thomas",
+   "title": "Chasin' the Trane: The Music and Mystique of John Coltrane",
+   "venue": "",
+   "year": 1975,
+   "kind": "book",
+   "stance": "unset",
+   "family": "author:j. c. thomas"
+  },
+  "wilmer-1977-serious": {
+   "short": "Wilmer 1977",
+   "cite": "Valerie Wilmer, *As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977*, 1977",
+   "url": "",
+   "author": "Valerie Wilmer",
+   "title": "As Serious As Your Life: Black Music and the Free Jazz Revolution, 1957–1977",
+   "venue": "",
+   "year": 1977,
+   "kind": "book",
+   "stance": "social",
+   "family": "author:valerie wilmer"
+  }
+ },
+ "claims": [
+  {
+   "text": "Elvin Jones played with Sonny Rollins at the Village Vanguard in 1957.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "harrison-1978-modern",
+    "litweiler-1984-freedom",
+    "mcknight-2023-elvin",
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "Elvin Jones (d) New York City - November 3, 1957",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:max harrison"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "His natural arhythms were at odds with the main- stream of bop, and even such imaginative performances as he offered in Sonny Rollins’s 1957 Village Vanguard sessions ap- pear to be restrained by his wariness of clashing with the so- loist.",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "He joined Sonny Rollins’s trio and played on the 1957 album A Night at the Village Vanguard.",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:markiquis jabbar mcknight"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "recorded with Sonny Rollins on Live at the Village Vanguard in 1957",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones played drums on Sonny Rollins's A Night at the Village Vanguard in New York City on November 3, 1957.",
+    "Elvin Jones recorded with Sonny Rollins on Live at the Village Vanguard in 1957.",
+    "Jones joined Sonny Rollins's trio and played on the 1957 album A Night at the Village Vanguard.",
+    "Jones's natural arhythms were at odds with mainstream bop, and his 1957 Sonny Rollins Village Vanguard performances seemed restrained by wariness of clashing with the soloist."
+   ],
+   "id": "c1"
+  },
+  {
+   "text": "Elvin Jones was regarded as one of the most influential/dramatic drummers in jazz.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 4,
+   "sources": [
+    "gioia-2011-history",
+    "owens-1995-bebop",
+    "rosenthal-1992-hardbop",
+    "wilmer-1977-serious"
+   ],
+   "support": [
+    {
+     "source": "gioia-2011-history",
+     "quote": "But, by the close of his tenure with Coltrane, Elvin Jones had established himself as one of most inﬂ uential drummers in the history of jazz.",
+     "pages": "pp. 285–286",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "owens-1995-bebop",
+     "quote": "Of the drummers to establish international reputations during the 1950s and early 1960s, the most dramatic were Philly Joe Jones and Elvin Jones (unrelated).",
+     "pages": "pp. 205–206",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:thomas owens"
+    },
+    {
+     "source": "rosenthal-1992-hardbop",
+     "quote": "brother Elvin, famous for his volcanic eruptions behind John Coltrane",
+     "pages": "pp. 109–110",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:david h. rosenthal"
+    },
+    {
+     "source": "wilmer-1977-serious",
+     "quote": "because Elvin Jones is the Number One",
+     "pages": "pp. 61–62",
+     "speaker": "Rashied Ali",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:valerie wilmer"
+    }
+   ],
+   "said_as": [
+    "By the close of his tenure with Coltrane, Elvin Jones had established himself as one of the most influential drummers in jazz history.",
+    "Elvin Jones is famous for his volcanic eruptions behind John Coltrane.",
+    "Elvin Jones was among the most dramatic drummers to establish international reputations during the 1950s and early 1960s.",
+    "Rashied Ali thought Elvin Jones was the Number One."
+   ],
+   "id": "c2"
+  },
+  {
+   "text": "Elvin Jones and McCoy Tyner matched/balanced each other in Coltrane's band.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "deveaux-2009-jazz",
+    "ratliff-2007-coltrane",
+    "shipton-2010-smithsonian"
+   ],
+   "support": [
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "Tyner and Jones brought enough intensity and even physical stamina to provide Coltrane the energy he needed behind him.",
+     "pages": "p. 138",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:alyn shipton"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Tyner’s intensity was matched by that of drummer Elvin Jones",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "In Coltrane’s band they bal- anced each other.",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones's intensity matched McCoy Tyner's.",
+    "In Coltrane's band, Jones and Tyner balanced each other.",
+    "Tyner and Jones brought enough intensity and even physical stamina to provide Coltrane the energy he needed behind him."
+   ],
+   "id": "c3"
+  },
+  {
+   "text": "Elvin Jones did not play standard timekeeping/regular beats.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "mcknight-2023-elvin",
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "I used Elvin and many musicians complained: ‘Why do you want that drummer? He plays weird time and the accents fall in the wrong places.’",
+     "pages": "pp. 705–706",
+     "speaker": "Donald Byrd",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "Jones did not fit smoothly into the standard timekeeping role, as he took rhythmic liberties that drew uncommon attention to the drum kit.",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:markiquis jabbar mcknight"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "He wouldn’t indicate regular beats—particularly the up- beats—simply. Instead he used concatenations of cymbal and snare- drum accents.",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "he was already known for destabilizing the regular, marked rhythms of jazz.",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "A source says Jones did not fit smoothly into the standard timekeeping role and took rhythmic liberties that drew uncommon attention to the drum kit.",
+    "Donald Byrd remembers that many musicians complained about Elvin Jones, saying he played weird time and the accents fell in the wrong places.",
+    "Elvin Jones was already known for destabilizing the regular, marked rhythms of jazz.",
+    "Elvin Jones would not indicate regular beats—particularly the upbeats—simply; instead he used concatenations of cymbal and snare-drum accents."
+   ],
+   "id": "c4"
+  },
+  {
+   "text": "Elvin Jones moved to New York in the 1950s.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "mcknight-2023-elvin",
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "When Elvin Jones came to New York from Detroit in the 1950s, he experienced more than a little rejection.",
+     "pages": "pp. 705–706",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "In 1955, Jones moved to New York City. He originally went there to audition for the drummer position in Benny Goodman’s big band, but he was unsuccessful.",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:markiquis jabbar mcknight"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "He had been in New York since 1956",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones came to New York from Detroit in the 1950s and experienced more than a little rejection.",
+    "Elvin Jones had been in New York since 1956.",
+    "In 1955 Jones moved to New York City to audition unsuccessfully for the drummer position in Benny Goodman's big band."
+   ],
+   "id": "c5"
+  },
+  {
+   "text": "Elvin Jones's brothers included Hank Jones and Thad Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 3,
+   "sources": [
+    "mcknight-2023-elvin",
+    "ratliff-2007-coltrane",
+    "rosenthal-1992-hardbop"
+   ],
+   "support": [
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "Finally, in 1958, Jones recorded his first family album with older brothers Hank (piano) and Thad (trumpet), entitled Keepin’ Up with the Joneses, on the MetroJazz label.",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:markiquis jabbar mcknight"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "Jones grew up in Pontiac, Michigan, the youngest of ten kids in an extraordinary family that included the pianist Hank Jones and the trumpeter Thad Jones.",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "rosenthal-1992-hardbop",
+     "quote": "Thad Jones and Elvin Jones, who are Hank Jones's brothers and came from Pontiac, a little way out",
+     "pages": "pp. 109–110",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:david h. rosenthal"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones and Thad Jones are Hank Jones's brothers and came from Pontiac.",
+    "Elvin Jones grew up in Pontiac, Michigan, the youngest of ten kids in an extraordinary family that included pianist Hank Jones and trumpeter Thad Jones.",
+    "In 1958 Jones recorded his first family album with brothers Hank and Thad, Keepin' Up with the Joneses, on MetroJazz."
+   ],
+   "id": "c6"
+  },
+  {
+   "text": "Elvin Jones found the John Coltrane quartet an ideal context that respected individual freedom.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "jones-1966-meditations66"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "Jones found the John Coltrane quartet the ideal context.",
+     "pages": "pp. 705–706",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "jones-1966-meditations66",
+     "quote": "a man who has spent five years with a group that has made a point of respecting and encouraging indi­ vidual freedom",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones found the John Coltrane quartet the ideal context.",
+    "Elvin Jones had spent five years with a group that made a point of respecting and encouraging individual freedom."
+   ],
+   "id": "c7"
+  },
+  {
+   "text": "Elvin Jones gigged around Detroit.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "litweiler-1984-freedom",
+    "mcknight-2023-elvin"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "Born in 1927, he grew up in the Detroit area and after his late-forties army duty, he gigged around Detroit for six years before moving to New York in 1955.",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "Upon his return to Pontiac, Jones began playing at the Grand River Street Club in Detroit. He also began playing at the newly established jazz venue, the Blue Bird Inn, where he attracted an audience that included musicians such as Miles Davis.",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:markiquis jabbar mcknight"
+    }
+   ],
+   "said_as": [
+    "After returning to Pontiac, Jones played at the Grand River Street Club and the Blue Bird Inn in Detroit, attracting an audience that included Miles Davis.",
+    "Elvin Jones was born in 1927, grew up in the Detroit area, gigged around Detroit for six years after late-forties army duty, and moved to New York in 1955."
+   ],
+   "id": "c8"
+  },
+  {
+   "text": "Elvin Jones had drug-related problems, including heroin use and rehabilitation/legal consequences.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "ratliff-2007-coltrane",
+    "thomas-1975-chasin"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "He was one of the most prodigious heroin users in jazz to live through the 1950s and six- ties.",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "Jones spent three months there, from May through August 1963.",
+     "pages": "pp. 191–192",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    },
+    {
+     "source": "thomas-1975-chasin",
+     "quote": "the city where Elvin Jones's drug bust resulted in his facing a court-ordered alternative—jail or rehabilitation.",
+     "pages": "pp. 191–192",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:j. c. thomas"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones spent three months at Lexington from May through August 1963.",
+    "Elvin Jones was one of the most prodigious heroin users in jazz to live through the 1950s and sixties.",
+    "Elvin Jones's drug bust in Boston resulted in his facing a court-ordered alternative of jail or rehabilitation."
+   ],
+   "id": "c9"
+  },
+  {
+   "text": "Elvin Jones joined John Coltrane's group in 1960.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "coss-1961-favoritethings",
+    "shipton-2010-smithsonian"
+   ],
+   "support": [
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "Then in September, he added the powerful rhythmic complexity of Elvin Jones on drums.",
+     "pages": "p. 138",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    },
+    {
+     "source": "coss-1961-favoritethings",
+     "quote": "excepting the substinition of drummer Elvin Jones",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bill coss"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones was the drummer substituted in John Coltrane’s own group formed in 1960, heard on this record.",
+    "In September 1960, Coltrane added Elvin Jones on drums."
+   ],
+   "id": "c10"
+  },
+  {
+   "text": "Elvin Jones left John Coltrane's group in 1966.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "chase-2019-freejazz",
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "chase-2019-freejazz",
+     "quote": "especially when Elvin Jones left in spring 1966.",
+     "pages": "p. 10",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:allan chase"
+    },
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "In the year and a half that had passed since leaving John Coltrane’s group in January 1966, Jones had overcome depression, a failed marriage, and substance abuse issues.",
+     "pages": "pp. 207–209",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones left the group in spring 1966.",
+    "In the year and a half since leaving John Coltrane's group in January 1966, Elvin Jones had overcome depression, a failed marriage, and substance abuse issues."
+   ],
+   "id": "c11"
+  },
+  {
+   "text": "Elvin Jones was born in 1927.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "jones-2003-oralhistory",
+    "owens-1995-bebop"
+   ],
+   "support": [
+    {
+     "source": "jones-2003-oralhistory",
+     "quote": "Interviewee: Elvin Jones (September 9, 1927 - May 18, 2004)",
+     "pages": "pp. 1–2",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones, interviewed by anthony brown"
+    },
+    {
+     "source": "jones-2003-oralhistory",
+     "quote": "Elvin Jones: September 9th 1927.",
+     "pages": "pp. 1–2",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones, interviewed by anthony brown"
+    },
+    {
+     "source": "owens-1995-bebop",
+     "quote": "Elvin Jones (born in 1927)",
+     "pages": "pp. 205–206",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thomas owens"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones was born September 9, 1927 and died May 18, 2004.",
+    "Elvin Jones's birth date is September 9, 1927."
+   ],
+   "id": "c12"
+  },
+  {
+   "text": "Elvin Jones was the drummer in the John Coltrane Quintet in Europe around November–December 1961.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "saul-2020-late61",
+    "simosko-1996-eric"
+   ],
+   "support": [
+    {
+     "source": "saul-2020-late61",
+     "quote": "John Coltrane Quintet Falkonercentret, Copenhagen, Denmark, 20 November 1961 John Coltrane (ts,ss); Eric Dolphy (as,fl,bcl); McCoy Tyner (pno); Reggie Workman (bass); Elvin Jones (dr).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alan saul"
+    },
+    {
+     "source": "saul-2020-late61",
+     "quote": "John Coltrane Quintet Koncerthuset, Stockholm, Sweden, 23 November 1961 John Coltrane (ts,ss); Eric Dolphy (as,bcl,fl); McCoy Tyner (pno); Reggie Workman (bass); Elvin Jones (dr).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alan saul"
+    },
+    {
+     "source": "saul-2020-late61",
+     "quote": "John Coltrane Quintet Kulttuuritalo, Helsinki, Finland, 22 November 1961 John Coltrane (ss,ts); Eric Dolphy (as,fl); McCoy Tyner (pno); Reggie Workman (bass); Elvin Jones (dr).",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alan saul"
+    },
+    {
+     "source": "simosko-1996-eric",
+     "quote": "John Coltrane Quintet Auditorium Maximum of the Free University, Berlin, Germany, 2 December 1961 Eric Dolphy (as), John Coltrane Elvin Jones (dr).",
+     "pages": "pp. 119–120",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:vladimir simosko and barry tepperman"
+    },
+    {
+     "source": "simosko-1996-eric",
+     "quote": "John Coltrane Quintet Falkonercentret, Copenhagen, Denmark, 26 November 1961 John Coltrane (ss,ts), Eric Dolphy (as,fl,bcl), McCoy Tyner (pno), Reggie Workman (bass), Elvin Jones (dr).",
+     "pages": "pp. 119–120",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:vladimir simosko and barry tepperman"
+    },
+    {
+     "source": "simosko-1996-eric",
+     "quote": "John Coltrane Quintet Europe, ca. November-December 1961 John Coltrane (ts), Eric Dolphy (bcl), McCoy Tyner (pno), Reggie Workman (bass). Elvin Jones (dr).",
+     "pages": "pp. 119–120",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:vladimir simosko and barry tepperman"
+    },
+    {
+     "source": "simosko-1996-eric",
+     "quote": "John Coltrane Quintet Frankfurt, Germany, 27 November 1961 John Coltrane (ss), Eric Dolphy Elvin Jones (dr).",
+     "pages": "pp. 119–120",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:vladimir simosko and barry tepperman"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones played drums in the John Coltrane Quintet at Falkonercentret, Copenhagen, Denmark, on 20 November 1961.",
+    "Elvin Jones played drums in the John Coltrane Quintet at Koncerthuset, Stockholm, Sweden, on 23 November 1961.",
+    "Elvin Jones played drums in the John Coltrane Quintet at Kulttuuritalo, Helsinki, Finland, on 22 November 1961.",
+    "Elvin Jones was the drummer in the John Coltrane Quintet at Auditorium Maximum of the Free University, Berlin, Germany, on 2 December 1961.",
+    "Elvin Jones was the drummer in the John Coltrane Quintet at Falkonercentret, Copenhagen, Denmark, on 26 November 1961.",
+    "Elvin Jones was the drummer in the John Coltrane Quintet in Frankfurt, Germany, on 27 November 1961."
+   ],
+   "id": "c13"
+  },
+  {
+   "text": "Elvin Jones's house was filled with musicians who came to jam.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "mcknight-2023-elvin",
+    "wilmer-1977-serious"
+   ],
+   "support": [
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "Jones recalled that the house was filled with musicians every Monday night, and neighbors would also gather to enjoy the music",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:markiquis jabbar mcknight"
+    },
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "all the musicians from Detroit would flock out there. We would jam and have a ball. My mother made it comfortable for everybody.",
+     "pages": "pp. 10–11",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:markiquis jabbar mcknight"
+    },
+    {
+     "source": "wilmer-1977-serious",
+     "quote": "Elvin Jones has recalled how he would hear someone playing, look around and see a musician he had never seen before. ‘After a point I was almost immune from surprise.’",
+     "pages": "pp. 61–62",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:valerie wilmer"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones recalled that he would hear someone playing, look around, and see a musician he had never seen before, and said that after a point he was almost immune from surprise.",
+    "Jones recalled that his house was filled with musicians every Monday night and neighbors gathered to enjoy the music.",
+    "Jones said all the musicians from Detroit would flock to the house, they would jam, and his mother made it comfortable for everybody."
+   ],
+   "id": "c14"
+  },
+  {
+   "text": "Elvin Jones's playing challenged soloists, especially at up tempos.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "Elvin doesn’t give you all of it. He makes you rely on yourself.",
+     "pages": "pp. 705–706",
+     "speaker": "Pat LaBarbera",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "I know of few soloists in New York who can improvise freely in front of Elvin at up tempo without falling off the stand.",
+     "pages": "pp. 81–82",
+     "speaker": "Bobby Jaspar",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    },
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "At up tempos, though, whether through intention or through flaws of technique, Elvin sometimes creates a rhythmic climate that cannot be sustained (at least when he drowns out the bass in volume).",
+     "pages": "pp. 81–82",
+     "speaker": "Bobby Jaspar",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [
+    "Bobby Jaspar knew few soloists in New York who could improvise freely in front of Elvin at up tempo without falling off the stand.",
+    "Bobby Jaspar said at up tempos Elvin sometimes creates a rhythmic climate that cannot be sustained, at least when he drowns out the bass in volume.",
+    "Saxophonist Pat LaBarbera says Elvin Jones doesn’t give you all of the time and makes you rely on yourself."
+   ],
+   "id": "c15"
+  },
+  {
+   "text": "John Coltrane valued Elvin Jones's contributions.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "fact",
+   "weight": 2,
+   "sources": [
+    "blumenthal-2000-oxford",
+    "gioia-2011-history"
+   ],
+   "support": [
+    {
+     "source": "gioia-2011-history",
+     "quote": "Coltrane himself realized how important Jones was to his musical development.",
+     "pages": "pp. 285–286",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    },
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "was particularly taken with Jones’s ability to juggle rhythms and keep everything fresh.",
+     "pages": "pp. 705–706",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [
+    "Coltrane himself realized how important Jones was to his musical development.",
+    "John Coltrane was particularly taken with Elvin Jones’s ability to juggle rhythms and keep everything fresh."
+   ],
+   "id": "c16"
+  },
+  {
+   "text": "With Coltrane, Jones seemed to burst loose of all restraints and took Philly Joe Jones's dynamic style to a new level.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 2,
+   "sources": [
+    "deveaux-2009-jazz",
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Th en with Coltrane, Jones seemed to burst loose of all restraints, taking the dynamic style of Philly Joe Jones (no rela- tion) to a new level.",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "With Coltrane, such restraints vanish; on the contrary, Coltrane’s exhaustive forms inspire the freest possible inter- play from Jones.",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [
+    "With Coltrane, Jones's restraints vanished, and Coltrane's exhaustive forms inspired the freest possible interplay from Jones."
+   ],
+   "id": "c17"
+  },
+  {
+   "text": "A corrected entry in Porter 1998 described Elvin Jones returning on additional drumset for a concert.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Elvin Jones returning on additional drumset",
+     "pages": "pp. 341–342",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [],
+   "id": "c18"
+  },
+  {
+   "text": "About one week earlier, Elvin Jones had been with John Coltrane in San Francisco's Jazz Workshop.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-1966-meditations66"
+   ],
+   "support": [
+    {
+     "source": "jones-1966-meditations66",
+     "quote": "About one week earlier, Jones had been with saxophon­ ist John Coltrane in San Francisco’s Jazz Workshop.",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones"
+    }
+   ],
+   "said_as": [],
+   "id": "c19"
+  },
+  {
+   "text": "Andrew Hill worked with drummers including Elvin Jones when composing for musicians who could handle his demanding music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "mosaic-nd-hill"
+   ],
+   "support": [
+    {
+     "source": "mosaic-nd-hill",
+     "quote": "Composing for musicians who could handle his highly-demanding music meant working with such talents as saxophonists Joe Henderson, Eric Dolphy, John Gilmore and Sam Rivers, trumpeters Kenny Dorham and Freddie Hubbard, bassist Richard Davis and drummers Roy Haynes, Tony Williams, Elvin Jones and Joe Chambers.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cuscuna"
+    }
+   ],
+   "said_as": [],
+   "id": "c20"
+  },
+  {
+   "text": "Another approach was playing a different rhythm from the rest of the band.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "He quickly became known as a drummer’s drummer, a master of polyrhythms.",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "His superimpositions of waltz meters gave Coltrane’s band a rhythmic freedom—propulsive yet, in its way, as open-ended as the modal harmonies.",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "and playing a diﬀ erent rhythm from the rest of the band",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    },
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "Jones used two related approaches to polyrhythms: playing two rhythms simultaneously himself (for example, a three-beat rhythm and a four-beat rhythm)",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [
+    "Jones quickly became known as a drummer's drummer and a master of polyrhythms.",
+    "Jones used two related approaches to polyrhythms, one being playing two rhythms simultaneously himself, such as a three-beat rhythm and a four-beat rhythm.",
+    "Jones's superimpositions of waltz meters gave Coltrane's band a rhythmic freedom that was propulsive yet open-ended like the modal harmonies."
+   ],
+   "id": "c21"
+  },
+  {
+   "text": "Anthony Brown describes Elvin Jones as a jazz drummer, composer, bandleader, and humanitarian.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jones-2003-oralhistory"
+   ],
+   "support": [
+    {
+     "source": "jones-2003-oralhistory",
+     "quote": "Elvin Jones the incomparable jazz drummer, composer, bandleader, and humanitarian extraordinaire.",
+     "pages": "pp. 1–2",
+     "speaker": "Anthony Brown",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:elvin jones, interviewed by anthony brown"
+    }
+   ],
+   "said_as": [],
+   "id": "c22"
+  },
+  {
+   "text": "At one point Jones borrowed Coltrane's car.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "gioia-2011-history"
+   ],
+   "support": [
+    {
+     "source": "gioia-2011-history",
+     "quote": "At one point, the drummer bor- rowed Trane’s car",
+     "pages": "pp. 285–286",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ted gioia"
+    }
+   ],
+   "said_as": [],
+   "id": "c23"
+  },
+  {
+   "text": "At the end of a Philadelphia gig, J.J. told Jones he was not keeping time; Jones offered him the sticks and was fired.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "at the end of the gig, J. J. told Jones, “‘You’re not keeping the time,’ and I said, ‘Well, you play the drums—here are the sticks.’” After getting fired",
+     "pages": "",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c24"
+  },
+  {
+   "text": "Bobby Jaspar played with Elvin Jones in 1957 and wrote an article about him in The Jazz Review.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "Bobby Jaspar, the tenor saxophonist, played with him in 1957 and wrote an article.about him soon thereafter in The Jazz Review.",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c25"
+  },
+  {
+   "text": "Bobby Jaspar said Philly Joe seems to be the better drummer of this school.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "From that point of view, Philly Joe seems to be the better drummer of this school.",
+     "pages": "pp. 81–82",
+     "speaker": "Bobby Jaspar",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c26"
+  },
+  {
+   "text": "British critic Michael James said Elvin Jones was contemptuous of the soloist.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "blumenthal-2000-oxford"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "Michael James, a British critic, said Jones was ‘‘contemptuous’’ of the soloist.",
+     "pages": "pp. 705–706",
+     "speaker": "Michael James",
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [],
+   "id": "c27"
+  },
+  {
+   "text": "Donald Ayler played with Elvin Jones at Slug's.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "schwartz-1992-ayler"
+   ],
+   "support": [
+    {
+     "source": "schwartz-1992-ayler",
+     "quote": "Him and Elvin Jones together, man. That was a heck of a night, you know.",
+     "pages": "",
+     "speaker": "Albert Ayler",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:jeff schwartz"
+    },
+    {
+     "source": "schwartz-1992-ayler",
+     "quote": "He sat in with Elvin Jones down at Slug's, man",
+     "pages": "",
+     "speaker": "Albert Ayler",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:jeff schwartz"
+    }
+   ],
+   "said_as": [
+    "Albert Ayler said Donald Ayler and Elvin Jones played together and it was a heck of a night.",
+    "Donald Ayler sat in with Elvin Jones at Slug's."
+   ],
+   "id": "c28"
+  },
+  {
+   "text": "Donald Bailey and Pete LaRoca replaced Wilbur Ware and Elvin Jones on the same date.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "harrison-1978-modern"
+   ],
+   "support": [
+    {
+     "source": "harrison-1978-modern",
+     "quote": "Donald Bailey (bs); Pete LaRoca (d) replace Ware and Jones same date",
+     "pages": "pp. 91–92",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:max harrison"
+    }
+   ],
+   "said_as": [],
+   "id": "c29"
+  },
+  {
+   "text": "Elvin Jones always favored landing on the “one”.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "landing on the “one” that Jones always favored",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c30"
+  },
+  {
+   "text": "Elvin Jones and McCoy Tyner laid down tracks for John Coltrane.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "the tracks that Jones-Tyner laid down for him",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c31"
+  },
+  {
+   "text": "Elvin Jones embraced McBee/wanted to embrace him.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazztimes-2025-mcbee"
+   ],
+   "support": [
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "He just loved it. After that, every time he saw me, he would want to embrace me.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:jazztimes-2025-mcbee"
+    },
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "And you don’t want Elvin Jones to embrace you, ’cause he’ll break your back.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:jazztimes-2025-mcbee"
+    }
+   ],
+   "said_as": [
+    "McBee says Jones loved the tune and afterward wanted to embrace him every time he saw him.",
+    "McBee says you do not want Elvin Jones to embrace you because he will break your back."
+   ],
+   "id": "c32"
+  },
+  {
+   "text": "Elvin Jones eventually became a combination of gentleman and wild man.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "Jones eventually became a 58 coltrane combination of gentleman and wild man.",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c33"
+  },
+  {
+   "text": "Elvin Jones hung way behind the beat.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "ratliff-2007-coltrane"
+   ],
+   "support": [
+    {
+     "source": "ratliff-2007-coltrane",
+     "quote": "Jones hung way behind the beat.",
+     "pages": "pp. 81–82",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:ben ratliff"
+    }
+   ],
+   "said_as": [],
+   "id": "c34"
+  },
+  {
+   "text": "Elvin Jones is listed on drums for a December 1963 session with Bobby Hutcherson and Richard Davis.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "mosaic-nd-hill"
+   ],
+   "support": [
+    {
+     "source": "mosaic-nd-hill",
+     "quote": "Bobby Hutcherson (vibes), Richard Davis (bass), Elvin Jones (drums) – December 1963",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:michael cuscuna"
+    }
+   ],
+   "said_as": [],
+   "id": "c35"
+  },
+  {
+   "text": "Elvin Jones led groups, starting with a trio featuring Joe Farrell and Jimmy Garrison; Puttin’ It Together and The Ultimate Elvin Jones date from 1968 and highlight Jones’s mastery.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2001-bluenotebook"
+   ],
+   "support": [
+    {
+     "source": "cook-2001-bluenotebook",
+     "quote": "by the groups led by drummer Elvin Jones, starting with a trio featuring Joe Farrell and Jimmy Garrison: Puttin' It Together and The Ultimate Elvin Jones date from 1968 and highlight not only Jones's mastery",
+     "pages": "pp. 222–223",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c36"
+  },
+  {
+   "text": "Elvin Jones left the band abruptly and flew to Paris to join Duke Ellington’s band.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "beta-2026-cosmic"
+   ],
+   "support": [
+    {
+     "source": "beta-2026-cosmic",
+     "quote": "Elvin Jones split unceremoniously, flying all the way back to Paris to join Duke Ellington’s band.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:andy beta"
+    }
+   ],
+   "said_as": [],
+   "id": "c37"
+  },
+  {
+   "text": "Elvin Jones left the band during the Jazz Workshop gig after playing only the first few days.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "devito-2013-reference"
+   ],
+   "support": [
+    {
+     "source": "devito-2013-reference",
+     "quote": "Elvin Jones left the band shortly after the gig started",
+     "pages": "pp. 341–342",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "Elvin Jones was still in the band; he left a few days later, during the Jazz Workshop gig.",
+     "pages": "pp. 341–342",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    },
+    {
+     "source": "devito-2013-reference",
+     "quote": "Elvin Jones, drums (fi rst few days only)",
+     "pages": "pp. 341–342",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:chris devito, yasuhiro fujioka, wolf schmaler, david wild"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones left the band shortly after the gig started.",
+    "Elvin Jones played drums for only the first few days of the engagement.",
+    "Elvin Jones was still in the band and left a few days later during the Jazz Workshop gig."
+   ],
+   "id": "c38"
+  },
+  {
+   "text": "Elvin Jones performed an accompaniment on “Softly, as in a Morning Sunrise” with variants.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "berliner-1994-thinking"
+   ],
+   "support": [
+    {
+     "source": "berliner-1994-thinking",
+     "quote": "Elvin Jones variants Elvin Jones accompaniment, “Softly, as in a Morning Sunrise”",
+     "pages": "pp. 760–768",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:paul f. berliner"
+    }
+   ],
+   "said_as": [],
+   "id": "c39"
+  },
+  {
+   "text": "Elvin Jones played a free-blowing gig.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-1966-meditations66"
+   ],
+   "support": [
+    {
+     "source": "jones-1966-meditations66",
+     "quote": "A huge smile lit his face as he played a free-blowing gig",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones"
+    }
+   ],
+   "said_as": [],
+   "id": "c40"
+  },
+  {
+   "text": "Elvin Jones played drums on John Coltrane's Impulse session/Coltrane Live at Birdland.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazztome-2025-birdland"
+   ],
+   "support": [
+    {
+     "source": "jazztome-2025-birdland",
+     "quote": "Soprano & Tenor Sax John Coltrane Bass Jimmy Garrison Drums Elvin Jones Piano McCoy Tyner",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thejazztome.info"
+    },
+    {
+     "source": "jazztome-2025-birdland",
+     "quote": "teams up with an accomplished crew of jazzmen including McCoy Tyner, Jimmy Garrison and Elvin Jones on this hard-swingin midstream session from Impulse.",
+     "pages": "",
+     "speaker": "Cashbox",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:thejazztome.info"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones played drums on John Coltrane's Coltrane Live at Birdland, recorded October 8 and November 18, 1963.",
+    "Elvin Jones was among the crew of jazzmen on John Coltrane's hard-swinging midstream Impulse session."
+   ],
+   "id": "c41"
+  },
+  {
+   "text": "Elvin Jones played drums on a date with McCoy Tyner.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "hentoff-1962-vanguard"
+   ],
+   "support": [
+    {
+     "source": "hentoff-1962-vanguard",
+     "quote": "Helping him on the date are Eric Dolphy on bass clarinet, and McCoy Tyner, Reggie Workman and Elvin Jones.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    },
+    {
+     "source": "hentoff-1962-vanguard",
+     "quote": "Drums Elvin Jones Piano McCoy Tyner",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:nat hentoff"
+    }
+   ],
+   "said_as": [
+    "A Billboard review says Elvin Jones helped on the date, along with Eric Dolphy, McCoy Tyner, and Reggie Workman.",
+    "Elvin Jones played drums on the date, with McCoy Tyner on piano."
+   ],
+   "id": "c42"
+  },
+  {
+   "text": "Elvin Jones played drums with Reggie Workman on a television broadcast of My Favorite Things.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "simosko-1996-eric"
+   ],
+   "support": [
+    {
+     "source": "simosko-1996-eric",
+     "quote": "Reggie Workman (bass), Elvin Jones (dr). My Favorite Things (fl) television broadcast",
+     "pages": "pp. 119–120",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:vladimir simosko and barry tepperman"
+    }
+   ],
+   "said_as": [],
+   "id": "c43"
+  },
+  {
+   "text": "Elvin Jones played with Coltrane at St. Gregory’s Rectory in Brooklyn on April 24 at 3:00 and 7:00 p.m.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "porter-1998-coltrane"
+   ],
+   "support": [
+    {
+     "source": "porter-1998-coltrane",
+     "quote": "Elvin Jones plays with Coltrane.",
+     "pages": "pp. 410–411",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:lewis porter"
+    }
+   ],
+   "said_as": [],
+   "id": "c44"
+  },
+  {
+   "text": "Elvin Jones played with tenor saxophonist Nathan Davis, pianist Marc Hemmler, and bassist Michel Gaudry.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-1966-meditations66"
+   ],
+   "support": [
+    {
+     "source": "jones-1966-meditations66",
+     "quote": "wilh tenor saxo­ phonist Nathan Davis, pianist Marc Hemmler, and bassist Michel Gaudry",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones"
+    }
+   ],
+   "said_as": [],
+   "id": "c45"
+  },
+  {
+   "text": "Elvin Jones plays throughout the record.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "coss-1961-favoritethings"
+   ],
+   "support": [
+    {
+     "source": "coss-1961-favoritethings",
+     "quote": "and Elvin Jones throughout.",
+     "pages": "",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bill coss"
+    }
+   ],
+   "said_as": [],
+   "id": "c46"
+  },
+  {
+   "text": "Elvin Jones recorded Heavy Sounds.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2006-impulse"
+   ],
+   "support": [
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "It was one of those things Bob Thiele was doing at the RCA studio on 22nd Street, and Larry Coryell was supposed to be there, but didn't show up",
+     "pages": "pp. 207–209",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    },
+    {
+     "source": "kahn-2006-impulse",
+     "quote": "Elvin Jones and Richard Davis / Heavy Sounds / Impulse AS-9160 DATE RECORDED: June 19 and 20, 1967 DATE RELEASED: May 1968 PRODUCER: Bob Thiele",
+     "pages": "pp. 207–209",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones explained that Larry Coryell was supposed to be at the Heavy Sounds date but didn't show up.",
+    "Elvin Jones recorded Heavy Sounds with Richard Davis for Impulse, recorded June 19 and 20, 1967, released May 1968, produced by Bob Thiele."
+   ],
+   "id": "c47"
+  },
+  {
+   "text": "Elvin Jones said his first trip to Europe was in 1957.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "kahn-2002-lovesupreme"
+   ],
+   "support": [
+    {
+     "source": "kahn-2002-lovesupreme",
+     "quote": "In my first trip to Europe in 1957",
+     "pages": "pp. 292–293",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ashley kahn"
+    }
+   ],
+   "said_as": [],
+   "id": "c48"
+  },
+  {
+   "text": "Elvin Jones was a twin.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-2003-oralhistory"
+   ],
+   "support": [
+    {
+     "source": "jones-2003-oralhistory",
+     "quote": "my twin brother, we both had whooping cough, and he didn’t survive longer than 6 months.",
+     "pages": "pp. 1–2",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones, interviewed by anthony brown"
+    },
+    {
+     "source": "jones-2003-oralhistory",
+     "quote": "I was born in Pontiac, Michigan in 1927; as one half of a twin, I was a twin!",
+     "pages": "pp. 1–2",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones, interviewed by anthony brown"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones and his twin brother both had whooping cough, and his twin brother did not survive longer than 6 months.",
+    "Elvin Jones was born in Pontiac, Michigan in 1927 and was a twin."
+   ],
+   "id": "c49"
+  },
+  {
+   "text": "Elvin Jones was on drums in Boston in 1965.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "shipton-2010-smithsonian"
+   ],
+   "support": [
+    {
+     "source": "shipton-2010-smithsonian",
+     "quote": "Elvin Jones, drums. Boston, 1965.",
+     "pages": "p. 138",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:alyn shipton"
+    }
+   ],
+   "said_as": [],
+   "id": "c50"
+  },
+  {
+   "text": "Elvin Jones was the drummer at the Blue Note club in Paris.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-1966-meditations66"
+   ],
+   "support": [
+    {
+     "source": "jones-1966-meditations66",
+     "quote": "The drummer was Elvin Jones.",
+     "pages": "pp. 20–21",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:elvin jones"
+    }
+   ],
+   "said_as": [],
+   "id": "c51"
+  },
+  {
+   "text": "Elvin Jones was the drummer in the John Coltrane Quintet in the United States around autumn–winter 1961–1962.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "simosko-1996-eric"
+   ],
+   "support": [
+    {
+     "source": "simosko-1996-eric",
+     "quote": "John Coltrane Quintet United States, ca. autumn-winter, 1961-1962 John Coltrane (ss,ts), Eric Dolphy (as,bcl,fl), McCoy Tyner (pno), Reggie Workman or Jimmy Garrison (bass), Elvin Jones (dr).",
+     "pages": "pp. 119–120",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:vladimir simosko and barry tepperman"
+    }
+   ],
+   "said_as": [],
+   "id": "c52"
+  },
+  {
+   "text": "Elvin Jones's father was Henry Jones Senior and his mother was Olivia.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-2003-oralhistory"
+   ],
+   "support": [
+    {
+     "source": "jones-2003-oralhistory",
+     "quote": "my father’s name was uh, Henry, Henry Jones Senior. And my mother’s name was Olivia.",
+     "pages": "pp. 1–2",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones, interviewed by anthony brown"
+    }
+   ],
+   "said_as": [],
+   "id": "c53"
+  },
+  {
+   "text": "Elvin Jones's full name is Elvin Ray Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "other",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-2003-oralhistory"
+   ],
+   "support": [
+    {
+     "source": "jones-2003-oralhistory",
+     "quote": "My name is Elvin Ray Jones.",
+     "pages": "pp. 1–2",
+     "speaker": "Elvin Jones",
+     "lift": true,
+     "kind": "fact",
+     "family": "author:elvin jones, interviewed by anthony brown"
+    }
+   ],
+   "said_as": [],
+   "id": "c54"
+  },
+  {
+   "text": "Elvin Jones's parents were originally from Vicksburg, Mississippi.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jones-2003-oralhistory"
+   ],
+   "support": [
+    {
+     "source": "jones-2003-oralhistory",
+     "quote": "Vicksburg, they’re originally from Vicksburg Mississippi.",
+     "pages": "pp. 1–2",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "fact",
+     "family": "author:elvin jones, interviewed by anthony brown"
+    }
+   ],
+   "said_as": [],
+   "id": "c55"
+  },
+  {
+   "text": "Elvin Jones's playing is guided by what the music asks for.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "blumenthal-2000-oxford"
+   ],
+   "support": [
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "Certainly whatever he plays is ‘‘on the tune’’ and guided by time and pulsation.",
+     "pages": "pp. 705–706",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:bob blumenthal"
+    },
+    {
+     "source": "blumenthal-2000-oxford",
+     "quote": "He plays what he feels and what, in his view, the music asks for",
+     "pages": "pp. 705–706",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:bob blumenthal"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones plays what he feels and what he thinks the music asks for.",
+    "Whatever Elvin Jones plays is “on the tune” and guided by time and pulsation."
+   ],
+   "id": "c56"
+  },
+  {
+   "text": "Elvin Jones, McCoy Tyner, and Steve Davis play different but interlocking two-bar rhythmic patterns.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "monson-1996-saying"
+   ],
+   "support": [
+    {
+     "source": "monson-1996-saying",
+     "quote": "Note that Elvin Jones, McCoy Tyner, and Steve Davis all play different but interlocking two-bar rhythmic patterns.",
+     "pages": "pp. 124–125",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [],
+   "id": "c57"
+  },
+  {
+   "text": "Elvin Jones’s group expanded to various sizes for strong studio dates in 1970-2, with saxophonists such as George Coleman and Frank Foster taking a role.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2001-bluenotebook"
+   ],
+   "support": [
+    {
+     "source": "cook-2001-bluenotebook",
+     "quote": "Some strong studio dates followed in 1970-2, with the group expanding to various sizes, and saxophonists such as George Coleman and Frank Foster taking a role",
+     "pages": "pp. 222–223",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c58"
+  },
+  {
+   "text": "Gumina had to strain to hear the bass player because of Elvin Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "mathieu-1963-blacksaint"
+   ],
+   "support": [
+    {
+     "source": "mathieu-1963-blacksaint",
+     "quote": "I had to strain to hear him because of Elvin Jones",
+     "pages": "p. 35",
+     "speaker": "Tommy Gumina",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bill mathieu"
+    }
+   ],
+   "said_as": [],
+   "id": "c59"
+  },
+  {
+   "text": "Gumina says Elvin Jones was in the background twirling, or rather up front, and that Coltrane was playing an accompaniment to Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "mathieu-1963-blacksaint"
+   ],
+   "support": [
+    {
+     "source": "mathieu-1963-blacksaint",
+     "quote": "Elvin Jones in the background, twirling; or rather up front, I would say. Coltrane was playing an accompaniment to Elvin Jones; that’s what it amounts to.",
+     "pages": "p. 35",
+     "speaker": "Tommy Gumina",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bill mathieu"
+    }
+   ],
+   "said_as": [],
+   "id": "c60"
+  },
+  {
+   "text": "In the 1950s Elvin Jones worked in New York with Davis, Mingus, Rollins, and J. J. Johnson, but did not earn recognition as an innovator in his own right.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "In the 1950s, he worked with key musicians in New York, includ- ing Davis, Mingus, Rollins, and J. J. Johnson, without earning recognition as an innovator in his own right.",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c61"
+  },
+  {
+   "text": "In the second take of 'Africa,' Jones's opening solo passages bore no relation to the song's tempos and meters; in the third, his solo moved away from the song's rhythms and built a forest of sound around a repeated two-note motive.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "The three takes of “Africa” feature central drum solos. In the second take his opening solo passages bear no relation at all to the song’s tempos and meters; in the third take his solo moves away from the song’s rhythms as he constructs a forest of sound around a repeated two-note motive.",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [],
+   "id": "c62"
+  },
+  {
+   "text": "Javon Jackson and Elvin Jones worked together.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "swenson-1999-rolling"
+   ],
+   "support": [
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "Jackson is backed by pianist James Williams, bassist Christian McBride and drummer Elvin Jones onMe& Mr. Jones",
+     "pages": "pp. 365–366",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john swenson"
+    },
+    {
+     "source": "swenson-1999-rolling",
+     "quote": "also put in serious time in the bands ofBetty Carter, Elvin Jones and Freddie Hubbard before starting to record on his own in 1992.",
+     "pages": "pp. 365–366",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:john swenson"
+    }
+   ],
+   "said_as": [
+    "Elvin Jones played drums on Javon Jackson's Me & Mr. Jones, with pianist James Williams and bassist Christian McBride.",
+    "Javon Jackson put in serious time in the bands of Betty Carter, Elvin Jones and Freddie Hubbard before starting to record on his own in 1992."
+   ],
+   "id": "c63"
+  },
+  {
+   "text": "Jones and Coltrane developed a mutual volatility that led them into long improvisational duels.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "deveaux-2009-jazz"
+   ],
+   "support": [
+    {
+     "source": "deveaux-2009-jazz",
+     "quote": "He and Coltrane developed a mutual volatility that led them to long impro- visational duels",
+     "pages": "pp. 409–410",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:scott deveaux and gary giddins"
+    }
+   ],
+   "said_as": [],
+   "id": "c64"
+  },
+  {
+   "text": "Jones concentrated on exploration instead.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "and instead, Jones concentrates on exploration",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [],
+   "id": "c65"
+  },
+  {
+   "text": "Jones could respond quickly to Coltrane and Tyner within rich textures, maintain three simultaneous rhythms, or rise to cataclysmic heights behind Tyner's block chord vamping.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "Within his rich textures Jones can nonetheless respond quickly to Coltrane and Tyner, as in “Underground Rail- road”; he might also maintain three separate, simultaneous rhythms (the third version of “Impressions” is an example) or rise to cataclysmic heights behind Tyner’s block chord",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    },
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "Possibly no other drummer in jazz combined such vast resources with such quick responses; with these 1961 performances, with his great dexterity and instantaneous command of multirhythms, jazz percussion interplay reached its outer limits.",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [
+    "The author says possibly no other jazz drummer combined such vast resources with such quick responses, and that Jones's 1961 dexterity and command of multirhythms brought jazz percussion interplay to its outer limits."
+   ],
+   "id": "c66"
+  },
+  {
+   "text": "Jones is very interested in African music.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "culture",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jaspar-1959-elvin"
+   ],
+   "support": [
+    {
+     "source": "jaspar-1959-elvin",
+     "quote": "He is very interested in African music.",
+     "pages": "p. 8",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:bobby jaspar"
+    }
+   ],
+   "said_as": [],
+   "id": "c67"
+  },
+  {
+   "text": "Jones joined Charles Mingus's quintet, later joined Bud Powell's trio with Mingus, and remained in that trio with Tommy Potter for more than a year after Mingus left.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "mcknight-2023-elvin"
+   ],
+   "support": [
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "Thereafter, he joined Charles Mingus’s quintet, the members of which played as backup musicians on Miles Davis’s Blue Moods album. Jones and Mingus later joined the trio of bebop pianist Bud Powell. Mingus eventually left the trio, but Jones and bassist Tommy Potter remained in the trio for more than a year.",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:markiquis jabbar mcknight"
+    }
+   ],
+   "said_as": [],
+   "id": "c68"
+  },
+  {
+   "text": "Jones returned home from the military and bought his first drum set in 1949.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "mcknight-2023-elvin"
+   ],
+   "support": [
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "Jones returned home from the military and bought his first drum set in 1949.",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": true,
+     "kind": "fact",
+     "family": "author:markiquis jabbar mcknight"
+    }
+   ],
+   "said_as": [],
+   "id": "c69"
+  },
+  {
+   "text": "Jones was a large man and a powerful drummer, but La Roca's drum set survived his playing.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "Jones was a large man, and a powerhouse behind the drums, but La Roca’s drum set survived the Elvin treatment.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [],
+   "id": "c70"
+  },
+  {
+   "text": "Jones was up to the challenge of the pianoless trio format, unlike some drummers who might have been intimidated.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "levy-2022-colossus"
+   ],
+   "support": [
+    {
+     "source": "levy-2022-colossus",
+     "quote": "Unlike some drummers who might have been intimidated by the pianoless trio format, Jones was up to the challenge.",
+     "pages": "",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    },
+    {
+     "source": "levy-2022-colossus",
+     "quote": "The bass player is there. You got the root to the chords, so you don’t have to worry about that",
+     "pages": "",
+     "speaker": "Elvin Jones",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:aidan levy"
+    }
+   ],
+   "said_as": [
+    "Jones said the bass player supplies the root to the chords, so a pianoless trio does not have to worry about that."
+   ],
+   "id": "c71"
+  },
+  {
+   "text": "McBee played with Elvin Jones off and on for some time and made one record with him and John Hicks called Power Trio.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "jazztimes-2025-mcbee"
+   ],
+   "support": [
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "I played with him off and on for some time, and I ended up doing one record with him and John Hicks called Power Trio",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": true,
+     "kind": "fact",
+     "family": "source:jazztimes-2025-mcbee"
+    }
+   ],
+   "said_as": [],
+   "id": "c72"
+  },
+  {
+   "text": "McBee says Jimmy Garrison was right on the beat, which is what Elvin Jones needed.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazztimes-2025-mcbee"
+   ],
+   "support": [
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "He was right on it, which is what Elvin Jones needed.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:jazztimes-2025-mcbee"
+    }
+   ],
+   "said_as": [],
+   "id": "c73"
+  },
+  {
+   "text": "McBee says it was a grand experience with Elvin Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazztimes-2025-mcbee"
+   ],
+   "support": [
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "It was a grand experience with Elvin Jones.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": true,
+     "kind": "judgement",
+     "family": "source:jazztimes-2025-mcbee"
+    }
+   ],
+   "said_as": [],
+   "id": "c74"
+  },
+  {
+   "text": "McBee says that when he played with Elvin Jones, Jones loved that McBee respectfully put the note right on the button and let him let the cat out of the bag.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "jazztimes-2025-mcbee"
+   ],
+   "support": [
+    {
+     "source": "jazztimes-2025-mcbee",
+     "quote": "when I played with Elvin Jones, he just loved the fact that I was respectful enough to just put that note right on the button and I would let him let the cat out of the bag.",
+     "pages": "",
+     "speaker": "McBee",
+     "lift": false,
+     "kind": "judgement",
+     "family": "source:jazztimes-2025-mcbee"
+    }
+   ],
+   "said_as": [],
+   "id": "c75"
+  },
+  {
+   "text": "New York City proved to be a ripe environment for the growth of Jones's career.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "history",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "mcknight-2023-elvin"
+   ],
+   "support": [
+    {
+     "source": "mcknight-2023-elvin",
+     "quote": "New York City ultimately proved to be a ripe environment for the growth of Jones’s career.",
+     "pages": "pp. 10–11",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:markiquis jabbar mcknight"
+    }
+   ],
+   "said_as": [],
+   "id": "c76"
+  },
+  {
+   "text": "The Mosaic edition of Elvin Jones’s complete Blue Note sessions, released in 2000, established that this was a powerhouse band, with Dave Liebman and Steve Grossman atop the Gene Perla-Jones rhythm section.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2001-bluenotebook"
+   ],
+   "support": [
+    {
+     "source": "cook-2001-bluenotebook",
+     "quote": "the Mosaic edition of Jones's complete Blue Note sessions, released in 2000, established what a powerhouse band this was, with mesmerising work from the young saxophonists Dave Liebman and Steve Grossman atop the Gene Perla-Jones rhythm section.",
+     "pages": "pp. 222–223",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c77"
+  },
+  {
+   "text": "The author calls Elvin Jones's ride cymbal rhythm particularly infectious because of its timbre and accentuation.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "monson-1996-saying"
+   ],
+   "support": [
+    {
+     "source": "monson-1996-saying",
+     "quote": "Elvin Jones's ride cymbal rhythm is particularly in- fectious given the timbre and accentuation with which he plays it — something not visible on the transcription itself",
+     "pages": "pp. 124–125",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [],
+   "id": "c78"
+  },
+  {
+   "text": "The author says the only advance possible after Jones would be for the drummer to abandon timekeeping altogether.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "reception",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "The only advance possible after Jones would be for the drummer to abandon timekeeping altogether—as Sunny Murray would indeed do in the next two years.",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [],
+   "id": "c79"
+  },
+  {
+   "text": "The transcription limits the drum part to Elvin Jones's principal time-keeping rhythm on ride cymbal and occasional snare and bass drum interjections.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "fact",
+   "weight": 1,
+   "sources": [
+    "monson-1996-saying"
+   ],
+   "support": [
+    {
+     "source": "monson-1996-saying",
+     "quote": "time-keeping rhythm articulated by Elvin Jones on the ride cymbal and occasional interjections on the snare and bass drum",
+     "pages": "pp. 124–125",
+     "speaker": null,
+     "lift": false,
+     "kind": "fact",
+     "family": "author:ingrid monson"
+    }
+   ],
+   "said_as": [],
+   "id": "c80"
+  },
+  {
+   "text": "The triumphant coda for Elvin Jones’s group was the three sets recorded at the Lighthouse Club on California’s Hermosa Beach in September 1972.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "session",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "cook-2001-bluenotebook"
+   ],
+   "support": [
+    {
+     "source": "cook-2001-bluenotebook",
+     "quote": "the triumphant coda was the three sets recorded at the famous Lighthouse Club on California's Hermosa Beach in September 1972.",
+     "pages": "pp. 222–223",
+     "speaker": null,
+     "lift": true,
+     "kind": "judgement",
+     "family": "author:richard cook"
+    }
+   ],
+   "said_as": [],
+   "id": "c81"
+  },
+  {
+   "text": "Tommy Gumina thought the drums sounded like Elvin Jones.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "mathieu-1963-blacksaint"
+   ],
+   "support": [
+    {
+     "source": "mathieu-1963-blacksaint",
+     "quote": "although the drums sound like Elvin Jones",
+     "pages": "p. 35",
+     "speaker": "Tommy Gumina",
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:bill mathieu"
+    }
+   ],
+   "said_as": [],
+   "id": "c82"
+  },
+  {
+   "text": "Unlike Roach and Philly Joe Jones, Elvin Jones did not need a precise cymbal line.",
+   "about": "record",
+   "track": null,
+   "moment": null,
+   "topic": "sound",
+   "kind": "judgement",
+   "weight": 1,
+   "sources": [
+    "litweiler-1984-freedom"
+   ],
+   "support": [
+    {
+     "source": "litweiler-1984-freedom",
+     "quote": "Unlike his direct stylistic predecessors such as Roach or Philly Joe Jones, Elvin Jones finds no need to make his cymbal line precise",
+     "pages": "pp. 99–100",
+     "speaker": null,
+     "lift": false,
+     "kind": "judgement",
+     "family": "author:john litweiler"
+    }
+   ],
+   "said_as": [],
+   "id": "c83"
+  }
+ ],
+ "stats": {
+  "passages": 40,
+  "passage_words": 15926,
+  "sources_read": 40,
+  "claims_read": 191,
+  "claims_kept": 133,
+  "dropped": {
+   "a name or number from outside the passage": 49,
+   "quote not in the passage": 9
+  },
+  "claims": 83,
+  "repeated": 17,
+  "sources_used": 35,
+  "independent": 34,
+  "failed": []
+ }
+}
