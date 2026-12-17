@@ -10,6 +10,7 @@ import trane.check as check
 import trane.content as content
 import trane.covers as covers
 import trane.evidence.core as evidence
+import trane.jellyfin as jellyfin
 import trane.server as server
 import trane.sources as sources
 import trane.ask.agent as ask_agent
@@ -73,6 +74,11 @@ def library(tmp_path, monkeypatch):
     monkeypatch.setenv("TRANE_AUTH", "0")
     monkeypatch.setenv("TRANE_USERS", str(tmp_path / "data" / "users.sqlite"))
     monkeypatch.delenv("TRANE_SHELF", raising=False)
+    # Jellyfin and the home link (trane-a95): no key, no token, no home .env; the home store in tmp.
+    for name in ("TRANE_JELLYFIN_URL", "TRANE_JELLYFIN_KEY", "TRANE_JELLYFIN_ROOT", "TRANE_HOME_TOKEN", "TRANE_HOME_URL", "TRANE_SOURCE"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(jellyfin, "_dotenv_cache", {})
+    monkeypatch.setenv("TRANE_HOME_DB", str(tmp_path / "data" / "home.sqlite"))
     root = tmp_path / "content"
     (root / "albums").mkdir(parents=True)
     (root / "albums" / "alpha.yaml").write_text(ALPHA)

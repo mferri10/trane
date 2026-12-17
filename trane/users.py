@@ -8,6 +8,7 @@ chat: `add` and `invite` print a one-time link, and the user sets the password o
     uv run python -m trane.users invite <name>    # a fresh link: the new password ends every session
     uv run python -m trane.users list
     uv run python -m trane.users rm <name>
+    uv run python -m trane.users jellyfin <name> [<jellyfin user> | -]   # plays count in Jellyfin (trane-a95)
 
 The login is on unless `TRANE_AUTH=0`. The home service on the tailnet runs with it off.
 """
@@ -63,6 +64,23 @@ CREATE TABLE IF NOT EXISTS marks (
     id TEXT NOT NULL,
     date TEXT NOT NULL,
     PRIMARY KEY (user, kind, id)
+);
+CREATE TABLE IF NOT EXISTS jellyfin_users (
+    user TEXT PRIMARY KEY,
+    jellyfin TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS plays_out (
+    id INTEGER PRIMARY KEY,
+    user TEXT NOT NULL,
+    jellyfin TEXT NOT NULL,
+    event TEXT NOT NULL,
+    path TEXT,
+    item TEXT,
+    position REAL NOT NULL,
+    duration REAL,
+    at REAL NOT NULL,
+    tries INTEGER NOT NULL DEFAULT 0,
+    error TEXT
 );
 """
 
@@ -155,6 +173,7 @@ def accept(token: str, password: str) -> str:
 def remove(name: str) -> bool:
     with _lock, _db() as conn:
         conn.execute("DELETE FROM marks WHERE user = ?", (name,))
+        conn.execute("DELETE FROM jellyfin_users WHERE user = ?", (name,))
         return conn.execute("DELETE FROM users WHERE name = ?", (name,)).rowcount > 0
 
 
@@ -282,6 +301,64 @@ def clear_mark(user: str, kind: str, id_: str) -> bool:
         return conn.execute("DELETE FROM marks WHERE user = ? AND kind = ? AND id = ?", (user, kind, id_)).rowcount > 0
 
 
+# Jellyfin (trane-a95) ---------------------------------------------------------------------------------------------
+# A trane user mapped to a Jellyfin user reports the plays of full tracks. The events wait in `plays_out` until the
+# home process accepts them (`trane/homelink.py`), so they survive a home outage.
+
+EVENTS = ("start", "stop")
+
+
+def jellyfin_user(user: str | None) -> str | None:
+    """The Jellyfin user (a name or an id) of a trane user, or None."""
+    if not user:
+        return None
+    with _db() as conn:
+        row = conn.execute("SELECT jellyfin FROM jellyfin_users WHERE user = ?", (user,)).fetchone()
+    return row[0] if row else None
+
+
+def set_jellyfin_user(user: str, jellyfin: str | None) -> None:
+    with _lock, _db() as conn:
+        if jellyfin:
+            conn.execute("INSERT OR REPLACE INTO jellyfin_users VALUES (?, ?)", (user, jellyfin))
+        else:
+            conn.execute("DELETE FROM jellyfin_users WHERE user = ?", (user,))
+
+
+def queue_play(user: str, jellyfin: str, event: str, position: float, duration: float | None,
+               path: str | None = None, item: str | None = None, at: float | None = None) -> int:
+    if event not in EVENTS:
+        raise ValueError(f"no event {event}")
+    if not path and not item:
+        raise ValueError("a play needs a path or an item")
+    with _lock, _db() as conn:
+        return conn.execute(
+            "INSERT INTO plays_out (user, jellyfin, event, path, item, position, duration, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (user, jellyfin, event, path, item, position, duration, at or time.time()),
+        ).lastrowid
+
+
+def pending_plays(limit: int = 200) -> list[dict]:
+    with _db() as conn:
+        conn.row_factory = sqlite3.Row
+        return [dict(r) for r in conn.execute("SELECT * FROM plays_out ORDER BY id LIMIT ?", (limit,))]
+
+
+def drop_plays(ids: list[int]) -> None:
+    if not ids:
+        return
+    with _lock, _db() as conn:
+        conn.execute(f"DELETE FROM plays_out WHERE id IN ({', '.join('?' for _ in ids)})", ids)
+
+
+def play_failed(ids: list[int], error: str) -> None:
+    if not ids:
+        return
+    with _lock, _db() as conn:
+        conn.execute(f"UPDATE plays_out SET tries = tries + 1, error = ? WHERE id IN ({', '.join('?' for _ in ids)})",
+                     [error[:500], *ids])
+
+
 # CLI --------------------------------------------------------------------------------------------------------------
 
 def _link(token: str) -> str:
@@ -295,12 +372,19 @@ def main(argv=None) -> None:
     for cmd in ("add", "invite", "rm"):
         sub.add_parser(cmd).add_argument("name")
     sub.add_parser("list")
+    jf = sub.add_parser("jellyfin", help="map a user to a Jellyfin user, so the plays count there")
+    jf.add_argument("name")
+    jf.add_argument("jellyfin", nargs="?", help="the Jellyfin user name or id; leave out to show, '-' to remove")
     args = ap.parse_args(argv)
     try:
         if args.cmd == "add":
             print(f"{args.name} added. Open within {INVITE_HOURS} h, once, to set the password:\n{_link(add(args.name))}")
         elif args.cmd == "invite":
             print(f"Open within {INVITE_HOURS} h, once, to set a new password:\n{_link(invite(args.name))}")
+        elif args.cmd == "jellyfin":
+            if args.jellyfin:
+                set_jellyfin_user(args.name, None if args.jellyfin == "-" else args.jellyfin)
+            print(f"{args.name} -> {jellyfin_user(args.name) or 'no Jellyfin user'}")
         elif args.cmd == "rm":
             print("removed" if remove(args.name) else f"no user {args.name}")
             sys.exit(0)

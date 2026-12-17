@@ -1,4 +1,5 @@
-"""Tiny Starlette app: the content bundle, the live API (audio, covers, analysis, evidence, listened marks, edits, Ask), the app.
+"""Tiny Starlette app: the content bundle, the live API (audio, covers, analysis, evidence, listened marks, edits, Ask,
+play reports and the Jellyfin library through home), the app.
 
 Every route sits behind the login (`trane/login.py`) unless `TRANE_AUTH=0`.
 
@@ -24,7 +25,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from starlette.routing import Route
 
-from trane import build, content, covers, login, users
+from trane import build, content, covers, homelink, login, users
 from trane.v2 import build as v2_build
 from trane.ask import agent as ask_agent, index as ask_index
 from trane.analyze import OUT as ANALYSIS
@@ -208,6 +209,108 @@ def cover(request):
     return Response(data, media_type=kind, headers={"Cache-Control": "max-age=86400"})
 
 
+# Jellyfin (trane-a95) ----------------------------------------------------------------------------------------------
+# A play of a full track reports a start and a stop. Clips never report. Only a user mapped to a Jellyfin user
+# reports; the rest get a 204 and nothing is kept. The event waits in the queue until home takes it.
+
+def _jellyfin_user(request) -> tuple[str, str]:
+    user = login.listener(request)
+    jf = users.jellyfin_user(user)
+    if not jf:
+        raise HTTPException(403, "this user has no Jellyfin user")
+    return user, jf
+
+
+def _num(v, name):
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        raise HTTPException(400, f"{name} must be a number") from None
+    if not 0 <= x < 86400:
+        raise HTTPException(400, f"{name} is out of range")
+    return x
+
+
+async def play(request):
+    """POST {album, track, event, position, duration} for a legacy track, or {record, track, ...} for a v2 track
+    (`track` is then the v2 track id). 202 when queued, 204 when the user reports no plays."""
+    try:
+        body = await request.json()
+    except ValueError:
+        raise HTTPException(400, "body must be JSON")
+    if not isinstance(body, dict) or body.get("event") not in users.EVENTS:
+        raise HTTPException(400, "event must be start or stop")
+    user = login.listener(request)
+    jf = await run_in_threadpool(users.jellyfin_user, user)
+    if not jf:
+        return Response(status_code=204)
+    position = _num(body.get("position", 0), "position")
+    duration = _num(body["duration"], "duration") if body.get("duration") is not None else None
+    path, item = await run_in_threadpool(_play_target, body)
+    await run_in_threadpool(users.queue_play, user, jf, body["event"], position, duration, path, item)
+    homelink.FORWARDER.poke()
+    return JSONResponse({"queued": True}, status_code=202)
+
+
+def _play_target(body) -> tuple[str | None, str | None]:
+    """The file under the music root of a legacy track, or the Jellyfin item of a v2 track."""
+    if body.get("record"):
+        f = (v2_build.BUILD / "record" / f"{body['record']}.json")
+        if not f.resolve().is_relative_to(v2_build.BUILD.resolve()) or not f.is_file():
+            raise HTTPException(404)
+        rec = json.loads(f.read_text())
+        t = next((t for t in rec.get("tracks", []) if t["id"] == body.get("track")), None)
+        if t is None:
+            raise HTTPException(404)
+        if not t.get("jellyfin_id"):
+            raise HTTPException(409, "this track has no Jellyfin item: run `python -m trane.jellyfin map`")
+        return None, t["jellyfin_id"]
+    a = _album(str(body.get("album", "")))
+    t = _track(a, str(body.get("track", "")))
+    return f"{a['dir']}/{t['file']}", None
+
+
+def _home(method, path, params=None, body=None):
+    try:
+        return homelink.call(method, path, params, body)
+    except homelink.HomeError as e:
+        raise HTTPException(e.status, str(e)) from None
+
+
+def library_search(request):
+    """Albums in Marco's Jellyfin library, through home. Only a user mapped to a Jellyfin user may search."""
+    _jellyfin_user(request)
+    return JSONResponse(_home("GET", "/search", {"q": request.query_params.get("q", "")}), headers={"Cache-Control": "no-store"})
+
+
+JELLYFIN_ID = re.compile(r"^[0-9a-fA-F-]{1,64}$")
+
+
+def library_album(request):
+    _jellyfin_user(request)
+    if not JELLYFIN_ID.match(request.path_params["id"]):
+        raise HTTPException(404)
+    return JSONResponse(_home("GET", f"/album/{request.path_params['id']}"), headers={"Cache-Control": "no-store"})
+
+
+async def library_ingest(request):
+    """POST {album, seed}: ask home to ingest a Jellyfin album. The ingest job itself is trane-a96."""
+    user, _ = await run_in_threadpool(_jellyfin_user, request)
+    try:
+        body = await request.json()
+    except ValueError:
+        raise HTTPException(400, "body must be JSON")
+    if not isinstance(body, dict) or not JELLYFIN_ID.match(str(body.get("album") or "")):
+        raise HTTPException(400, "body: {album, seed}")
+    res = await run_in_threadpool(_home, "POST", "/ingest", None, {"album": str(body["album"]), "seed": str(body.get("seed") or ""), "user": user})
+    return JSONResponse(res, status_code=201)
+
+
+def library_ingest_status(request):
+    _jellyfin_user(request)
+    return JSONResponse(_home("GET", f"/ingest/{request.path_params['id']}"), headers={"Cache-Control": "no-store"})
+
+
 # Ask runs live in memory: id -> {events, done, wake, at, task}. A run is one question and one answer.
 ASK_RUNS: dict = {}
 ASK_KEEP_S = 900
@@ -334,7 +437,10 @@ async def lifespan(app):
     # costs a couple of seconds here, not a 404 at `/content/`.
     await run_in_threadpool(content.warm)
     await run_in_threadpool(build.ensure)
+    homelink.FORWARDER.start()
+    homelink.FORWARDER.poke()
     yield
+    await homelink.FORWARDER.stop()
 
 
 # Responses of 1 KB and more go out gzipped. Starlette skips audio, images and the Ask event stream by itself.
@@ -356,6 +462,11 @@ app = Starlette(
         Route("/api/owned", owned),
         Route("/api/cover/{record}", cover),
         Route("/api/mark/{kind}/{id:path}", mark, methods=["POST", "DELETE"]),
+        Route("/api/play", play, methods=["POST"]),
+        Route("/api/library/search", library_search),
+        Route("/api/library/album/{id}", library_album),
+        Route("/api/library/ingest", library_ingest, methods=["POST"]),
+        Route("/api/library/ingest/{id:int}", library_ingest_status),
         Route("/api/ask", ask, methods=["POST"]),
         Route("/api/ask/{run}", ask_stream),
         Route("/audio/{album}/{track}", audio),

@@ -48,6 +48,9 @@ export class PlayerService {
   private grid: Grid | null = null;
   private lastPos: string | null = null;
   private audioCtx: AudioContext | null = null;
+  /** The full track whose start went to the server (trane-a95). Its stop goes when it ends, when another track or a
+   * clip loads, or when the page goes away. A clip never reports. */
+  private reported: { album: string; track: string; duration: number } | null = null;
 
   constructor() {
     const au = this.audio;
@@ -56,13 +59,14 @@ export class PlayerService {
     au.hidden = true;
     document.body.appendChild(au);
     try { this.positions = JSON.parse(store.get('trane-pos') || '{}') || {}; } catch { /* fresh */ }
-    au.addEventListener('play', () => { this.paused.set(false); this.setPlaybackState(); });
+    au.addEventListener('play', () => { this.paused.set(false); this.setPlaybackState(); this.reportStart(); });
     au.addEventListener('pause', () => { this.savePos(true); this.paused.set(true); this.setPlaybackState(); });
     au.addEventListener('timeupdate', () => { this.savePos(false); if (au.paused) this.time.set(au.currentTime); });
     au.addEventListener('seeking', () => { this.lastPos = null; this.time.set(au.currentTime); });
     au.addEventListener('loadedmetadata', () => this.duration.set(au.duration || this.t()?.duration || 0));
     au.addEventListener('durationchange', () => this.duration.set(au.duration || this.t()?.duration || 0));
-    au.addEventListener('ended', () => { this.savePos(true); this.next(); });
+    au.addEventListener('ended', () => { this.savePos(true); this.reportStop(au.duration || au.currentTime); this.next(); });
+    window.addEventListener('pagehide', () => this.reportStop());
     requestAnimationFrame(this.frame);
     if ('mediaSession' in navigator) {
       navigator.mediaSession.setActionHandler('play', () => this.play());
@@ -91,6 +95,34 @@ export class PlayerService {
 
   /** Last saved position of a track, in seconds. 0 when none. */
   savedPos(albumId: string, trackId: string): number { return this.positions[key(albumId, trackId)] || 0; }
+
+  /* ---------------- play reports (trane-a95) ---------------- */
+
+  // The server counts the play in Jellyfin for a user mapped to a Jellyfin user, and ignores the rest. keepalive lets
+  // the stop leave with a closing page.
+  private report(event: 'start' | 'stop', album: string, track: string, position: number, duration: number): void {
+    void fetch('/api/play', {
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ album, track, event, position: Math.round(position * 10) / 10, duration: Math.round(duration * 10) / 10 }),
+    }).catch(() => { /* offline: this play does not count */ });
+  }
+
+  private reportStart(): void {
+    const albumId = this.album(), trackId = this.track();
+    if (!albumId || !trackId || this.clip()) return;
+    if (this.reported?.album === albumId && this.reported.track === trackId) return;
+    this.reportStop();
+    const duration = this.audio.duration || this.t()?.duration || 0;
+    this.reported = { album: albumId, track: trackId, duration };
+    this.report('start', albumId, trackId, this.audio.currentTime, duration);
+  }
+
+  private reportStop(position?: number): void {
+    const r = this.reported;
+    if (!r) return;
+    this.reported = null;
+    this.report('stop', r.album, r.track, position ?? this.audio.currentTime, this.audio.duration || r.duration);
+  }
 
   /* ---------------- click track ---------------- */
 
@@ -151,6 +183,7 @@ export class PlayerService {
     const au = this.audio;
     const same = this.isLoaded(albumId, trackId) && au.src.endsWith(src(albumId, trackId));
     if (!same) {
+      this.reportStop();
       this.savePos(true);
       const a = await this.data.album(albumId);
       const t = a.tracks.find((x) => x.id === trackId);
@@ -179,6 +212,8 @@ export class PlayerService {
    */
   async play(opts?: PlayReq): Promise<void> {
     if (opts?.album) {
+      // A clip interrupts a full play, even of the same track.
+      if (opts.clip) this.reportStop();
       this.from.set(opts.from || null);
       this.clip.set(opts.clip || null);
       this.queue = opts.queue || [];
