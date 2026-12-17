@@ -41,7 +41,7 @@ export class BoardRedirectComponent {
       const q = { at: this.at(), open: this.open(), p: this.p() };
       void this.data.timeline().then(
         (T) => { const t = boardTarget(q, T); return this.router.navigate(t.commands, { queryParams: t.queryParams, replaceUrl: true }); },
-        () => this.router.navigateByUrl('/', { replaceUrl: true }),
+        () => this.router.navigateByUrl('/stops', { replaceUrl: true }),
       );
     });
   }

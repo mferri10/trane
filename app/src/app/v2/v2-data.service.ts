@@ -1,0 +1,71 @@
+// The v2 bundle (`/content/v2/*.json`), cached for the app's life. The manifest gives the bundle's version first, so
+// every other file is asked with `?v=` and comes from the browser's cache on a warm load.
+
+import { Injectable, inject } from '@angular/core';
+import { DataService } from '../core/data.service';
+import { getJSON } from '../core/util';
+import type { Album } from '../core/types';
+import type { V2Connections, V2Cover, V2Record, V2RecordLine, V2TagFile } from './types';
+
+const ROOT = '/content/v2/';
+
+@Injectable({ providedIn: 'root' })
+export class V2DataService {
+  private readonly data = inject(DataService);
+  private readonly cache = new Map<string, Promise<unknown>>();
+  private v: Promise<string> | null = null;
+
+  /** The bundle's version; empty when the manifest does not answer (the files are then revalidated on each read). */
+  private version(): Promise<string> {
+    return (this.v ??= fetch(`${ROOT}manifest.json`, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null)).then((m: { version?: string } | null) => m?.version || '').catch(() => ''));
+  }
+
+  private get<T>(path: string): Promise<T> {
+    let p = this.cache.get(path) as Promise<T> | undefined;
+    if (!p) {
+      p = this.version().then((v) => getJSON<T>(`${ROOT}${path}${v ? `?v=${v}` : ''}`));
+      p.catch(() => this.cache.delete(path));
+      this.cache.set(path, p);
+    }
+    return p;
+  }
+
+  private covers(id: string, c: V2Cover | null): void {
+    if (c) this.data.addCovers({ [id]: { '160': ROOT + c['160'], '320': ROOT + c['320'], '640': ROOT + c['640'] } });
+  }
+
+  /** Every record, one line each, by first session date. */
+  async records(): Promise<V2RecordLine[]> {
+    const list = (await this.get<{ records: V2RecordLine[] }>('records.json')).records;
+    for (const r of list) this.covers(r.id, r.cover);
+    return list;
+  }
+
+  async record(id: string): Promise<V2Record> {
+    const r = await this.get<V2Record>(`record/${encodeURIComponent(id)}.json`);
+    this.covers(r.record.id, r.cover);
+    return r;
+  }
+
+  connections(id: string): Promise<V2Connections> {
+    return this.get<V2Connections>(`connections/${encodeURIComponent(id)}.json`);
+  }
+
+  /** A tag by its id, `<type>:<slug>`. */
+  tag(id: string): Promise<V2TagFile> {
+    const i = id.indexOf(':');
+    return this.get<V2TagFile>(`tag/${encodeURIComponent(id.slice(0, i))}/${encodeURIComponent(id.slice(i + 1))}.json`);
+  }
+
+  /** A record as the player's album: every track of the record, by its slug. It has no form, no sections, no legacy
+   * notes: the click and the section strip are legacy scaffolds. */
+  async asAlbum(id: string): Promise<Album> {
+    const r = await this.record(id);
+    return {
+      id: r.record.id, title: r.record.title, artist: r.record.artist, year: r.record.year ?? 0, record: r.record.id,
+      recorded: r.record.recorded ?? undefined,
+      tracks: r.tracks.map((t) => ({ id: t.slug, title: t.title, duration: t.duration ?? undefined, form: [], sections: [], notes: [] })),
+    };
+  }
+}

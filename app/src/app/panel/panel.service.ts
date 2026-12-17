@@ -4,14 +4,15 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { store } from '../core/util';
 
-export type PaneKind = 'excerpt' | 'concept' | 'text' | 'ask' | 'thread' | 'pair';
+export type PaneKind = 'excerpt' | 'concept' | 'text' | 'ask' | 'thread' | 'pair' | 'tag';
 export interface Pane { kind: PaneKind; id?: string }
 
 /** What a pane is called before its data names it. */
-export const KIND_LABEL: Record<PaneKind, string> = { excerpt: 'Excerpt', concept: 'Concept', text: 'Era', ask: 'Ask more', thread: 'Thread', pair: 'Pairing' };
+export const KIND_LABEL: Record<PaneKind, string> = { excerpt: 'Excerpt', concept: 'Concept', text: 'Era', ask: 'Ask more', thread: 'Thread', pair: 'Pairing', tag: 'Tag' };
 
 /** `theory` (the "What was written" pane) is gone since trane-a68: the essay is a fold in the block. Its entries drop. */
-const KINDS: PaneKind[] = ['excerpt', 'concept', 'text', 'ask', 'thread', 'pair'];
+/** `tag` is a tag of the new version (trane-a97): `tag:<type>:<slug>`. */
+const KINDS: PaneKind[] = ['excerpt', 'concept', 'text', 'ask', 'thread', 'pair', 'tag'];
 
 /** `kind:id`; the id may hold a colon itself (`excerpt:<album>:<excerpt>`), so only the first one splits. */
 export function parsePane(s: string): Pane | null {

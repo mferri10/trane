@@ -10,10 +10,11 @@ import { PairPaneComponent } from './pair-pane';
 import { KIND_LABEL, Pane, PanelService, formatPane } from './panel.service';
 import { TextPaneComponent } from './text-pane';
 import { ThreadPaneComponent } from './thread-pane';
+import { TagPaneComponent } from '../v2/tag-pane';
 
 @Component({
   selector: 'app-panel',
-  imports: [ExcerptPaneComponent, ConceptPaneComponent, TextPaneComponent, AskPaneComponent, ThreadPaneComponent, PairPaneComponent],
+  imports: [ExcerptPaneComponent, ConceptPaneComponent, TextPaneComponent, AskPaneComponent, ThreadPaneComponent, PairPaneComponent, TagPaneComponent],
   template: `@if (panel.top(); as top) {
     <div class="grip" (pointerdown)="grab($event)" (pointermove)="drag($event)" (pointerup)="release($event)" (pointercancel)="release($event)" aria-hidden="true"><i></i></div>
     <div class="head">
@@ -27,6 +28,7 @@ import { ThreadPaneComponent } from './thread-pane';
         @case ('text') {<app-text-pane [id]="top.id || ''"/>}
         @case ('thread') {<app-thread-pane [id]="top.id || ''"/>}
         @case ('pair') {<app-pair-pane [id]="top.id || ''"/>}
+        @case ('tag') {<app-tag-pane [id]="top.id || ''"/>}
         @case ('ask') {<app-ask-pane/>}
       }
     </div>

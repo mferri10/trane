@@ -197,8 +197,9 @@ export interface Library {
 }
 
 /** What a user can mark as listened (trane-a76): a stop (its classic's record id), a thread clip (`ThreadClip.key`),
- * an album (an album page's id). */
-export type MarkKind = 'stop' | 'clip' | 'album';
+ * an album (an album page's id), a record of the new version (trane-a97: the server keeps one mark for a record and
+ * its legacy album). */
+export type MarkKind = 'stop' | 'clip' | 'album' | 'record';
 /** The user's listened marks: kind → id → the day it was set (`YYYY-MM-DD`). */
 export type Marks = Record<MarkKind, Record<string, string>>;
 

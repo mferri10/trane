@@ -6,14 +6,23 @@ import { PageComponent } from './page/page';
 import { ThreadsComponent } from './page/threads';
 import { AlbumComponent } from './views/album';
 import { albumMatcher } from './views/album-pure';
+import { LandingComponent } from './v2/landing';
+import { recordMatcher } from './v2/pure';
+import { V2RecordComponent } from './v2/record';
+import { V2RecordsComponent } from './v2/records';
 
-// The routes of docs/ux-map.md. `#/` is the page (`#/stops` is the same page); `#/threads` the Threads tab; `#/albums`
+// The routes of docs/ux-map.md. `#/` is the landing with the two doors (trane-a97): legacy and new. `#/stops` is the
+// legacy page (it was `#/` too until trane-a97; no legacy route moved); `#/v2` is the list of records of the new version
+// and `#/v2/record/<id>[/<track>]` its record page, one route.
+// Legacy: `#/threads` the Threads tab; `#/albums`
 // the Albums tab (trane-a71); `#/about` the About tab (trane-a84);
 // `#/album/<id>` and `#/album/<id>/<track>` the album page, one route (trane-a64: the track page is gone, a track is a
 // section of its album). Every old route (the board, the stop, pairing and concept pages) redirects into one of them:
 // `redirectTo` where the target needs no data, a small component where it needs the timeline.
 export const routes: Routes = [
-  { path: '', component: PageComponent, pathMatch: 'full' },
+  { path: '', component: LandingComponent, pathMatch: 'full' },
+  { path: 'v2', component: V2RecordsComponent, pathMatch: 'full' },
+  { matcher: recordMatcher, component: V2RecordComponent },
   { path: 'stops', component: PageComponent },
   { path: 'stops/:id', component: PageComponent },
   { path: 'threads', component: ThreadsComponent },

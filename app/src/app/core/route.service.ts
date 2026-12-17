@@ -1,6 +1,7 @@
 // The current route as a signal, for the parts of the shell that live outside the router outlet. It also scrolls the
 // window to the top on every route change, except on the page (`/`, `/stops`), the Threads tab (`/threads`), the Albums
-// tab (`/albums`), the About tab (`/about`, trane-a84) and the album page (`/album`), which keep their own scroll: a pane, a block, a track or an unfolded
+// tab (`/albums`), the About tab (`/about`, trane-a84), the album page (`/album`) and the record page of the new version
+// (`/v2/record`, trane-a97), which keep their own scroll: a pane, a block, a track or an unfolded
 // thread written to the URL there must not move the page.
 
 import { Injectable, computed, inject, signal } from '@angular/core';
@@ -21,7 +22,7 @@ export class RouteService {
     this.router.events.subscribe((e) => {
       if (!(e instanceof NavigationEnd)) return;
       this.url.set(e.urlAfterRedirects);
-      if (!/^\/($|\?|stops\b|threads\b|albums?\b|about\b)/.test(e.urlAfterRedirects)) window.scrollTo(0, 0);
+      if (!/^\/($|\?|stops\b|threads\b|albums?\b|about\b|v2\/record\b)/.test(e.urlAfterRedirects)) window.scrollTo(0, 0);
     });
   }
 }

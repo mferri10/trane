@@ -5,7 +5,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import type { MarkKind, Marks } from './types';
 
-const EMPTY: Marks = { stop: {}, clip: {}, album: {} };
+const EMPTY: Marks = { stop: {}, clip: {}, album: {}, record: {} };
 
 interface Me { auth: boolean; name: string | null; marks?: Marks }
 
@@ -13,7 +13,7 @@ interface Me { auth: boolean; name: string | null; marks?: Marks }
 export class MarksService {
   private readonly me = signal<Me | null>(null);
   /** The marks; empty until `/api/me` answers. */
-  readonly marks = computed<Marks>(() => this.me()?.marks || EMPTY);
+  readonly marks = computed<Marks>(() => ({ ...EMPTY, ...this.me()?.marks }));
   /** The logged-in name, or null when the login is off (the home service) or not known yet. */
   readonly loggedIn = computed(() => (this.me()?.auth ? this.me()!.name : null));
   /** Whose marks these are; null when nobody can mark (no answer yet, or no user). */

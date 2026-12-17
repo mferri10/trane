@@ -35,7 +35,7 @@ import type { Stop } from '../core/types';
     <div class="page">
       @if (v(); as v) {
         <header class="head">
-          <div class="brand">Tra<span>ne</span></div>
+          <a class="brand" href="#/" aria-label="Trane: the two doors">Tra<span>ne</span></a>
           <app-tabs tab="stops"/>
           <app-md class="lead" [text]="v.L.lead"/>
           <app-progress tab="stops"/>
@@ -73,7 +73,7 @@ import type { Stop } from '../core/types';
     /* The pane: a sticky dock beside the page on a desktop; on a phone the panel's own rule makes it the bottom sheet. */
     @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
     .head { display: grid; gap: 14px; padding: 8px 0 18px; }
-    .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; }
+    .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; text-decoration: none; }
     .brand span { color: var(--accent); }
     .lead { font-size: 19px; line-height: 1.4; max-width: 60ch; }
     /* The intro essay opens in the pane; the manifesto lives on the About tab (trane-a84). */

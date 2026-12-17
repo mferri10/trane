@@ -25,7 +25,7 @@ import { TabsComponent } from './tabs';
     <div class="page">
       @if (v(); as v) {
         <header class="head">
-          <div class="brand">Tra<span>ne</span></div>
+          <a class="brand" href="#/" aria-label="Trane: the two doors">Tra<span>ne</span></a>
           <app-tabs tab="about"/>
           <p class="lead">What Trane is for, and how its notes are made.</p>
         </header>
@@ -89,7 +89,7 @@ import { TabsComponent } from './tabs';
     app-panel { grid-area: panel; }
     @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
     .head { display: grid; gap: 14px; padding: 8px 0 6px; }
-    .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; }
+    .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; text-decoration: none; }
     .brand span { color: var(--accent); }
     .lead { font-size: 19px; line-height: 1.4; max-width: 60ch; margin: 0; }
     .part { display: grid; gap: 14px; min-width: 0; }

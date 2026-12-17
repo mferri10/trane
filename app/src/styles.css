@@ -237,3 +237,14 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .uses li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .uses .at-play { text-align: left; }
 .uses .at-open { color: var(--muted); font-size: 14px; text-decoration: none; }
+
+/* ---------- the new version (trane-a97) ---------- */
+/* The two colours of the connection figure: alike to the right, apart to the left. Checked for colour-blind
+   separation on both surfaces (the dark blue is one step under the accent). Text never wears them. */
+:root { --alike: #1f5fa8; --apart: #c0392b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --alike: #6499d8; --apart: #ec6a5a; } }
+:root[data-theme="dark"] { --alike: #6499d8; --apart: #ec6a5a; }
+.plate { display: inline-block; font: 500 11px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; color: var(--bg); white-space: nowrap; }
+.plate.alike { background: var(--alike); } .plate.apart { background: var(--apart); }
+.plate.plain { background: none; color: var(--muted); border: 1px solid var(--rule); }
+.clip svg { width: 14px; height: 14px; }

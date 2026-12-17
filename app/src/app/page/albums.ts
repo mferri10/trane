@@ -32,7 +32,7 @@ const ROLE: Record<TimelineRecord['role'], string> = { classic: 'The stop', avan
     <div class="page">
       @if (v(); as v) {
         <header class="head">
-          <div class="brand">Tra<span>ne</span></div>
+          <a class="brand" href="#/" aria-label="Trane: the two doors">Tra<span>ne</span></a>
           <app-tabs tab="albums"/>
           <p class="lead">Every record, in the order it was made. Each one has its own page: the history, the reception, every track whole.</p>
           <app-progress tab="albums"/>
@@ -78,7 +78,7 @@ const ROLE: Record<TimelineRecord['role'], string> = { classic: 'The stop', avan
     app-panel { grid-area: panel; }
     @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
     .head { display: grid; gap: 14px; padding: 8px 0 6px; }
-    .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; }
+    .brand { font: 600 44px/1 "Oswald", sans-serif; text-transform: uppercase; text-decoration: none; }
     .brand span { color: var(--accent); }
     .lead { font-size: 19px; line-height: 1.4; max-width: 60ch; margin: 0; }
     .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }

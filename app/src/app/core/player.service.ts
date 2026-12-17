@@ -3,6 +3,7 @@
 
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { DataService } from './data.service';
+import { V2DataService } from '../v2/v2-data.service';
 import { GRID_KINDS, gridPos, spanAt, spanBars, type GridSpan } from './viz';
 import { key, store, upperBound } from './util';
 import type { Album, Span, Track } from './types';
@@ -17,6 +18,9 @@ export interface PlayReq {
   clip?: Clip | null;
   queue?: PlayReq[];
   from?: string | null;
+  /** A track of the new version (trane-a97): `album` is the record's id and `track` the track's slug. The player then
+   * reads the record from the v2 bundle: every track of the record, also one that legacy never annotated. */
+  v2?: boolean;
 }
 
 interface Grid { spans: Span[]; grids: GridSpan[]; beats: number[]; downbeats: number[]; meter: number | null }
@@ -26,6 +30,7 @@ const src = (albumId: string, trackId: string) => `/audio/${albumId}/${trackId}`
 @Injectable({ providedIn: 'root' })
 export class PlayerService {
   private readonly data = inject(DataService);
+  private readonly v2data = inject(V2DataService);
   private readonly audio = new Audio();
 
   readonly album = signal<string | null>(null);
@@ -33,6 +38,8 @@ export class PlayerService {
   readonly a = signal<Album | null>(null);
   readonly t = signal<Track | null>(null);
   readonly clip = signal<Clip | null>(null);
+  /** True when the loaded track was asked for as a track of the new version: the bar then leads back to its record page. */
+  readonly v2 = signal(false);
   /** "<album>/<track>" when the player moved on from that track by itself or by a track button, so the
    * track view of that track can follow. Any other load clears it. */
   readonly from = signal<string | null>(null);
@@ -184,22 +191,25 @@ export class PlayerService {
 
   /* ---------------- loading and playing ---------------- */
 
-  private async load(albumId: string, trackId: string, at: number | null): Promise<void> {
+  private async load(albumId: string, trackId: string, at: number | null, v2 = false): Promise<void> {
     const au = this.audio;
     const same = this.isLoaded(albumId, trackId) && au.src.endsWith(src(albumId, trackId));
-    if (!same) {
-      this.reportStop();
-      this.savePos(true);
-      const a = await this.data.album(albumId);
+    // The same audio asked for from the other version keeps playing; only what the player knows about it changes.
+    if (!same || this.v2() !== v2) {
+      const a = await (v2 ? this.v2data.asAlbum(albumId) : this.data.album(albumId));
       const t = a.tracks.find((x) => x.id === trackId);
       if (!t) return;
-      this.album.set(albumId); this.track.set(trackId); this.a.set(a); this.t.set(t);
-      this.duration.set(t.duration || 0);
-      au.src = src(albumId, trackId);
+      if (!same) { this.reportStop(); this.savePos(true); }
+      this.album.set(albumId); this.track.set(trackId); this.a.set(a); this.t.set(t); this.v2.set(v2);
+      if (!same) {
+        this.duration.set(t.duration || 0);
+        au.src = src(albumId, trackId);
+      }
       this.lastPos = null;
       void this.loadGrid(albumId, trackId, t);
       this.setMeta();
       store.set('trane-last', key(albumId, trackId));
+      store.set('trane-last-v2', v2 ? '1' : '0');
     }
     if (at != null) {
       if (au.readyState >= 1) au.currentTime = at;
@@ -222,7 +232,7 @@ export class PlayerService {
       this.from.set(opts.from || null);
       this.clip.set(opts.clip || null);
       this.queue = opts.queue || [];
-      await this.load(opts.album, opts.track, opts.at ?? opts.clip?.start ?? null);
+      await this.load(opts.album, opts.track, opts.at ?? opts.clip?.start ?? null, !!opts.v2);
     }
     if (!this.track()) return;
     this.audio.play().catch(() => { /* blocked autoplay */ });
@@ -248,10 +258,10 @@ export class PlayerService {
   }
 
   /** Seek a track that may not be loaded: load it, keep play or pause as it was. */
-  async cue(albumId: string, trackId: string, at: number): Promise<void> {
+  async cue(albumId: string, trackId: string, at: number, v2 = false): Promise<void> {
     const wasPlaying = !this.audio.paused;
     this.clip.set(null); this.queue = []; this.from.set(null);
-    await this.load(albumId, trackId, at);
+    await this.load(albumId, trackId, at, v2);
     if (wasPlaying) this.audio.play().catch(() => { /* blocked */ });
   }
 
@@ -276,8 +286,8 @@ export class PlayerService {
     if (!n) return;
     const playing = go || !this.audio.paused;
     const from = key(this.album()!, this.track()!);
-    if (playing) void this.play({ album: this.album()!, track: n.id, at: 0, from });
-    else void this.cue(this.album()!, n.id, 0).then(() => this.from.set(from));
+    if (playing) void this.play({ album: this.album()!, track: n.id, at: 0, from, v2: this.v2() });
+    else void this.cue(this.album()!, n.id, 0, this.v2()).then(() => this.from.set(from));
   }
 
   /** The next track of the album. */
@@ -332,10 +342,11 @@ export class PlayerService {
     const last = store.get('trane-last');
     if (!last || this.track()) return;
     const [albumId, trackId] = last.split('/');
+    const v2 = store.get('trane-last-v2') === '1';
     try {
-      const a = await this.data.album(albumId);
+      const a = await (v2 ? this.v2data.asAlbum(albumId) : this.data.album(albumId));
       if (!a.tracks.some((x) => x.id === trackId)) return;
-      await this.load(albumId, trackId, this.savedPos(albumId, trackId));
+      await this.load(albumId, trackId, this.savedPos(albumId, trackId), v2);
     } catch { /* the track is gone */ }
   }
 }

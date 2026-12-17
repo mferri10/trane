@@ -1,6 +1,7 @@
 // The sticky now-playing bar. It follows the player on every route, the album page too (each track section there
 // has its own transport, but the playing section may be off screen). It hides until something is loaded. Its link
-// lands on the playing track's section of the album page.
+// lands on the playing track's section of the album page, or on its row of the record page of the new version when the
+// track was played from there (trane-a97).
 
 import { Component, ElementRef, afterRenderEffect, computed, inject } from '@angular/core';
 import { PlayerService } from '../core/player.service';
@@ -12,7 +13,7 @@ import { IconComponent } from './icon';
   selector: 'app-player-bar',
   imports: [IconComponent, FmtPipe, CoverDirective],
   template: `@if (visible()) {
-    <a class="pbar-link" [href]="'#/album/' + player.album() + '/' + player.track()" [attr.aria-label]="'Back to the music: ' + player.t()?.title">
+    <a class="pbar-link" [href]="(player.v2() ? '#/v2/record/' : '#/album/') + player.album() + '/' + player.track()" [attr.aria-label]="'Back to the music: ' + player.t()?.title">
       @if (player.a()?.record; as rec) {<img class="pbar-cover" [appCover]="rec" [size]="40" alt="">}
       <span class="pbar-text">
         <span class="pbar-title">{{ player.t()?.title }}</span>

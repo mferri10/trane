@@ -202,7 +202,7 @@ export class AlbumComponent {
       if (v && id && openTab(v.a.tracks, id) === null) untracked(() => { const u = albumUrl(v.a.id, null, this.p()); void this.router.navigate(u.commands, { queryParams: u.queryParams, replaceUrl: true }); });
     });
     effect(() => { const v = this.v(); this.title.setTitle(v ? `${v.a.title} · Trane` : 'Trane'); });
-    effect(() => { if (this.load.error()) void this.router.navigateByUrl('/', { replaceUrl: true }); });
+    effect(() => { if (this.load.error()) void this.router.navigateByUrl('/stops', { replaceUrl: true }); });
     // The player moved on from a track of this album to the next one, by itself or by a track button: that track's
     // tab opens (from the ending track's tab only, when FOLLOW_ALWAYS is false).
     effect(() => {

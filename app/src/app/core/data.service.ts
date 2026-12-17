@@ -75,16 +75,30 @@ export class DataService {
     return (id && this.lib()?.concepts.find((c) => c.id === id)) || null;
   }
 
+  /** The covers of the records of the new version, as full URLs (trane-a97): a record that only the new version holds
+   * has no cover in the legacy library. `V2DataService` fills it as it reads the v2 bundle. */
+  private readonly v2covers = signal<Record<string, Record<CoverWidth, string>>>({});
+  addCovers(m: Record<string, Record<CoverWidth, string>>): void {
+    const have = this.v2covers();
+    if (Object.keys(m).some((k) => !have[k])) this.v2covers.set({ ...have, ...m });
+  }
+
+  /** A record's cover at each width, as URLs: the legacy bundle's, else the v2 bundle's. */
+  private coverOf(record: string): Record<CoverWidth, string> | null {
+    const c = this.lib()?.covers?.[record];
+    if (c) return { '160': `/content/${c['160']}`, '320': `/content/${c['320']}`, '640': `/content/${c['640']}` };
+    return this.v2covers()[record] ?? null;
+  }
+
   /** The bundle's cover at one width, or the live route when the record has no bundled cover yet. */
   coverUrl(record: string, width: CoverWidth = '320'): string {
-    const c = this.lib()?.covers?.[record];
-    return c ? `/content/${c[width]}` : `/api/cover/${record}`;
+    return this.coverOf(record)?.[width] ?? `/api/cover/${record}`;
   }
 
   /** The three widths as a `srcset`, or null without a bundled cover. */
   coverSet(record: string): string | null {
-    const c = this.lib()?.covers?.[record];
-    return c ? Object.entries(c).map(([w, p]) => `/content/${p} ${w}w`).join(', ') : null;
+    const c = this.coverOf(record);
+    return c ? Object.entries(c).map(([w, p]) => `${p} ${w}w`).join(', ') : null;
   }
 
   private readonly pending = new Map<string, ReturnType<typeof setTimeout>>();

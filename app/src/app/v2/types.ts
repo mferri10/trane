@@ -1,0 +1,149 @@
+// The shapes of the v2 bundle (`/content/v2/`), as `trane/v2/build.py` writes them. `docs/architecture.md`, "The v2
+// bundle", is the contract. The app reads the bundle, never the store.
+
+export type Layer = 'social' | 'historical' | 'critical' | 'sound' | 'tune';
+export type TagType = 'person' | 'label' | 'place' | 'era' | 'style' | 'term' | 'tune' | 'event';
+export type Direction = 'aligned' | 'oppositional';
+export type V2Cover = Record<'160' | '320' | '640', string>;
+
+/** One line of `records.json`. */
+export interface V2RecordLine {
+  id: string;
+  title: string;
+  artist: string;
+  year: number | null;
+  recorded_on: string | null;
+  label: string | null;
+  featured: string | null;
+  tracks: number;
+  connections: number;
+  cover: V2Cover | null;
+}
+
+export interface V2Track {
+  /** `<record>/<slug>`. */
+  id: string;
+  slug: string;
+  disc: number;
+  position: number;
+  title: string;
+  duration: number | null;
+  works: { mbid: string; title: string; tag: string | null }[];
+}
+
+export interface V2Target {
+  track: string | null;
+  start: number | null;
+  end: number | null;
+  origin: string;
+  ref: string;
+  named_by: string | null;
+  dissent: string | null;
+  track_title?: string | null;
+}
+
+/** How many independent sources name a record by an era or a style, and how many refuse the name. */
+export interface V2Named { sources: number; critic: number; artist: number; dissent: number; record: boolean }
+
+export interface V2Tag {
+  id: string;
+  type: TagType;
+  name: string;
+  short: string;
+  targets: V2Target[];
+  named: V2Named | null;
+}
+
+/** A source at the foot of a text (`trane.v2.write.foot`). */
+export interface V2Foot { id?: string; short?: string; cite?: string; url?: string }
+
+export interface V2Text {
+  id: number | string;
+  kind: 'essay' | 'featured' | 'note' | 'panel' | 'path';
+  track: string | null;
+  t: number | null;
+  body: string;
+  sources: (V2Foot | string)[] | null;
+  /** A note's place in words, and why it exists (`source`, `form` or `outlier`), when the bundle carries them. */
+  where?: string | null;
+  reason?: string | null;
+}
+
+export interface V2Quote {
+  id: string;
+  quote: string;
+  why: string;
+  source: string;
+  cite: string;
+  href: string;
+  stance: string;
+  record: string | null;
+  track: string | null;
+  t: number | null;
+}
+
+export interface V2Person { tag: string; name: string; roles: string[]; facts: string[]; tracks: string[] | null }
+
+export interface V2Record {
+  record: {
+    id: string; title: string; artist: string; year: number | null; recorded: string | null; recorded_on: string | null;
+    label: string | null; featured: string | null; seed: string; came_from: string;
+  };
+  cover: V2Cover | null;
+  tracks: V2Track[];
+  personnel: V2Person[];
+  tags: V2Tag[];
+  quotes: V2Quote[];
+  texts: V2Text[];
+  connections: { records: number; tracks: number };
+}
+
+export interface V2Span { start: number; end: number }
+
+/** What a critic wrote, on a factor of the critical layer. */
+export interface V2Passage { author?: string; year?: number | null; class?: string; words?: string; text?: string; source?: string; pages?: string }
+
+export interface V2Factor {
+  id: number;
+  layer: Layer;
+  kind: string;
+  direction: Direction;
+  strength: number;
+  line: string;
+  evidence: string[];
+  /** The clip of the pair's first item and of its second, by id order: `clipsOf` turns them to "mine" and "theirs". */
+  clip_a: V2Span | null;
+  clip_b: V2Span | null;
+  data: { audible?: boolean; passages?: V2Passage[] } & Record<string, unknown>;
+}
+
+export interface V2Connection {
+  /** The other record, or the other track (`<record>/<slug>`). */
+  other: string;
+  /** A pair of tracks: this record's track, and the title of the other one. */
+  track?: string;
+  other_title?: string;
+  strength: number;
+  direction: Direction;
+  aligned: number;
+  oppositional: number;
+  /** The lists it belongs to: the engine's floors decide (`trane.v2.connect.core.passes`). */
+  shows: Record<Direction, boolean>;
+  same_leader: boolean;
+  layers: Partial<Record<Layer, { aligned: number; oppositional: number; own: boolean }>>;
+  lines: Partial<Record<Layer, string>>;
+  factors: V2Factor[];
+}
+
+export interface V2Connections { record: string; records: V2Connection[]; tracks: V2Connection[] }
+
+/** `tag/<type>/<slug>.json`. */
+export interface V2TagFile {
+  tag: { id: string; type: TagType; name: string; short: string; body: string; aliases: string[]; mbid: string | null;
+    from: number | null; to: number | null; extra: Record<string, unknown> };
+  panel: { body: string; sources: (V2Foot | string)[] | null; written_by: string; written_at: string } | null;
+  hear: { record: string; track: string; start: number; end: number; label: string } | null;
+  records: { id: string; title: string; artist: string; year: number | null; targets: V2Target[]; named: V2Named | null }[];
+  quotes: V2Quote[];
+  works: { mbid: string; title: string; tag: string | null; role: string; fact: string }[];
+}

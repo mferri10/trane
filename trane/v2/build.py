@@ -26,6 +26,7 @@ from trane import build as legacy_build
 from trane import content
 from trane.v2 import check as checker
 from trane.v2 import store
+from trane.v2.connect import core as connect
 
 BUILD = content.ROOT / "data" / "build-v2"
 MANIFEST = "manifest.json"
@@ -173,9 +174,12 @@ def views(conn, cover_map: dict) -> dict:
     # ---- connections per record
     per_conn: dict = {}
     for c in conns:
+        layers = store.loads(c["layers"]) or {}
         line = {"strength": c["strength"], "direction": c["direction"], "aligned": c["aligned"], "oppositional": c["oppositional"],
+                # which lists the app puts it in: the floors stay in the settings of the engine (trane-a97)
+                "shows": {d: connect.passes(c["grain"], d, c[d], layers) for d in ("aligned", "oppositional")},
                 "same_leader": bool(c["same_leader"]),
-                "layers": store.loads(c["layers"]) or {}, "lines": store.loads(c["lines"]) or {},
+                "layers": layers, "lines": store.loads(c["lines"]) or {},
                 "factors": [{k: (store.loads(f[k]) if k in ("evidence", "clip_a", "clip_b", "data") else f[k])
                              for k in ("id", "layer", "kind", "direction", "strength", "line", "evidence", "clip_a", "clip_b", "data")}
                             for f in (factors[i] for i in store.loads(c["factors"]) or [] if i in factors)]}
@@ -185,6 +189,7 @@ def views(conn, cover_map: dict) -> dict:
             row = {"other": other, **line}
             if c["grain"] == "track":
                 row["track"] = me
+                row["other_title"] = track_titles.get(other, "")   # the app lists it without the other record's file
             per_conn.setdefault(rid, {"records": [], "tracks": []})[key].append(row)
 
     # ---- records.json and one file per record
