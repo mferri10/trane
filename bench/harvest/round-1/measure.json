@@ -1,0 +1,468 @@
+[
+ {
+  "record": "meditations",
+  "legacy": 28,
+  "found": 18,
+  "found_search": 0,
+  "found_index": 18,
+  "added": 53,
+  "added_new_texts": 12,
+  "added_ids": [
+   "anderson-2007-thisisourmusic",
+   "armstrong-2026-john",
+   "artmusiclounge-2016-mingus",
+   "babin-2021-twobasses",
+   "baraka-1963-coltrane",
+   "baraka-1964-birdland",
+   "berkman-2010-monument",
+   "beta-2026-cosmic",
+   "blumenthal-2000-oxford",
+   "brunet-2020-love",
+   "chase-2019-freejazz",
+   "coleman-2014-quintet",
+   "coleman-2016-avantgarde",
+   "contemporary-1959-crnews",
+   "gabbard-2016-mingus",
+   "genius-1966-father",
+   "gioia-2011-history",
+   "gioia-2012-standards",
+   "grasse-2024-revolutionary",
+   "groovespin-2022-john",
+   "harrison-1978-modern",
+   "jackson-2012-blowin",
+   "jazzdisco-nd-coltrane",
+   "jazzdisco-nd-dolphy",
+   "jazzdisco-nd-sanders",
+   "kahn-2006-impulse",
+   "kelley-1999-bmrj",
+   "kelley-2009-monk",
+   "koloda-2022-holyghost",
+   "levy-2022-colossus",
+   "listal-2011-meditations",
+   "lock-1988-forcesbook",
+   "lovano-2008-dozens",
+   "markjazz-2011-meditations",
+   "mcelfresh-1997-ayler",
+   "monson-2007-freedomsounds",
+   "mound-2022-karma",
+   "newjazzunited-2014-john",
+   "o-grady-2016-john",
+   "ogallagher-2021-interstellar",
+   "priestley-1982-mingus",
+   "projects-2006-meditations",
+   "ratliff-2002-essential",
+   "reid-2021-john",
+   "santoro-2000-myself",
+   "saul-2003-freedom",
+   "simosko-1996-eric",
+   "staff-1965-meditations",
+   "steinbeck-2017-folks",
+   "swenson-1999-rolling",
+   "wikipedia-nd-kindofblue",
+   "wilmer-1997-spiritsrejoice",
+   "wimmer-2015-john"
+  ],
+  "rows": [
+   {
+    "id": "anderson-1996-favoritethings",
+    "kind": "web",
+    "how": "index"
+   },
+   {
+    "id": "baraka-1966-meditations66",
+    "kind": "review",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "baraka-1967-changing",
+    "kind": "chapter",
+    "how": "index"
+   },
+   {
+    "id": "bierman-2015-sanders",
+    "kind": "article",
+    "how": "index"
+   },
+   {
+    "id": "cook-2008-penguin",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "demicheal-1966-meditations66",
+    "kind": "review",
+    "how": "index"
+   },
+   {
+    "id": "devito-2013-reference",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "downbeat-1965-meditations66",
+    "kind": "article",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "downbeat-1966-meditations66",
+    "kind": "article",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "giddins-1998-visions",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "jazztimes-2019-elvin",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "jones-1966-meditations66",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "jones-2003-oralhistory",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "jost-1974-freejazz",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "kahn-2002-lovesupreme",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "kofsky-1966-coltrane",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "kofsky-1970-nationalism",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "liebman-1996-meditations",
+    "kind": "article",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "litweiler-1984-freedom",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "porter-1998-coltrane",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "ratliff-2007-coltrane",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "russo-1966-meditations66",
+    "kind": "review",
+    "how": "index"
+   },
+   {
+    "id": "sanders-1967-meditations66",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "spellman-1965-meditations66",
+    "kind": "review",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "thomas-1975-chasin",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "warr-nd-trane",
+    "kind": "web",
+    "how": "index"
+   },
+   {
+    "id": "williams-1993-tradition",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "wilmer-1977-serious",
+    "kind": "book",
+    "how": "index"
+   }
+  ],
+  "usd": 0.017492,
+  "counts": {
+   "searches": 11,
+   "dropped: deny list": 24,
+   "pages": 54,
+   "over the fetch limit": 13,
+   "fetches": 40,
+   "oxylabs requests": 45,
+   "fetch failed": 6,
+   "names neither the record nor a track": 9,
+   "thin": 3,
+   "select calls": 23,
+   "selected": 12,
+   "new texts": 12,
+   "index ties": 59
+  },
+  "seconds": 181.5
+ },
+ {
+  "record": "out-to-lunch",
+  "legacy": 18,
+  "found": 11,
+  "found_search": 4,
+  "found_index": 7,
+  "added": 41,
+  "added_new_texts": 13,
+  "added_ids": [
+   "anderson-2007-thisisourmusic",
+   "bluenote-2013-outtolunch",
+   "bluenote-nd-eric",
+   "blumenthal-2000-oxford",
+   "burlong-2022-eric",
+   "coleman-2014-quintet",
+   "coleman-2016-avantgarde",
+   "deveaux-2009-jazz",
+   "downbeat-1966-meditations66",
+   "furious-nd-dolphybook",
+   "gabbard-2016-mingus",
+   "gennari-2006-blowin",
+   "gioia-2011-history",
+   "grasse-2024-revolutionary",
+   "hubner-2018-eric",
+   "iles-2015-bassclarinet",
+   "jackson-2012-blowin",
+   "jazzword-2014-outtolunch",
+   "jf-2019-12",
+   "kahn-2002-lovesupreme",
+   "kassel-2019-eric",
+   "kelley-1999-monastery",
+   "klinger-2015-counterbalance",
+   "kunze-2023-out",
+   "lock-1988-forces",
+   "lock-1988-forcesbook",
+   "lock-1999-blutopia",
+   "maita-2024-archive",
+   "morton-1995-great",
+   "newjazzunited-2014-eric",
+   "npr-2023-eric",
+   "ratliff-2002-essential",
+   "simosko-1996-eric",
+   "spellman-1966-four",
+   "spencer-2022-analysis",
+   "swenson-1999-rolling",
+   "szwed-1997-space",
+   "waters-2011-quintet",
+   "williams-2018-eric",
+   "wilmer-1977-serious",
+   "youllhearit-2026-shape"
+  ],
+  "rows": [
+   {
+    "id": "allmusic-nd-outtolunch",
+    "kind": "review",
+    "how": "search"
+   },
+   {
+    "id": "bishop-2013-hatandbeard",
+    "kind": "web",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "cook-2005-dolphy",
+    "kind": "web",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "cook-2005-williams",
+    "kind": "web",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "cunniffe-nd-outtolunch",
+    "kind": "review",
+    "how": "search"
+   },
+   {
+    "id": "demichael-1962-answer",
+    "kind": "article",
+    "how": "missed: in the hits, not read (rank, limit or precheck)"
+   },
+   {
+    "id": "deruyter-1964-interview",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "dipiero-2022-contingent",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "grasse-2024-dolphy",
+    "kind": "chapter",
+    "how": "search"
+   },
+   {
+    "id": "gregor-2019-davis",
+    "kind": "web",
+    "how": "index"
+   },
+   {
+    "id": "hannaford-2025-synthetic",
+    "kind": "article",
+    "how": "index"
+   },
+   {
+    "id": "kelley-1999-bmrj",
+    "kind": "article",
+    "how": "index"
+   },
+   {
+    "id": "litweiler-1984-freedom",
+    "kind": "book",
+    "how": "index"
+   },
+   {
+    "id": "ljc-2013-outtolunch",
+    "kind": "web",
+    "how": "index"
+   },
+   {
+    "id": "npr-2001-outtolunch",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "sovetov-nd-dolphy",
+    "kind": "web",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "tomsrecordclub-2025-outtolunch",
+    "kind": "web",
+    "how": "index"
+   },
+   {
+    "id": "wikipedia-nd-outtolunch",
+    "kind": "web",
+    "how": "search"
+   }
+  ],
+  "usd": 0.02576,
+  "counts": {
+   "searches": 10,
+   "dropped: deny list": 26,
+   "pages": 36,
+   "fetches": 27,
+   "oxylabs requests": 34,
+   "names neither the record nor a track": 6,
+   "thin": 2,
+   "fetch failed": 1,
+   "select calls": 27,
+   "selected": 19,
+   "new texts": 13,
+   "index ties": 32
+  },
+  "seconds": 177.2
+ },
+ {
+  "record": "ahmed-play-monk",
+  "legacy": 9,
+  "found": 6,
+  "found_search": 6,
+  "found_index": 0,
+  "added": 9,
+  "added_new_texts": 8,
+  "added_ids": [
+   "360-2026-fimav",
+   "cafeoto-2026-launch",
+   "co-nd-play",
+   "giustiniano-2026-ahmed",
+   "hill-2026-ahmed",
+   "meyer-2026-essential",
+   "rondeau-2026-fimav",
+   "soundohm-2026-ahmed",
+   "squidco-nd-ahmed"
+  ],
+  "rows": [
+   {
+    "id": "ahmed-2026-bandcamp",
+    "kind": "liner",
+    "how": "search"
+   },
+   {
+    "id": "amn-2026-playmonk",
+    "kind": "review",
+    "how": "search"
+   },
+   {
+    "id": "dayan-2026-playmonk",
+    "kind": "review",
+    "how": "search"
+   },
+   {
+    "id": "kim-2024-ahmed",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "martinotti-2026-playmonk",
+    "kind": "review",
+    "how": "search"
+   },
+   {
+    "id": "rosenstein-2026-playmonk",
+    "kind": "review",
+    "how": "search"
+   },
+   {
+    "id": "sharpe-2024-giantbeauty",
+    "kind": "review",
+    "how": "missed: not in any hit"
+   },
+   {
+    "id": "sharpe-2026-playmonk",
+    "kind": "review",
+    "how": "search"
+   },
+   {
+    "id": "shepherd-2025-wright",
+    "kind": "interview",
+    "how": "missed: not in any hit"
+   }
+  ],
+  "usd": 0.019633,
+  "counts": {
+   "searches": 12,
+   "dropped: deny list": 22,
+   "pages": 43,
+   "fetches": 35,
+   "oxylabs requests": 44,
+   "fetch failed": 1,
+   "names neither the record nor a track": 14,
+   "thin": 3,
+   "select calls": 25,
+   "selected": 15,
+   "new texts": 8,
+   "index ties": 0
+  },
+  "seconds": 154.1
+ }
+]

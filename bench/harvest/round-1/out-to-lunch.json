@@ -1,0 +1,497 @@
+{
+ "version": "harvest-1",
+ "record": "out-to-lunch",
+ "run": "out-to-lunch:d2a11135",
+ "selector": "deepseek/deepseek-v4.1-flash",
+ "limits": {
+  "searches": 12,
+  "fetches": 40,
+  "selects": 40
+ },
+ "at": "2026-12-17T16:36:50+00:00",
+ "queries": [
+  {
+   "query": "\"Out to Lunch!\" Eric Dolphy review",
+   "hits": 9
+  },
+  {
+   "query": "\"Out to Lunch!\" Eric Dolphy liner notes",
+   "hits": 8
+  },
+  {
+   "query": "\"Out to Lunch!\" Eric Dolphy interview",
+   "hits": 7
+  },
+  {
+   "query": "\"Out to Lunch!\" Eric Dolphy 1964 Blue Note",
+   "hits": 8
+  },
+  {
+   "query": "\"Eric Dolphy\" review",
+   "hits": 8
+  },
+  {
+   "query": "\"Eric Dolphy\" interview",
+   "hits": 6
+  },
+  {
+   "query": "\"Hat and Beard\" Eric Dolphy",
+   "hits": 5
+  },
+  {
+   "query": "\"Something Sweet, Something Tender\" Eric Dolphy",
+   "hits": 7
+  },
+  {
+   "query": "\"Gazzelloni\" Eric Dolphy",
+   "hits": 6
+  },
+  {
+   "query": "\"Straight Up and Down\" Eric Dolphy",
+   "hits": 7
+  }
+ ],
+ "counts": {
+  "searches": 10,
+  "dropped: deny list": 26,
+  "pages": 36,
+  "fetches": 27,
+  "oxylabs requests": 34,
+  "names neither the record nor a track": 6,
+  "thin": 2,
+  "fetch failed": 1,
+  "select calls": 27,
+  "selected": 19,
+  "new texts": 13,
+  "index ties": 32
+ },
+ "selected": [
+  {
+   "ids": [
+    "wikipedia-nd-outtolunch"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Out_to_Lunch!",
+   "new": false,
+   "query": "\"Out to Lunch!\" Eric Dolphy review",
+   "why": "Wikipedia article covers background, music, critical reception, track listing, personnel."
+  },
+  {
+   "ids": [
+    "allmusic-nd-outtolunch"
+   ],
+   "url": "https://www.allmusic.com/album/out-to-lunch%21-mw0000241418",
+   "new": false,
+   "query": "\"Out to Lunch!\" Eric Dolphy review",
+   "why": "AllMusic review analyzes album's music, tracks, ensemble, and impact."
+  },
+  {
+   "ids": [
+    "cunniffe-nd-outtolunch"
+   ],
+   "url": "https://jazzhistoryonline.com/eric-dolphy-out-to-lunch/",
+   "new": false,
+   "query": "\"Out to Lunch!\" Eric Dolphy liner notes",
+   "why": "Review of the album, discusses its music, tracks, recording, and reception."
+  },
+  {
+   "ids": [
+    "bluenote-2013-outtolunch"
+   ],
+   "url": "https://www.bluenote.com/spotlight/out-to-lunch-with-eric-dolphy/",
+   "new": false,
+   "query": "\"Out to Lunch!\" Eric Dolphy liner notes",
+   "why": "Discusses album's music, tracks, recording, reception, and meaning."
+  },
+  {
+   "ids": [
+    "klinger-2015-counterbalance"
+   ],
+   "url": "https://www.popmatters.com/eric-dolphy-out-to-lunch-2495565418.html",
+   "new": true,
+   "query": "\"Out to Lunch!\" Eric Dolphy interview",
+   "why": "Analyzes album, tracks, musicians, and critical reception.",
+   "author": "Jason Mendelsohn and Eric Klinger",
+   "title": "Counterbalance: Eric Dolphy – Out to Lunch!",
+   "venue": "PopMatters",
+   "year": 2015,
+   "kind": "article"
+  },
+  {
+   "ids": [
+    "kassel-2019-eric"
+   ],
+   "url": "https://pitchfork.com/reviews/albums/eric-dolphy-musical-prophet-the-expanded-1963-new-york-studio-sessions/",
+   "new": true,
+   "query": "\"Eric Dolphy\" review",
+   "why": "Mentions Out to Lunch! as masterpiece, notes Hutcherson's crucial presence and chamber-jazz style.",
+   "author": "Matthew Kassel",
+   "title": "Eric Dolphy: Musical Prophet: The Expanded 1963 New York Studio Sessions",
+   "venue": "Pitchfork",
+   "year": 2019,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "newjazzunited-2014-eric"
+   ],
+   "url": "https://newjazzunited.com/2014/01/26/eric-dolphy-something-sweet-something-tender-1964/",
+   "new": true,
+   "query": "\"Something Sweet, Something Tender\" Eric Dolphy",
+   "why": "Text names second track on Out to Lunch and comments on Dolphy's style peaking on album.",
+   "author": "",
+   "title": "Eric Dolphy – Something Sweet, Something Tender (1964)",
+   "venue": "NEWJAZZUNITED.COM",
+   "year": 2014,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "grasse-2024-dolphy",
+    "furious-nd-dolphybook"
+   ],
+   "url": "https://www.furious.com/perfect/ericdolphybook.html",
+   "new": false,
+   "query": "\"Gazzelloni\" Eric Dolphy",
+   "why": "Details album tracks, personnel, recording, reception, meaning."
+  },
+  {
+   "ids": [
+    "kunze-2023-out"
+   ],
+   "url": "https://www.everythingjazz.com/story/out-to-lunch-eric-dolphys-avant-garde-masterpiece/",
+   "new": true,
+   "query": "\"Out to Lunch!\" Eric Dolphy review",
+   "why": "Discusses album, tracks, band, composition, reception, and Dolphy's death.",
+   "author": "Stephan Kunze",
+   "title": "Out to Lunch: Eric Dolphy’s avant-garde masterpiece",
+   "venue": "Everything Jazz",
+   "year": 2023,
+   "kind": "article"
+  },
+  {
+   "ids": [
+    "npr-2023-eric"
+   ],
+   "url": "https://www.npr.org/artists/15404201/eric-dolphy",
+   "new": true,
+   "query": "\"Eric Dolphy\" review",
+   "why": "The page includes a review and a library entry discussing Out to Lunch's music and 1964 album.",
+   "author": "",
+   "title": "Eric Dolphy",
+   "venue": "NPR",
+   "year": 2023,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "maita-2024-archive"
+   ],
+   "url": "https://www.jerryjazzmusician.com/from-the-interview-archive-jonathan-grasse-author-of-jazz-revolutionary-the-life-and-music-of-eric-dolphy/",
+   "new": true,
+   "query": "\"Eric Dolphy\" interview",
+   "why": "Interview discusses Out to Lunch as Dolphy's masterwork, its sessions, personnel, and track 'Hat and Beard'.",
+   "author": "Joe Maita",
+   "title": "From the Interview Archive: Jonathan Grasse, author of Jazz Revolutionary: The Life and Music of Eric Dolphy",
+   "venue": "Jerry Jazz Musician",
+   "year": 2024,
+   "kind": "interview"
+  },
+  {
+   "ids": [
+    "spencer-2022-analysis"
+   ],
+   "url": "https://www.cliffsnotes.com/study-notes/26907358",
+   "new": true,
+   "query": "\"Out to Lunch!\" Eric Dolphy liner notes",
+   "why": "Essay analyzes the album's players, reception, and musical freedom.",
+   "author": "Nicole Spencer",
+   "title": "An Analysis of Out to Lunch! by Eric Dolphy",
+   "venue": "CliffsNotes",
+   "year": 2022,
+   "kind": "article"
+  },
+  {
+   "ids": [
+    "jazzword-2014-outtolunch"
+   ],
+   "url": "https://thejazzword.wordpress.com/2014/04/03/back-to-blue-eric-dolphys-out-to-lunch-1964/",
+   "new": false,
+   "query": "\"Out to Lunch!\" Eric Dolphy liner notes",
+   "why": "It reviews the album, tracks, recording, and reception."
+  },
+  {
+   "ids": [
+    "jf-2019-12"
+   ],
+   "url": "https://linernotesmusicblog.wordpress.com/2019/05/23/jazz-is-12-eric-dolphy/",
+   "new": true,
+   "query": "\"Out to Lunch!\" Eric Dolphy liner notes",
+   "why": "Describes album, personnel, standout track, reception.",
+   "author": "JF",
+   "title": "Jazz Is… #12: Eric Dolphy",
+   "venue": "Liner Notes",
+   "year": 2019,
+   "kind": "article"
+  },
+  {
+   "ids": [
+    "bluenote-nd-eric"
+   ],
+   "url": "https://store.bluenote.com/products/eric-dolphy-out-to-lunch-blue-note-essential-vinyl-series-lp?srsltid=AY6E960MbZB0K8j1kQONZpSNLKtMsV2qH-SKSdupAeYSfr41v52H8hNJ",
+   "new": true,
+   "query": "\"Out to Lunch!\" Eric Dolphy 1964 Blue Note",
+   "why": "Shop page includes a passage describing the quintet, recording, and tracks.",
+   "author": "",
+   "title": "Eric Dolphy - Out to Lunch (Blue Note Essential Vinyl Series) LP",
+   "venue": "Blue Note Records",
+   "year": null,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "hubner-2018-eric"
+   ],
+   "url": "https://complexdistractions.blog/2018/11/25/eric-ron-and-me/",
+   "new": true,
+   "query": "\"Hat and Beard\" Eric Dolphy",
+   "why": "Mentions Out To Lunch and track 'Hat and Beard' as a favorite, loving the album.",
+   "author": "J. Hubner",
+   "title": "Eric, Ron, and Me",
+   "venue": "Complex Distractions",
+   "year": 2018,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "morton-1995-great"
+   ],
+   "url": "https://www.thewire.co.uk/in-writing/essays/great-recordings_eric-dolphy_s-out-to-lunch",
+   "new": true,
+   "query": "\"Out to Lunch!\" Eric Dolphy review",
+   "why": "Essay analyzes album's music, tracks, personnel, and reception.",
+   "author": "Brian Morton",
+   "title": "Great Recordings: Eric Dolphy's Out To Lunch",
+   "venue": "The Wire",
+   "year": 1995,
+   "kind": "article"
+  },
+  {
+   "ids": [
+    "burlong-2022-eric"
+   ],
+   "url": "https://jazzviews.net/eric-dolphy-out-to-lunch/",
+   "new": true,
+   "query": "\"Out to Lunch!\" Eric Dolphy review",
+   "why": "Album review discusses Out To Lunch, its tracks, lineup, and music in detail.",
+   "author": "Jim Burlong",
+   "title": "Eric Dolphy – Out To Lunch",
+   "venue": "Jazz Views",
+   "year": 2022,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "williams-2018-eric"
+   ],
+   "url": "https://thebluemoment.com/2018/12/05/eric-dolphy-still-out-there/",
+   "new": true,
+   "query": "\"Out to Lunch!\" Eric Dolphy interview",
+   "why": "Comment discusses Out To Lunch tracks and alternate takes.",
+   "author": "Richard Williams",
+   "title": "Eric Dolphy, still out there",
+   "venue": "thebluemoment.com",
+   "year": 2018,
+   "kind": "web"
+  }
+ ],
+ "rejected": [
+  {
+   "url": "https://www.jazzwise.com/content/features/eric-dolphy-conversations-with-the-unseen",
+   "ids": [
+    "nicholson-2021-dolphy"
+   ],
+   "why": "Only passing mention as classic; no discussion of music, tracks, making, reception, or meaning."
+  },
+  {
+   "url": "https://genius.com/Eric-dolphy-something-sweet-something-tender-lyrics",
+   "ids": [],
+   "why": "Lyrics page/listing; only states instrumental and credits, no discussion of music, making, reception, or meaning."
+  },
+  {
+   "url": "https://store.bluenote.com/products/eric-dolphy-out-to-lunch-blue-note-essential-vinyl-series-lp?srsltid=AY6E960fuBFRux6_ysM4QkiZW0cNgYG6RmTIJqgrRJGaiwgXAKH2kcOU",
+   "ids": [],
+   "why": "Shop page listing; excluded, not substantive discussion."
+  },
+  {
+   "url": "https://musicbrainz.org/release/ba65d78d-1bb8-3eed-9222-fd04d513dc48",
+   "ids": [],
+   "why": "Database release page; tracklist and credits only, no discussion of music, making, or reception."
+  },
+  {
+   "url": "https://www.soundpedia.com/artist/eric-dolphy/song/straight-up-and-down",
+   "ids": [],
+   "why": "Song stats/credits page, not a discussion of the record."
+  },
+  {
+   "url": "https://www.scribd.com/document/605160904/Eric-Dolphy-Solo-on-Straight-Up-and-Down",
+   "ids": [],
+   "why": "Only Scribd metadata and title; no passage about the record."
+  },
+  {
+   "url": "https://store.bluenote.com/products/eric-dolphy-out-to-lunch-lp-blue-note-classic-vinyl-series?srsltid=AY6E962xmGus6AvWsyvrOeUWSYssFw-fZNa4tlQI7j_O2FYCqsSwu8e6",
+   "ids": [],
+   "why": "Shop page product listing; excluded as a listing despite brief description."
+  },
+  {
+   "url": "https://resonancerecords.org/artists/eric-dolphy/",
+   "ids": [],
+   "why": "Passing mention only; no discussion of its music, tracks, making, reception, or meaning."
+  }
+ ],
+ "index": [
+  {
+   "id": "anderson-2007-thisisourmusic",
+   "chunk": "anderson-2007-thisisourmusic#276"
+  },
+  {
+   "id": "blumenthal-2000-oxford",
+   "chunk": "blumenthal-2000-oxford#481"
+  },
+  {
+   "id": "coleman-2014-quintet",
+   "chunk": "coleman-2014-quintet#69"
+  },
+  {
+   "id": "coleman-2016-avantgarde",
+   "chunk": "coleman-2016-avantgarde#69"
+  },
+  {
+   "id": "deveaux-2009-jazz",
+   "chunk": "deveaux-2009-jazz#567"
+  },
+  {
+   "id": "dipiero-2022-contingent",
+   "chunk": "dipiero-2022-contingent#23"
+  },
+  {
+   "id": "downbeat-1966-meditations66",
+   "chunk": "downbeat-1966-meditations66#34"
+  },
+  {
+   "id": "gabbard-2016-mingus",
+   "chunk": "gabbard-2016-mingus#267"
+  },
+  {
+   "id": "gennari-2006-blowin",
+   "chunk": "gennari-2006-blowin#590"
+  },
+  {
+   "id": "gioia-2011-history",
+   "chunk": "gioia-2011-history#452"
+  },
+  {
+   "id": "grasse-2024-revolutionary",
+   "chunk": "grasse-2024-revolutionary#329"
+  },
+  {
+   "id": "gregor-2019-davis",
+   "chunk": "gregor-2019-davis#5"
+  },
+  {
+   "id": "hannaford-2025-synthetic",
+   "chunk": "hannaford-2025-synthetic#1"
+  },
+  {
+   "id": "iles-2015-bassclarinet",
+   "chunk": "iles-2015-bassclarinet#30"
+  },
+  {
+   "id": "jackson-2012-blowin",
+   "chunk": "jackson-2012-blowin#314"
+  },
+  {
+   "id": "kahn-2002-lovesupreme",
+   "chunk": "kahn-2002-lovesupreme#192"
+  },
+  {
+   "id": "kelley-1999-bmrj",
+   "chunk": "kelley-1999-bmrj#36"
+  },
+  {
+   "id": "kelley-1999-monastery",
+   "chunk": "kelley-1999-monastery#31"
+  },
+  {
+   "id": "litweiler-1984-freedom",
+   "chunk": "litweiler-1984-freedom#59"
+  },
+  {
+   "id": "ljc-2013-outtolunch",
+   "chunk": "ljc-2013-outtolunch#3"
+  },
+  {
+   "id": "lock-1988-forces",
+   "chunk": "lock-1988-forces#17"
+  },
+  {
+   "id": "lock-1988-forcesbook",
+   "chunk": "lock-1988-forcesbook#79"
+  },
+  {
+   "id": "lock-1999-blutopia",
+   "chunk": "lock-1999-blutopia#69"
+  },
+  {
+   "id": "ratliff-2002-essential",
+   "chunk": "ratliff-2002-essential#141"
+  },
+  {
+   "id": "simosko-1996-eric",
+   "chunk": "simosko-1996-eric#20"
+  },
+  {
+   "id": "spellman-1966-four",
+   "chunk": "spellman-1966-four#124"
+  },
+  {
+   "id": "swenson-1999-rolling",
+   "chunk": "swenson-1999-rolling#400"
+  },
+  {
+   "id": "szwed-1997-space",
+   "chunk": "szwed-1997-space#455"
+  },
+  {
+   "id": "tomsrecordclub-2025-outtolunch",
+   "chunk": "tomsrecordclub-2025-outtolunch#0"
+  },
+  {
+   "id": "waters-2011-quintet",
+   "chunk": "waters-2011-quintet#47"
+  },
+  {
+   "id": "wilmer-1977-serious",
+   "chunk": "wilmer-1977-serious#370"
+  },
+  {
+   "id": "youllhearit-2026-shape",
+   "chunk": "youllhearit-2026-shape#26"
+  }
+ ],
+ "wanted": [],
+ "failed": [
+  {
+   "stage": "fetch",
+   "url": "https://forums.stevehoffman.tv/threads/eric-dolphy-cds.293758/",
+   "error": "https://forums.stevehoffman.tv/threads/eric-dolphy-cds.293758/: HTTP 403"
+  }
+ ],
+ "tokens": {
+  "calls": 27,
+  "in": 81277,
+  "out": 33536,
+  "reasoning": 32142,
+  "usd": 0.02576
+ },
+ "seconds": 177.2
+}

@@ -1,0 +1,322 @@
+{
+ "version": "harvest-1",
+ "record": "ahmed-play-monk",
+ "run": "ahmed-play-monk:46905c9b",
+ "selector": "deepseek/deepseek-v4.1-flash",
+ "limits": {
+  "searches": 12,
+  "fetches": 40,
+  "selects": 40
+ },
+ "at": "2026-12-17T16:39:47+00:00",
+ "queries": [
+  {
+   "query": "\"Play Monk\" Ahmed review",
+   "hits": 9
+  },
+  {
+   "query": "\"Play Monk\" Ahmed liner notes",
+   "hits": 9
+  },
+  {
+   "query": "\"Play Monk\" Ahmed interview",
+   "hits": 9
+  },
+  {
+   "query": "\"Play Monk\" Ahmed 2025 OTOroku",
+   "hits": 9
+  },
+  {
+   "query": "\"Ahmed\" review",
+   "hits": 8
+  },
+  {
+   "query": "\"Ahmed\" interview",
+   "hits": 5
+  },
+  {
+   "query": "\"Bye-Ya / Epistrophy\" Ahmed",
+   "hits": 8
+  },
+  {
+   "query": "\"Epistrophy\" Ahmed",
+   "hits": 8
+  },
+  {
+   "query": "\"Evidence\" Ahmed",
+   "hits": 7
+  },
+  {
+   "query": "\"Friday Thirteenth\" Ahmed",
+   "hits": 8
+  },
+  {
+   "query": "\"Oska T\" Ahmed",
+   "hits": 8
+  },
+  {
+   "query": "\"Round Midnight\" Ahmed",
+   "hits": 8
+  }
+ ],
+ "counts": {
+  "searches": 12,
+  "dropped: deny list": 22,
+  "pages": 43,
+  "fetches": 35,
+  "oxylabs requests": 44,
+  "fetch failed": 1,
+  "names neither the record nor a track": 14,
+  "thin": 3,
+  "select calls": 25,
+  "selected": 15,
+  "new texts": 8,
+  "index ties": 0
+ },
+ "selected": [
+  {
+   "ids": [
+    "sharpe-2026-playmonk"
+   ],
+   "url": "https://www.allaboutjazz.com/play-monk-ahmed-otoroku",
+   "new": false,
+   "query": "\"Play Monk\" Ahmed review",
+   "why": "Album review analyzes music, tracks, personnel, and reception of Play Monk."
+  },
+  {
+   "ids": [
+    "martinotti-2026-playmonk"
+   ],
+   "url": "https://www.freejazzblog.org/2026/07/ahmed-play-monk-otoroku-2026.html",
+   "new": false,
+   "query": "\"Play Monk\" Ahmed review",
+   "why": "Review of Play Monk; discusses its music, tracks, recording, and acclaim."
+  },
+  {
+   "ids": [
+    "dayan-2026-playmonk"
+   ],
+   "url": "https://pitchfork.com/reviews/albums/ahmed-play-monk/",
+   "new": false,
+   "query": "\"Play Monk\" Ahmed review",
+   "why": "Full review of Play Monk, discussing its tracks, performances, and reception."
+  },
+  {
+   "ids": [
+    "amn-2026-playmonk"
+   ],
+   "url": "https://avantmusicnews.com/2026/04/09/amn-reviews-%D8%A3%D8%AD%D9%85%D8%AF-ahmed-play-monk-2026-otoroku/",
+   "new": false,
+   "query": "\"Play Monk\" Ahmed review",
+   "why": "Review of Play Monk, its music, tracks, process, and reception."
+  },
+  {
+   "ids": [
+    "rosenstein-2026-playmonk"
+   ],
+   "url": "https://www.pointofdeparture.org/PoD95/PoD95MoreMoments2.html",
+   "new": false,
+   "query": "\"Epistrophy\" Ahmed",
+   "why": "Review evaluates Play Monk, its tracks, and the group's Monk deconstructions."
+  },
+  {
+   "ids": [
+    "ahmed-2026-bandcamp"
+   ],
+   "url": "https://ahmedquartet.bandcamp.com/album/play-monk",
+   "new": false,
+   "query": "\"Play Monk\" Ahmed liner notes",
+   "why": "Bandcamp album page includes about, credits, track list, and fan reviews of Play Monk."
+  },
+  {
+   "ids": [
+    "meyer-2026-essential"
+   ],
+   "url": "https://magnetmagazine.com/2026/06/29/essential-new-music-ahmeds-play-monk/",
+   "new": true,
+   "query": "\"Play Monk\" Ahmed review",
+   "why": "Review of Play Monk discusses its music, track Round Midnight, and band's approach.",
+   "author": "Bill Meyer",
+   "title": "Essential New Music: أحمد [Ahmed]’s “Play Monk”",
+   "venue": "Magnet Magazine",
+   "year": 2026,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "squidco-nd-ahmed"
+   ],
+   "url": "https://www.squidco.com/miva/merchant.mvc?Screen=PROD&Store_Code=S&Product_Code=37428",
+   "new": true,
+   "query": "\"Play Monk\" Ahmed liner notes",
+   "why": "Product page includes descriptive passage about album's concept, personnel, and music.",
+   "author": "",
+   "title": "Squidco: [ahmed] (Thomas / Grip / Gerbal / Wright): Play Monk [2 CDs]",
+   "venue": "Squidco",
+   "year": null,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "co-nd-play"
+   ],
+   "url": "https://www.cafeoto.co.uk/shop/ahmed-play-monk/",
+   "new": true,
+   "query": "\"Play Monk\" Ahmed review",
+   "why": "Shop page describes album, tracks, concept, recording, and packaging.",
+   "author": "",
+   "title": "Play Monk",
+   "venue": "Cafe OTO",
+   "year": null,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "giustiniano-2026-ahmed"
+   ],
+   "url": "https://ondarock.com/reviews/2026-ahmed-play-monk/",
+   "new": true,
+   "query": "\"Play Monk\" Ahmed interview",
+   "why": "Review of Ahmed's Play Monk, discussing its music, tracks, and recording context.",
+   "author": "Alessandro Giustiniano",
+   "title": "AHMED - Play Monk",
+   "venue": "OndaRock.it",
+   "year": 2026,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "360-2026-fimav"
+   ],
+   "url": "https://panm360.com/en/agenda/fimav-%D8%A3%D8%AD%D9%85%D8%AF-ahmed-play-monk-a-la-salle-les-freres-lemaire/",
+   "new": true,
+   "query": "\"Play Monk\" Ahmed interview",
+   "why": "Mentions new record Play Monk and its Monk repertoire.",
+   "author": "Rédaction PAN M 360",
+   "title": "FIMAV : أحمد [Ahmed] « Play Monk » à la salle les-frères-Lemaire",
+   "venue": "PAN M 360",
+   "year": 2026,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "cafeoto-2026-launch"
+   ],
+   "url": "https://www.cafeoto.co.uk/events/ahmed-matinee-2026/",
+   "new": false,
+   "query": "\"Play Monk\" Ahmed liner notes",
+   "why": "Describes the album's Monk material, 2CD release, and musical approach."
+  },
+  {
+   "ids": [
+    "soundohm-2026-ahmed"
+   ],
+   "url": "https://www.soundohm.com/product/play-monk-2cd",
+   "new": true,
+   "query": "\"Play Monk\" Ahmed 2025 OTOroku",
+   "why": "Detailed product description discusses music, recording, concept, and reception of Play Monk.",
+   "author": "",
+   "title": "Ahmed – Play Monk (2CD) – Soundohm",
+   "venue": "Soundohm",
+   "year": 2026,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "rondeau-2026-fimav"
+   ],
+   "url": "https://panm360.com/en/gig_review/fimav-2026-%D8%A3%D8%AD%D9%85%D8%AF-ahmed-souleve-le-debat/",
+   "new": true,
+   "query": "\"Friday Thirteenth\" Ahmed",
+   "why": "Describes live performance of Monk material, including track Evidence, and links to Play Monk album.",
+   "author": "Michel Rondeau",
+   "title": "FIMAV 2026 | أحمد [Ahmed] Raises the Debate",
+   "venue": "PAN M 360",
+   "year": 2026,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "hill-2026-ahmed"
+   ],
+   "url": "https://exclaim.ca/music/article/ahmed-fimav-concert-review-thelonious-monk",
+   "new": true,
+   "query": "\"Play Monk\" Ahmed liner notes",
+   "why": "Mentions Play Monk double album, its liner notes, and the group's Monk deconstruction.",
+   "author": "Eric Hill",
+   "title": "أحمد (Ahmed) Warped Time at FIMAV by Deconstructing Thelonious Monk",
+   "venue": "Exclaim!",
+   "year": 2026,
+   "kind": "review"
+  }
+ ],
+ "rejected": [
+  {
+   "url": "https://ahmedquartet.bandcamp.com/track/bye-ya-epistrophy",
+   "ids": [],
+   "why": "Bandcamp shop page for track; only purchase info and credits, no discussion of music."
+  },
+  {
+   "url": "https://ahmedquartet.bandcamp.com/track/epistrophy",
+   "ids": [],
+   "why": "Bandcamp shop page listing track; no discussion of music, making, reception, or meaning."
+  },
+  {
+   "url": "https://ahmedquartet.bandcamp.com/track/friday-thirteenth",
+   "ids": [],
+   "why": "Bandcamp shop page/listing; no discussion of music, track, making, reception, or meaning."
+  },
+  {
+   "url": "https://ahmedquartet.bandcamp.com/track/oska-t",
+   "ids": [],
+   "why": "Bandcamp shop page listing track; no discussion of music, making, reception, or meaning."
+  },
+  {
+   "url": "https://ahmedquartet.bandcamp.com/track/round-midnight",
+   "ids": [],
+   "why": "It is a Bandcamp shop page for the track, with purchase options and credits, not discussion."
+  },
+  {
+   "url": "https://ahmedquartet.bandcamp.com/track/evidence",
+   "ids": [],
+   "why": "Bandcamp track/shop page; only title, credits, purchase, no discussion of music or track."
+  },
+  {
+   "url": "https://www.besteveralbums.com/thechart.php?t=3294535",
+   "ids": [],
+   "why": "Track listing page with rating only; no discussion of music, making, or reception."
+  },
+  {
+   "url": "https://trackify.am/track/7solxBrgy2utiBc6WWPfAG",
+   "ids": [],
+   "why": "Streaming-stats track page: title, duration, listener counts, no discussion of the music."
+  },
+  {
+   "url": "https://www.bluenote.com/theon-cross-covers-thelonious-monks-epistrophy-blue-note-reimagined-ii/",
+   "ids": [],
+   "why": "Text covers Theon Cross's 'Epistrophy' on Blue Note Re:imagined II, not Ahmed's Play Monk."
+  },
+  {
+   "url": "https://www.jazzbasstranscriptions.com/en/transcriptions/round-midnight-ahmed-abdul-malik-full-bass-line",
+   "ids": [],
+   "why": "Text is a bass transcription page for Ahmed Abdul-Malik's 'Round Midnight, not Ahmed's Play Monk."
+  }
+ ],
+ "index": [],
+ "wanted": [],
+ "failed": [
+  {
+   "stage": "fetch",
+   "url": "https://www.jazzwise.com/reviews/ahmed-play-monk",
+   "error": "https://www.jazzwise.com/reviews/ahmed-play-monk: HTTP 403"
+  }
+ ],
+ "tokens": {
+  "calls": 25,
+  "in": 62275,
+  "out": 23718,
+  "reasoning": 22340,
+  "usd": 0.019633
+ },
+ "seconds": 154.1
+}

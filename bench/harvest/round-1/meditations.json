@@ -1,0 +1,579 @@
+{
+ "version": "harvest-1",
+ "record": "meditations",
+ "run": "meditations:9a8a5b0c",
+ "selector": "deepseek/deepseek-v4.1-flash",
+ "limits": {
+  "searches": 12,
+  "fetches": 40,
+  "selects": 40
+ },
+ "at": "2026-12-17T16:33:48+00:00",
+ "queries": [
+  {
+   "query": "\"Meditations\" John Coltrane review",
+   "hits": 9
+  },
+  {
+   "query": "\"Meditations\" John Coltrane liner notes",
+   "hits": 8
+  },
+  {
+   "query": "\"Meditations\" John Coltrane interview",
+   "hits": 9
+  },
+  {
+   "query": "\"Meditations\" John Coltrane 1965 impulse!",
+   "hits": 9
+  },
+  {
+   "query": "\"John Coltrane\" review",
+   "hits": 8
+  },
+  {
+   "query": "\"John Coltrane\" interview",
+   "hits": 8
+  },
+  {
+   "query": "\"The Father and the Son and the Holy Ghost\" John Coltrane",
+   "hits": 7
+  },
+  {
+   "query": "\"Compassion\" John Coltrane",
+   "hits": 7
+  },
+  {
+   "query": "\"Love\" John Coltrane",
+   "hits": 6
+  },
+  {
+   "query": "\"Consequences\" John Coltrane",
+   "hits": 8
+  },
+  {
+   "query": "\"Serenity\" John Coltrane",
+   "hits": 7
+  }
+ ],
+ "counts": {
+  "searches": 11,
+  "dropped: deny list": 24,
+  "pages": 54,
+  "over the fetch limit": 13,
+  "fetches": 40,
+  "oxylabs requests": 45,
+  "fetch failed": 6,
+  "names neither the record nor a track": 9,
+  "thin": 3,
+  "select calls": 23,
+  "selected": 12,
+  "new texts": 12,
+  "index ties": 59
+ },
+ "selected": [
+  {
+   "ids": [
+    "projects-2006-meditations"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Meditations_(John_Coltrane_album)",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane 1965 impulse!",
+   "why": "Article about Meditations album, its music, personnel, and release.",
+   "author": "Contributors to Wikimedia projects",
+   "title": "Meditations (John Coltrane album) - Wikipedia",
+   "venue": "Wikipedia",
+   "year": 2006,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "o-grady-2016-john"
+   ],
+   "url": "https://www.allaboutjazz.com/meditations-john-coltrane-impulse-review-by-sacha-ogrady",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane review",
+   "why": "Review discusses album's music, tracks, personnel, and reception.",
+   "author": "Sacha O'Grady",
+   "title": "John Coltrane: Meditations",
+   "venue": "All About Jazz",
+   "year": 2016,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "staff-1965-meditations"
+   ],
+   "url": "https://www.allmusic.com/album/meditations-mw0000197324",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane review",
+   "why": "AllMusic review discusses Meditations, its tracks, lineup, and free jazz style.",
+   "author": "Rovi Staff",
+   "title": "Meditations Review",
+   "venue": "AllMusic",
+   "year": 1965,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "reid-2021-john"
+   ],
+   "url": "http://www.elsewhere.co.nz/albumconsidered/9966/john-coltrane-first-meditations-for-quartet-considered-1965-supreme-love-and-its-consequences/",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane review",
+   "why": "Mentions Meditations' 1966 sextet recording, track order, and comparison to First Meditations.",
+   "author": "Graham Reid",
+   "title": "JOHN COLTRANE. FIRST MEDITATIONS (FOR QUARTET), CONSIDERED (1965): Supreme love . . . and its consequences",
+   "venue": "Elsewhere",
+   "year": 2021,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "armstrong-2026-john"
+   ],
+   "url": "https://www.udiscovermusic.com/news/john-coltrane-meditations-verve-vault/",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane 1965 impulse!",
+   "why": "Article about Meditations vinyl reissue, its 1965 session, tracks, and players.",
+   "author": "Sam Armstrong",
+   "title": "John Coltrane’s ‘Meditations’ Gets Vinyl Reissue",
+   "venue": "uDiscover Music",
+   "year": 2026,
+   "kind": "article"
+  },
+  {
+   "ids": [
+    "listal-2011-meditations"
+   ],
+   "url": "https://www.listal.com/music/meditations-john-coltrane/reviews",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane liner notes",
+   "why": "Review discusses album's tracks, players, recording, and reception.",
+   "author": "",
+   "title": "Meditations review",
+   "venue": "Listal.com",
+   "year": 2011,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "newjazzunited-2014-john"
+   ],
+   "url": "https://newjazzunited.com/2014/12/01/john-coltrane-consequences-1965/",
+   "new": true,
+   "query": "\"Consequences\" John Coltrane",
+   "why": "Discusses album Meditations, track Consequences, recording date, players, and meaning.",
+   "author": "",
+   "title": "John Coltrane – Consequences (1965)",
+   "venue": "NEWJAZZUNITED.COM",
+   "year": 2014,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "groovespin-2022-john"
+   ],
+   "url": "https://www.groovespin.com/album/john-coltrane-meditations-1966-121021?srsltid=AY6E960WPAOUSwVxFLJ5XRBj2bkUzONCNIVyqIsv5RPv3TivAZYKgA9R",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane liner notes",
+   "why": "Contains a descriptive passage on the album's style, sessions, personnel, and tracks.",
+   "author": "",
+   "title": "John Coltrane: Meditations Vinyl, LP, CD",
+   "venue": "GROOVESPIN.COM",
+   "year": 2022,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "brunet-2020-love"
+   ],
+   "url": "https://panm360.com/en/interviews-panm360/a-love-supreme-electric-henry-kaiser-et-ses-electrisants-collegues/",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane interview",
+   "why": "Mentions Coltrane's Meditations as source, free-jazz style, relation to A Love Supreme.",
+   "author": "Alain Brunet",
+   "title": "A Love Supreme Electric: Henry Kaiser and his electrifying colleagues",
+   "venue": "PAN M 360",
+   "year": 2020,
+   "kind": "interview"
+  },
+  {
+   "ids": [
+    "wimmer-2015-john"
+   ],
+   "url": "https://micahwimmerwrites.wordpress.com/2015/11/23/john-coltrane-meditations/",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane review",
+   "why": "Reviews album's spiritual themes, tracks, players, and final Tyner/Jones appearance.",
+   "author": "Micah Wimmer",
+   "title": "John Coltrane- Meditations",
+   "venue": "Writings on Theology, Basketball, and Culture",
+   "year": 2015,
+   "kind": "review"
+  },
+  {
+   "ids": [
+    "genius-1966-father"
+   ],
+   "url": "https://genius.com/John-coltrane-the-father-and-the-son-and-the-holy-ghost-lyrics",
+   "new": true,
+   "query": "\"The Father and the Son and the Holy Ghost\" John Coltrane",
+   "why": "States the track is instrumental and lists credits.",
+   "author": "",
+   "title": "The Father and the Son and the Holy Ghost",
+   "venue": "Genius",
+   "year": 1966,
+   "kind": "web"
+  },
+  {
+   "ids": [
+    "markjazz-2011-meditations"
+   ],
+   "url": "https://www.listal.com/viewentry/1841408",
+   "new": true,
+   "query": "\"Meditations\" John Coltrane liner notes",
+   "why": "Review of Meditations discusses its tracks, players, and music.",
+   "author": "markjazz",
+   "title": "Review of Meditations",
+   "venue": "Listal.com",
+   "year": 2011,
+   "kind": "review"
+  }
+ ],
+ "rejected": [
+  {
+   "url": "https://www.jazztimes.com/reviews/books/impressions-meditations-expression-thoughts-on-coltrane-the-definitive-visual-celebration-of-the-legend/",
+   "ids": [],
+   "why": "Mentions Meditations only in title; article reviews a Coltrane photo book, not the album."
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/A_Love_Supreme",
+   "ids": [],
+   "why": "Only lists Meditations in a discography/navbox; no discussion of the album."
+  },
+  {
+   "url": "https://www.jazztimes.com/reviews/albums/recollecting-collecting-the-coltrane-100/",
+   "ids": [],
+   "why": "Only a passing mention in a list of Coltrane reissues; no discussion of Meditations itself."
+  },
+  {
+   "url": "https://www.furious.com/perfect/coltrane.html",
+   "ids": [],
+   "why": "Only passing mentions of Meditations; no discussion of its music, tracks, making, reception, or meaning."
+  },
+  {
+   "url": "https://genius.com/John-coltrane-consequences-lyrics",
+   "ids": [],
+   "why": "Lyrics page with track metadata and credits; no discussion of music or reception."
+  },
+  {
+   "url": "https://lunarecordshop.com/products/john-coltrane-meditations-verve-vault-seriesvinyl-lp?srsltid=AY6E960wtPiOda35ZKcyUWwugFoAE2tw1i09xS8gD3mj-4MY8B5co_Xz",
+   "ids": [],
+   "why": "Shop listing only; no discussion of music, tracks, making, reception, or meaning."
+  },
+  {
+   "url": "https://store.ververecords.com/products/john-coltrane-meditations-verve-vault-series-lp?srsltid=AY6E96252H_iv_lKugA3u8uL0QAuzmgRLNeEO0epjoaBwlrTMdEw4Olv",
+   "ids": [],
+   "why": "Shop page product listing; excluded even with descriptive blurb."
+  },
+  {
+   "url": "https://artsfuse.org/161110/jazz-cd-review-compassion-a-deft-homage-to-john-coltrane/",
+   "ids": [],
+   "why": "Review of Liebman/Lovano tribute album; mentions 'Compassion' track but not Coltrane's Meditations."
+  },
+  {
+   "url": "https://www.plaidroomrecords.com/products/john-coltrane-first-meditations-for-quartet-372811?srsltid=AY6E960Va73wyl8hd-n1959OwHV0h2seegiXkB5wI9Nx-fJtC5BnBskb",
+   "ids": [],
+   "why": "Shop listing for First Meditations, not Meditations; only condition and price, no discussion."
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESWgHEIkXXtEWoeN59XuDtpWh9kuWcCTehha1I39LKyMlWxlWBc0AHWBitWCxN4hqrDyWfEnDP5Nj7yqYR0AFt9d73kmT-g1VJRqSmHPlxNpF8xRx9AhwXyKgeBg&gsessionid=IXi7tlcyjgabazkSB5vn4hD6p9RB-FgpqLjJG4R14oONv3KhJutEwQ",
+   "ids": [],
+   "why": "Only listed in discography; no discussion of album."
+  },
+  {
+   "url": "https://store.everythingjazz.com/products/john-coltrane-meditations-verve-vault-series-1lp?srsltid=AY6E962zV3WRThmb2nLhq3BUhU_7Xask4XsUIT-ihLcWF5dcVUWg8Hmu",
+   "ids": [],
+   "why": "Shop page listing; excluded by instructions."
+  }
+ ],
+ "index": [
+  {
+   "id": "anderson-1996-favoritethings",
+   "chunk": "anderson-1996-favoritethings#3"
+  },
+  {
+   "id": "anderson-2007-thisisourmusic",
+   "chunk": "anderson-2007-thisisourmusic#134"
+  },
+  {
+   "id": "artmusiclounge-2016-mingus",
+   "chunk": "artmusiclounge-2016-mingus#21"
+  },
+  {
+   "id": "babin-2021-twobasses",
+   "chunk": "babin-2021-twobasses#3"
+  },
+  {
+   "id": "baraka-1963-coltrane",
+   "chunk": "baraka-1963-coltrane#110"
+  },
+  {
+   "id": "baraka-1964-birdland",
+   "chunk": "baraka-1964-birdland#110"
+  },
+  {
+   "id": "baraka-1967-changing",
+   "chunk": "baraka-1967-changing#110"
+  },
+  {
+   "id": "berkman-2010-monument",
+   "chunk": "berkman-2010-monument#165"
+  },
+  {
+   "id": "beta-2026-cosmic",
+   "chunk": "beta-2026-cosmic#149"
+  },
+  {
+   "id": "bierman-2015-sanders",
+   "chunk": "bierman-2015-sanders#3"
+  },
+  {
+   "id": "blumenthal-2000-oxford",
+   "chunk": "blumenthal-2000-oxford#471"
+  },
+  {
+   "id": "chase-2019-freejazz",
+   "chunk": "chase-2019-freejazz#19"
+  },
+  {
+   "id": "coleman-2014-quintet",
+   "chunk": "coleman-2014-quintet#127"
+  },
+  {
+   "id": "coleman-2016-avantgarde",
+   "chunk": "coleman-2016-avantgarde#127"
+  },
+  {
+   "id": "contemporary-1959-crnews",
+   "chunk": "contemporary-1959-crnews#53"
+  },
+  {
+   "id": "cook-2008-penguin",
+   "chunk": "cook-2008-penguin#897"
+  },
+  {
+   "id": "demicheal-1966-meditations66",
+   "chunk": "demicheal-1966-meditations66#3"
+  },
+  {
+   "id": "devito-2013-reference",
+   "chunk": "devito-2013-reference#513"
+  },
+  {
+   "id": "gabbard-2016-mingus",
+   "chunk": "gabbard-2016-mingus#277"
+  },
+  {
+   "id": "giddins-1998-visions",
+   "chunk": "giddins-1998-visions#612"
+  },
+  {
+   "id": "gioia-2011-history",
+   "chunk": "gioia-2011-history#448"
+  },
+  {
+   "id": "gioia-2012-standards",
+   "chunk": "gioia-2012-standards#141"
+  },
+  {
+   "id": "grasse-2024-revolutionary",
+   "chunk": "grasse-2024-revolutionary#274"
+  },
+  {
+   "id": "harrison-1978-modern",
+   "chunk": "harrison-1978-modern#299"
+  },
+  {
+   "id": "jackson-2012-blowin",
+   "chunk": "jackson-2012-blowin#321"
+  },
+  {
+   "id": "jazzdisco-nd-coltrane",
+   "chunk": "jazzdisco-nd-coltrane#77"
+  },
+  {
+   "id": "jazzdisco-nd-dolphy",
+   "chunk": "jazzdisco-nd-dolphy#35"
+  },
+  {
+   "id": "jazzdisco-nd-sanders",
+   "chunk": "jazzdisco-nd-sanders#2"
+  },
+  {
+   "id": "jost-1974-freejazz",
+   "chunk": "jost-1974-freejazz#117"
+  },
+  {
+   "id": "kahn-2002-lovesupreme",
+   "chunk": "kahn-2002-lovesupreme#150"
+  },
+  {
+   "id": "kahn-2006-impulse",
+   "chunk": "kahn-2006-impulse#128"
+  },
+  {
+   "id": "kelley-1999-bmrj",
+   "chunk": "kelley-1999-bmrj#44"
+  },
+  {
+   "id": "kelley-2009-monk",
+   "chunk": "kelley-2009-monk#882"
+  },
+  {
+   "id": "kofsky-1970-nationalism",
+   "chunk": "kofsky-1970-nationalism#188"
+  },
+  {
+   "id": "koloda-2022-holyghost",
+   "chunk": "koloda-2022-holyghost#148"
+  },
+  {
+   "id": "levy-2022-colossus",
+   "chunk": "levy-2022-colossus#536"
+  },
+  {
+   "id": "litweiler-1984-freedom",
+   "chunk": "litweiler-1984-freedom#61"
+  },
+  {
+   "id": "lock-1988-forcesbook",
+   "chunk": "lock-1988-forcesbook#269"
+  },
+  {
+   "id": "lovano-2008-dozens",
+   "chunk": "lovano-2008-dozens#59"
+  },
+  {
+   "id": "mcelfresh-1997-ayler",
+   "chunk": "mcelfresh-1997-ayler#40"
+  },
+  {
+   "id": "monson-2007-freedomsounds",
+   "chunk": "monson-2007-freedomsounds#322"
+  },
+  {
+   "id": "mound-2022-karma",
+   "chunk": "mound-2022-karma#4"
+  },
+  {
+   "id": "ogallagher-2021-interstellar",
+   "chunk": "ogallagher-2021-interstellar#18"
+  },
+  {
+   "id": "porter-1998-coltrane",
+   "chunk": "porter-1998-coltrane#309"
+  },
+  {
+   "id": "priestley-1982-mingus",
+   "chunk": "priestley-1982-mingus#190"
+  },
+  {
+   "id": "ratliff-2002-essential",
+   "chunk": "ratliff-2002-essential#161"
+  },
+  {
+   "id": "ratliff-2007-coltrane",
+   "chunk": "ratliff-2007-coltrane#108"
+  },
+  {
+   "id": "russo-1966-meditations66",
+   "chunk": "russo-1966-meditations66#3"
+  },
+  {
+   "id": "santoro-2000-myself",
+   "chunk": "santoro-2000-myself#274"
+  },
+  {
+   "id": "saul-2003-freedom",
+   "chunk": "saul-2003-freedom#317"
+  },
+  {
+   "id": "simosko-1996-eric",
+   "chunk": "simosko-1996-eric#18"
+  },
+  {
+   "id": "steinbeck-2017-folks",
+   "chunk": "steinbeck-2017-folks#322"
+  },
+  {
+   "id": "swenson-1999-rolling",
+   "chunk": "swenson-1999-rolling#329"
+  },
+  {
+   "id": "thomas-1975-chasin",
+   "chunk": "thomas-1975-chasin#226"
+  },
+  {
+   "id": "warr-nd-trane",
+   "chunk": "warr-nd-trane#0"
+  },
+  {
+   "id": "wikipedia-nd-kindofblue",
+   "chunk": "wikipedia-nd-kindofblue#22"
+  },
+  {
+   "id": "williams-1993-tradition",
+   "chunk": "williams-1993-tradition#203"
+  },
+  {
+   "id": "wilmer-1977-serious",
+   "chunk": "wilmer-1977-serious#49"
+  },
+  {
+   "id": "wilmer-1997-spiritsrejoice",
+   "chunk": "wilmer-1997-spiritsrejoice#40"
+  }
+ ],
+ "wanted": [],
+ "failed": [
+  {
+   "stage": "fetch",
+   "url": "https://www.jazzwise.com/content/features/joe-lovano-interview-turning-points",
+   "error": "https://www.jazzwise.com/content/features/joe-lovano-interview-turning-points: HTTP 403"
+  },
+  {
+   "stage": "fetch",
+   "url": "https://forums.stevehoffman.tv/threads/the-two-john-coltranes-meditations-lets-talk-about-it.365891/",
+   "error": "https://forums.stevehoffman.tv/threads/the-two-john-coltranes-meditations-lets-talk-about-it.365891/: HTTP 403"
+  },
+  {
+   "stage": "fetch",
+   "url": "https://www.jazzwise.com/reviews/dave-liebman-joe-lovano-compassion-the-music-of-john-coltrane",
+   "error": "https://www.jazzwise.com/reviews/dave-liebman-joe-lovano-compassion-the-music-of-john-coltrane: HTTP 403"
+  },
+  {
+   "stage": "fetch",
+   "url": "https://www.jazzmessengers.com/en/112128/john-coltrane/meditations-acoustic-sounds-series-john-coltrane",
+   "error": "https://www.jazzmessengers.com/en/112128/john-coltrane/meditations-acoustic-sounds-series-john-coltrane: HTTP 468"
+  },
+  {
+   "stage": "fetch",
+   "url": "https://www.google.com/goto?url=CAESogEBxCJF1wIghEWvDHb_dO7zhSdG8fe5u74e8aV4ZBnovJ1G9c6jW7p8ABjbxfeIHkx-v_QqIRAzxBnAcH9jzBn8cXWBb5oA3B33wx_kfZ7ztBRPvujVRYe3jCxzAkzWjw3vIcWzzCJXDdc6x_u7YWcbNFzPTalrGiQxCdhXkVngeqwzSHr2dIC7VlAcl17UWaOV96GMhdwTKjGqlWkAee9piWo&gsessionid=IXi7tlcyjgabazkSB5vn4hD6p9RB-FgpqLjJG4R14oONv3KhJutEwQ",
+   "error": "https://forums.stevehoffman.tv/threads/the-two-john-coltranes-meditations-lets-talk-about-it.365891/: HTTP 403"
+  },
+  {
+   "stage": "fetch",
+   "url": "https://www.jazzmusicarchives.com/review/meditations/237170",
+   "error": "https://www.jazzmusicarchives.com/review/meditations/237170: HTTP 403"
+  }
+ ],
+ "tokens": {
+  "calls": 23,
+  "in": 57682,
+  "out": 27235,
+  "reasoning": 26080,
+  "usd": 0.017492
+ },
+ "seconds": 181.5
+}
