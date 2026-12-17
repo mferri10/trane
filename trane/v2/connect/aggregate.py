@@ -211,7 +211,7 @@ def compute(lib: Library, classes: dict | None = None, packs: dict | None = None
     db = db or texts.open_index()
     try:
         links = critical.pool(lib, names, db) if links is None else links
-        tunes = tune.factors(lib, names, db) if db is not None else tune._works(lib)
+        tunes = tune.factors(lib, names, db) if db is not None else tune.discography(lib)
     finally:
         if own_db and db is not None:
             db.close()

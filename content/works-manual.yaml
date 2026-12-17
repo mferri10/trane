@@ -1,0 +1,75 @@
+# Hand-made work links (trane-a102): the works of tracks that MusicBrainz links to no work.
+# The rules and the shape: trane/v2/works_manual.py. Code never matches a tune by its title: a person, or a session
+# on Marco's word, makes each link. Each work id and its writers were looked up in MusicBrainz (the work of the tune
+# with type Song, no disambiguation and the most recordings), never written from memory.
+#
+# Play Monk (Ahmed, 2017): its recordings carry no work relation in MusicBrainz. Marco, 2026-12-17: "well i mean, we
+# can do the play monk thing manually, no one's going to die".
+
+- track: ahmed-play-monk/bye-ya-epistrophy
+  works:
+    - work: 53945441-c3d9-3b7a-8e5f-910b08d3ab56
+      title: Bye-Ya
+      writers:
+        - {name: Thelonious Monk, mbid: 8e8c7417-c905-46b1-b42a-5260b4274ed4, role: composer}
+    - work: 6b1949e5-0f1c-3768-923f-e229183b0762
+      title: Epistrophy
+      writers:
+        - {name: Kenny Clarke, mbid: 48eaf8a1-6e44-488c-a91a-736867f1ba50, role: composer}
+        - {name: Thelonious Monk, mbid: 8e8c7417-c905-46b1-b42a-5260b4274ed4, role: composer}
+  by: trane-a102 session, on Marco's word
+  date: 2026-12-17
+  why: The release names two tunes on the track, "Bye-Ya / Epistrophy".
+
+- track: ahmed-play-monk/epistrophy
+  works:
+    - work: 6b1949e5-0f1c-3768-923f-e229183b0762
+      title: Epistrophy
+      writers:
+        - {name: Kenny Clarke, mbid: 48eaf8a1-6e44-488c-a91a-736867f1ba50, role: composer}
+        - {name: Thelonious Monk, mbid: 8e8c7417-c905-46b1-b42a-5260b4274ed4, role: composer}
+  by: trane-a102 session, on Marco's word
+  date: 2026-12-17
+  why: The release names the tune, "Epistrophy".
+
+- track: ahmed-play-monk/evidence
+  works:
+    - work: f1875b4c-ac07-3614-9bd2-4259e1865f07
+      title: Evidence
+      writers:
+        - {name: Thelonious Monk, mbid: 8e8c7417-c905-46b1-b42a-5260b4274ed4, role: composer}
+  by: trane-a102 session, on Marco's word
+  date: 2026-12-17
+  why: The release names the tune, "Evidence".
+
+- track: ahmed-play-monk/friday-thirteenth
+  works:
+    - work: bea6ac64-3b2a-4120-83eb-a689abdb1cc7
+      title: Friday the 13th
+      writers:
+        - {name: Thelonious Monk, mbid: 8e8c7417-c905-46b1-b42a-5260b4274ed4, role: composer}
+  by: trane-a102 session, on Marco's word
+  date: 2026-12-17
+  why: The release names the tune, "Friday Thirteenth".
+
+- track: ahmed-play-monk/oska-t
+  works:
+    - work: 15378878-424f-48cb-bb0c-6be24a4129b4
+      title: Oska T
+      writers:
+        - {name: Thelonious Monk, mbid: 8e8c7417-c905-46b1-b42a-5260b4274ed4, role: composer}
+  by: trane-a102 session, on Marco's word
+  date: 2026-12-17
+  why: The release names the tune, "Oska T".
+
+- track: ahmed-play-monk/round-midnight
+  works:
+    - work: f99aa87a-d665-3d56-8df6-1fb072ab2042
+      title: '''Round Midnight'
+      writers:
+        - {name: Thelonious Monk, mbid: 8e8c7417-c905-46b1-b42a-5260b4274ed4, role: composer}
+        - {name: Cootie Williams, mbid: 754ed78e-d5c5-4a5f-846d-224ffa1c263c, role: composer}
+        - {name: Bernie Hanighen, mbid: 8598186d-826e-4860-b8c7-37e17d15cdab, role: lyricist}
+  by: trane-a102 session, on Marco's word
+  date: 2026-12-17
+  why: The release names the tune, "Round Midnight".

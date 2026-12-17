@@ -6,7 +6,9 @@ Problems:
 - SQLite's integrity check and foreign-key check fail;
 - a tagging, a credit, a factor, a connection or a text names something that does not exist;
 - a tagging's origin does not match its reference (`quote` → `quote:<id>`, `measurement` → `feature:<id>`,
-  `discography` → `mb:…` or `legacy:…`);
+  `discography` → `mb:…`, `legacy:…` or `manual:…`);
+- a work credit whose work is played by no track, or whose fact does not state that work;
+- an entry of `content/works-manual.yaml` that is not well formed;
 - a quote that is an origin or evidence is not found in the stored text of its source;
 - a factor has no evidence, no kind, or a clip that is not a span; a connection has fewer than two layers, or joins
   two tracks of one record;
@@ -26,14 +28,15 @@ import sys
 from pathlib import Path
 
 from trane import content, sources as legacy_sources
-from trane.v2 import store
+from trane.v2 import store, works_manual
 
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
-ORIGIN_PREFIX = {"quote": ("quote:",), "measurement": ("feature:",), "discography": ("mb:", "legacy:")}
+ORIGIN_PREFIX = {"quote": ("quote:",), "measurement": ("feature:",), "discography": ("mb:", "legacy:", "manual:")}
 
 
 class Refs:
-    """Resolves the references the store uses: `quote:`, `source:`, `feature:`, `tagging:`, `credit:`, `mb:`, `legacy:`."""
+    """Resolves the references the store uses: `quote:`, `source:`, `feature:`, `tagging:`, `record:`, `track:`, `mb:`,
+    `legacy:`, `manual:`."""
 
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
@@ -50,6 +53,7 @@ class Refs:
             "work": {r[0] for r in conn.execute("SELECT mb_work FROM track_works")},
         }
         self.used_quotes: set = set()
+        self.manual, self.manual_problems = works_manual.load()
 
     @functools.cached_property
     def legacy(self) -> dict:
@@ -85,6 +89,13 @@ class Refs:
             return None if mbid in self.mb[entity] else f"no {entity} of the store has this id"
         if kind == "legacy":
             return self._legacy(rest)
+        if kind == "manual":
+            table, _, track = rest.partition("/")
+            if table != "works":
+                return "not a manual reference"
+            if track not in self.manual:
+                return f"no entry in {works_manual.FILE}"
+            return None if track in self.tracks else "no such track"
         return "unknown reference kind"
 
     def _legacy(self, rest: str) -> str | None:
@@ -143,6 +154,21 @@ def problems(db: Path | None = None) -> tuple[list, list]:
             why = refs.problem(c["fact"])
             if why:
                 errs.append(f"credit {c['rowid']} ({c['tag']} on {c['track'] or c['record']}): {c['fact']}: {why}")
+
+        errs += refs.manual_problems
+        for w in conn.execute("SELECT * FROM work_credits"):
+            where = f"work credit {w['mb_work']} ({w['tag']}, {w['role']})"
+            if w["mb_work"] not in refs.mb["work"]:
+                errs.append(f"{where}: no track plays the work")
+            why = refs.problem(w["fact"])
+            if why:
+                errs.append(f"{where}: {w['fact']}: {why}")
+            elif w["fact"].startswith("mb:") and w["fact"] != f"mb:work/{w['mb_work']}":
+                errs.append(f"{where}: {w['fact']} states another work")
+            elif w["fact"].startswith("manual:") and w["mb_work"] not in {x["work"] for x in refs.manual[w["fact"].split("/", 1)[1]]["works"]}:
+                errs.append(f"{where}: the entry of {w['fact']} does not hold the work")
+            elif not w["fact"].startswith(("mb:", "manual:")):
+                errs.append(f"{where}: {w['fact']} is no MusicBrainz or hand-made fact")
 
         for t in conn.execute("SELECT id, sources, clip FROM tags"):
             for ref in _json(t["sources"], []) or []:

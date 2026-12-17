@@ -141,9 +141,19 @@ factor are listed under "The links of the embeddings", for a later look.
 
 ## What is not built, or weak
 
-- **The composer.** *Reflections* is a record of Monk's tunes, and so is *Play Monk*. The store holds the works
-  of a track but not who wrote them, so neither record finds *Brilliant Corners* by its tunes. MusicBrainz holds
-  the composer of a work: a factor "tunes by the same composer" is a small action of its own.
+- **The composer** (trane-a102). The store holds who wrote each work (`work_credits`, from MusicBrainz). A
+  factor joins two records when half of the tracks of each, and two tracks at least, are tunes by one composer.
+  It finds one connection: *Brilliant Corners* – *Reflections* (4 of 5 and 7 of 7 by Monk), aligned 1.4, with the
+  date, the era and two passages. That pair is the legacy stop "room-without-piano". The passages are about other
+  recordings of the tunes, so the composer is the real reason. 22 records pass the floor for one composer. The
+  other pairs among them have one leader on both records (Coltrane, Mingus, Ornette Coleman), and the factor
+  leaves those out. A standard makes no factor: Gershwin has 2 of 4 tracks of *My Favorite Things*, and no other
+  record passes the floor for him or for any other writer of standards.
+- ***Play Monk* still has no connection.** Its recordings carry no work in MusicBrainz, so its six tracks have
+  hand-made links (`content/works-manual.yaml`). With them it has a composer factor with *Reflections* (1.0) and
+  *Brilliant Corners* (0.8), and its "Bye-Ya" plays the work of the "Bye-Ya" of *Reflections*. But the tune is
+  its only layer with each record: it was made sixty years later, by other players, and no stored text names both.
+  A connection needs two layers.
 - **Slow against fast still leads the oppositional lists of tracks.** It counts once now, but a ballad against a
   fast tune is true on almost any common ground. "Pannonica" (63 beats a minute) is in many of them.
 - **The glossary terms are legacy data.** A session chose them for the legacy quotes. `trane-a93` makes the tags
@@ -161,20 +171,20 @@ factor are listed under "The links of the embeddings", for a later look.
 
 <!-- numbers: start (written by `python -m trane.v2.connect.review report`) -->
 
-The store holds 37 records and 323 tracks. The engine keeps 77 connections between records (of 666 pairs) and 545 between tracks.
+The store holds 37 records and 323 tracks. The engine keeps 80 connections between records (of 666 pairs) and 548 between tracks.
 
 | | Records | Tracks |
 |---|---|---|
-| Connections over the aligned floor (0.9; 1.8) | 77 | 385 |
-| Connections over the oppositional floor (1.2; 2.4) | 18 | 205 |
-| Of all connections: one person leads both records | 27 | 192 |
-| Factors on the social layer | 114 | 0 |
-| Factors on the historical layer | 87 | 0 |
-| Factors on the sound layer | 88 | 1478 |
-| Factors on the critical layer | 119 | 5 |
-| Factors on the tune layer | 1 | 1 |
+| Connections over the aligned floor (0.9; 1.8) | 80 | 388 |
+| Connections over the oppositional floor (1.2; 2.4) | 18 | 206 |
+| Of all connections: one person leads both records | 27 | 194 |
+| Factors on the social layer | 115 | 0 |
+| Factors on the historical layer | 93 | 0 |
+| Factors on the sound layer | 89 | 1482 |
+| Factors on the critical layer | 123 | 5 |
+| Factors on the tune layer | 2 | 1 |
 
-A record shows 3 aligned connections at the middle (from 0 to 12) and 1 oppositional ones (from 0 to 6). 5 record(s) show none: *Play Monk*, *Body and Soul*, *Hot Fives & Sevens*, *Never No Lament (Blanton–Webster Band)*, *Urban Bushmen*.
+A record shows 4 aligned connections at the middle (from 0 to 13) and 1 oppositional ones (from 0 to 6). 5 record(s) show none: *Play Monk*, *Body and Soul*, *Hot Fives & Sevens*, *Never No Lament (Blanton–Webster Band)*, *Urban Bushmen*.
 
 ### The legacy stops
 
@@ -183,21 +193,21 @@ A record shows 3 aligned connections at the middle (from 0 to 12) and 1 oppositi
 | time-vs-pulse | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
 | theme-as-material | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
 | who-holds-the-floor | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
-| room-without-piano | *Brilliant Corners* – *Reflections: Steve Lacy Plays Thelonious Monk*: no connection | – | – | none |
+| room-without-piano | *Brilliant Corners* – *Reflections: Steve Lacy Plays Thelonious Monk*: aligned 1.4, oppositional 0.0 | critical, historical, tune | aligned 4 of 7 for *Brilliant Corners*; aligned 1 of 3 for *Reflections: Steve Lacy Plays Thelonious Monk* | none |
 | two-altos-at-the-bridge | *Jazz at Massey Hall* – *Something Else!!!!*: no connection | – | – | none |
 | who-takes-the-rhythm-bridge | *Never No Lament (Blanton–Webster Band)* – *Jazz at Massey Hall*: no connection | – | – | none |
 | perdido-last-bridge | *Never No Lament (Blanton–Webster Band)* – *Jazz at Massey Hall*: no connection | – | – | none |
 | drums-over-one-ground | *Never No Lament (Blanton–Webster Band)* – *Jazz in Silhouette*: no connection | – | – | none |
 | floor-under-the-soloist | *Kind of Blue* – *Journey in Satchidananda*: no connection | – | – | none |
 | two-beats-or-none | *Giant Steps* – *The Shape of Jazz to Come*: aligned 1.75, oppositional 0.0 | critical, historical, sound | aligned 6 of 12 for *Giant Steps*; aligned 2 of 6 for *The Shape of Jazz to Come* | none |
-| who-keeps-the-form | *Live at the Village Vanguard* – *Out to Lunch!*: no connection | – | – | none |
+| who-keeps-the-form | *Live at the Village Vanguard* – *Out to Lunch!*: aligned 0.93, oppositional 0.0 | critical, historical, social | aligned 9 of 10 for *Live at the Village Vanguard*; aligned 4 of 4 for *Out to Lunch!* | none |
 | when-the-bass-stops | *Mingus Ah Um* – *The Black Saint and the Sinner Lady*: aligned 1.72, oppositional 0.0 | critical, social | aligned 1 of 4 for *The Black Saint and the Sinner Lady*; aligned 2 of 5 for *Mingus Ah Um* | none |
 | everyone-at-once | *Hot Fives & Sevens* – *Urban Bushmen*: no connection | – | – | none |
 | one-horn-one-song | *Body and Soul* – *In Europe, Vol. 1*: no connection | – | – | none |
 | leave-the-vamp | *My Favorite Things* – *Karma*: no connection | – | – | none |
-| simple-tune-as-prayer | *A Love Supreme* – *Spirits Rejoice*: aligned 1.19, oppositional 0.0 | critical, historical | aligned 12 of 12 for *A Love Supreme*; aligned 3 of 5 for *Spirits Rejoice* | none |
+| simple-tune-as-prayer | *A Love Supreme* – *Spirits Rejoice*: aligned 1.19, oppositional 0.0 | critical, historical | aligned 12 of 13 for *A Love Supreme*; aligned 3 of 5 for *Spirits Rejoice* | none |
 
-3 of 16 pairs of records stand among the five best of one of their two records; 3 of 16 pass a floor; 0 of 16 pairs of tracks have a connection of their own.
+5 of 16 pairs of records stand among the five best of one of their two records; 5 of 16 pass a floor; 0 of 16 pairs of tracks have a connection of their own.
 
 ### Other floors
 
@@ -205,22 +215,22 @@ The floor is a setting. This table shows what each floor keeps, with the same ru
 
 | | Floor | Connections | The most on one record or track | Legacy pairs kept |
 |---|---|---|---|---|
-| records, aligned | 0.6 | 101 | 15 | 4 of 13 |
-| records, aligned | 0.8 | 82 | 14 | 3 of 13 |
-| records, aligned | 1.0 | 70 | 12 | 3 of 13 |
-| records, aligned | 1.2 | 62 | 11 | 2 of 13 |
-| records, aligned | 1.5 | 43 | 8 | 2 of 13 |
+| records, aligned | 0.6 | 102 | 15 | 5 of 13 |
+| records, aligned | 0.8 | 84 | 14 | 5 of 13 |
+| records, aligned | 1.0 | 72 | 13 | 4 of 13 |
+| records, aligned | 1.2 | 63 | 11 | 3 of 13 |
+| records, aligned | 1.5 | 44 | 8 | 2 of 13 |
 | records, oppositional | 0.8 | 23 | 6 | 0 of 13 |
 | records, oppositional | 1.0 | 21 | 6 | 0 of 13 |
 | records, oppositional | **1.2** | 18 | 6 | 0 of 13 |
 | records, oppositional | 1.5 | 17 | 6 | 0 of 13 |
-| tracks, aligned | 1.5 | 634 | 41 | 0 of 15 |
-| tracks, aligned | **1.8** | 385 | 25 | 0 of 15 |
-| tracks, aligned | 2.1 | 259 | 19 | 0 of 15 |
-| tracks, oppositional | 1.8 | 699 | 47 | 2 of 15 |
-| tracks, oppositional | 2.0 | 560 | 40 | 0 of 15 |
-| tracks, oppositional | **2.4** | 214 | 21 | 0 of 15 |
-| tracks, oppositional | 2.8 | 59 | 13 | 0 of 15 |
+| tracks, aligned | 1.5 | 636 | 41 | 0 of 15 |
+| tracks, aligned | **1.8** | 388 | 26 | 0 of 15 |
+| tracks, aligned | 2.1 | 261 | 19 | 0 of 15 |
+| tracks, oppositional | 1.8 | 703 | 47 | 2 of 15 |
+| tracks, oppositional | 2.0 | 561 | 40 | 0 of 15 |
+| tracks, oppositional | **2.4** | 216 | 21 | 0 of 15 |
+| tracks, oppositional | 2.8 | 60 | 13 | 0 of 15 |
 
 ### The mix of layers
 
@@ -228,27 +238,28 @@ Between records:
 
 | Layers | Connections | Share |
 |---|---|---|
-| critical + historical + social + sound | 24 | 31% |
+| critical + historical + social + sound | 24 | 30% |
 | critical + social + sound | 11 | 14% |
-| critical + social | 9 | 12% |
-| critical + historical + social | 8 | 10% |
-| critical + historical + sound | 7 | 9% |
+| critical + historical + social | 9 | 11% |
+| critical + social | 9 | 11% |
+| critical + historical + sound | 8 | 10% |
 | critical + historical | 6 | 8% |
 | historical + social | 4 | 5% |
 | historical + sound | 4 | 5% |
-| historical + social + sound | 2 | 3% |
+| historical + social + sound | 2 | 2% |
 | historical + tune | 1 | 1% |
+| critical + historical + tune | 1 | 1% |
 | critical + sound | 1 | 1% |
 
 Between tracks:
 
 | Layers | Connections | Share |
 |---|---|---|
-| critical + historical + social + sound | 227 | 42% |
-| critical + social + sound | 101 | 19% |
+| critical + historical + social + sound | 227 | 41% |
+| critical + social + sound | 103 | 19% |
 | critical + historical + sound | 89 | 16% |
-| critical + sound | 57 | 10% |
-| historical + sound | 30 | 6% |
+| critical + sound | 58 | 11% |
+| historical + sound | 30 | 5% |
 | historical + social + sound | 25 | 5% |
 | social + sound | 15 | 3% |
 | critical + historical + tune | 1 | 0% |
@@ -259,17 +270,18 @@ The classes in the store: 38 contrasts, 58 likens, 219 names.
 
 | | With no class | With the classes |
 |---|---|---|
-| Connections between records | 83 | 77 |
-| Connections between tracks | 587 | 545 |
-| Aligned critical factors between records | 113 | 104 |
-| Contrast factors between records | 0 | 15 |
+| Connections between records | 85 | 80 |
+| Connections between tracks | 591 | 548 |
+| Aligned critical factors between records | 115 | 107 |
+| Contrast factors between records | 0 | 16 |
 
-Of the lists of five (one per record and direction), 20 are the same in both runs and 31 differ. 6 connection(s) between records exist only with no class, 0 only with the classes.
+Of the lists of five (one per record and direction), 20 are the same in both runs and 31 differ. 5 connection(s) between records exist only with no class, 0 only with the classes.
 
 The contrasts that the model found, each with the words of its source:
 
 - *A Love Supreme* – *Giant Steps*: Bill Milkowski sets the two against each other: “way harder to play than more complex Coltrane tunes like ‘Giant Steps’”
 - *A Love Supreme* – *Kind of Blue*: Ashley Kahn sets the two against each other: “A Love Supreme is not Kind of Blue , neither in style nor in effect.”
+- *A Love Supreme* – *Point of Departure*: Joseph Neff sets the two against each other: “lacks the fervent following inspired by other documents of its era such as John Coltrane’s A Love Supreme”
 - *Freedom Suite* – *Saxophone Colossus*: Martin Williams (M.W.) and Hans-Jürgen Schaal set the two against each other: “It is not as good as either of those sets.”
 - *Freedom Suite* – *We Insist! Freedom Now Suite*: Ingrid Monson sets the two against each other: “present the politics of the Freedom Suite with greater artistic distance than the more “in your face” approach of Candid Records”
 - *Giant Steps* – *Interstellar Space*: Stuart Nicholson sets the two against each other: “cyclical song forms such as ‘Giant Steps’ ... to the freedom and abstraction ... Interstellar Space”
@@ -286,11 +298,12 @@ The contrasts that the model found, each with the words of its source:
 
 ### The links of the embeddings
 
-45 embedding factors join records and 100 join tracks. In 19 connection(s) between records the embedding is the only aligned sound factor:
+46 embedding factors join records and 100 join tracks. In 20 connection(s) between records the embedding is the only aligned sound factor:
 
-- *A Love Supreme* – *Giant Steps* (aligned 2.16): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *A Love Supreme* – *Giant Steps* (aligned 2.17): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
 - *A Love Supreme* – *Live at Birdland (or Crescent)* (aligned 2.12): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other; the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
 - *A Love Supreme* – *Meditations* (aligned 2.97): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the piano parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *A Love Supreme* – *Point of Departure* (aligned 1.01): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
 - *Brilliant Corners* – *Freedom Suite* (aligned 1.99): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
 - *Brilliant Corners* – *Kind of Blue* (aligned 1.24): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
 - *Brilliant Corners* – *Saxophone Colossus* (aligned 2.53): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
@@ -300,7 +313,7 @@ The contrasts that the model found, each with the words of its source:
 - *Giant Steps* – *My Favorite Things* (aligned 2.70): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
 - *Jazz at Massey Hall* – *We Insist! Freedom Now Suite* (aligned 1.27): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
 - *Journey in Satchidananda* – *Karma* (aligned 1.68): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *Kind of Blue* – *My Favorite Things* (aligned 2.12): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *Kind of Blue* – *My Favorite Things* (aligned 2.18): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
 - *Live at Birdland (or Crescent)* – *Meditations* (aligned 1.86): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
 - *Live at the Village Vanguard* – *My Favorite Things* (aligned 2.79): the piano parts sound alike to the embedding network: each is among the nearest 3 of the other; the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
 - *My Favorite Things* – *Pastoral Composure* (aligned 0.95): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
@@ -310,42 +323,43 @@ The contrasts that the model found, each with the words of its source:
 
 ### The marks of the session
 
-A session marked 190 connections: 86 good, 51 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 128 marks now; 128 of them have one.
+A session marked 194 connections: 88 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 131 marks now; 131 of them have one.
 
 | | Good | Obvious | Wrong | Not marked |
 |---|---|---|---|---|
-| records, aligned | 32 | 32 | 6 | 0 |
+| records, aligned | 34 | 32 | 7 | 0 |
 | records, oppositional | 12 | 2 | 4 | 0 |
 | tracks, aligned | 13 | 6 | 1 | 0 |
 | tracks, oppositional | 14 | 3 | 3 | 0 |
 
-54 marked connections are no longer shown: 12 good, 5 obvious, 37 wrong.
+52 marked connections are no longer shown: 11 good, 5 obvious, 36 wrong.
 
 What the session found wrong, by kind. A fault of one line is fixed in the line, so its connection can stay:
 
 | Fault | Marks | Of them wrong | Connection still shown |
 |---|---|---|---|
 | the second layer is glossary terms that many records share | 31 | 30 | 10 |
-| the only strong reason is the date | 20 | 20 | 3 |
+| the only strong reason is the date | 20 | 20 | 4 |
 | the contrast is slow against fast, said several times | 15 | 8 | 9 |
-| an embedding carries part of the sum | 9 | 7 | 3 |
+| an embedding carries part of the sum | 9 | 7 | 4 |
 | a line about a record that its own number contradicts | 8 | 0 | 8 |
 | the ground is an era with no end | 7 | 7 | 0 |
 | "modal" said of a track that only has few chord changes per beat | 7 | 2 | 3 |
 | an opposition with no real common ground | 6 | 6 | 0 |
 | a player on one track counted as a member | 4 | 3 | 3 |
 | the model called a passage a contrast that is none | 3 | 3 | 2 |
+| the ground is a list or a remark beside the point | 3 | 2 | 2 |
 | a player named as the leader of a record that is not theirs | 3 | 0 | 2 |
 | an embedding is the only reason | 2 | 2 | 0 |
-| the ground is a list or a remark beside the point | 2 | 2 | 1 |
 | a passage that is a table or a box, not a sentence | 1 | 0 | 1 |
 | "lays out" said of a record with no bass | 1 | 0 | 1 |
 | a measure that misreads the track | 1 | 1 | 1 |
 | the real tie is the composer, which the store does not hold | 1 | 1 | 0 |
 | the sources compare the records; the track is not what they mean | 1 | 1 | 0 |
 
-Marked wrong and still shown (16):
+Marked wrong and still shown (17):
 
+- *A Love Supreme* – *Point of Departure* (aligned): Same year, an embedding, a remark on sales.
 - *A Love Supreme* – *Spirits Rejoice* (aligned): Nine months and glossary terms. The legacy stop saw more here than the engine shows.
 - *A Love Supreme* – *Spiritual Unity* (aligned): Five months and glossary terms.
 - *The Black Saint and the Sinner Lady* – *Spirits Rejoice* (aligned): Glossary terms and embeddings.

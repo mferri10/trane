@@ -48,6 +48,8 @@ REC1 = "33333333-3333-3333-3333-333333333333"
 WORK1 = "44444444-4444-4444-4444-444444444444"
 ANN = "55555555-5555-5555-5555-555555555555"
 LABEL = "66666666-6666-6666-6666-666666666666"
+COLE = "77777777-7777-7777-7777-777777777777"
+WORK2 = "88888888-8888-8888-8888-888888888888"
 
 FAKE_RELEASE = {
     "id": REL,
@@ -57,7 +59,11 @@ FAKE_RELEASE = {
     "media": [{"position": 1, "tracks": [{
         "position": 1, "title": "Side One!", "length": 100000,
         "recording": {"id": REC1, "title": "Side One!", "length": 100000, "relations": [
-            {"target-type": "work", "type": "performance", "work": {"id": WORK1, "title": "Side One"}},
+            {"target-type": "work", "type": "performance", "work": {"id": WORK1, "title": "Side One", "relations": [
+                {"target-type": "artist", "type": "composer", "artist": {"id": COLE, "name": "Cole Composer"}},
+                {"target-type": "artist", "type": "lyricist", "artist": {"id": COLE, "name": "Cole Composer"}},
+                {"target-type": "artist", "type": "arranger", "artist": {"id": ANN, "name": "Ann Tester"}},
+            ]}},
             {"target-type": "artist", "type": "instrument", "attributes": ["tenor saxophone"],
              "artist": {"id": ANN, "name": "Ann Tester"}},
         ]},
@@ -222,7 +228,8 @@ def test_import_keeps_legacy_notes_out(v2):
 def test_import_runs_again_without_harm(v2):
     run_import()
     conn = store.reader()
-    first = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in ("records", "tracks", "quotes", "tags", "taggings", "credits")}
+    first = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
+             for t in ("records", "tracks", "quotes", "tags", "taggings", "credits", "track_works", "work_credits")}
     conn.close()
     run_import()
     conn = store.reader()
@@ -240,6 +247,71 @@ def test_same_person():
     assert import_legacy.same_person("Julian Cannonball Adderley", "Cannonball Adderley")
     assert not import_legacy.same_person("Bill Evans", "Gil Evans")
     assert import_legacy.parse_personnel('Julian "Cannonball" Adderley — alto saxophone') == ("Julian Cannonball Adderley", "alto saxophone")
+
+
+def test_import_reads_who_wrote_each_work(v2):
+    run_import()
+    conn = store.reader()
+    rows = {tuple(r) for r in conn.execute("SELECT mb_work, tag, role, fact FROM work_credits")}
+    assert rows == {(WORK1, "person:cole-composer", "composer", f"mb:work/{WORK1}"),
+                    (WORK1, "person:cole-composer", "lyricist", f"mb:work/{WORK1}")}   # an arranger is no writer
+    assert conn.execute("SELECT mbid FROM tags WHERE id = 'person:cole-composer'").fetchone()["mbid"] == COLE
+
+
+MANUAL = f"""\
+- track: alpha/custom
+  works:
+    - work: {WORK2}
+      title: Second Tune
+      writers:
+        - {{name: Cole Composer, mbid: {COLE}, role: composer}}
+    - work: {WORK1}
+      title: Side One
+      writers:
+        - {{name: Cole Composer, mbid: {COLE}, role: composer}}
+  by: a test
+  date: 2026-12-17
+  why: The release names both tunes.
+- track: alpha/side-one
+  works:
+    - {{work: {WORK2}, title: Second Tune}}
+  by: a test
+  date: 2026-12-17
+  why: MusicBrainz links this track already.
+"""
+
+
+def with_manual(v2, text=MANUAL):
+    (v2 / "music" / "Tester__1960__Alpha" / "02 side two.mp3").write_bytes(b"ID3fake")
+    (content.CONTENT / "works-manual.yaml").write_text(text)
+
+
+def test_a_hand_made_link_gives_a_track_its_works(v2):
+    with_manual(v2)
+    report = run_import()
+    conn = store.reader()
+    works = {tuple(r) for r in conn.execute("SELECT track, mb_work FROM track_works")}
+    assert works == {("alpha/side-one", WORK1), ("alpha/custom", WORK2), ("alpha/custom", WORK1)}
+    ref = "manual:works/alpha/custom"
+    tunes = {(r["tag"], r["origin_ref"]) for r in conn.execute("SELECT * FROM taggings WHERE track = 'alpha/custom'")}
+    assert tunes == {("tune:second-tune", ref), ("tune:side-one", ref)}
+    credits = {(r["mb_work"], r["role"]): r["fact"] for r in conn.execute("SELECT * FROM work_credits")}
+    assert credits[(WORK2, "composer")] == ref
+    assert credits[(WORK1, "composer")] == f"mb:work/{WORK1}"   # the fact of MusicBrainz stays
+    assert any("alpha/side-one has a MusicBrainz work" in u for u in report["unresolved"])
+    assert v2_check.problems()[0] == []
+
+
+def test_the_check_reads_the_hand_made_links(v2):
+    with_manual(v2)
+    run_import()
+    with store.writer() as conn:
+        conn.execute("UPDATE work_credits SET fact = ? WHERE mb_work = ?", (f"mb:work/{WORK2}", WORK1))
+    (content.CONTENT / "works-manual.yaml").write_text(MANUAL.replace(f"work: {WORK2}\n      title: Second Tune", "work: not-an-id\n      title: X"))
+    errs = "\n".join(v2_check.problems()[0])
+    assert "works-manual.yaml entry 1 (alpha/custom): a work with no MusicBrainz work id" in errs
+    assert f"mb:work/{WORK2} states another work" in errs
+    assert "manual:works/alpha/custom: no entry in works-manual.yaml" in errs
 
 
 # ---- the check -----------------------------------------------------------------------------------------------
@@ -283,6 +355,9 @@ def test_build_writes_the_contract(v2):
     ann = next(p for p in rec["personnel"] if p["tag"] == "person:ann-tester")
     assert "tenor saxophone" in ann["roles"] and ann["tracks"] == ["alpha/side-one"]
     assert [q["id"] for q in rec["quotes"]] == ["alpha:ask-answer"]  # a quote not found stays out
+    cole = json.loads((out / "tag/person/cole-composer.json").read_text())
+    assert cole["works"] == [{"mbid": WORK1, "title": "Side One", "tag": "tune:side-one", "role": "composer", "fact": f"mb:work/{WORK1}"},
+                             {"mbid": WORK1, "title": "Side One", "tag": "tune:side-one", "role": "lyricist", "fact": f"mb:work/{WORK1}"}]
     chorus = json.loads((out / "tag/term/chorus.json").read_text())
     assert chorus["tag"]["clip"]["track"] == "alpha/side-one"
     assert chorus["records"][0]["targets"][0]["start"] == 12.5

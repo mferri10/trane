@@ -1,0 +1,7 @@
+{
+ "aligned|record|brilliant-corners|reflections": {"flags": ["filler"], "mark": "good", "why": "Two records of Monk's tunes, two years apart. The two passages are about other recordings of the tunes, not about these records."},
+ "aligned|record|live-at-the-village-vanguard|out-to-lunch": {"flags": [], "mark": "good", "why": "Dolphy leads one and plays on the other; Ratliff weighs the two in one passage about Dolphy."},
+ "aligned|track|giant-steps/giant-steps|meditations/love": {"flags": [], "mark": "obvious", "why": "Coltrane leads both records; the only reason of its own is the piano onset rate."},
+ "aligned|track|giant-steps/mr-p-c|meditations/love": {"flags": [], "mark": "obvious", "why": "Coltrane leads both records; the only reason of its own is the piano onset rate."},
+ "oppositional|track|kind-of-blue/so-what|point-of-departure/refuge": {"flags": [], "mark": "good", "why": "A critic sets the two records against each other; a hard swing against near-even eighths on the two openers."}
+}

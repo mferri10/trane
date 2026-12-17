@@ -440,6 +440,60 @@ def test_the_same_work_joins_two_tracks_of_two_records(db):
     assert [(f.pair, f.strength) for f in rec] == [(("alpha", "delta"), S.WORK_RECORD)]
 
 
+def _writes(conn, tag, name, works: dict, role="composer"):
+    """`works`: track -> work id. The person wrote each work."""
+    conn.execute("INSERT OR IGNORE INTO tags (id, type, name) VALUES (?, 'person', ?)", (tag, name))
+    for track, w in works.items():
+        conn.execute("INSERT OR IGNORE INTO track_works (track, mb_work, title) VALUES (?, ?, ?)", (track, w, f"Tune {w[:2]}"))
+        conn.execute("INSERT INTO work_credits (mb_work, tag, role, fact) VALUES (?, ?, ?, ?)", (w, tag, role, f"mb:work/{w}"))
+
+
+def _w(n: int) -> str:
+    return f"{n:02d}000000-0000-0000-0000-000000000000"
+
+
+def test_tunes_by_one_composer_join_two_records(db):
+    with store.writer() as conn:
+        _writes(conn, "person:mo-composer", "Mo Composer",
+                {"gamma/one": _w(1), "gamma/two": _w(2), "delta/one": _w(3), "delta/two": _w(4), "beta/one": _w(5)})
+        _writes(conn, "person:ann-tester", "Ann Tester", {"alpha/one": _w(6), "alpha/two": _w(7), "beta/two": _w(8)})
+        conn.execute("INSERT INTO tracks (id, record, slug, position, title, duration) VALUES ('beta/three', 'beta', 'three', 3, 'Third', 200)")
+        _writes(conn, "person:lee-lyrics", "Lee Lyrics", {"gamma/one": _w(1), "gamma/two": _w(2), "alpha/one": _w(6), "alpha/two": _w(7)},
+                role="lyricist")
+    fs = [f for f in tune.factors(lib_of(), db=None) if f.kind.startswith("composer:")]
+    assert [(f.pair, f.kind, f.strength) for f in fs] == [(("delta", "gamma"), "composer:mo-composer", 1.0)]
+    f = fs[0]
+    # One standard on beta (1 of 3) stays under the floor; Ann Tester leads alpha and beta: the same leader again;
+    # a lyricist makes no factor.
+    assert f.line == "2 of 2 tracks of *Delta* and 2 of 2 of *Gamma Rays Forever* are tunes by Mo Composer"
+    assert f.family == "composer" and f.layer == "tune" and f.grain == "record"
+    assert f.evidence == [f"mb:work/{_w(3)}", f"mb:work/{_w(4)}", f"mb:work/{_w(1)}", f"mb:work/{_w(2)}"]
+    assert f.data["a"] == {"tracks": ["delta/one", "delta/two"], "of": 2, "share": 1.0}
+
+
+def test_the_composer_floor_is_a_share_and_a_count(db, monkeypatch):
+    with store.writer() as conn:
+        _writes(conn, "person:mo-composer", "Mo Composer", {"gamma/one": _w(1), "delta/one": _w(3)})
+    assert not [f for f in tune.discography(lib_of()) if f.kind.startswith("composer:")]   # 1 of 2 each: one track
+    monkeypatch.setattr(S, "COMPOSER_MIN_TRACKS", 1)
+    fs = [f for f in tune.discography(lib_of()) if f.kind.startswith("composer:")]
+    assert [(f.pair, f.strength) for f in fs] == [(("delta", "gamma"), 0.5)]
+    monkeypatch.setattr(S, "COMPOSER_MIN", 0.6)
+    assert not [f for f in tune.discography(lib_of()) if f.kind.startswith("composer:")]
+
+
+def test_a_composer_factor_passes_the_check(db):
+    with store.writer() as conn:
+        _writes(conn, "person:mo-composer", "Mo Composer", {"gamma/one": _w(1), "gamma/two": _w(2), "delta/one": _w(3), "delta/two": _w(4)})
+        conn.execute("INSERT INTO credits (record, tag, role, fact) VALUES ('delta', 'person:carl-drums', 'drums', ?)", (f"mb:release/{REL['delta']}",))
+    aggregate.run(log=lambda m: None)
+    conn = store.reader()
+    assert conn.execute("SELECT count(*) FROM factors WHERE kind = 'composer:mo-composer'").fetchone()[0] == 1
+    c = conn.execute("SELECT * FROM connections WHERE grain = 'record' AND a = 'delta' AND b = 'gamma'").fetchone()
+    assert set(json.loads(c["layers"])) == {"social", "tune"} and "tunes by Mo Composer" in json.loads(c["lines"])["tune"]
+    assert v2_check.problems()[0] == []
+
+
 # ---- critical ------------------------------------------------------------------------------------------------
 
 

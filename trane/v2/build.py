@@ -75,6 +75,11 @@ def views(conn, cover_map: dict) -> dict:
     credits = _rows(conn, "SELECT * FROM credits ORDER BY record, tag, role")
     works = _rows(conn, "SELECT * FROM track_works")
     tune_of = {t["mbid"]: t["id"] for t in tags.values() if t["type"] == "tune" and t["mbid"]}
+    work_title = {w["mb_work"]: w["title"] for w in sorted(works, key=lambda w: w["track"])}
+    wrote: dict = {}   # person tag -> the works it wrote
+    for w in _rows(conn, "SELECT * FROM work_credits ORDER BY mb_work, role"):
+        wrote.setdefault(w["tag"], []).append({"mbid": w["mb_work"], "title": work_title.get(w["mb_work"], ""),
+                                               "tag": tune_of.get(w["mb_work"]), "role": w["role"], "fact": w["fact"]})
     conns = _rows(conn, "SELECT * FROM connections ORDER BY strength DESC")
     factors = {f["id"]: f for f in _rows(conn, "SELECT * FROM factors")}
     texts = _rows(conn, "SELECT * FROM texts ORDER BY id")
@@ -111,6 +116,7 @@ def views(conn, cover_map: dict) -> dict:
                 for rid, targets in sorted(per_tag.get(t["id"], {}).items(), key=lambda kv: (titles[kv[0]]["year"] or 0, kv[0]))
             ],
             "quotes": tag_quotes,
+            "works": sorted(wrote.get(t["id"], []), key=lambda w: (w["title"].lower(), w["role"])),
         }
 
     # ---- connections per record

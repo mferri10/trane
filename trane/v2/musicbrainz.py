@@ -19,6 +19,7 @@ import urllib.request
 from pathlib import Path
 
 from trane import content
+from trane.v2.store import WORK_ROLES
 
 BASE = "https://musicbrainz.org/ws/2/"
 USER_AGENT = "trane/0.2 (https://github.com/mferri10/trane)"
@@ -303,3 +304,16 @@ def works_of(rec: dict) -> list:
     """The work ids a recording performs (`performance` relations)."""
     return [r["work"]["id"] for r in rec.get("relations", [])
             if r.get("target-type") == "work" and r.get("type") == "performance" and r.get("work", {}).get("id")]
+
+
+def writers(work: dict) -> list:
+    """Who wrote a work, from its artist relations: [{id, name, role}], role one of `WORK_ROLES`, in the order of
+    MusicBrainz. A release asked with `work-level-rels` carries them on each work of each recording."""
+    out = []
+    for r in work.get("relations") or []:
+        a = r.get("artist") or {}
+        if r.get("target-type") == "artist" and r.get("type") in WORK_ROLES and a.get("id"):
+            row = {"id": a["id"], "name": a.get("name", ""), "role": r["type"]}
+            if row not in out:
+                out.append(row)
+    return out

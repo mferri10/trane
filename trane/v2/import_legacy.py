@@ -8,6 +8,10 @@ there, and fills the store with:
 - the sources of `content/sources.yaml` with their stance, and the excerpts of `content/literature/` as quotes;
 - tags: persons and labels and places (MusicBrainz credits, else the legacy personnel and recording lines), the
   138 concepts as term tags, the eras as era tags, and the works as tune tags;
+- who wrote each work (`work_credits`): the composer, writer and lyricist relations of the works of the release,
+  each a person tag with its MusicBrainz artist id;
+- the hand-made work links of `content/works-manual.yaml` (`trane.v2.works_manual`), for tracks that MusicBrainz
+  links to no work;
 - taggings, each with its origin: a stored quote (`quote:<id>`), a MusicBrainz credit (`mb:release/<id>`,
   `mb:recording/<id>`) or a legacy discography line (`legacy:records/<id>/personnel/<n>`, `…/year`, `…/recorded`).
 
@@ -29,6 +33,7 @@ import mutagen
 from trane import content, sources as legacy_sources
 from trane.v2 import musicbrainz as mb
 from trane.v2 import store
+from trane.v2 import works_manual
 
 AUDIO_EXT = {".mp3", ".flac", ".m4a", ".mp4", ".ogg", ".opus", ".wav", ".aiff"}
 EXTRA_LITERATURE = ("intro", "eras")
@@ -230,7 +235,8 @@ class Import:
                     if w.get("target-type") == "work" and w.get("type") == "performance" and w.get("work", {}).get("id"):
                         self.conn.execute("INSERT OR IGNORE INTO track_works (track, mb_work, title) VALUES (?, ?, ?)",
                                           (tid, w["work"]["id"], w["work"].get("title", "")))
-                        self.tune(w["work"], tid, rid, m["recording"]["id"])
+                        self.tune(w["work"], tid, rid, f"mb:recording/{m['recording']['id']}")
+                        self.work_credits(w["work"]["id"], mb.writers(w["work"]), f"mb:work/{w['work']['id']}")
             elif rel:
                 self.report["unresolved"].append(f"{tid}: no track of release {rel['id']} matches \"{title}\"")
         self.people(r, album, rel, by_recording)
@@ -276,7 +282,7 @@ class Import:
     def match_track(s: dict, title: str, mb_tracks: list):
         return mb.find_track(title, s["duration"], mb_tracks) or mb.find_track(s["title"], s["duration"], mb_tracks)
 
-    def tune(self, work: dict, track: str, record: str, recording: str) -> None:
+    def tune(self, work: dict, track: str, record: str, ref: str) -> None:
         wid = work["id"]
         row = self.conn.execute("SELECT id FROM tags WHERE type = 'tune' AND mbid = ?", (wid,)).fetchone()
         if row:
@@ -286,7 +292,35 @@ class Import:
             if self.conn.execute("SELECT 1 FROM tags WHERE id = ?", (tid,)).fetchone():
                 tid = f"{tid}-{wid[:4]}"
             self.tag(tid, "tune", work.get("title", ""), mbid=wid)
-        self.tagging(tid, record, "discography", f"mb:recording/{recording}", track)
+        self.tagging(tid, record, "discography", ref, track)
+
+    def work_credits(self, work: str, writers: list, fact: str) -> None:
+        """Who wrote one work. The first fact stays: MusicBrainz before a hand-made link."""
+        for p in writers:
+            tag = self.person_tag(p["name"], p["id"])
+            self.conn.execute("INSERT OR IGNORE INTO work_credits (mb_work, tag, role, fact) VALUES (?, ?, ?, ?)",
+                              (work, tag, p["role"], fact))
+
+    def manual_works(self, records: set) -> None:
+        """The hand-made work links of the chosen records. An entry for a track that MusicBrainz links to a work is
+        not used: a hand-made link never replaces one from MusicBrainz."""
+        entries, problems = works_manual.load()
+        self.report["unresolved"] += problems
+        for track, e in sorted(entries.items()):
+            rid = track.split("/")[0]
+            if rid not in records:
+                continue
+            if not self.conn.execute("SELECT 1 FROM tracks WHERE id = ?", (track,)).fetchone():
+                self.report["unresolved"].append(f"{works_manual.FILE}: no track {track}")
+                continue
+            if self.conn.execute("SELECT 1 FROM track_works WHERE track = ?", (track,)).fetchone():
+                self.report["unresolved"].append(f"{works_manual.FILE}: {track} has a MusicBrainz work; the hand-made link is not used")
+                continue
+            ref = works_manual.fact(track)
+            for w in e["works"]:
+                self.conn.execute("INSERT OR IGNORE INTO track_works (track, mb_work, title) VALUES (?, ?, ?)", (track, w["work"], w["title"]))
+                self.tune({"id": w["work"], "title": w["title"]}, track, rid, ref)
+                self.work_credits(w["work"], [{"id": p["mbid"], "name": p["name"], "role": p["role"]} for p in w.get("writers") or []], ref)
 
     def people(self, r: dict, album: dict, rel: dict | None, track_ids_by_recording: dict) -> None:
         rid = r["id"]
@@ -397,6 +431,7 @@ class Import:
         for r in chosen:
             self.log(f"{r['id']} …")
             self.record(r, albums.get(r.get("album")) or {})
+        self.manual_works({r["id"] for r in chosen})
         self.eras(chosen)
         return self.report
 
@@ -407,6 +442,7 @@ class Import:
         self.conn.execute(f"DELETE FROM records WHERE came_from = 'legacy' AND id IN ({marks})", ids)
         if whole:
             self.conn.execute("DELETE FROM quotes WHERE record IS NULL AND (id LIKE 'eras:%' OR id LIKE 'intro:%')")
+            self.conn.execute("DELETE FROM work_credits")   # every row comes from the import: it writes them again
             self.conn.execute("DELETE FROM tags WHERE id NOT IN (SELECT tag FROM taggings) AND id NOT IN (SELECT tag FROM credits) "
                               "AND type IN ('person', 'label', 'place', 'tune')")
 
@@ -420,7 +456,7 @@ def main(argv=None) -> None:
     with store.writer(args.db) as conn:
         report = Import(conn, offline=args.offline, log=lambda m: print(m, file=sys.stderr)).run(args.only)
         n = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
-             for t in ("records", "tracks", "track_works", "credits", "sources", "quotes", "tags", "taggings")}
+             for t in ("records", "tracks", "track_works", "work_credits", "credits", "sources", "quotes", "tags", "taggings")}
     print(" ".join(f"{k}={v}" for k, v in n.items()))
     for k, items in report.items():
         print(f"{k}: {len(items)}")

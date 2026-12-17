@@ -79,6 +79,13 @@ CLASSIFIER = "deepseek/deepseek-v4.1-flash"
 WORK_TRACK = 1.0         # the same MusicBrainz work on two tracks
 WORK_RECORD = 0.6        # two records that play the same work
 CONTRAFACT = 0.8         # a stored source says that one tune stands on the chords of the other
+# Two records of tunes by one composer (trane-a102). A record counts when this share of its tracks, and this many
+# tracks at least, play works by the composer: one shared standard stays under it. The strength is the smaller share,
+# times COMPOSER. No factor when the composer leads both records: that is the same leader again.
+COMPOSER = 1.0
+COMPOSER_MIN = 0.5
+COMPOSER_MIN_TRACKS = 2
+COMPOSER_ROLES = ("composer", "writer")   # a lyricist makes no factor: the words of a song are not its tune
 
 # ---------------------------------------------------------------- sound
 

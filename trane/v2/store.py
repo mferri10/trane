@@ -1,8 +1,8 @@
 """The store of the new version: one SQLite file, `data/v2/trane.sqlite`.
 
 The new version is generated data: a job writes it when a record is ingested, with no session present. The store
-holds records, tracks, sources and their quotes, tags, taggings, factors, connections, texts, paths, features and
-ingest jobs. It sits beside the legacy content (`content/`) and never writes there.
+holds records, tracks, the works they play and who wrote them, sources and their quotes, tags, taggings, factors,
+connections, texts, paths, features and ingest jobs. It sits beside the legacy content (`content/`) and never writes there.
 
 One writer at a time: `writer()` takes an exclusive file lock beside the database and opens one immediate
 transaction. Readers open the file read only and never wait for the lock (WAL mode).
@@ -28,6 +28,7 @@ LAYERS = ("social", "historical", "sound", "critical", "tune")
 DIRECTIONS = ("aligned", "oppositional")
 TEXT_KINDS = ("essay", "featured", "note", "panel", "path")
 CLASS_RELATIONS = ("likens", "contrasts", "names")
+WORK_ROLES = ("composer", "writer", "lyricist")
 
 
 def _in(col: str, values: tuple) -> str:
@@ -261,6 +262,17 @@ MIGRATIONS = [
     # 3: the tag of an obvious connection (trane-a91, round 2).
     """
     ALTER TABLE connections ADD COLUMN same_leader INTEGER NOT NULL DEFAULT 0;   -- 1: one person leads both records
+    """,
+    # 4: who wrote a work (trane-a102).
+    f"""
+    CREATE TABLE work_credits (               -- who wrote a work: the discography fact behind a composer
+        mb_work TEXT NOT NULL,                -- a work of track_works
+        tag TEXT NOT NULL REFERENCES tags(id),  -- a person tag with its MusicBrainz artist id
+        role TEXT NOT NULL CHECK ({_in('role', WORK_ROLES)}),
+        fact TEXT NOT NULL,                   -- where it is stated: mb:work/<id>, manual:works/<track id>
+        PRIMARY KEY (mb_work, tag, role)
+    );
+    CREATE INDEX work_credits_tag ON work_credits(tag);
     """,
 ]
 

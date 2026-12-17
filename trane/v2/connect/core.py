@@ -113,6 +113,9 @@ class Library:
         self.works = collections.defaultdict(list)
         for w in rows("SELECT * FROM track_works ORDER BY track, mb_work"):
             self.works[w["track"]].append(w)
+        self.writers = collections.defaultdict(list)   # work -> [{tag, role, fact}]
+        for w in rows("SELECT * FROM work_credits ORDER BY mb_work, tag, role"):
+            self.writers[w["mb_work"]].append(w)
         # features with a number: name -> {track: (feature id, value)}
         self.values = collections.defaultdict(dict)
         for f in rows("SELECT id, track, name, value FROM features WHERE value IS NOT NULL ORDER BY id"):
