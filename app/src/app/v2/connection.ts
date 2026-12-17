@@ -69,7 +69,7 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
               <div class="ltext">
                 @if (!r.holds) {<span class="nothing">—</span>}
                 @else if (layer() === r.layer && views(r).length) {
-                  <button type="button" class="fold" (click)="pick(null)" [attr.aria-label]="'Fold ' + r.name">▾ <span [innerHTML]="r.line | inline"></span></button>
+                  <button type="button" class="fold" (click)="pick(null)" [attr.aria-label]="'Fold ' + r.name">▾ <span class="n">{{ views(r).length }} {{ views(r).length === 1 ? 'reason' : 'reasons' }}</span></button>
                   <ul class="factors">
                     @for (v of views(r); track v.f.id) {
                       <li>
@@ -94,7 +94,7 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
             </div>
           }
         </div>
-        @if (best(); as f) {<button type="button" class="both" (click)="both(f)">Play A, then B</button>}
+        @if (best(); as f) {<button type="button" class="ab" (click)="both(f)">Play A, then B</button>}
       </div>
     }
   `,
@@ -127,8 +127,9 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
     .nothing { color: var(--faint); }
     .fold { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; font: inherit; line-height: inherit; color: var(--accent); }
     .fold span { color: var(--ink); }
+    .fold .n { font: 500 11px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
     .from { display: block; font: 400 11px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .factors { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; gap: 8px; }
+    .factors { list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 8px; }
     .factors li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: start; font-size: 15px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--alike); } .dot.apart { background: var(--apart); }
     q { quotes: "“" "”"; font-style: italic; }
@@ -136,7 +137,7 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
     .clips { display: flex; gap: 6px; }
     .clip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 2px 10px 2px 6px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink); font: 500 12px "Oswald", sans-serif; letter-spacing: .08em; cursor: pointer; }
     .clip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .both { margin-top: 12px; min-height: 40px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .ab { margin-top: 12px; min-height: 40px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
     @container (max-width: 560px) {
       .lrow { grid-template-columns: 44px minmax(0, 1fr) 84px; }
       .lline { grid-column: 2 / -1; } .lrow .caret { display: none; }

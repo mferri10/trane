@@ -27,9 +27,9 @@ import { V2TrackComponent } from './track';
 import { V2DataService } from './v2-data.service';
 import type { V2RecordLine } from './types';
 
-/** The people chips that show before "+ n more". */
-const PEOPLE = 10;
-const TERMS = 8;
+/** The people chips and the term chips that show before "+ n more". */
+const PEOPLE = 8;
+const TERMS = 5;
 
 @Component({
   selector: 'app-v2-record',
@@ -49,8 +49,9 @@ const TERMS = 8;
             </div>
           </div>
           <div class="chips" aria-label="Tags of the record">
-            @for (g of tags().first; track g.id) {<button type="button" class="chip" [class.kind]="g.type !== 'term'" [attr.data-pane]="'tag:' + g.id">{{ g.name }}</button>}
+            @for (g of tags().kinds; track g.id) {<button type="button" class="chip kind" [attr.data-pane]="'tag:' + g.id">{{ g.name }}</button>}
             @for (p of people().first; track p.tag) {<button type="button" class="chip" [attr.data-pane]="'tag:' + p.tag" [title]="roles(p)">{{ p.name }}</button>}
+            @for (g of tags().first; track g.id) {<button type="button" class="chip" [attr.data-pane]="'tag:' + g.id">{{ g.name }}</button>}
             @if (more()) {
               @for (p of people().rest; track p.tag) {<button type="button" class="chip" [attr.data-pane]="'tag:' + p.tag" [title]="roles(p)">{{ p.name }}</button>}
               @for (g of tags().rest; track g.id) {<button type="button" class="chip" [attr.data-pane]="'tag:' + g.id">{{ g.name }}</button>}
@@ -84,7 +85,7 @@ const TERMS = 8;
         <section class="conns" aria-label="Connections to other records">
           @if (v.g.alike.length + v.g.apart.length + v.g.same.length === 0) {
             <div class="h2">Connections</div>
-            <p class="none muted">No connection to another record yet. A connection needs two reasons: a shared player, a critic who names both, a sound that is alike or far apart, a shared tune.</p>
+            <p class="none muted">No connection to another record yet.</p>
           }
           @if (v.g.alike.length) {
             <div class="h2">Alike <span class="count num">{{ v.g.alike.length }}</span></div>
@@ -175,7 +176,7 @@ export class V2RecordComponent {
   readonly tags = computed(() => {
     const all = this.v() ? headTags(this.v()!.r.tags) : [];
     const kinds = all.filter((t) => t.type !== 'term'), terms = all.filter((t) => t.type === 'term');
-    return { first: [...kinds, ...terms.slice(0, TERMS)], rest: terms.slice(TERMS) };
+    return { kinds, first: terms.slice(0, TERMS), rest: terms.slice(TERMS) };
   });
   readonly people = computed(() => { const all = this.v() ? headPeople(this.v()!.r) : []; return { first: all.slice(0, PEOPLE), rest: all.slice(PEOPLE) }; });
 

@@ -92,7 +92,7 @@ import type { V2Connection, V2Record, V2RecordLine, V2Track } from './types';
     .tbody { padding: 0 0 18px; }
     .ftext { margin: 4px 0 14px; max-width: 68ch; }
     .nowave { min-height: 64px; display: grid; place-items: center; font-size: 13px; }
-    /* Listen blind: the global rule loses to this component's own `display`, so the component says it too. */
+    /* Listen blind: the global rule loses to the display this component sets, so the component says it too. */
     :host-context(.blind) .scaffold { display: none; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
     .chip .at { font-size: 12px; color: var(--muted); }

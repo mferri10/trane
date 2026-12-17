@@ -104,3 +104,20 @@ The new version (`trane/v2/`) writes its texts by a job, with no session present
 - **Rule 8 holds.** More in-app prose is not more learning: the essay has 500 words at most.
 
 The rules in full, the tools and the measured cost: `docs/writing-guide.md`. The legacy texts keep rule 7 as written.
+
+## The screens of the new version
+
+The new version has no stops and no fixed path (trane-a97). The listener enters a record, listens, and jumps along its connections. The charter binds its screens with these readings.
+
+- **Rule 1 reads: the record first, then what is said about it.** A record page has no question of its own. The listener brings the question. Nothing is locked, and every part has a play affordance before or inside it.
+- **Rule 2 reads: a pair of tracks with two clips is the codification.** One reason, clip A, clip B, no verdict. Code picks the clips where the reason can be heard. No text explains the pair beyond the one line of the reason.
+- **A connection is shown, not told.** One fixed figure says on which layers two records are alike or apart, and how strongly. Each layer carries one line that code made. No essay per connection. Marco: "we don't need 400 words of LLM slop to express something that can be expressed systematically."
+- **Rule 7 holds for every line.** A line comes from a factor, and a factor has evidence: a credit, a date, a stored quote, a measured value. A contrast that a critic states shows the critic's own words with the name and the year. A reason that can be heard has its two clips: the listener checks it by ear. A model's memory is never a reason (`docs/architecture.md`, The connections).
+- **Rule 10 holds: alike and apart stand side by side.** Neither is the answer to the other. A record that is apart from this one is not what came next.
+- **Rule 11 holds: the lists do not recommend.** Their order is the strength of the connection, which is a fact about two records, not a path for the listener. No "next up", no "because you listened". The length of a bar is never a score of the listener.
+- **The obvious sits apart.** Two records of one leader are connected, truly and obviously. They have their own list, so that the other lists hold what is news.
+- **Rule 5 holds.** "Listen blind" hides the lanes, the note marks, the tags of the tracks and the notes. The essay stays: it is not a scaffold over the sound.
+- **Rule 6 holds.** Every track row has a play button. The essay has a line that plays the featured track. A note with a time plays from its time. A tag pane has "Hear it" when a clip exists; a tag with no clip has none, as a legacy term without a fitting clip.
+- **Rule 8 holds.** The open track and the pane stack are in the URL. More in-app prose is not more learning: a tag pane holds one short text, a note 60 words, and a track five notes at most.
+- **The featured track is evident, not an avalanche.** It is first, open and marked. It has the most text of any track: one text of 200 words at most, and its notes.
+- **A tag is a door, not a lesson.** A chip shows one word. The text opens only on a tap. Marco: "when i am listening to something, i will see stuff like `hard bop`, `vamp`, `thelonious monk`, and i will click and a panel will appear with the text."
