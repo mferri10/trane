@@ -33,7 +33,10 @@ Say what the passage does with the two.
 Reply with one JSON object: {{"relation": "likens" | "contrasts" | "names", "words": "..."}}
 
 - "likens": the passage says that A and B are alike, or that one continues, repeats or grows out of the other.
-- "contrasts": the passage sets A against B: it says how they differ, or that one breaks with the other.
+- "contrasts": the passage sets A against B: it says how A differs from B, that one breaks with the other, or \
+that one is better than the other. The difference must be between A and B themselves. A passage that says one \
+combines, follows or uses the other does not contrast them. A passage whose difference is about only one of the \
+two, or about a third thing, does not contrast them.
 - "names": the passage only names both: a list, a discography, two dates, an order in time, or one statement about \
 each with no comparison.
 
@@ -90,10 +93,16 @@ def spent(ledger=None) -> float:
     return ledger_mod.total(rows)["all"]["usd"] if rows else 0.0
 
 
-def run(budget: float, model_id: str | None = None, db_path=None, ledger=None, chat=None, dry_run: bool = False, log=print) -> dict:
-    """Class every linking text that has no class, within the budget (USD, the whole ledger counts)."""
+def run(budget: float, model_id: str | None = None, db_path=None, ledger=None, chat=None, dry_run: bool = False, log=print,
+        again: str | None = None) -> dict:
+    """Class every linking text that has no class, within the budget (USD, the whole ledger counts). `again` names
+    a relation whose stored classes are dropped first, so those texts are read again (after a change of the prompt)."""
     model_id = model_id or S.CLASSIFIER
     ledger = ledger or LEDGER
+    if again and not dry_run:
+        with store.writer(db_path) as w:
+            n = w.execute("DELETE FROM classes WHERE relation = ?", (again,)).rowcount
+        log(f"{n} classes of the relation {again!r} dropped: their texts are read again")
     conn = store.reader(db_path)
     try:
         lib = Library(conn)

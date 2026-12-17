@@ -10,6 +10,10 @@ A connection needs `MIN_LAYERS` layers with a score of `LAYER_MIN` or more: one 
 A direction belongs to a factor. The `direction` of a connection only says which of its two sums is the reading
 to show first: oppositional when it passes its floor and the sound layer says "apart" more than "alike".
 
+**The date is context.** The historical layer adds to the sum, but it is no reason by itself: the other layers must
+reach `REASON_MIN`, and the common ground of an oppositional connection does not count the date. A contrast that a
+critic states makes a connection oppositional also with no far measure (`CONTRAST_BY_CRITIC`).
+
 **Records and tracks.** A track connection joins two tracks of two records. It needs factors of its own (sound,
 tune, a quote on the track) that reach `TRACK_OWN_MIN`. The social, historical and critical layers of its two
 records count as its other layers: the players and the dates belong to the records.
@@ -50,6 +54,7 @@ class Connection:
     direction: str
     lines: dict
     factors: list         # its own factors
+    same_leader: bool = False   # one person leads both records: true, and obvious
 
     @property
     def pair(self) -> tuple:
@@ -106,13 +111,20 @@ def connection(grain: str, a: str, b: str, factors: list, ground: Connection | N
         return None
     aligned = sum(layers[k]["aligned"] for k in present)
     contrast = sum(layers[k]["oppositional"] for k in present)
+    reason = sum(layers[k]["aligned"] + layers[k]["oppositional"] for k in present if k not in S.CONTEXT)
+    if reason < S.REASON_MIN:
+        return None   # the date alone, with a trace of something else, is no connection
+    common = sum(layers[k]["aligned"] for k in present if k not in S.CONTEXT) if S.REASON_MIN else aligned
     apart = layers.get("sound", {}).get("oppositional", 0.0)
-    eligible = apart >= S.CONTRAST_MIN[grain] and aligned >= S.GROUND_MIN
+    said = S.CONTRAST_BY_CRITIC and layers.get("critical", {}).get("oppositional", 0.0) >= S.CONTRAST_MIN[grain] \
+        and layers.get("critical", {}).get("own", True)
+    eligible = (apart >= S.CONTRAST_MIN[grain] or said) and common >= S.GROUND_MIN
     oppositional = S.CONTRAST_WEIGHT * contrast + min(aligned, S.GROUND_CAP) if eligible else 0.0
     floor = S.FLOOR[grain]
     if aligned < floor["aligned"] and oppositional < floor["oppositional"]:
         return None
-    first = "oppositional" if oppositional >= floor["oppositional"] and apart > layers.get("sound", {}).get("aligned", 0.0) else "aligned"
+    first = "oppositional" if oppositional >= floor["oppositional"] and (apart > layers.get("sound", {}).get("aligned", 0.0) or (said and not apart)) \
+        else "aligned"
     if first == "aligned" and aligned < floor["aligned"]:
         first = "oppositional"
     by = collections.defaultdict(list)
@@ -123,7 +135,15 @@ def connection(grain: str, a: str, b: str, factors: list, ground: Connection | N
     layers = {k: {**v, "aligned": round(v["aligned"], 4), "oppositional": round(v["oppositional"], 4)} for k, v in layers.items() if k in present}
     return Connection(grain, a, b, layers, round(aligned, 4), round(oppositional, 4), round(contrast, 4),
                       round(oppositional if first == "oppositional" else aligned, 4), first,
-                      {k: v for k, v in lines.items() if k in present}, sorted(factors, key=lambda f: (f.layer, -f.strength, f.kind)))
+                      {k: v for k, v in lines.items() if k in present}, sorted(factors, key=lambda f: (f.layer, -f.strength, f.kind)),
+                      ground.same_leader if grain == "track" and ground else same_leader(factors))
+
+
+def same_leader(factors: list) -> bool:
+    """True when one person leads both records. Such a connection is true and obvious ("more by this artist"): the
+    engine keeps it and tags it, and the app may list it apart (Marco, 2026-12-17)."""
+    return any(f.layer == "social" and f.kind.startswith("person:") and (f.data.get("a") or {}).get("role") == "leader"
+               and (f.data.get("b") or {}).get("role") == "leader" for f in factors)
 
 
 def _unique(factors: list) -> list:
@@ -225,7 +245,7 @@ def compute(lib: Library, classes: dict | None = None, packs: dict | None = None
                 by[f.layer].append(f)
             for layer, lf in by.items():
                 lines[layer] = _line(lf, "aligned")
-            ground[(a, b)] = Connection("record", a, b, layers, 0, 0, 0, 0, "aligned", lines, fs)
+            ground[(a, b)] = Connection("record", a, b, layers, 0, 0, 0, 0, "aligned", lines, fs, same_leader(fs))
 
     # ---- tracks: the pairs with a factor of their own
     own = collections.defaultdict(list)
@@ -297,9 +317,11 @@ def write(conn, result: Result) -> dict:
     conn.execute("DELETE FROM connections")
     for c in result.connections:
         conn.execute(
-            "INSERT INTO connections (grain, a, b, strength, direction, lines, factors, aligned, oppositional, layers) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO connections (grain, a, b, strength, direction, lines, factors, aligned, oppositional, layers, same_leader) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (c.grain, c.a, c.b, c.strength, c.direction, store.dumps(c.lines),
-             json.dumps([ids[(f.grain, f.a, f.b, f.layer, f.kind)] for f in c.factors]), c.aligned, c.oppositional, store.dumps(c.layers)))
+             json.dumps([ids[(f.grain, f.a, f.b, f.layer, f.kind)] for f in c.factors]), c.aligned, c.oppositional, store.dumps(c.layers),
+             int(c.same_leader)))
     conn.execute("DELETE FROM ranks")
     conn.executemany("INSERT INTO ranks (track, name, value, place, of, share, feature, t_start, t_end) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                      [(r["track"], r["name"], r["value"], r["place"], r["of"], r["share"], r["feature"], r["t_start"], r["t_end"]) for r in result.ranks])

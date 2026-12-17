@@ -1,7 +1,8 @@
 """The social layer: who made the two records, and where.
 
 Factors, all between records and all aligned:
-  person:<slug>    a player on both, weighted by the role on each (leader, front line, rhythm section, guest)
+  person:<slug>    a player on both, weighted by the role on each (leader, front line, rhythm section, guest).
+                   The leader is the artist of the record: a "featuring" credit makes no leader
   producer:<slug>  the same producer, weighted by how rare the producer is in the library
   place:<slug>     the same studio or venue (a place tag from MusicBrainz), weighted by how rare the place is
   session          the same first session date and a shared player
@@ -39,6 +40,20 @@ def _is_rhythm(role: str) -> bool:
     return bool(parts) and all(any(re.search(rf"\b{re.escape(k)}\b", p) for k in S.RHYTHM) for p in parts)
 
 
+def _few_tracks(role: str) -> bool:
+    """True for a credit line that names one or two tracks in brackets, or says "only". A line that takes tracks
+    away ("all but Naima", "not on Angels") is a whole credit."""
+    m = re.search(r"\(([^)]*)\)", role)
+    if not m:
+        return False
+    inside = m.group(1).lower()
+    if " only" in f" {inside}" or inside.endswith("only"):
+        return True
+    if inside.startswith(("all but", "not on", "not credited", "with ", "some sources", "drum set")) or re.match(r"\d", inside):
+        return False
+    return inside.count(",") + inside.count(";") < S.GUEST_TITLES and "first " not in inside and " sides" not in inside
+
+
 def _show(role: str) -> str:
     """A role as a line prints it: "drums (drum set)" is "drums"."""
     return re.sub(r"\s*\([^)]*\)", "", role.split(";")[0]).strip().lower()
@@ -68,9 +83,10 @@ def people(lib: Library) -> dict:
             p["facts"].append(c["fact"])
         if c["track"]:
             p["tracks"].add(c["track"])
+        elif _few_tracks(role):
+            p["only"] = True       # a line for one or two tracks: "bass (Bemsha Swing)", "tenor saxophone (Driva' Man only)"
         else:
             p["whole"] = True
-            p["only"] = p["only"] or " only" in role.lower()
     for rid, persons in out.items():
         artist = lib.records[rid]["artist"].lower()
         n = max(1, len(lib.by_record[rid]))
@@ -79,9 +95,9 @@ def people(lib: Library) -> dict:
             plays = bool(p["roles"]) or p["leader"]
             if not plays:
                 p["cls"] = None
-            elif p["leader"] or name in artist:
-                p["cls"] = "leader"
-            elif p["only"] or (p["tracks"] and not p["whole"] and len(p["tracks"]) / n < S.GUEST_SHARE):
+            elif name in artist or artist in name:
+                p["cls"] = "leader"   # the artist of the record, or the band that carries the name ("Cecil Taylor Quartet")
+            elif not p["whole"] and (p["only"] or p["tracks"]) and len(p["tracks"]) / n < S.GUEST_SHARE:
                 p["cls"] = "guest"
             elif p["roles"] and all(_is_rhythm(r) for r in p["roles"]):
                 p["cls"] = "rhythm"

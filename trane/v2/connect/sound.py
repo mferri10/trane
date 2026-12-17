@@ -13,8 +13,9 @@ An absent value (NULL in the store) makes no factor, and its absence makes none.
 too on a track with no bass: the stage stores 0 there, and "a bass that does not walk" would be false.
 
 **A record** keeps the spread of its tracks: its depth is the mean of the depths of its tracks. Tracks in the
-middle pull it to zero. A record with tracks in both tails (more than `RECORD_BOTH` of the larger side on the
-smaller side) has no depth: it goes both ways, and it makes no factor.
+middle pull it to zero. A record sits in a tail only when half of its tracks do (`RECORD_SHARE`): else the line
+"a bass that does not walk" would stand beside a middle track that walks. A record with tracks in both tails (more
+than `RECORD_BOTH` of the larger side on the smaller side) has no depth: it goes both ways, and it makes no factor.
 
 **A lead share** makes an aligned factor only: the same instrument leads most of both tracks.
 
@@ -22,6 +23,8 @@ smaller side) has no depth: it goes both ways, and it makes no factor.
 of the other, on other records, for one part (horn, piano, drums, the mix).
 
 Measures of one family (four bass measures) say one thing: the layer counts the strongest of a family.
+The onset rates, the densities and the harmony rate follow the tempo (`TEMPO_ECHO`): beside a tempo factor in the
+same direction they join its family, so "slow against fast" counts once and not five times.
 """
 
 import collections
@@ -106,6 +109,7 @@ class Sound:
         self.embed = {g: self._embed(g) for g in ("track", "record")}
         self._clips: dict = {}
         self._scores: dict = {}
+        self._tempos: dict = {}
 
     # ---------------------------------------------------------------- the measures
 
@@ -135,8 +139,9 @@ class Sound:
             if len(mine) and len(have) >= max(1, S.RECORD_COVER * len(mine)):
                 low, high = int((have < 0).sum()), int((have > 0).sum())
                 both = min(low, high) > S.RECORD_BOTH * max(low, high)   # tracks in both tails: the record goes both ways
+                most = max(low, high) >= S.RECORD_SHARE * len(have)      # one track in a tail does not speak for the record
                 m = float(have.mean())
-                out[r] = m if abs(m) >= S.RECORD_MIN and not both else 0.0
+                out[r] = m if abs(m) >= S.RECORD_MIN and most and not both else 0.0
         return out
 
     # ---------------------------------------------------------------- the embeddings
@@ -194,10 +199,15 @@ class Sound:
         if grain not in self._scores:
             n = len(self.items[grain])
             fam_al, fam_op = collections.defaultdict(lambda: np.zeros((n, n))), collections.defaultdict(lambda: np.zeros((n, n)))
+            t_al, t_op = self._tempo(grain)
             for name, m in self.measures.items():
                 al, op = _pairs(self.depth[grain][name], m["high_only"])
                 if m["lead"]:
                     op[:] = 0.0
+                if name in S.TEMPO_ECHO:   # with a tempo factor in the same direction, it says the tempo again
+                    fam_al["tempo"] = np.maximum(fam_al["tempo"], np.where(t_al > 0, al, 0.0))
+                    fam_op["tempo"] = np.maximum(fam_op["tempo"], np.where(t_op > 0, op, 0.0))
+                    al, op = np.where(t_al > 0, 0.0, al), np.where(t_op > 0, 0.0, op)
                 fam_al[m["family"]] = np.maximum(fam_al[m["family"]], al)
                 fam_op[m["family"]] = np.maximum(fam_op[m["family"]], op)
             for part in self.embed[grain]:
@@ -215,6 +225,17 @@ class Sound:
             al[same], op[same] = 0.0, 0.0
             self._scores[grain] = (al, op)
         return self._scores[grain]
+
+    def _tempo(self, grain: str) -> tuple:
+        """(aligned, oppositional) strengths of the tempo factor for every pair; zeros with no tempo measure."""
+        if grain not in self._tempos:
+            n = len(self.items[grain])
+            if "tempo" not in self.measures:
+                self._tempos[grain] = (np.zeros((n, n)), np.zeros((n, n)))
+            else:
+                al, op = _pairs(self.depth[grain]["tempo"], self.measures["tempo"]["high_only"])
+                self._tempos[grain] = (np.where(al >= S.FACTOR_MIN, al, 0.0), np.where(op >= S.FACTOR_MIN, op, 0.0))
+        return self._tempos[grain]
 
     # ---------------------------------------------------------------- the factors of one pair
 
@@ -258,6 +279,7 @@ class Sound:
         """The sound factors between two tracks of two records, or between two records."""
         lib, out = self.lib, []
         i, j = self.index[grain][x], self.index[grain][y]
+        t_al, t_op = self._tempo(grain)
         for name, m in self.measures.items():
             dx, dy = self.depth[grain][name][i], self.depth[grain][name][j]
             if np.isnan(dx) or np.isnan(dy) or dx == 0 or dy == 0:
@@ -278,9 +300,10 @@ class Sound:
                 wx, wy = (m["high"], m["low"]) if dx > 0 else (m["low"], m["high"])
                 line = f"{title(lib, grain, x)} has {wx}; {title(lib, grain, y)} has {wy}" + self._numbers(m, grain, sx, sy)
             pick = (self._clip(x, name, dx > 0), self._clip(y, name, dy > 0)) if grain == "track" else None
+            echo = name in S.TEMPO_ECHO and (t_al if aligned else t_op)[i, j] > 0
             out.append(factor(LAYER, grain, x, y, f"measure:{name}", strength, self._evidence(grain, x, name) + self._evidence(grain, y, name),
-                              line, direction="aligned" if aligned else "oppositional", family=m["family"],
-                              data={"measure": name, "tail": ("high" if dx > 0 else "low") if aligned else "apart"},
+                              line, direction="aligned" if aligned else "oppositional", family="tempo" if echo else m["family"],
+                              data={"measure": name, "tail": ("high" if dx > 0 else "low") if aligned else "apart"} | ({"echo": "tempo"} if echo else {}),
                               sides=(sx, sy), clips=pick if pick and all(pick) else None, audible=True))
         k = S.EMBED_K[grain]
         for part, e in self.embed[grain].items():

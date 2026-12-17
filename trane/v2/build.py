@@ -117,6 +117,7 @@ def views(conn, cover_map: dict) -> dict:
     per_conn: dict = {}
     for c in conns:
         line = {"strength": c["strength"], "direction": c["direction"], "aligned": c["aligned"], "oppositional": c["oppositional"],
+                "same_leader": bool(c["same_leader"]),
                 "layers": store.loads(c["layers"]) or {}, "lines": store.loads(c["lines"]) or {},
                 "factors": [{k: (store.loads(f[k]) if k in ("evidence", "clip_a", "clip_b", "data") else f[k])
                              for k in ("id", "layer", "kind", "direction", "strength", "line", "evidence", "clip_a", "clip_b", "data")}

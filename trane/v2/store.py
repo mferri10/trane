@@ -258,6 +258,10 @@ MIGRATIONS = [
         at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
     );
     """,
+    # 3: the tag of an obvious connection (trane-a91, round 2).
+    """
+    ALTER TABLE connections ADD COLUMN same_leader INTEGER NOT NULL DEFAULT 0;   -- 1: one person leads both records
+    """,
 ]
 
 

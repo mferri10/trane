@@ -32,6 +32,28 @@ from trane.v2.connect import settings as S
 from trane.v2.connect.core import Library
 
 MARKS = store.DIR / "review" / "marks.json"
+SESSION = content.ROOT / "bench" / "connections"   # marks-session-*.json: the marks of a session, kept in git
+# What a session may say is wrong with a connection, beside its mark.
+FLAGS = {
+    "filler-terms": "the second layer is glossary terms that many records share",
+    "calendar": "the only strong reason is the date",
+    "era-open": "the ground is an era with no end",
+    "no-ground": "an opposition with no real common ground",
+    "tempo": "the contrast is slow against fast, said several times",
+    "embed": "an embedding carries part of the sum",
+    "embed-only": "an embedding is the only reason",
+    "false-record-measure": "a line about a record that its own number contradicts",
+    "false-leader": "a player named as the leader of a record that is not theirs",
+    "false-measure": "a measure that misreads the track",
+    "guest-missed": "a player on one track counted as a member",
+    "wording-modal": "\"modal\" said of a track that only has few chord changes per beat",
+    "wording-no-bass": "\"lays out\" said of a record with no bass",
+    "misclass": "the model called a passage a contrast that is none",
+    "missing-composer": "the real tie is the composer, which the store does not hold",
+    "junk-passage": "a passage that is a table or a box, not a sentence",
+    "arbitrary-track": "the sources compare the records; the track is not what they mean",
+    "filler": "the ground is a list or a remark beside the point",
+}
 REPORT = content.ROOT / "docs" / "connections-review.md"
 VALUES = ("good", "obvious", "wrong")
 BEST = 5              # the best connections of a record in one direction that Marco marks
@@ -49,6 +71,17 @@ def load_marks(path: Path | None = None) -> dict:
         return json.loads(p.read_text())
     except (OSError, ValueError):
         return {}
+
+
+def session_marks(folder: Path | None = None) -> dict:
+    """The marks of the sessions: {key: {mark, flags, why}}, from every `marks-session-*.json` (a later file wins)."""
+    out = {}
+    for p in sorted((folder or SESSION).glob("marks-session-*.json")):
+        try:
+            out.update(json.loads(p.read_text()))
+        except ValueError:
+            continue
+    return out
 
 
 def save_mark(k: str, value: str | None, path: Path | None = None) -> dict:
@@ -150,6 +183,7 @@ def as_rows(result: aggregate.Result) -> dict:
     out = {}
     for c in result.connections:
         out[(c.grain, c.a, c.b)] = {"grain": c.grain, "a": c.a, "b": c.b, "aligned": c.aligned, "oppositional": c.oppositional,
+                                    "same_leader": int(c.same_leader),
                                     "direction": c.direction, "strength": c.strength, "layers": c.layers, "lines": c.lines,
                                     "factors": [{"layer": f.layer, "kind": f.kind, "direction": f.direction, "strength": f.strength, "line": f.line,
                                                  "data": json.dumps(f.data | {"family": f.family})} for f in c.factors]}
@@ -279,6 +313,8 @@ def numbers(db_path=None, marks_path=None) -> str:
         for d in ("aligned", "oppositional"):
             w(f"| Connections over the {d} floor ({S.FLOOR['record'][d]}; {S.FLOOR['track'][d]}) | "
               f"{sum(c[d] >= S.FLOOR['record'][d] for c in rec.values())} | {sum(c[d] >= S.FLOOR['track'][d] for c in trk.values())} |")
+        w(f"| Of all connections: one person leads both records | {sum(1 for c in rec.values() if c['same_leader'])} | "
+          f"{sum(1 for c in trk.values() if c['same_leader'])} |")
         for layer in store.LAYERS:
             w(f"| Factors on the {layer} layer | {nf[('record', layer)]} | {nf[('track', layer)]} |")
         per = {r: (len(best(conns, "record", r, "aligned", None)), len(best(conns, "record", r, "oppositional", None))) for r in lib.records}
@@ -343,25 +379,57 @@ def numbers(db_path=None, marks_path=None) -> str:
             w(f"- {_name(lib, a)} – {_name(lib, b)} (aligned {strength:.2f}): {'; '.join(lines)}")
         w("")
 
-        w("### The marks\n")
-        marks = load_marks(marks_path)
         asked = {key(g["direction"], g["grain"], c["a"], c["b"]) for g in to_mark(conn, conns) for c in g["connections"]}
+        sess = session_marks()
+        if sess:
+            w("### The marks of the session\n")
+            now, gone = {k: v for k, v in sess.items() if k in asked}, {}
+            for k, v in sess.items():
+                d, g, a_, b_ = k.split("|")
+                c = conns.get((g, a_, b_))
+                if not (c and c[d] >= S.FLOOR[g][d]):
+                    gone[k] = v
+            n = collections.Counter(v["mark"] for v in sess.values())
+            w(f"A session marked {len(sess)} connections: {n['good']} good, {n['obvious']} obvious, {n['wrong']} wrong. Each mark has a reason in "
+              f"`bench/connections/`. The page asks for {len(asked)} marks now; {len(now)} of them have one.\n")
+            w("| | Good | Obvious | Wrong | Not marked |\n|---|---|---|---|---|")
+            by = collections.defaultdict(collections.Counter)
+            for k in asked:
+                d, g, _, _ = k.split("|")
+                by[(g, d)][sess[k]["mark"] if k in sess else "none"] += 1
+            for (g, d), c in sorted(by.items()):
+                w(f"| {g}s, {d} | {c['good']} | {c['obvious']} | {c['wrong']} | {c['none']} |")
+            ng = collections.Counter(v["mark"] for v in gone.values())
+            w(f"\n{len(gone)} marked connections are no longer shown: {ng['good']} good, {ng['obvious']} obvious, {ng['wrong']} wrong.\n")
+            fl = collections.Counter(f for v in sess.values() for f in v.get("flags", []))
+            fw = collections.Counter(f for v in sess.values() if v["mark"] == "wrong" for f in v.get("flags", []))
+            fs_ = collections.Counter(f for k, v in sess.items() if k not in gone for f in v.get("flags", []))
+            w("What the session found wrong, by kind. A fault of one line is fixed in the line, so its connection can stay:\n\n"
+              "| Fault | Marks | Of them wrong | Connection still shown |\n|---|---|---|---|")
+            for f, c in fl.most_common():
+                w(f"| {FLAGS.get(f, f)} | {c} | {fw[f]} | {fs_[f]} |")
+            left = sorted((k, v) for k, v in sess.items() if v["mark"] == "wrong" and k not in gone)
+            if left:
+                w(f"\nMarked wrong and still shown ({len(left)}):\n")
+                for k, v in left:
+                    d, g, a_, b_ = k.split("|")
+                    w(f"- {_name(lib, a_)} – {_name(lib, b_)} ({d}): {v['why']}")
+            w("")
+        marks = load_marks(marks_path)
         t = tally({k: v for k, v in marks.items() if k in asked}, conns)
-        w(f"The page asks for {len(asked)} marks. {t['n']} are given.\n")
         if t["n"]:
+            w("### Marco's marks\n")
+            w(f"{t['n']} of {len(asked)} are given.\n")
             w("| | Good | Obvious | Wrong |\n|---|---|---|---|")
             for (grain, d), c in sorted(t["by_dir"].items()):
                 w(f"| {grain}s, {d} | {c['good']} | {c['obvious']} | {c['wrong']} |")
             w("\nBy mix of layers:\n\n| Layers | Good | Obvious | Wrong |\n|---|---|---|---|")
             for (grain, m), c in sorted(t["by_mix"].items(), key=lambda kv: -sum(kv[1].values())):
                 w(f"| {grain}s: {m} | {c['good']} | {c['obvious']} | {c['wrong']} |")
-            w("\nBy strength:\n\n| Sum | Good | Obvious | Wrong |\n|---|---|---|---|")
-            for (grain, d, band), c in sorted(t["by_band"].items()):
-                w(f"| {grain}s, {d}, {band:.1f} to {band + 0.5:.1f} | {c['good']} | {c['obvious']} | {c['wrong']} |")
             if t["wrong"]:
                 w("\nMarked wrong:\n")
-                for grain, d, a, b, strength, lines in t["wrong"]:
-                    w(f"- {_name(lib, a)} – {_name(lib, b)} ({d} {strength:.2f}): {'; '.join(lines[:4])}")
+                for grain, d, a_, b_, strength, lines in t["wrong"]:
+                    w(f"- {_name(lib, a_)} – {_name(lib, b_)} ({d} {strength:.2f}): {'; '.join(lines[:4])}")
             w("")
         return "\n".join(out)
     finally:
@@ -407,6 +475,7 @@ h3 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spac
 .b button.on.good { background: var(--good); color: var(--paper); } .b button.on.obvious { background: var(--obvious); color: var(--paper); }
 .b button.on.wrong { background: var(--wrong); color: var(--paper); }
 .none { color: var(--soft); font-size: 14px; } p.lead { color: var(--soft); max-width: 70ch; }
+p.s { margin: 6px 0 0; font-size: 13px; color: var(--soft); } p.s.good b { color: var(--good); } p.s.obvious b { color: var(--obvious); } p.s.wrong b { color: var(--wrong); }
 """
 
 JS = """
@@ -441,7 +510,7 @@ def _line(text: str) -> str:
     return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", html.escape(text))
 
 
-def _card(lib: Library, c: dict, direction: str, me: str) -> str:
+def _card(lib: Library, c: dict, direction: str, me: str, sess: dict | None = None) -> str:
     e = html.escape
     grain = c["grain"]
     if grain == "record":
@@ -470,8 +539,12 @@ def _card(lib: Library, c: dict, direction: str, me: str) -> str:
         if len(fs) > 6:
             rows.append(f"<li class=inh><span class=l>{layer}</span>and {len(fs) - 6} more</li>")
     buttons = "".join(f"<button data-v={v} class={v}>{v}</button>" for v in VALUES)
-    return (f"<div class=c data-k=\"{e(key(direction, grain, c['a'], c['b']))}\"><div><div class=t>{head} "
-            f"<small>· {direction} {c[direction]:.2f}</small></div><ul class=f>{''.join(rows)}</ul></div><div class=b>{buttons}</div></div>")
+    k = key(direction, grain, c["a"], c["b"])
+    said = (sess or {}).get(k)
+    note = f"<p class='s {e(said['mark'])}'>session: <b>{e(said['mark'])}</b>. {e(said.get('why', ''))}</p>" if said else ""
+    chip = " <small>· same leader</small>" if c.get("same_leader") else ""
+    return (f"<div class=c data-k=\"{e(k)}\"><div><div class=t>{head} "
+            f"<small>· {direction} {c[direction]:.2f}</small>{chip}</div><ul class=f>{''.join(rows)}</ul>{note}</div><div class=b>{buttons}</div></div>")
 
 
 def page(db_path=None, marks_path=None) -> str:
@@ -479,11 +552,13 @@ def page(db_path=None, marks_path=None) -> str:
     try:
         lib = Library(conn)
         groups = to_mark(conn)
+        sess = session_marks()
         e = html.escape
         body = ["<p class=lead>Each record lists its five best aligned and its five best oppositional connections, with the factors that "
                 "make them. Mark each one: <b>good</b> (worth showing), <b>obvious</b> (true, and you knew it) or <b>wrong</b>. "
                 "A click on the same button again clears the mark. A pair that two records list is one mark. "
-                "Read; you do not need to listen.</p>"]
+                "Read; you do not need to listen. A line that starts with <i>session</i> is the mark of a session, with its reason; "
+                "your own mark is the button.</p>"]
         last = None
         for g in groups:
             if g["grain"] == "record":
@@ -500,7 +575,7 @@ def page(db_path=None, marks_path=None) -> str:
                 body.append(f"<h3>{g['direction']} · {g['all']} pass the floor</h3>")
             if not g["connections"]:
                 body.append("<div class=none>No connection passes the floor.</div>")
-            body += [_card(lib, c, g["direction"], g["item"]) for c in g["connections"]]
+            body += [_card(lib, c, g["direction"], g["item"], sess) for c in g["connections"]]
         marks = json.dumps(load_marks(marks_path)).replace("</", "<\\/")
         return (f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width, initial-scale=1'>"
                 f"<title>Connections review</title><style>{CSS}</style><header><b>Connections review</b><span id=n></span>"

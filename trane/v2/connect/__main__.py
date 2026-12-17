@@ -50,6 +50,7 @@ def main(argv=None) -> None:
     c.add_argument("--budget", type=float, required=True, help="USD: the run stops before the ledger crosses it")
     c.add_argument("--model", default=None)
     c.add_argument("--dry-run", action="store_true")
+    c.add_argument("--again", choices=("likens", "contrasts", "names"), default=None, help="read the texts of this class again")
     s = sub.add_parser("show", help="print the connections of one record")
     s.add_argument("record")
     s.add_argument("--tracks", action="store_true")
@@ -58,7 +59,7 @@ def main(argv=None) -> None:
         res = aggregate.run(packs=packs_in(a.packs), use_classes=False if a.no_classes else None)
         print(res.counts)
     elif a.cmd == "classify":
-        print(classify.run(a.budget, a.model, dry_run=a.dry_run))
+        print(classify.run(a.budget, a.model, dry_run=a.dry_run, again=a.again))
     else:
         show(a.record, a.tracks)
 

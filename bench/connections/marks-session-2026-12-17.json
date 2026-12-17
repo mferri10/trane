@@ -1,0 +1,991 @@
+{
+ "aligned|record|a-love-supreme|black-saint-and-the-sinner-lady": {
+  "flags": [],
+  "mark": "good",
+  "why": "Two suites for the same producer; two sources name both."
+ },
+ "aligned|record|a-love-supreme|giant-steps": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|a-love-supreme|interstellar-space": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|a-love-supreme|karma": {
+  "flags": [],
+  "mark": "good",
+  "why": "A source: Karma \"became the successor to A Love Supreme\"; same producer."
+ },
+ "aligned|record|a-love-supreme|live-at-birdland": {
+  "flags": [
+   "false-record-measure"
+  ],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|a-love-supreme|live-at-the-village-vanguard": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|a-love-supreme|meditations": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|a-love-supreme|my-favorite-things": {
+  "flags": [
+   "false-record-measure"
+  ],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|a-love-supreme|out-to-lunch": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Same studio, same year, two lists."
+ },
+ "aligned|record|a-love-supreme|point-of-departure": {
+  "flags": [
+   "calendar",
+   "embed"
+  ],
+  "mark": "wrong",
+  "why": "Same year, an embedding, a remark on sales."
+ },
+ "aligned|record|a-love-supreme|spirits-rejoice": {
+  "flags": [
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Nine months and glossary terms. The legacy stop saw more here than the engine shows."
+ },
+ "aligned|record|a-love-supreme|spiritual-unity": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Five months and glossary terms."
+ },
+ "aligned|record|black-saint-and-the-sinner-lady|karma": {
+  "flags": [
+   "filler-terms",
+   "embed"
+  ],
+  "mark": "wrong",
+  "why": "Same producer, glossary terms, an embedding."
+ },
+ "aligned|record|black-saint-and-the-sinner-lady|live-at-birdland": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Same producer, same year."
+ },
+ "aligned|record|black-saint-and-the-sinner-lady|mingus-ah-um": {
+  "flags": [
+   "junk-passage"
+  ],
+  "mark": "obvious",
+  "why": "Two Mingus records. One passage is a Wikipedia ratings box."
+ },
+ "aligned|record|black-saint-and-the-sinner-lady|spirits-rejoice": {
+  "flags": [
+   "filler-terms",
+   "embed"
+  ],
+  "mark": "wrong",
+  "why": "Glossary terms and embeddings."
+ },
+ "aligned|record|body-and-soul|never-no-lament": {
+  "flags": [
+   "calendar",
+   "embed-only"
+  ],
+  "mark": "wrong",
+  "why": "Two swing records five months apart; the only other reason is an embedding. Nothing is said about the music."
+ },
+ "aligned|record|brilliant-corners|freedom-suite": {
+  "flags": [],
+  "mark": "good",
+  "why": "The whole trio of Freedom Suite plays on Brilliant Corners."
+ },
+ "aligned|record|brilliant-corners|giant-steps": {
+  "flags": [
+   "guest-missed",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Chambers plays one track of Brilliant Corners; the rest is glossary terms and an embedding."
+ },
+ "aligned|record|brilliant-corners|jazz-advance": {
+  "flags": [],
+  "mark": "good",
+  "why": "Both play \"Bemsha Swing\", 25 days apart."
+ },
+ "aligned|record|brilliant-corners|jazz-at-massey-hall": {
+  "flags": [],
+  "mark": "good",
+  "why": "Roach on both."
+ },
+ "aligned|record|brilliant-corners|kind-of-blue": {
+  "flags": [
+   "guest-missed",
+   "filler-terms",
+   "embed"
+  ],
+  "mark": "wrong",
+  "why": "Chambers plays one track of Brilliant Corners; the rest is glossary terms and an embedding."
+ },
+ "aligned|record|brilliant-corners|our-man-in-jazz": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Rollins on both."
+ },
+ "aligned|record|brilliant-corners|saxophone-colossus": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Rollins and Roach on both, four months apart."
+ },
+ "aligned|record|brilliant-corners|something-else": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Fifteen months, glossary terms, both fast."
+ },
+ "aligned|record|dolphy-in-europe|live-at-the-village-vanguard": {
+  "flags": [],
+  "mark": "good",
+  "why": "Dolphy leads one and plays on the other, 55 days apart."
+ },
+ "aligned|record|dolphy-in-europe|out-to-lunch": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Dolphy records."
+ },
+ "aligned|record|dolphy-in-europe|point-of-departure": {
+  "flags": [
+   "false-record-measure"
+  ],
+  "mark": "good",
+  "why": "Dolphy on both. \"A fast tempo\" stands beside 128 beats a minute."
+ },
+ "aligned|record|for-alto|interstellar-space": {
+  "flags": [
+   "wording-no-bass"
+  ],
+  "mark": "good",
+  "why": "A solo alto record and a tenor-and-drums record: no bass, no steady beat. \"Lays out\" is the wrong word for no bass."
+ },
+ "aligned|record|for-alto|karma": {
+  "flags": [
+   "calendar"
+  ],
+  "mark": "wrong",
+  "why": "Four months and a tempo that moves."
+ },
+ "aligned|record|freedom-suite|our-man-in-jazz": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Rollins records."
+ },
+ "aligned|record|freedom-suite|reflections": {
+  "flags": [
+   "calendar",
+   "embed"
+  ],
+  "mark": "wrong",
+  "why": "Same year; nothing else."
+ },
+ "aligned|record|freedom-suite|saxophone-colossus": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Rollins records."
+ },
+ "aligned|record|freedom-suite|we-insist": {
+  "flags": [],
+  "mark": "good",
+  "why": "A source says that one \"directly inspired\" the other; Roach on both."
+ },
+ "aligned|record|giant-steps|interstellar-space": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|giant-steps|jazz-in-silhouette": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Calendar."
+ },
+ "aligned|record|giant-steps|kind-of-blue": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "The two famous records of 1959 with Coltrane on both."
+ },
+ "aligned|record|giant-steps|live-at-the-village-vanguard": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|giant-steps|mingus-ah-um": {
+  "flags": [],
+  "mark": "good",
+  "why": "Recorded one day apart; six sources name both."
+ },
+ "aligned|record|giant-steps|my-favorite-things": {
+  "flags": [
+   "false-record-measure"
+  ],
+  "mark": "obvious",
+  "why": "Two Coltrane records. \"Long pedal points\" stands beside 0.01."
+ },
+ "aligned|record|giant-steps|reflections": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Seven months and \"the bridge\"."
+ },
+ "aligned|record|giant-steps|saxophone-colossus": {
+  "flags": [],
+  "mark": "good",
+  "why": "Flanagan is the pianist of both, and a source says so."
+ },
+ "aligned|record|giant-steps|shape-of-jazz-to-come": {
+  "flags": [],
+  "mark": "good",
+  "why": "18 days apart in 1959; five sources name both."
+ },
+ "aligned|record|giant-steps|something-else": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Fifteen months, glossary terms, both fast."
+ },
+ "aligned|record|interstellar-space|live-at-the-village-vanguard": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|interstellar-space|meditations": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|interstellar-space|my-favorite-things": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|interstellar-space|spirits-rejoice": {
+  "flags": [],
+  "mark": "good",
+  "why": "No steady beat on both, 17 months apart."
+ },
+ "aligned|record|interstellar-space|spiritual-unity": {
+  "flags": [],
+  "mark": "good",
+  "why": "Tenor and drums with no steady beat on both: the sound makes this link."
+ },
+ "aligned|record|jazz-advance|pastoral-composure": {
+  "flags": [
+   "embed",
+   "filler-terms"
+  ],
+  "mark": "good",
+  "why": "Two piano-led records 44 years apart; the piano leads on both."
+ },
+ "aligned|record|jazz-advance|reflections": {
+  "flags": [],
+  "mark": "good",
+  "why": "Lacy and Neidlinger on both."
+ },
+ "aligned|record|jazz-advance|saxophone-colossus": {
+  "flags": [
+   "calendar"
+  ],
+  "mark": "wrong",
+  "why": "Same year, and a bass that moves. No tie."
+ },
+ "aligned|record|jazz-at-massey-hall|mingus-ah-um": {
+  "flags": [],
+  "mark": "good",
+  "why": "Mingus is the bassist of one and the leader of the other."
+ },
+ "aligned|record|jazz-at-massey-hall|we-insist": {
+  "flags": [
+   "embed"
+  ],
+  "mark": "good",
+  "why": "Roach is the drummer of one and the leader of the other."
+ },
+ "aligned|record|jazz-in-silhouette|kind-of-blue": {
+  "flags": [],
+  "mark": "good",
+  "why": "Recorded four days apart, and a source places one session between the two of the other."
+ },
+ "aligned|record|jazz-in-silhouette|mingus-ah-um": {
+  "flags": [
+   "calendar",
+   "embed"
+  ],
+  "mark": "wrong",
+  "why": "Two months apart; an embedding of the horns."
+ },
+ "aligned|record|jazz-in-silhouette|shape-of-jazz-to-come": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Calendar."
+ },
+ "aligned|record|jazz-in-silhouette|we-insist": {
+  "flags": [],
+  "mark": "good",
+  "why": "Julian Priester on both."
+ },
+ "aligned|record|journey-in-satchidananda|karma": {
+  "flags": [
+   "false-leader"
+  ],
+  "mark": "good",
+  "why": "Sanders on both, 17 months apart. \"Sanders leads both\" is false for one."
+ },
+ "aligned|record|journey-in-satchidananda|meditations": {
+  "flags": [
+   "false-leader"
+  ],
+  "mark": "good",
+  "why": "Sanders and Ali on both."
+ },
+ "aligned|record|karma|meditations": {
+  "flags": [],
+  "mark": "good",
+  "why": "Sanders on both; a source calls Karma the continuation."
+ },
+ "aligned|record|karma|pastoral-composure": {
+  "flags": [
+   "era-open",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "31 years apart."
+ },
+ "aligned|record|kind-of-blue|live-at-birdland": {
+  "flags": [
+   "false-record-measure"
+  ],
+  "mark": "obvious",
+  "why": "Coltrane on both. The line \"a bass that does not walk\" stands beside 0.78 of the track walking."
+ },
+ "aligned|record|kind-of-blue|mingus-ah-um": {
+  "flags": [],
+  "mark": "good",
+  "why": "Two months apart; seven sources name both."
+ },
+ "aligned|record|kind-of-blue|my-favorite-things": {
+  "flags": [
+   "false-record-measure"
+  ],
+  "mark": "obvious",
+  "why": "Coltrane on both. The line \"a bass that does not walk\" stands beside 0.78 of the track walking."
+ },
+ "aligned|record|kind-of-blue|reflections": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Four months and \"the bridge\"."
+ },
+ "aligned|record|kind-of-blue|shape-of-jazz-to-come": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "The 1959 pair."
+ },
+ "aligned|record|let-freedom-ring|our-man-in-jazz": {
+  "flags": [],
+  "mark": "good",
+  "why": "Higgins on both, and a source likens them."
+ },
+ "aligned|record|live-at-birdland|live-at-the-village-vanguard": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|live-at-birdland|meditations": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|live-at-birdland|my-favorite-things": {
+  "flags": [
+   "false-record-measure"
+  ],
+  "mark": "obvious",
+  "why": "Two Coltrane records, with true sound facts (pedal points, the waltz)."
+ },
+ "aligned|record|live-at-birdland|out-to-lunch": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Same studio and year; glossary terms."
+ },
+ "aligned|record|live-at-birdland|spiritual-unity": {
+  "flags": [
+   "calendar",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Nine months and glossary terms."
+ },
+ "aligned|record|live-at-the-village-vanguard|my-favorite-things": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|record|live-at-the-village-vanguard|out-to-lunch": {
+  "flags": [],
+  "mark": "good",
+  "why": "Dolphy on both."
+ },
+ "aligned|record|meditations|spirits-rejoice": {
+  "flags": [],
+  "mark": "good",
+  "why": "Two months apart; no steady beat on both."
+ },
+ "aligned|record|meditations|spiritual-unity": {
+  "flags": [],
+  "mark": "good",
+  "why": "No steady beat, the tenor leads, busy drums, and Baraka names both."
+ },
+ "aligned|record|meditations|urban-bushmen": {
+  "flags": [
+   "era-open",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "15 years apart; era with no end, glossary terms."
+ },
+ "aligned|record|mingus-ah-um|shape-of-jazz-to-come": {
+  "flags": [],
+  "mark": "good",
+  "why": "17 days apart in 1959; four sources name both."
+ },
+ "aligned|record|my-favorite-things|pastoral-composure": {
+  "flags": [],
+  "mark": "good",
+  "why": "A critic likens Shipp's reworking of songs to Coltrane's \"My Favorite Things\"."
+ },
+ "aligned|record|my-favorite-things|reflections": {
+  "flags": [],
+  "mark": "good",
+  "why": "Elvin Jones on both."
+ },
+ "aligned|record|new-orbit|pastoral-composure": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Shipp records."
+ },
+ "aligned|record|new-orbit|spirits-rejoice": {
+  "flags": [
+   "era-open",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "35 years apart."
+ },
+ "aligned|record|our-man-in-jazz|saxophone-colossus": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Rollins records."
+ },
+ "aligned|record|our-man-in-jazz|shape-of-jazz-to-come": {
+  "flags": [],
+  "mark": "good",
+  "why": "\"Now Sonny had half of Ornette's band.\""
+ },
+ "aligned|record|our-man-in-jazz|something-else": {
+  "flags": [],
+  "mark": "good",
+  "why": "Cherry and Higgins on both: Rollins hires Coleman's men."
+ },
+ "aligned|record|out-to-lunch|point-of-departure": {
+  "flags": [],
+  "mark": "good",
+  "why": "Dolphy, Davis and Williams on both, 25 days apart."
+ },
+ "aligned|record|pastoral-composure|spirits-rejoice": {
+  "flags": [
+   "era-open",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "35 years apart."
+ },
+ "aligned|record|point-of-departure|spiritual-unity": {
+  "flags": [
+   "calendar"
+  ],
+  "mark": "wrong",
+  "why": "Same year and one list."
+ },
+ "aligned|record|shape-of-jazz-to-come|something-else": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coleman records."
+ },
+ "aligned|record|spirits-rejoice|spiritual-unity": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Ayler records."
+ },
+ "aligned|record|spirits-rejoice|urban-bushmen": {
+  "flags": [
+   "era-open",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "15 years apart; era with no end, glossary terms."
+ },
+ "aligned|track|a-love-supreme/part-1-acknowledgement|interstellar-space/jupiter": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Busy drums."
+ },
+ "aligned|track|a-love-supreme/part-3-pursuance|giant-steps/giant-steps": {
+  "flags": [],
+  "mark": "good",
+  "why": "The two fastest: 300 and 289 beats a minute."
+ },
+ "aligned|track|a-love-supreme/part-3-pursuance|my-favorite-things/everytime-we-say-goodbye": {
+  "flags": [
+   "false-measure"
+  ],
+  "mark": "wrong",
+  "why": "A fast blues and a ballad; the bass line of the first is misread."
+ },
+ "aligned|track|a-love-supreme/part-4-psalm|live-at-birdland/alabama": {
+  "flags": [],
+  "mark": "good",
+  "why": "\"Psalm\" and \"Alabama\": the tenor leads, the tempo moves, the drums are sparse."
+ },
+ "aligned|track|a-love-supreme/part-4-psalm|meditations/serenity": {
+  "flags": [],
+  "mark": "good",
+  "why": "Two slow tenor prayers with no beat."
+ },
+ "aligned|track|brilliant-corners/pannonica|saxophone-colossus/you-don-t-know-what-love-is": {
+  "flags": [],
+  "mark": "good",
+  "why": "Two slow ballads of 1956 with Rollins."
+ },
+ "aligned|track|freedom-suite/till-there-was-you-take-3|saxophone-colossus/you-don-t-know-what-love-is": {
+  "flags": [],
+  "mark": "good",
+  "why": "Two Rollins ballads."
+ },
+ "aligned|track|giant-steps/giant-steps|kind-of-blue/freddie-freeloader": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "A walking bass on both; Chambers plays both."
+ },
+ "aligned|track|giant-steps/spiral|my-favorite-things/my-favorite-things": {
+  "flags": [],
+  "mark": "good",
+  "why": "Pedal points on both."
+ },
+ "aligned|track|interstellar-space/venus|meditations/serenity": {
+  "flags": [],
+  "mark": "good",
+  "why": "Tenor and no steady beat."
+ },
+ "aligned|track|journey-in-satchidananda/shiva-loka|karma/colors": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Sparse piano."
+ },
+ "aligned|track|kind-of-blue/all-blues|my-favorite-things/my-favorite-things": {
+  "flags": [],
+  "mark": "good",
+  "why": "Two modal tunes in three."
+ },
+ "aligned|track|live-at-birdland/your-lady|live-at-the-village-vanguard/spiritual": {
+  "flags": [],
+  "mark": "good",
+  "why": "Two tunes on a held bass."
+ },
+ "aligned|track|live-at-birdland/your-lady|meditations/compassion": {
+  "flags": [],
+  "mark": "good",
+  "why": "Held bass and pedal on both."
+ },
+ "aligned|track|live-at-birdland/your-lady|my-favorite-things/my-favorite-things": {
+  "flags": [],
+  "mark": "good",
+  "why": "Pedal, one home note, harmony that stays: the best find of its kind."
+ },
+ "aligned|track|live-at-the-village-vanguard/softly-as-in-a-morning-sunrise|my-favorite-things/but-not-for-me": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane standards."
+ },
+ "aligned|track|new-orbit/orbit-2|pastoral-composure/prelude-to-a-kiss": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two solo piano tracks of one band."
+ },
+ "aligned|track|out-to-lunch/hat-and-beard|point-of-departure/spectrum": {
+  "flags": [
+   "embed-only"
+  ],
+  "mark": "wrong",
+  "why": "The only reason of its own is an embedding."
+ },
+ "aligned|track|shape-of-jazz-to-come/eventually|something-else/the-sphinx": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two fast Coleman tunes."
+ },
+ "aligned|track|spirits-rejoice/d-c|spiritual-unity/spirits": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Ayler tracks."
+ },
+ "oppositional|record|a-love-supreme|kind-of-blue": {
+  "flags": [
+   "false-record-measure"
+  ],
+  "mark": "good",
+  "why": "A critic: \"A Love Supreme is not Kind of Blue\"; even eighths against a hard swing."
+ },
+ "oppositional|record|brilliant-corners|giant-steps": {
+  "flags": [
+   "guest-missed",
+   "tempo",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "A slow record against a fast one, on a ground of one guest and glossary terms."
+ },
+ "oppositional|record|brilliant-corners|jazz-at-massey-hall": {
+  "flags": [
+   "tempo"
+  ],
+  "mark": "good",
+  "why": "Roach on both; Monk's slow, sparse record against a bebop concert."
+ },
+ "oppositional|record|brilliant-corners|jazz-in-silhouette": {
+  "flags": [
+   "filler-terms",
+   "tempo"
+  ],
+  "mark": "wrong",
+  "why": "Thin ground; the one real tie (both use timpani) is not what the connection shows."
+ },
+ "oppositional|record|brilliant-corners|kind-of-blue": {
+  "flags": [
+   "guest-missed"
+  ],
+  "mark": "good",
+  "why": "Monk's fast-moving harmony against the modal record."
+ },
+ "oppositional|record|brilliant-corners|our-man-in-jazz": {
+  "flags": [
+   "wording-modal"
+  ],
+  "mark": "good",
+  "why": "Rollins with Monk against Rollins after Coleman."
+ },
+ "oppositional|record|brilliant-corners|reflections": {
+  "flags": [
+   "missing-composer"
+  ],
+  "mark": "wrong",
+  "why": "Reflections is a record of Monk's tunes. The engine does not know the composer and shows a drum contrast."
+ },
+ "oppositional|record|brilliant-corners|something-else": {
+  "flags": [
+   "tempo",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Slow against fast, on glossary terms."
+ },
+ "oppositional|record|freedom-suite|jazz-in-silhouette": {
+  "flags": [
+   "calendar",
+   "no-ground",
+   "wording-modal"
+  ],
+  "mark": "wrong",
+  "why": "The contrast is real, but the only ground is the date."
+ },
+ "oppositional|record|freedom-suite|kind-of-blue": {
+  "flags": [
+   "calendar",
+   "no-ground"
+  ],
+  "mark": "wrong",
+  "why": "The contrast is real, but the only ground is the date."
+ },
+ "oppositional|record|freedom-suite|our-man-in-jazz": {
+  "flags": [
+   "wording-modal"
+  ],
+  "mark": "good",
+  "why": "Rollins before and after Coleman: the harmony moves, then stays. \"Modal\" is the wrong word."
+ },
+ "oppositional|record|giant-steps|kind-of-blue": {
+  "flags": [],
+  "mark": "good",
+  "why": "A critic: \"a rejoinder to the scalar concepts of Kind of Blue\"."
+ },
+ "oppositional|record|interstellar-space|new-orbit": {
+  "flags": [
+   "era-open",
+   "no-ground"
+  ],
+  "mark": "wrong",
+  "why": "33 years apart; the only ground is an era with no end."
+ },
+ "oppositional|record|jazz-advance|karma": {
+  "flags": [
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "The ground is glossary terms only."
+ },
+ "oppositional|record|jazz-advance|my-favorite-things": {
+  "flags": [
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "The ground is glossary terms only."
+ },
+ "oppositional|record|jazz-in-silhouette|kind-of-blue": {
+  "flags": [
+   "tempo"
+  ],
+  "mark": "obvious",
+  "why": "Four days apart; fast against slow."
+ },
+ "oppositional|record|journey-in-satchidananda|meditations": {
+  "flags": [
+   "false-leader"
+  ],
+  "mark": "obvious",
+  "why": "Sanders and Ali on both. \"Sanders leads Journey in Satchidananda\" is false."
+ },
+ "oppositional|record|karma|live-at-the-village-vanguard": {
+  "flags": [
+   "tempo"
+  ],
+  "mark": "wrong",
+  "why": "The source likens the two; the engine shows a piano contrast."
+ },
+ "oppositional|record|karma|meditations": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Sanders on both; a source calls Karma the continuation; with a small piano contrast."
+ },
+ "oppositional|record|kind-of-blue|point-of-departure": {
+  "flags": [],
+  "mark": "good",
+  "why": "A source: \"how jazz got from Kind of Blue to Nefertiti\"; slow and modal against fast."
+ },
+ "oppositional|record|kind-of-blue|shape-of-jazz-to-come": {
+  "flags": [],
+  "mark": "good",
+  "why": "Davis against Coleman, three months apart, with a source."
+ },
+ "oppositional|record|kind-of-blue|something-else": {
+  "flags": [],
+  "mark": "good",
+  "why": "A critic sets them against each other, 13 months apart."
+ },
+ "oppositional|record|let-freedom-ring|spiritual-unity": {
+  "flags": [
+   "no-ground",
+   "embed"
+  ],
+  "mark": "wrong",
+  "why": "No ground but the era; the embedding says the drums are alike while the measure says the opposite."
+ },
+ "oppositional|record|live-at-birdland|point-of-departure": {
+  "flags": [
+   "calendar",
+   "no-ground"
+  ],
+  "mark": "wrong",
+  "why": "The only ground is the date."
+ },
+ "oppositional|record|live-at-birdland|reflections": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Elvin Jones on both; a small bass contrast."
+ },
+ "oppositional|record|live-at-the-village-vanguard|point-of-departure": {
+  "flags": [
+   "wording-modal"
+  ],
+  "mark": "good",
+  "why": "Dolphy on both; modal against moving harmony."
+ },
+ "oppositional|record|meditations|never-no-lament": {
+  "flags": [
+   "filler-terms",
+   "no-ground"
+  ],
+  "mark": "wrong",
+  "why": "Twenty-five years apart; the ground is one glossary term."
+ },
+ "oppositional|record|meditations|new-orbit": {
+  "flags": [
+   "era-open",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "35 years apart; the ground is an era with no end and one term."
+ },
+ "oppositional|track|a-love-supreme/part-1-acknowledgement|kind-of-blue/freddie-freeloader": {
+  "flags": [],
+  "mark": "good",
+  "why": "Even eighths against a hard swing."
+ },
+ "oppositional|track|a-love-supreme/part-1-acknowledgement|point-of-departure/refuge": {
+  "flags": [
+   "filler"
+  ],
+  "mark": "wrong",
+  "why": "Drum strokes per beat, and a remark on sales as ground."
+ },
+ "oppositional|track|a-love-supreme/part-3-pursuance|giant-steps/naima": {
+  "flags": [
+   "tempo"
+  ],
+  "mark": "obvious",
+  "why": "A fast blues against a ballad."
+ },
+ "oppositional|track|body-and-soul/how-strange|giant-steps/giant-steps": {
+  "flags": [
+   "arbitrary-track"
+  ],
+  "mark": "wrong",
+  "why": "The sources compare the two records; this track of the first is not what they mean."
+ },
+ "oppositional|track|brilliant-corners/pannonica|jazz-at-massey-hall/cherokee": {
+  "flags": [
+   "tempo",
+   "wording-modal"
+  ],
+  "mark": "obvious",
+  "why": "Slow against fast, five times over."
+ },
+ "oppositional|track|brilliant-corners/pannonica|something-else/the-sphinx": {
+  "flags": [
+   "tempo",
+   "filler-terms",
+   "wording-modal"
+  ],
+  "mark": "wrong",
+  "why": "Slow against fast on glossary terms."
+ },
+ "oppositional|track|brilliant-corners/pannonica|we-insist/tears-for-johannesburg": {
+  "flags": [],
+  "mark": "good",
+  "why": "Moving harmony against an ostinato; Roach on both."
+ },
+ "oppositional|track|freedom-suite/till-there-was-you-take-4|we-insist/tears-for-johannesburg": {
+  "flags": [],
+  "mark": "good",
+  "why": "Moving harmony against an ostinato; Roach on both."
+ },
+ "oppositional|track|giant-steps/giant-steps|kind-of-blue/flamenco-sketches": {
+  "flags": [],
+  "mark": "good",
+  "why": "Chord changes against modes, 289 against 59 beats a minute: the model case."
+ },
+ "oppositional|track|giant-steps/giant-steps|meditations/compassion": {
+  "flags": [],
+  "mark": "good",
+  "why": "Changes against a held bass, inside Coltrane."
+ },
+ "oppositional|track|giant-steps/giant-steps|mingus-ah-um/goodbye-pork-pie-hat": {
+  "flags": [
+   "tempo"
+  ],
+  "mark": "good",
+  "why": "Recorded one day apart: a fast run through changes and a slow elegy."
+ },
+ "oppositional|track|giant-steps/giant-steps|my-favorite-things/my-favorite-things": {
+  "flags": [],
+  "mark": "good",
+  "why": "Changes against a vamp, 18 months apart."
+ },
+ "oppositional|track|jazz-at-massey-hall/cherokee|mingus-ah-um/goodbye-pork-pie-hat": {
+  "flags": [
+   "tempo"
+  ],
+  "mark": "obvious",
+  "why": "Slow against fast; Mingus on both."
+ },
+ "oppositional|track|kind-of-blue/blue-in-green|something-else/chippie": {
+  "flags": [
+   "tempo",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "A ballad against a fast tune, on glossary terms."
+ },
+ "oppositional|track|kind-of-blue/freddie-freeloader|shape-of-jazz-to-come/lonely-woman": {
+  "flags": [],
+  "mark": "good",
+  "why": "A walking bass and swing against a held bass and even eighths, three months apart."
+ },
+ "oppositional|track|mingus-ah-um/goodbye-pork-pie-hat|shape-of-jazz-to-come/eventually": {
+  "flags": [
+   "tempo"
+  ],
+  "mark": "good",
+  "why": "The slowest and the fastest track of May 1959, 17 days apart."
+ },
+ "oppositional|track|mingus-ah-um/goodbye-pork-pie-hat|we-insist/all-africa": {
+  "flags": [
+   "tempo",
+   "filler"
+  ],
+  "mark": "wrong",
+  "why": "Sparse against busy drums on a list as ground."
+ },
+ "oppositional|track|new-orbit/paradox-x|pastoral-composure/merge": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Sparse against busy inside one band."
+ },
+ "oppositional|track|our-man-in-jazz/dearly-beloved|saxophone-colossus/you-don-t-know-what-love-is": {
+  "flags": [
+   "wording-modal"
+  ],
+  "mark": "good",
+  "why": "Rollins before and after."
+ },
+ "oppositional|track|shape-of-jazz-to-come/lonely-woman|something-else/when-will-the-blues-leave": {
+  "flags": [],
+  "mark": "good",
+  "why": "One leader: even eighths against a hard swing."
+ }
+}

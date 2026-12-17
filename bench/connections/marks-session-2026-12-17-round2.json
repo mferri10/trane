@@ -1,0 +1,165 @@
+{
+ "aligned|record|freedom-suite|jazz-advance": {
+  "flags": [
+   "calendar"
+  ],
+  "mark": "wrong",
+  "why": "Seventeen months and a bass measure."
+ },
+ "aligned|record|karma|live-at-the-village-vanguard": {
+  "flags": [],
+  "mark": "good",
+  "why": "Workman on both, and a source likens the two pairs of bassists."
+ },
+ "aligned|record|meditations|my-favorite-things": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Two Coltrane records."
+ },
+ "aligned|track|a-love-supreme/part-1-acknowledgement|giant-steps/giant-steps": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "Busy drums; the tenor leads."
+ },
+ "aligned|track|brilliant-corners/bemsha-swing|jazz-advance/bemsha-swing": {
+  "flags": [],
+  "mark": "good",
+  "why": "One tune, 25 days apart, and two critics on how Taylor treats it."
+ },
+ "aligned|track|kind-of-blue/blue-in-green|mingus-ah-um/goodbye-pork-pie-hat": {
+  "flags": [],
+  "mark": "good",
+  "why": "The two slowest ballads of spring 1959: 56 and 54 beats a minute."
+ },
+ "aligned|track|live-at-the-village-vanguard/spiritual|my-favorite-things/my-favorite-things": {
+  "flags": [],
+  "mark": "good",
+  "why": "A held bass and few changes on both."
+ },
+ "aligned|track|meditations/compassion|my-favorite-things/my-favorite-things": {
+  "flags": [],
+  "mark": "good",
+  "why": "Pedal points on both."
+ },
+ "oppositional|record|a-love-supreme|giant-steps": {
+  "flags": [],
+  "mark": "good",
+  "why": "\"Way harder to play than more complex Coltrane tunes.\""
+ },
+ "oppositional|record|a-love-supreme|meditations": {
+  "flags": [],
+  "mark": "good",
+  "why": "\"The more tempestuous follow-up.\""
+ },
+ "oppositional|record|freedom-suite|saxophone-colossus": {
+  "flags": [],
+  "mark": "good",
+  "why": "A critic sets the new record under the old one: \"not as good as either of those sets\"."
+ },
+ "oppositional|record|freedom-suite|we-insist": {
+  "flags": [],
+  "mark": "good",
+  "why": "A scholar: artistic distance against the \"in your face\" approach."
+ },
+ "oppositional|record|giant-steps|interstellar-space": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "The canon against the cult record: a remark on fame."
+ },
+ "oppositional|record|giant-steps|live-at-the-village-vanguard": {
+  "flags": [
+   "misclass"
+  ],
+  "mark": "wrong",
+  "why": "The source says that one combines the other with the modal pieces. That likens them."
+ },
+ "oppositional|record|giant-steps|meditations": {
+  "flags": [],
+  "mark": "good",
+  "why": "The pattern-based Coltrane against the \"outside\" work."
+ },
+ "oppositional|record|giant-steps|my-favorite-things": {
+  "flags": [],
+  "mark": "good",
+  "why": "Self-critical about one, giddy about the other."
+ },
+ "oppositional|record|interstellar-space|meditations": {
+  "flags": [],
+  "mark": "good",
+  "why": "Ali against Jones."
+ },
+ "oppositional|record|interstellar-space|my-favorite-things": {
+  "flags": [],
+  "mark": "obvious",
+  "why": "A remark on the late work."
+ },
+ "oppositional|record|live-at-the-village-vanguard|meditations": {
+  "flags": [
+   "misclass"
+  ],
+  "mark": "wrong",
+  "why": "The words are about Meditations alone."
+ },
+ "oppositional|record|meditations|spiritual-unity": {
+  "flags": [],
+  "mark": "good",
+  "why": "Baraka sets Coltrane's way into God against Ayler's older religion."
+ },
+ "oppositional|record|new-orbit|pastoral-composure": {
+  "flags": [],
+  "mark": "good",
+  "why": "One change in the band, and the pace slows."
+ },
+ "oppositional|record|our-man-in-jazz|saxophone-colossus": {
+  "flags": [],
+  "mark": "good",
+  "why": "Rollins himself preferred the later record."
+ },
+ "oppositional|record|out-to-lunch|point-of-departure": {
+  "flags": [
+   "misclass"
+  ],
+  "mark": "wrong",
+  "why": "Leader on one, sideman on the other: no contrast."
+ },
+ "oppositional|record|shape-of-jazz-to-come|something-else": {
+  "flags": [],
+  "mark": "good",
+  "why": "A critic sets the two Colemans apart."
+ },
+ "oppositional|track|brilliant-corners/pannonica|kind-of-blue/all-blues": {
+  "flags": [],
+  "mark": "good",
+  "why": "Monk's dense changes against a modal blues."
+ },
+ "oppositional|track|brilliant-corners/pannonica|never-no-lament/3-06-moon-over-cuba": {
+  "flags": [
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "1956 against 1941 on two glossary terms."
+ },
+ "oppositional|track|brilliant-corners/pannonica|our-man-in-jazz/dearly-beloved": {
+  "flags": [],
+  "mark": "good",
+  "why": "Rollins on both: changes against none."
+ },
+ "oppositional|track|freedom-suite/till-there-was-you-take-3|our-man-in-jazz/dearly-beloved": {
+  "flags": [],
+  "mark": "good",
+  "why": "Rollins before and after."
+ },
+ "oppositional|track|giant-steps/giant-steps|live-at-birdland/your-lady": {
+  "flags": [],
+  "mark": "good",
+  "why": "Changes against a drone, one leader."
+ },
+ "oppositional|track|kind-of-blue/blue-in-green|something-else/the-sphinx": {
+  "flags": [
+   "tempo",
+   "filler-terms"
+  ],
+  "mark": "wrong",
+  "why": "Slow against fast on one glossary term."
+ }
+}

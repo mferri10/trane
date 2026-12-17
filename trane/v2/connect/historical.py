@@ -2,7 +2,7 @@
 
 Factors, between records, all aligned:
   date         the distance between the first session dates: 1 on the same day, 0 from `DATE_SPAN_DAYS` on
-  era:<slug>   the same era tag, weighted by how rare the era is
+  era:<slug>   the same era tag, weighted by how rare the era is, for two records made ten years apart at most
 
 The date and the era say one thing twice: they are one family, so the layer counts the stronger of the two.
 A style, a place or an event tag will make its own family when the store holds such tags (`trane-a93`).
@@ -58,6 +58,9 @@ def factors(lib: Library) -> list:
     for tag, on in sorted(lib.tagged("era").items()):
         name = lib.tags[tag]["name"]
         for x, y in itertools.combinations(sorted(on), 2):
+            yx, yy = lib.records[x]["year"], lib.records[y]["year"]
+            if yx and yy and abs(yx - yy) > S.ERA_MAX_YEARS:
+                continue   # the last era has no end: 1965 and 2000 are no neighbours
             out.append(factor(LAYER, "record", x, y, f"era:{tag.split(':', 1)[1]}", S.ERA * rarity(len(on), lib.n),
                               [f"tagging:{on[x][0]}", f"tagging:{on[y][0]}"], f"both belong to the era “{name}”",
                               family=FAMILY, data={"era": tag, "name": name, "records": len(on)}))

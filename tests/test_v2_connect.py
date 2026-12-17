@@ -35,6 +35,7 @@ def db(library, monkeypatch):
     monkeypatch.setattr(store, "DIR", path.parent)
     monkeypatch.setattr(v2_build, "BUILD", library / "data" / "build-v2")
     monkeypatch.setattr(review, "MARKS", path.parent / "review" / "marks.json")
+    monkeypatch.setattr(review, "SESSION", library / "bench" / "connections")
     monkeypatch.setattr(classify, "LEDGER", path.parent / "connect-ledger.jsonl")
     with store.writer() as conn:
         for rid, title, artist, year, on in RECORDS:
@@ -282,6 +283,107 @@ def test_ranks_and_the_featured_track(db, monkeypatch):
     assert conn.execute("SELECT featured FROM records WHERE id = 'delta'").fetchone()[0] is None           # no connection, no pack
 
 
+# ---- the rules of round 2 ------------------------------------------------------------------------------------
+
+
+def test_the_date_alone_is_no_reason(db, monkeypatch):
+    # delta moves beside alpha in time; they share a producer (0.4) and the date. Under REASON_MIN that is no connection.
+    with store.writer() as conn:
+        conn.execute("UPDATE records SET recorded_on = '1960-06-01', year = 1960 WHERE id = 'delta'")
+    monkeypatch.setattr(S, "REASON_MIN", 0.5)
+    assert ("alpha", "delta") not in {c.pair for c in run().connections}
+    monkeypatch.setattr(S, "REASON_MIN", 0.0)
+    assert ("alpha", "delta") in {c.pair for c in run().connections}
+
+
+def test_an_era_joins_only_records_of_ten_years(db):
+    with store.writer() as conn:
+        conn.execute("INSERT INTO tags (id, type, name) VALUES ('era:late', 'era', 'Late and after')")
+        for rid in ("alpha", "gamma", "delta"):   # 1960, 1975, 1985
+            store.add_tagging(conn, "era:late", rid, "discography", f"mb:release/{REL[rid]}")
+    eras = {f.pair for f in historical.factors(lib_of()) if f.kind == "era:late"}
+    assert eras == {("delta", "gamma")}   # ten years; alpha is 15 and 25 years away
+
+
+def test_one_track_in_a_tail_does_not_speak_for_a_record(db):
+    with store.writer() as conn:
+        for n in range(3, 6):
+            conn.execute("INSERT INTO tracks (id, record, slug, position, title, duration) VALUES (?, 'alpha', ?, ?, 'More', 100)", (f"alpha/m{n}", f"m{n}", n))
+            feature(conn, f"alpha/m{n}", "grid_share", 0.5)
+    snd = sound.Sound(lib_of())
+    assert snd.pair("record", "alpha", "gamma") == []            # two of five tracks are free: the record is not
+    assert snd.pair("track", "alpha/one", "gamma/one")           # the tracks still oppose
+
+
+def test_a_measure_that_follows_the_tempo_counts_once_with_it(db):
+    slow, fast = {"alpha/one": 50, "alpha/two": 55}, {"gamma/one": 300, "gamma/two": 310}
+    with store.writer() as conn:
+        for i, t in enumerate(GRID):
+            feature(conn, t, "tempo", slow.get(t) or fast.get(t) or 150 + i)
+            feature(conn, t, "rate.drums", 1.0 if t in slow else 9.0 if t in fast else 5.0 + i / 10)
+    snd = sound.Sound(lib_of())
+    fs = {f.kind: f for f in snd.pair("track", "alpha/one", "gamma/one")}
+    assert fs["measure:tempo"].family == "tempo" and fs["measure:rate.drums"].family == "tempo"
+    assert fs["measure:rate.drums"].data["echo"] == "tempo"
+    al, op = snd.scores("track")
+    i, j = snd.index["track"]["alpha/one"], snd.index["track"]["gamma/one"]
+    fam = {}
+    for f in fs.values():
+        fam[f.family] = max(fam.get(f.family, 0), f.strength)
+    assert op[i, j] == pytest.approx(1 - np.prod([1 - v for v in fam.values()]))   # the matrix and the factors agree
+    assert len(fam) == 2                                                           # the pulse and the tempo: the drums add nothing
+
+
+def test_the_leader_is_the_artist_and_a_line_for_one_track_is_a_guest(db):
+    with store.writer() as conn:
+        conn.execute("INSERT INTO tags (id, type, name) VALUES ('person:fay-featured', 'person', 'Fay Featured'), ('person:ann-tester-quartet', 'person', 'Ann Tester Quartet')")
+        fact = f"mb:release/{REL['alpha']}"
+        conn.execute("INSERT INTO credits (record, tag, role, fact) VALUES ('alpha', 'person:fay-featured', 'leader', ?)", (fact,))
+        conn.execute("INSERT INTO credits (record, tag, role, fact) VALUES ('alpha', 'person:fay-featured', 'harp', ?)", (fact,))
+        conn.execute("INSERT INTO credits (record, tag, role, fact) VALUES ('alpha', 'person:ann-tester-quartet', 'leader', ?)", (fact,))
+        conn.execute("INSERT INTO credits (record, tag, role, fact) VALUES ('alpha', 'person:bob-other', 'bass (Alpha Suite part one)', ?)", (fact,))
+        conn.execute("INSERT INTO credits (record, tag, role, fact) VALUES ('alpha', 'person:dee-solo', 'piano (all but Alpha Suite part two)', ?)", (fact,))
+    who = social.people(lib_of())["alpha"]
+    assert who["person:fay-featured"]["cls"] == "front"          # a "featuring" credit makes no leader
+    assert who["person:ann-tester-quartet"]["cls"] == "leader"   # the band that carries the artist's name
+    assert who["person:bob-other"]["cls"] == "guest"             # a line for one track
+    assert who["person:dee-solo"]["cls"] == "rhythm"             # "all but" is a whole credit
+
+
+def test_a_contrast_of_a_critic_makes_an_opposition_and_one_leader_is_tagged(db, library, monkeypatch):
+    with_texts(library, {"crit-c": ("Dora Other", FILL + "Tester's Alpha Suite is not at all like Beta Blues: the one is loose where the other is strict. " + FILL)})
+    lib = lib_of()
+    item = critical.pool(lib)[("record", "alpha", "beta")][0]
+    with store.writer() as conn:
+        conn.execute("INSERT INTO classes (key, grain, a, b, ref, text, relation, words, model) VALUES (?, 'record', 'alpha', 'beta', ?, ?, 'contrasts', 'is not at all like', 'm')",
+                     (critical.key("alpha", "beta", item["text"]), item["ref"], item["text"]))
+    c = {c.pair: c for c in run().connections}[("alpha", "beta")]
+    assert c.oppositional > 0 and c.layers["sound"]["oppositional"] == 0 if "sound" in c.layers else c.oppositional > 0   # no far measure
+    assert c.same_leader                                           # Ann Tester leads both
+    conn = store.reader()
+    assert conn.execute("SELECT same_leader FROM connections WHERE a = 'alpha' AND b = 'beta'").fetchone()[0] == 1
+    assert conn.execute("SELECT same_leader FROM connections WHERE a = 'alpha' AND b = 'gamma'").fetchone()[0] == 0
+    monkeypatch.setattr(S, "CONTRAST_BY_CRITIC", False)
+    assert {c.pair: c for c in run().connections}[("alpha", "beta")].oppositional == 0
+
+
+def test_a_common_term_counts_for_almost_nothing(db, monkeypatch):
+    monkeypatch.setattr(S, "TERM_MAX_SHARE", 1.0)
+    monkeypatch.setattr(S, "TERM_POWER", 3.0)   # four records are few: the power is higher here than in the settings
+    with store.writer() as conn:
+        conn.execute("INSERT INTO sources (id, kind, title, author) VALUES ('rev', 'review', 'A Review', 'Carl Critic')")
+        conn.execute("INSERT INTO tags (id, type, name) VALUES ('term:vamp', 'term', 'Vamp'), ('term:head', 'term', 'Head')")
+        for rid, _, _, _, _ in RECORDS:
+            conn.execute("INSERT INTO quotes (id, source, quote, record, found) VALUES (?, 'rev', 'Words about it.', ?, 1)", (f"{rid}:t", rid))
+        for rid in ("alpha", "beta", "gamma"):
+            store.add_tagging(conn, "term:head", rid, "quote", f"quote:{rid}:t")     # three of four records
+        for rid in ("alpha", "gamma"):
+            store.add_tagging(conn, "term:vamp", rid, "quote", f"quote:{rid}:t")     # two
+    fs = {f.pair: f for f in critical.factors(lib_of(), None, {}) if f.kind == "terms"}
+    assert set(fs) == {("alpha", "gamma")}                       # "head" alone is under the least factor
+    assert [t["tag"] for t in fs[("alpha", "gamma")].data["terms"]] == ["term:vamp"]
+
+
 # ---- clips ---------------------------------------------------------------------------------------------------
 
 
@@ -502,5 +604,12 @@ def test_marks_page_and_report(db, library, tmp_path):
     text = out.read_text()
     assert "Words by hand." in text and "More words." in text and "old numbers" not in text
     assert "| stop-one |" in text and "1 of 1 pairs of records stand among the five best" in text
-    assert "| records, oppositional | 0 | 0 | 1 |" in text and "Marked wrong:" in text
+    assert "### Marco's marks" in text and "| records, oppositional | 0 | 0 | 1 |" in text and "Marked wrong:" in text
+    assert "The marks of the session" not in text
+    review.SESSION.mkdir(parents=True)
+    (review.SESSION / "marks-session-2000-01-01.json").write_text(json.dumps({k: {"mark": "good", "flags": ["tempo"], "why": "Free against steady."}}))
+    review.report(out)
+    text = out.read_text()
+    assert "A session marked 1 connections: 1 good, 0 obvious, 0 wrong." in text and "the contrast is slow against fast" in text
+    assert "session: <b>good</b>. Free against steady." in review.page()
     assert "social + sound" in text

@@ -142,7 +142,10 @@ def factors(lib: Library, classes: dict | None = None, links: dict | None = None
             if i_kind == "quote":
                 about = mine[0]["about"]
                 other = b if about == a else a
-                line = f"{authors}, on {title(lib, grain, about)}, names {title(lib, grain, other)}"
+                named = title(lib, grain, other)
+                if named == title(lib, grain, about):   # two tracks of one title: "Bemsha Swing" and "Bemsha Swing"
+                    named = f"the one on {title(lib, 'record', lib.record_of(other))}"
+                line = f"{authors}, on {title(lib, grain, about)}, name{'' if len(fams) > 1 else 's'} {named}"
             else:
                 n = len(fams)
                 line = f"{n} independent source{'s' if n > 1 else ''} name{'' if n > 1 else 's'} both in one passage: {authors}"
@@ -165,9 +168,12 @@ def factors(lib: Library, classes: dict | None = None, links: dict | None = None
     shared = collections.defaultdict(list)
     for tag, on in sorted(terms.items()):
         for x, y in itertools.combinations(sorted(on), 2):
-            shared[(x, y)].append((rarity(len(on), lib.n), tag))
+            shared[(x, y)].append((rarity(len(on), lib.n) ** S.TERM_POWER, tag))
     for (x, y), found in sorted(shared.items()):
         found.sort(key=lambda f: (-f[0], f[1]))
+        found = [f for f in found if S.TERM_UNIT * f[0] >= S.FACTOR_MIN]
+        if not found:
+            continue
         strength = min(S.TERMS_CAP, noisy_or(S.TERM_UNIT * r for r, _ in found))
         names_ = [lib.tags[t]["name"] for _, t in found]
         evidence = [f"tagging:{terms[t][side][0]}" for _, t in found[:4] for side in (x, y)]
