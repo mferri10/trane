@@ -305,7 +305,7 @@ def clear_mark(user: str, kind: str, id_: str) -> bool:
 # A trane user mapped to a Jellyfin user reports the plays of full tracks. The events wait in `plays_out` until the
 # home process accepts them (`trane/homelink.py`), so they survive a home outage.
 
-EVENTS = ("start", "stop")
+EVENTS = ("start", "progress", "stop")
 
 
 def jellyfin_user(user: str | None) -> str | None:

@@ -5,8 +5,11 @@ Only the home machine talks to Jellyfin. The cloud host reaches it through the h
 Settings by name, from the environment or the home `.env`:
 
     TRANE_JELLYFIN_URL    the server, `http://127.0.0.1:8096` by default
-    TRANE_JELLYFIN_KEY    an API key made in the Jellyfin dashboard
-    TRANE_JELLYFIN_ROOT   the music root as Jellyfin sees it; `TRANE_MUSIC` by default
+    TRANE_JELLYFIN_KEY    an API key named `trane` (Dashboard, API Keys): reads the library, marks late plays
+    TRANE_JELLYFIN_USER_TOKEN  a session of Marco's Jellyfin user, device `trane` (made with Quick Connect, approved
+                          by the API key): reports live plays, so Jellyfin counts them and Playback Reporting logs them
+    TRANE_JELLYFIN_ROOT   the music root as Jellyfin sees it; by default the locations of Jellyfin's music libraries
+                          (jellyfin reads the home music root as `/media/music/Music`)
 
     uv run python -m trane.jellyfin users              # the Jellyfin users and their ids
     uv run python -m trane.jellyfin search <words>     # albums
@@ -29,7 +32,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path, PurePosixPath
 
-from trane.content import MUSIC_ROOT, ROOT
+from trane.content import ROOT
 
 TICKS = 10_000_000  # Jellyfin counts time in 100 ns ticks.
 CLIENT = 'MediaBrowser Client="trane", Device="trane", DeviceId="trane-home", Version="1"'
@@ -83,7 +86,8 @@ class Client:
     def __init__(self, url: str | None = None, key: str | None = None, root: str | None = None, transport=None):
         self.url = (url or setting("TRANE_JELLYFIN_URL", "http://127.0.0.1:8096")).rstrip("/")
         self.key = key if key is not None else setting("TRANE_JELLYFIN_KEY")
-        self.root = PurePosixPath(root or setting("TRANE_JELLYFIN_ROOT") or str(MUSIC_ROOT))
+        root = root or setting("TRANE_JELLYFIN_ROOT")
+        self._roots = [PurePosixPath(root)] if root else None
         self.transport = transport or _urllib
         self._map: dict | None = None
         self._map_at = 0.0
@@ -127,15 +131,25 @@ class Client:
                 return u["id"]
         return None
 
+    @property
+    def roots(self) -> list:
+        """The music root as Jellyfin sees it: `TRANE_JELLYFIN_ROOT`, else the locations of its music libraries."""
+        if self._roots is None:
+            folders = self.call("GET", "/Library/VirtualFolders") or []
+            self._roots = [PurePosixPath(loc) for f in folders if f.get("CollectionType") == "music" for loc in f.get("Locations") or []]
+        return self._roots
+
     def rel(self, path: str | None) -> str | None:
         """A Jellyfin path as a path under the music root, or None when it lies outside."""
         if not path:
             return None
         p = PurePosixPath(path)
-        try:
-            return str(p.relative_to(self.root))
-        except ValueError:
-            return None
+        for root in self.roots:
+            try:
+                return str(p.relative_to(root))
+            except ValueError:
+                continue
+        return None
 
     def _album(self, it: dict) -> dict:
         return {
@@ -147,16 +161,24 @@ class Client:
             "tracks": it.get("ChildCount"),
         }
 
-    def search(self, words: str, limit: int = 25) -> list:
-        """Albums whose name, artist or track matches the words, as Jellyfin's search finds them."""
+    def search(self, words: str, limit: int = 50) -> list:
+        """Albums whose title matches the words, then the albums of the artists whose name matches them, as
+        Jellyfin's search finds them. Artist, then year."""
         words = (words or "").strip()
         if not words:
             return []
-        res = self.call("GET", "/Items", {
-            "searchTerm": words, "includeItemTypes": "MusicAlbum", "recursive": "true", "limit": limit,
-            "fields": "Path,ChildCount", "sortBy": "SortName",
-        }) or {}
-        return [self._album(it) for it in res.get("Items", [])]
+        fields = {"includeItemTypes": "MusicAlbum", "recursive": "true", "fields": "Path,ChildCount", "limit": limit}
+        found = (self.call("GET", "/Items", {**fields, "searchTerm": words}) or {}).get("Items", [])
+        artists = (self.call("GET", "/Artists", {"searchTerm": words, "limit": 10}) or {}).get("Items", [])
+        if artists:
+            found += (self.call("GET", "/Items", {**fields, "albumArtistIds": ",".join(a["Id"] for a in artists)}) or {}).get("Items", [])
+        seen, out = set(), []
+        for it in found:
+            if it["Id"] not in seen:
+                seen.add(it["Id"])
+                out.append(self._album(it))
+        out.sort(key=lambda a: (a["artist"].lower(), a["year"] or 0, a["title"].lower()))
+        return out[:limit]
 
     def album(self, album_id: str) -> dict | None:
         res = self.call("GET", "/Items", {"ids": album_id, "fields": "Path,ChildCount"}) or {}
@@ -219,6 +241,13 @@ class Client:
         self.call("POST", "/Sessions/Playing", body={
             "ItemId": item, "PositionTicks": int(position * TICKS), "PlayMethod": "DirectPlay", "CanSeek": True,
             "IsPaused": False})
+
+    def report_progress(self, item: str, position: float) -> None:
+        self.call("POST", "/Sessions/Playing/Progress", body={"ItemId": item, "PositionTicks": int(position * TICKS), "IsPaused": False})
+
+    def me(self) -> str | None:
+        """The user id of a user session token."""
+        return (self.call("GET", "/Users/Me") or {}).get("Id")
 
     def report_stop(self, item: str, position: float) -> None:
         self.call("POST", "/Sessions/Playing/Stopped", body={"ItemId": item, "PositionTicks": int(position * TICKS)})

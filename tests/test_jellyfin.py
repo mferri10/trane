@@ -38,11 +38,15 @@ class FakeJellyfin:
         ]
         self.app = Starlette(routes=[
             Route("/Users", self.users_),
+            Route("/Artists", lambda r: JSONResponse({"Items": []})),
+            Route("/Library/VirtualFolders", lambda r: JSONResponse([{"CollectionType": "music", "Locations": [ROOT]}])),
             Route("/Items", self.items_),
             Route("/Users/{user}/Items/{item}", self.user_item),
             Route("/System/Configuration", lambda r: JSONResponse({"MaxResumePct": 90})),
             Route("/Sessions/Playing", self.record, methods=["POST"]),
             Route("/Sessions/Playing/Stopped", self.record, methods=["POST"]),
+            Route("/Sessions/Playing/Progress", self.record, methods=["POST"]),
+            Route("/Users/Me", lambda r: JSONResponse({"Id": USER_ID})),
             Route("/UserPlayedItems/{item}", self.record, methods=["POST"]),
         ])
         self.http = TestClient(self.app)
@@ -71,8 +75,12 @@ class FakeJellyfin:
         return Response(status_code=204)
 
     def transport(self, method, url, headers, body, timeout):
-        assert 'Token="key"' in headers["Authorization"]
+        token = headers["Authorization"].split('Token="')[1].rstrip('"')
+        assert token in ("key", "session")
         path = url.split("8096", 1)[1]
+        # Only the user session reports plays; only the API key marks them.
+        assert token == "session" or not path.startswith("/Sessions"), path
+        assert token == "key" or not path.startswith("/UserPlayedItems"), path
         res = self.http.request(method, path, headers=headers, content=body)
         return res.status_code, res.content
 
@@ -80,7 +88,7 @@ class FakeJellyfin:
 @pytest.fixture
 def fake(monkeypatch):
     f = FakeJellyfin()
-    c = jellyfin.Client(url="http://jf:8096", key="key", root=ROOT, transport=f.transport)
+    c = jellyfin.Client(url="http://jf:8096", key="key", transport=f.transport)
     monkeypatch.setattr(home, "CLIENT", c)
     monkeypatch.setattr(home, "SENDER", home.Sender())
     f.client = c
@@ -152,7 +160,8 @@ def test_home_needs_its_token(fake, monkeypatch):
     assert ok.json()["albums"][0]["id"] == ALBUM_ID
 
 
-def test_a_play_counts_once_on_the_date_it_happened(fake, linked):
+def test_a_late_play_counts_once_on_the_date_it_happened(fake, linked, monkeypatch):
+    monkeypatch.setenv("TRANE_JELLYFIN_USER_TOKEN", "session")
     at = time.time() - 3600
     events = [
         {"id": 1, "user": "marco", "jellyfin": "marco", "event": "start", "path": "Tester__1960__Alpha/01 side one.mp3", "position": 0, "duration": 100, "at": at},
@@ -163,24 +172,38 @@ def test_a_play_counts_once_on_the_date_it_happened(fake, linked):
     assert home.store_plays("cloud", events) == [1, 2]
     assert home.SENDER.round() == 2
     with home._db() as conn:
-        assert [r["status"] for r in conn.execute("SELECT status FROM plays ORDER BY id")] == ["sent", "counted"]
+        assert [r["status"] for r in conn.execute("SELECT status FROM plays ORDER BY id")] == ["skipped", "counted"]
     # An hour late: no session report, only the play on its own date.
     [(path, query, _)] = fake.calls
     assert path == f"/UserPlayedItems/{ITEM_ONE}" and query["userId"] == USER_ID
     assert query["datePlayed"].startswith(time.strftime("%Y-%m-%dT%H", time.gmtime(at + 95)))
 
 
-def test_a_short_play_does_not_count_and_a_live_one_reports_the_session(fake, linked):
+def test_a_live_play_goes_through_the_user_session_and_jellyfin_counts_it(fake, linked, monkeypatch):
+    monkeypatch.setenv("TRANE_JELLYFIN_USER_TOKEN", "session")
     now = time.time()
     home.store_plays("home", [
         {"id": 7, "user": "marco", "jellyfin": "Marco", "event": "start", "item": ITEM_TWO, "position": 0, "at": now},
-        {"id": 8, "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_TWO, "position": 60, "at": now},
-        {"id": 9, "user": "marco", "jellyfin": "Marco", "event": "stop", "path": "Nowhere/x.mp3", "position": 60, "at": now},
+        {"id": 8, "user": "marco", "jellyfin": "Marco", "event": "progress", "item": ITEM_TWO, "position": 60, "at": now},
+        {"id": 9, "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_TWO, "position": 190, "at": now},
+        {"id": 10, "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_ONE, "position": 30, "at": now},
+        {"id": 11, "user": "marco", "jellyfin": "Marco", "event": "stop", "path": "Nowhere/x.mp3", "position": 60, "at": now},
     ])
     home.SENDER.round()
-    assert [c[0] for c in fake.calls] == ["/Sessions/Playing", "/Sessions/Playing/Stopped"]
+    # No mark: the session's stop is the count.
+    assert [c[0] for c in fake.calls] == ["/Sessions/Playing", "/Sessions/Playing/Progress", "/Sessions/Playing/Stopped", "/Sessions/Playing/Stopped"]
     with home._db() as conn:
-        assert [r["status"] for r in conn.execute("SELECT status FROM plays ORDER BY id")] == ["sent", "sent", "skipped"]
+        assert [r["status"] for r in conn.execute("SELECT status FROM plays ORDER BY id")] == ["sent", "sent", "counted", "sent", "skipped"]
+
+
+def test_with_no_user_session_a_live_play_is_marked_on_its_date(fake, linked):
+    now = time.time()
+    home.store_plays("home", [
+        {"id": 1, "user": "marco", "jellyfin": "Marco", "event": "start", "item": ITEM_TWO, "position": 0, "at": now},
+        {"id": 2, "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_TWO, "position": 190, "at": now},
+    ])
+    home.SENDER.round()
+    assert [c[0] for c in fake.calls] == [f"/UserPlayedItems/{ITEM_TWO}"]
 
 
 def test_an_ingest_request_is_stored(fake, linked):

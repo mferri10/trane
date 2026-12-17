@@ -16,7 +16,7 @@ Routes, all under the prefix `/trane-home` (the Funnel path keeps it):
     GET  /ingest/<id>          the request and its status
 
 `data/home.sqlite` (`TRANE_HOME_DB`) holds the plays and the ingest requests. A sender thread delivers the plays to
-Jellyfin in order and keeps a sent play as a log line; a play that fails five times stays as `failed`.
+Jellyfin in order (`deliver`) and keeps each as a log line; a play that fails five times stays as `failed`.
 """
 
 import contextlib
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS plays (
     source_id INTEGER NOT NULL,     -- its id in that server's queue
     user TEXT NOT NULL,             -- the trane user
     jellyfin TEXT NOT NULL,         -- the Jellyfin user, a name or an id
-    event TEXT NOT NULL,            -- start, stop
+    event TEXT NOT NULL,            -- start, progress, stop
     path TEXT,                      -- the file under the music root
     item TEXT,                      -- the Jellyfin item, when the sender knew it
     position REAL NOT NULL,
@@ -163,7 +163,7 @@ def store_plays(source: str, events: list) -> list:
         for e in events:
             try:
                 sid = int(e["id"])
-                if e["event"] not in ("start", "stop") or not (e.get("path") or e.get("item")) or not e.get("jellyfin"):
+                if e["event"] not in ("start", "progress", "stop") or not (e.get("path") or e.get("item")) or not e.get("jellyfin"):
                     continue
                 conn.execute(
                     "INSERT OR IGNORE INTO plays (source, source_id, user, jellyfin, event, path, item, position, duration, at, received) "
@@ -219,6 +219,7 @@ class Sender:
         self.thread: threading.Thread | None = None
         self.users: dict = {}
         self.pct: float | None = None
+        self._session: tuple | None = None
 
     def poke(self) -> None:
         self.wake.set()
@@ -244,6 +245,16 @@ class Sender:
         if name not in self.users:
             self.users[name] = c.user_id(name)
         return self.users[name]
+
+    def session(self, user: str) -> jellyfin.Client | None:
+        """The client on the user session token, when the token belongs to `user`."""
+        if self._session is None:
+            token = jellyfin.setting("TRANE_JELLYFIN_USER_TOKEN")
+            sc = jellyfin.Client(key=token, transport=client().transport) if token else None
+            owner = sc.me() if sc else None
+            self._session = (sc, owner)
+        sc, owner = self._session
+        return sc if sc and owner == user else None
 
     def played_pct(self, c: jellyfin.Client) -> float:
         if self.pct is None:
@@ -275,11 +286,14 @@ class Sender:
         return n
 
 
-def deliver(c: jellyfin.Client, p: dict, s: Sender) -> tuple[str, dict]:
+def deliver(c: jellyfin.Client, p: dict, s: "Sender") -> tuple[str, dict]:
     """Send one play to Jellyfin. Returns the status and a note.
 
-    A start is reported as a start. A stop is reported as a stop; when it reaches Jellyfin's played share of the
-    runtime (MaxResumePct), the item is also marked played on the date of the play, which adds one to the play count.
+    A live play (younger than LIVE_S) of the user who owns the session token goes through that session: start,
+    progress, stop. Jellyfin counts the stop by its own rule (MaxResumePct) and Playback Reporting logs the play, as
+    for any client. A late play cannot be a session any more: its stop, when it reaches the played share of the
+    runtime, marks the item played on the date of the play, which adds one to the play count. A late start or
+    progress is dropped.
     """
     item = p["item"] or (c.item_for(p["path"]) if p["path"] else None)
     if not item:
@@ -287,20 +301,27 @@ def deliver(c: jellyfin.Client, p: dict, s: Sender) -> tuple[str, dict]:
     user = s.user_id(c, p["jellyfin"])
     if not user:
         return "skipped", {"note": f"no Jellyfin user {p['jellyfin']}", "item": item}
+    session = s.session(user)
+    live = session is not None and time.time() - p["at"] < LIVE_S
     if p["event"] == "start":
-        if time.time() - p["at"] < LIVE_S:
-            c.report_start(item, p["position"])
-        return "sent", {"item": item}
-    if time.time() - p["at"] < LIVE_S:
-        c.report_stop(item, p["position"])
+        if live:
+            session.report_start(item, p["position"])
+        return ("sent" if live else "skipped"), {"item": item, "note": None if live else "late start"}
+    if p["event"] == "progress":
+        if live:
+            session.report_progress(item, p["position"])
+        return ("sent" if live else "skipped"), {"item": item, "note": None if live else "late progress"}
     runtime = c.user_data(user, item)["runtime"] or p["duration"] or 0
-    if runtime and p["position"] >= runtime * s.played_pct(c) / 100:
+    played = bool(runtime) and p["position"] >= runtime * s.played_pct(c) / 100
+    if live:
+        session.report_stop(item, p["position"])
+    elif played:
         c.mark_played(user, item, p["at"])
-        return "counted", {"item": item}
-    return "sent", {"item": item, "note": f"stopped at {p['position']:.0f} of {runtime:.0f} s"}
+    note = "live" if live else "late: marked played on its date" if played else "late"
+    return ("counted" if played else "sent"), {"item": item, "note": f"{note}; stopped at {p['position']:.0f} of {runtime:.0f} s"}
 
 
-# A session report older than this is not sent: Jellyfin would show a late "now playing".
+# A play older than this is late: no session report, only the mark on its date.
 LIVE_S = 600
 
 SENDER = Sender()

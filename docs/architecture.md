@@ -28,8 +28,9 @@ Environment variables:
 | `TRANE_HOME_URL` | `http://127.0.0.1:7071/trane-home` | The home process with its prefix. On the cloud host, the Funnel URL (written by `push-cloud.sh --env` from the home `.env`'s `TRANE_HOME_PUBLIC_URL`) |
 | `TRANE_SOURCE` | the host name | This server's name in the home log: `cloud` on the cloud host |
 | `TRANE_JELLYFIN_URL` | `http://127.0.0.1:8096` | Jellyfin. Home only |
-| `TRANE_JELLYFIN_KEY` | unset | A Jellyfin API key named `trane`, made in the Jellyfin dashboard. Home only |
-| `TRANE_JELLYFIN_ROOT` | `TRANE_MUSIC` | The music root as Jellyfin sees it |
+| `TRANE_JELLYFIN_KEY` | unset | A Jellyfin API key named `trane`. Home only |
+| `TRANE_JELLYFIN_USER_TOKEN` | unset | A session of Marco's Jellyfin user, device `trane`: reports live plays. Home only. Unset: every play counts by the mark on its date |
+| `TRANE_JELLYFIN_ROOT` | Jellyfin's music library locations | The music root as Jellyfin sees it (`/media/music/Music` at home, the same files as `TRANE_MUSIC`) |
 | `TRANE_HOME_PORT`, `TRANE_HOME_DB` | `7071`, `data/home.sqlite` | The home process's port (always on `127.0.0.1`) and store |
 
 Every variable may also sit in the checkout's `.env`; the environment wins.
@@ -76,7 +77,7 @@ Every variable may also sit in the checkout's `.env`; the environment wins.
 | `data/evidence/` | Evidence per track: one JSON per stage, Opus stems, picture sheets. Git ignores it |
 | `data/overrides.json` | Timing edits saved from Edit mode. Committed data |
 | `data/sources/` | Plain text of every source the harvest read, plus a `.json` with where it came from. Quotes are verified against it. Git ignores it |
-| `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest, `OPENROUTER_API_KEY` for Ask more; at home `TRANE_JELLYFIN_KEY`, `TRANE_HOME_TOKEN` and `TRANE_HOME_PUBLIC_URL` (The Jellyfin link). Git ignores it |
+| `.env` | Optional. `OXYLABS_USERNAME` and `OXYLABS_PASSWORD` for the harvest, `OPENROUTER_API_KEY` for Ask more; at home `TRANE_JELLYFIN_KEY`, `TRANE_HOME_TOKEN` and `TRANE_HOME_PUBLIC_URL`, `TRANE_JELLYFIN_USER_TOKEN` (The Jellyfin link). Git ignores it |
 | `docs/annotation-guide.md` | The rules every annotation obeys: voice, note density, the evidence rule, the stop texts, the cost baseline |
 | `data/covers/` | Cached covers. Git ignores it |
 | `app/` | The Angular app: `src/app/core` (services, pure modules and their specs), `src/app/shared` (components and helpers), `src/app/page` (the page, the rail, the Threads tab, the redirects), `src/app/panel` (the split pane), `src/app/views` (the album page, its tab strip, the intro, the track sections and the VERBATIM band), `src/styles.css`. `npm run build` writes `app/dist/browser/`, which git ignores. See Frontend |
@@ -197,7 +198,7 @@ The bundle is served at `/content/<path>`. Asked with the current `?v=`, a JSON 
 | `GET /api/owned` | Folder names in the music library |
 | `POST /api/mark/{kind}/{id}` | Marks a stop, a thread clip or an album as listened by the user, today. A mark already there keeps its first day. Answers `{marks}`. 404 for an unknown kind or id (`content.mark_ids`), 403 with no user. See Listened marks |
 | `DELETE /api/mark/{kind}/{id}` | Takes the user's mark off. Answers `{marks}` |
-| `POST /api/play` | A play report of a full track: `{album, track, event, position, duration}` for a legacy track, or `{record, track, …}` with the v2 track id (its Jellyfin item comes from the v2 bundle). `event` is `start` or `stop`. 202 when queued; 204 when the user has no Jellyfin user (nothing is kept); 400 for another event or a bad number; 404 for an unknown track; 409 for a v2 track with no Jellyfin item. See The Jellyfin link |
+| `POST /api/play` | A play report of a full track: `{album, track, event, position, duration}` for a legacy track, or `{record, track, …}` with the v2 track id (its Jellyfin item comes from the v2 bundle). `event` is `start`, `progress` or `stop`. 202 when queued; 204 when the user has no Jellyfin user (nothing is kept); 400 for another event or a bad number; 404 for an unknown track; 409 for a v2 track with no Jellyfin item. See The Jellyfin link |
 | `GET /api/library/search?q=` | Albums in the Jellyfin library, through home: `{albums: [{id, title, artist, year, folder, tracks}]}`. 403 for a user with no Jellyfin user; 503 with the home link off; 502 or 504 when home fails or is away |
 | `GET /api/library/album/{id}` | One Jellyfin album and its tracks (`id, title, disc, number, seconds, path`), through home. 404 for an id that is not hex |
 | `POST /api/library/ingest` | `{album, seed}`: an ingest request, stored at home. 201 with the request (`id, album, title, artist, folder, seed, user, status`). The ingest job is `trane-a96` |
@@ -600,7 +601,7 @@ Rendered markdown reaches the DOM through `[innerHTML]`. Its rules (`.md`, `.at-
 - `nextTrack()` and `prevTrack()` move through the album. `prevTrack()` goes back to 0:00 when more than 3 s have played. A paused player stays paused on the new track.
 - When the player moves on from a track by itself or by a track button, `from()` names that track (`<album>/<track>`). Any other load clears it.
 - Media Session: metadata with the record cover, play, pause, seek, and previous and next track.
-- Play reports (trane-a95): the first play of a full track sends `start` to `POST /api/play`; the end of the track, another track, a clip or a closing page sends `stop` with the position. A clip never reports. The server keeps the event only for a user mapped to a Jellyfin user (The Jellyfin link).
+- Play reports (trane-a95): the first play of a full track sends `start` to `POST /api/play`, then `progress` once a minute while it plays; the end of the track, another track, a clip or a closing page sends `stop` with the position. A clip never reports. The server keeps the event only for a user mapped to a Jellyfin user (The Jellyfin link).
 - `localStorage` holds the last position per track (`trane-pos`) and the last track (`trane-last`). On load, `restore()` cues the last track at its position, paused. Browsers block autoplay.
 - A track section follows the player while the player holds its track, and keeps that place when the player leaves it. Otherwise it keeps its own position (from `?t=`, else the saved position), and Play loads the track there. When `from` names a track of the album page, the album page opens the tab of the track the player moved to (see "The album page").
 - The pairing view plays each side as a clip. "Play A, then B" is a chain of two clips.
@@ -800,22 +801,24 @@ browser ──/api/play──▶ cloud trane ─ plays_out ─▶ Funnel ─▶ 
 
 **Users.** A trane user reports plays only when `jellyfin_users` in `data/users.sqlite` maps it to a Jellyfin user (a name or an id): `uv run python -m trane.users jellyfin marco <jellyfin user>`. Each server keeps its own map: the cloud host's and the home service's. Today only Marco is mapped. The library routes answer 403 for an unmapped user.
 
-**A play.** The player reports a full track only; a clip never reports (pre-brief q3 A). It sends `start` on the first play of a track, and `stop` when the track ends, when another track or a clip loads, or when the page goes away (`fetch` with `keepalive`). A pause is not a stop. The server resolves the track to its file under the music root (legacy: the album's `dir` and the track's `file`) and writes the event into `plays_out`. A server task, the forwarder (`trane/homelink.py`), sends the queue home in order, wakes on each new event and every minute, and deletes an event only when home names it as stored. After a failure it waits 30 s, doubling up to 10 minutes. So the queue survives a home outage, a Funnel outage and a restart.
+**A play.** The player reports a full track only; a clip never reports (pre-brief q3 A). It sends `start` on the first play of a track, `progress` once a minute while it plays, and `stop` when the track ends, when another track or a clip loads, or when the page goes away (`fetch` with `keepalive`). A pause is not a stop. The server resolves the track to its file under the music root (legacy: the album's `dir` and the track's `file`) and writes the event into `plays_out`. A server task, the forwarder (`trane/homelink.py`), sends the queue home in order, wakes on each new event and every minute, and deletes an event only when home names it as stored. After a failure it waits 30 s, doubling up to 10 minutes. So the queue survives a home outage, a Funnel outage and a restart.
 
 **At home.** `POST /plays` stores each event in `data/home.sqlite`, once per source and source id (`UNIQUE (source, source_id)`), so a lost answer never counts a play twice. The sender thread delivers the queued plays to Jellyfin in order:
 
-- the item: the event's own, else the path map (`Client.item_for`: every audio item's path under `TRANE_JELLYFIN_ROOT`, cached for an hour, read again on a miss at most once a minute). No item: `skipped`;
-- a `start` younger than 10 minutes is reported to `/Sessions/Playing`, so the dashboard shows trane as playing; an older one is not reported;
-- a `stop` younger than 10 minutes is reported to `/Sessions/Playing/Stopped`. When its position reaches Jellyfin's played share of the item's runtime (`MaxResumePct` in the server configuration, 90 % by default), the item is marked played for the user on the date of the play: `POST /UserPlayedItems/<item>?userId=&datePlayed=`. Jellyfin adds one to the play count and sets the last played date. Status `counted`;
+- the item: the event's own, else the path map (`Client.item_for`: every audio item's path under the music root as Jellyfin sees it, cached for an hour, read again on a miss at most once a minute). No item: `skipped`;
+- a **live** play (younger than 10 minutes) of the user who owns the session token goes through that session: `start` to `/Sessions/Playing`, `progress` to `/Sessions/Playing/Progress`, `stop` to `/Sessions/Playing/Stopped`. Jellyfin counts the stop by its own rule (the position reaches `MaxResumePct` of the runtime, 90 % by default) and the Playback Reporting plugin logs the play under the client `trane`, as it does for kay. Status `counted` or `sent`;
+- a **late** play cannot be a session any more. Its `start` and `progress` are dropped (`skipped`). Its `stop`, when it reaches the played share of the runtime, marks the item played for the user on the date of the play: `POST /UserPlayedItems/<item>?userId=&datePlayed=` with the API key. Jellyfin adds one to the play count and sets the last played date to the play's own time. Playback Reporting does not log it: it logs sessions only;
 - a Jellyfin failure keeps the play queued and ends the round; five failures mark it `failed`.
 
-FIRST-TEST
+**Two credentials, home only.** `TRANE_JELLYFIN_KEY` is an API key named `trane`: it reads the library and marks late plays. An API key belongs to no user, so its session reports count nowhere. `TRANE_JELLYFIN_USER_TOKEN` is a session of Marco's Jellyfin user `mferri`, device `trane` (Dashboard, Devices): it reports the live plays. It was made with Quick Connect, approved by the API key (`POST /QuickConnect/Initiate`, `POST /QuickConnect/Authorize?code=&userId=`, `POST /Users/AuthenticateWithQuickConnect`): no password is involved. Deleting the device ends it; live plays then fall back to the mark on their date.
+
+**The first test** (2026-12-17, Jellyfin 12.4.0, one track, Marco's user). Start and stop with the API key: no change to the play count, and the session shows no user. The mark with a date an hour back: the count rose by one and the last played date was the date sent. Start and stop through the user session, 5 s apart: the count rose by one, Playback Reporting logged nothing. The same over 40 s with a progress report every 10 s: the count rose by one, and Playback Reporting logged the play (client `trane`, 40 s). Hence the progress reports, about one a minute.
 
 **The map.** `uv run python -m trane.jellyfin map` fills `jellyfin_id` in the v2 store: a track by its path, a record by the album most of its tracks belong to. It prints the tracks with no item. Run it after the legacy import: the import replaces the legacy rows.
 
 **Ingest requests.** `POST /ingest` stores the request (the Jellyfin album, its folder, the seed words, the user) as `queued` in `ingest_requests`. The ingest job (`trane-a96`) takes it from there.
 
-**Secrets.** The Jellyfin key lives in the home `.env` only. The cloud host's `.env` holds `TRANE_HOME_TOKEN`, `TRANE_HOME_URL` and `TRANE_SOURCE=cloud`, written by `push-cloud.sh --env`. A new token: write it into the home `.env`, restart `trane-home` and `trane`, run `push-cloud.sh --env`.
+**Secrets.** The Jellyfin key and the session token live in the home `.env` only. The cloud host's `.env` holds `TRANE_HOME_TOKEN`, `TRANE_HOME_URL` and `TRANE_SOURCE=cloud`, written by `push-cloud.sh --env`. A new token: write it into the home `.env`, restart `trane-home` and `trane`, run `push-cloud.sh --env`.
 
 ## The login
 

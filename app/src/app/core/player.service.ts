@@ -67,6 +67,11 @@ export class PlayerService {
     au.addEventListener('durationchange', () => this.duration.set(au.duration || this.t()?.duration || 0));
     au.addEventListener('ended', () => { this.savePos(true); this.reportStop(au.duration || au.currentTime); this.next(); });
     window.addEventListener('pagehide', () => this.reportStop());
+    // Jellyfin's session wants a progress report now and then while a track plays, as its own clients send.
+    setInterval(() => {
+      const r = this.reported;
+      if (r && !this.audio.paused) this.report('progress', r.album, r.track, this.audio.currentTime, this.audio.duration || r.duration);
+    }, 60_000);
     requestAnimationFrame(this.frame);
     if ('mediaSession' in navigator) {
       navigator.mediaSession.setActionHandler('play', () => this.play());
@@ -100,7 +105,7 @@ export class PlayerService {
 
   // The server counts the play in Jellyfin for a user mapped to a Jellyfin user, and ignores the rest. keepalive lets
   // the stop leave with a closing page.
-  private report(event: 'start' | 'stop', album: string, track: string, position: number, duration: number): void {
+  private report(event: 'start' | 'progress' | 'stop', album: string, track: string, position: number, duration: number): void {
     void fetch('/api/play', {
       method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ album, track, event, position: Math.round(position * 10) / 10, duration: Math.round(duration * 10) / 10 }),
