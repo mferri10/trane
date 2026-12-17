@@ -72,12 +72,22 @@ def _meta(source_id: str) -> dict:
         return {}
 
 
+def _catalogue() -> dict:
+    """The legacy source list, with the sources a harvest stored in the v2 store (trane-a94)."""
+    from trane.v2 import store  # late: the store imports content, and the cloud host may hold no store
+
+    try:
+        return store.catalogue()
+    except Exception:  # an unreadable store must not take Ask down
+        return content.load_sources()
+
+
 def source_info(source_id: str, catalogue: dict | None = None) -> dict:
     """What the app shows for a source: the citation line, a short author-date tag, and the link out.
 
-    A text without a record in content/sources.yaml shows its id and the URL it was fetched from.
+    A text without a record in content/sources.yaml or in the store shows its id and the URL it was fetched from.
     """
-    catalogue = content.load_sources() if catalogue is None else catalogue
+    catalogue = _catalogue() if catalogue is None else catalogue
     s = catalogue.get(source_id)
     if s is None:
         url = _meta(source_id).get("url", "")
@@ -104,7 +114,7 @@ def build(log=print) -> dict:
     INDEX.parent.mkdir(parents=True, exist_ok=True)
     db = connect()
     db.executescript(SCHEMA)
-    catalogue = content.load_sources()
+    catalogue = _catalogue()
     have = {r["source"]: (r["mtime"], r["size"]) for r in db.execute("SELECT source, mtime, size FROM texts")}
     files = {p.stem: p for p in sorted(sources.SOURCES.glob("*.txt"))} if sources.SOURCES.exists() else {}
     added = dropped = 0

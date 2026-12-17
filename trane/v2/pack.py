@@ -28,6 +28,7 @@ import datetime
 import hashlib
 import json
 import re
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -191,8 +192,17 @@ def _fair(by_source: dict, limit: int) -> list:
 
 
 def linked_sources(conn, record: str) -> list:
-    """The sources that the store ties to the record: those a harvest fetched for it. Only the tie is read, no excerpt."""
-    return [r[0] for r in conn.execute("SELECT DISTINCT source FROM quotes WHERE record = ? ORDER BY source", (record,))]
+    """The sources that the store ties to the record: those a harvest found for it. Only the tie is read, no excerpt.
+
+    Two ties: a quote about the record (the legacy harvest), and a row of `record_sources` (the harvest job of
+    trane-a94). A wanted book has no text yet, so it is no tie here.
+    """
+    ids = {r[0] for r in conn.execute("SELECT DISTINCT source FROM quotes WHERE record = ?", (record,))}
+    try:
+        ids |= {r[0] for r in conn.execute("SELECT source FROM record_sources WHERE record = ? AND how != 'wanted'", (record,))}
+    except sqlite3.OperationalError:   # a store opened read only, before migration 6
+        pass
+    return sorted(ids)
 
 
 def passages(f: dict, linked: list | None = None, db=None) -> list:
@@ -420,7 +430,7 @@ def read(f: dict, found: list, reader: str, ledger: Path | None, effort: str = "
     messages_fn = messages_fn or read_messages
     import concurrent.futures
 
-    catalogue = content.load_sources()
+    catalogue = store.catalogue()
     dropped, failed, claims, examples = collections.Counter(), [], [], []
 
     def one(i_batch, split=True):
@@ -627,7 +637,7 @@ def build(record: str, reader: str = READER, ledger: Path | None = None, effort:
             read_file.parent.mkdir(parents=True, exist_ok=True)
             read_file.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
     claims, dropped, failed = got["claims"], got["dropped"], list(got["failed"])
-    catalogue = content.load_sources()
+    catalogue = store.catalogue()
     twin_of = {t: p["source"] for p in found for t in p["twins"]}
     groups, group_failed = group(claims, grouper or reader, ledger, record, effort=effort, chat=chat, log=log)
     failed += group_failed
@@ -906,7 +916,7 @@ def build_tag(tag: str, reader: str = READER, ledger: Path | None = None, effort
             read_file.parent.mkdir(parents=True, exist_ok=True)
             read_file.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
     claims, dropped, failed = got["claims"], got["dropped"], list(got["failed"])
-    catalogue = content.load_sources()
+    catalogue = store.catalogue()
     groups, group_failed = group(claims, reader, ledger, tag, effort=effort, chat=chat, log=log, system=TAG_GROUP_SYSTEM)
     failed += group_failed
     merged = merge(claims, groups, catalogue, {})

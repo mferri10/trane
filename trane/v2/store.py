@@ -32,6 +32,7 @@ WORK_ROLES = ("composer", "writer", "lyricist")
 NAMED_BY = ("critic", "artist")            # who names a record with an era or a style
 DISSENTS = ("denies", "artist rejects")    # a quote that refuses the name
 TAG_RELATIONS = ("applies", "denies", "artist rejects", "mentions")
+LINK_HOW = ("select", "index", "wanted")   # a harvest link: a model said yes, the Ask index names the record, a book to fetch
 
 
 def _in(col: str, values: tuple) -> str:
@@ -299,6 +300,19 @@ MIGRATIONS = [
     );
     CREATE INDEX texts_tag ON texts(tag);
     """,
+    # 6: the sources that belong to a record: the hand-over of the harvest to the pack (trane-a94).
+    f"""
+    CREATE TABLE record_sources (
+        record TEXT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+        source TEXT NOT NULL REFERENCES sources(id),
+        how TEXT NOT NULL CHECK ({_in('how', LINK_HOW)}),
+        ref TEXT NOT NULL DEFAULT '',         -- what found it: the search query, or the index chunk
+        made_by TEXT NOT NULL,                -- the harvest version, and the model that selected it
+        at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        PRIMARY KEY (record, source)
+    );
+    CREATE INDEX record_sources_source ON record_sources(source);
+    """,
 ]
 
 
@@ -448,6 +462,34 @@ def main(argv=None) -> None:
     else:
         out = backup(args.db)
         print(out if out else "no store: nothing to back up")
+
+
+def catalogue(conn: sqlite3.Connection | None = None) -> dict:
+    """Source id -> bibliographic record, in the shape of `content.load_sources()`.
+
+    The legacy list (`content/sources.yaml`) first; then every source of the store that it lacks: those a harvest
+    found (trane-a94). Without a store, the legacy list alone.
+    """
+    out = content.load_sources()
+    own = conn is None
+    if own:
+        if not DB.exists():
+            return out
+        conn = reader()
+    try:
+        rows = conn.execute("SELECT * FROM sources").fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    finally:
+        if own:
+            conn.close()
+    for r in rows:
+        if r["id"] in out:
+            continue
+        out[r["id"]] = {"id": r["id"], "kind": r["kind"], "title": r["title"], "author": r["author"], "in": r["venue"],
+                        "year": r["year"], "publisher": r["publisher"], "url": r["url"], "isbn": r["isbn"], "doi": r["doi"],
+                        "note": r["note"], "shelf": "", "stance": r["stance"], "stance_from": r["stance_from"]}
+    return out
 
 
 def dumps(value) -> str:

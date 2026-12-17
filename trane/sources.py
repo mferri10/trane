@@ -296,6 +296,20 @@ def fetch(url: str, direct: bool = False):
     return body, "direct"
 
 
+def fetch_text(url: str, direct: bool = False) -> tuple:
+    """The `fetch` command as a function: (text, meta, raw bytes). Stores nothing; a thin text is the caller's to refuse.
+
+    Raises RuntimeError for a page that cannot be had (an error status, a network failure).
+    """
+    try:
+        data, how = fetch(url, direct)
+    except SystemExit as e:  # fetch() speaks to the command line
+        raise RuntimeError(str(e)) from None
+    except OSError as e:
+        raise RuntimeError(f"{url}: {e}") from None
+    return to_text(data, url), {"url": url, "via": how}, data
+
+
 # ---------------- commands ----------------
 
 
