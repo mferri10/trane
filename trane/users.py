@@ -70,7 +70,8 @@ CREATE TABLE IF NOT EXISTS jellyfin_users (
     jellyfin TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS plays_out (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    uid TEXT NOT NULL UNIQUE,
     user TEXT NOT NULL,
     jellyfin TEXT NOT NULL,
     event TEXT NOT NULL,
@@ -333,8 +334,9 @@ def queue_play(user: str, jellyfin: str, event: str, position: float, duration: 
         raise ValueError("a play needs a path or an item")
     with _lock, _db() as conn:
         return conn.execute(
-            "INSERT INTO plays_out (user, jellyfin, event, path, item, position, duration, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            (user, jellyfin, event, path, item, position, duration, at or time.time()),
+            "INSERT INTO plays_out (uid, user, jellyfin, event, path, item, position, duration, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            # The uid, not the id, names the event at home: an id comes back once the queue empties.
+            (secrets.token_hex(12), user, jellyfin, event, path, item, position, duration, at or time.time()),
         ).lastrowid
 
 

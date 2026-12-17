@@ -11,7 +11,7 @@ Routes, all under the prefix `/trane-home` (the Funnel path keeps it):
     GET  /health               {"ok": true}; no token
     GET  /search?q=<words>     albums in the Jellyfin library
     GET  /album/<id>           one album and its tracks
-    POST /plays                {"events": [...]} from a server's play queue; answers {"stored": [ids]}
+    POST /plays                {"events": [...]} from a server's play queue; answers {"stored": [uids]}
     POST /ingest               {"album", "seed", "user"}: an ingest request, stored for the ingest job (trane-a96)
     GET  /ingest/<id>          the request and its status
 
@@ -45,7 +45,8 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS plays (
     id INTEGER PRIMARY KEY,
     source TEXT NOT NULL,           -- the server that sent it: cloud, home
-    source_id INTEGER NOT NULL,     -- its id in that server's queue
+    uid TEXT NOT NULL,              -- the event's random id, from that server's queue
+    source_id INTEGER,              -- its id in that server's queue, for the log
     user TEXT NOT NULL,             -- the trane user
     jellyfin TEXT NOT NULL,         -- the Jellyfin user, a name or an id
     event TEXT NOT NULL,            -- start, progress, stop
@@ -58,7 +59,7 @@ CREATE TABLE IF NOT EXISTS plays (
     status TEXT NOT NULL DEFAULT 'queued',   -- queued, sent, counted, skipped, failed
     tries INTEGER NOT NULL DEFAULT 0,
     note TEXT,
-    UNIQUE (source, source_id)
+    UNIQUE (source, uid)
 );
 CREATE TABLE IF NOT EXISTS ingest_requests (
     id INTEGER PRIMARY KEY,
@@ -156,22 +157,22 @@ async def plays(request):
 
 
 def store_plays(source: str, events: list) -> list:
-    """Store the events. Returns the source ids taken, a duplicate among them: the sender may drop them all."""
+    """Store the events. Returns the uids taken, a duplicate among them: the sender may drop them all."""
     out = []
     now = time.time()
     with _lock, _db() as conn:
         for e in events:
             try:
-                sid = int(e["id"])
-                if e["event"] not in ("start", "progress", "stop") or not (e.get("path") or e.get("item")) or not e.get("jellyfin"):
+                uid = str(e["uid"])
+                if not uid or e["event"] not in ("start", "progress", "stop") or not (e.get("path") or e.get("item")) or not e.get("jellyfin"):
                     continue
                 conn.execute(
-                    "INSERT OR IGNORE INTO plays (source, source_id, user, jellyfin, event, path, item, position, duration, at, received) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    (source, sid, str(e.get("user") or ""), str(e["jellyfin"]), e["event"], e.get("path"), e.get("item"),
+                    "INSERT OR IGNORE INTO plays (source, uid, source_id, user, jellyfin, event, path, item, position, duration, at, received) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (source, uid, e.get("id"), str(e.get("user") or ""), str(e["jellyfin"]), e["event"], e.get("path"), e.get("item"),
                      float(e.get("position") or 0), e.get("duration"), float(e.get("at") or now), now),
                 )
-                out.append(sid)
+                out.append(uid)
             except (KeyError, TypeError, ValueError):
                 continue
     return out

@@ -8,8 +8,8 @@ on jellyfin, the home service on loopback. Every call carries the shared token.
     TRANE_SOURCE       the name of this server in the home log, `cloud` or `home`; the host name by default
 
 The forwarder sends the play queue (`users.plays_out`) home in order. Home answers with the ids it stored; only those
-leave the queue. A failure waits 30 s, then doubles up to 10 minutes. Home drops an id it has seen from the same
-source, so a lost answer never counts a play twice.
+leave the queue. A failure waits 30 s, then doubles up to 10 minutes. Each event carries a random uid; home drops a
+uid it has seen from the same source, so a lost answer never counts a play twice.
 """
 
 import asyncio
@@ -77,14 +77,14 @@ def flush() -> int:
         batch = users.pending_plays()
         if not batch:
             return sent
-        events = [{k: p[k] for k in ("id", "user", "jellyfin", "event", "path", "item", "position", "duration", "at")}
+        events = [{k: p[k] for k in ("id", "uid", "user", "jellyfin", "event", "path", "item", "position", "duration", "at")}
                   for p in batch]
         try:
             res = call("POST", "/plays", body={"events": events})
         except HomeError as e:
             users.play_failed([p["id"] for p in batch], str(e))
             raise
-        ok = [i for i in (res or {}).get("stored", []) if isinstance(i, int)]
+        ok = [p["id"] for p in batch if p["uid"] in set((res or {}).get("stored", []))]
         users.drop_plays(ok)
         sent += len(ok)
         if len(ok) < len(batch):

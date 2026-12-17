@@ -164,12 +164,12 @@ def test_a_late_play_counts_once_on_the_date_it_happened(fake, linked, monkeypat
     monkeypatch.setenv("TRANE_JELLYFIN_USER_TOKEN", "session")
     at = time.time() - 3600
     events = [
-        {"id": 1, "user": "marco", "jellyfin": "marco", "event": "start", "path": "Tester__1960__Alpha/01 side one.mp3", "position": 0, "duration": 100, "at": at},
-        {"id": 2, "user": "marco", "jellyfin": "marco", "event": "stop", "path": "Tester__1960__Alpha/01 side one.mp3", "position": 95, "duration": 100, "at": at + 95},
+        {"id": 1, "uid": "u1", "user": "marco", "jellyfin": "marco", "event": "start", "path": "Tester__1960__Alpha/01 side one.mp3", "position": 0, "duration": 100, "at": at},
+        {"id": 2, "uid": "u2", "user": "marco", "jellyfin": "marco", "event": "stop", "path": "Tester__1960__Alpha/01 side one.mp3", "position": 95, "duration": 100, "at": at + 95},
     ]
-    assert home.store_plays("cloud", events) == [1, 2]
+    assert home.store_plays("cloud", events) == ["u1", "u2"]
     # A lost answer brings the same events again: home takes them and keeps one copy.
-    assert home.store_plays("cloud", events) == [1, 2]
+    assert home.store_plays("cloud", events) == ["u1", "u2"]
     assert home.SENDER.round() == 2
     with home._db() as conn:
         assert [r["status"] for r in conn.execute("SELECT status FROM plays ORDER BY id")] == ["skipped", "counted"]
@@ -183,11 +183,11 @@ def test_a_live_play_goes_through_the_user_session_and_jellyfin_counts_it(fake, 
     monkeypatch.setenv("TRANE_JELLYFIN_USER_TOKEN", "session")
     now = time.time()
     home.store_plays("home", [
-        {"id": 7, "user": "marco", "jellyfin": "Marco", "event": "start", "item": ITEM_TWO, "position": 0, "at": now},
-        {"id": 8, "user": "marco", "jellyfin": "Marco", "event": "progress", "item": ITEM_TWO, "position": 60, "at": now},
-        {"id": 9, "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_TWO, "position": 190, "at": now},
-        {"id": 10, "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_ONE, "position": 30, "at": now},
-        {"id": 11, "user": "marco", "jellyfin": "Marco", "event": "stop", "path": "Nowhere/x.mp3", "position": 60, "at": now},
+        {"id": 7, "uid": "u7", "user": "marco", "jellyfin": "Marco", "event": "start", "item": ITEM_TWO, "position": 0, "at": now},
+        {"id": 8, "uid": "u8", "user": "marco", "jellyfin": "Marco", "event": "progress", "item": ITEM_TWO, "position": 60, "at": now},
+        {"id": 9, "uid": "u9", "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_TWO, "position": 190, "at": now},
+        {"id": 10, "uid": "u10", "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_ONE, "position": 30, "at": now},
+        {"id": 11, "uid": "u11", "user": "marco", "jellyfin": "Marco", "event": "stop", "path": "Nowhere/x.mp3", "position": 60, "at": now},
     ])
     home.SENDER.round()
     # No mark: the session's stop is the count.
@@ -199,8 +199,8 @@ def test_a_live_play_goes_through_the_user_session_and_jellyfin_counts_it(fake, 
 def test_with_no_user_session_a_live_play_is_marked_on_its_date(fake, linked):
     now = time.time()
     home.store_plays("home", [
-        {"id": 1, "user": "marco", "jellyfin": "Marco", "event": "start", "item": ITEM_TWO, "position": 0, "at": now},
-        {"id": 2, "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_TWO, "position": 190, "at": now},
+        {"id": 1, "uid": "u1", "user": "marco", "jellyfin": "Marco", "event": "start", "item": ITEM_TWO, "position": 0, "at": now},
+        {"id": 2, "uid": "u2", "user": "marco", "jellyfin": "Marco", "event": "stop", "item": ITEM_TWO, "position": 190, "at": now},
     ])
     home.SENDER.round()
     assert [c[0] for c in fake.calls] == [f"/UserPlayedItems/{ITEM_TWO}"]
@@ -236,6 +236,15 @@ def test_a_play_goes_through_the_queue_to_home(client, linked):
     assert users.pending_plays() == []
     with home._db() as conn:
         assert [(r["source"], r["event"]) for r in conn.execute("SELECT * FROM plays ORDER BY id")] == [("cloud", "start"), ("cloud", "stop")]
+
+
+def test_an_emptied_queue_gives_its_ids_again_and_home_still_takes_every_play(client, linked):
+    users.set_jellyfin_user("marco", "marco")
+    for event in ("start", "stop", "start"):
+        client.post("/api/play", json={"album": "alpha", "track": "side-one", "event": event, "position": 0})
+        assert homelink.flush() == 1
+    with home._db() as conn:
+        assert [r["event"] for r in conn.execute("SELECT event FROM plays ORDER BY id")] == ["start", "stop", "start"]
 
 
 def test_plays_wait_in_the_queue_while_home_is_away(client, monkeypatch):
