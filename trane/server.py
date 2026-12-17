@@ -27,6 +27,7 @@ from starlette.routing import Route
 
 from trane import build, content, covers, homelink, login, users
 from trane.v2 import build as v2_build
+from trane.v2 import marks as v2_marks
 from trane.ask import agent as ask_agent, index as ask_index
 from trane.analyze import OUT as ANALYSIS
 from trane.evidence.core import EVIDENCE, slim
@@ -68,6 +69,27 @@ def _track(album, track_id):
     raise HTTPException(404)
 
 
+def _store_file(album_id, track_id) -> str | None:
+    """The audio file, under the music root, of a track that only the new version holds (trane-a97): the v2 bundle
+    lists it (`trane.v2.build.AUDIO`). None for an unknown track. The path never leaves the music root."""
+    rel = v2_build.audio_files().get(f"{album_id}/{track_id}")
+    if not rel or not (MUSIC_ROOT / rel).resolve().is_relative_to(MUSIC_ROOT.resolve()):
+        return None
+    return rel
+
+
+def _audio_file(album_id, track_id) -> str:
+    """`<folder>/<file>` under the music root: a legacy track first, else a track of the new version. 404 for neither."""
+    album = load_albums().get(album_id)
+    t = next((t for t in album["tracks"] if t["id"] == track_id), None) if album else None
+    if t is not None:
+        return f"{album['dir']}/{t['file']}"
+    rel = _store_file(album_id, track_id)
+    if rel is None:
+        raise HTTPException(404)
+    return rel
+
+
 IMMUTABLE = "max-age=31536000, immutable"
 # A track's analysis and evidence change only when a push brings a new run: fresh for an hour, then revalidated.
 TRACK_DATA = "max-age=3600"
@@ -101,6 +123,8 @@ def content_file(request):
 def content_v2_file(request):
     """One file of the v2 bundle (`data/build-v2/`, written by `trane.v2.build`). Same rules as `/content/`, but the
     server never rebuilds it: the store changes only through a job or an import, and each ends with a build."""
+    if request.path_params["path"] in v2_build.PRIVATE:   # the server's own file: where each track's audio is
+        raise HTTPException(404)
     return _bundle_file(request, v2_build.BUILD, v2_build.version())
 
 
@@ -132,9 +156,9 @@ def analysis(request):
 
 
 def evidence(request):
-    a = _album(request.path_params["album"])
-    t = _track(a, request.path_params["track"])
-    d = EVIDENCE / a["id"] / t["id"]
+    album_id, track_id = request.path_params["album"], request.path_params["track"]
+    _audio_file(album_id, track_id)   # 404 for a track that neither version holds
+    d = EVIDENCE / album_id / track_id
     stamp = "|".join(f"{p.name}:{p.stat().st_mtime_ns}" for p in sorted(d.glob("*.json"))) if d.is_dir() else ""
     etag = '"' + hashlib.md5(stamp.encode(), usedforsecurity=False).hexdigest() + '"'
     headers = {"Cache-Control": TRACK_DATA, "ETag": etag}
@@ -147,9 +171,9 @@ def evidence(request):
 
 
 def audio(request):
-    a = _album(request.path_params["album"])
-    t = _track(a, request.path_params["track"])
-    path = MUSIC_ROOT / a["dir"] / t["file"]
+    path = MUSIC_ROOT / _audio_file(request.path_params["album"], request.path_params["track"])
+    if not path.is_file():
+        raise HTTPException(404)
     return FileResponse(path, media_type=AUDIO_TYPES.get(path.suffix.lower(), "application/octet-stream"))
 
 
@@ -177,19 +201,25 @@ def owned(request):
 
 
 def mark(request):
-    """POST sets the user's listened mark on a stop, a thread clip or an album; DELETE takes it off (trane-a76).
-    Returns the user's marks. 404 for an unknown kind or id, 403 with no user."""
+    """POST sets the user's listened mark on a stop, a thread clip, an album or a record of the new version; DELETE
+    takes it off (trane-a76). A record that legacy holds as an album shares the mark of that album (trane-a97,
+    `trane/v2/marks.py`). Returns the user's marks. 404 for an unknown kind or id, 403 with no user."""
     user = login.listener(request)
     if user is None:
         raise HTTPException(403)
     kind, id_ = request.path_params["kind"], request.path_params["id"]
-    if id_ not in mark_ids().get(kind, ()):
+    if kind == v2_marks.KIND:
+        kept = v2_marks.target(id_)
+        if kept is None:
+            raise HTTPException(404)
+        kind, id_ = kept
+    elif id_ not in mark_ids().get(kind, ()):
         raise HTTPException(404)
     if request.method == "DELETE":
         users.clear_mark(user, kind, id_)
     else:
         users.set_mark(user, kind, id_)
-    return JSONResponse({"marks": users.marks(user)}, headers={"Cache-Control": "no-store"})
+    return JSONResponse({"marks": v2_marks.view(users.marks(user))}, headers={"Cache-Control": "no-store"})
 
 
 def cover(request):
@@ -253,7 +283,8 @@ async def play(request):
 
 
 def _play_target(body) -> tuple[str | None, str | None]:
-    """The file under the music root of a legacy track, or the Jellyfin item of a v2 track."""
+    """The file under the music root of a track (`{album, track}`: a legacy track, or a track of the new version by
+    its record and slug), or the Jellyfin item of a v2 track (`{record, track}` with the v2 track id)."""
     if body.get("record"):
         f = (v2_build.BUILD / "record" / f"{body['record']}.json")
         if not f.resolve().is_relative_to(v2_build.BUILD.resolve()) or not f.is_file():
@@ -265,9 +296,8 @@ def _play_target(body) -> tuple[str | None, str | None]:
         if not t.get("jellyfin_id"):
             raise HTTPException(409, "this track has no Jellyfin item: run `python -m trane.jellyfin map`")
         return None, t["jellyfin_id"]
-    a = _album(str(body.get("album", "")))
-    t = _track(a, str(body.get("track", "")))
-    return f"{a['dir']}/{t['file']}", None
+    # A legacy track, or a track of the new version by its file (trane-a97): the app sends one shape for both.
+    return _audio_file(str(body.get("album", "")), str(body.get("track", ""))), None
 
 
 def _home(method, path, params=None, body=None):

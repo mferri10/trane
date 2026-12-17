@@ -371,6 +371,9 @@ def test_build_writes_the_contract(v2):
     assert [r["id"] for r in listing][:1] == ["gamma"]  # by recording date, then year
     manifest = json.loads((out / "manifest.json").read_text())
     assert manifest["version"] == v2_build.version() and len(manifest["version"]) == 12
+    # The server's own list: the audio file of every track of the store (trane-a97).
+    assert v2_build.audio_files()["alpha/side-one"] == "Tester__1960__Alpha/01 side one.mp3"
+    assert set(v2_build.record_ids()) >= {"alpha", "gamma"}
 
 
 def test_a_red_check_writes_nothing(v2):

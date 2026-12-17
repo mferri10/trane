@@ -16,6 +16,7 @@ from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Re
 
 from trane import users
 from trane.content import ROOT
+from trane.v2 import marks as v2_marks
 
 DIST = ROOT / "app" / "dist" / "browser"
 API = ("/api/", "/content/", "/audio/")
@@ -207,6 +208,6 @@ def listener(request) -> str | None:
 async def me(request):
     """Who is logged in, and the user's listened marks. `auth` is false when the login is off (the home service)."""
     user = listener(request)
-    marks = await run_in_threadpool(users.marks, user) if user else {k: {} for k in users.KINDS}
+    marks = await run_in_threadpool(lambda: v2_marks.view(users.marks(user))) if user else {k: {} for k in users.KINDS}
     return JSONResponse({"auth": users.enabled(), "name": user, "marks": marks}, headers={"Cache-Control": "no-store"})
 

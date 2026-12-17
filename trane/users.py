@@ -274,7 +274,8 @@ def logout(token: str | None) -> None:
 # A mark is the user's own tap: "I listened to this". It keeps the day it was set. A mark is keyed by the user's name,
 # so the home service (login off) can keep marks for a name that has no row in `users`.
 
-KINDS = ("stop", "clip", "album")
+# `record` is a record that only the new version holds (trane-a97, `trane/v2/marks.py`).
+KINDS = ("stop", "clip", "album", "record")
 
 
 def marks(user: str) -> dict:

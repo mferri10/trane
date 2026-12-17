@@ -29,6 +29,10 @@ from trane.v2 import store
 
 BUILD = content.ROOT / "data" / "build-v2"
 MANIFEST = "manifest.json"
+# The audio file of every track of the store, for the server only (trane-a97). The app never reads it and
+# `/content/v2/` refuses it. The cloud host has no store: this file tells its server where a track's audio is.
+AUDIO = "audio.json"
+PRIVATE = frozenset({AUDIO})
 _LOCK = threading.Lock()
 
 
@@ -231,6 +235,8 @@ def views(conn, cover_map: dict) -> dict:
         }
         out[f"connections/{rid}.json"] = {"record": rid, **rconn}
     out["records.json"] = {"records": listing}
+    out[AUDIO] = {"tracks": {t["id"]: f"{titles[t['record']]['folder']}/{t['file']}"
+                             for t in tracks if titles[t["record"]]["folder"] and t["file"]}}
     return out
 
 
@@ -290,6 +296,36 @@ def version(out: Path | None = None) -> str:
         return json.loads(m.read_text()).get("version", "")
     except (OSError, ValueError):
         return ""
+
+
+_READ: dict = {}
+
+
+def _read(name: str, out: Path | None = None) -> dict:
+    """One JSON file of the bundle, parsed once per write of the file. An absent or broken file reads as empty."""
+    f = (out or BUILD) / name
+    try:
+        stamp = f.stat().st_mtime_ns
+    except OSError:
+        return {}
+    hit = _READ.get(str(f))
+    if hit is None or hit[0] != stamp:
+        try:
+            hit = (stamp, json.loads(f.read_text()))
+        except ValueError:
+            hit = (stamp, {})
+        _READ[str(f)] = hit
+    return hit[1]
+
+
+def audio_files(out: Path | None = None) -> dict:
+    """Track id (`<record>/<slug>`) → the audio file under the music root, for every track of the bundle."""
+    return _read(AUDIO, out).get("tracks") or {}
+
+
+def record_ids(out: Path | None = None) -> list:
+    """The ids of the records of the bundle."""
+    return [r["id"] for r in _read("records.json", out).get("records") or []]
 
 
 def main(argv=None) -> None:

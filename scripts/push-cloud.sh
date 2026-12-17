@@ -48,18 +48,22 @@ fi
 "${RS[@]}" -R data/covers/ data/sources/ data/ask/index.sqlite "$HOST:app/"
 "${RS[@]}" -R --delete --include='*/' --include='*.json' --exclude='*' --prune-empty-dirs data/evidence/ "$HOST:app/"
 
-# 3. The shelf (every folder name at home) and the audio of the annotated tracks only.
+# 3. The shelf (every folder name at home) and the audio: the tracks that legacy annotates, and every track of the
+#    v2 bundle (trane-a97: the record page of the new version plays every track of a record).
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ls -1 "$MUSIC" > "$tmp/shelf.txt"
 "${RS[@]}" "$tmp/shelf.txt" "$HOST:app/data/shelf.txt"
 uv run --frozen python - "$tmp/files.txt" <<'PY'
-import sys, yaml, glob
+import sys, yaml, glob, json, os
 out = []
 for f in sorted(glob.glob("content/albums/*.yaml")):
     a = yaml.safe_load(open(f))
     out += [f"{a['dir']}/{t['file']}" for t in a.get("tracks", [])]
+legacy = len(out)
+if os.path.isfile("data/build-v2/audio.json"):
+    out += sorted(set(json.load(open("data/build-v2/audio.json"))["tracks"].values()) - set(out))
 open(sys.argv[1], "w").write("\n".join(out) + "\n")
-print(f"{len(out)} tracks", file=sys.stderr)
+print(f"{len(out)} tracks ({legacy} of legacy, {len(out) - legacy} more of the new version)", file=sys.stderr)
 PY
 "${RS[@]}" --files-from="$tmp/files.txt" "$MUSIC/" "$HOST:music/"
 

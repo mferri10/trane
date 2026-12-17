@@ -13,6 +13,7 @@ import trane.evidence.core as evidence
 import trane.jellyfin as jellyfin
 import trane.server as server
 import trane.sources as sources
+import trane.v2.build as v2_build
 import trane.ask.agent as ask_agent
 import trane.ask.index as ask_index
 import trane.ask.model as ask_model
@@ -116,6 +117,9 @@ def library(tmp_path, monkeypatch):
     # The bundle builds into tmp on the first `/content/` read. No stamp carries over from another test.
     monkeypatch.setattr(build, "BUILD", tmp_path / "data" / "build")
     monkeypatch.setattr(build, "_BUILT", {"out": None, "content": None, "overrides": None})
+    # The v2 bundle: none until a test builds or writes one. Never the bundle of the checkout.
+    monkeypatch.setattr(v2_build, "BUILD", tmp_path / "data" / "build-v2")
+    monkeypatch.setattr(v2_build, "_READ", {})
 
     def offline(url):
         raise AssertionError(f"network call in a test: {url}")

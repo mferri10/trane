@@ -1,6 +1,8 @@
 """Precompute the per-track analysis the browser draws: waveform peaks, beats, downbeats, curves.
 
 Output: data/analysis/<album>/<track>.json. Run via `uv run python -m trane.analyze`.
+`--store` takes the tracks of the store of the new version: every audio file of each record folder, not only the
+tracks that legacy annotates (trane-a97). A track with a file is left alone unless a selector names it.
 It runs the evidence stages `beats` (beat_this, in the ML venv) and `curves` (librosa), then
 packs them. Without the ML venv it falls back to librosa beats and says so in `beatsSource`.
 """
@@ -36,20 +38,23 @@ def analyze(t: core.Track) -> dict:
     return pack(core.load(t, "curves"), core.load(t, "beats"))
 
 
-def main(only: list[str]):
-    for album in load_albums().values():
-        for track in album["allTracks"]:
-            key = f"{album['id']}/{track['id']}"
-            if only and not any(o in key for o in only):
-                continue
-            dest = OUT / album["id"] / f"{track['id']}.json"
-            if dest.exists() and not only:
-                continue
-            print(f"analyzing {key} …", flush=True)
-            data = analyze(core.track(album["id"], track["id"]))
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(json.dumps(data, separators=(",", ":")))
+def main(only: list[str], store: bool = False):
+    if store:
+        todo = [(t.key, t) for t in core.select_store([])]
+    else:
+        todo = [(f"{album['id']}/{track['id']}", None) for album in load_albums().values() for track in album["allTracks"]]
+    for key, t in todo:
+        if only and not any(o in key for o in only):
+            continue
+        dest = OUT / f"{key}.json"
+        if dest.exists() and not only:
+            continue
+        print(f"analyzing {key} …", flush=True)
+        data = analyze(t or core.track(*key.split("/", 1)))
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(data, separators=(",", ":")))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    main([a for a in args if a != "--store"], store="--store" in args)

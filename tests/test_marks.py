@@ -40,7 +40,7 @@ def test_store_keeps_the_first_day(library):
     assert users.set_mark("ann", "album", "alpha", "2026-01-01") == "2026-01-01"
     assert users.set_mark("ann", "album", "alpha", "2026-02-02") == "2026-01-01"
     users.set_mark("bob", "stop", "alpha", "2026-03-03")
-    assert users.marks("ann") == {"stop": {}, "clip": {}, "album": {"alpha": "2026-01-01"}}
+    assert users.marks("ann") == {"stop": {}, "clip": {}, "album": {"alpha": "2026-01-01"}, "record": {}}
     assert users.marks("bob")["stop"] == {"alpha": "2026-03-03"}
     assert users.clear_mark("ann", "album", "alpha") and not users.clear_mark("ann", "album", "alpha")
     assert users.marks("ann")["album"] == {}
@@ -56,7 +56,7 @@ def test_remove_drops_marks(library):
 
 
 def test_api_marks_round_trip(threads, client):
-    assert client.get("/api/me").json()["marks"] == {"stop": {}, "clip": {}, "album": {}}
+    assert client.get("/api/me").json()["marks"] == {"stop": {}, "clip": {}, "album": {}, "record": {}}
     r = client.post("/api/mark/clip/alpha/side-one@12.5")
     assert r.status_code == 200 and list(r.json()["marks"]["clip"]) == ["alpha/side-one@12.5"]
     client.post("/api/mark/stop/alpha")
@@ -72,7 +72,7 @@ def test_api_marks_round_trip(threads, client):
                                   "/api/mark/track/alpha", "/api/mark/stop/"])
 def test_api_mark_unknown_404(threads, client, path):
     assert client.post(path).status_code in (404, 405)
-    assert users.marks("marco") == {"stop": {}, "clip": {}, "album": {}}
+    assert users.marks("marco") == {"stop": {}, "clip": {}, "album": {}, "record": {}}
 
 
 def test_listener_env_names_the_home_user(monkeypatch, client):
