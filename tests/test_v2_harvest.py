@@ -143,6 +143,9 @@ def test_queries_put_the_record_first_and_the_tracks_last(db):
     assert q[:4] == ['"Quiet Hours" Ann Tester review', '"Quiet Hours" Ann Tester liner notes',
                      '"Quiet Hours" Ann Tester interview', '"Quiet Hours" Ann Tester 1961 Testlabel']
     assert q[4:] == ['"Ann Tester" review', '"Ann Tester" interview', '"Love" Ann Tester']
+    import collections
+    q = harvest.queries(f, collections.Counter({"a.example": 5, "b.example": 3, "c.example": 1}))
+    assert q[4:6] == ['site:a.example "Quiet Hours" Ann Tester', 'site:b.example "Quiet Hours" Ann Tester']
 
 
 def test_rank_weighs_the_site_table_and_sets_books_apart(db):

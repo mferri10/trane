@@ -182,13 +182,21 @@ def _plain(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[\[\]\"“”]", "", s or "")).strip()
 
 
-def queries(f: dict) -> list:
-    """The searches for one record, the most useful first: the limit cuts the tail."""
+SITE_QUERIES = 2   # `site:` searches for the hosts at the top of the site table
+
+
+def queries(f: dict, sites: collections.Counter | None = None) -> list:
+    """The searches for one record, the most useful first: the limit cuts the tail.
+
+    The top hosts of the site table get a `site:` search each: Google does not find the scanned magazines of the
+    time (Down Beat, Coda on worldradiohistory.com) by the record's title alone (the measurement of trane-a94).
+    """
     a, t = _plain(f["artist"]), _plain(f["title"])
     out = [f'"{t}" {a} review', f'"{t}" {a} liner notes', f'"{t}" {a} interview']
     more = " ".join(str(x) for x in (f.get("year"), _plain(f.get("label") or "")) if x)
     if more:
         out.append(f'"{t}" {a} {more}')
+    out += [f'site:{host} "{t}" {a}' for host, _ in (sites or collections.Counter()).most_common(SITE_QUERIES)]
     out += [f'"{a}" review', f'"{a}" interview']
     for x in f["tracks"]:
         if pack._words(x["title"]) != pack._words(f["title"]):
@@ -513,7 +521,7 @@ def harvest(record: str, *, ledger: Path | None = None, selector: str = SELECTOR
 
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        done = list(pool.map(one_search, queries(f)[: lim["searches"]]))
+        done = list(pool.map(one_search, queries(f, sites)[: lim["searches"]]))
     for q, hits, err in done:
         if err:
             report["failed"].append({"stage": "search", "query": q, "error": err})
