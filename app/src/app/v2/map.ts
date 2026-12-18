@@ -5,7 +5,8 @@
 // get one thin grey line. A layer shows the lines of that layer only; the points never move.
 // With a mouse, a pointer on a point shows its name and all its connections, and a click opens the record. With a
 // finger, the first tap shows them and the second tap, or a tap on the card, opens the record. Every point is a
-// link, so the keyboard walks the map too. The buttons, a pinch, or ctrl and the wheel zoom; zoomed in, every point
+// link, so the keyboard walks the map too. The legend and the zoom buttons stand in one row above the map, so a button
+// never covers a point. The buttons, a pinch, or ctrl and the wheel zoom; zoomed in, every point
 // shows its name. The map shows; it does not push: no "next", no listened marks (charter rule 11).
 
 import { Component, ElementRef, afterNextRender, computed, inject, input, signal, viewChild, OnDestroy } from '@angular/core';
@@ -25,6 +26,16 @@ const NAMES = 1.9;
   selector: 'app-v2-map',
   imports: [CoverDirective],
   template: `
+    <div class="top">
+      <p class="legend" aria-label="What a line means">
+        <span class="al"><i></i>Alike</span><span class="op"><i></i>Apart</span><span class="bo"><i></i>Alike and apart</span><span class="sl"><i></i>One leader</span>
+      </p>
+      <div class="zoom">
+        <button type="button" aria-label="Zoom in" (click)="step(1.6)">+</button>
+        <button type="button" aria-label="Zoom out" [disabled]="view().zoom <= 1" (click)="step(1 / 1.6)">−</button>
+        <button type="button" aria-label="The whole map" title="The whole map" [disabled]="view().zoom <= 1" (click)="view.set(whole)">◻</button>
+      </div>
+    </div>
     <nav class="map" #box aria-label="The map of the records" [class.zoomed]="view().zoom > 1" [style.height.px]="g().h"
          (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up($event)" (pointercancel)="up($event)" (pointerleave)="up($event)"
          (wheel)="wheel($event)" (click)="ground($event)" (keydown.escape)="clear()">
@@ -41,11 +52,6 @@ const NAMES = 1.9;
         </a>
       }
       @for (l of g().labels; track l.id) {<span class="lbl" [class.me]="l.me" [style.left.px]="l.x" [style.top.px]="l.y">{{ l.text }}</span>}
-      <div class="zoom">
-        <button type="button" aria-label="Zoom in" (click)="step(1.6)">+</button>
-        <button type="button" aria-label="Zoom out" [disabled]="view().zoom <= 1" (click)="step(1 / 1.6)">−</button>
-        <button type="button" aria-label="The whole map" title="The whole map" [disabled]="view().zoom <= 1" (click)="view.set(whole)">◻</button>
-      </div>
     </nav>
     @if (card(); as c) {
       <a class="card" [href]="'#/v2/record/' + c.id">
@@ -80,7 +86,13 @@ const NAMES = 1.9;
     .pt:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 5; }
     .lbl { position: absolute; transform: translate(-50%, 0); font: 500 10.5px/1.15 "Oswald", sans-serif; letter-spacing: .06em; text-transform: uppercase; text-align: center; max-width: 120px; pointer-events: none; z-index: 6; padding: 1px 4px; border-radius: 2px; background: color-mix(in srgb, var(--surface) 86%, transparent); }
     .lbl.me { font-weight: 600; font-size: 12px; z-index: 7; }
-    .zoom { position: absolute; right: 8px; top: 8px; display: grid; gap: 4px; z-index: 10; }
+    .top { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; }
+    .legend { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 11px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    .legend i { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin-right: 6px; }
+    .legend .al i { border-color: var(--alike); } .legend .op i { border-color: var(--apart); }
+    .legend .bo i { border-top: 2.5px solid var(--alike); border-bottom: 2.5px solid var(--apart); height: 3px; }
+    .legend .sl i { border-color: var(--faint); border-top-width: 1.5px; }
+    .zoom { display: flex; gap: 4px; flex: none; }
     .zoom button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; font: 500 16px "Oswald", sans-serif; }
     .zoom button:disabled { color: var(--faint); cursor: default; }
     .card { position: absolute; left: 8px; bottom: 8px; z-index: 12; max-width: min(360px, calc(100% - 16px)); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--bg); border: 1px solid var(--ink); border-radius: 6px; padding: 10px 12px; box-shadow: var(--shadow); text-decoration: none; }
@@ -201,7 +213,7 @@ export class V2MapComponent implements OnDestroy {
 
   /** A tap on the ground of the map drops the choice. */
   ground(e: Event): void {
-    if ((e.target as HTMLElement).closest('.pt, .zoom')) return;
+    if ((e.target as HTMLElement).closest('.pt')) return;
     if (!this.moved) { this.clear(); this.tapped = null; }
   }
 

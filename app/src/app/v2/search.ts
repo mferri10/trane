@@ -56,7 +56,7 @@ const WAIT_MS = 300;
                       <div class="acts">
                         <button type="button" class="btn" [disabled]="sending()" (click)="start(a, seed.value)">Start</button>
                         <button type="button" class="btn ghost" (click)="asking.set(null)">Cancel</button>
-                        <span class="cost">A job takes about half an hour and costs about 1 USD.</span>
+                        <span class="cost">A job takes half an hour to an hour and costs about 1 USD.</span>
                       </div>
                       @if (failed()) {<p class="none">The request did not reach home. Try again in a moment.</p>}
                     </div>

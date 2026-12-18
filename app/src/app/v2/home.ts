@@ -45,9 +45,6 @@ const URL_WAIT_MS = 250;
         }
       </div>
       @if (d.map && !asList()) {
-        <p class="legend" aria-label="What a line means">
-          <span class="al"><i></i>Alike</span><span class="op"><i></i>Apart</span><span class="bo"><i></i>Alike and apart</span><span class="sl"><i></i>One leader</span>
-        </p>
         <app-v2-map [points]="d.map.points" [lines]="d.map.lines" [records]="d.records" [layer]="lay()" [hits]="hits()"/>
       } @else {
         <app-v2-records [list]="d.records"/>
@@ -59,11 +56,6 @@ const URL_WAIT_MS = 250;
     .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
     .bar .pill { min-height: 34px; padding: 5px 12px; }
     .view { margin-left: auto; display: flex; gap: 6px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 400 11px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
-    .legend i { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid; vertical-align: middle; margin-right: 6px; }
-    .legend .al i { border-color: var(--alike); } .legend .op i { border-color: var(--apart); }
-    .legend .bo i { border-top: 2.5px solid var(--alike); border-bottom: 2.5px solid var(--apart); height: 3px; }
-    .legend .sl i { border-color: var(--faint); border-top-width: 1.5px; }
     @media (max-width: 679px) { :host { padding: 16px 16px 48px; } }
   `,
 })
