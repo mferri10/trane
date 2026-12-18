@@ -16,11 +16,10 @@ The legacy texts in `content/` keep the rules of `docs/annotation-guide.md`.
 8. **A note exists for a reason.** Round 1 knew two: a source speaks about that passage, or a measured value there is an outlier in the library. Marco then found that some notes written from the stems were good and should stay (2026-12-15): the line runs between a note that has something to tell and one that has not, not between the literature and the stems. The rule since round 3, which Marco accepted ("i like it, let's go"):
    - **source:** a claim speaks about that passage. A section map from a hearing model says when, and what is heard there.
    - **form:** no claim speaks about it, but the form of the track turns there: the opening, the theme where it enters or returns, the first solo. A later solo, an instrument that drops out, a passage that gets louder: these turn nothing, and get a note only when a source speaks about them. A track has two such notes at most.
+   - **outlier** (trane-a96): code measured that a passage is among the most extreme of the library on one measure (the outer 5 % at either end, with words for that end: "almost no steady beat", "one of the busiest pianos"). The note says in plain words what is heard there, with no number and no ranking. A track has one such note at most. It needs a section map, like the others: the time comes from the window of the measure.
    - No note says again what an earlier note of the track says. A note that only repeats the lanes is not written. A track has five notes at most (three in round 1), of 60 words at most.
 9. **A hearing model's statement about the sound may enter a note.** Its statement about history or critics may not. The model hears the audio with no title, no tune and no player's name; it gets the list of instruments only. It speaks only of what the listening bench proved or left to the ear: who leads, the theme, and how the horns and the piano play. It does not say what the bass and the drums play, nor whether the beat is steady: no reader is proven on those (`docs/listening-review.md`).
 10. **No teleology.** Charter rule 10 holds: no "led to", no "paved the way", no "finally", unless a quote of the pack says it.
-
-The outlier reason waits for the connection engine (`trane-a91`).
 
 ## The source pack
 

@@ -192,7 +192,7 @@ def resolve(ctx: Ctx) -> None:
             first = (mb.release_group(rec["mb_release_group"]) or {}).get("first-release-date") or ""
             year = int(first[:4]) if first[:4].isdigit() else None
         conn.execute("UPDATE records SET recorded = ?, recorded_on = ?, year = ?, seed = ?, jellyfin_id = ? WHERE id = ?",
-                     (recorded_words(days), days[0] if days else None, year, j["seed"], j["album"] or None, rid))
+                     (recorded_words(days) or (str(year) if year else ""), days[0] if days else None, year, j["seed"], j["album"] or None, rid))
         mapped = 0
         client = jellyfin.Client()
         if j["album"] and client.configured():
