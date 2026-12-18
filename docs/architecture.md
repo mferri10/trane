@@ -893,7 +893,7 @@ The app of the new version (trane-a97, `app/src/app/v2/`). `docs/ux-map.md` stat
 
 `trane/v2/ingest/` (trane-a96). A request names a Jellyfin album; a job at home turns it into a full record of the new version: its tracks, evidence, literature, pack, tags, connections, texts and panels, in the bundle and on the cloud host. No session is present. Marco's Jellyfin user is the only one mapped, so only he can ask (The Jellyfin link).
 
-**The runner** (`runner.py`) is one worker: the user unit `trane-ingest` (`deploy/trane-ingest.service`), at `nice 19` on cores 0 to 9. Every minute it takes the queued requests of `data/home.sqlite`, opens a job for each, and runs the runnable jobs, oldest first, one stage at a time. A stage writes its result, then joins `done`; a job that stops runs again from its stage.
+**The runner** (`runner.py`) is one worker: the user unit `trane-ingest` (`deploy/trane-ingest.service`), at `nice 19` on cores 0 to 9, with `~/.local/bin` on its `PATH` (the push calls `uv`). Every minute it takes the queued requests of `data/home.sqlite`, opens a job for each, and runs the runnable jobs, oldest first, one stage at a time. A stage writes its result, then joins `done`; a job that stops runs again from its stage.
 
 - `Wait`: the stage hands the worker back; the job is `waiting` until its time (`result.wake_at`).
 - A failure runs the stage again after 10 minutes, three runs in all (`settings.RETRY`, `TRIES`); then the job is `failed`. MusicBrainz's 503s and a model that times out heal this way.

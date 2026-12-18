@@ -17,6 +17,7 @@ After=network-online.target trane-home.service
 Type=simple
 WorkingDirectory=%h/programming/apps/personal/trane
 Environment=TRANE_CLOUD=trane@203.0.113.10
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=/usr/bin/taskset -c 0-9 %h/.local/bin/uv run python -m trane.v2.ingest run
 Nice=19
 CPUSchedulingPolicy=batch
