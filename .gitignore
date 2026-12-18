@@ -12,6 +12,7 @@ bench/.venvs/
 data/covers/
 .env
 data/sources/
+data/sources-dropped/
 
 # Ask more: the literature index and the run log
 data/ask/
