@@ -215,6 +215,24 @@ def test_an_ingest_request_is_stored(fake, linked):
                        headers={"Authorization": f"Bearer {TOKEN}"}).status_code == 400
 
 
+def test_the_status_of_a_request_carries_its_job(fake, linked, client):
+    from trane.v2.ingest import job as J
+    from trane.v2.ingest import runner
+
+    rid = linked.post("/trane-home/ingest", json={"album": ALBUM_ID, "seed": "the drone", "user": "marco"},
+                      headers={"Authorization": f"Bearer {TOKEN}"}).json()["id"]
+    auth = {"Authorization": f"Bearer {TOKEN}"}
+    assert linked.get(f"/trane-home/ingest/{rid}", headers=auth).json()["job"] is None
+    [jid] = runner.take_requests(echo=lambda *a, **k: None)
+    J.update(jid, stage="evidence", status="running", started_at=J.now(), cost_usd=0.4)
+    got = linked.get(f"/trane-home/ingest/{rid}", headers=auth).json()
+    assert got["status"] == "taken" and got["job"]["id"] == jid
+    assert (got["job"]["stage"], got["job"]["status"], got["job"]["cost_usd"]) == ("evidence", "running", 0.4)
+    # The cloud route passes it through.
+    users.set_jellyfin_user("marco", "marco")
+    assert client.get(f"/api/library/ingest/{rid}").json()["job"]["stage"] == "evidence"
+
+
 # ---- the server: the queue, the forwarder, the library routes ------------------------------------------------
 
 def test_an_unmapped_user_reports_nothing(client):

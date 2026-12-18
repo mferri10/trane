@@ -334,6 +334,22 @@ def performers(rel: dict) -> dict:
     return out
 
 
+SESSION_RELS = ("recorded at", "recorded in", "performance", "instrument", "vocal", "performer", "performing orchestra")
+
+
+def session_dates(rel: dict) -> list:
+    """The days of the sessions of a release: the full begin dates (`YYYY-MM-DD`) of the relations of its recordings
+    that a session dates (recorded at, instrument, performance), sorted. An ingested record takes its `recorded_on`
+    and `recorded` from them."""
+    out = set()
+    for t in tracks_of(rel):
+        for r in t["recording"].get("relations", []):
+            b = r.get("begin") or ""
+            if r.get("type") in SESSION_RELS and re.fullmatch(r"\d{4}-\d\d-\d\d", b):
+                out.add(b)
+    return sorted(out)
+
+
 def works_of(rec: dict) -> list:
     """The work ids a recording performs (`performance` relations)."""
     return [r["work"]["id"] for r in rec.get("relations", [])

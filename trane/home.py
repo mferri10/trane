@@ -201,11 +201,24 @@ def _request_row(rid: int) -> dict | None:
     return dict(row) if row else None
 
 
+def _job(job_id) -> dict | None:
+    """The ingest job of a request (trane-a96), read from the store of the new version: stage, stages done, time
+    and cost so far, the last lines of its log."""
+    from trane.v2.ingest import job as J
+
+    try:
+        j = J.get(int(job_id))
+    except (ValueError, TypeError, sqlite3.Error):
+        return None
+    return J.summary(j) if j else None
+
+
 def ingest_status(request):
     _authorized(request)
     row = _request_row(int(request.path_params["id"]))
     if row is None:
         raise HTTPException(404)
+    row["job"] = _job(row["job"]) if row.get("job") else None
     return JSONResponse(row)
 
 

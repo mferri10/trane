@@ -126,7 +126,7 @@ fits, give the time that the claim prints, or no time for a claim about the whol
 here" can carry such a note: the opening, the theme where it enters or returns, the first solo. Describe it from the \
 map. A track has {max_form} such notes at most.
 
-The best note has both: the map says when and what, a claim says why it matters.
+The best note has both: the map says when and what, a claim says why it matters.{outlier}
 
 Write no note where there is nothing to tell. An instrument that drops out for a moment, a section that goes on as \
 the one before: no note. A later solo gets a note only when a claim speaks about that solo. No note that says again \
@@ -143,6 +143,59 @@ Reply with one JSON object: {{"notes": [{{"t": "2:15", "reason": "source", "wher
 "used": ["c9"]}}]}}. `t` is a time of the map, a time that a claim prints, or null. `used` lists the claims the note \
 draws on; a "form" note may use none."""
 MAX_LIFTS["heard"] = MAX_LIFTS["notes"]
+
+# The third reason of a note (trane-a96): a measured value of this passage is among the most extreme of the library.
+OUTLIER_TASK = """
+
+A third reason, "outlier": code measured the audio of every track of the library, and a passage of this track is among \
+the most extreme of the library on one measure (listed under the map, with an id such as o1). Give the start of its \
+window as the time, list its id in `used`, and say in plain words what the listener hears there. Write no number from \
+the measure, no place in a ranking, and never the word "library". A track has {max_outlier} such note at most."""
+
+# A rank of the library (the `ranks` table of the store) is an outlier when it sits in this share at either end.
+OUTLIER_SHARE = 0.05
+MAX_OUTLIER = 1
+# What a listener hears at each end of a measure. A measure or an end with no words makes no outlier.
+OUTLIER_WORDS = {
+    ("tempo", "high"): "one of the fastest tempos", ("tempo", "low"): "one of the slowest tempos",
+    ("grid_share", "low"): "almost no steady beat",
+    ("swing_ratio", "high"): "one of the hardest swings: long and short eighth notes far apart",
+    ("swing_ratio", "low"): "eighth notes close to even",
+    ("density.piano", "high"): "one of the busiest pianos", ("density.piano", "low"): "one of the sparsest pianos",
+    ("rate.piano", "high"): "one of the busiest pianos", ("rate.piano", "low"): "one of the sparsest pianos",
+    ("density.drums", "high"): "some of the busiest drums", ("density.drums", "low"): "some of the sparsest drums",
+    ("rate.drums", "high"): "some of the busiest drums", ("rate.drums", "low"): "some of the sparsest drums",
+    ("bass_walk", "high"): "a walking bass that hardly stops", ("bass_pedal", "high"): "long pedal points in the bass",
+    ("bass_hold", "high"): "a bass that stays on one note", ("bass_move", "high"): "a bass that moves on nearly every beat",
+    ("bass_move", "low"): "a bass that seldom moves", ("bass_out", "high"): "a bass that lays out for long stretches",
+}
+
+
+def outliers(ranks: list) -> dict:
+    """{track slug: [{id, name, end, words, start, stop, place, of}]} from rows of the `ranks` table of one record:
+    the values in the outer OUTLIER_SHARE of the library at either end, with a window, and words for that end.
+    Two measures with the same words (a density and a rate) count once: the more extreme one."""
+    out: dict = {}
+    for r in sorted(ranks, key=lambda r: min(r["share"], 1 - r["share"])):
+        if r["t_start"] is None or r["t_end"] is None:
+            continue
+        end = "high" if r["share"] >= 1 - OUTLIER_SHARE else "low" if r["share"] <= OUTLIER_SHARE else None
+        words = OUTLIER_WORDS.get((r["name"], end)) if end else None
+        slug = r["track"].split("/", 1)[1]
+        if not words or any(o["words"] == words for o in out.get(slug, [])):
+            continue
+        out.setdefault(slug, []).append({"name": r["name"], "end": end, "words": words, "start": r["t_start"],
+                                          "stop": r["t_end"], "place": r["place"], "of": r["of"]})
+    for slug, items in out.items():
+        for n, o in enumerate(items, 1):
+            o["id"] = f"o{n}"
+    return out
+
+
+def outlier_block(items: list) -> str:
+    lines = ["The measured outliers of this track (id; window; what is heard there):"]
+    lines += [f"[{o['id']}] {clock(o['start'])} to {clock(o['stop'])}: {o['words']}." for o in items]
+    return "\n".join(lines)
 
 # The panel of a tag (trane-a93): the text a listener reads when they click `hard bop`, `vamp` or `thelonious monk`.
 PANEL_RULES = RULES.replace(
@@ -330,9 +383,11 @@ The text of the track:
 
 
 def messages(pack: dict, kind: str, track: str | None = None, limits: dict | None = None, max_notes: int = MAX_NOTES,
-             already: str = "", sections: list | None = None, max_form: int = MAX_FORM) -> list:
+             already: str = "", sections: list | None = None, max_form: int = MAX_FORM, outliers: list | None = None) -> list:
     """The two messages of one call. `already` is the featured text of the track, for its notes call.
-    `sections` is the section map of the track from a hearing model: the notes call then has two reasons for a note."""
+    `sections` is the section map of the track from a hearing model: the notes call then has two reasons for a note.
+    `outliers` (with a map only) are the measured outliers of the track (`outliers()`): a third reason."""
+    outliers = outliers if kind == "notes" and sections else None
     limits = limits or LIMITS
     title = next((t["title"] for t in pack["facts"]["tracks"] if t["slug"] == track), "")
     feat = next((t["title"] for t in pack["facts"]["tracks"] if t["slug"] == pack.get("featured")), "")
@@ -340,10 +395,11 @@ def messages(pack: dict, kind: str, track: str | None = None, limits: dict | Non
                 "single it out, and does not describe what happens in it.") if feat else ""
     task = KINDS["heard" if kind == "notes" and sections else kind].format(
         limit=limits["note" if kind == "notes" else kind], lifts=MAX_LIFTS[kind], title=title, max_notes=max_notes, featured=featured,
-        max_form=max_form)
+        max_form=max_form, outlier=OUTLIER_TASK.format(max_outlier=MAX_OUTLIER) if outliers else "")
     if kind == "notes" and already:
         task = ALREADY.format(text=already) + "\n\n" + task
     seen = view(pack, kind, track) + ("\n\n" + map_block(sections) if kind == "notes" and sections else "")
+    seen += "\n\n" + outlier_block(outliers) if outliers else ""
     return [{"role": "system", "content": RULES}, {"role": "user", "content": seen + "\n\n" + task}]
 
 
@@ -363,31 +419,54 @@ def foot(pack: dict, used: list, lifts: list) -> list:
     return [out[k] for k in sorted(out)]
 
 
-def _placed(r: dict, used: list, sections: list, pack: dict, track: str) -> tuple:
+def _placed(r: dict, used: list, sections: list, pack: dict, track: str, outliers: list | None = None) -> tuple:
     """(fields, problems) of one note against the section map: its time and its reason."""
     by_clock = {clock(s["start"]): i for i, s in enumerate(sections)}
     t = str(r.get("t") or "").strip() or None
-    reason = r.get("reason") if r.get("reason") in ("source", "form") else ""
+    reasons = ("source", "form", "outlier") if outliers else ("source", "form")
+    reason = r.get("reason") if r.get("reason") in reasons else ""
+    by_out = {o["id"]: o for o in outliers or []}
+    marked = [by_out[u] for u in (r.get("used") or []) if u in by_out]
     mine = {c["id"] for c in pack["claims"] if c["track"] == track}
     printed = textcheck.Corpus([x for c in pack["claims"] if c["track"] == track
                                 for x in [c["text"], c.get("moment") or ""] + [q["quote"] for q in c["support"]]]).numbers
     problems = []
-    if t is not None and t not in by_clock and t not in printed:
+    starts = {clock(o["start"]): o for o in marked}
+    if t is not None and t not in by_clock and t not in printed and t not in starts:
         problems.append({"kind": "time", "what": f"{t} is no section start of the map and no time that a claim prints", "where": ""})
     if not reason:
-        problems.append({"kind": "reason", "what": 'the reason must be "source" or "form"', "where": ""})
+        problems.append({"kind": "reason", "what": "the reason must be " + " or ".join(f'"{x}"' for x in reasons), "where": ""})
+    if reason == "outlier":
+        if not marked:
+            problems.append({"kind": "reason", "what": 'an "outlier" note must list the id of an outlier in `used`', "where": ""})
+        elif t is None or not any(_within(t, o) for o in marked):
+            problems.append({"kind": "reason", "what": 'an "outlier" note needs a time inside the window of its outlier', "where": ""})
     if reason == "source" and not set(used) & mine:
         problems.append({"kind": "reason", "what": 'a "source" note must use a claim about this track', "where": ""})
     if reason == "form" and (t not in by_clock or not turns(sections)[by_clock[t]]):
         problems.append({"kind": "reason", "what": 'a "form" note needs the time of a section where the form turns', "where": ""})
     section = by_clock.get(t)
-    return {"t": sections[section]["start"] if section is not None else None, "clock": t, "reason": reason, "section": section}, problems
+    at = sections[section]["start"] if section is not None else starts[t]["start"] if t in starts else None
+    fields = {"t": at, "clock": t, "reason": reason, "section": section}
+    if reason == "outlier" and marked:
+        fields["outlier"] = {k: marked[0][k] for k in ("name", "end", "place", "of")}
+    return fields, problems
+
+
+def _seconds(c: str) -> float | None:
+    m = re.fullmatch(r"(\d+):(\d\d)", c or "")
+    return int(m.group(1)) * 60 + int(m.group(2)) if m else None
+
+
+def _within(t: str, o: dict) -> bool:
+    s = _seconds(t)
+    return s is not None and o["start"] - 1 <= s <= o["stop"]
 
 
 def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes: int, sections: list | None = None,
-             track: str | None = None, max_form: int = MAX_FORM) -> tuple:
+             track: str | None = None, max_form: int = MAX_FORM, outliers: list | None = None) -> tuple:
     """(items, problems): the texts of one reply with their checks. A notes reply holds several texts."""
-    ids = {c["id"] for c in pack["claims"]}
+    ids = {c["id"] for c in pack["claims"]} | {o["id"] for o in outliers or []}
     raw = reply.get("notes") if kind == "notes" else [reply]
     items, problems = [], []
     for n, r in enumerate(raw if isinstance(raw, list) else []):
@@ -405,7 +484,7 @@ def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes
         if kind == "notes":
             item["where"] = str(r.get("where") or "").strip()
             if sections:
-                fields, bad = _placed(r, used, sections, pack, track)
+                fields, bad = _placed(r, used, sections, pack, track, outliers)
                 item |= fields
                 item["problems"] = res["problems"] = res["problems"] + bad
                 item["ok"] = not res["problems"]
@@ -422,6 +501,12 @@ def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes
         for i in formed[max_form:]:  # the later ones go if the second call keeps them
             i["ok"] = False
             i["problems"] = i["problems"] + [problems[-1]]
+    measured = [i for i in items if i.get("reason") == "outlier"]
+    if len(measured) > MAX_OUTLIER:
+        problems.append({"kind": "limit", "what": f'{len(measured)} "outlier" notes; the most is {MAX_OUTLIER}', "where": ""})
+        for i in measured[MAX_OUTLIER:]:
+            i["ok"] = False
+            i["problems"] = i["problems"] + [problems[-1]]
     if kind != "notes" and not items:
         problems.append({"kind": "limit", "what": "no text in the reply", "where": ""})
     return items, problems
@@ -429,7 +514,7 @@ def _checked(pack: dict, corpus, kind: str, reply: dict, limits: dict, max_notes
 
 def write_one(pack: dict, kind: str, track: str | None = None, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None,
               limits: dict | None = None, max_notes: int = MAX_NOTES, chat=None, corpus=None, mark: dict | None = None,
-              already: str = "", sections: list | None = None, max_form: int = MAX_FORM) -> dict:
+              already: str = "", sections: list | None = None, max_form: int = MAX_FORM, outliers: list | None = None) -> dict:
     """One text (or the notes of one track): the call, the check, and one more call when the check fails.
 
     `mark` adds fields to the ledger lines of these calls (a bench round, a job id). `sections` is the section map
@@ -437,19 +522,20 @@ def write_one(pack: dict, kind: str, track: str | None = None, *, writer: str = 
     """
     limits = limits or LIMITS
     sections = sections if kind == "notes" else None
+    outliers = outliers if sections else None
     if sections:
-        corpus = textcheck.pack_corpus(pack, extra=map_texts(sections))
+        corpus = textcheck.pack_corpus(pack, extra=map_texts(sections) + [clock(o[k]) for o in outliers or [] for k in ("start", "stop")])
     corpus = corpus or textcheck.pack_corpus(pack)
     if kind == "panel":
         corpus = panel_corpus(pack)
         msgs = panel_messages(pack, limits)
     else:
-        msgs = messages(pack, kind, track, limits, max_notes, already, sections, max_form)
+        msgs = messages(pack, kind, track, limits, max_notes, already, sections, max_form, outliers)
     attempts, items, problems = [], [], []
     for attempt in (1, 2):
         reply = ledger_mod.call(writer, msgs, ledger=ledger, what=kind, record=pack["record"], effort=effort, timeout=TIMEOUT,
                                 chat=chat, track=track or "", attempt=attempt, **(mark or {}))
-        items, problems = _checked(pack, corpus, kind, reply, limits, max_notes, sections, track, max_form)
+        items, problems = _checked(pack, corpus, kind, reply, limits, max_notes, sections, track, max_form, outliers)
         attempts.append({"attempt": attempt, "problems": problems, "reply": reply})
         if not problems:
             break
@@ -482,11 +568,12 @@ def write_panel(pack: dict, *, writer: str = WRITER, effort: str = "low", ledger
 
 def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None, limits: dict | None = None,
                  max_notes: int = MAX_NOTES, only: list | None = None, chat=None, log=print, mark: dict | None = None,
-                 hearing: dict | None = None, max_form: int = MAX_FORM) -> dict:
+                 hearing: dict | None = None, max_form: int = MAX_FORM, outliers: dict | None = None) -> dict:
     """Every text of one record. A track with no claim and no section map gets no call and no note.
 
-    `hearing` is {track slug: {"sections": [...]}}: the section maps of a hearing model."""
-    hearing = hearing or {}
+    `hearing` is {track slug: {"sections": [...]}}: the section maps of a hearing model. `outliers` is
+    {track slug: [...]} (`outliers()`): the measured outliers, a third reason of a note on a track with a map."""
+    hearing, outliers = hearing or {}, outliers or {}
     import concurrent.futures
 
     corpus = textcheck.pack_corpus(pack)
@@ -502,7 +589,8 @@ def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledge
         try:
             r = write_one(pack, job[0], job[1], writer=writer, effort=effort, ledger=ledger, limits=limits, max_notes=max_notes,
                           chat=chat, corpus=corpus, mark=mark, already=already,
-                          sections=(hearing.get(job[1]) or {}).get("sections") if job[0] == "notes" else None, max_form=max_form)
+                          sections=(hearing.get(job[1]) or {}).get("sections") if job[0] == "notes" else None, max_form=max_form,
+                          outliers=outliers.get(job[1]) if job[0] == "notes" else None)
         except (model.ModelError, ledger_mod.ReplyError) as e:
             r = {"kind": job[0], "track": job[1], "ok": False, "error": str(e)[:300], "attempts": 0}
         log(f"  {job[0]:8} {job[1] or '':44} {'ok' if r['ok'] else 'FAILED'} after {r['attempts']} call(s)"

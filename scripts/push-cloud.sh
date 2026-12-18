@@ -4,6 +4,9 @@
 #   scripts/push-cloud.sh            # code, app, data, audio; restarts only when Python moved
 #   scripts/push-cloud.sh --env      # also (re)writes the host's .env: OPENROUTER_API_KEY and the home link
 #   scripts/push-cloud.sh --dry-run  # shows what would move
+#   scripts/push-cloud.sh --record <id>   # one record of the new version, after an ingest job (trane-a96): the v2
+#                                         # bundle, the record's analysis, evidence JSON, cover and audio, the sources,
+#                                         # the Ask index and a snapshot. No code, no app, never a restart.
 #
 # The v2 store (data/v2/trane.sqlite) stays home: the push takes a snapshot and copies it to the host as the
 # off-site copy, and copies the v2 bundle (data/build-v2/).
@@ -15,18 +18,58 @@ HOST=${TRANE_CLOUD:-trane@trane.marco-ferri.me}
 MUSIC=${TRANE_MUSIC:-/mnt/media1/Music}
 cd "$(dirname "$0")/.."
 
-DRY=() ; ENV=0
-for a in "$@"; do
-  case $a in
+DRY=() ; ENV=0 ; RECORD=
+while [ $# -gt 0 ]; do
+  case $1 in
     --dry-run) DRY=(--dry-run) ;;
     --env) ENV=1 ;;
-    *) echo "unknown option $a" >&2; exit 2 ;;
+    --record) RECORD=${2:?--record needs a record id}; shift ;;
+    *) echo "unknown option $1" >&2; exit 2 ;;
   esac
+  shift
 done
-[ -f app/dist/browser/index.html ] || { echo "no app build: cd app && npm ci && npm run build" >&2; exit 1; }
-[ -f data/build/manifest.json ] || { echo "no content bundle: uv run python -m trane.build" >&2; exit 1; }
 RS=(rsync -az --copy-dirlinks --info=stats1 "${DRY[@]}")
 t0=$(date +%s)
+
+snapshot() {
+  if [ -f data/v2/trane.sqlite ] && [ ${#DRY[@]} = 0 ]; then
+    snap=$(uv run --frozen python -m trane.v2.store backup)
+    ssh "$HOST" 'mkdir -p app/data/v2/backups'
+    "${RS[@]}" "$snap" "$HOST:app/data/v2/backups/"
+    ssh "$HOST" 'cd app/data/v2/backups && ls -1 trane-*.sqlite | head -n -14 | xargs -r rm --'
+  fi
+}
+
+# One record (trane-a96). The host's code stays as it is: the bundle of this record must be built by the same
+# master that runs there. Every step fails loudly: no pipeline hides an rsync.
+if [ -n "$RECORD" ]; then
+  case $RECORD in */*|.*|"") echo "bad record id $RECORD" >&2; exit 2 ;; esac
+  [ -f data/build-v2/manifest.json ] || { echo "no v2 bundle: uv run python -m trane.v2.build" >&2; exit 1; }
+  "${RS[@]}" -R --delete data/build-v2/ "$HOST:app/"
+  [ -d "data/analysis/$RECORD" ] && "${RS[@]}" -R --delete "data/analysis/$RECORD/" "$HOST:app/"
+  [ -d "data/evidence/$RECORD" ] && "${RS[@]}" -R --delete --include='*/' --include='*.json' --exclude='*' --prune-empty-dirs \
+    "data/evidence/$RECORD/" "$HOST:app/"
+  "${RS[@]}" -R data/covers/ data/sources/ data/ask/index.sqlite "$HOST:app/"
+  snapshot
+  tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+  ls -1 "$MUSIC" > "$tmp/shelf.txt"
+  "${RS[@]}" "$tmp/shelf.txt" "$HOST:app/data/shelf.txt"
+  uv run --frozen python - "$tmp/files.txt" "$RECORD" <<'PY'
+import json, sys
+tracks = json.load(open("data/build-v2/audio.json"))["tracks"]
+out = sorted(f for t, f in tracks.items() if t.split("/", 1)[0] == sys.argv[2])
+if not out:
+    sys.exit(f"the v2 bundle names no audio of {sys.argv[2]}")
+open(sys.argv[1], "w").write("\n".join(out) + "\n")
+print(f"{len(out)} tracks of {sys.argv[2]}", file=sys.stderr)
+PY
+  "${RS[@]}" --files-from="$tmp/files.txt" "$MUSIC/" "$HOST:music/"
+  echo "pushed $RECORD in $(( $(date +%s) - t0 )) s"
+  exit 0
+fi
+
+[ -f app/dist/browser/index.html ] || { echo "no app build: cd app && npm ci && npm run build" >&2; exit 1; }
+[ -f data/build/manifest.json ] || { echo "no content bundle: uv run python -m trane.build" >&2; exit 1; }
 
 # 1. Code, content and the built app. -R keeps the paths; --delete drops what left them.
 moved=$("${RS[@]}" -R --delete --itemize-changes --exclude __pycache__ \
@@ -39,12 +82,7 @@ moved=$("${RS[@]}" -R --delete --itemize-changes --exclude __pycache__ \
 if [ -f data/build-v2/manifest.json ]; then
   "${RS[@]}" -R --delete data/build-v2/ "$HOST:app/"
 fi
-if [ -f data/v2/trane.sqlite ] && [ ${#DRY[@]} = 0 ]; then
-  snap=$(uv run --frozen python -m trane.v2.store backup)
-  ssh "$HOST" 'mkdir -p app/data/v2/backups'
-  "${RS[@]}" "$snap" "$HOST:app/data/v2/backups/"
-  ssh "$HOST" 'cd app/data/v2/backups && ls -1 trane-*.sqlite | head -n -14 | xargs -r rm --'
-fi
+snapshot
 "${RS[@]}" -R data/covers/ data/sources/ data/ask/index.sqlite "$HOST:app/"
 "${RS[@]}" -R --delete --include='*/' --include='*.json' --exclude='*' --prune-empty-dirs data/evidence/ "$HOST:app/"
 

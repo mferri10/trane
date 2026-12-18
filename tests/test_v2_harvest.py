@@ -224,7 +224,7 @@ def test_the_excerpt_keeps_the_opening_and_the_named_chunks():
 def test_the_job_finds_stores_selects_and_ties(db, library):
     fakes = Fakes(VERDICTS)
     report = run(fakes, searches=2)
-    assert fakes.searches == list(HITS)
+    assert sorted(fakes.searches) == sorted(HITS)   # the searches run in parallel: their order is free
     # The known URL is not fetched; the shop is denied; the book is wanted; the 404 fails.
     assert sorted(u.split("?")[0].rstrip("/") for u in fakes.fetches) == sorted(list(PAGES) + ["https://gone.example/x"])
     assert report["failed"] == [{"stage": "fetch", "url": "https://gone.example/x", "error": "https://gone.example/x: HTTP 404"}]

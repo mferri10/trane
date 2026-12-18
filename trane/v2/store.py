@@ -33,6 +33,8 @@ NAMED_BY = ("critic", "artist")            # who names a record with an era or a
 DISSENTS = ("denies", "artist rejects")    # a quote that refuses the name
 TAG_RELATIONS = ("applies", "denies", "artist rejects", "mentions")
 LINK_HOW = ("select", "index", "wanted")   # a harvest link: a model said yes, the Ask index names the record, a book to fetch
+JOB_STATUS = ("queued", "running", "waiting", "done", "failed", "stopped")   # waiting: for the machine with the graphics card; stopped: the spend limit
+NOTE_REASONS = ("source", "form", "outlier")
 
 
 def _in(col: str, values: tuple) -> str:
@@ -312,6 +314,38 @@ MIGRATIONS = [
         PRIMARY KEY (record, source)
     );
     CREATE INDEX record_sources_source ON record_sources(source);
+    """,
+    # 7: the ingest job (trane-a96). The jobs table of migration 1 was never filled: it is made again with the stages.
+    # A note keeps where it stands in words and why it stands there.
+    f"""
+    DROP TABLE jobs;
+    CREATE TABLE jobs (
+        id INTEGER PRIMARY KEY,
+        request INTEGER,                      -- the ingest request of data/home.sqlite, when one asked for the job
+        album TEXT NOT NULL,                  -- the Jellyfin album id
+        folder TEXT NOT NULL,                 -- the album folder under the music root
+        title TEXT NOT NULL DEFAULT '',
+        artist TEXT NOT NULL DEFAULT '',
+        seed TEXT NOT NULL DEFAULT '',        -- the words that bring the record in
+        user TEXT NOT NULL DEFAULT '',
+        record TEXT,                          -- the record id, once the resolve stage made it
+        stage TEXT NOT NULL DEFAULT '',       -- the stage that runs, or the stage that failed
+        done TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(done)),      -- the stages done, in order
+        status TEXT NOT NULL DEFAULT 'queued' CHECK ({_in('status', JOB_STATUS)}),
+        costs TEXT NOT NULL DEFAULT '{{}}' CHECK (json_valid(costs)),  -- stage -> USD
+        cost_usd REAL NOT NULL DEFAULT 0,
+        limit_usd REAL NOT NULL,
+        log TEXT NOT NULL DEFAULT '',
+        error TEXT NOT NULL DEFAULT '',
+        result TEXT NOT NULL DEFAULT '{{}}' CHECK (json_valid(result)), -- what the stages report: failed texts, the separator, counts
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        started_at TEXT,
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        finished_at TEXT
+    );
+    CREATE INDEX jobs_status ON jobs(status);
+    ALTER TABLE texts ADD COLUMN place TEXT;   -- a note: where it stands, in words ("the second chorus of the tenor")
+    ALTER TABLE texts ADD COLUMN reason TEXT CHECK (reason IS NULL OR {_in('reason', NOTE_REASONS)});
     """,
 ]
 

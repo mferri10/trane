@@ -1,0 +1,29 @@
+# The ingest runner (trane-a96): turns an ingest request into a full record of the new version, with no session
+# present. A systemd USER unit on jellyfin, beside `trane` (7070) and `trane-home` (7071). One worker. It takes the
+# requests of data/home.sqlite, runs the jobs of the store (data/v2/trane.sqlite, table `jobs`) and pushes each new
+# record to the cloud host. It writes data only under the checkout: the store, the evidence, the analysis, the library.
+#
+#   install -m 644 deploy/trane-ingest.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now trane-ingest
+#
+# The settings come from the checkout's .env: OPENROUTER_API_KEY, the Oxylabs pair, TRANE_JELLYFIN_KEY, and the
+# optional TRANE_INGEST_LIMIT_USD (3), TRANE_INGEST_PANELS (1), TRANE_GPU_HOST (mferri@ayler), TRANE_GPU_DIR (trane-a87).
+# A long job runs on the lower cores at the lowest priority: nice 19, cores 0-9 (the box serves Jellyfin too).
+[Unit]
+Description=Trane ingest runner: one Jellyfin album in, one record of the new version out
+After=network-online.target trane-home.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/programming/apps/personal/trane
+Environment=TRANE_CLOUD=trane@203.0.113.10
+ExecStart=/usr/bin/taskset -c 0-9 %h/.local/bin/uv run python -m trane.v2.ingest run
+Nice=19
+CPUSchedulingPolicy=batch
+IOSchedulingClass=idle
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

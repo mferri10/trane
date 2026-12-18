@@ -198,7 +198,9 @@ class Import:
 
     # ---- records
 
-    def record(self, r: dict, album: dict) -> None:
+    def record(self, r: dict, album: dict, came_from: str = "legacy") -> None:
+        """One record and its tracks, credits, works, label and places. `album` holds `dir` (the folder under the
+        music root) and `recorded`. An ingested record (`trane.v2.ingest`) comes here too, with its own `came_from`."""
         rid = r["id"]
         folder = content.MUSIC_ROOT / album["dir"] if album.get("dir") else None
         shelf = shelf_tracks(folder) if folder and folder.is_dir() else []
@@ -213,9 +215,9 @@ class Import:
         self.first_label[rid] = first
         self.conn.execute(
             """INSERT INTO records (id, title, artist, year, recorded, recorded_on, label, folder, mb_release_group, mb_release,
-               mb_note, came_from) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'legacy')""",
+               mb_note, came_from) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (rid, r["title"], r["artist"], r["year"], album.get("recorded") or "", content.first_session(album.get("recorded")),
-             label, album.get("dir"), rg_id, rel["id"] if rel else None, note),
+             label, album.get("dir"), rg_id, rel["id"] if rel else None, note, came_from),
         )
         mb_tracks = mb.tracks_of(rel) if rel else []
         legacy_by_file = {t["file"]: t for t in album.get("tracks", [])}
@@ -462,9 +464,11 @@ class Import:
         self.conn.execute(f"DELETE FROM records WHERE came_from = 'legacy' AND id IN ({marks})", ids)
         if whole:
             self.conn.execute("DELETE FROM quotes WHERE record IS NULL AND (id LIKE 'eras:%' OR id LIKE 'intro:%')")
-            self.conn.execute("DELETE FROM work_credits")   # every row comes from the import: it writes them again
+            # The import writes the work credits of the legacy records again. An ingested record keeps the credits of
+            # its works (the legacy records are gone at this point, with their track_works).
+            self.conn.execute("DELETE FROM work_credits WHERE mb_work NOT IN (SELECT mb_work FROM track_works)")
             self.conn.execute("DELETE FROM tags WHERE id NOT IN (SELECT tag FROM taggings) AND id NOT IN (SELECT tag FROM credits) "
-                              "AND type IN ('person', 'label', 'place', 'tune')")
+                              "AND id NOT IN (SELECT tag FROM work_credits) AND type IN ('person', 'label', 'place', 'tune')")
             # A concept that became a style (LEGACY_STYLES) leaves its old term tag behind in an older store.
             old = [f"term:{c}" for c in LEGACY_STYLES]
             marks = ", ".join("?" for _ in old)

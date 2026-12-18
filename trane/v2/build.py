@@ -27,6 +27,7 @@ from trane import content
 from trane.v2 import check as checker
 from trane.v2 import store
 from trane.v2.connect import core as connect
+from trane.v2.write import short_name
 
 BUILD = content.ROOT / "data" / "build-v2"
 MANIFEST = "manifest.json"
@@ -76,6 +77,25 @@ def views(conn, cover_map: dict) -> dict:
                 "stance": s.get("stance", "unset"), "record": q["record"], "track": q["track"], "t": q["t"]}
 
     quotes = {q["id"]: q for q in _rows(conn, "SELECT * FROM quotes WHERE found = 1")}
+    all_quotes = {q["id"]: q["source"] for q in _rows(conn, "SELECT id, source FROM quotes")}
+
+    def foot(refs: list) -> list:
+        """The foot of a text: one line per author and year, `{id, short, cite, url}` (`trane.v2.write.foot`). A text
+        keeps `source:` and `quote:` refs in the store; a quote stands for its source."""
+        out: dict = {}
+        for ref in refs or []:
+            kind, _, rid = str(ref).partition(":")
+            sid = rid if kind == "source" else all_quotes.get(rid) if kind == "quote" else None
+            s = sources.get(sid or "")
+            if s:
+                short = short_name(sid, s)
+                out.setdefault(short, {"id": sid, "short": short, "cite": _cite(s), "url": s.get("url") or ""})
+        return [out[k] for k in sorted(out)]
+
+    def text_view(t: dict) -> dict:
+        return {"id": t["id"], "kind": t["kind"], "track": t["track"], "t": t["t"], "body": t["body"],
+                "sources": foot(store.loads(t["sources"])), "where": t["place"], "reason": t["reason"]}
+
     taggings = _rows(conn, "SELECT * FROM taggings ORDER BY record, track, t_start, tag")
     credits = _rows(conn, "SELECT * FROM credits ORDER BY record, tag, role")
     works = _rows(conn, "SELECT * FROM track_works")
@@ -157,7 +177,7 @@ def views(conn, cover_map: dict) -> dict:
                     "from": t["span_from"], "to": t["span_to"], "clip": store.loads(t["clip"]),
                     "extra": store.loads(t["extra"]) or {}},
             # the written panel (trane-a93); null: the body is a legacy text, or the panel is plain
-            "panel": {"body": panel["body"], "sources": store.loads(panel["sources"]) or [], "written_by": panel["written_by"],
+            "panel": {"body": panel["body"], "sources": foot(store.loads(panel["sources"])), "written_by": panel["written_by"],
                       "written_at": panel["written_at"], "basis": panel["basis"]} if panel else None,
             "hear": hear(t, tag_rows.get(t["id"], [])),
             "records": [
@@ -234,8 +254,7 @@ def views(conn, cover_map: dict) -> dict:
                       "named": named([g for g in rtags if g["tag"] == i]) if tags[i]["type"] in ("era", "style") else None}
                      for i in rtag_ids if any(not g["dissent"] for g in rtags if g["tag"] == i)],
             "quotes": [quote_view(q) for q in quotes.values() if q["record"] == rid],
-            "texts": [{k: (store.loads(t[k]) if k == "sources" else t[k]) for k in ("id", "kind", "track", "t", "body", "sources")}
-                      for t in texts if t["record"] == rid],
+            "texts": [text_view(t) for t in texts if t["record"] == rid],
             "connections": {"records": len(rconn["records"]), "tracks": len(rconn["tracks"])},
         }
         out[f"connections/{rid}.json"] = {"record": rid, **rconn}
