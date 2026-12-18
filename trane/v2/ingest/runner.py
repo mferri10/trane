@@ -68,8 +68,9 @@ def runnable(db=None, now: float | None = None) -> dict | None:
     return None
 
 
-def run_job(j: dict, db=None, stages=None, echo=print) -> str:
-    """Run the stages of one job that are not done yet. Returns the status it ends in."""
+def run_job(j: dict, db=None, stages=None, echo=print, until: str | None = None) -> str:
+    """Run the stages of one job that are not done yet. Returns the status it ends in. `until` holds the job after
+    that stage."""
     stages = stages if stages is not None else ST.STAGES
     jid = j["id"]
     fields = {"status": "running", "error": ""}
@@ -116,6 +117,13 @@ def run_job(j: dict, db=None, stages=None, echo=print) -> str:
         j = ctx.job
         ctx.log(f"{name} done in {time.time() - t0:.0f} s; {j['cost_usd']:.3f} USD so far")
         J.sync_log(jid, db)
+        left = [n for n, _ in stages if n not in j["done"]]
+        if until == name and left:
+            # A run held by hand (`once --until`): `resume` goes on from the next stage.
+            J.update(jid, db=db, status="stopped", stage=left[0], error=f"held by hand before {left[0]}")
+            ctx.log(f"held before {left[0]}: resume runs the rest")
+            J.sync_log(jid, db)
+            return "stopped"
     J.update(jid, db=db, status="done", stage="", finished_at=J.now())
     ctx.log(f"done: {ctx.job['record']}, {J.get(jid, db)['cost_usd']:.3f} USD")
     J.sync_log(jid, db)
@@ -141,12 +149,12 @@ def _end(ctx: ST.Ctx, stage: str, before: float, status: str, error: str) -> str
     return status
 
 
-def once(db=None, home=None, echo=print, stages=None) -> int:
+def once(db=None, home=None, echo=print, stages=None, until: str | None = None) -> int:
     """Take the requests and run every runnable job. Returns how many job runs it made."""
     n = 0
     take_requests(db, home, echo)
     while (j := runnable(db)) is not None:
-        run_job(j, db, stages, echo)
+        run_job(j, db, stages, echo, until)
         n += 1
         take_requests(db, home, echo)
     return n
@@ -228,7 +236,8 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="trane.v2.ingest", description="The ingest jobs of the new version.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("run", help="the service: take requests, run jobs, forever")
-    sub.add_parser("once", help="take the requests, run every runnable job, stop")
+    o = sub.add_parser("once", help="take the requests, run every runnable job, stop")
+    o.add_argument("--until", help="hold each job after this stage (resume runs the rest)")
     a = sub.add_parser("add", help="a job by hand")
     a.add_argument("folder", help="the album folder under the music root")
     a.add_argument("--seed", default="")
@@ -244,7 +253,10 @@ def main(argv=None) -> None:
     if args.cmd == "run":
         serve()
     elif args.cmd == "once":
-        print(f"{once()} job run(s)")
+        names = [n for n, _ in ST.STAGES]
+        if args.until and args.until not in names:
+            sys.exit(f"no stage {args.until}: one of {', '.join(names)}")
+        print(f"{once(until=args.until)} job run(s)")
     elif args.cmd == "add":
         print(f"job {add(args.folder, args.seed, args.album)}")
     elif args.cmd == "restem":

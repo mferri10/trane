@@ -146,6 +146,15 @@ def test_a_restem_runs_the_stems_and_what_reads_them(v2):
     assert j["done"] == ["resolve", "harvest", "pack", "write", "panels"]
 
 
+def test_a_run_held_by_hand_stops_before_the_next_stage(v2, monkeypatch):
+    monkeypatch.setattr(ST, "STAGES", [("resolve", resolve_fake), ("build", lambda ctx: None), ("push", paid(0))])
+    jid = _job()
+    assert R.run_job(J.get(jid), echo=None, until="build") == "stopped"
+    assert (J.get(jid)["stage"], J.get(jid)["error"]) == ("push", "held by hand before push")
+    R.resume(jid)
+    assert R.run_job(R.runnable(), echo=None) == "done" and J.get(jid)["done"] == ["resolve", "build", "push"]
+
+
 # ---- the requests -------------------------------------------------------------------------------------------
 
 def _request(path, folder="Tester__1960__Alpha"):
