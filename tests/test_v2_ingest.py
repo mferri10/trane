@@ -241,6 +241,24 @@ def test_with_the_graphics_card_on_the_stems_come_from_it(v2, monkeypatch):
     assert ctx.job["result"]["separator"] == "bs-roformer-sw"
 
 
+@pytest.mark.parametrize("made, separator, redo", [("demucs", "htdemucs_6s", True),
+                                                   ("bs-roformer-sw", "bs-roformer-sw", False)])
+def test_stems_of_an_earlier_run_keep_the_mark_of_their_separator(v2, monkeypatch, made, separator, redo):
+    from trane.evidence import core
+    from trane.evidence import stages as ev
+
+    fake = FakeEvidence()
+    monkeypatch.setattr(core, "select_store", fake.select_store)
+    monkeypatch.setattr(core, "run", fake.run)
+    monkeypatch.setattr(core, "fresh", lambda t, name, m: True)
+    monkeypatch.setattr(ev, "made_by", lambda t: made)
+    monkeypatch.setattr(ST, "gpu_ready", lambda host: pytest.fail("no stems to make"))
+    ctx = _ctx_with_record()
+    ST.stems(ctx)
+    assert fake.runs == []
+    assert ctx.job["result"]["separator"] == separator and ctx.job["result"]["redo_stems"] is redo
+
+
 def test_gpu_ready_reads_the_free_memory(monkeypatch):
     class P:
         def __init__(self, rc, out):

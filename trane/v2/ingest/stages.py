@@ -275,6 +275,10 @@ def stems(ctx: Ctx) -> None:
     redo = bool(ctx.job["result"].get("restem"))
     todo = [t for t in tracks if redo or not core.fresh(t, "stems", core.manifest(t))]
     if not todo:
+        # stems of an earlier run: the mark comes from the separator that made them
+        made = {_registered.made_by(t) for t in tracks}
+        demucs = "demucs" in made
+        ctx.result(separator=S.FALLBACK_SEPARATOR if demucs else made.pop(), redo_stems=demucs)
         return
     ready, why = gpu_ready(S.gpu_host())
     if ready:
