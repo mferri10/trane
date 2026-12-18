@@ -147,3 +147,70 @@ export interface V2TagFile {
   quotes: V2Quote[];
   works: { mbid: string; title: string; tag: string | null; role: string; fact: string }[];
 }
+
+/* ---------------- the home screen (trane-a98): the map, the search, the ingest ---------------- */
+
+/** `map.json`: a place per record, and one line per connection between two records that shows. Both axes of a place
+ * have one scale; the app stretches each to its box. */
+export interface V2MapPoint { id: string; x: number; y: number }
+export interface V2MapLine {
+  a: string;
+  b: string;
+  strength: number;
+  aligned: boolean;
+  oppositional: boolean;
+  same_leader: boolean;
+  /** layer → [aligned score, oppositional score]. */
+  layers: Partial<Record<Layer, [number, number]>>;
+}
+export interface V2Map { points: V2MapPoint[]; lines: V2MapLine[] }
+
+/** `search.json`: what the search box reads beside `records.json`. */
+export interface V2SearchRecord {
+  id: string;
+  people: { name: string; role: string }[];
+  tags: { type: TagType; name: string; aliases: string[] }[];
+}
+export interface V2Search { records: V2SearchRecord[] }
+
+/** An album of the Jellyfin library (`GET /api/library/search`). `record`: Trane holds it. `request`: its ingest
+ * request, while the job has not ended. */
+export interface LibraryAlbum {
+  id: string;
+  title: string;
+  artist: string;
+  year: number | null;
+  folder: string | null;
+  tracks: number | null;
+  record: string | null;
+  request: number | null;
+}
+
+export type JobStatus = 'queued' | 'running' | 'waiting' | 'done' | 'failed' | 'stopped';
+
+export interface IngestJob {
+  id: number;
+  record: string | null;
+  status: JobStatus;
+  stage: string;
+  done: string[];
+  stages?: string[];
+  seconds: number;
+  cost_usd: number;
+  limit_usd: number;
+  error: string;
+  log?: string[];
+  ended?: string | null;
+}
+
+/** An ingest request with its job; `job` is null until the worker at home takes the request. */
+export interface IngestRequest {
+  id: number;
+  album: string;
+  title: string;
+  artist: string;
+  seed: string;
+  user: string;
+  status: string;
+  job: IngestJob | null;
+}

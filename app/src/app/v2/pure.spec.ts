@@ -1,5 +1,5 @@
-import { clipsOf, contrastWords, figRows, groups, headPeople, headTags, leadLine, noteMarks, notesOf, recordMatcher, trackGroups, trackTags } from './pure';
-import type { V2Connection, V2Factor, V2Record } from './types';
+import { clipsOf, clock, contrastWords, figRows, fitMap, fold, groups, headPeople, headTags, jobView, leadLine, lineOn, linesOf, mapCounts, mapLines, noteMarks, notesOf, placeLabels, pointSize, recordMatcher, searchRecords, trackGroups, trackTags, zoomMap, WHOLE } from './pure';
+import type { IngestRequest, V2Connection, V2Factor, V2MapLine, V2Record, V2RecordLine, V2Search } from './types';
 
 const factor = (over: Partial<V2Factor>): V2Factor => ({ id: 1, layer: 'sound', kind: 'measure:tempo', direction: 'aligned', strength: 0.5, line: 'a line', evidence: ['feature:1'], clip_a: null, clip_b: null, data: {}, ...over });
 const conn = (over: Partial<V2Connection>): V2Connection => ({ other: 'b', strength: 1, direction: 'aligned', aligned: 1, oppositional: 0, shows: { aligned: true, oppositional: false }, same_leader: false, layers: {}, lines: {}, factors: [], ...over });
@@ -121,4 +121,151 @@ describe('tags and texts', () => {
     expect(ns.map((n) => n.body)).toEqual(['early', 'late', 'whole']);
     expect(noteMarks(ns).map((m) => [m.t, m.kind])).toEqual([[5, undefined], [40, 'literature']]);
   });
+});
+
+/* ---------------- the home screen (trane-a98) ---------------- */
+
+const line = (a: string, b: string, over: Partial<V2MapLine> = {}): V2MapLine => ({ a, b, strength: 1, aligned: true, oppositional: false, same_leader: false, layers: { social: [0.6, 0], sound: [0.3, 0] }, ...over });
+
+describe('the lines of the map', () => {
+  it('reads a connection as the lists of the record page do', () => {
+    expect(lineOn(line('a', 'b'), 'all')).toMatchObject({ alike: true, apart: false, obvious: false, score: 1 });
+    expect(lineOn(line('a', 'b', { oppositional: true }), 'all')).toMatchObject({ alike: true, apart: true, obvious: false });
+    // Two records of one leader: only alike is obvious; apart is news, and only apart.
+    expect(lineOn(line('a', 'b', { same_leader: true }), 'all')).toMatchObject({ alike: false, apart: false, obvious: true });
+    expect(lineOn(line('a', 'b', { same_leader: true, oppositional: true }), 'all')).toMatchObject({ alike: false, apart: true, obvious: false });
+  });
+  it('reads one layer by its own two scores, and nothing under the floor of a layer', () => {
+    const l = line('a', 'b', { layers: { sound: [0.05, 0.6], social: [0.9, 0], critical: [0.09, 0.02] } });
+    expect(lineOn(l, 'sound')).toMatchObject({ alike: false, apart: true, score: 0.6 });
+    expect(lineOn(l, 'social')).toMatchObject({ alike: true, apart: false, score: 0.9 });
+    expect(lineOn(l, 'critical')).toBeNull();
+    expect(lineOn(l, 'tune')).toBeNull();
+  });
+  it('draws the best connections of each record, and a line that either record keeps', () => {
+    const hub = ['b', 'c', 'd', 'e', 'f'].map((x, i) => line('a', x, { strength: 5 - i }));
+    const drawn = mapLines([...hub, line('e', 'f', { strength: 0.2 })], 'all', 3);
+    // a keeps b, c, d; e and f keep their line to a too, because it is among their own best.
+    expect(drawn.map((l) => l.a + l.b)).toEqual(['ab', 'ac', 'ad', 'ae', 'af', 'ef']);
+    const far = mapLines([...hub, line('e', 'f', { strength: 9 }), line('e', 'g', { strength: 8 }), line('e', 'h', { strength: 7 })], 'all', 3);
+    expect(far.map((l) => l.a + l.b)).not.toContain('ae');     // neither a nor e keeps it
+    expect(far.map((l) => l.a + l.b)).toContain('af');
+  });
+  it('draws one grey line per record to another record of its leader, beside the best', () => {
+    const same = ['b', 'c', 'd'].map((x, i) => line('a', x, { same_leader: true, strength: 9 - i }));
+    const drawn = mapLines([...same, line('a', 'x'), line('a', 'y'), line('a', 'z')], 'all', 3);
+    expect(drawn.filter((l) => l.obvious).map((l) => l.b)).toEqual(['b', 'c', 'd']);    // a keeps one; c and d keep their own
+    expect(mapLines([same[0], same[1], line('b', 'c', { same_leader: true, strength: 10 })], 'all', 3).filter((l) => l.obvious).length).toBe(2);
+    expect(drawn.filter((l) => !l.obvious).length).toBe(3);
+  });
+  it('shows every connection of a chosen record, and counts them as the lists do', () => {
+    const all = [line('a', 'b'), line('c', 'a', { oppositional: true }), line('a', 'd', { same_leader: true }), line('a', 'e', { same_leader: true, oppositional: true }), line('x', 'y')];
+    expect(linesOf(all, 'a', 'all').length).toBe(4);
+    expect(linesOf(all, 'a', 'tune').length).toBe(0);
+    expect(mapCounts(all, 'a')).toEqual({ alike: 2, apart: 2, same: 1 });
+    expect(mapCounts(all, 'nobody')).toEqual({ alike: 0, apart: 0, same: 0 });
+  });
+});
+
+describe('the places of the map', () => {
+  const pts = [{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 1, y: 0.5 }, { id: 'c', x: 0.5, y: 0.25 }];
+  it('stretches each axis to the box, inside the padding', () => {
+    const at = fitMap(pts, 1000, 600, 20, false);
+    expect(at.get('a')).toEqual([20, 20]);
+    expect(at.get('b')).toEqual([980, 580]);
+    expect(at.get('c')).toEqual([500, 300]);
+  });
+  it('turns the map on a tall box: the long side runs down', () => {
+    const at = fitMap(pts, 400, 600, 0, true);
+    expect(at.get('b')).toEqual([400, 600]);
+    expect(fitMap([{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 1, y: 0 }], 400, 600, 0, true).get('b')).toEqual([0, 600]);
+  });
+  it('puts one record in the middle', () => {
+    expect(fitMap([{ id: 'a', x: 0.3, y: 0.9 }], 200, 100, 10, false).get('a')).toEqual([100, 50]);
+  });
+  it('zooms about a point of the box and comes back to the whole map', () => {
+    const v = zoomMap(WHOLE, 2, 1000, 600, 1000, 600, 0);
+    expect(v.zoom).toBe(2);
+    // The corner under the pointer stays under it.
+    expect(fitMap(pts, 1000, 600, 0, false, v).get('b')).toEqual([1000, 600]);
+    expect(zoomMap(v, 0.1, 0, 0, 1000, 600, 0)).toEqual(WHOLE);
+    expect(zoomMap(WHOLE, 100, 500, 300, 1000, 600, 0).zoom).toBe(6);
+  });
+  it('sizes a point by the room it has', () => {
+    expect(pointSize(1100, 640, 38)).toBe(36);
+    expect(pointSize(366, 530, 100)).toBeCloseTo(12.95, 1);
+    expect(pointSize(100, 100, 400)).toBe(12);
+  });
+  it('writes the chosen name always, and no name over another', () => {
+    const got = placeLabels([
+      { id: 'me', text: 'A Love Supreme', x: 5, y: 100, me: true },
+      { id: 'near', text: 'Meditations', x: 40, y: 104, me: false },
+      { id: 'far', text: 'Karma', x: 400, y: 300, me: false },
+    ], 500);
+    expect(got.map((l) => l.id)).toEqual(['me', 'far']);
+    expect(got[0].x).toBeGreaterThan(50);      // kept inside the box
+  });
+});
+
+describe('the search', () => {
+  const records = [
+    { id: 'giant-steps', title: 'Giant Steps', artist: 'John Coltrane', year: 1959 },
+    { id: 'kind-of-blue', title: 'Kind of Blue', artist: 'Miles Davis', year: 1959 },
+    { id: 'comme', title: 'Comme À La Radio', artist: 'Brigitte Fontaine', year: 1969 },
+  ] as V2RecordLine[];
+  const index: V2Search = { records: [
+    { id: 'giant-steps', people: [{ name: 'Paul Chambers', role: 'bass' }], tags: [{ type: 'tune', name: 'Naima', aliases: [] }, { type: 'term', name: 'Coltrane changes', aliases: ['giant steps changes'] }] },
+    { id: 'kind-of-blue', people: [{ name: 'John Coltrane', role: 'tenor saxophone' }, { name: 'Paul Chambers', role: '' }], tags: [{ type: 'style', name: 'Modal jazz', aliases: ['modal'] }, { type: 'tune', name: 'Blue in Green', aliases: [] }] },
+  ] };
+  it('finds a record by its title, artist or year, with no reason to give', () => {
+    expect(searchRecords('giant', records, index)).toEqual([{ id: 'giant-steps', rank: 0, why: '' }]);
+    expect(searchRecords('  MILES  1959 ', records, index).map((f) => f.id)).toEqual(['kind-of-blue']);
+    expect(searchRecords('a la radio', records, index).map((f) => f.id)).toEqual(['comme']);
+  });
+  it('finds a record by a player and says who, after the records of the artist', () => {
+    expect(searchRecords('coltrane', records, index)).toEqual([
+      { id: 'giant-steps', rank: 0, why: '' },
+      { id: 'kind-of-blue', rank: 1, why: 'John Coltrane, tenor saxophone' },
+    ]);
+    expect(searchRecords('chambers', records, index).map((f) => f.why)).toEqual(['Paul Chambers, bass', 'Paul Chambers']);
+  });
+  it('finds a record by a tag or its alias, and a tune last', () => {
+    expect(searchRecords('modal', records, index)).toEqual([{ id: 'kind-of-blue', rank: 2, why: 'Style: Modal jazz' }]);
+    expect(searchRecords('blue', records, index)).toEqual([{ id: 'kind-of-blue', rank: 0, why: '' }]);
+    expect(searchRecords('naima', records, index)).toEqual([{ id: 'giant-steps', rank: 3, why: 'Tune: Naima' }]);
+    expect(searchRecords('steps changes', [records[1], records[0]], index).map((f) => f.why)).toEqual(['Term: Coltrane changes']);
+  });
+  it('wants every word in one thing, and a word from its start', () => {
+    expect(searchRecords('john chambers', records, index)).toEqual([]);
+    expect(searchRecords('teps', records, index)).toEqual([]);
+    expect(searchRecords('pa cha', records, index).length).toBe(2);
+    expect(searchRecords('   ', records, index)).toEqual([]);
+    expect(searchRecords('miles', records, null).map((f) => f.id)).toEqual(['kind-of-blue']);
+  });
+  it('folds accents and case', () => { expect(fold('À La RADIO')).toBe('a la radio'); });
+});
+
+describe('a job line', () => {
+  const req = (job: IngestRequest['job']): IngestRequest => ({ id: 4, album: 'x', title: 'Karma', artist: 'Pharoah Sanders', seed: '', user: 'marco', status: 'taken', job });
+  const job = { id: 2, record: null, status: 'running', stage: 'evidence', done: ['resolve', 'stems'], stages: ['resolve', 'stems', 'evidence', 'harvest'], seconds: 725, cost_usd: 0.367, limit_usd: 3, error: '' } as NonNullable<IngestRequest['job']>;
+  it('waits for the worker before a job exists', () => {
+    expect(jobView(req(null))).toMatchObject({ state: 'queued', stages: [] });
+    expect(jobView(req({ ...job, status: 'queued', stage: '', done: [] })).state).toBe('queued');
+  });
+  it('shows the stages, the time and the cost of a job that runs or waits', () => {
+    const v = jobView(req(job));
+    expect(v.state).toBe('running');
+    expect(v.stages.map((s) => s.state)).toEqual(['done', 'done', 'now', 'todo']);
+    expect([v.time, v.cost]).toEqual(['12:05', '0.37 of 3.00 USD']);
+    expect(jobView(req({ ...job, status: 'waiting' })).state).toBe('running');
+  });
+  it('names the record of a job that is done, and the reason of one that failed or stopped', () => {
+    const done = jobView(req({ ...job, status: 'done', stage: '', done: job.stages!, record: 'karma', seconds: 3725 }));
+    expect(done).toMatchObject({ state: 'done', record: 'karma', time: '1:02:05', error: '' });
+    expect(done.stages.every((s) => s.state === 'done')).toBe(true);
+    expect(jobView(req({ ...job, status: 'failed', error: 'harvest: no answer' }))).toMatchObject({ state: 'failed', record: null, error: 'harvest: no answer' });
+    expect(jobView(req({ ...job, status: 'failed', error: 'x' })).stages[2].state).toBe('todo');
+    expect(jobView(req({ ...job, status: 'stopped' })).error).toMatch(/cost limit/);
+  });
+  it('writes a time', () => { expect([clock(0), clock(59.6), clock(3600)]).toEqual(['0:00', '1:00', '1:00:00']); });
 });

@@ -1,11 +1,11 @@
 // The v2 bundle (`/content/v2/*.json`), cached for the app's life. The manifest gives the bundle's version first, so
 // every other file is asked with `?v=` and comes from the browser's cache on a warm load.
 
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { getJSON } from '../core/util';
 import type { Album } from '../core/types';
-import type { V2Connections, V2Cover, V2Record, V2RecordLine, V2TagFile } from './types';
+import type { V2Connections, V2Cover, V2Map, V2Record, V2RecordLine, V2Search, V2TagFile } from './types';
 
 const ROOT = '/content/v2/';
 
@@ -14,6 +14,8 @@ export class V2DataService {
   private readonly data = inject(DataService);
   private readonly cache = new Map<string, Promise<unknown>>();
   private v: Promise<string> | null = null;
+  /** It moves when the bundle moved under the app (an ingest ended): a screen that reads it loads its files again. */
+  readonly epoch = signal(0);
 
   /** The bundle's version; empty when the manifest does not answer (the files are then revalidated on each read). */
   private version(): Promise<string> {
@@ -34,6 +36,24 @@ export class V2DataService {
   private covers(id: string, c: V2Cover | null): void {
     if (c) this.data.addCovers({ [id]: { '160': ROOT + c['160'], '320': ROOT + c['320'], '640': ROOT + c['640'] } });
   }
+
+  /** Read the manifest again. When the bundle has a new version, drop every cached file and move `epoch`
+   * (trane-a98: after an ingest the new record and the new map show with no reload). */
+  async refresh(): Promise<boolean> {
+    const before = await this.version();
+    this.v = null;
+    const now = await this.version();
+    if (!now || now === before) return false;
+    this.cache.clear();
+    this.epoch.update((n) => n + 1);
+    return true;
+  }
+
+  /** The map: a place per record and the lines between them. */
+  map(): Promise<V2Map> { return this.get<V2Map>('map.json'); }
+
+  /** What the search box reads: the people and the tags of each record. */
+  searchIndex(): Promise<V2Search> { return this.get<V2Search>('search.json'); }
 
   /** Every record, one line each, by first session date. */
   async records(): Promise<V2RecordLine[]> {

@@ -1,10 +1,11 @@
 // The rules of the new version's screens that need no component (trane-a97): the route of the record page, the rows
 // of the connection figure, the three lists of connections, the line a connection shows first, whose clip is whose,
-// and which tags stand where. Tested in pure.spec.ts.
+// and which tags stand where. Since trane-a98 also the rules of the home screen: which lines the map draws, where a
+// point and a name stand, what the search finds and why, and what a job line says. Tested in pure.spec.ts.
 
 import type { UrlMatchResult, UrlSegment } from '@angular/router';
 import type { Note } from '../core/types';
-import type { Layer, V2Connection, V2Factor, V2Person, V2Record, V2Span, V2Tag, V2Text, V2Track } from './types';
+import type { IngestRequest, Layer, V2Connection, V2Factor, V2MapLine, V2MapPoint, V2Person, V2Record, V2RecordLine, V2Search, V2Span, V2Tag, V2Text, V2Track } from './types';
 
 /** `v2/record/<id>` and `v2/record/<id>/<track>` as ONE route, so a track that opens keeps the page component. */
 export function recordMatcher(segs: UrlSegment[]): UrlMatchResult | null {
@@ -182,4 +183,177 @@ export function byDisc(tracks: V2Track[]): { disc: number; tracks: V2Track[] }[]
     if (last?.disc === t.disc) last.tracks.push(t); else out.push({ disc: t.disc, tracks: [t] });
   }
   return out;
+}
+
+/* ---------------- the map (trane-a98) ---------------- */
+
+export type MapLayer = 'all' | Layer;
+/** The pills over the map: every layer of the figure, with its word, after "All". */
+export const MAP_LAYERS: readonly [MapLayer, string][] = [['all', 'All'], ...LAYERS];
+/** The map draws the best connections of each record, this many: more is a hairball on a phone (the brief). */
+export const MAP_BEST = 3;
+/** A layer counts on a connection from this score, as in the engine (`settings.LAYER_MIN`). */
+const LAYER_MIN = 0.1;
+
+/** A line of the map. `obvious`: two records of one leader that are only alike: true and obvious, one thin grey line.
+ * The kinds follow the lists of the record page (`groups`): such a pair that is also apart is news, and is apart. */
+export interface MapLine { a: string; b: string; alike: boolean; apart: boolean; obvious: boolean; score: number }
+
+/** What a connection is on one layer, or on all of them. Null: the layer holds nothing for it. */
+export function lineOn(l: V2MapLine, layer: MapLayer): MapLine | null {
+  let alike = l.aligned, apart = l.oppositional, score = l.strength;
+  if (layer !== 'all') {
+    const v = l.layers[layer];
+    if (!v) return null;
+    alike = v[0] >= LAYER_MIN; apart = v[1] >= LAYER_MIN; score = Math.max(v[0], v[1]);
+    if (!alike && !apart) return null;
+  }
+  const obvious = l.same_leader && !apart;
+  return { a: l.a, b: l.b, alike: alike && !l.same_leader, apart, obvious, score };
+}
+
+/** The lines the map draws with no point chosen: for each record its `best` strongest connections, and one grey
+ * line to another record of its leader. A line shows when either of its two records keeps it. */
+export function mapLines(lines: V2MapLine[], layer: MapLayer, best = MAP_BEST): MapLine[] {
+  const all = lines.map((l) => lineOn(l, layer)).filter((l): l is MapLine => !!l)
+    .sort((x, y) => y.score - x.score || x.a.localeCompare(y.a) || x.b.localeCompare(y.b));
+  const taken = new Map<string, number>();
+  const take = (id: string, obvious: boolean): boolean => {
+    const key = `${obvious ? 'o' : 'n'}:${id}`, n = taken.get(key) ?? 0;
+    if (n >= (obvious ? 1 : best)) return false;
+    taken.set(key, n + 1);
+    return true;
+  };
+  return all.filter((l) => { const a = take(l.a, l.obvious), b = take(l.b, l.obvious); return a || b; });
+}
+
+/** Every connection of one record on a layer, the strongest first: a chosen point shows all of them. */
+export function linesOf(lines: V2MapLine[], id: string, layer: MapLayer): MapLine[] {
+  return lines.filter((l) => l.a === id || l.b === id).map((l) => lineOn(l, layer)).filter((l): l is MapLine => !!l).sort((x, y) => y.score - x.score);
+}
+
+/** The counts on the card of a point, as the three lists of the record page count them. */
+export function mapCounts(lines: V2MapLine[], id: string): { alike: number; apart: number; same: number } {
+  const mine = lines.filter((l) => l.a === id || l.b === id);
+  return {
+    alike: mine.filter((l) => l.aligned && !l.same_leader).length,
+    apart: mine.filter((l) => l.oppositional).length,
+    same: mine.filter((l) => l.same_leader && !l.oppositional).length,
+  };
+}
+
+/** The side of a point in px: the covers fill about a tenth of the map, between 12 and 36 px. */
+export const pointSize = (w: number, h: number, n: number): number => Math.max(12, Math.min(36, Math.sqrt(w * h) / Math.sqrt(Math.max(n, 1)) / 3.4));
+
+export interface MapView { zoom: number; cx: number; cy: number }
+export const WHOLE: MapView = { zoom: 1, cx: 0.5, cy: 0.5 };
+
+/** The place of every point in a box of `w` by `h` px. Each axis of the layout is stretched to the box. A `tall` box
+ * (a phone) turns the map: the long side of the layout runs down. `view` zooms about a centre. */
+export function fitMap(points: V2MapPoint[], w: number, h: number, pad: number, tall: boolean, view: MapView = WHOLE): Map<string, [number, number]> {
+  const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
+  const lo = [Math.min(...xs), Math.min(...ys)], span = [Math.max(...xs) - lo[0] || 1, Math.max(...ys) - lo[1] || 1];
+  const out = new Map<string, [number, number]>();
+  for (const p of points) {
+    // One record sits in the middle; else each axis runs from 0 to 1.
+    let u = points.length > 1 ? (p.x - lo[0]) / span[0] : 0.5, v = points.length > 1 ? (p.y - lo[1]) / span[1] : 0.5;
+    if (tall) [u, v] = [v, u];
+    out.set(p.id, [((u - view.cx) * view.zoom + 0.5) * (w - 2 * pad) + pad, ((v - view.cy) * view.zoom + 0.5) * (h - 2 * pad) + pad]);
+  }
+  return out;
+}
+
+/** Zoom by `factor` about a point of the box (px), between the whole map and six times. */
+export function zoomMap(view: MapView, factor: number, px: number, py: number, w: number, h: number, pad: number): MapView {
+  const zoom = Math.max(1, Math.min(6, view.zoom * factor));
+  if (zoom === 1) return WHOLE;
+  const ux = (px - pad) / (w - 2 * pad), uy = (py - pad) / (h - 2 * pad), k = 1 / view.zoom - 1 / zoom;
+  return { zoom, cx: view.cx + (ux - 0.5) * k, cy: view.cy + (uy - 0.5) * k };
+}
+
+export interface MapLabel { id: string; text: string; x: number; y: number; me: boolean }
+
+/** Which names the map writes, and where: the first of `want` first; a name that would cover one already written
+ * is left out, but a name with `me` always shows. A name stays inside the box. */
+export function placeLabels(want: { id: string; text: string; x: number; y: number; me: boolean }[], w: number): MapLabel[] {
+  const boxes: number[][] = [], out: MapLabel[] = [];
+  for (const l of want) {
+    const per = l.me ? 7.4 : 6.4, width = Math.min(120, l.text.length * per + 10), rows = Math.ceil((l.text.length * per) / 110);
+    const x = Math.max(width / 2 + 2, Math.min(w - width / 2 - 2, l.x));
+    const box = [x - width / 2, l.y, x + width / 2, l.y + 14 * rows];
+    if (!l.me && boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+    boxes.push(box);
+    out.push({ ...l, x });
+  }
+  return out;
+}
+
+/* ---------------- the search (trane-a98) ---------------- */
+
+/** Lower case, no accents: "Coltrane" finds "COLTRANE", "a la radio" finds "À La Radio". */
+export const fold = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const words = (s: string): string[] => fold(s).split(/[^a-z0-9]+/).filter(Boolean);
+
+/** A record the search found. `why` is empty when the title, the artist or the year matched. */
+export interface Found { id: string; rank: number; why: string }
+
+const TAG_WORD: Record<string, string> = { style: 'Style', era: 'Era', label: 'Label', place: 'Place', event: 'Event', term: 'Term', tune: 'Tune' };
+
+/** The records of Trane that match the words: by title, artist and year first, then by a player, then by a tag,
+ * then by a tune. Every word must begin a word of ONE thing: "elvin jo" finds Elvin Jones, "john jones" nobody.
+ * Inside a rank the records keep their order (the recording date). */
+export function searchRecords(q: string, records: V2RecordLine[], index: V2Search | null): Found[] {
+  const qs = words(q);
+  if (!qs.length) return [];
+  const has = (text: string): boolean => { const ws = words(text); return qs.every((t) => ws.some((x) => x.startsWith(t))); };
+  const byId = new Map((index?.records ?? []).map((r) => [r.id, r]));
+  const out: (Found & { at: number })[] = [];
+  records.forEach((r, at) => {
+    if (has(`${r.title} ${r.artist} ${r.year ?? ''}`)) { out.push({ id: r.id, rank: 0, why: '', at }); return; }
+    const ix = byId.get(r.id);
+    if (!ix) return;
+    const person = ix.people.find((p) => has(p.name));
+    if (person) { out.push({ id: r.id, rank: 1, why: person.role ? `${person.name}, ${person.role}` : person.name, at }); return; }
+    const hit = (tune: boolean) => ix.tags.find((t) => (t.type === 'tune') === tune && (has(t.name) || t.aliases.some(has)));
+    const tag = hit(false) ?? hit(true);
+    if (tag) out.push({ id: r.id, rank: tag.type === 'tune' ? 3 : 2, why: `${TAG_WORD[tag.type] ?? 'Tag'}: ${tag.name}`, at });
+  });
+  return out.sort((a, b) => a.rank - b.rank || a.at - b.at).map(({ id, rank, why }) => ({ id, rank, why }));
+}
+
+/* ---------------- a job line (trane-a98) ---------------- */
+
+export interface JobView {
+  /** `queued`: no worker took the request yet. */
+  state: 'queued' | 'running' | 'done' | 'failed' | 'stopped';
+  stages: { name: string; state: 'done' | 'now' | 'todo' }[];
+  /** "12:05", or "1:02:05" from one hour. */
+  time: string;
+  /** "0.37 of 3.00 USD". */
+  cost: string;
+  record: string | null;
+  error: string;
+}
+
+export const clock = (seconds: number): string => {
+  const s = Math.max(0, Math.round(seconds)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), two = (n: number) => String(n).padStart(2, '0');
+  return h ? `${h}:${two(m)}:${two(s % 60)}` : `${m}:${two(s % 60)}`;
+};
+
+/** What a job line shows. A job that waits (the card of the other machine is busy) runs on by itself: it reads as
+ * running. A job that stopped reached its cost limit. */
+export function jobView(r: IngestRequest): JobView {
+  const j = r.job;
+  if (!j) return { state: 'queued', stages: [], time: '', cost: '', record: null, error: '' };
+  const ended = j.status === 'done' || j.status === 'failed' || j.status === 'stopped';
+  const state = ended ? (j.status as 'done' | 'failed' | 'stopped') : j.status === 'queued' && !j.done.length && !j.stage ? 'queued' : 'running';
+  const names = j.stages?.length ? j.stages : [...j.done, ...(j.stage && !j.done.includes(j.stage) ? [j.stage] : [])];
+  return {
+    state,
+    stages: names.map((name) => ({ name, state: j.done.includes(name) ? 'done' : name === j.stage && !ended ? 'now' : 'todo' })),
+    time: clock(j.seconds),
+    cost: `${j.cost_usd.toFixed(2)} of ${j.limit_usd.toFixed(2)} USD`,
+    record: j.status === 'done' ? j.record : null,
+    error: j.status === 'failed' ? j.error || 'The job failed.' : j.status === 'stopped' ? j.error || 'The job reached its cost limit.' : '',
+  };
 }

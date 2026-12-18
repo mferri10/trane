@@ -7,7 +7,7 @@ import type { MarkKind, Marks } from './types';
 
 const EMPTY: Marks = { stop: {}, clip: {}, album: {}, record: {} };
 
-interface Me { auth: boolean; name: string | null; marks?: Marks }
+interface Me { auth: boolean; name: string | null; marks?: Marks; library?: boolean }
 
 @Injectable({ providedIn: 'root' })
 export class MarksService {
@@ -16,6 +16,8 @@ export class MarksService {
   readonly marks = computed<Marks>(() => ({ ...EMPTY, ...this.me()?.marks }));
   /** The logged-in name, or null when the login is off (the home service) or not known yet. */
   readonly loggedIn = computed(() => (this.me()?.auth ? this.me()!.name : null));
+  /** The user has a Jellyfin user: the library search and the ingest are theirs (trane-a98). Today only Marco. */
+  readonly library = computed(() => !!this.me()?.library);
   /** Whose marks these are; null when nobody can mark (no answer yet, or no user). */
   readonly user = computed(() => this.me()?.name ?? null);
 

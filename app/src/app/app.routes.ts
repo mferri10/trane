@@ -9,10 +9,11 @@ import { albumMatcher } from './views/album-pure';
 import { LandingComponent } from './v2/landing';
 import { recordMatcher } from './v2/pure';
 import { V2RecordComponent } from './v2/record';
-import { V2RecordsComponent } from './v2/records';
+import { V2HomeComponent } from './v2/home';
 
 // The routes of docs/ux-map.md. `#/` is the landing with the two doors (trane-a97): legacy and new. `#/stops` is the
-// legacy page (it was `#/` too until trane-a97; no legacy route moved); `#/v2` is the list of records of the new version
+// legacy page (it was `#/` too until trane-a97; no legacy route moved); `#/v2` is the home of the new version (the
+// search and the map, trane-a98)
 // and `#/v2/record/<id>[/<track>]` its record page, one route.
 // Legacy: `#/threads` the Threads tab; `#/albums`
 // the Albums tab (trane-a71); `#/about` the About tab (trane-a84);
@@ -21,7 +22,7 @@ import { V2RecordsComponent } from './v2/records';
 // `redirectTo` where the target needs no data, a small component where it needs the timeline.
 export const routes: Routes = [
   { path: '', component: LandingComponent, pathMatch: 'full' },
-  { path: 'v2', component: V2RecordsComponent, pathMatch: 'full' },
+  { path: 'v2', component: V2HomeComponent, pathMatch: 'full' },
   { matcher: recordMatcher, component: V2RecordComponent },
   { path: 'stops', component: PageComponent },
   { path: 'stops/:id', component: PageComponent },
