@@ -619,6 +619,17 @@ def featured(f: dict, claims: list) -> str | None:
 # ---------------- the pack ----------------
 
 
+def citable(found: list, catalogue: dict, log=print) -> list:
+    """The passages whose text the store can cite: a text of the index with no bibliographic record (no author, no
+    year) can stand in no foot, and the check refuses a text that cites it (trane-a96)."""
+    keep = [p for p in found if p["source"] in catalogue]
+    if len(keep) < len(found):
+        gone = sorted({p["source"] for p in found} - {p["source"] for p in keep})
+        log(f"  {len(found) - len(keep)} passages of {len(gone)} texts with no bibliographic record left out: {', '.join(gone[:8])}"
+            + (" …" if len(gone) > 8 else ""))
+    return keep
+
+
 def build(record: str, reader: str = READER, ledger: Path | None = None, effort: str = "low", found: list | None = None,
           conn=None, chat=None, log=print, read_file: Path | None = None, grouper: str | None = None) -> dict:
     """The pack of one record. `read_file` keeps the verified claims of the reading: a second build groups them again
@@ -627,6 +638,8 @@ def build(record: str, reader: str = READER, ledger: Path | None = None, effort:
     f = facts(conn, record)
     if found is None:
         found = passages(f, linked_sources(conn, record))
+    catalogue = store.catalogue()
+    found = citable(found, catalogue, log)
     log(f"{record}: {len(found)} passages, {sum(p['words'] for p in found):,} words, {len({p['source'] for p in found})} sources; reader {reader}")
     if read_file and read_file.exists():
         got = json.loads(read_file.read_text())
@@ -636,8 +649,7 @@ def build(record: str, reader: str = READER, ledger: Path | None = None, effort:
         if read_file:
             read_file.parent.mkdir(parents=True, exist_ok=True)
             read_file.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
-    claims, dropped, failed = got["claims"], got["dropped"], list(got["failed"])
-    catalogue = store.catalogue()
+    claims, dropped, failed = [c for c in got["claims"] if c["source"] in catalogue], got["dropped"], list(got["failed"])
     twin_of = {t: p["source"] for p in found for t in p["twins"]}
     groups, group_failed = group(claims, grouper or reader, ledger, record, effort=effort, chat=chat, log=log)
     failed += group_failed
@@ -905,6 +917,8 @@ def build_tag(tag: str, reader: str = READER, ledger: Path | None = None, effort
     f = tag_facts(conn, tag)
     if found is None:
         found = tag_passages(f)
+    catalogue = store.catalogue()
+    found = citable(found, catalogue, log)
     log(f"{tag}: {len(found)} passages, {sum(p['words'] for p in found):,} words, {len({p['source'] for p in found})} sources")
     if read_file and read_file.exists():
         got = json.loads(read_file.read_text())
@@ -916,7 +930,6 @@ def build_tag(tag: str, reader: str = READER, ledger: Path | None = None, effort
             read_file.parent.mkdir(parents=True, exist_ok=True)
             read_file.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
     claims, dropped, failed = got["claims"], got["dropped"], list(got["failed"])
-    catalogue = store.catalogue()
     groups, group_failed = group(claims, reader, ledger, tag, effort=effort, chat=chat, log=log, system=TAG_GROUP_SYSTEM)
     failed += group_failed
     merged = merge(claims, groups, catalogue, {})

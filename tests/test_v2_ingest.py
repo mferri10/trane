@@ -413,3 +413,12 @@ def test_the_notes_call_shows_the_outliers_only_with_a_map():
     plain = write.messages(pack, "notes", "one", sections=SECTIONS)
     assert "outlier" not in plain[1]["content"]
     assert "outlier" not in write.messages(pack, "notes", "one", outliers=outs)[1]["content"]
+
+
+def test_a_pack_reads_only_texts_the_store_can_cite():
+    from trane.v2 import pack as P
+
+    said = []
+    found = [{"source": "known-1990-a", "id": 1}, {"source": "unknown-1989-b", "id": 2}, {"source": "unknown-1989-b", "id": 3}]
+    assert P.citable(found, {"known-1990-a": {}}, said.append) == [{"source": "known-1990-a", "id": 1}]
+    assert said == ["  2 passages of 1 texts with no bibliographic record left out: unknown-1989-b"]
