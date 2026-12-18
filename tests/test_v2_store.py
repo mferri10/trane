@@ -374,6 +374,17 @@ def test_build_writes_the_contract(v2):
     # The server's own list: the audio file of every track of the store (trane-a97).
     assert v2_build.audio_files()["alpha/side-one"] == "Tester__1960__Alpha/01 side one.mp3"
     assert set(v2_build.record_ids()) >= {"alpha", "gamma"}
+    # The search file and the map (trane-a98).
+    found = {r["id"]: r for r in json.loads((out / "search.json").read_text())["records"]}
+    assert {"name": "Ann Tester", "role": "leader, tenor saxophone"} in found["alpha"]["people"]
+    assert any(t["type"] == "tune" and t["name"] == "Side One" for t in found["alpha"]["tags"])
+    assert all(t["type"] != "person" for r in found.values() for t in r["tags"])
+    chart = json.loads((out / "map.json").read_text())
+    assert {p["id"] for p in chart["points"]} == set(v2_build.record_ids()) and all(0 <= p["x"] <= 1 and 0 <= p["y"] <= 1 for p in chart["points"])
+    assert v2_build.folders()["Tester__1960__Alpha"] == "alpha"
+    # A second build starts from the places of the first: nothing moved in the store, so nothing moves on the map.
+    v2_build.build()
+    assert json.loads((out / "map.json").read_text())["points"] == chart["points"]
 
 
 def test_a_red_check_writes_nothing(v2):

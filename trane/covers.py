@@ -47,6 +47,22 @@ def media_type(data: bytes) -> str:
     return "image/png" if data.startswith(b"\x89PNG") else "image/jpeg"
 
 
+MAGIC = (b"\xff\xd8\xff", b"\x89PNG\r\n")
+
+
+def image(data: bytes | None) -> bytes | None:
+    """The picture without the bytes that a tagger left before it. The front picture of *Lawrence of Newark* came out
+    of its tags with one NUL byte before the JPEG: no reader took it, and the record had no cover (trane-a98).
+    A picture of another kind, or with no start in its first bytes, comes back as it is."""
+    if not data:
+        return None
+    for magic in MAGIC:
+        at = data.find(magic, 0, 64)
+        if at > 0:
+            return data[at:]
+    return data
+
+
 def embedded(path) -> bytes | None:
     """The front picture in an audio file's tags, if it has one."""
     try:
@@ -83,7 +99,7 @@ def local(folder) -> bytes | None:
     files = sorted(p for p in folder.rglob("*") if p.is_file())
     for p in files:
         if p.suffix.lower() in AUDIO_EXT:
-            data = embedded(p)
+            data = image(embedded(p))
             if data:
                 return data
     for p in files:
@@ -158,7 +174,7 @@ def cover(record: dict, folder) -> tuple[bytes, str] | None:
     """(image bytes, media type) for a record, or None. `folder` is its library folder or None."""
     hit = _cached(record["id"])
     if hit:
-        data = hit.read_bytes()
+        data = image(hit.read_bytes())   # a file cached before trane-a98 may start with stray bytes
         return data, media_type(data)
     data = local(folder) if folder and folder.is_dir() else None
     if data is None:

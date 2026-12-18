@@ -308,9 +308,14 @@ def _home(method, path, params=None, body=None):
 
 
 def library_search(request):
-    """Albums in Marco's Jellyfin library, through home. Only a user mapped to a Jellyfin user may search."""
+    """Albums in Marco's Jellyfin library, through home. Only a user mapped to a Jellyfin user may search.
+    The server joins the answer with its own bundle (trane-a98): an album that Trane holds names its record
+    (`record`), by its folder. Home names the request of an album whose job has not ended (`request`)."""
     _jellyfin_user(request)
-    return JSONResponse(_home("GET", "/search", {"q": request.query_params.get("q", "")}), headers={"Cache-Control": "no-store"})
+    res = _home("GET", "/search", {"q": request.query_params.get("q", "")}) or {}
+    held = v2_build.folders()
+    albums = [{**a, "record": held.get(a.get("folder") or "")} for a in res.get("albums") or []]
+    return JSONResponse({"albums": albums}, headers={"Cache-Control": "no-store"})
 
 
 JELLYFIN_ID = re.compile(r"^[0-9a-fA-F-]{1,64}$")
@@ -339,6 +344,46 @@ async def library_ingest(request):
 def library_ingest_status(request):
     _jellyfin_user(request)
     return JSONResponse(_home("GET", f"/ingest/{request.path_params['id']}"), headers={"Cache-Control": "no-store"})
+
+
+def library_ingests(request):
+    """The user's ingest requests that run, wait or ended in the last day, the newest first (trane-a98): the job
+    lines of the home screen come back from here after a reload."""
+    user, _ = _jellyfin_user(request)
+    return JSONResponse(_home("GET", "/ingest", {"user": user}), headers={"Cache-Control": "no-store"})
+
+
+# The progress of one ingest job, as server-sent events (trane-a98). The job runs at home; this server reads it
+# there every INGEST_POLL_S seconds and sends each change. A job that runs changes on every read (its time).
+INGEST_POLL_S = 5.0
+INGEST_ENDED = ("done", "failed", "stopped")
+
+
+async def library_ingest_events(request):
+    """`data:` the request with its job, on each change; `event: away` while home does not answer; `event: end`
+    after the job ended. The first read answers before the stream starts, so an unknown request is a plain 404."""
+    await run_in_threadpool(_jellyfin_user, request)
+    path = f"/ingest/{request.path_params['id']}"
+    first = await run_in_threadpool(_home, "GET", path)
+
+    async def events():
+        row, sent = first, None
+        while True:
+            if row is not None:
+                body = json.dumps(row, ensure_ascii=False)
+                yield f"data: {body}\n\n" if body != sent else ": keep-alive\n\n"
+                sent = body
+                if ((row.get("job") or {}).get("status")) in INGEST_ENDED:
+                    yield "event: end\ndata: {}\n\n"
+                    return
+            await asyncio.sleep(INGEST_POLL_S)
+            try:
+                row = await run_in_threadpool(homelink.call, "GET", path)
+            except homelink.HomeError as e:
+                row = None
+                yield f"event: away\ndata: {json.dumps({'error': str(e)})}\n\n"
+
+    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 # Ask runs live in memory: id -> {events, done, wake, at, task}. A run is one question and one answer.
@@ -497,6 +542,8 @@ app = Starlette(
         Route("/api/library/album/{id}", library_album),
         Route("/api/library/ingest", library_ingest, methods=["POST"]),
         Route("/api/library/ingest/{id:int}", library_ingest_status),
+        Route("/api/library/ingest/{id:int}/events", library_ingest_events),
+        Route("/api/library/ingests", library_ingests),
         Route("/api/ask", ask, methods=["POST"]),
         Route("/api/ask/{run}", ask_stream),
         Route("/audio/{album}/{track}", audio),

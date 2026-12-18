@@ -289,3 +289,92 @@ def test_the_library_routes_go_through_home(client, linked):
 def test_the_home_link_off_is_a_503(client):
     users.set_jellyfin_user("marco", "marco")
     assert client.get("/api/library/search", params={"q": "alpha"}).status_code == 503
+
+
+# ---- the search and the job line of the home screen (trane-a98) ------------------------------------------------
+
+def _request(linked, album=ALBUM_ID):
+    return linked.post("/trane-home/ingest", json={"album": album, "seed": "", "user": "marco"},
+                       headers={"Authorization": f"Bearer {TOKEN}"}).json()["id"]
+
+
+def test_the_search_names_the_record_that_trane_holds(client, linked, library):
+    from trane.v2 import build as v2_build
+
+    users.set_jellyfin_user("marco", "marco")
+    assert client.get("/api/library/search", params={"q": "alpha"}).json()["albums"][0]["record"] is None
+    v2_build.BUILD.mkdir(parents=True)
+    (v2_build.BUILD / v2_build.AUDIO).write_text(json.dumps({"tracks": {"alpha/side-one": "Tester__1960__Alpha/01 side one.mp3"}}))
+    album = client.get("/api/library/search", params={"q": "alpha"}).json()["albums"][0]
+    assert album["record"] == "alpha" and album["request"] is None
+
+
+def test_the_search_names_the_request_of_an_album_until_its_job_ends(client, linked):
+    from trane.v2.ingest import job as J
+    from trane.v2.ingest import runner
+
+    users.set_jellyfin_user("marco", "marco")
+    rid = _request(linked)
+    assert client.get("/api/library/search", params={"q": "alpha"}).json()["albums"][0]["request"] == rid
+    [jid] = runner.take_requests(echo=lambda *a, **k: None)
+    J.update(jid, stage="stems", status="running", started_at=J.now())
+    assert client.get("/api/library/search", params={"q": "alpha"}).json()["albums"][0]["request"] == rid
+    J.update(jid, stage="", status="done", finished_at=J.now())
+    assert client.get("/api/library/search", params={"q": "alpha"}).json()["albums"][0]["request"] is None
+
+
+def test_the_list_holds_the_open_requests_and_those_of_the_last_day(client, linked):
+    from trane.v2.ingest import job as J
+    from trane.v2.ingest import runner
+
+    users.set_jellyfin_user("marco", "marco")
+    assert client.get("/api/library/ingests").json() == {"requests": []}
+    first = _request(linked)
+    [jid] = runner.take_requests(echo=lambda *a, **k: None)
+    second = _request(linked)
+    got = client.get("/api/library/ingests").json()["requests"]
+    assert [r["id"] for r in got] == [second, first] and got[0]["job"] is None
+    assert got[1]["job"]["stages"][0] == "resolve" and "log" not in got[1]["job"]
+    J.update(jid, status="done", finished_at=J.now())
+    assert [r["id"] for r in client.get("/api/library/ingests").json()["requests"]] == [second, first]
+    J.update(jid, status="done", finished_at="2026-01-01T00:00:00Z")                 # long ago: it leaves the list
+    assert [r["id"] for r in client.get("/api/library/ingests").json()["requests"]] == [second]
+    # Another user's requests are not this user's.
+    assert home.requests("someone-else") == []
+
+
+def test_the_events_of_a_job_end_with_the_job(client, linked, monkeypatch):
+    from trane.v2.ingest import job as J
+    from trane.v2.ingest import runner
+
+    users.set_jellyfin_user("marco", "marco")
+    monkeypatch.setattr(server, "INGEST_POLL_S", 0.01)
+    rid = _request(linked)
+    [jid] = runner.take_requests(echo=lambda *a, **k: None)
+    J.update(jid, stage="write", status="running", started_at=J.now(), cost_usd=0.5)
+    real, calls = homelink.call, []
+
+    def call(method, path, params=None, body=None, timeout=20):
+        calls.append(path)
+        if len(calls) == 2:
+            raise homelink.HomeError("home is not reachable", 504)
+        if len(calls) == 3:
+            J.update(jid, stage="", status="done", finished_at=J.now(), record="alpha")
+        return real(method, path, params, body, timeout)
+
+    monkeypatch.setattr(homelink, "call", call)
+    with client.stream("GET", f"/api/library/ingest/{rid}/events") as res:
+        assert res.status_code == 200 and res.headers["content-type"].startswith("text/event-stream")
+        text = "".join(res.iter_text())
+    blocks = [b for b in text.split("\n\n") if b and not b.startswith(":")]
+    assert json.loads(blocks[0][6:])["job"]["stage"] == "write"
+    assert blocks[1].startswith("event: away")
+    assert json.loads(blocks[2][6:])["job"]["status"] == "done" and json.loads(blocks[2][6:])["job"]["record"] == "alpha"
+    assert blocks[3].startswith("event: end")
+    assert client.get("/api/library/ingest/999/events").status_code == 404
+
+
+def test_me_says_who_may_use_the_library(client):
+    assert client.get("/api/me").json()["library"] is False
+    users.set_jellyfin_user("marco", "marco")
+    assert client.get("/api/me").json()["library"] is True

@@ -20,6 +20,7 @@ Jellyfin in order (`deliver`) and keeps each as a log line; a play that fails fi
 """
 
 import contextlib
+import datetime
 import hmac
 import logging
 import os
@@ -131,8 +132,12 @@ async def health(request):
 
 
 def search(request):
+    """Albums of the library. An album with a request that has not ended names it (`request`), so the app shows
+    its job in place of the Ingest button (trane-a98)."""
     _authorized(request)
-    return JSONResponse({"albums": _jf(client().search, request.query_params.get("q", ""))})
+    albums = _jf(client().search, request.query_params.get("q", ""))
+    live = {r["album"]: r["id"] for r in reversed(requests(ended_s=0))}
+    return JSONResponse({"albums": [{**a, "request": live.get(a["id"])} for a in albums]})
 
 
 def album(request):
@@ -203,14 +208,52 @@ def _request_row(rid: int) -> dict | None:
 
 def _job(job_id) -> dict | None:
     """The ingest job of a request (trane-a96), read from the store of the new version: stage, stages done, time
-    and cost so far, the last lines of its log."""
+    and cost so far, the last lines of its log, and when it ended (`ended`, or null)."""
     from trane.v2.ingest import job as J
+    from trane.v2.ingest import stages
 
     try:
         j = J.get(int(job_id))
     except (ValueError, TypeError, sqlite3.Error):
         return None
-    return J.summary(j) if j else None
+    return {**J.summary(j), "stages": [name for name, _ in stages.STAGES], "ended": j["finished_at"] or None} if j else None
+
+
+ENDED = ("done", "failed", "stopped")
+KEEP_S = 24 * 3600
+
+
+def requests(user: str | None = None, ended_s: float = KEEP_S, limit: int = 20) -> list:
+    """The ingest requests that have not ended, and those that ended in the last `ended_s` seconds, the newest
+    first, each with its job and no log. A request ends with its job: done, failed or stopped."""
+    with _db() as conn:
+        rows = [dict(r) for r in conn.execute("SELECT * FROM ingest_requests ORDER BY id DESC LIMIT 200")]
+    out, now = [], datetime.datetime.now(datetime.timezone.utc)
+    for row in rows:
+        if user and row["user"] != user:
+            continue
+        job = _job(row["job"]) if row.get("job") else None
+        if job:
+            job.pop("log", None)
+            if job["status"] in ENDED:
+                try:
+                    ended = datetime.datetime.fromisoformat((job["ended"] or "").replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                if ended.tzinfo is None:
+                    ended = ended.replace(tzinfo=datetime.timezone.utc)
+                if (now - ended).total_seconds() > ended_s:
+                    continue
+        out.append({**row, "job": job})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def ingest_list(request):
+    """GET /ingest?user=: the requests of a user that run, wait or ended in the last day (trane-a98)."""
+    _authorized(request)
+    return JSONResponse({"requests": requests(request.query_params.get("user") or None)})
 
 
 def ingest_status(request):
@@ -347,6 +390,7 @@ app = Starlette(
         Route("/album/{id}", album),
         Route("/plays", plays, methods=["POST"]),
         Route("/ingest", ingest, methods=["POST"]),
+        Route("/ingest", ingest_list, methods=["GET"]),
         Route("/ingest/{id:int}", ingest_status),
     ])],
 )

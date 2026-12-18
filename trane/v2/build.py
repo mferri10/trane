@@ -16,6 +16,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -25,6 +26,7 @@ from pathlib import Path
 from trane import build as legacy_build
 from trane import content
 from trane.v2 import check as checker
+from trane.v2 import layout
 from trane.v2 import store
 from trane.v2.connect import core as connect
 from trane.v2.write import short_name
@@ -35,6 +37,15 @@ MANIFEST = "manifest.json"
 # `/content/v2/` refuses it. The cloud host has no store: this file tells its server where a track's audio is.
 AUDIO = "audio.json"
 PRIVATE = frozenset({AUDIO})
+# The map of the records (trane-a98): a place per record and one line per connection between two records.
+MAP = "map.json"
+# What the search box reads (trane-a98): per record its people and its tags. The title, the artist and the year are in
+# `records.json`.
+SEARCH = "search.json"
+SEARCH_TAGS = ("style", "era", "label", "place", "event", "term", "tune")
+# A role that puts no player on a record: the rule of the chips of the record's head (`STAFF` in `v2/pure.ts`).
+STAFF = re.compile(r"^(engineer|recording|liner notes|mastering|artwork|photography|design|art direction|graphic design|"
+                   r"transfer|remixer|mixer|illustration)\b")
 _LOCK = threading.Lock()
 
 
@@ -57,8 +68,9 @@ def tag_path(tag_id: str) -> str:
     return f"tag/{type_}/{slug}.json"
 
 
-def views(conn, cover_map: dict) -> dict:
-    """Every file of the bundle but the covers and the manifest: path → JSON-able body."""
+def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
+    """Every file of the bundle but the covers and the manifest: path → JSON-able body. `old_map` holds the places of
+    the map of the bundle before this one (`{id: [x, y]}`): the layout starts from them."""
     out: dict = {}
     sources = {s["id"]: s for s in _rows(conn, "SELECT * FROM sources")}
     tags = {t["id"]: t for t in _rows(conn, "SELECT * FROM tags")}
@@ -193,6 +205,7 @@ def views(conn, cover_map: dict) -> dict:
 
     # ---- connections per record
     per_conn: dict = {}
+    map_lines = []
     for c in conns:
         layers = store.loads(c["layers"]) or {}
         line = {"strength": c["strength"], "direction": c["direction"], "aligned": c["aligned"], "oppositional": c["oppositional"],
@@ -211,9 +224,13 @@ def views(conn, cover_map: dict) -> dict:
                 row["track"] = me
                 row["other_title"] = track_titles.get(other, "")   # the app lists it without the other record's file
             per_conn.setdefault(rid, {"records": [], "tracks": []})[key].append(row)
+        if c["grain"] == "record" and any(line["shows"].values()):
+            map_lines.append({"a": c["a"], "b": c["b"], "strength": round(c["strength"], 4), **line["shows"],
+                              "same_leader": line["same_leader"],
+                              "layers": {k: [round(v["aligned"], 3), round(v["oppositional"], 3)] for k, v in layers.items()}})
 
     # ---- records.json and one file per record
-    listing = []
+    listing, search = [], []
     for r in records:
         rid = r["id"]
         rtracks = by_record.get(rid, [])
@@ -258,14 +275,37 @@ def views(conn, cover_map: dict) -> dict:
             "connections": {"records": len(rconn["records"]), "tracks": len(rconn["tracks"])},
         }
         out[f"connections/{rid}.json"] = {"record": rid, **rconn}
+        search.append({
+            "id": rid,
+            # Who plays or produces, with the plain roles: "Elvin Jones", "drums".
+            "people": [{"name": p["name"], "role": ", ".join(x for x in p["roles"] if "(" not in x) or ", ".join(p["roles"])}
+                       for p in sorted(personnel.values(), key=lambda p: p["name"].lower())
+                       if not p["roles"] or any(not STAFF.match(x) for x in p["roles"])],
+            "tags": [{"type": tags[i]["type"], "name": tags[i]["name"], "aliases": store.loads(tags[i]["aliases"]) or []}
+                     for i in rtag_ids if tags[i]["type"] in SEARCH_TAGS and any(not g["dissent"] for g in rtags if g["tag"] == i)],
+        })
     out["records.json"] = {"records": listing}
+    out[SEARCH] = {"records": search}
+    places = layout.place(records, [(m["a"], m["b"], m["strength"]) for m in map_lines], old_map)
+    out[MAP] = {"points": [{"id": r["id"], "x": places[r["id"]][0], "y": places[r["id"]][1]} for r in records],
+                "lines": sorted(map_lines, key=lambda m: (-m["strength"], m["a"], m["b"]))}
     out[AUDIO] = {"tracks": {t["id"]: f"{titles[t['record']]['folder']}/{t['file']}"
                              for t in tracks if titles[t["record"]]["folder"] and t["file"]}}
     return out
 
 
-def build(out: Path | None = None, db: Path | None = None, check: bool = True) -> dict:
-    """Write the whole bundle. With `check`, a problem raises BuildError and writes nothing."""
+def old_places(out: Path | None = None) -> dict:
+    """The places of the map of the present bundle: `{record id: [x, y]}`, or empty."""
+    try:
+        points = json.loads(((out or BUILD) / MAP).read_text()).get("points") or []
+        return {p["id"]: [float(p["x"]), float(p["y"])] for p in points}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def build(out: Path | None = None, db: Path | None = None, check: bool = True, fresh: bool = False) -> dict:
+    """Write the whole bundle. With `check`, a problem raises BuildError and writes nothing. The map starts from
+    the places of the present bundle, so a new record moves it little; `fresh` lays it out from nothing."""
     out = out or BUILD
     path = db or store.DB
     with _LOCK:
@@ -281,7 +321,7 @@ def build(out: Path | None = None, db: Path | None = None, check: bool = True) -
             tmp = Path(tempfile.mkdtemp(prefix=".build-v2-", dir=out.parent))
             try:
                 cover_map, files = legacy_build.write_covers(tmp, out, records)
-                data = views(conn, cover_map)
+                data = views(conn, cover_map, None if fresh else old_places(out))
                 br = legacy_build.BR_DEPLOY if check else legacy_build.BR_LIVE
                 digest = hashlib.sha1()
                 for p in sorted(data):
@@ -347,6 +387,12 @@ def audio_files(out: Path | None = None) -> dict:
     return _read(AUDIO, out).get("tracks") or {}
 
 
+def folders(out: Path | None = None) -> dict:
+    """The folder of each record under the music root → the record id (trane-a98): how the library search knows
+    that Trane holds an album. Both sides have the folder; most records carry no Jellyfin id."""
+    return {rel.split("/", 1)[0]: tid.split("/", 1)[0] for tid, rel in audio_files(out).items() if "/" in rel}
+
+
 def record_ids(out: Path | None = None) -> list:
     """The ids of the records of the bundle."""
     return [r["id"] for r in _read("records.json", out).get("records") or []]
@@ -357,9 +403,10 @@ def main(argv=None) -> None:
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--db", type=Path, default=None)
     ap.add_argument("--no-check", action="store_true", help="skip trane.v2.check")
+    ap.add_argument("--fresh", action="store_true", help="lay the map out from nothing, not from the places of the present bundle")
     args = ap.parse_args(argv)
     try:
-        files = build(args.out, args.db, check=not args.no_check)
+        files = build(args.out, args.db, check=not args.no_check, fresh=args.fresh)
     except BuildError as e:
         print(e)
         print(f"{len(str(e).splitlines())} problem(s): nothing written", file=sys.stderr)

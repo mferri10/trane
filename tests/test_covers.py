@@ -169,3 +169,16 @@ def test_unknown_record_404(client):
 def test_placeholder_escapes():
     svg = covers.placeholder({"title": "<b>&", "artist": "A", "year": 1})
     assert "&lt;b&gt;&amp;" in svg
+
+
+def test_a_picture_with_a_stray_byte_before_it_is_still_a_cover(library, client):
+    """trane-a98: the tags of *Lawrence of Newark* gave the JPEG with one NUL byte before it."""
+    track = library / "music" / "Tester__1960__Alpha" / "01 side one.mp3"
+    tag_picture(track, b"\x00" + JPEG)
+    r = client.get("/api/cover/alpha")
+    assert r.content == JPEG and r.headers["content-type"] == "image/jpeg"
+    assert (covers.COVERS / "alpha.jpg").read_bytes() == JPEG
+    # A file cached before the fix is read without its stray byte.
+    (covers.COVERS / "alpha.jpg").write_bytes(b"\x00" + JPEG)
+    assert client.get("/api/cover/alpha").content == JPEG
+    assert covers.image(PNG) == PNG and covers.image(b"\x00\x00" + PNG) == PNG and covers.image(b"") is None

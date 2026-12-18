@@ -221,7 +221,7 @@ def cover_name(record_id: str, size: int, digest: str) -> str:
 def _encode(src: Path) -> dict[int, bytes] | None:
     """The WebP of a cached cover at every width, or None when the file is not an image Pillow reads."""
     try:
-        with Image.open(src) as im:
+        with Image.open(io.BytesIO(covers.image(src.read_bytes()))) as im:
             im.load()
             if im.mode not in ("RGB", "L"):
                 im = im.convert("RGB")

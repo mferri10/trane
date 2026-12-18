@@ -209,5 +209,7 @@ async def me(request):
     """Who is logged in, and the user's listened marks. `auth` is false when the login is off (the home service)."""
     user = listener(request)
     marks = await run_in_threadpool(lambda: v2_marks.view(users.marks(user))) if user else {k: {} for k in users.KINDS}
-    return JSONResponse({"auth": users.enabled(), "name": user, "marks": marks}, headers={"Cache-Control": "no-store"})
+    # `library`: the user has a Jellyfin user, so the library routes answer (search, ingest). Today only Marco.
+    library = bool(await run_in_threadpool(users.jellyfin_user, user))
+    return JSONResponse({"auth": users.enabled(), "name": user, "marks": marks, "library": library}, headers={"Cache-Control": "no-store"})
 
