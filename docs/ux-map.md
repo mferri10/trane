@@ -27,7 +27,7 @@ The page, the block (trane-a55), the rail and the Threads tab (trane-a57) are bu
 | Route | Name | Data | Player | Status |
 |---|---|---|---|---|
 | `#/` | The landing | — | Keeps playing | Built (trane-a97), below. Two doors: `#/stops` and `#/v2`. A link to `#/?p=<panes>` is older than the doors: it lands on `#/stops?p=<panes>`, the entry replaced |
-| `#/v2` | The records of the new version | `content/v2/records.json`, `GET /api/me` (the marks) | Keeps playing | Built (trane-a97), below. The search and the map of `trane-a98` replace it |
+| `#/v2?q=<text>&layer=<layer>&view=list` | The home of the new version: the search box, the map of the records, the job lines | `content/v2/records.json`, `content/v2/map.json`, `content/v2/search.json`, `GET /api/me` (the marks, and who may use the library); for that user `GET /api/library/search`, `GET /api/library/ingests`, `POST /api/library/ingest` and the events of each open job | Keeps playing | Built (trane-a98), below. `view=list` shows the plain list of trane-a97 in place of the map. `layer` is `social`, `historical`, `critical`, `sound` or `tune`. The text, the layer and the view are in the URL, the entry replaced |
 | `#/v2/record/<id>?p=<panes>` | The record page of the new version | `content/v2/record/<id>.json`, `content/v2/connections/<id>.json`, `content/v2/records.json`; per open track `GET /api/analysis/<record>/<track>` and `GET /api/evidence/<record>/<track>`; `GET /api/me` | A track's play button plays the whole track; a connection's A and B play clips | Built (trane-a97), below. The document title names the record. An unknown record says so |
 | `#/v2/record/<id>/<track>?p=<panes>` | A track on the record page | As above | As above | Built (trane-a97). The row of `<track>` is open and the page lands on it. Opening a row writes this URL, the entry replaced; folding it takes the track out. A track the record does not have drops from the URL |
 | `#/stops` | The page | `landing.json` (the manifesto's lead), `timeline.json` (the records, their order, the eras), one `stop/<id>.json` per stop, `library.json`, `GET /api/me` (the marks) | Keeps playing across every scroll, unfold and pane | Built (trane-a55; also at `#/` from trane-a58 until the landing of trane-a97). The brand in the head links to `#/`, the two doors. The head: the brand, the tab bar (Stops | Threads | Albums | About, trane-a57, trane-a71, trane-a84), the manifesto's lead, the progress line, then "Read the intro →" (`p=text:intro`) and "About Trane →" (`#/about`) on one line. The manifesto's four sections moved to the About tab (trane-a84) |
@@ -157,15 +157,32 @@ The steps' text lives in `content/about.md`, not in the code. `trane.check` hold
 
 ## The new version
 
-The new version sits beside legacy and changes none of it (plan `trane-p9`). Its content comes from a job, not from a session. Its screens read the v2 bundle (`docs/architecture.md`, The new version). Built so far (trane-a97): the landing, the list of records, the record page with its tags and connections. Not built: the search, the map and the ingest (`trane-a98`), the paths (`trane-a99`).
+The new version sits beside legacy and changes none of it (plan `trane-p9`). Its content comes from a job, not from a session. Its screens read the v2 bundle (`docs/architecture.md`, The new version). Built so far: the landing, the record page with its tags and connections (trane-a97); the home screen with the search, the map and the ingest (trane-a98). Not built: the paths (`trane-a99`).
 
 ### The landing
 
 `#/`: the brand and two doors, side by side (one over the other on a phone). "Legacy" opens `#/stops`. "New" opens `#/v2`. No other text. No legacy route moved (pre-brief q1 A): every old link opens the place it opened before, and only a bookmark of `#/` itself now shows the doors.
 
-### The records
+### The home screen
 
-`#/v2`: every record of the new version in recording order, one row each: the cover (64 px, 48 px on a phone), the title with a ✓ when the user marked the record, the artist and the year. A row opens the record page. The head of every new page: the brand (to the doors), "Records", "Log out".
+`#/v2` (trane-a98). Marco: "Essentially, we have a map of records. We search for a record, the record gets found. We enter into it." The head of every new page: the brand (to the doors), "Records" (to this screen), "Log out". The screen reads top to bottom.
+
+| Part | Content | Status |
+|---|---|---|
+| The search box | One box: "A record, an artist, a player, a tag". While it holds text and the focus, a list drops under it. Escape or a tap outside folds the list; the text stays. Enter opens the first record | Built (trane-a98) |
+| In Trane | The records that match, with no request: by title, artist and year first, then by a player, then by a tag, then by a tune. Every word must begin a word of one thing. A row has the cover, the title, the artist and the year, and says why it matched ("Elvin Jones, drums", "Style: Modal jazz"). A row opens the record. Five rows show; "Show all n" shows the rest. The matching points stay lit on the map | Built (trane-a98) |
+| In your Jellyfin library | Only for the user who has a Jellyfin user (today Marco). The albums of the library that Trane does not hold, from home. An album whose job runs says "Ingesting". When home is away: "The library at home is not reachable now. The records in Trane are above." | Built (trane-a98) |
+| Ingest | The button of an album opens one small form: "What brings this record in? A line you read, a thing you heard. You can leave it empty." (pre-brief q3 A), then "Start" and "Cancel", and one line on the time and the cost. Start sends the request and folds the list | Built (trane-a98) |
+| A job line | Under the box, one per request of the user that runs or ended in the last day: "Waiting", "Ingesting", "Ingested", "Failed" or "Stopped"; the title and the artist; the time and the cost so far with the limit; the stages, the done ones ticked. It comes back after a reload. A job that is done shows "Open the record →"; nothing moves by itself (pre-brief q4 A). A job that failed or stopped says why, with the last lines of its log behind one line. × takes an ended line away; the browser remembers | Built (trane-a98) |
+| The layer pills | All, Players, Time, Critics, Sound, Tunes: the words of the connection figure. A pill shows the best connections on that layer only. The points never move | Built (trane-a98) |
+| Map and List | A switch. "List" shows every record in recording order: the cover, the title with a ✓ when the user marked the record, the artist and the year (trane-a97) | Built (trane-a98) |
+| The map | A point is a record, drawn as its cover. Code places it when the bundle is built: two connected records sit near each other, and no axis means anything (pre-brief q2 A). A record with no connection sits at the rim. A line is one of the best three connections of a record; it wears the colour of "alike" or of "apart", and a connection that is both draws both. Two records of one leader that are only alike get one thin grey line. One line of legend names the four kinds | Built (trane-a98) |
+| A point | With a mouse: a pointer on a point shows its name, every connection it has and the names at their ends, and dims the rest; a click opens the record. With a finger: the first tap shows the same; a second tap, or a tap on the card, opens the record. With the keyboard: every point is a link. The card: the cover, the title, the artist and the year, "7 alike · 3 apart · 4 more by the leader", "Open the record →" | Built (trane-a98) |
+| Zoom | Two buttons, a pinch, or ctrl and the wheel; a drag moves a zoomed map; ◻ shows the whole map. Zoomed in, every point shows its name. The plain wheel scrolls the page | Built (trane-a98) |
+
+- On a phone the map is turned: its long side runs down. The card stands under the map, and a chosen point names only itself.
+- The map shows no listened marks and no "next" (11). The list keeps the ✓.
+- Another user sees the map and the search of Trane. That user never sees the Jellyfin rows, the Ingest button, a job line or a cost.
 
 ### The record page
 

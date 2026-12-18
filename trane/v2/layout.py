@@ -18,6 +18,7 @@ the same records and connections give the same map.
 """
 
 import hashlib
+import math
 
 import numpy as np
 
@@ -162,21 +163,24 @@ def _onto(x: np.ndarray, old: np.ndarray, known: list) -> np.ndarray:
 
 def _spread(x: np.ndarray, least: float) -> np.ndarray:
     """Push apart the points that sit on each other, in the order of the records."""
-    x = x.copy()
+    pts = [[float(a), float(b)] for a, b in x]            # plain floats: the loop is long for numpy scalars
     for _ in range(300):
         moved = False
-        for i in range(len(x)):
-            for j in range(i + 1, len(x)):
-                delta = x[j] - x[i]
-                dist = float(np.hypot(*delta))
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
+                dist = math.hypot(dx, dy)
                 if dist < least - 1e-9:
                     moved = True
-                    push = (delta / dist if dist > 1e-9 else np.array([0.6, 0.8])) * (least - dist) / 2
-                    x[i] -= push
-                    x[j] += push
+                    ux, uy = (dx / dist, dy / dist) if dist > 1e-9 else (0.6, 0.8)
+                    push = (least - dist) / 2
+                    pts[i][0] -= ux * push
+                    pts[i][1] -= uy * push
+                    pts[j][0] += ux * push
+                    pts[j][1] += uy * push
         if not moved:
             break
-    return x
+    return np.array(pts)
 
 
 def place(records: list, pairs: list, old: dict | None = None) -> dict:
