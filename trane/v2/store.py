@@ -35,6 +35,7 @@ TAG_RELATIONS = ("applies", "denies", "artist rejects", "mentions")
 LINK_HOW = ("select", "index", "wanted")   # a harvest link: a model said yes, the Ask index names the record, a book to fetch
 JOB_STATUS = ("queued", "running", "waiting", "done", "failed", "stopped")   # waiting: for the machine with the graphics card; stopped: the spend limit
 NOTE_REASONS = ("source", "form", "outlier")
+PATH_STATUS = ("shown", "dropped")       # dropped: a chain that the model refused, or whose text failed the check
 
 
 def _in(col: str, values: tuple) -> str:
@@ -346,6 +347,21 @@ MIGRATIONS = [
     CREATE INDEX jobs_status ON jobs(status);
     ALTER TABLE texts ADD COLUMN place TEXT;   -- a note: where it stands, in words ("the second chorus of the tenor")
     ALTER TABLE texts ADD COLUMN reason TEXT CHECK (reason IS NULL OR {_in('reason', NOTE_REASONS)});
+    """,
+    # 8: the paths (trane-a99). A path has a kind and a subject; they make its id. A step keeps the origins of its
+    # moment (a term step), the line that code made for it, its score and the day it entered.
+    f"""
+    ALTER TABLE paths ADD COLUMN kind TEXT NOT NULL DEFAULT '';       -- player, term, measure, tune
+    ALTER TABLE paths ADD COLUMN subject TEXT NOT NULL DEFAULT '';    -- person:<slug>, term:<slug>, measure:<name>, work:<mbid>
+    ALTER TABLE paths ADD COLUMN status TEXT NOT NULL DEFAULT 'shown' CHECK ({_in('status', PATH_STATUS)});
+    ALTER TABLE paths ADD COLUMN created_at TEXT;                     -- the day the path was made, YYYY-MM-DD
+    ALTER TABLE paths ADD COLUMN changed_at TEXT;                     -- the day its steps last changed
+    ALTER TABLE paths ADD COLUMN data TEXT NOT NULL DEFAULT '{{}}' CHECK (json_valid(data));   -- name, score, seen; a dropped chain: its tracks
+    ALTER TABLE path_steps ADD COLUMN ground TEXT NOT NULL DEFAULT '{{}}' CHECK (json_valid(ground));   -- a term step: tag, refs
+    ALTER TABLE path_steps ADD COLUMN why TEXT NOT NULL DEFAULT '';   -- what joins it with the step before, made by code
+    ALTER TABLE path_steps ADD COLUMN score REAL NOT NULL DEFAULT 0;
+    ALTER TABLE path_steps ADD COLUMN added_at TEXT;                  -- the day the track entered the path
+    CREATE INDEX texts_path ON texts(path);
     """,
 ]
 

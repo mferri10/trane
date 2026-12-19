@@ -244,9 +244,42 @@ def problems(db: Path | None = None) -> tuple[list, list]:
                 if why:
                     errs.append(f"text {t['id']} ({t['kind']}): source {ref}: {why}")
 
-        for s in conn.execute("SELECT step.path, step.position, step.factor FROM path_steps step WHERE factor IS NOT NULL"):
-            if s["factor"] not in factors:
-                errs.append(f"path {s['path']} step {s['position']}: no factor {s['factor']}")
+        # A path (trane-a99): a title, a kind, steps in order, one track per record, a clip on every step, and from the
+        # second step on a reason: a factor that joins the step with the one before, or a term with its origins.
+        tag_ids = {r[0] for r in conn.execute("SELECT id FROM tags")}
+        for p in conn.execute("SELECT id, title, kind, subject FROM paths WHERE status = 'shown'").fetchall():
+            steps = conn.execute("SELECT * FROM path_steps WHERE path = ? ORDER BY position", (p["id"],)).fetchall()
+            if not p["title"] or not p["kind"] or not p["subject"]:
+                errs.append(f"path {p['id']}: no title, kind or subject")
+            if [s["position"] for s in steps] != list(range(1, len(steps) + 1)) or len(steps) < 2:
+                errs.append(f"path {p['id']}: its steps are not numbered from 1 on, or it has fewer than two")
+            if len({s["track"].split("/")[0] for s in steps}) != len(steps):
+                errs.append(f"path {p['id']}: two steps on one record")
+            for before, s in zip([None] + steps[:-1], steps):
+                where = f"path {p['id']} step {s['position']}"
+                if s["track"] not in refs.tracks:
+                    errs.append(f"{where}: no track {s['track']}")
+                if s["start"] is None or s["end"] is None or not s["end"] > s["start"] >= 0:
+                    errs.append(f"{where}: the clip is not a span")
+                ground = _json(s["ground"], None) or {}
+                for ref in ground.get("refs") or []:
+                    why = refs.problem(ref)
+                    if why:
+                        errs.append(f"{where}: {ref}: {why}")
+                if ground and ground.get("tag") not in tag_ids:
+                    errs.append(f"{where}: no tag {ground.get('tag')}")
+                if s["factor"] is not None:
+                    f = factors.get(s["factor"])
+                    if f is None:
+                        errs.append(f"{where}: no factor {s['factor']}")
+                    elif before is None or {f["a"], f["b"]} != {before["track"], s["track"]}:
+                        errs.append(f"{where}: factor {s['factor']} does not join it with the step before")
+                elif before is not None and not (ground.get("tag") and ground.get("refs")):
+                    errs.append(f"{where}: no factor and no term joins it with the step before")
+            if not conn.execute("SELECT 1 FROM texts WHERE kind = 'path' AND path = ? AND track IS NULL", (p["id"],)).fetchone():
+                errs.append(f"path {p['id']}: no intro")
+        for s in conn.execute("SELECT step.path, step.position FROM path_steps step WHERE step.path NOT IN (SELECT id FROM paths WHERE status = 'shown')"):
+            errs.append(f"path {s['path']} step {s['position']}: a step of a path that is not shown")
 
         for q in conn.execute("SELECT id FROM quotes WHERE found = 0"):
             if q["id"] not in refs.used_quotes:

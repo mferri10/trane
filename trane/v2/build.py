@@ -42,6 +42,8 @@ MAP = "map.json"
 # What the search box reads (trane-a98): per record its people and its tags. The title, the artist and the year are in
 # `records.json`.
 SEARCH = "search.json"
+# The paths (trane-a99): the list. One file per path stands beside it: `path/<id>.json`.
+PATHS = "paths.json"
 SEARCH_TAGS = ("style", "era", "label", "place", "event", "term", "tune")
 # A role that puts no player on a record: the rule of the chips of the record's head (`STAFF` in `v2/pure.ts`).
 STAFF = re.compile(r"^(engineer|recording|liner notes|mastering|artwork|photography|design|art direction|graphic design|"
@@ -286,6 +288,40 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
         })
     out["records.json"] = {"records": listing}
     out[SEARCH] = {"records": search}
+
+    # ---- the paths (trane-a99): the list, and one file per path
+    steps_of: dict = {}
+    for s in _rows(conn, "SELECT * FROM path_steps ORDER BY path, position"):
+        steps_of.setdefault(s["path"], []).append(s)
+    path_list = []
+    for p in _rows(conn, "SELECT * FROM paths WHERE status = 'shown' ORDER BY id"):
+        mine = [t for t in texts if t["kind"] == "path" and t["path"] == p["id"]]
+        intro = next((t for t in mine if not t["track"]), None)
+        line = {t["track"]: t["body"] for t in mine if t["track"]}
+        data = store.loads(p["data"]) or {}
+        grew = bool(p["changed_at"]) and p["changed_at"] != p["created_at"]
+        steps = []
+        for st in steps_of.get(p["id"], []):
+            r = titles[st["track"].split("/")[0]]
+            steps.append({"track": st["track"], "slug": st["track"].split("/", 1)[1], "title": track_titles.get(st["track"], ""),
+                          "record": r["id"], "record_title": r["title"], "artist": r["artist"], "year": r["year"],
+                          "start": st["start"], "end": st["end"], "line": line.get(st["track"], ""),
+                          "why": st["why"] or (store.loads(st["ground"]) or {}).get("words", ""),
+                          "factor": st["factor"], "tag": (store.loads(st["ground"]) or {}).get("tag"),
+                          "added": st["added_at"], "new": grew and st["added_at"] == p["changed_at"]})
+        head = {"id": p["id"], "title": p["title"], "kind": p["kind"], "subject": p["subject"],
+                "tag": p["subject"] if p["subject"] in tags else None, "name": data.get("name") or "",
+                "created": p["created_at"], "changed": p["changed_at"], "grew": grew}
+        out[f"path/{p['id']}.json"] = {"path": head, "steps": steps,
+                                       "intro": {"body": intro["body"], "sources": foot(store.loads(intro["sources"]))} if intro else None}
+        years = [x["year"] for x in steps if x["year"]]
+        path_list.append(head | {"steps": len(steps), "records": [x["record"] for x in steps],
+                                 "from": min(years) if years else None, "to": max(years) if years else None,
+                                 "intro": intro["body"] if intro else ""})
+    # The path that changed last stands first; then by title.
+    path_list.sort(key=lambda x: x["title"].lower())
+    path_list.sort(key=lambda x: x["changed"] or "", reverse=True)
+    out[PATHS] = {"paths": path_list}
     places = layout.place(records, [(m["a"], m["b"], m["strength"]) for m in map_lines], old_map)
     out[MAP] = {"points": [{"id": r["id"], "x": places[r["id"]][0], "y": places[r["id"]][1]} for r in records],
                 "lines": sorted(map_lines, key=lambda m: (-m["strength"], m["a"], m["b"]))}

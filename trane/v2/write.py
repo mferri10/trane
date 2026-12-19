@@ -9,6 +9,8 @@ reported as failed. The rules of the texts are in `docs/writing-guide.md`.
     notes      per track, where a source speaks about a passage or the form turns: MAX_NOTES at most, MAX_FORM of
                them from the form alone, LIMITS["note"] words each
     panel      the text of a tag, from the pack of the tag (`trane.v2.pack.build_tag`), LIMITS["panel"] words at most
+    path       the title, the intro and one line per step of a path, from the pack of the path (`trane.v2.paths.pack`);
+               `pick_paths` first asks which candidate paths to keep (trane-a99)
 
 The model is a setting. The default is WRITER. A bulk run sends the same calls through OpenRouter's batch
 endpoint at half the price (`batch_submit`, `batch_get`): the answer comes within 24 hours.
@@ -614,6 +616,174 @@ def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledge
         "featured": done.get(("featured", pack.get("featured"))),
         "notes": {j[1]: done[j] for j in jobs if j[0] == "notes"},
     }
+
+
+# ---------------- the paths (trane-a99) ----------------
+
+PATH_LIMITS = {"title": 8, "intro": 80, "line": 30}
+PATH_RULES = RULES.replace(
+    "You get the source pack of one record: the facts of its discography, and claims taken from the stored literature. "
+    "Each claim has a weight: the number of independent sources that state it. Under a claim stand the words of its \\\nsources.".replace("\\\n", ""),
+    "You get one path: a chain of clips, about 30 seconds each, from tracks of different records. Code found the chain "
+    "and fixed its order. For each step you get the track, its record, its players, and the reason that code has for "
+    "the step; where the stored literature speaks about a step, the words of the critic stand under it as a claim.")
+assert PATH_RULES != RULES
+_WEIGHT = RULES[RULES.index("What matters is what independent sources repeat."):RULES.index("How to write:")]
+PATH_RULES = PATH_RULES.replace(
+    _WEIGHT,
+    "What matters is what the listener can hear stay or change from one clip to the next. You may say in your own words "
+    "what ties the clips together; every fact still comes from what you are given. Never mention code, a measurement, a "
+    "curve, a score, a ranking or the library: say what is heard.\n\n")
+PATH_RULES = PATH_RULES.replace("Start with the heaviest claim about what the record is or does, not with a date or a place.",
+                                "Start with what the listener follows from clip to clip, not with a date or a place.")
+assert _WEIGHT not in PATH_RULES and "Start with the heaviest claim" not in PATH_RULES
+
+PATH_KINDS = {
+    "player": "one player on records of several leaders, in the order of the recording dates. The reason of a step says "
+              "what differs or agrees between the two tracks.",
+    "term": "one term of the glossary at one moment of each track, in the order of the recording dates. Each moment comes "
+            "from a critic's passage about that passage, or from the audio.",
+    "measure": "one property of the sound that rises or falls from clip to clip. Two neighbours also have common ground.",
+    "tune": "one tune across the years, in the order of the recording dates.",
+}
+
+KINDS["path"] = """Write the texts of this path.
+
+{title_task}- "intro": {intro} words at most. It tells the listener what to follow through the clips, and why these tracks \
+stand in one line. It does not list the tracks.
+- "lines": one line per step, in the order of the steps, {line} words at most each: {n} lines. A line says what to listen \
+for in that clip; from the second step on, against the clip before. No line repeats another.
+
+Name a player for an instrument only when the step lists exactly one player of that instrument. At most {lifts} verbatim \
+quote in all, and only in the intro.
+
+Reply with one JSON object: {{{title_key}"intro": "…", "lines": ["…", "…"], "used": ["c2"]}}. `used` lists the ids of the \
+claims the texts draw on."""
+MAX_LIFTS["path"] = 1
+
+KINDS["pick"] = """Below stand {n} candidate paths that code found. Keep the ones that are worth a listener's time: {most} \
+at most.
+
+Keep a path when its clips, heard in order, let a listener follow one thing and hear it change or hold. Refuse a path \
+whose steps all say the same thing with nothing to hear between them, a path that only lists records, and of two paths \
+that tell the same story the weaker one. You judge the chains as they stand: you cannot add, remove or move a step.
+
+Reply with one JSON object: {{"keep": ["<id>", "<id>"], "refuse": {{"<id>": "why, in a few words"}}}}."""
+
+
+def path_view(pack: dict, full: bool = True) -> str:
+    """One path as the writer sees it. `full` adds the players, the clips and the words of the critics."""
+    f = pack["facts"]
+    lines = [f"Path [{pack['path']}]: {f['title']}", f"Kind: {PATH_KINDS.get(f['kind'], f['kind'])}", "Steps, in order:"]
+    by_step = {}
+    for c in pack["claims"]:
+        by_step.setdefault(c["step"], []).append(c)
+    for st in f["steps"]:
+        lines.append(f"{st['n']}. “{st['title']}”, from {st['record']} ({st['artist']}, {st['year'] or 'n.d.'})"
+                     + (f". Clip {clock(st['clip'][0])} to {clock(st['clip'][1])}." if full else ""))
+        if full and st["players"]:
+            lines.append("   Players: " + "; ".join(p["name"] + (f" ({', '.join(p['roles'])})" if p["roles"] else "") for p in st["players"]))
+        for c in by_step.get(st["n"], []):
+            if c["text"]:
+                lines.append(f"   {c['id'] if full else '-'} {'The reason of this step' if st['n'] > 1 else 'About this clip'} (made by code): {c['text']}")
+            for q in c["support"] if full else []:
+                src = pack["sources"][q["source"]]
+                lines.append(f"      {c['id']} LIFT {src['author'] or short_name(q['source'], src)}, {src['year'] or 'n.d.'}: “{q['quote']}”")
+    return "\n".join(lines)
+
+
+def path_corpus(pack: dict, extra: list | None = None) -> textcheck.Corpus:
+    """What a path text may name: the pack, the records, artists and years of its steps, the times of its clips, and
+    a count up to the number of its steps."""
+    f = pack["facts"]
+    more = list(f.get("words") or []) + [str(n) for n in range(2, len(f["steps"]) + 1)]
+    for st in f["steps"]:
+        more += [st["record"], st["artist"], str(st["year"] or ""), st["recorded_on"], clock(st["clip"][0]), clock(st["clip"][1])]
+    return textcheck.pack_corpus(pack, extra=more + list(extra or []))
+
+
+def pick_paths(packs: list, *, most: int, writer: str = WRITER, effort: str = "low", ledger: Path | None = None, chat=None,
+               mark: dict | None = None) -> list:
+    """The ids of the candidate paths that the model keeps: one call. An id that is no candidate is dropped, and so is
+    every id past `most`."""
+    if not packs:
+        return []
+    seen = "\n\n".join(path_view(p, full=False) for p in packs)
+    msgs = [{"role": "system", "content": PATH_RULES}, {"role": "user", "content": seen + "\n\n" + KINDS["pick"].format(n=len(packs), most=most)}]
+    reply = ledger_mod.call(writer, msgs, ledger=ledger, what="pick", record="paths", effort=effort, timeout=TIMEOUT, chat=chat, **(mark or {}))
+    ids = {p["path"] for p in packs}
+    keep = [i for i in dict.fromkeys(reply.get("keep") or []) if i in ids]
+    return keep[:most]
+
+
+def _path_checked(pack: dict, corpus, reply: dict, title: str | None, limits: dict) -> tuple:
+    """(texts, problems) of one reply. Every text passes the text check; the lines are as many as the steps."""
+    n = len(pack["facts"]["steps"])
+    problems = []
+
+    def one(name: str, text: str, limit: int) -> dict:
+        res = textcheck.check(text, pack, limit, corpus)
+        for p in res["problems"]:
+            problems.append(p | {"what": f"{name}: {p['what']}"})
+        return res
+
+    out = {"title": title or str(reply.get("title") or "").strip(), "intro": str(reply.get("intro") or "").strip(),
+           "lines": [str(x or "").strip() for x in (reply.get("lines") if isinstance(reply.get("lines"), list) else [])]}
+    if title is None:
+        res = one("title", out["title"], limits["title"])
+        if res["lifts"] or "“" in out["title"] and len(textcheck.quoted(out["title"])) > 1:
+            problems.append({"kind": "quote", "what": "title: no verbatim quote in a title", "where": ""})
+        if out["title"].endswith("."):
+            out["title"] = out["title"].rstrip(".")
+    intro = one("intro", out["intro"], limits["intro"])
+    if len(intro["lifts"]) > MAX_LIFTS["path"]:
+        problems.append({"kind": "quote", "what": f"intro: {len(intro['lifts'])} verbatim quotes; the most is {MAX_LIFTS['path']}", "where": ""})
+    lifts = list(intro["lifts"])
+    if len(out["lines"]) != n:
+        problems.append({"kind": "limit", "what": f"{len(out['lines'])} lines; the path has {n} steps and needs {n} lines", "where": ""})
+    for i, line in enumerate(out["lines"], 1):
+        res = one(f"line {i}", line, limits["line"])
+        if res["lifts"]:
+            problems.append({"kind": "quote", "what": f"line {i}: a verbatim quote stands only in the intro", "where": ""})
+    ids = {c["id"]: c for c in pack["claims"]}
+    used = [u for u in reply.get("used") or [] if u in ids]
+    refs = [s["source"] for u in used for s in ids[u]["support"]] + [x["source"] for x in lifts]
+    out["sources"] = [f"source:{sid}" for sid in dict.fromkeys(refs)]
+    out["used"] = used
+    return out, problems
+
+
+def write_path(pack: dict, *, title: str | None = None, writer: str = WRITER, effort: str = "low", ledger: Path | None = None,
+               chat=None, mark: dict | None = None, limits: dict | None = None) -> dict:
+    """The texts of one path from its pack (`trane.v2.paths.pack`): the title, the intro and one line per step.
+    One call, the check, one more call on a miss. `title` keeps the title of a path that grows: the call then writes
+    the intro and the lines only. The writer names no track and adds none: the lines belong to the steps by their order."""
+    limits = limits or PATH_LIMITS
+    corpus = path_corpus(pack, extra=[title] if title else None)
+    n = len(pack["facts"]["steps"])
+    title_task = (f'The path has its title already: “{title}”. Do not write a title.\n' if title else
+                  f'- "title": {limits["title"]} words at most, in sentence case: a capital only on the first word and on names. '
+                  "It names what the path follows. No colon, no full stop.\n")
+    task = KINDS["path"].format(title_task=title_task, title_key="" if title else '"title": "…", ', intro=limits["intro"],
+                                line=limits["line"], n=n, lifts=MAX_LIFTS["path"])
+    msgs = [{"role": "system", "content": PATH_RULES}, {"role": "user", "content": path_view(pack) + "\n\n" + task}]
+    attempts, texts, problems = [], {}, []
+    for attempt in (1, 2):
+        reply = ledger_mod.call(writer, msgs, ledger=ledger, what="path", record=pack["path"], effort=effort, timeout=TIMEOUT,
+                                chat=chat, attempt=attempt, **(mark or {}))
+        texts, problems = _path_checked(pack, corpus, reply, title, limits)
+        attempts.append({"attempt": attempt, "problems": problems, "reply": reply})
+        if not problems:
+            break
+        msgs = msgs + [
+            {"role": "assistant", "content": json.dumps(reply, ensure_ascii=False)},
+            {"role": "user", "content": "Code rejected these texts. Each line names one miss:\n" + textcheck.tell(problems) +
+             "\n\nWrite them again in the same JSON shape. A name or a number that you were not given must go: remove the "
+             "sentence or say it with what you were given. Words in “ ” marks must be a track title or an exact copy from "
+             "a quote marked LIFT. Keep what was right."},
+        ]
+    return texts | {"path": pack["path"], "ok": not problems, "attempts": len(attempts), "problems": problems,
+                    "first_problems": attempts[0]["problems"], "written_by": f"{writer}@{VERSION}"}
 
 
 # ---------------- the batch form ----------------
