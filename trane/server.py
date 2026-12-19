@@ -201,9 +201,10 @@ def owned(request):
 
 
 def mark(request):
-    """POST sets the user's listened mark on a stop, a thread clip, an album or a record of the new version; DELETE
-    takes it off (trane-a76). A record that legacy holds as an album shares the mark of that album (trane-a97,
-    `trane/v2/marks.py`). Returns the user's marks. 404 for an unknown kind or id, 403 with no user."""
+    """POST sets the user's listened mark on a stop, a thread clip, an album, a record of the new version or a clip of
+    a path; DELETE takes it off (trane-a76). A record that legacy holds as an album shares the mark of that album
+    (trane-a97, `trane/v2/marks.py`). A path clip is `<path>/<track>` (trane-a99, `build.path_marks`). Returns the
+    user's marks. 404 for an unknown kind or id, 403 with no user."""
     user = login.listener(request)
     if user is None:
         raise HTTPException(403)
@@ -213,6 +214,9 @@ def mark(request):
         if kept is None:
             raise HTTPException(404)
         kind, id_ = kept
+    elif kind == "path":
+        if id_ not in v2_build.path_marks():
+            raise HTTPException(404)
     elif id_ not in mark_ids().get(kind, ()):
         raise HTTPException(404)
     if request.method == "DELETE":

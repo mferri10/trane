@@ -625,8 +625,8 @@ PATH_RULES = RULES.replace(
     "You get the source pack of one record: the facts of its discography, and claims taken from the stored literature. "
     "Each claim has a weight: the number of independent sources that state it. Under a claim stand the words of its \\\nsources.".replace("\\\n", ""),
     "You get one path: a chain of clips, about 30 seconds each, from tracks of different records. Code found the chain "
-    "and fixed its order. For each step you get the track, its record, its players, and the reason that code has for "
-    "the step; where the stored literature speaks about a step, the words of the critic stand under it as a claim.")
+    "and fixed its order. For each step you get the track, its record, its players, what the clip shows, and what joins "
+    "it with the step before; where the stored literature speaks about a step, the words of the critic stand under it.")
 assert PATH_RULES != RULES
 _WEIGHT = RULES[RULES.index("What matters is what independent sources repeat."):RULES.index("How to write:")]
 PATH_RULES = PATH_RULES.replace(
@@ -685,7 +685,8 @@ def path_view(pack: dict, full: bool = True) -> str:
             lines.append("   Players: " + "; ".join(p["name"] + (f" ({', '.join(p['roles'])})" if p["roles"] else "") for p in st["players"]))
         for c in by_step.get(st["n"], []):
             if c["text"]:
-                lines.append(f"   {c['id'] if full else '-'} {'The reason of this step' if st['n'] > 1 else 'About this clip'} (made by code): {c['text']}")
+                lines.append(f"   {c['id'] if full else '-'} {'What joins it with the step before' if c.get('role') == 'link' else 'What this clip shows'}"
+                             f" (made by code): {c['text']}")
             for q in c["support"] if full else []:
                 src = pack["sources"][q["source"]]
                 lines.append(f"      {c['id']} LIFT {src['author'] or short_name(q['source'], src)}, {src['year'] or 'n.d.'}: “{q['quote']}”")

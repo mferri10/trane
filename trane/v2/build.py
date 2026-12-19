@@ -315,7 +315,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
         out[f"path/{p['id']}.json"] = {"path": head, "steps": steps,
                                        "intro": {"body": intro["body"], "sources": foot(store.loads(intro["sources"]))} if intro else None}
         years = [x["year"] for x in steps if x["year"]]
-        path_list.append(head | {"steps": len(steps), "records": [x["record"] for x in steps],
+        path_list.append(head | {"steps": len(steps), "records": [x["record"] for x in steps], "tracks": [x["track"] for x in steps],
                                  "from": min(years) if years else None, "to": max(years) if years else None,
                                  "intro": intro["body"] if intro else ""})
     # The path that changed last stands first; then by title.
@@ -432,6 +432,12 @@ def folders(out: Path | None = None) -> dict:
 def record_ids(out: Path | None = None) -> list:
     """The ids of the records of the bundle."""
     return [r["id"] for r in _read("records.json", out).get("records") or []]
+
+
+def path_marks(out: Path | None = None) -> set:
+    """The ids a listened mark of the kind `path` may have: `<path>/<track>`, one per clip of a path of the bundle.
+    The id names no place in the path, so a mark stays on its clip when the path changes around it (trane-a99)."""
+    return {f"{p['id']}/{t}" for p in _read(PATHS, out).get("paths") or [] for t in p.get("tracks") or []}
 
 
 def main(argv=None) -> None:

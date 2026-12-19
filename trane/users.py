@@ -275,7 +275,7 @@ def logout(token: str | None) -> None:
 # so the home service (login off) can keep marks for a name that has no row in `users`.
 
 # `record` is a record that only the new version holds (trane-a97, `trane/v2/marks.py`).
-KINDS = ("stop", "clip", "album", "record")
+KINDS = ("stop", "clip", "album", "record", "path")   # path: one clip of a path of the new version (trane-a99)
 
 
 def marks(user: str) -> dict:

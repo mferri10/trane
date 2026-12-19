@@ -70,6 +70,7 @@ LIMITS = {"title": 8, "intro": 80, "line": 30}   # words
 # What a link is worth, from 0 to 1.
 W = {"own": 0.5, "ground": 0.3, "clip": 0.2,         # a connection: its factor, its common ground, a clip of its own
      "about": 1.5, "unlike": 1.2,                    # player: a factor about the player's instrument; an oppositional one
+     "lead": 0.3,                                    # player: a track where the player's instrument leads for a stretch
      "term": 0.3, "term_connected": 0.3,             # term: the shared term; the two tracks are also a connection
      "quote": 0.6, "measured": 0.4,                  # term: a moment from a critic's passage; from a measured window
      "measure": 0.4, "measure_ground": 0.4, "measure_own": 0.2}   # measure: a step up; ground; a factor of that measure
@@ -220,9 +221,30 @@ def _long(clip: dict | None) -> bool:
     return bool(clip) and clip["end"] - clip["start"] >= MIN_CLIP
 
 
+def _lead(w: World, track: str, tag: str) -> tuple:
+    """(instrument, clip) where the instrument of one player leads on a track; (None, None) when the section map names
+    no such stretch, or when a second player of that instrument is on the track."""
+    persons = w.who.get(w.rec(track), {})
+    on = lambda p: not (p["tracks"] and not p["whole"] and track not in p["tracks"])   # noqa: E731
+    mine = list(dict.fromkeys(social._show(r) for r in persons[tag]["roles"] if r))
+    others = {social._show(r) for other, p in persons.items() if other != tag and p["cls"] and on(p) for r in p["roles"] if r}
+    for inst in mine:
+        names = [inst] + [x for x in ("double bass", "bass") if inst in ("double bass", "bass") and x != inst]
+        if any(n in others for n in names):
+            continue
+        for n in names:
+            cl = w.measure_clip(track, f"lead_share.{n}", True)
+            if _long(cl):
+                return inst, cl
+    return None, None
+
+
 def player_spaces(w: World) -> list:
     """One player on records of several leaders, by date. A step is a connection with a factor that has clips; a factor
-    about the player's instrument counts more, and so does an oppositional one: the settings must be unlike."""
+    about the player's instrument counts more, and so does an oppositional one: the settings must be unlike.
+
+    The clip of a step is where the player is heard: the stretch of the section map where the player's instrument
+    leads, when the player is the only one on that instrument on the track. Otherwise it is the clip of the factor."""
     on = collections.defaultdict(dict)   # person -> {track: roles}
     for rid, persons in w.who.items():
         for tag, p in persons.items():
@@ -257,7 +279,13 @@ def player_spaces(w: World) -> list:
             _, f, cl = best
             return Link(round(W["own"] * f["strength"] + W["ground"] * w.ground(c) + W["clip"], 4), f["line"], f["id"], cl)
 
-        out.append(Space("player", tag, w.lib.tags[tag]["name"], {t: {"score": 0.0} for t in tracks}, w.date, link,
+        name = w.lib.tags[tag]["name"]
+        nodes = {}
+        for t in tracks:
+            inst, cl = _lead(w, t, tag)
+            nodes[t] = ({"score": W["lead"], "clip": cl, "ground": {"lead": inst, "words": f"the {inst} {'lead' if inst.endswith('s') else 'leads'} in this clip: {name} is the only player of the {inst} on the track"}}
+                        if cl else {"score": 0.0})
+        out.append(Space("player", tag, name, nodes, w.date, link,
                          data={"roles": sorted({social._show(r) for rs in tracks.values() for r in rs if r})}))
     return out
 
@@ -335,7 +363,7 @@ def measure_spaces(w: World) -> list:
         def said(t, have=have, show=show):
             return show[0].format(have[t]) if show else ""
 
-        def link(u, v, name=name, have=have, gap=gap, show=show, said=said, m=m):  # noqa: PLR0913
+        def link(u, v, name=name, have=have, gap=gap, show=show, said=said, m=m):
             c = w.conn(u, v)
             if not c or have[v] - have[u] < gap:
                 return None
@@ -599,7 +627,8 @@ def _people(w: World, track: str, most: int = 7) -> list:
     for tag, p in w.who.get(rid, {}).items():
         if not p["cls"] or (p["tracks"] and not p["whole"] and track not in p["tracks"]):
             continue
-        out.append((p["cls"] != "leader", w.lib.tags[tag]["name"], list(dict.fromkeys(social._show(r) for r in p["roles"] if r))[:2]))
+        plays = list(dict.fromkeys(x.strip() for r in p["roles"] if r for x in social._show(r).split(",") if x.strip()))
+        out.append((p["cls"] != "leader", w.lib.tags[tag]["name"], plays[:3]))
     return [{"name": n, "roles": r} for _, n, r in sorted(out)[:most]]
 
 
@@ -618,29 +647,32 @@ def pack(w: World, conn, chain: Chain) -> dict:
             srcs[sid] = {"author": s["author"] or "", "title": s["title"] or "", "venue": s["venue"] or "", "year": s["year"],
                          "kind": s["kind"], "stance": s["stance"], "cite": "", "url": ""}
 
-    def claim(step: int, text: str, support: list) -> None:
+    def claim(step: int, role: str, text: str, support: list) -> None:
         if text or support:
             claims.append({"id": f"c{len(claims) + 1}", "about": "track", "track": lib.tracks[chain.steps[step].track]["title"], "step": step + 1,
-                           "moment": "", "topic": "", "kind": "", "weight": max(1, len({s["source"] for s in support})), "text": text,
-                           "support": support})
+                           "role": role, "moment": "", "topic": "", "kind": "", "weight": max(1, len({s["source"] for s in support})),
+                           "text": text, "support": support})
 
     for i, s in enumerate(chain.steps):
         t, r = lib.tracks[s.track], lib.records[w.rec(s.track)]
         steps.append({"n": i + 1, "track": s.track, "title": t["title"], "record": r["title"], "artist": r["artist"], "year": r["year"],
                       "recorded_on": r["recorded_on"] or "", "clip": [s.clip["start"], s.clip["end"]], "players": _people(w, s.track),
                       "why": s.why})
-        support = []
+        said, shown = [], []   # the words of critics on the link, and on the clip
         f = w.factors.get(s.factor) if s.factor else None
         for p in ((f or {}).get("data") or {}).get("passages") or []:
             if p.get("source") in lib.sources and p.get("text"):
                 source(p["source"])
-                support.append({"quote": p["text"], "source": p["source"], "lift": True, "family": p["source"], "speaker": ""})
+                said.append({"quote": p["text"], "source": p["source"], "lift": True, "family": p["source"], "speaker": ""})
         for ref in (s.ground or {}).get("refs") or []:
             q = conn.execute("SELECT quote, why, source FROM quotes WHERE id = ? AND found = 1", (ref[6:],)).fetchone() if ref.startswith("quote:") else None
             if q and q["source"] in lib.sources:
                 source(q["source"])
-                support.append({"quote": q["quote"], "source": q["source"], "lift": True, "family": q["source"], "speaker": ""})
-        claim(i, s.why or (s.ground or {}).get("words", ""), support)
+                shown.append({"quote": q["quote"], "source": q["source"], "lift": True, "family": q["source"], "speaker": ""})
+        words = (s.ground or {}).get("words", "")
+        claim(i, "clip", words, shown)
+        if s.why != words:
+            claim(i, "link", s.why, said)
     people = {}
     for st in steps:
         for p in st["players"]:

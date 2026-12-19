@@ -75,7 +75,7 @@ def test_invite_sets_password_and_logs_in(anon):
     assert r.status_code == 303 and r.headers["location"] == "/"
     cookie = r.headers["set-cookie"]
     assert "trane_session=" in cookie and "HttpOnly" in cookie and "SameSite=lax" in cookie
-    assert anon.get("/api/me").json() == {"auth": True, "name": "marco", "marks": {"stop": {}, "clip": {}, "album": {}, "record": {}}, "library": False}
+    assert anon.get("/api/me").json() == {"auth": True, "name": "marco", "marks": {"stop": {}, "clip": {}, "album": {}, "record": {}, "path": {}}, "library": False}
     assert anon.get("/api/owned").status_code == 200
     # Single use.
     assert anon.get(f"/login?invite={token}").status_code == 410

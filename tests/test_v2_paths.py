@@ -303,3 +303,24 @@ def test_the_bundle_holds_the_list_and_one_file_per_path(db):
     assert (first["track"], first["slug"], first["record_title"], first["start"], first["end"]) == ("ra/one", "one", "Alpha Suite", 60.0, 90.0)
     assert first["line"] == "The vamp holds." and first["why"] == "Vamp: The vamp of ra starts here." and first["new"] is False
     assert not (v2_build.BUILD / "path" / "player-sam-side.json").exists()
+
+
+def test_a_listened_mark_stays_on_its_clip_when_the_path_grows(db, client):
+    with_term(4)
+    paths.run(budget=1.0, chat=fake([]), log=quiet, today="2026-12-19")
+    v2_build.build()
+    assert v2_build.path_marks() == {f"term-vamp/{r}/one" for r in ("ra", "rb", "rc", "rd")}
+    marks = client.post("/api/mark/path/term-vamp/rb/one").json()["marks"]
+    assert list(marks["path"]) == ["term-vamp/rb/one"]
+    assert client.post("/api/mark/path/term-vamp/re/one").status_code == 404      # no clip of the path
+    assert client.post("/api/mark/path/no-path/rb/one").status_code == 404
+    with store.writer() as conn:
+        add_record(conn, "rn", "New Thing", "Ned New", 1952, "1952-01-01")       # it enters before the marked clip
+        moment(conn, "rn/one", 30.0, "The vamp of the new record.")
+    paths.run(budget=1.0, chat=fake([]), log=quiet, today="2026-12-25")
+    v2_build.build()
+    one = json.loads((v2_build.BUILD / "path" / "term-vamp.json").read_text())
+    assert [(s["track"], s["new"]) for s in one["steps"]][:3] == [("ra/one", False), ("rn/one", True), ("rb/one", False)]
+    assert one["path"]["grew"] and one["path"]["changed"] == "2026-12-25" and one["path"]["created"] == "2026-12-19"
+    assert list(client.get("/api/me").json()["marks"]["path"]) == ["term-vamp/rb/one"]
+    assert client.delete("/api/mark/path/term-vamp/rb/one").json()["marks"]["path"] == {}

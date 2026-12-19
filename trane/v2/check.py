@@ -266,7 +266,7 @@ def problems(db: Path | None = None) -> tuple[list, list]:
                     why = refs.problem(ref)
                     if why:
                         errs.append(f"{where}: {ref}: {why}")
-                if ground and ground.get("tag") not in tag_ids:
+                if ground.get("tag") and ground["tag"] not in tag_ids:
                     errs.append(f"{where}: no tag {ground.get('tag')}")
                 if s["factor"] is not None:
                     f = factors.get(s["factor"])

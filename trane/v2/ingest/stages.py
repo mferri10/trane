@@ -10,6 +10,7 @@
     connect   the classes of the new linking texts (paid), then the connection engine over the whole library
     write     the essay, the featured track and the notes (paid) into `texts`
     panels    the panels of the record's tags that the type rule admits (paid)
+    paths     the paths again: a stored path may grow, a new one may appear; the writer for those only (paid)
     build     the v2 check, the v2 bundle, a snapshot of the store
     push      the record to the cloud host: the bundle, its analysis, evidence JSON, audio and cover, the snapshot
 
@@ -473,6 +474,20 @@ def panels(ctx: Ctx) -> None:
     ctx.log(f"panels: {written} written, {plain} plain (too few sources), {left} left at the limit")
 
 
+def paths(ctx: Ctx) -> None:
+    """The paths again, over the library (trane-a99): a stored path grows when a track of this record scores into it,
+    and a new chain may become a path. The writer is called only for a new path or a changed one. The stage never
+    stops a job: with no room under the limit it leaves the paths as they are, and the next ingest looks again."""
+    from trane.v2 import paths as P
+
+    room = min(S.ESTIMATE["paths"], ctx.remaining())
+    if room < S.PATHS_LEAST:
+        ctx.log(f"paths: the limit leaves no room ({ctx.remaining():.2f} USD); the paths stay as they are")
+        return
+    got = P.run(ctx.db, budget=room, ledger=ctx.ledger, log=ctx.log, mark={"job": ctx.id})
+    ctx.result(paths={k: got[k] for k in ("kept", "grown", "refused", "failed")})
+
+
 # ---------------------------------------------------------------------------------------------------- out
 
 def build(ctx: Ctx) -> None:
@@ -493,4 +508,4 @@ def push(ctx: Ctx) -> None:
 
 
 STAGES = [("resolve", resolve), ("stems", stems), ("evidence", evidence), ("harvest", harvest), ("pack", pack), ("tags", tags),
-          ("connect", connect), ("write", write), ("panels", panels), ("build", build), ("push", push)]
+          ("connect", connect), ("write", write), ("panels", panels), ("paths", paths), ("build", build), ("push", push)]
