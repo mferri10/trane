@@ -80,7 +80,7 @@ describe('listened marks (trane-a76)', () => {
   const recs = [rec('a', 1950, 'classic', { album: 'a-lp' }), rec('b', 1960, 'avant', { album: 'b-lp' }), rec('c', 1961, 'classic'), rec('d', 1962, 'also', { album: 'a-lp' })];
   const clip = (key: string) => ({ album: 'x', track: 'y', start: 0, end: 1, label: '', key });
   const threads: Thread[] = [{ id: 't1', title: 'T1', clips: [clip('k1'), clip('k2'), clip('k3')] }, { id: 't2', title: 'T2', clips: [clip('k4')] }];
-  const none: Marks = { stop: {}, clip: {}, album: {}, record: {} };
+  const none: Marks = { stop: {}, clip: {}, album: {}, record: {}, path: {} };
   const d = '2026-11-07';
 
   it('lists what can be marked: the classics, every clip, each album page once', () => {
@@ -93,10 +93,10 @@ describe('listened marks (trane-a76)', () => {
     const t = markTargets(recs, threads);
     expect(progress(none, t)).toEqual({ stops: { n: 0, of: 2 }, clips: { n: 0, of: 4 }, albums: { n: 0, of: 2 }, pct: 0 });
     // stops 1/2, clips 1/4, albums 2/2: (0.5 + 0.25 + 1) / 3 = 58.3 %
-    const p = progress({ stop: { a: d, gone: d }, clip: { k2: d }, album: { 'a-lp': d, 'b-lp': d }, record: {} }, t);
+    const p = progress({ stop: { a: d, gone: d }, clip: { k2: d }, album: { 'a-lp': d, 'b-lp': d }, record: {}, path: {} }, t);
     expect(p.stops).toEqual({ n: 1, of: 2 });
     expect(p.pct).toBe(58);
-    const all: Marks = { stop: { a: d, c: d }, clip: { k1: d, k2: d, k3: d, k4: d }, album: { 'a-lp': d, 'b-lp': d }, record: {} };
+    const all: Marks = { stop: { a: d, c: d }, clip: { k1: d, k2: d, k3: d, k4: d }, album: { 'a-lp': d, 'b-lp': d }, record: {}, path: {} };
     expect(progress(all, t).pct).toBe(100);
     expect(progress({ ...all, clip: { k1: d, k2: d, k3: d } }, t).pct).toBe(91);
   });

@@ -5,7 +5,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { getJSON } from '../core/util';
 import type { Album } from '../core/types';
-import type { V2Connections, V2Cover, V2Map, V2Record, V2RecordLine, V2Search, V2TagFile } from './types';
+import type { V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Record, V2RecordLine, V2Search, V2TagFile } from './types';
 
 const ROOT = '/content/v2/';
 
@@ -77,6 +77,13 @@ export class V2DataService {
     const i = id.indexOf(':');
     return this.get<V2TagFile>(`tag/${encodeURIComponent(id.slice(0, i))}/${encodeURIComponent(id.slice(i + 1))}.json`);
   }
+
+  /** The paths, the one that changed last first (trane-a99). An older bundle has no such file: no path. */
+  async paths(): Promise<V2PathLine[]> {
+    return (await this.get<{ paths: V2PathLine[] }>('paths.json').catch(() => ({ paths: [] }))).paths;
+  }
+
+  path(id: string): Promise<V2PathFile> { return this.get<V2PathFile>(`path/${encodeURIComponent(id)}.json`); }
 
   /** A record as the player's album: every track of the record, by its slug. It has no form, no sections, no legacy
    * notes: the click and the section strip are legacy scaffolds. */

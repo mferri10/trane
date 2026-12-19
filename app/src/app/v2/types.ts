@@ -214,3 +214,65 @@ export interface IngestRequest {
   status: string;
   job: IngestJob | null;
 }
+
+/* ---------------- the paths (trane-a99) ---------------- */
+
+export type PathKind = 'player' | 'term' | 'measure' | 'tune';
+
+/** The head of a path: in `paths.json` and in `path/<id>.json`. */
+export interface V2PathHead {
+  id: string;
+  title: string;
+  kind: PathKind;
+  /** `person:<slug>`, `term:<slug>`, `measure:<name>` or `work:<mbid>`. */
+  subject: string;
+  /** The subject when it is a tag of the bundle: its pane opens. */
+  tag: string | null;
+  /** The subject in words: "Max Roach", "Melodic drumming". */
+  name: string;
+  /** The day the path was made, and the day its steps last changed (`YYYY-MM-DD`). */
+  created: string | null;
+  changed: string | null;
+  /** True when a track entered the path after it was made. */
+  grew: boolean;
+}
+
+/** One line of `paths.json`. */
+export interface V2PathLine extends V2PathHead {
+  steps: number;
+  records: string[];
+  tracks: string[];
+  from: number | null;
+  to: number | null;
+  intro: string;
+}
+
+/** One clip of a path. */
+export interface V2PathStep {
+  /** `<record>/<slug>`. */
+  track: string;
+  slug: string;
+  title: string;
+  record: string;
+  record_title: string;
+  artist: string;
+  year: number | null;
+  start: number;
+  end: number;
+  /** What to listen for, written by the model; checked by code. */
+  line: string;
+  /** What joins the clip with the one before, or what the clip shows: made by code. */
+  why: string;
+  factor: number | null;
+  tag: string | null;
+  added: string | null;
+  /** True for a clip that entered at the last change of the path. */
+  new: boolean;
+}
+
+/** `path/<id>.json`. */
+export interface V2PathFile {
+  path: V2PathHead;
+  steps: V2PathStep[];
+  intro: { body: string; sources: V2Foot[] } | null;
+}

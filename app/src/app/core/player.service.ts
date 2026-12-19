@@ -55,6 +55,8 @@ export class PlayerService {
   private grid: Grid | null = null;
   private lastPos: string | null = null;
   private audioCtx: AudioContext | null = null;
+  /** The play requests that still load their track or seek to their start. */
+  private loads = 0;
   /** The full track whose start went to the server (trane-a95). Its stop goes when it ends, when another track or a
    * clip loads, or when the page goes away. A clip never reports. */
   private reported: { album: string; track: string; duration: number } | null = null;
@@ -232,7 +234,8 @@ export class PlayerService {
       this.from.set(opts.from || null);
       this.clip.set(opts.clip || null);
       this.queue = opts.queue || [];
-      await this.load(opts.album, opts.track, opts.at ?? opts.clip?.start ?? null, !!opts.v2);
+      this.loads++;
+      try { await this.load(opts.album, opts.track, opts.at ?? opts.clip?.start ?? null, !!opts.v2); } finally { this.loads--; }
     }
     if (!this.track()) return;
     this.audio.play().catch(() => { /* blocked autoplay */ });
@@ -309,7 +312,9 @@ export class PlayerService {
       const t = au.currentTime;
       this.time.set(t);
       const clip = this.clip();
-      if (clip && t >= clip.end) this.next();
+      // While a request loads, the audio still plays the old place: it says nothing about the end of the new clip
+      // (trane-a99: a tap on an earlier clip of a path jumped over it).
+      if (clip && !this.loads && t >= clip.end) this.next();
       if (this.grid) {
         const c = this.clickAt(t);
         const k = c ? c.key : 'idle';

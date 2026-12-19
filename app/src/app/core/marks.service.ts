@@ -5,7 +5,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import type { MarkKind, Marks } from './types';
 
-const EMPTY: Marks = { stop: {}, clip: {}, album: {}, record: {} };
+const EMPTY: Marks = { stop: {}, clip: {}, album: {}, record: {}, path: {} };
 
 interface Me { auth: boolean; name: string | null; marks?: Marks; library?: boolean }
 
