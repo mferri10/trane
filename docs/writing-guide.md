@@ -66,6 +66,20 @@ A tag is a chip: `hard bop`, `vamp`, `thelonious monk`. A click opens its panel 
 
 `write.write_panel(pack)`: one call, the check, one more call on a miss. The system prompt is `write.PANEL_RULES` (the rules above with the opening of a panel); the task is `write.KINDS["panel"]`.
 
+## The texts of a path
+
+A path is a chain of clips that code found (trane-a99; Architecture, The paths). The rules of the texts above hold, with these changes:
+
+1. **A path has three texts:** a title of 8 words at most, in sentence case; an intro of 80 words at most; one line per clip of 30 words at most. The intro says what to follow through the clips and does not list the tracks. A line says what to listen for in its clip, from the second clip on against the clip before.
+2. **The writer sees the chain and nothing else:** per step the track, the record, the artist, the year, the players, the clip, what the clip shows and what joins it with the step before, both made by code; and the words of a critic where a stored quote or a passage speaks about the step. The text check applies unchanged: a name or a number from outside fails the text.
+3. **The writer has more room than in an essay.** It may say in its own words what ties the clips together. It never mentions code, a measurement, a score or a ranking: it says what is heard.
+4. **The writer adds no track and moves none.** The lines belong to the steps by their order. A reply with more or fewer lines than steps fails.
+5. **A verbatim quote stands only in the intro,** one at most.
+6. **A model also picks.** One call sees every new chain and keeps the ones worth a listener's time. It judges the chains as they stand. A refused chain is offered again only when its tracks change.
+7. **A path that grows keeps its title.** Its intro and its lines are written again.
+
+`write.pick_paths(packs)` and `write.write_path(pack)`: the system prompt is `write.PATH_RULES`; the tasks are `write.KINDS["pick"]` and `write.KINDS["path"]`. On 2026-12-19 the first run on 39 records showed 19 chains to the pick call, which kept 12; all 12 passed the check, one on the second call. The two player chains passed after a change of their clips. 14 paths cost 0.46 USD.
+
 ## The text check
 
 `trane/v2/textcheck.py`. Code decides; no model checks a model. A text fails on:

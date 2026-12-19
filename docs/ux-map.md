@@ -30,6 +30,8 @@ The page, the block (trane-a55), the rail and the Threads tab (trane-a57) are bu
 | `#/v2?q=<text>&layer=<layer>&view=list` | The home of the new version: the search box, the map of the records, the job lines | `content/v2/records.json`, `content/v2/map.json`, `content/v2/search.json`, `GET /api/me` (the marks, and who may use the library); for that user `GET /api/library/search`, `GET /api/library/ingests`, `POST /api/library/ingest` and the events of each open job | Keeps playing | Built (trane-a98), below. `view=list` shows the plain list of trane-a97 in place of the map. `layer` is `social`, `historical`, `critical`, `sound` or `tune`. The text, the layer and the view are in the URL, the entry replaced |
 | `#/v2/record/<id>?p=<panes>` | The record page of the new version | `content/v2/record/<id>.json`, `content/v2/connections/<id>.json`, `content/v2/records.json`; per open track `GET /api/analysis/<record>/<track>` and `GET /api/evidence/<record>/<track>`; `GET /api/me` | A track's play button plays the whole track; a connection's A and B play clips | Built (trane-a97), below. The document title names the record. An unknown record says so |
 | `#/v2/record/<id>/<track>?p=<panes>` | A track on the record page | As above | As above | Built (trane-a97). The row of `<track>` is open and the page lands on it. Opening a row writes this URL, the entry replaced; folding it takes the track out. A track the record does not have drops from the URL |
+| `#/v2/paths` | The paths of the new version | `content/v2/paths.json`, `content/v2/records.json` (the covers) | Keeps playing | Built (trane-a99), below. The path that changed last stands first |
+| `#/v2/paths/<id>?p=<panes>` | One path | `content/v2/path/<id>.json`, `content/v2/records.json`; `GET /api/me` (the marks of its clips) | "Play the path" chains its clips; a card plays from its clip on | Built (trane-a99), below. The document title names the path. An unknown path says so |
 | `#/stops` | The page | `landing.json` (the manifesto's lead), `timeline.json` (the records, their order, the eras), one `stop/<id>.json` per stop, `library.json`, `GET /api/me` (the marks) | Keeps playing across every scroll, unfold and pane | Built (trane-a55; also at `#/` from trane-a58 until the landing of trane-a97). The brand in the head links to `#/`, the two doors. The head: the brand, the tab bar (Stops | Threads | Albums | About, trane-a57, trane-a71, trane-a84), the manifesto's lead, the progress line, then "Read the intro →" (`p=text:intro`) and "About Trane →" (`#/about`) on one line. The manifesto's four sections moved to the About tab (trane-a84) |
 | `#/stops/<id>?p=<panes>` | A stop on the page | As `#/` | Keeps playing | Built (trane-a55). The page scrolled to the block of stop `<id>`. The URL follows the scroll: the block that holds the point a third down the viewport names it, and the entry is replaced. `p` is the pane stack, below. An old `open=` (the unfold of trane-a56) drops on entry, the entry replaced. The document title names the stop. The pane opens, closes or is resized: the current block stays where it was on screen |
 | `#/threads` | The Threads tab | `library.json` (the threads), `timeline.json`, `landing.json` (the thread line), `GET /api/me` (the marks) | Keeps playing | Built (trane-a57). A short head: the brand, the tab bar on Threads, the manifesto's thread line (pre-brief q1 B). Then the progress line, then the six threads as a list: title with the listened ✓, concept chip, clip count, intro. The rail and the panel dock beside it as on the page. Ask more is hidden here |
@@ -157,7 +159,7 @@ The steps' text lives in `content/about.md`, not in the code. `trane.check` hold
 
 ## The new version
 
-The new version sits beside legacy and changes none of it (plan `trane-p9`). Its content comes from a job, not from a session. Its screens read the v2 bundle (`docs/architecture.md`, The new version). Built so far: the landing, the record page with its tags and connections (trane-a97); the home screen with the search, the map and the ingest (trane-a98). Not built: the paths (`trane-a99`).
+The new version sits beside legacy and changes none of it (plan `trane-p9`). Its content comes from a job, not from a session. Its screens read the v2 bundle (`docs/architecture.md`, The new version). Built: the landing, the record page with its tags and connections (trane-a97); the home screen with the search, the map and the ingest (trane-a98); the paths (trane-a99).
 
 ### The landing
 
@@ -165,7 +167,7 @@ The new version sits beside legacy and changes none of it (plan `trane-p9`). Its
 
 ### The home screen
 
-`#/v2` (trane-a98). Marco: "Essentially, we have a map of records. We search for a record, the record gets found. We enter into it." The head of every new page: the brand (to the doors), "Records" (to this screen), "Log out". The screen reads top to bottom.
+`#/v2` (trane-a98). Marco: "Essentially, we have a map of records. We search for a record, the record gets found. We enter into it." The head of every new page: the brand (to the doors), "Records" (to this screen), "Paths" (trane-a99), "Log out". The screen reads top to bottom.
 
 | Part | Content | Status |
 |---|---|---|
@@ -198,6 +200,26 @@ The new version sits beside legacy and changes none of it (plan `trane-p9`). Its
 | A note | The place in words as a button that plays from the note's time (a note with no time belongs to the whole track), the text (60 words at most), its sources at the foot. Five notes a track at most | Built (trane-a97); the store holds no note yet (`trane-a96`) |
 | Connections of a track | Behind one line with the count, "5 alike · 3 apart". Unfolded: every connection of the track, the strongest first, as rows of the kind below. Nothing is cut | Built (trane-a97) |
 | Connections of the record | Three lists: "Alike", "Apart", "More by <leader>". A connection between two records of one leader is true and obvious: it sits in the last list, so the first two hold the links that are news. One that sets two records of one leader apart stays in "Apart", with a "Same leader" tag. A connection that is alike and apart stands in both lists. A record with no connection says so | Built (trane-a97) |
+
+### The paths
+
+`#/v2/paths` and `#/v2/paths/<id>` (trane-a99). Marco: "We still, however, want some interesting paths, sort of like threads now, with individual tracks, that get updated (and also new ones can be found) at every additional individual ingestion. These can have a little llm intro, and can have a little more freestyle into them."
+
+A path is a chain of four to nine clips of about 30 seconds, one track per record, that follows one thing: one player on records of several leaders, one term at one moment of each track, one measure of the sound that rises or falls, one tune across the years. Code finds the chains and picks every clip. A model picks the chains to keep, names each one and writes its intro and one line per clip; it adds no track (`docs/architecture.md`, The paths).
+
+| Part | Content | Status |
+|---|---|---|
+| The list | One lead sentence on what a path is. Then one row per path: what it follows ("One player · Max Roach"; a measure path shows "One measure" only, because its title says the rest), the title, the first sentence of the intro, the covers of its records in order, "5 clips · 1953–1960", and "changed on <day>" when a track entered after the path was made. The path that changed last stands first, then by title. With no path: "No path yet." | Built (trane-a99) |
+| The head of a path | "← Paths"; what it follows, with the subject as a chip that opens its tag pane when it is a tag (a player, a term); the title; "5 clips · 1953–1960 · made on <day>", or "changed on <day>: 1 new clip" | Built (trane-a99) |
+| The intro | 80 words at most: what to follow through the clips. Its sources stand at the foot as author and year, as under an essay. A path with no critic's words has no foot | Built (trane-a99) |
+| Play the path | One button: the clips in order through the one player | Built (trane-a99) |
+| A clip card | The clip card of the legacy Threads tab: the year and the time span, the cover, the track, the artist and the record, a play button that plays from this clip on, a bar that fills while the clip plays. "The whole track →" opens the track on its record page; the cover and the record title open the record. Under them: the line of the writer (30 words at most: what to listen for, against the clip before), then in small type the reason that code has for the clip (what joins it with the one before, or what the clip shows), then the user's "Listened" toggle | Built (trane-a99) |
+| A new clip | A clip that entered at the last change has a dashed frame and says "New in this path" | Built (trane-a99) |
+
+- A path changes only when a track of a newly ingested record enters it. The old clips keep their order, and the path keeps its address and its title.
+- A "Listened" mark belongs to one clip of one path, by the path and the track. It stays when the path changes around the clip.
+- The list shows no mark and no count of what is left (11). The order of the list is the date of the last change, not a recommendation.
+- The legacy threads stay in legacy. No legacy pairing and no legacy thread is a path (pre-brief q2 A, 2026-12-19).
 
 ### A connection
 
