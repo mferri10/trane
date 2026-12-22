@@ -2,11 +2,12 @@
 // of the connection figure, the three lists of connections, the line a connection shows first, whose clip is whose,
 // and which tags stand where. Since trane-a98 also the rules of the home screen: which lines the board draws, what the
 // search finds and why, and what a job line says. Since trane-a109 the camera of the board: what it shows, how it
-// flies, where an arrow key travels, and how a line hangs between two cards. Tested in pure.spec.ts.
+// flies, where an arrow key travels, and how a line hangs between two cards. Since trane-a110 the light strip of the
+// record page: its lanes, its numbers, and the words of the head. Tested in pure.spec.ts.
 
 import type { UrlMatchResult, UrlSegment } from '@angular/router';
 import type { Note } from '../core/types';
-import type { IngestRequest, Layer, Place, Places, V2Card, V2Connection, V2Factor, V2MapLine, V2Person, V2Record, V2RecordLine, V2Search, V2Span, V2Tag, V2Text, V2Track } from './types';
+import type { IngestRequest, Layer, Place, Places, V2Card, V2Connection, V2Factor, V2MapLine, V2Person, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2Text, V2Track } from './types';
 
 /** `v2/record/<id>` and `v2/record/<id>/<track>` as ONE route, so a track that opens keeps the page component. */
 export function recordMatcher(segs: UrlSegment[]): UrlMatchResult | null {
@@ -184,6 +185,74 @@ export function byDisc(tracks: V2Track[]): { disc: number; tracks: V2Track[] }[]
     if (last?.disc === t.disc) last.tracks.push(t); else out.push({ disc: t.disc, tracks: [t] });
   }
   return out;
+}
+
+/* ---------------- the record page (trane-a110) ---------------- */
+
+/** The four lanes of the light strip, top to bottom, with their colours. All horns share one stem: "Horns", never the
+ * name of one instrument. */
+export const STEMS: readonly [keyof V2Strip, string, string][] = [
+  ['horn', '--k-sax', 'Horns'], ['piano', '--k-piano', 'Piano'], ['bass', '--k-bass', 'Bass'], ['drums', '--k-drums', 'Drums'],
+];
+
+/** One shape mirrored around the line `mid`, at most `amp` px to each side, over a box 360 wide. Never thinner than a
+ * hairline: a silent stretch stays a line. */
+function mirror(v: number[], mid: number, amp: number): string {
+  const x = (i: number) => ((i / (v.length - 1)) * 360).toFixed(1), h = (n: number) => Math.max(0.4, (n / 100) * amp);
+  const top = v.map((n, i) => `${x(i)} ${(mid - h(n)).toFixed(1)}`), low = v.map((n, i) => `${x(i)} ${(mid + h(n)).toFixed(1)}`).reverse();
+  return `M${top.join('L')}L${low.join('L')}Z`;
+}
+
+/** The lanes of a strip `h` px high. A lane that does not play, and every lane of a track with no stems, is flat. */
+export function laneShapes(s: V2Strip | null, h: number): { lane: string; color: string; flat: boolean; d: string }[] {
+  const lh = h / STEMS.length;
+  return STEMS.map(([lane, color], i) => {
+    const v = s?.[lane] ?? null;
+    return { lane, color, flat: !v, d: mirror(v ?? [0, 0], i * lh + lh / 2, lh / 2 - 1) };
+  });
+}
+
+/** Listen blind: one shape for the whole track, the loudest lane at each point. It names no instrument. */
+export function greyPath(s: V2Strip | null, h: number): string {
+  const on = s ? STEMS.map(([k]) => s[k]).filter((v): v is number[] => !!v) : [];
+  return mirror(on.length ? on[0].map((_, i) => Math.max(...on.map((v) => v[i]))) : [0, 0], h / 2, h / 3);
+}
+
+/** The row of each number over a strip `width` px wide: 0 touches the strip. A number that would cover one before it
+ * goes to the lowest row with room. `room`: the least distance of two numbers in one row, in px. */
+export function markRows(times: number[], duration: number, width: number, room: number): number[] {
+  const last: number[] = [];
+  return times.map((t) => {
+    const x = (t / (duration || 1)) * width;
+    let row = 0;
+    while (last[row] !== undefined && x - last[row] < room) row++;
+    last[row] = x;
+    return row;
+  });
+}
+
+/** "Clifton “Jiggs” Chase" is "CC": the first letters, with no nickname, three at most. */
+export function initials(name: string): string {
+  return name.replace(/[“"].*?[”"]/g, ' ').split(/[^\p{L}\p{N}.'’-]+/u).filter(Boolean).map((w) => w[0].toUpperCase()).slice(0, 3).join('');
+}
+
+/** The size of the poster line for a title: a long title, or one long word, gets a smaller one. */
+export function posterSize(title: string): 'xl' | 'l' | 'm' | 's' {
+  const word = Math.max(...title.split(/\s+/).map((w) => w.length));
+  if (title.length <= 12 && word <= 9) return 'xl';
+  if (title.length <= 24 && word <= 13) return 'l';
+  return title.length <= 44 ? 'm' : 's';
+}
+
+/** An essay as its first paragraph and the rest: a narrow page folds the rest behind "Read on". */
+export function essayParts(body: string): { first: string; rest: string } {
+  const [first, ...rest] = body.trim().split(/\n\s*\n/);
+  return { first, rest: rest.join('\n\n') };
+}
+
+/** What stands behind "Detail" of a track: "tempo · 2 tags · 5 alike · 1 apart". */
+export function detailWords(tags: number, alike: number, apart: number): string {
+  return ['tempo', tags ? `${tags} ${tags === 1 ? 'tag' : 'tags'}` : '', alike ? `${alike} alike` : '', apart ? `${apart} apart` : ''].filter(Boolean).join(' · ');
 }
 
 /* ---------------- the map (trane-a98) ---------------- */

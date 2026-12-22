@@ -5,7 +5,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { getJSON } from '../core/util';
 import type { Album } from '../core/types';
-import type { V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Record, V2RecordLine, V2Search, V2TagFile } from './types';
+import type { V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile } from './types';
 
 const ROOT = '/content/v2/';
 
@@ -67,6 +67,9 @@ export class V2DataService {
     this.covers(r.record.id, r.cover);
     return r;
   }
+
+  /** The stems of every track of a record, for the light strips (trane-a110). */
+  strips(id: string): Promise<V2Strips> { return this.get<V2Strips>(`strips/${encodeURIComponent(id)}.json`); }
 
   connections(id: string): Promise<V2Connections> {
     return this.get<V2Connections>(`connections/${encodeURIComponent(id)}.json`);

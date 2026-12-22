@@ -1,4 +1,4 @@
-import { READ, ZOOM_MAX, aim, between, boxOf, clipsOf, clock, contrastWords, figRows, flyStep, fold, groups, hang, headPeople, headTags, jobView, leadLine, lineOn, linesOf, mapLines, midOf, noteMarks, notesOf, recordMatcher, restCam, searchRecords, trackGroups, trackTags, travel, whyOf, zoomAt } from './pure';
+import { READ, ZOOM_MAX, aim, between, boxOf, clipsOf, clock, contrastWords, detailWords, essayParts, figRows, flyStep, fold, greyPath, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, lineOn, linesOf, mapLines, markRows, midOf, noteMarks, notesOf, posterSize, recordMatcher, restCam, searchRecords, trackGroups, trackTags, travel, whyOf, zoomAt } from './pure';
 import type { IngestRequest, V2Connection, V2Factor, V2MapLine, V2Record, V2RecordLine, V2Search } from './types';
 
 const factor = (over: Partial<V2Factor>): V2Factor => ({ id: 1, layer: 'sound', kind: 'measure:tempo', direction: 'aligned', strength: 0.5, line: 'a line', evidence: ['feature:1'], clip_a: null, clip_b: null, data: {}, ...over });
@@ -12,6 +12,45 @@ describe('the record route', () => {
     expect(recordMatcher(seg('v2'))).toBeNull();
     expect(recordMatcher(seg('v2', 'record'))).toBeNull();
     expect(recordMatcher(seg('album', 'x', 'y'))).toBeNull();
+  });
+});
+
+describe('the light strip', () => {
+  const strip = { horn: [0, 100], piano: null, bass: [50, 0], drums: [20, 20] };
+  it('draws four lanes in a fixed order, and a flat one for an instrument that does not play', () => {
+    const l = laneShapes(strip, 104);
+    expect(l.map((x) => x.lane)).toEqual(['horn', 'piano', 'bass', 'drums']);
+    expect(l.map((x) => x.flat)).toEqual([false, true, false, false]);
+    expect(l[0].d).toBe('M0.0 12.6L360.0 1.0L360.0 25.0L0.0 13.4Z');   // around its own line, 12 px to each side
+    expect(l[1].d).toBe('M0.0 38.6L360.0 38.6L360.0 39.4L0.0 39.4Z');
+    expect(laneShapes(null, 104).every((x) => x.flat)).toBe(true);
+  });
+  it('is one shape when the listener is blind', () => {
+    expect(greyPath(strip, 90)).toBe('M0.0 30.0L360.0 15.0L360.0 75.0L0.0 60.0Z');
+    expect(greyPath(null, 90)).toContain('M0.0 44.6L360.0 44.6');
+  });
+  it('puts numbers that would cover each other in rows', () => {
+    expect(markRows([0, 47, 585, 650], 1224, 838, 21)).toEqual([0, 0, 0, 0]);
+    expect(markRows([0, 47, 585, 650], 1224, 358, 21)).toEqual([0, 1, 0, 1]);
+    expect(markRows([10, 10, 10, 300], 300, 600, 21)).toEqual([0, 1, 2, 0]);
+    expect(markRows([], 300, 600, 21)).toEqual([]);
+  });
+});
+
+describe('the head of a record', () => {
+  it('has initials with no nickname', () => {
+    expect(['Clifton “Jiggs” Chase', 'Tisziji Muñoz', 'Johnny Hodges, Otto Hardwick', 'Bob "Sticks" Drummer', 'Ólafur Arnalds'].map(initials)).toEqual(['CC', 'TM', 'JHO', 'BD', 'ÓA']);
+  });
+  it('gives a long title a smaller size', () => {
+    expect(['Pharoah', 'Journey in Satchidananda', 'The Black Saint and the Sinner Lady', 'Never No Lament (Blanton–Webster Band) and one more long tail'].map(posterSize)).toEqual(['xl', 'l', 'm', 's']);
+  });
+  it('folds an essay after its first paragraph', () => {
+    expect(essayParts('One.\n\nTwo.\n\nThree.')).toEqual({ first: 'One.', rest: 'Two.\n\nThree.' });
+    expect(essayParts('One.')).toEqual({ first: 'One.', rest: '' });
+  });
+  it('says what stands behind Detail', () => {
+    expect(detailWords(0, 0, 0)).toBe('tempo');
+    expect(detailWords(1, 5, 2)).toBe('tempo · 1 tag · 5 alike · 2 apart');
   });
 });
 

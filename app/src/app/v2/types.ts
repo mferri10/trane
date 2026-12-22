@@ -98,6 +98,11 @@ export interface V2Record {
   connections: { records: number; tracks: number };
 }
 
+/** The strip of one track (trane-a110): 360 whole numbers from 0 to 100 per lane. A null lane: its instrument does not play. */
+export type V2Strip = Record<'horn' | 'piano' | 'bass' | 'drums', number[] | null>;
+/** `strips/<record>.json`: a strip per track slug; null: the track has no stems yet. */
+export interface V2Strips { record: string; tracks: Record<string, V2Strip | null> }
+
 export interface V2Span { start: number; end: number }
 
 /** What a critic wrote, on a factor of the critical layer. */
