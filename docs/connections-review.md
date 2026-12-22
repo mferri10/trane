@@ -2,7 +2,7 @@
 
 The connection engine (`trane/v2/connect/`, trane-a91) computes the connections between records and between
 tracks from the store. This file is its proof on the records that the store holds. `docs/architecture.md`, "The
-connections", describes the engine. Run date: 2026-12-17, on 37 records, in two rounds.
+connections", describes the engine. Run date: 2026-12-17, on 37 records, in two rounds; round 3: 2026-12-22.
 
 The numbers between the two markers are written by code: `uv run python -m trane.v2.connect.review report`.
 Run it again after each change of a setting, and when the store holds 100 records. The words outside the markers
@@ -105,6 +105,88 @@ What it cost:
   and *Play Monk*. Each stands alone in its years in this library. What they had before was filler.
 - A record shows three aligned connections at the middle, not six.
 
+## Round 3: the texts are read (trane-a105)
+
+Run date: 2026-12-22, on 39 records. Before, the engine counted that a text names two records. Now a model reads
+each linking text first (583 texts) and says what the text does with the pair, in one line, with the words of the
+text that show it. `docs/architecture.md`, "The connections", has the rules.
+
+**What was wrong.** *Pharoah* is a record and a first name. 133 of its 134 linking texts speak of the player Pharoah
+Sanders, or of his first record of 1964. All critical links of *Pharoah*
+are gone but one: John Mulvey, on the vocal that leads back to *Karma*. *Lawrence of Newark* – *Pharoah* had such a
+false link too. It now stands on a player: Pharoah Sanders plays on *Lawrence of Newark* (a stored text says so, and
+the discography does not).
+
+**What a text counts** (Marco, 2026-12-22): 0.6 from one source that states a relation, 0.84 from two. A text that
+only names the two counts 0.15 as a quote and 0.075 as a passage. A misread counts nothing.
+
+**How well the model reads.** A session labelled 72 texts by hand (`bench/connections/readings-truth.json`). The
+prompt gives 66 of them the right reading. It finds 18 of 19 misreads, and calls 2 true links a misread. After the run
+the session went through every misread and every stated relation. It corrected 12 readings by hand: 5
+misreads that were true links, and 7 that said too much. Such a reading has `hand` as its model, and no run drops it.
+The first run took too many texts for a misread, so the prompt changed and 273 texts were read again. The whole cost
+was 1.69 USD.
+
+| | Before | After |
+|---|---|---|
+| Aligned connections between records | 86 | 87 |
+| Oppositional connections between records | 25 | 28 |
+| Aligned connections between tracks | 377 | 405 |
+| Oppositional connections between tracks | 208 | 207 |
+
+**The lists side by side.** The five best connections of each record, with the strength. Bold: only in this column.
+11 aligned lists and 12 oppositional lists hold the same records in the same order, and are not shown.
+
+Aligned:
+
+| Record | Before | After |
+|---|---|---|
+| *Brilliant Corners* | Saxophone Colossus 2.5, Freedom Suite 2.0, Jazz Advance 1.6, **Reflections: Steve Lacy Plays Thelonious Monk** 1.4, Kind of Blue 1.2 | Saxophone Colossus 2.5, Freedom Suite 1.8, Jazz Advance 1.6, Kind of Blue 1.2, **Our Man in Jazz** 1.2 |
+| *Freedom Suite* | Saxophone Colossus 2.6, Brilliant Corners 2.0, We Insist! Freedom Now Suite 1.8, Jazz Advance 0.9 | Saxophone Colossus 2.7, We Insist! Freedom Now Suite 1.9, Brilliant Corners 1.8, Jazz Advance 0.9 |
+| *Giant Steps* | Kind of Blue 3.2, My Favorite Things 2.7, A Love Supreme 2.2, Interstellar Space 2.1, **Live at the Village Vanguard** 1.9 | Kind of Blue 3.2, My Favorite Things 2.7, Interstellar Space 2.3, A Love Supreme 2.2, **The Shape of Jazz to Come** 2.1 |
+| *Interstellar Space* | Meditations 3.0, A Love Supreme 2.4, Giant Steps 2.1, Live at the Village Vanguard 1.9, **My Favorite Things** 1.7 | Meditations 3.2, A Love Supreme 2.5, Giant Steps 2.3, Live at the Village Vanguard 1.5, **Spiritual Unity** 1.3 |
+| *Jazz in Silhouette* | We Insist! Freedom Now Suite 1.2 | We Insist! Freedom Now Suite 1.2, **Kind of Blue** 1.1 |
+| *Journey in Satchidananda* | Pharoah 1.9, Karma 1.7, Meditations 1.0 | Karma 1.7, Meditations 1.0, Pharoah 1.0 |
+| *Karma* | Pharoah 2.1, Journey in Satchidananda 1.7, Meditations 1.7, A Love Supreme 1.3, Live at the Village Vanguard 0.9 | Meditations 1.8, Pharoah 1.7, Journey in Satchidananda 1.7, A Love Supreme 1.3, Live at the Village Vanguard 1.2 |
+| *Lawrence of Newark* | – | **Pharoah** 1.4, **Meditations** 0.9 |
+| *Let Freedom Ring* | Our Man in Jazz 1.8, Out to Lunch! 1.1 | Our Man in Jazz 2.1, **Point of Departure** 1.2, Out to Lunch! 0.9 |
+| *Live at Birdland (or Crescent)* | My Favorite Things 2.5, A Love Supreme 2.1, Live at the Village Vanguard 1.9, Meditations 1.9, Giant Steps 1.3 | My Favorite Things 2.6, Live at the Village Vanguard 2.2, A Love Supreme 2.1, Meditations 1.8, Giant Steps 1.6 |
+| *Live at the Village Vanguard* | My Favorite Things 2.8, Live at Birdland (or Crescent) 1.9, Giant Steps 1.9, **Interstellar Space** 1.9, A Love Supreme 1.8 | My Favorite Things 2.7, Live at Birdland (or Crescent) 2.2, Giant Steps 2.0, A Love Supreme 1.9, **In Europe, Vol. 1** 1.7 |
+| *Meditations* | Interstellar Space 3.0, A Love Supreme 3.0, My Favorite Things 1.9, Live at Birdland (or Crescent) 1.9, **Pharoah** 1.8 | Interstellar Space 3.2, A Love Supreme 3.0, **Karma** 1.8, My Favorite Things 1.8, Live at Birdland (or Crescent) 1.8 |
+| *Mingus Ah Um* | The Black Saint and the Sinner Lady 1.8, Kind of Blue 1.8, Giant Steps 1.7, **The Shape of Jazz to Come** 1.5, Jazz at Massey Hall 1.3 | Giant Steps 2.0, Kind of Blue 1.9, The Black Saint and the Sinner Lady 1.7, Jazz at Massey Hall 1.6, **We Insist! Freedom Now Suite** 1.2 |
+| *My Favorite Things* | Live at the Village Vanguard 2.8, Giant Steps 2.7, Live at Birdland (or Crescent) 2.5, Kind of Blue 2.3, A Love Supreme 2.0 | Giant Steps 2.7, Live at the Village Vanguard 2.7, Live at Birdland (or Crescent) 2.6, Kind of Blue 2.4, A Love Supreme 2.0 |
+| *Our Man in Jazz* | Let Freedom Ring 1.8, The Shape of Jazz to Come 1.5, Something Else!!!! 1.3, Saxophone Colossus 1.3, Brilliant Corners 1.2 | Let Freedom Ring 2.1, The Shape of Jazz to Come 1.7, Something Else!!!! 1.3, Brilliant Corners 1.2, Saxophone Colossus 1.1 |
+| *Out to Lunch!* | Point of Departure 3.1, A Love Supreme 1.4, In Europe, Vol. 1 1.2, Let Freedom Ring 1.1, **Live at the Village Vanguard** 0.9 | Point of Departure 3.2, A Love Supreme 1.9, In Europe, Vol. 1 1.2, Let Freedom Ring 0.9 |
+| *Pharoah* | Karma 2.1, Journey in Satchidananda 1.9, **Meditations** 1.8 | Karma 1.7, **Lawrence of Newark** 1.4, Journey in Satchidananda 1.0 |
+| *Point of Departure* | Out to Lunch! 3.1, A Love Supreme 1.0, In Europe, Vol. 1 1.0 | Out to Lunch! 3.2, **Spiritual Unity** 1.5, **Let Freedom Ring** 1.2, In Europe, Vol. 1 1.0, A Love Supreme 0.9 |
+| *Reflections: Steve Lacy Plays Thelonious Monk* | Brilliant Corners 1.4, Jazz Advance 1.4, Play Monk 1.0, My Favorite Things 0.9 | Jazz Advance 1.2, Brilliant Corners 1.1, Play Monk 1.0, My Favorite Things 0.9 |
+| *Saxophone Colossus* | Freedom Suite 2.6, Brilliant Corners 2.5, Our Man in Jazz 1.3, Giant Steps 1.3 | Freedom Suite 2.7, Brilliant Corners 2.5, Giant Steps 1.3, Our Man in Jazz 1.1 |
+| *Spirits Rejoice* | Spiritual Unity 3.0, Meditations 1.6, **A Love Supreme** 1.2, Interstellar Space 1.0, The Black Saint and the Sinner Lady 0.9 | Spiritual Unity 3.1, Meditations 1.6, Interstellar Space 1.0, The Black Saint and the Sinner Lady 0.9 |
+| *Spiritual Unity* | Spirits Rejoice 3.0, A Love Supreme 1.6, Meditations 1.4, Interstellar Space 1.3 | Spirits Rejoice 3.1, A Love Supreme 1.9, Meditations 1.8, **Point of Departure** 1.5, Interstellar Space 1.3 |
+| *The Shape of Jazz to Come* | Something Else!!!! 2.8, Giant Steps 1.8, Kind of Blue 1.7, Our Man in Jazz 1.5, **Mingus Ah Um** 1.5 | Something Else!!!! 2.6, Giant Steps 2.1, Kind of Blue 1.8, Our Man in Jazz 1.7, **My Favorite Things** 1.1 |
+| *We Insist! Freedom Now Suite* | Freedom Suite 1.8, Jazz at Massey Hall 1.3, Jazz in Silhouette 1.2 | Freedom Suite 1.9, Jazz at Massey Hall 1.6, Jazz in Silhouette 1.2, **Mingus Ah Um** 1.2 |
+
+Oppositional:
+
+| Record | Before | After |
+|---|---|---|
+| *A Love Supreme* | Kind of Blue 2.9, Giant Steps 1.6, Meditations 1.6 | Kind of Blue 3.6, Giant Steps 3.0, Meditations 2.7, **Interstellar Space** 2.2 |
+| *Giant Steps* | Kind of Blue 2.3, A Love Supreme 1.6, Interstellar Space 1.6, **Meditations** 1.6, My Favorite Things 1.6 | Kind of Blue 3.0, My Favorite Things 3.0, A Love Supreme 3.0, Interstellar Space 2.7, **Live at the Village Vanguard** 2.2 |
+| *Interstellar Space* | Meditations 2.3, New Orbit 1.7, Giant Steps 1.6, **Pharoah** 1.3 | Meditations 2.9, Giant Steps 2.7, **A Love Supreme** 2.2, New Orbit 1.7 |
+| *Kind of Blue* | A Love Supreme 2.9, Giant Steps 2.3, The Shape of Jazz to Come 2.0, **Mingus Ah Um** 1.6 | A Love Supreme 3.6, Giant Steps 3.0, The Shape of Jazz to Come 2.2 |
+| *Live at the Village Vanguard* | Meditations 1.6, Karma 1.4 | **Giant Steps** 2.2, Meditations 2.2, **My Favorite Things** 2.2, Karma 1.5 |
+| *Meditations* | Interstellar Space 2.3, Karma 1.6, A Love Supreme 1.6, Giant Steps 1.6, Live at the Village Vanguard 1.6 | Interstellar Space 2.9, A Love Supreme 2.7, Giant Steps 2.2, Live at the Village Vanguard 2.2, Karma 1.6 |
+| *Mingus Ah Um* | **Kind of Blue** 1.6 | **We Insist! Freedom Now Suite** 2.2 |
+| *My Favorite Things* | Giant Steps 1.6 | Giant Steps 3.0, **Live at the Village Vanguard** 2.2 |
+| *Pharoah* | Lawrence of Newark 1.9, Meditations 1.4, **Interstellar Space** 1.3 | Lawrence of Newark 2.1, Meditations 1.3 |
+| *Spirits Rejoice* | – | **Spiritual Unity** 2.2 |
+| *Spiritual Unity* | New Orbit 1.5 | **Spirits Rejoice** 2.2, New Orbit 1.5 |
+| *We Insist! Freedom Now Suite* | Freedom Suite 1.6 | Freedom Suite 2.2, **Mingus Ah Um** 2.2 |
+
+**Still weak.** Coltrane's own records fill the top of each other's lists more than before: many texts set them side
+by side, and each one now counts. Which connections show, and in what order, is the work of `trane-a108`. A passage
+that is cut in the middle of a thought can still be read wrong: `trane-a106` widens the window.
+
 ## The legacy stops
 
 The engine finds 3 of the 16 legacy stops (5 before round 2). The cause is not a weight.
@@ -131,9 +213,9 @@ does not compare moments.
 harvested record by record, so a stored text often names two of them. The mix will move when the store holds
 records with less literature.
 
-**The class of a model.** Its useful part is the contrasts: 15 between records, each with the words of its source.
-A class that only says "names" halves the weight of a passage, and six weak connections fall under the floor. The
-session marked two of the contrasts as none (a leader and a sideman; a remark about one record). Three runs of the
+**The class of a model** (2026-12-17; round 3 replaced it with the readings). Its useful part is the contrasts: 15
+between records, each with the words of its source. A class that only says "names" halves the weight of a passage,
+and six weak connections fall under the floor. The session marked two of the contrasts as none (a leader and a sideman; a remark about one record). Three runs of the
 classifier cost 0.31 USD in all.
 
 **The embeddings.** They stay, at a lower weight. The connections where an embedding is the only aligned sound
@@ -174,21 +256,21 @@ factor are listed under "The links of the embeddings", for a later look.
 
 <!-- numbers: start (written by `python -m trane.v2.connect.review report`) -->
 
-The store holds 37 records and 323 tracks. The engine keeps 85 connections between records (of 666 pairs) and 551 between tracks.
+The store holds 39 records and 331 tracks. The engine keeps 90 connections between records (of 741 pairs) and 550 between tracks.
 
 | | Records | Tracks |
 |---|---|---|
-| Connections that show aligned (floor 0.9; 1.8) | 84 | 388 |
-| Connections that show oppositional (floor 1.2; 2.4) | 20 | 211 |
+| Connections that show aligned (floor 0.9; 1.8) | 87 | 405 |
+| Connections that show oppositional (floor 1.2; 2.4) | 28 | 207 |
 | Of these: the tunes alone carry it (a tune layer of 0.8 or more; one layer, or under the floor) | 2 | – |
-| Of all connections: one person leads both records | 27 | 194 |
-| Factors on the social layer | 116 | 0 |
+| Of all connections: one person leads both records | 28 | 184 |
+| Factors on the social layer | 120 | 0 |
 | Factors on the historical layer | 60 | 0 |
-| Factors on the sound layer | 94 | 1489 |
-| Factors on the critical layer | 127 | 5 |
+| Factors on the sound layer | 102 | 1460 |
+| Factors on the critical layer | 130 | 5 |
 | Factors on the tune layer | 5 | 1 |
 
-A record shows 4 aligned connections at the middle (from 0 to 13) and 1 oppositional ones (from 0 to 6). 4 record(s) show none: *Body and Soul*, *Hot Fives & Sevens*, *Never No Lament (Blanton–Webster Band)*, *Urban Bushmen*.
+A record shows 4 aligned connections at the middle (from 0 to 12) and 1 oppositional ones (from 0 to 7). 4 record(s) show none: *Body and Soul*, *Hot Fives & Sevens*, *Never No Lament (Blanton–Webster Band)*, *Urban Bushmen*.
 
 ### The legacy stops
 
@@ -197,21 +279,21 @@ A record shows 4 aligned connections at the middle (from 0 to 13) and 1 oppositi
 | time-vs-pulse | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
 | theme-as-material | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
 | who-holds-the-floor | *Saxophone Colossus* – *Spiritual Unity*: no connection | – | – | none |
-| room-without-piano | *Brilliant Corners* – *Reflections: Steve Lacy Plays Thelonious Monk*: aligned 1.4, oppositional 0.0 | critical, historical, tune | aligned 4 of 8 for *Brilliant Corners*; aligned 1 of 4 for *Reflections: Steve Lacy Plays Thelonious Monk* | none |
+| room-without-piano | *Brilliant Corners* – *Reflections: Steve Lacy Plays Thelonious Monk*: aligned 1.13, oppositional 0.0 | historical, tune | aligned 6 of 7 for *Brilliant Corners*; aligned 2 of 4 for *Reflections: Steve Lacy Plays Thelonious Monk* | none |
 | two-altos-at-the-bridge | *Jazz at Massey Hall* – *Something Else!!!!*: no connection | – | – | none |
 | who-takes-the-rhythm-bridge | *Never No Lament (Blanton–Webster Band)* – *Jazz at Massey Hall*: no connection | – | – | none |
 | perdido-last-bridge | *Never No Lament (Blanton–Webster Band)* – *Jazz at Massey Hall*: no connection | – | – | none |
 | drums-over-one-ground | *Never No Lament (Blanton–Webster Band)* – *Jazz in Silhouette*: no connection | – | – | none |
 | floor-under-the-soloist | *Kind of Blue* – *Journey in Satchidananda*: no connection | – | – | none |
-| two-beats-or-none | *Giant Steps* – *The Shape of Jazz to Come*: aligned 1.75, oppositional 0.0 | critical, historical, sound | aligned 6 of 12 for *Giant Steps*; aligned 2 of 6 for *The Shape of Jazz to Come* | none |
-| who-keeps-the-form | *Live at the Village Vanguard* – *Out to Lunch!*: aligned 0.93, oppositional 0.0 | critical, historical, social | aligned 9 of 10 for *Live at the Village Vanguard*; aligned 5 of 5 for *Out to Lunch!* | none |
-| when-the-bass-stops | *Mingus Ah Um* – *The Black Saint and the Sinner Lady*: aligned 1.72, oppositional 0.0 | critical, social | aligned 1 of 4 for *The Black Saint and the Sinner Lady*; aligned 2 of 5 for *Mingus Ah Um* | none |
+| two-beats-or-none | *Giant Steps* – *The Shape of Jazz to Come*: aligned 2.09, oppositional 0.0 | critical, historical, sound | aligned 5 of 11 for *Giant Steps*; aligned 2 of 5 for *The Shape of Jazz to Come* | none |
+| who-keeps-the-form | *Live at the Village Vanguard* – *Out to Lunch!*: no connection | – | – | none |
+| when-the-bass-stops | *Mingus Ah Um* – *The Black Saint and the Sinner Lady*: aligned 1.66, oppositional 0.0 | critical, social | aligned 1 of 4 for *The Black Saint and the Sinner Lady*; aligned 3 of 5 for *Mingus Ah Um* | none |
 | everyone-at-once | *Hot Fives & Sevens* – *Urban Bushmen*: no connection | – | – | none |
 | one-horn-one-song | *Body and Soul* – *In Europe, Vol. 1*: no connection | – | – | none |
 | leave-the-vamp | *My Favorite Things* – *Karma*: no connection | – | – | none |
-| simple-tune-as-prayer | *A Love Supreme* – *Spirits Rejoice*: aligned 1.19, oppositional 0.0 | critical, historical | aligned 12 of 13 for *A Love Supreme*; aligned 3 of 5 for *Spirits Rejoice* | none |
+| simple-tune-as-prayer | *A Love Supreme* – *Spirits Rejoice*: no connection | – | – | none |
 
-5 of 16 pairs of records stand among the five best of one of their two records; 5 of 16 pass a floor; 0 of 16 pairs of tracks have a connection of their own.
+3 of 16 pairs of records stand among the five best of one of their two records; 3 of 16 pass a floor; 0 of 16 pairs of tracks have a connection of their own.
 
 ### Other floors
 
@@ -219,22 +301,22 @@ The floor is a setting. This table shows what each floor keeps, with the same ru
 
 | | Floor | Connections | The most on one record or track | Legacy pairs kept |
 |---|---|---|---|---|
-| records, aligned | 0.6 | 104 | 14 | 6 of 13 |
-| records, aligned | 0.8 | 90 | 14 | 6 of 13 |
-| records, aligned | 1.0 | 75 | 13 | 4 of 13 |
-| records, aligned | 1.2 | 65 | 11 | 3 of 13 |
-| records, aligned | 1.5 | 47 | 8 | 3 of 13 |
-| records, oppositional | 0.8 | 25 | 6 | 0 of 13 |
-| records, oppositional | 1.0 | 23 | 6 | 0 of 13 |
-| records, oppositional | **1.2** | 20 | 6 | 0 of 13 |
-| records, oppositional | 1.5 | 18 | 6 | 0 of 13 |
-| tracks, aligned | 1.5 | 636 | 41 | 0 of 15 |
-| tracks, aligned | **1.8** | 388 | 26 | 0 of 15 |
-| tracks, aligned | 2.1 | 254 | 19 | 0 of 15 |
-| tracks, oppositional | 1.8 | 709 | 47 | 2 of 15 |
-| tracks, oppositional | 2.0 | 567 | 40 | 0 of 15 |
-| tracks, oppositional | **2.4** | 221 | 21 | 0 of 15 |
-| tracks, oppositional | 2.8 | 61 | 13 | 0 of 15 |
+| records, aligned | 0.6 | 109 | 14 | 5 of 13 |
+| records, aligned | 0.8 | 94 | 14 | 4 of 13 |
+| records, aligned | 1.0 | 78 | 11 | 3 of 13 |
+| records, aligned | 1.2 | 66 | 11 | 3 of 13 |
+| records, aligned | 1.5 | 49 | 9 | 3 of 13 |
+| records, oppositional | 0.8 | 32 | 8 | 0 of 13 |
+| records, oppositional | 1.0 | 31 | 7 | 0 of 13 |
+| records, oppositional | **1.2** | 28 | 7 | 0 of 13 |
+| records, oppositional | 1.5 | 25 | 6 | 0 of 13 |
+| tracks, aligned | 1.5 | 649 | 38 | 0 of 15 |
+| tracks, aligned | **1.8** | 405 | 30 | 0 of 15 |
+| tracks, aligned | 2.1 | 281 | 22 | 0 of 15 |
+| tracks, oppositional | 1.8 | 671 | 43 | 2 of 15 |
+| tracks, oppositional | 2.0 | 529 | 32 | 0 of 15 |
+| tracks, oppositional | **2.4** | 214 | 21 | 0 of 15 |
+| tracks, oppositional | 2.8 | 81 | 9 | 0 of 15 |
 
 ### The mix of layers
 
@@ -242,118 +324,155 @@ Between records:
 
 | Layers | Connections | Share |
 |---|---|---|
-| critical + historical + social + sound | 21 | 25% |
+| critical + historical + social + sound | 18 | 20% |
 | critical + social + sound | 14 | 16% |
-| critical + social | 11 | 13% |
+| critical + social | 11 | 12% |
 | critical + historical + social | 8 | 9% |
-| critical + historical + sound | 8 | 9% |
-| critical + historical | 6 | 7% |
+| critical + historical | 8 | 9% |
+| critical + historical + sound | 7 | 8% |
 | historical + sound | 6 | 7% |
-| historical + social | 4 | 5% |
+| historical + social | 5 | 6% |
+| social + sound | 5 | 6% |
+| historical + social + sound | 3 | 3% |
 | tune | 2 | 2% |
-| historical + social + sound | 2 | 2% |
-| historical + tune | 1 | 1% |
-| critical + historical + tune | 1 | 1% |
+| historical + tune | 2 | 2% |
 | critical + sound | 1 | 1% |
 
 Between tracks:
 
 | Layers | Connections | Share |
 |---|---|---|
-| critical + historical + social + sound | 204 | 37% |
-| critical + social + sound | 124 | 23% |
-| critical + historical + sound | 89 | 16% |
-| critical + sound | 58 | 11% |
-| historical + sound | 35 | 6% |
-| historical + social + sound | 25 | 5% |
-| social + sound | 15 | 3% |
+| critical + historical + social + sound | 177 | 32% |
+| critical + social + sound | 135 | 25% |
+| critical + historical + sound | 96 | 17% |
+| critical + sound | 50 | 9% |
+| historical + social + sound | 41 | 7% |
+| historical + sound | 34 | 6% |
+| social + sound | 16 | 3% |
 | critical + historical + tune | 1 | 0% |
 
-### With and without the classes of the model
+### What the texts say
 
-The classes in the store: 38 contrasts, 58 likens, 219 names.
+583 texts name two records or tracks. 0 of them have no reading and make no factor.
 
-| | With no class | With the classes |
+| What the text does | Texts | With a line of what it says |
 |---|---|---|
-| Connections between records | 89 | 85 |
-| Connections between tracks | 594 | 551 |
-| Aligned critical factors between records | 117 | 111 |
-| Contrast factors between records | 0 | 16 |
+| likens | 68 | 68 |
+| contrasts | 78 | 78 |
+| groups | 61 | 61 |
+| names | 184 | 131 |
+| misread | 192 | 189 |
 
-Of the lists of five (one per record and direction), 24 are the same in both runs and 29 differ. 4 connection(s) between records exist only with no class, 0 only with the classes.
+The records with the most misreads (a misread counts on both of its records): *Pharoah* 133, *A Love Supreme* 42, *My Favorite Things* 38, *Meditations* 36, *Karma* 31, *Live at the Village Vanguard* 17.
 
-The contrasts that the model found, each with the words of its source:
+1 credit(s) come from a text, because the discography does not hold the player:
 
-- *A Love Supreme* – *Giant Steps*: Bill Milkowski sets the two against each other: “way harder to play than more complex Coltrane tunes like ‘Giant Steps’”
-- *A Love Supreme* – *Kind of Blue*: Ashley Kahn sets the two against each other: “A Love Supreme is not Kind of Blue , neither in style nor in effect.”
-- *A Love Supreme* – *Point of Departure*: Joseph Neff sets the two against each other: “lacks the fervent following inspired by other documents of its era such as John Coltrane’s A Love Supreme”
-- *Freedom Suite* – *Saxophone Colossus*: Martin Williams (M.W.) and Hans-Jürgen Schaal set the two against each other: “It is not as good as either of those sets.”
-- *Freedom Suite* – *We Insist! Freedom Now Suite*: Ingrid Monson sets the two against each other: “present the politics of the Freedom Suite with greater artistic distance than the more “in your face” approach of Candid Records”
-- *Giant Steps* – *Interstellar Space*: Stuart Nicholson sets the two against each other: “cyclical song forms such as ‘Giant Steps’ ... to the freedom and abstraction ... Interstellar Space”
-- *Giant Steps* – *Kind of Blue*: Scott DeVeaux and Gary Giddins, Stuart Nicholson and Bob Blumenthal set the two against each other: “it may be seen as a rejoinder to the scalar concepts of Kind of Blue.”
-- *Giant Steps* – *Meditations*: Iain Anderson sets the two against each other: “emphasized his pattern-based approach to chords and scales (such as ‘‘Giant Steps’’ and ‘‘Impressions’’) rather than his ‘‘outside’’ work (on the albums Ascension and Meditations”
-- *Giant Steps* – *My Favorite Things*: Markiquis Jabbar McKnight sets the two against each other: “If Coltrane had been self-critical about “Giant Steps,” he was giddy about ‘My Favorite Things.””
-- *Interstellar Space* – *Meditations*: Howard Mandel, Ashley Kahn and DBW (warr.org) set the two against each other: “hard to distinguish Ali’s contributions from Jones’ on Meditations, his fast hands, fine touch and collaborative sensitivity to Trane are readily apparent in Interstellar Space”
-- *Kind of Blue* – *The Shape of Jazz to Come*: Wikipedia sets the two against each other: “Davis would never reconcile himself to Coleman's free jazz innovations”
-- *Live at the Village Vanguard* – *Meditations*: Geoff Dyer sets the two against each other: “it still loses me after the first two pieces... Numerous times in the past the quartet had brought a tune back from the silence”
-- *New Orbit* – *Pastoral Composure*: Tom Hull and Phil Freeman set the two against each other: “The only personel change from Pastoral Composure is a new trumpet player ... but the pace slows down considerably”
-- *Our Man in Jazz* – *Saxophone Colossus*: Aidan Levy sets the two against each other: “preferred Our Man in Jazz to The Bridge, What’s New, and even Saxophone Colossus”
-- *Out to Lunch!* – *Point of Departure*: Blue Note Records sets the two against each other: “sideman on Andrew Hill’s Point of Departure on Blue Note, Out to Lunch, comprising five Dolphy compositions, proved to be his finale as a leader”
-- *The Shape of Jazz to Come* – *Something Else!!!!*: A. D. Amorosi and Ethan Iverson set the two against each other: “Not the innovative, harmolodic, alto saxophone–playing composer of the future, free-form The Shape of Jazz to Come. Not the blues-honking lounge musician”
+- Pharoah Sanders, tenor saxophone, on *Lawrence of Newark*: “Pharoah Sanders on Tenor Sax” (Lawrence Of Newark)
+
+19 player(s) of a text got no credit: 13 a surname alone, 5 no person tag, 1 one source, and the discography has a line-up without this name.
+
+- Paul Chambers on *A Love Supreme* (one source, and the discography has a line-up without this name): “Paul Chambers, bass”
+- Rashid Ali on *Journey in Satchidananda* (no person tag): “Rashid Ali on drums”
+- Abdul Hakim on *Lawrence of Newark* (no person tag): “percussionists Abdul Hakim, Umar Abdel Muizz and Juma Santos”
+- Juini Booth on *Lawrence of Newark* (no person tag): “Juini Booth on Bass”
+- Juma Santos on *Lawrence of Newark* (no person tag): “percussionists Abdul Hakim, Umar Abdel Muizz and Juma Santos”
+- Umar Abdel Muizz on *Lawrence of Newark* (no person tag): “percussionists Abdul Hakim, Umar Abdel Muizz and Juma Santos”
+
+### With and without the readings of the model
+
+The readings in the store: 78 contrasts, 61 groups, 68 likens, 192 misread, 184 names.
+
+| | With no reading | With the readings |
+|---|---|---|
+| Connections between records | 97 | 90 |
+| Connections between tracks | 588 | 550 |
+| Aligned critical factors between records | 127 | 106 |
+| Contrast factors between records | 0 | 24 |
+
+Of the lists of five (one per record and direction), 13 are the same in both runs and 46 differ. 9 connection(s) between records exist only with no reading, 2 only with the readings.
+
+The contrasts that the model found, each with what its source says:
+
+- *A Love Supreme* – *Giant Steps*: Scott DeVeaux and Gary Giddins: Giant Steps shows Coltrane's sheets-of-sound harmonic improvisation, while A Love Supreme shows his modal improvisation (and 4 more sources)
+- *A Love Supreme* – *Interstellar Space*: Hank Shteamer: A Love Supreme is placed in the jazz canon, while Interstellar Space has steadily amassed a following
+- *A Love Supreme* – *Kind of Blue*: Ben Ratliff: A Love Supreme had greater impact; Kind of Blue, another modal masterpiece, has no religious or social meaning and is just music (and 1 more source)
+- *A Love Supreme* – *Meditations*: Scott Anderson: Coltrane's year of transition begins with A Love Supreme, his greatest work, and ends with Meditations, a similarly conceptualized but radically freer work (and 1 more source)
+- *A Love Supreme* – *Point of Departure*: Joseph Neff: Point of Departure lacks the fervent following inspired by A Love Supreme, though it has secure stature in jazz history
+- *Freedom Suite* – *Saxophone Colossus*: Martin Williams (M.W.): Freedom Suite is not as good as Saxophone Colossus or Way Out West (and 1 more source)
+- *Freedom Suite* – *We Insist! Freedom Now Suite*: Ingrid Monson: Freedom Suite presents its politics with greater artistic distance than the more in-your-face approach of We Insist! Freedom Now Suite
+- *Giant Steps* – *Interstellar Space*: Hank Shteamer: Giant Steps is among earlier Coltrane efforts in the jazz canon, while Interstellar Space later amassed a following and influenced many musicians (and 1 more source)
+- *Giant Steps* – *Kind of Blue*: Scott DeVeaux and Gary Giddins: Giant Steps may be seen as a rejoinder to the scalar concepts of Kind of Blue (and 10 more sources)
+- *Giant Steps* – *Live at the Village Vanguard*: Thomas Andrew Babin: Giant Steps belongs to Coltrane’s vertical harmonic period, while Live! at the Village Vanguard belongs to his later modal linearity period
+- *Giant Steps* – *Meditations*: Iain Anderson: Giant Steps is cited for Coltrane's pattern-based approach to chords and scales, while Meditations is cited for his outside work
+- *Giant Steps* – *My Favorite Things*: Andy Beta: Coltrane made great leaps between Giant Steps and My Favorite Things (and 7 more sources)
+- *Interstellar Space* – *Meditations*: Howard Mandel: Ali’s contributions are hard to distinguish from Jones’ on Meditations but readily apparent in Interstellar Space (and 2 more sources)
+- *Jazz in Silhouette* – *Kind of Blue*: William Sites: Kind of Blue is an example of modal innovations, while Jazz in Silhouette by contrast gestures in many different directions at once
+- *Kind of Blue* – *The Shape of Jazz to Come*: Tosh: Kind of Blue established modal jazz while The Shape of Jazz to Come began free jazz, showing jazz evolving in multiple directions
+- *Let Freedom Ring* – *Out to Lunch!*: Ted Gioia: Eric Dolphy's Out to Lunch! is an iconoclastic Blue Note project, while Jackie McLean's Let Freedom Ring is less radical, bridging hard bop and avant-garde
+- *Live at the Village Vanguard* – *Meditations*: Geoff Dyer: Meditations loses the listener after its first two pieces, while Live at the Village Vanguard has the quartet bringing a tune back from silence
+- *Live at the Village Vanguard* – *My Favorite Things*: Scott Saul: Live at the Village Vanguard made the jazz community reflect on Coltrane’s changes, while My Favorite Things’ popularity had camouflaged them
+- *Mingus Ah Um* – *We Insist! Freedom Now Suite*: Ingrid Monson: We Insist! Freedom Now Suite was issued with political content, while Mingus Ah Um had its “Fables of Faubus” lyrics nixed
+- *New Orbit* – *Pastoral Composure*: Tom Hull: New Orbit changes Pastoral Composure's trumpet player and slows the pace considerably (and 6 more sources)
+- *Our Man in Jazz* – *Saxophone Colossus*: Aidan Levy: Sonny preferred Our Man in Jazz to Saxophone Colossus (and 1 more source)
+- *Out to Lunch!* – *Point of Departure*: Blue Note Records: Out to Lunch was Dolphy's finale as leader, while Point of Departure was an Andrew Hill album with Dolphy as sideman (and 2 more sources)
+- *The Shape of Jazz to Come* – *Something Else!!!!*: Francis Davis: Coleman's 1959 music truly represented Something Else, but whether it also forecast The Shape of Jazz to Come is problematical (and 3 more sources)
+- *Spirits Rejoice* – *Spiritual Unity*: John Swenson (ed.): Spiritual Unity is the strongest exemplar of the period, while Spirits Rejoice is nearly as fine
 
 ### The links of the embeddings
 
-46 embedding factors join records and 100 join tracks. In 20 connection(s) between records the embedding is the only aligned sound factor:
+51 embedding factors join records and 102 join tracks. In 22 connection(s) between records the embedding is the only aligned sound factor:
 
-- *A Love Supreme* – *Giant Steps* (aligned 2.17): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *A Love Supreme* – *Live at Birdland (or Crescent)* (aligned 2.12): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other; the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *A Love Supreme* – *Meditations* (aligned 2.97): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the piano parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *A Love Supreme* – *Point of Departure* (aligned 1.01): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
-- *Brilliant Corners* – *Freedom Suite* (aligned 1.99): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
-- *Brilliant Corners* – *Kind of Blue* (aligned 1.24): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
-- *Brilliant Corners* – *Saxophone Colossus* (aligned 2.53): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *A Love Supreme* – *Giant Steps* (aligned 2.19): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *A Love Supreme* – *Live at Birdland (or Crescent)* (aligned 2.07): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other; the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *A Love Supreme* – *Meditations* (aligned 2.98): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the piano parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *A Love Supreme* – *Point of Departure* (aligned 0.94): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
+- *Brilliant Corners* – *Freedom Suite* (aligned 1.84): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
+- *Brilliant Corners* – *Kind of Blue* (aligned 1.25): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
+- *Brilliant Corners* – *Saxophone Colossus* (aligned 2.49): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
 - *In Europe, Vol. 1* – *Live at the Village Vanguard* (aligned 1.70): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
-- *Giant Steps* – *Kind of Blue* (aligned 3.19): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the piano parts sound alike to the embedding network: each is among the nearest 3 of the other; the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *Giant Steps* – *Live at the Village Vanguard* (aligned 1.88): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *Giant Steps* – *My Favorite Things* (aligned 2.70): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
-- *Jazz at Massey Hall* – *We Insist! Freedom Now Suite* (aligned 1.27): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
+- *Giant Steps* – *Kind of Blue* (aligned 3.21): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the piano parts sound alike to the embedding network: each is among the nearest 3 of the other; the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *Giant Steps* – *Live at the Village Vanguard* (aligned 2.03): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *Giant Steps* – *My Favorite Things* (aligned 2.71): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
+- *Jazz at Massey Hall* – *We Insist! Freedom Now Suite* (aligned 1.57): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
 - *Journey in Satchidananda* – *Karma* (aligned 1.68): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *Kind of Blue* – *My Favorite Things* (aligned 2.18): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *Live at Birdland (or Crescent)* – *Meditations* (aligned 1.86): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *Live at the Village Vanguard* – *My Favorite Things* (aligned 2.79): the piano parts sound alike to the embedding network: each is among the nearest 3 of the other; the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *Journey in Satchidananda* – *Pharoah* (aligned 1.04): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
+- *Karma* – *Pharoah* (aligned 1.70): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
+- *Kind of Blue* – *My Favorite Things* (aligned 2.45): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *Live at Birdland (or Crescent)* – *Meditations* (aligned 1.81): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *Live at the Village Vanguard* – *My Favorite Things* (aligned 2.66): the piano parts sound alike to the embedding network: each is among the nearest 3 of the other; the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
 - *My Favorite Things* – *Pastoral Composure* (aligned 0.95): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
-- *Our Man in Jazz* – *The Shape of Jazz to Come* (aligned 1.50): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
-- *Our Man in Jazz* – *Something Else!!!!* (aligned 1.34): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
-- *Out to Lunch!* – *Point of Departure* (aligned 3.09): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *Our Man in Jazz* – *The Shape of Jazz to Come* (aligned 1.75): the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other; the horn parts sound alike to the embedding network: each is among the nearest 3 of the other
+- *Our Man in Jazz* – *Something Else!!!!* (aligned 1.35): the horn parts sound alike to the embedding network: each is among the nearest 3 of the other; the two sound alike as a whole to the embedding network: each is among the nearest 3 of the other
+- *Out to Lunch!* – *Point of Departure* (aligned 3.15): the drums parts sound alike to the embedding network: each is among the nearest 3 of the other
 
 ### The marks of the session
 
-A session marked 196 connections: 90 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 137 marks now; 134 of them have one.
+A session marked 196 connections: 90 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 150 marks now; 121 of them have one.
 
 | | Good | Obvious | Wrong | Not marked |
 |---|---|---|---|---|
-| records, aligned | 36 | 32 | 7 | 2 |
-| records, oppositional | 12 | 2 | 5 | 1 |
-| tracks, aligned | 13 | 6 | 1 | 0 |
-| tracks, oppositional | 14 | 3 | 3 | 0 |
+| records, aligned | 34 | 30 | 7 | 11 |
+| records, oppositional | 13 | 2 | 6 | 7 |
+| tracks, aligned | 9 | 6 | 1 | 4 |
+| tracks, oppositional | 8 | 2 | 3 | 7 |
 
-51 marked connections are no longer shown: 11 good, 5 obvious, 35 wrong.
+53 marked connections are no longer shown: 12 good, 7 obvious, 34 wrong.
 
 What the session found wrong, by kind. A fault of one line is fixed in the line, so its connection can stay:
 
 | Fault | Marks | Of them wrong | Connection still shown |
 |---|---|---|---|
-| the second layer is glossary terms that many records share | 31 | 30 | 10 |
-| the only strong reason is the date | 20 | 20 | 4 |
-| the contrast is slow against fast, said several times | 15 | 8 | 9 |
+| the second layer is glossary terms that many records share | 31 | 30 | 8 |
+| the only strong reason is the date | 20 | 20 | 5 |
+| the contrast is slow against fast, said several times | 15 | 8 | 10 |
 | an embedding carries part of the sum | 9 | 7 | 4 |
 | a line about a record that its own number contradicts | 8 | 0 | 8 |
 | the ground is an era with no end | 7 | 7 | 1 |
-| "modal" said of a track that only has few chord changes per beat | 7 | 2 | 3 |
+| "modal" said of a track that only has few chord changes per beat | 7 | 2 | 2 |
 | an opposition with no real common ground | 6 | 6 | 1 |
-| a player on one track counted as a member | 4 | 3 | 3 |
-| the model called a passage a contrast that is none | 3 | 3 | 2 |
-| the ground is a list or a remark beside the point | 3 | 2 | 2 |
+| a player on one track counted as a member | 4 | 3 | 2 |
+| the model called a passage a contrast that is none | 3 | 3 | 3 |
+| the ground is a list or a remark beside the point | 3 | 2 | 3 |
 | a player named as the leader of a record that is not theirs | 3 | 0 | 2 |
 | an embedding is the only reason | 2 | 2 | 0 |
 | a passage that is a table or a box, not a sentence | 1 | 0 | 1 |
@@ -362,25 +481,26 @@ What the session found wrong, by kind. A fault of one line is fixed in the line,
 | the real tie is the composer, which the store does not hold | 1 | 1 | 0 |
 | the sources compare the records; the track is not what they mean | 1 | 1 | 0 |
 
-Marked wrong and still shown (18):
+Marked wrong and still shown (19):
 
 - *A Love Supreme* – *Point of Departure* (aligned): Same year, an embedding, a remark on sales.
-- *A Love Supreme* – *Spirits Rejoice* (aligned): Nine months and glossary terms. The legacy stop saw more here than the engine shows.
 - *A Love Supreme* – *Spiritual Unity* (aligned): Five months and glossary terms.
 - *The Black Saint and the Sinner Lady* – *Spirits Rejoice* (aligned): Glossary terms and embeddings.
-- *Brilliant Corners* – *Giant Steps* (aligned): Chambers plays one track of Brilliant Corners; the rest is glossary terms and an embedding.
 - *Brilliant Corners* – *Kind of Blue* (aligned): Chambers plays one track of Brilliant Corners; the rest is glossary terms and an embedding.
 - *Freedom Suite* – *Jazz Advance* (aligned): Seventeen months and a bass measure.
 - *Giant Steps* – *Something Else!!!!* (aligned): Fifteen months, glossary terms, both fast.
+- *Point of Departure* – *Spiritual Unity* (aligned): Same year and one list.
 - “Part 3: Pursuance” (*A Love Supreme*) – “Everytime We Say Goodbye” (*My Favorite Things*) (aligned): A fast blues and a ballad; the bass line of the first is misread.
 - *Brilliant Corners* – *Giant Steps* (oppositional): A slow record against a fast one, on a ground of one guest and glossary terms.
+- *Giant Steps* – *Live at the Village Vanguard* (oppositional): The source says that one combines the other with the modal pieces. That likens them.
 - *Interstellar Space* – *New Orbit* (oppositional): 33 years apart; the only ground is an era with no end.
 - *Karma* – *Live at the Village Vanguard* (oppositional): The source likens the two; the engine shows a piano contrast.
 - *Live at the Village Vanguard* – *Meditations* (oppositional): The words are about Meditations alone.
 - *Out to Lunch!* – *Point of Departure* (oppositional): Leader on one, sideman on the other: no contrast.
 - “Part 1: Acknowledgement” (*A Love Supreme*) – “Refuge” (*Point of Departure*) (oppositional): Drum strokes per beat, and a remark on sales as ground.
 - “Pannonica” (*Brilliant Corners*) – “3-06 Moon Over Cuba” (*Never No Lament (Blanton–Webster Band)*) (oppositional): 1956 against 1941 on two glossary terms.
-- “Pannonica” (*Brilliant Corners*) – “the sphinx” (*Something Else!!!!*) (oppositional): Slow against fast on glossary terms.
+- “Blue in Green” (*Kind of Blue*) – “chippie” (*Something Else!!!!*) (oppositional): A ballad against a fast tune, on glossary terms.
 - “Blue in Green” (*Kind of Blue*) – “the sphinx” (*Something Else!!!!*) (oppositional): Slow against fast on one glossary term.
+- “Goodbye Pork Pie Hat” (*Mingus Ah Um*) – “All Africa” (*We Insist! Freedom Now Suite*) (oppositional): Sparse against busy drums on a list as ground.
 
 <!-- numbers: end -->

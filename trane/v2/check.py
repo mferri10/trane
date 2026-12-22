@@ -30,6 +30,7 @@ from pathlib import Path
 from trane import content, sources as legacy_sources
 from trane.v2 import store, works_manual
 from trane.v2.connect.core import tune_alone
+from trane.v2.connect.text_credits import names_person
 
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 ORIGIN_PREFIX = {"quote": ("quote:",), "measurement": ("feature:",), "discography": ("mb:", "legacy:", "manual:")}
@@ -123,6 +124,15 @@ def _json(text, default):
         return None
 
 
+def _credit_quote(conn, credit) -> str | None:
+    """Why the quote behind a credit does not carry it (trane-a105): it must be about the record and name the person."""
+    q = conn.execute("SELECT quote, record FROM quotes WHERE id = ?", (credit["fact"][6:],)).fetchone()
+    if q["record"] != credit["record"]:
+        return f"the quote is about {q['record']}"
+    name = conn.execute("SELECT name FROM tags WHERE id = ?", (credit["tag"],)).fetchone()[0]
+    return None if names_person(name, q["quote"]) else f"the quote does not name {name}"
+
+
 def problems(db: Path | None = None) -> tuple[list, list]:
     """(problems, warnings) of the store."""
     path = db or store.DB
@@ -153,6 +163,8 @@ def problems(db: Path | None = None) -> tuple[list, list]:
 
         for c in conn.execute("SELECT rowid, * FROM credits"):
             why = refs.problem(c["fact"])
+            if not why and c["fact"].startswith("quote:"):
+                why = _credit_quote(conn, c)
             if why:
                 errs.append(f"credit {c['rowid']} ({c['tag']} on {c['track'] or c['record']}): {c['fact']}: {why}")
 

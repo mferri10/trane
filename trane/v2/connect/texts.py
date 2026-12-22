@@ -89,7 +89,8 @@ class Names:
 
 
 def sentences(text: str, start: int, end: int, most_words: int) -> str:
-    """The sentences of `text` that hold the span, cut to `most_words` words around it."""
+    """The sentences of `text` that hold the span, cut to `most_words` words around it. The span itself is never cut:
+    it holds the two names, and a text without them says nothing about the pair (trane-a105)."""
     cuts = [0] + [m.end() for m in SENTENCE_END.finditer(text)] + [len(text)]
     a = max(c for c in cuts if c <= start)
     b = min(c for c in cuts if c >= end)
@@ -97,11 +98,15 @@ def sentences(text: str, start: int, end: int, most_words: int) -> str:
     words = out.split()
     if len(words) <= most_words:
         return " ".join(words)
-    # Too long: keep the words around the middle of the span.
-    before = len(text[a:(start + end) // 2].split())
-    lo = max(0, min(len(words) - most_words, before - most_words // 2))
-    cut = " ".join(words[lo:lo + most_words])
-    return ("… " if lo else "") + cut + (" …" if lo + most_words < len(words) else "")
+    # Too long: keep the whole span, and as many words on each side as the limit leaves.
+    first = len(text[a:start].split())
+    if start > a and not text[start - 1].isspace() and first:
+        first -= 1   # the span starts inside a word ("(Karma"): that word stays whole
+    last = len(text[a:end].split())
+    size = max(most_words, last - first)
+    lo = max(0, min(len(words) - size, first - (size - (last - first)) // 2))
+    cut = " ".join(words[lo:lo + size])
+    return ("… " if lo else "") + cut + (" …" if lo + size < len(words) else "")
 
 
 def prose_share(text: str) -> float:

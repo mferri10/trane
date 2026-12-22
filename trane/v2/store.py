@@ -27,7 +27,8 @@ ORIGINS = ("quote", "measurement", "discography")
 LAYERS = ("social", "historical", "sound", "critical", "tune")
 DIRECTIONS = ("aligned", "oppositional")
 TEXT_KINDS = ("essay", "featured", "note", "panel", "path")
-CLASS_RELATIONS = ("likens", "contrasts", "names")
+CLASS_RELATIONS = ("likens", "contrasts", "names")                          # migration 2
+READ_RELATIONS = ("likens", "contrasts", "groups", "names", "misread")      # migration 9
 WORK_ROLES = ("composer", "writer", "lyricist")
 NAMED_BY = ("critic", "artist")            # who names a record with an era or a style
 DISSENTS = ("denies", "artist rejects")    # a quote that refuses the name
@@ -362,6 +363,26 @@ MIGRATIONS = [
     ALTER TABLE path_steps ADD COLUMN score REAL NOT NULL DEFAULT 0;
     ALTER TABLE path_steps ADD COLUMN added_at TEXT;                  -- the day the track entered the path
     CREATE INDEX texts_path ON texts(path);
+    """,
+    # 9: what a linking text says (trane-a105). The old classes answered a smaller question, so their texts are read
+    # again: the table is made new.
+    f"""
+    DROP TABLE classes;
+    CREATE TABLE classes (                    -- what a model read in one linking quote or passage about a pair
+        key TEXT PRIMARY KEY,                 -- critical.key(a, b, text)
+        grain TEXT NOT NULL,
+        a TEXT NOT NULL,
+        b TEXT NOT NULL,
+        ref TEXT NOT NULL,                    -- quote:<id> or source:<id>
+        pages TEXT NOT NULL DEFAULT '',
+        text TEXT NOT NULL,
+        relation TEXT NOT NULL CHECK ({_in('relation', READ_RELATIONS)}),
+        words TEXT NOT NULL DEFAULT '',       -- the words of the text that show it, verbatim
+        said TEXT NOT NULL DEFAULT '',        -- what the text says about the pair, in one line; a misread: what the title stands for
+        facts TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(facts)),   -- [{{kind, record, track, value, instrument, words}}]
+        model TEXT NOT NULL,
+        at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+    );
     """,
 ]
 

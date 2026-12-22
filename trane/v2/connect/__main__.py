@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from trane.v2 import store
-from trane.v2.connect import aggregate, classify
+from trane.v2.connect import aggregate, classify, critical
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import passes
 
@@ -45,13 +45,13 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="The connection engine.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="compute everything and write the store")
-    r.add_argument("--no-classes", action="store_true", help="ignore the classes of the model: every linking text is aligned")
+    r.add_argument("--no-classes", action="store_true", help="ignore the readings of the model: every linking text is aligned")
     r.add_argument("--packs", type=Path, default=None, help="a folder of source packs: each names the featured track of its record")
-    c = sub.add_parser("classify", help="class the linking quotes and passages with a model")
+    c = sub.add_parser("classify", help="read the linking quotes and passages with a model")
     c.add_argument("--budget", type=float, required=True, help="USD: the run stops before the ledger crosses it")
     c.add_argument("--model", default=None)
     c.add_argument("--dry-run", action="store_true")
-    c.add_argument("--again", choices=("likens", "contrasts", "names"), default=None, help="read the texts of this class again")
+    c.add_argument("--again", choices=(*critical.RELATIONS, "all"), default=None, help="read the texts of this relation again")
     s = sub.add_parser("show", help="print the connections of one record")
     s.add_argument("record")
     s.add_argument("--tracks", action="store_true")

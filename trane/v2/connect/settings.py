@@ -67,18 +67,22 @@ STYLE_MIN_SOURCES = 2         # an era or a style counts on a record that this m
 NAME_WINDOW = 700        # characters: two records named this close in a stored text are "in one passage"
 LIST_LIMIT = 5           # a window that names this many records is a list, not a statement
 PROSE_MIN = 0.45         # a passage with a smaller share of plain lower-case words is a list, an index or a discography
-PASSAGE_BASE = 0.7       # 1 - PASSAGE_BASE ** n, with n independent sources that name both
-QUOTE = 0.6              # a stored quote about one record that names the other
 PASSAGES_KEPT = 4        # passages kept on a factor, one per independent source
-SNIPPET_WORDS = 90       # the most words of a kept passage
+SNIPPET_WORDS = 90       # the most words of a kept passage; more only when the two names stand further apart
 TERM_MAX_SHARE = 0.2     # a term on more than this share of the records makes no factor
 TERM_UNIT = 0.35         # one shared term, times how rare it is, to the power TERM_POWER
 TERM_POWER = 2.0         # above 1, a common glossary term ("the bridge", "dynamics") counts for almost nothing
 TERMS_CAP = 0.6          # the most that shared terms give
-# With the classes of a model (see classify.py): what a passage is worth by its class.
-CLASS_WEIGHT = {"likens": 1.0, "contrasts": 1.0, "names": 0.5}
+# What one independent source gives, by what its text does with the two records (`classify.py` reads it). Sources add
+# up under 1. A text that states a relation counts more than a usual drum measure: 0.6 from one source, 0.84 from two.
+# A text that only names both is thin: 0.14 from two passages (Marco, 2026-12-22). A misread and a text that nobody
+# has read make no factor.
+STATED = 0.6
+NAMED = {"quote": 0.15, "passage": 0.075}
+UNREAD = {"quote": 0.6, "passage": 0.3}   # the engine with no reading at all (`--no-classes`)
 USE_CLASSES = True       # False: every linking quote and passage is an aligned factor
 CLASSIFIER = "deepseek/deepseek-v4.1-flash"
+CREDIT_SOURCES = 2       # independent texts for a new player on a record whose line-up the discography holds; else one
 
 # ---------------------------------------------------------------- tune
 

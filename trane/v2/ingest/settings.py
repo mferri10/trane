@@ -17,8 +17,9 @@ def limit_usd() -> float:
 
 # What a paid stage costs at most, before it starts: a stage that would pass the limit does not start.
 # hearing: per minute of audio (0.007 to 0.011 measured). The others per record, from the bench and trane-a94.
+# connect: about 0.0016 USD per linking text; *Pharoah* has 134, and a text that is not read makes no factor (trane-a105).
 # paths: the most that the stage may spend. The first 14 paths cost 0.46 USD: 0.08 for the pick call, 0.03 per path (trane-a99).
-ESTIMATE = {"hearing_per_min": 0.012, "harvest": 0.05, "pack": 0.35, "tags": 0.05, "connect": 0.05, "write": 0.8,
+ESTIMATE = {"hearing_per_min": 0.012, "harvest": 0.05, "pack": 0.35, "tags": 0.05, "connect": 0.25, "write": 0.8,
             "panel": 0.15, "paths": 0.25}
 PATHS_LEAST = 0.05          # USD: with less room than this under the limit, the paths stage calls no model
 

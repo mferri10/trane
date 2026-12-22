@@ -11,7 +11,7 @@ import trane.sources as sources
 from trane.v2 import build as v2_build
 from trane.v2 import check as v2_check
 from trane.v2 import store
-from trane.v2.connect import aggregate, classify, clips, critical, historical, review, social, sound, texts, tune
+from trane.v2.connect import aggregate, classify, clips, critical, historical, review, social, sound, text_credits, texts, tune
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import Library, layer_score, noisy_or, rarity
 
@@ -568,16 +568,41 @@ def test_two_records_named_in_one_passage(db, library):
     assert sorted(i["family"] for i in items) == ["author:carl critic", "author:dora other"]   # one per author; the list is no passage
     fs = [f for f in critical.factors(lib, None, links) if f.pair == ("alpha", "beta")]
     assert [(f.kind, f.direction) for f in fs] == [("passage", "aligned")]
-    assert fs[0].strength == pytest.approx(1 - S.PASSAGE_BASE ** 2) and fs[0].data["sources"] == 2
+    assert fs[0].strength == pytest.approx(1 - (1 - S.UNREAD["passage"]) ** 2) and fs[0].data["sources"] == 2
     assert all(e.startswith("source:crit-") for e in fs[0].evidence)
     assert "Alpha Suite" in fs[0].data["passages"][0]["text"] and fs[0].data["passages"][0]["stance"] == "formal"
-    # With the class of a model, the contrast becomes an oppositional factor that says a model classed it.
+    # With a reading, the contrast becomes an oppositional factor that says a model read it.
     dora = next(i for i in items if i["family"] == "author:dora other")
     classes = {critical.key("alpha", "beta", dora["text"]): {"relation": "contrasts", "words": "is not at all like", "model": "m"}}
     fs = {f.kind: f for f in critical.factors(lib, classes, critical.pool(lib)) if f.pair == ("alpha", "beta")}
     assert fs["contrast"].direction == "oppositional" and fs["contrast"].data["classed"]
     assert "is not at all like" in fs["contrast"].line
-    assert fs["passage"].strength == pytest.approx((1 - S.PASSAGE_BASE) * S.CLASS_WEIGHT["names"])   # the other one has no class: it only names
+    assert "passage" not in fs                                        # nobody has read the other one: it makes no factor
+    assert fs["contrast"].strength == pytest.approx(S.STATED)
+    carl = next(i for i in items if i["family"] == "author:carl critic")
+
+    def passage(relation, said=""):
+        read = classes | {critical.key("alpha", "beta", carl["text"]): {"relation": relation, "words": "into the same idea", "said": said, "model": "m"}}
+        return next((f for f in critical.factors(lib, read, critical.pool(lib)) if f.pair == ("alpha", "beta") and f.kind == "passage"), None)
+
+    assert passage("misread") is None                                 # a title that stands for something else is no link
+    assert passage("names").strength == pytest.approx(S.NAMED["passage"]) and "names both in one passage" in passage("names").line
+    for relation in critical.STATED[:1] + critical.STATED[2:]:        # likens, groups
+        f = passage(relation, "Beta Blues takes the idea of Alpha Suite further.")
+        assert f.strength == pytest.approx(S.STATED) and f.direction == "aligned"
+        assert f.line == "Carl Critic: Beta Blues takes the idea of Alpha Suite further"
+        said = f.data["said"][0]
+        assert (said["relation"], said["words"], said["author"], said["stance"]) == (relation, "into the same idea", "Carl Critic", "formal")
+        assert said["ref"].startswith("source:crit-") and said["line"].startswith("Beta Blues")
+
+
+def test_the_cut_of_a_long_passage_keeps_both_names():
+    text = "Before it. " + "One long sentence opens with Alpha Suite " + "and " * 60 + "ends with Beta Blues " + "and more " * 40 + "at last. After it."
+    start, end = text.index("Alpha Suite"), text.index("Beta Blues") + len("Beta Blues")
+    for most in (20, 90):                                             # the names stand 60 words apart
+        cut = texts.sentences(text, start, end, most)
+        assert "Alpha Suite" in cut and "Beta Blues" in cut and "Before it" not in cut
+        assert len(cut.replace("…", "").split()) == max(most, len(text[start:end].split()))
 
 
 def test_a_title_needs_a_person_of_its_record(db, library):
@@ -602,7 +627,7 @@ def test_a_quote_about_one_record_that_names_the_other(db):
     lib = lib_of()
     fs = {f.pair: f for f in critical.factors(lib, None, critical.pool(lib)) if f.kind == "quote"}
     assert set(fs) == {("alpha", "beta")}        # same artist: the title is hers. A quote about Bob Other's record names no Tester
-    assert fs[("alpha", "beta")].evidence == ["quote:beta:q1"] and fs[("alpha", "beta")].strength == pytest.approx(S.QUOTE)
+    assert fs[("alpha", "beta")].evidence == ["quote:beta:q1"] and fs[("alpha", "beta")].strength == pytest.approx(S.UNREAD["quote"])
     assert "Carl Critic, on *Beta Blues*, names *Alpha Suite*" == fs[("alpha", "beta")].line
 
 
@@ -626,11 +651,83 @@ def test_shared_terms_count_by_how_rare_they_are(db, monkeypatch):
 
 def test_a_class_needs_its_words_in_the_text():
     text = "The second record is not at all like the first."
-    assert classify.verified({"relation": "contrasts", "words": "not at all like"}, text) == {"relation": "contrasts", "words": "not at all like"}
+    assert classify.verified({"relation": "contrasts", "words": "not at all like"}, text) == {"relation": "contrasts", "words": "not at all like", "said": "", "facts": []}
     assert classify.verified({"relation": "contrasts", "words": "a famous rivalry"}, text)["relation"] == "names"   # from memory
     assert classify.verified({"relation": "likens", "words": ""}, text)["relation"] == "names"
     assert classify.verified({"relation": "rivals", "words": "not at all like"}, text)["relation"] == "names"
-    assert classify.verified({"relation": "names", "words": "x"}, text) == {"relation": "names", "words": ""}
+    assert classify.verified({"relation": "names", "words": "xyz"}, text)["words"] == ""
+    assert classify.verified({"relation": "misread", "words": ""}, text)["relation"] == "names"   # a misread deletes a link: it must show why
+
+
+def test_a_line_may_not_bring_a_name_or_a_number_from_memory():
+    text = "Beta Blues is not at all like Alpha Suite, said the critic."
+    read = lambda said: classify.verified({"relation": "contrasts", "words": "not at all like", "said": said}, text,  # noqa: E731
+                                          names="Ann Tester, 1960", titles={"A": "Alpha Suite", "B": "Beta Blues"})
+    assert read("Beta Blues differs from Tester's Alpha Suite of 1960.")["said"]
+    assert read("A critic sets B against A here.")["said"] == "A critic sets Beta Blues against Alpha Suite here."
+    assert read("Beta Blues sets A Love Supreme aside")["said"] == ""      # and a title with an "A" in it stays a title: here a strange one
+    assert classify._titled("It echoes A Love Supreme, as B does", {"A": "Alpha", "B": "Beta"}) == "It echoes A Love Supreme, as Beta does"
+    for memory in ("Beta Blues differs, as Miles Davis noted.", "Beta Blues differs from the 1959 style."):
+        got = read(memory)
+        assert got["said"] == "" and got["relation"] == "contrasts" and "does not" in got["refused"]
+
+
+# ---- a credit from a text ------------------------------------------------------------------------------------
+
+
+def _player(value, words, instrument="drums", record="delta", kind="player"):
+    return {"kind": kind, "record": record, "track": None, "value": value, "instrument": instrument, "words": words}
+
+
+def _reading(conn, n, source, facts, text="t"):
+    conn.execute("INSERT INTO classes (key, grain, a, b, ref, text, relation, facts, model) VALUES (?, 'record', 'alpha', 'delta', ?, ?, 'names', ?, 'm')",
+                 (f"k{n}", f"source:{source}", text, json.dumps(facts)))
+
+
+def test_a_player_of_a_text_becomes_a_credit(db, library):
+    said = "Carl Drums sits at the drums on Delta, and Bob Other brings his trumpet."
+    with_texts(library, {"crit-a": ("Carl Critic", FILL + said + FILL), "crit-b": ("Carl Critic", FILL + said + FILL), "crit-c": ("Dora Other", FILL + said + FILL)})
+    facts = [_player("Carl Drums", "Carl Drums sits at the drums on Delta")]
+    with store.writer() as conn:
+        _reading(conn, 1, "crit-a", facts + [
+            _player("Drums", "Carl Drums sits at the drums"),                         # a surname alone
+            _player("Nina Nobody", "Carl Drums sits at the drums"),                   # no person tag
+            _player("Bob Other", "Bob Other brings his trumpet", instrument=""),      # no instrument
+            _player("Ann Tester", "Ann Tester plays drums"),                          # words that the stored text does not hold
+        ])
+        assert text_credits.write(conn, log=lambda m: None) == {"credits": 1, "refused": 4}
+        assert text_credits.write(conn, log=lambda m: None)["credits"] == 1           # made again, not twice
+    conn = store.reader()
+    row = conn.execute("SELECT * FROM credits WHERE fact LIKE 'quote:%'").fetchall()
+    assert [(r["record"], r["tag"], r["role"], r["fact"]) for r in row] == [("delta", "person:carl-drums", "drums", "quote:credit:delta:carl-drums:crit-a")]
+    f = {f.kind: f for f in social.factors(lib_of()) if f.pair == ("alpha", "delta")}["person:carl-drums"]   # the social layer reads it as any credit
+    assert "quote:credit:delta:carl-drums:crit-a" in f.evidence
+    assert not any(i["ref"].startswith("quote:credit:") for v in critical.pool(lib_of()).values() for i in v)
+    assert v2_check.problems()[0] == []
+    with store.writer() as w:
+        w.execute("UPDATE quotes SET quote = 'He sits at the kit' WHERE id LIKE 'credit:%'")
+    assert any("does not name Carl Drums" in e for e in v2_check.problems()[0])
+
+
+def test_a_full_line_up_needs_two_independent_texts(db, library):
+    said = "Bob Other plays trumpet on Alpha Suite, they say."
+    with_texts(library, {"crit-a": ("Carl Critic", FILL + said + FILL), "crit-b": ("Carl Critic", FILL + said + FILL), "crit-c": ("Dora Other", FILL + said + FILL)})
+    facts = [_player("Bob Other", "Bob Other plays trumpet on Alpha Suite", "trumpet", "alpha"), _player("Carl Drums", "x", "drums", "alpha")]
+    with store.writer() as conn:
+        _reading(conn, 1, "crit-a", facts)                          # Carl Drums plays there already: no second credit, no refusal
+        assert text_credits.write(conn, log=lambda m: None) == {"credits": 0, "refused": 1}
+        _reading(conn, 2, "crit-b", facts)                          # the same critic again
+        assert text_credits.write(conn, log=lambda m: None)["credits"] == 0
+        _reading(conn, 3, "crit-c", facts)
+        assert text_credits.write(conn, log=lambda m: None) == {"credits": 1, "refused": 0}
+        assert conn.execute("SELECT count(*) FROM credits WHERE fact LIKE 'quote:credit:alpha:bob-other:%'").fetchone()[0] == 2
+
+
+def test_an_instrument_must_stand_in_the_words():
+    assert text_credits.instrument("tenor sax", "Pharoah Sanders on Tenor Sax") == "tenor saxophone"
+    assert text_credits.instrument("drums", "the drummer Rashied Ali") == "drums"
+    assert text_credits.instrument("bassist", "Juini Booth on Bass") == "bass"
+    assert text_credits.instrument("piano", "Larry Young was there") == ""
 
 
 def test_classify_stores_classes_once_and_stops_at_the_budget(db, library):
@@ -650,12 +747,15 @@ def test_classify_stores_classes_once_and_stops_at_the_budget(db, library):
     assert first["stopped"] and first["done"] == 1 and len(calls) == 1
     counts = classify.run(5, chat=chat, log=lambda m: None)
     assert counts["todo"] == 1 and counts["done"] == 1
-    assert "A: Alpha Suite (Ann Tester)" in calls[0] and "Passage:" in calls[0]
+    assert "A: the record “Alpha Suite” by Ann Tester" in calls[0] and "Passage:" in calls[0]
     conn = store.reader()
     assert sorted(r[0] for r in conn.execute("SELECT relation FROM classes")) == ["contrasts", "likens"]
     conn.close()
     assert classify.run(5, chat=chat, log=lambda m: None)["todo"] == 0           # a text with a class is not sent again
     assert len(calls) == 2
+    with store.writer() as w:                                                    # a reading that a session corrected by hand
+        w.execute("UPDATE classes SET model = ? WHERE relation = 'likens'", (classify.HAND,))
+    assert classify.run(5, chat=chat, log=lambda m: None, again="all")["todo"] == 1 and len(calls) == 3   # is not read again
     res = run()
     c = {c.pair: c for c in res.connections}[("alpha", "beta")]
     assert {f.kind for f in c.factors if f.layer == "critical"} == {"passage", "contrast"}

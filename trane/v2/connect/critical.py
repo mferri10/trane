@@ -4,29 +4,33 @@ Factors:
   quote      a stored quote about one record names the other (or, between tracks, a quote on a track names a track)
   passage    stored texts name both records within `NAME_WINDOW` characters, in a sentence and not in a list:
              one count per independent source
-  contrast   the same quotes and passages, when a model classed them as "contrasts": oppositional
+  contrast   the same quotes and passages, when the text sets the two against each other: oppositional
   terms      stored quotes describe both records with the same term (vamp, pedal point), weighted by how rare it is
 
 `pool()` finds the linking quotes and passages by code (`texts.py` holds the name rules). The quote or the
 passage is the evidence, and it stays on the factor with its source and the stance of that source.
 
-**The class of a model.** A bounded call (`classify.py`) reads one linking quote or passage and says what it does
-with the two records: `likens`, `contrasts` or only `names` both. The class changes the weight and the direction
-of a link that code found; it never makes a link. The classes live in the table `classes` of the store, so the
-engine itself runs with no model. A factor says in `data` that a model classed it. With `USE_CLASSES` off, every
-link is aligned at full weight: this is the engine with no model at all.
+**The reading.** A bounded call (`classify.py`) reads each linking quote or passage first and says what it states:
+`likens`, `contrasts`, `groups`, only `names` both, or `misread` (a title stands for something else). A text that
+states a relation counts `STATED`; one that only names both counts little (`NAMED`); a misread, and a text that
+nobody has read yet, make no factor. The reading never makes a link. The readings live in the table `classes` of the
+store, so the engine itself runs with no model. `data.said` of a factor holds what each text says, in one line, with
+its verbatim words. With `USE_CLASSES` off, every link is aligned (`UNREAD`): this is the engine with no model at all.
 """
 
 import collections
 import hashlib
 import itertools
 
+from trane.v2 import store
 from trane.v2.connect import settings as S
 from trane.v2.connect import texts
 from trane.v2.connect.core import Library, factor, listing, noisy_or, rarity, title
 
 LAYER = "critical"
-RELATIONS = ("likens", "contrasts", "names")
+RELATIONS = store.READ_RELATIONS
+STATED = ("likens", "contrasts", "groups")      # the text states a relation between the two
+STATES = (*STATED, "misread")                   # these need words of the text that show them
 
 
 def key(a: str, b: str, text: str) -> str:
@@ -51,8 +55,8 @@ def pool(lib: Library, names: texts.Names | None = None, db=None) -> dict:
     # ---- a stored quote about one record that names another record, or a track of another record
     for q in lib.quotes:
         a = q["record"]
-        if not a or q["source"] not in lib.sources:
-            continue
+        if not a or q["source"] not in lib.sources or q["id"].startswith("credit:"):
+            continue   # the words behind a credit from a text (`text_credits.py`) are no reading of the record
         for b in records:
             if b == a:
                 continue
@@ -102,13 +106,15 @@ def pool(lib: Library, names: texts.Names | None = None, db=None) -> dict:
     return out
 
 
-def _weight(item: dict, a: str, b: str, classes: dict | None) -> tuple:
-    """(weight, class or None) of one linking text. With no classes in use: full weight, no class."""
+def _read(item: dict, a: str, b: str, classes: dict | None) -> tuple:
+    """(strength, reading or None) of one linking text. With no readings in use: the link as code found it. A misread
+    and a text that nobody has read give 0."""
     if classes is None:
-        return 1.0, None
+        return S.UNREAD[item["kind"]], None
     c = classes.get(key(a, b, item["text"]))
-    relation = c["relation"] if c else "names"
-    return S.CLASS_WEIGHT[relation], (c or {"relation": "names", "words": "", "model": ""})
+    if c is None or c["relation"] == "misread":
+        return 0.0, c
+    return (S.STATED if c["relation"] in STATED else S.NAMED[item["kind"]]), c
 
 
 def _shown(items: list) -> list:
@@ -117,29 +123,46 @@ def _shown(items: list) -> list:
             for i in items[:S.PASSAGES_KEPT]]
 
 
+def _said(items: list) -> list:
+    """What each text says about the pair: the line of the reader, the verbatim words, the source and its stance."""
+    return [{"relation": i["class"]["relation"], "line": i["class"].get("said", ""), "words": i["class"]["words"], "ref": i["ref"]}
+            | {k: i[k] for k in ("source", "author", "year", "pages", "stance") if i.get(k) not in (None, "")}
+            for i in items[:S.PASSAGES_KEPT] if i.get("class")]
+
+
+def _line_of(items: list) -> str:
+    """The line of a factor whose first text states a relation: who says it, and what. A likeness comes before a group."""
+    first = items[0]
+    what = first["class"].get("said") or f"“{first['class']['words']}”"
+    more = sum(1 for i in items if i["class"]["relation"] in STATED) - 1
+    return f"{first['author']}: {what.rstrip('.')}" + (f" (and {more} more source{'s' if more > 1 else ''})" if more else "")
+
+
 def factors(lib: Library, classes: dict | None = None, links: dict | None = None) -> list:
-    """The critical factors. `classes` maps `key()` to {relation, words, model}; None runs with no model class."""
+    """The critical factors. `classes` maps `key()` to {relation, words, said, model}; None runs with no reading."""
     links = pool(lib) if links is None else links
     out = []
     for (grain, a, b), items in sorted(links.items()):
         for i in items:
-            i["weight"], i["class"] = _weight(i, a, b, classes)
+            i["weight"], i["class"] = _read(i, a, b, classes)
+        items = [i for i in items if i["weight"]]
         apart = [i for i in items if i["class"] and i["class"]["relation"] == "contrasts"]
         alike = [i for i in items if i not in apart]
         by_kind = collections.defaultdict(list)
-        for i in sorted(alike, key=lambda i: (-i["weight"], i["gap"], i["ref"])):
+        for i in sorted(alike, key=lambda i: (-i["weight"], not (i["class"] or {}).get("said"), (i["class"] or {}).get("relation") != "likens", i["gap"], i["ref"])):
             by_kind[i["kind"]].append(i)
-        classed = {"classed": True} if classes is not None else {}
-        for i_kind, base in (("quote", S.QUOTE), ("passage", 1 - S.PASSAGE_BASE)):
+        for i_kind in ("quote", "passage"):
             mine = by_kind.get(i_kind) or []
             if not mine:
                 continue
             fams = collections.OrderedDict()
             for i in mine:
                 fams.setdefault(i["family"], i)
-            strength = noisy_or(base * i["weight"] for i in fams.values())
-            authors = listing(list(dict.fromkeys(i["author"] for i in fams.values())))
-            if i_kind == "quote":
+            each = list(fams.values())
+            authors = listing(list(dict.fromkeys(i["author"] for i in each)))
+            if each[0]["class"] and each[0]["class"]["relation"] in STATED:
+                line = _line_of(each)
+            elif i_kind == "quote":
                 about = mine[0]["about"]
                 other = b if about == a else a
                 named = title(lib, grain, other)
@@ -149,19 +172,16 @@ def factors(lib: Library, classes: dict | None = None, links: dict | None = None
             else:
                 n = len(fams)
                 line = f"{n} independent source{'s' if n > 1 else ''} name{'' if n > 1 else 's'} both in one passage: {authors}"
-            out.append(factor(LAYER, grain, a, b, i_kind, strength, [i["ref"] for i in fams.values()][:8], line, family="named",
-                              data={"sources": len(fams), "passages": _shown(list(fams.values()))} | classed))
+            out.append(factor(LAYER, grain, a, b, i_kind, noisy_or(i["weight"] for i in each), [i["ref"] for i in each][:8], line, family="named",
+                              data={"sources": len(fams), "passages": _shown(each)} | ({"said": _said(each), "classed": True} if classes is not None else {})))
         if apart:
             fams = collections.OrderedDict()
-            for i in sorted(apart, key=lambda i: (i["gap"], i["ref"])):
+            for i in sorted(apart, key=lambda i: (not i["class"].get("said"), i["gap"], i["ref"])):
                 fams.setdefault(i["family"], i)
-            first = next(iter(fams.values()))
-            words = f": “{first['class']['words']}”" if first["class"]["words"] else ""
-            out.append(factor(LAYER, grain, a, b, "contrast", noisy_or((1 - S.PASSAGE_BASE) * i["weight"] for i in fams.values()),
-                              [i["ref"] for i in fams.values()][:8],
-                              f"{listing(list(dict.fromkeys(i['author'] for i in fams.values())))} set{'s' if len(fams) == 1 else ''} the two against each other{words}",
-                              direction="oppositional", family="contrast",
-                              data={"sources": len(fams), "passages": _shown(list(fams.values())), "classed": True}))
+            each = list(fams.values())
+            out.append(factor(LAYER, grain, a, b, "contrast", noisy_or(i["weight"] for i in each), [i["ref"] for i in each][:8],
+                              _line_of(each), direction="oppositional", family="contrast",
+                              data={"sources": len(fams), "passages": _shown(each), "said": _said(each), "classed": True}))
 
     # ---- the same term on both records, from stored quotes
     terms = {tag: on for tag, on in lib.tagged("term", origin="quote").items() if 2 <= len(on) <= S.TERM_MAX_SHARE * lib.n}

@@ -367,9 +367,9 @@ def connect(ctx: Ctx) -> None:
     from trane.v2.connect import aggregate, classify
     from trane.v2.connect.__main__ import packs_in
 
-    ctx.need(S.ESTIMATE["connect"], "the classes of the connections")
+    ctx.need(S.ESTIMATE["connect"], "the reading of the linking texts")
     got = classify.run(J.own_spend(ctx.id) + S.ESTIMATE["connect"], ledger=ctx.ledger, log=ctx.log)
-    ctx.log(f"connect: classes {got}")
+    ctx.log(f"connect: readings {got}")
     res = aggregate.run(packs=packs_in(packs_dir()), log=ctx.log)
     ctx.log(f"connect: {res.counts}")
 

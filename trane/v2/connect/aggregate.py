@@ -33,7 +33,7 @@ import json
 import numpy as np
 
 from trane.v2 import store
-from trane.v2.connect import critical, historical, social, sound, texts, tune
+from trane.v2.connect import critical, historical, social, sound, text_credits, texts, tune
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import Library, layer_score, passes, tune_alone
 
@@ -279,16 +279,17 @@ def compute(lib: Library, classes: dict | None = None, packs: dict | None = None
     rk = ranks(lib, snd)
     feat = featured(lib, connections, packs)
     counts = {"factors": len(kept), "records": len(record_conn), "tracks": n_tracks, "ranks": len(rk),
-              "linking_texts": sum(len(v) for v in links.values()), "classes": len(classes or {})}
+              "linking_texts": sum(len(v) for v in links.values()), "classes": len(classes or {}),
+              "unread": sum(1 for (_, a, b), v in links.items() for i in v if critical.key(a, b, i["text"]) not in (classes or {}))}
     return Result(kept, connections, rk, feat, counts)
 
 
 # ---------------------------------------------------------------- the store
 
 def classes_of(conn) -> dict:
-    """The stored classes of the model: key -> {relation, words, model}."""
-    return {r["key"]: {"relation": r["relation"], "words": r["words"], "model": r["model"]}
-            for r in conn.execute("SELECT key, relation, words, model FROM classes")}
+    """The stored readings of the model: key -> {relation, words, said, model}."""
+    return {r["key"]: {"relation": r["relation"], "words": r["words"], "said": r["said"], "model": r["model"]}
+            for r in conn.execute("SELECT key, relation, words, said, model FROM classes")}
 
 
 def write(conn, result: Result) -> dict:
@@ -337,6 +338,8 @@ def run(db_path=None, packs: dict | None = None, use_classes: bool | None = None
     """Compute everything and write it. The engine at each ingest: `uv run python -m trane.v2.connect run`."""
     use = S.USE_CLASSES if use_classes is None else use_classes
     with store.writer(db_path) as conn:
+        if use:
+            log(f"credits from texts: {text_credits.write(conn, log=log)}")   # before the library is read: the social layer counts them
         lib = Library(conn)
         result = compute(lib, classes_of(conn) if use else None, packs, log=log)
         log(f"store: {write(conn, result)}")

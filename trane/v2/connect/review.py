@@ -8,7 +8,7 @@ Three questions, on the records that the store holds, with no model in the loop:
   2. For each record, the five best aligned and the five best oppositional connections, with their factors.
      Marco marks each one good, obvious or wrong.
   3. The share of connections per mix of layers.
-It also compares the engine with and without the classes of the model, and lists the links that only an
+It also compares the engine with and without the readings of the model, and lists the links that only an
 embedding makes.
 
 The page is plain and local. It reads the store (run the engine first) and saves each mark at once to
@@ -27,7 +27,7 @@ from pathlib import Path
 
 from trane import content
 from trane.v2 import store
-from trane.v2.connect import aggregate, critical
+from trane.v2.connect import aggregate, critical, text_credits
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import Library, passes, tune_alone
 
@@ -191,7 +191,7 @@ def as_rows(result: aggregate.Result) -> dict:
 
 
 def compare(conn) -> dict:
-    """The engine with the classes of the model against the engine with none: what the model changes."""
+    """The engine with the readings of the model against the engine with none: what the model changes."""
     lib = Library(conn)
     classes = aggregate.classes_of(conn)
     links = critical.pool(lib)
@@ -287,6 +287,31 @@ def tally(marks: dict, conns: dict) -> dict:
 
 # ---------------------------------------------------------------- the report
 
+def readings(conn, lib: Library) -> list:
+    """What the model read in the linking texts, the misreads by record, and the credits that come from a text."""
+    links = critical.pool(lib)
+    rows = {r["key"]: r for r in conn.execute("SELECT * FROM classes")}
+    live = {critical.key(a, b, i["text"]) for (_, a, b), items in links.items() for i in items}
+    n = collections.Counter(rows[k]["relation"] for k in live if k in rows)
+    out = [f"{len(live)} texts name two records or tracks. {len(live - set(rows))} of them have no reading and make no factor.\n",
+           "| What the text does | Texts | With a line of what it says |\n|---|---|---|"]
+    for rel in critical.RELATIONS:
+        out.append(f"| {rel} | {n[rel]} | {sum(1 for k in live if k in rows and rows[k]['relation'] == rel and rows[k]['said'])} |")
+    per = collections.Counter(x for k in live if k in rows and rows[k]["relation"] == "misread" for x in (rows[k]["a"], rows[k]["b"]))
+    if per:
+        out.append(f"\nThe records with the most misreads (a misread counts on both of its records): "
+                   f"{', '.join(f'{_name(lib, r)} {c}' for r, c in per.most_common(6))}.")
+    credits, refused = text_credits.found(conn)
+    out.append(f"\n{len(credits)} credit(s) come from a text, because the discography does not hold the player:\n")
+    for c in credits:
+        by = "; ".join(f"“{b['words']}” ({(lib.sources[b['source']]['author'] or lib.sources[b['source']]['title'])})" for b in c["by"])
+        out.append(f"- {c['name']}, {c['role']}, on {_name(lib, c['track'] or c['record'])}: {by}")
+    why = collections.Counter(r["why"] for r in refused)
+    out.append(f"\n{len(refused)} player(s) of a text got no credit: {', '.join(f'{v} {k}' for k, v in why.most_common()) or 'none'}.\n")
+    out += [f"- {r['name']} on {_name(lib, r['record'])} ({r['why']}): “{r['words']}”" for r in refused if r["why"] != "a surname alone"]
+    return out
+
+
 def _name(lib: Library, item: str) -> str:
     if "/" in item:
         t = lib.tracks.get(item)
@@ -358,17 +383,22 @@ def numbers(db_path=None, marks_path=None) -> str:
                 w(f"| {k} | {v} | {share:.0%} |")
             w("")
 
-        w("### With and without the classes of the model\n")
+        w("### What the texts say\n")
+        for line in readings(conn, lib):
+            w(line)
+        w("")
+
+        w("### With and without the readings of the model\n")
         cmp = compare(conn)
-        w(f"The classes in the store: {', '.join(f'{v} {k}' for k, v in sorted(cmp['classes'].items())) or 'none'}.\n")
-        w("| | With no class | With the classes |\n|---|---|---|")
+        w(f"The readings in the store: {', '.join(f'{v} {k}' for k, v in sorted(cmp['classes'].items())) or 'none'}.\n")
+        w("| | With no reading | With the readings |\n|---|---|---|")
         for k, label in (("records", "Connections between records"), ("tracks", "Connections between tracks"),
                          ("critical_aligned", "Aligned critical factors between records"), ("critical_contrast", "Contrast factors between records")):
             w(f"| {label} | {cmp['without'][k]} | {cmp['with'][k]} |")
         w(f"\nOf the lists of five (one per record and direction), {cmp['lists_same']} are the same in both runs and {cmp['lists_changed']} differ. "
-          f"{len(cmp['only_without'])} connection(s) between records exist only with no class, {len(cmp['only_with'])} only with the classes.\n")
+          f"{len(cmp['only_without'])} connection(s) between records exist only with no reading, {len(cmp['only_with'])} only with the readings.\n")
         if cmp["contrasts"]:
-            w("The contrasts that the model found, each with the words of its source:\n")
+            w("The contrasts that the model found, each with what its source says:\n")
             for a, b, line in cmp["contrasts"]:
                 w(f"- {_name(lib, a)} – {_name(lib, b)}: {line}")
             w("")
