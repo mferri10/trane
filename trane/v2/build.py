@@ -328,7 +328,8 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
                 **layout.arrange(records, places),
                 "lines": sorted(map_lines, key=lambda m: (-m["strength"], m["a"], m["b"]))}
     out[AUDIO] = {"tracks": {t["id"]: f"{titles[t['record']]['folder']}/{t['file']}"
-                             for t in tracks if titles[t["record"]]["folder"] and t["file"]}}
+                             for t in tracks if titles[t["record"]]["folder"] and t["file"]},
+                  "folders": {r["id"]: r["folder"] for r in records if r["folder"]}}
     return out
 
 
@@ -436,10 +437,20 @@ def audio_files(out: Path | None = None) -> dict:
     return _read(AUDIO, out).get("tracks") or {}
 
 
+def folder_map(records: dict, files: list) -> dict:
+    """Every folder that stands for a record → the record id: the folder of the record, and each folder that holds
+    its audio files (trane-a115). Jellyfin names an album by the folder of its files, which can lie below the folder
+    of the record; an album with a folder per disc it names by the folder above. Never a part of a path alone: one
+    top folder can hold several albums. `records`: id → folder. `files`: (record id, path under the music root)."""
+    out = {rel.rsplit("/", 1)[0]: rid for rid, rel in files if "/" in rel}
+    return out | {folder: rid for rid, folder in records.items()}
+
+
 def folders(out: Path | None = None) -> dict:
-    """The folder of each record under the music root → the record id (trane-a98): how the library search knows
-    that Trane holds an album. Both sides have the folder; most records carry no Jellyfin id."""
-    return {rel.split("/", 1)[0]: tid.split("/", 1)[0] for tid, rel in audio_files(out).items() if "/" in rel}
+    """The folders of the bundle's records → the record id (trane-a98): how the library search knows that Trane
+    holds an album. Both sides have the folder; most records carry no Jellyfin id."""
+    return folder_map(_read(AUDIO, out).get("folders") or {},
+                      [(tid.split("/", 1)[0], rel) for tid, rel in audio_files(out).items()])
 
 
 def record_ids(out: Path | None = None) -> list:

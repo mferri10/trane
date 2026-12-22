@@ -153,6 +153,18 @@ def recorded_words(days: list) -> str:
     return "; ".join(parts)
 
 
+def holders(conn, folder: str) -> list:
+    """The records that hold this folder: it is their own folder, or the folder of their audio files (trane-a115)."""
+    from trane.v2 import build
+
+    out = []
+    for r in conn.execute("SELECT id, folder, came_from FROM records WHERE folder IS NOT NULL").fetchall():
+        files = conn.execute("SELECT file FROM tracks WHERE record = ? AND file IS NOT NULL", (r["id"],))
+        if folder in build.folder_map({r["id"]: r["folder"]}, [(r["id"], f"{r['folder']}/{t['file']}") for t in files]):
+            out.append(r)
+    return out
+
+
 def resolve(ctx: Ctx) -> None:
     from trane import covers, jellyfin
     from trane.v2 import import_legacy as IL
@@ -164,17 +176,18 @@ def resolve(ctx: Ctx) -> None:
         raise Refused(f"no audio in {folder}")
     conn = store.reader(ctx.db)
     try:
-        held = conn.execute("SELECT id, came_from FROM records WHERE folder = ?", (j["folder"],)).fetchone()
+        held = holders(conn, j["folder"])
     finally:
         conn.close()
     mine = f"ingest:{ctx.id}"
-    if held and held["came_from"] != mine:
-        raise Refused(f"the store already holds this folder as the record {held['id']} ({held['came_from']})")
+    for r in held:
+        if r["came_from"] != mine:
+            raise Refused(f"the store already holds this folder as the record {r['id']} ({r['came_from']})")
     title, artist = clean_title(j["title"] or folder.name), j["artist"]
     canon = canon_entry(title, artist)
     with store.writer(ctx.db) as conn:
-        if held:   # this job made it before: make it again
-            conn.execute("DELETE FROM records WHERE id = ?", (held["id"],))
+        for r in held:   # this job made it before: make it again
+            conn.execute("DELETE FROM records WHERE id = ?", (r["id"],))
         rid = record_id(conn, title, artist, canon)
         imp = IL.Import(conn, log=lambda *_: None)
         for row in conn.execute("SELECT id, mbid FROM tags WHERE type = 'person' AND mbid IS NOT NULL"):

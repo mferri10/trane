@@ -417,6 +417,27 @@ def test_build_writes_the_contract(v2):
     assert json.loads((out / "map.json").read_text())["points"] == chart["points"]
 
 
+def test_the_folder_map_knows_nested_audio(v2):
+    """trane-a115: Jellyfin names an album by the folder of its files, or by the folder above its discs."""
+    run_import()
+    shelf = {"karma": ("Leader__1969__Karma", ["Karma/01 one.mp3", "Karma/02 two.mp3"]),
+             "discs": ("Leader__1970__Discs", ["CD1/01 one.mp3", "CD2/01 two.mp3"]),
+             "one": ("Artist/One", ["01 one.mp3"]), "two": ("Artist/Two", ["01 one.mp3"])}
+    with store.writer() as conn:
+        for rid, (folder, files) in shelf.items():
+            conn.execute("INSERT INTO records (id, title, artist, folder, came_from) VALUES (?, ?, 'Leader', ?, 'legacy')", (rid, rid, folder))
+            for n, f in enumerate(files, 1):
+                conn.execute("INSERT INTO tracks (id, record, slug, position, title, duration, file) VALUES (?, ?, ?, ?, ?, 60, ?)",
+                             (f"{rid}/t{n}", rid, f"t{n}", n, f"T{n}", f))
+    v2_build.build()
+    held = v2_build.folders()
+    assert held["Tester__1960__Alpha"] == "alpha"
+    assert held["Leader__1969__Karma"] == held["Leader__1969__Karma/Karma"] == "karma"
+    assert held["Leader__1970__Discs"] == held["Leader__1970__Discs/CD1"] == held["Leader__1970__Discs/CD2"] == "discs"
+    assert (held["Artist/One"], held["Artist/Two"]) == ("one", "two")
+    assert "Artist" not in held and "Artist/Three" not in held and "Karma" not in held
+
+
 def test_a_red_check_writes_nothing(v2):
     run_import()
     with store.writer() as conn:

@@ -314,6 +314,29 @@ def test_resolve_makes_an_ingested_record(v2, monkeypatch):
         ST.resolve(ST.Ctx(J.get(other), echo=None))
 
 
+def test_resolve_refuses_the_folder_that_holds_the_files_of_a_record(v2):
+    """trane-a115: a record with nested audio, a record with discs, and two albums below one top folder."""
+    shelf = {"karma": ("Leader__1969__Karma", ["Karma/01 one.mp3"]),
+             "discs": ("Leader__1970__Discs", ["CD1/01 one.mp3", "CD2/01 two.mp3"]),
+             "one": ("Artist/One", ["01 one.mp3"])}
+    with store.writer() as conn:
+        for rid, (folder, files) in shelf.items():
+            conn.execute("INSERT INTO records (id, title, artist, folder, came_from) VALUES (?, ?, 'Leader', ?, 'legacy')", (rid, rid, folder))
+            for n, f in enumerate(files, 1):
+                conn.execute("INSERT INTO tracks (id, record, slug, position, title, duration, file) VALUES (?, ?, ?, ?, 'T', 60, ?)",
+                             (f"{rid}/t{n}", rid, f"t{n}", n, f))
+                audio = content.MUSIC_ROOT / folder / f
+                audio.parent.mkdir(parents=True, exist_ok=True)
+                audio.write_bytes(b"ID3fake")
+    for folder, rid in (("Leader__1969__Karma", "karma"), ("Leader__1969__Karma/Karma", "karma"), ("Leader__1970__Discs", "discs"),
+                        ("Leader__1970__Discs/CD2", "discs"), ("Artist/One", "one")):
+        with pytest.raises(ST.Refused, match=f"as the record {rid} "):
+            ST.resolve(ST.Ctx(J.get(J.create("a1", folder, "Karma", "Leader")), echo=None))
+    conn = store.reader()
+    assert conn.execute("SELECT count(*) FROM records").fetchone()[0] == len(shelf)
+    assert ST.holders(conn, "Artist/Two") == ST.holders(conn, "Artist") == []
+
+
 def test_resolve_refuses_a_folder_with_no_audio(v2):
     jid = J.create("a1", "Other__Folder", "Other", "Someone")
     with pytest.raises(ST.Refused):
