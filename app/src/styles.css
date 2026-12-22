@@ -248,3 +248,46 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .plate.alike { background: var(--alike); } .plate.apart { background: var(--apart); }
 .plate.plain { background: none; color: var(--muted); border: 1px solid var(--rule); }
 .clip svg { width: 14px; height: 14px; }
+
+/* ---------- the look of the new version (trane-a109) ---------- */
+/* One ground, one ink, one overlay, after the Serpent's Tail cover of Wilmer: cream paper, black ink, and one cyan
+   plate printed over a picture. Nothing else carries colour but a cover in focus and the four stems.
+   The scope is the class `v2` on the root: the route service sets it on every route under `/v2`, so legacy and the
+   landing keep their tokens. The new version has ONE mode, paper, on a dark device too (pre-brief q3 B). These rules
+   stand last in the file: they have the weight of the dark rules above and win by their place. */
+:root.v2 {
+  color-scheme: light;
+  --paper: #efe9da; --card: #f8f4e9; --face: #fff; --cyan: #12a5c4; --cyan-deep: #0a7c95; --on-cyan: #121210;
+  --dot: #a99f86; --off: #d9d1bd;
+  --bg: var(--paper); --surface: var(--card); --ink: #121210; --muted: #6a655a; --faint: #b8b1a0; --rule: #d6cebb;
+  --accent: var(--cyan-deep); --accent-ink: #fff;
+  --k-sax: #d27a22; --k-piano: #2f6fca; --k-bass: #3f8f5c; --k-drums: #c0392b; --k-head: #8a8475;
+  --wave: #cfc7b5; --wave-played: #121210; --curve: var(--cyan-deep);
+  --alike: var(--cyan-deep); --apart: #121210;
+  --shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.18);
+}
+
+/* The overlay is a state, not a decoration (`v2/duo.ts`). Under the overlay: out of focus, not matched by the search,
+   still ahead in a path. In full colour (`on`): in focus, a neighbour, matched. `live`: full colour under the pointer. */
+.duo { display: block; position: relative; background: var(--cyan); overflow: hidden; transition: background-color .35s; }
+.duo img { display: block; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.18) brightness(1.04); transition: filter .35s; }
+.duo.on { background: #fff; }
+.duo.on img { filter: none; }
+@media (hover: hover) {
+  a:hover > .duo.live, .live:hover > .duo, .duo.live:hover { background: #fff; }
+  a:hover > .duo.live img, .live:hover > .duo img, .duo.live:hover img { filter: none; }
+}
+
+/* The shared parts: the pill, the plate, the square button. */
+.v2 .pill { border: 1.5px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); padding: 7px 14px 6px; min-height: 0; line-height: 1.5; }
+.v2 .pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.v2 .pill i { font-style: normal; opacity: .55; margin-left: 6px; }
+.v2 .plate { border-radius: 0; font-size: 11.5px; letter-spacing: .12em; padding: 3px 8px 2px; background: var(--cyan); color: var(--on-cyan); }
+.v2 .plate.alike { background: var(--alike); color: var(--paper); }
+.v2 .plate.apart, .v2 .plate.ink { background: var(--ink); color: var(--paper); }
+.v2 .plate.plain { background: none; color: var(--muted); border: 0; box-shadow: inset 0 0 0 1.5px var(--rule); }
+.v2 .sq { font: 500 11.5px/1.5 "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 7px 12px 6px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--face); color: var(--ink); white-space: nowrap; cursor: pointer; text-decoration: none; display: inline-block; }
+.v2 .sq.ink { background: var(--ink); color: var(--paper); }
+.v2 .sq:disabled { opacity: .5; cursor: default; }
+@media (hover: hover) { .v2 .sq:not(:disabled):hover { background: var(--cyan); color: var(--on-cyan); } }
+@media (prefers-reduced-motion: reduce) { .duo, .duo img { transition: none; } }

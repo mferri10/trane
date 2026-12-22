@@ -280,7 +280,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
         search.append({
             "id": rid,
             # Who plays or produces, with the plain roles: "Elvin Jones", "drums".
-            "people": [{"name": p["name"], "role": ", ".join(x for x in p["roles"] if "(" not in x) or ", ".join(p["roles"])}
+            "people": [{"name": p["name"], "role": _plain_roles(p["roles"])}
                        for p in sorted(personnel.values(), key=lambda p: p["name"].lower())
                        if not p["roles"] or any(not STAFF.match(x) for x in p["roles"])],
             "tags": [{"type": tags[i]["type"], "name": tags[i]["name"], "aliases": store.loads(tags[i]["aliases"]) or []}
@@ -330,6 +330,17 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
     out[AUDIO] = {"tracks": {t["id"]: f"{titles[t['record']]['folder']}/{t['file']}"
                              for t in tracks if titles[t["record"]]["folder"] and t["file"]}}
     return out
+
+
+def _plain_roles(roles: list) -> str:
+    """The roles of a person as the search list says them: each plain role once, in the order of the credits. One
+    credit may name several roles ("tenor saxophone, percussion"); a role with a bracket repeats a plain one."""
+    out = []
+    for role in roles:
+        for part in (x.strip() for x in role.split(",")):
+            if part and "(" not in part and part not in out:
+                out.append(part)
+    return ", ".join(out) or ", ".join(roles)
 
 
 def old_places(out: Path | None = None) -> dict:

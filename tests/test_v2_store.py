@@ -377,6 +377,8 @@ def test_build_writes_the_contract(v2):
     # The search file and the map (trane-a98).
     found = {r["id"]: r for r in json.loads((out / "search.json").read_text())["records"]}
     assert {"name": "Ann Tester", "role": "leader, tenor saxophone"} in found["alpha"]["people"]
+    assert v2_build._plain_roles(["tenor saxophone", "tenor saxophone, percussion", "percussion (bells)"]) == "tenor saxophone, percussion"
+    assert v2_build._plain_roles(["percussion (bells)"]) == "percussion (bells)"
     assert any(t["type"] == "tune" and t["name"] == "Side One" for t in found["alpha"]["tags"])
     assert all(t["type"] != "person" for r in found.values() for t in r["tags"])
     chart = json.loads((out / "map.json").read_text())

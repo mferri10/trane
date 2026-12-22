@@ -150,9 +150,17 @@ export interface V2TagFile {
 
 /* ---------------- the home screen (trane-a98): the map, the search, the ingest ---------------- */
 
-/** `map.json`: a place per record, and one line per connection between two records that shows. Both axes of a place
- * have one scale; the app stretches each to its box. */
-export interface V2MapPoint { id: string; x: number; y: number }
+/** `map.json` (trane-a98, trane-a109): the board. The build computes every place (`trane/v2/layout.py`); the app
+ * computes no layout. A place is the middle of a card, in px of the board at zoom 1. `wide`: the constellation on a
+ * wide window. `tall`: the constellation on a phone, its long side down. `years`: one column per year. `years` at the
+ * top lists those columns: `x` is the middle of a column, and a year with no record is narrow. The file also holds
+ * `points`, the seed of the next build; the app does not read them. A bundle from before trane-a109 has no `places`:
+ * the home screen then shows the list only. */
+export type Place = [number, number];
+export type Places = Record<string, Place>;
+export type Arrangement = 'wide' | 'tall' | 'years';
+export interface V2YearColumn { year: number; x: number; w: number; has: boolean }
+export interface V2Card { w: number; h: number }
 export interface V2MapLine {
   a: string;
   b: string;
@@ -163,7 +171,7 @@ export interface V2MapLine {
   /** layer → [aligned score, oppositional score]. */
   layers: Partial<Record<Layer, [number, number]>>;
 }
-export interface V2Map { points: V2MapPoint[]; lines: V2MapLine[] }
+export interface V2Map { card?: V2Card; places?: Record<Arrangement, Places>; years?: V2YearColumn[]; lines: V2MapLine[] }
 
 /** `search.json`: what the search box reads beside `records.json`. */
 export interface V2SearchRecord {

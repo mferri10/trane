@@ -3,6 +3,8 @@
 // tab (`/albums`), the About tab (`/about`, trane-a84), the album page (`/album`) and the record page of the new version
 // (`/v2/record`, trane-a97), which keep their own scroll: a pane, a block, a track or an unfolded
 // thread written to the URL there must not move the page.
+// It also sets the class `v2` on the root while a route of the new version shows: the look of the new version is
+// scoped to it (trane-a109; `styles.css`).
 
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
@@ -22,6 +24,7 @@ export class RouteService {
     this.router.events.subscribe((e) => {
       if (!(e instanceof NavigationEnd)) return;
       this.url.set(e.urlAfterRedirects);
+      document.documentElement.classList.toggle('v2', /^\/v2(\/|\?|$)/.test(e.urlAfterRedirects));
       if (!/^\/($|\?|stops\b|threads\b|albums?\b|about\b|v2\/record\b)/.test(e.urlAfterRedirects)) window.scrollTo(0, 0);
     });
   }

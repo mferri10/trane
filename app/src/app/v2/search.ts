@@ -1,14 +1,19 @@
-// The search box of the home screen (trane-a98; docs/ux-map.md, "The home screen"). One box. It first finds records
-// in Trane, with no request: the home screen searches the bundle (`searchRecords`) and hands the result in. A row
-// says why it matched. Under them, for the user who has a Jellyfin user: the albums of the Jellyfin library that
-// Trane does not hold, from home (`GET /api/library/search`). Each has an "Ingest" button. The button opens one
-// small form: the words that bring the record in, which may stay empty (pre-brief q3 A), then "Start".
-// When home is away, the rows of Trane stay and the list says that the library is not reachable.
-// Another user never sees the library part, the button or the cost.
+// The search box of the home screen (trane-a98, trane-a109; docs/ux-map.md, "The home screen"). One box. It first
+// finds records in Trane, with no request: the home screen searches the bundle (`searchRecords`) and hands the result
+// in. The result is a list, in the classic way (Marco: "i still need the results visualized in the \"classic\" way,
+// including jellyfin-only records, not just highliting stuff on the board"); the board lights the same records behind
+// it. A row says why it matched and has two actions: "On the board" puts the record in focus on the board, and the
+// row itself opens the record. Under them, for the user who has a Jellyfin user: the albums of the Jellyfin library
+// that Trane does not hold, from home (`GET /api/library/search`), each with its cover (`GET /api/library/cover/<id>`)
+// and an "Ingest" button. The button opens one small form: the words that bring the record in, which may stay empty
+// (trane-a98 pre-brief q3 A), then "Start". When home is away, the rows of Trane stay and the list says that the
+// library is not reachable. Another user never sees the library part, the button or the cost.
+// On a phone the list fills the window under the box, and "See them on the board" closes it and shows the matches.
 
-import { Component, computed, effect, inject, input, model, output, signal, untracked } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, input, model, output, signal, untracked, viewChild } from '@angular/core';
 import { MarksService } from '../core/marks.service';
 import { CoverDirective } from '../shared/cover';
+import { DuoDirective } from './duo';
 import { IngestService } from './ingest.service';
 import type { Found } from './pure';
 import type { LibraryAlbum, V2RecordLine } from './types';
@@ -21,41 +26,49 @@ const WAIT_MS = 300;
 
 @Component({
   selector: 'app-v2-search',
-  imports: [CoverDirective],
+  imports: [CoverDirective, DuoDirective],
   template: `
-    <input #box type="search" [value]="q()" (input)="type(box.value)" (focus)="focused.set(true)" (keydown.enter)="first()"
+    <input #box type="search" [value]="q()" (input)="type(box.value)" (focus)="focus()" (keydown.enter)="first(); box.blur()" (keydown.escape)="escape($event)"
            placeholder="A record, an artist, a player, a tag" aria-label="Search the records" autocomplete="off" spellcheck="false" enterkeyhint="search">
     @if (q()) {<button type="button" class="x" aria-label="Clear the search" (click)="type(''); box.focus()">×</button>}
     @if (open()) {
-      <div class="drop">
-        <p class="sec">In Trane <small>{{ found().length }} {{ found().length === 1 ? 'record' : 'records' }}</small></p>
+      <div class="drop" [style.--drop-top.px]="dropTop()">
+        <p class="sec"><span class="plate">In Trane</span><small>{{ found().length }} {{ found().length === 1 ? 'record' : 'records' }}</small>
+          @if (found().length) {
+            @if (board()) {<em>lit on the board behind this list</em>}
+            <button type="button" class="sq onboard" (click)="see()">See them on the board ↓</button>
+          }
+        </p>
         @for (f of rows(); track f.id) {
-          <a class="row" [href]="'#/v2/record/' + f.id">
-            <img [appCover]="f.id" [size]="44" alt="" loading="lazy">
-            <span class="who"><b>{{ f.rec.title }}</b><span class="sub">{{ f.rec.artist }} · <span class="num">{{ f.rec.year }}</span></span>
-              @if (f.why) {<span class="why">{{ f.why }}</span>}</span>
-            <span class="go">Open →</span>
+          <a class="hit live" [href]="'#/v2/record/' + f.id">
+            <span class="cov" appDuo><img [appCover]="f.id" [size]="64" alt="" loading="lazy"></span>
+            <span class="who"><b>{{ f.rec.title }}</b><span class="a">{{ f.rec.artist }} · <span class="num">{{ f.rec.year }}</span></span>
+              @if (f.why) {<span class="y">{{ f.why }}</span>}</span>
+            <span class="do"><button type="button" class="sq" (click)="onBoard($event, f.id)">On the board</button><span class="sq ink">Open →</span></span>
           </a>
         } @empty {<p class="none">No record in Trane matches.</p>}
-        @if (found().length > FIRST && !all()) {<button type="button" class="btn ghost more" (click)="all.set(true)">Show all {{ found().length }}</button>}
+        @if (found().length > FIRST && !all()) {<button type="button" class="sq more" (click)="all.set(true)">Show all {{ found().length }}</button>}
 
         @if (marks.library()) {
-          <p class="sec">In your Jellyfin library <small>not in Trane yet</small></p>
+          <p class="sec"><span class="plate ink">In your Jellyfin library</span><small>not in Trane yet</small></p>
           @switch (lib().state) {
             @case ('ok') {
               @for (a of albums(); track a.id) {
-                <div class="row album">
-                  <span class="nocov" aria-hidden="true"></span>
-                  <span class="who"><b>{{ a.title }}</b><span class="sub">{{ a.artist }}@if (a.year) { · <span class="num">{{ a.year }}</span>}</span></span>
-                  @if (a.request || ingest.busy().has(a.id)) {<span class="go">Ingesting</span>}
-                  @else if (asking() !== a.id) {<button type="button" class="btn" (click)="ask(a.id)">Ingest</button>}
+                <div class="hit">
+                  @if (noCover().has(a.id)) {<span class="nocov" aria-hidden="true"></span>}
+                  @else {<img class="jf" [src]="'/api/library/cover/' + a.id" alt="" loading="lazy" (error)="coverFailed(a.id)">}
+                  <span class="who"><b>{{ a.title }}</b><span class="a">{{ a.artist }}@if (a.year) { · <span class="num">{{ a.year }}</span>}</span></span>
+                  <span class="do">
+                    @if (a.request || ingest.busy().has(a.id)) {<span class="sq still">Ingesting</span>}
+                    @else if (asking() !== a.id) {<button type="button" class="sq ink" (click)="ask(a.id)">Ingest</button>}
+                  </span>
                   @if (asking() === a.id) {
                     <div class="ask">
                       <label [attr.for]="'seed-' + a.id">What brings this record in? A line you read, a thing you heard. You can leave it empty.</label>
                       <textarea #seed [id]="'seed-' + a.id" maxlength="4000"></textarea>
                       <div class="acts">
-                        <button type="button" class="btn" [disabled]="sending()" (click)="start(a, seed.value)">Start</button>
-                        <button type="button" class="btn ghost" (click)="asking.set(null)">Cancel</button>
+                        <button type="button" class="sq ink" [disabled]="sending()" (click)="start(a, seed.value)">Start</button>
+                        <button type="button" class="sq" (click)="asking.set(null)">Cancel</button>
                         <span class="cost">A job takes half an hour to an hour and costs about 1 USD.</span>
                       </div>
                       @if (failed()) {<p class="none">The request did not reach home. Try again in a moment.</p>}
@@ -68,45 +81,57 @@ const WAIT_MS = 300;
             @default {<p class="none">Searching the library…</p>}
           }
         }
+        <p class="hint">Enter: the first record, on the board · Esc: close the list</p>
       </div>
     }
   `,
   styles: `
-    :host { display: block; position: relative; margin: 16px 0 10px; }
-    input { width: 100%; box-sizing: border-box; font: 400 20px "Newsreader", serif; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; padding: 12px 46px 12px 14px; outline-offset: 2px; -webkit-appearance: none; appearance: none; }
-    input::placeholder { color: var(--faint); }
+    :host { display: block; position: relative; }
+    input { width: 100%; box-sizing: border-box; font: 400 21px "Newsreader", serif; color: var(--ink); background: var(--face); border: 2px solid var(--ink); border-radius: 0; padding: 11px 46px 10px 16px; outline: none; box-shadow: 6px 6px 0 0 var(--cyan); -webkit-appearance: none; appearance: none; }
+    input:focus-visible { box-shadow: 6px 6px 0 0 var(--cyan-deep); }
+    input::placeholder { color: var(--faint); font-style: italic; }
     input::-webkit-search-cancel-button { display: none; }
-    .x { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 24px; cursor: pointer; }
-    .drop { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; box-shadow: var(--shadow); max-height: min(70dvh, 620px); overflow: auto; overscroll-behavior: contain; padding: 4px 14px 14px; }
-    .sec { font: 600 12px "Oswald", sans-serif; letter-spacing: .16em; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding: 12px 0 5px; margin: 0 0 2px; display: flex; gap: 8px; align-items: baseline; }
-    .sec small { font: 400 12px "Oswald", sans-serif; letter-spacing: .08em; color: var(--muted); }
-    .row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
-    .row img, .nocov { width: 44px; height: 44px; border-radius: 3px; object-fit: cover; background: var(--rule); display: block; }
-    .nocov { border: 1px dashed var(--faint); background: none; box-sizing: border-box; }
+    .x { position: absolute; right: 6px; top: 5px; width: 40px; height: 40px; border: 0; background: none; color: var(--muted); font-size: 24px; cursor: pointer; }
+    .drop { position: absolute; z-index: 50; left: 0; right: -6px; top: calc(100% + 14px); background: var(--face); border: 2px solid var(--ink); box-shadow: 6px 6px 0 0 var(--cyan); max-height: calc(100dvh - var(--drop-top, 140px) - 40px); overflow: auto; overscroll-behavior: contain; padding: 4px 16px 12px; }
+    .sec { display: flex; gap: 10px; align-items: baseline; margin: 12px 0 2px; padding-bottom: 7px; border-bottom: 2px solid var(--ink); }
+    .sec small { font: 400 12px "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .sec em { margin-left: auto; font-size: 13.5px; color: var(--muted); }
+    .onboard { display: none; margin-left: auto; }
+    .hit { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+    .cov, .nocov, .jf { width: 64px; height: 64px; display: block; object-fit: cover; }
+    .nocov { border: 1.5px dashed var(--faint); box-sizing: border-box; }
     .who { display: grid; min-width: 0; }
-    .row b { font: 600 18px/1.1 "Oswald", sans-serif; text-transform: uppercase; }
-    a.row:hover b, a.row:focus-visible b { color: var(--accent); }
-    .sub { font-size: 14px; color: var(--muted); }
-    .why { font-size: 13px; color: var(--muted); font-style: italic; }
-    .go { font: 500 11px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-    .btn { border: 0; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 8px 16px; min-height: 36px; cursor: pointer; font: 500 12px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-    .btn:disabled { opacity: .5; cursor: default; }
-    .btn.ghost { background: none; color: var(--muted); border: 1px solid var(--rule); }
-    .more { margin-top: 8px; }
-    .none { color: var(--muted); font-size: 15px; padding: 10px 0 2px; margin: 0; }
-    .ask { grid-column: 1 / -1; display: grid; gap: 8px; padding: 2px 0 6px; }
+    .hit b { font: 600 19px/1.08 "Oswald", sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+    .a { font-size: 14.5px; color: var(--muted); }
+    .y { font-style: italic; font-size: 14px; color: var(--cyan-deep); }
+    @media (hover: hover) { a.hit:hover b { color: var(--cyan-deep); } }
+    a.hit:focus-visible b { color: var(--cyan-deep); }
+    .do { display: flex; gap: 8px; align-items: center; }
+    .still { cursor: default; background: var(--card); }
+    .more { margin-top: 10px; }
+    .none { color: var(--muted); font-size: 15px; margin: 10px 0 2px; }
+    .ask { grid-column: 1 / -1; display: grid; gap: 8px; padding: 0 0 6px; }
     .ask label { font-size: 15px; }
-    textarea { font: 400 16px/1.4 "Newsreader", serif; color: var(--ink); background: var(--bg); border: 1px solid var(--faint); border-radius: 4px; padding: 8px 10px; min-height: 64px; resize: vertical; }
+    textarea { font: 400 16px/1.4 "Newsreader", serif; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 0; padding: 8px 10px; min-height: 62px; resize: vertical; outline: none; }
     .acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .cost { font-size: 14px; color: var(--muted); }
-    @media (max-width: 559px) {
-      input { font-size: 18px; }
-      .row { grid-template-columns: 40px minmax(0, 1fr); }
-      .row img, .nocov { width: 40px; height: 40px; }
-      .row > .go, .row > .btn { grid-column: 2; justify-self: start; }
+    .hint { margin: 12px 0 0; font: 400 11px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 720px) {
+      input { font-size: 17px; padding: 9px 42px 8px 12px; box-shadow: 4px 4px 0 0 var(--cyan); }
+      input:focus-visible { box-shadow: 4px 4px 0 0 var(--cyan-deep); }
+      .x { top: 1px; right: 2px; }
+      .drop { position: fixed; left: 0; right: 0; top: var(--drop-top, 110px); max-height: calc(100dvh - var(--drop-top, 110px)); border-width: 2px 0; box-shadow: none; padding: 0 14px 14px; }
+      .sec { flex-wrap: wrap; } .sec em { display: none; }
+      .onboard { display: inline-block; }
+      .hit { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+      .cov, .nocov, .jf { width: 48px; height: 48px; }
+      .hit b { font-size: 16px; } .a { font-size: 13.5px; } .y { font-size: 13px; }
+      .do { flex-direction: column; align-items: stretch; gap: 5px; text-align: center; }
+      .do .sq { padding: 6px 9px 5px; font-size: 10.5px; letter-spacing: .1em; }
+      .hint { display: none; }
     }
   `,
-  host: { '(document:pointerdown)': 'outside($event)', '(keydown.escape)': 'focused.set(false)' },
+  host: { '(document:pointerdown)': 'outside($event)' },
 })
 export class V2SearchComponent {
   readonly marks = inject(MarksService);
@@ -116,8 +141,12 @@ export class V2SearchComponent {
   readonly records = input.required<V2RecordLine[]>();
   /** What the text finds in Trane, by the home screen (`searchRecords`). */
   readonly found = input.required<Found[]>();
-  /** The first row, on Enter. */
+  /** The board is in sight behind the list (not on the list arrangement). */
+  readonly board = input(false);
+  /** A record to put in focus on the board: the first row on Enter, or the "On the board" button of a row. */
   readonly go = output<string>();
+  /** "See them on the board": close the list and show the matches. */
+  readonly show = output<void>();
 
   readonly FIRST = FIRST;
   readonly focused = signal(false);
@@ -126,6 +155,11 @@ export class V2SearchComponent {
   readonly sending = signal(false);
   readonly failed = signal(false);
   readonly lib = signal<Library>({ state: 'idle' });
+  /** The albums of the library whose cover did not come: they show an empty frame. */
+  readonly noCover = signal<ReadonlySet<string>>(new Set());
+  /** Where the box ends, in px of the window: on a phone the list starts there and fills the rest. */
+  readonly dropTop = signal(140);
+  private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
   readonly open = computed(() => this.focused() && !!this.q().trim());
 
   private readonly byId = computed(() => new Map(this.records().map((r) => [r.id, r])));
@@ -155,10 +189,34 @@ export class V2SearchComponent {
     this.q.set(v);
     this.all.set(false);
     this.asking.set(null);
+    this.focus();
+  }
+
+  focus(): void {
+    this.dropTop.set(Math.round(this.box().nativeElement.getBoundingClientRect().bottom + 10));
     this.focused.set(true);
   }
 
-  first(): void { const f = this.found()[0]; if (f) this.go.emit(f.id); }
+  /** Close the list; the text stays. */
+  close(): void { this.focused.set(false); }
+
+  first(): void { const f = this.found()[0]; if (f) { this.close(); this.go.emit(f.id); } }
+
+  onBoard(e: Event, id: string): void {
+    e.preventDefault();                     // the row is a link to the record
+    this.close();
+    this.go.emit(id);
+  }
+
+  see(): void { this.close(); this.box().nativeElement.blur(); this.show.emit(); }
+
+  /** Escape closes the list; with the list closed it empties the box. */
+  escape(e: Event): void {
+    e.stopPropagation();
+    if (this.open()) this.close(); else this.type('');
+  }
+
+  coverFailed(id: string): void { this.noCover.update((s) => new Set(s).add(id)); }
 
   ask(id: string): void { this.failed.set(false); this.asking.set(id); }
 

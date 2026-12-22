@@ -1,11 +1,12 @@
 // The rules of the new version's screens that need no component (trane-a97): the route of the record page, the rows
 // of the connection figure, the three lists of connections, the line a connection shows first, whose clip is whose,
-// and which tags stand where. Since trane-a98 also the rules of the home screen: which lines the map draws, where a
-// point and a name stand, what the search finds and why, and what a job line says. Tested in pure.spec.ts.
+// and which tags stand where. Since trane-a98 also the rules of the home screen: which lines the board draws, what the
+// search finds and why, and what a job line says. Since trane-a109 the camera of the board: what it shows, how it
+// flies, where an arrow key travels, and how a line hangs between two cards. Tested in pure.spec.ts.
 
 import type { UrlMatchResult, UrlSegment } from '@angular/router';
 import type { Note } from '../core/types';
-import type { IngestRequest, Layer, V2Connection, V2Factor, V2MapLine, V2MapPoint, V2Person, V2Record, V2RecordLine, V2Search, V2Span, V2Tag, V2Text, V2Track } from './types';
+import type { IngestRequest, Layer, Place, Places, V2Card, V2Connection, V2Factor, V2MapLine, V2Person, V2Record, V2RecordLine, V2Search, V2Span, V2Tag, V2Text, V2Track } from './types';
 
 /** `v2/record/<id>` and `v2/record/<id>/<track>` as ONE route, so a track that opens keeps the page component. */
 export function recordMatcher(segs: UrlSegment[]): UrlMatchResult | null {
@@ -190,8 +191,8 @@ export function byDisc(tracks: V2Track[]): { disc: number; tracks: V2Track[] }[]
 export type MapLayer = 'all' | Layer;
 /** The pills over the map: every layer of the figure, with its word, after "All". */
 export const MAP_LAYERS: readonly [MapLayer, string][] = [['all', 'All'], ...LAYERS];
-/** The map draws the best connections of each record, this many: more is a hairball on a phone (the brief). */
-export const MAP_BEST = 3;
+/** The board draws the best connections of each record, this many, as the accepted mock-up does (trane-a109). */
+export const MAP_BEST = 4;
 /** A layer counts on a connection from this score, as in the engine (`settings.LAYER_MIN`). */
 const LAYER_MIN = 0.1;
 
@@ -232,59 +233,116 @@ export function linesOf(lines: V2MapLine[], id: string, layer: MapLayer): MapLin
   return lines.filter((l) => l.a === id || l.b === id).map((l) => lineOn(l, layer)).filter((l): l is MapLine => !!l).sort((x, y) => y.score - x.score);
 }
 
-/** The counts on the card of a point, as the three lists of the record page count them. */
-export function mapCounts(lines: V2MapLine[], id: string): { alike: number; apart: number; same: number } {
-  const mine = lines.filter((l) => l.a === id || l.b === id);
+/* ---------------- the board (trane-a109) ---------------- */
+
+/** The camera of the board: the board's point (0, 0) stands at (`x`, `y`) px of the window, at zoom `k`. */
+export interface Cam { x: number; y: number; k: number }
+/** The part of the window that the board may use: `w` wide from the left edge, `h` high from `top`. */
+export interface BoardView { w: number; top: number; h: number }
+/** At this zoom a card is readable: its cover is about 100 px wide. The board never rests further away, unless the
+ * whole board still shows at 0.72 of it, or the listener asks for the whole board. */
+export const READ = 0.6;
+export const ZOOM_MIN = 0.14, ZOOM_MAX = 2.4;
+/** A card stands at most this big when the camera goes to a few records. */
+const NEAR = 1.15;
+
+export interface Box { x0: number; y0: number; x1: number; y1: number }
+
+/** The box around the cards of `ids`, with `pad` px of air. */
+export function boxOf(ids: string[], at: Places, card: V2Card, pad: number): Box {
+  const q = ids.map((i) => at[i]).filter(Boolean);
+  if (!q.length) return { x0: -pad, y0: -pad, x1: pad, y1: pad };
   return {
-    alike: mine.filter((l) => l.aligned && !l.same_leader).length,
-    apart: mine.filter((l) => l.oppositional).length,
-    same: mine.filter((l) => l.same_leader && !l.oppositional).length,
+    x0: Math.min(...q.map((p) => p[0])) - card.w / 2 - pad, x1: Math.max(...q.map((p) => p[0])) + card.w / 2 + pad,
+    y0: Math.min(...q.map((p) => p[1])) - card.h / 2 - pad, y1: Math.max(...q.map((p) => p[1])) + card.h / 2 + pad,
   };
 }
 
-/** The side of a point in px: the covers fill about a tenth of the map, between 12 and 36 px. */
-export const pointSize = (w: number, h: number, n: number): number => Math.max(12, Math.min(36, Math.sqrt(w * h) / Math.sqrt(Math.max(n, 1)) / 3.4));
+/** The camera that puts the board's point (`cx`, `cy`) in the middle of the view at zoom `k`. */
+export const camAt = (cx: number, cy: number, k: number, v: BoardView): Cam => ({ k, x: v.w / 2 - cx * k, y: v.top + v.h / 2 - cy * k });
+/** The board's point in the middle of the view. */
+export const midOf = (c: Cam, v: BoardView): Place => [(v.w / 2 - c.x) / c.k, (v.top + v.h / 2 - c.y) / c.k];
 
-export interface MapView { zoom: number; cx: number; cy: number }
-export const WHOLE: MapView = { zoom: 1, cx: 0.5, cy: 0.5 };
-
-/** The place of every point in a box of `w` by `h` px. Each axis of the layout is stretched to the box. A `tall` box
- * (a phone) turns the map: the long side of the layout runs down. `view` zooms about a centre. */
-export function fitMap(points: V2MapPoint[], w: number, h: number, pad: number, tall: boolean, view: MapView = WHOLE): Map<string, [number, number]> {
-  const xs = points.map((p) => p.x), ys = points.map((p) => p.y);
-  const lo = [Math.min(...xs), Math.min(...ys)], span = [Math.max(...xs) - lo[0] || 1, Math.max(...ys) - lo[1] || 1];
-  const out = new Map<string, [number, number]>();
-  for (const p of points) {
-    // One record sits in the middle; else each axis runs from 0 to 1.
-    let u = points.length > 1 ? (p.x - lo[0]) / span[0] : 0.5, v = points.length > 1 ? (p.y - lo[1]) / span[1] : 0.5;
-    if (tall) [u, v] = [v, u];
-    out.set(p.id, [((u - view.cx) * view.zoom + 0.5) * (w - 2 * pad) + pad, ((v - view.cy) * view.zoom + 0.5) * (h - 2 * pad) + pad]);
-  }
-  return out;
+/** The camera that shows the cards of `ids`. When they do not fit at the zoom `floor`, the camera stands at `floor`
+ * over the record `mid`, or with no `mid` over the middle record of each axis, where the board is dense. */
+export function aim(ids: string[], at: Places, card: V2Card, v: BoardView, floor = 0, mid: string | null = null): Cam {
+  const b = boxOf(ids, at, card, ids.length > 8 ? 46 : 110);
+  const k = Math.min(NEAR, v.w / (b.x1 - b.x0), v.h / (b.y1 - b.y0));
+  if (k >= floor) return camAt((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, k, v);
+  const med = (xs: number[]): number => xs.sort((m, n) => m - n)[xs.length >> 1];
+  const q = ids.map((i) => at[i]).filter(Boolean);
+  const c: Place = mid && at[mid] ? at[mid] : [med(q.map((p) => p[0])), med(q.map((p) => p[1]))];
+  return camAt(c[0], c[1], floor, v);
 }
 
-/** Zoom by `factor` about a point of the box (px), between the whole map and six times. */
-export function zoomMap(view: MapView, factor: number, px: number, py: number, w: number, h: number, pad: number): MapView {
-  const zoom = Math.max(1, Math.min(6, view.zoom * factor));
-  if (zoom === 1) return WHOLE;
-  const ux = (px - pad) / (w - 2 * pad), uy = (py - pad) / (h - 2 * pad), k = 1 / view.zoom - 1 / zoom;
-  return { zoom, cx: view.cx + (ux - 0.5) * k, cy: view.cy + (uy - 0.5) * k };
+/** The view at rest: the whole board when a cover then stays readable, else a readable size over the dense middle.
+ * `whole`: the listener asked for the whole board. */
+export function restCam(ids: string[], at: Places, card: V2Card, v: BoardView, whole = false): Cam {
+  const all = aim(ids, at, card, v);
+  return whole || all.k >= READ * 0.72 ? all : aim(ids, at, card, v, READ);
 }
 
-export interface MapLabel { id: string; text: string; x: number; y: number; me: boolean }
+/** Zoom to `k` about the point (`px`, `py`) of the window: the board's point under it stays there. */
+export function zoomAt(c: Cam, k: number, px: number, py: number): Cam {
+  k = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, k));
+  return { k, x: px - ((px - c.x) / c.k) * k, y: py - ((py - c.y) / c.k) * k };
+}
 
-/** Which names the map writes, and where: the first of `want` first; a name that would cover one already written
- * is left out, but a name with `me` always shows. A name stays inside the box. */
-export function placeLabels(want: { id: string; text: string; x: number; y: number; me: boolean }[], w: number): MapLabel[] {
-  const boxes: number[][] = [], out: MapLabel[] = [];
-  for (const l of want) {
-    const per = l.me ? 7.4 : 6.4, width = Math.min(120, l.text.length * per + 10), rows = Math.ceil((l.text.length * per) / 110);
-    const x = Math.max(width / 2 + 2, Math.min(w - width / 2 - 2, l.x));
-    const box = [x - width / 2, l.y, x + width / 2, l.y + 14 * rows];
-    if (!l.me && boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
-    boxes.push(box);
-    out.push({ ...l, x });
+/** A step of the fly from one camera to another, `e` from 0 to 1: the middle of the view travels on a straight
+ * line, and the zoom changes by ratio. */
+export function flyStep(from: Cam, to: Cam, e: number, v: BoardView): Cam {
+  const a = midOf(from, v), b = midOf(to, v);
+  return camAt(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, from.k * Math.pow(to.k / from.k, e), v);
+}
+
+/** The record that an arrow key travels to: the one of `pool` that lies most in the direction `dir` from `from`,
+ * a near one before a far one. Null: none lies that way. */
+export function travel(from: Place, dir: [number, number], pool: string[], at: Places): string | null {
+  let best: string | null = null, score = 0.25;
+  for (const id of pool) {
+    const p = at[id];
+    if (!p) continue;
+    const dx = p[0] - from[0], dy = p[1] - from[1], d = Math.hypot(dx, dy);
+    if (d < 1) continue;
+    const s = ((dx * dir[0] + dy * dir[1]) / d) / (1 + d / 2500);
+    if (s > score) { score = s; best = id; }
   }
+  return best;
+}
+
+/** A line of the board: it hangs between two cards like a cable, from the edge of one card to the edge of the other,
+ * with a dot at each end (`ends`). `sign` picks the side it hangs to: a connection that is alike and apart draws one
+ * curve on each side. Null: the two cards stand too near for a line. `mid`: the middle of the curve. */
+export function hang(pa: Place, pb: Place, sign: 1 | -1, card: V2Card): { d: string; ends: string; mid: Place } | null {
+  let a = pa, b = pb;
+  if (a[0] > b[0]) [a, b] = [b, a];
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, sag = Math.min(150, len * 0.15) * sign;
+  const c: Place = [(a[0] + b[0]) / 2 + (-dy / len) * sag, (a[1] + b[1]) / 2 + (dx / len) * sag];
+  // The part of the curve from s to t, as its own curve: the point at (s, t) is its control point.
+  const at = (s: number, t: number): Place => [0, 1].map((i) => (1 - s) * (1 - t) * a[i] + ((1 - s) * t + s * (1 - t)) * c[i] + s * t * b[i]) as Place;
+  const out = (p: Place, o: Place): boolean => Math.abs(p[0] - o[0]) > card.w / 2 + 9 || Math.abs(p[1] - o[1]) > card.h / 2 + 9;
+  let t0 = 0, t1 = 1;
+  while (t0 < 0.5 && !out(at(t0, t0), a)) t0 += 0.01;
+  while (t1 > 0.5 && !out(at(t1, t1), b)) t1 -= 0.01;
+  if (t1 - t0 < 0.03) return null;
+  const p0 = at(t0, t0), p1 = at(t0, t1), p2 = at(t1, t1), f = (p: Place): string => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  return { d: `M${f(p0)}Q${f(p1)} ${f(p2)}`, ends: `M${f(p0)}h.01M${f(p2)}h.01`, mid: at((t0 + t1) / 2, (t0 + t1) / 2) };
+}
+
+/** The word on a line of the record in focus: the layer that joins the two records most, the date apart (it joins
+ * nearly every pair). `apart`: that layer sets them apart more than it joins them. */
+export function whyOf(l: V2MapLine): { word: string; apart: boolean } | null {
+  const best = (Object.entries(l.layers) as [Layer, [number, number]][]).filter(([k]) => k !== 'historical')
+    .sort((x, y) => Math.max(...y[1]) - Math.max(...x[1]))[0];
+  if (!best) return null;
+  return { word: LAYERS.find((x) => x[0] === best[0])![1], apart: best[1][1] > best[1][0] };
+}
+
+/** The places between two arrangements, `e` from 0 to 1. A record with no old place starts at its new one. */
+export function between(from: Places, to: Places, e: number): Places {
+  if (e >= 1) return to;
+  const out: Places = {};
+  for (const id in to) { const a = from[id] ?? to[id], b = to[id]; out[id] = [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]; }
   return out;
 }
 

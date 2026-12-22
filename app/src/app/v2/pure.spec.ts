@@ -1,4 +1,4 @@
-import { clipsOf, clock, contrastWords, figRows, fitMap, fold, groups, headPeople, headTags, jobView, leadLine, lineOn, linesOf, mapCounts, mapLines, noteMarks, notesOf, placeLabels, pointSize, recordMatcher, searchRecords, trackGroups, trackTags, zoomMap, WHOLE } from './pure';
+import { READ, ZOOM_MAX, aim, between, boxOf, clipsOf, clock, contrastWords, figRows, flyStep, fold, groups, hang, headPeople, headTags, jobView, leadLine, lineOn, linesOf, mapLines, midOf, noteMarks, notesOf, recordMatcher, restCam, searchRecords, trackGroups, trackTags, travel, whyOf, zoomAt } from './pure';
 import type { IngestRequest, V2Connection, V2Factor, V2MapLine, V2Record, V2RecordLine, V2Search } from './types';
 
 const factor = (over: Partial<V2Factor>): V2Factor => ({ id: 1, layer: 'sound', kind: 'measure:tempo', direction: 'aligned', strength: 0.5, line: 'a line', evidence: ['feature:1'], clip_a: null, clip_b: null, data: {}, ...over });
@@ -158,52 +158,92 @@ describe('the lines of the map', () => {
     expect(mapLines([same[0], same[1], line('b', 'c', { same_leader: true, strength: 10 })], 'all', 3).filter((l) => l.obvious).length).toBe(2);
     expect(drawn.filter((l) => !l.obvious).length).toBe(3);
   });
-  it('shows every connection of a chosen record, and counts them as the lists do', () => {
+  it('shows every connection of a chosen record', () => {
     const all = [line('a', 'b'), line('c', 'a', { oppositional: true }), line('a', 'd', { same_leader: true }), line('a', 'e', { same_leader: true, oppositional: true }), line('x', 'y')];
     expect(linesOf(all, 'a', 'all').length).toBe(4);
     expect(linesOf(all, 'a', 'tune').length).toBe(0);
-    expect(mapCounts(all, 'a')).toEqual({ alike: 2, apart: 2, same: 1 });
-    expect(mapCounts(all, 'nobody')).toEqual({ alike: 0, apart: 0, same: 0 });
   });
 });
 
-describe('the places of the map', () => {
-  const pts = [{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 1, y: 0.5 }, { id: 'c', x: 0.5, y: 0.25 }];
-  it('stretches each axis to the box, inside the padding', () => {
-    const at = fitMap(pts, 1000, 600, 20, false);
-    expect(at.get('a')).toEqual([20, 20]);
-    expect(at.get('b')).toEqual([980, 580]);
-    expect(at.get('c')).toEqual([500, 300]);
+describe('the camera of the board', () => {
+  const card = { w: 160, h: 224 };
+  const at = { a: [0, 0], b: [1000, 0], c: [500, 400], d: [5000, 3000] } as Record<string, [number, number]>;
+  const view = { w: 1200, top: 100, h: 700 };
+  it('boxes the cards with their air', () => {
+    expect(boxOf(['a', 'b'], at, card, 10)).toEqual({ x0: -90, x1: 1090, y0: -122, y1: 122 });
   });
-  it('turns the map on a tall box: the long side runs down', () => {
-    const at = fitMap(pts, 400, 600, 0, true);
-    expect(at.get('b')).toEqual([400, 600]);
-    expect(fitMap([{ id: 'a', x: 0, y: 0 }, { id: 'b', x: 1, y: 0 }], 400, 600, 0, true).get('b')).toEqual([0, 600]);
+  it('shows a few cards whole, in the middle of the view, and never bigger than near', () => {
+    const c = aim(['a', 'b', 'c'], at, card, view);
+    expect(c.k).toBeCloseTo(700 / (400 + 224 + 220), 3);          // the height binds: 624 px of cards and 110 px of air on each side
+    expect(midOf(c, view)[0]).toBeCloseTo(500, 3);
+    expect(midOf(c, view)[1]).toBeCloseTo(200, 3);
+    expect(aim(['a'], at, card, view).k).toBe(1.15);
   });
-  it('puts one record in the middle', () => {
-    expect(fitMap([{ id: 'a', x: 0.3, y: 0.9 }], 200, 100, 10, false).get('a')).toEqual([100, 50]);
+  it('stands at the floor over a record when the cards do not fit', () => {
+    const c = aim(['a', 'b', 'c', 'd'], at, card, view, 0.5, 'c');
+    expect(c.k).toBe(0.5);
+    expect(midOf(c, view)).toEqual([500, 400]);
+    // With no record named: over the middle record of each axis.
+    expect(midOf(aim(['a', 'b', 'c', 'd'], at, card, view, 0.5), view)).toEqual([1000, 400]);
   });
-  it('zooms about a point of the box and comes back to the whole map', () => {
-    const v = zoomMap(WHOLE, 2, 1000, 600, 1000, 600, 0);
-    expect(v.zoom).toBe(2);
-    // The corner under the pointer stays under it.
-    expect(fitMap(pts, 1000, 600, 0, false, v).get('b')).toEqual([1000, 600]);
-    expect(zoomMap(v, 0.1, 0, 0, 1000, 600, 0)).toEqual(WHOLE);
-    expect(zoomMap(WHOLE, 100, 500, 300, 1000, 600, 0).zoom).toBe(6);
+  it('rests on the whole board only while a cover stays readable', () => {
+    expect(restCam(['a', 'b', 'c'], at, card, view).k).toBeGreaterThan(READ * 0.72);
+    expect(restCam(['a', 'b', 'c', 'd'], at, card, view).k).toBe(READ);
+    expect(restCam(['a', 'b', 'c', 'd'], at, card, view, true).k).toBeLessThan(READ * 0.72);     // the listener asked for the whole
   });
-  it('sizes a point by the room it has', () => {
-    expect(pointSize(1100, 640, 38)).toBe(36);
-    expect(pointSize(366, 530, 100)).toBeCloseTo(12.95, 1);
-    expect(pointSize(100, 100, 400)).toBe(12);
+  it('zooms about a point of the window, inside the limits', () => {
+    const c = zoomAt({ x: 100, y: 50, k: 1 }, 2, 300, 250);
+    expect(c).toEqual({ k: 2, x: -100, y: -150 });               // the point of the board under (300, 250) stays there
+    expect(zoomAt(c, 99, 0, 0).k).toBe(ZOOM_MAX);
   });
-  it('writes the chosen name always, and no name over another', () => {
-    const got = placeLabels([
-      { id: 'me', text: 'A Love Supreme', x: 5, y: 100, me: true },
-      { id: 'near', text: 'Meditations', x: 40, y: 104, me: false },
-      { id: 'far', text: 'Karma', x: 400, y: 300, me: false },
-    ], 500);
-    expect(got.map((l) => l.id)).toEqual(['me', 'far']);
-    expect(got[0].x).toBeGreaterThan(50);      // kept inside the box
+  it('flies on a straight line, and changes the zoom by ratio', () => {
+    const from = aim(['a'], at, card, view), to = aim(['d'], at, card, view, 0.2);
+    const half = flyStep(from, to, 0.5, view);
+    expect(midOf(half, view)[0]).toBeCloseTo(2500, 3);
+    expect(flyStep(from, to, 0, view).k).toBeCloseTo(from.k, 6);
+    expect(flyStep(from, to, 1, view).k).toBeCloseTo(to.k, 6);
+  });
+});
+
+describe('the travel by arrow key', () => {
+  const at = { a: [0, 0], right: [400, 30], far: [3000, 0], up: [20, -500], back: [-300, 0] } as Record<string, [number, number]>;
+  const pool = ['right', 'far', 'up', 'back'];
+  it('goes to the nearest record in that direction', () => {
+    expect(travel(at['a'], [1, 0], pool, at)).toBe('right');
+    expect(travel(at['a'], [0, -1], pool, at)).toBe('up');
+    expect(travel(at['a'], [-1, 0], pool, at)).toBe('back');
+  });
+  it('stays when no record lies that way', () => {
+    expect(travel(at['a'], [0, 1], pool, at)).toBeNull();
+    expect(travel(at['a'], [1, 0], ['a'], at)).toBeNull();
+  });
+});
+
+describe('a line of the board', () => {
+  const card = { w: 160, h: 224 };
+  it('hangs from the edge of one card to the edge of the other', () => {
+    const g = hang([0, 0], [600, 0], 1, card)!;
+    const [x0, , cx, cy, x1] = g.d.match(/-?[\d.]+/g)!.map(Number);
+    expect(x0).toBeGreaterThan(80);                               // outside the first card
+    expect(x1).toBeLessThan(520);                                 // and outside the second
+    expect(cx).toBeCloseTo(300, 0);
+    expect(cy).toBeGreaterThan(0);                                // it hangs down
+    expect(g.mid[0]).toBeCloseTo(300, 0);
+    expect(hang([0, 0], [600, 0], -1, card)!.mid[1]).toBeLessThan(0);     // the other side: alike and apart draw both
+    expect(hang([600, 0], [0, 0], 1, card)!.d).toBe(g.d);         // the same line from either end
+  });
+  it('draws no line between two cards that touch', () => {
+    expect(hang([0, 0], [180, 0], 1, card)).toBeNull();
+  });
+  it('names the layer that joins the two records most, never the date', () => {
+    expect(whyOf(line('a', 'b', { layers: { social: [0.9, 0], historical: [1, 0], sound: [0.2, 0.6] } }))).toEqual({ word: 'Players', apart: false });
+    expect(whyOf(line('a', 'b', { layers: { sound: [0.2, 0.6] } }))).toEqual({ word: 'Sound', apart: true });
+    expect(whyOf(line('a', 'b', { layers: { historical: [1, 0] } }))).toBeNull();
+  });
+  it('moves the cards from one arrangement to the other', () => {
+    const to = { a: [100, 0], b: [0, 50] } as Record<string, [number, number]>;
+    expect(between({ a: [0, 0] }, to, 0.5)).toEqual({ a: [50, 0], b: [0, 50] });     // b is new: it starts at its place
+    expect(between({ a: [0, 0] }, to, 1)).toBe(to);
   });
 });
 

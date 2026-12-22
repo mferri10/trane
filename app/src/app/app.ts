@@ -5,6 +5,7 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { GlossaryService } from './core/glossary.service';
 import { PlayerService } from './core/player.service';
+import { RouteService } from './core/route.service';
 import { AskButtonComponent } from './shared/ask';
 import { PlayerBarComponent } from './shared/bar';
 import { GlossaryTipComponent } from './shared/tip';
@@ -23,6 +24,8 @@ import { GlossaryTipComponent } from './shared/tip';
 export class App {
   readonly glossary = inject(GlossaryService);
   private readonly player = inject(PlayerService);
+  /** The route service scopes the look of the new version: it must live from the first route. */
+  private readonly route = inject(RouteService);
 
   onClick(e: MouseEvent): void {
     const t = e.target as HTMLElement;

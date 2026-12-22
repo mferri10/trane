@@ -194,9 +194,9 @@ class Client:
             status, raw = self.transport("GET", url, {"Authorization": f'{CLIENT}, Token="{self.key}"'}, None, 20)
         except OSError as e:
             raise JellyfinError(f"GET {path}: {e}") from None
-        if status == 404:
+        if 400 <= status < 500:                       # no such item, or an item with no picture
             return None
-        if status >= 400:
+        if status >= 500:
             raise JellyfinError(f"GET {path}: HTTP {status}")
         kind = ("image/jpeg" if raw[:2] == b"\xff\xd8" else "image/png" if raw[:8] == b"\x89PNG\r\n\x1a\n"
                 else "image/webp" if raw[:4] == b"RIFF" and raw[8:12] == b"WEBP" else None)
