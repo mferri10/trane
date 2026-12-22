@@ -321,7 +321,7 @@ def evidence(ctx: Ctx) -> None:
 
     tracks = core.select_store([ctx.record])
     for t in tracks:
-        core.run(t, ["beats", "curves", "lanes", "notes"], log=ctx.log)
+        core.run(t, ["beats", "curves", "lanes", "levels", "notes"], log=ctx.log)
     minutes = sum((x["duration"] or 0) for x in ctx.tracks()) / 60
     todo = [t for t in tracks if not core.fresh(t, "hearing", core.manifest(t))]
     if todo:

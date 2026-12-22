@@ -8,7 +8,7 @@ import pytest
 import trane.analyze as analyze
 import trane.evidence.core as core
 import trane.listen as listen
-import trane.evidence.stages  # noqa: F401  (registers the real stages before a test swaps the registry)
+import trane.evidence.stages as stages  # (registers the real stages before a test swaps the registry)
 from trane.evidence import phase
 
 
@@ -43,6 +43,17 @@ def test_stage_cache_and_dependents(fake_stages):
     assert core.load(t, "b") == {"from_a": 2}
     m = core.manifest(t)
     assert m["b"]["inputs"]["a"] == m["a"]["at"]
+
+
+def test_loudness_tells_a_part_from_a_leak():
+    sr = stages.LEVEL_SR
+    tone = np.sin(np.arange(sr * 20) * 0.3).astype(np.float32)
+    assert stages.loudness(np.zeros(sr * 5, np.float32)) == -120.0
+    assert stages.loudness(tone) == pytest.approx(-3.0, abs=0.2)
+    assert stages.loudness(tone * 1e-4) == pytest.approx(-83.0, abs=0.2)
+    short = np.concatenate([np.zeros(sr * 18, np.float32), tone[: sr * 2]])   # a part that plays for two seconds of twenty
+    assert stages.loudness(short) > -10
+    assert stages.loudness(tone[:100]) > -6 and stages.loudness(np.zeros(0, np.float32)) == -120.0
 
 
 def test_select():

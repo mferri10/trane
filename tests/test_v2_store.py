@@ -7,6 +7,7 @@ import pytest
 
 import trane.content as content
 import trane.server as server
+from trane.evidence import core as evidence
 from trane.v2 import build as v2_build
 from trane.v2 import check as v2_check
 from trane.v2 import import_legacy
@@ -415,6 +416,49 @@ def test_build_writes_the_contract(v2):
     # A second build starts from the places of the first: nothing moved in the store, so nothing moves on the map.
     v2_build.build()
     assert json.loads((out / "map.json").read_text())["points"] == chart["points"]
+
+
+def test_the_strips_of_a_record(v2):
+    """One light file per record (trane-a110): four lanes of whole numbers per track. A stem that holds only the leak
+    of the separation is no lane, and a track with no stems yet has none."""
+    run_import()
+    with store.writer() as conn:
+        conn.execute("INSERT INTO tracks (id, record, slug, disc, position, title, file) VALUES ('alpha/bare', 'alpha', 'bare', 1, 2, 'Bare', '02.mp3')")
+    d = evidence.EVIDENCE / "alpha" / "side-one"
+    d.mkdir(parents=True)
+    lanes = {"horn": [0.0] * 500 + [1.0] * 500, "piano": [1.0] * 1000, "bass": [0.5] * 100, "drums": [0.0] * 1000}
+    (d / "lanes.json").write_text(json.dumps({"step": 0.5, "source": "test", "lanes": lanes}))
+    v2_build.build(check=False)
+    read = lambda: json.loads((v2_build.BUILD / "strips/alpha.json").read_text())  # noqa: E731
+    tracks = read()["tracks"]
+    assert set(tracks) == {t["slug"] for t in json.loads((v2_build.BUILD / "record/alpha.json").read_text())["tracks"]}
+    one = tracks["side-one"]
+    assert [len(one[k]) for k in ("horn", "piano", "bass")] == [v2_build.STRIP_POINTS] * 3
+    assert one["horn"][0] == 0 and one["horn"][-1] == 100 and set(one["bass"]) == {50}
+    assert one["drums"] is None                    # a lane of zeros
+    assert set(one["piano"]) == {100}              # with no levels every lane that sounds is drawn
+    assert tracks["bare"] is None                  # no stems yet
+    (d / "levels.json").write_text(json.dumps({"levels": {"horn": -20.0, "piano": -95.0, "bass": -62.0, "drums": -95.0}}))
+    v2_build.build(check=False)
+    one = read()["tracks"]["side-one"]
+    assert one["piano"] is None and one["bass"] and one["horn"]   # the leak is gone, a faint part stays
+
+
+def test_the_featured_track_is_the_one_its_text_is_about(v2):
+    run_import()
+    with store.writer() as conn:
+        one, two = "alpha/side-one", "alpha/side-two"
+        conn.execute("INSERT INTO tracks (id, record, slug, disc, position, title, file) VALUES (?, 'alpha', 'side-two', 1, 2, 'Side Two', '02.mp3')", (two,))
+        conn.execute("UPDATE records SET featured = ? WHERE id = 'alpha'", (one,))
+    read = lambda: json.loads((v2_build.BUILD / "record/alpha.json").read_text())["record"]["featured"]  # noqa: E731
+    v2_build.build(check=False)
+    assert read() == one
+    with store.writer() as conn:
+        conn.execute("INSERT INTO texts (kind, record, track, body, sources, written_by, written_at) "
+                     "VALUES ('featured', 'alpha', ?, 'A text.', '[]', 'test', '2026-12-23')", (two,))
+    v2_build.build(check=False)
+    assert read() == two
+    assert next(r for r in json.loads((v2_build.BUILD / "records.json").read_text())["records"] if r["id"] == "alpha")["featured"] == two
 
 
 def test_the_folder_map_knows_nested_audio(v2):

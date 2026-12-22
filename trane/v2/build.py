@@ -25,6 +25,7 @@ from pathlib import Path
 
 from trane import build as legacy_build
 from trane import content
+from trane.evidence import core as evidence
 from trane.v2 import check as checker
 from trane.v2 import layout
 from trane.v2 import store
@@ -44,6 +45,12 @@ MAP = "map.json"
 SEARCH = "search.json"
 # The paths (trane-a99): the list. One file per path stands beside it: `path/<id>.json`.
 PATHS = "paths.json"
+# The strips of the record page (trane-a110): one file per record, `strips/<id>.json`, so that a page of many tracks
+# draws its stems from one small file and not from the evidence of each track.
+LANES = ("horn", "piano", "bass", "drums")
+STRIP_POINTS = 360
+# A stem this far under the loudest stem of its track holds only the leak of the separation: nobody plays there.
+SILENT_DB = 60.0
 SEARCH_TAGS = ("style", "era", "label", "place", "event", "term", "tune")
 # A role that puts no player on a record: the rule of the chips of the record's head (`STAFF` in `v2/pure.ts`).
 STAFF = re.compile(r"^(engineer|recording|liner notes|mastering|artwork|photography|design|art direction|graphic design|"
@@ -68,6 +75,31 @@ def tag_path(tag_id: str) -> str:
     """`person:bill-evans` → `tag/person/bill-evans.json`."""
     type_, _, slug = tag_id.partition(":")
     return f"tag/{type_}/{slug}.json"
+
+
+def squeeze(values: list, n: int = STRIP_POINTS) -> list:
+    """A lane as `n` whole numbers from 0 to 100: the loudest value of each stretch. A short lane repeats its values."""
+    size = len(values)
+    cut = [size * i // n for i in range(n + 1)]
+    return [round(100 * max(values[a:max(b, a + 1)])) for a, b in zip(cut, cut[1:])]
+
+
+def strip(track_id: str) -> dict | None:
+    """The four lanes of one track for its strip. A lane is null when its instrument does not play. None: the track
+    has no stems yet."""
+    folder = evidence.EVIDENCE / track_id
+
+    def read(name: str) -> dict:
+        try:
+            return json.loads((folder / f"{name}.json").read_text()).get(name) or {}
+        except (OSError, ValueError):
+            return {}
+
+    lanes, levels = read("lanes"), read("levels")
+    if not any(lanes.get(k) for k in LANES):
+        return None
+    top = max(levels.values(), default=0.0)
+    return {k: squeeze(lanes[k]) if lanes.get(k) and any(lanes[k]) and levels.get(k, top) > top - SILENT_DB else None for k in LANES}
 
 
 def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
@@ -122,6 +154,11 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
     conns = _rows(conn, "SELECT * FROM connections ORDER BY strength DESC")
     factors = {f["id"]: f for f in _rows(conn, "SELECT * FROM factors")}
     texts = _rows(conn, "SELECT * FROM texts ORDER BY id")
+    # The featured track is the one its text was written for. The mark in `records` moves when the connection engine
+    # runs with no source packs, and the text then stood under another track (trane-a110).
+    wrote_on = {t["record"]: t["track"] for t in texts if t["kind"] == "featured" and t["track"] in track_titles}
+    for r in records:
+        r["featured"] = wrote_on.get(r["id"], r["featured"])
 
     def target(g: dict) -> dict:
         return {"track": g["track"], "start": g["t_start"], "end": g["t_end"], "origin": g["origin"], "ref": g["origin_ref"],
@@ -277,6 +314,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
             "connections": {"records": len(rconn["records"]), "tracks": len(rconn["tracks"])},
         }
         out[f"connections/{rid}.json"] = {"record": rid, **rconn}
+        out[f"strips/{rid}.json"] = {"record": rid, "tracks": {t["slug"]: strip(t["id"]) for t in rtracks}}
         search.append({
             "id": rid,
             # Who plays or produces, with the plain roles: "Elvin Jones", "drums".

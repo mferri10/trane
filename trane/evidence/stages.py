@@ -6,6 +6,7 @@ stems   six parts from one mix: BS-RoFormer SW, made on the machine with the gra
 beats   beat_this beats and downbeats (ML venv), plus tempo and meter.
 curves  librosa on the mix: waveform peaks, energy, pulse clarity, local tempo, percussive share.
 lanes   who plays: activity 0..1 per stem family in 0.5 s steps, and a leader hint.
+levels  how loud each stem family is, in dB: it tells a part that plays from the leak of the separation.
 notes   basic-pitch on the horn stem, one line. Approximate.
 truth   imported dataset truth for the few tracks a dataset covers (bench/truth), with the
         hand-transcribed solo notes (WJazzD), aligned to our audio.
@@ -272,6 +273,30 @@ def lanes(t: Track) -> dict:
     act = activity(stem_rms(t))
     return {"step": LANE_STEP, "lanes": {k: np.round(act[k], 2).tolist() for k in LANES},
             "leader": leader(act), "source": made_by(t)}
+
+
+LEVEL_SR = 8000
+
+
+def loudness(y: np.ndarray, sr: int = LEVEL_SR) -> float:
+    """The loudness of the loud moments: the 95th percentile of the RMS of half a second, in dB. -120 is silence."""
+    n = max(1, len(y) // int(LANE_STEP * sr))
+    y = np.resize(y, int(LANE_STEP * sr)) if len(y) < int(LANE_STEP * sr) else y[: n * int(LANE_STEP * sr)]
+    rms = np.sqrt((y.reshape(n, -1).astype(np.float64) ** 2).mean(axis=1) + 1e-12)
+    return round(float(20 * np.log10(np.percentile(rms, 95))), 1)
+
+
+@stage("levels", 1, needs=("stems",))
+def levels(t: Track) -> dict:
+    """The loudness of each family. A lane is scaled to its own loudest moment, so a stem that holds only the leak of
+    the separation draws as a full part; its level says that nothing plays (trane-a110)."""
+    db = {}
+    for name in STEM_NAMES:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-i", str(stem_file(t, name)), "-ac", "1", "-ar", str(LEVEL_SR),
+                              "-f", "f32le", "-"], check=True, capture_output=True).stdout
+        db[name] = loudness(np.frombuffer(raw, np.float32))
+    db["horn"] = max(db.pop("other"), db.pop("vocals"), db.pop("guitar"))
+    return {"levels": {k: db[k] for k in LANES}, "source": made_by(t)}
 
 
 @stage("notes", 1, needs=("stems",))
