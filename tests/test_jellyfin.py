@@ -21,6 +21,7 @@ ROOT = "/music"
 TOKEN = "t" * 40
 USER_ID = "a" * 32
 ALBUM_ID = "b" * 32
+JPEG = b"\xff\xd8\xff\xe0fake picture"
 ITEM_ONE, ITEM_TWO, ITEM_OTHER = "c" * 32, "d" * 32, "e" * 32
 
 
@@ -41,6 +42,7 @@ class FakeJellyfin:
             Route("/Artists", lambda r: JSONResponse({"Items": []})),
             Route("/Library/VirtualFolders", lambda r: JSONResponse([{"CollectionType": "music", "Locations": [ROOT]}])),
             Route("/Items", self.items_),
+            Route("/Items/{item}/Images/Primary", self.image_),
             Route("/Users/{user}/Items/{item}", self.user_item),
             Route("/System/Configuration", lambda r: JSONResponse({"MaxResumePct": 90})),
             Route("/Sessions/Playing", self.record, methods=["POST"]),
@@ -50,6 +52,12 @@ class FakeJellyfin:
             Route("/UserPlayedItems/{item}", self.record, methods=["POST"]),
         ])
         self.http = TestClient(self.app)
+
+    def image_(self, r: Request):
+        if r.path_params["item"] != ALBUM_ID:
+            return Response(status_code=404)
+        assert r.query_params["maxWidth"] == "160"
+        return Response(JPEG, media_type="image/jpeg")
 
     def users_(self, r):
         return JSONResponse([{"Id": USER_ID, "Name": "Marco"}])
@@ -284,6 +292,18 @@ def test_the_library_routes_go_through_home(client, linked):
     req = client.post("/api/library/ingest", json={"album": ALBUM_ID, "seed": "heard it at a friend's"})
     assert req.status_code == 201
     assert client.get(f"/api/library/ingest/{req.json()['id']}").json()["seed"] == "heard it at a friend's"
+
+
+def test_the_cover_of_a_library_album_comes_through_home(client, linked):
+    assert client.get(f"/api/library/cover/{ALBUM_ID}").status_code == 403        # no Jellyfin user: no library
+    users.set_jellyfin_user("marco", "marco")
+    res = client.get(f"/api/library/cover/{ALBUM_ID}")
+    assert res.status_code == 200 and res.content == JPEG and res.headers["content-type"] == "image/jpeg"
+    assert res.headers["cache-control"] == "private, max-age=86400"
+    assert client.get(f"/api/library/cover/{ITEM_ONE}").status_code == 404       # an item with no picture
+    assert client.get("/api/library/cover/not-hex").status_code == 404
+    # Home gives the picture only with the token.
+    assert linked.get(f"/trane-home/cover/{ALBUM_ID}").status_code in (401, 403)
 
 
 def test_the_home_link_off_is_a_503(client):

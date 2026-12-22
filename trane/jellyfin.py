@@ -183,6 +183,25 @@ class Client:
         items = res.get("Items") or []
         return self._album(items[0]) if items else None
 
+    def image(self, item_id: str, width: int = 160) -> tuple[str, bytes] | None:
+        """The primary picture of an item, at most `width` px wide: its media type and its bytes. None: the item
+        has no picture, or Jellyfin gave something that is no picture."""
+        if not self.key:
+            raise JellyfinError("TRANE_JELLYFIN_KEY is not set")
+        path = f"/Items/{item_id}/Images/Primary"
+        url = f"{self.url}{path}?" + urllib.parse.urlencode({"maxWidth": width, "quality": 80})
+        try:
+            status, raw = self.transport("GET", url, {"Authorization": f'{CLIENT}, Token="{self.key}"'}, None, 20)
+        except OSError as e:
+            raise JellyfinError(f"GET {path}: {e}") from None
+        if status == 404:
+            return None
+        if status >= 400:
+            raise JellyfinError(f"GET {path}: HTTP {status}")
+        kind = ("image/jpeg" if raw[:2] == b"\xff\xd8" else "image/png" if raw[:8] == b"\x89PNG\r\n\x1a\n"
+                else "image/webp" if raw[:4] == b"RIFF" and raw[8:12] == b"WEBP" else None)
+        return (kind, raw) if kind else None
+
     def tracks(self, album_id: str) -> list:
         """The tracks of an album in disc and track order: item id, title, disc, number, seconds, path."""
         res = self.call("GET", "/Items", {

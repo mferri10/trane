@@ -323,7 +323,9 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
     path_list.sort(key=lambda x: x["changed"] or "", reverse=True)
     out[PATHS] = {"paths": path_list}
     places = layout.place(records, [(m["a"], m["b"], m["strength"]) for m in map_lines], old_map)
+    # `points`: the seed of the next build (`old_places`). The app draws the arrangements (trane-a109).
     out[MAP] = {"points": [{"id": r["id"], "x": places[r["id"]][0], "y": places[r["id"]][1]} for r in records],
+                **layout.arrange(records, places),
                 "lines": sorted(map_lines, key=lambda m: (-m["strength"], m["a"], m["b"]))}
     out[AUDIO] = {"tracks": {t["id"]: f"{titles[t['record']]['folder']}/{t['file']}"
                              for t in tracks if titles[t["record"]]["folder"] and t["file"]}}

@@ -26,14 +26,56 @@ def test_the_same_input_gives_the_same_map():
     assert set(first) == {r["id"] for r in records}
 
 
-def test_the_map_fills_the_long_side_and_keeps_points_apart():
+def test_the_map_fills_the_long_side():
     places = layout.place(_records(12), PAIRS)
     xs, ys = [p[0] for p in places.values()], [p[1] for p in places.values()]
     assert min(xs) == 0 and max(xs) == 1 and min(ys) == 0 and max(ys) <= 1      # from nothing, x is the long side
-    ids = sorted(places)
-    # No two covers sit on each other in the box of the page.
-    assert all(math.hypot(places[a][0] - places[b][0], (places[a][1] - places[b][1]) * layout.ASPECT) > 0.03
+
+
+def _apart(at, air_x=layout.AIR_X):
+    """No two cards stand nearer than a card with its air (half a px of slack, and the rounding)."""
+    ids = sorted(at)
+    return all(abs(at[a][0] - at[b][0]) >= layout.CARD_W + air_x - 1 or abs(at[a][1] - at[b][1]) >= layout.CARD_H + layout.AIR_Y - 1
                for i, a in enumerate(ids) for b in ids[i + 1:])
+
+
+def test_every_arrangement_gives_each_card_its_room():
+    records = _records(12)
+    got = layout.arrange(records, layout.place(records, PAIRS))
+    assert got["card"] == {"w": layout.CARD_W, "h": layout.CARD_H}
+    wide, tall, years = (got["places"][k] for k in ("wide", "tall", "years"))
+    assert set(wide) == set(tall) == set(years) == {r["id"] for r in records}
+    assert _apart(wide) and _apart(tall) and _apart(years, layout.YEAR_AIR)
+    span = lambda at, k: max(p[k] for p in at.values()) - min(p[k] for p in at.values())   # noqa: E731
+    assert span(wide, 0) > span(wide, 1) and span(tall, 1) > span(tall, 0)      # a phone gets the long side down
+    # Two connected records stay nearer than two records of different groups.
+    assert math.dist(wide["r00"], wide["r01"]) < math.dist(wide["r00"], wide["r07"])
+
+
+def test_by_year_stands_each_card_in_the_column_of_its_year():
+    records = _records(5) + [{"id": "r05", "recorded_on": None, "year": 1950}, {"id": "r06", "recorded_on": "1960-01-01", "year": 1960},
+                             {"id": "r07", "recorded_on": "1961-05-05", "year": None}]
+    got = layout.arrange(records, layout.place(records, []))
+    cols = {c["year"]: c for c in got["years"]}
+    assert [c["year"] for c in got["years"]] == list(range(1950, 1962))
+    assert [y for y, c in cols.items() if not c["has"]] == [1955, 1956, 1957, 1958, 1959]
+    assert all(c["w"] == (layout.YEAR_W if c["has"] else layout.EMPTY_W) for c in cols.values())
+    assert cols[1950]["x"] == layout.YEAR_W / 2 and cols[1951]["x"] == layout.YEAR_W * 1.5
+    assert cols[1960]["x"] == 5 * layout.YEAR_W + 5 * layout.EMPTY_W + layout.YEAR_W / 2
+    years = got["places"]["years"]
+    for r in records:
+        assert years[r["id"]][0] == cols[layout._year(r)]["x"]
+    assert years["r07"][0] == cols[1961]["x"]                                   # no year: the year of its date
+    assert abs(years["r00"][1] - years["r05"][1]) >= layout.CARD_H + layout.AIR_Y - 1   # two cards of one year
+
+
+def test_the_same_records_give_the_same_arrangements():
+    records = _records(12)
+    places = layout.place(records, PAIRS)
+    assert layout.arrange(list(reversed(records)), places) == layout.arrange(records, places)
+    assert layout.arrange([], {}) == {"card": {"w": layout.CARD_W, "h": layout.CARD_H}, "places": {"wide": {}, "tall": {}, "years": {}}, "years": []}
+    one = layout.arrange(_records(1), {"r00": [0.5, 0.0]})
+    assert set(one["places"]["wide"]) == {"r00"} and len(one["years"]) == 1
 
 
 def test_connected_records_sit_nearer_than_the_others():

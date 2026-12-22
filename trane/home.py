@@ -11,6 +11,7 @@ Routes, all under the prefix `/trane-home` (the Funnel path keeps it):
     GET  /health               {"ok": true}; no token
     GET  /search?q=<words>     albums in the Jellyfin library
     GET  /album/<id>           one album and its tracks
+    GET  /cover/<id>           the cover of an album, small: {"type", "data"}, the picture in base64 (trane-a109)
     POST /plays                {"events": [...]} from a server's play queue; answers {"stored": [uids]}
     POST /ingest               {"album", "seed", "user"}: an ingest request, stored for the ingest job (trane-a96)
     GET  /ingest/<id>          the request and its status
@@ -19,6 +20,7 @@ Routes, all under the prefix `/trane-home` (the Funnel path keeps it):
 Jellyfin in order (`deliver`) and keeps each as a log line; a play that fails five times stays as `failed`.
 """
 
+import base64
 import contextlib
 import datetime
 import hmac
@@ -148,6 +150,22 @@ def album(request):
     if a is None:
         raise HTTPException(404)
     return JSONResponse({"album": a, "tracks": _jf(client().tracks, a["id"])})
+
+
+# The search list of the home screen draws a cover at 64 px; this is twice that, for a dense screen.
+COVER_PX = 160
+
+
+def cover(request):
+    """The cover of an album of the library, at most COVER_PX wide. The link carries JSON only, so the picture
+    travels as base64. 404: the album has no picture."""
+    _authorized(request)
+    if not jellyfin.ITEM_ID.match(request.path_params["id"]):
+        raise HTTPException(404)
+    got = _jf(client().image, request.path_params["id"], COVER_PX)
+    if got is None:
+        raise HTTPException(404)
+    return JSONResponse({"type": got[0], "data": base64.b64encode(got[1]).decode()})
 
 
 async def plays(request):
@@ -388,6 +406,7 @@ app = Starlette(
         Route("/health", health),
         Route("/search", search),
         Route("/album/{id}", album),
+        Route("/cover/{id}", cover),
         Route("/plays", plays, methods=["POST"]),
         Route("/ingest", ingest, methods=["POST"]),
         Route("/ingest", ingest_list, methods=["GET"]),

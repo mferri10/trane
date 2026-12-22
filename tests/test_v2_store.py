@@ -381,6 +381,10 @@ def test_build_writes_the_contract(v2):
     assert all(t["type"] != "person" for r in found.values() for t in r["tags"])
     chart = json.loads((out / "map.json").read_text())
     assert {p["id"] for p in chart["points"]} == set(v2_build.record_ids()) and all(0 <= p["x"] <= 1 and 0 <= p["y"] <= 1 for p in chart["points"])
+    # The board (trane-a109): a place per record in each arrangement, in px, and the columns of the years.
+    assert chart["card"] == {"w": 160, "h": 224}
+    assert all(set(chart["places"][k]) == set(v2_build.record_ids()) for k in ("wide", "tall", "years"))
+    assert [c["year"] for c in chart["years"]] == list(range(chart["years"][0]["year"], chart["years"][-1]["year"] + 1))
     assert v2_build.folders()["Tester__1960__Alpha"] == "alpha"
     # A second build starts from the places of the first: nothing moved in the store, so nothing moves on the map.
     v2_build.build()

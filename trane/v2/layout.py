@@ -9,7 +9,10 @@ The method is stress majorization (SMACOF) over the lengths of the paths between
 the same records and connections give the same map.
 
 - `place(records, pairs, old)` returns `{record id: [x, y]}`. Both axes have one scale; the longer side runs from 0
-  to 1 (x, on a map laid out from nothing). The app stretches each axis to its box.
+  to 1 (x, on a map laid out from nothing). These places are the seed of the next build, not what the app draws.
+- `arrange(records, places)` turns the places into the arrangements of the board (trane-a109). On the board a
+  record is a card, and the app computes no layout: every arrangement gives each card its place in the px of the
+  board at zoom 1, and no two cards of one arrangement stand nearer than a card with its air.
 - A group of records with no connection to the largest group sits at the rim of that group. A record with no
   connection at all is a group of one; the layout pulls it toward the records of its years, so it has a place.
 - With `old` places (the map of the bundle before this build), the layout starts from them, and the result is
@@ -22,10 +25,16 @@ import math
 
 import numpy as np
 
-# The page is wider than high (a phone shows the map turned): the layout aims at this box.
-ASPECT = 0.62
-# Two points are at least this far apart, as a share of the long side: a cover never hides another.
-LEAST = 0.05
+# The card of a record on the board, in px at zoom 1: a square cover of CARD_W and a plate under it. AIR_X and AIR_Y:
+# the room two cards keep between them. The app draws the card at this size (`map.json` carries it).
+CARD_W, CARD_H = 160, 224
+AIR_X, AIR_Y = 96, 84
+# The board is this many times wider than high, and holds this many times the room its cards need.
+WIDE, ROOM = 2.07, 1.5
+# By year: the width of the column of a year with a record, and of a year with none; the air sideways there.
+YEAR_W, EMPTY_W, YEAR_AIR = 212, 44, 30
+# By year, a card keeps its height on the board, by this share: the columns stay short.
+YEAR_Y = 0.5
 # The length of a connection of strength s is 1 / (SOFT + s): a weak one is long, and none is endless.
 SOFT = 0.35
 # Two records with no path between them: this far, as a multiple of the longest path, with this share of a
@@ -161,28 +170,6 @@ def _onto(x: np.ndarray, old: np.ndarray, known: list) -> np.ndarray:
     return (x - ca) @ (u @ vt) + cb
 
 
-def _spread(x: np.ndarray, least: float) -> np.ndarray:
-    """Push apart the points that sit on each other, in the order of the records."""
-    pts = [[float(a), float(b)] for a, b in x]            # plain floats: the loop is long for numpy scalars
-    for _ in range(300):
-        moved = False
-        for i in range(len(pts)):
-            for j in range(i + 1, len(pts)):
-                dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
-                dist = math.hypot(dx, dy)
-                if dist < least - 1e-9:
-                    moved = True
-                    ux, uy = (dx / dist, dy / dist) if dist > 1e-9 else (0.6, 0.8)
-                    push = (least - dist) / 2
-                    pts[i][0] -= ux * push
-                    pts[i][1] -= uy * push
-                    pts[j][0] += ux * push
-                    pts[j][1] += uy * push
-        if not moved:
-            break
-    return np.array(pts)
-
-
 def place(records: list, pairs: list, old: dict | None = None) -> dict:
     """`records`: `[{id, recorded_on, year}]`. `pairs`: `[(id, id, strength)]`, one per connected pair of records.
     `old`: the places of an earlier map, `{id: [x, y]}`. Returns `{id: [x, y]}`, rounded to 4 places."""
@@ -231,12 +218,76 @@ def place(records: list, pairs: list, old: dict | None = None) -> dict:
     else:
         x = _orient(x, dates)
 
-    # Spread in the box of the page, then back: the stored places keep one scale on both axes.
-    lo, span = x.min(axis=0), np.ptp(x, axis=0)
-    span = np.where(span > 0, span, 1.0)
-    box = np.array([1.0, ASPECT])
-    fitted = _spread((x - lo) / span * box, LEAST)
-    x = fitted / box * span + lo
     lo, span = x.min(axis=0), float(np.ptp(x, axis=0).max()) or 1.0
     x = (x - lo) / span
     return {rid: [round(float(x[i, 0]), 4), round(float(x[i, 1]), 4)] for i, rid in enumerate(ids)}
+
+
+def _relax(pts: list, air_x: float, only_y: bool = False) -> list:
+    """Push the cards apart until each two keep their air. `pts`: `[[x, y], ...]`, changed in place. Two cards that
+    stand too near move apart along the side that needs the least; with `only_y`, always up and down. The order of
+    the cards decides who moves first, so the same cards in the same order give the same places."""
+    mx, my = CARD_W + air_x, CARD_H + AIR_Y
+    for _ in range(600):
+        moved = False
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
+                ox, oy = mx - abs(dx), my - abs(dy)
+                if ox <= 0.5 or oy <= 0.5:
+                    continue
+                moved = True
+                if only_y or oy / my < ox / mx:
+                    push = (1 if dy >= 0 else -1) * oy * 0.52
+                    pts[i][1] -= push
+                    pts[j][1] += push
+                else:
+                    push = (1 if dx >= 0 else -1) * ox * 0.52
+                    pts[i][0] -= push
+                    pts[j][0] += push
+        if not moved:
+            break
+    return pts
+
+
+def _year(r: dict) -> int:
+    return int(r["year"]) if r.get("year") else int(when(r.get("recorded_on"), None))
+
+
+def arrange(records: list, places: dict) -> dict:
+    """The arrangements of the board, from the places of `place`. Returns
+    `{"card": {"w", "h"}, "places": {"wide": {id: [x, y]}, "tall": {...}, "years": {...}}, "years": [...]}`.
+
+    - `wide`: the constellation on a wide window. The long side of the map runs sideways.
+    - `tall`: the constellation on a phone. The long side runs down.
+    - `years`: one column per year, from the first year with a record to the last. A card keeps the order it has
+      up and down on the wide board. `years` lists the columns, `{year, x, w, has}`: `x` is the middle of the
+      column, and a year with no record is narrow.
+
+    Every place is the middle of a card, in px of the board at zoom 1, rounded to one place."""
+    records = sorted((r for r in records if r["id"] in places), key=lambda r: r["id"])
+    ids = [r["id"] for r in records]
+    out = {"card": {"w": CARD_W, "h": CARD_H}, "places": {"wide": {}, "tall": {}, "years": {}}, "years": []}
+    if not ids:
+        return out
+    right, top = max(places[i][0] for i in ids) or 1.0, max(places[i][1] for i in ids) or 1.0
+    long = math.sqrt(len(ids) * (CARD_W + AIR_X) * (CARD_H + AIR_Y) * ROOM * WIDE)
+    short = long / WIDE
+    done = lambda pts: {i: [round(p[0], 1), round(p[1], 1)] for i, p in zip(ids, pts)}   # noqa: E731
+    wide = _relax([[places[i][0] / right * long, places[i][1] / top * short] for i in ids], AIR_X)
+    out["places"]["wide"] = done(wide)
+    out["places"]["tall"] = done(_relax([[places[i][1] / top * short, places[i][0] / right * long] for i in ids], AIR_X))
+
+    year = {r["id"]: _year(r) for r in records}
+    has = set(year.values())
+    column, edge = {}, 0.0
+    for y in range(min(has), max(has) + 1):
+        w = YEAR_W if y in has else EMPTY_W
+        column[y] = edge + w / 2
+        out["years"].append({"year": y, "x": round(edge + w / 2, 1), "w": w, "has": y in has})
+        edge += w
+    # The cards of one column in the order of their height on the wide board; a column never touches the next.
+    order = sorted(range(len(ids)), key=lambda k: (column[year[ids[k]]], wide[k][1], ids[k]))
+    pts = _relax([[column[year[ids[k]]], wide[k][1] * YEAR_Y] for k in order], YEAR_AIR, only_y=True)
+    out["places"]["years"] = {ids[k]: [round(p[0], 1), round(p[1], 1)] for k, p in zip(order, pts)}
+    return out

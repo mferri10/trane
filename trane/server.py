@@ -9,6 +9,7 @@ holds the event loop and requests run side by side. Only the Ask routes and the 
 """
 
 import asyncio
+import base64
 import contextlib
 import hashlib
 import json
@@ -332,6 +333,22 @@ def library_album(request):
     return JSONResponse(_home("GET", f"/album/{request.path_params['id']}"), headers={"Cache-Control": "no-store"})
 
 
+def library_cover(request):
+    """The cover of an album of the library, through home (trane-a109): the search list of the home screen shows it.
+    Only a user mapped to a Jellyfin user gets one. The browser keeps it for a day."""
+    _jellyfin_user(request)
+    if not JELLYFIN_ID.match(request.path_params["id"]):
+        raise HTTPException(404)
+    res = _home("GET", f"/cover/{request.path_params['id']}") or {}
+    try:
+        data = base64.b64decode(res.get("data") or "", validate=True)
+    except ValueError:
+        data = b""
+    if not data or res.get("type") not in ("image/jpeg", "image/png", "image/webp"):
+        raise HTTPException(404)
+    return Response(data, media_type=res["type"], headers={"Cache-Control": "private, max-age=86400"})
+
+
 async def library_ingest(request):
     """POST {album, seed}: ask home to ingest a Jellyfin album. The ingest job itself is trane-a96."""
     user, _ = await run_in_threadpool(_jellyfin_user, request)
@@ -544,6 +561,7 @@ app = Starlette(
         Route("/api/play", play, methods=["POST"]),
         Route("/api/library/search", library_search),
         Route("/api/library/album/{id}", library_album),
+        Route("/api/library/cover/{id}", library_cover),
         Route("/api/library/ingest", library_ingest, methods=["POST"]),
         Route("/api/library/ingest/{id:int}", library_ingest_status),
         Route("/api/library/ingest/{id:int}/events", library_ingest_events),
