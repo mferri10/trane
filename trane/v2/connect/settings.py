@@ -84,6 +84,21 @@ USE_CLASSES = True       # False: every linking quote and passage is an aligned 
 CLASSIFIER = "deepseek/deepseek-v4.1-flash"
 CREDIT_SOURCES = 2       # independent texts for a new player on a record whose line-up the discography holds; else one
 
+# ---------------------------------------------------------------- nominations (trane-a106): no factor, no weight in the sum
+
+NOMINATE_TIMES = 2       # a chapter must name each of the two records this often; a mention in a list does not count
+NOMINATE_AROUND = 60     # words around a title: their share of plain words says whether it stands in a list (PROSE_MIN)
+NOMINATE_NEAR = 300      # characters: a title that is also a tune or plain words needs its artist this near
+NOMINATE_ERAS = 10       # years between the first sessions: from here on the two are of different eras
+NOMINATE_SAME_ERA = 0.6  # what a pair of one era keeps of its score
+NOMINATE_TUNE = 0.7      # what a pair keeps for each record whose title is also a tune
+NOMINATE_LENGTH = 30     # chunks: a longer chapter says less (about 10,500 words)
+# Reference books and pages go by artist or by tune: their neighbours come from the alphabet (Marco, 2026-12-22). The
+# stance `reference` names them. Three books of that stance tell a story or hold essays.
+NOMINATE_NOT = ("reference",)
+NOMINATE_YET = ("gioia-2011-history", "deveaux-2009-jazz", "blumenthal-2000-oxford")
+NOMINATE_NEVER = ("hull-2004-penguindiffs",)
+
 # ---------------------------------------------------------------- tune
 
 WORK_TRACK = 1.0         # the same MusicBrainz work on two tracks

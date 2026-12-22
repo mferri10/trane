@@ -5,7 +5,7 @@ import time
 import pytest
 
 from trane import content, server, sources
-from trane.ask import agent, context, index, model
+from trane.ask import agent, chapters, context, index, model
 
 BOOK = "[page 10]\n" + " ".join(f"w{i}" for i in range(300)) + "\n[page 11]\nRollins builds the whole solo from the theme itself, " \
     "a fragment turned over and over.\n" + " ".join(f"x{i}" for i in range(400))
@@ -283,3 +283,89 @@ def test_fallback_keeps_a_refusal_but_not_a_leak(lit):
     assert ev[-1]["paragraphs"][0] == "The literature on this machine does not answer this."
     _, ev = go("theme?", scripted({"role": "assistant", "content": "Rollins was a sailor."}))
     assert ev[-1]["paragraphs"][0] == "The literature on this machine does not answer this."
+
+
+# ---- chapters (trane-a106) -----------------------------------------------------------------------------------
+
+
+def prose(tag, n=700):
+    """Lines of running text, twelve words each, with no line twice."""
+    return "\n".join(f"the band played {tag} {i} all through the night and nobody said a word" for i in range(n // 14))
+
+
+def paged(chapters, contents, head=False):
+    """A book with page marks: a contents page, then two pages per chapter."""
+    out, page = ["[page 1]\n" + contents], 2
+    for title, body in chapters:
+        for part in range(3 if head else 2):
+            top = f"{page} {title.upper()}\n" if head and part else ""
+            out.append(f"[page {page}]\n" + top + (f"{title}\n" if not part else "") + prose(f"{body}{part}"))
+            page += 1
+    return "\n".join(out)
+
+
+NAMES = [("Early Roads", "aa"), ("The Bridge at Night", "bb"), ("A Quiet Drummer", "cc"), ("Last Session", "dd"), ("Notes", "ee")]
+
+
+def test_chapters_from_the_contents_page():
+    contents = "Contents\nEarly Roads 2\n2. The Bridge\nat Night 4\n3 A Quiet Drummer ..... 6\nLast Sesion 8\nNotes 10"
+    how, found = chapters.find(paged(NAMES, contents))
+    assert how == "contents" and [t for _, t in found] == ["Early Roads", "The Bridge at Night", "A Quiet Drummer", "Last Sesion", "Notes"]
+    words = index.PAGE.sub(" ", paged(NAMES, contents)).split()
+    assert words[found[1][0]:found[1][0] + 4] == ["The", "Bridge", "at", "Night"]       # the offset counts the words of `chunk`
+
+
+def test_a_spoiled_title_is_placed_by_its_page():
+    book = paged(NAMES, "Contents\nEarly Roads 2\nThe Bridge at Night 4\nA Quiet Drummer 6\nLast Session 8\nNotes 10")
+    book = book.replace("\nA Quiet Drummer\nthe band", "\nxq vjz\nthe band")
+    titles = [t for _, t in chapters.find(book)[1]]
+    assert titles == ["Early Roads", "The Bridge at Night", "A Quiet Drummer", "Last Session", "Notes"]
+
+
+def test_chapters_from_numbered_lines_and_from_page_heads():
+    lines = "\n".join(f"Chapter {n}\nTHE {w} YEARS\n{prose(w)}" for n, w in enumerate(("FIRST", "SECOND", "THIRD", "FOURTH"), 1))
+    how, found = chapters.find(lines + "\nChapter 1: THE FIRST YEARS\nChapter 2: THE SECOND YEARS")
+    assert how == "chapter lines" and [t for _, t in found][:4] == ["THE FIRST YEARS", "THE SECOND YEARS", "THE THIRD YEARS", "THE FOURTH YEARS"]
+    book = "\n".join(f"[page {4 * k + i}]\n{4 * k + i} {title.upper()}\n{prose(f'{body}{i}', 300)}" for k, (title, body) in enumerate(NAMES) for i in range(4))
+    how, found = chapters.find(book)
+    assert how == "heads" and [t for _, t in found] == [t.upper() for t, _ in NAMES]
+
+
+def test_footnotes_and_captions_make_no_chapters():
+    text = "\n".join(f"{prose(f'x{n}')}\n{n} Ibid., p. 12\nEXAMPLE {n} GIANT STEPS" for n in range(1, 9))
+    assert chapters.find(text) == ("", [])
+
+
+def test_the_index_marks_chapters_and_gives_windows(library):
+    d = sources.SOURCES
+    d.mkdir(parents=True)
+    contents = "Contents\n" + "\n".join(t for t, _ in NAMES)
+    (d / "book.txt").write_text(paged(NAMES, contents).replace("the band played", "the band played again and again and so on " * 3))
+    (d / "scan.txt").write_text(prose("y", 9000))
+    (d / "short.txt").write_text(prose("z", 700))
+    index.build(log=lambda m: None)
+    db = index.connect()
+    got = index.chapters(db, "book")
+    assert [c["title"] for c in got] == [t for t, _ in NAMES] and [c["chapter"] for c in got] == [1, 2, 3, 4, 5]
+    assert all(a["last"] + 1 == b["first"] for a, b in zip(got, got[1:]))
+    windows = index.chapters(db, "scan")
+    assert windows[0] == {"chapter": None, "title": "", "first": 0, "last": 11} and windows[1]["first"] == 6
+    last = db.execute("SELECT max(n) FROM chunks WHERE source = 'scan'").fetchone()[0]
+    assert windows[-1]["last"] == last and len(index.chapters(db, "short")) == 1
+    assert {r["source"]: r["how"] for r in index.report(db)} == {"book": "contents", "scan": "windows"}
+    assert index.chapters(db, "nope") == []
+
+
+def test_an_old_index_gets_the_marks_and_keeps_its_chunks(lit, monkeypatch):
+    db = index.connect()
+    before = [tuple(r) for r in db.execute("SELECT rowid, id, head, text FROM chunks ORDER BY rowid")]
+    db.executescript("ALTER TABLE chunks DROP COLUMN chapter; ALTER TABLE chunks DROP COLUMN chapter_title; "
+                     "ALTER TABLE texts DROP COLUMN how; ALTER TABLE texts DROP COLUMN marked;")
+    db.close()
+    said = []
+    assert index.build(log=said.append)["kept"] == 2 and "marked again in 2 texts" in said[0]
+    db = index.connect()
+    assert [tuple(r) for r in db.execute("SELECT rowid, id, head, text FROM chunks ORDER BY rowid")] == before
+    assert index.search(db, "theme fragment", 3)[0]["source"] == "levy-2022-book"
+    index.build(log=said.append)
+    assert "marked again" not in said[1]

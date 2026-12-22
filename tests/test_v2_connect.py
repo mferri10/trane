@@ -11,7 +11,7 @@ import trane.sources as sources
 from trane.v2 import build as v2_build
 from trane.v2 import check as v2_check
 from trane.v2 import store
-from trane.v2.connect import aggregate, classify, clips, critical, historical, review, social, sound, text_credits, texts, tune
+from trane.v2.connect import aggregate, classify, clips, critical, historical, nominate, review, social, sound, text_credits, texts, tune
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import Library, layer_score, noisy_or, rarity
 
@@ -812,3 +812,87 @@ def test_marks_page_and_report(db, library, tmp_path):
     assert "A session marked 1 connections: 1 good, 0 obvious, 0 wrong." in text and "the contrast is slow against fast" in text
     assert "session: <b>good</b>. Free against steady." in review.page()
     assert "social + sound" in text
+
+
+# ---- nominations (trane-a106) --------------------------------------------------------------------------------
+
+
+def running(words, n=14):
+    """A chapter of running text with the given sentences spread through it."""
+    fill = "The band played on through the night and nobody in the room said a word about it that anyone could remember later. "
+    return "\n".join(fill * 3 + (words[i // 3] if i % 3 == 1 and i // 3 < len(words) else "") for i in range(n))
+
+
+def book(**chapters):
+    names = [k.replace("_", " ").title() for k in chapters]
+    return "Contents\n" + "\n".join(names) + "\n" + "\n".join(f"{n}\n{running(c, 60)}" for n, c in zip(names, chapters.values()))
+
+
+OTHER = ["Bob Other made Gamma Rays Forever in a week.", "On Gamma Rays Forever the drums of Other lead."]
+SOLO = ["Dee Solo cut Delta alone.", "Solo never played Delta again."]
+
+
+def nominated(db, library, **kw):
+    with_texts(library, kw)
+    got = nominate.run()
+    conn = store.reader()
+    return got, [dict(r) for r in conn.execute("SELECT * FROM nominations ORDER BY score DESC")]
+
+
+def test_one_chapter_nominates_two_records(db, library):
+    got, rows = nominated(db, library, **{
+        "crit-a": ("Carl Critic", book(early_roads=["Nothing."], the_loners=OTHER + SOLO, a_quiet_time=OTHER, last_things=SOLO, notes=OTHER + SOLO))})
+    assert [(r["a"], r["b"], r["source"], r["chapter"], r["chapter_title"]) for r in rows] == [("delta", "gamma", "crit-a", 2, "The Loners")]
+    row = rows[0]
+    assert row["times_a"] == row["times_b"] == 2 and 0 < row["score"] <= 1 and row["made_by"] == nominate.MADE_BY
+    assert all(row["first"] <= int(c.split("#")[1]) <= row["last"] for c in json.loads(row["chunks_a"]) + json.loads(row["chunks_b"]))
+    assert "The Loners" in nominate.show()
+    assert got["pairs"] == 1 and v2_check.problems()[0] == []
+    # The engine does not read it: no factor and no connection comes from a nomination.
+    assert not [f for f in run().factors if "nominat" in f.kind]
+    with store.writer() as conn:
+        conn.execute("UPDATE nominations SET chunks_a = '[\"crit-a#999\"]'")
+    assert any("no chunk of the chapter" in e for e in v2_check.problems()[0])
+
+
+def test_what_does_not_nominate(db, library):
+    # one mention; a list; one leader; a reference work
+    once = running(OTHER + SOLO[:1])
+    lists = "Records. " + "Bob Other: Gamma Rays Forever, 1960, TL 7; Dee Solo: Delta, 1961, TL 8; " * 30
+    same = running(["Ann Tester made Alpha Suite.", "Tester likes Alpha Suite.", "Tester made Beta Blues.", "Tester hates Beta Blues."])
+    _, rows = nominated(db, library, **{"once": ("A", once), "lists": ("B", lists), "same": ("C", same), "guide": ("D", running(OTHER + SOLO))})
+    assert [r["source"] for r in rows] == ["guide"]
+    with store.writer() as conn:
+        conn.execute("UPDATE sources SET stance = 'reference' WHERE id = 'guide'")
+    assert nominate.run()["nominations"] == 0
+
+
+def test_a_mention_in_the_overlap_of_two_chunks_counts_once(db, library):
+    fill = "nobody said a word about it "
+    text = fill * 62 + "Bob Other made Gamma Rays Forever then. " + fill * 80 + " ".join(SOLO)      # word 372: in both chunks
+    _, rows = nominated(db, library, x=("A", text))
+    assert rows == []
+
+
+def test_the_name_of_the_artist_is_no_title(db, library):
+    with store.writer() as conn:
+        conn.execute("UPDATE records SET title = 'Dee' WHERE id = 'delta'")
+    lib = lib_of()
+    m = nominate.Mentions(lib, nominate.texts.Names(lib))
+    said = "Dee Solo was late and Dee said so, and they all called her “Dee,” as Solo recalled long after."
+    assert m.of("delta", said) == 0
+    assert m.of("delta", "Then Solo made the album Dee in one night, and it is still the one that they all want to hear.") == 1
+    assert m.of("delta", "Then Solo made Dee (1961) in one night, and it is still the one that they all want to hear.") == 1
+
+
+def test_a_pair_of_two_eras_and_a_short_chapter_score_higher(db, library):
+    lib = lib_of()
+    base = {"source": "s", "chapter": 1, "title": "T", "first": 0, "last": 9, "records": {"delta": {1: 2}, "gamma": {2: 2}}}
+    lib.sources = {k: {"id": k} for k in "stuvw"}
+    rest = [base | {"source": k, "records": {"alpha": {1: 2}}} for k in "tuvw"]
+    score = lambda c: nominate.nominations(lib, [c, *rest])[0]["score"]  # noqa: E731
+    near = score(base)
+    assert score(base | {"last": 99}) < near
+    assert score(base | {"records": base["records"] | {"alpha": {3: 2}}}) < near
+    lib.records["delta"] = lib.records["delta"] | {"recorded_on": "1939-10-11"}
+    assert score(base) > near

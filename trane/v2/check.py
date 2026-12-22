@@ -13,7 +13,8 @@ Problems:
 - a factor has no evidence, no kind, or a clip that is not a span; a connection has fewer than two layers (a pair of records
   with a strong tie on the tunes needs one), or joins two tracks of one record;
 - the featured track of a record is not a track of that record;
-- the class of a model points at a quote or a source that does not exist.
+- the class of a model points at a quote or a source that does not exist;
+- a nomination names a chunk outside its chapter.
 
 Warnings: an outside id that is still unresolved (a record with no MusicBrainz release, a track with no recording,
 a person tag with no artist id), and a stored quote that is not found but that nothing uses.
@@ -246,6 +247,17 @@ def problems(db: Path | None = None) -> tuple[list, list]:
             why = refs.problem(c["ref"])
             if why:
                 errs.append(f"class {c['key']}: {c['ref']}: {why}")
+
+        # A nomination (trane-a106): its records and its source are foreign keys; its chunks stand in its chapter.
+        for x in conn.execute("SELECT * FROM nominations"):
+            where = f"nomination {x['id']} ({x['a']} – {x['b']}, {x['source']})"
+            for side in ("chunks_a", "chunks_b"):
+                for cid in _json(x[side], None) or []:
+                    source, _, n = str(cid).rpartition("#")
+                    if source != x["source"] or not n.isdigit() or not x["first"] <= int(n) <= x["last"]:
+                        errs.append(f"{where}: {side}: {cid} is no chunk of the chapter")
+            if x["chapter"] is not None and not x["chapter_title"]:
+                errs.append(f"{where}: a chapter with no title")
 
         for t in conn.execute("SELECT id, kind, sources FROM texts"):
             refs_list = _json(t["sources"], None)

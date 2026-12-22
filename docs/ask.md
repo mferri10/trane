@@ -7,7 +7,13 @@ Ask more answers one question about what is on screen. A cheap model runs a shor
 - `uv run python -m trane.ask index` cuts every text in `data/sources/` into chunks of 400 words. Each chunk overlaps the one before by 50 words.
 - A chunk keeps its source id and its printed pages (the `[page N]` marks). Its id is `<source-id>#<n>`.
 - SQLite FTS5 (full-text search with BM25 ranking, in the standard library) indexes the chunk text and the source's author and title. The tokenizer stems English words and ignores accents.
-- The index is `data/ask/index.sqlite`. Git ignores it. On 2026-10-12 it holds 476 texts, about 14 million words, 40,262 chunks and 228 MB. A full build takes about 6 s.
+- The index is `data/ask/index.sqlite`. Git ignores it. On 2026-12-22 it holds 1,007 texts and 68,944 chunks. A full marking of the chapters takes about 1 minute in one process; run it with `nice -n 19 taskset -c 0-9`.
+- **Chapters** (trane-a106, `trane/ask/chapters.py`). A chunk of a long text (more than 12 chunks) has a `chapter` (a number from 1) and a `chapter_title`. The number is 0 before the first chapter. The chapter that holds the middle word of a chunk is the chapter of the chunk.
+  - Four signs are read in this order, and the first one that holds wins: the contents page, whose entries must stand in the text in the same order; the lines "Chapter 7"; the titles at the top of the pages; the headings of a text with one paragraph per line. A sign holds when it gives 3 to 150 chapters, they cover 60% of the text, no chapter is longer than 45% of it, and the median chapter has 250 words or more.
+  - A text where no sign holds has an empty `chapter_title` and no `chapter`. `index.chapters()` then gives windows of 12 chunks (about 4,250 words), half overlapped.
+  - On 2026-12-22, 408 texts are long: 101 have chapters from the contents page, 15 from headings, 7 from chapter lines, 1 from page titles, and 284 have windows. Most of the 284 are articles and scans with no clear chapters. The chapters of ten books agree with their contents pages by hand (Wilmer, Jost, Baraka, Gioia, Berliner, Litweiler, Giddins, Williams, Porter, Rosenthal).
+  - `uv run python -m trane.ask chapters` lists each long source and the sign that gave its chapters. `chapters <source>` prints the chapters of one source.
+  - Raise `chapters.VERSION` when a rule changes: the next `index` marks every text again and keeps the chunks, their ids and their rowids.
 - `index` is incremental. It adds new and changed texts, drops removed ones, and keeps unchanged ones. Run it after every harvest. `POST /api/ask` returns 503 while no index exists.
 - A query keeps "quoted phrases" and joins the other words with OR. Stop words drop out. Two sources with the same text show one hit.
 - `uv run python -m trane.ask search <query>` prints the hits as the model sees them.

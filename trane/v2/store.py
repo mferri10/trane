@@ -384,6 +384,31 @@ MIGRATIONS = [
         at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
     );
     """,
+    # 10: two records that one chapter treats together (trane-a106). A hint for the curator: never a factor, and the
+    # engine does not read it.
+    """
+    CREATE TABLE nominations (
+        id INTEGER PRIMARY KEY,
+        a TEXT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+        b TEXT NOT NULL REFERENCES records(id) ON DELETE CASCADE,
+        source TEXT NOT NULL REFERENCES sources(id) ON DELETE CASCADE,
+        chapter INTEGER,                      -- the number of the chapter; null: a window of a text with no chapters
+        chapter_title TEXT NOT NULL DEFAULT '',
+        first INTEGER NOT NULL,               -- the first and the last index chunk of the chapter or the window
+        last INTEGER NOT NULL,
+        chunks_a TEXT NOT NULL CHECK (json_valid(chunks_a) AND json_array_length(chunks_a) > 0),   -- JSON list of chunk ids that name a
+        chunks_b TEXT NOT NULL CHECK (json_valid(chunks_b) AND json_array_length(chunks_b) > 0),
+        times_a INTEGER NOT NULL,             -- how often the chapter names a, lists left out
+        times_b INTEGER NOT NULL,
+        years INTEGER,                        -- the years between the first sessions
+        score REAL NOT NULL CHECK (score > 0 AND score <= 1),
+        made_by TEXT NOT NULL,
+        at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        CHECK (a < b AND first <= last),
+        UNIQUE (a, b, source, first)
+    );
+    CREATE INDEX nominations_b ON nominations(b);
+    """,
 ]
 
 

@@ -121,6 +121,30 @@ def test_migrate_sets_version_and_runs_again(v2):
         assert conn.execute("PRAGMA user_version").fetchone()[0] == len(store.MIGRATIONS)
 
 
+def _nomination(conn, **kw):
+    row = {"a": "r", "b": "s", "source": "x", "chapter": 1, "chapter_title": "One", "first": 0, "last": 4, "chunks_a": '["x#1"]', "chunks_b": '["x#2"]',
+           "times_a": 2, "times_b": 2, "years": 12, "score": 0.5, "made_by": "test"} | kw
+    conn.execute(f"INSERT INTO nominations ({', '.join(row)}) VALUES ({', '.join('?' for _ in row)})", list(row.values()))
+
+
+def test_the_nominations_of_migration_10(v2):
+    """A store of version 9 gets the table; a bad row is refused; a gone source takes its nominations along (trane-a106)."""
+    with store.writer() as conn:
+        conn.execute("DROP TABLE nominations")
+        conn.execute("PRAGMA user_version = 9")
+        conn.execute("INSERT INTO records (id, title, artist, came_from) VALUES ('r', 'R', 'A', 'legacy'), ('s', 'S', 'B', 'legacy')")
+        conn.execute("INSERT INTO sources (id, author, title, kind) VALUES ('x', 'X', 'Book', 'book')")
+    with store.writer() as conn:
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == len(store.MIGRATIONS) >= 10
+        _nomination(conn)
+    for bad in ({"a": "s", "b": "r"}, {"chunks_a": "[]"}, {"score": 0}, {"first": 5}, {"source": "gone", "first": 1}, {}):
+        with pytest.raises(sqlite3.IntegrityError), store.writer() as conn:
+            _nomination(conn, **bad)
+    with store.writer() as conn:
+        conn.execute("DELETE FROM sources WHERE id = 'x'")
+        assert conn.execute("SELECT count(*) FROM nominations").fetchone()[0] == 0
+
+
 def _record(conn):
     conn.execute("INSERT INTO records (id, title, artist, came_from) VALUES ('r', 'R', 'A', 'legacy')")
     conn.execute("INSERT INTO tags (id, type, name) VALUES ('term:x', 'term', 'X')")

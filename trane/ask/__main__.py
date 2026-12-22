@@ -1,6 +1,7 @@
 """Ask more, from the command line.
 
     uv run python -m trane.ask index                       Build or update data/ask/index.sqlite from data/sources/
+    uv run python -m trane.ask chapters [<source>]          The chapters of one source, or how those of each long text were found
     uv run python -m trane.ask search <query>               BM25 hits, as the model sees them
     uv run python -m trane.ask ask <question> [--album a --track t --at s] [--model m]
     uv run python -m trane.ask eval [--models m1,m2] [--only id]   Run bench/ask/questions.yaml; write a report
@@ -35,6 +36,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="trane.ask", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("index")
+    p = sub.add_parser("chapters")
+    p.add_argument("source", nargs="?")
     p = sub.add_parser("search")
     p.add_argument("query", nargs="+")
     p.add_argument("-k", type=int, default=6)
@@ -52,6 +55,14 @@ def main(argv=None):
 
     if a.cmd == "index":
         index.build()
+    elif a.cmd == "chapters":
+        db = index.connect()
+        if a.source:
+            for c in index.chapters(db, a.source):
+                print(f"{c['chapter'] or '-':>4}  #{c['first']}-{c['last']}  {c['title']}")
+        else:
+            for r in index.report(db):
+                print(f"{r['how']:14s} {r['chapters']:4d} chapters {r['chunks']:5d} chunks  {r['source']}")
     elif a.cmd == "search":
         if index.stale():
             print("warning: the index is missing or older than data/sources (run `index`)", file=sys.stderr)

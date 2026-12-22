@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from trane.v2 import store
-from trane.v2.connect import aggregate, classify, critical
+from trane.v2.connect import aggregate, classify, critical, nominate
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import passes
 
@@ -55,10 +55,17 @@ def main(argv=None) -> None:
     s = sub.add_parser("show", help="print the connections of one record")
     s.add_argument("record")
     s.add_argument("--tracks", action="store_true")
+    n = sub.add_parser("nominate", help="find the pairs of records that one chapter treats together, and store them")
+    n.add_argument("--show", action="store_true", help="print the best pairs of the store; compute nothing")
+    n.add_argument("--most", type=int, default=50)
     a = ap.parse_args(argv)
     if a.cmd == "run":
         res = aggregate.run(packs=packs_in(a.packs), use_classes=False if a.no_classes else None)
         print(res.counts)
+    elif a.cmd == "nominate":
+        if not a.show:
+            print(nominate.run())
+        print(nominate.show(a.most))
     elif a.cmd == "classify":
         print(classify.run(a.budget, a.model, dry_run=a.dry_run, again=a.again))
     else:
