@@ -416,6 +416,32 @@ def test_the_bundle_holds_the_curated_lists_and_the_stories(db):
     assert len(out["map.json"]["lines"]) == 1
 
 
+# ---- the proof -----------------------------------------------------------------------------------------------
+
+
+def test_the_review_page_shows_the_curated_lists_beside_the_engine(db, library, monkeypatch):
+    from trane.v2.connect import review
+
+    monkeypatch.setattr(review, "MARKS", db.parent / "review" / "marks.json")
+    monkeypatch.setattr(review, "SESSION", library / "bench" / "connections")
+    p = packed()
+    hand_in(p, reading(p))
+    curate.apply(budget=1, made_by=HARNESS, chat=writer(), log=quiet)
+    key = review.curated_key("apart", "ra", "rc")
+    (library / "bench" / "connections").mkdir(parents=True)
+    (library / "bench" / "connections" / "marks-session-test.json").write_text(json.dumps({key: {"mark": "wrong", "why": "The claim is about two people."}}))
+    review.save_mark(review.curated_key("alike", "ra", "rb"), "good")
+    page = review.page()
+    assert 'data-k="alike|curated|ra|rb"' in page and "curated · apart" in page and "not in the engine" in page
+    assert "<span class=m>Both belong to the same years of the music.</span>" in page
+    assert "session: <b>wrong</b>. The claim is about two people." in page
+    conn = store.reader()
+    text = "\n".join(review.curated_numbers(conn, review.Library(conn), review.load_marks(), review.session_marks()))
+    assert "1 of 4 records are curated: 2 kept connections (1 alike, 1 apart) on 2 pairs. 1 are no connection of the engine." in text
+    assert "1 of 5 sentences rest on memory." in text and "Marco marked 1 of 2: 1 good, 0 obvious, 0 wrong." in text
+    assert "- Marked wrong: Alpha Suite – Gamma Rays (apart). The claim is about two people." in text
+
+
 # ---- the api route -------------------------------------------------------------------------------------------
 
 

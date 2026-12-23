@@ -464,9 +464,82 @@ def numbers(db_path=None, marks_path=None) -> str:
                 for grain, d, a_, b_, strength, lines in t["wrong"]:
                     w(f"- {_name(lib, a_)} – {_name(lib, b_)} ({d} {strength:.2f}): {'; '.join(lines[:4])}")
             w("")
+        out += curated_numbers(conn, lib, marks, session_marks())
         return "\n".join(out)
     finally:
         conn.close()
+
+
+# ---------------------------------------------------------------- the curated lists (trane-a108)
+
+CURATED = ("alike", "apart")
+
+
+def curated_key(name: str, record: str, other: str) -> str:
+    """The mark of one kept connection of one record. It belongs to the record that keeps it: the other record may
+    keep the pair in another list, or not at all."""
+    return f"{name}|curated|{record}|{other}"
+
+
+def curated(conn) -> dict:
+    """record -> its kept connections in the order of the page, each with the text of its pair."""
+    from trane.v2 import curate
+
+    texts_ = {(t["a"], t["b"]): dict(t) | {"sentences": json.loads(t["sentences"])} for t in conn.execute("SELECT * FROM texts WHERE kind = 'connection'")}
+    out = collections.defaultdict(list)
+    for (rid, other), k in curate.stored(conn).items():
+        out[rid].append(k | {"text": texts_.get(tuple(sorted((rid, other))))})
+    return out
+
+
+def curated_numbers(conn, lib: Library, marks: dict, sess: dict) -> list:
+    """The lines of the report about the curated lists."""
+    kept = curated(conn)
+    if not kept:
+        return []
+    rows = [k for ks in kept.values() for k in ks]
+    engine = {(c["a"], c["b"]) for c in conn.execute("SELECT a, b FROM connections WHERE grain = 'record'")}
+    sentences = [x for t in conn.execute("SELECT sentences FROM texts WHERE kind = 'connection'") for x in json.loads(t["sentences"])]
+    out = ["### The curated lists", "",
+           f"{len(kept)} of {len(lib.records)} records are curated: {len(rows)} kept connections "
+           f"({sum(1 for k in rows if k['list'] == 'alike')} alike, {sum(1 for k in rows if k['list'] == 'apart')} apart) on "
+           f"{len({tuple(sorted((k['record'], k['other']))) for k in rows})} pairs. "
+           f"{sum(1 for k in rows if tuple(sorted((k['record'], k['other']))) not in engine)} are no connection of the engine. "
+           f"{sum(1 for k in rows if k['basis'] == 'memory')} rest on memory alone, and {sum(1 for k in rows if k['pinned'])} are pinned by a path. "
+           f"{sum(1 for x in sentences if x['memory'])} of {len(sentences)} sentences rest on memory.", ""]
+    for who, got in (("Marco", marks), ("The session", {k: v["mark"] for k, v in sess.items()})):
+        mine = [got.get(curated_key(k["list"], k["record"], k["other"])) for k in rows]
+        if any(mine):
+            out.append(f"{who} marked {sum(1 for m in mine if m)} of {len(rows)}: " + ", ".join(f"{sum(1 for m in mine if m == v)} {v}" for v in VALUES) + ".")
+    wrong = [k for k in rows if "wrong" in (marks.get(curated_key(k["list"], k["record"], k["other"])),
+                                             (sess.get(curated_key(k["list"], k["record"], k["other"])) or {}).get("mark"))]
+    for k in wrong:
+        why = (sess.get(curated_key(k["list"], k["record"], k["other"])) or {}).get("why", "")
+        out.append(f"- Marked wrong: {_name(lib, k['record'])} – {_name(lib, k['other'])} ({k['list']}). {why}".rstrip())
+    return out + [""]
+
+
+def _curated_card(lib: Library, k: dict, engine: set, sess: dict) -> str:
+    e = html.escape
+    r = lib.records.get(k["other"]) or {"title": k["other"], "artist": "", "year": ""}
+    chips = [f"{k['list']} {k['position']}"]
+    if tuple(sorted((k["record"], k["other"]))) not in engine:
+        chips.append("not in the engine")
+    if k["basis"] == "memory":
+        chips.append("rests on memory alone")
+    if k["pinned"]:
+        chips.append("pinned by a path")
+    t = k["text"]
+    body = (f"<p class=h>{_line(t['head'])}</p><p class=x>" + " ".join(f"<span{' class=m' if x['memory'] else ''}>{_line(x['text'])}</span>" for x in t["sentences"]) + "</p>"
+            ) if t else "<p class=none>No text.</p>"
+    points = "".join(f"<li{' class=m' if p['memory'] else ''}>{e(p['text'])} <small>{e(', '.join(g['ref'] for g in p['grounds']) or ('the facts' if p.get('facts') else 'memory'))}</small></li>"
+                     for p in k["points"])
+    key_ = curated_key(k["list"], k["record"], k["other"])
+    said = sess.get(key_)
+    note = f"<p class='s {e(said['mark'])}'>session: <b>{e(said['mark'])}</b>. {e(said.get('why', ''))}</p>" if said else ""
+    buttons = "".join(f"<button data-v={v} class={v}>{v}</button>" for v in VALUES)
+    return (f"<div class=c data-k=\"{e(key_)}\"><div><div class=t>{e(r['title'])} <small>{e(r['artist'])}, {r['year'] or ''} · {' · '.join(chips)}</small></div>"
+            f"{body}<ul class='f p'>{points}</ul>{note}</div><div class=b>{buttons}</div></div>")
 
 
 START, END = "<!-- numbers: start (written by `python -m trane.v2.connect.review report`) -->", "<!-- numbers: end -->"
@@ -509,6 +582,8 @@ h3 { margin: 18px 0 6px; font-size: 13px; text-transform: uppercase; letter-spac
 .b button.on.wrong { background: var(--wrong); color: var(--paper); }
 .none { color: var(--soft); font-size: 14px; } p.lead { color: var(--soft); max-width: 70ch; }
 p.s { margin: 6px 0 0; font-size: 13px; color: var(--soft); } p.s.good b { color: var(--good); } p.s.obvious b { color: var(--obvious); } p.s.wrong b { color: var(--wrong); }
+p.h { margin: 6px 0 2px; font-weight: 600; } p.x { margin: 0 0 6px; max-width: 68ch; } .m { background: color-mix(in srgb, var(--obvious) 28%, transparent); }
+.f.p { font-size: 13px; color: var(--soft); } .f.p li.m { color: var(--ink); } h3.cur { color: var(--ink); }
 """
 
 JS = """
@@ -592,6 +667,12 @@ def page(db_path=None, marks_path=None) -> str:
                 "A click on the same button again clears the mark. A pair that two records list is one mark. "
                 "Read; you do not need to listen. A line that starts with <i>session</i> is the mark of a session, with its reason; "
                 "your own mark is the button.</p>"]
+        kept = curated(conn)
+        engine = {(c["a"], c["b"]) for c in conn.execute("SELECT a, b FROM connections WHERE grain = 'record'")}
+        if kept:
+            body.append("<p class=lead>Above the engine's lists stand the <b>curated</b> lists of a record: five alike and two apart at most, each with "
+                        "the text of its pair and, under it, the points of the interpreter with their grounds. A marked sentence rests on the "
+                        "model's memory. Mark a curated connection as you mark the others.</p>")
         last = None
         for g in groups:
             if g["grain"] == "record":
@@ -599,6 +680,11 @@ def page(db_path=None, marks_path=None) -> str:
                 if g["item"] != last:
                     body.append(f"<h2 id=\"{e(g['item'])}\">{e(r['title'])} <small>{e(r['artist'])}, {r['year'] or ''}</small></h2>")
                     last = g["item"]
+                    for name in CURATED:
+                        mine = [k for k in kept.get(g["item"], []) if k["list"] == name]
+                        if mine:
+                            body.append(f"<h3 class=cur>curated · {name}</h3>")
+                            body += [_curated_card(lib, k, engine, sess) for k in mine]
                 more = f" · {g['all']} pass the floor" if g["all"] > len(g["connections"]) else ""
                 body.append(f"<h3>{g['direction']}{more}</h3>")
             else:
@@ -643,7 +729,8 @@ def serve(port: int, db_path=None, marks_path=None, host: str = "0.0.0.0") -> ht
                 data = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)))
                 k, v = data["key"], data.get("mark")
                 parts = k.split("|")
-                if len(parts) != 4 or parts[0] not in store.DIRECTIONS or parts[1] not in ("record", "track") or v not in (*VALUES, None):
+                engine = parts[0] in store.DIRECTIONS and parts[1] in ("record", "track")
+                if len(parts) != 4 or not (engine or (parts[0] in CURATED and parts[1] == "curated")) or v not in (*VALUES, None):
                     raise ValueError(k)
             except (ValueError, KeyError, TypeError):
                 return self._send(400, b"bad mark", "text/plain")
