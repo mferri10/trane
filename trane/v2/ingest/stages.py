@@ -29,7 +29,7 @@ import time
 from pathlib import Path
 
 from trane import content
-from trane.v2 import store
+from trane.v2 import claims, store
 from trane.v2.ingest import job as J
 from trane.v2.ingest import settings as S
 
@@ -374,6 +374,9 @@ def tags(ctx: Ctx) -> None:
     got = T.classify(J.own_spend(ctx.id) + S.ESTIMATE["tags"], ledger=ctx.ledger, only=[ctx.record], log=ctx.log)
     ctx.log(f"tags: classes {got}")
     T.assign(log=ctx.log)
+    # The claims of the literature about somebody whom this record brings in join the new tag (trane-a107).
+    with store.writer(ctx.db) as conn:
+        ctx.log(f"claims: {claims.link(conn)} joined a tag or a record")
 
 
 def connect(ctx: Ctx) -> None:

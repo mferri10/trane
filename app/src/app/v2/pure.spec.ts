@@ -1,5 +1,5 @@
-import { READ, ZOOM_MAX, aim, between, boxOf, clipsOf, clock, contrastWords, detailWords, essayParts, figRows, flyStep, fold, glossaryOf, greyPath, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, lineOn, linesOf, mapLines, markRows, midOf, noteMarks, notesOf, posterSize, recordMatcher, restCam, searchRecords, trackGroups, trackTags, travel, wallOf, whyOf, yearsOf, zoomAt } from './pure';
-import type { IngestRequest, V2Connection, V2Factor, V2MapLine, V2Player, V2Record, V2RecordLine, V2Search, V2TagLine } from './types';
+import { READ, ZOOM_MAX, aim, between, boxOf, claimHeads, clipsOf, clock, contrastWords, detailWords, essayParts, figRows, flyStep, fold, glossaryOf, greyPath, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, lineOn, linesOf, mapLines, markRows, midOf, noteMarks, notesOf, posterSize, recordMatcher, restCam, searchRecords, trackGroups, trackTags, travel, wallOf, whyOf, yearsOf, zoomAt } from './pure';
+import type { IngestRequest, V2Claim, V2Connection, V2Factor, V2MapLine, V2Player, V2Record, V2RecordLine, V2Search, V2TagLine } from './types';
 
 const factor = (over: Partial<V2Factor>): V2Factor => ({ id: 1, layer: 'sound', kind: 'measure:tempo', direction: 'aligned', strength: 0.5, line: 'a line', evidence: ['feature:1'], clip_a: null, clip_b: null, data: {}, ...over });
 const conn = (over: Partial<V2Connection>): V2Connection => ({ other: 'b', strength: 1, direction: 'aligned', aligned: 1, oppositional: 0, shows: { aligned: true, oppositional: false }, same_leader: false, layers: {}, lines: {}, factors: [], ...over });
@@ -12,6 +12,17 @@ describe('the record route', () => {
     expect(recordMatcher(seg('v2'))).toBeNull();
     expect(recordMatcher(seg('v2', 'record'))).toBeNull();
     expect(recordMatcher(seg('album', 'x', 'y'))).toBeNull();
+  });
+});
+
+describe('what the books say', () => {
+  const claim = (id: string, relation: V2Claim['relation'], subject: string | null, object: string | null = null): V2Claim => ({ id, relation, side: 'music', weight: 3, line: id, subject, object, voices: 1, said: [] });
+  it('puts what the tag did before what others took from it', () => {
+    const list = [claim('a', 'from', 'person:y', 'person:x'), claim('b', 'break', 'person:x'), claim('c', 'first', 'person:x'), claim('d', 'against', 'person:y', 'person:x'), claim('e', 'first', 'person:x'), claim('f', 'brought', 'person:y', 'person:x')];
+    expect(claimHeads(list, 'person:x').map((h) => [h.name, h.claims.map((c) => c.id).join('')])).toEqual([
+      ['First', 'ce'], ['Broke with', 'b'], ['Set against', 'd'], ['What others took', 'a'], ['In claims about others', 'f'],
+    ]);
+    expect(claimHeads([], 'person:x')).toEqual([]);
   });
 });
 

@@ -213,7 +213,7 @@ KINDS["panel"] = """Write the panel of the {type} “{name}”: {limit} words at
 
 A listener clicks the tag while a record plays, and reads this. It says what the tag is: {about} Give the most room to \
 what the most independent sources repeat.
-
+{story}
 The list of the records and tracks that carry the tag stands under the panel: do not list them. Name a record only \
 where a claim about it explains the tag. A biography holds only what the claims state. At most {lifts} verbatim quote.
 
@@ -230,6 +230,18 @@ PANEL_ABOUT = {
     "tune": "who wrote it and when, how it is built, who recorded it first, how players treat it.",
     "event": "what happened, when and where, who took part.",
 }
+
+
+# The claims of the literature (trane-a107): Marco missed the stories, and a flat list of facts by weight buried them.
+PANEL_STORY = """
+The first list holds what the books claim about people and ideas: who did what first, who broke with what, who came out \
+of whom, who brought what in, who set himself against what. Build the panel on the two or three of these claims that best \
+tell why the {type} matters, and join them into one story: what was there before, what changed, what came of it. Give \
+each at least one full sentence that says the musical matter. A claim with a “disputed” line, or one that a single source \
+makes as its own judgement, stands with the name of who holds it. The second list gives the plain facts that the story \
+needs: take few of them, and no list of sessions or sidemen.
+"""
+RELATIONS = {"first": "was first", "break": "broke with", "from": "came out of", "against": "set against", "brought": "brought in"}
 
 
 def panel_view(pack: dict) -> str:
@@ -250,15 +262,21 @@ def panel_view(pack: dict) -> str:
     lines.append("Records in this library that carry the tag: " + "; ".join(
         f"{r['title']} ({r['artist']}, {r['year'] or 'n.d.'})" + (f": {', '.join('“' + t + '”' for t in r['tracks'])}" if r["tracks"] else "")
         for r in f["records"]))
-    claims = pack["claims"][:PANEL_CLAIMS]
-    body = "Claims about the tag, heaviest first:\n\n" + ("\n".join(_claim_lines(c, pack) for c in claims) or "(none)")
+    told = [c for c in pack["claims"] if c.get("relations")][:PANEL_CLAIMS // 2]
+    plain = [c for c in pack["claims"] if not c.get("relations")][:PANEL_CLAIMS - len(told)]
+    body = "Claims about the tag, heaviest first:\n\n" + ("\n".join(_claim_lines(c, pack) for c in plain) or "(none)")
+    if told:
+        first = "\n".join(f"({', '.join(RELATIONS[r] for r in c['relations'])}) {_claim_lines(c, pack)}" +
+                          "".join(f"\n    disputed: {d}" for d in c["disputed"]) for c in told)
+        body = f"What the books claim about people and ideas, heaviest first:\n\n{first}\n\n{body}"
     return "\n".join(lines) + "\n\n" + body
 
 
 def panel_messages(pack: dict, limits: dict | None = None) -> list:
     f = pack["facts"]
     task = KINDS["panel"].format(type=f["type"], name=f["name"], limit=(limits or LIMITS)["panel"], lifts=MAX_LIFTS["panel"],
-                                 about=PANEL_ABOUT.get(f["type"], ""))
+                                 about=PANEL_ABOUT.get(f["type"], ""),
+                                 story=PANEL_STORY.format(type=f["type"]) if any(c.get("relations") for c in pack["claims"]) else "")
     return [{"role": "system", "content": PANEL_RULES}, {"role": "user", "content": panel_view(pack) + "\n\n" + task}]
 
 

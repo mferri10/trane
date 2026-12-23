@@ -154,6 +154,17 @@ def find(quote: str, text: str):
     return _locate(quote, text)[0]
 
 
+def lost(quotes: list, text: str) -> list:
+    """The quotes that do not stand in the text. As `find`, but it normalises the text once for all of them."""
+    left = list(quotes)
+    for fold, join in ((False, False), (False, True), (True, False), (True, True)):
+        if not left:
+            break
+        hay = norm(text, join, fold)
+        left = [q for q in left if _find_in(q, hay, fold) is None]
+    return left
+
+
 def context(quote: str, text: str, width: int = 300) -> str:
     i, hay = _locate(quote, text)
     if i is None:

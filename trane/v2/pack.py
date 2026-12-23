@@ -598,6 +598,9 @@ def merge(claims: list, groups: list, catalogue: dict, twin_of: dict) -> list:
             "weight": len(families), "sources": sorted(set(families.values())), "support": support,
             "said_as": sorted({m["text"] for m in members if m["text"] != text}),
         })
+        if any(m.get("relation") for m in members):   # a claim of the literature (trane-a107): the writer of a panel reads these first
+            out[-1]["relations"] = sorted({m["relation"] for m in members if m.get("relation")})
+            out[-1]["disputed"] = sorted({d for m in members for d in m.get("disputed") or []})[:1]
     out.sort(key=lambda c: (-c["weight"], c["about"] != "record", c["track"] or "", c["text"]))
     for i, c in enumerate(out, 1):
         c["id"] = f"c{i}"
@@ -929,7 +932,12 @@ def build_tag(tag: str, reader: str = READER, ledger: Path | None = None, effort
         if read_file and not got["failed"]:   # a reading with a failed batch is read again next time
             read_file.parent.mkdir(parents=True, exist_ok=True)
             read_file.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
-    claims, dropped, failed = got["claims"], got["dropped"], list(got["failed"])
+    # The claims of the literature about this subject (trane-a107) join the claims of its own passages; the grouping puts
+    # the same point together, so a book that gave both counts once.
+    from trane.v2 import claim_sets
+
+    said = claim_sets.for_pack(conn, tag)
+    claims, dropped, failed = got["claims"] + said, got["dropped"], list(got["failed"])
     groups, group_failed = group(claims, reader, ledger, tag, effort=effort, chat=chat, log=log, system=TAG_GROUP_SYSTEM)
     failed += group_failed
     merged = merge(claims, groups, catalogue, {})
@@ -947,7 +955,8 @@ def build_tag(tag: str, reader: str = READER, ledger: Path | None = None, effort
         "facts": f, "featured": None, "sources": src, "claims": merged,
         "stats": {
             "passages": len(found), "passage_words": sum(p["words"] for p in found), "sources_read": len({p["source"] for p in found}),
-            "claims_read": len(claims) + sum(dropped.values()), "claims_kept": len(claims), "dropped": dropped,
+            "claims_read": len(got["claims"]) + sum(dropped.values()), "claims_kept": len(got["claims"]), "dropped": dropped,
+            "claims_of_literature": len(said),
             "claims": len(merged), "repeated": sum(1 for c in merged if c["weight"] > 1), "sources_used": len(used),
             "independent": len(families), "failed": failed,
         },

@@ -132,6 +132,8 @@ def test_the_nominations_of_migration_10(v2):
     """A store of version 9 gets the table; a bad row is refused; a gone source takes its nominations along (trane-a106)."""
     with store.writer() as conn:
         conn.execute("DROP TABLE nominations")
+        conn.execute("DROP TABLE claim_disputes")   # migration 11
+        conn.execute("DROP TABLE claims")
         conn.execute("PRAGMA user_version = 9")
         conn.execute("INSERT INTO records (id, title, artist, came_from) VALUES ('r', 'R', 'A', 'legacy'), ('s', 'S', 'B', 'legacy')")
         conn.execute("INSERT INTO sources (id, author, title, kind) VALUES ('x', 'X', 'Book', 'book')")

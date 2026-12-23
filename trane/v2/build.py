@@ -27,6 +27,7 @@ from trane import build as legacy_build
 from trane import content
 from trane.evidence import core as evidence
 from trane.v2 import check as checker
+from trane.v2 import claim_sets
 from trane.v2 import layout
 from trane.v2 import portraits
 from trane.v2 import store
@@ -222,8 +223,20 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
     tag_rows: dict = {}
     for g in taggings:
         tag_rows.setdefault(g["tag"], []).append(g)
+    def claim_cite(sid: str, pages: str) -> dict:
+        s = sources.get(sid)
+        if not s:
+            return {"short": sid, "cite": sid, "href": ""}
+        page = f", {'pp.' if '–' in pages else 'p.'} {pages}" if pages else ""
+        return {"short": short_name(sid, s) + page, "cite": _cite(s), "href": s.get("url") or ""}
+
+    # what the literature claims about the tag (trane-a107): the first ones in its file, all of them in a file of its own
+    claimed = claim_sets.views(conn, claim_cite)
     for t in tags.values():
         refs = store.loads(t["sources"]) or []
+        mine = claimed.get(t["id"], [])
+        if len(mine) > claim_sets.TOP:
+            out["claims/" + tag_path(t["id"])[len("tag/"):]] = {"tag": t["id"], "claims": mine}
         panel = panels.get(t["id"])
         tag_quotes = [quote_view(quotes[r[6:]]) for r in refs if r.startswith("quote:") and r[6:] in quotes]
         origin_quotes = {g["origin_ref"][6:] for g in taggings if g["tag"] == t["id"] and g["origin"] == "quote"}
@@ -246,6 +259,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
             ],
             "quotes": tag_quotes,
             "works": sorted(wrote.get(t["id"], []), key=lambda w: (w["title"].lower(), w["role"])),
+            "claims": {"count": len(mine), "top": mine[:claim_sets.TOP]},
         }
 
     # ---- connections per record

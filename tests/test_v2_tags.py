@@ -219,6 +219,15 @@ def test_the_panel_is_checked_and_written_again_once(tmp_path):
     assert "source pack of one tag" in seen[0][0]["content"]
 
 
+def test_the_writer_of_a_panel_reads_the_claims_of_the_literature_first():
+    tp = tag_pack()
+    assert "about people and ideas" not in write.panel_messages(tp)[1]["content"]
+    tp["claims"].append(tp["claims"][0] | {"id": "c99", "text": "Coltrane brought the ostinato in.", "relations": ["brought"], "disputed": ["Who brought it: Monk did."]})
+    text = write.panel_messages(tp)[1]["content"]
+    assert text.index("(brought in) c99") < text.index("disputed: Who brought it: Monk did.") < text.index("Claims about the tag, heaviest first")
+    assert "why the term matters" in text and text.count("c99 [") == 1
+
+
 def test_a_panel_over_its_limit_fails():
     seen = []
     long = {"text": " ".join(["An ostinato repeats."] * 50), "used": ["c1"]}

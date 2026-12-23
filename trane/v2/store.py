@@ -36,6 +36,9 @@ TAG_RELATIONS = ("applies", "denies", "artist rejects", "mentions")
 LINK_HOW = ("select", "index", "wanted")   # a harvest link: a model said yes, the Ask index names the record, a book to fetch
 JOB_STATUS = ("queued", "running", "waiting", "done", "failed", "stopped")   # waiting: for the machine with the graphics card; stopped: the spend limit
 NOTE_REASONS = ("source", "form", "outlier")
+CLAIM_RELATIONS = ("first", "break", "from", "against", "brought")   # what a source says about people and ideas (trane-a107)
+CLAIM_KINDS = ("person", "group", "record", "label", "place", "style", "era", "term", "idea")
+CLAIM_SIDES = ("music", "society")       # society: the business, the politics and the life around the music
 PATH_STATUS = ("shown", "dropped")       # dropped: a chain that the model refused, or whose text failed the check
 
 
@@ -408,6 +411,46 @@ MIGRATIONS = [
         UNIQUE (a, b, source, first)
     );
     CREATE INDEX nominations_b ON nominations(b);
+    """,
+    # 11: what the literature claims about people and ideas (trane-a107): who was first, who broke with what, whose music
+    # came out of whose. A claim is what one source says, never a fact of the store. A name that the store lacks stays a name.
+    f"""
+    CREATE TABLE claims (
+        id TEXT PRIMARY KEY,                  -- a hash of the source, the relation, the names and the quote
+        source TEXT NOT NULL REFERENCES sources(id) ON DELETE CASCADE,
+        chapter INTEGER,
+        chapter_title TEXT NOT NULL DEFAULT '',
+        pages TEXT NOT NULL DEFAULT '',
+        relation TEXT NOT NULL CHECK ({_in('relation', CLAIM_RELATIONS)}),
+        side TEXT NOT NULL DEFAULT 'music' CHECK ({_in('side', CLAIM_SIDES)}),
+        subject TEXT NOT NULL CHECK (subject <> ''),       -- the name, as the source gives it, in full
+        subject_kind TEXT NOT NULL CHECK ({_in('subject_kind', CLAIM_KINDS)}),
+        subject_tag TEXT REFERENCES tags(id) ON DELETE SET NULL,
+        subject_record TEXT REFERENCES records(id) ON DELETE SET NULL,
+        object TEXT NOT NULL CHECK (object <> ''),
+        object_kind TEXT NOT NULL CHECK ({_in('object_kind', CLAIM_KINDS)}),
+        object_tag TEXT REFERENCES tags(id) ON DELETE SET NULL,
+        object_record TEXT REFERENCES records(id) ON DELETE SET NULL,
+        line TEXT NOT NULL,                   -- the claim in one sentence
+        quote TEXT NOT NULL,                  -- verbatim
+        speaker TEXT NOT NULL DEFAULT '',     -- the person quoted, when it is not the author
+        weight INTEGER NOT NULL CHECK (weight IN (2, 3)),   -- 3: a listener would remember it, a historian could dispute it
+        grp TEXT NOT NULL,                    -- the claims that make the same point; the id of the plainest one
+        voices INTEGER NOT NULL DEFAULT 1 CHECK (voices > 0),   -- independent sources of the group
+        made_by TEXT NOT NULL,
+        at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+    );
+    CREATE INDEX claims_source ON claims(source);
+    CREATE INDEX claims_subject ON claims(subject_tag);
+    CREATE INDEX claims_object ON claims(object_tag);
+    CREATE INDEX claims_grp ON claims(grp);
+    CREATE TABLE claim_disputes (             -- two groups that contradict each other
+        a TEXT NOT NULL REFERENCES claims(id) ON DELETE CASCADE,       -- the head of a group
+        b TEXT NOT NULL REFERENCES claims(id) ON DELETE CASCADE,
+        point TEXT NOT NULL CHECK (point <> ''),   -- what they disagree on, in a few words
+        PRIMARY KEY (a, b),
+        CHECK (a < b)
+    );
     """,
 ]
 

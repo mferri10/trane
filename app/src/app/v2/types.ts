@@ -158,6 +158,19 @@ export interface V2Connection {
 
 export interface V2Connections { record: string; records: V2Connection[]; tracks: V2Connection[] }
 
+/** What the literature claims about people and ideas (trane-a107): one point, with everybody who makes it. */
+export interface V2Said { quote: string; speaker: string; short: string; cite: string; href: string }
+export interface V2Claim {
+  id: string; relation: 'first' | 'break' | 'from' | 'against' | 'brought'; side: 'music' | 'society'; weight: number;
+  line: string; subject: string | null; object: string | null;
+  /** Independent voices: the people quoted, else the authors. */
+  voices: number; said: V2Said[];
+  /** The claims that contradict this one. */
+  against?: { point: string; line: string; voices: number; said: V2Said[] }[];
+}
+/** `claims/<type>/<slug>.json`: every claim about a tag that has more than its file shows. */
+export interface V2Claims { tag: string; claims: V2Claim[] }
+
 /** `tag/<type>/<slug>.json`. */
 export interface V2TagFile {
   tag: { id: string; type: TagType; name: string; short: string; body: string; aliases: string[]; mbid: string | null;
@@ -168,6 +181,8 @@ export interface V2TagFile {
   records: { id: string; title: string; artist: string; year: number | null; targets: V2Target[]; named: V2Named | null }[];
   quotes: V2Quote[];
   works: { mbid: string; title: string; tag: string | null; role: string; fact: string }[];
+  /** An older bundle has none. */
+  claims?: { count: number; top: V2Claim[] };
 }
 
 /* ---------------- the home screen (trane-a98): the map, the search, the ingest ---------------- */

@@ -1,13 +1,14 @@
 // The tag pane (`p=tag:<type>:<slug>`, trane-a97). Marco: "when i am listening to something, i will see stuff like
 // `hard bop`, `vamp`, `thelonious monk`, and i will click and a panel will appear with the text."
-// It shows the portrait of a person with its author and licence (trane-a112), the name and the type, "Hear it" when a clip exists, the text (a written panel, else a legacy text), what a
-// person wrote, the records and the tracks that carry the tag, and the sources. A tag with no text shows its facts only.
+// It shows the portrait of a person with its author and licence (trane-a112), the name and the type, "Hear it" when a clip exists, the text (a written panel, else a legacy text), what the books
+// say about it (trane-a107), what a person wrote, the records and the tracks that carry the tag, and the sources. A tag with no text shows its facts only.
 
 import { Component, computed, effect, inject, input, resource } from '@angular/core';
 import { PlayerService } from '../core/player.service';
 import { PanelService } from '../panel/panel.service';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
+import { ClaimsComponent } from './claims';
 import { FootComponent } from './foot';
 import { PortraitDirective } from './portrait';
 import { recordOf, slugOf } from './pure';
@@ -18,7 +19,7 @@ const TYPE: Record<TagType, string> = { person: 'Person', label: 'Label', place:
 
 @Component({
   selector: 'app-tag-pane',
-  imports: [IconComponent, FmtPipe, InlinePipe, MdComponent, FootComponent, PortraitDirective],
+  imports: [IconComponent, FmtPipe, InlinePipe, MdComponent, FootComponent, ClaimsComponent, PortraitDirective],
   template: `@if (page(); as d) {
     @if (d.portrait; as f) {
       <figure>
@@ -32,6 +33,7 @@ const TYPE: Record<TagType, string> = { person: 'Person', label: 'Label', place:
     @if (d.hear; as h) {<button type="button" class="hear" (click)="hear()"><app-icon [name]="hearing() ? 'pause' : 'play'"/><span>Hear it</span><small>{{ h.label }}</small></button>}
     @if (d.panel?.body || d.tag.body; as body) {<app-md class="body" [text]="body" [skip]="skip()"/>}
     @if (d.panel) {<app-foot [of]="d.panel"/>}
+    <app-claims [tag]="id()" [of]="d.claims"/>
     @if (d.works.length) {
       <div class="h2">Wrote</div>
       <div class="chips">@for (w of works(); track w.mbid) {

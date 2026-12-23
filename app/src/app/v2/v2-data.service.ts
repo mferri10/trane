@@ -5,7 +5,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { getJSON } from '../core/util';
 import type { Album } from '../core/types';
-import type { V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Player, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile, V2TagLine } from './types';
+import type { V2Claims, V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Player, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile, V2TagLine } from './types';
 
 const ROOT = '/content/v2/';
 
@@ -85,6 +85,12 @@ export class V2DataService {
   tag(id: string): Promise<V2TagFile> {
     const i = id.indexOf(':');
     return this.get<V2TagFile>(`tag/${encodeURIComponent(id.slice(0, i))}/${encodeURIComponent(id.slice(i + 1))}.json`);
+  }
+
+  /** Every claim of the literature about a tag (trane-a107); the tag's own file holds the first ones. */
+  claims(id: string): Promise<V2Claims> {
+    const i = id.indexOf(':');
+    return this.get<V2Claims>(`claims/${encodeURIComponent(id.slice(0, i))}/${encodeURIComponent(id.slice(i + 1))}.json`);
   }
 
   /** The paths, the one that changed last first (trane-a99). An older bundle has no such file: no path. */

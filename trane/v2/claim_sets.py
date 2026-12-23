@@ -1,0 +1,300 @@
+"""The claims of the literature, put together (trane-a107): which of them make the same point, how many independent voices
+stand behind it, and which contradict each other. `trane.v2.claims` holds how a claim is read and checked.
+
+Readers (subagents of a session) do the judging, code does the counting:
+
+    sheets()   writes the claims as plain lists: one set of sheets by subject, one for the disputes between subjects
+    docket()   writes the disputes that they found as one more sheet, for a last, stricter reader
+    apply()    reads what the readers hand in, refuses a set that cannot be one, counts the voices, keeps the disputes
+
+A voice is the person quoted, else the author of the text (`trane.v2.pack.family`): two books that quote the same
+interview are one voice, and so are two books by one author.
+"""
+
+import collections
+import json
+import re
+import unicodedata
+
+from trane import sources
+from trane.v2 import store
+from trane.v2.pack import family
+from trane.v2.textcheck import COMMON, ordinary
+
+SHEET = 900              # claims on one sheet: what one reader compares
+DOCKET = "disputes"      # the last sheets, and what their readers hand in
+TOP = 8                  # what the pane of a tag shows before a tap
+WHOLE = set("off staff stuff riff cliff sniff stiff puff bluff buff cuff scoff fluff gruff whiff tariff sheriff".split())   # no half of a word
+HEADS = ("first", "brought", "break", "from", "against")
+
+
+def surname(name: str) -> str:
+    ws = [w for w in sources.norm(name).split() if w not in ("jr", "sr", "ii", "iii")]
+    return ws[-1] if ws else ""
+
+
+def voice(c, catalogue: dict) -> str:
+    return f"speaker:{sources.norm(c['speaker'])}" if c["speaker"] else family(c["source"], catalogue, {})
+
+
+# ---------------- for the readers ----------------
+
+
+def _line(c, catalogue: dict) -> str:
+    s = catalogue.get(c["source"]) or {}
+    who = c["speaker"] or s.get("author") or c["source"]
+    return f"{c['id']} | {c['relation']} | {c['subject']} > {c['object']} | {c['line']} | {who}, {s.get('year') or 'n.d.'}"
+
+
+def sheets(conn, work, size: int = SHEET) -> list:
+    """`subject-NN.txt` (a subject is never cut in two) and `firsts-NN.txt`: every `first` about the music on each of the
+    five sheets, with a fifth of the `brought`, and every `first` about the business on a sixth. A subject with one
+    claim needs no reader."""
+    catalogue = store.catalogue()
+    rows = conn.execute("SELECT * FROM claims ORDER BY id").fetchall()
+    folder = work / "sheets"
+    folder.mkdir(parents=True, exist_ok=True)
+    by = collections.defaultdict(list)
+    for c in rows:
+        by[c["subject_tag"] or c["subject_record"] or (surname(c["subject"]) if c["subject_kind"] == "person" else sources.norm(c["subject"]))].append(c)
+    out, now = [], []
+
+    def close(kind):
+        if now:
+            name = f"{kind}-{sum(n.startswith(kind) for n in out) + 1:02d}"
+            (folder / f"{name}.txt").write_text("\n".join(now) + "\n")
+            out.append(name)
+            now.clear()
+
+    for key in sorted(by):
+        cs = by[key]
+        if len(cs) < 2:
+            continue
+        if len(now) + len(cs) > size:
+            close("subject")
+        now.append(f"\n## {key} ({len(cs)})")
+        now += [_line(c, catalogue) for c in sorted(cs, key=lambda c: (HEADS.index(c["relation"]), sources.norm(c["object"])))]
+    close("subject")
+    order = lambda c: (c["object_tag"] or "", sources.norm(c["object"]))  # noqa: E731
+    first = sorted((c for c in rows if c["relation"] == "first"), key=order)
+    brought = sorted((c for c in rows if c["relation"] == "brought" and c["side"] == "music"), key=order)
+    short = lambda c: f"{c['id']} | {c['subject']} > {c['object']} | {c['line']}"  # noqa: E731
+    for k in range(5):
+        now += ["## first"] + [short(c) for c in first if c["side"] == "music"] + ["", "## brought"] + [short(c) for c in brought[k::5]]
+        close("firsts")
+    now += ["## first"] + [short(c) for c in first if c["side"] != "music"]
+    close("firsts")
+    return out
+
+
+# ---------------- what they hand in ----------------
+
+
+def refusals(conn, work, name: str) -> list:
+    """Why a set or a dispute of one sheet cannot stand."""
+    if name.startswith(DOCKET):
+        known = {r[0] for r in conn.execute("SELECT id FROM claims")}
+        return [f"{d}: two ids or more that exist, and a point of 12 words at most" for d in json.loads((work / "sets" / f"{name}.json").read_text())["keep"]
+                if len(set(d["ids"]) & known) < 2 or not set(d["ids"]) <= known or not 0 < len(str(d.get("point") or "").split()) <= 12]
+    rel = dict(conn.execute("SELECT id, relation FROM claims").fetchall())
+    got = json.loads((work / "sets" / f"{name}.json").read_text())
+    out = []
+    for kind in ("same", "disputes"):
+        for ids in got.get(kind) or []:
+            lost = [i for i in ids if i not in rel]
+            kinds = {rel[i] for i in ids if i in rel}
+            if lost:
+                out.append(f"{kind} {ids}: no such claim: {', '.join(lost)}")
+            elif len(set(ids)) < 2:
+                out.append(f"{kind} {ids}: fewer than two claims")
+            elif kind == "same" and len(kinds) > 1 and not kinds <= {"first", "brought"}:
+                out.append(f"{kind} {ids}: the relations differ: {', '.join(sorted(kinds))}")
+    return out
+
+
+def _groups(rows: dict, work) -> tuple[dict, int]:
+    """({claim: the claims of its set, by its first}, how many sets were refused). A set holds together only when its
+    claims share the relation, or are `first` and `brought`."""
+    parent = {i: i for i in rows}
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    refused = 0
+    for f in _sheets_read(work):
+        for ids in json.loads(f.read_text()).get("same") or []:
+            ids = [i for i in ids if i in rows]
+            kinds = {rows[i]["relation"] for i in ids}
+            if len(ids) < 2 or not (len(kinds) == 1 or kinds <= {"first", "brought"}):
+                refused += 1
+                continue
+            for i in ids[1:]:
+                parent[root(i)] = root(ids[0])
+    return {i: root(i) for i in rows}, refused
+
+
+def _sheets_read(work) -> list:
+    return [f for f in sorted((work / "sets").glob("*.json")) if not f.stem.startswith(DOCKET)]
+
+
+def docket(conn, work, size: int = 250) -> int:
+    """Every dispute that the sheets gave, once per pair of groups: `sheets/disputes-NN.txt`, `size` on each."""
+    catalogue = store.catalogue()
+    rows = {c["id"]: c for c in conn.execute("SELECT * FROM claims").fetchall()}
+    group, _ = _groups(rows, work)
+    seen, out = set(), []
+    for f in _sheets_read(work):
+        for ids in json.loads(f.read_text()).get("disputes") or []:
+            ids = [i for i in ids if i in rows]
+            key = tuple(sorted({group[i] for i in ids}))
+            if len(key) < 2 or key in seen:
+                continue
+            seen.add(key)
+            out.append("\n".join([f"\n## {len(seen)}"] + [_line(rows[i], catalogue) + f"\n    “{rows[i]['quote']}”" for i in ids]))
+    for k in range(0, len(out), size):
+        (work / "sheets" / f"{DOCKET}-{k // size + 1:02d}.txt").write_text("\n".join(out[k:k + size]) + "\n")
+    return len(seen)
+
+
+def apply(conn, work, log=print) -> dict:
+    """Reads the sets of the sheets and the disputes of the docket ({"keep": [{"ids": [id, id], "point": "…"}, …]}), and
+    writes `grp`, `voices` and the table `claim_disputes`."""
+    catalogue = store.catalogue()
+    rows = {c["id"]: c for c in conn.execute("SELECT * FROM claims").fetchall()}
+    group, refused = _groups(rows, work)
+    sets = collections.defaultdict(list)
+    for i, g in group.items():
+        sets[g].append(i)
+    head, repeated = {}, 0
+    for ids in sets.values():
+        # The plainest claim speaks for the set: the heaviest, then the shortest line.
+        h = min(ids, key=lambda i: (-rows[i]["weight"], len(rows[i]["line"]), i))
+        n = len({voice(rows[i], catalogue) for i in ids})
+        repeated += n > 1
+        for i in ids:
+            head[i] = h
+            conn.execute("UPDATE claims SET grp = ?, voices = ? WHERE id = ?", (h, n, i))
+    conn.execute("DELETE FROM claim_disputes")
+    for d in (d for f in sorted((work / "sets").glob(f"{DOCKET}*.json")) for d in json.loads(f.read_text())["keep"]):
+        sides = sorted({head[i] for i in d["ids"] if i in rows})
+        if len(sides) < 2 or not (d.get("point") or "").strip():
+            refused += 1
+            continue
+        for x, a in enumerate(sides):
+            for b in sides[x + 1:]:
+                conn.execute("INSERT OR IGNORE INTO claim_disputes (a, b, point) VALUES (?, ?, ?)", (a, b, d["point"].strip()))
+    done = {"claims": len(rows), "groups": len(sets), "repeated": repeated,
+            "disputes": conn.execute("SELECT count(*) FROM claim_disputes").fetchone()[0], "refused": refused}
+    log(done)
+    return done
+
+
+# ---------------- for the pack and the bundle ----------------
+
+
+def rank(c, disputed: bool = False, tag: str = "") -> tuple:
+    """What the pane shows first: the music before the business, then what is disputed or said by several, then weight.
+    Between equals: what the tag did itself, then a first and a break before a debt."""
+    return (c["side"] != "music", -(2 * disputed + min(c["voices"], 5)), -c["weight"], bool(tag) and c["subject_tag"] != tag,
+            HEADS.index(c["relation"]), c["id"])
+
+
+def disputes(conn) -> dict:
+    """{group: [(the other group, the point)]}."""
+    out = collections.defaultdict(list)
+    for d in conn.execute("SELECT * FROM claim_disputes ORDER BY a, b"):
+        out[d["a"]].append((d["b"], d["point"]))
+        out[d["b"]].append((d["a"], d["point"]))
+    return out
+
+
+def of_tag(conn, tag: str) -> list:
+    """The claims that name the tag, as subject or as object."""
+    return conn.execute("SELECT * FROM claims WHERE subject_tag = ? OR object_tag = ?", (tag, tag)).fetchall()
+
+
+def spread(items: list, most: int, kind) -> list:
+    """The first `most` of a ranked list, with no kind of claim more than a third of them while others wait."""
+    room, first, late = -(-most // 3), [], []
+    count = collections.Counter()
+    for x in items:
+        if len(first) < most and count[kind(x)] < room:
+            count[kind(x)] += 1
+            first.append(x)
+        else:
+            late.append(x)
+    return (first + late)[:most]
+
+
+def for_pack(conn, tag: str, most: int = 60) -> list:
+    """The claims of a tag in the shape of `trane.v2.pack`, the first `most` groups: the pack counts them again among its own."""
+    groups, against = collections.defaultdict(list), disputes(conn)
+    for c in sorted(of_tag(conn, tag), key=lambda c: rank(c, c["grp"] in against, tag)):
+        groups[c["grp"]].append(c)
+    lines = {c["id"]: c["line"] for c in conn.execute("SELECT id, line FROM claims WHERE id IN (SELECT a FROM claim_disputes UNION SELECT b FROM claim_disputes)")}
+    return [{"text": c["line"], "relation": c["relation"], "disputed": [f"{point}: {lines[o]}" for o, point in against.get(c["grp"], [])[:1]],
+             "about": "record", "track": None, "moment": None, "topic": "history" if c["side"] == "music" else "society",
+             "kind": "judgement", "speaker": c["speaker"] or None, "quote": c["quote"], "passage": f"claim:{c['id']}", "source": c["source"],
+             "pages": c["pages"], "lift": False}
+            for cs in spread(list(groups.values()), most, lambda cs: cs[0]["relation"]) for c in cs]
+
+
+def readable(quote: str) -> str:
+    """The quote without the damage of the scan, for the eye only: the store keeps the words as the text has them. It
+    mends signs, never words: ligatures ("ﬁ rst", "inºuence"), a soft hyphen, a lost apostrophe, a loose accent."""
+    q = quote.replace("\u200b", "").replace("ı´", "í").replace("ı ´", "í")
+    q = re.sub(r"\u00ad\s*|¬\s+(?=[^\W\d_])|¬", "", q)
+    q = re.sub(r"ª(?=[^\W\d_])", "fi", q)
+    q = re.sub(r"º(?=[^\W\d_])", "fl", q)
+    q = re.sub("[\ufb00-\ufb06]", lambda m: unicodedata.normalize("NFKC", m.group()), q)
+    q = unicodedata.normalize("NFC", re.sub(r"([aeiouAEIOU]) ?´", "\\1\u0301", re.sub(r"´([aeiou])", "\\1\u0301", q)))
+    q = re.sub(r"(?<=\w)\ufffd(?=\w)", "’", q)
+    q = re.sub(r"(?:(?<=^)|(?<=[\s(]))\ufffd", "“", q).replace("\ufffd", "”")
+
+    def joined(m):
+        left, right = m.groups()
+        whole = (left + right).lower()
+        return left + right if left == "Th" or ((whole in ordinary() or whole in COMMON) and left.lower() not in WHOLE) else m.group()
+
+    return re.sub(r"\b([^\W\d_]*(?:Th|ff|fi|fl|Fi|Fl)) ([a-z]+)", joined, q)
+
+
+def views(conn, cite) -> dict:
+    """{tag: [one entry per group, best first]} for the bundle: the first `TOP` are what the pane shows. `cite(source,
+    pages)` gives {short, cite, href}."""
+    rows = [dict(c) for c in conn.execute("SELECT * FROM claims").fetchall()]
+    groups, against = collections.defaultdict(list), disputes(conn)
+    for c in rows:
+        groups[c["grp"]].append(c)
+
+    def said(c):
+        return {"quote": readable(c["quote"]), "speaker": c["speaker"]} | cite(c["source"], c["pages"])
+
+    entry = {}
+    for g, cs in groups.items():
+        cs.sort(key=lambda c: (c["id"] != g, -c["weight"], c["id"]))
+        head = cs[0]
+        entry[g] = {"id": g, "relation": head["relation"], "side": head["side"], "weight": head["weight"], "line": head["line"],
+                    "subject": head["subject_tag"], "object": head["object_tag"], "voices": head["voices"], "said": [said(c) for c in cs]}
+    for g, others in against.items():
+        # One side per point, the one with the most voices: three books that each name another first are one dispute.
+        best = {}
+        for o, point in sorted(others, key=lambda x: (-entry[x[0]]["voices"], x[0])):
+            best.setdefault(point, o)
+        entry[g]["against"] = [{"point": point, "line": entry[o]["line"], "voices": entry[o]["voices"], "said": entry[o]["said"][:1]}
+                               for point, o in best.items()]
+    tags = collections.defaultdict(dict)
+    for c in rows:
+        for t in {c["subject_tag"], c["object_tag"]} - {None}:
+            r = rank(c, c["grp"] in against, t)
+            tags[t][c["grp"]] = min(r, tags[t].get(c["grp"], r))
+    out = {}
+    for t, gs in tags.items():
+        order = [entry[g] for g in sorted(gs, key=gs.get)]
+        top = spread(order, TOP, lambda e: e["relation"])
+        shown = {e["id"] for e in top}
+        out[t] = top + [e for e in order if e["id"] not in shown]
+    return out

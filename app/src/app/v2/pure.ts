@@ -8,7 +8,7 @@
 
 import type { UrlMatchResult, UrlSegment } from '@angular/router';
 import type { Note } from '../core/types';
-import type { Family, IngestRequest, Layer, Place, Places, V2Card, V2Connection, V2Factor, V2MapLine, V2Person, V2Player, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2TagLine, V2Text, V2Track, WallOrder } from './types';
+import type { Family, IngestRequest, Layer, Place, Places, V2Card, V2Claim, V2Connection, V2Factor, V2MapLine, V2Person, V2Player, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2TagLine, V2Text, V2Track, WallOrder } from './types';
 
 /** `v2/record/<id>` and `v2/record/<id>/<track>` as ONE route, so a track that opens keeps the page component. */
 export function recordMatcher(segs: UrlSegment[]): UrlMatchResult | null {
@@ -22,6 +22,22 @@ export function recordMatcher(segs: UrlSegment[]): UrlMatchResult | null {
 export const recordHref = (id: string): string => `#/v2/record/${id}`;
 export const slugOf = (trackId: string): string => trackId.slice(trackId.indexOf('/') + 1);
 export const recordOf = (trackId: string): string => trackId.slice(0, trackId.indexOf('/'));
+
+/* ---------------- what the books say (trane-a107) ---------------- */
+
+/** The heads of the full list, in reading order: what the tag did itself, then what others took from it, then the rest. */
+const CLAIM_HEADS = ['First', 'Brought in', 'Broke with', 'Came out of', 'Set against', 'What others took', 'In claims about others'] as const;
+const OWN_HEAD: Record<V2Claim['relation'], (typeof CLAIM_HEADS)[number]> = { first: 'First', brought: 'Brought in', break: 'Broke with', from: 'Came out of', against: 'Set against' };
+
+/** Every claim under one head; the order inside a head is the order of the list. */
+export function claimHeads(list: V2Claim[], tag: string): { name: string; claims: V2Claim[] }[] {
+  const by = new Map<string, V2Claim[]>();
+  for (const c of list) {
+    const name = c.subject === tag || c.relation === 'against' ? OWN_HEAD[c.relation] : c.relation === 'from' ? 'What others took' : 'In claims about others';
+    by.set(name, [...(by.get(name) || []), c]);
+  }
+  return CLAIM_HEADS.filter((h) => by.has(h)).map((name) => ({ name, claims: by.get(name)! }));
+}
 
 /* ---------------- the connection figure ---------------- */
 

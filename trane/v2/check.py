@@ -14,7 +14,9 @@ Problems:
   with a strong tie on the tunes needs one), or joins two tracks of one record;
 - the featured track of a record is not a track of that record;
 - the class of a model points at a quote or a source that does not exist;
-- a nomination names a chunk outside its chapter.
+- a nomination names a chunk outside its chapter;
+- a claim of the literature stands in a group that does not exist, a group disagrees on its count, or a side of a
+  dispute is not the head of a group. `--quotes` also tests the quote of every claim against its stored text.
 
 Warnings: an outside id that is still unresolved (a record with no MusicBrainz release, a track with no recording,
 a person tag with no artist id), and a stored quote that is not found but that nothing uses.
@@ -259,6 +261,14 @@ def problems(db: Path | None = None) -> tuple[list, list]:
             if x["chapter"] is not None and not x["chapter_title"]:
                 errs.append(f"{where}: a chapter with no title")
 
+        # The claims of the literature (trane-a107): the names and the source are foreign keys.
+        for x in conn.execute("SELECT id, grp FROM claims WHERE grp NOT IN (SELECT id FROM claims WHERE grp = id)"):
+            errs.append(f"claim {x['id']}: its group {x['grp']} has no head")
+        for x in conn.execute("SELECT grp FROM claims GROUP BY grp HAVING count(DISTINCT voices) > 1 OR max(voices) > count(*)"):
+            errs.append(f"claims of group {x['grp']}: they do not agree on the voices, or count more voices than claims")
+        for x in conn.execute("SELECT a, b FROM claim_disputes WHERE a NOT IN (SELECT grp FROM claims) OR b NOT IN (SELECT grp FROM claims)"):
+            errs.append(f"dispute {x['a']} – {x['b']}: a side is not the head of a group")
+
         for t in conn.execute("SELECT id, kind, sources FROM texts"):
             refs_list = _json(t["sources"], None)
             if refs_list is None:
@@ -340,6 +350,20 @@ def verify_quotes(conn: sqlite3.Connection) -> int:
     return changed
 
 
+def lost_claims(conn: sqlite3.Connection) -> list:
+    """The claims whose quote no longer stands in the stored text."""
+    by: dict = {}
+    for c in conn.execute("SELECT id, source, quote FROM claims ORDER BY source, id"):
+        by.setdefault(c["source"], []).append((c["id"], c["quote"]))
+    out = []
+    for source, claims in by.items():
+        # A quote may run over a page: the reader saw the text without the page marks (`claims.pieces`).
+        text = legacy_sources.MARKS.sub("\n", legacy_sources.text_of(source) or "")
+        gone = set(legacy_sources.lost([q for _, q in claims], text))
+        out += [f"claim {i}: its quote is not found in the stored text of {source}" for i, q in claims if q in gone]
+    return out
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Check the v2 store.")
     ap.add_argument("--db", type=Path, default=None)
@@ -349,6 +373,9 @@ def main(argv=None) -> None:
         with store.writer(args.db) as conn:
             print(f"{verify_quotes(conn)} quote(s) changed state")
     errs, warns = problems(args.db)
+    if args.quotes:
+        with store.reader(args.db) as conn:
+            errs += lost_claims(conn)
     for w in warns:
         print(f"warning: {w}")
     for e in errs:
