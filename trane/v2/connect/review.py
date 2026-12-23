@@ -53,6 +53,13 @@ FLAGS = {
     "junk-passage": "a passage that is a table or a box, not a sentence",
     "arbitrary-track": "the sources compare the records; the track is not what they mean",
     "filler": "the ground is a list or a remark beside the point",
+    # the curated lists (trane-a108)
+    "memory-heart": "the heart of the story rests on the model's memory",
+    "credit-from-memory": "a memory sentence states who wrote or played what; true here, and the check cannot see it",
+    "memory-blur": "a memory sentence is loose about where or when",
+    "thin": "the story is about two musicians, or only about measures, more than about the two records",
+    "list": "the story fits the other list better",
+    "biography": "the story is biography more than sound",
 }
 REPORT = content.ROOT / "docs" / "connections-review.md"
 VALUES = ("good", "obvious", "wrong")
@@ -516,6 +523,10 @@ def curated_numbers(conn, lib: Library, marks: dict, sess: dict) -> list:
     for k in wrong:
         why = (sess.get(curated_key(k["list"], k["record"], k["other"])) or {}).get("why", "")
         out.append(f"- Marked wrong: {_name(lib, k['record'])} – {_name(lib, k['other'])} ({k['list']}). {why}".rstrip())
+    flags = collections.Counter(f for k in rows for f in (sess.get(curated_key(k["list"], k["record"], k["other"])) or {}).get("flags") or [])
+    if flags:
+        out += ["", "| The session's reservation | Kept connections |", "|---|---|"]
+        out += [f"| {FLAGS.get(f, f)} | {n} |" for f, n in flags.most_common()]
     return out + [""]
 
 

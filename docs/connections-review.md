@@ -202,6 +202,25 @@ Marco read the lists and found no story in them: "This is a series of observatio
 
 Marco's rulings at the pre-brief (2026-12-23): memory as in the bench; a claim of the books makes a candidate; the body is told as one paragraph; two records of the same leader at most; a new record enters older lists through its own reading; 6 USD for the first run on the 39 records.
 
+## The curator: the first run on the 39 records (2026-12-23)
+
+After the merge a session curated the whole store on the subagent route: 39 packs, 39 Opus subagents, `curate apply`. The numbers under "The curated lists" below are written by code.
+
+- **The lists.** The 39 pages showed 230 rows of the engine. They now keep 225 connections, 160 alike and 65 apart, on 153 pairs. 12 records keep seven; no record keeps fewer than three. 105 kept connections are no connection of the engine: a claim, a chapter or the interpreter's memory brought them. 27 are proposals from memory, two per record at most. 29 kept connections join two records of one leader.
+- **The texts.** 153 texts, one per pair. 572 sentences, 129 of them on memory. 73 kept connections name a pair of tracks.
+- **The pins.** 35 kept connections are pinned by a shown path.
+- **The tracks.** By code, a track now shows five connections alike and two apart at most (165 tracks have a list).
+- **What failed.** Four texts failed the check twice in the first pass. Three failed on the rule for a track that has the title of its record: the rule refused "the title track", which says the track well enough. The rule was mended and all four texts passed. No reading was refused.
+- **The cost.** 4.04 USD for 180 writer calls, under the budget of 6 USD. The readings cost no API money.
+
+**The session's marks** (`bench/connections/marks-session-2026-12-23-trane-a108.json`). The session read every text and judged it from its own knowledge, with no source: that is a model's memory judging a model's memory, and it is one judge. It found no false line and marked all 225 good. It states a reservation on 47, each with one sentence. The kinds are in the table below. The three that matter:
+
+- **The heart on memory (28).** In a proposal, and in a few candidates, the main point has no stored ground. Examples: Coltrane's own remark about John Gilmore (*Jazz in Silhouette* and *Live at the Village Vanguard*); McLean's debt to Coleman (*Something Else!!!!* and *Let Freedom Ring*); "Alabama" beside "Tears for Johannesburg". The session holds each one true. Each deserves a source.
+- **Thin (12).** The story is about two musicians more than about the two records, or only about measures. The plainest case: *Kind of Blue* and *Mingus Ah Um* "sound most alike when the bands play quietly". The bench reading of the same pair had the gospel roots and the shared studio; this one lost them.
+- **A credit from memory (3).** "Monk wrote the tune", of "Bemsha Swing". It is true, and the check cannot see a credit that names no new word.
+
+What the subagents reported beside their readings: a claim dated before its record; two books that disagree on the form of *The Freedom Suite*; a pack that lists one track for *Let Freedom Ring*; "sparse piano" measured on a record with no pianist (*Out to Lunch!*). These are faults of the store and the engine, not of the curator.
+
 ## The legacy stops
 
 The engine finds 3 of the 16 legacy stops (5 before round 2). The cause is not a weight.
@@ -462,7 +481,7 @@ The contrasts that the model found, each with what its source says:
 
 ### The marks of the session
 
-A session marked 196 connections: 90 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 150 marks now; 121 of them have one.
+A session marked 421 connections: 315 good, 53 obvious, 53 wrong. Each mark has a reason in `bench/connections/`. The page asks for 150 marks now; 121 of them have one.
 
 | | Good | Obvious | Wrong | Not marked |
 |---|---|---|---|---|
@@ -471,15 +490,17 @@ A session marked 196 connections: 90 good, 53 obvious, 53 wrong. Each mark has a
 | tracks, aligned | 9 | 6 | 1 | 4 |
 | tracks, oppositional | 8 | 2 | 3 | 7 |
 
-53 marked connections are no longer shown: 12 good, 7 obvious, 34 wrong.
+278 marked connections are no longer shown: 237 good, 7 obvious, 34 wrong.
 
 What the session found wrong, by kind. A fault of one line is fixed in the line, so its connection can stay:
 
 | Fault | Marks | Of them wrong | Connection still shown |
 |---|---|---|---|
 | the second layer is glossary terms that many records share | 31 | 30 | 8 |
+| the heart of the story rests on the model's memory | 28 | 0 | 0 |
 | the only strong reason is the date | 20 | 20 | 5 |
 | the contrast is slow against fast, said several times | 15 | 8 | 10 |
+| the story is about two musicians, or only about measures, more than about the two records | 12 | 0 | 0 |
 | an embedding carries part of the sum | 9 | 7 | 4 |
 | a line about a record that its own number contradicts | 8 | 0 | 8 |
 | the ground is an era with no end | 7 | 7 | 1 |
@@ -489,12 +510,16 @@ What the session found wrong, by kind. A fault of one line is fixed in the line,
 | the model called a passage a contrast that is none | 3 | 3 | 3 |
 | the ground is a list or a remark beside the point | 3 | 2 | 3 |
 | a player named as the leader of a record that is not theirs | 3 | 0 | 2 |
+| a memory sentence states who wrote or played what; true here, and the check cannot see it | 3 | 0 | 0 |
 | an embedding is the only reason | 2 | 2 | 0 |
+| the story is biography more than sound | 2 | 0 | 0 |
+| a memory sentence is loose about where or when | 2 | 0 | 0 |
 | a passage that is a table or a box, not a sentence | 1 | 0 | 1 |
 | "lays out" said of a record with no bass | 1 | 0 | 1 |
 | a measure that misreads the track | 1 | 1 | 1 |
 | the real tie is the composer, which the store does not hold | 1 | 1 | 0 |
 | the sources compare the records; the track is not what they mean | 1 | 1 | 0 |
+| the story fits the other list better | 1 | 0 | 0 |
 
 Marked wrong and still shown (19):
 
@@ -517,5 +542,20 @@ Marked wrong and still shown (19):
 - “Blue in Green” (*Kind of Blue*) – “chippie” (*Something Else!!!!*) (oppositional): A ballad against a fast tune, on glossary terms.
 - “Blue in Green” (*Kind of Blue*) – “the sphinx” (*Something Else!!!!*) (oppositional): Slow against fast on one glossary term.
 - “Goodbye Pork Pie Hat” (*Mingus Ah Um*) – “All Africa” (*We Insist! Freedom Now Suite*) (oppositional): Sparse against busy drums on a list as ground.
+
+### The curated lists
+
+39 of 39 records are curated: 225 kept connections (160 alike, 65 apart) on 153 pairs. 105 are no connection of the engine. 27 rest on memory alone, and 35 are pinned by a path. 129 of 572 sentences rest on memory.
+
+The session marked 225 of 225: 225 good, 0 obvious, 0 wrong.
+
+| The session's reservation | Kept connections |
+|---|---|
+| the heart of the story rests on the model's memory | 28 |
+| the story is about two musicians, or only about measures, more than about the two records | 12 |
+| a memory sentence states who wrote or played what; true here, and the check cannot see it | 3 |
+| a memory sentence is loose about where or when | 2 |
+| the story is biography more than sound | 2 |
+| the story fits the other list better | 1 |
 
 <!-- numbers: end -->
