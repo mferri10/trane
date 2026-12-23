@@ -196,3 +196,20 @@ Marco approved four changes after round 2. A turn of the form is now the opening
 - **Two failures in round 1 were titles** in quotation marks that the facts did not hold ("Chasin' the Trane"). The check now takes the titles that the pack prints, and the facts of a tag hold every track of its records.
 - **The reader's output ceiling:** a batch of 6,000 words, and now and then one of 3,000, ran out of output in hidden reasoning. A failed batch is now read again once, in two halves.
 - **Cost per written panel,** plain price: reading and grouping about 0.05 USD (median; Monk 0.27), writing 0.054 USD (mean). About 0.10 to 0.13 USD a panel; batch halves the writing part. On 37 records the type rule adds about three written panels per new record (2.7 over the last 20 in recording order), about 0.35 USD per record. The bench spent 3.64 USD of 5, with the classes of eras and styles (0.39).
+
+## The text of a connection
+
+A record keeps five connections alike and two apart, at most, and each kept pair of records has one text (trane-a108; Architecture, The curator). The rules of the texts above hold, with these changes:
+
+1. **A pair has two texts:** a head of 8 words at most, in sentence case, with no record title; a body of 80 words at most. The text stands on the pages of both records and reads the same from each. It names both records, each title between asterisks, and never says "this record".
+2. **The writer is the last mile.** An interpreter chose the connection and stated its story as points. The writer sees the facts of the two records, the points with the words of their grounds, and the pairs of tracks under the text, and nothing else. It adds no point, no reason and no fact. It need not use every point.
+3. **The body is one paragraph that joins the points by their reasons** (`told`): because, while, yet, so. One sentence may state two or three points. This replaces the rule of one idea per sentence, for this text only (Marco, pre-brief of trane-a108, 2026-12-23, after the bench showed both manners).
+4. **Each sentence names its points.** The reply holds the body sentence by sentence, each with the ids of the points it states. Code reads each sentence against the facts of the two records and its own points: a name or a number from another point fails the text.
+5. **A memory point makes a marked sentence.** A point marked MEMORY rests on the interpreter's knowledge of the history of jazz. The writer states it as plainly as any other, in a sentence of its own. Code marks every sentence that states such a point, and the page shows the mark. A memory sentence names a track only when the store holds that track on one of the two records.
+6. **A title between asterisks is the record; a title in quotation marks is the track.** Where the two share a title (*Body and Soul* and "Body and Soul"), a sentence keeps the quotation marks of its point.
+7. **One verbatim quote at most,** from the words of a ground, with the speaker named. The words of a chapter excerpt are not lifted.
+8. **Never the engine.** No measurement, no score, no "the library": the text says what is heard.
+
+`write.write_connection(story)`: one call, the check, one more call on a miss. The system prompt is `write.CONNECTION_RULES`; the task is `write.KINDS["connection"]`. A text that fails twice is not shown: the connection leaves its list.
+
+**Measured** on the bench (`bench/connections/curator/`, 2026-12-23): 28 texts, 28 passed the check, 2 on the second call; 67 words on average; about 0.023 USD each.
