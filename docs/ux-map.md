@@ -32,6 +32,8 @@ The page, the block (trane-a55), the rail and the Threads tab (trane-a57) are bu
 | `#/v2/record/<id>/<track>?p=<panes>` | A track on the record page | As above | As above | Built (trane-a97, trane-a110). The page lands on `<track>`, and its number stands on cyan. Opening "Detail" of a track writes this URL, the entry replaced; folding it takes the track out. A track the record does not have drops from the URL |
 | `#/v2/paths?kind=<kind>&p=<panes>` | The paths of the new version, on one line of years | `content/v2/paths.json`, `content/v2/records.json` (the covers, the years) | Keeps playing | Built (trane-a99, trane-a111), below. `kind` is `player`, `measure`, `term` or `tune`; a filter replaces the entry |
 | `#/v2/paths/<id>?kind=<kind>&p=<panes>` | The same page with one path open under the line | As above, plus `content/v2/path/<id>.json`; per step `content/v2/strips/<record>.json` and `content/v2/record/<record>.json`; `GET /api/me` (the marks of its clips) | "Play the path" runs its steps, as clips or as whole tracks; a step plays from its place on; a click on a strip plays from there | Built (trane-a99, trane-a111), below. A link lands on the open path. The document title names the path. An unknown path says so |
+| `#/v2/players?p=<panes>` | The players of the new version | `content/v2/people.json`, `content/v2/records.json` (the covers) | Keeps playing | Built (trane-a112), below. The document title is "Players". The family and the order are not in the URL |
+| `#/v2/glossary?p=<panes>` | The glossary of the new version | `content/v2/tags.json` | Keeps playing; the pane of a word plays its clip | Built (trane-a112), below. The document title is "Glossary". The text in the box is not in the URL |
 | `#/stops` | The page | `landing.json` (the manifesto's lead), `timeline.json` (the records, their order, the eras), one `stop/<id>.json` per stop, `library.json`, `GET /api/me` (the marks) | Keeps playing across every scroll, unfold and pane | Built (trane-a55; also at `#/` from trane-a58 until the landing of trane-a97). The brand in the head links to `#/`, the two doors. The head: the brand, the tab bar (Stops | Threads | Albums | About, trane-a57, trane-a71, trane-a84), the manifesto's lead, the progress line, then "Read the intro →" (`p=text:intro`) and "About Trane →" (`#/about`) on one line. The manifesto's four sections moved to the About tab (trane-a84) |
 | `#/stops/<id>?p=<panes>` | A stop on the page | As `#/` | Keeps playing | Built (trane-a55). The page scrolled to the block of stop `<id>`. The URL follows the scroll: the block that holds the point a third down the viewport names it, and the entry is replaced. `p` is the pane stack, below. An old `open=` (the unfold of trane-a56) drops on entry, the entry replaced. The document title names the stop. The pane opens, closes or is resized: the current block stays where it was on screen |
 | `#/threads` | The Threads tab | `library.json` (the threads), `timeline.json`, `landing.json` (the thread line), `GET /api/me` (the marks) | Keeps playing | Built (trane-a57). A short head: the brand, the tab bar on Threads, the manifesto's thread line (pre-brief q1 B). Then the progress line, then the six threads as a list: title with the listened ✓, concept chip, clip count, intro. The rail and the panel dock beside it as on the page. Ask more is hidden here |
@@ -159,7 +161,7 @@ The steps' text lives in `content/about.md`, not in the code. `trane.check` hold
 
 ## The new version
 
-The new version sits beside legacy and changes none of it (plan `trane-p9`). Its content comes from a job, not from a session. Its screens read the v2 bundle (`docs/architecture.md`, The new version). Built: the landing, the record page with its tags and connections (trane-a97); the home screen with the search, the map and the ingest (trane-a98); the paths (trane-a99); the look and the board (trane-a109); the stems and the notes of every track in sight (trane-a110); the paths on one line of years, as clips or whole tracks (trane-a111).
+The new version sits beside legacy and changes none of it (plan `trane-p9`). Its content comes from a job, not from a session. Its screens read the v2 bundle (`docs/architecture.md`, The new version). Built: the landing, the record page with its tags and connections (trane-a97); the home screen with the search, the map and the ingest (trane-a98); the paths (trane-a99); the look and the board (trane-a109); the stems and the notes of every track in sight (trane-a110); the paths on one line of years, as clips or whole tracks (trane-a111); the players and the glossary (trane-a112).
 
 **The look** (trane-a109). The new version has one look, after the Serpent's Tail cover of Wilmer's book: cream paper, black ink, and one cyan overlay. Marco: "Look at the clever use of color in Wilmer's book. We can use those blue overlays to represent states." The overlay is a state, not a decoration. A cover under the overlay is out of focus, not matched by the search, or still ahead in a path. A cover in full colour is in focus, a neighbour, or matched. Nothing else carries colour but the four stems. Corners are square, outlines are ink, and nothing is half transparent. The new version has one colour mode, paper, on a dark device too (pre-brief q3 B). Legacy and the landing keep their two modes.
 
@@ -171,7 +173,7 @@ The new version sits beside legacy and changes none of it (plan `trane-p9`). Its
 
 `#/v2` (trane-a98, trane-a109). Marco: "Essentially, we have a map of records. We search for a record, the record gets found. We enter into it." And: "The landing page with graph should always be full bleed depending on the screen. It is fine to have a central column for records and the likes, but search bar and the board are our centerpiece and should take up the maximum real estate available for maximum effect."
 
-The head bar of every new page: the brand (to the doors), "Board" (to this screen), "Paths" (trane-a99), "Log out". Players, Glossary and About get their link with their page (`trane-a112`, `trane-a114`).
+The head bar of every new page: the brand (to the doors), "Board" (to this screen), "Paths" (trane-a99), "Players" and "Glossary" (trane-a112), "Log out". About gets its link with its page (`trane-a114`).
 
 The screen is the board, under a head that stays in place: the head bar, the search box, the layer pills. The board fills the rest of the window.
 
@@ -206,7 +208,7 @@ The screen is the board, under a head that stays in place: the head bar, the sea
 | Part | Content | Status |
 |---|---|---|
 | Head | A cyan plate over the full width: the cover, large; the year, the label and the number of tracks; the title as a poster line, smaller for a long title; the artist; `recorded`; the players; the tags; the user's "Listened" toggle for the record (one mark with the legacy album, below) and "Listen blind" | Built (trane-a97, trane-a110) |
-| The players | A card per person who plays or produces: the initials, the name, the instruments. The leader stands first, then by how many tracks they play on (a person who only engineered, wrote notes or made the art has no card). Eight show; the rest stand behind "+ n more". A card opens the tag pane of the person. The portraits arrive with `trane-a112` | Built (trane-a110) |
+| The players | A card per person who plays or produces: the portrait under the overlay, or the initials when there is none (trane-a112), the name, the instruments. The leader stands first, then by how many tracks they play on (a person who only engineered, wrote notes or made the art has no card). Eight show; the rest stand behind "+ n more". A card opens the tag pane of the person | Built (trane-a110, trane-a112) |
 | The tags | One row under the players (trane-a110 pre-brief q2 A): the styles and eras, the label, the place, then the terms that stand on the whole record, five at most before "+ n more". A tag opens its tag pane | Built (trane-a97, trane-a110) |
 | The essay | The essay of the record as plain paragraphs, with its sources at the foot as author and year, each with its link. It stands beside the tracks on a wide page. With no essay the tracks take the full width | Built (trane-a97, trane-a110) |
 | The tracks | In the order of the record, under one legend: Horns, Piano, Bass, Drums. All horns share one stem, so the legend never names one of them. A record with several discs names each disc | Built (trane-a110) |
@@ -251,6 +253,35 @@ Marco, on the first list: "We need filters/visual separation between player-driv
 - A "Listened" mark belongs to one clip of one path, by the path and the track. It stays when the path changes around the clip.
 - The line shows no mark and no count of what is left (11). The order of the rows is the year, not a recommendation.
 - The legacy threads stay in legacy. No legacy pairing and no legacy thread is a path (pre-brief q2 A, 2026-12-19).
+
+### The players
+
+`#/v2/players` (trane-a112). Marco: "This is a private app, so we can use player portraits, and why not, also have a player section for the players for which we have bios and profiles". It is one of two ways in beside the board: by the people. The profile of a player is the tag pane; no player has a page.
+
+| Part | Content | Status |
+|---|---|---|
+| The wall | One tile per person who leads a record or plays on two. A producer and an engineer have no tile (pre-brief q2 A). A band named after a player of its record gives its lead to that player; another band has a tile under "Other" (q1 A) | Built (trane-a112) |
+| A tile | The portrait under the overlay, 4 by 5; the photograph shows under the pointer, and while the pane of the person is open. The name on a plate. Under it: the main instrument ("leader" or "band" with none), the count of records with the first and the last year, and up to five covers, then "+ n". A person with no portrait shows the initials | Built (trane-a112) |
+| "Profile" | A mark on the tile of a person with a written text | Built (trane-a112) |
+| The families | All, Horns, Piano, Bass, Drums, Other, each with its count, in the colours of the stems. The family of a person is the family of the main instrument | Built (trane-a112) |
+| The orders | Most records, First year, A to Z (by the last name) | Built (trane-a112) |
+
+- A click on a tile opens the tag pane and starts a new pane stack: many faces looked at in a row are not many steps back. Inside the panel a chip goes one pane deeper, as everywhere.
+- On a phone the wall has two columns. A phone has no pointer: the photograph shows in the pane.
+
+### The glossary
+
+`#/v2/glossary` (trane-a112). Marco: "players and glossary can probably be two separate pages, given that they are two different entry points". The way in by the words.
+
+| Part | Content | Status |
+|---|---|---|
+| Styles and eras | A card per style, then per era, the most records first: the kind, the count of records, the name, the short text when there is one | Built (trane-a112) |
+| Terms | By letter, in columns: the name, the count of records, the short text. "The" does not count; a term that starts with a number stands under "#" | Built (trane-a112) |
+| The box | It keeps every tag where each word typed starts a word of the name, of another name or of the short text. It says how many: "3 of 99" | Built (trane-a112) |
+| The rail | The letters. A letter with no term is pale. The box and the rail stay at the top of the window | Built (trane-a112) |
+
+- Only a tag that stands on a record is here. A quote that refuses a name puts no tag on a record.
+- A click opens the tag pane, with its "Hear it" clip when the tag has one. The terms inside a text open the same panes: this page is a second door and does not replace the first.
 
 ### A connection
 
