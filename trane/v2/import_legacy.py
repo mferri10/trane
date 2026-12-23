@@ -133,7 +133,7 @@ class Import:
                 return None
         if self.offline:
             old = mb._fetch
-            def refuse(url):
+            def refuse(url, *_):
                 raise Offline(url)
             mb._fetch = refuse
             try:

@@ -14,6 +14,7 @@ import trane.jellyfin as jellyfin
 import trane.server as server
 import trane.sources as sources
 import trane.v2.build as v2_build
+import trane.v2.portraits as portraits
 import trane.ask.agent as ask_agent
 import trane.ask.index as ask_index
 import trane.ask.model as ask_model
@@ -125,6 +126,9 @@ def library(tmp_path, monkeypatch):
         raise AssertionError(f"network call in a test: {url}")
 
     monkeypatch.setattr(covers, "_get", offline)
+    monkeypatch.setattr(portraits, "FOLDER", tmp_path / "data" / "portraits")
+    monkeypatch.setattr(portraits, "PICKS", tmp_path / "portraits.yaml")
+    monkeypatch.setattr(portraits, "_open", lambda url, data=None: offline(url))
     monkeypatch.setattr(sources, "SOURCES", tmp_path / "data" / "sources")
     monkeypatch.setattr(sources, "_oxylabs", offline)
     monkeypatch.setattr(sources, "_direct", lambda url, follow=True: offline(url))

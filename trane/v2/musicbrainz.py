@@ -41,33 +41,33 @@ def _key(path: str, params: dict) -> str:
     return hashlib.sha1(f"{path}?{q}".encode()).hexdigest()
 
 
-def _fetch(url: str) -> dict:
+def _fetch(url: str, agent: str = USER_AGENT, tries: int = TRIES) -> dict:
     global _last
     pause = 3.0
-    for attempt in range(TRIES):
+    for attempt in range(tries):
         with _lock:
             wait = _last + GAP - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
             _last = time.monotonic()
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        req = urllib.request.Request(url, headers={"User-Agent": agent, "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return {"__missing__": True}
-            if e.code not in (429, 500, 502, 503, 504) or attempt == TRIES - 1:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
                 raise Unavailable(f"{url}: HTTP {e.code}") from e
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-            if attempt == TRIES - 1:
+            if attempt == tries - 1:
                 raise Unavailable(f"{url}: {e}") from e
         time.sleep(pause)
         pause = min(pause * 2, 60.0)
     raise Unavailable(url)
 
 
-def get(path: str, params: dict | None = None, cache: Path | None = None) -> dict | None:
+def get(path: str, params: dict | None = None, cache: Path | None = None, agent: str = USER_AGENT, tries: int = TRIES) -> dict | None:
     """One MusicBrainz answer as JSON, from the disk cache when present. None for a 404."""
     params = dict(params or {})
     params["fmt"] = "json"
@@ -76,7 +76,7 @@ def get(path: str, params: dict | None = None, cache: Path | None = None) -> dic
     if file.exists():
         data = json.loads(file.read_text())
     else:
-        data = _fetch(BASE + path + "?" + urllib.parse.urlencode(params))
+        data = _fetch(BASE + path + "?" + urllib.parse.urlencode(params), agent, tries)
         folder.mkdir(parents=True, exist_ok=True)
         tmp = file.with_suffix(".tmp")
         tmp.write_text(json.dumps(data))

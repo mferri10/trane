@@ -3,7 +3,7 @@
 `uv run python -m trane.v2.build [--out DIR] [--db PATH] [--no-check]` runs `trane.v2.check` first; a problem
 writes nothing and exits 1. It follows the rules of the legacy bundle (`trane.build`): the files go to a temp folder
 next to the target and one rename makes them live; every JSON file of 1 KB and more gets a `.br` and a `.gz` twin;
-the covers go in as WebP at three widths with a hash in the name; `manifest.json` carries a version.
+the covers go in as WebP at three widths with a hash in the name, the portraits at two (`trane.v2.portraits`); `manifest.json` carries a version.
 
 The bundle sits beside `data/build/`, not inside it: the legacy build replaces its whole folder with one rename.
 
@@ -28,6 +28,7 @@ from trane import content
 from trane.evidence import core as evidence
 from trane.v2 import check as checker
 from trane.v2 import layout
+from trane.v2 import portraits
 from trane.v2 import store
 from trane.v2.connect import core as connect
 from trane.v2.write import short_name
@@ -45,6 +46,8 @@ MAP = "map.json"
 SEARCH = "search.json"
 # The paths (trane-a99): the list. One file per path stands beside it: `path/<id>.json`.
 PATHS = "paths.json"
+# The people of the Players page (trane-a112): one row per person on the wall.
+PEOPLE = "people.json"
 # The strips of the record page (trane-a110): one file per record, `strips/<id>.json`, so that a page of many tracks
 # draws its stems from one small file and not from the evidence of each track.
 LANES = ("horn", "piano", "bass", "drums")
@@ -102,10 +105,12 @@ def strip(track_id: str) -> dict | None:
     return {k: squeeze(lanes[k]) if lanes.get(k) and any(lanes[k]) and levels.get(k, top) > top - SILENT_DB else None for k in LANES}
 
 
-def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
-    """Every file of the bundle but the covers and the manifest: path → JSON-able body. `old_map` holds the places of
-    the map of the bundle before this one (`{id: [x, y]}`): the layout starts from them."""
+def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None = None, faces: dict | None = None) -> dict:
+    """Every file of the bundle but the pictures and the manifest: path → JSON-able body. `old_map` holds the places of
+    the map of the bundle before this one (`{id: [x, y]}`): the layout starts from them. `wall` holds the people of the
+    Players page (`portraits.wall`), `faces` their portraits (`portraits.write`)."""
     out: dict = {}
+    faces = faces or {}
     sources = {s["id"]: s for s in _rows(conn, "SELECT * FROM sources")}
     tags = {t["id"]: t for t in _rows(conn, "SELECT * FROM tags")}
     records = _rows(conn, "SELECT * FROM records ORDER BY coalesce(recorded_on, year || '-12-31'), title")
@@ -230,6 +235,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
             # the written panel (trane-a93); null: the body is a legacy text, or the panel is plain
             "panel": {"body": panel["body"], "sources": foot(store.loads(panel["sources"])), "written_by": panel["written_by"],
                       "written_at": panel["written_at"], "basis": panel["basis"]} if panel else None,
+            "portrait": faces.get(t["id"]),
             "hear": hear(t, tag_rows.get(t["id"], [])),
             "records": [
                 {"id": rid, "title": titles[rid]["title"], "artist": titles[rid]["artist"], "year": titles[rid]["year"],
@@ -303,7 +309,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
             "cover": cover_map.get(rid),
             "tracks": [{k: t[k] for k in ("id", "slug", "disc", "position", "title", "duration", "jellyfin_id", "mb_recording")}
                        | {"works": track_works.get(t["id"], [])} for t in rtracks],
-            "personnel": [{**{k: v for k, v in p.items() if k not in ("tracks", "whole")},
+            "personnel": [{**{k: v for k, v in p.items() if k not in ("tracks", "whole")}, "portrait": faces.get(p["tag"]),
                            "tracks": None if p["whole"] and not p["tracks"] else sorted(p["tracks"])}
                           for p in sorted(personnel.values(), key=lambda p: p["name"].lower())],
             "tags": [{**tag_brief(tags[i]), "targets": [target(g) for g in rtags if g["tag"] == i],
@@ -326,6 +332,15 @@ def views(conn, cover_map: dict, old_map: dict | None = None) -> dict:
         })
     out["records.json"] = {"records": listing}
     out[SEARCH] = {"records": search}
+
+    # ---- the people of the Players page (trane-a112)
+    people = []
+    for p in wall or []:
+        years = [titles[r]["year"] for r in p["records"] if titles[r]["year"]]
+        people.append({**{k: p[k] for k in ("tag", "name", "sort", "band", "instrument", "family", "records")},
+                       "from": min(years, default=None), "to": max(years, default=None),
+                       "profile": p["tag"] in panels or bool(tags[p["tag"]]["body"].strip()), "portrait": faces.get(p["tag"])})
+    out[PEOPLE] = {"people": people}
 
     # ---- the paths (trane-a99): the list, and one file per path
     steps_of: dict = {}
@@ -409,13 +424,16 @@ def build(out: Path | None = None, db: Path | None = None, check: bool = True, f
             tmp = Path(tempfile.mkdtemp(prefix=".build-v2-", dir=out.parent))
             try:
                 cover_map, files = legacy_build.write_covers(tmp, out, records)
-                data = views(conn, cover_map, None if fresh else old_places(out))
+                wall = portraits.wall(conn)
+                faces, face_files = portraits.write(tmp, out, [p["tag"] for p in wall])
+                files |= face_files
+                data = views(conn, cover_map, None if fresh else old_places(out), wall, faces)
                 br = legacy_build.BR_DEPLOY if check else legacy_build.BR_LIVE
                 digest = hashlib.sha1()
                 for p in sorted(data):
                     files[p] = legacy_build._dump(tmp / p, data[p], br)
                     digest.update(p.encode() + b"\0" + (tmp / p).read_bytes())
-                for p in sorted(f for f in files if f.startswith("cover/")):
+                for p in sorted(f for f in files if f.startswith(("cover/", "portrait/"))):
                     digest.update(p.encode())
                 manifest = {
                     "built": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -517,7 +535,8 @@ def main(argv=None) -> None:
         sys.exit(1)
     total = sum(files.values())
     ncov = sum(1 for f in files if f.startswith("cover/"))
-    print(f"{len(files)} files ({ncov} covers), {total / 1024:.0f} KB, in {os.path.relpath(args.out or BUILD, content.ROOT)}")
+    nface = sum(1 for f in files if f.startswith("portrait/"))
+    print(f"{len(files)} files ({ncov} covers, {nface} portraits), {total / 1024:.0f} KB, in {os.path.relpath(args.out or BUILD, content.ROOT)}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,31 @@
+# The portraits that a hand chose (trane-a112). `trane/v2/portraits.py` reads it.
+#   file: another file of Wikimedia Commons with the same person, in place of the one that Wikidata names. Read its page
+#         first: the category "Tommy Flanagan" holds photographs of an actor.
+#   crop: [left, top, width] as shares of the picture; the height follows, a tile is 4 by 5.
+person:eric-dolphy:
+  file: Eric Dolphy - uncredited photo in The Jazz Review - June 1960 issue.jpg
+  crop: [0.12, 0, 0.72]
+person:andrew-hill:
+  file: Andrew Hill c. 1965.jpg
+person:matthew-shipp:
+  file: Matthew Shipp New Trio, BIM Amsterdam 11 februari 2011 - Matthew Ship (50747434307).jpg
+person:tony-williams:
+  file: Tony Williams DownBeat.jpg
+person:louis-armstrong:
+  crop: [0.38, 0, 0.62]
+person:julian-priester:
+  crop: [0.02, 0, 0.546]
+person:dannie-richmond:
+  crop: [0.44, 0, 0.546]
+person:steve-lacy:
+  crop: [0.1, 0, 0.85]
+person:sunny-murray:
+  crop: [0.37, 0.19, 0.27]
+person:tommy-flanagan:
+  crop: [0.05, 0, 0.5]
+person:gerald-cleaver:
+  crop: [0.12, 0.06, 0.72]
+person:james-spaulding:
+  crop: [0.08, 0.02, 0.72]
+person:charlie-parker:
+  crop: [0.14, 0.06, 0.66]

@@ -10,6 +10,7 @@ data/trace.json
 data/bench/
 bench/.venvs/
 data/covers/
+data/portraits/
 .env
 data/sources/
 data/sources-dropped/

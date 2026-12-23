@@ -505,7 +505,14 @@ def paths(ctx: Ctx) -> None:
 
 def build(ctx: Ctx) -> None:
     from trane.v2 import build as B
+    from trane.v2 import portraits
 
+    # The new people of the record (trane-a112). A person with no portrait shows initials: a failure stops nothing.
+    try:
+        got = portraits.fetch_missing(ctx.db, echo=lambda line: ctx.log(f"portraits: {line}"))
+        ctx.log(f"portraits: {len(got['new'])} new, {len(got['none'])} with no picture, {len(got['failed'])} failed")
+    except Exception as e:  # noqa: BLE001
+        ctx.log(f"portraits: not fetched, {type(e).__name__}: {e}")
     files = B.build()
     snap = store.backup()
     ctx.log(f"build: {len(files)} files; snapshot {snap.name if snap else 'none'}")
