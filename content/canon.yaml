@@ -534,14 +534,12 @@
   - jazzwise
   - jost
   by_hand: false
-- id: a-jackson-in-your-house
+- id: people-in-sorrow
   artist: Art Ensemble of Chicago
-  title: A Jackson in Your House
+  title: People in Sorrow
   year: 1969
-  mbid: 3dcb8bc0-5df5-4ec1-8de1-379116206a29
+  mbid: babc3026-3b79-3b66-861a-2203c5457a9c
   lists:
-  - jazzwise
-  - jost
   - litweiler
   by_hand: false
 - id: liberation-music-orchestra
