@@ -439,7 +439,7 @@ def test_the_review_page_shows_the_curated_lists_beside_the_engine(db, library, 
     text = "\n".join(review.curated_numbers(conn, review.Library(conn), review.load_marks(), review.session_marks()))
     assert "1 of 4 records are curated: 2 kept connections (1 alike, 1 apart) on 2 pairs. 1 are no connection of the engine." in text
     assert "1 of 5 sentences rest on memory." in text and "Marco marked 1 of 2: 1 good, 0 obvious, 0 wrong." in text
-    assert "- Marked wrong: Alpha Suite – Gamma Rays (apart). The claim is about two people." in text
+    assert "- Marked wrong: *Alpha Suite* – *Gamma Rays* (apart). The claim is about two people." in text
 
 
 # ---- the api route -------------------------------------------------------------------------------------------
