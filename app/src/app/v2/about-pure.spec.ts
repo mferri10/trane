@@ -1,7 +1,8 @@
-import { cameWords, keptRows, miniBoard, shareWords, stageView, stanceWords, type AboutRow } from './about-pure';
-import type { V2RecordLine } from './types';
+import { cameWords, keptRows, miniBoard, shareWords, stageView, stanceWords } from './about-pure';
+import type { V2Connection, V2RecordLine, V2Story } from './types';
 
-const row = (over: Partial<AboutRow>): AboutRow => ({ other: 'b', strength: 1, direction: 'aligned', aligned: 1, oppositional: 0, shows: { aligned: true, oppositional: false }, same_leader: false, layers: {}, lines: {}, factors: [], ...over });
+const story = (head: string): V2Story => ({ head, body: '', sentences: [], tracks: [], sources: [] });
+const row = (over: Partial<V2Connection>): V2Connection => ({ other: 'b', strength: 1, direction: 'aligned', aligned: 1, oppositional: 0, shows: { aligned: true, oppositional: false }, same_leader: false, layers: {}, lines: {}, factors: [], ...over });
 const line = (id: string, year: number): V2RecordLine => ({ id, title: id.toUpperCase(), artist: 'x', year, recorded_on: null, label: null, featured: null, tracks: 1, connections: 0, cover: null });
 
 describe('the About page', () => {
@@ -29,9 +30,9 @@ describe('the About page', () => {
   it('lists the kept connections: alike first, in the order of the curator', () => {
     const records = new Map([line('b', 1960), line('c', 1961), line('d', 1962)].map((r) => [r.id, r]));
     const rows = [
-      row({ other: 'b', curated: { list: 'apart', position: 1 }, story: { head: 'Apart', body: '', sentences: [], sources: [] }, layers: { sound: { aligned: 0, oppositional: 0.4, own: true } } as never }),
-      row({ other: 'c', curated: { list: 'alike', position: 2 }, story: { head: 'Second', body: '', sentences: [], sources: [] } }),
-      row({ other: 'd', curated: { list: 'alike', position: 1 }, story: { head: 'First', body: '', sentences: [], sources: [] }, layers: { critical: {}, social: {} } as never }),
+      row({ other: 'b', curated: { list: 'apart', position: 1 }, story: story('Apart'), layers: { sound: { aligned: 0, oppositional: 0.4, own: true } } as never }),
+      row({ other: 'c', curated: { list: 'alike', position: 2 }, story: story('Second') }),
+      row({ other: 'd', curated: { list: 'alike', position: 1 }, story: story('First'), layers: { critical: {}, social: {} } as never }),
       row({ other: 'e', curated: { list: 'alike', position: 3 } }),   // a record that the bundle does not hold
       row({ other: 'c', curated: null }),
     ];

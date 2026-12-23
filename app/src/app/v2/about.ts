@@ -18,17 +18,14 @@ import { PanelService } from '../panel/panel.service';
 import { syncPanes } from '../panel/sync';
 import { CoverDirective } from '../shared/cover';
 import { InlinePipe } from '../shared/md';
-import { cameWords, keptRows, miniBoard, shareWords, stageView, stanceWords, type AboutRow } from './about-pure';
+import { cameWords, keptRows, miniBoard, shareWords, stageView, stanceWords } from './about-pure';
 import { DuoDirective } from './duo';
 import { FootComponent } from './foot';
 import { V2HeadComponent } from './head';
 import { STEMS } from './pure';
 import { V2StripComponent } from './strip';
 import { V2DataService } from './v2-data.service';
-import type { V2About, V2Map, V2RecordLine } from './types';
-
-/** `map.json` names the kept pairs since trane-a108. */
-type MapKept = V2Map & { curated?: { a: string; b: string }[] };
+import type { V2About, V2RecordLine } from './types';
 
 @Component({
   selector: 'app-v2-about',
@@ -241,7 +238,7 @@ type MapKept = V2Map & { curated?: { a: string; b: string }[] };
     ol .plate { text-align: center; padding-left: 0; padding-right: 0; }
     ol b { font-weight: 400; font-size: 16.5px; line-height: 1.2; }
     .under { font-size: 11px; }
-    /* 6 the mark of memory (the class "mem" is global: styles.css) */
+    /* 6 the mark of memory: the global class "mem" of trane-a113 (styles.css) */
     .pair { display: flex; align-items: center; gap: 10px; }
     .pair .cov { width: 64px; height: 64px; }
     h3 { font: 600 24px/1.15 "Newsreader", serif; margin: 12px 0 8px; }
@@ -296,7 +293,7 @@ export class V2AboutComponent {
     params: () => this.v2.epoch(),
     loader: async () => {
       const [about, records, map] = await Promise.all([this.v2.about(), this.v2.records(), this.v2.map()]);
-      return { about, records, map: map as MapKept };
+      return { about, records, map };
     },
   });
   private readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
@@ -345,13 +342,13 @@ export class V2AboutComponent {
   });
 
   readonly lists = computed(() => {
-    const x = this.x(), record = x?.e.lists ? this.byId().get(x.e.lists) : null, rows = keptRows((x?.lists?.records ?? []) as AboutRow[], this.byId());
+    const x = this.x(), record = x?.e.lists ? this.byId().get(x.e.lists) : null, rows = keptRows(x?.lists?.records ?? [], this.byId());
     return record && rows.length ? { record, rows } : null;
   });
 
   readonly story = computed(() => {
     const x = this.x(), e = x?.e.story, a = e && this.byId().get(e.a), b = e && this.byId().get(e.b);
-    const row = e && (x.story?.records as AboutRow[] | undefined)?.find((r) => r.other === e.b);
+    const row = e && x.story?.records.find((r) => r.other === e.b);
     if (!a || !b || !row?.story || !row.curated) return null;
     return { a, b, list: row.curated.list, head: row.story.head, sentences: row.story.sentences, sources: row.story.sources };
   });

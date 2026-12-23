@@ -1,13 +1,7 @@
 // Pure, tested (`about-pure.spec.ts`): what the About page of the new version computes (trane-a114). The board in
 // small, the stages of an ingest, the kept list of one record, the words of a stance.
 
-import type { Layer, Places, V2Connection, V2RecordLine, V2Text } from './types';
-
-/** A kept connection as the bundle carries it since trane-a108 (`connections/<id>.json`, Architecture, The v2
- * bundle): the list of this record that holds it, and the text of the pair. */
-export interface AboutSentence { text: string; memory: boolean }
-export interface AboutStory { head: string; body: string; sentences: AboutSentence[]; sources: V2Text['sources'] }
-export type AboutRow = V2Connection & { curated?: { list: 'alike' | 'apart'; position: number } | null; story?: AboutStory | null };
+import type { CuratedList, Layer, Places, V2Connection, V2RecordLine } from './types';
 
 /** A stage of the ingest (`trane/v2/ingest/stages.py`, `STAGES`) in the words of the page. `model`: the stage calls a
  * model. A stage that the page does not know yet shows its own name. */
@@ -53,8 +47,8 @@ const LAYERS: [Layer, string][] = [['social', 'Players'], ['historical', 'Time']
 
 /** The kept list of one record: the records alike first, then the records apart, each in the curator's order, with
  * the head of its text and the layers of the scaffold that carry it. No layer: the books or the curator brought it. */
-export interface KeptRow { other: string; title: string; year: number | null; list: 'alike' | 'apart'; head: string; layers: string[] }
-export function keptRows(rows: AboutRow[], records: Map<string, V2RecordLine>): KeptRow[] {
+export interface KeptRow { other: string; title: string; year: number | null; list: CuratedList; head: string; layers: string[] }
+export function keptRows(rows: V2Connection[], records: Map<string, V2RecordLine>): KeptRow[] {
   return rows.filter((r) => r.curated && records.has(r.other))
     .sort((a, b) => (a.curated!.list === b.curated!.list ? a.curated!.position - b.curated!.position : a.curated!.list === 'alike' ? -1 : 1))
     .map((r) => ({

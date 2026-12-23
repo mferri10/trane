@@ -285,8 +285,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .v2 .plate { border-radius: 0; font-size: 11.5px; letter-spacing: .12em; padding: 3px 8px 2px; background: var(--cyan); color: var(--on-cyan); }
 .v2 .plate.alike { background: var(--alike); color: var(--paper); }
 .v2 .plate.apart, .v2 .plate.ink { background: var(--ink); color: var(--paper); }
-/* The mark of memory (trane-a114, trane-a113): a sentence that rests on a model's memory alone, with no stored source. */
-.v2 .mem { text-decoration: underline dotted var(--cyan-deep) 2px; text-underline-offset: 4px; }
 .v2 .plate.plain { background: none; color: var(--muted); border: 0; box-shadow: inset 0 0 0 1.5px var(--rule); }
 /* The mark of memory (trane-a113): a sentence that stands on the model's memory, with no stored source behind it. One
    class for every page that shows such a sentence; it is never hidden behind a click. */
