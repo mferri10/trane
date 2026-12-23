@@ -5,7 +5,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { getJSON } from '../core/util';
 import type { Album } from '../core/types';
-import type { V2Claims, V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Player, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile, V2TagLine } from './types';
+import type { V2About, V2Claims, V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Player, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile, V2TagLine } from './types';
 
 const ROOT = '/content/v2/';
 
@@ -97,6 +97,9 @@ export class V2DataService {
   async paths(): Promise<V2PathLine[]> {
     return (await this.get<{ paths: V2PathLine[] }>('paths.json').catch(() => ({ paths: [] }))).paths;
   }
+
+  /** What the About page reads (trane-a114). A bundle from before it has no such file: null. */
+  about(): Promise<V2About | null> { return this.get<V2About>('about.json').catch(() => null); }
 
   path(id: string): Promise<V2PathFile> { return this.get<V2PathFile>(`path/${encodeURIComponent(id)}.json`); }
 

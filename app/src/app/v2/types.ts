@@ -243,6 +243,25 @@ export interface V2MapCurated { a: string; b: string; kept: { a: CuratedList | n
 /** `curated`: absent in a bundle from before trane-a108; the board then draws the engine's lines. */
 export interface V2Map { card?: V2Card; places?: Record<Arrangement, Places>; years?: V2YearColumn[]; lines: V2MapLine[]; curated?: V2MapCurated[] }
 
+/** `about.json` (trane-a114): what the About page reads. The numbers of today; the records that a job brought in,
+ * the newest first; the stages of an ingest by their names in the code; and the examples of the pictures, which the
+ * build picks (`trane/v2/build.py`, `_about`). An example is null when the store holds nothing that fits. */
+export interface V2About {
+  numbers: { records: number; tracks: number; sources: number; connections: number; paths: number; sentences: number; memory: number };
+  ingested: { count: number; last: { id: string; seed: string }[] };
+  stages: string[];
+  examples: {
+    /** A track with stems, and who sounds in each of its lanes. */
+    strip: { record: string; track: string; who: Record<keyof V2Strip, string[]> } | null;
+    quote: { record: string; id: string } | null;
+    /** The record whose kept list the page shows. */
+    lists: string | null;
+    /** A pair whose text holds a sentence from memory; `a` keeps it, so the file of `a` holds the text. */
+    story: { a: string; b: string } | null;
+    tag: { id: string; name: string } | null;
+  };
+}
+
 /** `search.json`: what the search box reads beside `records.json`. */
 export interface V2SearchRecord {
   id: string;

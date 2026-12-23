@@ -21,6 +21,8 @@ import { V2PlayersComponent } from './v2/players';
 // and `#/v2/record/<id>[/<track>]` its record page, one route.
 // `#/v2/paths` is the line of the paths; `#/v2/paths/<id>` is the same page with one path open under it (trane-a111).
 // `#/v2/players` is the wall of the players and `#/v2/glossary` every style, era and term (trane-a112).
+// `#/v2/about` states the method of the new version (trane-a114). It is the one page that loads on demand: few visits
+// need it, and the first load of the app stays small.
 // Legacy: `#/threads` the Threads tab; `#/albums`
 // the Albums tab (trane-a71); `#/about` the About tab (trane-a84);
 // `#/album/<id>` and `#/album/<id>/<track>` the album page, one route (trane-a64: the track page is gone, a track is a
@@ -33,6 +35,7 @@ export const routes: Routes = [
   { matcher: pathMatcher, component: V2PathsComponent },
   { path: 'v2/players', component: V2PlayersComponent },
   { path: 'v2/glossary', component: V2GlossaryComponent },
+  { path: 'v2/about', loadComponent: () => import('./v2/about').then((m) => m.V2AboutComponent) },
   { path: 'stops', component: PageComponent },
   { path: 'stops/:id', component: PageComponent },
   { path: 'threads', component: ThreadsComponent },
