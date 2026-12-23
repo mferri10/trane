@@ -841,7 +841,7 @@ what divides them, and what a listener hears of it.{manner}
 State a MEMORY point as plainly as any other; the page marks the sentence. Keep a MEMORY point in a sentence of its \
 own, apart from the grounded points. {tracks}A track title stands in “ ” marks. A title between asterisks is always \
 the record: when a point puts a title in quotation marks, it speaks of the track of that name, so keep the quotation \
-marks. At most {lifts} verbatim quote.
+marks or write "the title track". At most {lifts} verbatim quote.
 
 Reply with one JSON object: {{"head": "…", "sentences": [{{"text": "…", "points": ["p1"]}}, {{"text": "…", "points": ["p2", "p3"]}}]}}."""
 
@@ -883,6 +883,9 @@ def connection_view(pack: dict) -> str:
     return "\n".join(lines)
 
 
+TITLE_TRACK = re.compile(r"\btitle (?:track|piece|tune|song)\b", re.I)   # "the title track" says the track as well as quotation marks do
+
+
 def _names_title(text: str, title: str) -> bool:
     """Does the text name the record? The whole title, or its head before a colon or a bracket."""
     heads = [title] + [re.split(cut, title, maxsplit=1)[0].strip() for cut in (r"\s*\(", r":\s", r"!+")]
@@ -921,7 +924,7 @@ def _connection_checked(pack: dict, reply: dict, limits: dict) -> tuple:
         for title in pack["facts"].get("twins") or []:   # a record and a track with one title: the point says which
             key, said = textcheck.title_key(title), " ".join(points[i]["text"] for i in ids)
             if any(textcheck.title_key(q) == key for q in textcheck.quoted(said)) and re.search(r"\*" + re.escape(title) + r"\*", text) \
-                    and not any(textcheck.title_key(q) == key for q in textcheck.quoted(text)):
+                    and not any(textcheck.title_key(q) == key for q in textcheck.quoted(text)) and not TITLE_TRACK.search(text):
                 problems.append({"kind": "title", "what": f"sentence {n}: its point speaks of the track “{title}”, and the sentence names the record "
                                  f"*{title}*: write the track in quotation marks", "where": text})
         sentences.append({"text": text, "points": ids, "memory": memory,

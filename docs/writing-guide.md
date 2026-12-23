@@ -206,7 +206,7 @@ A record keeps five connections alike and two apart, at most, and each kept pair
 3. **The body is one paragraph that joins the points by their reasons** (`told`): because, while, yet, so. One sentence may state two or three points. This replaces the rule of one idea per sentence, for this text only (Marco, pre-brief of trane-a108, 2026-12-23, after the bench showed both manners).
 4. **Each sentence names its points.** The reply holds the body sentence by sentence, each with the ids of the points it states. Code reads each sentence against the facts of the two records and its own points: a name or a number from another point fails the text.
 5. **A memory point makes a marked sentence.** A point marked MEMORY rests on the interpreter's knowledge of the history of jazz. The writer states it as plainly as any other, in a sentence of its own. Code marks every sentence that states such a point, and the page shows the mark. A memory sentence names a track only when the store holds that track on one of the two records.
-6. **A title between asterisks is the record; a title in quotation marks is the track.** Where the two share a title (*Body and Soul* and "Body and Soul"), a sentence keeps the quotation marks of its point.
+6. **A title between asterisks is the record; a title in quotation marks is the track.** Where the two share a title (*Body and Soul* and "Body and Soul"), a sentence keeps the quotation marks of its point, or says "the title track".
 7. **One verbatim quote at most,** from the words of a ground, with the speaker named. The words of a chapter excerpt are not lifted.
 8. **Never the engine.** No measurement, no score, no "the library": the text says what is heard.
 

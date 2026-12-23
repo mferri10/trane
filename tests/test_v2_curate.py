@@ -291,6 +291,8 @@ def test_a_track_with_the_title_of_its_record_stays_a_track(db):
     assert any("speaks of the track “Beta Blues”" in x["what"] for x in problems)
     reply["sentences"][1]["text"] = "On *Beta Blues*, the piece “Beta Blues” is almost all one solo."
     assert W._connection_checked(st, reply, W.CONNECTION_LIMITS)[1] == []
+    reply["sentences"][1]["text"] = "On *Beta Blues*, the title track is almost all one solo."
+    assert W._connection_checked(st, reply, W.CONNECTION_LIMITS)[1] == []
 
 
 def test_the_default_manner_is_told(db):
