@@ -1,0 +1,50 @@
+{
+  "record": "for-alto",
+  "connections": [
+    {
+      "other": "interstellar-space",
+      "list": "alike",
+      "points": [
+        {"text": "Both records strip the music down to a saxophone that must carry everything. Coltrane keeps only a drummer beside him. Braxton keeps nobody. Neither record has a bass to lean on or a steady beat to follow.", "grounds": ["facts", "F2", "F3"]},
+        {"text": "Coltrane was the player Braxton had to get away from. Braxton consciously tried to shed his devotion to him, and looked for alternatives to the world of extended solos that Coltrane had opened up.", "grounds": ["C10", "C11"]},
+        {"text": "He did not drop all of it. Braxton describes his own style as a merging of Desmond's lyricism with Coltrane's emotion.", "grounds": ["C12"]},
+        {"text": "The two records are parallel answers. Coltrane's was recorded in 1967 but released only in 1974, after For Alto had been recorded in 1969 and issued in 1971.", "grounds": ["facts"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "dolphy-in-europe",
+      "list": "alike",
+      "points": [
+        {"text": "Dolphy is one of the few who played a horn entirely alone on record before Braxton. His God Bless the Child of 1961 stands in a historian's short list of precedents for For Alto.", "grounds": ["Q3", "Q5"]},
+        {"text": "In Europe, Vol. 1 is the record on which listeners can hear that unaccompanied performance by Dolphy.", "grounds": ["memory"]},
+        {"text": "For Dolphy, playing alone was an occasional performance. Braxton developed an entire solo language for a single-line instrument and filled a whole release with it.", "grounds": ["Q10", "Q5"]},
+        {"text": "Braxton himself refuses the line of descent. He enjoyed Dolphy's bass clarinet solos but sees his own solo music as very separate from them.", "grounds": ["Q9"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "reflections",
+      "list": "alike",
+      "points": [
+        {"text": "Steve Lacy became a noted solo player himself, and he named Braxton as his original inspiration for playing alone.", "grounds": ["C7"]},
+        {"text": "Reflections shows Lacy in 1958, before that turn: one soprano saxophone, still with piano, bass and drums, on a record given over to Thelonious Monk.", "grounds": ["facts"]},
+        {"text": "The two share a stubborn way of working. Each piece of For Alto stays with one type of material until it is used up. Lacy's style typically consists of tiny episodes, repeated many times with minimal variation.", "grounds": ["Q8", "C14"]},
+        {"text": "When Lacy did play solo concerts, he took a different course from For Alto: sinuously melodic, less antagonistic in attack, but no less percussive.", "grounds": ["C3"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "urban-bushmen",
+      "list": "apart",
+      "points": [
+        {"text": "Braxton and the Art Ensemble of Chicago both came out of the AACM, the Chicago musicians' association, and took its freedom in opposite directions: he to one player alone, they to a collective.", "grounds": ["memory"]},
+        {"text": "For Alto was made in Chicago with one alto saxophone and nobody else. Each piece keeps to one type of material and exhausts it before the next begins.", "grounds": ["facts", "Q8"]},
+        {"text": "The Art Ensemble of Chicago works the other way: many instruments, large and small, theatre, and quick passages from one style of Black music to another.", "grounds": ["memory"]},
+        {"text": "Developing an entire solo language for a single-line instrument was particular to Braxton and to the AACM.", "grounds": ["Q10"]}
+      ],
+      "tracks": []
+    }
+  ],
+  "left_out": "Meditations and the other five Coltrane records rest on the same general claims about Braxton and Coltrane; Interstellar Space is the one whose bare setting makes them audible, and the chapter that treats Meditations says nothing about the pair. Body and Soul was considered because critics name Coleman Hawkins as the first precedent, but the piece they mean is Picasso, which is not that record. Jazz Advance was considered for the track dedicated to Cecil Taylor, but a dedication alone gives no story about that early record."
+}

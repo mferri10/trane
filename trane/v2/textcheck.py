@@ -277,11 +277,14 @@ def check(text: str, pack: dict, limit: int | None = None, corpus: Corpus | None
     if content.cited(bare) or re.search(r"\([^()]*\b(?:1[89]|20)\d\d[a-z]?(?:,\s*(?:pp?\.|ch\.)[^()]*)?\)", bare):
         add("citation", "a citation stands in the sentence; the sources stand at the foot")
 
-    # A title may carry a mark of its own: "Out to Lunch!".
+    # A title may carry a mark of its own ("Out to Lunch!", the label "impulse!"), or a word that the style rules
+    # refuse in running text ("Journey in Satchidananda"): a name is no rhetoric.
     plain = bare
-    for t in [pack["facts"]["title"]] + [t["title"] for t in pack["facts"]["tracks"]]:
-        if re.search(r"[?!]", t):
-            plain = plain.replace(t, re.sub(r"[?!]", " ", t))
+    named = [pack["facts"]["title"]] + [t["title"] for t in pack["facts"]["tracks"]]
+    named += [x for r in pack["facts"].get("records") or [] for x in (r["title"], r.get("label") or "")]
+    for t in sorted({t for t in named if t}, key=len, reverse=True):
+        if re.search(r"[?!]", t) or any((rx.search(t) if isinstance(rx, re.Pattern) else re.search(rx, t, re.I)) for rx in STYLE.values()):
+            plain = re.sub(re.escape(t), lambda m: re.sub(r"[^\W\d_]|[?!]", "x", m.group()), plain, flags=re.I)
     for name, rx in STYLE.items():
         for m in (rx.finditer(plain) if isinstance(rx, re.Pattern) else re.finditer(rx, plain, re.I)):
             add("style", f"{name}: “{m.group().strip()}”", m.start())

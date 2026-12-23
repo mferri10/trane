@@ -805,6 +805,158 @@ def write_path(pack: dict, *, title: str | None = None, writer: str = WRITER, ef
                     "first_problems": attempts[0]["problems"], "written_by": f"{writer}@{VERSION}"}
 
 
+# ---------------- the connections (trane-a108) ----------------
+
+CONNECTION_LIMITS = {"head": 8, "body": 80}
+MAX_LIFTS["connection"] = 1
+CONNECTION_RULES = RULES.replace(
+    "You get the source pack of one record: the facts of its discography, and claims taken from the stored literature. "
+    "Each claim has a weight: the number of independent sources that state it. Under a claim stand the words of its \\\nsources.".replace("\\\n", ""),
+    "You get the story of one connection between two records, as points. An interpreter chose the connection and stated "
+    "the points. Under a point stand its grounds: a critic's words, a claim of a book, a fact that code found. A point "
+    "marked MEMORY rests on the interpreter's knowledge of the history of jazz, and no stored source carries it.")
+assert CONNECTION_RULES != RULES
+CONNECTION_RULES = CONNECTION_RULES.replace(
+    "You write from the pack only.", "You write from the points, their grounds and the facts of the two records only.")
+CONNECTION_RULES = CONNECTION_RULES.replace(
+    _WEIGHT,
+    "You are the last mile. You add no point, no reason and no fact: you say what the points say, in order of what matters. "
+    "You need not use every point. Never mention code, an engine, a measurement, a score or the library: say what is "
+    "heard.\n\n")
+CONNECTION_RULES = CONNECTION_RULES.replace("Start with the heaviest claim about what the record is or does, not with a date or a place.",
+                                            "Start with what joins the two records or what divides them, not with a date or a place.")
+assert _WEIGHT not in CONNECTION_RULES and "Start with the heaviest claim" not in CONNECTION_RULES and "You write from the pack only" not in CONNECTION_RULES
+
+KINDS["connection"] = """Write the text of this connection.
+
+- "head": {head} words at most, in sentence case: a capital only on the first word and on names. It names what joins the \
+two records or what divides them. No colon, no full stop, no record title.
+- "sentences": the body, sentence by sentence, {body} words at most in all. With each sentence, "points": the ids of the \
+points that it states. Every sentence states at least one point.
+
+The text stands on the pages of both records and reads the same from each: name both records by their titles, each \
+title between asterisks (*Kind of Blue*), and never write "this record". Tell one short story: what joins the two or \
+what divides them, and what a listener hears of it.{manner}
+
+State a MEMORY point as plainly as any other; the page marks the sentence. Keep a MEMORY point in a sentence of its \
+own, apart from the grounded points. {tracks}A track title stands in “ ” marks. At most {lifts} verbatim quote.
+
+Reply with one JSON object: {{"head": "…", "sentences": [{{"text": "…", "points": ["p1"]}}, {{"text": "…", "points": ["p2", "p3"]}}]}}."""
+
+
+# How the body reads. `plain`: the rule of every text of the new version, one idea per sentence. `told`: a paragraph
+# that joins the points by their reasons. The bench of trane-a108 shows both; Marco picks one.
+CONNECTION_MANNER = {
+    "plain": "",
+    "told": " Write the body as one paragraph of three to five sentences, as a person would tell it aloud. Join the points by "
+            "their reasons: because, while, yet, so. One sentence may state two or three points. For this text, that replaces "
+            "the rule of one idea per sentence. The other rules hold.",
+}
+
+
+def connection_view(pack: dict) -> str:
+    """One pair of records as the writer sees it: the facts of the two, the points with their grounds, the track pairs."""
+    lines = []
+    for f in pack["facts"]["records"]:
+        lines += [f"Record: *{f['title']}*, by {f['artist']} ({f['year'] or 'n.d.'})", f"  Recorded: {f['recorded'] or 'unknown'}. Label: {f['label'] or 'unknown'}.",
+                  "  Players: " + ("; ".join(f["players"]) or "the store holds none")]
+    lines += ["", "The points of the story:"]
+    for p in pack["claims"]:
+        lines.append(f"{p['id']} [{'MEMORY' if p['memory'] else 'grounded'}] {p['text']}")
+        for r in p["grounds"]:
+            if r.get("source"):
+                words = r.get("words") or []
+                said = "; ".join(f"“{w}”" for w in (words if isinstance(words, list) else [words]))
+                lift = "LIFT " if r["kind"] != "chapter" else ""
+                lines.append(f"     {lift}{r.get('who', '')}, {r.get('year') or 'n.d.'}: {said}")
+            else:
+                lines.append(f"     found by code: {r.get('says', '')}")
+        if p["facts"]:
+            lines.append("     from the facts of the two records")
+    if pack["tracks"]:
+        lines += ["", "The pairs of tracks that the page plays under the text, one clip of each:"]
+        lines += [f"- “{t['titles'][0]}” and “{t['titles'][1]}”: {t['says']}" for t in pack["tracks"]]
+    return "\n".join(lines)
+
+
+def _names_title(text: str, title: str) -> bool:
+    """Does the text name the record? The whole title, or its head before a colon or a bracket."""
+    heads = [title] + [re.split(cut, title, maxsplit=1)[0].strip() for cut in (r"\s*\(", r":\s", r"!+")]
+    low = textcheck.title_key(re.sub(r"[*“”\"]", "", text))
+    return any(h and textcheck.title_key(h) in low for h in heads)
+
+
+def _connection_checked(pack: dict, reply: dict, limits: dict) -> tuple:
+    """(text, problems) of one reply. The head and the body pass the text check against everything the writer saw.
+    Then each sentence is read against its own points: a sentence may name only what the facts of the two records,
+    its points and their grounds hold. A sentence is marked `memory` when one of its points is."""
+    points = {p["id"]: p for p in pack["claims"]}
+    holds = pack["holds"]
+    everything = textcheck.Corpus(holds["facts"] + [x for xs in holds["points"].values() for x in xs])
+    problems = []
+    head = str(reply.get("head") or "").strip().rstrip(".")
+    raw = reply.get("sentences") if isinstance(reply.get("sentences"), list) else []
+    sentences = []
+    for n, s in enumerate(raw, 1):
+        text = str((s or {}).get("text") or "").strip() if isinstance(s, dict) else ""
+        ids = [i for i in ((s or {}).get("points") or []) if i in points] if isinstance(s, dict) else []
+        if not text:
+            continue
+        if not ids:
+            problems.append({"kind": "point", "what": f"sentence {n} states no point of the list: give the ids of the points it states", "where": text})
+        memory = any(points[i]["memory"] for i in ids)
+        own = textcheck.Corpus(holds["facts"] + [x for i in ids for x in holds["points"][i]])
+        bare = textcheck.QUOTED.sub(textcheck._blank, text)
+        for kind, what in textcheck.held(bare, own):
+            problems.append({"kind": kind, "what": f"sentence {n}: {what} stands in none of its points ({', '.join(ids) or 'none'})", "where": text})
+        sentences.append({"text": text, "points": ids, "memory": memory,
+                          "grounds": sorted({r for i in ids for r in points[i]["refs"]})})
+    body = " ".join(s["text"] for s in sentences)
+    res = textcheck.check(head, pack, limits["head"], everything)
+    problems += [p | {"what": f"head: {p['what']}"} for p in res["problems"]]
+    if res["lifts"] or "“" in head:
+        problems.append({"kind": "quote", "what": "head: no quotation marks in the head", "where": ""})
+    res = textcheck.check(body, pack, limits["body"], everything)
+    problems += [p for p in res["problems"] if p["kind"] not in ("name", "number")]   # the sentences were read one by one
+    if len(res["lifts"]) > MAX_LIFTS["connection"]:
+        problems.append({"kind": "quote", "what": f"{len(res['lifts'])} verbatim quotes; the most is {MAX_LIFTS['connection']}", "where": ""})
+    for f in pack["facts"]["records"]:
+        if not _names_title(body, f["title"]):
+            problems.append({"kind": "limit", "what": f"the body does not name the record {f['title']}", "where": ""})
+    refs = [s["source"] for i in {i for x in sentences for i in x["points"]} for s in points[i]["support"]] + [x["source"] for x in res["lifts"]]
+    return {"head": head, "body": body, "sentences": sentences, "words": res["words"], "lifts": res["lifts"],
+            "sources": [f"source:{sid}" for sid in dict.fromkeys(refs)], "memory": sum(1 for s in sentences if s["memory"])}, problems
+
+
+def write_connection(pack: dict, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None, chat=None,
+                     mark: dict | None = None, limits: dict | None = None, manner: str = "plain") -> dict:
+    """The text of one pair of records from its story (`trane.v2.curate.story`): a head and a body, sentence by
+    sentence. One call, the check, one more call on a miss. A text that fails twice is not shown: the curator drops
+    the connection from its list."""
+    limits = limits or CONNECTION_LIMITS
+    tracks = "The page plays the pairs of tracks under the text: you may point at one. " if pack["tracks"] else ""
+    task = KINDS["connection"].format(head=limits["head"], body=limits["body"], lifts=MAX_LIFTS["connection"], tracks=tracks,
+                                      manner=CONNECTION_MANNER[manner])
+    msgs = [{"role": "system", "content": CONNECTION_RULES}, {"role": "user", "content": connection_view(pack) + "\n\n" + task}]
+    attempts, text, problems = [], {}, []
+    for attempt in (1, 2):
+        reply = ledger_mod.call(writer, msgs, ledger=ledger, what="connection", record=pack["record"], effort=effort, timeout=TIMEOUT,
+                                chat=chat, attempt=attempt, **(mark or {}))
+        text, problems = _connection_checked(pack, reply, limits)
+        attempts.append({"attempt": attempt, "problems": problems, "reply": reply})
+        if not problems:
+            break
+        msgs = msgs + [
+            {"role": "assistant", "content": json.dumps(reply, ensure_ascii=False)},
+            {"role": "user", "content": "Code rejected this text. Each line names one miss:\n" + textcheck.tell(problems) +
+             "\n\nWrite it again in the same JSON shape. A name or a number that the points of a sentence do not hold must go: "
+             "remove it, or say it with what those points hold. Words in “ ” marks must be a track title or an exact copy "
+             "from words marked LIFT. Keep what was right."},
+        ]
+    return text | {"pair": pack["pair"], "ok": not problems, "attempts": len(attempts), "problems": problems,
+                   "first_problems": attempts[0]["problems"], "written_by": f"{writer}@{VERSION}", "manner": manner}
+
+
 # ---------------- the batch form ----------------
 
 

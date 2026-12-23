@@ -1,0 +1,1415 @@
+{
+ "version": "curate-1",
+ "record": "hot-fives-and-sevens",
+ "facts": {
+  "id": "hot-fives-and-sevens",
+  "title": "Hot Fives & Sevens",
+  "artist": "Louis Armstrong",
+  "year": 1928,
+  "recorded": "February 26, 1926 – June 28, 1928 · OKeh, Chicago · OKeh 78s (here from a 2002 compilation)",
+  "recorded_on": "1926-02-26",
+  "label": "JSP Records",
+  "tracks": [
+   {
+    "slug": "heebie-jeebies",
+    "title": "Heebie Jeebies",
+    "minutes": 2.9
+   },
+   {
+    "slug": "muskrat-ramble",
+    "title": "Muskrat Ramble",
+    "minutes": 2.5
+   },
+   {
+    "slug": "king-of-the-zulus",
+    "title": "King of The Zulus",
+    "minutes": 3.1
+   },
+   {
+    "slug": "jazz-lips",
+    "title": "Jazz Lips",
+    "minutes": 3.0
+   },
+   {
+    "slug": "willie-the-weeper",
+    "title": "Willie The Weeper",
+    "minutes": 3.1
+   },
+   {
+    "slug": "wild-man-blues",
+    "title": "Wild Man Blues",
+    "minutes": 3.2
+   },
+   {
+    "slug": "alligator-crawl",
+    "title": "Alligator Crawl",
+    "minutes": 3.0
+   },
+   {
+    "slug": "potato-head-blues",
+    "title": "Potato Head Blues",
+    "minutes": 3.0
+   },
+   {
+    "slug": "weary-blues",
+    "title": "Weary Blues",
+    "minutes": 3.0
+   },
+   {
+    "slug": "ory-s-creole-trombone",
+    "title": "Ory's Creole Trombone",
+    "minutes": 3.1
+   },
+   {
+    "slug": "struttin-with-some-barbeque",
+    "title": "Struttin' With Some Barbeque",
+    "minutes": 3.1
+   },
+   {
+    "slug": "west-end-blues",
+    "title": "West End Blues",
+    "minutes": 3.3
+   },
+   {
+    "slug": "squeeze-me",
+    "title": "Squeeze Me",
+    "minutes": 3.4
+   },
+   {
+    "slug": "basin-street-blues",
+    "title": "Basin Street Blues",
+    "minutes": 3.3
+   },
+   {
+    "slug": "beau-koo-jack",
+    "title": "Beau Koo Jack",
+    "minutes": 3.0
+   },
+   {
+    "slug": "muggles",
+    "title": "Muggles",
+    "minutes": 2.9
+   },
+   {
+    "slug": "st-james-infirmary",
+    "title": "St. James Infirmary",
+    "minutes": 3.2
+   },
+   {
+    "slug": "tight-like-this",
+    "title": "Tight Like This",
+    "minutes": 3.2
+   }
+  ],
+  "players": [
+   {
+    "name": "Louis Armstrong",
+    "roles": [
+     "leader",
+     "cornet (1926–27), trumpet (1928), vocal"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Johnny St. Cyr",
+    "roles": [],
+    "tracks": [
+     "weary-blues",
+     "ory-s-creole-trombone",
+     "heebie-jeebies",
+     "jazz-lips",
+     "potato-head-blues",
+     "muskrat-ramble",
+     "king-of-the-zulus",
+     "wild-man-blues",
+     "struttin-with-some-barbeque",
+     "alligator-crawl",
+     "willie-the-weeper"
+    ]
+   },
+   {
+    "name": "Johnny Dodds",
+    "roles": [],
+    "tracks": [
+     "weary-blues",
+     "ory-s-creole-trombone",
+     "heebie-jeebies",
+     "jazz-lips",
+     "potato-head-blues",
+     "muskrat-ramble",
+     "king-of-the-zulus",
+     "wild-man-blues",
+     "struttin-with-some-barbeque",
+     "alligator-crawl",
+     "willie-the-weeper"
+    ]
+   },
+   {
+    "name": "Lil Hardin Armstrong",
+    "roles": [],
+    "tracks": [
+     "weary-blues",
+     "ory-s-creole-trombone",
+     "heebie-jeebies",
+     "jazz-lips",
+     "potato-head-blues",
+     "muskrat-ramble",
+     "king-of-the-zulus",
+     "wild-man-blues",
+     "struttin-with-some-barbeque",
+     "alligator-crawl",
+     "willie-the-weeper"
+    ]
+   },
+   {
+    "name": "Kid Ory",
+    "roles": [
+     "trombone; Johnny Dodds — clarinet; Lil Hardin Armstrong — piano; Johnny St. Cyr — banjo"
+    ],
+    "tracks": [
+     "ory-s-creole-trombone",
+     "heebie-jeebies",
+     "jazz-lips",
+     "muskrat-ramble",
+     "king-of-the-zulus",
+     "struttin-with-some-barbeque"
+    ]
+   },
+   {
+    "name": "Clarence Babcock",
+    "roles": [],
+    "tracks": [
+     "king-of-the-zulus"
+    ]
+   },
+   {
+    "name": "Pete Briggs",
+    "roles": [],
+    "tracks": [
+     "weary-blues",
+     "potato-head-blues",
+     "wild-man-blues",
+     "alligator-crawl",
+     "willie-the-weeper"
+    ]
+   },
+   {
+    "name": "Warren “Baby” Dodds",
+    "roles": [],
+    "tracks": [
+     "weary-blues",
+     "potato-head-blues",
+     "wild-man-blues",
+     "alligator-crawl",
+     "willie-the-weeper"
+    ]
+   },
+   {
+    "name": "John Thomas",
+    "roles": [
+     "trombone (some sources: Honoré Dutrey); Johnny Dodds — clarinet; Lil Hardin Armstrong — piano; Johnny St. Cyr — banjo; Pete Briggs — tuba; Baby Dodds — drums"
+    ],
+    "tracks": [
+     "weary-blues",
+     "potato-head-blues",
+     "wild-man-blues",
+     "alligator-crawl",
+     "willie-the-weeper"
+    ]
+   },
+   {
+    "name": "Louis Armstrong and His Hot Seven",
+    "roles": [],
+    "tracks": [
+     "potato-head-blues",
+     "alligator-crawl",
+     "willie-the-weeper"
+    ]
+   },
+   {
+    "name": "Earl Hines",
+    "roles": [],
+    "tracks": [
+     "west-end-blues",
+     "muggles",
+     "tight-like-this",
+     "st-james-infirmary",
+     "squeeze-me",
+     "beau-koo-jack",
+     "basin-street-blues"
+    ]
+   },
+   {
+    "name": "House of Pain",
+    "roles": [],
+    "tracks": [
+     "weary-blues"
+    ]
+   },
+   {
+    "name": "Mancy \"Peck\" Carr",
+    "roles": [],
+    "tracks": [
+     "west-end-blues",
+     "muggles",
+     "tight-like-this",
+     "st-james-infirmary",
+     "squeeze-me",
+     "basin-street-blues"
+    ]
+   },
+   {
+    "name": "Fred Robinson",
+    "roles": [
+     "trombone; Jimmy Strong — clarinet; Earl Hines — piano; Mancy Cara — banjo; Zutty Singleton — drums"
+    ],
+    "tracks": [
+     "west-end-blues",
+     "muggles",
+     "tight-like-this",
+     "st-james-infirmary",
+     "squeeze-me",
+     "beau-koo-jack",
+     "basin-street-blues"
+    ]
+   },
+   {
+    "name": "Zutty Singleton",
+    "roles": [],
+    "tracks": [
+     "west-end-blues",
+     "muggles",
+     "tight-like-this",
+     "st-james-infirmary",
+     "beau-koo-jack",
+     "basin-street-blues"
+    ]
+   },
+   {
+    "name": "Jimmy Strong",
+    "roles": [],
+    "tracks": [
+     "west-end-blues",
+     "muggles",
+     "tight-like-this",
+     "st-james-infirmary",
+     "squeeze-me",
+     "basin-street-blues"
+    ]
+   },
+   {
+    "name": "Don Redman",
+    "roles": [],
+    "tracks": [
+     "tight-like-this",
+     "st-james-infirmary",
+     "beau-koo-jack"
+    ]
+   },
+   {
+    "name": "Dave Wilborn",
+    "roles": [],
+    "tracks": [
+     "beau-koo-jack"
+    ]
+   },
+   {
+    "name": "Alex Hill",
+    "roles": [],
+    "tracks": [
+     "beau-koo-jack"
+    ]
+   },
+   {
+    "name": "Louis Armstrong and His Savoy Ballroom Five",
+    "roles": [],
+    "tracks": [
+     "tight-like-this"
+    ]
+   }
+  ],
+  "staff": [
+   {
+    "name": "John R.T. Davies",
+    "roles": [
+     "mastering"
+    ]
+   }
+  ]
+ },
+ "leaders": [
+  "Louis Armstrong",
+  "Louis Armstrong and His Hot Seven",
+  "Louis Armstrong and His Savoy Ballroom Five"
+ ],
+ "about": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q8",
+  "Q9",
+  "Q10",
+  "Q11",
+  "Q12",
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6"
+ ],
+ "candidates": [
+  {
+   "record": "body-and-soul",
+   "id": "body-and-soul",
+   "title": "Body and Soul",
+   "artist": "Coleman Hawkins",
+   "year": 1939,
+   "recorded": "11 October 1939 · RCA Victor studios, New York · Bluebird 78s; 20 January 1956 · Webster Hall, New York · RCA Victor LPM-1281 (here from a 1996 RCA compilation)",
+   "recorded_on": "1939-10-11",
+   "label": "",
+   "players": [
+    "Coleman Hawkins (tenor saxophone)",
+    "11 October 1939: Joe Guy, Tommy Lindsay (trumpet)"
+   ],
+   "tracks": [
+    "Meet Doctor Foo",
+    "Fine Dinner",
+    "She's Funny That Way",
+    "Body and Soul",
+    "When Day Is Done",
+    "The Sheik of Araby",
+    "My Blue Heaven",
+    "Bouncing with Bean",
+    "Say It Isn't So",
+    "Spotlite",
+    "April in Paris",
+    "How Strange",
+    "Half Step Down, Please",
+    "Angel Face",
+    "There Will Never Be Another You",
+    "The Bean Stalks Again",
+    "Body and Soul (1956)",
+    "I Love Paris",
+    "Under Paris Skies"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C5",
+    "C7",
+    "C8",
+    "C9",
+    "T1"
+   ]
+  },
+  {
+   "record": "never-no-lament",
+   "id": "never-no-lament",
+   "title": "Never No Lament (Blanton–Webster Band)",
+   "artist": "Duke Ellington",
+   "year": 1940,
+   "recorded": "March 6, 1940 to January 21, 1942 · Chicago, Hollywood and New York · Victor",
+   "recorded_on": "1940-03-06",
+   "label": "",
+   "players": [
+    "Duke Ellington (piano)",
+    "Barney Bigard (clarinet, tenor saxophone)",
+    "Ben Webster (tenor saxophone)",
+    "Cootie Williams (trumpet)",
+    "Harry Carney (baritone saxophone)",
+    "Johnny Hodges, Otto Hardwick (alto saxophones)",
+    "Juan Tizol (valve trombone)",
+    "Lawrence Brown, Joe Tricky Sam Nanton (trombones)",
+    "Rex Stewart (cornet)"
+   ],
+   "tracks": [
+    "You, You Darlin'",
+    "Jack The Bear",
+    "Ko-Ko",
+    "Morning Glory",
+    "So Far, So Good",
+    "Conga Brava",
+    "Concerto For Cootie",
+    "Me And You",
+    "Cotton Tail",
+    "Never No Lament",
+    "Dusk",
+    "Bojangles",
+    "A Portrait Of Bert Williams",
+    "Blue Goose",
+    "Harlem Air-Shaft",
+    "At A Dixie Roadside Diner",
+    "All Too Soon",
+    "Rumpus In Richmond",
+    "My Greatest Mistake",
+    "Sepia Panorama",
+    "There Shall Be No Night",
+    "In A Mellotone",
+    "1-23 Five O'Clock Whistle",
+    "1-24 The Flaming Sword",
+    "1-25 Warm Valley",
+    "2-01 Across the Track Blues",
+    "2-02 Chloe",
+    "2-03 I Never Felt This Way Before",
+    "2-04 The Sidewalks of New York",
+    "2-05 Flamingo",
+    "2-06 The Girl in My Dreams Tries to Look Like You",
+    "Take the 'A' Train",
+    "2-08 Jumpin' Punkins",
+    "2-09 John Hardy's Wife",
+    "2-10 Blue Serge",
+    "2-11 After All",
+    "2-12 Bakiff",
+    "2-13 Are You Sticking",
+    "2-14 Just A-Sittin' and A-Rockin'",
+    "2-15 The Giddybug Gallop",
+    "2-16 Pitter Panther Patter",
+    "Body and Soul",
+    "2-18 Sophisticated Lady",
+    "2-19 Mr. J.B. Blues",
+    "2-20 Ko Ko [Alternate Take]",
+    "2-21 Bojangles [Alternate Take]",
+    "2-22 Sepia Panorama [Alternate Take]",
+    "2-23 Jumpin' Punkins [Alternate Take]",
+    "2-24 Jump for Joy [Alternate Take]",
+    "3-01 Chocolate Shake",
+    "3-02 I Got It Bad (And That Ain't Good)",
+    "3-03 Clementine",
+    "3-04 Brown-Skin Gal (In the Calico Gown)",
+    "3-05 Jump for Joy",
+    "3-06 Moon Over Cuba",
+    "3-07 Five O'Clock Drag",
+    "3-08 Rocks in My Bed",
+    "3-09 Bli-Blip",
+    "3-10 Rain Check",
+    "3-11 What Good Would It Do-",
+    "3-12 I Don't Know What Kind of Blues I Got",
+    "3-13 Chelsea Bridge",
+    "Perdido",
+    "3-15 C Jam Blues",
+    "3-16 Moon Mist",
+    "3-17 What Am I Here For-",
+    "3-18 I Don't Mind",
+    "3-19 Someone",
+    "3-20 My Little Brown Book",
+    "3-21 Main Stem",
+    "3-22 Johnny Come Lately",
+    "3-23 Hayfoot, Strawfoot",
+    "3-24 Sentimental Lady",
+    "3-25 A Slip of the Lip (Can Sink a Ship)",
+    "3-26 Sherman Shuffle"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "T2"
+   ]
+  },
+  {
+   "record": "jazz-at-massey-hall",
+   "id": "jazz-at-massey-hall",
+   "title": "Jazz at Massey Hall",
+   "artist": "Charlie Parker et al.",
+   "year": 1953,
+   "recorded": "May 15, 1953 · Massey Hall, Toronto · Debut (this edition without the later bass overdubs)",
+   "recorded_on": "1953-05-15",
+   "label": "Debut",
+   "players": [
+    "Charlie Parker (alto saxophone)",
+    "Dizzy Gillespie (trumpet, vocals)",
+    "Bud Powell (piano)",
+    "Charles Mingus (double bass, bass)",
+    "Max Roach (drums)"
+   ],
+   "tracks": [
+    "Perdido",
+    "Salt Peanuts",
+    "All the Things You Are",
+    "52nd Street Theme",
+    "Drum Conversation",
+    "Cherokee",
+    "Embraceable You",
+    "Hallelujah (Jubilee)",
+    "Sure Thing",
+    "Lullaby of Birdland",
+    "I've Got You Under My Skin",
+    "Wee (Allen's Alley)",
+    "Hot House",
+    "A Night in Tunisia"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "T3",
+    "T4"
+   ]
+  },
+  {
+   "record": "kind-of-blue",
+   "id": "kind-of-blue",
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": 1959,
+   "recorded": "March 2 and April 22, 1959 · Columbia 30th Street Studio, New York · Columbia",
+   "recorded_on": "1959-03-02",
+   "label": "Columbia",
+   "players": [
+    "Miles Davis (trumpet)",
+    "Cannonball Adderley (alto saxophone)",
+    "John Coltrane (tenor saxophone)",
+    "Bill Evans (piano)",
+    "Jimmy Cobb (drums)",
+    "Paul Chambers (double bass, bass)",
+    "Wynton Kelly (piano)"
+   ],
+   "tracks": [
+    "So What",
+    "Freddie Freeloader",
+    "Blue in Green",
+    "All Blues",
+    "Flamenco Sketches"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C18",
+    "C19",
+    "C20",
+    "C21"
+   ]
+  },
+  {
+   "record": "black-saint-and-the-sinner-lady",
+   "id": "black-saint-and-the-sinner-lady",
+   "title": "The Black Saint and the Sinner Lady",
+   "artist": "Charles Mingus",
+   "year": 1963,
+   "recorded": "January 20, 1963 · RCA Studios, New York · Impulse! A-35",
+   "recorded_on": "1963-01-20",
+   "label": "impulse!",
+   "players": [
+    "Charles Mingus (bass, double bass, piano)",
+    "Charlie Mariano (alto saxophone)",
+    "Dick Hafer (baritone saxophone, flute, oboe)",
+    "Don Butterfield (tuba, contrabass trombone)",
+    "Jerome Richardson (baritone saxophone, flute, soprano saxophone)",
+    "Quentin Jackson (trombone)",
+    "Richard Williams (trumpet)",
+    "Rolf Ericson (trumpet)",
+    "Dannie Richmond (drums)"
+   ],
+   "tracks": [
+    "Track A – Solo Dancer",
+    "Track B – Duet Solo Dancers",
+    "Track C – Group Dancers",
+    "Mode D / Mode E / Mode F"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C22",
+    "C23"
+   ]
+  },
+  {
+   "record": "mingus-ah-um",
+   "id": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959,
+   "recorded": "May 5 and 12, 1959 · Columbia 30th Street Studio, New York · Columbia CL 1370 / CS 8171",
+   "recorded_on": "1959-05-05",
+   "label": "Columbia",
+   "players": [
+    "Charles Mingus (double bass, bass)",
+    "Booker Ervin (tenor saxophone)",
+    "Jimmy Knepper (trombone)",
+    "John Handy (alto saxophone, clarinet, tenor saxophone)",
+    "Shafi Hadi (alto saxophone, tenor saxophone)",
+    "Willie Dennis (trombone)",
+    "Dannie Richmond (drums)",
+    "Horace Parlan (piano)"
+   ],
+   "tracks": [
+    "Better Git It in Your Soul",
+    "Goodbye Pork Pie Hat",
+    "Boogie Stop Shuffle",
+    "Self-Portrait in Three Colors",
+    "Open Letter to Duke",
+    "Bird Calls",
+    "Fables of Faubus",
+    "Pussy Cat Dues",
+    "Jelly Roll"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C22",
+    "C23"
+   ]
+  }
+ ],
+ "refs": {
+  "Q1": {
+   "id": "Q1",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:anderson-blue-five",
+   "says": "Why there are no drums or bass on the Hot Five sides.",
+   "words": "The group's drumless and bassless instrumentation, atypical for New Orleans bands, was modeled after that of Clarence Williams' Blue Five, with which Louis had recorded in New York.",
+   "who": "Gene H. Anderson",
+   "stance": "reference",
+   "source": "loc-nd-hotfives"
+  },
+  "Q2": {
+   "id": "Q2",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:deveaux-collective-defined",
+   "says": "How to hear the three horns apart: clarinet on top and fastest, trombone low and slowest.",
+   "words": "the three instruments in the front line (cornet, clarinet, trombone) improvised simultaneously in a dense, polyphonic texture. This way of playing, known today as collective improvisation, is perhaps the most distinctive feature of New Orleans jazz. Each instrument occupies its own musical space (the clarinet is on top, the cornet in the middle, and the trombone at the bottom), rhythm (the clarinet is the fastest, the trombone slowest), and timbre.",
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "Q3": {
+   "id": "Q3",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:fox-dominating-ensemble",
+   "says": "Three horns playing together at first, then one horn taking over the ensemble.",
+   "words": "The format of the original Hot Five records ... relied, therefore, upon the collective interplay of the classic New Orleans front-line of cornet, clarinet and trombone. But Armstrong's rapid development meant that he began dominating the ensemble, while his solos set a standard that became hard for his colleagues to live up to.",
+   "who": "Charles Fox",
+   "stance": "unset",
+   "source": "albumlinernotes-nd-hotfives2"
+  },
+  "Q4": {
+   "id": "Q4",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:fox-new-orleans-market",
+   "says": "The first records kept New Orleans group playing and were made for Southern migrants in the North.",
+   "words": "records which at the beginning, anyway – used the collective improvising typical of New Orleans bands and were aimed at the vast numbers of Southern blacks who had moved northward during and just after World War I.",
+   "who": "Charles Fox",
+   "stance": "unset",
+   "source": "albumlinernotes-nd-hotfives1"
+  },
+  "Q5": {
+   "id": "Q5",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:giddins-assault",
+   "says": "Names three changes to listen for: solos for group playing, choruses for breaks, one theme for many strains.",
+   "words": "In the relative privacy of Chicago's OKeh studio, Armstrong directed a measured yet rapid assault on jazz ... supplanting group embellishment with solo improvisation, two- and four-bar breaks with entire ad-lib choruses, and the multiple refrains of ragtime with theme and variations patterned on the blues and songs.",
+   "who": "Gary Giddins",
+   "year": 1998,
+   "stance": "press",
+   "source": "giddins-1998-visions"
+  },
+  "Q6": {
+   "id": "Q6",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:goffin-collective-epoch",
+   "says": "An early critic hears the Hot Five as collective playing directed by Armstrong.",
+   "words": "During the second period of Armstrong's career he led small bands of his own which still relied on collective improvisation. This was probably his greatest epoch from the point of view of pure jazz. He was still a band musician, with his own part in the collective playing, but now he directed the ensemble.",
+   "who": "Robert Goffin (trans. Walter Schaap and Leonard G. Feather)",
+   "year": 1944,
+   "stance": "unset",
+   "source": "goffin-1944-congo"
+  },
+  "Q7": {
+   "id": "Q7",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:hammond-ensemble-improvisation",
+   "says": "John Hammond in 1933 already looks back on the 1928 Hot Five as a peak.",
+   "words": "Louis's best days were when he made those Okeh records with the Hot Five: Earl Hines, Zutie, Green, Redman and the rest. This was ensemble improvisation, which has never since been equaled. In my opinion, it was the high water mark of real hot music.",
+   "who": "Ricky Riccardi (Louis Armstrong House Museum)",
+   "year": 2025,
+   "stance": "reference",
+   "source": "armstronghouse-2025-coverage"
+  },
+  "Q8": {
+   "id": "Q8",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:hodeir-accompanied-solos",
+   "says": "A critic hears the Hot Five ensembles as a cornet solo with added lines, not a true collective.",
+   "words": "The 1926 Hot Five's playing is much less purely collective than King Oliver's. In a sense, the improvised ensembles are cornet solos accompanied by impromptu countermelodies, rather than true collective improvisation.",
+   "who": "André Hodeir (trans. David Noakes)",
+   "year": 1956,
+   "stance": "formal",
+   "source": "hodeir-1956-evolution"
+  },
+  "Q9": {
+   "id": "Q9",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:ory-like-my-band",
+   "says": "Kid Ory: four of the five had played together for years in his New Orleans band.",
+   "words": "“The Hot Five was actually very much like my band in New Orleans,” Ory said. “Four of the five, Louis, Johnny Dodds, Johnny St. Cyr and I, played together for a long time in my band and we all knew each other's styles inside out.”",
+   "who": "Ricky Riccardi (Louis Armstrong House Museum)",
+   "year": 2025,
+   "stance": "reference",
+   "source": "armstronghouse-2025-birth"
+  },
+  "Q10": {
+   "id": "Q10",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:riccardi-read-minds",
+   "says": "Riccardi: Armstrong, Ory and Dodds read each other's minds; the 1928 front line was less at home.",
+   "words": "Armstrong, Ory and Dodds could read each other's minds in the ensembles after so many years of playing the earlier style together; Robinson and Strong were being thrown into a polyphonic situation they might not have been entirely comfortable with.",
+   "who": "Ricky Riccardi",
+   "year": 2025,
+   "stance": "press",
+   "source": "riccardi-2025-stompoff"
+  },
+  "Q11": {
+   "id": "Q11",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:schuller-taken-seriously",
+   "says": "Schuller on the series' importance for jazz as a whole.",
+   "words": "The recordings made under these names not only made Armstrong an international name but probably contributed more than any other single group of recordings to making jazz famous and a music to be taken seriously.",
+   "who": "Gunther Schuller",
+   "year": 1968,
+   "stance": "formal",
+   "source": "schuller-1968-early"
+  },
+  "Q12": {
+   "id": "Q12",
+   "kind": "quote",
+   "ref": "quote:hot-fives-and-sevens:armstrong-fingers-down-horn",
+   "says": "Armstrong says he scats as if playing the trumpet.",
+   "words": "“every note that I'd scat on, I'm thinking about the trumpet anyway,” he said, adding, “But you can bet my fingers are going right down the horn every time I sing a note.",
+   "track": "Heebie Jeebies",
+   "who": "Ricky Riccardi (Louis Armstrong House Museum)",
+   "year": 2026,
+   "stance": "reference",
+   "source": "armstronghouse-2026-heebies"
+  },
+  "C1": {
+   "id": "C1",
+   "kind": "claim",
+   "ref": "claim:363f665b9759",
+   "says": "Louis Armstrong was the first widely influential virtuoso in jazz.",
+   "words": "Armstrong was the first widely influential virtuoso in jazz, and his greatest work remains a yardstick",
+   "relation": "first",
+   "voices": 6,
+   "who": "Max Harrison",
+   "year": 1984,
+   "stance": "formal",
+   "source": "harrison-1984-essential"
+  },
+  "C2": {
+   "id": "C2",
+   "kind": "claim",
+   "ref": "claim:d51cc18f2ad7",
+   "says": "Jazz singing proper begins with Louis Armstrong.",
+   "words": "Jazz singing proper begins with Louis Armstrong, and it is impossible to miss the influence of Armstrong on Bennett.",
+   "relation": "first",
+   "voices": 6,
+   "who": "Bob Blumenthal",
+   "year": 2000,
+   "stance": "reference",
+   "source": "blumenthal-2000-oxford"
+  },
+  "C3": {
+   "id": "C3",
+   "kind": "claim",
+   "ref": "claim:c6168037a350",
+   "says": "Louis Armstrong's vocal on “Heebie Jeebies” put scat singing on the map.",
+   "words": "his vocal on ‘‘Heebie Jeebies’’ put scat singing on the map.",
+   "relation": "brought",
+   "voices": 8,
+   "who": "Dan Morgenstern, in Bob Blumenthal",
+   "year": 2000,
+   "stance": "reference",
+   "source": "blumenthal-2000-oxford"
+  },
+  "C4": {
+   "id": "C4",
+   "kind": "claim",
+   "ref": "claim:f72f25dcfbf0",
+   "says": "Louis Armstrong changed jazz from a collective idiom, limited by the group, to a soloist's art.",
+   "words": "he changed jazz from a collective idiom, in which embellishments are conceived and limited by a group mentality, to a soloist’s art with mutable boundaries tailored to the strengths of each player",
+   "relation": "break",
+   "voices": 13,
+   "who": "Gary Giddins",
+   "year": 1998,
+   "stance": "press",
+   "source": "giddins-1998-visions"
+  },
+  "C5": {
+   "id": "C5",
+   "kind": "claim",
+   "ref": "claim:c098d2fe589c",
+   "says": "Coleman Hawkins's rhythm was rigid and perpendicular until Louis Armstrong joined Henderson in late 1924 and changed it.",
+   "words": "his intensely rhythmic style in general, initially very rigid and perpendicular, but then changing under the influence of Louis Armstrong (who joined Henderson in late 1924, staying one year)",
+   "relation": "from",
+   "voices": 7,
+   "who": "Gunther Schuller",
+   "year": 1989,
+   "stance": "formal",
+   "source": "schuller-1989-swing"
+  },
+  "C6": {
+   "id": "C6",
+   "kind": "claim",
+   "ref": "claim:847e38afb448",
+   "says": "Earl Hines was the innovator of a trumpetlike piano style derived from Louis Armstrong.",
+   "words": "Earl Hines, also known as Fatha Hines, the innovator of the Armstrong-derived trumpetlike piano style.",
+   "relation": "from",
+   "voices": 4,
+   "who": "Albert Murray",
+   "year": 1976,
+   "stance": "idiom",
+   "source": "murray-1976-stomping"
+  },
+  "C7": {
+   "id": "C7",
+   "kind": "claim",
+   "ref": "claim:297a9929afe5",
+   "says": "Coleman Hawkins found his style by absorbing Louis Armstrong's approach: a coherent shape for a long solo, and fluid, legato phrasing.",
+   "words": "Hawkins found his distinctive style by absorbing Armstrong's approach, which included an impulse to impart shape and coherence to an extended solo",
+   "relation": "from",
+   "voices": 2,
+   "who": "Jeffrey Magee, in Alyn Shipton",
+   "year": 2010,
+   "stance": "unset",
+   "source": "shipton-2010-smithsonian"
+  },
+  "C8": {
+   "id": "C8",
+   "kind": "claim",
+   "ref": "claim:413fe4649f9e",
+   "says": "Coleman Hawkins played trumpet music on the saxophone: his work was an extension of the Armstrong style to another instrument.",
+   "words": "Hawkins played trumpet music and brought it to magnificent perfection on his own horn",
+   "relation": "from",
+   "voices": 2,
+   "who": "Amiri Baraka (LeRoi Jones)",
+   "year": 1963,
+   "stance": "social",
+   "source": "baraka-1963-blues"
+  },
+  "C9": {
+   "id": "C9",
+   "kind": "claim",
+   "ref": "claim:59a5663234b1",
+   "says": "On Stampede, in 1926, Coleman Hawkins played a long, well-built solo melodically fashioned in the style of Louis Armstrong.",
+   "words": "Hawkins provides a long, well-structured solo melodically fashioned in Armstrong's style.",
+   "relation": "from",
+   "voices": 2,
+   "who": "Gunther Schuller",
+   "year": 1968,
+   "stance": "formal",
+   "source": "schuller-1968-early"
+  },
+  "T1": {
+   "id": "T1",
+   "kind": "tracks",
+   "ref": "factor:948",
+   "says": "“My Blue Heaven” has busy drums; “Willie The Weeper” has sparse drums; “My Blue Heaven” has many drum strokes per beat; “Willie The Weeper” has few drum strokes per beat; both have a busy piano",
+   "track": "hot-fives-and-sevens/willie-the-weeper",
+   "other": "body-and-soul/my-blue-heaven",
+   "titles": [
+    "Willie The Weeper",
+    "My Blue Heaven"
+   ],
+   "list": "apart"
+  },
+  "C10": {
+   "id": "C10",
+   "kind": "claim",
+   "ref": "claim:6f1fa25d2dde",
+   "says": "Armstrong and Bing Crosby largely performed in the 1960s what they had since the 1930s, while Ellington had moved on to new work.",
+   "words": "But they were largely performing the same kind of material as they had since the 1930s, while Ellington had moved on, always trying to add to and refine his legacy.",
+   "relation": "against",
+   "voices": 2,
+   "who": "Harvey G. Cohen",
+   "year": 2010,
+   "stance": "unset",
+   "source": "cohen-2010-duke"
+  },
+  "C11": {
+   "id": "C11",
+   "kind": "claim",
+   "ref": "claim:8e3feed95878",
+   "says": "In Ellington's concertos the orchestra works in close collaboration with the soloist; in Armstrong's records it merely serves to set him off.",
+   "words": "the Ellington style of concerto, from the very beginning, not only introduced a markedly different musical climate but also laid the foundation for an infinitely richer conception. In it, far from merely serving to set off the soloist as in Armstrong's records",
+   "relation": "against",
+   "voices": 2,
+   "who": "André Hodeir (trans. David Noakes)",
+   "year": 1956,
+   "stance": "formal",
+   "source": "hodeir-1956-evolution"
+  },
+  "C12": {
+   "id": "C12",
+   "kind": "claim",
+   "ref": "claim:a44f28511c31",
+   "says": "Duke Ellington's approach to jazz is constructive intelligence, Louis Armstrong's is unbridled instinct.",
+   "words": "one always senses the difiFerence between the Ellington and the Armstrong approach to jazz; one is constructive intelligence, the other unbridled instinct.",
+   "relation": "against",
+   "voices": 2,
+   "who": "Robert Goffin (trans. Walter Schaap and Leonard G. Feather)",
+   "year": 1944,
+   "stance": "unset",
+   "source": "goffin-1944-congo"
+  },
+  "C13": {
+   "id": "C13",
+   "kind": "claim",
+   "ref": "claim:af7820fdeeb1",
+   "says": "While Hollywood made Louis Armstrong a clownish savage in leopard skin, Duke Ellington appeared in evening dress at the head of polished professionals.",
+   "words": "At a time when Hollywood was turning Louis Armstrong into a clownish savage garbed in leopard-skin outfits, … wore sleek evening dress and led a band of polished professionals.",
+   "relation": "against",
+   "voices": 2,
+   "who": "Terry Teachout",
+   "year": 2013,
+   "stance": "unset",
+   "source": "teachout-2013-duke"
+  },
+  "T2": {
+   "id": "T2",
+   "kind": "tracks",
+   "ref": "factor:1643",
+   "says": "“Muskrat Ramble” has a busy piano; “2-06 The Girl in My Dreams Tries to Look Like You” has a sparse piano; “Muskrat Ramble” has many piano notes per beat; “2-06 The Girl in My Dreams Tries to Look Like You” has few piano notes per beat",
+   "track": "hot-fives-and-sevens/muskrat-ramble",
+   "other": "never-no-lament/2-06-the-girl-in-my-dreams-tries-to-look-like-you",
+   "titles": [
+    "Muskrat Ramble",
+    "2-06 The Girl in My Dreams Tries to Look Like You"
+   ],
+   "list": "apart"
+  },
+  "C14": {
+   "id": "C14",
+   "kind": "claim",
+   "ref": "claim:3a59aa809e83",
+   "says": "Charlie Parker's work with strings owed less to Stravinsky and Hindemith than to the sugary backdrops Louis Armstrong favored for pop songs twenty years earlier.",
+   "words": "His insistence on performing with an ensemble of strings betrayed less of a debt to Stravinsky and Hindemith than to the sugary backdrops Armstrong favored",
+   "relation": "from",
+   "voices": 1,
+   "who": "Gary Giddins",
+   "year": 2013,
+   "stance": "press",
+   "source": "giddins-2013-bird"
+  },
+  "C15": {
+   "id": "C15",
+   "kind": "claim",
+   "ref": "claim:81610a2b75b9",
+   "says": "The nearest thing on earlier records to Parker's mature phrasing is a handful of Louis Armstrong's trumpet solos, which nobody before Parker had developed.",
+   "words": "No one jazzman, not even Roy Eldridge, undertook to develop that aspect of Armstrong until Charlie Parker.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Martin Williams",
+   "year": 1993,
+   "stance": "formal",
+   "source": "williams-1993-tradition"
+  },
+  "C16": {
+   "id": "C16",
+   "kind": "claim",
+   "ref": "claim:917c128e493b",
+   "says": "Armstrong's melodic rhythm is based on the quarter note, Charlie Parker's on the eighth note.",
+   "words": "We may say that Armstrong’s rhythms are based on a quarter-note. Parker’s idea of rhythm is based on an eighth-note.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Martin Williams",
+   "year": 1993,
+   "stance": "formal",
+   "source": "williams-1993-tradition"
+  },
+  "C17": {
+   "id": "C17",
+   "kind": "claim",
+   "ref": "claim:a821b49f50e2",
+   "says": "Armstrong paraphrases a theme by distorting its rhythm and adding figures; Parker encloses the theme and leaves it merely implied.",
+   "words": "Louis transfigures the original melody by subtly distorting it rhythmically and by adding some extra figures; Bird encloses it and leaves it merely implied",
+   "relation": "against",
+   "voices": 1,
+   "who": "André Hodeir (trans. David Noakes)",
+   "year": 1956,
+   "stance": "formal",
+   "source": "hodeir-1956-evolution"
+  },
+  "T3": {
+   "id": "T3",
+   "kind": "tracks",
+   "ref": "factor:1653",
+   "says": "“Willie The Weeper” has sparse drums; “Cherokee” has busy drums; both have a busy piano",
+   "track": "hot-fives-and-sevens/willie-the-weeper",
+   "other": "jazz-at-massey-hall/cherokee",
+   "titles": [
+    "Willie The Weeper",
+    "Cherokee"
+   ],
+   "list": "apart"
+  },
+  "T4": {
+   "id": "T4",
+   "kind": "tracks",
+   "ref": "factor:1655",
+   "says": "“Willie The Weeper” has sparse drums; “Hallelujah (Jubilee)” has busy drums; both have a busy piano",
+   "track": "hot-fives-and-sevens/willie-the-weeper",
+   "other": "jazz-at-massey-hall/hallelujah-jubilee",
+   "titles": [
+    "Willie The Weeper",
+    "Hallelujah (Jubilee)"
+   ],
+   "list": "apart"
+  },
+  "C18": {
+   "id": "C18",
+   "kind": "claim",
+   "ref": "claim:3b2165b329fa",
+   "says": "By the end of the 1950s Miles Davis put rhythm and melody before harmony, as Louis Armstrong, Lester Young and others had done before bebop.",
+   "words": "In so doing he was harking back to the standard approach to improvisation taken by Louis Armstrong, Lester Young, and many other pre-bebop players",
+   "relation": "from",
+   "voices": 1,
+   "who": "Thomas Owens",
+   "year": 1995,
+   "stance": "formal",
+   "source": "owens-1995-bebop"
+  },
+  "C19": {
+   "id": "C19",
+   "kind": "claim",
+   "ref": "claim:6eb2c4e0d63d",
+   "says": "More than any other player, Miles Davis echoes Louis Armstrong, most clearly in his reading of standard songs.",
+   "words": "More than any other player, Miles Davis echoes Louis Armstrong; one can hear it, I think, in his reading of almost any standard song.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Martin Williams",
+   "year": 1993,
+   "stance": "formal",
+   "source": "williams-1993-tradition"
+  },
+  "C20": {
+   "id": "C20",
+   "kind": "claim",
+   "ref": "claim:51aac87c44da",
+   "says": "Louis Armstrong's trumpet sound reflects an ebullient personality, and Miles Davis's a more introverted one; such individuality cannot be taught.",
+   "words": "Louis Armstrong had an ebullient personality that’s reflected in his trumpet sound. Miles Davis had a more introverted personality that’s reflected in his.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "C21": {
+   "id": "C21",
+   "kind": "claim",
+   "ref": "claim:6081d002512f",
+   "says": "Miles Davis often seems to play toward an almost discernible object, which sets him closer to Bix Beiderbecke than to Louis Armstrong.",
+   "words": "in this he seems closer to Bix Beiderbecke than Louis Armstrong.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Amiri Baraka (LeRoi Jones)",
+   "year": 1963,
+   "stance": "social",
+   "source": "baraka-1963-blues"
+  },
+  "C22": {
+   "id": "C22",
+   "kind": "claim",
+   "ref": "claim:fc3f8dc33e9c",
+   "says": "Mingus admired Louis Armstrong's instrumental creativity but could not stomach his grimaces and apparent self-abasement before white audiences, and never mellowed.",
+   "words": "although Mingus was full of admiration for Louis’s instrumental creativity, he could not stomach his facial grimaces and apparent self-abasement before white audiences",
+   "relation": "against",
+   "voices": 2,
+   "who": "Brian Priestley",
+   "year": 1982,
+   "stance": "unset",
+   "source": "priestley-1982-mingus"
+  },
+  "C23": {
+   "id": "C23",
+   "kind": "claim",
+   "ref": "claim:103b1a27b55e",
+   "says": "Mingus neither bowed to his audience, like Louis Armstrong, nor ignored it, like Miles Davis: he put racial issues in the foreground.",
+   "words": "Rather than kowtowing to spectators, like Armstrong, or simply ignoring them, like Davis, Mingus in his performances foregrounded racial issues that virtually every other jazz artist scrupulously avoided.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Krin Gabbard",
+   "year": 2016,
+   "stance": "unset",
+   "source": "gabbard-2016-mingus"
+  }
+ },
+ "library": [
+  {
+   "id": "body-and-soul",
+   "title": "Body and Soul",
+   "artist": "Coleman Hawkins",
+   "year": 1939
+  },
+  {
+   "id": "never-no-lament",
+   "title": "Never No Lament (Blanton–Webster Band)",
+   "artist": "Duke Ellington",
+   "year": 1940
+  },
+  {
+   "id": "jazz-at-massey-hall",
+   "title": "Jazz at Massey Hall",
+   "artist": "Charlie Parker et al.",
+   "year": 1953
+  },
+  {
+   "id": "saxophone-colossus",
+   "title": "Saxophone Colossus",
+   "artist": "Sonny Rollins",
+   "year": 1956
+  },
+  {
+   "id": "jazz-advance",
+   "title": "Jazz Advance",
+   "artist": "Cecil Taylor",
+   "year": 1956
+  },
+  {
+   "id": "brilliant-corners",
+   "title": "Brilliant Corners",
+   "artist": "Thelonious Monk",
+   "year": 1956
+  },
+  {
+   "id": "something-else",
+   "title": "Something Else!!!!",
+   "artist": "Ornette Coleman",
+   "year": 1958
+  },
+  {
+   "id": "freedom-suite",
+   "title": "Freedom Suite",
+   "artist": "Sonny Rollins",
+   "year": 1958
+  },
+  {
+   "id": "reflections",
+   "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+   "artist": "Steve Lacy",
+   "year": 1958
+  },
+  {
+   "id": "kind-of-blue",
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": 1959
+  },
+  {
+   "id": "jazz-in-silhouette",
+   "title": "Jazz in Silhouette",
+   "artist": "Sun Ra",
+   "year": 1959
+  },
+  {
+   "id": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1959
+  },
+  {
+   "id": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959
+  },
+  {
+   "id": "shape-of-jazz-to-come",
+   "title": "The Shape of Jazz to Come",
+   "artist": "Ornette Coleman",
+   "year": 1959
+  },
+  {
+   "id": "we-insist",
+   "title": "We Insist! Freedom Now Suite",
+   "artist": "Max Roach",
+   "year": 1960
+  },
+  {
+   "id": "my-favorite-things",
+   "title": "My Favorite Things",
+   "artist": "John Coltrane",
+   "year": 1960
+  },
+  {
+   "id": "dolphy-in-europe",
+   "title": "In Europe, Vol. 1",
+   "artist": "Eric Dolphy",
+   "year": 1961
+  },
+  {
+   "id": "live-at-the-village-vanguard",
+   "title": "Live at the Village Vanguard",
+   "artist": "John Coltrane",
+   "year": 1961
+  },
+  {
+   "id": "let-freedom-ring",
+   "title": "Let Freedom Ring",
+   "artist": "Jackie McLean",
+   "year": 1962
+  },
+  {
+   "id": "our-man-in-jazz",
+   "title": "Our Man in Jazz",
+   "artist": "Sonny Rollins",
+   "year": 1962
+  },
+  {
+   "id": "black-saint-and-the-sinner-lady",
+   "title": "The Black Saint and the Sinner Lady",
+   "artist": "Charles Mingus",
+   "year": 1963
+  },
+  {
+   "id": "live-at-birdland",
+   "title": "Live at Birdland (or Crescent)",
+   "artist": "John Coltrane",
+   "year": 1963
+  },
+  {
+   "id": "out-to-lunch",
+   "title": "Out to Lunch!",
+   "artist": "Eric Dolphy",
+   "year": 1964
+  },
+  {
+   "id": "point-of-departure",
+   "title": "Point of Departure",
+   "artist": "Andrew Hill",
+   "year": 1964
+  },
+  {
+   "id": "spiritual-unity",
+   "title": "Spiritual Unity",
+   "artist": "Albert Ayler Trio",
+   "year": 1964
+  },
+  {
+   "id": "a-love-supreme",
+   "title": "A Love Supreme",
+   "artist": "John Coltrane",
+   "year": 1964
+  },
+  {
+   "id": "spirits-rejoice",
+   "title": "Spirits Rejoice",
+   "artist": "Albert Ayler",
+   "year": 1965
+  },
+  {
+   "id": "meditations",
+   "title": "Meditations",
+   "artist": "John Coltrane",
+   "year": 1965
+  },
+  {
+   "id": "interstellar-space",
+   "title": "Interstellar Space",
+   "artist": "John Coltrane",
+   "year": 1967
+  },
+  {
+   "id": "karma",
+   "title": "Karma",
+   "artist": "Pharoah Sanders",
+   "year": 1969
+  },
+  {
+   "id": "for-alto",
+   "title": "For Alto",
+   "artist": "Anthony Braxton",
+   "year": 1969
+  },
+  {
+   "id": "journey-in-satchidananda",
+   "title": "Journey in Satchidananda",
+   "artist": "Alice Coltrane",
+   "year": 1970
+  },
+  {
+   "id": "lawrence-of-newark",
+   "title": "Lawrence of Newark",
+   "artist": "Larry Young",
+   "year": 1973
+  },
+  {
+   "id": "pharoah",
+   "title": "Pharoah",
+   "artist": "Pharoah Sanders",
+   "year": 1976
+  },
+  {
+   "id": "urban-bushmen",
+   "title": "Urban Bushmen",
+   "artist": "Art Ensemble of Chicago",
+   "year": 1980
+  },
+  {
+   "id": "pastoral-composure",
+   "title": "Pastoral Composure",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "new-orbit",
+   "title": "New Orbit",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "ahmed-play-monk",
+   "title": "Play Monk",
+   "artist": "Ahmed",
+   "year": 2025
+  }
+ ],
+ "current": [],
+ "pinned": [],
+ "cap": {
+  "alike": 5,
+  "apart": 2
+ },
+ "signature": "9f033866dfd503e7"
+}

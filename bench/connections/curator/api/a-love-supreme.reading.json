@@ -1,0 +1,206 @@
+{
+ "record": "a-love-supreme",
+ "connections": [
+  {
+   "other": "karma",
+   "list": "alike",
+   "points": [
+    {
+     "text": "Critics hear Karma as the successor to A Love Supreme: it carries on the line of music that Coltrane began there, with a like message and a like episodic length.",
+     "grounds": [
+      "S42",
+      "S43"
+     ]
+    },
+    {
+     "text": "The link is audible at once: “The Creator Has a Master Plan” begins with a quote from A Love Supreme.",
+     "grounds": [
+      "S45",
+      "C7"
+     ]
+    },
+    {
+     "text": "On both records a human voice joins the saxophone: Coltrane's own on A Love Supreme, Leon Thomas's on Karma.",
+     "grounds": [
+      "facts"
+     ]
+    }
+   ],
+   "tracks": []
+  },
+  {
+   "other": "meditations",
+   "list": "alike",
+   "points": [
+    {
+     "text": "Coltrane intended Meditations as a spiritual sequel to A Love Supreme. Critics hear a similar conception in a stormier and radically freer work.",
+     "grounds": [
+      "S10",
+      "S9",
+      "S11"
+     ]
+    },
+    {
+     "text": "The quartet of A Love Supreme is all here, joined by Pharoah Sanders on a second tenor saxophone and Rashied Ali on a second drum set.",
+     "grounds": [
+      "facts"
+     ]
+    },
+    {
+     "text": "“Psalm” and “Serenity” both let the tenor saxophone lead with almost no steady beat. The drums are sparse under “Psalm” and busy under “Serenity”.",
+     "grounds": [
+      "T4"
+     ]
+    }
+   ],
+   "tracks": [
+    "T4"
+   ]
+  },
+  {
+   "other": "my-favorite-things",
+   "list": "alike",
+   "points": [
+    {
+     "text": "My Favorite Things begins the modal period of Coltrane's music that reaches its peak with A Love Supreme.",
+     "grounds": [
+      "S29"
+     ]
+    },
+    {
+     "text": "Lewis Porter suggests that the opening of A Love Supreme may be a tribute to “My Favorite Things”: it uses the same pitches in another order, and the first movement shares the open-ended vamps.",
+     "grounds": [
+      "S33",
+      "C5"
+     ]
+    },
+    {
+     "text": "McCoy Tyner and Elvin Jones play on both records. Jones's busy drums can be heard on “My Favorite Things” and again on “Resolution”.",
+     "grounds": [
+      "F27",
+      "F28",
+      "T18"
+     ]
+    }
+   ],
+   "tracks": [
+    "T18"
+   ]
+  },
+  {
+   "other": "spiritual-unity",
+   "list": "alike",
+   "points": [
+    {
+     "text": "Both records make the tenor saxophone work like a voice. Amiri Baraka lists them together for their vocal quality, and in “Psalm” Coltrane recites a poem to God through his horn.",
+     "grounds": [
+      "S37",
+      "C1"
+     ]
+    },
+    {
+     "text": "The regard went both ways: Ayler called Coltrane's music spiritual music, and Richard Koloda says that Ayler inspired Coltrane to begin his avant-garde explorations.",
+     "grounds": [
+      "Q1",
+      "C19"
+     ]
+    },
+    {
+     "text": "“Psalm” and the first “Ghosts” both have a leading tenor and almost no steady beat, but the drums stay sparse in “Psalm” and busy in “Ghosts”.",
+     "grounds": [
+      "T23"
+     ]
+    }
+   ],
+   "tracks": [
+    "T23"
+   ]
+  },
+  {
+   "other": "journey-in-satchidananda",
+   "list": "alike",
+   "points": [
+    {
+     "text": "By the time of A Love Supreme, Coltrane saw his music as an extension of beliefs that leaned toward a universal religion. One account says that he taught Alice Coltrane about Eastern religions and philosophies.",
+     "grounds": [
+      "C4",
+      "C39"
+     ]
+    },
+    {
+     "text": "The title of her record honours the Indian spiritual teacher whom she followed, so the devotion takes a form of her own.",
+     "grounds": [
+      "memory"
+     ]
+    },
+    {
+     "text": "One piece is called “Something About John Coltrane”. The players of the record bring harp, piano, tambura, oud and the soprano saxophone of Pharoah Sanders.",
+     "grounds": [
+      "facts"
+     ]
+    }
+   ],
+   "tracks": []
+  },
+  {
+   "other": "kind-of-blue",
+   "list": "apart",
+   "points": [
+    {
+     "text": "Both are modal records, but Ben Ratliff divides them by purpose: he finds no religious or social meaning in Kind of Blue, while Coltrane called A Love Supreme a humble offering to God.",
+     "grounds": [
+      "S5",
+      "Q6"
+     ]
+    },
+    {
+     "text": "Coltrane plays tenor saxophone on Kind of Blue, and Lewis Porter says that through Davis and that album modal pieces came to predominate in Coltrane's own music.",
+     "grounds": [
+      "F1",
+      "C15"
+     ]
+    },
+    {
+     "text": "The rhythm feels different: “So What” has a hard swing, while “Acknowledgement” moves in nearly even eighth notes.",
+     "grounds": [
+      "T2"
+     ]
+    }
+   ],
+   "tracks": [
+    "T2"
+   ]
+  },
+  {
+   "other": "black-saint-and-the-sinner-lady",
+   "list": "apart",
+   "points": [
+    {
+     "text": "Both records are suites, but Scott Saul hears in Coltrane's music a singleness of purpose that refused the masquerade and the open mixing of genres in Mingus's work.",
+     "grounds": [
+      "N4",
+      "C1",
+      "C27"
+     ]
+    },
+    {
+     "text": "Coltrane works with a quartet. Mingus leads a large band with trumpets, trombone, tuba, flutes and saxophones.",
+     "grounds": [
+      "facts"
+     ]
+    },
+    {
+     "text": "Ekkehard Jost draws the line at form: Coltrane's modal playing cut across the old patterns, while Mingus accepted them and filled them with new content.",
+     "grounds": [
+      "C29"
+     ]
+    }
+   ],
+   "tracks": []
+  }
+ ],
+ "left_out": "Giant Steps has strong critical support as a contrast between chords and modes, but it would add another Coltrane record, and Kind of Blue and The Black Saint reach further. Interstellar Space shares the suite form, but Meditations tells the later story more directly. Out to Lunch! and Point of Departure are joined mostly by the year and by praise, which gives a listener little to follow.",
+ "made_by": "anthropic/claude-opus-5.6",
+ "pack": "0359b07193273e29",
+ "problems": []
+}

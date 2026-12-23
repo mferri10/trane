@@ -1,0 +1,47 @@
+{
+  "record": "for-alto",
+  "connections": [
+    {
+      "other": "dolphy-in-europe",
+      "list": "alike",
+      "points": [
+        {"text": "On In Europe, Vol. 1 Eric Dolphy plays \"God Bless the Child\" alone on the bass clarinet. It is one of the best-known solo pieces for a horn before For Alto. Braxton filled a whole record that way.", "grounds": ["memory"]},
+        {"text": "Dolphy starts from a song that listeners know, and its melody comes and goes between long runs. Braxton gives the listener no known song to hold on to.", "grounds": ["memory"]},
+        {"text": "In Europe, Vol. 1 is from 1961 and For Alto from 1969. The pieces of For Alto carry dedications to people, among them John Cage and Cecil Taylor, in place of song titles.", "grounds": ["facts"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "interstellar-space",
+      "list": "alike",
+      "points": [
+        {"text": "Braxton describes his style as Desmond's lyricism merged with Coltrane's emotion, yet he consciously tried to shed his devotion to Coltrane. The books hear both the debt and the reaction against it.", "grounds": ["C12", "C10", "C9"]},
+        {"text": "Both records leave the saxophone exposed. Coltrane has only Rashied Ali's drums beside him, and Braxton has nobody.", "grounds": ["facts"]},
+        {"text": "On both there is little or no bass and almost no steady beat, and the tempo moves all the time.", "grounds": ["F2", "F3", "F4"]},
+        {"text": "Interstellar Space was recorded in 1967 but released only in 1974, after For Alto was recorded and issued.", "grounds": ["facts"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "urban-bushmen",
+      "list": "alike",
+      "points": [
+        {"text": "The Art Ensemble of Chicago and Braxton come from the same Chicago musicians' cooperative, the AACM. It asked its members to make original music of their own, and here are different answers: one player alone, and a group.", "grounds": ["memory"]},
+        {"text": "Roscoe Mitchell is a founder of the Art Ensemble of Chicago. Like Braxton, he made playing the saxophone alone a part of his work.", "grounds": ["memory"]},
+        {"text": "The Art Ensemble of Chicago is known for moving among many instruments, small percussion and silence. For Alto looks for its variety inside one horn.", "grounds": ["memory"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "reflections",
+      "list": "apart",
+      "points": [
+        {"text": "Steve Lacy named Braxton as his original inspiration for playing alone, but his first solo soprano concerts took a very different course from For Alto: sinuously melodic and less antagonistic in attack, though no less percussive.", "grounds": ["C7", "C3"]},
+        {"text": "Reflections shows Lacy earlier, in 1958, and not alone: he plays Thelonious Monk's music on soprano saxophone with piano, bass and drums. On For Alto there is only the alto saxophone.", "grounds": ["facts"]},
+        {"text": "Critics contrast the players. Braxton is the eclectic who takes up many instruments. Lacy concentrated on the soprano and on tiny episodes, repeated many times with minimal variation.", "grounds": ["C14"]}
+      ],
+      "tracks": []
+    }
+  ],
+  "left_out": "Meditations is treated with For Alto only in a chapter that mentions the two in separate passages. A Love Supreme, Giant Steps and the other Coltrane records carry the same general claims about Braxton and Coltrane, and Interstellar Space tells that story best because its saxophone is almost as exposed. Body and Soul was not proposed: the Hawkins piece that critics name before For Alto is \"Picasso\", not a piece of that record."
+}

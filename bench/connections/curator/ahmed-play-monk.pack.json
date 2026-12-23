@@ -1,0 +1,583 @@
+{
+ "version": "curate-1",
+ "record": "ahmed-play-monk",
+ "facts": {
+  "id": "ahmed-play-monk",
+  "title": "Play Monk",
+  "artist": "Ahmed",
+  "year": 2025,
+  "recorded": "March 1–2, 2025 · Fish Factory Studios, London · OTOROKU (released May 2026)",
+  "recorded_on": "2025-03-01",
+  "label": "OTOroku",
+  "tracks": [
+   {
+    "slug": "bye-ya-epistrophy",
+    "title": "Bye-Ya / Epistrophy",
+    "minutes": 20.7
+   },
+   {
+    "slug": "epistrophy",
+    "title": "Epistrophy",
+    "minutes": 7.6
+   },
+   {
+    "slug": "evidence",
+    "title": "Evidence",
+    "minutes": 29.5
+   },
+   {
+    "slug": "friday-thirteenth",
+    "title": "Friday Thirteenth",
+    "minutes": 26.0
+   },
+   {
+    "slug": "oska-t",
+    "title": "Oska T",
+    "minutes": 20.1
+   },
+   {
+    "slug": "round-midnight",
+    "title": "Round Midnight",
+    "minutes": 25.4
+   }
+  ],
+  "players": [
+   {
+    "name": "أحمد [Ahmed]",
+    "roles": [
+     "leader"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Pat Thomas",
+    "roles": [
+     "piano"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Seymour Wright",
+    "roles": [
+     "alto saxophone"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Joel Grip",
+    "roles": [
+     "double bass"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Antonin Gerbal",
+    "roles": [
+     "drums"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "leaders": [
+  "أحمد [Ahmed]"
+ ],
+ "about": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q8",
+  "Q9",
+  "Q10",
+  "Q11",
+  "Q12"
+ ],
+ "candidates": [
+  {
+   "record": "reflections",
+   "id": "reflections",
+   "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+   "artist": "Steve Lacy",
+   "year": 1958,
+   "recorded": "October 17, 1958 · Van Gelder Studio, Hackensack NJ · New Jazz (Prestige)",
+   "recorded_on": "1958-10-17",
+   "label": "New Jazz",
+   "players": [
+    "Steve Lacy (soprano saxophone)",
+    "Buell Neidlinger (double bass, bass)",
+    "Elvin Jones (drums)",
+    "Mal Waldron (piano)"
+   ],
+   "tracks": [
+    "Four In One",
+    "Reflections",
+    "Hornin' In",
+    "Bye-Ya",
+    "Let's Call This",
+    "Ask Me Now",
+    "Skippy"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine"
+   ],
+   "engine": {
+    "alike": 1.0,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "record": "brilliant-corners",
+   "id": "brilliant-corners",
+   "title": "Brilliant Corners",
+   "artist": "Thelonious Monk",
+   "year": 1956,
+   "recorded": "October 9, October 15 and December 7, 1956 · Reeves Sound Studios, New York · Riverside",
+   "recorded_on": "1956-10-09",
+   "label": "Riverside",
+   "players": [
+    "Thelonious Monk (celesta, piano)",
+    "Ernie Henry (alto saxophone)",
+    "Sonny Rollins (tenor saxophone)",
+    "Max Roach (drums)",
+    "Oscar Pettiford (double bass, bass)",
+    "Clark Terry (trumpet)",
+    "Paul Chambers (double bass, bass)"
+   ],
+   "tracks": [
+    "Brilliant Corners",
+    "Ba-Lue Bolivar Ba-Lues-Are",
+    "Pannonica",
+    "I Surrender, Dear",
+    "Bemsha Swing"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine"
+   ],
+   "engine": {
+    "alike": 0.8,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "F3"
+   ]
+  }
+ ],
+ "refs": {
+  "Q1": {
+   "id": "Q1",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:ahmed-2026-bandcamp-credits",
+   "says": "Gives the recording date and place.",
+   "words": "Recorded and mixed by Benedic Lamdin on Saturday 1st and Sunday 2nd March, 2025 at Fish Factory Studios, London.",
+   "who": "أحمد [Ahmed] / OTOROKU",
+   "year": 2026,
+   "stance": "musician",
+   "source": "ahmed-2026-bandcamp"
+  },
+  "Q2": {
+   "id": "Q2",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:amn-2026-blocks",
+   "says": "The band breaks each tune into fragments and rebuilds them into pieces that can run to any length.",
+   "words": "أحمد [Ahmed] uses ideas from these pieces, deconstructs them into building blocks, and rearranges the fragments into new works that can – through improvisation – be of any length.",
+   "who": "Mike (Avant Music News)",
+   "year": 2026,
+   "stance": "press",
+   "source": "amn-2026-playmonk"
+  },
+  "Q3": {
+   "id": "Q3",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:dayan-2026-method",
+   "says": "Tells the listener to expect group motion, not a series of solos.",
+   "words": "They never rehearse and rarely make space for any solos, yet they play in lockstep, with a seemingly intrinsic sense of each other’s every next move.",
+   "who": "Levi Dayan",
+   "year": 2026,
+   "stance": "press",
+   "source": "dayan-2026-playmonk"
+  },
+  "Q4": {
+   "id": "Q4",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:kim-2024-gerbal",
+   "says": "The drummer names what drew him to Abdul-Malik: the way he thinks about repetition, rhythm and fragments.",
+   "words": "With Ahmed Abdul-Malik, it is the way he conceptualizes repetition and rhythm and fragments.",
+   "who": "Joshua Minsoo Kim",
+   "year": 2024,
+   "stance": "musician",
+   "source": "kim-2024-ahmed"
+  },
+  "Q5": {
+   "id": "Q5",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:martinotti-2026-wall",
+   "says": "A second critic also hears one collective mass, not solos in turn.",
+   "words": "no self-indulgence or self-referential (or falsely free-form) rotating solos, but a “wall of sound” that Phil Spector would have liked to produce",
+   "who": "Ferruccio Martinotti",
+   "year": 2026,
+   "stance": "press",
+   "source": "martinotti-2026-playmonk"
+  },
+  "Q6": {
+   "id": "Q6",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:rosenstein-2026-known",
+   "says": "Because you know these tunes, you can hear the band taking them apart.",
+   "words": "Because the pieces covered are so well known, their teasing apart and restructuring of the underlying thematic kernels are more readily evident.",
+   "who": "Michael Rosenstein",
+   "year": 2026,
+   "stance": "press",
+   "source": "rosenstein-2026-playmonk"
+  },
+  "Q7": {
+   "id": "Q7",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:sharpe-2024-dna",
+   "says": "From Sharpe's review of the earlier Giant Beauty: each version keeps traces of the tune and can drop back to it when tension peaks.",
+   "words": "Each rendition retains some of the original DNA, haunting the improvisations. Just when the tension reaches unbearable levels, they can drop back into syncopated cadences reminding of the starting point.",
+   "who": "John Sharpe",
+   "year": 2024,
+   "stance": "press",
+   "source": "sharpe-2024-giantbeauty"
+  },
+  "Q8": {
+   "id": "Q8",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:sharpe-2026-fit",
+   "says": "Explains why Monk's tunes suit the band's step-by-step method.",
+   "words": "Monk's asymmetrical melodies and abrupt rhythmic displacements lend themselves unusually well to Ahmed's method of incremental transformation.",
+   "who": "John Sharpe",
+   "year": 2026,
+   "stance": "press",
+   "source": "sharpe-2026-playmonk"
+  },
+  "Q9": {
+   "id": "Q9",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:shepherd-2025-agreement",
+   "says": "The saxophonist says the only plan is the choice of tune.",
+   "words": "We agree on which piece we will re-imagine, usually before we meet, sometimes on the day/in the sound check. That’s ‘the arrangement’ – an agreement.",
+   "who": "Rob Shepherd",
+   "year": 2025,
+   "stance": "musician",
+   "source": "shepherd-2025-wright"
+  },
+  "Q10": {
+   "id": "Q10",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:ahmed-2026-bandcamp-sessions",
+   "says": "A studio record, not a live one; the group's Monk began with an unplanned 'Evidence'.",
+   "words": "Play Monk, recorded in the same three-day London studio sessions as Sama’a (Audition), is the first released documentation of the group's versions of Monk’s music which began with a spontaneous interpretation of ‘Evidence’ in Novara, Italy, 2023.",
+   "who": "أحمد [Ahmed] / OTOROKU",
+   "year": 2026,
+   "stance": "musician",
+   "source": "ahmed-2026-bandcamp"
+  },
+  "Q11": {
+   "id": "Q11",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:amn-2026-wall",
+   "says": "Tells the listener there are no long solos to wait for.",
+   "words": "There are no long-form solos, just a churning wall of sound.",
+   "who": "Mike (Avant Music News)",
+   "year": 2026,
+   "stance": "press",
+   "source": "amn-2026-playmonk"
+  },
+  "Q12": {
+   "id": "Q12",
+   "kind": "quote",
+   "ref": "quote:ahmed-play-monk:dayan-2026-byeya-build",
+   "says": "Describes the slow build: tone hardens, piano turns percussive, tempo rises.",
+   "words": "As his tone grows more drawn-out and guttural, and Thomas’ lyrical touch gives way to percussive attack, the rhythm section ups the ante, picking up speed like a gathering tornado. Gradually and without warning, the group hits a fever pitch.",
+   "track": "Bye-Ya / Epistrophy",
+   "who": "Levi Dayan",
+   "year": 2026,
+   "stance": "press",
+   "source": "dayan-2026-playmonk"
+  },
+  "F1": {
+   "id": "F1",
+   "kind": "factor",
+   "ref": "factor:3020",
+   "says": "6 of 6 tracks of Play Monk and 7 of 7 of Reflections: Steve Lacy Plays Thelonious Monk are tunes by Thelonious Monk",
+   "layer": "tune",
+   "direction": "aligned",
+   "strength": 1.0
+  },
+  "F2": {
+   "id": "F2",
+   "kind": "factor",
+   "ref": "factor:3019",
+   "says": "both play “Bye-Ya”",
+   "layer": "tune",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "F3": {
+   "id": "F3",
+   "kind": "factor",
+   "ref": "factor:3018",
+   "says": "6 of 6 tracks of Play Monk and 4 of 5 of Brilliant Corners are tunes by Thelonious Monk",
+   "layer": "tune",
+   "direction": "aligned",
+   "strength": 0.8
+  }
+ },
+ "library": [
+  {
+   "id": "hot-fives-and-sevens",
+   "title": "Hot Fives & Sevens",
+   "artist": "Louis Armstrong",
+   "year": 1928
+  },
+  {
+   "id": "body-and-soul",
+   "title": "Body and Soul",
+   "artist": "Coleman Hawkins",
+   "year": 1939
+  },
+  {
+   "id": "never-no-lament",
+   "title": "Never No Lament (Blanton–Webster Band)",
+   "artist": "Duke Ellington",
+   "year": 1940
+  },
+  {
+   "id": "jazz-at-massey-hall",
+   "title": "Jazz at Massey Hall",
+   "artist": "Charlie Parker et al.",
+   "year": 1953
+  },
+  {
+   "id": "saxophone-colossus",
+   "title": "Saxophone Colossus",
+   "artist": "Sonny Rollins",
+   "year": 1956
+  },
+  {
+   "id": "jazz-advance",
+   "title": "Jazz Advance",
+   "artist": "Cecil Taylor",
+   "year": 1956
+  },
+  {
+   "id": "brilliant-corners",
+   "title": "Brilliant Corners",
+   "artist": "Thelonious Monk",
+   "year": 1956
+  },
+  {
+   "id": "something-else",
+   "title": "Something Else!!!!",
+   "artist": "Ornette Coleman",
+   "year": 1958
+  },
+  {
+   "id": "freedom-suite",
+   "title": "Freedom Suite",
+   "artist": "Sonny Rollins",
+   "year": 1958
+  },
+  {
+   "id": "reflections",
+   "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+   "artist": "Steve Lacy",
+   "year": 1958
+  },
+  {
+   "id": "kind-of-blue",
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": 1959
+  },
+  {
+   "id": "jazz-in-silhouette",
+   "title": "Jazz in Silhouette",
+   "artist": "Sun Ra",
+   "year": 1959
+  },
+  {
+   "id": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1959
+  },
+  {
+   "id": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959
+  },
+  {
+   "id": "shape-of-jazz-to-come",
+   "title": "The Shape of Jazz to Come",
+   "artist": "Ornette Coleman",
+   "year": 1959
+  },
+  {
+   "id": "we-insist",
+   "title": "We Insist! Freedom Now Suite",
+   "artist": "Max Roach",
+   "year": 1960
+  },
+  {
+   "id": "my-favorite-things",
+   "title": "My Favorite Things",
+   "artist": "John Coltrane",
+   "year": 1960
+  },
+  {
+   "id": "dolphy-in-europe",
+   "title": "In Europe, Vol. 1",
+   "artist": "Eric Dolphy",
+   "year": 1961
+  },
+  {
+   "id": "live-at-the-village-vanguard",
+   "title": "Live at the Village Vanguard",
+   "artist": "John Coltrane",
+   "year": 1961
+  },
+  {
+   "id": "let-freedom-ring",
+   "title": "Let Freedom Ring",
+   "artist": "Jackie McLean",
+   "year": 1962
+  },
+  {
+   "id": "our-man-in-jazz",
+   "title": "Our Man in Jazz",
+   "artist": "Sonny Rollins",
+   "year": 1962
+  },
+  {
+   "id": "black-saint-and-the-sinner-lady",
+   "title": "The Black Saint and the Sinner Lady",
+   "artist": "Charles Mingus",
+   "year": 1963
+  },
+  {
+   "id": "live-at-birdland",
+   "title": "Live at Birdland (or Crescent)",
+   "artist": "John Coltrane",
+   "year": 1963
+  },
+  {
+   "id": "out-to-lunch",
+   "title": "Out to Lunch!",
+   "artist": "Eric Dolphy",
+   "year": 1964
+  },
+  {
+   "id": "point-of-departure",
+   "title": "Point of Departure",
+   "artist": "Andrew Hill",
+   "year": 1964
+  },
+  {
+   "id": "spiritual-unity",
+   "title": "Spiritual Unity",
+   "artist": "Albert Ayler Trio",
+   "year": 1964
+  },
+  {
+   "id": "a-love-supreme",
+   "title": "A Love Supreme",
+   "artist": "John Coltrane",
+   "year": 1964
+  },
+  {
+   "id": "spirits-rejoice",
+   "title": "Spirits Rejoice",
+   "artist": "Albert Ayler",
+   "year": 1965
+  },
+  {
+   "id": "meditations",
+   "title": "Meditations",
+   "artist": "John Coltrane",
+   "year": 1965
+  },
+  {
+   "id": "interstellar-space",
+   "title": "Interstellar Space",
+   "artist": "John Coltrane",
+   "year": 1967
+  },
+  {
+   "id": "karma",
+   "title": "Karma",
+   "artist": "Pharoah Sanders",
+   "year": 1969
+  },
+  {
+   "id": "for-alto",
+   "title": "For Alto",
+   "artist": "Anthony Braxton",
+   "year": 1969
+  },
+  {
+   "id": "journey-in-satchidananda",
+   "title": "Journey in Satchidananda",
+   "artist": "Alice Coltrane",
+   "year": 1970
+  },
+  {
+   "id": "lawrence-of-newark",
+   "title": "Lawrence of Newark",
+   "artist": "Larry Young",
+   "year": 1973
+  },
+  {
+   "id": "pharoah",
+   "title": "Pharoah",
+   "artist": "Pharoah Sanders",
+   "year": 1976
+  },
+  {
+   "id": "urban-bushmen",
+   "title": "Urban Bushmen",
+   "artist": "Art Ensemble of Chicago",
+   "year": 1980
+  },
+  {
+   "id": "pastoral-composure",
+   "title": "Pastoral Composure",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "new-orbit",
+   "title": "New Orbit",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  }
+ ],
+ "current": [],
+ "pinned": [],
+ "cap": {
+  "alike": 5,
+  "apart": 2
+ },
+ "signature": "07923a4ea9360c12"
+}

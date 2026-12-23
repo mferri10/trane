@@ -1,0 +1,141 @@
+{
+ "record": "lawrence-of-newark",
+ "connections": [
+  {
+   "other": "meditations",
+   "list": "alike",
+   "points": [
+    {
+     "text": "Pharoah Sanders plays tenor saxophone on both records: beside John Coltrane on Meditations, and inside Larry Young's large ensemble on Lawrence of Newark.",
+     "grounds": [
+      "F6",
+      "E1",
+      "facts"
+     ]
+    },
+    {
+     "text": "Critics hear Coltrane as Young's model. Young took in his ideas and extended them on the organ instead of repeating them.",
+     "grounds": [
+      "C3",
+      "C4"
+     ]
+    },
+    {
+     "text": "Both records have busy drums. Elvin Jones and Rashied Ali both play drums on Meditations; on Lawrence of Newark the percussionists sustain several rhythms at once.",
+     "grounds": [
+      "F7",
+      "E1",
+      "facts"
+     ]
+    },
+    {
+     "text": "Late Coltrane treated the band as a mass of sound, with saxophones and drums pressing forward together instead of taking turns over a steady beat.",
+     "grounds": [
+      "memory"
+     ]
+    }
+   ],
+   "tracks": []
+  },
+  {
+   "other": "karma",
+   "list": "alike",
+   "points": [
+    {
+     "text": "Karma joins free saxophone playing to a steady, repeating groove with layered percussion, so that the wildest moments still have a pulse under them.",
+     "grounds": [
+      "memory"
+     ]
+    },
+    {
+     "text": "Lawrence of Newark also mixes free playing with groove: saxophones play independent lines against the organ while percussionists sustain several rhythms over funk bass lines.",
+     "grounds": [
+      "E1"
+     ]
+    },
+    {
+     "text": "Pharoah Sanders, the leader of Karma, plays tenor saxophone on Lawrence of Newark. His contract with Impulse kept his name off the original sleeve.",
+     "grounds": [
+      "E1",
+      "facts"
+     ]
+    }
+   ],
+   "tracks": []
+  },
+  {
+   "other": "my-favorite-things",
+   "list": "alike",
+   "points": [
+    {
+     "text": "Larry Young is credited as the player chiefly responsible for bringing McCoy Tyner's modern harmonies to the organ. Tyner is the pianist on My Favorite Things.",
+     "grounds": [
+      "C7",
+      "facts"
+     ]
+    },
+    {
+     "text": "Young turned away from the narrow funk and blues of most Hammond players towards modal phrasing, denser harmonies and Coltrane's example.",
+     "grounds": [
+      "C3"
+     ]
+    },
+    {
+     "text": "On the title track of My Favorite Things, Coltrane's quartet stretches a familiar show tune over long, hypnotic vamps, where the harmony stays still and the playing builds.",
+     "grounds": [
+      "memory"
+     ]
+    },
+    {
+     "text": "One listener hears a commitment to rhythmic stasis in Lawrence of Newark, along with a complex texture and a link to psychedelic rock.",
+     "grounds": [
+      "C1"
+     ]
+    }
+   ],
+   "tracks": []
+  },
+  {
+   "other": "pharoah",
+   "list": "apart",
+   "points": [
+    {
+     "text": "Both records have Pharoah Sanders on tenor saxophone, an organ, and music that changes chords seldom. One fills that open space with drumming; the other leaves much of it empty.",
+     "grounds": [
+      "F1",
+      "F2",
+      "F3",
+      "facts"
+     ]
+    },
+    {
+     "text": "On Lawrence of Newark, Sanders is one voice in an ensemble of at least 19 musicians, with several rhythms running at once.",
+     "grounds": [
+      "E1"
+     ]
+    },
+    {
+     "text": "On Pharoah, Sanders is the leader of a smaller group with guitar, organ, bass and percussion, and the drums are sparse.",
+     "grounds": [
+      "F1",
+      "F3",
+      "facts"
+     ]
+    },
+    {
+     "text": "The contrast is plain between two tracks: “Sunshine Fly Away” is thick with drum strokes, while “Memories of Edith Johnson” has few.",
+     "grounds": [
+      "T1"
+     ]
+    }
+   ],
+   "tracks": [
+    "T1"
+   ]
+  }
+ ],
+ "left_out": "A Love Supreme and the other Coltrane records rest on the same single claim about Young and Coltrane, so keeping them would repeat one story. Meditations carries it best because Sanders plays on it, and My Favorite Things adds the separate line from McCoy Tyner to the organ. Journey in Satchidananda was considered from memory, but Karma makes the link of groove, percussion and free saxophone more directly.",
+ "made_by": "anthropic/claude-opus-5.6",
+ "pack": "911f9a2b1eb698cd",
+ "problems": []
+}

@@ -1,0 +1,48 @@
+{
+  "record": "lawrence-of-newark",
+  "connections": [
+    {
+      "other": "meditations",
+      "list": "alike",
+      "points": [
+        {"text": "Pharoah Sanders plays tenor saxophone on both records: beside John Coltrane in 1965, and in Larry Young's large ensemble in 1973.", "grounds": ["F6", "facts"]},
+        {"text": "Both records keep the drums thick and active. Meditations has two drummers, Elvin Jones and Rashied Ali. On Lawrence of Newark several percussionists hold different rhythms at the same time.", "grounds": ["F7", "E1", "facts"]},
+        {"text": "On Lawrence of Newark that crowd of rhythms sits on funk bass lines, while the saxophones play lines independent of Young's organ melodies.", "grounds": ["E1"]},
+        {"text": "Meditations belongs to the late music of Coltrane, in which the steady beat loosens and the saxophones push into cries and overtones.", "grounds": ["memory"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "karma",
+      "list": "alike",
+      "points": [
+        {"text": "Karma is known for a very long piece in which a repeated bass figure and layers of percussion hold steady while the tenor saxophone moves from calm melody to screams. Lawrence of Newark also sets free playing over grooves that stay in place.", "grounds": ["memory"]},
+        {"text": "Pharoah Sanders is the leader of Karma, from 1969. In 1973 he is the tenor saxophonist on Larry Young's record.", "grounds": ["facts"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "a-love-supreme",
+      "list": "alike",
+      "points": [
+        {"text": "Larry Young took the organ away from the usual funk and blues of Hammond players and towards modal phrasing and denser harmonies, with John Coltrane as his example.", "grounds": ["C3"]},
+        {"text": "One account credits Young with bringing the modern harmonies of McCoy Tyner to the organ. Tyner is the pianist of A Love Supreme.", "grounds": ["C7", "facts"]},
+        {"text": "A Love Supreme opens with a short bass figure that repeats while the saxophone improvises freely above it.", "grounds": ["memory"]},
+        {"text": "On Lawrence of Newark a reviewer heard different instruments repeat short phrases at the same time, in a mix of free jazz and jazz-rock.", "grounds": ["E1"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "pharoah",
+      "list": "apart",
+      "points": [
+        {"text": "Both records have Pharoah Sanders on tenor saxophone, an organ in the band, and harmony that changes little. Lawrence of Newark fills that still ground with busy drums; Pharoah leaves it open, with sparse drums.", "grounds": ["F1", "F2", "F3", "facts"]},
+        {"text": "The contrast is plain between “Sunshine Fly Away”, with its many drum strokes, and “Memories of Edith Johnson”, with few.", "grounds": ["T1"]},
+        {"text": "Sanders is a hidden guest on the first record: his contract with Impulse kept his name off the original sleeve. On the second, from 1976, he is the leader and the record carries his name.", "grounds": ["E1", "facts"]},
+        {"text": "Young's ensemble has at least 19 musicians. The band on Pharoah is a small group.", "grounds": ["E1", "facts"]}
+      ],
+      "tracks": ["T1"]
+    }
+  ],
+  "left_out": "The other Coltrane records (Giant Steps, My Favorite Things, Live at the Village Vanguard, Live at Birdland, Interstellar Space) hang on one general claim about Young and Coltrane, which concerns a different Young recording and says nothing about any of them. A Love Supreme stands for that debt, because the pack also ties Young to McCoy Tyner. Pharoah could also stand as alike, but the difference in density on shared ground is the clearer story."
+}

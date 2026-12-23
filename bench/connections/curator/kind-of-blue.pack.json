@@ -1,0 +1,3562 @@
+{
+ "version": "curate-1",
+ "record": "kind-of-blue",
+ "facts": {
+  "id": "kind-of-blue",
+  "title": "Kind of Blue",
+  "artist": "Miles Davis",
+  "year": 1959,
+  "recorded": "March 2 and April 22, 1959 · Columbia 30th Street Studio, New York · Columbia",
+  "recorded_on": "1959-03-02",
+  "label": "Columbia",
+  "tracks": [
+   {
+    "slug": "so-what",
+    "title": "So What",
+    "minutes": 9.4
+   },
+   {
+    "slug": "freddie-freeloader",
+    "title": "Freddie Freeloader",
+    "minutes": 9.8
+   },
+   {
+    "slug": "blue-in-green",
+    "title": "Blue in Green",
+    "minutes": 5.7
+   },
+   {
+    "slug": "all-blues",
+    "title": "All Blues",
+    "minutes": 11.6
+   },
+   {
+    "slug": "flamenco-sketches",
+    "title": "Flamenco Sketches",
+    "minutes": 9.5
+   }
+  ],
+  "players": [
+   {
+    "name": "Cannonball Adderley",
+    "roles": [
+     "alto saxophone (not on Blue in Green)"
+    ],
+    "tracks": [
+     "flamenco-sketches",
+     "so-what",
+     "freddie-freeloader",
+     "all-blues"
+    ]
+   },
+   {
+    "name": "Paul Chambers",
+    "roles": [
+     "bass"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Jimmy Cobb",
+    "roles": [
+     "drums"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "tenor saxophone"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Miles Davis",
+    "roles": [
+     "leader",
+     "trumpet"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Bill Evans",
+    "roles": [
+     "piano (all but Freddie Freeloader)"
+    ],
+    "tracks": [
+     "flamenco-sketches",
+     "so-what",
+     "blue-in-green",
+     "all-blues"
+    ]
+   },
+   {
+    "name": "Wynton Kelly",
+    "roles": [
+     "piano (Freddie Freeloader)"
+    ],
+    "tracks": [
+     "freddie-freeloader"
+    ]
+   },
+   {
+    "name": "Fred Plaut",
+    "roles": [],
+    "tracks": [
+     "flamenco-sketches",
+     "all-blues"
+    ]
+   }
+  ],
+  "staff": []
+ },
+ "leaders": [
+  "Miles Davis"
+ ],
+ "about": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q8",
+  "Q9",
+  "Q10",
+  "Q11",
+  "Q12",
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8",
+  "C9",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14"
+ ],
+ "candidates": [
+  {
+   "record": "a-love-supreme",
+   "id": "a-love-supreme",
+   "title": "A Love Supreme",
+   "artist": "John Coltrane",
+   "year": 1964,
+   "recorded": "9 December 1964 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-77, issued early 1965",
+   "recorded_on": "1964-12-09",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (tenor saxophone, vocals, voice)",
+    "Elvin Jones (drums, gong, timpani)",
+    "Jimmy Garrison (double bass, bass)",
+    "McCoy Tyner (piano)"
+   ],
+   "tracks": [
+    "Part 1: Acknowledgement",
+    "Part 2: Resolution",
+    "Part 3: Pursuance",
+    "Part 4: Psalm"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.7996,
+    "apart": 3.5736
+   },
+   "shows": [
+    "alike",
+    "apart"
+   ],
+   "pinned": false,
+   "refs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "F1",
+    "F2",
+    "N1",
+    "N2",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "T1",
+    "T2",
+    "T3"
+   ]
+  },
+  {
+   "record": "giant-steps",
+   "id": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1959,
+   "recorded": "May 4 and 5, December 2, 1959 · Atlantic Studios, New York · Atlantic",
+   "recorded_on": "1959-05-04",
+   "label": "Atlantic",
+   "players": [
+    "John Coltrane (tenor saxophone)",
+    "Art Taylor (drums)",
+    "Paul Chambers (double bass, bass)",
+    "Tommy Flanagan (piano)",
+    "Jimmy Cobb (drums)",
+    "Wynton Kelly (piano)"
+   ],
+   "tracks": [
+    "Giant Steps",
+    "Spiral",
+    "Syeeda's Song Flute",
+    "Naima",
+    "Mr. P.C."
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 3.2069,
+    "apart": 3.0
+   },
+   "shows": [
+    "alike",
+    "apart"
+   ],
+   "pinned": false,
+   "refs": [
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "N3",
+    "N4",
+    "C15",
+    "C16",
+    "C1",
+    "C17",
+    "T4",
+    "T5",
+    "T6"
+   ]
+  },
+  {
+   "record": "my-favorite-things",
+   "id": "my-favorite-things",
+   "title": "My Favorite Things",
+   "artist": "John Coltrane",
+   "year": 1960,
+   "recorded": "21, 24 and 26 October 1960 · Atlantic Studios, New York · Atlantic 1361, issued March 1961",
+   "recorded_on": "1960-10-21",
+   "label": "Atlantic",
+   "players": [
+    "John Coltrane (soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "McCoy Tyner (piano)",
+    "Steve Davis (double bass, bass)"
+   ],
+   "tracks": [
+    "My Favorite Things",
+    "Everytime We Say Goodbye",
+    "Summertime",
+    "But Not for Me"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 2.4467,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": true,
+   "refs": [
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "F8",
+    "F9",
+    "N5",
+    "N6",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "T7",
+    "T8",
+    "T9"
+   ]
+  },
+  {
+   "record": "shape-of-jazz-to-come",
+   "id": "shape-of-jazz-to-come",
+   "title": "The Shape of Jazz to Come",
+   "artist": "Ornette Coleman",
+   "year": 1959,
+   "recorded": "May 22, 1959 · Radio Recorders, Hollywood · Atlantic",
+   "recorded_on": "1959-05-22",
+   "label": "Atlantic",
+   "players": [
+    "Ornette Coleman (alto saxophone)",
+    "Don Cherry (cornet)",
+    "Billy Higgins (drums)",
+    "Charlie Haden (double bass, bass)"
+   ],
+   "tracks": [
+    "Lonely Woman",
+    "Eventually",
+    "Peace",
+    "Focus On Sanity",
+    "Congeniality",
+    "Chronology"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.8489,
+    "apart": 2.2
+   },
+   "shows": [
+    "alike",
+    "apart"
+   ],
+   "pinned": false,
+   "refs": [
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "F10",
+    "F11",
+    "N7",
+    "N8",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "T10",
+    "T11",
+    "T12"
+   ]
+  },
+  {
+   "record": "mingus-ah-um",
+   "id": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959,
+   "recorded": "May 5 and 12, 1959 · Columbia 30th Street Studio, New York · Columbia CL 1370 / CS 8171",
+   "recorded_on": "1959-05-05",
+   "label": "Columbia",
+   "players": [
+    "Charles Mingus (double bass, bass)",
+    "Booker Ervin (tenor saxophone)",
+    "Jimmy Knepper (trombone)",
+    "John Handy (alto saxophone, clarinet, tenor saxophone)",
+    "Shafi Hadi (alto saxophone, tenor saxophone)",
+    "Willie Dennis (trombone)",
+    "Dannie Richmond (drums)",
+    "Horace Parlan (piano)"
+   ],
+   "tracks": [
+    "Better Git It in Your Soul",
+    "Goodbye Pork Pie Hat",
+    "Boogie Stop Shuffle",
+    "Self-Portrait in Three Colors",
+    "Open Letter to Duke",
+    "Bird Calls",
+    "Fables of Faubus",
+    "Pussy Cat Dues",
+    "Jelly Roll"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.8644,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": true,
+   "refs": [
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "F12",
+    "F13",
+    "N9",
+    "N10",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "T13",
+    "T14",
+    "T15"
+   ]
+  },
+  {
+   "record": "live-at-birdland",
+   "id": "live-at-birdland",
+   "title": "Live at Birdland (or Crescent)",
+   "artist": "John Coltrane",
+   "year": 1963,
+   "recorded": "8 October 1963 · Birdland, New York (Afro Blue, I Want to Talk About You, The Promise); 18 November 1963 · Van Gelder Studio, Englewood Cliffs, New Jersey (Alabama, Your Lady) · Impulse! A-50, issued about January 1964",
+   "recorded_on": "1963-10-08",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (saxophone, soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "Jimmy Garrison (double bass, bass)",
+    "McCoy Tyner (piano)"
+   ],
+   "tracks": [
+    "Afro-Blue",
+    "I Want To Talk About You",
+    "The Promise",
+    "Alabama",
+    "Your Lady"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.5037,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S28",
+    "F14",
+    "F15",
+    "N11",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "T16",
+    "T17",
+    "T18"
+   ]
+  },
+  {
+   "record": "brilliant-corners",
+   "id": "brilliant-corners",
+   "title": "Brilliant Corners",
+   "artist": "Thelonious Monk",
+   "year": 1956,
+   "recorded": "October 9, October 15 and December 7, 1956 · Reeves Sound Studios, New York · Riverside",
+   "recorded_on": "1956-10-09",
+   "label": "Riverside",
+   "players": [
+    "Thelonious Monk (celesta, piano)",
+    "Ernie Henry (alto saxophone)",
+    "Sonny Rollins (tenor saxophone)",
+    "Max Roach (drums)",
+    "Oscar Pettiford (double bass, bass)",
+    "Clark Terry (trumpet)",
+    "Paul Chambers (double bass, bass)"
+   ],
+   "tracks": [
+    "Brilliant Corners",
+    "Ba-Lue Bolivar Ba-Lues-Are",
+    "Pannonica",
+    "I Surrender, Dear",
+    "Bemsha Swing"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.2495,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": true,
+   "refs": [
+    "F16",
+    "F17",
+    "F18",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "T19",
+    "T20",
+    "T21"
+   ]
+  },
+  {
+   "record": "jazz-in-silhouette",
+   "id": "jazz-in-silhouette",
+   "title": "Jazz in Silhouette",
+   "artist": "Sun Ra",
+   "year": 1959,
+   "recorded": "March 6, 1959 · Chicago · El Saturn",
+   "recorded_on": "1959-03-06",
+   "label": "El Saturn Records",
+   "players": [
+    "Sun Ra (piano)",
+    "The Sun Ra Arkestra",
+    "Bo Bailey (trombone)",
+    "Charles Davis (baritone saxophone)",
+    "Hobart Dotson (trumpet)",
+    "James Spaulding (alto saxophone, flute, woodwind)",
+    "John Gilmore (tenor saxophone)",
+    "Julian Priester (trombone)",
+    "Marshall Allen (alto saxophone, flute, woodwind)"
+   ],
+   "tracks": [
+    "Enlightenment",
+    "Saturn",
+    "Velvet",
+    "Ancient Aiethopia",
+    "Hours After",
+    "Horoscope",
+    "Images",
+    "Blues At Midnight"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated"
+   ],
+   "engine": {
+    "alike": 1.1463,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S29",
+    "S30",
+    "S31",
+    "F19",
+    "N12",
+    "T22",
+    "T23",
+    "T24"
+   ]
+  },
+  {
+   "record": "live-at-the-village-vanguard",
+   "id": "live-at-the-village-vanguard",
+   "title": "Live at the Village Vanguard",
+   "artist": "John Coltrane",
+   "year": 1961,
+   "recorded": "November 2 and 3, 1961 · Village Vanguard, New York (live) · Impulse!",
+   "recorded_on": "1961-11-02",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "McCoy Tyner (piano)",
+    "Reggie Workman (double bass, bass)",
+    "Eric Dolphy (bass clarinet)",
+    "Jimmy Garrison (double bass, bass (chasin' the trane)"
+   ],
+   "tracks": [
+    "Spiritual",
+    "Softly As In A Morning Sunrise",
+    "Chasin' The Trane"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.0904,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S32",
+    "S33",
+    "F20",
+    "F21",
+    "N13",
+    "N14",
+    "C15",
+    "C16",
+    "C17",
+    "C18"
+   ]
+  },
+  {
+   "record": "new-orbit",
+   "id": "new-orbit",
+   "title": "New Orbit",
+   "artist": "Matthew Shipp",
+   "year": 2000,
+   "recorded": "14 September 2000 · Seltzer Sound, New York · Thirsty Ear (The Blue Series) THI 57095.2, released 16 January 2001",
+   "recorded_on": "2000-09-14",
+   "label": "",
+   "players": [
+    "Matthew Shipp (piano)",
+    "Wadada Leo Smith (trumpet)",
+    "Gerald Cleaver (drums)",
+    "William Parker (bass)"
+   ],
+   "tracks": [
+    "New Orbit",
+    "Paradox X",
+    "Orbit 2",
+    "Chi",
+    "Orbit 3",
+    "U Feature",
+    "Syntax",
+    "Maze Hint",
+    "Paradox Y",
+    "Orbit 4"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N15"
+   ]
+  },
+  {
+   "record": "interstellar-space",
+   "id": "interstellar-space",
+   "title": "Interstellar Space",
+   "artist": "John Coltrane",
+   "year": 1967,
+   "recorded": "22 February 1967 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! ASD-9277, released September 1974",
+   "recorded_on": "1967-02-22",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (bell, tenor saxophone, bells)",
+    "Rashied Ali (drums)"
+   ],
+   "tracks": [
+    "Mars",
+    "Venus",
+    "Jupiter",
+    "Saturn"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N16",
+    "N17",
+    "C15",
+    "C16",
+    "C17",
+    "C18"
+   ]
+  },
+  {
+   "record": "meditations",
+   "id": "meditations",
+   "title": "Meditations",
+   "artist": "John Coltrane",
+   "year": 1965,
+   "recorded": "23 November 1965 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-9110, released about September 1966",
+   "recorded_on": "1965-11-23",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (tenor saxophone, percussion)",
+    "Pharoah Sanders (tenor saxophone, percussion)",
+    "Elvin Jones (drums)",
+    "Jimmy Garrison (double bass, bass)",
+    "McCoy Tyner (piano)",
+    "Rashied Ali (drums)"
+   ],
+   "tracks": [
+    "The Father and the Son and the Holy Ghost",
+    "Compassion",
+    "Love",
+    "Consequences",
+    "Serenity"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N18",
+    "N19",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "T25"
+   ]
+  },
+  {
+   "record": "jazz-advance",
+   "id": "jazz-advance",
+   "title": "Jazz Advance",
+   "artist": "Cecil Taylor",
+   "year": 1956,
+   "recorded": "14 September 1956 · a room built for chamber music, engineer Stephen Fassett, Boston · Transition TRLP 19, issued 1957 (jazzdisco.org n.d.; Wikipedia n.d.; Spellman 1966, pp. 66–67; Discogs n.d.)",
+   "recorded_on": "1956-09-14",
+   "label": "Transition",
+   "players": [
+    "Cecil Taylor (piano)",
+    "Cecil Taylor Quartet",
+    "Denis Charles (drums, membranophone)",
+    "Steve Lacy (soprano saxophone, soprano saxophone (charge 'em blues, song)",
+    "Buell Neidlinger (double bass, bass)",
+    "Dennis Charles (drums)"
+   ],
+   "tracks": [
+    "Bemsha Swing",
+    "Charge 'em Blues",
+    "Azure",
+    "Song",
+    "You'd be so nice to come home to",
+    "Rick Kick Shaw",
+    "Sweet and Lovely"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N20",
+    "C31",
+    "C32",
+    "C33",
+    "T26",
+    "T27"
+   ]
+  },
+  {
+   "record": "out-to-lunch",
+   "id": "out-to-lunch",
+   "title": "Out to Lunch!",
+   "artist": "Eric Dolphy",
+   "year": 1964,
+   "recorded": "February 25, 1964 · Van Gelder Studio, Englewood Cliffs NJ · Blue Note",
+   "recorded_on": "1964-02-25",
+   "label": "Blue Note",
+   "players": [
+    "Eric Dolphy (alto saxophone, bass clarinet, flute)",
+    "Bobby Hutcherson (vibraphone)",
+    "Freddie Hubbard (trumpet)",
+    "Richard Davis (double bass, bass)",
+    "Tony Williams (drums)"
+   ],
+   "tracks": [
+    "Hat and Beard",
+    "Something Sweet, Something Tender",
+    "Gazzelloni",
+    "Out to Lunch",
+    "Straight Up and Down"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N21",
+    "N22",
+    "C34",
+    "C35"
+   ]
+  },
+  {
+   "record": "body-and-soul",
+   "id": "body-and-soul",
+   "title": "Body and Soul",
+   "artist": "Coleman Hawkins",
+   "year": 1939,
+   "recorded": "11 October 1939 · RCA Victor studios, New York · Bluebird 78s; 20 January 1956 · Webster Hall, New York · RCA Victor LPM-1281 (here from a 1996 RCA compilation)",
+   "recorded_on": "1939-10-11",
+   "label": "",
+   "players": [
+    "Coleman Hawkins (tenor saxophone)",
+    "11 October 1939: Joe Guy, Tommy Lindsay (trumpet)"
+   ],
+   "tracks": [
+    "Meet Doctor Foo",
+    "Fine Dinner",
+    "She's Funny That Way",
+    "Body and Soul",
+    "When Day Is Done",
+    "The Sheik of Araby",
+    "My Blue Heaven",
+    "Bouncing with Bean",
+    "Say It Isn't So",
+    "Spotlite",
+    "April in Paris",
+    "How Strange",
+    "Half Step Down, Please",
+    "Angel Face",
+    "There Will Never Be Another You",
+    "The Bean Stalks Again",
+    "Body and Soul (1956)",
+    "I Love Paris",
+    "Under Paris Skies"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N23",
+    "C36",
+    "T28",
+    "T29"
+   ]
+  },
+  {
+   "record": "something-else",
+   "id": "something-else",
+   "title": "Something Else!!!!",
+   "artist": "Ornette Coleman",
+   "year": 1958,
+   "recorded": "February 10 and 22, March 24, 1958 · Contemporary's studio, Los Angeles · Contemporary",
+   "recorded_on": "1958-02-10",
+   "label": "Contemporary",
+   "players": [
+    "Ornette Coleman (alto saxophone)",
+    "Don Cherry (cornet, trumpet)",
+    "Billy Higgins (drums)",
+    "Don Payne (double bass, bass)",
+    "Walter Norris (piano accordion, piano)"
+   ],
+   "tracks": [
+    "invisible",
+    "the blessing",
+    "jayne",
+    "chippie",
+    "the disguise",
+    "angel voice",
+    "alpha",
+    "when will the blues leave?",
+    "the sphinx"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "T30",
+    "T31",
+    "T32"
+   ]
+  },
+  {
+   "record": "jazz-at-massey-hall",
+   "id": "jazz-at-massey-hall",
+   "title": "Jazz at Massey Hall",
+   "artist": "Charlie Parker et al.",
+   "year": 1953,
+   "recorded": "May 15, 1953 · Massey Hall, Toronto · Debut (this edition without the later bass overdubs)",
+   "recorded_on": "1953-05-15",
+   "label": "Debut",
+   "players": [
+    "Charlie Parker (alto saxophone)",
+    "Dizzy Gillespie (trumpet, vocals)",
+    "Bud Powell (piano)",
+    "Charles Mingus (double bass, bass)",
+    "Max Roach (drums)"
+   ],
+   "tracks": [
+    "Perdido",
+    "Salt Peanuts",
+    "All the Things You Are",
+    "52nd Street Theme",
+    "Drum Conversation",
+    "Cherokee",
+    "Embraceable You",
+    "Hallelujah (Jubilee)",
+    "Sure Thing",
+    "Lullaby of Birdland",
+    "I've Got You Under My Skin",
+    "Wee (Allen's Alley)",
+    "Hot House",
+    "A Night in Tunisia"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C37",
+    "C38",
+    "C39",
+    "C40"
+   ]
+  },
+  {
+   "record": "hot-fives-and-sevens",
+   "id": "hot-fives-and-sevens",
+   "title": "Hot Fives & Sevens",
+   "artist": "Louis Armstrong",
+   "year": 1928,
+   "recorded": "February 26, 1926 – June 28, 1928 · OKeh, Chicago · OKeh 78s (here from a 2002 compilation)",
+   "recorded_on": "1926-02-26",
+   "label": "JSP Records",
+   "players": [
+    "Louis Armstrong (cornet, lead vocals, slide whistle)",
+    "Louis Armstrong and His Hot Seven (performer, performing orchestra)",
+    "Louis Armstrong and His Savoy Ballroom Five (performer)",
+    "Fred Robinson (background vocals, trombone)",
+    "John Thomas (trombone)",
+    "Johnny Dodds (alto saxophone, clarinet)",
+    "Kid Ory (trombone, vocals)",
+    "Lil Hardin Armstrong (piano, vocals)",
+    "Johnny St. Cyr (banjo, guitar)"
+   ],
+   "tracks": [
+    "Heebie Jeebies",
+    "Muskrat Ramble",
+    "King of The Zulus",
+    "Jazz Lips",
+    "Willie The Weeper",
+    "Wild Man Blues",
+    "Alligator Crawl",
+    "Potato Head Blues",
+    "Weary Blues",
+    "Ory's Creole Trombone",
+    "Struttin' With Some Barbeque",
+    "West End Blues",
+    "Squeeze Me",
+    "Basin Street Blues",
+    "Beau Koo Jack",
+    "Muggles",
+    "St. James Infirmary",
+    "Tight Like This"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C41",
+    "C42",
+    "C43",
+    "C44"
+   ]
+  },
+  {
+   "record": "our-man-in-jazz",
+   "id": "our-man-in-jazz",
+   "title": "Our Man in Jazz",
+   "artist": "Sonny Rollins",
+   "year": 1962,
+   "recorded": "July 27–28, 1962 · Village Gate, New York (live) · RCA Victor; last three tracks February 20, 1963 · RCA studio, New York",
+   "recorded_on": "1962-07-27",
+   "label": "RCA Victor",
+   "players": [
+    "Sonny Rollins (tenor saxophone)",
+    "Don Cherry (cornet)",
+    "Billy Higgins (drums)",
+    "Bob Cranshaw (bass)",
+    "Henry Grimes (bass, double bass)"
+   ],
+   "tracks": [
+    "Oleo",
+    "Dearly Beloved",
+    "Doxy",
+    "You Are My Lucky Star",
+    "I Could Write A Book",
+    "There Will Never Be Another You"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C45",
+    "C46",
+    "C47",
+    "C48"
+   ]
+  },
+  {
+   "record": "saxophone-colossus",
+   "id": "saxophone-colossus",
+   "title": "Saxophone Colossus",
+   "artist": "Sonny Rollins",
+   "year": 1956,
+   "recorded": "June 22, 1956 · Van Gelder Studio, Hackensack NJ · Prestige",
+   "recorded_on": "1956-06-22",
+   "label": "Prestige",
+   "players": [
+    "Sonny Rollins (tenor saxophone)",
+    "Doug Watkins (double bass, bass)",
+    "Max Roach (drums)",
+    "Tommy Flanagan (piano)"
+   ],
+   "tracks": [
+    "St. Thomas",
+    "You Don't Know What Love Is",
+    "Strode Rode",
+    "Moritat",
+    "Blue 7"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": true,
+   "refs": [
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "T33",
+    "T34"
+   ]
+  },
+  {
+   "record": "let-freedom-ring",
+   "id": "let-freedom-ring",
+   "title": "Let Freedom Ring",
+   "artist": "Jackie McLean",
+   "year": 1962,
+   "recorded": "19 March 1962 · Van Gelder Studio, Englewood Cliffs, New Jersey · Blue Note BLP 4106 / BST 84106, issued April 1963 (jazzdisco.org n.d.; LondonJazzCollector 2020)",
+   "recorded_on": "1962-03-19",
+   "label": "Blue Note",
+   "players": [
+    "Jackie McLean (alto saxophone)",
+    "Billy Higgins (drums)",
+    "Herbie Lewis (double bass, bass)",
+    "Walter Davis Jr. (piano)"
+   ],
+   "tracks": [
+    "I'll Keep Loving You"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C49",
+    "C50",
+    "C51"
+   ]
+  }
+ ],
+ "refs": {
+  "Q1": {
+   "id": "Q1",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:barrett-overstates",
+   "says": "Barrett warns that Evans's liner notes overstate the players' freedom.",
+   "words": "Evans famously overstates the freedom afforded the players and the spontaneity of the sessions",
+   "who": "Samuel Barrett",
+   "year": 2006,
+   "stance": "unset",
+   "source": "barrett-2006-economy"
+  },
+  "Q2": {
+   "id": "Q2",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:berkman-drone",
+   "says": "Berkman links the static harmony of this record to music built on a drone.",
+   "words": "The static harmony and tonic pedals that defined modal jazz—found on Davis’s albums such as the 1958 Milestones and the 1959 Kind of Blue—allowed for the incorporation of music that relied on a drone, or an unchanging tonal center, a device common in Asian and African music.",
+   "who": "Franya J. Berkman",
+   "year": 2010,
+   "stance": "unset",
+   "source": "berkman-2010-monument"
+  },
+  "Q3": {
+   "id": "Q3",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:coltrane-fewer-changes",
+   "says": "Coltrane on Davis's band of 1958–59: fewer changes, and a choice of vertical or horizontal playing.",
+   "words": "But now it seemed that he was moving in the opposite direction to the use of fewer and fewer chord changes in songs. He used tunes with free-flowing lines and chordal direction. This approach allowed the soloist the choice of playing chordally (vertically) or melodically (horizontally).",
+   "who": "John Coltrane",
+   "year": 1960,
+   "stance": "musician",
+   "source": "coltrane-1960-coltrane"
+  },
+  "Q4": {
+   "id": "Q4",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:davis-coltrane-1958",
+   "says": "Davis in 1958 on Coltrane: chords leading into chords, but beginning to leave more space.",
+   "words": "He's been working on those arpeggios and playing chords that lead into chords, playing them fifty different ways and playing them all at once. He's beginning to leave more space except when he gets nervous.",
+   "who": "Nat Hentoff",
+   "year": 1958,
+   "stance": "musician",
+   "source": "hentoff-1958-afternoon"
+  },
+  "Q5": {
+   "id": "Q5",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:deveaux-hurdles",
+   "says": "DeVeaux and Giddins on what modal jazz removed from the soloist's path.",
+   "words": "But modal jazz sent him in the opposite direction: fewer chords and less concentrated harmonies—or rather, scales (modes) that override harmonies, clearing away the hurdles.",
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "Q6": {
+   "id": "Q6",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:downbeat-remarkable",
+   "says": "The first line of Down Beat's five-star review, October 1959.",
+   "words": "This is a remarkable album.",
+   "who": "Down Beat",
+   "year": 1959,
+   "stance": "press",
+   "source": "downbeat-1959-kindofblue"
+  },
+  "Q7": {
+   "id": "Q7",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:evans-frameworks",
+   "says": "Evans calls the pieces frameworks: simple settings that still guide the improvisers.",
+   "words": "As the painter needs his framework of parchment, the improvising musical group needs its framework in time. Miles Davis presents here frameworks which are exquisite in their simplicity and yet contain all that is necessary to stimulate performance with a sure reference to the primary conception.",
+   "who": "Bill Evans",
+   "year": 1959,
+   "stance": "musician",
+   "source": "evans-1959-kindofblue"
+  },
+  "Q8": {
+   "id": "Q8",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:gioia-childlike",
+   "says": "Gioia: Davis's modal conception as a minimalist response to the maximalism of postwar jazz.",
+   "words": "But Davis’s original conception, although more restrictive, bespoke an almost childlike fascination with the basic building blocks of music. In his hands, modal jazz served as a healthy corrective, a minimalist response to the maximalist tendencies of postwar jazz.",
+   "who": "Ted Gioia",
+   "year": 2011,
+   "stance": "reference",
+   "source": "gioia-2011-history"
+  },
+  "Q9": {
+   "id": "Q9",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:kahn-handshake",
+   "says": "Kahn: So What and All Blues became the tunes players of every kind first jammed on.",
+   "words": "So What and All Blues became the tunes by which players – be they jazz, pop or R&B; black, white or other – first jammed together, testing each others mettle, getting to know each other.",
+   "who": "Ashley Kahn (interviewed by Joe Maita)",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-jerryjazz"
+  },
+  "Q10": {
+   "id": "Q10",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:palmer-allman",
+   "says": "Duane Allman, as Palmer recalls him, traces that kind of playing to Davis, Coltrane and Kind of Blue.",
+   "words": "\"You know,\" he told me one night after soaring for hours on wings of lyrical song, \"that kind of playing comes from Miles and Coltrane, and particularly Kind Of Blue.",
+   "who": "Robert Palmer",
+   "year": 1997,
+   "stance": "press",
+   "source": "palmer-1997-kindofblue"
+  },
+  "Q11": {
+   "id": "Q11",
+   "kind": "quote",
+   "ref": "quote:kind-of-blue:rosenthal-cooking",
+   "says": "Rosenthal hears hard-bop heat from alto, Kelly's piano and drums.",
+   "words": "Cannonball, Kelly, and Cobb concentrate on hard cooking, bringing the sound of the streets into play as a major ingredient.",
+   "who": "David H. Rosenthal",
+   "year": 1992,
+   "stance": "social",
+   "source": "rosenthal-1992-hardbop"
+  },
+  "Q12": {
+   "id": "Q12",
+   "kind": "quote",
+   "ref": "quote:tags:02dd4f0d62c3f90f",
+   "says": "names the record Bebop",
+   "words": "Josh Walsh @ Jazz-Library Open menu Posts Links Cannonball 🎷 blends bebop with modes over Flamenco Sketches 💃🏼 Published almost 2 years ago • 2 min read Reader, Flamenco Sketches is the final track on Miles Davis’ Kind of Blue.",
+   "who": "Josh Walsh",
+   "stance": "unset",
+   "source": "jazzlibrary-nd-flamenco"
+  },
+  "C1": {
+   "id": "C1",
+   "kind": "claim",
+   "ref": "claim:02340d305b3d",
+   "says": "In 1959 John Coltrane recorded Giant Steps, with the densest chords yet in jazz, and the modal Kind of Blue, within two months.",
+   "words": "using the most densely packed chords yet heard in jazz, he was simultaneously recording the historic Kind of Blue (Columbia) as a member of Davis’s sextet, with modal compositions having the least possible number of chord changes",
+   "relation": "against",
+   "voices": 7,
+   "who": "David Demsey, in Bob Blumenthal",
+   "year": 2000,
+   "stance": "reference",
+   "source": "blumenthal-2000-oxford"
+  },
+  "C2": {
+   "id": "C2",
+   "kind": "claim",
+   "ref": "claim:7be795f71cad",
+   "says": "In Kind of Blue Miles Davis tried to get back to the gospels he had heard as a child, walking home from church in Arkansas.",
+   "words": "This time I added some other kind of sound I remembered from being back in Arkansas, when we were walking home from church and they were playing these bad gospels.",
+   "relation": "from",
+   "voices": 3,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "C3": {
+   "id": "C3",
+   "kind": "claim",
+   "ref": "claim:918712bfd25a",
+   "says": "The performances on Miles Davis's Kind of Blue are considered some of the first, and some of the most influential, examples of modal jazz.",
+   "words": "the performances on the album Kind of Blue are considered to be some of the first—and certainly some of the most influential—examples of this style",
+   "relation": "first",
+   "voices": 2,
+   "who": "Robert Hodson",
+   "year": 2007,
+   "stance": "interaction",
+   "source": "hodson-2007-interaction"
+  },
+  "C4": {
+   "id": "C4",
+   "kind": "claim",
+   "ref": "claim:ae7fc338fda9",
+   "says": "Miles Davis's Kind of Blue, built on one or a few scales, gave soloists unprecedented freedom and few chordal restrictions.",
+   "words": "This was a seminal recording in the history of American music, offering the soloists unprecedented improvisational freedom and minimal chordal restrictions",
+   "relation": "break",
+   "voices": 2,
+   "who": "J. C. Thomas",
+   "year": 1975,
+   "stance": "unset",
+   "source": "thomas-1975-chasin"
+  },
+  "C5": {
+   "id": "C5",
+   "kind": "claim",
+   "ref": "claim:0c59ae33c0e9",
+   "says": "Duane Allman said that his long solos over one chord came from Miles Davis and John Coltrane, and above all from Kind of Blue.",
+   "words": "that kind of playing comes from Miles and Coltrane, and particularly Kind Of Blue. I've listened to that album so many times",
+   "relation": "from",
+   "voices": 1,
+   "who": "Duane Allman, in Robert Palmer",
+   "year": 1997,
+   "stance": "press",
+   "source": "palmer-1997-kindofblue"
+  },
+  "C6": {
+   "id": "C6",
+   "kind": "claim",
+   "ref": "claim:173593aba89c",
+   "says": "Miles Davis denies that Bill Evans was co-composer of Kind of Blue and claims the music and the concept as all his own.",
+   "words": "Some people went around saying that Bill was co-composer of the music on Kind of Blue. That isn't true; it's all mine and the concept was mine.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "C7": {
+   "id": "C7",
+   "kind": "claim",
+   "ref": "claim:1dc5177655b2",
+   "says": "Bill Evans says that \"Blue in Green\" and \"Flamenco Sketches\" on Kind of Blue are his songs, though Miles Davis is credited as composer.",
+   "words": "Though Miles is credited as composer, \"Blue in Green\" and \"Flamenco Sketches\" are, according to Evans, his songs.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Bill Evans, in J. C. Thomas",
+   "year": 1975,
+   "stance": "unset",
+   "source": "thomas-1975-chasin"
+  },
+  "C8": {
+   "id": "C8",
+   "kind": "claim",
+   "ref": "claim:497cb619658b",
+   "says": "Two albums of 1959 stand opposed: Miles Davis’s Kind of Blue as the mainstream, Ornette Coleman’s Shape of Jazz to Come as the “Free” approach.",
+   "words": "Davis’ effort was more of a quintessential commercial album that could be viewed as mainstream versus Ornette’s “Free” approach.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Stephen Rush",
+   "year": 2012,
+   "stance": "reference",
+   "source": "rush-2012-shape"
+  },
+  "C9": {
+   "id": "C9",
+   "kind": "claim",
+   "ref": "claim:13636a6ec2ec",
+   "says": "With his second Prestige date, in October 1951, Miles Davis was to be one of the first jazz artists to make long-playing records.",
+   "words": "I was going to be one of the first jazz artists to make 331/3 rpm recordings, which until then had been used exclusively for live performances",
+   "relation": "first",
+   "voices": 4,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "C10": {
+   "id": "C10",
+   "kind": "claim",
+   "ref": "claim:bf30992218f2",
+   "says": "Miles Davis's \"birth of the cool\" sessions launched the cool jazz movement.",
+   "words": "“birth of the cool” sessions launched the cool jazz movement",
+   "relation": "first",
+   "voices": 6,
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "C11": {
+   "id": "C11",
+   "kind": "claim",
+   "ref": "claim:06387313eed1",
+   "says": "On Kind of Blue, Miles Davis's new modal approach simplified jazz harmony and put the focus on melody and space.",
+   "words": "His new modal approach simplified jazz harmony, focusing on melody and space",
+   "relation": "brought",
+   "voices": 5,
+   "who": "Shore Fire Media",
+   "year": 2025,
+   "stance": "press",
+   "source": "shorefire-2025-kindofblue"
+  },
+  "C12": {
+   "id": "C12",
+   "kind": "claim",
+   "ref": "claim:06d232f03bac",
+   "says": "Miles Davis broke the rock barrier in 1969 with Bitches Brew, and fusion had come.",
+   "words": "When he busted through the rock barrier in 1969 with the sometimes impenetrable Bitches Brew, debate no longer counted for much. The beast had come slouching toward Bethlehem, and its name was “fusion.””",
+   "relation": "brought",
+   "voices": 5,
+   "who": "Gary Giddins",
+   "year": 1998,
+   "stance": "press",
+   "source": "giddins-1998-visions"
+  },
+  "C13": {
+   "id": "C13",
+   "kind": "claim",
+   "ref": "claim:6799267eeca6",
+   "says": "In the mid-fifties Miles Davis repudiated cool jazz for a looser, more emotional music, rooted in the blues.",
+   "words": "Davis himself repudiated cool when, in the mid-fifties, he began to evolve in the direction of more loose, emotional, blues-rooted music that paid explicit deference to the black base of jazz",
+   "relation": "break",
+   "voices": 6,
+   "who": "Frank Kofsky",
+   "year": 1970,
+   "stance": "social",
+   "source": "kofsky-1970-nationalism"
+  },
+  "C14": {
+   "id": "C14",
+   "kind": "claim",
+   "ref": "claim:81a3d071135d",
+   "says": "After he left Charlie Parker's quintet, Miles Davis turned bebop's frenetic virtuosity on its head and introduced cool jazz.",
+   "words": "After the teenage trumpeter graduated from Charlie Parker's groundbreaking quintet, he turned bebop's frenetic virtuosity on its head with a series ofsmall-group recordings introducing what came to be known as \"cool\" jazz",
+   "relation": "break",
+   "voices": 5,
+   "who": "John Swenson (ed.)",
+   "year": 1999,
+   "stance": "reference",
+   "source": "swenson-1999-rolling"
+  },
+  "S1": {
+   "id": "S1",
+   "kind": "said",
+   "ref": "source:beta-2026-cosmic",
+   "factor": 23,
+   "says": "Kind of Blue and A Love Supreme are canonical Davis and Coltrane albums and entry points into jazz far from what was considered jazz.",
+   "words": "canonical albums of Davis and Coltrane like Kind of Blue and A Love Supreme",
+   "relation": "groups",
+   "who": "Andy Beta",
+   "year": 2026,
+   "stance": "unset",
+   "source": "beta-2026-cosmic"
+  },
+  "S2": {
+   "id": "S2",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-flamenco",
+   "factor": 23,
+   "says": "Improvisatory rock musicians of the 1960s looked to Kind of Blue and A Love Supreme, among other records, for inspiration.",
+   "words": "Kind of Blue for inspiration, along with other Davis albums, as well as Coltrane's modal records My Favorite Things (1961) and A Love Supreme",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-flamenco"
+  },
+  "S3": {
+   "id": "S3",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-kindofblue",
+   "factor": 23,
+   "says": "Improvisatory rock musicians of the 1960s looked to Kind of Blue and A Love Supreme, among other records, for inspiration.",
+   "words": "Kind of Blue for inspiration, along with other Davis albums, as well as Coltrane's modal records My Favorite Things (1961) and A Love Supreme",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-kindofblue"
+  },
+  "S4": {
+   "id": "S4",
+   "kind": "said",
+   "ref": "source:murphy-2023-ahum",
+   "factor": 23,
+   "says": "The passage names A Love Supreme and Kind of Blue as albums with more emotional import or arguably better than Mingus Ah Um.",
+   "words": "Kind of Blue and Giant Steps are well-loved and oft-invoked touchstones whenever these discussions arise), or albums with more emotional import (A Love Supreme",
+   "relation": "names",
+   "who": "Sean Murphy",
+   "year": 2009,
+   "stance": "press",
+   "source": "murphy-2023-ahum"
+  },
+  "S5": {
+   "id": "S5",
+   "kind": "said",
+   "ref": "source:ratliff-2002-essential",
+   "factor": 24,
+   "says": "A Love Supreme had greater impact; Kind of Blue, another modal masterpiece, has no religious or social meaning and is just music.",
+   "words": "the same impact as A Love Supreme. (Kind of Blue, one of the other masterpieces of the modal style, has no religious or social meaning",
+   "relation": "contrasts",
+   "pages": "pp. 188–189",
+   "who": "Ben Ratliff",
+   "year": 2002,
+   "stance": "press",
+   "source": "ratliff-2002-essential"
+  },
+  "S6": {
+   "id": "S6",
+   "kind": "said",
+   "ref": "source:kahn-2002-lovesupreme",
+   "factor": 24,
+   "says": "A Love Supreme differs from Kind of Blue in style and effect.",
+   "words": "But A Love Supreme is not Kind of Blue , neither in style nor in effect.",
+   "relation": "contrasts",
+   "pages": "pp. 19–20",
+   "who": "Ashley Kahn",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-lovesupreme"
+  },
+  "F1": {
+   "id": "F1",
+   "kind": "factor",
+   "ref": "factor:22",
+   "says": "John Coltrane leads A Love Supreme and plays tenor saxophone on Kind of Blue",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.8367
+  },
+  "F2": {
+   "id": "F2",
+   "kind": "factor",
+   "ref": "factor:27",
+   "says": "A Love Supreme has even or nearly even eighth notes; Kind of Blue has a hard swing (the middle track: 1.49 and 2.90 as the swing ratio)",
+   "layer": "sound",
+   "direction": "oppositional",
+   "strength": 0.4468
+  },
+  "N1": {
+   "id": "N1",
+   "kind": "chapter",
+   "ref": "source:davis-1989-miles",
+   "says": "Miles Davis with Quincy Troupe, Miles: The Autobiography (1989): the chapter “THE SECOND QUINTET TIMES ARE CHANGING” names Kind of Blue 2 times and A Love Supreme 2 times",
+   "words": [
+    "… people like me were just getting too popular and too powerful in the music industry. They had to find a way to clip my wings. They loved the melodic, lyrical thing we were doing in Kind of Blue , but the popularity of it and the influence we got from doing it scared them. When those critics had pushed the way-out thing and people started to turn off, the critics dropped it like …",
+    "… he was it, and that was cool with me. It was this way for many intellectual and revolutionary whites and Asians as well. Even his change to a more spiritual music in the music on A Love Supreme — which was like a prayer— reached out and influenced those people who were into peace, hippies and people like that. I heard he played a lot of love-ins, which was becoming the rage all …"
+   ],
+   "chapter": 13,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "N2": {
+   "id": "N2",
+   "kind": "chapter",
+   "ref": "source:kahn-2002-jerryjazz",
+   "says": "Ashley Kahn (interviewed by Joe Maita), Kind of Blue: The Making of the Miles Davis Masterpiece — interview with author Ashley Kahn (2002): one stretch of the text names Kind of Blue 3 times and A Love Supreme 2 times",
+   "words": [
+    "… American experience. In addition – as he had on the previous sextet album Milestones – Miles was not above a well-crafted double-entendre, and as an album name “ Kind of Blue ” certainly offers more than one meaning. The music is both melancholy and sort of “blue”, and is loosely structured in many cases on the form of the blues (particularaly All Blues and Freddie Freeloader) …",
+    "… just want my agent to seal the deal first! _________________________________ Miles Davis products at Amazon.com _______________________________ * If you enjoyed this interview, you may want to read our interview with Ashley Kahn on John Coltrane’s A Love Supreme . Share this: Tags: african american history, ashley kahn, jazz history, kind of blue, miles davis Author Joe MaitaPosted on April 29, 2002April 2, 2022Categories InterviewsTags african american history, ashley kahn, jazz history, kind of …"
+   ],
+   "who": "Ashley Kahn (interviewed by Joe Maita)",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-jerryjazz"
+  },
+  "C15": {
+   "id": "C15",
+   "kind": "claim",
+   "ref": "claim:45f4441db621",
+   "says": "John Coltrane called his third-related chords a passing phase; through Miles Davis and Kind of Blue, modal pieces came to predominate in his music.",
+   "words": "Through the influence of Davis and the Kind of Blue album, in his own groups, and in his composing, modal pieces would predominate.",
+   "relation": "from",
+   "voices": 8,
+   "who": "Lewis Porter",
+   "stance": "formal",
+   "source": "encyclopedia-nd-coltrane"
+  },
+  "C16": {
+   "id": "C16",
+   "kind": "claim",
+   "ref": "claim:eef9781a3e37",
+   "says": "John Coltrane's dense sheets of sound were diametrically opposed to Miles Davis's use of space.",
+   "words": "Coltrane developed a direction diametrically opposed to Miles's approach—the high-density playing known as \"sheets of sound.\"",
+   "relation": "against",
+   "voices": 8,
+   "who": "Tosh",
+   "year": 2026,
+   "stance": "unset",
+   "source": "note-nd-giantsteps"
+  },
+  "C17": {
+   "id": "C17",
+   "kind": "claim",
+   "ref": "claim:5bde44b777ff",
+   "says": "In So What, Miles Davis plays 3.4 notes per measure on average, and John Coltrane 5.8.",
+   "words": "he plays only 3.4 notes per measure on the average (in contrast, Coltrane plays 5.8 notes per measure in his solo in the same recording)",
+   "relation": "against",
+   "voices": 3,
+   "who": "Thomas Owens",
+   "year": 1995,
+   "stance": "formal",
+   "source": "owens-1995-bebop"
+  },
+  "C18": {
+   "id": "C18",
+   "kind": "claim",
+   "ref": "claim:a5ac36706a84",
+   "says": "While Coltrane was piling up chords in “Giant Steps”, Miles Davis was becoming interested in doing away with chord progressions.",
+   "words": "At the same time that Coltrane was developing his “Giant Steps” chordal concepts, Miles Davis was becoming interested in doing away with chord progressions.",
+   "relation": "against",
+   "voices": 3,
+   "who": "Lewis Porter",
+   "year": 1998,
+   "stance": "formal",
+   "source": "porter-1998-coltrane"
+  },
+  "T1": {
+   "id": "T1",
+   "kind": "tracks",
+   "ref": "factor:661",
+   "says": "“Part 1: Acknowledgement” has even or nearly even eighth notes; “Freddie Freeloader” has a hard swing (1.08 and 2.95 as the swing ratio)",
+   "track": "kind-of-blue/freddie-freeloader",
+   "other": "a-love-supreme/part-1-acknowledgement",
+   "titles": [
+    "Freddie Freeloader",
+    "Part 1: Acknowledgement"
+   ],
+   "list": "apart"
+  },
+  "T2": {
+   "id": "T2",
+   "kind": "tracks",
+   "ref": "factor:662",
+   "says": "“Part 1: Acknowledgement” has even or nearly even eighth notes; “So What” has a hard swing (1.08 and 2.90 as the swing ratio)",
+   "track": "kind-of-blue/so-what",
+   "other": "a-love-supreme/part-1-acknowledgement",
+   "titles": [
+    "So What",
+    "Part 1: Acknowledgement"
+   ],
+   "list": "apart"
+  },
+  "T3": {
+   "id": "T3",
+   "kind": "tracks",
+   "ref": "factor:732",
+   "says": "“Part 3: Pursuance” has a fast tempo; “Blue in Green” has a slow tempo (300 and 56 beats a minute); both have a bass that does not walk (0.25 and 0.32 of the track with a walking bass); both have many piano notes per beat; “Part 3: Pursuance” has a busy piano; “Blue in Green” has a sparse piano",
+   "track": "kind-of-blue/blue-in-green",
+   "other": "a-love-supreme/part-3-pursuance",
+   "titles": [
+    "Blue in Green",
+    "Part 3: Pursuance"
+   ],
+   "list": "apart"
+  },
+  "S7": {
+   "id": "S7",
+   "kind": "said",
+   "ref": "quote:giant-steps:deveaux-rejoinder",
+   "factor": 234,
+   "says": "Giant Steps may be seen as a rejoinder to the scalar concepts of Kind of Blue.",
+   "words": "it may be seen as a rejoinder to the scalar concepts of Kind of Blue",
+   "relation": "contrasts",
+   "pages": "p. 384",
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "S8": {
+   "id": "S8",
+   "kind": "said",
+   "ref": "source:nicholson-2021-giantsteps",
+   "factor": 234,
+   "says": "Kind of Blue, not Giant Steps, suggested the path Coltrane would follow.",
+   "words": "the path Coltrane would follow was suggested not by Giant Steps at all, but by Kind of Blue",
+   "relation": "contrasts",
+   "who": "Stuart Nicholson",
+   "year": 2021,
+   "stance": "press",
+   "source": "nicholson-2021-giantsteps"
+  },
+  "S9": {
+   "id": "S9",
+   "kind": "said",
+   "ref": "source:blumenthal-2000-oxford",
+   "factor": 234,
+   "says": "Kind of Blue and Giant Steps represent two very different approaches.",
+   "words": "representing two very different approaches: Davis’s Kind of Blue (Columbia) and his own Giant Steps.",
+   "relation": "contrasts",
+   "pages": "pp. 451–452",
+   "who": "Bob Blumenthal",
+   "year": 2000,
+   "stance": "reference",
+   "source": "blumenthal-2000-oxford"
+  },
+  "S10": {
+   "id": "S10",
+   "kind": "said",
+   "ref": "source:shipton-2010-smithsonian",
+   "factor": 234,
+   "says": "The modal tunes on Kind of Blue are completely different from “Giant Steps.”",
+   "words": "completely different from “Giant Steps”—on Miles Davis’s landmark album Kind of Blue",
+   "relation": "contrasts",
+   "pages": "pp. 129–130",
+   "who": "Alyn Shipton",
+   "year": 2010,
+   "stance": "unset",
+   "source": "shipton-2010-smithsonian"
+  },
+  "S11": {
+   "id": "S11",
+   "kind": "said",
+   "ref": "source:davis-1989-miles",
+   "factor": 233,
+   "says": "Coltrane recorded Giant Steps about two weeks after the Kind of Blue last session, using unheard sketches as on Kind of Blue.",
+   "words": "he did the same thing that I did with the music I recorded on Kind of Blue",
+   "relation": "likens",
+   "pages": "p. 131",
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "S12": {
+   "id": "S12",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-flamenco",
+   "factor": 233,
+   "says": "Giant Steps and Kind of Blue are both recommended as introductory jazz albums for similar reasons: melodic, relaxed music makes improvisation easy to follow.",
+   "words": "Coltrane's Giant Steps (1960), Kind of Blue has often been recommended by music writers as an introductory jazz album, for similar reasons",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-flamenco"
+  },
+  "S13": {
+   "id": "S13",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-kindofblue",
+   "factor": 233,
+   "says": "Giant Steps and Kind of Blue are both recommended as introductory jazz albums for similar reasons: melodic, relaxed music makes improvisation easy to follow.",
+   "words": "Coltrane's Giant Steps (1960), Kind of Blue has often been recommended by music writers as an introductory jazz album, for similar reasons",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-kindofblue"
+  },
+  "S14": {
+   "id": "S14",
+   "kind": "said",
+   "ref": "source:hraudio-nd-ahum",
+   "factor": 233,
+   "says": "Kind of Blue and Giant Steps are grouped as quintessential records from 1959-1960, jazz's watershed graduating class.",
+   "words": "along with Miles Davis' Kind of Blue, Dave Brubeck's Time Out, and John Coltrane's Giant Steps – forms the Mount Rushmore of quintessential records from 1959-1960",
+   "relation": "groups",
+   "who": "Mark Werlin",
+   "year": 2019,
+   "stance": "press",
+   "source": "hraudio-nd-ahum"
+  },
+  "F3": {
+   "id": "F3",
+   "kind": "factor",
+   "ref": "factor:231",
+   "says": "recorded 2 months apart (1959)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.9425
+  },
+  "F4": {
+   "id": "F4",
+   "kind": "factor",
+   "ref": "factor:228",
+   "says": "John Coltrane leads Giant Steps and plays tenor saxophone on Kind of Blue",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.8367
+  },
+  "F5": {
+   "id": "F5",
+   "kind": "factor",
+   "ref": "factor:229",
+   "says": "Paul Chambers plays on both (double bass)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "F6": {
+   "id": "F6",
+   "kind": "factor",
+   "ref": "factor:227",
+   "says": "Jimmy Cobb plays on both (drums), as a guest on Giant Steps",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.4243
+  },
+  "F7": {
+   "id": "F7",
+   "kind": "factor",
+   "ref": "factor:230",
+   "says": "Wynton Kelly plays on both (piano), as a guest on Giant Steps and Kind of Blue",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.3
+  },
+  "N3": {
+   "id": "N3",
+   "kind": "chapter",
+   "ref": "source:bair-2003-cyclic",
+   "says": "Jeff Bair, Cyclic Patterns in John Coltrane's Melodic Vocabulary as Influenced by Nicolas Slonimsky's Thesaurus (2003): the chapter “THELONIOUS MONK, MILES DAVIS AND ORNETTE COLEMAN: CONVERGING INFLUENCES” names Kind of Blue 3 times and Giant Steps 16 times",
+   "words": [
+    "… playing against. It's always a challenge if you're up in the air, because you're tired of the suspended diminished chord after everything...59 The Miles Davis group’s next recording using the modal technique, the 1959 recording Kind of Blue , so popularized this style that it virtually changed the sound of jazz. Jazz musicians everywhere began employing the modal style.60 One month before John Coltrane recorded Kind of Blue with the Miles Davis group, …",
+    "… 1958.58 This relatively sparse compositional technique (\"Milestones\" consisted of only two modes) was in stark contrast to John Coltrane's practice of dense chord construction (such as the major thirds cycles included in the compositions \" Giant Steps \" and \"Countdown\"). Bringing John Coltrane back to his group right at this time was pivotal. The convergence of these forces, dense chord substitution and the modal compositional structure, brought about a change in style …"
+   ],
+   "chapter": 3,
+   "who": "Jeff Bair",
+   "year": 2003,
+   "stance": "unset",
+   "source": "bair-2003-cyclic"
+  },
+  "N4": {
+   "id": "N4",
+   "kind": "chapter",
+   "ref": "source:jarrett-2024-giantsteps",
+   "says": "Jarrett House North (blog), John Coltrane, Giant Steps (2024): one stretch of the text names Kind of Blue 3 times and Giant Steps 9 times",
+   "words": [
+    "… 1960, and it came just weeks after the release of today’s album, Trane’s first for Atlantic Records. But the sessions for Giant Steps started years earlier — just a month after the last session for Kind of Blue . The recordings here demonstrate a jazz composer and performer just beginning to stretch out and realize that his span was far greater than previously demonstrated. In 1959, Trane signed a contract as a leader …",
+    "… Skip to content Jarrett House North Still going after all these years. Menu About Album of the Week Reviews Exfiltration Radio Mixes John Coltrane, Giant Steps Album of the Week, January 6, 2024 When we last saw John Coltrane, the tenor saxophonist was taking extended solos and testing his freedom from the bandstand while ostensibly on a tour of Europe with …"
+   ],
+   "who": "Jarrett House North (blog)",
+   "year": 2024,
+   "stance": "unset",
+   "source": "jarrett-2024-giantsteps"
+  },
+  "T4": {
+   "id": "T4",
+   "kind": "tracks",
+   "ref": "factor:1437",
+   "says": "“Giant Steps” has a bass with no home note; “Flamenco Sketches” has a bass that holds one note; “Giant Steps” has a fast tempo; “Flamenco Sketches” has a slow tempo (289 and 59 beats a minute); “Giant Steps” has a bass that moves on every beat; “Flamenco Sketches” has a bass that stays on its notes; “Giant Steps” has a busy piano; “Flamenco Sketches” has a sparse piano",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "giant-steps/giant-steps",
+   "titles": [
+    "Flamenco Sketches",
+    "Giant Steps"
+   ],
+   "list": "apart"
+  },
+  "T5": {
+   "id": "T5",
+   "kind": "tracks",
+   "ref": "factor:1431",
+   "says": "“Giant Steps” has a fast tempo; “Blue in Green” has a slow tempo (289 and 56 beats a minute); “Giant Steps” has a bass that moves on every beat; “Blue in Green” has a bass that stays on its notes; “Giant Steps” has a busy piano; “Blue in Green” has a sparse piano",
+   "track": "kind-of-blue/blue-in-green",
+   "other": "giant-steps/giant-steps",
+   "titles": [
+    "Blue in Green",
+    "Giant Steps"
+   ],
+   "list": "apart"
+  },
+  "T6": {
+   "id": "T6",
+   "kind": "tracks",
+   "ref": "factor:1562",
+   "says": "“Spiral” has a bass that holds one note; “Freddie Freeloader” has a bass with no home note; “Spiral” has a bass that stays on its notes; “Freddie Freeloader” has a bass that moves on every beat",
+   "track": "kind-of-blue/freddie-freeloader",
+   "other": "giant-steps/spiral",
+   "titles": [
+    "Freddie Freeloader",
+    "Spiral"
+   ],
+   "list": "apart"
+  },
+  "S15": {
+   "id": "S15",
+   "kind": "said",
+   "ref": "source:anderson-1996-favoritethings",
+   "factor": 414,
+   "says": "The passage says that Kind of Blue's modal explorations influenced Coltrane's style when he recorded My Favorite Things.",
+   "words": "“My Favorite Things” was made, the influence of Miles Davis’ modal explorations (of which Coltrane was a part, chiefly on the Kind of Blue album)",
+   "relation": "likens",
+   "who": "Scott Anderson",
+   "year": 1996,
+   "stance": "unset",
+   "source": "anderson-1996-favoritethings"
+  },
+  "S16": {
+   "id": "S16",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-flamenco",
+   "factor": 414,
+   "says": "Improvisatory rock musicians of the 1960s looked to Kind of Blue and My Favorite Things, among other records, for inspiration.",
+   "words": "referred to Kind of Blue for inspiration, along with other Davis albums, as well as Coltrane's modal records My Favorite Things",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-flamenco"
+  },
+  "S17": {
+   "id": "S17",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-kindofblue",
+   "factor": 414,
+   "says": "Improvisatory rock musicians of the 1960s looked to Kind of Blue and My Favorite Things, among other records, for inspiration.",
+   "words": "referred to Kind of Blue for inspiration, along with other Davis albums, as well as Coltrane's modal records My Favorite Things",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-kindofblue"
+  },
+  "S18": {
+   "id": "S18",
+   "kind": "said",
+   "ref": "source:babin-2021-twobasses",
+   "factor": 414,
+   "says": "My Favorite Things contains late 1960 recording sessions, while Kind of Blue had recently been released during the same period.",
+   "relation": "names",
+   "pages": "pp. 41–43",
+   "who": "Thomas Andrew Babin",
+   "year": 2021,
+   "stance": "formal",
+   "source": "babin-2021-twobasses"
+  },
+  "F8": {
+   "id": "F8",
+   "kind": "factor",
+   "ref": "factor:413",
+   "says": "recorded 20 months apart (1959–1960)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.4533
+  },
+  "F9": {
+   "id": "F9",
+   "kind": "factor",
+   "ref": "factor:412",
+   "says": "John Coltrane leads My Favorite Things and plays tenor saxophone on Kind of Blue",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.8367
+  },
+  "N5": {
+   "id": "N5",
+   "kind": "chapter",
+   "ref": "source:anderson-1996-favoritethings",
+   "says": "Scott Anderson, John Coltrane, Avant Garde Jazz & the Evolution of \"My Favorite Things\" (1996): one stretch of the text names Kind of Blue 2 times and My Favorite Things 10 times",
+   "words": [
+    "… this setting is similar to that of his landmark recording of 28 June 1965, “Ascension” (now available on the CD set The Major Works of John Coltrane) and even reflective of Miles Davis’ concepts on Kind of Blue : Each soloist has a chance to play for as long as he or she likes — there is no strict form to limit the length of the solos. table 4 Date and Location: 22 …",
+    "… palette he applies to his solos is far broader, utilizing greater flexibility in chord substitutions. iv. 22 july 1966, sankei hall, tokyo, japan This recording is radically different from the earlier Coltrane recordings of “ My Favorite Things ” discussed herein. By this time Coltrane’s personnel had fully shifted: McCoy Tyner was replaced by Coltrane’s wife Alice, Elvin Jones was replaced by Rashied Ali, and Pharoah Sanders was added as a second saxophonist. …"
+   ],
+   "who": "Scott Anderson",
+   "year": 1996,
+   "stance": "unset",
+   "source": "anderson-1996-favoritethings"
+  },
+  "N6": {
+   "id": "N6",
+   "kind": "chapter",
+   "ref": "source:owens-1995-bebop",
+   "says": "Thomas Owens, Bebop: The Music and Its Players (1995): the chapter “Ensembles” names Kind of Blue 3 times and My Favorite Things 3 times",
+   "words": [
+    "… into place spontaneously. Some of his classic recordings stem from his group's first moments with the pieces, moments when written music was notably absent or incomplete. Bill Evans, in his liner notes for the album Kind of Blue (see below), under- scored this point: Miles conceived these settings only hours before the recording dates and arrived with sketches which indicated to the group what was to be played. Therefore, you will hear something …",
+    "… Coltrane's gentle tribute to this first wife; Afro-Blue, a triple- meter Latin jazz standard by Mongo Santamaria; and the popular song standards Ev'ry Time We Say Goodbye, I Want to Talk about You, Inchworm, and My Favorite Things . His favorite pieces on this short list appear to have been Impressions and My Favorite Things; David Wild's Coltrane discography lists over two dozen concert and television perfor- mances of each. Both pieces are …"
+   ],
+   "chapter": 10,
+   "who": "Thomas Owens",
+   "year": 1995,
+   "stance": "formal",
+   "source": "owens-1995-bebop"
+  },
+  "T7": {
+   "id": "T7",
+   "kind": "tracks",
+   "ref": "factor:2356",
+   "says": "both have a bass that holds one note; both have long pedal points (0.34 and 0.92 of the track on a pedal point); both have a bass that stays on its notes; both have a bass that does not walk (0.36 and 0.01 of the track with a walking bass)",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "my-favorite-things/my-favorite-things",
+   "titles": [
+    "Flamenco Sketches",
+    "My Favorite Things"
+   ],
+   "list": "alike"
+  },
+  "T8": {
+   "id": "T8",
+   "kind": "tracks",
+   "ref": "factor:2246",
+   "says": "both have many drum strokes per beat; both have a bass that holds one note",
+   "track": "kind-of-blue/all-blues",
+   "other": "my-favorite-things/my-favorite-things",
+   "titles": [
+    "All Blues",
+    "My Favorite Things"
+   ],
+   "list": "alike"
+  },
+  "T9": {
+   "id": "T9",
+   "kind": "tracks",
+   "ref": "factor:2354",
+   "says": "both have long pedal points (0.34 and 0.29 of the track on a pedal point); both have a bass that stays on its notes; both have a bass that holds one note; both have a bass that does not walk (0.36 and 0.24 of the track with a walking bass)",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "my-favorite-things/everytime-we-say-goodbye",
+   "titles": [
+    "Flamenco Sketches",
+    "Everytime We Say Goodbye"
+   ],
+   "list": "alike"
+  },
+  "S19": {
+   "id": "S19",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-flamenco",
+   "factor": 425,
+   "says": "Kind of Blue and The Shape of Jazz to Come both offered alternatives to the rigid rules of bebop.",
+   "words": "Though Davis and Coleman both offered alternatives to the rigid rules of bebop",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-flamenco"
+  },
+  "S20": {
+   "id": "S20",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-kindofblue",
+   "factor": 425,
+   "says": "Kind of Blue and The Shape of Jazz to Come both offered alternatives to the rigid rules of bebop.",
+   "words": "Though Davis and Coleman both offered alternatives to the rigid rules of bebop",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-kindofblue"
+  },
+  "S21": {
+   "id": "S21",
+   "kind": "said",
+   "ref": "source:levy-2022-colossus",
+   "factor": 425,
+   "says": "The Shape of Jazz to Come and Kind of Blue are among albums by Sonny’s friends that were recorded or nearly completed.",
+   "words": "his friends had recorded or nearly completed several albums",
+   "relation": "names",
+   "who": "Aidan Levy",
+   "year": 2022,
+   "stance": "unset",
+   "source": "levy-2022-colossus"
+  },
+  "S22": {
+   "id": "S22",
+   "kind": "said",
+   "ref": "source:gabbard-2016-mingus",
+   "factor": 425,
+   "says": "Kind of Blue and The Shape of Jazz to Come are both records from 1959.",
+   "words": "Columbia released Kind of Blue. It was also the year of John Coltrane’s Giant Steps and Ornette Coleman’s The Shape of Jazz to Come",
+   "relation": "names",
+   "who": "Krin Gabbard",
+   "year": 2016,
+   "stance": "unset",
+   "source": "gabbard-2016-mingus"
+  },
+  "S23": {
+   "id": "S23",
+   "kind": "said",
+   "ref": "source:note-nd-giantsteps",
+   "factor": 426,
+   "says": "Kind of Blue established modal jazz while The Shape of Jazz to Come began free jazz, showing jazz evolving in multiple directions.",
+   "words": "Miles Davis, 'Kind of Blue': The establishment of modal jazz Ornette Coleman, 'The Shape of Jazz to Come': The dawn of free jazz",
+   "relation": "contrasts",
+   "who": "Tosh",
+   "year": 2026,
+   "stance": "unset",
+   "source": "note-nd-giantsteps"
+  },
+  "F10": {
+   "id": "F10",
+   "kind": "factor",
+   "ref": "factor:427",
+   "says": "stored quotes describe both with the term irregular form",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.1674
+  },
+  "F11": {
+   "id": "F11",
+   "kind": "factor",
+   "ref": "factor:423",
+   "says": "recorded 3 months apart (1959)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.9261
+  },
+  "N7": {
+   "id": "N7",
+   "kind": "chapter",
+   "ref": "source:ratliff-2002-essential",
+   "says": "Ben Ratliff, The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings (2002): one stretch of the text names Kind of Blue 10 times and The Shape of Jazz to Come 3 times",
+   "words": [
+    "… rupted by Jamal’s control-freak tendency. But if you’re looking for an argument that pleasurable, mainstream art can assume radical status at the same time, Jamal is your guide. 132 Ahmad Jamal Trio 52. MILES DAVIS: Kind of Blue (COLUMBIA LEGACY 64935) Miles Davis, trumpet; Julian “Cannonball” Adderley, alto saxophone; John Coltrane, tenor saxophone; Bill Evans, Wynton Kelly, piano; Paul Chambers, bass; Jimmy Cobb, drums. Recorded 1959 “So you’re doing a book on …",
+    "… enter one by one into counterpoint, piling atop one another. Tempos seem to get faster, then slower. The bandleader shouts commands. These pieces work like instructional records, dissolving the mystery of music. ORNETTE COLEMAN: The Shape of Jazz to Come (ATLANTIC 8122 72398-2) Ornette Coleman, alto saxophone; Don Cherry, pocket trumpet; Charlie Haden, bass; Billy Higgins, drums. Recorded 1959-1960 The first twenty seconds of Focus on Sanity” tell you all you need to know, a …"
+   ],
+   "who": "Ben Ratliff",
+   "year": 2002,
+   "stance": "press",
+   "source": "ratliff-2002-essential"
+  },
+  "N8": {
+   "id": "N8",
+   "kind": "chapter",
+   "ref": "source:youllhearit-2026-shape",
+   "says": "You Will Hear It, Transcript: \"The Shape of Jazz to Come\" - Ornette Coleman (2026): one stretch of the text names Kind of Blue 4 times and The Shape of Jazz to Come 6 times",
+   "words": [
+    "… mean, we've said it now, I think this is the fifth album we've done- Wow ... from that year, so we did Time Out. We've done- Wow, we're really old souls, aren't we? We've done Kind of Blue , which by the way, we're gonna be redoing Kind of Blue pretty soon, I think. Yep. It's time. It's time for a re-Kind of Blue. We've done Charles Mingus, Mingus Ah Um. Yeah. That …",
+    "… Home Episodes People Open Studio Players Club Subscribe Open main menu Close menu Home Episodes People Open Studio Players Club Subscribe S14 #7 Mar 09, 26 \" The Shape of Jazz to Come \" – Ornette Coleman 50 mins Show Notes Transcript Miles Davis thought he was crazy. Dizzy Gillespie said that he had no idea what this music was, but it wasn't jazz. And Max Roach once …"
+   ],
+   "who": "You Will Hear It",
+   "year": 2026,
+   "stance": "unset",
+   "source": "youllhearit-2026-shape"
+  },
+  "C19": {
+   "id": "C19",
+   "kind": "claim",
+   "ref": "claim:90ca34d9c5fa",
+   "says": "Miles Davis ended up lifting ideas from Ornette Coleman for his quintet of the mid-1960s, whose younger musicians admired Coleman.",
+   "words": "Even Miles Davis ended up lifting ideas from Coleman when he formed his great quintet of the mid-1960s with a group of younger musicians who admired Coleman.",
+   "relation": "from",
+   "voices": 4,
+   "who": "Adam Shatz",
+   "year": 2015,
+   "stance": "press",
+   "source": "shatz-2015-diary"
+  },
+  "C20": {
+   "id": "C20",
+   "kind": "claim",
+   "ref": "claim:cff072bcc01b",
+   "says": "Ornette Coleman, like Miles Davis, kept his focus on melody, but unlike Davis he did not rest his music on scales.",
+   "words": "Ornette, like Miles, maintained focus on melody, but unlike Miles he did not rely on scales as the underpinning ofhis music.",
+   "relation": "against",
+   "voices": 3,
+   "who": "Ashley Kahn",
+   "year": 2000,
+   "stance": "press",
+   "source": "kahn-2000-kind"
+  },
+  "C21": {
+   "id": "C21",
+   "kind": "claim",
+   "ref": "claim:38a38c529f89",
+   "says": "Miles Davis said openly that he heard nothing very revolutionary in Ornette Coleman and Don Cherry, and younger players and critics called him oldfashioned.",
+   "words": "I liked Ornette and Don as people, and I thought Ornette was playing more than Don was. But I didn't see or hear anything in their playing that was all that revolutionary, and I said so.",
+   "relation": "against",
+   "voices": 2,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "C22": {
+   "id": "C22",
+   "kind": "claim",
+   "ref": "claim:c437770c372a",
+   "says": "Miles Davis disliked Ornette Coleman's trumpet and violin playing, which he took as an insult to trumpeters like himself and Dizzy Gillespie.",
+   "words": "Selfishness and no respect is why I didn't like Ornette Coleman trying to play the trumpet and violin like he did when he first came on the scene.",
+   "relation": "against",
+   "voices": 2,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "T10": {
+   "id": "T10",
+   "kind": "tracks",
+   "ref": "factor:2412",
+   "says": "“Freddie Freeloader” has a bass with no home note; “Lonely Woman” has a bass that holds one note; “Freddie Freeloader” has a hard swing; “Lonely Woman” has even or nearly even eighth notes (2.95 and 1.08 as the swing ratio); “Freddie Freeloader” has a bass that moves on every beat; “Lonely Woman” has a bass that stays on its notes",
+   "track": "kind-of-blue/freddie-freeloader",
+   "other": "shape-of-jazz-to-come/lonely-woman",
+   "titles": [
+    "Freddie Freeloader",
+    "Lonely Woman"
+   ],
+   "list": "apart"
+  },
+  "T11": {
+   "id": "T11",
+   "kind": "tracks",
+   "ref": "factor:2295",
+   "says": "“Blue in Green” has a slow tempo; “Eventually” has a fast tempo (56 and 358 beats a minute); both have a bass that stays on its notes",
+   "track": "kind-of-blue/blue-in-green",
+   "other": "shape-of-jazz-to-come/eventually",
+   "titles": [
+    "Blue in Green",
+    "Eventually"
+   ],
+   "list": "apart"
+  },
+  "T12": {
+   "id": "T12",
+   "kind": "tracks",
+   "ref": "factor:2381",
+   "says": "“Flamenco Sketches” has a slow tempo; “Eventually” has a fast tempo (59 and 358 beats a minute); both have a bass that stays on its notes",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "shape-of-jazz-to-come/eventually",
+   "titles": [
+    "Flamenco Sketches",
+    "Eventually"
+   ],
+   "list": "apart"
+  },
+  "S24": {
+   "id": "S24",
+   "kind": "said",
+   "ref": "source:kahn-2002-lovesupreme",
+   "factor": 410,
+   "says": "Kind of Blue and Mingus Ah Um are grouped as timeless, influential recordings, singular statements combining compositional richness and improvised energy.",
+   "words": "Miles Davis’s Kind of Blue being joined by other singular statements combining compositional richness and improvised energy— Charles Mingus’s Mingus Ah Um",
+   "relation": "groups",
+   "pages": "pp. 63–65",
+   "who": "Ashley Kahn",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-lovesupreme"
+  },
+  "S25": {
+   "id": "S25",
+   "kind": "said",
+   "ref": "source:hraudio-nd-ahum",
+   "factor": 410,
+   "says": "Mingus Ah Um and Kind of Blue are grouped as quintessential 1959-1960 jazz records, a watershed graduating class.",
+   "words": "along with Miles Davis' Kind of Blue, Dave Brubeck's Time Out, and John Coltrane's Giant Steps – forms the Mount Rushmore of quintessential records from 1959-1960",
+   "relation": "groups",
+   "who": "Mark Werlin",
+   "year": 2019,
+   "stance": "press",
+   "source": "hraudio-nd-ahum"
+  },
+  "S26": {
+   "id": "S26",
+   "kind": "said",
+   "ref": "source:gioia-2011-history",
+   "factor": 410,
+   "says": "Kind of Blue and Mingus Ah Um are among the classic recordings and momentous jazz milestones of 1959, reissued for their fiftieth anniversary in 2009.",
+   "words": "classic recordings such as Kind of Blue, Time Out, and Mingus Ah Um",
+   "relation": "names",
+   "pages": "pp. 364–365",
+   "who": "Ted Gioia",
+   "year": 2011,
+   "stance": "reference",
+   "source": "gioia-2011-history"
+  },
+  "S27": {
+   "id": "S27",
+   "kind": "said",
+   "ref": "source:levy-2022-colossus",
+   "factor": 410,
+   "says": "Kind of Blue and Mingus Ah Um were among several albums recorded or nearly completed by Sonny’s friends after he went to the West Coast.",
+   "words": "Miles Davis’s Kind of Blue, and Charles Mingus’s Mingus Ah Um.",
+   "relation": "names",
+   "who": "Aidan Levy",
+   "year": 2022,
+   "stance": "unset",
+   "source": "levy-2022-colossus"
+  },
+  "F12": {
+   "id": "F12",
+   "kind": "factor",
+   "ref": "factor:411",
+   "says": "stored quotes describe both with the term double-time feel",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.1674
+  },
+  "F13": {
+   "id": "F13",
+   "kind": "factor",
+   "ref": "factor:408",
+   "says": "recorded 2 months apart (1959)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.9416
+  },
+  "N9": {
+   "id": "N9",
+   "kind": "chapter",
+   "ref": "source:hraudio-nd-ahum",
+   "says": "Mark Werlin, Charles Mingus: Mingus Ah Um (2019): one stretch of the text names Kind of Blue 8 times and Mingus Ah Um 15 times",
+   "words": [
+    "… Login | New User Edit User Logout About Recent reviews Copland: Symphony No. 3, Walker: Sinfonia No. 5 - Pappano The Breton Rhapsodies - Wayne Marshall In Motion - Andreas Mader & Friends Miles Davis: Kind of Blue Recent comments Miles Davis: Kind of Blue | Mark Werlin - October 12, 2026 The discussion thread about the Hemiolia SACD here: Miles Davis: Kind of Blue supersedes my comment, above. Miles Davis: Kind of …",
+    "… October 2, 2026 Thank you Mark for you interesting review. I agree with you that album is almost similar with SME SICP-10083. But there are some minor differences: Hemiolia has an aprox. ... Charles Mingus: Mingus Ah Um Mobile Fidelity UDSACD2208 Stereo Hybrid Jazz Charles Mingus Blues- and Gospel-Rooted Jazz Brilliance Sparks with Diversity, Personality, and Individualism: Mastered from the Original Master Tapes and Strictly Limited to 3,000 Numbered Copies \"Better Git It …"
+   ],
+   "who": "Mark Werlin",
+   "year": 2019,
+   "stance": "press",
+   "source": "hraudio-nd-ahum"
+  },
+  "N10": {
+   "id": "N10",
+   "kind": "chapter",
+   "ref": "source:mueller-2024-ahum",
+   "says": "Darren Mueller, At the Vanguard of Vinyl: A Cultural History of the Long-Playing Record in Jazz, ch. 6 \"Mingus Ah Um: The Avant-Garde Record Making of Charles Mingus\" (2024): the chapter “CONCLUSION Jazz as a Culture of Circulation” names Kind of Blue 4 times and Mingus Ah Um 3 times",
+   "words": [
+    "… for jazz listeners and a year most remembered through records. Paul Bernays’s 2009 BBC documentary, 1959: The Year That Changed Jazz, epitomizes this view. The documentary concentrates on four LPs issued that year: Miles Davis’s Kind of Blue , Dave Brubeck’s Time Out, Ornette Coleman’s The Shape of Jazz to Come, and Charles Mingus’s Mingus Ah Um.? Others add John Coltrane’s Giant Steps and the first release of Spirituals to Swing, a live …",
+    "… That Changed Jazz, epitomizes this view. The documentary concentrates on four LPs issued that year: Miles Davis’s Kind of Blue, Dave Brubeck’s Time Out, Ornette Coleman’s The Shape of Jazz to Come, and Charles Mingus’s Mingus Ah Um .? Others add John Coltrane’s Giant Steps and the first release of Spirituals to Swing, a live recording from the mo- mentous Carnegie Hall concerts in the late 1930s.* From this point of view, 1959 …"
+   ],
+   "chapter": 9,
+   "who": "Darren Mueller",
+   "year": 2024,
+   "stance": "unset",
+   "source": "mueller-2024-ahum"
+  },
+  "C23": {
+   "id": "C23",
+   "kind": "claim",
+   "ref": "claim:483bf0a96c4a",
+   "says": "In modal jazz Miles Davis sought airy suspension and John Coltrane elaborate harmony; Charles Mingus made the mode volatile and driven to climax.",
+   "words": "While Davis emphasized the airy suspension of the mode and Coltrane used the modal impulse to build elaborate harmonic structures over a stripped-down rhythm section, The Black Saint emphasized the instability of the improvising in practice.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "C24": {
+   "id": "C24",
+   "kind": "claim",
+   "ref": "claim:a9650b5f10ab",
+   "says": "Miles Davis could teach his music orally because it was common repertoire; Charles Mingus did so to make the irregularities of his pieces second nature.",
+   "words": "Davis might teach his music orally because “My Funny Valentine” was part of the commonplace book of the jazz world; Mingus taught his music orally because he wanted his musicians to absorb it",
+   "relation": "against",
+   "voices": 1,
+   "who": "Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "C25": {
+   "id": "C25",
+   "kind": "claim",
+   "ref": "claim:aa9d0481c615",
+   "says": "On Kind of Blue Miles Davis used modal and group improvisation ideas that he had once gibed at Mingus about.",
+   "words": "With Bill Evans and John Coltrane in his band, Davis utilized the modal and group improvisation ideas he'd once gibed at Mingus about.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Gene Santoro",
+   "year": 2000,
+   "stance": "unset",
+   "source": "santoro-2000-myself"
+  },
+  "C26": {
+   "id": "C26",
+   "kind": "claim",
+   "ref": "claim:f8b9e577aec4",
+   "says": "Miles Davis, in 1955, compared pieces that Charles Mingus wrote for small groups to “tired modern paintings”.",
+   "words": "He compared some of the compositions Mingus and T eo Macero were writing for small groups to “tired modern paintings.”",
+   "relation": "against",
+   "voices": 1,
+   "who": "Miles Davis, in Eric Porter",
+   "year": 2002,
+   "stance": "historiography",
+   "source": "porter-2002-whatisthis"
+  },
+  "T13": {
+   "id": "T13",
+   "kind": "tracks",
+   "ref": "factor:2272",
+   "says": "both have a slow tempo (56 and 54 beats a minute); both have a bass that stays on its notes; both have a sparse piano",
+   "track": "kind-of-blue/blue-in-green",
+   "other": "mingus-ah-um/goodbye-pork-pie-hat",
+   "titles": [
+    "Blue in Green",
+    "Goodbye Pork Pie Hat"
+   ],
+   "list": "alike"
+  },
+  "T14": {
+   "id": "T14",
+   "kind": "tracks",
+   "ref": "factor:2335",
+   "says": "both have a slow tempo (59 and 54 beats a minute); both have a bass that stays on its notes; both have a sparse piano; “Flamenco Sketches” has a bass that holds one note; “Goodbye Pork Pie Hat” has a bass with no home note",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "mingus-ah-um/goodbye-pork-pie-hat",
+   "titles": [
+    "Flamenco Sketches",
+    "Goodbye Pork Pie Hat"
+   ],
+   "list": "alike"
+  },
+  "T15": {
+   "id": "T15",
+   "kind": "tracks",
+   "ref": "factor:2279",
+   "says": "both have a slow tempo (56 and 61 beats a minute); both have many piano notes per beat; both have a bass that stays on its notes",
+   "track": "kind-of-blue/blue-in-green",
+   "other": "mingus-ah-um/self-portrait-in-three-colors",
+   "titles": [
+    "Blue in Green",
+    "Self-Portrait in Three Colors"
+   ],
+   "list": "alike"
+  },
+  "S28": {
+   "id": "S28",
+   "kind": "said",
+   "ref": "source:grandchamps-nd-civilrights",
+   "factor": 399,
+   "says": "Kind of Blue, though not political, gave Coltrane a creative foundation for socially-oriented music such as “Alabama” on Live at Birdland.",
+   "words": "provide the creative foundation that Coltrane would later use for more socially-oriented music, such as his composition “Alabama,”",
+   "relation": "likens",
+   "pages": "pp. 12–13",
+   "who": "J. F. Grandchamps",
+   "stance": "unset",
+   "source": "grandchamps-nd-civilrights"
+  },
+  "F14": {
+   "id": "F14",
+   "kind": "factor",
+   "ref": "factor:400",
+   "says": "stored quotes describe both with the term tag",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.1674
+  },
+  "F15": {
+   "id": "F15",
+   "kind": "factor",
+   "ref": "factor:398",
+   "says": "John Coltrane leads Live at Birdland (or Crescent) and plays tenor saxophone on Kind of Blue",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.8367
+  },
+  "N11": {
+   "id": "N11",
+   "kind": "chapter",
+   "ref": "source:saul-2003-freedom",
+   "says": "Scott Saul, Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties (2003): the chapter “The Serious Side of Hard Bop: John Coltrane’s Early Dramas of Deliverance” names Kind of Blue 4 times and Live at Birdland (or Crescent) 2 times",
+   "words": [
+    "… its gen- eration, bringing the term “modal jazz” firmly into the critical lexicon. Just as Coltrane was emerging as a recording session leader with hisGiant Steps, the Davis outfit was hitting a new stride with Kind of Blue , a blowing ses- sion that reduced traces of sonic clutter in pursuit of streamlined intro - spection and open-ended interplay. Much could be said (and has been) about the innovations of Kind of Blue, …",
+    "… challenge that will not go away. Inescapable and pressing, the world of “Africa” is a spur to self-creation: sixteen minutes of dire promise. Coltrane and the New Jazz Criticism In his liner notes for Coltrane’s Live at Birdland (1963), which led off with a commanding treatment of “Afro Blue,” Amiri Baraka breathlessly praised the beauty of Coltrane’s playing, its ability to annihilate the world as it was. He came to Coltrane, crumpled and …"
+   ],
+   "chapter": 9,
+   "who": "Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "T16": {
+   "id": "T16",
+   "kind": "tracks",
+   "ref": "factor:2395",
+   "says": "“Freddie Freeloader” has a bass with no home note; “Your Lady” has a bass that holds one note; “Freddie Freeloader” has a bass that moves on every beat; “Your Lady” has a bass that stays on its notes",
+   "track": "kind-of-blue/freddie-freeloader",
+   "other": "live-at-birdland/your-lady",
+   "titles": [
+    "Freddie Freeloader",
+    "Your Lady"
+   ],
+   "list": "apart"
+  },
+  "T17": {
+   "id": "T17",
+   "kind": "tracks",
+   "ref": "factor:2311",
+   "says": "both have a bass that holds one note; both have long pedal points (0.34 and 0.75 of the track on a pedal point); both have a bass that stays on its notes; both have a bass that does not walk (0.36 and 0.01 of the track with a walking bass); “Flamenco Sketches” has many piano notes per beat; “Your Lady” has few piano notes per beat",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "live-at-birdland/your-lady",
+   "titles": [
+    "Flamenco Sketches",
+    "Your Lady"
+   ],
+   "list": "alike"
+  },
+  "T18": {
+   "id": "T18",
+   "kind": "tracks",
+   "ref": "factor:2231",
+   "says": "both have many drum strokes per beat; both have a bass that holds one note",
+   "track": "kind-of-blue/all-blues",
+   "other": "live-at-birdland/your-lady",
+   "titles": [
+    "All Blues",
+    "Your Lady"
+   ],
+   "list": "alike"
+  },
+  "F16": {
+   "id": "F16",
+   "kind": "factor",
+   "ref": "factor:149",
+   "says": "stored quotes describe both with the terms double-time feel, irregular form and tag",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.4228
+  },
+  "F17": {
+   "id": "F17",
+   "kind": "factor",
+   "ref": "factor:148",
+   "says": "recorded 2.4 years apart (1956–1959)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.2024
+  },
+  "F18": {
+   "id": "F18",
+   "kind": "factor",
+   "ref": "factor:147",
+   "says": "Paul Chambers plays on both (double bass), as a guest on Brilliant Corners",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.4243
+  },
+  "C27": {
+   "id": "C27",
+   "kind": "claim",
+   "ref": "claim:19846b03a5aa",
+   "says": "Miles Davis held that Monk never knew how to play behind a horn player, and told him to lay out during his solos.",
+   "words": "“Monk never did know how to play behind a horn player. ... A trumpet player needs the rhythm section to be hot even if he is playing a ballad.",
+   "relation": "against",
+   "voices": 3,
+   "who": "Miles Davis, in Robin D. G. Kelley",
+   "year": 2009,
+   "stance": "unset",
+   "source": "kelley-2009-monk"
+  },
+  "C28": {
+   "id": "C28",
+   "kind": "claim",
+   "ref": "claim:eea612c54c0d",
+   "says": "Thelonious Monk's use of space had a big influence on the way Miles Davis played solos after he heard him.",
+   "words": "Monk's use of space had a big influence on the way I played solos after I heard him.",
+   "relation": "from",
+   "voices": 2,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "C29": {
+   "id": "C29",
+   "kind": "claim",
+   "ref": "claim:11af43e756a9",
+   "says": "Miles Davis said that Monk taught him more than anyone on the street; Monk showed, and explained very little.",
+   "words": "Monk taught me more than anyone on the street when I was down there. [He's] the one who really showed me everything.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Miles Davis, in Robin D. G. Kelley",
+   "year": 2009,
+   "stance": "unset",
+   "source": "kelley-2009-monk"
+  },
+  "C30": {
+   "id": "C30",
+   "kind": "claim",
+   "ref": "claim:3a615defcc08",
+   "says": "A. D. Amorosi sets the two leaders of Coltrane apart: Monk gave him algebraic patterns, Davis on Kind of Blue a harmony that hardly moves.",
+   "words": "While the pianist offered up algebraic patterns through which the saxophonist swirled and swerved, Kind of Blue was kind of cool, harmonically still, and minimalistic.",
+   "relation": "against",
+   "voices": 1,
+   "who": "A. D. Amorosi",
+   "year": 2021,
+   "stance": "musician",
+   "source": "waxpoetics-2021-giantsteps"
+  },
+  "T19": {
+   "id": "T19",
+   "kind": "tracks",
+   "ref": "factor:1213",
+   "says": "“Pannonica” has even or nearly even eighth notes; “All Blues” has a hard swing (1.34 and 2.63 as the swing ratio); both have many drum strokes per beat; “Pannonica” has a bass with no home note; “All Blues” has a bass that holds one note",
+   "track": "kind-of-blue/all-blues",
+   "other": "brilliant-corners/pannonica",
+   "titles": [
+    "All Blues",
+    "Pannonica"
+   ],
+   "list": "apart"
+  },
+  "T20": {
+   "id": "T20",
+   "kind": "tracks",
+   "ref": "factor:1219",
+   "says": "both have a slow tempo (63 and 59 beats a minute); “Pannonica” has a bass with no home note; “Flamenco Sketches” has a bass that holds one note; both have a sparse piano",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "brilliant-corners/pannonica",
+   "titles": [
+    "Flamenco Sketches",
+    "Pannonica"
+   ],
+   "list": "alike"
+  },
+  "T21": {
+   "id": "T21",
+   "kind": "tracks",
+   "ref": "factor:3064",
+   "says": "“Brilliant Corners” has a bass that stays on its notes; “Freddie Freeloader” has a bass that moves on every beat",
+   "track": "kind-of-blue/freddie-freeloader",
+   "other": "brilliant-corners/brilliant-corners",
+   "titles": [
+    "Freddie Freeloader",
+    "Brilliant Corners"
+   ],
+   "list": "apart"
+  },
+  "S29": {
+   "id": "S29",
+   "kind": "said",
+   "ref": "source:sites-2020-chicago",
+   "factor": 3160,
+   "says": "Kind of Blue is an example of modal innovations, while Jazz in Silhouette by contrast gestures in many different directions at once.",
+   "words": "Kind of Blue or the unusual time signatures of Dave African Space 177 Brubeck’s Time Out. Jazz in Silhouette, by contrast",
+   "relation": "contrasts",
+   "pages": "pp. 185–186",
+   "who": "William Sites",
+   "year": 2020,
+   "stance": "unset",
+   "source": "sites-2020-chicago"
+  },
+  "S30": {
+   "id": "S30",
+   "kind": "said",
+   "ref": "quote:jazz-in-silhouette:campbell-bracketed",
+   "factor": 3158,
+   "says": "The Jazz in Silhouette session was bracketed between John Coltrane's meeting with Sun Ra and the second session for Kind of Blue.",
+   "relation": "names",
+   "pages": "Sun56",
+   "who": "Robert L. Campbell (with Christopher Trent and Robert Pruter)",
+   "year": 2026,
+   "stance": "unset",
+   "source": "campbell-2026-chicago"
+  },
+  "S31": {
+   "id": "S31",
+   "kind": "said",
+   "ref": "source:campbell-2026-chicago",
+   "factor": 3159,
+   "says": "The Jazz in Silhouette session was bracketed between John Coltrane's meeting with Sun Ra and the second session for Kind of Blue.",
+   "relation": "names",
+   "who": "Robert L. Campbell (with Christopher Trent and Robert Pruter)",
+   "year": 2026,
+   "stance": "unset",
+   "source": "campbell-2026-chicago"
+  },
+  "F19": {
+   "id": "F19",
+   "kind": "factor",
+   "ref": "factor:3157",
+   "says": "recorded 4 days apart (1959)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.9963
+  },
+  "N12": {
+   "id": "N12",
+   "kind": "chapter",
+   "ref": "source:ratliff-2002-essential",
+   "says": "Ben Ratliff, The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings (2002): one stretch of the text names Kind of Blue 9 times and Jazz in Silhouette 3 times",
+   "words": [
+    "… little preparation. If you’re interested in the great unmasterpiece, workmanlike toss- offs of jazz—if you feel like you have to enter a soundproof chamber before you can properly deal with carefully considered concept records like Kind of Blue or A Love …",
+    "… refigured blues, its generous humor, and its playing-for-the-cheap-seats projection, became a perfect curriculum for developing players; it teaches them how to function in a big band. Count Basie 127 50. SUN RA AND HIS ARKESTRA: Jazz in Silhouette (EVIDENCE ECD 22012-2) “Le Sun Ra, ” piano, celeste; Pat Patrick, baritone saxophone and flute; Marshall Allen, James Spaulding, alto saxophone, flute; Hobart Dotson, trumpet; William Cochran, drums; John Gilmore, tenor saxophone; Ronnie Boykins, …"
+   ],
+   "who": "Ben Ratliff",
+   "year": 2002,
+   "stance": "press",
+   "source": "ratliff-2002-essential"
+  },
+  "T22": {
+   "id": "T22",
+   "kind": "tracks",
+   "ref": "factor:2124",
+   "says": "“Blues At Midnight” has a fast tempo; “Flamenco Sketches” has a slow tempo (316 and 59 beats a minute); “Blues At Midnight” has few piano notes per beat; “Flamenco Sketches” has many piano notes per beat; “Blues At Midnight” has a bass that moves on every beat; “Flamenco Sketches” has a bass that stays on its notes",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "jazz-in-silhouette/blues-at-midnight",
+   "titles": [
+    "Flamenco Sketches",
+    "Blues At Midnight"
+   ],
+   "list": "apart"
+  },
+  "T23": {
+   "id": "T23",
+   "kind": "tracks",
+   "ref": "factor:2090",
+   "says": "both have a bass that holds one note; both have long pedal points (0.17 and 0.34 of the track on a pedal point); both have a bass that stays on its notes; both have a bass that does not walk (0.47 and 0.36 of the track with a walking bass)",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "jazz-in-silhouette/ancient-aiethopia",
+   "titles": [
+    "Flamenco Sketches",
+    "Ancient Aiethopia"
+   ],
+   "list": "alike"
+  },
+  "T24": {
+   "id": "T24",
+   "kind": "tracks",
+   "ref": "factor:2087",
+   "says": "both have a bass that holds one note",
+   "track": "kind-of-blue/all-blues",
+   "other": "jazz-in-silhouette/ancient-aiethopia",
+   "titles": [
+    "All Blues",
+    "Ancient Aiethopia"
+   ],
+   "list": "alike"
+  },
+  "S32": {
+   "id": "S32",
+   "kind": "said",
+   "ref": "source:niwelinski-2014-outtolunch",
+   "factor": 405,
+   "says": "Kind of Blue is named as the record of its proud author; Live at the Village Vanguard is named as a Dolphy–Coltrane collaboration.",
+   "relation": "names",
+   "who": "Krzysztof Niweliński",
+   "year": 2014,
+   "stance": "press",
+   "source": "niwelinski-2014-outtolunch"
+  },
+  "S33": {
+   "id": "S33",
+   "kind": "said",
+   "ref": "source:kahn-2000-kind",
+   "factor": 405,
+   "relation": "names",
+   "pages": "pp. 172–174",
+   "who": "Ashley Kahn",
+   "year": 2000,
+   "stance": "press",
+   "source": "kahn-2000-kind"
+  },
+  "F20": {
+   "id": "F20",
+   "kind": "factor",
+   "ref": "factor:404",
+   "says": "recorded 2.7 years apart (1959–1961)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.1093
+  },
+  "F21": {
+   "id": "F21",
+   "kind": "factor",
+   "ref": "factor:403",
+   "says": "John Coltrane leads Live at the Village Vanguard and plays tenor saxophone on Kind of Blue",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.8367
+  },
+  "N13": {
+   "id": "N13",
+   "kind": "chapter",
+   "ref": "source:saul-2003-freedom",
+   "says": "Scott Saul, Freedom Is, Freedom Ain't: Jazz and the Making of the Sixties (2003): the chapter “The Serious Side of Hard Bop: John Coltrane’s Early Dramas of Deliverance” names Kind of Blue 4 times and Live at the Village Vanguard 2 times",
+   "words": [
+    "… its gen- eration, bringing the term “modal jazz” firmly into the critical lexicon. Just as Coltrane was emerging as a recording session leader with hisGiant Steps, the Davis outfit was hitting a new stride with Kind of Blue , a blowing ses- sion that reduced traces of sonic clutter in pursuit of streamlined intro - spection and open-ended interplay. Much could be said (and has been) about the innovations of Kind of Blue, …",
+    "… were signs of his “neurotic compulsion” and “contempt for an audience.” The anti-jazz column spun out this logic in a review of a recent Hollywood appearance by Coltrane’s own group, the same group whose album Live at the Village Vanguard later shocked …"
+   ],
+   "chapter": 9,
+   "who": "Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "N14": {
+   "id": "N14",
+   "kind": "chapter",
+   "ref": "source:giddins-1998-visions",
+   "says": "Gary Giddins, Visions of Jazz: The First Century (1998): the chapter “John Coltrane (Metamorphosis)” names Kind of Blue 2 times and Live at the Village Vanguard 3 times",
+   "words": [
+    "… had long stymied his career, and even now threat- ened to keep him running in place as a musicians’ musician. He was the same age as Davis, thirty-three, and still his sideman on the epochal Kind of Blue . Yet in the immediately preceding months, something happened: Coltrane underwent a religious conversion (described in the notes to his celebrational masterpiece, A Love Supreme), and he renounced drugs and alcohol. With surprising assurance, he …",
+    "… it never really closed during his few remaining years. When his latest foray hit the stores, Coltrane was already three orbits beyond it. The closely timed releases of his first Im- pulse LPs, Africa/Brass and Live at the Village Vanguard , put the issue on the turntable for all to hear, pitting those ardent in their devotion against those who were appalled, exasperated, shocked, and so forth, ad nau- seum. Several of his former allies …"
+   ],
+   "chapter": 53,
+   "who": "Gary Giddins",
+   "year": 1998,
+   "stance": "press",
+   "source": "giddins-1998-visions"
+  },
+  "N15": {
+   "id": "N15",
+   "kind": "chapter",
+   "ref": "source:giddins-2001-posthistory",
+   "says": "Gary Giddins, Signposts of Posthistory (2001): one stretch of the text names Kind of Blue 3 times and New Orbit 2 times",
+   "words": [
+    "… jazz album of the year 2000 photo: Don Hunstein photo: Don Hunstein So the year 2000 in jazz, which was supposed to be the year of Louis Armstrong, turned out to be the year of Kind of Blue . True, Pops has a year to go—he gets a double centennial, one for his presumed birth in 1900 and one for the actual one in 1901. And if Ken Burns’s Jazz achieves nothing else, …",
+    "… jazz since Fats Waller? Second runner-up: Bob Dorough, Too Much Coffee Man, a funny, offbeat hipster hoedown with Phil Woods, by the man who just might be the somebody I was missing. 5. Matthew Shipp’s New Orbit (Thirsty Ear): This is his second trumpet quartet record of the year, after the more conventional but worthy Pastoral Composure (Thirsty Ear), which tackled hard bop (“Visions”—good blindfold test material) and Ellington. It represents a …"
+   ],
+   "who": "Gary Giddins",
+   "year": 2001,
+   "stance": "press",
+   "source": "giddins-2001-posthistory"
+  },
+  "N16": {
+   "id": "N16",
+   "kind": "chapter",
+   "ref": "source:litweiler-1984-freedom",
+   "says": "John Litweiler, The Freedom Principle: Jazz After 1958 (1984): the chapter “John Coltrane: The Passion for Freedom” names Kind of Blue 2 times and Interstellar Space 3 times",
+   "words": [
+    "… to play these progressions in a more flexible manner now. Since this sextet was for all practical purposes playing modally anyway, Davis began to offer modal harmonic struc- tures, first in “Miles” (1958), then in Kind of Blue (1959). After the loneliness and reflection of the trumpet solo in “So What,” the stately, symmetrical lines that Coltrane plays John Coltrane: The Passion for Freedom + 89 turn the mood to near despair. In …",
+    "… improvise on flute and piccolo in a diminution of their tenor styles. Yet this last, unfinished stage of Coltrane’s music is no pe- riod of unrelieved disintegration; you can hear just the oppo- site in Interstellar Space (February 1967), one of his last recordings. Here is Coltrane …"
+   ],
+   "chapter": 4,
+   "who": "John Litweiler",
+   "year": 1984,
+   "stance": "press",
+   "source": "litweiler-1984-freedom"
+  },
+  "N17": {
+   "id": "N17",
+   "kind": "chapter",
+   "ref": "source:giddins-1998-visions",
+   "says": "Gary Giddins, Visions of Jazz: The First Century (1998): the chapter “John Coltrane (Metamorphosis)” names Kind of Blue 2 times and Interstellar Space 2 times",
+   "words": [
+    "… had long stymied his career, and even now threat- ened to keep him running in place as a musicians’ musician. He was the same age as Davis, thirty-three, and still his sideman on the epochal Kind of Blue . Yet in the immediately preceding months, something happened: Coltrane underwent a religious conversion (described in the notes to his celebrational masterpiece, A Love Supreme), and he renounced drugs and alcohol. With surprising assurance, he …",
+    "… wasn’t released until 1966) and the incomparable ‘“My Favorite Things.” Harbingers are everywhere. Coltrane’s duet with drummer Art Taylor on “Countdown” has new implications in light of his work with Rashied Ali on Expression and Interstellar Space recorded a few months before his 482 An Alternative Music death. “T’ll Wait and Pray,” an obscure (has anyone else recorded it?) thirty-two-bar ballad that tended to get lost on Coltrane Jazz, assumes more interest …"
+   ],
+   "chapter": 53,
+   "who": "Gary Giddins",
+   "year": 1998,
+   "stance": "press",
+   "source": "giddins-1998-visions"
+  },
+  "N18": {
+   "id": "N18",
+   "kind": "chapter",
+   "ref": "source:encyclopedia-nd-coltrane",
+   "says": "Lewis Porter, Coltrane, John (William Jr.) (n.d.): one stretch of the text names Kind of Blue 2 times and Meditations 2 times",
+   "words": [
+    "… of sound” (the term is sometimes inappropriately applied to his work from other years). However, by 1959, he was using the sheets of sound more sparingly. During the spring of 1959, he recorded on Davis’s Kind of Blue and his own Giant Steps, his first album as a leader for Atlantic. This time, all seven compositions were his own; the title piece represented the culmination of Coltrane’s developing interest in third- related chord …",
+    "… of recognizing one God. The titles of Coltrane’s last compositions suggest a mixture of religious influences—only “The Father and the Son and the Holy Ghost” is specifically Christian; others such as “Dear Lord” and “ Meditations ” are more general, while “Om” suggests Eastern beliefs. He is quoted on the back of Meditations saying, “I believe in all religions.” A Love Supreme was voted album of the year by both Down …"
+   ],
+   "who": "Lewis Porter",
+   "stance": "formal",
+   "source": "encyclopedia-nd-coltrane"
+  },
+  "N19": {
+   "id": "N19",
+   "kind": "chapter",
+   "ref": "source:giddins-1998-visions",
+   "says": "Gary Giddins, Visions of Jazz: The First Century (1998): the chapter “John Coltrane (Metamorphosis)” names Kind of Blue 2 times and Meditations 3 times",
+   "words": [
+    "… had long stymied his career, and even now threat- ened to keep him running in place as a musicians’ musician. He was the same age as Davis, thirty-three, and still his sideman on the epochal Kind of Blue . Yet in the immediately preceding months, something happened: Coltrane underwent a religious conversion (described in the notes to his celebrational masterpiece, A Love Supreme), and he renounced drugs and alcohol. With surprising assurance, he …",
+    "… latter, described by one Coltrane specialist as ‘a yearning altissimo melody,” will be recognized by most as the third phrase of “Happy Birthday”. For that matter, “Pop Goes the Weasel” plays a significant role in Meditations , the consumingly tough yet tremulous album that embodied changes sure to try the souls of the most faithful loyalists. Coltrane …"
+   ],
+   "chapter": 53,
+   "who": "Gary Giddins",
+   "year": 1998,
+   "stance": "press",
+   "source": "giddins-1998-visions"
+  },
+  "T25": {
+   "id": "T25",
+   "kind": "tracks",
+   "ref": "factor:2398",
+   "says": "“Freddie Freeloader” has a bass with no home note; “Compassion” has a bass that holds one note",
+   "track": "kind-of-blue/freddie-freeloader",
+   "other": "meditations/compassion",
+   "titles": [
+    "Freddie Freeloader",
+    "Compassion"
+   ],
+   "list": "apart"
+  },
+  "N20": {
+   "id": "N20",
+   "kind": "chapter",
+   "ref": "source:anderson-2007-thisisourmusic",
+   "says": "Iain Anderson, This Is Our Music: Free Jazz, the Sixties, and American Culture (2007): the chapter “Free Improvisation Challenges the Jazz Canon” names Kind of Blue 2 times and Jazz Advance 3 times",
+   "words": [
+    "… of melodic coherence between thematic statements. Yet by retain- ing virtuoso techniques, consistently crafted tones, and conventional musical reference points, experimental performers won substantial criti- cal praise and fan approval. Rollins’s Saxophone Colossus (1956), Davis’s Kind of Blue (1959), and Mingus’sMingus Ah Um (1959) quickly assumed expert and popular status as modernist milestones for extending the practice of freedom in jazz. Innovation and ability did not guarantee distinction in the jazz com- munity, …",
+    "… former Ellington stars Johnny Hodges and Lawrence Brown. Taylor’s evolving conception fit poorly with the traditional role of piano accompanist, however, and the jobs never lasted long. The first recording to appear under his name, Jazz Advance (1956), suggests both the originality and the challenge of his style, for Taylor adopted a similar approach to both lead and supporting roles. Recorded for Boston’s Transition label by owner Tom Wilson, who produced four …"
+   ],
+   "chapter": 3,
+   "who": "Iain Anderson",
+   "year": 2007,
+   "stance": "social",
+   "source": "anderson-2007-thisisourmusic"
+  },
+  "C31": {
+   "id": "C31",
+   "kind": "claim",
+   "ref": "claim:051a8666e9a5",
+   "says": "Cecil Taylor and John Coltrane gave up meter; Miles Davis's group never did, and won its freedom through shifts of tempo over a pulse.",
+   "words": "Unlike Coltrane, Taylor, and others, Davis’s group never abandons meter; rather, they graft “impulse density” onto metric playing, producing an energetic, pulse-driven freedom.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Kwami Taín Coleman",
+   "year": 2014,
+   "stance": "unset",
+   "source": "coleman-2014-quintet"
+  },
+  "C32": {
+   "id": "C32",
+   "kind": "claim",
+   "ref": "claim:275b2d8327d3",
+   "says": "Cecil Taylor's Air, free improvisation over a steady pulse, is a precursor of what Davis's quintet would call time, no changes.",
+   "words": "The free improvisation (eschewing a chord progression and form) over a steady pulse evident on this track makes “Air” a precursor to a technique that Davis’s quintet members would call “time, no changes,”",
+   "relation": "from",
+   "voices": 1,
+   "who": "Kwami Taín Coleman",
+   "year": 2014,
+   "stance": "unset",
+   "source": "coleman-2014-quintet"
+  },
+  "C33": {
+   "id": "C33",
+   "kind": "claim",
+   "ref": "claim:a8020780144f",
+   "says": "Miles Davis granted Cecil Taylor's piano technique but disliked his approach, which he heard as notes played for their own sake.",
+   "words": "He was classically trained and could play the piano technically, but I just didn't like his approach. It was just a lot of notes being played for notes' sake",
+   "relation": "against",
+   "voices": 1,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "T26": {
+   "id": "T26",
+   "kind": "tracks",
+   "ref": "factor:1792",
+   "says": "both have a slow tempo (63 and 59 beats a minute); “Sweet and Lovely” has a bass that moves on every beat; “Flamenco Sketches” has a bass that stays on its notes; “Sweet and Lovely” has a bass with no home note; “Flamenco Sketches” has a bass that holds one note; both have many piano notes per beat",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "jazz-advance/sweet-and-lovely",
+   "titles": [
+    "Flamenco Sketches",
+    "Sweet and Lovely"
+   ],
+   "list": "alike"
+  },
+  "T27": {
+   "id": "T27",
+   "kind": "tracks",
+   "ref": "factor:1789",
+   "says": "both have a slow tempo (63 and 56 beats a minute); “Sweet and Lovely” has a bass that moves on every beat; “Blue in Green” has a bass that stays on its notes; both have many piano notes per beat",
+   "track": "kind-of-blue/blue-in-green",
+   "other": "jazz-advance/sweet-and-lovely",
+   "titles": [
+    "Blue in Green",
+    "Sweet and Lovely"
+   ],
+   "list": "alike"
+  },
+  "N21": {
+   "id": "N21",
+   "kind": "chapter",
+   "ref": "source:youllhearit-2026-shape",
+   "says": "You Will Hear It, Transcript: \"The Shape of Jazz to Come\" - Ornette Coleman (2026): one stretch of the text names Kind of Blue 6 times and Out to Lunch! 2 times",
+   "words": [
+    "… why I can't go one, so. She would, she would get violent. She would start a riot. She'd start a riot. Uh, is this better- And not a quiet riot. No. Is this better than Kind of Blue ? Uh, no. No. Uh- But it's …",
+    "… \"Let's go listen to KOB.\" You want more. Like, it seems, yeah, I wanna go to free jazz. Yeah. You know what I mean? I know. I know. Well, I wanna go to Eric Dolphy's Out to Lunch . Out to Lunch. This is a great one. One of my favorite albums of all time. Yeah. Uh, I discovered it around the same time I discovered this album. I love them both. They're …"
+   ],
+   "who": "You Will Hear It",
+   "year": 2026,
+   "stance": "unset",
+   "source": "youllhearit-2026-shape"
+  },
+  "N22": {
+   "id": "N22",
+   "kind": "chapter",
+   "ref": "source:gioia-2011-history",
+   "says": "Ted Gioia, The History of Jazz (2011): the chapter “The Fragmentation of Jazz Styles” names Kind of Blue 4 times and Out to Lunch! 3 times",
+   "words": [
+    "… been released—often issued scattershot by Columbia, which, for example, waited eighteen years before making “Love for Sale” available. But, for the most part, the Olympian reputation of this sextet rests on a single recording project, Kind of Blue . Y et what a remarkable recording it is! On the title track of his previous Milestones release, Davis had experimented with modal-based improvisation, and he was intent on delving more deeply into this technique …",
+    "… for these sideman stints. But his work as a leader has also left a large mark on the jazz world. His studio projects produced a number of estimable efforts, including Far Cry for Prestige and Out to Lunch for Blue Note, as well as a compelling set of live performances recorded with the brilliant young trumpeter Booker Little at the Five Spot on July 16, 1961. The latter collaboration succeeded despite many obstacles: …"
+   ],
+   "chapter": 7,
+   "who": "Ted Gioia",
+   "year": 2011,
+   "stance": "reference",
+   "source": "gioia-2011-history"
+  },
+  "C34": {
+   "id": "C34",
+   "kind": "claim",
+   "ref": "claim:c87875fd4758",
+   "says": "Eric Dolphy's earnest manner was the polar opposite of the detached, masculine cool seen in Miles Davis.",
+   "words": "Dolphy was earnest, the polar opposite of cool when considered “a controlled detachment that enshrines irony and a muted claim to nonconformity as highly valued, preferred social postures”",
+   "relation": "against",
+   "voices": 1,
+   "who": "Dan DiPiero",
+   "year": 2022,
+   "stance": "unset",
+   "source": "dipiero-2022-contingent"
+  },
+  "C35": {
+   "id": "C35",
+   "kind": "claim",
+   "ref": "claim:d58fec929f65",
+   "says": "Isolated concepts of Eric Dolphy's Out To Lunch appeared in the mid-60s Miles Davis Quintet, but the experiment as a whole went undeveloped.",
+   "words": "Isolated elements of the concepts from “Out To Lunch” appeared on other Blue Note albums and in the mid-60s Miles Davis Quintet, but as a whole, this bold musical experiment seems to have gone undeveloped",
+   "relation": "from",
+   "voices": 1,
+   "who": "Thomas Cunniffe",
+   "stance": "press",
+   "source": "cunniffe-nd-outtolunch"
+  },
+  "N23": {
+   "id": "N23",
+   "kind": "chapter",
+   "ref": "source:deveaux-2009-jazz",
+   "says": "Scott DeVeaux and Gary Giddins, Jazz (2009): the chapter “Jazz Composition in the 1950s” names Kind of Blue 4 times and Body and Soul 2 times",
+   "words": [
+    "… moved to New York in 1955, shortly after Charlie Parker’s death: he was quickly acclaimed as “the new Bird.” In 1958, he joined the Miles Davis Sextet, but within a year (after appearing on Davis’s Kind of Blue ), he would form his own quintet with his brother, trumpet player Nat Adderley, and enjoy a series of hit records that placed him at the forefront of the soul-jazz wing of hard bop—leaping high …",
+    "… is one reason jazz musicians of the bop era wrote their own (copyrighted) melodies based on standard harmonic progressions. At what point does improvisation end and composi- tion begin? If Hawkins had written his “ Body and Soul ” variations at a desk and published them as “Variations on a Theme by Johnny Green,” no one would question his func- tion as a composer or his right to reap financial reward. …"
+   ],
+   "chapter": 20,
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "C36": {
+   "id": "C36",
+   "kind": "claim",
+   "ref": "claim:316d9087c9f4",
+   "says": "Miles Davis says that he learned to play ballads from Coleman Hawkins, who plays all the chords and still lets the ballad be heard.",
+   "words": "learned how to play ballads from Coleman Hawkins. He plays all the chords and you can still hear the ballad.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Miles Davis, in Nat Hentoff",
+   "year": 1958,
+   "stance": "musician",
+   "source": "hentoff-1958-afternoon"
+  },
+  "T28": {
+   "id": "T28",
+   "kind": "tracks",
+   "ref": "factor:913",
+   "says": "“How Strange” has a bass with no home note; “Flamenco Sketches” has a bass that holds one note; both have a slow tempo (74 and 59 beats a minute); both have a sparse piano",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "body-and-soul/how-strange",
+   "titles": [
+    "Flamenco Sketches",
+    "How Strange"
+   ],
+   "list": "apart"
+  },
+  "T29": {
+   "id": "T29",
+   "kind": "tracks",
+   "ref": "factor:855",
+   "says": "both have a slow tempo (70 and 59 beats a minute); “Angel Face” has a bass with no home note; “Flamenco Sketches” has a bass that holds one note; both have a sparse piano",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "body-and-soul/angel-face",
+   "titles": [
+    "Flamenco Sketches",
+    "Angel Face"
+   ],
+   "list": "alike"
+  },
+  "T30": {
+   "id": "T30",
+   "kind": "tracks",
+   "ref": "factor:2304",
+   "says": "“Blue in Green” has a slow tempo; “the sphinx” has a fast tempo (56 and 316 beats a minute); both have a bass that does not walk (0.32 and 0.33 of the track with a walking bass)",
+   "track": "kind-of-blue/blue-in-green",
+   "other": "something-else/the-sphinx",
+   "titles": [
+    "Blue in Green",
+    "the sphinx"
+   ],
+   "list": "apart"
+  },
+  "T31": {
+   "id": "T31",
+   "kind": "tracks",
+   "ref": "factor:2391",
+   "says": "“Flamenco Sketches” has a slow tempo; “the sphinx” has a fast tempo (59 and 316 beats a minute); both have a bass that does not walk (0.36 and 0.33 of the track with a walking bass)",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "something-else/the-sphinx",
+   "titles": [
+    "Flamenco Sketches",
+    "the sphinx"
+   ],
+   "list": "apart"
+  },
+  "T32": {
+   "id": "T32",
+   "kind": "tracks",
+   "ref": "factor:3087",
+   "says": "“Blue in Green” has a slow tempo; “chippie” has a fast tempo (56 and 312 beats a minute); “Blue in Green” has many piano notes per beat; “chippie” has few piano notes per beat; both have a bass that does not walk (0.32 and 0.48 of the track with a walking bass)",
+   "track": "kind-of-blue/blue-in-green",
+   "other": "something-else/chippie",
+   "titles": [
+    "Blue in Green",
+    "chippie"
+   ],
+   "list": "apart"
+  },
+  "C37": {
+   "id": "C37",
+   "kind": "claim",
+   "ref": "claim:e38b2b34cf56",
+   "says": "Miles Davis formed his trumpet style as the laid-back foil to Charlie Parker's virtuosic, lightning-fast solos, not in competition with them.",
+   "words": "Handed the role of following Parker’s virtuosic, lightning-fast solos night after night, Davis became Parker’s more laid-back foil rather than taking on the impossible task of competing with him.",
+   "relation": "against",
+   "voices": 2,
+   "who": "David Demsey, in Bob Blumenthal",
+   "year": 2000,
+   "stance": "reference",
+   "source": "blumenthal-2000-oxford"
+  },
+  "C38": {
+   "id": "C38",
+   "kind": "claim",
+   "ref": "claim:0797b9e94eff",
+   "says": "Charlie Parker held that players could do anything with chords; Miles Davis disagreed, until he heard Lester Young prove it at Birdland.",
+   "words": "Miles Davis recalls his argument with Charlie Parker, who maintained that players could “do anything with chords. I disagreed",
+   "relation": "against",
+   "voices": 1,
+   "who": "Miles Davis, in Paul F. Berliner",
+   "year": 1994,
+   "stance": "interaction",
+   "source": "berliner-1994-thinking"
+  },
+  "C39": {
+   "id": "C39",
+   "kind": "claim",
+   "ref": "claim:15e844f4b484",
+   "says": "On \"Now's the Time\" Charlie Parker plays florid lines on basic chord tones, while Miles Davis plays simpler shapes on more colorful, tense pitches.",
+   "words": "Parker tends to emphasize simpler harmonic resources (roots, 3rds, 5ths, and 7ths), while improvising more complex, florid melodic gestures; Davis, on the other hand, improvises much simpler melodic shapes, but chooses more colorful, tension-filled pitches",
+   "relation": "against",
+   "voices": 1,
+   "who": "Robert Hodson",
+   "year": 2007,
+   "stance": "interaction",
+   "source": "hodson-2007-interaction"
+  },
+  "C40": {
+   "id": "C40",
+   "kind": "claim",
+   "ref": "claim:82c377e0daa3",
+   "says": "One of Miles Davis's two kinds of phrase has Charlie Parker's discontinuity: little melodic fragments separated by rests.",
+   "words": "Like Bird, Miles Davis likes to put together a lot of little melodic fragments separated by rests.",
+   "relation": "from",
+   "voices": 1,
+   "who": "André Hodeir (trans. David Noakes)",
+   "year": 1956,
+   "stance": "formal",
+   "source": "hodeir-1956-evolution"
+  },
+  "C41": {
+   "id": "C41",
+   "kind": "claim",
+   "ref": "claim:3b2165b329fa",
+   "says": "By the end of the 1950s Miles Davis put rhythm and melody before harmony, as Louis Armstrong, Lester Young and others had done before bebop.",
+   "words": "In so doing he was harking back to the standard approach to improvisation taken by Louis Armstrong, Lester Young, and many other pre-bebop players",
+   "relation": "from",
+   "voices": 1,
+   "who": "Thomas Owens",
+   "year": 1995,
+   "stance": "formal",
+   "source": "owens-1995-bebop"
+  },
+  "C42": {
+   "id": "C42",
+   "kind": "claim",
+   "ref": "claim:6eb2c4e0d63d",
+   "says": "More than any other player, Miles Davis echoes Louis Armstrong, most clearly in his reading of standard songs.",
+   "words": "More than any other player, Miles Davis echoes Louis Armstrong; one can hear it, I think, in his reading of almost any standard song.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Martin Williams",
+   "year": 1993,
+   "stance": "formal",
+   "source": "williams-1993-tradition"
+  },
+  "C43": {
+   "id": "C43",
+   "kind": "claim",
+   "ref": "claim:51aac87c44da",
+   "says": "Louis Armstrong's trumpet sound reflects an ebullient personality, and Miles Davis's a more introverted one; such individuality cannot be taught.",
+   "words": "Louis Armstrong had an ebullient personality that’s reflected in his trumpet sound. Miles Davis had a more introverted personality that’s reflected in his.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "C44": {
+   "id": "C44",
+   "kind": "claim",
+   "ref": "claim:6081d002512f",
+   "says": "Miles Davis often seems to play toward an almost discernible object, which sets him closer to Bix Beiderbecke than to Louis Armstrong.",
+   "words": "in this he seems closer to Bix Beiderbecke than Louis Armstrong.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Amiri Baraka (LeRoi Jones)",
+   "year": 1963,
+   "stance": "social",
+   "source": "baraka-1963-blues"
+  },
+  "C45": {
+   "id": "C45",
+   "kind": "claim",
+   "ref": "claim:e985da3fffba",
+   "says": "Tommy Flanagan holds that Sonny Rollins covers chords and rhythm himself in his solos, while Miles Davis leaves spaces for the rhythm section to fill.",
+   "words": "he plays the chords and the rhythmic part. Miles plays with a lot of spaces, so that leaves more room for the rhythm section to play fills and to do things as a whole.”",
+   "relation": "against",
+   "voices": 1,
+   "who": "Tommy Flanagan, in Paul F. Berliner",
+   "year": 1994,
+   "stance": "interaction",
+   "source": "berliner-1994-thinking"
+  },
+  "C46": {
+   "id": "C46",
+   "kind": "claim",
+   "ref": "claim:fb58e6285d7b",
+   "says": "Miles Davis's modal jazz rested on virtually static harmony; Sonny Rollins took the opposite approach and played several chords at once to widen his notes.",
+   "words": "Tenor saxophonist Sonny Rollins took the opposite approach, expanding harmonic possibilities by playing several chords simultaneously to expand the number and range of notes he could incorporate into a measure.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Iain Anderson",
+   "year": 2007,
+   "stance": "social",
+   "source": "anderson-2007-thisisourmusic"
+  },
+  "C47": {
+   "id": "C47",
+   "kind": "claim",
+   "ref": "claim:622f2263bbd8",
+   "says": "Sonny Rollins never seemed to give his albums the weight that Miles Davis or John Coltrane gave theirs; he preferred the stage.",
+   "words": "Sonny Rollins has never seemed to attach the same weight to his albums as Davis or, say, John Coltrane did",
+   "relation": "against",
+   "voices": 1,
+   "who": "Phil Freeman",
+   "year": 2015,
+   "stance": "press",
+   "source": "burningambulance-2015-rollins"
+  },
+  "C48": {
+   "id": "C48",
+   "kind": "claim",
+   "ref": "claim:7cc115ecd36e",
+   "says": "The contrast between Sonny Rollins's gruff, assertive phrasing and Miles Davis's lyricism set the pattern for Davis's later groups, where John Coltrane took the same role.",
+   "words": "The contrast between Sonny’s big sound and gruff, assertive phrasing and Miles’s legato lyricism set a pattern formost ofDavis’s groups over the next several years",
+   "relation": "against",
+   "voices": 1,
+   "who": "Eric Nisenson",
+   "year": 2000,
+   "stance": "unset",
+   "source": "nisenson-2000-opensky"
+  },
+  "T33": {
+   "id": "T33",
+   "kind": "tracks",
+   "ref": "factor:2377",
+   "says": "both have a slow tempo (59 and 73 beats a minute); “Flamenco Sketches” has a bass that holds one note; “You Don't Know What Love Is” has a bass with no home note; both have many piano notes per beat",
+   "track": "kind-of-blue/flamenco-sketches",
+   "other": "saxophone-colossus/you-don-t-know-what-love-is",
+   "titles": [
+    "Flamenco Sketches",
+    "You Don't Know What Love Is"
+   ],
+   "list": "alike"
+  },
+  "T34": {
+   "id": "T34",
+   "kind": "tracks",
+   "ref": "factor:3231",
+   "says": "“All Blues” has a bass that holds one note; “You Don't Know What Love Is” has a bass with no home note",
+   "track": "kind-of-blue/all-blues",
+   "other": "saxophone-colossus/you-don-t-know-what-love-is",
+   "titles": [
+    "All Blues",
+    "You Don't Know What Love Is"
+   ],
+   "list": "apart"
+  },
+  "C49": {
+   "id": "C49",
+   "kind": "claim",
+   "ref": "claim:3bc1e2fbd10c",
+   "says": "Jackie McLean, who worked with scales and modes, called Miles Davis's modal pieces a stepping stone to freedom.",
+   "words": "He called Davis’ modal pieces “a stepping stone to freedom.”",
+   "relation": "from",
+   "voices": 1,
+   "who": "Jackie McLean, in Ira Gitler",
+   "year": 1963,
+   "stance": "press",
+   "source": "gitler-1963-mclean"
+  },
+  "C50": {
+   "id": "C50",
+   "kind": "claim",
+   "ref": "claim:354608967d92",
+   "says": "Jackie McLean took from Miles Davis the habit of standing next to the drummer and building his solos around the drummer's inflections.",
+   "words": "one habit that he had picked up from Miles Davis was standing next to the drummer and building his solos around the drummer’s inflections.",
+   "relation": "from",
+   "voices": 1,
+   "who": "A. B. Spellman",
+   "year": 1966,
+   "stance": "social",
+   "source": "spellman-1966-four"
+  },
+  "C51": {
+   "id": "C51",
+   "kind": "claim",
+   "ref": "claim:8fff1dd65070",
+   "says": "From Miles Davis, Jackie McLean learned the choice of notes and economy: not everything had to be fast or high.",
+   "words": "Choice of notes: he was a master at choosing the right notes out of the chords. Economy: everything didn’t have to be fast or high.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Jackie McLean, interviewed by Bill Brower",
+   "year": 2001,
+   "stance": "musician",
+   "source": "mclean-2001-smithsonian"
+  }
+ },
+ "library": [
+  {
+   "id": "hot-fives-and-sevens",
+   "title": "Hot Fives & Sevens",
+   "artist": "Louis Armstrong",
+   "year": 1928
+  },
+  {
+   "id": "body-and-soul",
+   "title": "Body and Soul",
+   "artist": "Coleman Hawkins",
+   "year": 1939
+  },
+  {
+   "id": "never-no-lament",
+   "title": "Never No Lament (Blanton–Webster Band)",
+   "artist": "Duke Ellington",
+   "year": 1940
+  },
+  {
+   "id": "jazz-at-massey-hall",
+   "title": "Jazz at Massey Hall",
+   "artist": "Charlie Parker et al.",
+   "year": 1953
+  },
+  {
+   "id": "saxophone-colossus",
+   "title": "Saxophone Colossus",
+   "artist": "Sonny Rollins",
+   "year": 1956
+  },
+  {
+   "id": "jazz-advance",
+   "title": "Jazz Advance",
+   "artist": "Cecil Taylor",
+   "year": 1956
+  },
+  {
+   "id": "brilliant-corners",
+   "title": "Brilliant Corners",
+   "artist": "Thelonious Monk",
+   "year": 1956
+  },
+  {
+   "id": "something-else",
+   "title": "Something Else!!!!",
+   "artist": "Ornette Coleman",
+   "year": 1958
+  },
+  {
+   "id": "freedom-suite",
+   "title": "Freedom Suite",
+   "artist": "Sonny Rollins",
+   "year": 1958
+  },
+  {
+   "id": "reflections",
+   "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+   "artist": "Steve Lacy",
+   "year": 1958
+  },
+  {
+   "id": "jazz-in-silhouette",
+   "title": "Jazz in Silhouette",
+   "artist": "Sun Ra",
+   "year": 1959
+  },
+  {
+   "id": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1959
+  },
+  {
+   "id": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959
+  },
+  {
+   "id": "shape-of-jazz-to-come",
+   "title": "The Shape of Jazz to Come",
+   "artist": "Ornette Coleman",
+   "year": 1959
+  },
+  {
+   "id": "we-insist",
+   "title": "We Insist! Freedom Now Suite",
+   "artist": "Max Roach",
+   "year": 1960
+  },
+  {
+   "id": "my-favorite-things",
+   "title": "My Favorite Things",
+   "artist": "John Coltrane",
+   "year": 1960
+  },
+  {
+   "id": "dolphy-in-europe",
+   "title": "In Europe, Vol. 1",
+   "artist": "Eric Dolphy",
+   "year": 1961
+  },
+  {
+   "id": "live-at-the-village-vanguard",
+   "title": "Live at the Village Vanguard",
+   "artist": "John Coltrane",
+   "year": 1961
+  },
+  {
+   "id": "let-freedom-ring",
+   "title": "Let Freedom Ring",
+   "artist": "Jackie McLean",
+   "year": 1962
+  },
+  {
+   "id": "our-man-in-jazz",
+   "title": "Our Man in Jazz",
+   "artist": "Sonny Rollins",
+   "year": 1962
+  },
+  {
+   "id": "black-saint-and-the-sinner-lady",
+   "title": "The Black Saint and the Sinner Lady",
+   "artist": "Charles Mingus",
+   "year": 1963
+  },
+  {
+   "id": "live-at-birdland",
+   "title": "Live at Birdland (or Crescent)",
+   "artist": "John Coltrane",
+   "year": 1963
+  },
+  {
+   "id": "out-to-lunch",
+   "title": "Out to Lunch!",
+   "artist": "Eric Dolphy",
+   "year": 1964
+  },
+  {
+   "id": "point-of-departure",
+   "title": "Point of Departure",
+   "artist": "Andrew Hill",
+   "year": 1964
+  },
+  {
+   "id": "spiritual-unity",
+   "title": "Spiritual Unity",
+   "artist": "Albert Ayler Trio",
+   "year": 1964
+  },
+  {
+   "id": "a-love-supreme",
+   "title": "A Love Supreme",
+   "artist": "John Coltrane",
+   "year": 1964
+  },
+  {
+   "id": "spirits-rejoice",
+   "title": "Spirits Rejoice",
+   "artist": "Albert Ayler",
+   "year": 1965
+  },
+  {
+   "id": "meditations",
+   "title": "Meditations",
+   "artist": "John Coltrane",
+   "year": 1965
+  },
+  {
+   "id": "interstellar-space",
+   "title": "Interstellar Space",
+   "artist": "John Coltrane",
+   "year": 1967
+  },
+  {
+   "id": "karma",
+   "title": "Karma",
+   "artist": "Pharoah Sanders",
+   "year": 1969
+  },
+  {
+   "id": "for-alto",
+   "title": "For Alto",
+   "artist": "Anthony Braxton",
+   "year": 1969
+  },
+  {
+   "id": "journey-in-satchidananda",
+   "title": "Journey in Satchidananda",
+   "artist": "Alice Coltrane",
+   "year": 1970
+  },
+  {
+   "id": "lawrence-of-newark",
+   "title": "Lawrence of Newark",
+   "artist": "Larry Young",
+   "year": 1973
+  },
+  {
+   "id": "pharoah",
+   "title": "Pharoah",
+   "artist": "Pharoah Sanders",
+   "year": 1976
+  },
+  {
+   "id": "urban-bushmen",
+   "title": "Urban Bushmen",
+   "artist": "Art Ensemble of Chicago",
+   "year": 1980
+  },
+  {
+   "id": "pastoral-composure",
+   "title": "Pastoral Composure",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "new-orbit",
+   "title": "New Orbit",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "ahmed-play-monk",
+   "title": "Play Monk",
+   "artist": "Ahmed",
+   "year": 2025
+  }
+ ],
+ "current": [],
+ "pinned": [],
+ "cap": {
+  "alike": 5,
+  "apart": 2
+ },
+ "signature": "2fb70d37a9fb53a6"
+}

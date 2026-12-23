@@ -1,0 +1,119 @@
+THE RECORD
+Lawrence of Newark — Larry Young (1973) [lawrence-of-newark]
+  Recorded: 1973. Label: Perception Records.
+  Players: Larry Young (leader); Pharoah Sanders (tenor saxophone)
+  Tracks: “Sunshine Fly Away”; “Khalid of Space, Part Two: Welcome”; “Saudia”; “Alive”; “Hello Your Quietness (Islands)”
+
+WHAT THE STORE HOLDS ABOUT IT
+[E1] the essay of the record:
+      Lawrence of Newark was Larry Young’s first recording after he left Tony Williams’ Lifetime. It was his first album as a leader to appear since 1967 and his first as a leader outside Blue Note. It was his only album for Perception Records.
+      Reviewers singled out the use Young makes of the Hammond B3. Thom Jurek wrote of the album, “It is startling for its fresh look at how the organ is used in jazz and in improvisation, period.” Young plays with an ensemble of at least 19 musicians. The saxophonists play independent lines against his organ melodies. The percussionists sustain several rhythms at once over funk bass lines.
+      The music combines free jazz and jazz-rock fusion. On some pieces, the reviewer JS heard a mix of African and psychedelic styles. On others, JS heard a form of minimalism. Different instruments repeat short phrases at the same time. David Grundy heard the musicians making up simple phrases as they improvise together.
+      Some pieces sound as though they begin in the middle of a performance. JS heard the tape machine start up while the band was already playing. Other pieces cut off while the musicians still seem to be playing.
+      Pharoah Sanders plays tenor saxophone. His contract with Impulse Records kept his name off the original sleeve. Grundy identified the sound of Sanders playing alongside an unamplified cello. Dennis Mourouse doubles Sanders on electric saxophone.
+      The album became scarce soon after its release. Accounts differ on why. One reports that Perception Records withdrew it when mostly promotional copies had circulated. Another attributes its scarcity to the label going out of business. The album has since been reissued on CD and vinyl. Accounts also disagree on when the first reissue appeared. A 2008 review reported a CD edition and an apparent vinyl reissue. The 2023 edition was advertised as the first reissue.
+[Q1] a stored quote. BBE, 2023 (unset): Pharoah Sanders plays tenor saxophone — the words: “Pharoah Sanders on Tenor Sax”
+[C1] a claim of the books (first). Karl Evangelista, in David Grundy, n.d. (unset): Karl Evangelista holds that Larry Young's Lawrence of Newark presages hip-hop in its textural complexity and rhythmic stasis. — the words: “the record engages with psychedelic rock and presages hip-hop in both its textural complexity and commitment to rhythmic stasis.””
+[C2] a claim of the books (brought, 2 voices). Richard Cook, 2001 (press): Larry Young joined organ-combo jazz to the more taxing ambitions of John Coltrane. — the words: “his brief run of Blue Note dates in the middle sixties hint at a dramatic fusion of 'organ-combo' jazz with the more taxing ambitions of, in particular, John Coltrane”
+[C3] a claim of the books (break, 2 voices). Ted Gioia, 2011 (reference): Larry Young rejected the narrow funk and blues of most Hammond organists for modal phrasing, denser harmonies and the example of John Coltrane. — the words: “Although Y oung was well schooled in the soul jazz idiom, he came to reject the narrow funk and blues orientation of most Hammond players.”
+[C4] a claim of the books (from, 2 voices). Richard Cook and Brian Morton, 2008 (reference): On Woody Shaw's 'The Moontrane' Larry Young absorbs Coltrane's ideas and develops them into a genuine extension, not a repetition. — the words: “the perfect test of Young’s absorption of Coltrane’s ideas, as he develops a rather obvious (if precocious — Shaw wrote it when he was just 18) sequence of harmonics into something that represents a genuine extension of the great saxophonist”
+[C5] a claim of the books (against, 2 voices). John Litweiler, 1969 (press): Where most organists sound heavily amplified, Larry Young plays with dynamic grace, sometimes odd harmonies and a muted tone, which leaves organ-band sidemen misplaced. — the words: “Since most organists come on like heavily amplified gastric distress, Young's dynamic grace, sometimes odd harmonies, and the muted lone of his presentation make his sidemen's organ-band conventionalities sound misplaced.”
+[C6] a claim of the books (first). Don Nelsen, in Pete Welding (P.W.), 1965 (press): Don Nelsen holds that Larry Young's Into Somethin' is the first organ album he has heard that prominently features avant-garde improvisation. — the words: “This is the first organ album I have heard that prominently features avantgarde improvisation.”
+[C7] a claim of the books (brought). JazzStandards.com, n.d. (reference): Larry Young was primarily responsible for translating the modern harmonies of McCoy Tyner to the organ. — the words: “Larry Young was primarily responsible for translating the modern harmonies of McCoy Tyner to the organ.”
+
+THE CANDIDATES (8)
+
+=== Pharoah — Pharoah Sanders (1976) [pharoah]
+  Recorded: 1976. Label: India Navigation.
+  Players: Pharoah Sanders (percussion, tenor saxophone, vocals); Clifton “Jiggs” Chase (organ); Greg Bandy (drums); Lawrence Killian (percussion); Steve Neil (bass); Tisziji Muñoz (guitar); Bedria Sanders (harmonium)
+  Tracks: “Harvest Time”; “Love Will Find A Way”; “Memories of Edith Johnson”
+  the engine connects them: alike 1.41, apart 2.09; shown today as alike and apart.
+  [F1] engine, social, alike: Pharoah Sanders leads Pharoah and plays tenor saxophone on Lawrence of Newark
+  [F2] engine, sound, alike: both have few chord changes per beat
+  [F3] engine, sound, apart: Lawrence of Newark has busy drums; Pharoah has sparse drums
+  [F4] engine, sound, apart: Lawrence of Newark has many drum strokes per beat; Pharoah has few drum strokes per beat
+  [F5] engine, sound, apart: Lawrence of Newark has few piano notes per beat; Pharoah has many piano notes per beat
+  [T1] two tracks, “Sunshine Fly Away” and “Memories of Edith Johnson” (apart): “Sunshine Fly Away” has busy drums; “Memories of Edith Johnson” has sparse drums; “Sunshine Fly Away” has many drum strokes per beat; “Memories of Edith Johnson” has few drum strokes per beat; “Sunshine Fly Away” has few piano notes per beat; “Memories of Edith Johnson” has many piano notes per beat
+
+=== Meditations — John Coltrane (1965) [meditations]
+  Recorded: 23 November 1965 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-9110, released about September 1966. Label: impulse!.
+  Players: John Coltrane (tenor saxophone, percussion); Pharoah Sanders (tenor saxophone, percussion); Elvin Jones (drums); Jimmy Garrison (double bass, bass); McCoy Tyner (piano); Rashied Ali (drums)
+  Tracks: “The Father and the Son and the Holy Ghost”; “Compassion”; “Love”; “Consequences”; “Serenity”
+  the engine connects them: alike 0.91; shown today as alike.
+  [F6] engine, social, alike: Pharoah Sanders plays on both (tenor saxophone)
+  [F7] engine, sound, alike: both have busy drums
+  [C4] (above) On Woody Shaw's 'The Moontrane' Larry Young absorbs Coltrane's ideas and develops them into a genuine extension, not a repetition.
+
+=== A Love Supreme — John Coltrane (1964) [a-love-supreme]
+  Recorded: 9 December 1964 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-77, issued early 1965. Label: impulse!.
+  Players: John Coltrane (tenor saxophone, vocals, voice); Elvin Jones (drums, gong, timpani); Jimmy Garrison (double bass, bass); McCoy Tyner (piano)
+  Tracks: “Part 1: Acknowledgement”; “Part 2: Resolution”; “Part 3: Pursuance”; “Part 4: Psalm”
+  only claims of the books join them.
+  [C4] (above) On Woody Shaw's 'The Moontrane' Larry Young absorbs Coltrane's ideas and develops them into a genuine extension, not a repetition.
+
+=== Giant Steps — John Coltrane (1959) [giant-steps]
+  Recorded: May 4 and 5, December 2, 1959 · Atlantic Studios, New York · Atlantic. Label: Atlantic.
+  Players: John Coltrane (tenor saxophone); Art Taylor (drums); Paul Chambers (double bass, bass); Tommy Flanagan (piano); Jimmy Cobb (drums); Wynton Kelly (piano)
+  Tracks: “Giant Steps”; “Spiral”; “Syeeda's Song Flute”; “Naima”; “Mr. P.C.”
+  only claims of the books join them.
+  [C4] (above) On Woody Shaw's 'The Moontrane' Larry Young absorbs Coltrane's ideas and develops them into a genuine extension, not a repetition.
+
+=== Interstellar Space — John Coltrane (1967) [interstellar-space]
+  Recorded: 22 February 1967 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! ASD-9277, released September 1974. Label: impulse!.
+  Players: John Coltrane (bell, tenor saxophone, bells); Rashied Ali (drums)
+  Tracks: “Mars”; “Venus”; “Jupiter”; “Saturn”
+  only claims of the books join them.
+  [C4] (above) On Woody Shaw's 'The Moontrane' Larry Young absorbs Coltrane's ideas and develops them into a genuine extension, not a repetition.
+
+=== Live at Birdland (or Crescent) — John Coltrane (1963) [live-at-birdland]
+  Recorded: 8 October 1963 · Birdland, New York (Afro Blue, I Want to Talk About You, The Promise); 18 November 1963 · Van Gelder Studio, Englewood Cliffs, New Jersey (Alabama, Your Lady) · Impulse! A-50, issued about January 1964. Label: impulse!.
+  Players: John Coltrane (saxophone, soprano saxophone, tenor saxophone); Elvin Jones (drums); Jimmy Garrison (double bass, bass); McCoy Tyner (piano)
+  Tracks: “Afro-Blue”; “I Want To Talk About You”; “The Promise”; “Alabama”; “Your Lady”
+  only claims of the books join them.
+  [C4] (above) On Woody Shaw's 'The Moontrane' Larry Young absorbs Coltrane's ideas and develops them into a genuine extension, not a repetition.
+
+=== Live at the Village Vanguard — John Coltrane (1961) [live-at-the-village-vanguard]
+  Recorded: November 2 and 3, 1961 · Village Vanguard, New York (live) · Impulse!. Label: impulse!.
+  Players: John Coltrane (soprano saxophone, tenor saxophone); Elvin Jones (drums); McCoy Tyner (piano); Reggie Workman (double bass, bass); Eric Dolphy (bass clarinet); Jimmy Garrison (double bass, bass (chasin' the trane)
+  Tracks: “Spiritual”; “Softly As In A Morning Sunrise”; “Chasin' The Trane”
+  only claims of the books join them.
+  [C4] (above) On Woody Shaw's 'The Moontrane' Larry Young absorbs Coltrane's ideas and develops them into a genuine extension, not a repetition.
+
+=== My Favorite Things — John Coltrane (1960) [my-favorite-things]
+  Recorded: 21, 24 and 26 October 1960 · Atlantic Studios, New York · Atlantic 1361, issued March 1961. Label: Atlantic.
+  Players: John Coltrane (soprano saxophone, tenor saxophone); Elvin Jones (drums); McCoy Tyner (piano); Steve Davis (double bass, bass)
+  Tracks: “My Favorite Things”; “Everytime We Say Goodbye”; “Summertime”; “But Not for Me”
+  only claims of the books join them.
+  [C4] (above) On Woody Shaw's 'The Moontrane' Larry Young absorbs Coltrane's ideas and develops them into a genuine extension, not a repetition.
+
+EVERY OTHER RECORD OF THE LIBRARY (a record that is no candidate can only be proposed from memory)
+  [hot-fives-and-sevens] Hot Fives & Sevens — Louis Armstrong (1928)
+  [body-and-soul] Body and Soul — Coleman Hawkins (1939)
+  [never-no-lament] Never No Lament (Blanton–Webster Band) — Duke Ellington (1940)
+  [jazz-at-massey-hall] Jazz at Massey Hall — Charlie Parker et al. (1953)
+  [saxophone-colossus] Saxophone Colossus — Sonny Rollins (1956)
+  [jazz-advance] Jazz Advance — Cecil Taylor (1956)
+  [brilliant-corners] Brilliant Corners — Thelonious Monk (1956)
+  [something-else] Something Else!!!! — Ornette Coleman (1958)
+  [freedom-suite] Freedom Suite — Sonny Rollins (1958)
+  [reflections] Reflections: Steve Lacy Plays Thelonious Monk — Steve Lacy (1958)
+  [kind-of-blue] Kind of Blue — Miles Davis (1959)
+  [jazz-in-silhouette] Jazz in Silhouette — Sun Ra (1959)
+  [mingus-ah-um] Mingus Ah Um — Charles Mingus (1959)
+  [shape-of-jazz-to-come] The Shape of Jazz to Come — Ornette Coleman (1959)
+  [we-insist] We Insist! Freedom Now Suite — Max Roach (1960)
+  [dolphy-in-europe] In Europe, Vol. 1 — Eric Dolphy (1961)
+  [let-freedom-ring] Let Freedom Ring — Jackie McLean (1962)
+  [our-man-in-jazz] Our Man in Jazz — Sonny Rollins (1962)
+  [black-saint-and-the-sinner-lady] The Black Saint and the Sinner Lady — Charles Mingus (1963)
+  [out-to-lunch] Out to Lunch! — Eric Dolphy (1964)
+  [point-of-departure] Point of Departure — Andrew Hill (1964)
+  [spiritual-unity] Spiritual Unity — Albert Ayler Trio (1964)
+  [spirits-rejoice] Spirits Rejoice — Albert Ayler (1965)
+  [karma] Karma — Pharoah Sanders (1969)
+  [for-alto] For Alto — Anthony Braxton (1969)
+  [journey-in-satchidananda] Journey in Satchidananda — Alice Coltrane (1970)
+  [urban-bushmen] Urban Bushmen — Art Ensemble of Chicago (1980)
+  [pastoral-composure] Pastoral Composure — Matthew Shipp (2000)
+  [new-orbit] New Orbit — Matthew Shipp (2000)
+  [ahmed-play-monk] Play Monk — Ahmed (2025)

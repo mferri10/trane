@@ -1,0 +1,82 @@
+{
+  "record": "kind-of-blue",
+  "connections": [
+    {
+      "other": "my-favorite-things",
+      "list": "alike",
+      "points": [
+        {"text": "Coltrane carried the modal idea out of Davis's band and into his own. The influence of Davis's modal explorations, in which Coltrane took part on Kind of Blue, was at work when he made My Favorite Things.", "grounds": ["S15", "F9"]},
+        {"text": "Coltrane called his dense, third-related chords a passing phase. Through Davis and Kind of Blue, modal pieces came to predominate in his own groups and his composing.", "grounds": ["C15"]},
+        {"text": "On the title track Coltrane takes a familiar show tune and opens it into long solos over very few chords.", "grounds": ["memory"]},
+        {"text": "The bass is the thing to follow. In \"Flamenco Sketches\" it rests on held notes for long stretches; in \"My Favorite Things\" it does so nearly from start to end.", "grounds": ["T7"]}
+      ],
+      "tracks": ["T7", "T8"]
+    },
+    {
+      "other": "let-freedom-ring",
+      "list": "alike",
+      "points": [
+        {"text": "Jackie McLean, who worked with scales and modes himself, called Davis's modal pieces \"a stepping stone to freedom\".", "grounds": ["C49"]},
+        {"text": "McLean came up in hard bop. On this record he lets freer playing into his music and keeps the blues and the ballad in it.", "grounds": ["memory"]},
+        {"text": "McLean said that he learned choice of notes and economy from Davis: not everything had to be fast or high.", "grounds": ["C51"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "mingus-ah-um",
+      "list": "alike",
+      "points": [
+        {"text": "Both records reach back to the church. Davis tried to recover the gospel he had heard as a child, walking home from church in Arkansas; Mingus Ah Um is described as rooted in blues and gospel.", "grounds": ["C2", "N9"]},
+        {"text": "They come from the same room and the same label: Columbia's 30th Street Studio in New York, in the spring of 1959. Mingus recorded there in May, after Davis's last session in April.", "grounds": ["facts"]},
+        {"text": "There is a rivalry behind the likeness. One author holds that Davis, on Kind of Blue, used ideas of modal and group improvisation that he had once gibed at Mingus about.", "grounds": ["C25"]},
+        {"text": "\"Blue in Green\" and \"Goodbye Pork Pie Hat\" share a very slow tempo, a sparse piano and a bass that stays on its notes.", "grounds": ["T13"]}
+      ],
+      "tracks": ["T13"]
+    },
+    {
+      "other": "hot-fives-and-sevens",
+      "list": "alike",
+      "points": [
+        {"text": "Kind of Blue simplified harmony and put the focus on melody and space. In putting rhythm and melody before harmony, Davis went back to what Louis Armstrong and others had done before bebop.", "grounds": ["C11", "C41"]},
+        {"text": "Bebop, which came between the two records, had made quick lines through crowded chords the test of a soloist.", "grounds": ["memory"]},
+        {"text": "The critic Martin Williams hears Armstrong echoed in Davis more than in any other player.", "grounds": ["C42"]},
+        {"text": "The two trumpet sounds show two temperaments: Armstrong's is ebullient, Davis's more introverted.", "grounds": ["C43"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "brilliant-corners",
+      "list": "alike",
+      "points": [
+        {"text": "The space in Davis's solos owes much to Monk. Davis said that Monk's use of space had a big influence on the way he played solos after he heard him.", "grounds": ["C28"]},
+        {"text": "It was a lesson with friction. Davis said that Monk taught him more than anyone on the street, yet he held that Monk never knew how to play behind a horn player, and told him to lay out.", "grounds": ["C29", "C27"]},
+        {"text": "\"Pannonica\" and \"Flamenco Sketches\" are both slow, with a sparse piano. Under Monk's tune the bass has no home note; under Davis's it holds one.", "grounds": ["T20"]}
+      ],
+      "tracks": ["T20"]
+    },
+    {
+      "other": "giant-steps",
+      "list": "apart",
+      "points": [
+        {"text": "Within two months of 1959 Coltrane recorded two opposite answers to harmony: the most densely packed chords yet heard in jazz on Giant Steps, and as few chord changes as possible with Davis on Kind of Blue.", "grounds": ["C1"]},
+        {"text": "Giant Steps may be seen as a rejoinder to the scales of Kind of Blue. Another critic adds that Kind of Blue, not Giant Steps, suggested the path Coltrane would follow.", "grounds": ["S7", "S8"]},
+        {"text": "Paul Chambers plays bass on both records, so follow him. In \"Giant Steps\" the bass moves on every beat at great speed; in \"Flamenco Sketches\" it stays on its notes at a very slow tempo.", "grounds": ["F5", "T4"]},
+        {"text": "The way of working was shared. By Davis's account, Coltrane brought sketches that the players had not heard, as Davis had done for Kind of Blue.", "grounds": ["S11"]}
+      ],
+      "tracks": ["T4"]
+    },
+    {
+      "other": "shape-of-jazz-to-come",
+      "list": "apart",
+      "points": [
+        {"text": "Davis and Coleman both offered a way out of the rigid rules of bebop, and both kept their focus on melody. Davis rested his music on scales; Coleman did without that support.", "grounds": ["S19", "C20"]},
+        {"text": "The two records were made in the same spring of 1959. One is taken as the establishment of modal jazz, the other as the dawn of free jazz.", "grounds": ["facts", "S23"]},
+        {"text": "Coleman's quartet has no piano. Davis's band has one on every track, played by Bill Evans or Wynton Kelly.", "grounds": ["facts"]},
+        {"text": "Davis was not convinced. He said openly that he heard nothing all that revolutionary in Coleman and Don Cherry, and younger players and critics called him old-fashioned.", "grounds": ["C21"]},
+        {"text": "\"Freddie Freeloader\" swings hard over a bass that moves on every beat. In \"Lonely Woman\" the bass stays on a held note and the eighth notes are almost even.", "grounds": ["T10"]}
+      ],
+      "tracks": ["T10"]
+    }
+  ],
+  "left_out": "A Love Supreme is the strongest candidate left out: critics set it against Kind of Blue, but the two places apart went to records of the same year with a sharper division, and My Favorite Things tells the modal line into Coltrane's own music at an earlier point. Live at Birdland rests on one critic's link to \"Alabama\" and would repeat that line. Jazz in Silhouette was recorded four days after the first session, but the date is most of its story."
+}

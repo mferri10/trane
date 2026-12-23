@@ -1,0 +1,28 @@
+{
+  "record": "ahmed-play-monk",
+  "connections": [
+    {
+      "other": "reflections",
+      "list": "alike",
+      "points": [
+        {"text": "Both records give a whole programme to Thelonious Monk's tunes, and both play “Bye-Ya”. A listener can put the two versions of that tune side by side.", "grounds": ["F1", "F2"]},
+        {"text": "Both groups are a quartet of the same make: one saxophone, piano, double bass and drums. Steve Lacy plays soprano, Seymour Wright plays alto. Monk himself plays on neither record.", "grounds": ["facts"]},
+        {"text": "Lacy's quartet keeps each tune whole: the theme is stated, solos follow over its form, and the theme returns.", "grounds": ["memory"]},
+        {"text": "Ahmed breaks the tunes into building blocks and rearranges the fragments into new works. Critics hear no long solos, but one wall of sound.", "grounds": ["Q2", "Q11"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "brilliant-corners",
+      "list": "alike",
+      "points": [
+        {"text": "Here the composer plays his own music. A critic says that Monk's asymmetrical melodies and abrupt rhythmic displacements suit Ahmed's method of incremental transformation unusually well.", "grounds": ["facts", "Q8"]},
+        {"text": "On “Brilliant Corners” the crooked melody is easy to hear, and the tune itself changes speed: the band plays it slowly, then again at double the tempo.", "grounds": ["memory"]},
+        {"text": "Ahmed also changes speed inside a performance, but as a slow build. In “Bye-Ya / Epistrophy” the piano turns percussive and the rhythm section picks up speed gradually, until the group reaches a fever pitch.", "grounds": ["Q12"]},
+        {"text": "The two records share no tune. Monk's record shows how he presents his own pieces; Ahmed's shows other tunes of his taken apart and restructured.", "grounds": ["facts", "F3", "Q6"]}
+      ],
+      "tracks": []
+    }
+  ],
+  "left_out": "Both candidates are kept, and nothing is placed apart: each differs from Play Monk in method, but the shared Monk repertoire is the stronger reason to play it next. No record is proposed from memory. Jazz Advance was considered, for Cecil Taylor's percussive piano and his early interest in Monk, but no ref joins it to Ahmed and the link is not one that a history would miss."
+}

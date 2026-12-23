@@ -1,0 +1,83 @@
+{
+  "record": "a-love-supreme",
+  "connections": [
+    {
+      "other": "karma",
+      "list": "alike",
+      "points": [
+        {"text": "Karma was received as the successor to A Love Supreme: Ashley Kahn says so of its message, its sales and its episodic length, and Frank Kofsky heard it carry on the line of development that Coltrane began there.", "grounds": ["S42", "S43"]},
+        {"text": "The link is audible at once. “The Creator Has a Master Plan” begins with a quote from A Love Supreme, a nod to Coltrane's influence on Sanders.", "grounds": ["S45", "C7"]},
+        {"text": "Both records bring in the human voice: Coltrane is credited with voice as well as tenor saxophone on his, and Leon Thomas sings on Karma.", "grounds": ["facts"]},
+        {"text": "Ian Scott Horst calls “The Creator Has a Master Plan” a kind of sequel, stretched to 32 minutes.", "grounds": ["C3"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "meditations",
+      "list": "alike",
+      "points": [
+        {"text": "Coltrane intended Meditations as a spiritual sequel to A Love Supreme. Howard Mandel calls it the more tempestuous long-form follow-up.", "grounds": ["S10", "S9"]},
+        {"text": "The two records frame a year of transition: Scott Anderson finds Meditations similar in concept but radically freer.", "grounds": ["S11"]},
+        {"text": "The whole quartet of A Love Supreme is still there, Tyner, Garrison and Jones, but Pharoah Sanders joins on a second tenor saxophone and Rashied Ali on a second set of drums.", "grounds": ["facts"]},
+        {"text": "The two closing pieces show the change. On “Psalm” and on “Serenity” the tenor saxophone leads with almost no steady beat, but the drums are sparse on “Psalm” and busy on “Serenity”.", "grounds": ["T4", "facts"]}
+      ],
+      "tracks": ["T4"]
+    },
+    {
+      "other": "my-favorite-things",
+      "list": "alike",
+      "points": [
+        {"text": "Lewis Porter suggests that A Love Supreme opens with a tribute to “My Favorite Things”: the opening in E uses the same pitches that begin the earlier piece, in another order.", "grounds": ["C5", "S33"]},
+        {"text": "The first movement of A Love Supreme also uses open-ended vamps, as “My Favorite Things” does.", "grounds": ["C5"]},
+        {"text": "Thomas Andrew Babin hears one period of modal playing that begins with My Favorite Things and reaches its apex with A Love Supreme.", "grounds": ["S29"]},
+        {"text": "The earlier record takes a well-known show tune and opens it up for long improvising over a vamp. A Love Supreme applies that openness to a suite of Coltrane's own.", "grounds": ["memory"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "spiritual-unity",
+      "list": "alike",
+      "points": [
+        {"text": "On both records the tenor saxophone acts as a voice. Amiri Baraka lists both as examples of vocal quality in jazz, and in “Psalm” Coltrane recites a poem to God through his horn.", "grounds": ["S37", "C1"]},
+        {"text": "Albert Ayler called Coltrane's music spiritual music, John's way of getting closer and closer to the Creator.", "grounds": ["Q1"]},
+        {"text": "The influence is said to run from Ayler to Coltrane: Richard Koloda calls Ayler the spirit that moved Coltrane to begin his avant-garde explorations.", "grounds": ["C19"]},
+        {"text": "“Psalm” and the first “Ghosts” both let the tenor saxophone lead with almost no steady beat. Around Coltrane the drums are sparse; around Ayler they are busy.", "grounds": ["T23"]}
+      ],
+      "tracks": ["T23"]
+    },
+    {
+      "other": "journey-in-satchidananda",
+      "list": "alike",
+      "points": [
+        {"text": "After John Coltrane's death, Alice Coltrane carried the devotional side of his music forward in her own records, and Journey in Satchidananda is one of the best known.", "grounds": ["memory"]},
+        {"text": "The faith behind the two records is shared. Coltrane leaned toward a kind of universal religion by the time of A Love Supreme, and it was he who taught Alice about Eastern religions and philosophies.", "grounds": ["C4", "C39"]},
+        {"text": "Influence is claimed the other way too: Andy Beta argues that Alice was crucial to John's musical and spiritual growth.", "grounds": ["C38"]},
+        {"text": "The sound is new: harp, tambura and oud in place of the quartet. One track is called “Something About John Coltrane”, and Pharoah Sanders plays soprano saxophone.", "grounds": ["facts"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "black-saint-and-the-sinner-lady",
+      "list": "apart",
+      "points": [
+        {"text": "Two long works in several parts on the impulse! label, with opposite tempers: Scott Saul finds in Coltrane's music a singleness of purpose that refused the masquerade and the open mixing of genres of Mingus's work.", "grounds": ["C27", "facts"]},
+        {"text": "Mingus's suite is a self-portrait that shows the many facets of a complex, fiery soul. Coltrane called his record a humble offering to God.", "grounds": ["N4", "Q6"]},
+        {"text": "Coltrane makes his suite with a quartet. Mingus conceived his for an eleven-piece band, with an ear for colors and textures.", "grounds": ["N4", "facts"]},
+        {"text": "Mingus himself objected to Coltrane's way: he said that Coltrane had gone back to Indian pedal point music and hit a streak, while a musician should keep changing.", "grounds": ["C28"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "kind-of-blue",
+      "list": "apart",
+      "points": [
+        {"text": "Both are records of the modal style, but Ben Ratliff divides them by purpose: Kind of Blue has no religious or social meaning, it is just music, and A Love Supreme had the greater impact.", "grounds": ["S5"]},
+        {"text": "The common ground is direct. Coltrane plays tenor saxophone on Kind of Blue, and Lewis Porter says that through Davis and that album modal pieces came to predominate in Coltrane's own music.", "grounds": ["F1", "C15"]},
+        {"text": "Miles Davis described the music on A Love Supreme as “like a prayer”. Of Kind of Blue he spoke of a melodic, lyrical thing.", "grounds": ["N1"]},
+        {"text": "The time feels different: “So What” swings hard, while “Acknowledgement” moves in nearly even eighth notes.", "grounds": ["T2"]}
+      ],
+      "tracks": ["T2"]
+    }
+  ],
+  "left_out": "Giant Steps has a clear story, chord changes against modal playing, but it is one more record by the same leader, and My Favorite Things tells the modal story from closer by. Interstellar Space, Live at the Village Vanguard and Live at Birdland were left out for the same limit on the leader; Meditations is the more direct sequel. Out to Lunch! and Point of Departure are joined to this record mostly by year, studio and comparisons of standing, which give a listener nothing to follow."
+}

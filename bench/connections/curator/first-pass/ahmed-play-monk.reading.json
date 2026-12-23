@@ -1,0 +1,98 @@
+{
+  "record": "ahmed-play-monk",
+  "connections": [
+    {
+      "other": "reflections",
+      "list": "alike",
+      "points": [
+        {
+          "text": "Both records are made only of Monk's tunes, and neither has Monk on it. In 1958 as in 2025, a quartet of one saxophone, piano, bass and drums takes his book as its whole subject.",
+          "grounds": [
+            "F1",
+            "facts"
+          ]
+        },
+        {
+          "text": "Both play “Bye-Ya”, so one tune can be followed from one record to the other. Ahmed run it together with “Epistrophy”.",
+          "grounds": [
+            "F2",
+            "facts"
+          ]
+        },
+        {
+          "text": "Lacy's quartet keeps the usual order of a jazz performance: the theme, then solos over its form, then the theme again. The tune stays whole.",
+          "grounds": [
+            "memory"
+          ]
+        },
+        {
+          "text": "Ahmed break the tunes into fragments and build new pieces of any length from them. Critics hear no long solos, but one churning mass of four players.",
+          "grounds": [
+            "Q2",
+            "Q5",
+            "Q11"
+          ]
+        }
+      ],
+      "tracks": []
+    },
+    {
+      "other": "brilliant-corners",
+      "list": "alike",
+      "points": [
+        {
+          "text": "This is Monk playing his own music, the source that Ahmed work from. All of Play Monk and four of the five tracks here are his tunes, though the two records share no title.",
+          "grounds": [
+            "F3",
+            "facts"
+          ]
+        },
+        {
+          "text": "One critic says why Monk suits Ahmed: his lopsided melodies and sudden shifts of rhythm lend themselves to a method that changes a tune step by step.",
+          "grounds": [
+            "Q8"
+          ]
+        },
+        {
+          "text": "The title tune of Brilliant Corners shows that jolt in Monk's own hands: the theme is played slowly, then again at double the speed, and the solos follow the same plan.",
+          "grounds": [
+            "memory"
+          ]
+        },
+        {
+          "text": "In Ahmed's “Bye-Ya / Epistrophy” the speed changes another way. The rhythm section gathers pace gradually, the piano turns percussive, and the group reaches a fever pitch without warning.",
+          "grounds": [
+            "Q12"
+          ]
+        }
+      ],
+      "tracks": []
+    },
+    {
+      "other": "jazz-advance",
+      "list": "alike",
+      "points": [
+        {
+          "text": "On Jazz Advance, Cecil Taylor takes Monk's “Bemsha Swing” and pulls it out of shape: the theme can be recognised, but the piano breaks it up with dense, struck chords. It is an early step from playing Monk's tunes towards taking them apart.",
+          "grounds": [
+            "memory"
+          ]
+        },
+        {
+          "text": "Taylor's record is from 1956 and Ahmed's from 2025. Ahmed give a whole record to such tunes, with “Evidence”, “Oska T” and “Round Midnight” among them.",
+          "grounds": [
+            "facts"
+          ]
+        },
+        {
+          "text": "Taylor took from Monk the piano as a percussive instrument, and carried it into free jazz. A listener can follow that line from Monk through Taylor to a free group that plays Monk.",
+          "grounds": [
+            "memory"
+          ]
+        }
+      ],
+      "tracks": []
+    }
+  ],
+  "left_out": "Both candidates are kept. No record is listed as apart: the real difference, a collective mass against solos in turn, already belongs to the story of Reflections, and a record stands only once. Free records with a dense group sound, such as Meditations and Spirits Rejoice, were left out because nothing in the pack joins them to this one beyond a general likeness."
+}

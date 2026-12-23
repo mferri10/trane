@@ -1,0 +1,59 @@
+{
+  "record": "hot-fives-and-sevens",
+  "connections": [
+    {
+      "other": "body-and-soul",
+      "list": "alike",
+      "points": [
+        {"text": "Coleman Hawkins found his own style by absorbing Louis Armstrong's approach: give a long solo a coherent shape, and let the phrases flow. One critic says that he played trumpet music on the saxophone.", "grounds": ["C7", "C8"]},
+        {"text": "The change has a moment. Hawkins's rhythm was rigid until Armstrong joined Henderson's band in late 1924. By 1926, on “Stampede”, Hawkins played a long, well-built solo in Armstrong's melodic style.", "grounds": ["C5", "C9"]},
+        {"text": "On the Hot Five and Hot Seven sides, Armstrong replaced group embellishment with the solo, and short breaks with whole improvised choruses.", "grounds": ["Q5"]},
+        {"text": "“Body and Soul” takes that idea to its end: the record is almost all one saxophone solo, and Hawkins soon leaves the written tune behind.", "grounds": ["memory"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "mingus-ah-um",
+      "list": "alike",
+      "points": [
+        {"text": "Mingus brought the collective improvisation of early jazz back into a modern band: on Mingus Ah Um several horns often push against each other at once, in place of a neat line of solos.", "grounds": ["memory"]},
+        {"text": "That is the older way of playing on the Hot Five sides: cornet, clarinet and trombone improvise at the same time, each in its own space, with the clarinet on top and the trombone at the bottom.", "grounds": ["Q2"]},
+        {"text": "“Jelly Roll”, on the Mingus record, is an affectionate and joking look back at the music of New Orleans.", "grounds": ["memory"]},
+        {"text": "Mingus's view of Armstrong was divided. He was full of admiration for Armstrong's creativity on the instrument, but he could not stomach the grimaces before white audiences.", "grounds": ["C22"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "kind-of-blue",
+      "list": "alike",
+      "points": [
+        {"text": "By the end of the 1950s Miles Davis put melody and rhythm before harmony. One critic hears this as a return to the way Louis Armstrong and others improvised before bebop.", "grounds": ["C18"]},
+        {"text": "Kind of Blue makes room for this: its pieces stay on a few scales instead of running through many chords, so a solo has to live by its melody.", "grounds": ["memory"]},
+        {"text": "Another critic says that Davis echoes Armstrong more than any other player does, most clearly when he plays standard songs.", "grounds": ["C19"]},
+        {"text": "The likeness does not lie in the mood. Armstrong's trumpet sound reflects an ebullient personality, and Davis's a more introverted one.", "grounds": ["C20"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "jazz-at-massey-hall",
+      "list": "apart",
+      "points": [
+        {"text": "Charlie Parker and Louis Armstrong divide time differently: Armstrong's melodic rhythm is based on the quarter note, Parker's on the eighth note.", "grounds": ["C16"]},
+        {"text": "They have common ground. The nearest thing to Parker's mature phrasing on earlier records is a handful of Armstrong's trumpet solos, and one critic says that nobody developed that side of Armstrong until Parker.", "grounds": ["C15"]},
+        {"text": "They also treat a tune differently. Armstrong bends its rhythm and adds figures, and it stays the original melody transfigured. Parker encloses the tune and leaves it merely implied.", "grounds": ["C17"]}
+      ],
+      "tracks": []
+    },
+    {
+      "other": "never-no-lament",
+      "list": "apart",
+      "points": [
+        {"text": "The two records answer one question in opposite ways: what does a band do around a soloist? In Ellington's concertos the orchestra works closely with the soloist. In Armstrong's records, says the same critic, it merely sets him off.", "grounds": ["C11"]},
+        {"text": "That critic hears even the ensembles of the 1926 Hot Five as cornet solos with impromptu countermelodies around them, not as true collective playing.", "grounds": ["Q8"]},
+        {"text": "The Ellington piece to try is “Concerto For Cootie”. Its title names Cootie Williams, a trumpeter in the band.", "grounds": ["facts"]}
+      ],
+      "tracks": []
+    }
+  ],
+  "left_out": "The Black Saint and the Sinner Lady shares its two claims with Mingus Ah Um; they concern Mingus's view of Armstrong on stage, and Mingus Ah Um has the clearer link in sound. No track pair is named: the pairs differ in drums or piano, and no story here is about that. A link from memory to Albert Ayler's group playing was considered and left out, because Mingus Ah Um already tells the story of collective improvisation."
+}

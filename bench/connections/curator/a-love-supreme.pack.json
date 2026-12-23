@@ -1,0 +1,3926 @@
+{
+ "version": "curate-1",
+ "record": "a-love-supreme",
+ "facts": {
+  "id": "a-love-supreme",
+  "title": "A Love Supreme",
+  "artist": "John Coltrane",
+  "year": 1964,
+  "recorded": "9 December 1964 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-77, issued early 1965",
+  "recorded_on": "1964-12-09",
+  "label": "impulse!",
+  "tracks": [
+   {
+    "slug": "part-1-acknowledgement",
+    "title": "Part 1: Acknowledgement",
+    "minutes": 7.7
+   },
+   {
+    "slug": "part-2-resolution",
+    "title": "Part 2: Resolution",
+    "minutes": 7.3
+   },
+   {
+    "slug": "part-3-pursuance",
+    "title": "Part 3: Pursuance",
+    "minutes": 10.7
+   },
+   {
+    "slug": "part-4-psalm",
+    "title": "Part 4: Psalm",
+    "minutes": 7.1
+   }
+  ],
+  "players": [
+   {
+    "name": "John Coltrane",
+    "roles": [
+     "leader",
+     "tenor saxophone, voice"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Jimmy Garrison",
+    "roles": [
+     "bass"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Elvin Jones",
+    "roles": [
+     "drums, gong, timpani"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "McCoy Tyner",
+    "roles": [
+     "piano"
+    ],
+    "tracks": []
+   },
+   {
+    "name": "Rudy van Gelder",
+    "roles": [],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "leaders": [
+  "John Coltrane"
+ ],
+ "about": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q8",
+  "Q9",
+  "Q10",
+  "Q11",
+  "Q12",
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8",
+  "C9",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14"
+ ],
+ "candidates": [
+  {
+   "record": "kind-of-blue",
+   "id": "kind-of-blue",
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": 1959,
+   "recorded": "March 2 and April 22, 1959 · Columbia 30th Street Studio, New York · Columbia",
+   "recorded_on": "1959-03-02",
+   "label": "Columbia",
+   "players": [
+    "Miles Davis (trumpet)",
+    "Cannonball Adderley (alto saxophone)",
+    "John Coltrane (tenor saxophone)",
+    "Bill Evans (piano)",
+    "Jimmy Cobb (drums)",
+    "Paul Chambers (double bass, bass)",
+    "Wynton Kelly (piano)"
+   ],
+   "tracks": [
+    "So What",
+    "Freddie Freeloader",
+    "Blue in Green",
+    "All Blues",
+    "Flamenco Sketches"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.7996,
+    "apart": 3.5736
+   },
+   "shows": [
+    "alike",
+    "apart"
+   ],
+   "pinned": false,
+   "refs": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "F1",
+    "F2",
+    "N1",
+    "N2",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "T1",
+    "T2",
+    "T3"
+   ]
+  },
+  {
+   "record": "meditations",
+   "id": "meditations",
+   "title": "Meditations",
+   "artist": "John Coltrane",
+   "year": 1965,
+   "recorded": "23 November 1965 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-9110, released about September 1966",
+   "recorded_on": "1965-11-23",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (tenor saxophone, percussion)",
+    "Pharoah Sanders (tenor saxophone, percussion)",
+    "Elvin Jones (drums)",
+    "Jimmy Garrison (double bass, bass)",
+    "McCoy Tyner (piano)",
+    "Rashied Ali (drums)"
+   ],
+   "tracks": [
+    "The Father and the Son and the Holy Ghost",
+    "Compassion",
+    "Love",
+    "Consequences",
+    "Serenity"
+   ],
+   "same_leader": true,
+   "why": [
+    "engine"
+   ],
+   "engine": {
+    "alike": 2.9815,
+    "apart": 2.68
+   },
+   "shows": [
+    "alike",
+    "apart"
+   ],
+   "pinned": false,
+   "refs": [
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "T4",
+    "T5",
+    "T6"
+   ]
+  },
+  {
+   "record": "giant-steps",
+   "id": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1959,
+   "recorded": "May 4 and 5, December 2, 1959 · Atlantic Studios, New York · Atlantic",
+   "recorded_on": "1959-05-04",
+   "label": "Atlantic",
+   "players": [
+    "John Coltrane (tenor saxophone)",
+    "Art Taylor (drums)",
+    "Paul Chambers (double bass, bass)",
+    "Tommy Flanagan (piano)",
+    "Jimmy Cobb (drums)",
+    "Wynton Kelly (piano)"
+   ],
+   "tracks": [
+    "Giant Steps",
+    "Spiral",
+    "Syeeda's Song Flute",
+    "Naima",
+    "Mr. P.C."
+   ],
+   "same_leader": true,
+   "why": [
+    "engine"
+   ],
+   "engine": {
+    "alike": 2.1926,
+    "apart": 2.9796
+   },
+   "shows": [
+    "alike",
+    "apart"
+   ],
+   "pinned": false,
+   "refs": [
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "F10",
+    "F11",
+    "T7",
+    "T8",
+    "T9"
+   ]
+  },
+  {
+   "record": "interstellar-space",
+   "id": "interstellar-space",
+   "title": "Interstellar Space",
+   "artist": "John Coltrane",
+   "year": 1967,
+   "recorded": "22 February 1967 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! ASD-9277, released September 1974",
+   "recorded_on": "1967-02-22",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (bell, tenor saxophone, bells)",
+    "Rashied Ali (drums)"
+   ],
+   "tracks": [
+    "Mars",
+    "Venus",
+    "Jupiter",
+    "Saturn"
+   ],
+   "same_leader": true,
+   "why": [
+    "engine"
+   ],
+   "engine": {
+    "alike": 2.4608,
+    "apart": 2.2
+   },
+   "shows": [
+    "alike",
+    "apart"
+   ],
+   "pinned": false,
+   "refs": [
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "T10",
+    "T11",
+    "T12"
+   ]
+  },
+  {
+   "record": "live-at-birdland",
+   "id": "live-at-birdland",
+   "title": "Live at Birdland (or Crescent)",
+   "artist": "John Coltrane",
+   "year": 1963,
+   "recorded": "8 October 1963 · Birdland, New York (Afro Blue, I Want to Talk About You, The Promise); 18 November 1963 · Van Gelder Studio, Englewood Cliffs, New Jersey (Alabama, Your Lady) · Impulse! A-50, issued about January 1964",
+   "recorded_on": "1963-10-08",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (saxophone, soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "Jimmy Garrison (double bass, bass)",
+    "McCoy Tyner (piano)"
+   ],
+   "tracks": [
+    "Afro-Blue",
+    "I Want To Talk About You",
+    "The Promise",
+    "Alabama",
+    "Your Lady"
+   ],
+   "same_leader": true,
+   "why": [
+    "engine"
+   ],
+   "engine": {
+    "alike": 2.0681,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "F17",
+    "S28",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "T13",
+    "T14",
+    "T15"
+   ]
+  },
+  {
+   "record": "my-favorite-things",
+   "id": "my-favorite-things",
+   "title": "My Favorite Things",
+   "artist": "John Coltrane",
+   "year": 1960,
+   "recorded": "21, 24 and 26 October 1960 · Atlantic Studios, New York · Atlantic 1361, issued March 1961",
+   "recorded_on": "1960-10-21",
+   "label": "Atlantic",
+   "players": [
+    "John Coltrane (soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "McCoy Tyner (piano)",
+    "Steve Davis (double bass, bass)"
+   ],
+   "tracks": [
+    "My Favorite Things",
+    "Everytime We Say Goodbye",
+    "Summertime",
+    "But Not for Me"
+   ],
+   "same_leader": true,
+   "why": [
+    "engine"
+   ],
+   "engine": {
+    "alike": 1.9998,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "T16",
+    "T17",
+    "T18"
+   ]
+  },
+  {
+   "record": "live-at-the-village-vanguard",
+   "id": "live-at-the-village-vanguard",
+   "title": "Live at the Village Vanguard",
+   "artist": "John Coltrane",
+   "year": 1961,
+   "recorded": "November 2 and 3, 1961 · Village Vanguard, New York (live) · Impulse!",
+   "recorded_on": "1961-11-02",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "McCoy Tyner (piano)",
+    "Reggie Workman (double bass, bass)",
+    "Eric Dolphy (bass clarinet)",
+    "Jimmy Garrison (double bass, bass (chasin' the trane)"
+   ],
+   "tracks": [
+    "Spiritual",
+    "Softly As In A Morning Sunrise",
+    "Chasin' The Trane"
+   ],
+   "same_leader": true,
+   "why": [
+    "engine"
+   ],
+   "engine": {
+    "alike": 1.9272,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S34",
+    "S35",
+    "S36",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "T19",
+    "T20",
+    "T21"
+   ]
+  },
+  {
+   "record": "spiritual-unity",
+   "id": "spiritual-unity",
+   "title": "Spiritual Unity",
+   "artist": "Albert Ayler Trio",
+   "year": 1964,
+   "recorded": "July 10, 1964 · New York · ESP-Disk",
+   "recorded_on": "1964-07-10",
+   "label": "ESP‐Disk’",
+   "players": [
+    "Albert Ayler (tenor saxophone)",
+    "Albert Ayler Trio",
+    "Gary Peacock (double bass, bass)",
+    "Sunny Murray (drums)"
+   ],
+   "tracks": [
+    "Ghosts: First Variation",
+    "The Wizard",
+    "Spirits",
+    "Ghosts: Second Variation"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.8839,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S37",
+    "F34",
+    "F35",
+    "F36",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "T22",
+    "T23",
+    "T24"
+   ]
+  },
+  {
+   "record": "out-to-lunch",
+   "id": "out-to-lunch",
+   "title": "Out to Lunch!",
+   "artist": "Eric Dolphy",
+   "year": 1964,
+   "recorded": "February 25, 1964 · Van Gelder Studio, Englewood Cliffs NJ · Blue Note",
+   "recorded_on": "1964-02-25",
+   "label": "Blue Note",
+   "players": [
+    "Eric Dolphy (alto saxophone, bass clarinet, flute)",
+    "Bobby Hutcherson (vibraphone)",
+    "Freddie Hubbard (trumpet)",
+    "Richard Davis (double bass, bass)",
+    "Tony Williams (drums)"
+   ],
+   "tracks": [
+    "Hat and Beard",
+    "Something Sweet, Something Tender",
+    "Gazzelloni",
+    "Out to Lunch",
+    "Straight Up and Down"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.8663,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S38",
+    "S39",
+    "F37",
+    "F38",
+    "N3",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "T25",
+    "T26",
+    "T27"
+   ]
+  },
+  {
+   "record": "black-saint-and-the-sinner-lady",
+   "id": "black-saint-and-the-sinner-lady",
+   "title": "The Black Saint and the Sinner Lady",
+   "artist": "Charles Mingus",
+   "year": 1963,
+   "recorded": "January 20, 1963 · RCA Studios, New York · Impulse! A-35",
+   "recorded_on": "1963-01-20",
+   "label": "impulse!",
+   "players": [
+    "Charles Mingus (bass, double bass, piano)",
+    "Charlie Mariano (alto saxophone)",
+    "Dick Hafer (baritone saxophone, flute, oboe)",
+    "Don Butterfield (tuba, contrabass trombone)",
+    "Jerome Richardson (baritone saxophone, flute, soprano saxophone)",
+    "Quentin Jackson (trombone)",
+    "Richard Williams (trumpet)",
+    "Rolf Ericson (trumpet)",
+    "Dannie Richmond (drums)"
+   ],
+   "tracks": [
+    "Track A – Solo Dancer",
+    "Track B – Duet Solo Dancers",
+    "Track C – Group Dancers",
+    "Mode D / Mode E / Mode F"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.4619,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S40",
+    "S41",
+    "F39",
+    "F40",
+    "F41",
+    "N4",
+    "N5",
+    "C27",
+    "C28",
+    "C29",
+    "C30"
+   ]
+  },
+  {
+   "record": "karma",
+   "id": "karma",
+   "title": "Karma",
+   "artist": "Pharoah Sanders",
+   "year": 1969,
+   "recorded": "14 and 19 February 1969 · RCA Studios, New York · Impulse! AS-9181, produced by Bob Thiele, issued May 1969",
+   "recorded_on": "1969-02-14",
+   "label": "impulse!",
+   "players": [
+    "Pharoah Sanders (tenor saxophone)",
+    "James Spaulding (flute)",
+    "Julius Watkins (french horn)",
+    "Leon Thomas (percussion, vocals, vocal)",
+    "William Hart (membranophone)",
+    "Freddie Waits (drums)",
+    "Lonnie Liston Smith (piano)",
+    "Reggie Workman (bass, double bass)",
+    "Richard Davis (bass)"
+   ],
+   "tracks": [
+    "The Creator Has a Master Plan",
+    "Colors"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.305,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S42",
+    "S43",
+    "S44",
+    "S45",
+    "S46",
+    "S47",
+    "F42",
+    "F43",
+    "N6",
+    "N7",
+    "C31",
+    "C3",
+    "C32",
+    "C33",
+    "T28",
+    "T29"
+   ]
+  },
+  {
+   "record": "point-of-departure",
+   "id": "point-of-departure",
+   "title": "Point of Departure",
+   "artist": "Andrew Hill",
+   "year": 1964,
+   "recorded": "21 March 1964 · Van Gelder Studio, Englewood Cliffs, New Jersey · Blue Note BLP 4167, issued April 1965 (jazzdisco.org n.d.; Wikipedia n.d.)",
+   "recorded_on": "1964-03-21",
+   "label": "Blue Note",
+   "players": [
+    "Andrew Hill (piano)",
+    "Eric Dolphy (alto saxophone, bass clarinet, flute)",
+    "Kenny Dorham (trumpet)",
+    "Richard Davis (bass)",
+    "Tony Williams (drums)",
+    "Joe Henderson (tenor saxophone, flute)"
+   ],
+   "tracks": [
+    "Refuge",
+    "New Monastery",
+    "Spectrum",
+    "Flight 19",
+    "Dedication"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "nominated"
+   ],
+   "engine": {
+    "alike": 0.935,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "S48",
+    "S49",
+    "F44",
+    "N8",
+    "N9",
+    "T30"
+   ]
+  },
+  {
+   "record": "freedom-suite",
+   "id": "freedom-suite",
+   "title": "Freedom Suite",
+   "artist": "Sonny Rollins",
+   "year": 1958,
+   "recorded": "11 February (Levy 2022, ch. 20) or 27 February 1958 (jazzdisco.org n.d.) for the standards, 7 March 1958 for The Freedom Suite · WOR Studios, New York · Riverside RLP 12-258, issued May (Levy 2022, ch. 20) or June 1958 (Wikipedia n.d.)",
+   "recorded_on": "1958-02-11",
+   "label": "Riverside",
+   "players": [
+    "Sonny Rollins (tenor saxophone)",
+    "Max Roach (drums)",
+    "Oscar Pettiford (double bass, bass)"
+   ],
+   "tracks": [
+    "The Freedom Suite",
+    "Someday I'll Find You",
+    "Will You Still Be Mine?",
+    "Till There Was You (take 4)",
+    "Till There Was You (take 3)",
+    "Shadow Waltz"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N10",
+    "N11",
+    "C34",
+    "C35",
+    "C36",
+    "C37"
+   ]
+  },
+  {
+   "record": "mingus-ah-um",
+   "id": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959,
+   "recorded": "May 5 and 12, 1959 · Columbia 30th Street Studio, New York · Columbia CL 1370 / CS 8171",
+   "recorded_on": "1959-05-05",
+   "label": "Columbia",
+   "players": [
+    "Charles Mingus (double bass, bass)",
+    "Booker Ervin (tenor saxophone)",
+    "Jimmy Knepper (trombone)",
+    "John Handy (alto saxophone, clarinet, tenor saxophone)",
+    "Shafi Hadi (alto saxophone, tenor saxophone)",
+    "Willie Dennis (trombone)",
+    "Dannie Richmond (drums)",
+    "Horace Parlan (piano)"
+   ],
+   "tracks": [
+    "Better Git It in Your Soul",
+    "Goodbye Pork Pie Hat",
+    "Boogie Stop Shuffle",
+    "Self-Portrait in Three Colors",
+    "Open Letter to Duke",
+    "Bird Calls",
+    "Fables of Faubus",
+    "Pussy Cat Dues",
+    "Jelly Roll"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": true,
+   "refs": [
+    "N12",
+    "N13",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "T31",
+    "T32",
+    "T33"
+   ]
+  },
+  {
+   "record": "journey-in-satchidananda",
+   "id": "journey-in-satchidananda",
+   "title": "Journey in Satchidananda",
+   "artist": "Alice Coltrane",
+   "year": 1970,
+   "recorded": "November 8, 1970 · the Coltrane home studio, Dix Hills NY; Isis and Osiris July 4, 1970 · the Village Gate, New York · Impulse!",
+   "recorded_on": "1970-07-04",
+   "label": "impulse!",
+   "players": [
+    "Alice Coltrane (harp, piano)",
+    "Majid Shabazz (bell, tambourine, percussion)",
+    "Pharoah Sanders (percussion, soprano saxophone)",
+    "Tulsi (lute, tambura, tamboura)",
+    "Cecil McBee (bass)",
+    "Rashied Ali (drums)",
+    "Charlie Haden (bass)",
+    "Vishnu Wood (oud)"
+   ],
+   "tracks": [
+    "Journey in Satchidananda",
+    "Shiva-Loka",
+    "Stopover Bombay",
+    "Something About John Coltrane",
+    "Isis and Osiris"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N14",
+    "C38",
+    "C39",
+    "C40",
+    "C41"
+   ]
+  },
+  {
+   "record": "shape-of-jazz-to-come",
+   "id": "shape-of-jazz-to-come",
+   "title": "The Shape of Jazz to Come",
+   "artist": "Ornette Coleman",
+   "year": 1959,
+   "recorded": "May 22, 1959 · Radio Recorders, Hollywood · Atlantic",
+   "recorded_on": "1959-05-22",
+   "label": "Atlantic",
+   "players": [
+    "Ornette Coleman (alto saxophone)",
+    "Don Cherry (cornet)",
+    "Billy Higgins (drums)",
+    "Charlie Haden (double bass, bass)"
+   ],
+   "tracks": [
+    "Lonely Woman",
+    "Eventually",
+    "Peace",
+    "Focus On Sanity",
+    "Congeniality",
+    "Chronology"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N15",
+    "C42",
+    "C43",
+    "C44",
+    "C45"
+   ]
+  },
+  {
+   "record": "body-and-soul",
+   "id": "body-and-soul",
+   "title": "Body and Soul",
+   "artist": "Coleman Hawkins",
+   "year": 1939,
+   "recorded": "11 October 1939 · RCA Victor studios, New York · Bluebird 78s; 20 January 1956 · Webster Hall, New York · RCA Victor LPM-1281 (here from a 1996 RCA compilation)",
+   "recorded_on": "1939-10-11",
+   "label": "",
+   "players": [
+    "Coleman Hawkins (tenor saxophone)",
+    "11 October 1939: Joe Guy, Tommy Lindsay (trumpet)"
+   ],
+   "tracks": [
+    "Meet Doctor Foo",
+    "Fine Dinner",
+    "She's Funny That Way",
+    "Body and Soul",
+    "When Day Is Done",
+    "The Sheik of Araby",
+    "My Blue Heaven",
+    "Bouncing with Bean",
+    "Say It Isn't So",
+    "Spotlite",
+    "April in Paris",
+    "How Strange",
+    "Half Step Down, Please",
+    "Angel Face",
+    "There Will Never Be Another You",
+    "The Bean Stalks Again",
+    "Body and Soul (1956)",
+    "I Love Paris",
+    "Under Paris Skies"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C46",
+    "C47",
+    "C48",
+    "C49",
+    "T34",
+    "T35"
+   ]
+  },
+  {
+   "record": "something-else",
+   "id": "something-else",
+   "title": "Something Else!!!!",
+   "artist": "Ornette Coleman",
+   "year": 1958,
+   "recorded": "February 10 and 22, March 24, 1958 · Contemporary's studio, Los Angeles · Contemporary",
+   "recorded_on": "1958-02-10",
+   "label": "Contemporary",
+   "players": [
+    "Ornette Coleman (alto saxophone)",
+    "Don Cherry (cornet, trumpet)",
+    "Billy Higgins (drums)",
+    "Don Payne (double bass, bass)",
+    "Walter Norris (piano accordion, piano)"
+   ],
+   "tracks": [
+    "invisible",
+    "the blessing",
+    "jayne",
+    "chippie",
+    "the disguise",
+    "angel voice",
+    "alpha",
+    "when will the blues leave?",
+    "the sphinx"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C42",
+    "C43",
+    "C44",
+    "C45"
+   ]
+  },
+  {
+   "record": "brilliant-corners",
+   "id": "brilliant-corners",
+   "title": "Brilliant Corners",
+   "artist": "Thelonious Monk",
+   "year": 1956,
+   "recorded": "October 9, October 15 and December 7, 1956 · Reeves Sound Studios, New York · Riverside",
+   "recorded_on": "1956-10-09",
+   "label": "Riverside",
+   "players": [
+    "Thelonious Monk (celesta, piano)",
+    "Ernie Henry (alto saxophone)",
+    "Sonny Rollins (tenor saxophone)",
+    "Max Roach (drums)",
+    "Oscar Pettiford (double bass, bass)",
+    "Clark Terry (trumpet)",
+    "Paul Chambers (double bass, bass)"
+   ],
+   "tracks": [
+    "Brilliant Corners",
+    "Ba-Lue Bolivar Ba-Lues-Are",
+    "Pannonica",
+    "I Surrender, Dear",
+    "Bemsha Swing"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C50",
+    "C51",
+    "C52",
+    "C53"
+   ]
+  },
+  {
+   "record": "dolphy-in-europe",
+   "id": "dolphy-in-europe",
+   "title": "In Europe, Vol. 1",
+   "artist": "Eric Dolphy",
+   "year": 1961,
+   "recorded": "8 September 1961 · Studenterforeningen Foredragssal, Copenhagen · recorded live by Debut, issued as Prestige PR 7304 in 1964 (here from a 2012 complete-concerts set)",
+   "recorded_on": "1961-09-08",
+   "label": "",
+   "players": [
+    "Eric Dolphy (flute, bass clarinet)",
+    "Bent Axen (piano)",
+    "Chuck Israels (bass)",
+    "Erik Moseholm (bass)",
+    "Jørn Elniff (drums)"
+   ],
+   "tracks": [
+    "Don't Blame Me",
+    "When Lights Are Low",
+    "Don't Blame Me #2",
+    "Les",
+    "The Way You Look Tonight",
+    "Woody'n You",
+    "Laura",
+    "Glad to Be Unhappy",
+    "God Bless the Child",
+    "In The Blues [Takes 1-3]",
+    "Hi-Fly",
+    "Oleo",
+    "When Lights Are Low #2",
+    "Laura #2",
+    "52nd Street Theme"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C23",
+    "C24",
+    "C25",
+    "C26"
+   ]
+  },
+  {
+   "record": "our-man-in-jazz",
+   "id": "our-man-in-jazz",
+   "title": "Our Man in Jazz",
+   "artist": "Sonny Rollins",
+   "year": 1962,
+   "recorded": "July 27–28, 1962 · Village Gate, New York (live) · RCA Victor; last three tracks February 20, 1963 · RCA studio, New York",
+   "recorded_on": "1962-07-27",
+   "label": "RCA Victor",
+   "players": [
+    "Sonny Rollins (tenor saxophone)",
+    "Don Cherry (cornet)",
+    "Billy Higgins (drums)",
+    "Bob Cranshaw (bass)",
+    "Henry Grimes (bass, double bass)"
+   ],
+   "tracks": [
+    "Oleo",
+    "Dearly Beloved",
+    "Doxy",
+    "You Are My Lucky Star",
+    "I Could Write A Book",
+    "There Will Never Be Another You"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C34",
+    "C35",
+    "C36",
+    "C37"
+   ]
+  },
+  {
+   "record": "saxophone-colossus",
+   "id": "saxophone-colossus",
+   "title": "Saxophone Colossus",
+   "artist": "Sonny Rollins",
+   "year": 1956,
+   "recorded": "June 22, 1956 · Van Gelder Studio, Hackensack NJ · Prestige",
+   "recorded_on": "1956-06-22",
+   "label": "Prestige",
+   "players": [
+    "Sonny Rollins (tenor saxophone)",
+    "Doug Watkins (double bass, bass)",
+    "Max Roach (drums)",
+    "Tommy Flanagan (piano)"
+   ],
+   "tracks": [
+    "St. Thomas",
+    "You Don't Know What Love Is",
+    "Strode Rode",
+    "Moritat",
+    "Blue 7"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": true,
+   "refs": [
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "T36"
+   ]
+  }
+ ],
+ "refs": {
+  "Q1": {
+   "id": "Q1",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-ayler-spiritual-music",
+   "says": "Albert Ayler on Coltrane's music, quoted at the head of Wilmer's Coltrane chapter.",
+   "words": "That's why I regard the music he played as spiritual music — John’s way of getting closer and closer to the Creator.",
+   "who": "Valerie Wilmer",
+   "year": 1977,
+   "stance": "social",
+   "source": "wilmer-1977-serious"
+  },
+  "Q2": {
+   "id": "Q2",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-demicheal-significant",
+   "says": "The 1965 Down Beat review: the record brings his earlier ideas together.",
+   "words": "“This record is thoroughly a work of art,” wrote Don DeMicheal. “This is a significant album, because Coltrane has brought together the promising but underdeveloped aspects of his previous work; has shorn, compressed, extended, and tamed them; and has emerged a greater artist for it.”",
+   "who": "Bill Milkowski",
+   "year": 2025,
+   "stance": "press",
+   "source": "downbeat-2025-lovesupreme"
+  },
+  "Q3": {
+   "id": "Q3",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-deveaux-lull",
+   "says": "DeVeaux and Giddins: an avant-garde record the public found approachable, in retrospect a lull before the storm.",
+   "words": "A Love Supreme represented a type of avant-garde jazz that the public found approachable and satisfying; his old and new admirers closed ranks behind it. In retrospect, the album was a lull before the storm.",
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "Q4": {
+   "id": "Q4",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-jost-synthesis",
+   "says": "Jost: each part gives the players a different frame to improvise in.",
+   "words": "a relatively freely treated modality in Acknowledgement; cadentia! eight-bar periods in Resolution; a twelve-bar blues pattern with a modal flavour in Pursuance; and finally, strict modality in Psa/m, a piece of intensive simplicity.",
+   "who": "Ekkehard Jost",
+   "year": 1974,
+   "stance": "formal",
+   "source": "jost-1974-freejazz"
+  },
+  "Q5": {
+   "id": "Q5",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-kahn-demicheal-peace",
+   "says": "Don DeMicheal's 1965 Down Beat review hears a new peace in the playing.",
+   "words": "I don’t know how Coltrane’s rediscovery has changed him as a man, but there is a change in his music—not a radical change, but one that has produced a peace not often heard in his playing previously, and Coltrane’s peace induces reflection in the listener.",
+   "who": "Ashley Kahn",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-lovesupreme"
+  },
+  "Q6": {
+   "id": "Q6",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-liner-offering",
+   "says": "Coltrane's own statement of what the record is for.",
+   "words": "This album is a humble offering to Him. An attempt to say \"THANK YOU GOD\" through our work, even as we do in our hearts and with our tongues.",
+   "who": "John Coltrane",
+   "year": 1964,
+   "stance": "musician",
+   "source": "coltrane-1964-linernotes"
+  },
+  "Q7": {
+   "id": "Q7",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-nyt-1965-year",
+   "says": "A 1966 New York Times piece reports the 1965 record-of-the-year awards.",
+   "words": "chose his recording of \"A Love Supreme\" as the record of the year, a choice that was echoed in a poll conducted by Jazz magazine.",
+   "who": "The New York Times, 24 April 1966",
+   "year": 1966,
+   "stance": "press",
+   "source": "nyt-1966-avantgarde"
+  },
+  "Q8": {
+   "id": "Q8",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-porter85-arch",
+   "says": "Porter's map: part 1 a prelude, tension rising in part 2, the peak in the fast part 3.",
+   "words": "The four parts form an archlike dramatic succession. Part i functions as a prelude; the tension increases in Part 2 and peaks in Part 3, the fastest section, which begins with a frenzied drum solo.",
+   "who": "Lewis Porter",
+   "year": 1985,
+   "stance": "formal",
+   "source": "porter-1985-lovesupreme"
+  },
+  "Q9": {
+   "id": "Q9",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-porter98-pilgrim",
+   "says": "Porter reads the four titles as the stages of a spiritual journey.",
+   "words": "The four sections of A Love Supreme, “Acknowledgement,” “Resolution,” “Pursuance,” and “Psalm,” sug- gest a kind of pilgrim’s progress, in which the pilgrim acknowledges the divine, resolves to pursue it, searches, and, eventually, celebrates what has been at- tained in song.",
+   "who": "Lewis Porter",
+   "year": 1998,
+   "stance": "formal",
+   "source": "porter-1998-coltrane"
+  },
+  "Q10": {
+   "id": "Q10",
+   "kind": "quote",
+   "ref": "quote:a-love-supreme:als-ratliff-manuscript",
+   "says": "Coltrane's sketch planned a much bigger band than the quartet you hear.",
+   "words": "Coltrane felt the piece could be arranged for a group of nine: tenor saxophone and “one other horn,” piano, trap drums, two basses, two conga players, and one timbales player.",
+   "who": "Ben Ratliff",
+   "year": 2007,
+   "stance": "press",
+   "source": "ratliff-2007-coltrane"
+  },
+  "Q11": {
+   "id": "Q11",
+   "kind": "quote",
+   "ref": "quote:tags:57bb59f83b975424",
+   "says": "says the record is not Avant-garde jazz",
+   "words": "But I do think that, if you look at what Coltrane recorded within the idiom of the avant-garde -- I mean, it's really hard to say what is avant-garde in Coltrane. To me, A Love Supreme is completely not avant-garde, but to some people that's the avant-garde.",
+   "who": "Dave Reitzes",
+   "year": 1999,
+   "stance": "musician",
+   "source": "reitzes-1999-shipppsf"
+  },
+  "Q12": {
+   "id": "Q12",
+   "kind": "quote",
+   "ref": "quote:tags:d23626f34f08d7cb",
+   "says": "names the record Modal jazz",
+   "words": "not to say that all modal music had the same impact as A Love Supreme.",
+   "who": "Ben Ratliff",
+   "year": 2002,
+   "stance": "press",
+   "source": "ratliff-2002-essential"
+  },
+  "C1": {
+   "id": "C1",
+   "kind": "claim",
+   "ref": "claim:b14a42eb14e8",
+   "says": "In \"Psalm\", the fourth movement of A Love Supreme, Coltrane recites through his saxophone a poem dedicated to God.",
+   "words": "The fourth movement of the suite, “Psalm,” is, in fact, a poem dedicated to God that Coltrane recites through his saxophone.",
+   "relation": "from",
+   "voices": 6,
+   "who": "Henry Kuntz",
+   "stance": "press",
+   "source": "kuntz-nd-interstellar"
+  },
+  "C2": {
+   "id": "C2",
+   "kind": "claim",
+   "ref": "claim:42c4644a7f30",
+   "says": "Frank Lowe heard in A Love Supreme that John Coltrane had \"urbanized the spirituals\".",
+   "words": "realized in an instant that Coltrane had “urbanized the spirituals… instead of compositions being ‘Old Rugged Cross,’ they became ‘A Love Supreme.’”",
+   "relation": "from",
+   "voices": 2,
+   "who": "Frank Lowe, in Andy Beta",
+   "year": 2026,
+   "stance": "unset",
+   "source": "beta-2026-cosmic"
+  },
+  "C3": {
+   "id": "C3",
+   "kind": "claim",
+   "ref": "claim:ba265db7b7df",
+   "says": "Ian Scott Horst calls \"The Creator Has a Master Plan\", by Pharaoh Sanders and Leon Thomas, a kind of sequel to Coltrane's \"A Love Supreme\".",
+   "words": "“A kind of sequel to Coltrane's ‘A Love Supreme,’ ‘The Creator Has A Master Plan’ is, in its original form, an extended 32-minute distillation of its authors' musical and cultural ideas.",
+   "relation": "from",
+   "voices": 2,
+   "who": "Ian Scott Horst, in The Wonderful World of Louis Armstrong",
+   "year": 2008,
+   "stance": "press",
+   "source": "dippermouth-2008-creator"
+  },
+  "C4": {
+   "id": "C4",
+   "kind": "claim",
+   "ref": "claim:112cef9fe2af",
+   "says": "By the time of A Love Supreme, Coltrane saw his music as an extension of his beliefs, which leaned toward a kind of universal religion.",
+   "words": "Coltrane had come to see his music as an extension of his religious beliefs; he was leaning more and more toward a kind of universal religion",
+   "relation": "from",
+   "voices": 1,
+   "who": "Lewis Porter",
+   "year": 1998,
+   "stance": "formal",
+   "source": "porter-1998-coltrane"
+  },
+  "C5": {
+   "id": "C5",
+   "kind": "claim",
+   "ref": "claim:2c054cf26820",
+   "says": "The opening in E of A Love Supreme may be Coltrane's tribute to “My Favorite Things”, whose open-ended vamps the first movement also uses.",
+   "words": "So, Coltrane may be saying that “My Favorite Things” led to A Love Supreme. And he is representing that by having an “opening” in E that leads to the main piece.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Lewis Porter",
+   "year": 2023,
+   "stance": "formal",
+   "source": "porter-2023-lovesupreme2"
+  },
+  "C6": {
+   "id": "C6",
+   "kind": "claim",
+   "ref": "claim:2cc336ce907e",
+   "says": "John Coltrane wrote that A Love Supreme was a humble offering to God in thanks for the spiritual awakening of 1957.",
+   "words": "“During the year 1957, I experienced, by the grace of God, a spiritual awakening which was to lead me to a richer, fuller, more productive life,” Coltrane continued in the notes.",
+   "relation": "from",
+   "voices": 1,
+   "who": "John Coltrane, in Bill Milkowski",
+   "year": 2025,
+   "stance": "press",
+   "source": "downbeat-2025-lovesupreme"
+  },
+  "C7": {
+   "id": "C7",
+   "kind": "claim",
+   "ref": "claim:81086fdff0fa",
+   "says": "Some see Pharoah Sanders’s “The Creator Has a Master Plan” as a sequel to John Coltrane’s A Love Supreme, whose opening it echoes.",
+   "words": "Some see this piece as a kind of sequel to Sanders' mentor John Coltrane's legendary 1965 recording A Love Supreme (whose opening it echoes",
+   "relation": "from",
+   "voices": 1,
+   "who": "Wikipedia",
+   "year": 2026,
+   "stance": "reference",
+   "source": "wikipedia-2026-karma"
+  },
+  "C8": {
+   "id": "C8",
+   "kind": "claim",
+   "ref": "claim:869ac5bce338",
+   "says": "Interstellar Space fuses the rhythmic agitation and dense harmony of Coltrane's period with Pharoah Sanders with the swing and lyric grace of his quartet.",
+   "words": "The rhythmic agitation and harmony density which in his most challenging music (the period with Pharoah Sanders) built toward the cathartic scream is combined and fused with the swing and lyric grace of his work with the quartet (e.g., A Love Supreme).",
+   "relation": "from",
+   "voices": 1,
+   "who": "Henry Kuntz",
+   "stance": "press",
+   "source": "kuntz-nd-interstellar"
+  },
+  "C9": {
+   "id": "C9",
+   "kind": "claim",
+   "ref": "claim:5562efb70448",
+   "says": "John Coltrane was a leading force in bringing spirituality, or mysticism, to jazz.",
+   "words": "he was also a leading force in bringing spirituality and/or mysticism (depending on your perspective) to jazz",
+   "relation": "brought",
+   "voices": 5,
+   "who": "DBW (warr.org)",
+   "stance": "unset",
+   "source": "warr-nd-trane"
+  },
+  "C10": {
+   "id": "C10",
+   "kind": "claim",
+   "ref": "claim:7165b6cee5d4",
+   "says": "“Giant Steps” introduced the “Coltrane changes”, progressions that cycle at speed through key centers a major third apart.",
+   "words": "The title track introduced what became known as \"Coltrane changes\" — chord progressions that cycle through key centers a major third apart at rapid tempo",
+   "relation": "brought",
+   "voices": 12,
+   "who": "AllSolos",
+   "stance": "reference",
+   "source": "allsolos-nd-giantsteps"
+  },
+  "C11": {
+   "id": "C11",
+   "kind": "claim",
+   "ref": "claim:e6538c04dcdb",
+   "says": "Dexter Gordon was for quite a while the biggest influence on John Coltrane, and he influenced Sonny Rollins too.",
+   "words": "Coltrane’s biggest influence for quite a while was Dexter Gordon, who also influenced Rollins",
+   "relation": "from",
+   "voices": 8,
+   "who": "Amiri Baraka",
+   "year": 1963,
+   "stance": "social",
+   "source": "baraka-1963-coltrane"
+  },
+  "C12": {
+   "id": "C12",
+   "kind": "claim",
+   "ref": "claim:112631426438",
+   "says": "Steve Lacy was apparently the inspiration behind Coltrane's taking up the soprano saxophone.",
+   "words": "apparently, the inspiration behind Coltrane taking up the soprano saxophone",
+   "relation": "from",
+   "voices": 4,
+   "who": "Valerie Wilmer",
+   "year": 1977,
+   "stance": "social",
+   "source": "wilmer-1977-serious"
+  },
+  "C13": {
+   "id": "C13",
+   "kind": "claim",
+   "ref": "claim:1ea35c6b1bbf",
+   "says": "John Coltrane was among the first to play what is now called world music.",
+   "words": "He was among the first to play what is now called world music.",
+   "relation": "first",
+   "voices": 5,
+   "who": "Lewis Porter",
+   "stance": "formal",
+   "source": "encyclopedia-nd-coltrane"
+  },
+  "C14": {
+   "id": "C14",
+   "kind": "claim",
+   "ref": "claim:9c7a61d344a4",
+   "says": "John Fordham credits John Coltrane with inventing the multi-voiced “sheets of sound” saxophone technique.",
+   "words": "as Coleman had for jettisoning song-based harmonies, or Coltrane for inventing the multi-voiced \"sheets of sound\" saxophone technique",
+   "relation": "first",
+   "voices": 5,
+   "who": "John Fordham",
+   "year": 2007,
+   "stance": "press",
+   "source": "fordham-2007-hill"
+  },
+  "S1": {
+   "id": "S1",
+   "kind": "said",
+   "ref": "source:beta-2026-cosmic",
+   "factor": 23,
+   "says": "Kind of Blue and A Love Supreme are canonical Davis and Coltrane albums and entry points into jazz far from what was considered jazz.",
+   "words": "canonical albums of Davis and Coltrane like Kind of Blue and A Love Supreme",
+   "relation": "groups",
+   "who": "Andy Beta",
+   "year": 2026,
+   "stance": "unset",
+   "source": "beta-2026-cosmic"
+  },
+  "S2": {
+   "id": "S2",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-flamenco",
+   "factor": 23,
+   "says": "Improvisatory rock musicians of the 1960s looked to Kind of Blue and A Love Supreme, among other records, for inspiration.",
+   "words": "Kind of Blue for inspiration, along with other Davis albums, as well as Coltrane's modal records My Favorite Things (1961) and A Love Supreme",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-flamenco"
+  },
+  "S3": {
+   "id": "S3",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-kindofblue",
+   "factor": 23,
+   "says": "Improvisatory rock musicians of the 1960s looked to Kind of Blue and A Love Supreme, among other records, for inspiration.",
+   "words": "Kind of Blue for inspiration, along with other Davis albums, as well as Coltrane's modal records My Favorite Things (1961) and A Love Supreme",
+   "relation": "groups",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-kindofblue"
+  },
+  "S4": {
+   "id": "S4",
+   "kind": "said",
+   "ref": "source:murphy-2023-ahum",
+   "factor": 23,
+   "says": "The passage names A Love Supreme and Kind of Blue as albums with more emotional import or arguably better than Mingus Ah Um.",
+   "words": "Kind of Blue and Giant Steps are well-loved and oft-invoked touchstones whenever these discussions arise), or albums with more emotional import (A Love Supreme",
+   "relation": "names",
+   "who": "Sean Murphy",
+   "year": 2009,
+   "stance": "press",
+   "source": "murphy-2023-ahum"
+  },
+  "S5": {
+   "id": "S5",
+   "kind": "said",
+   "ref": "source:ratliff-2002-essential",
+   "factor": 24,
+   "says": "A Love Supreme had greater impact; Kind of Blue, another modal masterpiece, has no religious or social meaning and is just music.",
+   "words": "the same impact as A Love Supreme. (Kind of Blue, one of the other masterpieces of the modal style, has no religious or social meaning",
+   "relation": "contrasts",
+   "pages": "pp. 188–189",
+   "who": "Ben Ratliff",
+   "year": 2002,
+   "stance": "press",
+   "source": "ratliff-2002-essential"
+  },
+  "S6": {
+   "id": "S6",
+   "kind": "said",
+   "ref": "source:kahn-2002-lovesupreme",
+   "factor": 24,
+   "says": "A Love Supreme differs from Kind of Blue in style and effect.",
+   "words": "But A Love Supreme is not Kind of Blue , neither in style nor in effect.",
+   "relation": "contrasts",
+   "pages": "pp. 19–20",
+   "who": "Ashley Kahn",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-lovesupreme"
+  },
+  "F1": {
+   "id": "F1",
+   "kind": "factor",
+   "ref": "factor:22",
+   "says": "John Coltrane leads A Love Supreme and plays tenor saxophone on Kind of Blue",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.8367
+  },
+  "F2": {
+   "id": "F2",
+   "kind": "factor",
+   "ref": "factor:27",
+   "says": "A Love Supreme has even or nearly even eighth notes; Kind of Blue has a hard swing (the middle track: 1.49 and 2.90 as the swing ratio)",
+   "layer": "sound",
+   "direction": "oppositional",
+   "strength": 0.4468
+  },
+  "N1": {
+   "id": "N1",
+   "kind": "chapter",
+   "ref": "source:davis-1989-miles",
+   "says": "Miles Davis with Quincy Troupe, Miles: The Autobiography (1989): the chapter “THE SECOND QUINTET TIMES ARE CHANGING” names A Love Supreme 2 times and Kind of Blue 2 times",
+   "words": [
+    "… he was it, and that was cool with me. It was this way for many intellectual and revolutionary whites and Asians as well. Even his change to a more spiritual music in the music on A Love Supreme — which was like a prayer— reached out and influenced those people who were into peace, hippies and people like that. I heard he played a lot of love-ins, which was becoming the rage all …",
+    "… people like me were just getting too popular and too powerful in the music industry. They had to find a way to clip my wings. They loved the melodic, lyrical thing we were doing in Kind of Blue , but the popularity of it and the influence we got from doing it scared them. When those critics had pushed the way-out thing and people started to turn off, the critics dropped it like …"
+   ],
+   "chapter": 13,
+   "who": "Miles Davis with Quincy Troupe",
+   "year": 1989,
+   "stance": "unset",
+   "source": "davis-1989-miles"
+  },
+  "N2": {
+   "id": "N2",
+   "kind": "chapter",
+   "ref": "source:kahn-2002-jerryjazz",
+   "says": "Ashley Kahn (interviewed by Joe Maita), Kind of Blue: The Making of the Miles Davis Masterpiece — interview with author Ashley Kahn (2002): one stretch of the text names A Love Supreme 2 times and Kind of Blue 3 times",
+   "words": [
+    "… just want my agent to seal the deal first! _________________________________ Miles Davis products at Amazon.com _______________________________ * If you enjoyed this interview, you may want to read our interview with Ashley Kahn on John Coltrane’s A Love Supreme . Share this: Tags: african american history, ashley kahn, jazz history, kind of blue, miles davis Author Joe MaitaPosted on April 29, 2002April 2, 2022Categories InterviewsTags african american history, ashley kahn, jazz history, kind of …",
+    "… American experience. In addition – as he had on the previous sextet album Milestones – Miles was not above a well-crafted double-entendre, and as an album name “ Kind of Blue ” certainly offers more than one meaning. The music is both melancholy and sort of “blue”, and is loosely structured in many cases on the form of the blues (particularaly All Blues and Freddie Freeloader) …"
+   ],
+   "who": "Ashley Kahn (interviewed by Joe Maita)",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-jerryjazz"
+  },
+  "C15": {
+   "id": "C15",
+   "kind": "claim",
+   "ref": "claim:45f4441db621",
+   "says": "John Coltrane called his third-related chords a passing phase; through Miles Davis and Kind of Blue, modal pieces came to predominate in his music.",
+   "words": "Through the influence of Davis and the Kind of Blue album, in his own groups, and in his composing, modal pieces would predominate.",
+   "relation": "from",
+   "voices": 8,
+   "who": "Lewis Porter",
+   "stance": "formal",
+   "source": "encyclopedia-nd-coltrane"
+  },
+  "C16": {
+   "id": "C16",
+   "kind": "claim",
+   "ref": "claim:eef9781a3e37",
+   "says": "John Coltrane's dense sheets of sound were diametrically opposed to Miles Davis's use of space.",
+   "words": "Coltrane developed a direction diametrically opposed to Miles's approach—the high-density playing known as \"sheets of sound.\"",
+   "relation": "against",
+   "voices": 8,
+   "who": "Tosh",
+   "year": 2026,
+   "stance": "unset",
+   "source": "note-nd-giantsteps"
+  },
+  "C17": {
+   "id": "C17",
+   "kind": "claim",
+   "ref": "claim:5bde44b777ff",
+   "says": "In So What, Miles Davis plays 3.4 notes per measure on average, and John Coltrane 5.8.",
+   "words": "he plays only 3.4 notes per measure on the average (in contrast, Coltrane plays 5.8 notes per measure in his solo in the same recording)",
+   "relation": "against",
+   "voices": 3,
+   "who": "Thomas Owens",
+   "year": 1995,
+   "stance": "formal",
+   "source": "owens-1995-bebop"
+  },
+  "C18": {
+   "id": "C18",
+   "kind": "claim",
+   "ref": "claim:a5ac36706a84",
+   "says": "While Coltrane was piling up chords in “Giant Steps”, Miles Davis was becoming interested in doing away with chord progressions.",
+   "words": "At the same time that Coltrane was developing his “Giant Steps” chordal concepts, Miles Davis was becoming interested in doing away with chord progressions.",
+   "relation": "against",
+   "voices": 3,
+   "who": "Lewis Porter",
+   "year": 1998,
+   "stance": "formal",
+   "source": "porter-1998-coltrane"
+  },
+  "T1": {
+   "id": "T1",
+   "kind": "tracks",
+   "ref": "factor:661",
+   "says": "“Part 1: Acknowledgement” has even or nearly even eighth notes; “Freddie Freeloader” has a hard swing (1.08 and 2.95 as the swing ratio)",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "kind-of-blue/freddie-freeloader",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "Freddie Freeloader"
+   ],
+   "list": "apart"
+  },
+  "T2": {
+   "id": "T2",
+   "kind": "tracks",
+   "ref": "factor:662",
+   "says": "“Part 1: Acknowledgement” has even or nearly even eighth notes; “So What” has a hard swing (1.08 and 2.90 as the swing ratio)",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "kind-of-blue/so-what",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "So What"
+   ],
+   "list": "apart"
+  },
+  "T3": {
+   "id": "T3",
+   "kind": "tracks",
+   "ref": "factor:732",
+   "says": "“Part 3: Pursuance” has a fast tempo; “Blue in Green” has a slow tempo (300 and 56 beats a minute); both have a bass that does not walk (0.25 and 0.32 of the track with a walking bass); both have many piano notes per beat; “Part 3: Pursuance” has a busy piano; “Blue in Green” has a sparse piano",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "kind-of-blue/blue-in-green",
+   "titles": [
+    "Part 3: Pursuance",
+    "Blue in Green"
+   ],
+   "list": "apart"
+  },
+  "S7": {
+   "id": "S7",
+   "kind": "said",
+   "ref": "source:kahn-2002-lovesupreme",
+   "factor": 57,
+   "says": "Meditations is an extension of A Love Supreme, since the conception of that force keeps changing shape.",
+   "words": "[ Meditations ] is an extension of A Love Supreme",
+   "relation": "likens",
+   "pages": "pp. 217–218",
+   "who": "Ashley Kahn",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-lovesupreme"
+  },
+  "S8": {
+   "id": "S8",
+   "kind": "said",
+   "ref": "source:williams-1970-tradition",
+   "factor": 57,
+   "says": "Meditations was offered as an extension of A Love Supreme.",
+   "words": "The later Meditations was offered as an “extension” of A Love Supreme.",
+   "relation": "likens",
+   "pages": "pp. 217–218",
+   "who": "MARTIN WILLIAMS",
+   "year": 1970,
+   "stance": "formal",
+   "source": "williams-1970-tradition"
+  },
+  "S9": {
+   "id": "S9",
+   "kind": "said",
+   "ref": "source:mandel-2026-interstellar",
+   "factor": 57,
+   "says": "Meditations is the more tempestuous long-form follow-up to A Love Supreme.",
+   "words": "the more tempestuous long-form follow-up to A Love Supreme",
+   "relation": "likens",
+   "who": "Howard Mandel",
+   "year": 2026,
+   "stance": "unset",
+   "source": "mandel-2026-interstellar"
+  },
+  "S10": {
+   "id": "S10",
+   "kind": "said",
+   "ref": "source:milkowski-2025-lovesupreme",
+   "factor": 57,
+   "says": "Coltrane intended Meditations to be a spiritual sequel to A Love Supreme.",
+   "words": "which Coltrane intended to be a spiritual sequel to his A Love Supreme suite",
+   "relation": "likens",
+   "who": "Bill Milkowski",
+   "year": 2025,
+   "stance": "unset",
+   "source": "milkowski-2025-lovesupreme"
+  },
+  "S11": {
+   "id": "S11",
+   "kind": "said",
+   "ref": "quote:tags:1f85774829590968",
+   "factor": 3050,
+   "says": "Coltrane's year of transition begins with A Love Supreme, his greatest work, and ends with Meditations, a similarly conceptualized but radically freer work.",
+   "words": "recorded in December 1964 and generally regarded as his greatest work (Wynn 169), and ending with Meditations, a similarly conceptualized but radically freer work",
+   "relation": "contrasts",
+   "who": "Scott Anderson",
+   "year": 1996,
+   "stance": "unset",
+   "source": "anderson-1996-favoritethings"
+  },
+  "S12": {
+   "id": "S12",
+   "kind": "said",
+   "ref": "source:giddins-2002-coltrane",
+   "factor": 3050,
+   "says": "A Love Supreme did not seem like a great transition, while Meditations did.",
+   "words": "It didn’t seem like a great transition in the sense that Ascension did, or Meditations",
+   "relation": "contrasts",
+   "who": "Joe Maita",
+   "year": 2002,
+   "stance": "musician",
+   "source": "giddins-2002-coltrane"
+  },
+  "S13": {
+   "id": "S13",
+   "kind": "said",
+   "ref": "quote:meditations:penguin-motivic",
+   "factor": 56,
+   "says": "Meditations emerges directly out of A Love Supreme.",
+   "words": "This is music that emerges directly out of A Love Supreme",
+   "relation": "likens",
+   "pages": "p. 291",
+   "who": "Richard Cook and Brian Morton",
+   "year": 2008,
+   "stance": "reference",
+   "source": "cook-2008-penguin"
+  },
+  "S14": {
+   "id": "S14",
+   "kind": "said",
+   "ref": "quote:meditations:baraka-titles",
+   "factor": 56,
+   "says": "A Love Supreme and Meditations are among Coltrane tunes whose titles imply a strong religious will and a way into God.",
+   "words": "The titles of Trane's tunes, \"A Love Supreme,\" \"Meditations,\" \"Ascension,\" imply a strong religious will",
+   "relation": "groups",
+   "pages": "The Changing Same",
+   "who": "Amiri Baraka (LeRoi Jones)",
+   "year": 1967,
+   "stance": "social",
+   "source": "baraka-1967-changing"
+  },
+  "F3": {
+   "id": "F3",
+   "kind": "factor",
+   "ref": "factor:59",
+   "says": "stored quotes describe both with the terms cell and motif",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.4403
+  },
+  "F4": {
+   "id": "F4",
+   "kind": "factor",
+   "ref": "factor:55",
+   "says": "recorded 11 months apart (1964–1965)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.6815
+  },
+  "F5": {
+   "id": "F5",
+   "kind": "factor",
+   "ref": "factor:52",
+   "says": "John Coltrane leads both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 1.0
+  },
+  "F6": {
+   "id": "F6",
+   "kind": "factor",
+   "ref": "factor:50",
+   "says": "Elvin Jones plays on both (drums)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6481
+  },
+  "F7": {
+   "id": "F7",
+   "kind": "factor",
+   "ref": "factor:51",
+   "says": "Jimmy Garrison plays on both (double bass)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "F8": {
+   "id": "F8",
+   "kind": "factor",
+   "ref": "factor:53",
+   "says": "McCoy Tyner plays on both (piano)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "F9": {
+   "id": "F9",
+   "kind": "factor",
+   "ref": "factor:54",
+   "says": "both were recorded at Van Gelder Studio",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.2891
+  },
+  "T4": {
+   "id": "T4",
+   "kind": "tracks",
+   "ref": "factor:807",
+   "says": "on both, the tenor saxophone leads most of the track (0.89 and 1.00 of the track); both have almost no steady beat (0.04 and 0.00 of the track on a steady beat); “Part 4: Psalm” has sparse drums; “Serenity” has busy drums",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "meditations/serenity",
+   "titles": [
+    "Part 4: Psalm",
+    "Serenity"
+   ],
+   "list": "alike"
+  },
+  "T5": {
+   "id": "T5",
+   "kind": "tracks",
+   "ref": "factor:757",
+   "says": "both have a busy piano; both have almost no steady beat (0.15 and 0.02 of the track on a steady beat)",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "meditations/love",
+   "titles": [
+    "Part 3: Pursuance",
+    "Love"
+   ],
+   "list": "alike"
+  },
+  "T6": {
+   "id": "T6",
+   "kind": "tracks",
+   "ref": "factor:800",
+   "says": "both have almost no steady beat (0.04 and 0.02 of the track on a steady beat)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "meditations/love",
+   "titles": [
+    "Part 4: Psalm",
+    "Love"
+   ],
+   "list": "alike"
+  },
+  "S15": {
+   "id": "S15",
+   "kind": "said",
+   "ref": "source:lovano-2008-dozens",
+   "factor": 7,
+   "says": "The simple melody on A Love Supreme has the same intervals as Giant Steps, which he still deals with.",
+   "words": "‘Giant Steps,’ still dealing with all these things that vibrated in his body. That simple melody on ‘A Love Supreme’ has the same intervals",
+   "relation": "likens",
+   "who": "Joe Lovano",
+   "year": 2008,
+   "stance": "unset",
+   "source": "lovano-2008-dozens"
+  },
+  "S16": {
+   "id": "S16",
+   "kind": "said",
+   "ref": "source:giddins-2002-coltrane",
+   "factor": 7,
+   "says": "A Love Supreme was not the first successful blend of clamor and serenity; Giant Steps can also be said to have that blend.",
+   "words": "I think you can say that of “Giant Steps,” and certainly of “Alabama.”",
+   "relation": "likens",
+   "who": "Joe Maita",
+   "year": 2002,
+   "stance": "musician",
+   "source": "giddins-2002-coltrane"
+  },
+  "S17": {
+   "id": "S17",
+   "kind": "said",
+   "ref": "source:ogallagher-2021-interstellar",
+   "factor": 7,
+   "says": "Giant Steps and A Love Supreme are among Coltrane's studio recordings that have had the most far-reaching impact.",
+   "words": "his studio recordings – such as Blue Train, Giant Steps, A Love Supreme, Ascension, and Interstellar Space – that have nevertheless had the most far-reaching impact",
+   "relation": "groups",
+   "pages": "pp. 97–98",
+   "who": "John O'Gallagher",
+   "year": 2021,
+   "stance": "formal",
+   "source": "ogallagher-2021-interstellar"
+  },
+  "S18": {
+   "id": "S18",
+   "kind": "said",
+   "ref": "source:neff-2014-pointofdeparture",
+   "factor": 7,
+   "says": "A Love Supreme and Giant Steps are both named as records that Point of Departure is like or akin to.",
+   "words": "Point of Departure, like the discs mentioned in the above paragraph (and akin to Giant Steps",
+   "relation": "groups",
+   "who": "Joseph Neff",
+   "year": 2014,
+   "stance": "press",
+   "source": "neff-2014-pointofdeparture"
+  },
+  "S19": {
+   "id": "S19",
+   "kind": "said",
+   "ref": "quote:tags:c115cb306c40d583",
+   "factor": 8,
+   "says": "Giant Steps shows Coltrane's sheets-of-sound harmonic improvisation, while A Love Supreme shows his modal improvisation.",
+   "words": "harmonic improvisation can be heard in Giant Steps; modal improvisation in “My Favorite Things,” “Chasin’ the Trane,” and A Love Supreme",
+   "relation": "contrasts",
+   "pages": "pp. 423–424",
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "S20": {
+   "id": "S20",
+   "kind": "said",
+   "ref": "source:downbeat-2025-lovesupreme",
+   "factor": 8,
+   "says": "A Love Supreme is way harder to play than Giant Steps, so many post Giant Steps practice videos but none play A Love Supreme.",
+   "words": "‘Giant Steps’ practice videos online now and none of them ever play A Love Supreme",
+   "relation": "contrasts",
+   "who": "Bill Milkowski",
+   "year": 2025,
+   "stance": "press",
+   "source": "downbeat-2025-lovesupreme"
+  },
+  "S21": {
+   "id": "S21",
+   "kind": "said",
+   "ref": "source:kahn-2002-lovesupreme",
+   "factor": 8,
+   "says": "A Love Supreme was more than a record, while Giant Steps was a big jazz record that established Coltrane as a giant.",
+   "words": "It wasn’t just the record— Giant Steps and My Favorite Things were big jazz records",
+   "relation": "contrasts",
+   "pages": "pp. 194–195",
+   "who": "Ashley Kahn",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-lovesupreme"
+  },
+  "S22": {
+   "id": "S22",
+   "kind": "said",
+   "ref": "source:babin-2021-twobasses",
+   "factor": 8,
+   "says": "Giant Steps belongs to Coltrane's first period of vertical harmonic experimentation, while A Love Supreme is the apex of his second modal period.",
+   "words": "flowered through Giant Steps (1960) with Coltrane’s explorations of the dense harmony ... reaching its apex with A Love Supreme (1965)",
+   "relation": "contrasts",
+   "pages": "pp. 94–95",
+   "who": "Thomas Andrew Babin",
+   "year": 2021,
+   "stance": "formal",
+   "source": "babin-2021-twobasses"
+  },
+  "F10": {
+   "id": "F10",
+   "kind": "factor",
+   "ref": "factor:9",
+   "says": "stored quotes describe both with the term contrafact",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.2057
+  },
+  "F11": {
+   "id": "F11",
+   "kind": "factor",
+   "ref": "factor:6",
+   "says": "John Coltrane leads both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 1.0
+  },
+  "T7": {
+   "id": "T7",
+   "kind": "tracks",
+   "ref": "factor:724",
+   "says": "“Part 3: Pursuance” has a busy piano; “Naima” has a sparse piano",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "giant-steps/naima",
+   "titles": [
+    "Part 3: Pursuance",
+    "Naima"
+   ],
+   "list": "apart"
+  },
+  "T8": {
+   "id": "T8",
+   "kind": "tracks",
+   "ref": "factor:773",
+   "says": "“Part 4: Psalm” has sparse drums; “Giant Steps” has busy drums; on both, the tenor saxophone leads most of the track (0.89 and 0.82 of the track)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "giant-steps/giant-steps",
+   "titles": [
+    "Part 4: Psalm",
+    "Giant Steps"
+   ],
+   "list": "apart"
+  },
+  "T9": {
+   "id": "T9",
+   "kind": "tracks",
+   "ref": "factor:775",
+   "says": "“Part 4: Psalm” has sparse drums; “Mr. P.C.” has busy drums",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "giant-steps/mr-p-c",
+   "titles": [
+    "Part 4: Psalm",
+    "Mr. P.C."
+   ],
+   "list": "apart"
+  },
+  "S23": {
+   "id": "S23",
+   "kind": "said",
+   "ref": "source:saul-2003-freedom",
+   "factor": 15,
+   "says": "A Love Supreme's success encouraged Coltrane to pursue the suite form in more ambitious later works, including Interstellar Space.",
+   "words": "Its success encouraged Coltrane to pursue the suite form in the more ambitious works of his final years",
+   "relation": "likens",
+   "pages": "p. 269",
+   "who": "Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "S24": {
+   "id": "S24",
+   "kind": "said",
+   "ref": "source:ogallagher-2021-interstellar",
+   "factor": 15,
+   "says": "Both are named among Coltrane's studio recordings that have had the most far-reaching impact.",
+   "words": "studio recordings – such as Blue Train, Giant Steps, A Love Supreme, Ascension, and Interstellar Space – that have nevertheless had the most far-reaching impact",
+   "relation": "groups",
+   "pages": "pp. 97–98",
+   "who": "John O'Gallagher",
+   "year": 2021,
+   "stance": "formal",
+   "source": "ogallagher-2021-interstellar"
+  },
+  "S25": {
+   "id": "S25",
+   "kind": "said",
+   "ref": "source:note-nd-giantsteps",
+   "factor": 15,
+   "says": "A Love Supreme and Interstellar Space are named as successive entries in a tracing of Coltrane's career.",
+   "words": "Tracing Coltrane's career",
+   "relation": "names",
+   "who": "Tosh",
+   "year": 2026,
+   "stance": "unset",
+   "source": "note-nd-giantsteps"
+  },
+  "S26": {
+   "id": "S26",
+   "kind": "said",
+   "ref": "source:grasse-2024-revolutionary",
+   "factor": 15,
+   "says": "A Love Supreme expresses spirituality, and Interstellar Space is named among the free jazz works in Coltrane's trajectory.",
+   "words": "A Love Supreme and following a trajectory toward the free jazz found in his live sets and on Ascension, Om, and Interstellar Space",
+   "relation": "names",
+   "who": "Jonathon Grasse",
+   "year": 2024,
+   "stance": "unset",
+   "source": "grasse-2024-revolutionary"
+  },
+  "S27": {
+   "id": "S27",
+   "kind": "said",
+   "ref": "source:shteamer-2017-interstellar",
+   "factor": 3155,
+   "says": "A Love Supreme is placed in the jazz canon, while Interstellar Space has steadily amassed a following.",
+   "words": "A Love Supreme have taken their rightful places in the jazz canon. But in the half-century since it was recorded, Interstellar Space",
+   "relation": "contrasts",
+   "who": "Hank Shteamer",
+   "year": 2017,
+   "stance": "press",
+   "source": "shteamer-2017-interstellar"
+  },
+  "F12": {
+   "id": "F12",
+   "kind": "factor",
+   "ref": "factor:16",
+   "says": "stored quotes describe both with the term minor blues",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.261
+  },
+  "F13": {
+   "id": "F13",
+   "kind": "factor",
+   "ref": "factor:14",
+   "says": "recorded 2.2 years apart (1964–1967)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.2653
+  },
+  "F14": {
+   "id": "F14",
+   "kind": "factor",
+   "ref": "factor:12",
+   "says": "John Coltrane leads both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 1.0
+  },
+  "F15": {
+   "id": "F15",
+   "kind": "factor",
+   "ref": "factor:13",
+   "says": "both were recorded at Van Gelder Studio",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.2891
+  },
+  "F16": {
+   "id": "F16",
+   "kind": "factor",
+   "ref": "factor:17",
+   "says": "on both, the tenor saxophone leads most of the track (the middle track: 0.69 and 0.83 of the track)",
+   "layer": "sound",
+   "direction": "aligned",
+   "strength": 0.2695
+  },
+  "T10": {
+   "id": "T10",
+   "kind": "tracks",
+   "ref": "factor:778",
+   "says": "on both, the tenor saxophone leads most of the track (0.89 and 0.87 of the track); “Part 4: Psalm” has sparse drums; “Jupiter” has busy drums; both have almost no steady beat (0.04 and 0.03 of the track on a steady beat)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "interstellar-space/jupiter",
+   "titles": [
+    "Part 4: Psalm",
+    "Jupiter"
+   ],
+   "list": "alike"
+  },
+  "T11": {
+   "id": "T11",
+   "kind": "tracks",
+   "ref": "factor:781",
+   "says": "“Part 4: Psalm” has sparse drums; “Mars” has busy drums; both have almost no steady beat (0.04 and 0.00 of the track on a steady beat); on both, the tenor saxophone leads most of the track (0.89 and 0.71 of the track)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "interstellar-space/mars",
+   "titles": [
+    "Part 4: Psalm",
+    "Mars"
+   ],
+   "list": "apart"
+  },
+  "T12": {
+   "id": "T12",
+   "kind": "tracks",
+   "ref": "factor:788",
+   "says": "on both, the tenor saxophone leads most of the track (0.89 and 0.88 of the track); “Part 4: Psalm” has sparse drums; “Venus” has busy drums; both have almost no steady beat (0.04 and 0.01 of the track on a steady beat)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "interstellar-space/venus",
+   "titles": [
+    "Part 4: Psalm",
+    "Venus"
+   ],
+   "list": "alike"
+  },
+  "F17": {
+   "id": "F17",
+   "kind": "factor",
+   "ref": "factor:38",
+   "says": "stored quotes describe both with the terms open form and through-composed",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.3067
+  },
+  "S28": {
+   "id": "S28",
+   "kind": "said",
+   "ref": "source:dyer-2014-interstellar",
+   "factor": 37,
+   "relation": "names",
+   "who": "Geoff Dyer",
+   "year": 2014,
+   "stance": "press",
+   "source": "dyer-2014-interstellar"
+  },
+  "F18": {
+   "id": "F18",
+   "kind": "factor",
+   "ref": "factor:35",
+   "says": "recorded 14 months apart (1963–1964)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.6094
+  },
+  "F19": {
+   "id": "F19",
+   "kind": "factor",
+   "ref": "factor:32",
+   "says": "John Coltrane leads both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 1.0
+  },
+  "F20": {
+   "id": "F20",
+   "kind": "factor",
+   "ref": "factor:30",
+   "says": "Elvin Jones plays on both (drums)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6481
+  },
+  "F21": {
+   "id": "F21",
+   "kind": "factor",
+   "ref": "factor:31",
+   "says": "Jimmy Garrison plays on both (double bass)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "F22": {
+   "id": "F22",
+   "kind": "factor",
+   "ref": "factor:33",
+   "says": "McCoy Tyner plays on both (piano)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "F23": {
+   "id": "F23",
+   "kind": "factor",
+   "ref": "factor:29",
+   "says": "Bob Thiele produced both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.3067
+  },
+  "F24": {
+   "id": "F24",
+   "kind": "factor",
+   "ref": "factor:34",
+   "says": "both were recorded at Van Gelder Studio",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.2891
+  },
+  "T13": {
+   "id": "T13",
+   "kind": "tracks",
+   "ref": "factor:792",
+   "says": "both have sparse drums; on both, the tenor saxophone leads most of the track (0.89 and 0.76 of the track)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "live-at-birdland/alabama",
+   "titles": [
+    "Part 4: Psalm",
+    "Alabama"
+   ],
+   "list": "alike"
+  },
+  "T14": {
+   "id": "T14",
+   "kind": "tracks",
+   "ref": "factor:667",
+   "says": "both have busy drums; both have many drum strokes per beat",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "live-at-birdland/your-lady",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "Your Lady"
+   ],
+   "list": "alike"
+  },
+  "T15": {
+   "id": "T15",
+   "kind": "tracks",
+   "ref": "factor:743",
+   "says": "both have a bass that does not walk (0.25 and 0.01 of the track with a walking bass); “Part 3: Pursuance” has many piano notes per beat; “Your Lady” has few piano notes per beat; “Part 3: Pursuance” has few drum strokes per beat; “Your Lady” has many drum strokes per beat",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "live-at-birdland/your-lady",
+   "titles": [
+    "Part 3: Pursuance",
+    "Your Lady"
+   ],
+   "list": "alike"
+  },
+  "S29": {
+   "id": "S29",
+   "kind": "said",
+   "ref": "source:babin-2021-twobasses",
+   "factor": 69,
+   "says": "My Favorite Things begins a period of modal linearity that reaches its apex with A Love Supreme.",
+   "words": "My Favorite Things (1961), developed through Africa / Brass (1961) and Live! at the Village Vanguard (1962) , reaching its apex with A Love Supreme",
+   "relation": "likens",
+   "pages": "pp. 94–95",
+   "who": "Thomas Andrew Babin",
+   "year": 2021,
+   "stance": "formal",
+   "source": "babin-2021-twobasses"
+  },
+  "S30": {
+   "id": "S30",
+   "kind": "said",
+   "ref": "source:giddins-2002-coltrane",
+   "factor": 69,
+   "says": "The passage suggests both A Love Supreme and My Favorite Things may be successful blends of clamor and serenity.",
+   "words": "You may be able to say that of “My Favorite Things” as well?",
+   "relation": "likens",
+   "who": "Joe Maita",
+   "year": 2002,
+   "stance": "musician",
+   "source": "giddins-2002-coltrane"
+  },
+  "S31": {
+   "id": "S31",
+   "kind": "said",
+   "ref": "source:saul-2003-freedom",
+   "factor": 69,
+   "says": "A Love Supreme and My Favorite Things are both named as innovative forms that Coltrane refused to stand pat with.",
+   "words": "the innovative form of A Love Supreme of “My Favorite Things,”",
+   "relation": "groups",
+   "pages": "pp. 274–275",
+   "who": "Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "S32": {
+   "id": "S32",
+   "kind": "said",
+   "ref": "source:grasse-2024-revolutionary",
+   "factor": 69,
+   "says": "The three years between My Favorite Things and A Love Supreme were Coltrane's most admired playing, before his later free jazz.",
+   "words": "his most admired playing in the three years between My Favorite Things and 1964’s A Love Supreme",
+   "relation": "groups",
+   "who": "Jonathon Grasse",
+   "year": 2024,
+   "stance": "unset",
+   "source": "grasse-2024-revolutionary"
+  },
+  "S33": {
+   "id": "S33",
+   "kind": "said",
+   "ref": "quote:a-love-supreme:als-porter23-myfavorite",
+   "factor": 68,
+   "says": "A Love Supreme uses the same pitches as the opening of My Favorite Things, but not in the same order.",
+   "words": "the pitches that Coltrane writes are the same pitches that “My Favorite Things” begins with",
+   "relation": "likens",
+   "who": "Lewis Porter",
+   "year": 2023,
+   "stance": "formal",
+   "source": "porter-2023-lovesupreme2"
+  },
+  "F25": {
+   "id": "F25",
+   "kind": "factor",
+   "ref": "factor:70",
+   "says": "stored quotes describe both with the terms coltrane changes, tonal centre, interlude, open form and 2 more",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "F26": {
+   "id": "F26",
+   "kind": "factor",
+   "ref": "factor:65",
+   "says": "John Coltrane leads both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 1.0
+  },
+  "F27": {
+   "id": "F27",
+   "kind": "factor",
+   "ref": "factor:64",
+   "says": "Elvin Jones plays on both (drums)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6481
+  },
+  "F28": {
+   "id": "F28",
+   "kind": "factor",
+   "ref": "factor:66",
+   "says": "McCoy Tyner plays on both (piano)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "T16": {
+   "id": "T16",
+   "kind": "tracks",
+   "ref": "factor:765",
+   "says": "both have a bass that does not walk (0.25 and 0.24 of the track with a walking bass)",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "my-favorite-things/everytime-we-say-goodbye",
+   "titles": [
+    "Part 3: Pursuance",
+    "Everytime We Say Goodbye"
+   ],
+   "list": "alike"
+  },
+  "T17": {
+   "id": "T17",
+   "kind": "tracks",
+   "ref": "factor:767",
+   "says": "both have a bass that does not walk (0.25 and 0.01 of the track with a walking bass); “Part 3: Pursuance” has few drum strokes per beat; “My Favorite Things” has many drum strokes per beat",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "my-favorite-things/my-favorite-things",
+   "titles": [
+    "Part 3: Pursuance",
+    "My Favorite Things"
+   ],
+   "list": "alike"
+  },
+  "T18": {
+   "id": "T18",
+   "kind": "tracks",
+   "ref": "factor:715",
+   "says": "both have busy drums; both have long pedal points (0.05 and 0.92 of the track on a pedal point); both have many drum strokes per beat",
+   "track": "a-love-supreme/part-2-resolution",
+   "other": "my-favorite-things/my-favorite-things",
+   "titles": [
+    "Part 2: Resolution",
+    "My Favorite Things"
+   ],
+   "list": "alike"
+  },
+  "S34": {
+   "id": "S34",
+   "kind": "said",
+   "ref": "source:babin-2021-twobasses",
+   "factor": 47,
+   "says": "Live! at the Village Vanguard and A Love Supreme share a second period of modal linearity, the first developing it, the second its apex.",
+   "words": "developed through Africa / Brass (1961) and Live! at the Village Vanguard (1962) , reaching its apex with A Love Supreme (1965)",
+   "relation": "groups",
+   "pages": "pp. 94–95",
+   "who": "Thomas Andrew Babin",
+   "year": 2021,
+   "stance": "formal",
+   "source": "babin-2021-twobasses"
+  },
+  "S35": {
+   "id": "S35",
+   "kind": "said",
+   "ref": "source:dyer-2014-interstellar",
+   "factor": 47,
+   "says": "Live at the Village Vanguard is the source of 'Spiritual', while A Love Supreme contains the section 'Acknowledgement' that is advanced upon.",
+   "relation": "names",
+   "who": "Geoff Dyer",
+   "year": 2014,
+   "stance": "press",
+   "source": "dyer-2014-interstellar"
+  },
+  "S36": {
+   "id": "S36",
+   "kind": "said",
+   "ref": "source:kahn-2002-lovesupreme",
+   "factor": 47,
+   "says": "A Love Supreme is named as a master made on a Scully lathe; Live at the Village Vanguard as an album with Nat Hentoff's words.",
+   "relation": "names",
+   "pages": "pp. 175–176",
+   "who": "Ashley Kahn",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-lovesupreme"
+  },
+  "F29": {
+   "id": "F29",
+   "kind": "factor",
+   "ref": "factor:44",
+   "says": "John Coltrane leads both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 1.0
+  },
+  "F30": {
+   "id": "F30",
+   "kind": "factor",
+   "ref": "factor:42",
+   "says": "Elvin Jones plays on both (drums)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6481
+  },
+  "F31": {
+   "id": "F31",
+   "kind": "factor",
+   "ref": "factor:45",
+   "says": "McCoy Tyner plays on both (piano)",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.6
+  },
+  "F32": {
+   "id": "F32",
+   "kind": "factor",
+   "ref": "factor:43",
+   "says": "Jimmy Garrison plays on both (double bass), as a guest on Live at the Village Vanguard",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.4243
+  },
+  "F33": {
+   "id": "F33",
+   "kind": "factor",
+   "ref": "factor:49",
+   "says": "on both, the tenor saxophone leads most of the track (the middle track: 0.69 and 0.72 of the track)",
+   "layer": "sound",
+   "direction": "aligned",
+   "strength": 0.2695
+  },
+  "T19": {
+   "id": "T19",
+   "kind": "tracks",
+   "ref": "factor:795",
+   "says": "on both, the tenor saxophone leads most of the track (0.89 and 1.00 of the track)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "live-at-the-village-vanguard/chasin-the-trane",
+   "titles": [
+    "Part 4: Psalm",
+    "Chasin' The Trane"
+   ],
+   "list": "alike"
+  },
+  "T20": {
+   "id": "T20",
+   "kind": "tracks",
+   "ref": "factor:670",
+   "says": "both have many drum strokes per beat",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "live-at-the-village-vanguard/spiritual",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "Spiritual"
+   ],
+   "list": "alike"
+  },
+  "T21": {
+   "id": "T21",
+   "kind": "tracks",
+   "ref": "factor:746",
+   "says": "both have a busy piano",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "live-at-the-village-vanguard/softly-as-in-a-morning-sunrise",
+   "titles": [
+    "Part 3: Pursuance",
+    "Softly As In A Morning Sunrise"
+   ],
+   "list": "alike"
+  },
+  "S37": {
+   "id": "S37",
+   "kind": "said",
+   "ref": "source:baraka-1963-coltrane",
+   "factor": 87,
+   "says": "A Love Supreme and Spiritual Unity are both listed as examples of vocal quality in jazz.",
+   "words": "vocal quality",
+   "relation": "groups",
+   "who": "Amiri Baraka",
+   "year": 1963,
+   "stance": "social",
+   "source": "baraka-1963-coltrane"
+  },
+  "F34": {
+   "id": "F34",
+   "kind": "factor",
+   "ref": "factor:88",
+   "says": "stored quotes describe both with the terms open form, motif and vocal tone",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.3827
+  },
+  "F35": {
+   "id": "F35",
+   "kind": "factor",
+   "ref": "factor:85",
+   "says": "recorded 5 months apart (1964)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.8613
+  },
+  "F36": {
+   "id": "F36",
+   "kind": "factor",
+   "ref": "factor:89",
+   "says": "on both, the tenor saxophone leads most of the track (the middle track: 0.69 and 0.79 of the track)",
+   "layer": "sound",
+   "direction": "aligned",
+   "strength": 0.2695
+  },
+  "C19": {
+   "id": "C19",
+   "kind": "claim",
+   "ref": "claim:f5f1d16977c8",
+   "says": "Albert Ayler was the spirit that moved John Coltrane to begin his avant-garde explorations.",
+   "words": "Albert Ayler was the spirit that inspired John Coltrane to begin his avant-garde explorations",
+   "relation": "from",
+   "voices": 4,
+   "who": "Richard Koloda",
+   "year": 2022,
+   "stance": "unset",
+   "source": "koloda-2022-holyghost"
+  },
+  "C20": {
+   "id": "C20",
+   "kind": "claim",
+   "ref": "claim:b06c81a34c33",
+   "says": "Michael Cuscuna holds that Coltrane turned to Albert Ayler and Pharoah Sanders because he thought they had reached the next frontier, “beyond notes”.",
+   "words": "Coltrane was interested in Sanders and Ayler because he thought their approach was the next frontier, “beyond notes.”",
+   "relation": "from",
+   "voices": 2,
+   "who": "Michael Cuscuna, in Lewis Porter",
+   "year": 1998,
+   "stance": "formal",
+   "source": "porter-1998-coltrane"
+  },
+  "C21": {
+   "id": "C21",
+   "kind": "claim",
+   "ref": "claim:1d53e933ac0c",
+   "says": "John Coltrane's two basses still marked time; on Albert Ayler's “Spirits Rejoice” the two basses play lines independent of the horns.",
+   "words": "With Coltrane they still marked time, in however complicated a fashion, didn’t alter speed and didn’t play lines really independent of the horn(s). Here they do.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Max Harrison",
+   "year": 1967,
+   "stance": "formal",
+   "source": "harrison-1967-spiritsrejoice"
+  },
+  "C22": {
+   "id": "C22",
+   "kind": "claim",
+   "ref": "claim:267f89ff136b",
+   "says": "John Coltrane felt that he played like Albert Ayler in Ascension, one of his own breakthroughs.",
+   "words": "Coltrane felt he played like Ayler in Ascension, one of his own musical breakthroughs.",
+   "relation": "from",
+   "voices": 1,
+   "who": "John Coltrane, in John Litweiler",
+   "year": 1984,
+   "stance": "press",
+   "source": "litweiler-1984-freedom"
+  },
+  "T22": {
+   "id": "T22",
+   "kind": "tracks",
+   "ref": "factor:694",
+   "says": "both have busy drums; on both, the tenor saxophone leads most of the track (0.72 and 0.84 of the track)",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "spiritual-unity/the-wizard",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "The Wizard"
+   ],
+   "list": "alike"
+  },
+  "T23": {
+   "id": "T23",
+   "kind": "tracks",
+   "ref": "factor:827",
+   "says": "“Part 4: Psalm” has sparse drums; “Ghosts: First Variation” has busy drums; on both, the tenor saxophone leads most of the track (0.89 and 0.74 of the track); both have almost no steady beat (0.04 and 0.04 of the track on a steady beat)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "spiritual-unity/ghosts-first-variation",
+   "titles": [
+    "Part 4: Psalm",
+    "Ghosts: First Variation"
+   ],
+   "list": "apart"
+  },
+  "T24": {
+   "id": "T24",
+   "kind": "tracks",
+   "ref": "factor:690",
+   "says": "both have busy drums; on both, the tenor saxophone leads most of the track (0.72 and 0.74 of the track)",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "spiritual-unity/ghosts-first-variation",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "Ghosts: First Variation"
+   ],
+   "list": "alike"
+  },
+  "S38": {
+   "id": "S38",
+   "kind": "said",
+   "ref": "source:wikipedia-nd-outtolunch",
+   "factor": 75,
+   "says": "Out to Lunch! is described as one of the finest records of its kind and easily at the caliber of A Love Supreme.",
+   "words": "Out to Lunch! as \"one of the finest records of its kind\" and \"easily at the caliber of A Love Supreme\"",
+   "relation": "likens",
+   "who": "Wikipedia",
+   "stance": "reference",
+   "source": "wikipedia-nd-outtolunch"
+  },
+  "S39": {
+   "id": "S39",
+   "kind": "said",
+   "ref": "source:neff-2014-pointofdeparture",
+   "factor": 75,
+   "says": "A Love Supreme and Out to Lunch are other documents of their era that inspired fervent following.",
+   "words": "other documents of its era such as John Coltrane’s A Love Supreme, Herbie Hancock’s Maiden Voyage, or even Dolphy’s own Out to Lunch",
+   "relation": "groups",
+   "who": "Joseph Neff",
+   "year": 2014,
+   "stance": "press",
+   "source": "neff-2014-pointofdeparture"
+  },
+  "F37": {
+   "id": "F37",
+   "kind": "factor",
+   "ref": "factor:73",
+   "says": "recorded 9 months apart (1964)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.7372
+  },
+  "F38": {
+   "id": "F38",
+   "kind": "factor",
+   "ref": "factor:72",
+   "says": "both were recorded at Van Gelder Studio",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.2891
+  },
+  "N3": {
+   "id": "N3",
+   "kind": "chapter",
+   "ref": "source:gioia-2011-history",
+   "says": "Ted Gioia, The History of Jazz (2011): the chapter “The Fragmentation of Jazz Styles” names A Love Supreme 2 times and Out to Lunch! 3 times",
+   "words": [
+    "… chords, Coltrane’s saxophone lines ranged widely, superimposing a variety of scales, with different degrees of consonance and dissonance. In time, Coltrane would push this technique to its limits. On pieces such as “Spiritual” and “ A Love Supreme , ” he builds Byzantine structures over simple bass lines, paltry foundations that—were one not confronted with the final, unimpeachable results—might otherwise seem incapable of supporting such colossal ambitions. 277 The Fragmentation of Jazz …",
+    "… for these sideman stints. But his work as a leader has also left a large mark on the jazz world. His studio projects produced a number of estimable efforts, including Far Cry for Prestige and Out to Lunch for Blue Note, as well as a compelling set of live performances recorded with the brilliant young trumpeter Booker Little at the Five Spot on July 16, 1961. The latter collaboration succeeded despite many obstacles: …"
+   ],
+   "chapter": 7,
+   "who": "Ted Gioia",
+   "year": 2011,
+   "stance": "reference",
+   "source": "gioia-2011-history"
+  },
+  "C23": {
+   "id": "C23",
+   "kind": "claim",
+   "ref": "claim:16df0828beef",
+   "says": "By late 1961 Coltrane was playing whole phrases outside the key, no doubt encouraged by the example of Eric Dolphy.",
+   "words": "By late 1961, when Coltrane was performing with Eric Dolphy—no doubt encouraged by Dolphy’s example—he interpolated whole phrases that were outside the key.",
+   "relation": "from",
+   "voices": 4,
+   "who": "Lewis Porter",
+   "year": 1998,
+   "stance": "formal",
+   "source": "porter-1998-coltrane"
+  },
+  "C24": {
+   "id": "C24",
+   "kind": "claim",
+   "ref": "claim:e56fea990e32",
+   "says": "Coltrane kept an earnest, bluesy sound and developed one melodic kernel at length; Eric Dolphy was dissonant and sprightly, and played by stream of consciousness.",
+   "words": "Where Coltrane, even in his extensions of the tonality, went for an earnest, bluesy sound, and would develop a melodic kernel at some length, Dolphy went for a highly dissonant, sprightly sound",
+   "relation": "against",
+   "voices": 3,
+   "who": "Lewis Porter",
+   "year": 1998,
+   "stance": "formal",
+   "source": "porter-1998-coltrane"
+  },
+  "C25": {
+   "id": "C25",
+   "kind": "claim",
+   "ref": "claim:3a816f5852b6",
+   "says": "Coltrane and Ornette Coleman presented anguished efforts in their search for freedom, while Dolphy kept buoyancy and joy in equally jagged playing.",
+   "words": "Both Coleman and Coltrane present anguished, twisting efforts in thrashing out their personal solutions; Coleman seems to arrive at a transcendence, Coltrane at a monolithic spiritual stance. For all of Dolphy's twisting and jagged thrashing, however, he sustains the qualities of buoyancy and joy",
+   "relation": "against",
+   "voices": 2,
+   "who": "Vladimir Simosko and Barry Tepperman",
+   "year": 1974,
+   "stance": "unset",
+   "source": "simosko-1996-eric"
+  },
+  "C26": {
+   "id": "C26",
+   "kind": "claim",
+   "ref": "claim:06afceafc171",
+   "says": "John Coltrane's use of large intervals, sixths and sevenths, in India hints at the influence of Eric Dolphy.",
+   "words": "The second new feature of Coltrane’s playing, which likewise hints at Dolphy’s influence, is the use of large intervals, sixths and sevenths",
+   "relation": "from",
+   "voices": 1,
+   "who": "Ekkehard Jost",
+   "year": 1974,
+   "stance": "formal",
+   "source": "jost-1974-freejazz"
+  },
+  "T25": {
+   "id": "T25",
+   "kind": "tracks",
+   "ref": "factor:681",
+   "says": "“Part 1: Acknowledgement” has busy drums; “Something Sweet, Something Tender” has sparse drums",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "out-to-lunch/something-sweet-something-tender",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "Something Sweet, Something Tender"
+   ],
+   "list": "apart"
+  },
+  "T26": {
+   "id": "T26",
+   "kind": "tracks",
+   "ref": "factor:814",
+   "says": "both have sparse drums",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "out-to-lunch/something-sweet-something-tender",
+   "titles": [
+    "Part 4: Psalm",
+    "Something Sweet, Something Tender"
+   ],
+   "list": "alike"
+  },
+  "T27": {
+   "id": "T27",
+   "kind": "tracks",
+   "ref": "factor:768",
+   "says": "“Part 3: Pursuance” has a busy piano; “Hat and Beard” has a sparse piano",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "out-to-lunch/hat-and-beard",
+   "titles": [
+    "Part 3: Pursuance",
+    "Hat and Beard"
+   ],
+   "list": "apart"
+  },
+  "S40": {
+   "id": "S40",
+   "kind": "said",
+   "ref": "source:saul-2003-freedom",
+   "factor": 4,
+   "says": "The Black Saint and the Sinner Lady and A Love Supreme are music whose craft, power, and aesthetic choices carry social and musical meaning.",
+   "words": "that these artists made and suggests how these choices were freighted with social as well as musical meaning",
+   "relation": "groups",
+   "pages": "pp. 7–10",
+   "who": "Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "S41": {
+   "id": "S41",
+   "kind": "said",
+   "ref": "source:kahn-2006-impulse",
+   "factor": 4,
+   "says": "The Black Saint and the Sinner Lady is cited for its liner notes; A Love Supreme is cited for its auctioned manuscript.",
+   "relation": "names",
+   "pages": "pp. 310–311",
+   "who": "Ashley Kahn",
+   "year": 2006,
+   "stance": "press",
+   "source": "kahn-2006-impulse"
+  },
+  "F39": {
+   "id": "F39",
+   "kind": "factor",
+   "ref": "factor:5",
+   "says": "stored quotes describe both with the terms interlude, through-composed and ostinato",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.4161
+  },
+  "F40": {
+   "id": "F40",
+   "kind": "factor",
+   "ref": "factor:2",
+   "says": "recorded 23 months apart (1963–1964)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.3712
+  },
+  "F41": {
+   "id": "F41",
+   "kind": "factor",
+   "ref": "factor:1",
+   "says": "Bob Thiele produced both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.3067
+  },
+  "N4": {
+   "id": "N4",
+   "kind": "chapter",
+   "ref": "source:kahn-2006-impulse",
+   "says": "Ashley Kahn, The House That Trane Built: The Story of Impulse Records (2006): the chapter “Intuition and Impulse (1963-1964)” names A Love Supreme 10 times and The Black Saint and the Sinner Lady 2 times",
+   "words": [
+    "… for a much-publicized jazz auction in February 2005 that originally belonged to Impulse, and were subsequently pulled from the block. It’s intriguing to note that Coltrane would later employ the overdubbing technique on his album A Love Supreme , and that he adopted “Afro Blue” as part of his regular instrumental repertoire. Though one writer has opined that John Coltrane and Johnny Hartman “revitalized the careers of both men,\" there is no doubt …",
+    "… over a brief period he delivered albums that today are praised as a career-high tri- fecta, on a par with his best projects for Atlantic and Columbia. Of the three, the most significant arrived first. The Black Saint and the Sinner Lady [A(S)-35] was an artfully arranged self-portrait presenting the various facets of a complex, fiery soul in suite 113 form. The album was conceived for an eleven-piece band, exhibited an appreciation for the colors and textures …"
+   ],
+   "chapter": 12,
+   "who": "Ashley Kahn",
+   "year": 2006,
+   "stance": "press",
+   "source": "kahn-2006-impulse"
+  },
+  "N5": {
+   "id": "N5",
+   "kind": "chapter",
+   "ref": "source:gabbard-2016-mingus",
+   "says": "Krin Gabbard, Better Git It in Your Soul: An Interpretive Biography of Charles Mingus (2016): the chapter “INTRODUCTION. Charles Mingus Changed My Life” names A Love Supreme 2 times and The Black Saint and the Sinner Lady 7 times",
+   "words": [
+    "… The LPs always opened in a gatefold, unlike the envelope-like covers of other labels. Most strikingly, the spines of impulse! LPs were orange on top and black on the bottom, one notable exception being Coltrane’s A Love Supreme , among the best-selling albums in jazz history. The cover of that one was black and white, as specifically requested by Coltrane. As Tony Whyton has pointed out, thus did Coltrane try and succeed in …",
+    "… labels such as Prestige, Blue Note, and Verve. Charles Mingus made some of his best LPs with impulse!, Mingus Mingus Mingus Mingus Mingus and Mingus Plays Piano among them. But first came his ballet suite, The Black Saint and the Sinner Lady , released in the fall of 1963. Dick Harp played it on his radio show late one Tuesday night. Although he surely knew …"
+   ],
+   "chapter": 1,
+   "who": "Krin Gabbard",
+   "year": 2016,
+   "stance": "unset",
+   "source": "gabbard-2016-mingus"
+  },
+  "C27": {
+   "id": "C27",
+   "kind": "claim",
+   "ref": "claim:2d4a4d8543e9",
+   "says": "John Coltrane's music had a singleness of purpose that refused the masquerade and the open mixing of genres in Charles Mingus's work.",
+   "words": "his music carried a singleness of purpose that refused the kinds of masquerade, the overt mixing of genres, that animated Mingus’s work.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "C28": {
+   "id": "C28",
+   "kind": "claim",
+   "ref": "claim:7b3f103bded5",
+   "says": "Charles Mingus held that John Coltrane had gone back to Indian pedal point music and hit a streak, while a musician should keep changing.",
+   "words": "“He went back to India, man,” Mingus said. “Back to Indian-type pedal point music. He hit a streak.”",
+   "relation": "against",
+   "voices": 1,
+   "who": "Charles Mingus, in Scott Saul",
+   "year": 2003,
+   "stance": "social",
+   "source": "saul-2003-freedom"
+  },
+  "C29": {
+   "id": "C29",
+   "kind": "claim",
+   "ref": "claim:c8b605ccc36c",
+   "says": "John Coltrane cut across the old forms to an indeterminate one by modal playing; Charles Mingus accepted them and filled them with new content.",
+   "words": "Unlike Coltrane, who in following the principle of modal improvisation cut across schematic boundaries to arrive at a certain indeterminate form, Mingus accepts the old formal patterns, but alters them by filling them with new content",
+   "relation": "against",
+   "voices": 1,
+   "who": "Ekkehard Jost",
+   "year": 1974,
+   "stance": "formal",
+   "source": "jost-1974-freejazz"
+  },
+  "C30": {
+   "id": "C30",
+   "kind": "claim",
+   "ref": "claim:36a108b14503",
+   "says": "Coltrane was as much a culture hero within jazz as Charles Mingus, but did not worry aloud about its place in American society.",
+   "words": "unlike Mingus, he didn’t worry out loud about the place of jazz in American society.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Ben Ratliff",
+   "year": 2007,
+   "stance": "press",
+   "source": "ratliff-2007-coltrane"
+  },
+  "S42": {
+   "id": "S42",
+   "kind": "said",
+   "ref": "source:kahn-2006-impulse",
+   "factor": 20,
+   "says": "Karma is the successor to A Love Supreme in message, sales, and episodic length.",
+   "words": "Karma became the successor—in message, sales, and episodic length—to A Love Supreme.",
+   "relation": "likens",
+   "pages": "pp. 214–215",
+   "who": "Ashley Kahn",
+   "year": 2006,
+   "stance": "press",
+   "source": "kahn-2006-impulse"
+  },
+  "S43": {
+   "id": "S43",
+   "kind": "said",
+   "ref": "source:kofsky-1970-nationalism",
+   "factor": 20,
+   "says": "Karma is described as continuing the line of musical development that Coltrane began with A Love Supreme.",
+   "words": "particularly Karma strike the listener as an effort at carrying on the line of musical development begun by Coltrane with A Love Supreme",
+   "relation": "likens",
+   "pages": "pp. 171–173",
+   "who": "Frank Kofsky",
+   "year": 1970,
+   "stance": "social",
+   "source": "kofsky-1970-nationalism"
+  },
+  "S44": {
+   "id": "S44",
+   "kind": "said",
+   "ref": "source:babin-2021-twobasses",
+   "factor": 20,
+   "says": "Karma contains obvious references to A Love Supreme, with its basses functioning much like Coltrane’s groups of 1961.",
+   "words": "The references to “A Love Supreme” are obvious with the basses functioning much like they did in Coltrane’s groups of 1961",
+   "relation": "likens",
+   "pages": "pp. 130–132",
+   "who": "Thomas Andrew Babin",
+   "year": 2021,
+   "stance": "formal",
+   "source": "babin-2021-twobasses"
+  },
+  "S45": {
+   "id": "S45",
+   "kind": "said",
+   "ref": "source:allmusic-nd-karma",
+   "factor": 20,
+   "says": "Karma's 'The Creator Has a Master Plan' begins with a quote from A Love Supreme, acknowledging Coltrane's continuing influence on Sanders.",
+   "words": "begins with a quote from \"A Love Supreme,\" with a nod to Coltrane's continuing influence on Sanders.",
+   "relation": "likens",
+   "who": "Thom Jurek",
+   "stance": "press",
+   "source": "allmusic-nd-karma"
+  },
+  "S46": {
+   "id": "S46",
+   "kind": "said",
+   "ref": "quote:karma:kahn-2006-impulse-karma-successor",
+   "factor": 19,
+   "says": "Karma became the successor to A Love Supreme in sales and episodic length.",
+   "words": "Karma became the successor—in ... sales, and episodic length—to A Love Supreme.",
+   "relation": "likens",
+   "pages": "201",
+   "who": "Ashley Kahn",
+   "year": 2006,
+   "stance": "press",
+   "source": "kahn-2006-impulse"
+  },
+  "S47": {
+   "id": "S47",
+   "kind": "said",
+   "ref": "quote:tags:f6d492170ae93f41",
+   "factor": 19,
+   "says": "Karma helped define spiritual jazz, credited to Sanders, Ayler, and Coltrane, whose liner notes to A Love Supreme called it a humble offering to Him.",
+   "words": "helped define “spiritual jazz,” a subgenre often credited to Sanders, Ayler, and Coltrane, whose liner notes to A Love Supreme",
+   "relation": "groups",
+   "who": "Josh Mound",
+   "year": 2022,
+   "stance": "unset",
+   "source": "mound-2022-karma"
+  },
+  "F42": {
+   "id": "F42",
+   "kind": "factor",
+   "ref": "factor:21",
+   "says": "stored quotes describe both with the terms overdub, vocal tone and ostinato",
+   "layer": "critical",
+   "direction": "aligned",
+   "strength": 0.5058
+  },
+  "F43": {
+   "id": "F43",
+   "kind": "factor",
+   "ref": "factor:18",
+   "says": "Bob Thiele produced both",
+   "layer": "social",
+   "direction": "aligned",
+   "strength": 0.3067
+  },
+  "N6": {
+   "id": "N6",
+   "kind": "chapter",
+   "ref": "source:allmusic-nd-karma",
+   "says": "Thom Jurek, Karma review (n.d.): one stretch of the text names A Love Supreme 2 times and Karma 2 times",
+   "words": [
+    "… and features vocalist Leon Thomas, drummer Billy Hart, Julius Watkins, James Spaulding, a pre-funk Lonnie Liston Smith, Richard Davis, Reggie Workman on bass, and Nathaniel Bettis on percussion. \"Creator\" begins with a quote from \" A Love Supreme ,\" with a nod to Coltrane's continuing influence on Sanders. But something else emerges here as well: Sanders' own deep commitment to lyricism and his now inherent knowledge of Eastern breathing and modal techniques. His …",
+    "… In Love Rainy Day Relaxation Road Trip Romantic Evening Sex All Themes Articles AllMusic Recommends My Profile Advanced Search Remove Ads New Releases Discover Articles Recommendations Staff Picks Year in Review Advanced Search Remove Ads Karma Pharoah Sanders Add to Custom List Add to Collection AllMusic Rating User Rating (0) Your Rating STREAM OR BUY: Release Date 1969 Duration 38:32 Genre Jazz Styles Modal Music, Post-Bop, Progressive Jazz, Spiritual Jazz, Avant-Garde …"
+   ],
+   "who": "Thom Jurek",
+   "stance": "press",
+   "source": "allmusic-nd-karma"
+  },
+  "N7": {
+   "id": "N7",
+   "kind": "chapter",
+   "ref": "source:jazzdesk-2019-karma",
+   "says": "Jazz Desk, Karma – Pharoah Sanders after John Coltrane (2019): one stretch of the text names A Love Supreme 2 times and Karma 4 times",
+   "words": [
+    "… long composition running over much of two full sides of the albums. ”The Creator Has A Master Plan” is a sort of joyful world music hymn to a positive Creator who will set things right. A Love Supreme The piece is written by Sanders and drummer and singer Leon Thomas. It features a star ensemble of Sanders, flautist James Spaulding, French hornist Julius Watkins who played with Thelonious Monk in the 1950s, pianist …",
+    "… Primary Menu News New music Live Historical release Vinyl reissue CD reissue Released 25 years ago Released 50 years ago Book on jazz Documentary Listening pleasures Search Search for: Pharoah Sanders, Released 50 years ago Karma – Pharoah Sanders after John Coltrane Pharoah Sanders – Karma (Impulse, 1969) On Karma Pharoah Sanders finds his own musical universe after the death of John Coltrane. It is a true hippie artefact. I used …"
+   ],
+   "who": "Jazz Desk",
+   "year": 2019,
+   "stance": "unset",
+   "source": "jazzdesk-2019-karma"
+  },
+  "C31": {
+   "id": "C31",
+   "kind": "claim",
+   "ref": "claim:3cfb9eb2a04c",
+   "says": "Pharoah Sanders's shrieking, guttural sound was thought to pick up where Coltrane left off.",
+   "words": "His shrieking, guttural explosions of sound, often within a modal framework, were thought to pick up where Coltrane left off, taking jazz into a realm where the only rule was the inspiration of the moment.",
+   "relation": "from",
+   "voices": 2,
+   "who": "Scott DeVeaux and Gary Giddins",
+   "year": 2009,
+   "stance": "reference",
+   "source": "deveaux-2009-jazz"
+  },
+  "C32": {
+   "id": "C32",
+   "kind": "claim",
+   "ref": "claim:c1314b29ed52",
+   "says": "Pete Welding finds Pharaoh Sanders no iconoclast but a modern mainstreamer, whose lyrical playing is firmly rooted in that of John Coltrane.",
+   "words": "He’s more a modern mainstreamer, if I may use such a term, than anything else, with his strong, sure, muscularly lyrical playing firmly rooted in that of John CoItrane",
+   "relation": "from",
+   "voices": 2,
+   "who": "Pete Welding, in ayler.co.uk",
+   "stance": "unset",
+   "source": "ayleruk-nd-record2"
+  },
+  "C33": {
+   "id": "C33",
+   "kind": "claim",
+   "ref": "claim:1a3326e489b8",
+   "says": "Pharoah Sanders moved from free playing to a more straight-ahead approach, essentially the opposite of John Coltrane's path from straight-ahead to avant-garde.",
+   "words": "Interestingly, the trajectory of Sanders ’s career is essentially opposite to that of Coltrane.",
+   "relation": "against",
+   "voices": 1,
+   "who": "Benjamin Bierman",
+   "year": 2015,
+   "stance": "unset",
+   "source": "bierman-2015-sanders"
+  },
+  "T28": {
+   "id": "T28",
+   "kind": "tracks",
+   "ref": "factor:731",
+   "says": "“Part 3: Pursuance” has a busy piano; “Colors” has a sparse piano; both have almost no steady beat (0.15 and 0.04 of the track on a steady beat)",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "karma/colors",
+   "titles": [
+    "Part 3: Pursuance",
+    "Colors"
+   ],
+   "list": "apart"
+  },
+  "T29": {
+   "id": "T29",
+   "kind": "tracks",
+   "ref": "factor:789",
+   "says": "both have almost no steady beat (0.04 and 0.04 of the track on a steady beat)",
+   "track": "a-love-supreme/part-4-psalm",
+   "other": "karma/colors",
+   "titles": [
+    "Part 4: Psalm",
+    "Colors"
+   ],
+   "list": "alike"
+  },
+  "S48": {
+   "id": "S48",
+   "kind": "said",
+   "ref": "source:neff-2014-pointofdeparture",
+   "factor": 3004,
+   "says": "Point of Departure lacks the fervent following inspired by A Love Supreme, though it has secure stature in jazz history.",
+   "words": "yet it lacks the fervent following inspired by other documents of its era such as John Coltrane’s A Love Supreme",
+   "relation": "contrasts",
+   "who": "Joseph Neff",
+   "year": 2014,
+   "stance": "press",
+   "source": "neff-2014-pointofdeparture"
+  },
+  "S49": {
+   "id": "S49",
+   "kind": "said",
+   "ref": "source:ratliff-2002-essential",
+   "factor": 3003,
+   "relation": "names",
+   "pages": "pp. 189–190",
+   "who": "Ben Ratliff",
+   "year": 2002,
+   "stance": "press",
+   "source": "ratliff-2002-essential"
+  },
+  "F44": {
+   "id": "F44",
+   "kind": "factor",
+   "ref": "factor:3001",
+   "says": "recorded 9 months apart (1964)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.76
+  },
+  "N8": {
+   "id": "N8",
+   "kind": "chapter",
+   "ref": "source:ratliff-2002-essential",
+   "says": "Ben Ratliff, The New York Times Essential Library: Jazz. A Critic's Guide to the 100 Most Important Recordings (2002): one stretch of the text names A Love Supreme 5 times and Point of Departure 3 times",
+   "words": [
+    "… “The Drum Thing,” in its serenity, openness, and unorthodox methodology of largely staying away from cymbals, seems to set up Coltrane for later pure-rhythm excursions like the ones on Interstellar Space (below). JOHN COLTRANE QUARTET: A Love Supreme (IMPULSES/UNIVERSAL 051155-2) John Coltrane, tenor saxophone; McCoy Tyner, piano; Paul Chambers, bass; Elvin Jones, drums. Recorded 1964 In the five years before recording his defining work, John Coltrane had been indicating that he wanted to …",
+    "… of much older art— would mirror the national mood into an anxious, newly wise period (post-Kennedy, post-King, post-Malcolm, Vietnam) more perfectly than any other American music. John Coltrane Quartet 167 Andrew Hill 68, ANDREW HILL: Point of Departure (BLUE NOTE 7243-4-99007-2-1) Andrew Hill, piano; Kenny Dorham, trumpet; Eric Dolphy, alto saxophone, flute, bass clarinet; joe Henderson, tenor saxophone; Richard Davis, bass; Tony Williams, drums. Recorded 1964 The loosening effect that Ornette Coleman …"
+   ],
+   "who": "Ben Ratliff",
+   "year": 2002,
+   "stance": "press",
+   "source": "ratliff-2002-essential"
+  },
+  "N9": {
+   "id": "N9",
+   "kind": "chapter",
+   "ref": "source:gioia-2011-history",
+   "says": "Ted Gioia, The History of Jazz (2011): the chapter “The Fragmentation of Jazz Styles” names A Love Supreme 2 times and Point of Departure 2 times",
+   "words": [
+    "… chords, Coltrane’s saxophone lines ranged widely, superimposing a variety of scales, with different degrees of consonance and dissonance. In time, Coltrane would push this technique to its limits. On pieces such as “Spiritual” and “ A Love Supreme , ” he builds Byzantine structures over simple bass lines, paltry foundations that—were one not confronted with the final, unimpeachable results—might otherwise seem incapable of supporting such colossal ambitions. 277 The Fragmentation of Jazz …",
+    "… release Charles Mingus Presents Charles Mingus and a memorable concert recording made at Antibes. Dolphy’s presence also contributed to a number of high-profi le sessions with other leaders, including Ornette Coleman’s Free Jazz, Andrew Hill’s Point of Departure , Oliver Nelson’s The Blues and the Abstract Truth , and George Russell’s Ezz-thetics —four milestone recordings from the early 1960s, each demanding a different facet of Dolphy’s musical personality. He also graced important larger …"
+   ],
+   "chapter": 7,
+   "who": "Ted Gioia",
+   "year": 2011,
+   "stance": "reference",
+   "source": "gioia-2011-history"
+  },
+  "T30": {
+   "id": "T30",
+   "kind": "tracks",
+   "ref": "factor:683",
+   "says": "both have even or nearly even eighth notes (1.08 and 1.12 as the swing ratio); “Part 1: Acknowledgement” has many drum strokes per beat; “Refuge” has few drum strokes per beat",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "point-of-departure/refuge",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "Refuge"
+   ],
+   "list": "alike"
+  },
+  "N10": {
+   "id": "N10",
+   "kind": "chapter",
+   "ref": "source:borgo-2004-play",
+   "says": "David Borgo, The Play of Meaning and the Meaning of Play in Jazz (2004): one stretch of the text names A Love Supreme 5 times and Freedom Suite 4 times",
+   "words": [
+    "… had to have m ys i g n a t u r e .... Ih a dt og e tas i g n a t u r esound before I could embrace someone like Coltrane. A Love Supreme , both in its original form and as it has been reified and refash- ioned, invites us to rethink the ways in which we discuss and categorize music, performance and cognition. The ontological identity of …",
+    "… be finding sounds ‘beyond’ the instrument’s traditional sonic palette (see Borgo, 2003b). Most commentators have also connected these and similarly impassioned sounds with the larger social, cultural and political climate of the times. For example, Freedom Suite , a 19-minute, three-movement, integrated work by Sonny Rollins, has been called jazz music’s first explicit instrumental protest piece. Duke Ellington and others had made culturally and politically aware instrumental music prior to this time, …"
+   ],
+   "who": "David Borgo",
+   "year": 2004,
+   "stance": "unset",
+   "source": "borgo-2004-play"
+  },
+  "N11": {
+   "id": "N11",
+   "kind": "chapter",
+   "ref": "source:gennari-2006-blowin",
+   "says": "John Gennari, Blowin' Hot and Cool: Jazz and Its Critics (2006): the chapter “The Shock of the New Black Freedom, the Counterculture, and 1960s Jazz Criticism” names A Love Supreme 2 times and Freedom Suite 2 times",
+   "words": [
+    "… fact, to an aesthetic that he was nurturing in the years before his death that refused to be defined by a particular social agenda: call it the aesthetic of transcendence. By 1964, in his album A Love Supreme , Coltrane’s music had become a form of rapture with his God, an effort to capture in sound the feeling of intense spiritual awakening. In both the depth of its personal meaning and the boldness …",
+    "… as his own, is being persecuted and repressed, that the Negro, who has exemplified the humanities in his very existence, is being rewarded with inhumanity .2 In his liner notes to the original issue of Freedom Suite , Riverside pro- ducer Orrin Keepnews strains to interpret Rollins’s image and sentiments within the conceptual framework of the jazz mainstream. Keepnews notes 251 252 r Chapter 6 the album’s careful balance between the old …"
+   ],
+   "chapter": 8,
+   "who": "John Gennari",
+   "year": 2006,
+   "stance": "historiography",
+   "source": "gennari-2006-blowin"
+  },
+  "C34": {
+   "id": "C34",
+   "kind": "claim",
+   "ref": "claim:5855e1e77088",
+   "says": "Sonny Rollins had a playful, linear, storytelling style, unlike John Coltrane, who in 1957 gave great gobs of chordal material.",
+   "words": "Sonny Rollins, who had a playful, linear style, much more in the storytelling manner of a Coleman Hawkins than someone who was trying to give you great gobs of chordal",
+   "relation": "against",
+   "voices": 2,
+   "who": "Ben Ratliff",
+   "year": 2002,
+   "stance": "press",
+   "source": "ratliff-2002-essential"
+  },
+  "C35": {
+   "id": "C35",
+   "kind": "claim",
+   "ref": "claim:94702e63cfc3",
+   "says": "Sonny Rollins is not a despairing player, whereas Coltrane often tried to exorcise his devils through his music.",
+   "words": "Sonny is not a depressing player, he is not a despairing player, which is something you can say often of Coltrane, that he has devils in him that he tried to exorcise through his music.",
+   "relation": "against",
+   "voices": 2,
+   "who": "Gary Giddins",
+   "year": 2002,
+   "stance": "press",
+   "source": "giddins-2002-jerryjazz"
+  },
+  "C36": {
+   "id": "C36",
+   "kind": "claim",
+   "ref": "claim:9f3650ebf495",
+   "says": "Drummer Han Bennink sets Rollins, a verbal improviser who tells stories, against Coltrane, whose playing is like structures.",
+   "words": "“He’s a verbal improviser, rather than Coltrane,” said Bennink. “Coltrane is like structures. Sonny also, but he’s like, he’s telling stories.”",
+   "relation": "against",
+   "voices": 2,
+   "who": "Han Bennink, in Aidan Levy",
+   "year": 2022,
+   "stance": "unset",
+   "source": "levy-2022-colossus"
+  },
+  "C37": {
+   "id": "C37",
+   "kind": "claim",
+   "ref": "claim:a75cce56cd55",
+   "says": "Sonny Rollins's two years of exile from jazz were partly prompted by hearing Coltrane at the Five Spot and with Miles Davis.",
+   "words": "an exile partly prompted by having to reconsider his role in jazz, after hearing Coltrane at the Five Spot and in his second tenure with Miles Davis.",
+   "relation": "from",
+   "voices": 2,
+   "who": "Ben Ratliff",
+   "year": 2007,
+   "stance": "press",
+   "source": "ratliff-2007-coltrane"
+  },
+  "N12": {
+   "id": "N12",
+   "kind": "chapter",
+   "ref": "source:grandchamps-nd-civilrights",
+   "says": "J. F. Grandchamps, Jazz and Civil Rights (Mellon paper) (n.d.): one stretch of the text names A Love Supreme 2 times and Mingus Ah Um 3 times",
+   "words": [
+    "… their voices, like their colleagues and other musicians before them, to make their feelings be heard and understood, to make their contribution to developing society. Coltrane, in his own liner notes for the 1965 album A Love Supreme tells the listener “During the year 1957, I experienced, by the grace of God, a spiritual awakening which was to lead me to a richer, fuller, more productive life. At that time, in gratitude, I …",
+    "… of playing 11 with Bebop’s most daring improvisors led Roach and Mingus to be Hard Bop innovators, with albums such as Roach’s We Insist! Max Roach’ s Freedom Now Suite and Mingus’ The Clown and Mingus Ah Um reflecting the experimentation of Bebop and the political charge of Civil Rights. For these musicians, Jazz was not just about expressing themselves, but also a vehicle for expression on behalf of the Black community. Nat …"
+   ],
+   "who": "J. F. Grandchamps",
+   "stance": "unset",
+   "source": "grandchamps-nd-civilrights"
+  },
+  "N13": {
+   "id": "N13",
+   "kind": "chapter",
+   "ref": "source:gabbard-2016-mingus",
+   "says": "Krin Gabbard, Better Git It in Your Soul: An Interpretive Biography of Charles Mingus (2016): the chapter “INTRODUCTION. Charles Mingus Changed My Life” names A Love Supreme 2 times and Mingus Ah Um 4 times",
+   "words": [
+    "… The LPs always opened in a gatefold, unlike the envelope-like covers of other labels. Most strikingly, the spines of impulse! LPs were orange on top and black on the bottom, one notable exception being Coltrane’s A Love Supreme , among the best-selling albums in jazz history. The cover of that one was black and white, as specifically requested by Coltrane. As Tony Whyton has pointed out, thus did Coltrane try and succeed in …",
+    "… His projects included Dave Brubeck’s Time Out (1959) and Thelonious Monk’s first album for Columbia, Monk’s Dream (1963), as well as records by Miles Davis, Duke Ellington, Count Basie, and Louis Armstrong. Macero produced Mingus’s Mingus Ah Um in 1959, the same year that Columbia released Kind of Blue. It was also the year of John Coltrane’s Giant Steps and Ornette Coleman’s The Shape of Jazz to Come. Americans were paying little attention …"
+   ],
+   "chapter": 1,
+   "who": "Krin Gabbard",
+   "year": 2016,
+   "stance": "unset",
+   "source": "gabbard-2016-mingus"
+  },
+  "T31": {
+   "id": "T31",
+   "kind": "tracks",
+   "ref": "factor:759",
+   "says": "“Part 3: Pursuance” has a fast tempo; “Pussy Cat Dues” has a slow tempo (300 and 71 beats a minute); both have many piano notes per beat; “Part 3: Pursuance” has few drum strokes per beat; “Pussy Cat Dues” has many drum strokes per beat; both have a bass that does not walk (0.25 and 0.48 of the track with a walking bass)",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "mingus-ah-um/pussy-cat-dues",
+   "titles": [
+    "Part 3: Pursuance",
+    "Pussy Cat Dues"
+   ],
+   "list": "apart"
+  },
+  "T32": {
+   "id": "T32",
+   "kind": "tracks",
+   "ref": "factor:3052",
+   "says": "“Part 3: Pursuance” has a fast tempo; “Self-Portrait in Three Colors” has a slow tempo (300 and 61 beats a minute); both have many piano notes per beat",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "mingus-ah-um/self-portrait-in-three-colors",
+   "titles": [
+    "Part 3: Pursuance",
+    "Self-Portrait in Three Colors"
+   ],
+   "list": "apart"
+  },
+  "T33": {
+   "id": "T33",
+   "kind": "tracks",
+   "ref": "factor:3120",
+   "says": "“Part 1: Acknowledgement” has busy drums; “Goodbye Pork Pie Hat” has sparse drums",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "mingus-ah-um/goodbye-pork-pie-hat",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "Goodbye Pork Pie Hat"
+   ],
+   "list": "apart"
+  },
+  "N14": {
+   "id": "N14",
+   "kind": "chapter",
+   "ref": "source:allan-2020-coltrane",
+   "says": "Jennifer Lucy Allan, Alice Coltrane: where to start in her back catalogue (2020): one stretch of the text names A Love Supreme 2 times and Journey in Satchidananda 3 times",
+   "words": [
+    "… Galaxy includes Alice’s renderings of two of John’s signature tunes – it was not the first or the last time she did this, but there is a ferocious power and emotion in these versions of A Love Supreme and My Favorite Things. Recorded over two days with a 16-piece string orchestra, World Galaxy features Alice playing piano, harp and organ. My Favorite Things starts sweetly but descends into a chaotic breakdown as her …",
+    "… esoteric recordings of jazz pioneer Alice Coltrane Jennifer Lucy Allan Thu 26 Mar 2020 13.40 GMTLast modified on Thu 26 Mar 2020 13.47 GMT Share Prefer the Guardian on Google The album to start with Journey in Satchidananda (1971) Alice Coltrane: Journey in Satchidananda – video The first thing to understand about composer and musician Alice Coltrane’s catalogue is that there are no duds. Jump in anywhere and you’ll find variations on the …"
+   ],
+   "who": "Jennifer Lucy Allan",
+   "year": 2020,
+   "stance": "press",
+   "source": "allan-2020-coltrane"
+  },
+  "C38": {
+   "id": "C38",
+   "kind": "claim",
+   "ref": "claim:42b0addf1fcd",
+   "says": "Andy Beta argues that Alice Coltrane was a crucial influence on John Coltrane's musical and spiritual growth.",
+   "words": "Beta argues that Alice Coltrane was a dedicated domestic partner and mother to their three children, and a crucial influence on John Coltrane’s musical and spiritual growth.",
+   "relation": "from",
+   "voices": 3,
+   "who": "Andy Beta, in Jeremy McDonagh",
+   "year": 2026,
+   "stance": "press",
+   "source": "popmatters-2026-coltrane"
+  },
+  "C39": {
+   "id": "C39",
+   "kind": "claim",
+   "ref": "claim:b8b5d9f6068e",
+   "says": "It was John Coltrane who taught Alice, born into a Christian family, about Eastern religions and philosophies.",
+   "words": "It was John who taught her about Eastern religions and philosophies.",
+   "relation": "from",
+   "voices": 2,
+   "who": "Classic Album Sundays",
+   "stance": "unset",
+   "source": "classicalbumsundays-2026-satchidananda"
+  },
+  "C40": {
+   "id": "C40",
+   "kind": "claim",
+   "ref": "claim:02853eb47342",
+   "says": "Ravi Coltrane recalled that Alice Coltrane turned John Coltrane on to music he had not heard and often made suggestions about harmony.",
+   "words": "my mother would play something from the classical canon or turn him onto some different music that he hadn’t heard before. She’d often make suggestions about certain things harmonically.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Ravi Coltrane, in Andy Beta",
+   "year": 2026,
+   "stance": "unset",
+   "source": "beta-2026-cosmic"
+  },
+  "C41": {
+   "id": "C41",
+   "kind": "claim",
+   "ref": "claim:863b4e8cd98b",
+   "says": "Terry Gibbs noticed that Alice Coltrane was taking up some of John Coltrane's harmonic structure while she still played bebop in his band.",
+   "words": "“She was starting to incorporate some of John’s harmonic structure in her playing, but she was still playing bebop.”",
+   "relation": "from",
+   "voices": 1,
+   "who": "Terry Gibbs, in Andy Beta",
+   "year": 2026,
+   "stance": "unset",
+   "source": "beta-2026-cosmic"
+  },
+  "N15": {
+   "id": "N15",
+   "kind": "chapter",
+   "ref": "source:grandchamps-nd-civilrights",
+   "says": "J. F. Grandchamps, Jazz and Civil Rights (Mellon paper) (n.d.): one stretch of the text names A Love Supreme 5 times and The Shape of Jazz to Come 2 times",
+   "words": [
+    "… their voices, like their colleagues and other musicians before them, to make their feelings be heard and understood, to make their contribution to developing society. Coltrane, in his own liner notes for the 1965 album A Love Supreme tells the listener “During the year 1957, I experienced, by the grace of God, a spiritual awakening which was to lead me to a richer, fuller, more productive life. At that time, in gratitude, I …",
+    "… real experience and full emotion. While Coltrane transitioned to the Avant-Garde over time, another major tenor saxophonist of Post-Bop music, and the “Father of Free Jazz,” is Ornette Coleman. Ornette Coleman released his debut album, The Shape of Jazz to Come , in 1959, and quickly became a polarizing figure in Jazz; critics and audiences either loved him or hated him. Coleman’s early career, before becoming known as the “Father of Free Jazz,” was a Blues …"
+   ],
+   "who": "J. F. Grandchamps",
+   "stance": "unset",
+   "source": "grandchamps-nd-civilrights"
+  },
+  "C42": {
+   "id": "C42",
+   "kind": "claim",
+   "ref": "claim:7985e634830a",
+   "says": "Ornette Coleman's freedom opened fresh areas of expression for the older John Coltrane and Sonny Rollins, within their own conceptions.",
+   "words": "This freedom that Coleman has insisted on in his playing has opened totally fresh areas of expression for Coltrane and Rollins as well",
+   "relation": "from",
+   "voices": 4,
+   "who": "Amiri Baraka",
+   "year": 1963,
+   "stance": "social",
+   "source": "baraka-1963-coltrane"
+  },
+  "C43": {
+   "id": "C43",
+   "kind": "claim",
+   "ref": "claim:1b57c6ca0389",
+   "says": "John Coltrane took lessons from Ornette Coleman, who says that Coltrane was interested in non-chordal playing.",
+   "words": "“He was interested in non-chordal playing and I had cut my teeth on that stuff,” Coleman mentioned",
+   "relation": "from",
+   "voices": 3,
+   "who": "Ornette Coleman, in Ashley Kahn",
+   "year": 2002,
+   "stance": "press",
+   "source": "kahn-2002-lovesupreme"
+  },
+  "C44": {
+   "id": "C44",
+   "kind": "claim",
+   "ref": "claim:8cd7fc27b723",
+   "says": "John Coltrane still plays off the orderly chords, like a man in a harmonic maze; Ornette Coleman found the way out of that impasse.",
+   "words": "like a harassed man in an harmonic maze, he must invite the melodic disorder of running up and down scales? Somebody had to find the way out of that passionate impasse; it has fallen to Ornette Coleman to do it.",
+   "relation": "against",
+   "voices": 3,
+   "who": "Martin Williams",
+   "year": 1959,
+   "stance": "formal",
+   "source": "williams-1959-lenox"
+  },
+  "C45": {
+   "id": "C45",
+   "kind": "claim",
+   "ref": "claim:1e69a616b186",
+   "says": "Ornette Coleman's music can be called nonchordal; John Coltrane's is fanatically chordal, and attacks each chord to separate its notes.",
+   "words": "If Coleman’s music can be called nonchordal, John Coltrane’s music is fanatically chordal.",
+   "relation": "against",
+   "voices": 2,
+   "who": "Amiri Baraka (LeRoi Jones)",
+   "year": 1963,
+   "stance": "social",
+   "source": "baraka-1963-blues"
+  },
+  "C46": {
+   "id": "C46",
+   "kind": "claim",
+   "ref": "claim:5d86db81fd13",
+   "says": "John Coltrane was fascinated by Coleman Hawkins's arpeggios and studied his record of Body and Soul.",
+   "words": "‘The first time I heard Hawk I was fascinated by his arpeggios and the way he played. I got a copy of his “Body and Soul” and listened real hard to what he was doing.’",
+   "relation": "from",
+   "voices": 4,
+   "who": "John Coltrane, in John Chilton",
+   "year": 1990,
+   "stance": "unset",
+   "source": "chilton-1990-hawk"
+  },
+  "C47": {
+   "id": "C47",
+   "kind": "claim",
+   "ref": "claim:a8dd3da2484b",
+   "says": "Coltrane was a vertical player who owed more to Coleman Hawkins and his follower Don Byas than to Lester Young or Dexter Gordon.",
+   "words": "Coltrane owes more to the Hawkins heritage and to a brilliant Hawkins follower like Don Byas, than to Lester Young or any of Young’s followers, or to Dexter Gordon",
+   "relation": "from",
+   "voices": 4,
+   "who": "Martin Williams",
+   "year": 1993,
+   "stance": "formal",
+   "source": "williams-1993-tradition"
+  },
+  "C48": {
+   "id": "C48",
+   "kind": "claim",
+   "ref": "claim:114e47f161e5",
+   "says": "Coleman Hawkins ran through every chord of a harmonic sequence; John Coltrane tried to play all the notes in every chord.",
+   "words": "Where Coleman Hawkins had perfected a method of rifling every chord in a harmonic sequence, Coltrane experimented with a rapid-fire attack in an attempt to play all the notes in every chord",
+   "relation": "against",
+   "voices": 2,
+   "who": "Gary Giddins",
+   "year": 1998,
+   "stance": "press",
+   "source": "giddins-1998-visions"
+  },
+  "C49": {
+   "id": "C49",
+   "kind": "claim",
+   "ref": "claim:23a3f8a10ae8",
+   "says": "By 1957 John Coltrane's tenor sounded nothing like Coleman Hawkins, Lester Young, Ben Webster or his early influence Dexter Gordon.",
+   "words": "By then his sound and style on tenor were completely original, not sounding at all like his historic predecessors Coleman Hawkins, Lester Young, and Ben Webster, or his early influence Dexter Gordon",
+   "relation": "break",
+   "voices": 2,
+   "who": "Scott Yanow",
+   "year": 2021,
+   "stance": "press",
+   "source": "mosaic-2021-giantsteps"
+  },
+  "T34": {
+   "id": "T34",
+   "kind": "tracks",
+   "ref": "factor:3174",
+   "says": "“Part 1: Acknowledgement” has even or nearly even eighth notes; “There Will Never Be Another You” has a hard swing (1.08 and 3.04 as the swing ratio)",
+   "track": "a-love-supreme/part-1-acknowledgement",
+   "other": "body-and-soul/there-will-never-be-another-you",
+   "titles": [
+    "Part 1: Acknowledgement",
+    "There Will Never Be Another You"
+   ],
+   "list": "apart"
+  },
+  "T35": {
+   "id": "T35",
+   "kind": "tracks",
+   "ref": "factor:3123",
+   "says": "“Part 3: Pursuance” has a fast tempo; “Say It Isn't So” has a slow tempo (300 and 73 beats a minute); both have many piano notes per beat",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "body-and-soul/say-it-isn-t-so",
+   "titles": [
+    "Part 3: Pursuance",
+    "Say It Isn't So"
+   ],
+   "list": "apart"
+  },
+  "C50": {
+   "id": "C50",
+   "kind": "claim",
+   "ref": "claim:2dfc2a52b68b",
+   "says": "John Coltrane says that Thelonious Monk was one of the first to show him how to play two or three notes at once on tenor.",
+   "words": "Monk was one of the first to show me how to make two or three notes at a time on tenor",
+   "relation": "from",
+   "voices": 3,
+   "who": "John Coltrane, in David H. Rosenthal",
+   "year": 1992,
+   "stance": "social",
+   "source": "rosenthal-1992-hardbop"
+  },
+  "C51": {
+   "id": "C51",
+   "kind": "claim",
+   "ref": "claim:36da681c2312",
+   "says": "John Coltrane said that Thelonious Monk saw how his horn could sound several notes at once, and that John Glenn taught him the specifics.",
+   "words": "he said that Monk “just looked at my horn and ’felt7 the mechanics of what had to be done to get this effect,” but that he learned the specifics of it from John Glenn, a local Philadelphia player.",
+   "relation": "from",
+   "voices": 3,
+   "who": "John Coltrane, in Lewis Porter",
+   "stance": "formal",
+   "source": "encyclopedia-nd-coltrane"
+  },
+  "C52": {
+   "id": "C52",
+   "kind": "claim",
+   "ref": "claim:a64df7ec8bbb",
+   "says": "Steve Lacy saw John Coltrane go from clumsiness to transcendence in 6 weeks in Monk's quartet at the Five Spot.",
+   "words": "I saw this happen with John Coltrane, in New York (’58–59), at the Five Spot Club, in quartet with T. M. At first clumsiness, then awakening, pursuit, doubt, courage, perseverance, penetration, revelation, transcendence. The whole process gone through in 6 weeks!",
+   "relation": "from",
+   "voices": 3,
+   "who": "Steve Lacy, in Jason Weiss (ed.)",
+   "year": 2006,
+   "stance": "musician",
+   "source": "weiss-2006-lacy"
+  },
+  "C53": {
+   "id": "C53",
+   "kind": "claim",
+   "ref": "claim:18e7e35f44f6",
+   "says": "John Coltrane says that Thelonious Monk gave him complete freedom: Monk left the stand and Coltrane improvised alone for fifteen or twenty minutes.",
+   "words": "\"Monk gave me complete freedom. He'd leave the stand for a drink or to do his dance, and I could just improvise by myself for fifteen or twenty minutes before he returned\"",
+   "relation": "from",
+   "voices": 2,
+   "who": "John Coltrane, in Robin D. G. Kelley",
+   "year": 1999,
+   "stance": "historiography",
+   "source": "kelley-1999-bmrj"
+  },
+  "T36": {
+   "id": "T36",
+   "kind": "tracks",
+   "ref": "factor:770",
+   "says": "both have many piano notes per beat; “Part 3: Pursuance” has a fast tempo; “You Don't Know What Love Is” has a slow tempo (300 and 73 beats a minute)",
+   "track": "a-love-supreme/part-3-pursuance",
+   "other": "saxophone-colossus/you-don-t-know-what-love-is",
+   "titles": [
+    "Part 3: Pursuance",
+    "You Don't Know What Love Is"
+   ],
+   "list": "alike"
+  }
+ },
+ "library": [
+  {
+   "id": "hot-fives-and-sevens",
+   "title": "Hot Fives & Sevens",
+   "artist": "Louis Armstrong",
+   "year": 1928
+  },
+  {
+   "id": "body-and-soul",
+   "title": "Body and Soul",
+   "artist": "Coleman Hawkins",
+   "year": 1939
+  },
+  {
+   "id": "never-no-lament",
+   "title": "Never No Lament (Blanton–Webster Band)",
+   "artist": "Duke Ellington",
+   "year": 1940
+  },
+  {
+   "id": "jazz-at-massey-hall",
+   "title": "Jazz at Massey Hall",
+   "artist": "Charlie Parker et al.",
+   "year": 1953
+  },
+  {
+   "id": "saxophone-colossus",
+   "title": "Saxophone Colossus",
+   "artist": "Sonny Rollins",
+   "year": 1956
+  },
+  {
+   "id": "jazz-advance",
+   "title": "Jazz Advance",
+   "artist": "Cecil Taylor",
+   "year": 1956
+  },
+  {
+   "id": "brilliant-corners",
+   "title": "Brilliant Corners",
+   "artist": "Thelonious Monk",
+   "year": 1956
+  },
+  {
+   "id": "something-else",
+   "title": "Something Else!!!!",
+   "artist": "Ornette Coleman",
+   "year": 1958
+  },
+  {
+   "id": "freedom-suite",
+   "title": "Freedom Suite",
+   "artist": "Sonny Rollins",
+   "year": 1958
+  },
+  {
+   "id": "reflections",
+   "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+   "artist": "Steve Lacy",
+   "year": 1958
+  },
+  {
+   "id": "kind-of-blue",
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": 1959
+  },
+  {
+   "id": "jazz-in-silhouette",
+   "title": "Jazz in Silhouette",
+   "artist": "Sun Ra",
+   "year": 1959
+  },
+  {
+   "id": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1959
+  },
+  {
+   "id": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959
+  },
+  {
+   "id": "shape-of-jazz-to-come",
+   "title": "The Shape of Jazz to Come",
+   "artist": "Ornette Coleman",
+   "year": 1959
+  },
+  {
+   "id": "we-insist",
+   "title": "We Insist! Freedom Now Suite",
+   "artist": "Max Roach",
+   "year": 1960
+  },
+  {
+   "id": "my-favorite-things",
+   "title": "My Favorite Things",
+   "artist": "John Coltrane",
+   "year": 1960
+  },
+  {
+   "id": "dolphy-in-europe",
+   "title": "In Europe, Vol. 1",
+   "artist": "Eric Dolphy",
+   "year": 1961
+  },
+  {
+   "id": "live-at-the-village-vanguard",
+   "title": "Live at the Village Vanguard",
+   "artist": "John Coltrane",
+   "year": 1961
+  },
+  {
+   "id": "let-freedom-ring",
+   "title": "Let Freedom Ring",
+   "artist": "Jackie McLean",
+   "year": 1962
+  },
+  {
+   "id": "our-man-in-jazz",
+   "title": "Our Man in Jazz",
+   "artist": "Sonny Rollins",
+   "year": 1962
+  },
+  {
+   "id": "black-saint-and-the-sinner-lady",
+   "title": "The Black Saint and the Sinner Lady",
+   "artist": "Charles Mingus",
+   "year": 1963
+  },
+  {
+   "id": "live-at-birdland",
+   "title": "Live at Birdland (or Crescent)",
+   "artist": "John Coltrane",
+   "year": 1963
+  },
+  {
+   "id": "out-to-lunch",
+   "title": "Out to Lunch!",
+   "artist": "Eric Dolphy",
+   "year": 1964
+  },
+  {
+   "id": "point-of-departure",
+   "title": "Point of Departure",
+   "artist": "Andrew Hill",
+   "year": 1964
+  },
+  {
+   "id": "spiritual-unity",
+   "title": "Spiritual Unity",
+   "artist": "Albert Ayler Trio",
+   "year": 1964
+  },
+  {
+   "id": "spirits-rejoice",
+   "title": "Spirits Rejoice",
+   "artist": "Albert Ayler",
+   "year": 1965
+  },
+  {
+   "id": "meditations",
+   "title": "Meditations",
+   "artist": "John Coltrane",
+   "year": 1965
+  },
+  {
+   "id": "interstellar-space",
+   "title": "Interstellar Space",
+   "artist": "John Coltrane",
+   "year": 1967
+  },
+  {
+   "id": "karma",
+   "title": "Karma",
+   "artist": "Pharoah Sanders",
+   "year": 1969
+  },
+  {
+   "id": "for-alto",
+   "title": "For Alto",
+   "artist": "Anthony Braxton",
+   "year": 1969
+  },
+  {
+   "id": "journey-in-satchidananda",
+   "title": "Journey in Satchidananda",
+   "artist": "Alice Coltrane",
+   "year": 1970
+  },
+  {
+   "id": "lawrence-of-newark",
+   "title": "Lawrence of Newark",
+   "artist": "Larry Young",
+   "year": 1973
+  },
+  {
+   "id": "pharoah",
+   "title": "Pharoah",
+   "artist": "Pharoah Sanders",
+   "year": 1976
+  },
+  {
+   "id": "urban-bushmen",
+   "title": "Urban Bushmen",
+   "artist": "Art Ensemble of Chicago",
+   "year": 1980
+  },
+  {
+   "id": "pastoral-composure",
+   "title": "Pastoral Composure",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "new-orbit",
+   "title": "New Orbit",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "ahmed-play-monk",
+   "title": "Play Monk",
+   "artist": "Ahmed",
+   "year": 2025
+  }
+ ],
+ "current": [],
+ "pinned": [],
+ "cap": {
+  "alike": 5,
+  "apart": 2
+ },
+ "signature": "0359b07193273e29"
+}

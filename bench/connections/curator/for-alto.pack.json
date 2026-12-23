@@ -1,0 +1,994 @@
+{
+ "version": "curate-1",
+ "record": "for-alto",
+ "facts": {
+  "id": "for-alto",
+  "title": "For Alto",
+  "artist": "Anthony Braxton",
+  "year": 1969,
+  "recorded": "Summer 1969 (jazzdiscography.com 2007; Taylor 2000) · basement of the Parkway Community Center, Chicago, recorded by Braxton himself (jazzdiscography.com 2007) · Delmark DS 420/421, issued 1971 (jazzdiscography.com 2007; Lock 1999, p. 146)",
+  "recorded_on": "1969-06-01",
+  "label": "Delmark Records",
+  "tracks": [
+   {
+    "slug": "dedicated-to-multi-instrumentalist-jack-gell",
+    "title": "Dedicated to Multi-Instrumentalist Jack Gell",
+    "minutes": 0.7
+   },
+   {
+    "slug": "to-composer-john-cage",
+    "title": "To Composer John Cage",
+    "minutes": 9.5
+   },
+   {
+    "slug": "to-artist-murray-de-pillars",
+    "title": "To Artist Murray De Pillars",
+    "minutes": 4.3
+   },
+   {
+    "slug": "to-pianist-cecil-taylor",
+    "title": "To Pianist Cecil Taylor ",
+    "minutes": 5.3
+   },
+   {
+    "slug": "dedicated-to-ann-peter-allen",
+    "title": "Dedicated To Ann & Peter Allen",
+    "minutes": 12.9
+   },
+   {
+    "slug": "dedicated-to-susan-axelrod",
+    "title": "Dedicated To Susan Axelrod",
+    "minutes": 10.4
+   },
+   {
+    "slug": "to-my-friend-kenny-mckenny",
+    "title": "To My Friend Kenny McKenny",
+    "minutes": 10.1
+   },
+   {
+    "slug": "dedicated-to-multi-instrumentalist-leroy-jenkins",
+    "title": "Dedicated to Multi-Instrumentalist Leroy Jenkins",
+    "minutes": 19.8
+   }
+  ],
+  "players": [
+   {
+    "name": "Anthony Braxton",
+    "roles": [
+     "leader",
+     "alto saxophone"
+    ],
+    "tracks": []
+   }
+  ],
+  "staff": []
+ },
+ "leaders": [
+  "Anthony Braxton"
+ ],
+ "about": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4",
+  "Q5",
+  "Q6",
+  "Q7",
+  "Q8",
+  "Q9",
+  "Q10",
+  "Q11",
+  "Q12",
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8",
+  "C9"
+ ],
+ "candidates": [
+  {
+   "record": "interstellar-space",
+   "id": "interstellar-space",
+   "title": "Interstellar Space",
+   "artist": "John Coltrane",
+   "year": 1967,
+   "recorded": "22 February 1967 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! ASD-9277, released September 1974",
+   "recorded_on": "1967-02-22",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (bell, tenor saxophone, bells)",
+    "Rashied Ali (drums)"
+   ],
+   "tracks": [
+    "Mars",
+    "Venus",
+    "Jupiter",
+    "Saturn"
+   ],
+   "same_leader": false,
+   "why": [
+    "engine",
+    "claims"
+   ],
+   "engine": {
+    "alike": 1.0803,
+    "apart": 0.0
+   },
+   "shows": [
+    "alike"
+   ],
+   "pinned": false,
+   "refs": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ]
+  },
+  {
+   "record": "meditations",
+   "id": "meditations",
+   "title": "Meditations",
+   "artist": "John Coltrane",
+   "year": 1965,
+   "recorded": "23 November 1965 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-9110, released about September 1966",
+   "recorded_on": "1965-11-23",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (tenor saxophone, percussion)",
+    "Pharoah Sanders (tenor saxophone, percussion)",
+    "Elvin Jones (drums)",
+    "Jimmy Garrison (double bass, bass)",
+    "McCoy Tyner (piano)",
+    "Rashied Ali (drums)"
+   ],
+   "tracks": [
+    "The Father and the Son and the Holy Ghost",
+    "Compassion",
+    "Love",
+    "Consequences",
+    "Serenity"
+   ],
+   "same_leader": false,
+   "why": [
+    "nominated",
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "N1",
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ]
+  },
+  {
+   "record": "reflections",
+   "id": "reflections",
+   "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+   "artist": "Steve Lacy",
+   "year": 1958,
+   "recorded": "October 17, 1958 · Van Gelder Studio, Hackensack NJ · New Jazz (Prestige)",
+   "recorded_on": "1958-10-17",
+   "label": "New Jazz",
+   "players": [
+    "Steve Lacy (soprano saxophone)",
+    "Buell Neidlinger (double bass, bass)",
+    "Elvin Jones (drums)",
+    "Mal Waldron (piano)"
+   ],
+   "tracks": [
+    "Four In One",
+    "Reflections",
+    "Hornin' In",
+    "Bye-Ya",
+    "Let's Call This",
+    "Ask Me Now",
+    "Skippy"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C7",
+    "C14",
+    "C3"
+   ]
+  },
+  {
+   "record": "a-love-supreme",
+   "id": "a-love-supreme",
+   "title": "A Love Supreme",
+   "artist": "John Coltrane",
+   "year": 1964,
+   "recorded": "9 December 1964 · Van Gelder Studio, Englewood Cliffs, New Jersey · Impulse! A-77, issued early 1965",
+   "recorded_on": "1964-12-09",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (tenor saxophone, vocals, voice)",
+    "Elvin Jones (drums, gong, timpani)",
+    "Jimmy Garrison (double bass, bass)",
+    "McCoy Tyner (piano)"
+   ],
+   "tracks": [
+    "Part 1: Acknowledgement",
+    "Part 2: Resolution",
+    "Part 3: Pursuance",
+    "Part 4: Psalm"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ]
+  },
+  {
+   "record": "giant-steps",
+   "id": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1959,
+   "recorded": "May 4 and 5, December 2, 1959 · Atlantic Studios, New York · Atlantic",
+   "recorded_on": "1959-05-04",
+   "label": "Atlantic",
+   "players": [
+    "John Coltrane (tenor saxophone)",
+    "Art Taylor (drums)",
+    "Paul Chambers (double bass, bass)",
+    "Tommy Flanagan (piano)",
+    "Jimmy Cobb (drums)",
+    "Wynton Kelly (piano)"
+   ],
+   "tracks": [
+    "Giant Steps",
+    "Spiral",
+    "Syeeda's Song Flute",
+    "Naima",
+    "Mr. P.C."
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ]
+  },
+  {
+   "record": "live-at-birdland",
+   "id": "live-at-birdland",
+   "title": "Live at Birdland (or Crescent)",
+   "artist": "John Coltrane",
+   "year": 1963,
+   "recorded": "8 October 1963 · Birdland, New York (Afro Blue, I Want to Talk About You, The Promise); 18 November 1963 · Van Gelder Studio, Englewood Cliffs, New Jersey (Alabama, Your Lady) · Impulse! A-50, issued about January 1964",
+   "recorded_on": "1963-10-08",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (saxophone, soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "Jimmy Garrison (double bass, bass)",
+    "McCoy Tyner (piano)"
+   ],
+   "tracks": [
+    "Afro-Blue",
+    "I Want To Talk About You",
+    "The Promise",
+    "Alabama",
+    "Your Lady"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ]
+  },
+  {
+   "record": "live-at-the-village-vanguard",
+   "id": "live-at-the-village-vanguard",
+   "title": "Live at the Village Vanguard",
+   "artist": "John Coltrane",
+   "year": 1961,
+   "recorded": "November 2 and 3, 1961 · Village Vanguard, New York (live) · Impulse!",
+   "recorded_on": "1961-11-02",
+   "label": "impulse!",
+   "players": [
+    "John Coltrane (soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "McCoy Tyner (piano)",
+    "Reggie Workman (double bass, bass)",
+    "Eric Dolphy (bass clarinet)",
+    "Jimmy Garrison (double bass, bass (chasin' the trane)"
+   ],
+   "tracks": [
+    "Spiritual",
+    "Softly As In A Morning Sunrise",
+    "Chasin' The Trane"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ]
+  },
+  {
+   "record": "my-favorite-things",
+   "id": "my-favorite-things",
+   "title": "My Favorite Things",
+   "artist": "John Coltrane",
+   "year": 1960,
+   "recorded": "21, 24 and 26 October 1960 · Atlantic Studios, New York · Atlantic 1361, issued March 1961",
+   "recorded_on": "1960-10-21",
+   "label": "Atlantic",
+   "players": [
+    "John Coltrane (soprano saxophone, tenor saxophone)",
+    "Elvin Jones (drums)",
+    "McCoy Tyner (piano)",
+    "Steve Davis (double bass, bass)"
+   ],
+   "tracks": [
+    "My Favorite Things",
+    "Everytime We Say Goodbye",
+    "Summertime",
+    "But Not for Me"
+   ],
+   "same_leader": false,
+   "why": [
+    "claims"
+   ],
+   "engine": null,
+   "shows": [],
+   "pinned": false,
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13"
+   ]
+  }
+ ],
+ "refs": {
+  "Q1": {
+   "id": "Q1",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-1",
+   "says": "The five-star Down Beat review of 1971: one-note horn alone, unlike Bach's chord-capable strings.",
+   "words": "Back in 1720, J.S. Bach wrote six sonatas for unaccompanied violin and six suites for unaccompanied cello. Still, this recording is revolutionary, for the saxophone is normally capable of producing only one note ... whereas strings are capable of multiple stops.",
+   "who": "Joe H. Klee",
+   "year": 1971,
+   "stance": "press",
+   "source": "downbeat-1971-0624"
+  },
+  "Q2": {
+   "id": "Q2",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-10",
+   "says": "Listen for the blues form being called up and then broken.",
+   "words": "There are moments when he appears to invoke and to subvert the structure of the blues, and it is possible to hear the whole of For Alto as a radical gloss on the blues.",
+   "who": "Richard Cook and Brian Morton",
+   "year": 2008,
+   "stance": "reference",
+   "source": "cook-2008-penguin"
+  },
+  "Q3": {
+   "id": "Q3",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-11",
+   "says": "Radano's list of solo precedents runs from Hawkins's \"Picasso\" to Dolphy's \"God Bless the Child\".",
+   "words": "Hawkins, Picasso (1948); Rollins, several, beginning with It Can Happen to You (1957); Dolphy, God Bless the Child (1961).",
+   "who": "Ronald M. Radano",
+   "year": 1993,
+   "stance": "historiography",
+   "source": "radano-1993-figurations"
+  },
+  "Q4": {
+   "id": "Q4",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-17",
+   "says": "Hawkins's \"Picasso\" came first; Braxton made solo playing long and continuous.",
+   "words": "Coleman Hawkins’ precedent-setting “Picasso” predates it by twenty years but Braxton was the first player open up his horn to a protracted, uninterrupted stream of consciousness discourse.",
+   "who": "Derek Taylor",
+   "year": 2000,
+   "stance": "press",
+   "source": "taylor-2000-foralto"
+  },
+  "Q5": {
+   "id": "Q5",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-2",
+   "says": "Hawkins came first with single pieces; For Alto was the first whole record of solo saxophone.",
+   "words": "There had been occasional recordings and performances on solo saxophone before, notably by Coleman Hawkins, Sonny Rollins, Eric Dolphy, and Braxton's AACM colleague Roscoe Mitchell, but For Alto was the first-ever release devoted entirely to solo saxophone music, the first recorded example of an extensive musical language developed specifically for and on solo saxophone.",
+   "who": "Graham Lock",
+   "year": 1999,
+   "stance": "social",
+   "source": "lock-1999-blutopia"
+  },
+  "Q6": {
+   "id": "Q6",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-20",
+   "says": "Shoemaker says \"Picasso\" was not the first solo saxophone recording.",
+   "words": "Jazz histories generally cite Coleman Hawkins’ “Picasso,” recorded in 1948 for Norman Granz’s The Jazz Scene, as the first jazz solo saxophone recording ... They’re wrong.",
+   "who": "Bill Shoemaker",
+   "year": 2019,
+   "stance": "press",
+   "source": "shoemaker-2019-flights"
+  },
+  "Q7": {
+   "id": "Q7",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-22",
+   "says": "The unaccompanied cadenza, once an ornament, becomes the whole record.",
+   "words": "Often, the latter is expressed as a cadenza at the conclusion of a piece or as an interlude; For Alto took that occasional, virtually ornamental phenomenon and made it the main--and exclusive--focus of an entire set of music.",
+   "who": "Daniel Barbiero",
+   "year": 2020,
+   "stance": "press",
+   "source": "barbiero-2020-onehorn"
+  },
+  "Q8": {
+   "id": "Q8",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-23",
+   "says": "Each piece works through one type of material until it is used up.",
+   "words": "In each piece, Braxton very clearly, almost obsessively, works with one language type, exhausting its permutations finally before moving to the next.",
+   "who": "Nate Wooley",
+   "stance": "unset",
+   "source": "wooley-nd-language"
+  },
+  "Q9": {
+   "id": "Q9",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-24",
+   "says": "Braxton separates his solo music from Dolphy's unaccompanied bass-clarinet solos.",
+   "words": "I enjoyed his bass clarinet solos but in fact I see my solo music as being very separate from that.",
+   "who": "Graham Lock",
+   "year": 1988,
+   "stance": "unset",
+   "source": "lock-1988-forces"
+  },
+  "Q10": {
+   "id": "Q10",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-28",
+   "says": "Hawkins and Dolphy played single solo pieces; Braxton built a whole solo language.",
+   "words": "Several reeds players (Sidney Bechet, Coleman Hawkins, Sonny Rollins, Eric Dolphy) had already pioneered the occasional unaccompanied performance, but the idea of developing an entire solo language for a single-line instrument was particular to Braxton (and the AACM).",
+   "who": "Graham Lock",
+   "year": 1988,
+   "stance": "unset",
+   "source": "lock-1988-forcesbook"
+  },
+  "Q11": {
+   "id": "Q11",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-5",
+   "says": "The record stunned outsiders, but Chicago's AACM had already heard Braxton grow.",
+   "words": "The next year the rest of jazzdom might have been stunned at Braxton's For Alto— two discs of well-sustained clever or charming or intense or brilliant alto saxophone solos—but Braxton's impressive development as an artist was no surprise in Chicago.",
+   "who": "John Litweiler",
+   "year": 1984,
+   "stance": "press",
+   "source": "litweiler-1984-freedom"
+  },
+  "Q12": {
+   "id": "Q12",
+   "kind": "quote",
+   "ref": "quote:for-alto:for-alto-9",
+   "says": "Wilmer, writing in 1977, heard almost no blues in a Braxton solo concert.",
+   "words": "a musician like Anthony Braxton whose music is apparently so far removed from the roots that he is able to tackle an.entire solo concert performance on alto saxophone and make only one fleeting reference to the blues.",
+   "who": "Valerie Wilmer",
+   "year": 1977,
+   "stance": "social",
+   "source": "wilmer-1977-serious"
+  },
+  "C1": {
+   "id": "C1",
+   "kind": "claim",
+   "ref": "claim:c09aaf3be1f3",
+   "says": "The whole of Anthony Braxton's For Alto can be heard as a radical gloss on the blues, whose structure he invokes and subverts.",
+   "words": "There are moments when he appears to invoke and to subvert the structure of the blues, and it is possible to hear the whole of For Alto as a radical gloss on the blues",
+   "relation": "from",
+   "voices": 1,
+   "who": "Richard Cook and Brian Morton",
+   "year": 2008,
+   "stance": "reference",
+   "source": "cook-2008-penguin"
+  },
+  "C2": {
+   "id": "C2",
+   "kind": "claim",
+   "ref": "claim:e0b19f5a32c6",
+   "says": "The solo pieces of Braxton's For Alto are based roughly on the types of his Language Music, one type exhausted in each.",
+   "words": "Language Music is, perhaps, best known as the basis for Braxton’s sophomore effort, For Alto.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Nate Wooley",
+   "stance": "unset",
+   "source": "wooley-nd-language"
+  },
+  "C3": {
+   "id": "C3",
+   "kind": "claim",
+   "ref": "claim:f7b601c2a20a",
+   "says": "Steve Lacy's first solo soprano concerts took a different course from Braxton's For Alto: sinuously melodic, less antagonistic, no less percussive.",
+   "words": "Just four years after Braxton’s For Alto, it is fascinating to hear Lacy take a very different course, sinuously melodic, less antagonistic in attack than Braxton but no less percussive and definite",
+   "relation": "against",
+   "voices": 1,
+   "who": "Richard Cook and Brian Morton",
+   "year": 2008,
+   "stance": "reference",
+   "source": "cook-2008-penguin"
+  },
+  "C4": {
+   "id": "C4",
+   "kind": "claim",
+   "ref": "claim:aac1b3815917",
+   "says": "Anthony Braxton's 1968 “For Alto” was the first full-length album of unaccompanied solos; many artists followed in the 1970s.",
+   "words": "Saxophonist/composer Anthony Braxton’s 1968 \"For Alto\" was the first full-length album of unaccompanied solos.",
+   "relation": "first",
+   "voices": 7,
+   "who": "Andrew Raffo Dewar",
+   "year": 2010,
+   "stance": "unset",
+   "source": "dixon-nd-academia"
+  },
+  "C5": {
+   "id": "C5",
+   "kind": "claim",
+   "ref": "claim:33a7d71af82b",
+   "says": "After Anthony Braxton's For Alto, solo concerts on single-line instruments soon became commonplace in creative music.",
+   "words": "It was to prove a highly influential step-soon solo concerts on single-line instruments were commonplace in creative music-and many musicians have since credited the record",
+   "relation": "brought",
+   "voices": 5,
+   "who": "Graham Lock",
+   "year": 1999,
+   "stance": "social",
+   "source": "lock-1999-blutopia"
+  },
+  "C6": {
+   "id": "C6",
+   "kind": "claim",
+   "ref": "claim:c9135a1e2175",
+   "says": "Braxton drew much of his inspiration from European musicians such as Derek Bailey, an unfashionable path for a Black artist.",
+   "words": "where he has derived much of his inspiration from playing with European musicians, an unfashionable path for a Black artist to take",
+   "relation": "from",
+   "voices": 2,
+   "who": "Valerie Wilmer",
+   "year": 1977,
+   "stance": "social",
+   "source": "wilmer-1977-serious"
+  },
+  "C7": {
+   "id": "C7",
+   "kind": "claim",
+   "ref": "claim:0e1936307062",
+   "says": "Steve Lacy, a noted solo player, has named Braxton as his original inspiration for playing alone.",
+   "words": "Steve Lacy being one example of a noted solo practitioner who has cited Braxton as his original inspiration in that field.",
+   "relation": "from",
+   "voices": 4,
+   "who": "Graham Lock",
+   "year": 1988,
+   "stance": "unset",
+   "source": "lock-1988-forcesbook"
+  },
+  "C8": {
+   "id": "C8",
+   "kind": "claim",
+   "ref": "claim:fc608f12d056",
+   "says": "Anthony Braxton recorded a large repertory of unaccompanied saxophone music, a genre with no real precedent in jazz.",
+   "words": "he produced a large recorded repertory of unaccompanied saxophone music, a genre with no real precedent in jazz",
+   "relation": "first",
+   "voices": 1,
+   "who": "Ronald M. Radano",
+   "year": 1993,
+   "stance": "historiography",
+   "source": "radano-1993-figurations"
+  },
+  "C9": {
+   "id": "C9",
+   "kind": "claim",
+   "ref": "claim:5a2975d5d798",
+   "says": "Anthony Braxton’s style is in part a reaction against the intensity of John Coltrane.",
+   "words": "as well as a reaction against the unparalleled intensity of Coltrane.",
+   "relation": "break",
+   "voices": 1,
+   "who": "Bob Blumenthal",
+   "year": 2000,
+   "stance": "reference",
+   "source": "blumenthal-2000-oxford"
+  },
+  "F1": {
+   "id": "F1",
+   "kind": "factor",
+   "ref": "factor:185",
+   "says": "recorded 2.3 years apart (1967–1969)",
+   "layer": "historical",
+   "direction": "aligned",
+   "strength": 0.2425
+  },
+  "F2": {
+   "id": "F2",
+   "kind": "factor",
+   "ref": "factor:189",
+   "says": "both have little or no bass (the middle track: 1.00 and 1.00 of the track with the bass out)",
+   "layer": "sound",
+   "direction": "aligned",
+   "strength": 0.6375
+  },
+  "F3": {
+   "id": "F3",
+   "kind": "factor",
+   "ref": "factor:187",
+   "says": "both have almost no steady beat (the middle track: 0.00 and 0.02 of the track on a steady beat)",
+   "layer": "sound",
+   "direction": "aligned",
+   "strength": 0.5525
+  },
+  "F4": {
+   "id": "F4",
+   "kind": "factor",
+   "ref": "factor:188",
+   "says": "both have a tempo that moves all the time",
+   "layer": "sound",
+   "direction": "aligned",
+   "strength": 0.3542
+  },
+  "C10": {
+   "id": "C10",
+   "kind": "claim",
+   "ref": "claim:7b319c2f7e74",
+   "says": "Anthony Braxton consciously sought to shed his devotion to Coltrane, and in 1968 reached the Free improvisation of Three Compositions.",
+   "words": "He consciously sought to shed his devotion to Coltrane; in 1968 he arrived at the Free improvisation idiom of Three Compositions",
+   "relation": "break",
+   "voices": 2,
+   "who": "John Litweiler",
+   "year": 1984,
+   "stance": "press",
+   "source": "litweiler-1984-freedom"
+  },
+  "C11": {
+   "id": "C11",
+   "kind": "claim",
+   "ref": "claim:a93549d52fba",
+   "says": "As a young man Anthony Braxton looked for alternatives to the world of extended solos that John Coltrane had opened up.",
+   "words": "not to think only about the dynamics that had been opened up by John Coltrane, the whole world of extended solos. Everybody was playing for five hours! I was looking for alternatives",
+   "relation": "against",
+   "voices": 1,
+   "who": "Anthony Braxton, in Graham Lock",
+   "year": 1988,
+   "stance": "unset",
+   "source": "lock-1988-forcesbook"
+  },
+  "C12": {
+   "id": "C12",
+   "kind": "claim",
+   "ref": "claim:ad5bfa455a45",
+   "says": "Anthony Braxton characterizes his personal style as a merging of Desmond's lyricism with Coltrane's emotion.",
+   "words": "Braxton began to develop a personal style, one that he characterizes as a merging of Desmond's lyricism with Coltrane's emotion, a style for which he would later be known.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Anthony Braxton, in Ronald M. Radano",
+   "year": 1993,
+   "stance": "historiography",
+   "source": "radano-1993-figurations"
+  },
+  "C13": {
+   "id": "C13",
+   "kind": "claim",
+   "ref": "claim:cc60b3b0caea",
+   "says": "Braxton's early solo with Muhal Richard Abrams joins Coltrane's drive and extreme registers to intricate phrases that suggest Ornette Coleman.",
+   "words": "Braxton combines the rhythmic drive, virtuosity, and extreme-register distortions of Coltrane's approach with rhythmically and melodically intricate phrases suggesting the music of Ornette Coleman.",
+   "relation": "from",
+   "voices": 1,
+   "who": "Ronald M. Radano",
+   "year": 1993,
+   "stance": "historiography",
+   "source": "radano-1993-figurations"
+  },
+  "N1": {
+   "id": "N1",
+   "kind": "chapter",
+   "ref": "source:chase-2019-freejazz",
+   "says": "Allan Chase, Free Jazz CD Listening Notes (n.d.): one stretch of the text names For Alto 2 times and Meditations 2 times",
+   "words": [
+    "… the members to give solo concerts. This is an early recording of an AACM solo piece. Mitchell later gave many solo concerts and released solo saxophone albums, as did Anthony Braxton (beginning with the influential For Alto ) and several other AACM members. Some aspects of this piece are typical of some (but not all) of Mitchell's later work: the variety of instrumental timbres; the simple diatonic pitch material; the long silences …",
+    "… Chasin' the Trane [p. 215], which has no footnotes.) The extent to which the use of a psychedelic drug explains the differences in the music of those two days as compared to Sun Ship, First Meditations , Kulu Se Mama, Selflessness, and Meditations, all of which were also recorded between August and November 1965, is a matter of conjecture, but in any case, the group seems to have gone further with …"
+   ],
+   "who": "Allan Chase",
+   "stance": "unset",
+   "source": "chase-2019-freejazz"
+  },
+  "C14": {
+   "id": "C14",
+   "kind": "claim",
+   "ref": "claim:12f520e5fbcb",
+   "says": "Where Anthony Braxton was an eclectic multi-instrumentalist, Steve Lacy concentrated on the soprano saxophone and on tiny episodes repeated with minimal variation.",
+   "words": "where Braxton has been promiscuously eclectic in his multi-instrumentalism, Lacy concentrated his considerable energies on the soprano saxophone and on a style of playing that typically consisted of tiny episodes, repeated many times with minimal variation",
+   "relation": "against",
+   "voices": 1,
+   "who": "Richard Cook and Brian Morton",
+   "year": 2008,
+   "stance": "reference",
+   "source": "cook-2008-penguin"
+  }
+ },
+ "library": [
+  {
+   "id": "hot-fives-and-sevens",
+   "title": "Hot Fives & Sevens",
+   "artist": "Louis Armstrong",
+   "year": 1928
+  },
+  {
+   "id": "body-and-soul",
+   "title": "Body and Soul",
+   "artist": "Coleman Hawkins",
+   "year": 1939
+  },
+  {
+   "id": "never-no-lament",
+   "title": "Never No Lament (Blanton–Webster Band)",
+   "artist": "Duke Ellington",
+   "year": 1940
+  },
+  {
+   "id": "jazz-at-massey-hall",
+   "title": "Jazz at Massey Hall",
+   "artist": "Charlie Parker et al.",
+   "year": 1953
+  },
+  {
+   "id": "saxophone-colossus",
+   "title": "Saxophone Colossus",
+   "artist": "Sonny Rollins",
+   "year": 1956
+  },
+  {
+   "id": "jazz-advance",
+   "title": "Jazz Advance",
+   "artist": "Cecil Taylor",
+   "year": 1956
+  },
+  {
+   "id": "brilliant-corners",
+   "title": "Brilliant Corners",
+   "artist": "Thelonious Monk",
+   "year": 1956
+  },
+  {
+   "id": "something-else",
+   "title": "Something Else!!!!",
+   "artist": "Ornette Coleman",
+   "year": 1958
+  },
+  {
+   "id": "freedom-suite",
+   "title": "Freedom Suite",
+   "artist": "Sonny Rollins",
+   "year": 1958
+  },
+  {
+   "id": "reflections",
+   "title": "Reflections: Steve Lacy Plays Thelonious Monk",
+   "artist": "Steve Lacy",
+   "year": 1958
+  },
+  {
+   "id": "kind-of-blue",
+   "title": "Kind of Blue",
+   "artist": "Miles Davis",
+   "year": 1959
+  },
+  {
+   "id": "jazz-in-silhouette",
+   "title": "Jazz in Silhouette",
+   "artist": "Sun Ra",
+   "year": 1959
+  },
+  {
+   "id": "giant-steps",
+   "title": "Giant Steps",
+   "artist": "John Coltrane",
+   "year": 1959
+  },
+  {
+   "id": "mingus-ah-um",
+   "title": "Mingus Ah Um",
+   "artist": "Charles Mingus",
+   "year": 1959
+  },
+  {
+   "id": "shape-of-jazz-to-come",
+   "title": "The Shape of Jazz to Come",
+   "artist": "Ornette Coleman",
+   "year": 1959
+  },
+  {
+   "id": "we-insist",
+   "title": "We Insist! Freedom Now Suite",
+   "artist": "Max Roach",
+   "year": 1960
+  },
+  {
+   "id": "my-favorite-things",
+   "title": "My Favorite Things",
+   "artist": "John Coltrane",
+   "year": 1960
+  },
+  {
+   "id": "dolphy-in-europe",
+   "title": "In Europe, Vol. 1",
+   "artist": "Eric Dolphy",
+   "year": 1961
+  },
+  {
+   "id": "live-at-the-village-vanguard",
+   "title": "Live at the Village Vanguard",
+   "artist": "John Coltrane",
+   "year": 1961
+  },
+  {
+   "id": "let-freedom-ring",
+   "title": "Let Freedom Ring",
+   "artist": "Jackie McLean",
+   "year": 1962
+  },
+  {
+   "id": "our-man-in-jazz",
+   "title": "Our Man in Jazz",
+   "artist": "Sonny Rollins",
+   "year": 1962
+  },
+  {
+   "id": "black-saint-and-the-sinner-lady",
+   "title": "The Black Saint and the Sinner Lady",
+   "artist": "Charles Mingus",
+   "year": 1963
+  },
+  {
+   "id": "live-at-birdland",
+   "title": "Live at Birdland (or Crescent)",
+   "artist": "John Coltrane",
+   "year": 1963
+  },
+  {
+   "id": "out-to-lunch",
+   "title": "Out to Lunch!",
+   "artist": "Eric Dolphy",
+   "year": 1964
+  },
+  {
+   "id": "point-of-departure",
+   "title": "Point of Departure",
+   "artist": "Andrew Hill",
+   "year": 1964
+  },
+  {
+   "id": "spiritual-unity",
+   "title": "Spiritual Unity",
+   "artist": "Albert Ayler Trio",
+   "year": 1964
+  },
+  {
+   "id": "a-love-supreme",
+   "title": "A Love Supreme",
+   "artist": "John Coltrane",
+   "year": 1964
+  },
+  {
+   "id": "spirits-rejoice",
+   "title": "Spirits Rejoice",
+   "artist": "Albert Ayler",
+   "year": 1965
+  },
+  {
+   "id": "meditations",
+   "title": "Meditations",
+   "artist": "John Coltrane",
+   "year": 1965
+  },
+  {
+   "id": "interstellar-space",
+   "title": "Interstellar Space",
+   "artist": "John Coltrane",
+   "year": 1967
+  },
+  {
+   "id": "karma",
+   "title": "Karma",
+   "artist": "Pharoah Sanders",
+   "year": 1969
+  },
+  {
+   "id": "journey-in-satchidananda",
+   "title": "Journey in Satchidananda",
+   "artist": "Alice Coltrane",
+   "year": 1970
+  },
+  {
+   "id": "lawrence-of-newark",
+   "title": "Lawrence of Newark",
+   "artist": "Larry Young",
+   "year": 1973
+  },
+  {
+   "id": "pharoah",
+   "title": "Pharoah",
+   "artist": "Pharoah Sanders",
+   "year": 1976
+  },
+  {
+   "id": "urban-bushmen",
+   "title": "Urban Bushmen",
+   "artist": "Art Ensemble of Chicago",
+   "year": 1980
+  },
+  {
+   "id": "pastoral-composure",
+   "title": "Pastoral Composure",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "new-orbit",
+   "title": "New Orbit",
+   "artist": "Matthew Shipp",
+   "year": 2000
+  },
+  {
+   "id": "ahmed-play-monk",
+   "title": "Play Monk",
+   "artist": "Ahmed",
+   "year": 2025
+  }
+ ],
+ "current": [],
+ "pinned": [],
+ "cap": {
+  "alike": 5,
+  "apart": 2
+ },
+ "signature": "5e0677df980ae449"
+}
