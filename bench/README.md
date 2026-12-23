@@ -249,3 +249,17 @@ uv run python bench/panels/run.py report                    # round-1.md
 ```
 
 `packs/<type>-<slug>.json`, `reads/` (a second run reads nothing; a reading with a failed batch is not kept), `round-1/<type>-<slug>.json` (the verdict, the text, its check, its foot), `ledger.jsonl`, `round-1.md`.
+
+## The curator bench (trane-a108)
+
+`bench/connections/curator.py` and `bench/connections/curator/`: six records through the two roles of the curator, for Marco to read before anything was stored. Budget 3 USD; it spent 1.42.
+
+```
+uv run python bench/connections/curator.py packs               # the packs of the six records, no call
+uv run python bench/connections/curator.py check               # the check of every reading
+uv run python bench/connections/curator.py write [--manner told]   # the writer on every kept pair
+uv run python bench/connections/curator.py api                 # the API route of the interpreter on two records
+uv run python bench/connections/curator.py page --out DIR      # the page: today's lists beside the curated ones
+```
+
+Between `packs` and `check` a session gives each pack to an Opus subagent with `trane/v2/curate_prompt.md`; the subagent writes `<record>.reading.json`. `first-pass/` holds the first readings of two records, made before a rule changed. `texts.json` is the manner `plain`, `texts-told.json` the manner `told` on two records, `api/` the readings of the API route, `marks-session.json` the session's verdict on each memory sentence, `ledger.jsonl` every paid call. The packs and the readings are of 2026-12-23: a pack made today has other ref ids.

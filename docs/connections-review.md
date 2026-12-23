@@ -187,6 +187,21 @@ Oppositional:
 by side, and each one now counts. Which connections show, and in what order, is the work of `trane-a108`. A passage
 that is cut in the middle of a thought can still be read wrong: `trane-a106` widens the window.
 
+## The curator: the bench of six records (trane-a108)
+
+Marco read the lists and found no story in them: "This is a series of observations we are stringing together mathematically, and at the end of the day it looks like the drums patters are always winning." The curator answers that (`docs/architecture.md`, The curator). Before anything was stored, six records went through both roles: *Kind of Blue* and *A Love Supreme* (heavy literature), *Lawrence of Newark* and *For Alto* (thin), *Hot Fives & Sevens* and *Play Monk* (the edges of the library). `bench/connections/curator/` holds the packs, the readings, the texts, the ledger and the verdicts. Run date: 2026-12-23, on 39 records.
+
+- **The lists.** The six pages showed 34 rows of the engine. The curator kept 29 connections on 28 pairs: 16 from those pages, 10 that only a claim or a chapter of the books brought, 3 that the interpreter proposed from memory (*For Alto* with *In Europe, Vol. 1* and with *Urban Bushmen*; *Lawrence of Newark* with *Karma*).
+- ***Hot Fives & Sevens*** had no connection. It got five, all from claims of the books: Armstrong and Hawkins, Mingus, Davis, Parker, Ellington.
+- **The leader.** *A Love Supreme* had six other Coltrane records on its page. The interpreter kept two, *Meditations* and *My Favorite Things*.
+- **The texts.** 28 of 28 passed the check, 2 on the second call.
+- **Memory.** 17 of 111 points rested on memory, and 23 of 139 sentences. The session judged each memory sentence from its own knowledge (`marks-session.json`): 21 true and commonly held, 1 blurred, 1 true but a credit. Blurred: "*Body and Soul* is almost all one tenor saxophone solo" is true of the track; the record holds 19 tracks. The credit: "On *In Europe, Vol. 1*, Dolphy plays “God Bless the Child” alone"; the store holds that track. Each fault became a rule of the check.
+- **The two routes** agreed: the same seven records for *A Love Supreme*, three of four for *Lawrence of Newark*.
+- **The weak points.** Many claims of the books are about two musicians, not about two records: the interpreter must say what the two records have of it. The pairs of tracks often miss the story: 9 of 29 connections named one, because the engine measures bass, drums and tempo and the stories are mostly about ideas.
+- **The cost.** 1.42 USD: 0.94 for 45 writer calls (two manners), 0.48 for three readings through the API.
+
+Marco's rulings at the pre-brief (2026-12-23): memory as in the bench; a claim of the books makes a candidate; the body is told as one paragraph; two records of the same leader at most; a new record enters older lists through its own reading; 6 USD for the first run on the 39 records.
+
 ## The legacy stops
 
 The engine finds 3 of the 16 legacy stops (5 before round 2). The cause is not a weight.
