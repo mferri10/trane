@@ -50,6 +50,14 @@ SEARCH = "search.json"
 PATHS = "paths.json"
 # The people of the Players page (trane-a112): one row per person on the wall.
 PEOPLE = "people.json"
+# The About page (trane-a114): the numbers that no other file holds, and the examples of its pictures.
+ABOUT = "about.json"
+# The examples that Marco read at the pre-brief. Each one stays while the store still holds what its picture shows;
+# else `_about` picks another by rule, so the picture of the memory mark always shows a marked sentence.
+ABOUT_PREFER = {"strip": "kind-of-blue/so-what", "quote": "kind-of-blue:evans-sowhat-form", "lists": "a-love-supreme",
+                "story": ("brilliant-corners", "saxophone-colossus")}
+ABOUT_LAST = 3          # the newest ingested records that the page shows
+ABOUT_QUOTE = (12, 45)  # the words of a quote that fits the picture
 # The strips of the record page (trane-a110): one file per record, `strips/<id>.json`, so that a page of many tracks
 # draws its stems from one small file and not from the evidence of each track.
 LANES = ("horn", "piano", "bass", "drums")
@@ -482,7 +490,74 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
     out[AUDIO] = {"tracks": {t["id"]: f"{titles[t['record']]['folder']}/{t['file']}"
                              for t in tracks if titles[t["record"]]["folder"] and t["file"]},
                   "folders": {r["id"]: r["folder"] for r in records if r["folder"]}}
+    out[ABOUT] = _about(out, records, tracks, credits, tags, sources, quotes, kept, stories)
     return out
+
+
+def _lane_players(track: dict, credits: list, tags: dict) -> dict:
+    """Lane → the names of the people who sound in it on one track. A person with a credit on single tracks of the
+    record plays on those tracks only (the rule of `personnel` in the record file). The horn lane holds every stem
+    that is no piano, bass or drums: the horns, the voice, the guitar (`LANES`, Evidence, `lanes`)."""
+    mine = [c for c in credits if c["record"] == track["record"]]
+    named = {c["tag"] for c in mine if c["track"]}
+    who: dict = {k: [] for k in LANES}
+    for c in mine:
+        if c["tag"] not in tags or (c["track"] != track["id"] if c["tag"] in named else bool(c["track"])):
+            continue
+        for inst in portraits.instruments(c["role"] or ""):
+            lane = portraits.family(inst.lower())
+            lane = lane if lane in who else "horn"
+            if tags[c["tag"]]["name"] not in who[lane]:
+                who[lane].append(tags[c["tag"]]["name"])
+    return {k: sorted(v) for k, v in who.items()}
+
+
+def _about(out: dict, records: list, tracks: list, credits: list, tags: dict, sources: dict, quotes: dict, kept: dict, stories: dict) -> dict:
+    """`about.json`: what the About page reads (trane-a114). `out` holds the files made so far."""
+    from trane.v2.ingest import stages      # the ingest imports this module inside its build stage: no cycle at load
+    ids = {r["id"] for r in records}
+    strip_of = lambda t: out[f"strips/{t['record']}.json"]["tracks"].get(t["slug"])
+
+    # The strip: a track with stems. By rule: all four lanes sound and two people at least share the horn lane.
+    with_strip = [t for t in tracks if strip_of(t)]
+    pick = next((t for t in with_strip if t["id"] == ABOUT_PREFER["strip"]), None) \
+        or next((t for t in with_strip if all(strip_of(t)[k] for k in LANES) and len(_lane_players(t, credits, tags)["horn"]) > 1), None) \
+        or next(iter(with_strip), None)
+    strip = {"record": pick["record"], "track": pick["slug"], "who": _lane_players(pick, credits, tags)} if pick else None
+
+    # The quote: a found quote about a record, whose source has a stance. About the track of the strip first, then its record.
+    def fits(q: dict) -> bool:
+        stance = sources.get(q["source"], {}).get("stance", "unset")
+        return q["record"] in ids and stance not in ("unset", "reference") and ABOUT_QUOTE[0] <= len(q["quote"].split()) <= ABOUT_QUOTE[1]
+    near = lambda q: (q["track"] != (pick or {}).get("id"), q["record"] != (pick or {}).get("record"), q["id"])
+    q = quotes.get(ABOUT_PREFER["quote"])
+    q = q if q and q["record"] in ids else min((x for x in quotes.values() if fits(x)), key=near, default=None)
+
+    # The lists: the record with the most kept connections.
+    count: dict = {}
+    for (me, other) in kept:
+        if me in ids and other in ids:
+            count[me] = count.get(me, 0) + 1
+    lists = ABOUT_PREFER["lists"] if count.get(ABOUT_PREFER["lists"]) else min(count, key=lambda r: (-count[r], r), default=None)
+
+    # The story: a text that states a memory sentence beside sentences with a ground; one memory sentence is best.
+    marks = {k: sum(1 for s in v["sentences"] if s.get("memory")) for k, v in stories.items() if k[0] in ids and k[1] in ids}
+    mixed = [k for k, n in marks.items() if 0 < n < len(stories[k]["sentences"])]
+    prefer = tuple(sorted(ABOUT_PREFER["story"]))
+    story = prefer if prefer in mixed else min(mixed, key=lambda k: (marks[k], k), default=None) or min(marks, default=None)
+
+    jobs = sorted(((int(r["came_from"][7:]), r) for r in records if r["came_from"].startswith("ingest:") and r["came_from"][7:].isdigit()),
+                  key=lambda x: (-x[0], x[1]["id"]))
+    return {
+        "numbers": {"records": len(records), "tracks": len(tracks),
+                    "sources": sum(1 for s in sources.values() if s.get("text_file")),
+                    "connections": len(marks), "paths": len(out[PATHS]["paths"]),
+                    "sentences": sum(len(stories[k]["sentences"]) for k in marks), "memory": sum(marks.values())},
+        "ingested": {"count": len(jobs), "last": [{"id": r["id"], "seed": r["seed"]} for _, r in jobs[:ABOUT_LAST]]},
+        "stages": [name for name, _ in stages.STAGES],
+        "examples": {"strip": strip, "quote": {"record": q["record"], "id": q["id"]} if q else None, "lists": lists,
+                     "story": {"a": story[0], "b": story[1]} if story else None},
+    }
 
 
 def _plain_roles(roles: list) -> str:

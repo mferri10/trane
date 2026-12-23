@@ -501,6 +501,11 @@ def test_the_bundle_holds_the_curated_lists_and_the_stories(db):
     assert out["map.json"]["curated"] == [{"a": "ra", "b": "rb", "kept": {"a": "alike", "b": None}, "memory": False, "engine": True},
                                           {"a": "ra", "b": "rc", "kept": {"a": "apart", "b": None}, "memory": False, "engine": False}]
     assert len(out["map.json"]["lines"]) == 1
+    # The About page (trane-a114): the counts of the texts, and as its example a text with a marked sentence.
+    about = out["about.json"]
+    assert {k: about["numbers"][k] for k in ("connections", "sentences", "memory")} == {"connections": 2, "sentences": 5, "memory": 1}
+    assert about["examples"]["lists"] == "ra" and about["examples"]["story"] == {"a": "ra", "b": "rb"}
+    assert about["stages"][0] == "resolve" and about["stages"][-1] == "push"
 
 
 def test_a_credit_from_a_text_carries_its_words(db):

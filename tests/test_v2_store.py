@@ -375,6 +375,18 @@ def test_check_finds_a_broken_reference(v2):
 # ---- the build and the route ---------------------------------------------------------------------------------
 
 
+def test_the_players_of_a_lane():
+    """The About page names who sounds in each lane of its strip (trane-a114)."""
+    tags = {f"person:{n}": {"name": n.title()} for n in ("ann", "bo", "cy", "di", "ed")}
+    row = lambda who, role, track=None: {"record": "r", "tag": f"person:{who}", "role": role, "track": track}
+    credits = [row("ann", "leader"), row("ann", "tenor saxophone"), row("bo", "piano"), row("bo", "piano", "r/two"),
+               row("cy", "piano (Side One)", "r/one"), row("di", "guitar"), row("ed", "producer"), row("ed", "drums (drum set)")]
+    # Bo has a credit on one track, so he plays on that track only. A guitar sounds in the horn lane. A producer plays nothing.
+    assert v2_build._lane_players({"id": "r/one", "record": "r"}, credits, tags) == \
+        {"horn": ["Ann", "Di"], "piano": ["Cy"], "bass": [], "drums": ["Ed"]}
+    assert v2_build._lane_players({"id": "r/two", "record": "r"}, credits, tags)["piano"] == ["Bo"]
+
+
 def test_build_writes_the_contract(v2):
     run_import()
     files = v2_build.build()
@@ -398,6 +410,11 @@ def test_build_writes_the_contract(v2):
     assert chorus["quotes"][0]["cite"].startswith("Carl Critic")
     listing = json.loads((out / "records.json").read_text())["records"]
     assert [r["id"] for r in listing][:1] == ["gamma"]  # by recording date, then year
+    # The About page (trane-a114): the numbers; with no curated text and no stems, no example of those.
+    about = json.loads((out / "about.json").read_text())
+    assert about["numbers"]["records"] == len(listing) and about["numbers"]["tracks"] == sum(r["tracks"] for r in listing)
+    assert about["examples"]["story"] is None and about["examples"]["strip"] is None and about["ingested"] == {"count": 0, "last": []}
+    assert about["examples"]["quote"] in (None, {"record": "alpha", "id": "alpha:ask-answer"})
     manifest = json.loads((out / "manifest.json").read_text())
     assert manifest["version"] == v2_build.version() and len(manifest["version"]) == 12
     # The server's own list: the audio file of every track of the store (trane-a97).
