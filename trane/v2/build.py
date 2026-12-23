@@ -55,7 +55,7 @@ ABOUT = "about.json"
 # The examples that Marco read at the pre-brief. Each one stays while the store still holds what its picture shows;
 # else `_about` picks another by rule, so the picture of the memory mark always shows a marked sentence.
 ABOUT_PREFER = {"strip": "kind-of-blue/so-what", "quote": "kind-of-blue:evans-sowhat-form", "lists": "a-love-supreme",
-                "story": ("brilliant-corners", "saxophone-colossus")}
+                "story": ("brilliant-corners", "saxophone-colossus"), "tag": "style:modal-jazz"}
 ABOUT_LAST = 3          # the newest ingested records that the page shows
 ABOUT_QUOTE = (12, 45)  # the words of a quote that fits the picture
 # The strips of the record page (trane-a110): one file per record, `strips/<id>.json`, so that a page of many tracks
@@ -545,6 +545,12 @@ def _about(out: dict, records: list, tracks: list, credits: list, tags: dict, so
     mixed = [k for k, n in marks.items() if 0 < n < len(stories[k]["sentences"])]
     prefer = tuple(sorted(ABOUT_PREFER["story"]))
     story = prefer if prefer in mixed else min(mixed, key=lambda k: (marks[k], k), default=None) or min(marks, default=None)
+    # The file of a record holds the text of a pair only when that record keeps it: name the keeper first.
+    story = story and next((k for k in sorted(kept) if tuple(sorted(k)) == story), story)
+
+    # The chip: a style or an era, the one on the most records.
+    named = [t for t in out["tags.json"]["tags"] if t["type"] in ("style", "era") and t["records"]]
+    chip = next((t for t in named if t["id"] == ABOUT_PREFER["tag"]), None) or min(named, key=lambda t: (-t["records"], t["id"]), default=None)
 
     jobs = sorted(((int(r["came_from"][7:]), r) for r in records if r["came_from"].startswith("ingest:") and r["came_from"][7:].isdigit()),
                   key=lambda x: (-x[0], x[1]["id"]))
@@ -556,7 +562,8 @@ def _about(out: dict, records: list, tracks: list, credits: list, tags: dict, so
         "ingested": {"count": len(jobs), "last": [{"id": r["id"], "seed": r["seed"]} for _, r in jobs[:ABOUT_LAST]]},
         "stages": [name for name, _ in stages.STAGES],
         "examples": {"strip": strip, "quote": {"record": q["record"], "id": q["id"]} if q else None, "lists": lists,
-                     "story": {"a": story[0], "b": story[1]} if story else None},
+                     "story": {"a": story[0], "b": story[1]} if story else None,
+                     "tag": {"id": chip["id"], "name": chip["name"]} if chip else None},
     }
 
 
