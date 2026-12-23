@@ -28,6 +28,7 @@ from trane import content
 from trane.evidence import core as evidence
 from trane.v2 import check as checker
 from trane.v2 import claim_sets
+from trane.v2 import curate
 from trane.v2 import layout
 from trane.v2 import portraits
 from trane.v2 import store
@@ -262,6 +263,31 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
             "claims": {"count": len(mine), "top": mine[:claim_sets.TOP]},
         }
 
+    # ---- the curated lists (trane-a108): what a record shows, and the text of each pair
+    kept = curate.stored(conn)                      # (record, other) -> the kept connection
+    track_kept = curate.track_lists(conn)           # track -> {alike: [...], apart: [...]}
+    stories = {}
+    for t in texts:
+        if t["kind"] != "connection":
+            continue
+        pairs = []
+        for me, other in ((t["a"], t["b"]), (t["b"], t["a"])):
+            for x in (kept.get((me, other)) or {}).get("tracks", []):
+                f = factors.get(int(x["factor"][7:])) if x["factor"].startswith("factor:") else None
+                if f and not any({x["a"], x["b"]} == {y["a"]["track"], y["b"]["track"]} for y in pairs):
+                    clips = {f["a"]: store.loads(f["clip_a"]), f["b"]: store.loads(f["clip_b"])}
+                    first, second = (x["a"], x["b"]) if x["a"].startswith(t["a"] + "/") else (x["b"], x["a"])
+                    pairs.append({"a": {"track": first, "title": track_titles.get(first, ""), "clip": clips.get(first)},
+                                  "b": {"track": second, "title": track_titles.get(second, ""), "clip": clips.get(second)},
+                                  "factor": f["id"], "line": x.get("says", ""), "list": x.get("list")})
+        stories[(t["a"], t["b"])] = {"head": t["head"], "body": t["body"], "sentences": store.loads(t["sentences"]) or [],
+                                     "tracks": pairs, "sources": foot(store.loads(t["sources"])), "written_by": t["written_by"]}
+
+    def curated_of(me: str, other: str) -> dict:
+        k = kept.get((me, other))
+        return {"curated": {"list": k["list"], "position": k["position"], "basis": k["basis"], "pinned": bool(k["pinned"])} if k else None,
+                "story": stories.get(tuple(sorted((me, other)))) if k else None}
+
     # ---- connections per record
     per_conn: dict = {}
     map_lines = []
@@ -282,11 +308,31 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
             if c["grain"] == "track":
                 row["track"] = me
                 row["other_title"] = track_titles.get(other, "")   # the app lists it without the other record's file
+                mine = track_kept.get(me, {})
+                row["curated"] = next(({"list": name, "position": mine[name].index(other) + 1} for name in mine if other in mine[name]), None)
+            else:
+                row |= curated_of(me, other)
             per_conn.setdefault(rid, {"records": [], "tracks": []})[key].append(row)
         if c["grain"] == "record" and any(line["shows"].values()):
             map_lines.append({"a": c["a"], "b": c["b"], "strength": round(c["strength"], 4), **line["shows"],
                               "same_leader": line["same_leader"],
                               "layers": {k: [round(v["aligned"], 3), round(v["oppositional"], 3)] for k, v in layers.items()}})
+
+    # A kept connection that the engine does not hold (a chapter, a claim or the interpreter's memory brought it): a row
+    # with no score, in no list of the engine.
+    engine_pairs = {(c["a"], c["b"]) for c in conns if c["grain"] == "record"}
+    for (me, other), k in sorted(kept.items()):
+        if tuple(sorted((me, other))) not in engine_pairs and me in titles and other in titles:
+            per_conn.setdefault(me, {"records": [], "tracks": []})["records"].append({
+                "other": other, "strength": 0.0, "direction": "aligned", "aligned": 0.0, "oppositional": 0.0,
+                "shows": {"aligned": False, "oppositional": False}, "same_leader": False, "layers": {}, "lines": {}, "factors": [],
+                **curated_of(me, other)})
+    map_curated = {}
+    for (me, other), k in sorted(kept.items()):
+        a, b = sorted((me, other))
+        if a in titles and b in titles:
+            m = map_curated.setdefault((a, b), {"a": a, "b": b, "kept": {"a": None, "b": None}, "engine": (a, b) in engine_pairs})
+            m["kept"]["a" if me == a else "b"] = k["list"]
 
     # ---- records.json and one file per record
     listing, search = [], []
@@ -393,7 +439,9 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
     # `points`: the seed of the next build (`old_places`). The app draws the arrangements (trane-a109).
     out[MAP] = {"points": [{"id": r["id"], "x": places[r["id"]][0], "y": places[r["id"]][1]} for r in records],
                 **layout.arrange(records, places),
-                "lines": sorted(map_lines, key=lambda m: (-m["strength"], m["a"], m["b"]))}
+                "lines": sorted(map_lines, key=lambda m: (-m["strength"], m["a"], m["b"])),
+                # The curated lists (trane-a108): each pair that a record keeps, and in which list each side keeps it.
+                "curated": [map_curated[k] for k in sorted(map_curated)]}
     out[AUDIO] = {"tracks": {t["id"]: f"{titles[t['record']]['folder']}/{t['file']}"
                              for t in tracks if titles[t["record"]]["folder"] and t["file"]},
                   "folders": {r["id"]: r["folder"] for r in records if r["folder"]}}

@@ -134,6 +134,8 @@ def test_the_nominations_of_migration_10(v2):
         conn.execute("DROP TABLE nominations")
         conn.execute("DROP TABLE claim_disputes")   # migration 11
         conn.execute("DROP TABLE claims")
+        conn.execute("DROP TABLE curated")          # migration 12; it makes `texts` again from what is there
+        conn.execute("DROP TABLE curations")
         conn.execute("PRAGMA user_version = 9")
         conn.execute("INSERT INTO records (id, title, artist, came_from) VALUES ('r', 'R', 'A', 'legacy'), ('s', 'S', 'B', 'legacy')")
         conn.execute("INSERT INTO sources (id, author, title, kind) VALUES ('x', 'X', 'Book', 'book')")

@@ -313,6 +313,9 @@ def write(conn, result: Result) -> dict:
             new += 1
         seen.add(k)
     used = {r[0] for r in conn.execute("SELECT DISTINCT factor FROM path_steps WHERE factor IS NOT NULL")}
+    from trane.v2 import curate   # here: the curator reads this package
+
+    used |= curate.used_factors(conn)   # a curated point or a named pair of tracks rests on it (trane-a108)
     gone = [i for k, i in have.items() if k not in seen]
     stay = [i for i in gone if i in used]
     for i in gone:
@@ -331,7 +334,7 @@ def write(conn, result: Result) -> dict:
                      [(r["track"], r["name"], r["value"], r["place"], r["of"], r["share"], r["feature"], r["t_start"], r["t_end"]) for r in result.ranks])
     for rid, (track, _) in result.featured.items():
         conn.execute("UPDATE records SET featured = ? WHERE id = ?", (track, rid))
-    return {"new": new, "updated": len(seen) - new, "deleted": len(gone) - len(stay), "kept_for_a_path": len(stay)}
+    return {"new": new, "updated": len(seen) - new, "deleted": len(gone) - len(stay), "kept_for_a_path": len(stay)}   # or for a curated list
 
 
 def run(db_path=None, packs: dict | None = None, use_classes: bool | None = None, log=print) -> Result:

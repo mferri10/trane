@@ -50,6 +50,8 @@ class Refs:
         self.features = {r["id"] for r in conn.execute("SELECT id FROM features")}
         self.taggings = {r["id"] for r in conn.execute("SELECT id FROM taggings")}
         self.records = {r["id"] for r in conn.execute("SELECT id FROM records")}
+        self.factors = {r["id"] for r in conn.execute("SELECT id FROM factors")}
+        self.claims = {r["id"] for r in conn.execute("SELECT id FROM claims")}
         self.tracks = {r["id"] for r in conn.execute("SELECT id FROM tracks")}
         self.mb = {
             "release": {r[0] for r in conn.execute("SELECT mb_release FROM records WHERE mb_release IS NOT NULL")},
@@ -83,6 +85,10 @@ class Refs:
             return None if rest.isdigit() and int(rest) in self.features else "no such feature"
         if kind == "tagging":
             return None if rest.isdigit() and int(rest) in self.taggings else "no such tagging"
+        if kind == "factor":
+            return None if rest.isdigit() and int(rest) in self.factors else "no such factor"
+        if kind == "claim":
+            return None if rest in self.claims else "no such claim"
         if kind == "record":
             return None if rest in self.records else "no such record"
         if kind == "track":
@@ -319,6 +325,8 @@ def problems(db: Path | None = None) -> tuple[list, list]:
             if q["id"] not in refs.used_quotes:
                 warns.append(f"quote {q['id']}: not found in a stored text; nothing uses it")
 
+        errs += _curated(conn, refs)
+
         for r in conn.execute("SELECT id, mb_note FROM records WHERE mb_release IS NULL"):
             warns.append(f"record {r['id']}: no MusicBrainz release ({r['mb_note']})")
         n = conn.execute("SELECT count(*) FROM tracks WHERE mb_recording IS NULL").fetchone()[0]
@@ -332,6 +340,60 @@ def problems(db: Path | None = None) -> tuple[list, list]:
     finally:
         conn.close()
     return errs, warns
+
+
+def _curated(conn, refs: Refs) -> list:
+    """The problems of the curated lists (trane-a108): the caps, the references and the pins."""
+    from trane.v2 import curate, textcheck
+    from trane.v2 import write as W
+
+    errs = []
+    rows = curate.stored(conn)
+    pins = curate.pinned_pairs(conn)
+    count: dict = {}
+    for (rid, other), k in rows.items():
+        where = f"curated {rid} -> {other}"
+        for x in (rid, other):
+            if x not in refs.records:
+                errs.append(f"{where}: no record {x}")
+        count.setdefault((rid, k["list"]), []).append(k["position"])
+        if bool(k["pinned"]) != (tuple(sorted((rid, other))) in pins):
+            errs.append(f"{where}: `pinned` does not match the shown paths")
+        if k["basis"] == "grounded" and not any(p["grounds"] or p.get("facts") for p in k["points"]):
+            errs.append(f"{where}: the basis is `grounded` and no point has a ground")
+        for p in k["points"]:
+            if p.get("memory") and p["grounds"]:
+                errs.append(f"{where}: a point from memory carries a reference")
+            if not p.get("memory") and not p["grounds"] and not p.get("facts"):
+                errs.append(f"{where}: a point with no ground is not marked as memory")
+            for g in p["grounds"]:
+                why = refs.problem(g["ref"])
+                if why:
+                    errs.append(f"{where}: ground {g['ref']}: {why}")
+        for t in k["tracks"]:
+            why = refs.problem(t["factor"])
+            sides = {t["a"].split("/")[0], t["b"].split("/")[0]}
+            if why or t["a"] not in refs.tracks or t["b"] not in refs.tracks or sides != {rid, other}:
+                errs.append(f"{where}: the pair of tracks {t['a']} and {t['b']}: {why or 'not a track of each record'}")
+        if not conn.execute("SELECT 1 FROM texts WHERE kind = 'connection' AND a = ? AND b = ?", tuple(sorted((rid, other)))).fetchone():
+            errs.append(f"{where}: the pair has no text")
+    for (rid, name), places in count.items():
+        if len(places) > curate.CAP[name]:
+            errs.append(f"curated {rid}: {len(places)} connections {name}; the cap is {curate.CAP[name]}")
+        if sorted(places) != list(range(1, len(places) + 1)):
+            errs.append(f"curated {rid}: the places of the list {name} are not numbered from 1")
+    for t in conn.execute("SELECT * FROM texts WHERE kind = 'connection'"):
+        where = f"text {t['id']} (connection {t['a']} and {t['b']})"
+        if (t["a"], t["b"]) not in rows and (t["b"], t["a"]) not in rows:
+            errs.append(f"{where}: no record keeps the pair")
+        if textcheck.words(t["head"]) > W.CONNECTION_LIMITS["head"] or textcheck.words(t["body"]) > W.CONNECTION_LIMITS["body"]:
+            errs.append(f"{where}: the head or the body is over its word limit")
+        for x in _json(t["sentences"], []) or []:
+            for g in x.get("grounds") or []:
+                why = refs.problem(g)
+                if why:
+                    errs.append(f"{where}: ground {g}: {why}")
+    return errs
 
 
 def verify_quotes(conn: sqlite3.Connection) -> int:

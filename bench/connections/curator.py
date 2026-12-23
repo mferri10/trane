@@ -58,7 +58,7 @@ def pairs(got: dict) -> dict:
     out = {}
     for rid, (pack, reading) in got.items():
         for c in reading["connections"]:
-            out.setdefault("|".join(sorted([rid, c["other"]])), []).append((pack, c))
+            out.setdefault("|".join(sorted([rid, c["other"]])), []).append(curate.side(pack, c))
     return out
 
 
@@ -84,7 +84,7 @@ def do_write(again: bool, manner: str = "plain") -> None:
     file = TEXTS if manner == "plain" else TOLD
     texts = json.loads(file.read_text()) if file.exists() and not again else {}
     for key, sides in sorted(pairs(got).items()):
-        if key in texts or (manner != "plain" and not any(p["record"] in TOLD_RECORDS for p, _ in sides)):
+        if key in texts or (manner != "plain" and not any(x["record"] in TOLD_RECORDS for x in sides)):
             continue
         if spent() >= BUDGET - 0.1:
             sys.exit(f"budget reached: {spent():.2f} USD of {BUDGET}")

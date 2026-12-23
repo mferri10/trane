@@ -15,13 +15,16 @@ The interpreter has two routes with one instructions file (`curate_prompt.md`) a
     harness   a session gives each pack to a subagent; `made_by` is `harness:<model>`. For bulk runs.
     api       `read` sends the instructions and the pack text to INTERPRETER through OpenRouter. For the ingest.
 
-    uv run python -m trane.v2.curate plan [<record> …] [--out DIR]     the packs
+    uv run python -m trane.v2.curate due                                the records whose candidates changed
+    uv run python -m trane.v2.curate plan [<record> …] [--all]          the packs of the due records
     uv run python -m trane.v2.curate check <record> [--dir DIR]         what code refuses in a reading
-    uv run python -m trane.v2.curate read <record> … --budget USD       the api route
+    uv run python -m trane.v2.curate read <record> … --budget USD       the api route of the interpreter
+    uv run python -m trane.v2.curate apply [<record> …] --budget USD    check, write the texts, store
 """
 
 import argparse
 import collections
+import datetime
 import hashlib
 import json
 import re
@@ -34,6 +37,7 @@ from trane.v2.connect.core import Library, passes
 
 VERSION = "curate-1"
 WORK = store.DIR / "curate"
+LEDGER = store.DIR / "curate-ledger.jsonl"
 PROMPT = Path(__file__).with_name("curate_prompt.md")
 INTERPRETER = "anthropic/claude-opus-5.6"   # the api route; the harness route runs the same model as a subagent
 EFFORT = "medium"
@@ -553,53 +557,81 @@ def _shown_facts(f: dict) -> dict:
             "label": f.get("label") or "", "players": players[:10]}
 
 
-def story(sides: list) -> dict:
-    """The pack of one pair of records for the writer and the text check, from the sides that keep it.
+def ground(r: dict) -> dict:
+    """A ref of a pack as a point keeps it: the store reference, and what it held on the day of the reading."""
+    return {k: r[k] for k in ("ref", "kind", "says", "words", "who", "year", "source", "titles", "relation") if r.get(k) not in (None, "", [])}
 
-    `sides` is [(pack, connection)]: one entry when one record keeps the other, two when each keeps the other. The
-    points of the sides stand in one list, `p1`, `p2`, …. The result has the keys of a record pack, so
-    `textcheck.check` reads it unchanged: a point is a claim, and the verbatim words of its grounds are its quotes."""
-    first, conn0 = sides[0]
-    a, b = first["facts"], other_facts(first, conn0["other"])
-    if len(sides) > 1:
-        b = sides[1][0]["facts"]
+
+def side(pack: dict, connection: dict) -> dict:
+    """One kept connection as the store keeps it: the points with their grounds, the track pairs. A point with no
+    ground rests on memory. `facts` on a point: it also rests on the facts of the two records."""
+    a, b = pack["record"], connection["other"]
+    points = []
+    for p in connection["points"]:
+        refs = [ground(pack["refs"][g]) for g in p["grounds"] if g not in (MEMORY, FACTS)]
+        points.append({"text": p["text"].strip(), "memory": p["grounds"] == [MEMORY], "facts": FACTS in p["grounds"], "grounds": refs})
+    tracks = []
+    for t in connection.get("tracks") or []:
+        r = pack["refs"][t]
+        tracks.append({"a": r["track"], "b": r["other"], "titles": r["titles"], "factor": r["ref"], "says": r["says"], "list": r["list"]})
+    return {"record": a, "other": b, "list": connection["list"], "basis": basis(pack, connection), "points": points, "tracks": tracks,
+            "facts": {a: pack["facts"], b: other_facts(pack, b)}}
+
+
+def story(sides: list, facts: dict | None = None) -> dict:
+    """The pack of one pair of records for the writer and the text check, from the sides that keep it (`side`).
+
+    One side when one record keeps the other, two when each keeps the other. The points of the sides stand in one
+    list, `p1`, `p2`, …. The result has the keys of a record pack, so `textcheck.check` reads it unchanged: a point is
+    a claim, and the verbatim words of its grounds are its quotes. `facts` gives the facts of the two records from the
+    store; without it they come from the first side."""
+    first = sides[0]
+    ids = sorted([first["record"], first["other"]])
+    known = dict(first["facts"]) | (facts or {})
+    for s in sides[1:]:
+        known = {**{k: v for k, v in s["facts"].items() if k == s["record"]}, **known} if facts is None else known
+    a, b = known[ids[0]], known[ids[1]]
     points, sources, tracks = [], {}, []
-    for pack, conn in sides:
-        for p in conn["points"]:
-            memory = p["grounds"] == [MEMORY]
-            grounds = [pack["refs"][g] for g in p["grounds"] if g not in (MEMORY, FACTS)]
+    for s in sides:
+        for p in s["points"]:
+            if any(x["text"] == p["text"] for x in points):
+                continue
             support = []
-            for r in grounds:
+            for r in p["grounds"]:
                 words = r.get("words") or []
                 for w in words if isinstance(words, list) else [words]:
                     if r.get("source"):
-                        sources.setdefault(r["source"], {"author": r["who"], "title": "", "venue": "", "year": r.get("year"), "kind": r["kind"],
-                                                         "stance": r.get("stance", ""), "cite": "", "url": ""})
+                        sources.setdefault(r["source"], {"author": r.get("who", ""), "title": "", "venue": "", "year": r.get("year"), "kind": r["kind"],
+                                                         "stance": "", "cite": "", "url": ""})
                         support.append({"quote": w, "source": r["source"], "lift": r["kind"] != "chapter", "family": r["source"], "speaker": ""})
-            if any(x["text"] == p["text"].strip() for x in points):
-                continue
-            points.append({"id": f"p{len(points) + 1}", "text": p["text"].strip(), "memory": memory, "facts": FACTS in p["grounds"],
-                           "grounds": grounds, "refs": sorted({r["ref"] for r in grounds} | ({f"record:{a['id']}", f"record:{b['id']}"} if FACTS in p["grounds"] else set())),
-                           "support": support, "about": "record", "track": None, "moment": "", "topic": "", "kind": "", "weight": 1})
-        for t in conn.get("tracks") or []:
-            r = pack["refs"][t]
-            pair = {"a": r["track"], "b": r["other"], "titles": r["titles"], "factor": r["ref"], "says": r["says"], "list": r["list"]}
-            if not any({x["a"], x["b"]} == {pair["a"], pair["b"]} for x in tracks):
-                tracks.append(pair)
+            refs = sorted({r["ref"] for r in p["grounds"]} | ({f"record:{ids[0]}", f"record:{ids[1]}"} if p["facts"] else set()))
+            points.append({"id": f"p{len(points) + 1}", "text": p["text"], "memory": p["memory"], "facts": p["facts"], "grounds": p["grounds"],
+                           "refs": refs, "support": support, "about": "record", "track": None, "moment": "", "topic": "", "kind": "", "weight": 1})
+        for t in s["tracks"]:
+            if not any({x["a"], x["b"]} == {t["a"], t["b"]} for x in tracks):
+                tracks.append(t)
     titles = [t if isinstance(t, str) else t["title"] for f in (a, b) for t in f["tracks"]] + [t for x in tracks for t in x["titles"]]
-    facts = {"title": a["title"], "artist": a["artist"], "recorded": "", "label": "", "records": [_shown_facts(a), _shown_facts(b)],
+    shown = {"title": a["title"], "artist": a["artist"], "recorded": "", "label": "", "records": [_shown_facts(a), _shown_facts(b)],
              "tracks": [{"title": t, "slug": t, "minutes": 0} for t in dict.fromkeys(titles)], "players": []}
     holds = {"facts": _facts_texts(a) + _facts_texts(b) + [PAIR],
              "points": {p["id"]: [p["text"]] + [w for r in p["grounds"] for w in _ref_texts(r)] for p in points}}
-    return {"version": VERSION, "record": f"{min(a['id'], b['id'])}|{max(a['id'], b['id'])}", "pair": sorted([a["id"], b["id"]]),
-            "facts": facts, "claims": points, "sources": sources, "tracks": tracks[:TRACK_PAIRS], "holds": holds,
-            "lists": {pack["record"]: conn["list"] for pack, conn in sides}}
+    seen = hashlib.sha256(json.dumps(sorted(p["text"] for p in points), ensure_ascii=False).encode()).hexdigest()[:16]
+    return {"version": VERSION, "record": "|".join(ids), "pair": ids, "facts": shown, "claims": points, "sources": sources,
+            "tracks": tracks[:TRACK_PAIRS], "holds": holds, "seen": seen, "lists": {s["record"]: s["list"] for s in sides}}
 
 
 # ---------------------------------------------------------------- the files
 
-def plan(records: list | None = None, out: Path | None = None, conn=None, log=print) -> list:
-    """Write the pack of each record (`<record>.pack.json`, `<record>.pack.txt`). Reads the store; calls no model."""
+def due(conn, packer: "Packer | None" = None) -> list:
+    """The records whose candidates changed since their last reading, or that have none. No model, no index."""
+    packer = packer or Packer(conn)
+    have = {r["record"]: r["signature"] for r in conn.execute("SELECT record, signature FROM curations")} if _has_table(conn, "curations") else {}
+    return [rid for rid in sorted(packer.lib.records) if have.get(rid) != packer.pack(rid)["signature"]]
+
+
+def plan(records: list | None = None, out: Path | None = None, conn=None, log=print, every: bool = False) -> list:
+    """Write the pack of each record that is due (`<record>.pack.json`, `<record>.pack.txt`), or of the records named,
+    or of every record. A pack that is written again takes its old reading away. Reads the store; calls no model."""
     out = out or WORK
     out.mkdir(parents=True, exist_ok=True)
     own = conn is None
@@ -607,14 +639,14 @@ def plan(records: list | None = None, out: Path | None = None, conn=None, log=pr
     db = texts.open_index()
     try:
         packer = Packer(conn, db)
-        done = []
-        for rid in records or sorted(packer.lib.records):
+        todo = records or (sorted(packer.lib.records) if every else due(conn, packer))
+        for rid in todo:
             p = packer.pack(rid)
             (out / f"{rid}.pack.json").write_text(json.dumps(p, ensure_ascii=False, indent=1) + "\n")
             (out / f"{rid}.pack.txt").write_text(view(p))
+            (out / f"{rid}.reading.json").unlink(missing_ok=True)   # its ref ids belong to the pack before this one
             log(f"{rid}: {len(p['candidates'])} candidates, {len(p['refs'])} refs, {len(view(p).split())} words")
-            done.append(rid)
-        return done
+        return todo
     finally:
         if db is not None:
             db.close()
@@ -628,6 +660,193 @@ def load(record: str, folder: Path | None = None) -> tuple:
     pack = json.loads((folder / f"{record}.pack.json").read_text())
     f = folder / f"{record}.reading.json"
     return pack, json.loads(f.read_text()) if f.exists() else None
+
+
+# ---------------------------------------------------------------- into the store
+
+def resolves(conn, ref: str) -> bool:
+    """Does a ground still stand in the store?"""
+    kind, _, rest = ref.partition(":")
+    table = {"factor": "factors", "claim": "claims", "source": "sources", "record": "records"}.get(kind)
+    if table:
+        return conn.execute(f"SELECT 1 FROM {table} WHERE id = ?", (rest,)).fetchone() is not None
+    if kind == "quote":
+        return conn.execute("SELECT 1 FROM quotes WHERE id = ? AND found = 1", (rest,)).fetchone() is not None
+    return False
+
+
+def stored(conn) -> dict:
+    """(record, other) -> the kept connection as the store has it, in the shape of `side`."""
+    out = {}
+    for r in conn.execute("SELECT * FROM curated ORDER BY record, list, position"):
+        out[(r["record"], r["other"])] = dict(r) | {"points": json.loads(r["points"]), "tracks": json.loads(r["tracks"]), "facts": {}}
+    return out
+
+
+def used_factors(conn) -> set:
+    """The factors that a curated point or a named pair of tracks rests on. The engine keeps them, as it keeps the
+    factor of a path step; the record is then due, because its candidates changed."""
+    out = set()
+    for s in stored(conn).values():
+        refs = [g["ref"] for p in s["points"] for g in p["grounds"]] + [t["factor"] for t in s["tracks"]]
+        out |= {int(r[7:]) for r in refs if r.startswith("factor:") and r[7:].isdigit()}
+    return out
+
+
+def _spent(ledger: Path) -> float:
+    rows = ledger_mod.rows(ledger)
+    return ledger_mod.total(rows)["all"]["usd"] if rows else 0.0
+
+
+def apply(records: list | None = None, folder: Path | None = None, *, budget: float, made_by: str | None = None, manner: str | None = None,
+          writer: str | None = None, ledger: Path | None = None, chat=None, log=print, db_path=None, mark: dict | None = None,
+          today: str | None = None) -> dict:
+    """Take the readings into the store: check each one, write the text of each pair that has none or whose points
+    changed, and store the lists and the texts in one transaction. The writer runs with no lock on the store.
+
+    A reading is refused, whole, when the check refuses it, when a ground no longer stands in the store, or when it
+    drops a pinned connection. A pair whose text fails the check twice is dropped from the list; a pair that has a
+    text already keeps it. `budget` is the most that the writer's calls of this run may cost: a record that it does
+    not reach is not applied and stays due."""
+    from trane.v2 import write as W
+
+    folder, ledger = folder or WORK, ledger or LEDGER
+    today = today or datetime.date.today().isoformat()
+    names = records or sorted(f.name[:-len(".reading.json")] for f in folder.glob("*.reading.json"))
+    conn = store.reader(db_path)
+    try:
+        packer = Packer(conn)
+        have = stored(conn)
+        todo, refused = {}, {}
+        for rid in names:
+            pack, reading = load(rid, folder)
+            if reading is None:
+                continue
+            bad = list(reading.get("problems") or []) or check_reading(pack, reading)
+            who = reading.get("made_by") or made_by
+            if not who:
+                bad.append("no `made_by`: name the interpreter (`--made-by harness:<model>`)")
+            sides = [side(pack, c) for c in reading["connections"]] if not bad else []
+            gone = sorted({g["ref"] for x in sides for p in x["points"] for g in p["grounds"] if not resolves(conn, g["ref"])} |
+                          {t["factor"] for x in sides for t in x["tracks"] if not resolves(conn, t["factor"])})
+            if gone:
+                bad.append(f"the store moved since the pack was made ({', '.join(gone[:3])}): plan the record again")
+            kept = {x["other"] for x in sides}
+            for (r, o), row in have.items():
+                if r == rid and o not in kept and tuple(sorted((r, o))) in packer.pins:
+                    bad.append(f"{o} is pinned: a path uses the connection, so it stays in the lists")
+            if bad:
+                refused[rid] = bad
+                log(f"{rid}: REFUSED: " + "; ".join(bad[:3]))
+            else:
+                todo[rid] = {"pack": pack, "reading": reading, "sides": sides, "made_by": who}
+        pairs: dict = {}
+        for rid, x in todo.items():
+            for sd in x["sides"]:
+                pairs.setdefault(tuple(sorted((rid, sd["other"]))), {})[rid] = sd
+        for key, mine in pairs.items():   # the other side as the store has it, when this run does not read it again
+            for rid, o in (key, key[::-1]):
+                if rid not in todo and (rid, o) in have:
+                    mine[rid] = have[(rid, o)]
+        facts = {rid: pack_mod.facts(conn, rid) for key in pairs for rid in key}
+        old = {(t["a"], t["b"]): t["seen"] for t in conn.execute("SELECT a, b, seen FROM texts WHERE kind = 'connection'")}
+    finally:
+        conn.close()
+
+    stories = {key: story([mine[r] for r in key if r in mine], facts={r: facts[r] for r in key}) for key, mine in pairs.items()}
+    written, failed, left = {}, set(), []
+    start = _spent(ledger)
+    for rid, x in todo.items():
+        for sd in x["sides"]:
+            key = tuple(sorted((rid, sd["other"])))
+            if key in written or key in failed or old.get(key) == stories[key]["seen"]:
+                continue
+            if _spent(ledger) - start >= budget:
+                left.append(rid)
+                break
+            try:
+                out = W.write_connection(stories[key], ledger=ledger, chat=chat, mark=mark, **({"writer": writer} if writer else {}),
+                                         **({"manner": manner} if manner else {}))
+            except (W.model.ModelError, ledger_mod.ReplyError) as e:
+                out = {"ok": False, "problems": [{"kind": "call", "what": str(e)[:200], "where": ""}]}
+            if out["ok"]:
+                written[key] = out
+            else:
+                failed.add(key)
+                log(f"  {key[0]} | {key[1]}: the text failed twice: " + "; ".join(p["what"] for p in out["problems"][:2]))
+    done, dropped = [], []
+    with store.writer(db_path) as w:
+        for rid, x in todo.items():
+            if rid in left:
+                continue
+            w.execute("DELETE FROM curated WHERE record = ?", (rid,))
+            place = collections.Counter()
+            for sd in x["sides"]:
+                key = tuple(sorted((rid, sd["other"])))
+                if key in failed and key not in old:
+                    dropped.append(f"{rid} -> {sd['other']}")
+                    continue
+                place[sd["list"]] += 1
+                w.execute("INSERT INTO curated (record, other, list, position, basis, pinned, points, tracks, made_by, day) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                          (rid, sd["other"], sd["list"], place[sd["list"]], sd["basis"], int(key in packer.pins),
+                           json.dumps(sd["points"], ensure_ascii=False), json.dumps(sd["tracks"], ensure_ascii=False), x["made_by"], today))
+            w.execute("INSERT INTO curations (record, signature, made_by, day, left_out) VALUES (?, ?, ?, ?, ?) ON CONFLICT(record) DO UPDATE SET "
+                      "signature = excluded.signature, made_by = excluded.made_by, day = excluded.day, left_out = excluded.left_out",
+                      (rid, x["pack"]["signature"], x["made_by"], today, str(x["reading"].get("left_out") or "")))
+            done.append(rid)
+        for (a, b), out in written.items():
+            w.execute("DELETE FROM texts WHERE kind = 'connection' AND a = ? AND b = ?", (a, b))
+            w.execute("INSERT INTO texts (kind, a, b, head, body, sentences, seen, sources, written_by) VALUES ('connection', ?, ?, ?, ?, ?, ?, ?, ?)",
+                      (a, b, out["head"], out["body"], json.dumps([{"text": x["text"], "memory": x["memory"], "grounds": x["grounds"]} for x in out["sentences"]],
+                                                                  ensure_ascii=False), stories[(a, b)]["seen"], json.dumps(out["sources"]), out["written_by"]))
+        w.execute("DELETE FROM texts WHERE kind = 'connection' AND NOT EXISTS (SELECT 1 FROM curated c WHERE "
+                  "(c.record = texts.a AND c.other = texts.b) OR (c.record = texts.b AND c.other = texts.a))")
+    got = {"applied": done, "refused": refused, "left": left, "texts": len(written), "failed": sorted(" | ".join(k) for k in failed),
+           "dropped": dropped, "usd": round(_spent(ledger) - start, 4)}
+    log(f"curate: {len(done)} records applied, {len(refused)} refused, {len(left)} left at the budget; {len(written)} texts written, "
+        f"{len(failed)} failed twice; {got['usd']:.2f} USD")
+    return got
+
+
+# ---------------------------------------------------------------- the tracks, by code
+
+def track_lists(conn) -> dict:
+    """{track: {"alike": [other track, …], "apart": […]}}: what a track shows, CAP at most.
+
+    No model reads a pair of tracks. The pairs that the curator named for a connection of the two records come first.
+    Then the engine's order, with one connection per family of measures: five bass lines never fill a list."""
+    fam = {}
+    for f in conn.execute("SELECT id, direction, strength, data FROM factors WHERE grain = 'track'"):
+        fam[f["id"]] = (f["direction"], f["strength"], (json.loads(f["data"]) or {}).get("family") or str(f["id"]))
+    named = collections.defaultdict(lambda: collections.defaultdict(list))
+    for sd in stored(conn).values():
+        for t in sd["tracks"]:
+            named[t["a"]][t["list"]].append(t["b"])
+            named[t["b"]][t["list"]].append(t["a"])
+    by = collections.defaultdict(list)
+    for c in conn.execute("SELECT * FROM connections WHERE grain = 'track'"):
+        row = dict(c) | {"layers": json.loads(c["layers"]), "factors": json.loads(c["factors"])}
+        by[c["a"]].append((c["b"], row))
+        by[c["b"]].append((c["a"], row))
+    out = {}
+    for track, rows in by.items():
+        out[track] = {}
+        for name, d in DIRECTION.items():
+            first = list(dict.fromkeys(named[track][name]))
+            shown = sorted(((o, c) for o, c in rows if passes("track", d, c[d], c["layers"]) or o in first),
+                           key=lambda x: (first.index(x[0]) if x[0] in first else len(first), -x[1][d], x[0]))
+            seen, mine = set(), []
+            for o, c in shown:
+                own = [fam[f] for f in c["factors"] if f in fam and fam[f][0] == d] or [fam[f] for f in c["factors"] if f in fam]
+                family = max(own, key=lambda x: x[1])[2] if own else o
+                if family in seen and o not in first:
+                    continue
+                seen.add(family)
+                mine.append(o)
+                if len(mine) == CAP[name]:
+                    break
+            out[track][name] = mine
+    return out
 
 
 # ---------------------------------------------------------------- the api route
@@ -658,9 +877,16 @@ def read(pack: dict, *, model_id: str = INTERPRETER, effort: str = EFFORT, ledge
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="do", required=True)
-    p = sub.add_parser("plan", help="write the packs")
+    p = sub.add_parser("plan", help="write the packs of the records that are due")
     p.add_argument("records", nargs="*")
     p.add_argument("--out", type=Path)
+    p.add_argument("--all", action="store_true", help="every record, due or not")
+    sub.add_parser("due", help="list the records that are due; write nothing")
+    a = sub.add_parser("apply", help="check the readings, write the texts, store the lists")
+    a.add_argument("records", nargs="*")
+    a.add_argument("--dir", type=Path)
+    a.add_argument("--budget", type=float, required=True, help="USD: the most that the writer's calls of this run may cost")
+    a.add_argument("--made-by", help="the interpreter of a reading that does not name it: harness:<model>")
     c = sub.add_parser("check", help="what code refuses in the reading of one record")
     c.add_argument("record")
     c.add_argument("--dir", type=Path)
@@ -673,7 +899,13 @@ def main(argv=None) -> None:
     r.add_argument("--effort", default=EFFORT)
     args = ap.parse_args(argv)
     if args.do == "plan":
-        plan(args.records or None, args.out)
+        plan(args.records or None, args.out, every=args.all)
+    elif args.do == "due":
+        conn = store.reader()
+        print("\n".join(due(conn)) or "no record is due")
+    elif args.do == "apply":
+        got = apply(args.records or None, args.dir, budget=args.budget, made_by=args.made_by)
+        sys.exit(1 if got["refused"] else 0)
     elif args.do == "check":
         pack, reading = load(args.record, args.dir)
         if reading is None:

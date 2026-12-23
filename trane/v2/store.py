@@ -26,7 +26,10 @@ TAG_TYPES = ("person", "label", "place", "era", "style", "term", "tune", "event"
 ORIGINS = ("quote", "measurement", "discography")
 LAYERS = ("social", "historical", "sound", "critical", "tune")
 DIRECTIONS = ("aligned", "oppositional")
-TEXT_KINDS = ("essay", "featured", "note", "panel", "path")
+TEXT_KINDS_1 = ("essay", "featured", "note", "panel", "path")                 # migration 1
+TEXT_KINDS = (*TEXT_KINDS_1, "connection")                                    # migration 12
+CURATED_LISTS = ("alike", "apart")       # the two lists of a record (trane-a108)
+CURATED_BASIS = ("grounded", "memory")   # memory: the pair is no candidate of the store, or no point of its story has a ground
 CLASS_RELATIONS = ("likens", "contrasts", "names")                          # migration 2
 READ_RELATIONS = ("likens", "contrasts", "groups", "names", "misread")      # migration 9
 WORK_ROLES = ("composer", "writer", "lyricist")
@@ -194,7 +197,7 @@ MIGRATIONS = [
     );
     CREATE TABLE texts (
         id INTEGER PRIMARY KEY,
-        kind TEXT NOT NULL CHECK ({_in('kind', TEXT_KINDS)}),
+        kind TEXT NOT NULL CHECK ({_in('kind', TEXT_KINDS_1)}),
         record TEXT REFERENCES records(id) ON DELETE CASCADE,
         track TEXT REFERENCES tracks(id) ON DELETE CASCADE,
         t REAL,
@@ -451,6 +454,64 @@ MIGRATIONS = [
         PRIMARY KEY (a, b),
         CHECK (a < b)
     );
+    """,
+    # 12: the curated lists (trane-a108). A record shows five connections alike and two apart at most, chosen by a
+    # model from the engine's connections, the nominations and the claims. The text of a pair is a `texts` row of kind
+    # `connection`. No foreign key to `records` here: the legacy import deletes a record and writes it again, and a
+    # curated list must stay. The v2 check tests that each record resolves.
+    f"""
+    CREATE TABLE curated (                    -- one kept connection of one record
+        record TEXT NOT NULL,
+        other TEXT NOT NULL,
+        list TEXT NOT NULL CHECK ({_in('list', CURATED_LISTS)}),
+        position INTEGER NOT NULL CHECK (position > 0),   -- the order of the page, per list
+        basis TEXT NOT NULL CHECK ({_in('basis', CURATED_BASIS)}),
+        pinned INTEGER NOT NULL DEFAULT 0 CHECK (pinned IN (0, 1)),   -- 1: a shown path uses the pair, so it cannot be displaced
+        points TEXT NOT NULL CHECK (json_valid(points) AND json_array_length(points) > 0),   -- [{{text, memory, facts, grounds: [{{ref, kind, says, words, who, year, source}}]}}]
+        tracks TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(tracks)),   -- [{{a, b, factor}}]: the track pairs that make it audible, a of record
+        made_by TEXT NOT NULL,                -- the interpreter: harness:<model>, or the model id of the API route
+        day TEXT NOT NULL,                    -- YYYY-MM-DD
+        PRIMARY KEY (record, other),
+        UNIQUE (record, list, position),
+        CHECK (record <> other)
+    );
+    CREATE INDEX curated_other ON curated(other);
+    CREATE TABLE curations (                  -- the last reading of each record
+        record TEXT PRIMARY KEY,
+        signature TEXT NOT NULL,              -- its candidates on that day: the record is due when they change
+        made_by TEXT NOT NULL,
+        day TEXT NOT NULL,
+        left_out TEXT NOT NULL DEFAULT ''     -- the interpreter's words on what it did not keep
+    );
+    CREATE TABLE texts_12 (
+        id INTEGER PRIMARY KEY,
+        kind TEXT NOT NULL CHECK ({_in('kind', TEXT_KINDS)}),
+        record TEXT REFERENCES records(id) ON DELETE CASCADE,
+        track TEXT REFERENCES tracks(id) ON DELETE CASCADE,
+        t REAL,
+        tag TEXT REFERENCES tags(id),
+        path TEXT REFERENCES paths(id) ON DELETE CASCADE,
+        body TEXT NOT NULL,
+        sources TEXT NOT NULL CHECK (json_valid(sources)),
+        written_by TEXT NOT NULL,
+        written_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        basis INTEGER,
+        place TEXT,
+        reason TEXT CHECK (reason IS NULL OR {_in('reason', NOTE_REASONS)}),
+        a TEXT,                               -- a connection: the pair of records, a < b
+        b TEXT,
+        head TEXT,                            -- a connection: 8 words at most
+        sentences TEXT CHECK (sentences IS NULL OR json_valid(sentences)),   -- a connection: [{{text, memory, grounds: [refs]}}]
+        seen TEXT,                            -- a connection: a hash of the points it was written from
+        CHECK (kind <> 'connection' OR (a IS NOT NULL AND b IS NOT NULL AND a < b AND head IS NOT NULL AND sentences IS NOT NULL))
+    );
+    INSERT INTO texts_12 (id, kind, record, track, t, tag, path, body, sources, written_by, written_at, basis, place, reason)
+        SELECT id, kind, record, track, t, tag, path, body, sources, written_by, written_at, basis, place, reason FROM texts;
+    DROP TABLE texts;
+    ALTER TABLE texts_12 RENAME TO texts;
+    CREATE INDEX texts_tag ON texts(tag);
+    CREATE INDEX texts_path ON texts(path);
+    CREATE UNIQUE INDEX texts_pair ON texts(a, b) WHERE kind = 'connection';
     """,
 ]
 
