@@ -267,6 +267,29 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
     kept = curate.stored(conn)                      # (record, other) -> the kept connection
     track_kept = curate.track_lists(conn)           # track -> {alike: [...], apart: [...]}
     stories = {}
+    # The ground of a text (trane-a113): what each reference of a sentence held on the day of the reading, and the
+    # part of the card that shows it. A critic's text, a claim, a stored quote and a chapter are `critic`; a factor
+    # goes by its layer (`players`, `hear`, else `facts`); the essay of a record is `facts`.
+    part_of = {"said": "critic", "claim": "critic", "quote": "critic", "chapter": "critic", "essay": "facts"}
+    layer_part = {"social": "players", "sound": "hear", "critical": "critic"}
+
+    def grounds_of(a: str, b: str) -> list:
+        out, seen = [], set()
+        for key in ((a, b), (b, a)):
+            for p in (kept.get(key) or {}).get("points", []):
+                for g in p.get("grounds", []):
+                    words = g.get("words") or ""
+                    words = next((w for w in words if w), "") if isinstance(words, list) else words
+                    says = "" if g["kind"] == "essay" else g.get("says") or ""
+                    if (g["ref"], says, words) in seen:
+                        continue
+                    seen.add((g["ref"], says, words))
+                    f = factors.get(int(g["ref"][7:])) if g["ref"].startswith("factor:") and g["ref"][7:].isdigit() else None
+                    part = part_of.get(g["kind"]) or layer_part.get((f or {}).get("layer"), "hear" if g["kind"] == "tracks" else "facts")
+                    out.append({"ref": g["ref"], "kind": g["kind"], "part": part, "says": says, "words": words,
+                                "who": g.get("who") or "", "year": g.get("year")})
+        return out
+
     for t in texts:
         if t["kind"] != "connection":
             continue
@@ -281,12 +304,26 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
                                   "b": {"track": second, "title": track_titles.get(second, ""), "clip": clips.get(second)},
                                   "factor": f["id"], "line": x.get("says", ""), "list": x.get("list")})
         stories[(t["a"], t["b"])] = {"head": t["head"], "body": t["body"], "sentences": store.loads(t["sentences"]) or [],
+                                     "grounds": grounds_of(t["a"], t["b"]),
                                      "tracks": pairs, "sources": foot(store.loads(t["sources"])), "written_by": t["written_by"]}
 
     def curated_of(me: str, other: str) -> dict:
         k = kept.get((me, other))
         return {"curated": {"list": k["list"], "position": k["position"], "basis": k["basis"], "pinned": bool(k["pinned"])} if k else None,
                 "story": stories.get(tuple(sorted((me, other)))) if k else None}
+
+    def factor_view(f: dict) -> dict:
+        """A factor as the bundle gives it. A credit that stands on a text carries the words of that text
+        (`data.credits`, trane-a113): the card of a connection shows them under "Who plays"."""
+        v = {k: (store.loads(f[k]) if k in ("evidence", "clip_a", "clip_b", "data") else f[k])
+             for k in ("id", "layer", "kind", "direction", "strength", "line", "evidence", "clip_a", "clip_b", "data")}
+        if f["layer"] == "social":
+            said = [quotes[e[6:]] for e in v["evidence"] or [] if e.startswith("quote:") and e[6:] in quotes]
+            if said:
+                v["data"] = (v["data"] or {}) | {"credits": [
+                    {"words": q["quote"], "who": (sources.get(q["source"]) or {}).get("author") or q["source"],
+                     "year": (sources.get(q["source"]) or {}).get("year")} for q in said]}
+        return v
 
     # ---- connections per record
     per_conn: dict = {}
@@ -298,9 +335,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
                 "shows": {d: connect.passes(c["grain"], d, c[d], layers) for d in ("aligned", "oppositional")},
                 "same_leader": bool(c["same_leader"]),
                 "layers": layers, "lines": store.loads(c["lines"]) or {},
-                "factors": [{k: (store.loads(f[k]) if k in ("evidence", "clip_a", "clip_b", "data") else f[k])
-                             for k in ("id", "layer", "kind", "direction", "strength", "line", "evidence", "clip_a", "clip_b", "data")}
-                            for f in (factors[i] for i in store.loads(c["factors"]) or [] if i in factors)]}
+                "factors": [factor_view(factors[i]) for i in store.loads(c["factors"]) or [] if i in factors]}
         for me, other in ((c["a"], c["b"]), (c["b"], c["a"])):
             rid = me.split("/")[0]
             key = "records" if c["grain"] == "record" else "tracks"
@@ -331,8 +366,10 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
     for (me, other), k in sorted(kept.items()):
         a, b = sorted((me, other))
         if a in titles and b in titles:
-            m = map_curated.setdefault((a, b), {"a": a, "b": b, "kept": {"a": None, "b": None}, "engine": (a, b) in engine_pairs})
+            m = map_curated.setdefault((a, b), {"a": a, "b": b, "kept": {"a": None, "b": None}, "memory": True, "engine": (a, b) in engine_pairs})
             m["kept"]["a" if me == a else "b"] = k["list"]
+            # `memory`: every record that keeps the pair keeps it on memory alone (trane-a113): the board says so.
+            m["memory"] = m["memory"] and k["basis"] == "memory"
 
     # ---- records.json and one file per record
     listing, search = [], []

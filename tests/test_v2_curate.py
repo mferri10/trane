@@ -484,6 +484,13 @@ def test_the_bundle_holds_the_curated_lists_and_the_stories(db):
     assert story["head"] == "What joins the two" and [s["memory"] for s in story["sentences"]] == [False, False, True]
     assert story["tracks"][0]["a"] == {"track": "ra/one", "title": "Alpha Suite part one", "clip": {"start": 10.0, "end": 40.0}}
     assert story["tracks"][0]["b"]["clip"] == {"start": 50.0, "end": 80.0} and story["sources"][0]["id"] == "crit-1960"
+    # The ground of the text (trane-a113): the words behind each reference, and the part of the card that shows them.
+    said = [g for g in story["grounds"] if g["kind"] == "said"]
+    assert said == [{"ref": "source:crit-1960", "kind": "said", "part": "critic", "says": "Beta Blues follows Alpha Suite.",
+                     "words": "Beta Blues follows where Alpha Suite ended", "who": "Carl Critic", "year": 1960}]
+    assert {g["ref"] for g in story["grounds"]} >= {r for s in story["sentences"] for r in s["grounds"] if not r.startswith("record:")}
+    claim = rows["rc"]["story"]["grounds"]
+    assert [(g["kind"], g["part"], g["words"]) for g in claim] == [("claim", "critic", "Third learned everything from Tester")]
     # A pair that only the books join has a row with no score, in no list of the engine.
     assert rows["rc"]["shows"] == {"aligned": False, "oppositional": False} and rows["rc"]["curated"]["list"] == "apart"
     # The other record keeps nothing: its row of the engine carries no list and no story.
@@ -491,9 +498,31 @@ def test_the_bundle_holds_the_curated_lists_and_the_stories(db):
     assert back["ra"]["curated"] is None and back["ra"]["story"] is None
     track = [t for t in out["connections/ra.json"]["tracks"] if t["track"] == "ra/one"][0]
     assert track["curated"] == {"list": "alike", "position": 1}
-    assert out["map.json"]["curated"] == [{"a": "ra", "b": "rb", "kept": {"a": "alike", "b": None}, "engine": True},
-                                          {"a": "ra", "b": "rc", "kept": {"a": "apart", "b": None}, "engine": False}]
+    assert out["map.json"]["curated"] == [{"a": "ra", "b": "rb", "kept": {"a": "alike", "b": None}, "memory": False, "engine": True},
+                                          {"a": "ra", "b": "rc", "kept": {"a": "apart", "b": None}, "memory": False, "engine": False}]
     assert len(out["map.json"]["lines"]) == 1
+
+
+def test_a_credit_from_a_text_carries_its_words(db):
+    with store.writer() as conn:
+        conn.execute("INSERT INTO quotes (id, source, quote, why, record, found) VALUES ('credit:rb:sam-side:crit-1960', 'crit-1960', "
+                     "'Sam Side on tenor', 'Sam Side plays tenor saxophone', 'rb', 1)")
+        conn.execute("UPDATE factors SET evidence = ? WHERE kind = 'person:sam-side'", (json.dumps(["record:ra", "quote:credit:rb:sam-side:crit-1960"]),))
+    out = v2_build.views(store.reader(), {})
+    factors = {f["kind"]: f for f in out["connections/ra.json"]["records"][0]["factors"]}
+    assert factors["person:sam-side"]["data"]["credits"] == [{"words": "Sam Side on tenor", "who": "Carl Critic", "year": 1960}]
+    assert "credits" not in factors["passage"]["data"]
+
+
+def test_the_map_marks_a_pair_that_stands_on_memory_alone(db):
+    p = packed()
+    rd = reading(p)
+    rd["connections"] = [{"other": "rd", "list": "alike", "points": [{"text": "Both belong to the same years of the music.", "grounds": ["memory"]}]}]
+    hand_in(p, rd)
+    curate.apply(budget=1, made_by=HARNESS, chat=writer(), log=quiet)
+    out = v2_build.views(store.reader(), {})
+    assert out["map.json"]["curated"] == [{"a": "ra", "b": "rd", "kept": {"a": "alike", "b": None}, "memory": True, "engine": False}]
+    assert out["connections/ra.json"]["records"][-1]["story"]["grounds"] == []
 
 
 # ---- the proof -----------------------------------------------------------------------------------------------
