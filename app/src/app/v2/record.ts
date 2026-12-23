@@ -25,6 +25,7 @@ import { ConnectionComponent } from './connection';
 import { DuoDirective } from './duo';
 import { FootComponent } from './foot';
 import { V2HeadComponent } from './head';
+import { PortraitDirective } from './portrait';
 import { STEMS, byDisc, essayOf, essayParts, groups, headPeople, headTags, initials, posterSize, rolesOf } from './pure';
 import { V2TrackComponent } from './track';
 import { V2DataService } from './v2-data.service';
@@ -36,7 +37,7 @@ const TERMS = 5;
 
 @Component({
   selector: 'app-v2-record',
-  imports: [ConnectionComponent, CoverDirective, DuoDirective, FootComponent, ListenedComponent, MdComponent, PanelComponent, V2HeadComponent, V2TrackComponent],
+  imports: [ConnectionComponent, CoverDirective, DuoDirective, FootComponent, ListenedComponent, MdComponent, PanelComponent, PortraitDirective, V2HeadComponent, V2TrackComponent],
   template: `
     <div class="page">
       <app-v2-head/>
@@ -51,8 +52,9 @@ const TERMS = 5;
             @if (people().all.length) {
               <div class="band" aria-label="The players">
                 @for (p of more() ? people().all : people().first; track p.tag) {
-                  <button type="button" class="card" [attr.data-pane]="'tag:' + p.tag">
-                    <span class="face" aria-hidden="true">{{ initials(p.name) }}</span>
+                  <button type="button" class="card live" [attr.data-pane]="'tag:' + p.tag">
+                    @if (p.portrait; as f) {<span class="face" [appDuo]="false"><img [appPortrait]="f" [size]="58" alt="" loading="lazy"></span>}
+                    @else {<span class="face" aria-hidden="true">{{ initials(p.name) }}</span>}
                     <span class="cw"><b>{{ p.name }}</b><span>{{ plays(p) }}</span></span>
                   </button>
                 }
@@ -146,6 +148,7 @@ const TERMS = 5;
     .band { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; align-items: center; }
     .card { display: grid; grid-template-columns: 58px auto; gap: 10px; align-items: center; min-height: 68px; padding: 0 14px 0 0; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; }
     .face { align-self: stretch; display: grid; place-items: center; background: var(--cyan); font: 400 30px "Oswald", sans-serif; color: color-mix(in srgb, var(--ink) 62%, var(--cyan)); }
+    .face.duo { display: block; } .face img { position: absolute; inset: 0; }
     .cw { display: grid; gap: 2px; padding: 6px 0; } .cw b { font: 600 14px/1.1 "Oswald", sans-serif; letter-spacing: .05em; text-transform: uppercase; }
     .cw span { font-size: 13px; line-height: 1.2; color: var(--muted); }
     @media (hover: hover) { .card:hover { background: var(--face); } .card:hover .cw b { color: var(--cyan-deep); } }

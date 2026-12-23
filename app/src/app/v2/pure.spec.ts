@@ -1,5 +1,5 @@
-import { READ, ZOOM_MAX, aim, between, boxOf, clipsOf, clock, contrastWords, detailWords, essayParts, figRows, flyStep, fold, greyPath, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, lineOn, linesOf, mapLines, markRows, midOf, noteMarks, notesOf, posterSize, recordMatcher, restCam, searchRecords, trackGroups, trackTags, travel, whyOf, zoomAt } from './pure';
-import type { IngestRequest, V2Connection, V2Factor, V2MapLine, V2Record, V2RecordLine, V2Search } from './types';
+import { READ, ZOOM_MAX, aim, between, boxOf, clipsOf, clock, contrastWords, detailWords, essayParts, figRows, flyStep, fold, glossaryOf, greyPath, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, lineOn, linesOf, mapLines, markRows, midOf, noteMarks, notesOf, posterSize, recordMatcher, restCam, searchRecords, trackGroups, trackTags, travel, wallOf, whyOf, yearsOf, zoomAt } from './pure';
+import type { IngestRequest, V2Connection, V2Factor, V2MapLine, V2Player, V2Record, V2RecordLine, V2Search, V2TagLine } from './types';
 
 const factor = (over: Partial<V2Factor>): V2Factor => ({ id: 1, layer: 'sound', kind: 'measure:tempo', direction: 'aligned', strength: 0.5, line: 'a line', evidence: ['feature:1'], clip_a: null, clip_b: null, data: {}, ...over });
 const conn = (over: Partial<V2Connection>): V2Connection => ({ other: 'b', strength: 1, direction: 'aligned', aligned: 1, oppositional: 0, shows: { aligned: true, oppositional: false }, same_leader: false, layers: {}, lines: {}, factors: [], ...over });
@@ -347,4 +347,40 @@ describe('a job line', () => {
     expect(jobView(req({ ...job, status: 'stopped' })).error).toMatch(/cost limit/);
   });
   it('writes a time', () => { expect([clock(0), clock(59.6), clock(3600)]).toEqual(['0:00', '1:00', '1:00:00']); });
+});
+
+describe('the wall of the players', () => {
+  const p = (sort: string, n: number, from: number | null, family: V2Player['family'] = 'horn'): V2Player =>
+    ({ tag: `person:${sort}`, name: sort, sort, band: false, instrument: '', family, records: Array(n).fill('r'), from, to: from, profile: false, portrait: null });
+  const all = [p('tyner', 5, 1960, 'piano'), p('ayler', 2, 1964), p('young', 1, null, 'other'), p('davis', 5, 1959)];
+  const names = (xs: V2Player[]) => xs.map((x) => x.sort);
+  it('stands in three orders', () => {
+    expect(names(wallOf(all, null, 'records'))).toEqual(['davis', 'tyner', 'ayler', 'young']);
+    expect(names(wallOf(all, null, 'year'))).toEqual(['davis', 'tyner', 'ayler', 'young']);
+    expect(names(wallOf(all, null, 'name'))).toEqual(['ayler', 'davis', 'tyner', 'young']);
+    expect(all[0].sort).toBe('tyner');
+  });
+  it('takes one family', () => { expect(names(wallOf(all, 'horn', 'name'))).toEqual(['ayler', 'davis']); });
+  it('writes the years', () => { expect([yearsOf({ from: 1959, to: 1967 }), yearsOf({ from: 1959, to: 1959 }), yearsOf({ from: null, to: null })]).toEqual(['1959–1967', '1959', '']); });
+});
+
+describe('the glossary', () => {
+  const t = (id: string, name: string, records = 1, more: Partial<V2TagLine> = {}): V2TagLine => ({ id, type: id.split(':')[0] as V2TagLine['type'], name, short: '', aliases: [], records, ...more });
+  const tags = [
+    t('term:vamp', 'Vamp', 8, { short: 'A short figure, repeated.', aliases: ['riff'] }), t('term:12-bar-blues', 'The 12-bar blues'), t('term:form', 'The form'), t('term:fill', 'Fill'),
+    t('term:gone', 'Gone', 0), t('era:bebop', 'Bebop', 10), t('style:free', 'Free jazz', 16), t('style:modal', 'Modal jazz', 20), t('person:x', 'X', 3),
+  ];
+  it('puts the styles before the eras, and the terms by letter with no article', () => {
+    const g = glossaryOf(tags, '');
+    expect(g.named.map((x) => x.name)).toEqual(['Modal jazz', 'Free jazz', 'Bebop']);
+    expect(g.letters.map((l) => [l.letter, l.terms.map((x) => x.name)])).toEqual([['#', ['The 12-bar blues']], ['F', ['Fill', 'The form']], ['V', ['Vamp']]]);
+    expect(g.n).toBe(7);
+  });
+  it('finds the start of a word in a name, another name or the short text', () => {
+    const found = (q: string) => { const g = glossaryOf(tags, q); return [...g.named, ...g.letters.flatMap((l) => l.terms)].map((x) => x.name); };
+    expect(found('jazz')).toEqual(['Modal jazz', 'Free jazz']);
+    expect(found('riff')).toEqual(['Vamp']);
+    expect(found('fig rep')).toEqual(['Vamp']);
+    expect(found('amp')).toEqual([]);
+  });
 });

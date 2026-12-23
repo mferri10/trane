@@ -1,6 +1,6 @@
 // The tag pane (`p=tag:<type>:<slug>`, trane-a97). Marco: "when i am listening to something, i will see stuff like
 // `hard bop`, `vamp`, `thelonious monk`, and i will click and a panel will appear with the text."
-// It shows the name and the type, "Hear it" when a clip exists, the text (a written panel, else a legacy text), what a
+// It shows the portrait of a person with its author and licence (trane-a112), the name and the type, "Hear it" when a clip exists, the text (a written panel, else a legacy text), what a
 // person wrote, the records and the tracks that carry the tag, and the sources. A tag with no text shows its facts only.
 
 import { Component, computed, effect, inject, input, resource } from '@angular/core';
@@ -9,6 +9,7 @@ import { PanelService } from '../panel/panel.service';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe, MdComponent } from '../shared/md';
 import { FootComponent } from './foot';
+import { PortraitDirective } from './portrait';
 import { recordOf, slugOf } from './pure';
 import { V2DataService } from './v2-data.service';
 import type { TagType, V2Target } from './types';
@@ -17,8 +18,14 @@ const TYPE: Record<TagType, string> = { person: 'Person', label: 'Label', place:
 
 @Component({
   selector: 'app-tag-pane',
-  imports: [IconComponent, FmtPipe, InlinePipe, MdComponent, FootComponent],
+  imports: [IconComponent, FmtPipe, InlinePipe, MdComponent, FootComponent, PortraitDirective],
   template: `@if (page(); as d) {
+    @if (d.portrait; as f) {
+      <figure>
+        <img [appPortrait]="f" [size]="190" alt="{{ d.tag.name }}">
+        <figcaption>Photograph: <a [href]="f.page" target="_blank" rel="noopener">{{ f.author || 'Wikimedia Commons' }}</a>@if (f.licence) { · @if (f.licence_url) {<a [href]="f.licence_url" target="_blank" rel="noopener">{{ f.licence }}</a>} @else {{{ f.licence }}}}</figcaption>
+      </figure>
+    }
     <div class="caps muted small">{{ type(d.tag.type) }}@if (span(); as s) { · <span class="num">{{ s }}</span>}</div>
     <h2>{{ d.tag.name }}</h2>
     @if (d.tag.short) {<p class="short" [innerHTML]="d.tag.short | inline"></p>}
@@ -55,6 +62,9 @@ const TYPE: Record<TagType, string> = { person: 'Person', label: 'Label', place:
   } @else if (load.error()) {<div class="loading">No such tag</div>} @else {<div class="loading caps">Loading…</div>}`,
   styles: `
     .small { font-size: 12px; }
+    figure { margin: 0 0 14px; }
+    figure img { display: block; width: 190px; aspect-ratio: 4 / 5; box-shadow: 0 0 0 2px var(--ink), 7px 7px 0 0 var(--cyan); margin: 2px 0 14px 2px; }
+    figcaption { font-size: 13px; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; } figcaption a { color: inherit; text-decoration-color: var(--faint); text-underline-offset: 2px; }
     h2 { font: 600 30px/1.05 "Oswald", sans-serif; text-transform: uppercase; margin: 2px 0 6px; }
     .short { font-style: italic; color: var(--muted); font-size: 18px; margin: 0 0 14px; }
     .hear { margin: 0 0 16px; }

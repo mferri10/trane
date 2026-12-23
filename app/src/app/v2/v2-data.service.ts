@@ -5,7 +5,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { getJSON } from '../core/util';
 import type { Album } from '../core/types';
-import type { V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile } from './types';
+import type { V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Player, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile, V2TagLine } from './types';
 
 const ROOT = '/content/v2/';
 
@@ -74,6 +74,12 @@ export class V2DataService {
   connections(id: string): Promise<V2Connections> {
     return this.get<V2Connections>(`connections/${encodeURIComponent(id)}.json`);
   }
+
+  /** Every tag, one line each: the glossary (trane-a112). */
+  async tags(): Promise<V2TagLine[]> { return (await this.get<{ tags: V2TagLine[] }>('tags.json')).tags; }
+
+  /** The people of the Players page, the most records first (trane-a112). */
+  async people(): Promise<V2Player[]> { return (await this.get<{ people: V2Player[] }>('people.json')).people; }
 
   /** A tag by its id, `<type>:<slug>`. */
   tag(id: string): Promise<V2TagFile> {

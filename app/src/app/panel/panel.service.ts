@@ -66,6 +66,17 @@ export class PanelService {
     if (this.narrow()) this.full.set(true);
   }
 
+  /** A click on the wall of the players or in the glossary (trane-a112). A tile there starts a new stack: twenty faces
+   * looked at in a row are not twenty steps back. Inside the panel a chip pushes, as everywhere. */
+  clicked(e: MouseEvent): void {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-pane]'), pane = el ? parsePane(el.dataset['pane']!) : null;
+    if (!el || !pane) return;
+    if (el.closest('app-panel')) { this.open(pane); return; }
+    if (this.stack().length === 1 && samePane(this.top()!, pane)) return;
+    this.stack.set([pane]);
+    if (this.narrow()) this.full.set(true);
+  }
+
   pop(): void { this.stack.set(this.stack().slice(0, -1)); }
   /** Pop down to the pane at index i. */
   popTo(i: number): void { if (i < this.stack().length - 1) this.stack.set(this.stack().slice(0, i + 1)); }

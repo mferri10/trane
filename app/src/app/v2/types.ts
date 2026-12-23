@@ -82,7 +82,23 @@ export interface V2Quote {
   t: number | null;
 }
 
-export interface V2Person { tag: string; name: string; roles: string[]; facts: string[]; tracks: string[] | null }
+/** A portrait (trane-a112): two widths under `/content/v2/`, cut to 4 by 5, and where the photograph comes from. */
+export interface V2Portrait { '240': string; '560': string; page: string; author: string; licence: string; licence_url: string }
+
+/** `portrait`: absent in a bundle from before trane-a112. */
+export interface V2Person { tag: string; name: string; roles: string[]; facts: string[]; tracks: string[] | null; portrait?: V2Portrait | null }
+
+/** The four families are the four stems; `other` holds the rest and the bands. */
+export type Family = 'horn' | 'piano' | 'bass' | 'drums' | 'other';
+export type WallOrder = 'records' | 'year' | 'name';
+/** One person of `people.json`, the file of the Players page. `sort` is what A to Z reads. */
+export interface V2Player {
+  tag: string; name: string; sort: string; band: boolean; instrument: string; family: Family; records: string[];
+  from: number | null; to: number | null; profile: boolean; portrait: V2Portrait | null;
+}
+
+/** One tag of `tags.json`. */
+export interface V2TagLine { id: string; type: TagType; name: string; short: string; aliases: string[]; records: number }
 
 export interface V2Record {
   record: {
@@ -147,6 +163,7 @@ export interface V2TagFile {
   tag: { id: string; type: TagType; name: string; short: string; body: string; aliases: string[]; mbid: string | null;
     from: number | null; to: number | null; extra: Record<string, unknown> };
   panel: { body: string; sources: (V2Foot | string)[] | null; written_by: string; written_at: string } | null;
+  portrait?: V2Portrait | null;
   hear: { record: string; track: string; start: number; end: number; label: string } | null;
   records: { id: string; title: string; artist: string; year: number | null; targets: V2Target[]; named: V2Named | null }[];
   quotes: V2Quote[];

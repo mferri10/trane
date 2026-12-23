@@ -1,6 +1,7 @@
 // The head bar of the pages of the new version (trane-a97, trane-a109): the brand leads to the two doors, "Board" to
-// the home screen, "Paths" to the paths (trane-a99, trane-a111). Players, Glossary and About get their link in the
-// action that builds their page. The rail and the tab bar are legacy navigators and do not show here.
+// the home screen, "Paths" to the paths (trane-a99, trane-a111), "Players" and "Glossary" to the two ways in by the
+// people and by the words (trane-a112). About gets its link in the action that builds its page. The rail and the tab
+// bar are legacy navigators and do not show here.
 // On a page with a column the bar closes with an ink rule. On the board the home screen sets it in its fixed top.
 
 import { Component, inject, input } from '@angular/core';
@@ -12,6 +13,8 @@ import { MarksService } from '../core/marks.service';
     <nav aria-label="The pages of the new version">
       <a href="#/v2" [class.here]="here() === 'board'" [attr.aria-current]="here() === 'board' ? 'page' : null">Board</a>
       <a href="#/v2/paths" [class.here]="here() === 'paths'" [attr.aria-current]="here() === 'paths' ? 'page' : null">Paths</a>
+      <a href="#/v2/players" [class.here]="here() === 'players'" [attr.aria-current]="here() === 'players' ? 'page' : null">Players</a>
+      <a href="#/v2/glossary" [class.here]="here() === 'glossary'" [attr.aria-current]="here() === 'glossary' ? 'page' : null">Glossary</a>
     </nav>
     @if (me()) {<a class="out" href="/logout" title="Logged in as {{ me() }}">Log out</a>}`,
   styles: `
@@ -28,6 +31,6 @@ import { MarksService } from '../core/marks.service';
   `,
 })
 export class V2HeadComponent {
-  readonly here = input<'board' | 'record' | 'paths'>('record');
+  readonly here = input<'board' | 'record' | 'paths' | 'players' | 'glossary'>('record');
   readonly me = inject(MarksService).loggedIn;
 }

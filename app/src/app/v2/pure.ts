@@ -3,11 +3,12 @@
 // and which tags stand where. Since trane-a98 also the rules of the home screen: which lines the board draws, what the
 // search finds and why, and what a job line says. Since trane-a109 the camera of the board: what it shows, how it
 // flies, where an arrow key travels, and how a line hangs between two cards. Since trane-a110 the light strip of the
-// record page: its lanes, its numbers, and the words of the head. Tested in pure.spec.ts.
+// record page: its lanes, its numbers, and the words of the head. Since trane-a112 the wall of the players and the
+// glossary: who shows in which order, and which words the box finds. Tested in pure.spec.ts.
 
 import type { UrlMatchResult, UrlSegment } from '@angular/router';
 import type { Note } from '../core/types';
-import type { IngestRequest, Layer, Place, Places, V2Card, V2Connection, V2Factor, V2MapLine, V2Person, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2Text, V2Track } from './types';
+import type { Family, IngestRequest, Layer, Place, Places, V2Card, V2Connection, V2Factor, V2MapLine, V2Person, V2Player, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2TagLine, V2Text, V2Track, WallOrder } from './types';
 
 /** `v2/record/<id>` and `v2/record/<id>/<track>` as ONE route, so a track that opens keeps the page component. */
 export function recordMatcher(segs: UrlSegment[]): UrlMatchResult | null {
@@ -483,4 +484,49 @@ export function jobView(r: IngestRequest): JobView {
     record: j.status === 'done' ? j.record : null,
     error: j.status === 'failed' ? j.error || 'The job failed.' : j.status === 'stopped' ? j.error || 'The job reached its cost limit.' : '',
   };
+}
+
+/* ---------------- the players and the glossary (trane-a112) ---------------- */
+
+/** The families of the wall, in the order and the colours of the stems. */
+export const FAMILIES: readonly [Family, string, string][] = [
+  ['horn', '--k-sax', 'Horns'], ['piano', '--k-piano', 'Piano'], ['bass', '--k-bass', 'Bass'], ['drums', '--k-drums', 'Drums'], ['other', '--faint', 'Other'],
+];
+export const WALL_ORDERS: readonly [WallOrder, string][] = [['records', 'Most records'], ['year', 'First year'], ['name', 'A to Z']];
+
+/** The tiles of the wall: one family or all, in one of three orders. A person with no year stands last by year. */
+export function wallOf(people: V2Player[], family: Family | null, order: WallOrder): V2Player[] {
+  const name = (a: V2Player, b: V2Player) => (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0);
+  const by: Record<WallOrder, (a: V2Player, b: V2Player) => number> = {
+    records: (a, b) => b.records.length - a.records.length || name(a, b),
+    year: (a, b) => (a.from ?? 9999) - (b.from ?? 9999) || name(a, b),
+    name,
+  };
+  return people.filter((p) => !family || p.family === family).sort(by[order]);
+}
+
+/** "1959–1967", or one year. */
+export const yearsOf = (p: { from: number | null; to: number | null }): string => (!p.from ? '' : p.to && p.to !== p.from ? `${p.from}–${p.to}` : `${p.from}`);
+
+export interface Glossary { named: V2TagLine[]; letters: { letter: string; terms: V2TagLine[] }[]; n: number }
+
+/** What a word stands under: its name with no article, no accent and no leading sign. */
+const headword = (t: V2TagLine): string => fold(t.name).replace(/^[^a-z0-9]+/, '').replace(/^the /, '');
+
+/** The glossary: the styles, then the eras, the most records first; the terms by letter ("#" for a number). A tag on no
+ * record is not here. The words of `query` must all start a word of the name, of another name or of the short text. */
+export function glossaryOf(tags: V2TagLine[], query: string): Glossary {
+  const want = words(query);
+  const hit = (t: V2TagLine) => { if (!want.length) return true; const have = words([t.name, ...t.aliases, t.short].join(' ')); return want.every((w) => have.some((h) => h.startsWith(w))); };
+  const live = tags.filter((t) => t.records > 0 && hit(t));
+  const kinds = ['style', 'era'];
+  const named = live.filter((t) => kinds.includes(t.type)).sort((a, b) => kinds.indexOf(a.type) - kinds.indexOf(b.type) || b.records - a.records || a.name.localeCompare(b.name));
+  const terms = live.filter((t) => t.type === 'term').sort((a, b) => headword(a).localeCompare(headword(b)));
+  const letters: Glossary['letters'] = [];
+  for (const t of terms) {
+    const c = headword(t).charAt(0).toUpperCase(), letter = /[A-Z]/.test(c) ? c : '#';
+    if (letters[letters.length - 1]?.letter !== letter) letters.push({ letter, terms: [] });
+    letters[letters.length - 1].terms.push(t);
+  }
+  return { named, letters, n: named.length + terms.length };
 }
