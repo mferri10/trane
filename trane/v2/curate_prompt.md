@@ -65,13 +65,15 @@ Memory frames the story. It says why the grounded facts matter: what a good hist
 
 - A memory point may name only people, records, places and years that the pack holds somewhere. Code refuses any other name or number.
 - No credit from memory: never who played on what, never who produced, wrote or arranged what. No date and no number from memory. Jazz personnel and dates are where a model is wrong with confidence.
+- A memory point may name a track, in quotation marks, only when it is a track of one of the two records. Code tests the title against the track list of the store, and refuses any other.
+- When a track has the title of its record (“Body and Soul”, “My Favorite Things”), say which one you mean: the track in quotation marks, the record without.
 - No judgement of your own as a fact. A judgement belongs to the people who made it, and then it needs a ref.
 - When you are not sure that a statement is true and commonly held, leave it out. A connection with fewer points is better than a connection with a wrong one.
 - Mark memory honestly. The page shows the reader which sentences rest on memory. A memory point that passes as grounded is the one fault that matters most.
 
 ### A record that is no candidate
 
-You may keep a record of the library that is no candidate: a proposal from memory. Do it only when a history of the music would be wrong to leave the link out. Its points rest on `memory`, on `facts`, and on the refs under "What the store holds about it" where one of them carries the point. The pack prints no players and no tracks of such a record, so name none. Two such proposals per record at most.
+You may keep a record of the library that is no candidate: a proposal from memory. Do it only when a history of the music would be wrong to leave the link out. Its points rest on `memory`, on `facts`, and on the refs under "What the store holds about it" where one of them carries the point. The pack prints no players of such a record, so name none. Two such proposals per record at most.
 
 ## The tracks
 
@@ -80,6 +82,15 @@ For each kept connection, name up to two `T` refs of that candidate: the pairs o
 ## The present lists
 
 When the record has lists already, change them only for a reason: a new candidate with a stronger story displaces the weakest entry. A connection marked PINNED stays in the lists: a path uses it.
+
+## The lists of the other record
+
+Some candidates show "ITS OWN LISTS TODAY". Such a record was curated before this one came. For each such record that you keep, decide one more thing: does this record belong in one of its lists?
+
+- Say yes only when the story that you just stated is stronger than the weakest entry of that list, or when the list has a free place (five alike, two apart). Most of the time the answer is no: leave `enters` out.
+- When yes, add `"enters": {"list": "alike", "displaces": "<record id>"}` to the connection. `displaces` names the entry that goes. Use `null` only when the list has a free place.
+- Never displace an entry marked PINNED.
+- The list may differ from yours: a record can stand in your list alike and enter the other record's list apart.
 
 ## Rules of work
 
@@ -104,11 +115,12 @@ One JSON object:
         {"text": "A statement from the facts of the two records.", "grounds": ["facts"]},
         {"text": "A statement from what you know.", "grounds": ["memory"]}
       ],
-      "tracks": ["T5"]
+      "tracks": ["T5"],
+      "enters": {"list": "alike", "displaces": "<a record id of the other record's list, or null>"}
     }
   ],
   "left_out": "Two or three sentences: the strongest candidates that you did not keep, and why."
 }
 ```
 
-List the connections alike first, then the connections apart, each in the order of the page.
+`enters` is optional: leave it out unless the section "The lists of the other record" says yes. List the connections alike first, then the connections apart, each in the order of the page.

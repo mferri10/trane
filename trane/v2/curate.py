@@ -140,8 +140,11 @@ class Packer:
                                                      "OR object_tag IS NOT NULL OR object_record IS NOT NULL")]
         self.current = collections.defaultdict(list)
         if _has_table(conn, "curated"):
-            for r in conn.execute("SELECT record, other, list, position, pinned FROM curated ORDER BY record, list, position"):
-                self.current[r["record"]].append(dict(r))
+            heads = {(t["a"], t["b"]): t["head"] for t in conn.execute("SELECT a, b, head FROM texts WHERE kind = 'connection'")}
+            for r in conn.execute("SELECT record, other, list, position FROM curated ORDER BY record, list, position"):
+                pair = tuple(sorted((r["record"], r["other"])))
+                self.current[r["record"]].append(dict(r) | {"pinned": int(pair in self.pins), "head": heads.get(pair, ""),
+                                                            "title": (self.lib.records.get(r["other"]) or {}).get("title", r["other"])})
 
     # ---- the claims of the literature
 
@@ -264,11 +267,15 @@ class Packer:
             mine += self._track_pairs(ref, rid, o)
             candidates.append({"record": o, **_short_facts(lib, self.people, o), "same_leader": bool(c and c["same_leader"]),
                                "why": why, "engine": {name: c[d] for name, d in DIRECTION.items()} if c else None, "shows": shows,
-                               "pinned": pair in self.pins, "refs": mine})
+                               "pinned": pair in self.pins, "refs": mine,
+                               # The lists of the candidate itself: this record may enter one (Marco, 2026-12-23).
+                               "lists": [x for x in self.current[o]] if all(x["other"] != rid for x in self.current[o]) else []})
 
         out = {"version": VERSION, "record": rid, "facts": pack_mod.facts(self.conn, rid), "leaders": [lib.tags[t]["name"] for t in self.lead[rid]],
                "about": about, "candidates": candidates, "refs": refs,
-               "library": [{"id": r["id"], "title": r["title"], "artist": r["artist"], "year": r["year"]}
+               # `tracks` is for the check, not for the eye: a track that memory names must be a track of that record.
+               "library": [{"id": r["id"], "title": r["title"], "artist": r["artist"], "year": r["year"],
+                            "tracks": [lib.tracks[t]["title"] for t in lib.by_record[r["id"]]]}
                            for r in sorted(lib.records.values(), key=lambda r: (r["recorded_on"] or str(r["year"]), r["id"])) if r["id"] != rid],
                "current": self.current[rid], "pinned": sorted(pinned & held), "cap": CAP}
         out["signature"] = signature(out)
@@ -396,7 +403,8 @@ def view(pack: dict) -> str:
     if pack["current"]:
         out.append("ITS PRESENT LISTS")
         for c in pack["current"]:
-            out.append(f"  {c['list']} {c['position']}: {c['other']}" + (" — PINNED: a path uses it, it must stay" if c["other"] in pack["pinned"] else ""))
+            out.append(f"  {c['list']} {c['position']}: {c.get('title', c['other'])} [{c['other']}]" + (f" — {c['head']}" if c.get("head") else "") +
+                       (" — PINNED: a path uses it, it must stay" if c["other"] in pack["pinned"] else ""))
         out.append("")
     out.append(f"THE CANDIDATES ({len(pack['candidates'])})")
     for c in pack["candidates"]:
@@ -414,6 +422,10 @@ def view(pack: dict) -> str:
         if c["same_leader"]:
             notes.append("ONE LEADER ON BOTH")
         out.append("  " + ". ".join(notes) + ".")
+        if c.get("lists"):
+            out.append("  ITS OWN LISTS TODAY (this record is in none of them; it may enter one):")
+            out += [f"    {x['list']} {x['position']}: {x['title']} [{x['other']}]" + (f" — {x['head']}" if x["head"] else "") +
+                    (" — PINNED" if x["pinned"] else "") for x in c["lists"]]
         for r in c["refs"]:
             out.append("  " + (_ref_line(refs[r]) if r not in shown else f"[{r}] (above) {refs[r].get('says', '')}"))
             shown.add(r)
@@ -448,7 +460,7 @@ def other_facts(pack: dict, other: str) -> dict | None:
     if c:
         return c
     r = next((r for r in pack["library"] if r["id"] == other), None)
-    return (r | {"players": [], "tracks": [], "recorded": "", "label": ""}) if r else None
+    return ({"players": [], "tracks": [], "recorded": "", "label": ""} | r) if r else None
 
 
 def whole_corpus(pack: dict) -> textcheck.Corpus:
@@ -461,6 +473,13 @@ def whole_corpus(pack: dict) -> textcheck.Corpus:
     for r in pack["refs"].values():
         texts_ += _ref_texts(r)
     return textcheck.Corpus(texts_ + [PAIR])
+
+
+def foreign_titles(text: str, tracks: list) -> list:
+    """The titles in quotation marks that are no track of the two records. Memory may name a track only where the
+    store holds it: which record holds a piece is a credit."""
+    known = {textcheck.title_key(t if isinstance(t, str) else t["title"]) for t in tracks}
+    return [x for x in textcheck.quoted(text) if textcheck._title_like(x) and textcheck.title_key(x) not in known]
 
 
 def _strange(text: str, corpus: textcheck.Corpus) -> list:
@@ -498,7 +517,9 @@ def check_reading(pack: dict, reading: dict) -> list:
         count[c.get("list")] += 1
         cand = _candidate(pack, other)
         allowed = set(pack["about"]) | set(cand["refs"] if cand else [])
-        of = textcheck.Corpus(mine + _facts_texts(other_facts(pack, other)))
+        theirs = _facts_texts(other_facts(pack, other))
+        of = textcheck.Corpus(mine + theirs)
+        both = [*pack["facts"]["tracks"], *other_facts(pack, other)["tracks"], pack["facts"]["title"], other_facts(pack, other)["title"]]
         points = c.get("points")
         if not isinstance(points, list) or not POINTS[0] <= len(points) <= POINTS[1]:
             bad.append(f"{where}: {POINTS[0]} to {POINTS[1]} points")
@@ -514,9 +535,12 @@ def check_reading(pack: dict, reading: dict) -> list:
             if MEMORY in grounds:
                 if grounds != [MEMORY]:
                     bad.append(f"{at}: a point rests on refs or on memory, never on both; split it")
-                miss = _strange(text, whole)
+                miss = [w for w in _strange(text, whole) if w in _strange(text, textcheck.Corpus(theirs))]
                 if miss:
                     bad.append(f"{at}: a point from memory names what the pack does not hold: {', '.join(miss)}")
+                alien = foreign_titles(text, both)
+                if alien:
+                    bad.append(f"{at}: a point from memory names “{alien[0]}”, which is no track of the two records in the store")
                 continue
             unknown = [g for g in grounds if g != FACTS and g not in allowed]
             if unknown:
@@ -533,6 +557,7 @@ def check_reading(pack: dict, reading: dict) -> list:
             for t in tracks:
                 if t not in allowed or pack["refs"][t]["kind"] != "tracks":
                     bad.append(f"{where}: {t} is no track pair (a T ref) of this candidate")
+        bad += [f"{where}: {x}" for x in _enters(pack, c, cand)]
     for name, most in CAP.items():
         if count[name] > most:
             bad.append(f"{count[name]} connections {name}; the cap is {most}")
@@ -540,6 +565,25 @@ def check_reading(pack: dict, reading: dict) -> list:
         if o not in seen:
             bad.append(f"{o} is pinned: a path uses the connection, so it stays in the lists")
     return bad
+
+
+def _enters(pack: dict, connection: dict, cand: dict | None) -> list:
+    """What is wrong with `enters`: this record takes a place in a list of the other record."""
+    e = connection.get("enters")
+    if not e:
+        return []
+    if not isinstance(e, dict) or e.get("list") not in LISTS:
+        return ['`enters` needs `list`: "alike" or "apart"']
+    theirs = [x for x in (cand or {}).get("lists") or [] if x["list"] == e["list"]]
+    if not (cand or {}).get("lists"):
+        return ["`enters`: the other record has no lists of its own yet, or it keeps this record already"]
+    out = e.get("displaces")
+    if out is None:
+        return [] if len(theirs) < CAP[e["list"]] else [f"`enters`: its list {e['list']} is full; name the entry that this record displaces"]
+    hit = next((x for x in theirs if x["other"] == out), None)
+    if hit is None:
+        return [f"`enters`: {out} is no entry of its list {e['list']}"]
+    return [f"`enters`: {out} is pinned there; a path uses it"] if hit["pinned"] else []
 
 
 def basis(pack: dict, connection: dict) -> str:
@@ -575,7 +619,14 @@ def side(pack: dict, connection: dict) -> dict:
         r = pack["refs"][t]
         tracks.append({"a": r["track"], "b": r["other"], "titles": r["titles"], "factor": r["ref"], "says": r["says"], "list": r["list"]})
     return {"record": a, "other": b, "list": connection["list"], "basis": basis(pack, connection), "points": points, "tracks": tracks,
-            "facts": {a: pack["facts"], b: other_facts(pack, b)}}
+            "facts": {a: pack["facts"], b: other_facts(pack, b)}, "enters": connection.get("enters") or None}
+
+
+def mirror(sd: dict) -> dict:
+    """The same connection as the other record keeps it, when this record enters one of its lists: the same points,
+    the tracks turned."""
+    return sd | {"record": sd["other"], "other": sd["record"], "list": sd["enters"]["list"], "enters": None,
+                 "tracks": [t | {"a": t["b"], "b": t["a"], "titles": t["titles"][::-1]} for t in sd["tracks"]]}
 
 
 def story(sides: list, facts: dict | None = None) -> dict:
@@ -611,7 +662,9 @@ def story(sides: list, facts: dict | None = None) -> dict:
             if not any({x["a"], x["b"]} == {t["a"], t["b"]} for x in tracks):
                 tracks.append(t)
     titles = [t if isinstance(t, str) else t["title"] for f in (a, b) for t in f["tracks"]] + [t for x in tracks for t in x["titles"]]
-    shown = {"title": a["title"], "artist": a["artist"], "recorded": "", "label": "", "records": [_shown_facts(a), _shown_facts(b)],
+    track_titles = lambda f: [t if isinstance(t, str) else t["title"] for t in f["tracks"]]  # noqa: E731
+    twins = [f["title"] for f in (a, b) if textcheck.title_key(f["title"]) in {textcheck.title_key(t) for t in track_titles(f)}]
+    shown = {"title": a["title"], "artist": a["artist"], "recorded": "", "label": "", "records": [_shown_facts(a), _shown_facts(b)], "twins": twins,
              "tracks": [{"title": t, "slug": t, "minutes": 0} for t in dict.fromkeys(titles)], "players": []}
     holds = {"facts": _facts_texts(a) + _facts_texts(b) + [PAIR],
              "points": {p["id"]: [p["text"]] + [w for r in p["grounds"] for w in _ref_texts(r)] for p in points}}
@@ -741,9 +794,19 @@ def apply(records: list | None = None, folder: Path | None = None, *, budget: fl
             else:
                 todo[rid] = {"pack": pack, "reading": reading, "sides": sides, "made_by": who}
         pairs: dict = {}
+        entering = []   # this record enters a list of a record that this run does not read (Marco, 2026-12-23: one call)
         for rid, x in todo.items():
             for sd in x["sides"]:
                 pairs.setdefault(tuple(sorted((rid, sd["other"]))), {})[rid] = sd
+                o, e = sd["other"], sd["enters"]
+                if not e or o in todo or (o, rid) in have:
+                    continue
+                theirs = [row for (r, _), row in have.items() if r == o and row["list"] == e["list"]]
+                out = next((row for row in theirs if row["other"] == e.get("displaces")), None)
+                if (out is None and (e.get("displaces") or len(theirs) >= CAP[e["list"]])) or (out and tuple(sorted((o, out["other"]))) in packer.pins):
+                    log(f"{rid}: it does not enter the list of {o}: the list moved since the pack was made")
+                    continue
+                entering.append((mirror(sd), out, max([row["position"] for row in theirs], default=0) + 1))
         for key, mine in pairs.items():   # the other side as the store has it, when this run does not read it again
             for rid, o in (key, key[::-1]):
                 if rid not in todo and (rid, o) in have:
@@ -794,6 +857,18 @@ def apply(records: list | None = None, folder: Path | None = None, *, budget: fl
                       "signature = excluded.signature, made_by = excluded.made_by, day = excluded.day, left_out = excluded.left_out",
                       (rid, x["pack"]["signature"], x["made_by"], today, str(x["reading"].get("left_out") or "")))
             done.append(rid)
+        entered = []
+        for sd, out, last in entering:
+            key = tuple(sorted((sd["record"], sd["other"])))
+            if sd["other"] not in done or (key in failed and key not in old) or \
+                    not w.execute("SELECT 1 FROM curated WHERE record = ? AND other = ?", (sd["other"], sd["record"])).fetchone():
+                continue   # the connection itself was not kept
+            if out:
+                w.execute("DELETE FROM curated WHERE record = ? AND other = ?", (sd["record"], out["other"]))
+            w.execute("INSERT INTO curated (record, other, list, position, basis, pinned, points, tracks, made_by, day) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                      (sd["record"], sd["other"], sd["list"], out["position"] if out else last, sd["basis"], int(key in packer.pins),
+                       json.dumps(sd["points"], ensure_ascii=False), json.dumps(sd["tracks"], ensure_ascii=False), todo[sd["other"]]["made_by"], today))
+            entered.append(f"{sd['other']} -> {sd['record']} ({sd['list']}" + (f", for {out['other']})" if out else ")"))
         for (a, b), out in written.items():
             w.execute("DELETE FROM texts WHERE kind = 'connection' AND a = ? AND b = ?", (a, b))
             w.execute("INSERT INTO texts (kind, a, b, head, body, sentences, seen, sources, written_by) VALUES ('connection', ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -802,7 +877,7 @@ def apply(records: list | None = None, folder: Path | None = None, *, budget: fl
         w.execute("DELETE FROM texts WHERE kind = 'connection' AND NOT EXISTS (SELECT 1 FROM curated c WHERE "
                   "(c.record = texts.a AND c.other = texts.b) OR (c.record = texts.b AND c.other = texts.a))")
     got = {"applied": done, "refused": refused, "left": left, "texts": len(written), "failed": sorted(" | ".join(k) for k in failed),
-           "dropped": dropped, "usd": round(_spent(ledger) - start, 4)}
+           "dropped": dropped, "entered": entered, "usd": round(_spent(ledger) - start, 4)}
     log(f"curate: {len(done)} records applied, {len(refused)} refused, {len(left)} left at the budget; {len(written)} texts written, "
         f"{len(failed)} failed twice; {got['usd']:.2f} USD")
     return got

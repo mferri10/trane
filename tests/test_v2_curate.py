@@ -213,6 +213,22 @@ def test_a_record_that_is_no_candidate_is_a_proposal_from_memory(db):
     assert curate.basis(p, {"other": "rb", "points": [{"text": "x", "grounds": ["memory"]}]}) == "memory"
 
 
+def test_memory_names_a_track_only_where_the_store_holds_it(db):
+    with store.writer() as conn:
+        conn.execute("UPDATE tracks SET title = 'Beta Bounce' WHERE id = 'rb/two'")
+        conn.execute("UPDATE tracks SET title = 'Delta Dawn' WHERE id = 'rd/one'")
+    p = packed()
+    rd = reading(p)
+    rd["connections"][0]["points"][1] = {"text": "On “Beta Bounce” the band slows down.", "grounds": ["memory"]}
+    assert refused(p, rd) == ""
+    rd["connections"][0]["points"][1]["text"] = "On “Delta Dawn” the band slows down."      # a track of a third record
+    assert "names “Delta Dawn”, which is no track of the two records in the store" in refused(p, rd)
+    # A record that is no candidate: the pack does not print its tracks, and the check still knows them.
+    rd = reading(p)
+    rd["connections"].append({"other": "rd", "list": "apart", "points": [{"text": "“Delta Dawn” has no drone.", "grounds": ["memory"]}]})
+    assert refused(p, rd) == "" and "Delta Dawn" not in curate.view(p)
+
+
 # ---- the text of a pair --------------------------------------------------------------------------------------
 
 
@@ -251,6 +267,36 @@ def test_a_text_names_both_records_and_keeps_its_limits(db):
     assert sum(1 for x in problems if x["kind"] == "limit") == 2
     _, problems = W._connection_checked(st, {"head": "One", "sentences": [{"text": "*Alpha Suite* and *Beta Blues* stand together.", "points": []}]}, W.CONNECTION_LIMITS)
     assert any(x["kind"] == "point" for x in problems)
+
+
+def test_a_memory_sentence_names_no_track_of_another_record(db):
+    p = packed()
+    st = the_story(p)
+    reply = {"head": "One", "sentences": [{"text": "*Alpha Suite* and *Beta Blues* stand together.", "points": ["p1"]},
+                                          {"text": "“Gamma Rays Forever” came in the same years.", "points": ["p2"]}]}
+    _, problems = W._connection_checked(st, reply, W.CONNECTION_LIMITS)
+    assert any(x["kind"] == "title" and "is no track of the two records" in x["what"] for x in problems)
+
+
+def test_a_track_with_the_title_of_its_record_stays_a_track(db):
+    with store.writer() as conn:
+        conn.execute("UPDATE tracks SET title = 'Beta Blues' WHERE id = 'rb/one'")
+    p = packed()
+    c = reading(p)["connections"][0]
+    c["points"][1] = {"text": "“Beta Blues” is almost all one solo.", "grounds": ["memory"]}
+    st = curate.story([curate.side(p, c)])
+    assert st["facts"]["twins"] == ["Beta Blues"]
+    reply = {"head": "One", "sentences": [{"text": "*Alpha Suite* came first.", "points": ["p1"]}, {"text": "*Beta Blues* is almost all one solo.", "points": ["p2"]}]}
+    _, problems = W._connection_checked(st, reply, W.CONNECTION_LIMITS)
+    assert any("speaks of the track “Beta Blues”" in x["what"] for x in problems)
+    reply["sentences"][1]["text"] = "On *Beta Blues*, the piece “Beta Blues” is almost all one solo."
+    assert W._connection_checked(st, reply, W.CONNECTION_LIMITS)[1] == []
+
+
+def test_the_default_manner_is_told(db):
+    seen = []
+    W.write_connection(the_story(packed()), chat=writer(seen))
+    assert "as a person would tell it aloud" in seen[0] and W.CONNECTION_DEFAULT == "told"
 
 
 def test_a_failed_text_gets_one_more_call(db):
@@ -298,6 +344,38 @@ def test_the_other_side_joins_the_story_and_the_text_is_written_again(db):
     assert conn.execute("SELECT count(*) FROM texts WHERE kind = 'connection' AND a = 'ra' AND b = 'rb'").fetchone()[0] == 1
     assert {tuple(r) for r in conn.execute("SELECT record, list FROM curated WHERE 'rb' IN (record, other)")} == {("ra", "alike"), ("rb", "apart")}
     assert v2_check.problems()[0] == []
+
+
+def test_a_new_record_enters_the_list_of_an_older_one(db):
+    """The reading of one record says which present list of another record it enters, and what it displaces there."""
+    pb = packed("rb")
+    hand_in(pb, {"record": "rb", "connections": [
+        {"other": "rc", "list": "apart", "points": [{"text": "Both come from the same years.", "grounds": ["memory"]}]},
+        {"other": "rd", "list": "apart", "points": [{"text": "Both come from other years.", "grounds": ["memory"]}]}]})
+    curate.apply(["rb"], budget=1, made_by=HARNESS, chat=writer(), log=quiet)
+    p = packed()
+    theirs = [c for c in p["candidates"] if c["record"] == "rb"][0]["lists"]
+    assert [(x["list"], x["other"]) for x in theirs] == [("apart", "rc"), ("apart", "rd")]
+    assert "ITS OWN LISTS TODAY" in curate.view(p) and "apart 2: Delta Days [rd] — What joins the two" in curate.view(p)
+    rd = reading(p)
+    rd["connections"][0]["enters"] = {"list": "apart", "displaces": None}
+    assert "its list apart is full" in refused(p, rd)
+    rd["connections"][0]["enters"] = {"list": "apart", "displaces": "ra"}
+    assert "ra is no entry of its list apart" in refused(p, rd)
+    rd["connections"][1]["enters"] = {"list": "alike", "displaces": None}       # rc has no lists of its own
+    assert "has no lists of its own yet" in refused(p, rd)
+    rd = reading(p)
+    rd["connections"][0]["enters"] = {"list": "apart", "displaces": "rd"}
+    hand_in(p, rd)
+    got = curate.apply(["ra"], budget=1, made_by=HARNESS, chat=writer(), log=quiet)
+    assert got["entered"] == ["ra -> rb (apart, for rd)"]
+    conn = store.reader()
+    assert [tuple(r) for r in conn.execute("SELECT other, list, position FROM curated WHERE record = 'rb' ORDER BY position")] == [("rc", "apart", 1), ("ra", "apart", 2)]
+    row = curate.stored(conn)[("rb", "ra")]
+    assert row["tracks"][0]["a"] == "rb/one" and row["points"] == curate.stored(conn)[("ra", "rb")]["points"]
+    assert conn.execute("SELECT count(*) FROM texts WHERE kind = 'connection' AND b = 'rd'").fetchone()[0] == 0     # the displaced pair lost its text
+    assert v2_check.problems()[0] == []
+    assert not [c for c in packed()["candidates"] if c["record"] == "rb"][0]["lists"]       # rb keeps ra now: nothing to enter
 
 
 def test_a_text_that_fails_twice_drops_the_connection(db):
@@ -460,6 +538,59 @@ def test_the_api_route_gets_one_more_call_on_a_miss(db):
     assert got["problems"] == [] and got["made_by"] == curate.INTERPRETER and got["pack"] == p["signature"]
     assert len(seen) == 2 and "S99 is no ref" in seen[1][-1]["content"]
     assert seen[0][0]["content"] == curate.PROMPT.read_text() and "[S1] a critic likens" in seen[0][1]["content"]
+
+
+# ---- the ingest ----------------------------------------------------------------------------------------------
+
+
+def _stage(monkeypatch, limit=3.0, reply=None):
+    """The curate stage for the record `ra`, with a model that hands in `reply` as the reading and writes the texts."""
+    from trane.ask import model
+    from trane.v2.connect import nominate
+    from trane.v2.ingest import job as J
+    from trane.v2.ingest import stages as ST
+
+    calls = []
+    text = writer()
+
+    def chat(model_id, messages, **kw):
+        calls.append(model_id)
+        if model_id == curate.INTERPRETER:
+            return {"message": {"content": json.dumps(reply)}, "finish": "stop", "cost": 0.3, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+        return text(model_id, messages, **kw)
+
+    monkeypatch.setattr(model, "chat", chat)
+    monkeypatch.setattr(nominate, "run", lambda: {"nominations": 0})
+    jid = J.create("a1", "Tester__1960__Alpha", "Alpha Suite", "Ann Tester", "", "marco", limit=limit)
+    J.update(jid, record="ra")
+    ctx = ST.Ctx(J.get(jid), echo=None)
+    ST.curate(ctx)
+    return ctx, calls
+
+
+def test_the_ingest_curates_the_new_record_through_the_api(db, monkeypatch):
+    from trane.v2.ingest import stages as ST
+
+    assert [n for n, _ in ST.STAGES][6:8] == ["connect", "curate"]
+    ctx, calls = _stage(monkeypatch, reply=reading(packed()))
+    assert calls == [curate.INTERPRETER, W.WRITER, W.WRITER]
+    assert ctx.job["result"]["curate"]["applied"] == ["ra"] and ctx.job["result"]["curate"]["texts"] == 2
+    conn = store.reader()
+    assert {r[0] for r in conn.execute("SELECT made_by FROM curated")} == {curate.INTERPRETER}
+    assert ctx.spent() == pytest.approx(0.32) and (ctx.dir / "curate" / "ra.reading.json").exists()
+    assert v2_check.problems()[0] == []
+
+
+def test_the_curate_stage_never_stops_a_job(db, monkeypatch):
+    ctx, calls = _stage(monkeypatch, limit=0.2, reply=reading(packed()))         # no room for a reading
+    assert calls == [] and "curate" not in ctx.job["result"]
+    bad = reading(packed())
+    bad["connections"][0]["other"] = "nowhere"
+    ctx, calls = _stage(monkeypatch, reply=bad)                                    # a reading that the check refuses twice
+    assert calls == [curate.INTERPRETER] * 2 and "ra" in ctx.job["result"]["curate"]["refused"]
+    monkeypatch.setenv("TRANE_INGEST_CURATE", "0")
+    assert _stage(monkeypatch, reply=reading(packed()))[1] == []
+    assert store.reader().execute("SELECT count(*) FROM curated").fetchone()[0] == 0
 
 
 # ---- the migration -------------------------------------------------------------------------------------------

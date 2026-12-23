@@ -839,13 +839,17 @@ title between asterisks (*Kind of Blue*), and never write "this record". Tell on
 what divides them, and what a listener hears of it.{manner}
 
 State a MEMORY point as plainly as any other; the page marks the sentence. Keep a MEMORY point in a sentence of its \
-own, apart from the grounded points. {tracks}A track title stands in “ ” marks. At most {lifts} verbatim quote.
+own, apart from the grounded points. {tracks}A track title stands in “ ” marks. A title between asterisks is always \
+the record: when a point puts a title in quotation marks, it speaks of the track of that name, so keep the quotation \
+marks. At most {lifts} verbatim quote.
 
 Reply with one JSON object: {{"head": "…", "sentences": [{{"text": "…", "points": ["p1"]}}, {{"text": "…", "points": ["p2", "p3"]}}]}}."""
 
 
-# How the body reads. `plain`: the rule of every text of the new version, one idea per sentence. `told`: a paragraph
-# that joins the points by their reasons. The bench of trane-a108 shows both; Marco picks one.
+# How the body reads. `plain`: the rule of every other text of the new version, one idea per sentence. `told`: a paragraph
+# that joins the points by their reasons. The bench of trane-a108 showed both, and Marco picked `told` (pre-brief q3,
+# 2026-12-23).
+CONNECTION_DEFAULT = "told"
 CONNECTION_MANNER = {
     "plain": "",
     "told": " Write the body as one paragraph of three to five sentences, as a person would tell it aloud. Join the points by "
@@ -909,6 +913,17 @@ def _connection_checked(pack: dict, reply: dict, limits: dict) -> tuple:
         bare = textcheck.QUOTED.sub(textcheck._blank, text)
         for kind, what in textcheck.held(bare, own):
             problems.append({"kind": kind, "what": f"sentence {n}: {what} stands in none of its points ({', '.join(ids) or 'none'})", "where": text})
+        if memory:   # which record holds a piece is a credit: memory names a track only where the store holds it
+            known = {textcheck.title_key(t["title"]) for t in pack["facts"]["tracks"]} | {textcheck.title_key(f["title"]) for f in pack["facts"]["records"]}
+            for span in textcheck.quoted(text):
+                if textcheck._title_like(span) and textcheck.title_key(span) not in known:
+                    problems.append({"kind": "title", "what": f"sentence {n}: “{span}” is no track of the two records in the store", "where": text})
+        for title in pack["facts"].get("twins") or []:   # a record and a track with one title: the point says which
+            key, said = textcheck.title_key(title), " ".join(points[i]["text"] for i in ids)
+            if any(textcheck.title_key(q) == key for q in textcheck.quoted(said)) and re.search(r"\*" + re.escape(title) + r"\*", text) \
+                    and not any(textcheck.title_key(q) == key for q in textcheck.quoted(text)):
+                problems.append({"kind": "title", "what": f"sentence {n}: its point speaks of the track “{title}”, and the sentence names the record "
+                                 f"*{title}*: write the track in quotation marks", "where": text})
         sentences.append({"text": text, "points": ids, "memory": memory,
                           "grounds": sorted({r for i in ids for r in points[i]["refs"]})})
     body = " ".join(s["text"] for s in sentences)
@@ -929,7 +944,7 @@ def _connection_checked(pack: dict, reply: dict, limits: dict) -> tuple:
 
 
 def write_connection(pack: dict, *, writer: str = WRITER, effort: str = "low", ledger: Path | None = None, chat=None,
-                     mark: dict | None = None, limits: dict | None = None, manner: str = "plain") -> dict:
+                     mark: dict | None = None, limits: dict | None = None, manner: str = CONNECTION_DEFAULT) -> dict:
     """The text of one pair of records from its story (`trane.v2.curate.story`): a head and a body, sentence by
     sentence. One call, the check, one more call on a miss. A text that fails twice is not shown: the curator drops
     the connection from its list."""

@@ -143,7 +143,7 @@ def test_a_restem_runs_the_stems_and_what_reads_them(v2):
     R.restem(jid)
     j = J.get(jid)
     assert j["status"] == "queued" and j["result"]["restem"] is True
-    assert j["done"] == ["resolve", "harvest", "pack", "write", "panels", "paths"]   # no new record: the paths stay
+    assert j["done"] == ["resolve", "harvest", "pack", "curate", "write", "panels", "paths"]   # no new record: the lists and the paths stay
 
 
 def test_a_run_held_by_hand_stops_before_the_next_stage(v2, monkeypatch):

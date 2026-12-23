@@ -390,6 +390,47 @@ def connect(ctx: Ctx) -> None:
     ctx.log(f"connect: {res.counts}")
 
 
+def curate(ctx: Ctx) -> None:
+    """The curated lists of the new record (trane-a108): five connections alike and two apart at most, each with the
+    text of its pair. One call of the interpreter reads the pack of the record; its reading also says which present
+    lists of older records the new record enters, and what it displaces there (pre-brief q5, Marco 2026-12-23). Then
+    the writer writes the texts. The stage never stops a job: with no room under the limit, or when the reading fails,
+    the record stays due, and a session curates it later (`python -m trane.v2.curate plan`)."""
+    from trane.ask import model
+    from trane.v2 import curate as C
+    from trane.v2 import ledger as ledger_mod
+    from trane.v2.connect import nominate
+
+    if not S.curate():
+        ctx.log("curate: off (TRANE_INGEST_CURATE)")
+        return
+    if min(S.ESTIMATE["curate"], ctx.remaining()) < S.CURATE_LEAST:
+        ctx.log(f"curate: the limit leaves no room ({ctx.remaining():.2f} USD); the record stays due")
+        return
+    if ctx.db is None:   # the chapters that treat the new record with another: no model, about 2 s
+        try:
+            ctx.log(f"curate: nominations {nominate.run()}")
+        except SystemExit as e:
+            ctx.log(f"curate: no nominations ({e})")
+    folder = ctx.dir / "curate"
+    conn = store.reader(ctx.db)
+    try:
+        C.plan([ctx.record], folder, conn=conn, log=ctx.log)
+    finally:
+        conn.close()
+    pack, _ = C.load(ctx.record, folder)
+    try:
+        reading = C.read(pack, ledger=ctx.ledger, mark={"job": ctx.id})
+    except (model.ModelError, ledger_mod.ReplyError) as e:
+        ctx.log(f"curate: the reading failed ({str(e)[:200]}); the record stays due")
+        ctx.result(curate={"error": str(e)[:200]})
+        return
+    (folder / f"{ctx.record}.reading.json").write_text(json.dumps(reading, ensure_ascii=False, indent=1) + "\n")
+    got = C.apply([ctx.record], folder, budget=max(0.0, min(S.ESTIMATE["curate"], ctx.remaining())), ledger=ctx.ledger,
+                  mark={"job": ctx.id}, db_path=ctx.db, log=ctx.log)
+    ctx.result(curate={k: got[k] for k in ("applied", "refused", "left", "texts", "failed", "dropped", "entered")})
+
+
 def write(ctx: Ctx) -> None:
     from trane.evidence import core
     from trane.v2 import write as W
@@ -531,4 +572,4 @@ def push(ctx: Ctx) -> None:
 
 
 STAGES = [("resolve", resolve), ("stems", stems), ("evidence", evidence), ("harvest", harvest), ("pack", pack), ("tags", tags),
-          ("connect", connect), ("write", write), ("panels", panels), ("paths", paths), ("build", build), ("push", push)]
+          ("connect", connect), ("curate", curate), ("write", write), ("panels", panels), ("paths", paths), ("build", build), ("push", push)]
