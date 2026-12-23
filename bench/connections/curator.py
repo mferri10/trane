@@ -320,6 +320,8 @@ def main() -> None:
     p.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     if a.do == "packs":
+        if any(HERE.glob("*.reading.json")):
+            sys.exit("the bench is read: a new pack has other ref ids and takes its reading away. Its packs stay as they are.")
         curate.plan(RECORDS, HERE)
     elif a.do == "check":
         sys.exit(0 if do_check() else 1)
