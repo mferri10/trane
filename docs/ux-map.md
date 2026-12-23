@@ -34,6 +34,7 @@ The page, the block (trane-a55), the rail and the Threads tab (trane-a57) are bu
 | `#/v2/paths/<id>?kind=<kind>&p=<panes>` | The same page with one path open under the line | As above, plus `content/v2/path/<id>.json`; per step `content/v2/strips/<record>.json` and `content/v2/record/<record>.json`; `GET /api/me` (the marks of its clips) | "Play the path" runs its steps, as clips or as whole tracks; a step plays from its place on; a click on a strip plays from there | Built (trane-a99, trane-a111), below. A link lands on the open path. The document title names the path. An unknown path says so |
 | `#/v2/players?p=<panes>` | The players of the new version | `content/v2/people.json`, `content/v2/records.json` (the covers) | Keeps playing | Built (trane-a112), below. The document title is "Players". The family and the order are not in the URL |
 | `#/v2/glossary?p=<panes>` | The glossary of the new version | `content/v2/tags.json` | Keeps playing; the pane of a word plays its clip | Built (trane-a112), below. The document title is "Glossary". The text in the box is not in the URL |
+| `#/v2/about?p=<panes>` | The About page of the new version | `content/v2/about.json`, `content/v2/records.json`, `content/v2/map.json`; for its pictures the record, strips and connections files of the examples that `about.json` names | Keeps playing; a click on its strip plays that track from there | Built (trane-a114), below. The document title is "About" |
 | `#/stops` | The page | `landing.json` (the manifesto's lead), `timeline.json` (the records, their order, the eras), one `stop/<id>.json` per stop, `library.json`, `GET /api/me` (the marks) | Keeps playing across every scroll, unfold and pane | Built (trane-a55; also at `#/` from trane-a58 until the landing of trane-a97). The brand in the head links to `#/`, the two doors. The head: the brand, the tab bar (Stops | Threads | Albums | About, trane-a57, trane-a71, trane-a84), the manifesto's lead, the progress line, then "Read the intro →" (`p=text:intro`) and "About Trane →" (`#/about`) on one line. The manifesto's four sections moved to the About tab (trane-a84) |
 | `#/stops/<id>?p=<panes>` | A stop on the page | As `#/` | Keeps playing | Built (trane-a55). The page scrolled to the block of stop `<id>`. The URL follows the scroll: the block that holds the point a third down the viewport names it, and the entry is replaced. `p` is the pane stack, below. An old `open=` (the unfold of trane-a56) drops on entry, the entry replaced. The document title names the stop. The pane opens, closes or is resized: the current block stays where it was on screen |
 | `#/threads` | The Threads tab | `library.json` (the threads), `timeline.json`, `landing.json` (the thread line), `GET /api/me` (the marks) | Keeps playing | Built (trane-a57). A short head: the brand, the tab bar on Threads, the manifesto's thread line (pre-brief q1 B). Then the progress line, then the six threads as a list: title with the listened ✓, concept chip, clip count, intro. The rail and the panel dock beside it as on the page. Ask more is hidden here |
@@ -161,7 +162,7 @@ The steps' text lives in `content/about.md`, not in the code. `trane.check` hold
 
 ## The new version
 
-The new version sits beside legacy and changes none of it (plan `trane-p9`). Its content comes from a job, not from a session. Its screens read the v2 bundle (`docs/architecture.md`, The new version). Built: the landing, the record page with its tags and connections (trane-a97); the home screen with the search, the map and the ingest (trane-a98); the paths (trane-a99); the look and the board (trane-a109); the stems and the notes of every track in sight (trane-a110); the paths on one line of years, as clips or whole tracks (trane-a111); the players and the glossary (trane-a112).
+The new version sits beside legacy and changes none of it (plan `trane-p9`). Its content comes from a job, not from a session. Its screens read the v2 bundle (`docs/architecture.md`, The new version). Built: the landing, the record page with its tags and connections (trane-a97); the home screen with the search, the map and the ingest (trane-a98); the paths (trane-a99); the look and the board (trane-a109); the stems and the notes of every track in sight (trane-a110); the paths on one line of years, as clips or whole tracks (trane-a111); the players and the glossary (trane-a112); the About page (trane-a114).
 
 **The look** (trane-a109). The new version has one look, after the Serpent's Tail cover of Wilmer's book: cream paper, black ink, and one cyan overlay. Marco: "Look at the clever use of color in Wilmer's book. We can use those blue overlays to represent states." The overlay is a state, not a decoration. A cover under the overlay is out of focus, not matched by the search, or still ahead in a path. A cover in full colour is in focus, a neighbour, or matched. Nothing else carries colour but the four stems. Corners are square, outlines are ink, and nothing is half transparent. The new version has one colour mode, paper, on a dark device too (pre-brief q3 B). Legacy and the landing keep their two modes.
 
@@ -173,7 +174,7 @@ The new version sits beside legacy and changes none of it (plan `trane-p9`). Its
 
 `#/v2` (trane-a98, trane-a109). Marco: "Essentially, we have a map of records. We search for a record, the record gets found. We enter into it." And: "The landing page with graph should always be full bleed depending on the screen. It is fine to have a central column for records and the likes, but search bar and the board are our centerpiece and should take up the maximum real estate available for maximum effect."
 
-The head bar of every new page: the brand (to the doors), "Board" (to this screen), "Paths" (trane-a99), "Players" and "Glossary" (trane-a112), "Log out". About gets its link with its page (`trane-a114`).
+The head bar of every new page: the brand (to the doors), "Board" (to this screen), "Paths" (trane-a99), "Players" and "Glossary" (trane-a112), "About" (trane-a114), "Log out". On a phone the links stand nearer; the row scrolls sideways when it has no room.
 
 The screen is the board, under a head that stays in place: the head bar and the search box. The board fills the rest of the window. The board draws the curated lists only, so the head has no layer pills (trane-a113 pre-brief q3 B, Marco 2026-12-23).
 
@@ -281,6 +282,29 @@ Marco, on the first list: "We need filters/visual separation between player-driv
 
 - Only a tag that stands on a record is here. A quote that refuses a name puts no tag on a record.
 - A click opens the tag pane, with its "Hear it" clip when the tag has one. The terms inside a text open the same panes: this page is a second door and does not replace the first.
+
+### The About page
+
+`#/v2/about` (trane-a114). Marco: "We are missing an "about" page in the new version that explains methodology etc." It states the method of the new version in plain words. The About tab of the first version stays as it is; one line at the foot of this page leads to it.
+
+Eight parts. Each has a number, a heading, a short text, and one picture made from real data. On a wide page the picture stands beside the text; on a phone, or beside an open panel, under it.
+
+| Part | The text states | The picture | Status |
+|---|---|---|---|
+| 1. What this is | A way into jazz through records that connect, not a compendium | The board in small: every record at its place, one curve per kept connection, the two counts. It leads to the board | Built (trane-a114) |
+| 2. How a record comes in | From the Jellyfin library, by a job at home with no person present; the line on what brings the record in; MusicBrainz for the players, the dates and the tunes | The newest three records that a job brought in (the line that came with each, when it has one), then the stages of an ingest in order. A stage that calls a model is cyan. One line counts the records by where they came from | Built (trane-a114) |
+| 3. How the app hears | The stems and the four lanes; all horns share one lane, with the voice and the guitar; the measures, which rank tracks and transcribe nothing; the hearing model, and what it does not speak about | The light strip of one track, and beside each lane the people who sound in it. A click on the strip plays the track from there | Built (trane-a114) |
+| 4. How it reads | The search for texts; the stance of a source; the reader, and the rule that a quote must stand in its stored text; one author is one voice | One stored quote with its source, the stance of the source in words, and the mark of the quote check | Built (trane-a114) |
+| 5. How connections are made | The five layers as the scaffold; the curator's five alike and two apart; the writer's 80 words | The kept list of one record: the list, the cover, the head of each text, and under it the layers that carry the connection, or "outside the scaffold" | Built (trane-a114) |
+| 6. What a model may say | The rule for names, dates and credits; what the curator may take from memory; the mark | One real text of a pair of records with its memory sentence under the dotted line, the legend, the foot of sources; in the text beside it, how many sentences carry the mark today | Built (trane-a114) |
+| 7. More ways in | — | Paths, Players, Glossary and Tags, one line each with its link. The Tags line carries one real chip that opens its tag pane | Built (trane-a114) |
+| 8. Today | — | Five numbers: records, tracks, stored texts, kept connections, paths | Built (trane-a114) |
+
+- **The text** has 600 words at most over the whole page, in the dry voice of `docs/writing-guide.md`. Marco read it before it shipped (pre-brief, 2026-12-23). It describes the present: an action that changes the method changes this text.
+- **The names.** A model has the name of its role: the reader, the hearing model, the curator, the writer. The page names no product of a model and gives no cost. It names Jellyfin and MusicBrainz.
+- **The examples** come from `about.json`. The build names them and picks another when the store no longer holds what a picture shows, so the picture of the memory mark always holds a marked sentence. An example that is missing leaves its picture out; the text stays.
+- **The mark of memory** is the dotted line under a sentence, the same one as on a connection.
+- The page keeps its scroll when the chip opens a pane, and starts at the top on entry.
 
 ### A connection
 
