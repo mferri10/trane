@@ -21,6 +21,20 @@ export interface PlayReq {
   /** A track of the new version (trane-a97): `album` is the record's id and `track` the track's slug. The player then
    * reads the record from the v2 bundle: every track of the record, also one that legacy never annotated. */
   v2?: boolean;
+  /** The run this request is a step of (trane-a111). Any other request ends the run. */
+  run?: Run | null;
+}
+
+/** An ordered list of steps that the player holds while it plays them (trane-a111: a path). A step is a clip or a
+ * whole track. After a step the next one starts, also after a whole track: a run never goes on into the album. */
+export interface Run {
+  /** `path:<path>`. */
+  key: string;
+  label: string;
+  /** Where the bar leads back to. */
+  href: string;
+  items: PlayReq[];
+  at: number;
 }
 
 interface Grid { spans: Span[]; grids: GridSpan[]; beats: number[]; downbeats: number[]; meter: number | null }
@@ -38,6 +52,8 @@ export class PlayerService {
   readonly a = signal<Album | null>(null);
   readonly t = signal<Track | null>(null);
   readonly clip = signal<Clip | null>(null);
+  /** The run that plays, and its step. Null when a single clip, a chain or a track plays. */
+  readonly run = signal<Run | null>(null);
   /** True when the loaded track was asked for as a track of the new version: the bar then leads back to its record page. */
   readonly v2 = signal(false);
   /** "<album>/<track>" when the player moved on from that track by itself or by a track button, so the
@@ -85,9 +101,9 @@ export class PlayerService {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.setActionHandler('play', () => this.play());
       navigator.mediaSession.setActionHandler('pause', () => this.pause());
-      // The lock screen moves by track, through the album.
-      navigator.mediaSession.setActionHandler('previoustrack', () => this.prevTrack());
-      navigator.mediaSession.setActionHandler('nexttrack', () => this.nextTrack());
+      // The lock screen moves by track, through the album; by step while a run plays.
+      navigator.mediaSession.setActionHandler('previoustrack', () => this.skip(-1));
+      navigator.mediaSession.setActionHandler('nexttrack', () => this.skip(1));
       try { navigator.mediaSession.setActionHandler('seekto', (d) => this.seek(d.seekTime ?? 0)); } catch { /* unsupported */ }
     }
   }
@@ -234,17 +250,56 @@ export class PlayerService {
       this.from.set(opts.from || null);
       this.clip.set(opts.clip || null);
       this.queue = opts.queue || [];
+      this.run.set(opts.run ?? null);
       this.loads++;
       try { await this.load(opts.album, opts.track, opts.at ?? opts.clip?.start ?? null, !!opts.v2); } finally { this.loads--; }
     }
     if (!this.track()) return;
-    this.audio.play().catch(() => { /* blocked autoplay */ });
+    // The audio of a clip that gives way to its whole track plays on, with no `play` event: report the start here too.
+    this.audio.play().then(() => this.reportStart(), () => { /* blocked autoplay */ });
   }
 
   /** Play clips one after another. */
   chain(items: PlayReq[]): Promise<void> {
     const [first, ...rest] = items;
     return this.play({ ...first, queue: rest });
+  }
+
+  /* ---------------- a run (trane-a111) ---------------- */
+
+  /** Play step `at` of a run, and the steps after it. `over` changes this one step: another start, or no clip. */
+  playRun(run: Omit<Run, 'at'>, at: number, over: Partial<PlayReq> = {}): void {
+    const item = run.items[at];
+    if (item) void this.play({ ...item, ...over, run: { ...run, at } });
+  }
+
+  /** Give the run that plays other items for the same steps (clips or whole tracks). To whole tracks: the music runs
+   * on. To clips: the music goes to the clip, unless it is inside it. A paused player stays paused. */
+  setRunItems(items: PlayReq[]): void {
+    const r = this.run(), item = r && items[r.at];
+    if (!r || !item) return;
+    const next = { ...r, items };
+    if (this.loads) { this.playRun(next, r.at); return; }
+    this.run.set(next);
+    const c = item.clip ?? null, t = this.audio.currentTime;
+    if (c) {
+      this.reportStop();
+      if (t < c.start || t >= c.end) this.seek(c.start);
+    }
+    this.clip.set(c);
+    if (!c && !this.audio.paused) this.reportStart();
+  }
+
+  hasStep(d: number): boolean { const r = this.run(); return !!r?.items[r.at + d]; }
+
+  /** Next or previous: by step while a run plays, else by track. Back goes to the start of the step when more than
+   * 3 s are over, as a track does. */
+  skip(d: 1 | -1): void {
+    const r = this.run();
+    if (!r) { d > 0 ? this.nextTrack() : this.prevTrack(); return; }
+    const from = this.clip()?.start ?? 0;
+    if (d < 0 && (this.audio.currentTime > from + 3 || !this.hasStep(-1))) this.seek(from);
+    else this.playRun(r, r.at + d);
   }
 
   pause(): void { this.audio.pause(); }
@@ -263,13 +318,20 @@ export class PlayerService {
   /** Seek a track that may not be loaded: load it, keep play or pause as it was. */
   async cue(albumId: string, trackId: string, at: number, v2 = false): Promise<void> {
     const wasPlaying = !this.audio.paused;
-    this.clip.set(null); this.queue = []; this.from.set(null);
+    this.clip.set(null); this.queue = []; this.run.set(null); this.from.set(null);
     await this.load(albumId, trackId, at, v2);
     if (wasPlaying) this.audio.play().catch(() => { /* blocked */ });
   }
 
-  // After a clip: the next queued clip, else stop. After a full track: the next track of the album.
+  // In a run: its next step, else stop. After a clip: the next queued clip, else stop. After a full track: the next
+  // track of the album.
   private next(): void {
+    const r = this.run();
+    if (r) {
+      if (this.hasStep(1)) this.playRun(r, r.at + 1);
+      else { this.run.set(null); this.clip.set(null); this.audio.pause(); }
+      return;
+    }
     const n = this.queue.shift();
     if (n) void this.play({ ...n, queue: this.queue });
     else if (!this.clip() && this.neighbour(1)) this.step(1, true);

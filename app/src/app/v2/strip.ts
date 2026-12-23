@@ -4,11 +4,12 @@
 // `shared/strip.ts`; it opens under "Detail".
 // A lane whose instrument does not play is a flat line. Listen blind draws one grey shape: no lanes, no numbers.
 // The number of each timed note stands on the strip at its time. Numbers that would cover each other stand in rows.
+// In a path the strip marks the window of the clip (`span`, trane-a111): a cyan frame, and a veil over the rest.
 // The numbers are for the pointer; the list of the notes under the strip holds the same actions as buttons.
 
 import { Component, ElementRef, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { greyPath, laneShapes, markRows } from './pure';
-import type { V2Strip } from './types';
+import type { V2Span, V2Strip } from './types';
 
 /** The size of a number and the distance between two rows of numbers, in px. */
 const MARK = 19, ROW = 21;
@@ -26,6 +27,7 @@ export const STRIP_H = 104;
           @for (l of lanes(); track l.lane) {<path [attr.d]="l.d" [class.flat]="l.flat" [style.fill]="'var(' + l.color + ')'"/>}
         }
       </svg>
+      @if (frame(); as f) {<i class="veil" [style.width.%]="f.a"></i><i class="veil" [style.left.%]="f.b" [style.right.px]="0"></i><i class="frame" [style.left.%]="f.a" [style.width.%]="f.b - f.a"></i>}
       @if (strip() === null) {<span class="nostems">No stems for this track yet</span>}
       @if (!blind()) {
         @for (m of placed(); track m.i) {
@@ -47,6 +49,8 @@ export const STRIP_H = 104;
     .mk.up { z-index: 1; }
     .mk.up::after { content: ''; position: absolute; left: 9px; top: 19px; width: 1.5px; height: var(--stem); background: var(--ink); }
     .mk.hot { background: var(--cyan); color: var(--on-cyan); z-index: 3; }
+    .veil { position: absolute; top: 0; bottom: 0; left: 0; background: var(--card); opacity: .62; pointer-events: none; }
+    .frame { position: absolute; top: 0; bottom: 0; box-sizing: border-box; min-width: 6px; border: 2px solid var(--ink); background: color-mix(in srgb, var(--cyan) 18%, transparent); pointer-events: none; }
     .head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
   `,
 })
@@ -59,6 +63,8 @@ export class V2StripComponent {
   readonly hot = input<number | null>(null);
   readonly now = input<number | null>(null);
   readonly blind = input(false);
+  /** The window of a clip, in seconds. */
+  readonly span = input<V2Span | null>(null);
   readonly seek = output<number>();
   readonly note = output<number>();
   readonly over = output<number | null>();
@@ -75,6 +81,9 @@ export class V2StripComponent {
   /** The room over the strip for the rows of numbers, in px. */
   readonly air = computed(() => (this.blind() || !this.marks().length ? 0 : 10 + ROW * Math.max(...this.placed().map((m) => m.row))));
   readonly head = computed(() => { const t = this.now(), d = this.duration(); return t && d ? Math.min(100, (t / d) * 100) : null; });
+
+  /** The window in percent of the strip. */
+  readonly frame = computed(() => { const s = this.span(), d = this.duration(); return s && d ? { a: Math.max(0, (s.start / d) * 100), b: Math.min(100, (s.end / d) * 100) } : null; });
 
   constructor() {
     const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

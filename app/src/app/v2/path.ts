@@ -1,95 +1,132 @@
-// One path at `#/v2/paths/<id>` (trane-a99; docs/ux-map.md, "The paths"). Top to bottom: what the path follows (a
-// chip that opens the tag pane when the subject is a tag: a player, a term), the title, the number of clips with
-// their years, the day the path was made or last changed, the intro with its sources at the foot, then the clips in
-// order (`path-clips.ts`), played through the one player. The page hosts the panel as the record page does.
-// A path changes only when a track of a new record enters it; the page says when, and marks the clip that is new.
+// The open path, under the line of years at `#/v2/paths/<id>` (trane-a99, trane-a111; docs/ux-map.md, "The paths").
+// On the left: what the path follows (a chip that opens the tag pane when the subject is a tag: a player, a term), the
+// title, the number of clips with their years, the day it was made or last changed, the intro with its sources, "Play
+// the path", and the switch between Clips and Whole tracks. On the right: the steps in order (`path-step.ts`).
+// The path plays as ONE run of the player: after a step the next one starts, also after a whole track. The switch is
+// remembered on the device; while the path plays it changes the run in place, so the music does not start again.
 
-import { Component, computed, effect, inject, input, resource } from '@angular/core';
-import { Title } from '@angular/platform-browser';
-import { PlayerService } from '../core/player.service';
+import { Component, ElementRef, afterRenderEffect, computed, effect, inject, input, output, resource, signal, untracked, viewChildren } from '@angular/core';
+import { MarksService } from '../core/marks.service';
+import { PlayerService, type PlayReq } from '../core/player.service';
+import { PrefsService } from '../core/prefs.service';
+import { store } from '../core/util';
 import { fmtDay } from '../page/pure';
-import { PanelComponent } from '../panel/panel';
-import { PanelService, parsePane } from '../panel/panel.service';
-import { syncPanes } from '../panel/sync';
+import { IconComponent } from '../shared/icon';
 import { MdComponent } from '../shared/md';
 import { FootComponent } from './foot';
-import { V2HeadComponent } from './head';
-import { V2PathClipsComponent } from './path-clips';
-import { pathChange, pathKind, pathSpan } from './path-pure';
+import { pathChange, pathItems, pathKind, pathMark, pathRunKey, pathSpan, strikeAt, type PathMode } from './path-pure';
+import { V2PathStepComponent } from './path-step';
+import { STEMS } from './pure';
 import { V2DataService } from './v2-data.service';
+import type { V2PathFile, V2Strip } from './types';
 
 @Component({
   selector: 'app-v2-path',
-  imports: [FootComponent, MdComponent, PanelComponent, V2HeadComponent, V2PathClipsComponent],
+  imports: [FootComponent, IconComponent, MdComponent, V2PathStepComponent],
   template: `
-    <div class="page">
-      <app-v2-head here="path"/>
-      @if (v(); as v) {
-        <header class="phead">
-          <a class="back" href="#/v2/paths">← Paths</a>
-          <div class="kind">{{ kind() }}@if (v.path.name && v.path.kind !== 'measure') {
-            @if (v.path.tag) { · <button type="button" class="chip" [attr.data-pane]="'tag:' + v.path.tag">{{ v.path.name }}</button>} @else { · {{ v.path.name }}}
-          }</div>
-          <h1>{{ v.path.title }}</h1>
-          <div class="meta"><span class="num">{{ span() }}</span>@if (change(); as c) {<span [class.chg]="c.grew"> · {{ c.text }}</span>}</div>
-        </header>
-        @if (v.intro; as intro) {
-          <section class="intro" aria-label="What the path follows"><app-md [text]="intro.body"/><app-foot [of]="intro"/></section>
+    @if (load.error()) {
+      <p class="none muted">No such path. Pick one on the line above.</p>
+    } @else if (v(); as v) {
+      <div class="about">
+        <div class="kind"><span class="plate">{{ kind() }}</span>
+          @if (v.path.tag) {<button type="button" class="chip" [attr.data-pane]="'tag:' + v.path.tag">{{ v.path.name }}</button>}
+        </div>
+        <h2>{{ v.path.title }}</h2>
+        <div class="meta num">{{ span() }}@if (change(); as c) {<span [class.chg]="c.grew"> · {{ c.text }}</span>}</div>
+        @if (v.intro; as intro) {<section class="intro" aria-label="What the path follows"><app-md [text]="intro.body"/><app-foot [of]="intro"/></section>}
+        <div class="ctl">
+          <button type="button" class="goall" (click)="go()"><app-icon [name]="playing() ? 'pause' : 'play'"/>{{ playing() ? 'Pause' : active() >= 0 ? 'Go on' : 'Play the path' }}</button>
+          <span class="modes" role="group" aria-label="What a step plays">
+            <button type="button" [attr.aria-pressed]="mode() === 'clips'" (click)="setMode('clips')">Clips</button>
+            <button type="button" [attr.aria-pressed]="mode() === 'whole'" (click)="setMode('whole')">Whole tracks</button>
+          </span>
+        </div>
+        <p class="how">{{ mode() === 'clips' ? 'Each step plays its clip, the window marked on the stems. Then the next one starts.' : 'Each step plays its whole track. The window still shows where the clip is.' }} A click on the stems plays from there.</p>
+        <div class="legend">
+          @if (prefs.blind()) {<button type="button" class="pill" aria-pressed="true" (click)="prefs.setBlind(false)">Listen blind</button>}
+          @else {@for (l of STEMS; track l[0]) {<span><i [style.background]="'var(' + l[1] + ')'"></i>{{ l[2] }}</span>}}
+        </div>
+      </div>
+      <div class="steps">
+        @for (s of v.steps; track s.track; let i = $index) {
+          <app-v2-path-step [s]="s" [n]="i + 1" [strip]="stripOf(s.track)" [duration]="lengthOf(s.track)" [mark]="mark(s.track)"
+            [now]="active() === i" [playing]="active() === i && playing()" [heard]="i <= reached() || marks.has('path', mark(s.track))"
+            (toggle)="toggle(i)" (seek)="play(i, strike(i, $event))"/>
         }
-        <app-v2-path-clips [of]="v"/>
-      } @else if (load.error()) {
-        <div class="loading">No such path. <a href="#/v2/paths">The paths →</a></div>
-      } @else {
-        <div class="loading caps">Loading…</div>
-      }
-    </div>
-    <app-panel/>
-  `,
-  styles: `
-    :host { display: grid; grid-template-columns: minmax(0, 1fr) 0; grid-template-areas: "page panel"; align-items: start; }
-    :host(.panel-open) { grid-template-columns: minmax(0, 1fr) var(--panel-w, 33%); }
-    .page { grid-area: page; max-width: 760px; margin: 0 auto; padding: 20px 28px 72px; min-width: 0; box-sizing: border-box; width: 100%; }
-    app-panel { grid-area: panel; }
-    @media (min-width: 680px) { app-panel { position: sticky; top: var(--bar-h, 0px); height: calc(100dvh - var(--bar-h, 0px)); } }
-    .phead { padding: 18px 0 4px; }
-    .back { font: 500 12px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
-    .kind, .meta { font: 500 13px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    .kind { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    h1 { font: 600 clamp(30px, 8vw, 52px)/.98 "Oswald", sans-serif; text-transform: uppercase; margin: 6px 0 10px; }
-    .chg { color: var(--accent); }
-    .intro { max-width: 62ch; margin: 14px 0 22px; font-size: 18px; }
-    .loading { padding: 80px 16px; text-align: center; color: var(--muted); }
-    .loading a { color: var(--accent); text-decoration: none; }
-    @media (max-width: 679px) {
-      :host, :host(.panel-open) { grid-template-columns: minmax(0, 1fr) 0; }
-      .page { padding: 16px 16px 64px; }
+      </div>
+    } @else {
+      <p class="none caps muted">Loading…</p>
     }
   `,
-  host: { '(click)': 'onClick($event)', '(document:keydown)': 'onKey($event)', '[class.panel-open]': 'panel.isOpen()', '[style.--panel-w.px]': 'panel.width()' },
+  styles: `
+    :host { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 52px; align-items: start; margin-top: 44px; scroll-margin-top: calc(var(--bar-h, 0px) + 16px); }
+    .none { grid-column: 1 / -1; padding: 30px 0 60px; text-align: center; }
+    .about { position: sticky; top: calc(var(--bar-h, 0px) + 20px); }
+    .kind { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .chip { border: 1px solid var(--ink); border-radius: 0; background: var(--card); padding: 3px 10px; min-height: 30px; }
+    h2 { font: 600 50px/1 "Oswald", sans-serif; letter-spacing: -.005em; text-transform: uppercase; margin: 14px 0 10px; overflow-wrap: anywhere; }
+    .meta { font: 500 13px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .chg { color: var(--accent); }
+    .intro { font-size: 18px; line-height: 1.48; margin-top: 16px; }
+    .ctl { display: flex; margin-top: 22px; width: max-content; max-width: 100%; box-shadow: 0 0 0 2px var(--ink); }
+    .ctl button { border: 0; border-radius: 0; background: var(--card); color: var(--ink); font: 500 13px/1.3 "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 0 14px; min-height: 46px; cursor: pointer; white-space: nowrap; }
+    .ctl .goall { display: flex; align-items: center; gap: 8px; background: var(--cyan); color: var(--on-cyan); border-right: 2px solid var(--ink); }
+    .modes { display: flex; } .modes button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    @media (hover: hover) { .goall:hover { background: var(--face); } .modes button:not([aria-pressed="true"]):hover { background: var(--face); } }
+    .how { font-size: 14.5px; line-height: 1.4; color: var(--muted); margin: 12px 0 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font: 400 11px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+    .steps { min-width: 0; border-top: 2px solid var(--ink); } .steps app-v2-path-step:first-child { border-top: 0; }
+    @container paths (max-width: 1099px) {
+      :host { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .about { position: static; } .intro, .how { max-width: 68ch; }
+    }
+    @container paths (max-width: 719px) {
+      :host { margin-top: 32px; }
+      h2 { font-size: 36px; } .intro { font-size: 17px; }
+      .ctl { width: 100%; box-sizing: border-box; } .ctl button { padding: 0 10px; letter-spacing: .06em; } .goall { flex: 1; justify-content: center; }
+    }
+  `,
 })
 export class V2PathComponent {
   private readonly v2 = inject(V2DataService);
-  private readonly title = inject(Title);
-  readonly panel = inject(PanelService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly player = inject(PlayerService);
+  readonly prefs = inject(PrefsService);
+  readonly marks = inject(MarksService);
+  readonly STEMS = STEMS;
 
-  /** The URL: the path and the pane stack. */
   readonly id = input.required<string>();
-  readonly p = input<string>();
-  private readonly panes = syncPanes(() => this.p());
+  /** The path stands on the page, with its height: the page can go to it. */
+  readonly ready = output<V2PathFile>();
 
-  /** The records give the covers of the clips. A new bundle (an ingest ended) loads the path again. */
+  /** The path, the covers of its records, and the stems and the length of each track. A new bundle (an ingest ended)
+   * loads it again. */
   readonly load = resource({
     params: () => ({ id: this.id(), epoch: this.v2.epoch() }),
     loader: async ({ params }) => { const [path] = await Promise.all([this.v2.path(params.id), this.v2.records()]); return path; },
   });
-  readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
+  /** The last path that loaded: it stays in sight until the next one is there. */
+  readonly v = signal<V2PathFile | null>(null);
+  private readonly tracks = resource({
+    params: () => this.v() ?? undefined,
+    loader: async ({ params: v }) => {
+      const strips = new Map<string, V2Strip | null>(), lengths = new Map<string, number | null>();
+      await Promise.all(v.steps.map(async (s) => {
+        const [st, rec] = await Promise.all([this.v2.strips(s.record).catch(() => null), this.v2.record(s.record).catch(() => null)]);
+        strips.set(s.track, st?.tracks[s.slug] ?? null);
+        lengths.set(s.track, rec?.tracks.find((t) => t.slug === s.slug)?.duration ?? null);
+      }));
+      return { strips, lengths };
+    },
+  });
+  stripOf(track: string): V2Strip | null | undefined { return this.tracks.hasValue() ? this.tracks.value().strips.get(track) ?? null : undefined; }
+  lengthOf(track: string): number | null { return this.tracks.hasValue() ? this.tracks.value().lengths.get(track) ?? null : null; }
+
   readonly kind = computed(() => pathKind(this.v()?.path.kind ?? ''));
   readonly span = computed(() => {
-    const v = this.v();
-    if (!v) return '';
-    const years = v.steps.map((s) => s.year).filter((y): y is number => !!y);
-    return pathSpan({ steps: v.steps.length, from: years.length ? Math.min(...years) : null, to: years.length ? Math.max(...years) : null });
+    const steps = this.v()?.steps ?? [], years = steps.map((s) => s.year).filter((y): y is number => !!y);
+    return pathSpan({ steps: steps.length, from: years.length ? Math.min(...years) : null, to: years.length ? Math.max(...years) : null });
   });
   /** When the path was made, or when it last changed and how many clips came in. */
   readonly change = computed(() => {
@@ -99,23 +136,71 @@ export class V2PathComponent {
     return { grew: c.grew, text };
   });
 
+  readonly mode = signal<PathMode>(store.get('trane-path-mode') === 'whole' ? 'whole' : 'clips');
+
+  /** The step the run stands on; -1 when the player holds no run of this path. */
+  readonly active = computed(() => {
+    const v = this.v(), r = this.player.run();
+    if (!v || r?.key !== pathRunKey(v.path.id)) return -1;
+    const on = r.items[r.at];
+    return v.steps.findIndex((s) => s.record === on.album && s.slug === on.track);
+  });
+  readonly playing = computed(() => this.active() >= 0 && !this.player.paused());
+  /** The furthest step the run reached on this visit: the covers up to it stand in full colour. */
+  readonly reached = signal(-1);
+
+  private readonly cards = viewChildren(V2PathStepComponent, { read: ElementRef });
+  private shown: string | null = null;
+  private was = -1;
+  private pressed = false;
+
   constructor() {
-    effect(() => { const v = this.v(); this.title.setTitle(v ? `${v.path.title} · Paths · Trane` : 'Paths · Trane'); });
+    effect(() => {
+      if (!this.load.hasValue()) return;
+      const v = this.load.value();
+      untracked(() => { if (this.v()?.path.id !== v.path.id) { this.reached.set(-1); this.was = -1; } this.v.set(v); });
+    });
+    effect(() => { const a = this.active(); untracked(() => this.reached.update((r) => Math.max(r, a))); });
+    afterRenderEffect(() => {
+      const v = this.v(), id = this.id();
+      untracked(() => { if (v && v.path.id === id && this.shown !== id) { this.shown = id; this.ready.emit(v); } });
+    });
+    // The page follows the run to its next step while the listener looks at the step before it, or pressed "Play the path".
+    afterRenderEffect(() => {
+      const a = this.active(), cards = this.cards();
+      untracked(() => {
+        const was = this.was;
+        if (a === was) return;
+        this.was = a;
+        const before = cards[was]?.nativeElement.getBoundingClientRect() as DOMRect | undefined;
+        const watched = !!before && before.bottom > 0 && before.top < innerHeight;
+        if (a >= 0 && (this.pressed || watched)) this.scrollTo(cards[a]?.nativeElement);
+        this.pressed = false;
+      });
+    });
   }
 
-  onClick(e: MouseEvent): void {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-pane],[data-pop]');
-    if (!el) return;
-    const pane = el.dataset['pane'] ? parsePane(el.dataset['pane']) : null, pop = el.dataset['pop'];
-    if (pane) this.panel.open(pane);
-    else if (pop != null) this.panel.popTo(+pop);
-  }
+  /** The top of the open path comes to the top of the window. */
+  land(smooth: boolean): void { this.host.nativeElement.scrollIntoView({ block: 'start', behavior: smooth && !calm() ? 'smooth' : 'instant' }); }
+  private scrollTo(el?: HTMLElement): void { el?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'instant' : 'smooth' }); }
 
-  /** Space plays or pauses the player while it holds a clip of this path. */
-  onKey(e: KeyboardEvent): void {
-    if (e.code !== 'Space' || e.target !== document.body) return;
-    if (!this.player.clip()?.key.startsWith(`path:${this.id()}:`)) return;
-    e.preventDefault();
-    this.player.toggle();
+  mark(track: string): string { return pathMark(this.v()!.path.id, track); }
+  strike(i: number, t: number): Partial<PlayReq> { return strikeAt(this.v()!.steps[i], this.mode(), t); }
+
+  /** Play the path from step i on. */
+  play(i: number, over: Partial<PlayReq> = {}): void {
+    const v = this.v()!;
+    this.player.playRun({ key: pathRunKey(v.path.id), label: v.path.title, href: `#/v2/paths/${v.path.id}`, items: pathItems(v, this.mode()) }, i, over);
+  }
+  toggle(i: number): void { this.active() === i ? this.player.toggle() : this.play(i); }
+  go(): void { if (this.active() >= 0) this.player.toggle(); else { this.pressed = true; this.play(0); } }
+
+  setMode(m: PathMode): void {
+    if (m === this.mode()) return;
+    this.mode.set(m);
+    store.set('trane-path-mode', m);
+    if (this.active() >= 0) this.player.setRunItems(pathItems(this.v()!, m));
   }
 }
+
+const calm = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,7 +1,8 @@
 // The sticky now-playing bar. It follows the player on every route, the album page too (each track section there
 // has its own transport, but the playing section may be off screen). It hides until something is loaded. Its link
 // lands on the playing track's section of the album page, or on its row of the record page of the new version when the
-// track was played from there (trane-a97).
+// track was played from there (trane-a97). While a path plays (a run, trane-a111) the link leads back to the path, and
+// two buttons move by step.
 
 import { Component, ElementRef, afterRenderEffect, computed, inject } from '@angular/core';
 import { PlayerService } from '../core/player.service';
@@ -13,18 +14,22 @@ import { IconComponent } from './icon';
   selector: 'app-player-bar',
   imports: [IconComponent, FmtPipe, CoverDirective],
   template: `@if (visible()) {
-    <a class="pbar-link" [href]="(player.v2() ? '#/v2/record/' : '#/album/') + player.album() + '/' + player.track()" [attr.aria-label]="'Back to the music: ' + player.t()?.title">
+    <a class="pbar-link" [href]="href()" [attr.aria-label]="'Back to the music: ' + player.t()?.title">
       @if (player.a()?.record; as rec) {<img class="pbar-cover" [appCover]="rec" [size]="40" alt="">}
       <span class="pbar-text">
         <span class="pbar-title">{{ player.t()?.title }}</span>
-        <span class="pbar-sub">@if (player.clip(); as clip) {<b>Clip</b> · {{ clip.label }}} @else {{{ player.a()?.artist }} · {{ player.a()?.title }}}</span>
+        <span class="pbar-sub">@if (player.clip(); as clip) {<b>Clip</b> · {{ clip.label }}} @else if (player.run(); as run) {<b>Path</b> · {{ run.label }}} @else {{{ player.a()?.artist }} · {{ player.a()?.title }}}</span>
       </span>
       <span class="pbar-back" aria-hidden="true"><app-icon name="back"/></span>
     </a>
     <span class="pbar-time num">{{ player.time() | fmt }}</span>
+    <span class="pbar-go">
+    @if (player.run()) {<button type="button" class="pbar-step" aria-label="Back one step" (click)="player.skip(-1)"><app-icon name="prevTrack"/></button>}
     <button type="button" class="pbar-play" (click)="player.toggle()" [attr.aria-label]="player.paused() ? 'Play' : 'Pause'">
       <app-icon [name]="player.paused() ? 'play' : 'pause'"/>
     </button>
+    @if (player.run()) {<button type="button" class="pbar-step" aria-label="Next step" [disabled]="!player.hasStep(1)" (click)="player.skip(1)"><app-icon name="nextTrack"/></button>}
+    </span>
     <div class="pbar-scrub" (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="scrubbing = false" (pointercancel)="scrubbing = false"><i [style.width.%]="progress() * 100"></i></div>
   }`,
   styles: `
@@ -41,6 +46,9 @@ import { IconComponent } from './icon';
     .pbar-back { flex: none; color: var(--muted); display: grid; }
     .pbar-time { font-size: 13px; color: var(--muted); }
     .pbar-play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); display: grid; place-items: center; cursor: pointer; }
+    .pbar-go { display: flex; align-items: center; gap: 2px; }
+    .pbar-step { width: 40px; height: 44px; border: 0; background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+    .pbar-step:disabled { opacity: .3; cursor: default; }
     .pbar-scrub { position: absolute; left: 0; right: 0; bottom: -9px; height: 20px; cursor: pointer; touch-action: none; }
     .pbar-scrub::before { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 3px; background: var(--rule); }
     .pbar-scrub i { position: absolute; left: 0; bottom: 9px; height: 3px; width: 0; background: var(--accent); }
@@ -53,6 +61,8 @@ export class PlayerBarComponent {
   scrubbing = false;
 
   readonly visible = computed(() => !!this.player.track());
+
+  readonly href = computed(() => this.player.run()?.href ?? `${this.player.v2() ? '#/v2/record/' : '#/album/'}${this.player.album()}/${this.player.track()}`);
 
   /** Clip range when a clip plays, else the whole track. */
   private readonly range = computed<[number, number]>(() => {

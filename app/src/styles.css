@@ -291,6 +291,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .v2 .sq:disabled { opacity: .5; cursor: default; }
 @media (hover: hover) { .v2 .sq:not(:disabled):hover { background: var(--cyan); color: var(--on-cyan); } }
 .v2 .pbtn svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+.v2 .goall svg { width: 15px; height: 15px; }
 /* The "Listened" toggle as a pill of the look; the first letter of an essay (rendered markdown). */
 .v2 .listened { border: 1.5px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); padding: 7px 14px 6px; min-height: 0; line-height: 1.5; }
 .v2 .listened.on { background: var(--ink); color: var(--paper); }

@@ -1,5 +1,5 @@
 // The head bar of the pages of the new version (trane-a97, trane-a109): the brand leads to the two doors, "Board" to
-// the home screen, "Paths" to the list of the paths (trane-a99). Players, Glossary and About get their link in the
+// the home screen, "Paths" to the paths (trane-a99, trane-a111). Players, Glossary and About get their link in the
 // action that builds their page. The rail and the tab bar are legacy navigators and do not show here.
 // On a page with a column the bar closes with an ink rule. On the board the home screen sets it in its fixed top.
 
@@ -28,6 +28,6 @@ import { MarksService } from '../core/marks.service';
   `,
 })
 export class V2HeadComponent {
-  readonly here = input<'board' | 'record' | 'paths' | 'path'>('record');
+  readonly here = input<'board' | 'record' | 'paths'>('record');
   readonly me = inject(MarksService).loggedIn;
 }
