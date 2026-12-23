@@ -530,6 +530,36 @@ def test_the_map_marks_a_pair_that_stands_on_memory_alone(db):
     assert out["connections/ra.json"]["records"][-1]["story"]["grounds"] == []
 
 
+def test_the_board_places_the_records_by_the_pairs_it_draws():
+    line = lambda a, b, s: {"a": a, "b": b, "strength": s}
+    kept = lambda a, b, ka, kb: {"a": a, "b": b, "kept": {"a": ka, "b": kb}}
+    lines = [line("ra", "rb", 1.2), line("ra", "rd", 3.0), line("rd", "re", 0.8), line("rb", "rc", 0.4)]
+    curated = [kept("ra", "rb", "alike", "apart"), kept("ra", "rc", "apart", None)]
+    assert v2_build.map_pairs(lines, curated) == [
+        ("ra", "rb", 2.6),      # both records keep it, and the engine holds it: 2 + 1.2 / 2
+        ("ra", "rc", 1.0),      # only a book joins the two: the engine does not know the pair
+        ("ra", "rd", 3.0),      # no list names rd yet: it keeps its connections of the engine
+        ("rd", "re", 0.8)]      # the engine's line between rb and rc is no pull: the lists name both
+    assert v2_build.map_pairs(lines, []) == [("ra", "rb", 1.2), ("ra", "rd", 3.0), ("rb", "rc", 0.4), ("rd", "re", 0.8)]
+
+
+def test_two_records_that_only_the_curator_joins_stand_nearer(db):
+    with store.writer() as conn:
+        for r in (("re", "Echo Park", "Ed Fifth", 1963, "1963-01-01"), ("rf", "Fox Trot", "Flo Sixth", 1964, "1964-01-01")):
+            add_record(conn, *r)
+        f = conn.execute("INSERT INTO factors (layer, grain, a, b, direction, strength, evidence, line, made_by, kind, data) VALUES "
+                         "('social', 'record', 'rb', 're', 'aligned', 0.9, '[\"record:rb\"]', 'Sam Side plays on both', 'test', 'person:sam-side', '{}')").lastrowid
+        conn.execute("INSERT INTO connections (grain, a, b, strength, direction, lines, factors, aligned, oppositional, layers, same_leader) "
+                     "VALUES ('record', 'rb', 're', 0.9, 'aligned', '{}', ?, 0.9, 0, ?, 0)", (json.dumps([f]), json.dumps({"social": {"aligned": 0.9, "oppositional": 0.0, "own": True}})))
+    far = v2_build.views(store.reader(), {})["map.json"]["places"]["wide"]
+    p = packed()
+    hand_in(p, reading(p))                     # ra keeps rb (the engine holds it) and rc (only a claim of a book joins them)
+    curate.apply(budget=1, made_by=HARNESS, chat=writer(), log=quiet)
+    near = v2_build.views(store.reader(), {})["map.json"]["places"]["wide"]
+    dist = lambda at, a, b: ((at[a][0] - at[b][0]) ** 2 + (at[a][1] - at[b][1]) ** 2) ** 0.5
+    assert dist(near, "ra", "rc") < dist(far, "ra", "rc")
+
+
 # ---- the proof -----------------------------------------------------------------------------------------------
 
 

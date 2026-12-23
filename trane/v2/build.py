@@ -480,7 +480,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
     path_list.sort(key=lambda x: x["title"].lower())
     path_list.sort(key=lambda x: x["changed"] or "", reverse=True)
     out[PATHS] = {"paths": path_list}
-    places = layout.place(records, [(m["a"], m["b"], m["strength"]) for m in map_lines], old_map)
+    places = layout.place(records, map_pairs(map_lines, list(map_curated.values())), old_map)
     # `points`: the seed of the next build (`old_places`). The app draws the arrangements (trane-a109).
     out[MAP] = {"points": [{"id": r["id"], "x": places[r["id"]][0], "y": places[r["id"]][1]} for r in records],
                 **layout.arrange(records, places),
@@ -565,6 +565,22 @@ def _about(out: dict, records: list, tracks: list, credits: list, tags: dict, so
                      "story": {"a": story[0], "b": story[1]} if story else None,
                      "tag": {"id": chip["id"], "name": chip["name"]} if chip else None},
     }
+
+
+def map_pairs(lines: list, curated: list) -> list:
+    """What pulls two records together on the board: `[(a, b, strength)]` for `layout.place` (trane-a116).
+
+    The board draws the pairs that the curated lists keep, so the layout places the records by them. A kept pair pulls
+    with 1 for each record that keeps it, plus half of the engine's strength when the engine holds a connection of the
+    pair. A record that no kept pair names (the curator has not reached it) keeps its connections of the engine, so it
+    has a place. A store with no curated list gives the engine's connections."""
+    engine = {(m["a"], m["b"]): m["strength"] for m in lines}
+    out = {(c["a"], c["b"]): sum(1.0 for k in c["kept"].values() if k) + 0.5 * engine.get((c["a"], c["b"]), 0.0) for c in curated}
+    named = {rid for pair in out for rid in pair}
+    for (a, b), strength in engine.items():
+        if (a, b) not in out and (a not in named or b not in named):
+            out[(a, b)] = strength
+    return [(a, b, s) for (a, b), s in sorted(out.items())]
 
 
 def _plain_roles(roles: list) -> str:
