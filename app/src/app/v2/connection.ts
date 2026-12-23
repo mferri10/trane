@@ -5,13 +5,15 @@
 // In a list, a connection is one row: the cover, the name, the small figure, one line. A tap opens the whole figure in
 // place. A tap on a row of the figure shows its factors: a critic's own words for a contrast, and for a factor that
 // can be heard its two clips, A (the track of this page) then B, through the one player.
+// Since trane-a113 the figure is the scaffold. A row leads with the head of the story when the connection has one
+// (`rowLead`). The card of a curated connection (`story.ts`) shows the figure alone behind "The measures" (`bare`).
 
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { PlayerService, type PlayReq } from '../core/player.service';
 import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe } from '../shared/md';
-import { clipsOf, contrastWords, figRows, leadLine, recordOf, slugOf, type FigRow } from './pure';
+import { clipsOf, contrastWords, figRows, recordOf, rowLead, slugOf, type FigRow } from './pure';
 import type { Layer, V2Connection, V2Factor, V2RecordLine, V2Span } from './types';
 
 /** The small figure of a list row: the five rows as thin bars, no text. */
@@ -40,23 +42,27 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
   selector: 'app-connection',
   imports: [CoverDirective, IconComponent, FmtPipe, InlinePipe, MiniFigureComponent],
   template: `
-    <button type="button" class="lrow" [attr.aria-expanded]="open()" (click)="open.set(!open())">
-      <img class="cov" [appCover]="rec()" [size]="44" alt="" loading="lazy">
-      <span class="lwho"><b>{{ title() }}</b><span class="sub">{{ line()?.artist }}@if (c().track) { · <i>{{ line()?.title }}</i>} · <span class="num">{{ line()?.year }}</span></span></span>
-      <app-mini-figure [rows]="rows()"/>
-      <span class="lline" [innerHTML]="lead() | inline"></span>
-      <span class="caret" aria-hidden="true">{{ open() ? '▾' : '▸' }}</span>
-    </button>
-    @if (open()) {
+    @if (!bare()) {
+      <button type="button" class="lrow" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+        <img class="cov" [appCover]="rec()" [size]="44" alt="" loading="lazy">
+        <span class="lwho"><b>{{ title() }}</b><span class="sub">{{ line()?.artist }}@if (c().track) { · <i>{{ line()?.title }}</i>} · <span class="num">{{ line()?.year }}</span></span></span>
+        <app-mini-figure [rows]="rows()"/>
+        <span class="lline" [innerHTML]="lead() | inline"></span>
+        <span class="caret" aria-hidden="true">{{ open() ? '▾' : '▸' }}</span>
+      </button>
+    }
+    @if (open() || bare()) {
       <div class="full">
-        <div class="top">
-          <span class="plates">
-            @if (c().shows.oppositional) {<span class="plate apart">Apart</span>}
-            @if (c().shows.aligned) {<span class="plate alike">Alike</span>}
-            @if (c().same_leader) {<span class="plate plain">Same leader</span>}
-          </span>
-          <a class="jump" [href]="href()">{{ c().track ? 'Open the track →' : 'Open the record →' }}</a>
-        </div>
+        @if (!bare()) {
+          <div class="top">
+            <span class="plates">
+              @if (c().shows.oppositional) {<span class="plate apart">Apart</span>}
+              @if (c().shows.aligned) {<span class="plate alike">Alike</span>}
+              @if (c().same_leader) {<span class="plate plain">Same leader</span>}
+            </span>
+            <a class="jump" [href]="href()">{{ c().track ? 'Open the track →' : 'Open the record →' }}</a>
+          </div>
+        }
         <div class="fig">
           <div class="axis" aria-hidden="true"><span></span><span class="track"><span>← apart</span><span>alike →</span></span><span></span></div>
           @for (r of rows(); track r.layer) {
@@ -98,8 +104,10 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
       </div>
     }
   `,
+  host: { '[class.bare]': 'bare()' },
   styles: `
     :host { display: block; border-bottom: 1px solid var(--rule); container-type: inline-size; }
+    :host(.bare) { border-bottom: 0; } :host(.bare) .full { padding: 0; } :host(.bare) .fig { margin-top: 0; }
     .lrow { display: grid; grid-template-columns: 44px minmax(120px, 210px) 84px minmax(0, 1fr) 14px; gap: 12px; align-items: center; width: 100%; padding: 9px 0; border: 0; background: none; text-align: left; cursor: pointer; }
     .cov { width: 44px; height: 44px; border-radius: 3px; object-fit: cover; background: var(--rule); display: block; }
     .lwho { display: grid; min-width: 0; } .lwho b { font: 600 16px/1.15 "Oswald", sans-serif; text-transform: uppercase; }
@@ -159,6 +167,8 @@ export class ConnectionComponent {
   /** True in an Apart list: the row leads with what sets the two apart. */
   readonly apart = input(false);
   readonly records = input.required<Map<string, V2RecordLine>>();
+  /** The figure alone, always open, with no row: "The measures" of a story card. */
+  readonly bare = input(false);
 
   readonly open = signal(false);
   /** The layer whose factors show. Until the listener picks one, a pair of tracks shows the layer that can be heard. */
@@ -171,7 +181,7 @@ export class ConnectionComponent {
   readonly title = computed(() => (this.c().track ? this.c().other_title || slugOf(this.c().other) : this.line()?.title || this.c().other));
   readonly href = computed(() => (this.c().track ? `#/v2/record/${this.rec()}/${slugOf(this.c().other)}` : `#/v2/record/${this.c().other}`));
   readonly rows = computed(() => figRows(this.c()));
-  readonly lead = computed(() => leadLine(this.c(), this.apart()));
+  readonly lead = computed(() => rowLead(this.c(), this.apart()));
   /** The strongest factor with two clips, for "Play A, then B". */
   readonly best = computed(() => (this.c().track ? [...this.c().factors].sort((a, b) => b.strength - a.strength).find((f) => f.clip_a && f.clip_b) ?? null : null));
 

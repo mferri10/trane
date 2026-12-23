@@ -8,7 +8,7 @@
 
 import type { UrlMatchResult, UrlSegment } from '@angular/router';
 import type { Note } from '../core/types';
-import type { Family, IngestRequest, Layer, Place, Places, V2Card, V2Claim, V2Connection, V2Factor, V2MapLine, V2Person, V2Player, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2TagLine, V2Text, V2Track, WallOrder } from './types';
+import type { CuratedList, Family, IngestRequest, Layer, Place, Places, V2Card, V2Claim, V2Connection, V2Credit, V2Factor, V2Map, V2MapLine, V2Person, V2Player, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2TagLine, V2Text, V2Track, WallOrder } from './types';
 
 /** `v2/record/<id>` and `v2/record/<id>/<track>` as ONE route, so a track that opens keeps the page component. */
 export function recordMatcher(segs: UrlSegment[]): UrlMatchResult | null {
@@ -137,6 +137,115 @@ export function contrastWords(f: V2Factor): { words: string; who: string } | nul
   const p = (f.data.passages || []).find((x) => x.words);
   if (!p?.words) return null;
   return { words: p.words.replace(/\s+([,.;:])/g, '$1'), who: [p.author, p.year].filter(Boolean).join(', ') };
+}
+
+/* ---------------- the curated lists and the ground of a text (trane-a113) ---------------- */
+
+/** A record, and a track, show this many connections at most (the curator, trane-a108). */
+export const CAP: Record<CuratedList, number> = { alike: 5, apart: 2 };
+
+export interface RecordLists {
+  /** True: the curator made the lists, and each connection has a text. False: the engine's lists, cut at the caps. */
+  curated: boolean;
+  alike: V2Connection[];
+  apart: V2Connection[];
+  /** "More by the leader": the engine's connections to records of the same leader that the lists do not keep. */
+  same: V2Connection[];
+  /** "Also computed": every other connection of the engine that shows. */
+  also: V2Connection[];
+}
+
+/** The lists of the record page and of the sheet of the board. The curated lists come in the curator's order. A record
+ * that the curator has not reached shows the engine's lists, cut at five and two, with no text. */
+export function recordLists(list: V2Connection[]): RecordLists {
+  const kept = (l: CuratedList) => list.filter((c) => c.curated?.list === l).sort((a, b) => a.curated!.position - b.curated!.position);
+  const g = groups(list), curated = list.some((c) => !!c.curated);
+  const alike = curated ? kept('alike') : g.alike.slice(0, CAP.alike), apart = curated ? kept('apart') : g.apart.slice(0, CAP.apart);
+  const shown = new Set([...alike, ...apart]), same = g.same.filter((c) => !shown.has(c));
+  const also = [...new Set([...g.alike, ...g.apart])].filter((c) => !shown.has(c) && !same.includes(c)).sort((a, b) => b.strength - a.strength);
+  return { curated, alike, apart, same, also };
+}
+
+/** The connections of one track: five alike and two apart at most, as the bundle gives them (`curated` on each pair
+ * of tracks, made by code). A bundle from before trane-a108 marks none: the engine's lists then, cut at the caps. */
+export function trackLists(list: V2Connection[], track: string): { alike: V2Connection[]; apart: V2Connection[] } {
+  const mine = list.filter((c) => c.track === track);
+  if (!mine.some((c) => c.curated !== undefined)) { const g = trackGroups(list, track); return { alike: g.alike.slice(0, CAP.alike), apart: g.apart.slice(0, CAP.apart) }; }
+  const kept = (l: CuratedList) => mine.filter((c) => c.curated?.list === l).sort((a, b) => a.curated!.position - b.curated!.position);
+  return { alike: kept('alike'), apart: kept('apart') };
+}
+
+/** What a row of a list says first: the head of the story; with no story, the line that code made (`leadLine`). */
+export const rowLead = (c: V2Connection, apart: boolean): string => c.story?.head || leadLine(c, apart);
+
+/** One thing a text stands on, as the card shows it. `used`: a sentence of the text names its reference. */
+export interface GroundItem {
+  ref: string;
+  /** What it says, in one line. */
+  says: string;
+  /** The verbatim words of the source, when it is a text. */
+  words: string;
+  /** Who wrote them, and when. */
+  cite: string;
+  used: boolean;
+  /** The words behind a credit that a text makes. */
+  credits?: V2Credit[];
+  /** The two clips of a pair of tracks: `a` is the track of the record of the page. */
+  clips?: { a: { track: string; title: string; span: V2Span }; b: { track: string; title: string; span: V2Span } };
+}
+/** The ground of one text, in the parts of the card. `more`: the texts of critics that link the two records and that
+ * the story does not use (pre-brief q2: behind a count). */
+export interface StoryGround { critic: GroundItem[]; more: GroundItem[]; players: GroundItem[]; hear: GroundItem[]; facts: GroundItem[]; refs: Set<string> }
+
+const tidy = (s: string | undefined | null): string => String(s ?? '').replace(/\s+([,.;:])/g, '$1').replace(/^…\s*/, '').replace(/\s*…$/, '').trim();
+const by = (who: string | undefined, year: number | null | undefined): string => [who, year].filter(Boolean).join(', ');
+
+/** The ground of the text of a connection that the record `me` keeps. A critic's text, a claim of a book, a stored
+ * quote and a chapter stand under "What a critic says"; the shared players under "Who plays"; the named pairs of
+ * tracks and the audible measures under "What you can hear"; a date, a tune and the stored facts of a record under
+ * "The facts of the two records". `title` gives the title of a record. */
+export function groundOf(c: V2Connection, me: string, title: (record: string) => string): StoryGround {
+  const out: StoryGround = { critic: [], more: [], players: [], hear: [], facts: [], refs: new Set() };
+  const story = c.story;
+  if (!story) return out;
+  const used = new Set(story.sentences.flatMap((s) => s.grounds)), grounds = story.grounds ?? [];
+  const item = (ref: string, says: string, words = '', cite = ''): GroundItem => ({ ref, says: tidy(says), words: tidy(words), cite, used: used.has(ref) });
+  // What a critic says: the texts that the story uses, then the other texts that link the two records.
+  const seen = new Set<string>();
+  for (const g of grounds) {
+    if (g.part !== 'critic') continue;
+    const x = item(g.ref, g.says, g.words, by(g.who, g.year) + (g.kind === 'chapter' ? ' · one chapter treats both' : ''));
+    if (seen.has(`${x.cite}|${x.says}`)) continue;
+    seen.add(`${x.cite}|${x.says}`); if (x.words) seen.add(x.words);
+    (x.used ? out.critic : out.more).push(x);
+  }
+  for (const f of c.factors) for (const d of f.layer === 'critical' ? f.data.said ?? [] : []) {
+    const x = item(d.ref ?? `factor:${f.id}`, d.line ?? '', d.words, by(d.author, d.year));
+    if (!x.words || seen.has(x.words)) continue;
+    seen.add(x.words); out.more.push({ ...x, used: false });
+  }
+  // Who plays: the shared players of the engine, each with the words behind a credit from a text.
+  const placed = new Set<string>();
+  for (const f of c.factors) if (f.layer === 'social') { placed.add(`factor:${f.id}`); out.players.push({ ...item(`factor:${f.id}`, f.line), credits: f.data.credits }); }
+  // What you can hear: the pairs of tracks that the curator named, then the audible measures.
+  for (const t of story.tracks) {
+    const [a, b] = t.a.track.startsWith(`${me}/`) ? [t.a, t.b] : [t.b, t.a], ref = `factor:${t.factor}`;
+    placed.add(ref);
+    out.hear.push({ ...item(ref, t.line), clips: a.clip && b.clip ? { a: { track: a.track, title: a.title, span: a.clip }, b: { track: b.track, title: b.title, span: b.clip } } : undefined });
+  }
+  for (const f of c.factors) if (f.layer === 'sound' && f.data.audible) { placed.add(`factor:${f.id}`); out.hear.push(item(`factor:${f.id}`, f.line)); }
+  // What the story names beside those: a factor that the engine no longer lists, a date, a tune.
+  for (const g of grounds) {
+    if (g.part === 'critic' || g.kind === 'essay' || placed.has(g.ref)) continue;
+    placed.add(g.ref);
+    out[g.part === 'players' ? 'players' : g.part === 'hear' ? 'hear' : 'facts'].push(item(g.ref, g.says));
+  }
+  for (const ref of used) if (ref.startsWith('record:')) {
+    const essay = grounds.some((g) => g.ref === ref && g.kind === 'essay');
+    out.facts.push(item(ref, `The stored facts of *${title(ref.slice(7))}*: its players, its dates, its label and its tracks${essay ? ', and its essay' : ''}.`));
+  }
+  for (const k of ['critic', 'more', 'players', 'hear', 'facts'] as const) for (const x of out[k]) out.refs.add(x.ref);
+  return out;
 }
 
 /* ---------------- tags ---------------- */
@@ -272,51 +381,39 @@ export function detailWords(tags: number, alike: number, apart: number): string 
   return ['tempo', tags ? `${tags} ${tags === 1 ? 'tag' : 'tags'}` : '', alike ? `${alike} alike` : '', apart ? `${apart} apart` : ''].filter(Boolean).join(' · ');
 }
 
-/* ---------------- the map (trane-a98) ---------------- */
+/* ---------------- the lines of the board (trane-a98, trane-a113) ---------------- */
 
-export type MapLayer = 'all' | Layer;
-/** The pills over the map: every layer of the figure, with its word, after "All". */
-export const MAP_LAYERS: readonly [MapLayer, string][] = [['all', 'All'], ...LAYERS];
-/** The board draws the best connections of each record, this many, as the accepted mock-up does (trane-a109). */
+/** A line of the board. `memory`: every record that keeps the pair keeps it on the model's memory alone. */
+export interface BoardLine { a: string; b: string; alike: boolean; apart: boolean; memory: boolean }
+/** A bundle with no curated list draws the best connections of the engine for each record, this many. */
 export const MAP_BEST = 4;
-/** A layer counts on a connection from this score, as in the engine (`settings.LAYER_MIN`). */
-const LAYER_MIN = 0.1;
 
-/** A line of the map. `obvious`: two records of one leader that are only alike: true and obvious, one thin grey line.
- * The kinds follow the lists of the record page (`groups`): such a pair that is also apart is news, and is apart. */
-export interface MapLine { a: string; b: string; alike: boolean; apart: boolean; obvious: boolean; score: number }
-
-/** What a connection is on one layer, or on all of them. Null: the layer holds nothing for it. */
-export function lineOn(l: V2MapLine, layer: MapLayer): MapLine | null {
-  let alike = l.aligned, apart = l.oppositional, score = l.strength;
-  if (layer !== 'all') {
-    const v = l.layers[layer];
-    if (!v) return null;
-    alike = v[0] >= LAYER_MIN; apart = v[1] >= LAYER_MIN; score = Math.max(v[0], v[1]);
-    if (!alike && !apart) return null;
-  }
-  const obvious = l.same_leader && !apart;
-  return { a: l.a, b: l.b, alike: alike && !l.same_leader, apart, obvious, score };
-}
-
-/** The lines the map draws with no point chosen: for each record its `best` strongest connections, and one grey
- * line to another record of its leader. A line shows when either of its two records keeps it. */
-export function mapLines(lines: V2MapLine[], layer: MapLayer, best = MAP_BEST): MapLine[] {
-  const all = lines.map((l) => lineOn(l, layer)).filter((l): l is MapLine => !!l)
-    .sort((x, y) => y.score - x.score || x.a.localeCompare(y.a) || x.b.localeCompare(y.b));
+/** The engine's connections as lines, for a bundle from before trane-a108: for each record its `best` strongest ones.
+ * Two records of one leader that are only alike draw no line. */
+function engineLines(lines: V2MapLine[], best: number): BoardLine[] {
+  const all = lines.map((l) => ({ a: l.a, b: l.b, alike: l.aligned && !l.same_leader, apart: l.oppositional, memory: false, score: l.strength }))
+    .filter((l) => l.alike || l.apart).sort((x, y) => y.score - x.score || x.a.localeCompare(y.a) || x.b.localeCompare(y.b));
   const taken = new Map<string, number>();
-  const take = (id: string, obvious: boolean): boolean => {
-    const key = `${obvious ? 'o' : 'n'}:${id}`, n = taken.get(key) ?? 0;
-    if (n >= (obvious ? 1 : best)) return false;
-    taken.set(key, n + 1);
-    return true;
-  };
-  return all.filter((l) => { const a = take(l.a, l.obvious), b = take(l.b, l.obvious); return a || b; });
+  const take = (id: string): boolean => { const n = taken.get(id) ?? 0; if (n >= best) return false; taken.set(id, n + 1); return true; };
+  return all.filter((l) => { const a = take(l.a), b = take(l.b); return a || b; }).map(({ score, ...l }) => l);
 }
 
-/** Every connection of one record on a layer, the strongest first: a chosen point shows all of them. */
-export function linesOf(lines: V2MapLine[], id: string, layer: MapLayer): MapLine[] {
-  return lines.filter((l) => l.a === id || l.b === id).map((l) => lineOn(l, layer)).filter((l): l is MapLine => !!l).sort((x, y) => y.score - x.score);
+/** The lines the board draws (pre-brief q3 B, Marco 2026-12-23: "the board draws the curated lines only"): one per
+ * pair that a record keeps in a list. A pair that one record keeps as alike and the other as apart draws both. */
+export function boardLines(map: Pick<V2Map, 'lines' | 'curated'>, best = MAP_BEST): BoardLine[] {
+  if (!map.curated) return engineLines(map.lines, best);
+  return map.curated.map((c) => ({ a: c.a, b: c.b, alike: c.kept.a === 'alike' || c.kept.b === 'alike', apart: c.kept.a === 'apart' || c.kept.b === 'apart', memory: !!c.memory }))
+    .filter((l) => l.alike || l.apart);
+}
+
+/** The lines of the record in focus: its own lists, as the sheet shows them. A pair that only the other record keeps
+ * is no line of this record. */
+export function linesOfRecord(map: Pick<V2Map, 'lines' | 'curated'>, id: string): BoardLine[] {
+  if (!map.curated) return engineLines(map.lines.filter((l) => l.a === id || l.b === id), Infinity);
+  return map.curated.flatMap((c) => {
+    const mine = c.a === id ? c.kept.a : c.b === id ? c.kept.b : null;
+    return mine ? [{ a: c.a, b: c.b, alike: mine === 'alike', apart: mine === 'apart', memory: !!c.memory }] : [];
+  });
 }
 
 /* ---------------- the board (trane-a109) ---------------- */
@@ -413,15 +510,6 @@ export function hang(pa: Place, pb: Place, sign: 1 | -1, card: V2Card): { d: str
   if (t1 - t0 < 0.03) return null;
   const p0 = at(t0, t0), p1 = at(t0, t1), p2 = at(t1, t1), f = (p: Place): string => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
   return { d: `M${f(p0)}Q${f(p1)} ${f(p2)}`, ends: `M${f(p0)}h.01M${f(p2)}h.01`, mid: at((t0 + t1) / 2, (t0 + t1) / 2) };
-}
-
-/** The word on a line of the record in focus: the layer that joins the two records most, the date apart (it joins
- * nearly every pair). `apart`: that layer sets them apart more than it joins them. */
-export function whyOf(l: V2MapLine): { word: string; apart: boolean } | null {
-  const best = (Object.entries(l.layers) as [Layer, [number, number]][]).filter(([k]) => k !== 'historical')
-    .sort((x, y) => Math.max(...y[1]) - Math.max(...x[1]))[0];
-  if (!best) return null;
-  return { word: LAYERS.find((x) => x[0] === best[0])![1], apart: best[1][1] > best[1][0] };
 }
 
 /** The places between two arrangements, `e` from 0 to 1. A record with no old place starts at its new one. */

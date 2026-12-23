@@ -1,8 +1,8 @@
 // The sheet of the board (trane-a109; docs/ux-map.md, "The home screen"): the one place for the record in focus.
 // Marco: "The details of the record are ugli and open at random." It never opens anywhere else: at the right of a wide
 // window, from the bottom on a phone. It holds the cover, the title, "Play the featured track", "Open the record", and
-// the connections of the record as the bundle gives them: five alike and two apart at most, the strongest first, each
-// with the line it shows first (`leadLine`). The curated lists arrive with trane-a113.
+// the curated lists of the record (trane-a113): five alike and two apart at most, in the curator's order. A row leads
+// with the head of the story (`rowLead`); a connection that stands on memory alone wears a plate that says so.
 // A pointer on a connection lights its line on the board. A click shows the two records together; a second click on
 // the same row puts the other record in focus.
 // On a phone the sheet rises in two steps: first the head and the two actions, so the board stays in sight; a tap on
@@ -13,12 +13,9 @@ import { PlayerService } from '../core/player.service';
 import { CoverDirective } from '../shared/cover';
 import { InlinePipe } from '../shared/md';
 import { DuoDirective } from './duo';
-import { groups, leadLine, slugOf } from './pure';
+import { recordLists, rowLead, slugOf } from './pure';
 import { V2DataService } from './v2-data.service';
 import type { V2Connection, V2RecordLine } from './types';
-
-/** The sheet lists this many connections alike and apart: the caps of the curator (trane-a108). */
-const ALIKE = 5, APART = 2;
 
 @Component({
   selector: 'app-board-sheet',
@@ -38,26 +35,27 @@ const ALIKE = 5, APART = 2;
       @if (lists(); as l) {
         <button type="button" class="grip" [attr.aria-expanded]="full()" (click)="full.set(!full())"><span>Connections</span><em>{{ l.alike.length }} alike · {{ l.apart.length }} apart &nbsp;{{ full() ? '▾' : '▴' }}</em></button>
         <section>
-          <h3><span class="plate">Alike</span><em>{{ l.alike.length }} of {{ l.alikeAll }}</em></h3>
+          <h3><span class="plate">Alike</span><em>{{ l.alike.length }}</em></h3>
           @for (c of l.alike; track c.other) {
             <button type="button" class="con live" (pointerenter)="hot.emit(c.other)" (pointerleave)="hot.emit(null)" (click)="tap(c.other)">
               <span class="cov" appDuo><img [appCover]="c.other" [size]="62" alt="" loading="lazy"></span>
-              <span><b>{{ c.title }}</b><span class="a">{{ c.artist }} · <span class="num">{{ c.year }}</span></span><span class="p" [innerHTML]="c.line | inline"></span></span>
+              <span><span class="p" [innerHTML]="c.line | inline"></span><b>{{ c.title }}</b><span class="a">{{ c.artist }} · <span class="num">{{ c.year }}</span></span>@if (c.memory) {<span class="plate plain">Proposed from memory</span>}</span>
             </button>
           } @empty {<div class="cut">None yet.</div>}
-          @if (l.alikeAll > l.alike.length) {<a class="cut" [href]="'#/v2/record/' + r.id">{{ l.alikeAll - l.alike.length }} more on the page of the record →</a>}
         </section>
         <section>
-          <h3><span class="plate ink">Apart</span><em>{{ l.apart.length }} of {{ l.apartAll }}</em></h3>
+          <h3><span class="plate ink">Apart</span><em>{{ l.apart.length }}</em></h3>
           @for (c of l.apart; track c.other) {
             <button type="button" class="con live" (pointerenter)="hot.emit(c.other)" (pointerleave)="hot.emit(null)" (click)="tap(c.other)">
               <span class="cov" appDuo><img [appCover]="c.other" [size]="62" alt="" loading="lazy"></span>
-              <span><b>{{ c.title }}</b><span class="a">{{ c.artist }} · <span class="num">{{ c.year }}</span></span><span class="p" [innerHTML]="c.line | inline"></span></span>
+              <span><span class="p" [innerHTML]="c.line | inline"></span><b>{{ c.title }}</b><span class="a">{{ c.artist }} · <span class="num">{{ c.year }}</span></span>@if (c.memory) {<span class="plate plain">Proposed from memory</span>}</span>
             </button>
           } @empty {<div class="cut">None yet.</div>}
-          @if (l.apartAll > l.apart.length) {<a class="cut" [href]="'#/v2/record/' + r.id">{{ l.apartAll - l.apart.length }} more on the page of the record →</a>}
         </section>
-        @if (l.same) {<section><a class="cut" [href]="'#/v2/record/' + r.id">{{ l.same }} more by {{ r.artist }} →</a></section>}
+        @if (l.same || l.also) {<section>
+          @if (l.same) {<a class="cut" [href]="'#/v2/record/' + r.id">{{ l.same }} more by {{ r.artist }} →</a>}
+          @if (l.also) {<a class="cut" [href]="'#/v2/record/' + r.id">{{ l.also }} also computed, on the page of the record →</a>}
+        </section>}
       }
     }
   `,
@@ -82,7 +80,8 @@ const ALIKE = 5, APART = 2;
     .con .cov { width: 62px; height: 62px; }
     .con b { font: 600 16px/1.1 "Oswald", sans-serif; letter-spacing: .02em; text-transform: uppercase; display: block; }
     .con .a { font-size: 13.5px; color: var(--muted); display: block; }
-    .con .p { display: block; margin: 3px 0 0; font-size: 14.5px; line-height: 1.32; }
+    .con .p { display: block; margin: 3px 0 0; font-size: 15.5px; line-height: 1.3; }
+    .con .plate { margin-top: 5px; }
     @media (hover: hover) { .con:hover b { color: var(--cyan-deep); } }
     .con:focus-visible b { color: var(--cyan-deep); }
     .cut { display: block; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding: 8px 0 12px; text-decoration: none; }
@@ -134,16 +133,12 @@ export class BoardSheetComponent {
   readonly lists = computed(() => {
     const me = this.rec(), file = this.conns.hasValue() ? this.conns.value() : null;
     if (!me || !file || file.record !== me.id) return null;
-    const g = groups(file.records), by = this.byId();
+    const g = recordLists(file.records), by = this.byId();
     const row = (apart: boolean) => (c: V2Connection) => {
       const o = by.get(c.other);
-      return o ? [{ other: o.id, title: o.title, artist: o.artist, year: o.year, line: leadLine(c, apart) }] : [];
+      return o ? [{ other: o.id, title: o.title, artist: o.artist, year: o.year, line: rowLead(c, apart), memory: c.curated?.basis === 'memory' }] : [];
     };
-    return {
-      alike: g.alike.slice(0, ALIKE).flatMap(row(false)), alikeAll: g.alike.length,
-      apart: g.apart.slice(0, APART).flatMap(row(true)), apartAll: g.apart.length,
-      same: g.same.length,
-    };
+    return { alike: g.alike.flatMap(row(false)), apart: g.apart.flatMap(row(true)), same: g.same.length, also: g.also.length };
   });
 
   private readonly track = computed(() => { const f = this.rec()?.featured; return f ? slugOf(f) : null; });

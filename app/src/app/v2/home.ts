@@ -1,12 +1,13 @@
 // The home of the new version at `#/v2` (trane-a98, trane-a109; docs/ux-map.md, "The home screen"). Marco:
 // "Essentially, we have a map of records. We search for a record, the record gets found. We enter into it." And: "The
 // landing page with graph should always be full bleed depending on the screen."
-// The screen is the board, under a head that stays: the bar of the pages, the search box, the layers. Under the box
+// The screen is the board, under a head that stays: the bar of the pages and the search box. The board draws the
+// curated lists, so the head has no layer pills since trane-a113 (pre-brief q3 B). Under the box
 // stand the job lines of the user who may ingest. A switch in a corner picks the arrangement: Constellation, By year,
 // or List (the plain list of the records, with the ✓ of a record the user marked). A wide window opens on the
 // constellation; a phone opens on the list, and the board is one tap away (pre-brief q1 B).
-// The text of the box, the layer, the arrangement and the record in focus are in the URL (`?q=`, `?layer=`, `?view=`,
-// `?sel=`), so a step back from a record finds the screen as it was.
+// The text of the box, the arrangement and the record in focus are in the URL (`?q=`, `?view=`, `?sel=`), so a step
+// back from a record finds the screen as it was.
 // The data is the v2 bundle: `records.json`, `map.json`, `search.json`. After an ingest the bundle moves under the
 // app; the screen then loads its three files again, with no reload. A bundle with no places for the board (older than
 // trane-a109) shows the list only.
@@ -19,8 +20,7 @@ import { V2HeadComponent } from './head';
 import { IngestService } from './ingest.service';
 import { JobLineComponent } from './job-line';
 import { V2MapComponent } from './map';
-import { MAP_LAYERS, mapLines, searchRecords } from './pure';
-import type { MapLayer } from './pure';
+import { searchRecords } from './pure';
 import { V2RecordsComponent } from './records';
 import { V2SearchComponent } from './search';
 import { V2DataService } from './v2-data.service';
@@ -40,11 +40,6 @@ type View = 'board' | 'years' | 'list';
       @if (data(); as d) {
         <div class="row2">
           <app-v2-search [q]="text()" (qChange)="type($event)" [records]="d.records" [found]="found()" [board]="onBoard()" (go)="focus($event)" (show)="showHits()"/>
-          @if (onBoard()) {
-            <div class="pills" role="group" aria-label="The layers of the connections">
-              @for (l of layers(); track l.id) {<button type="button" class="pill" [attr.aria-pressed]="lay() === l.id" (click)="set({ layer: l.id === 'all' ? null : l.id })">{{ l.name }}<i>{{ l.n }}</i></button>}
-            </div>
-          }
         </div>
         @if (marks.library() && ingest.requests().length) {
           <div class="jobs">@for (r of ingest.requests(); track r.id) {<app-job-line [r]="r"/>}</div>
@@ -53,7 +48,7 @@ type View = 'board' | 'years' | 'list';
     </header>
     @if (data(); as d) {
       @if (onBoard() && d.map) {
-        <app-v2-map [map]="d.map" [records]="d.records" [layer]="lay()" [hits]="hits()" [years]="now() === 'years'" [phone]="phone()" [top]="inset().bottom"
+        <app-v2-map [map]="d.map" [records]="d.records" [hits]="hits()" [years]="now() === 'years'" [phone]="phone()" [top]="inset().bottom"
                     [sel]="sel() ?? null" (selChange)="set({ sel: $event })" (clear)="type('')"/>
       } @else {
         <main class="list" [style.padding-top.px]="inset().height + 18"><app-v2-records [list]="d.records" [hits]="hits()"/></main>
@@ -70,12 +65,11 @@ type View = 'board' | 'years' | 'list';
   `,
   styles: `
     :host { display: block; }
-    /* the head: solid, with the search and the layers */
+    /* the head: solid, with the search */
     .top { position: fixed; left: 0; right: 0; top: var(--bar-h, 0px); z-index: 40; background: var(--paper); border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
     app-v2-head { padding: 16px 28px 0; border-bottom: 0; }
     .row2 { display: flex; gap: 22px; align-items: center; margin: 14px 28px 0; }
     app-v2-search { flex: 1; max-width: 760px; min-width: 0; }
-    .pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .jobs { margin: 14px 28px 0; max-width: 760px; }
     .jobs app-job-line:last-child { margin-bottom: 0; }
     .list { padding: 0 28px 96px; }
@@ -88,9 +82,6 @@ type View = 'board' | 'years' | 'list';
       app-v2-head { padding: 10px 14px 0; }
       .row2 { display: block; margin: 10px 14px 0; }
       app-v2-search { max-width: none; }
-      .pills { flex-wrap: nowrap; overflow-x: auto; margin: 12px -14px 0; padding: 0 14px; scrollbar-width: none; }
-      .pills::-webkit-scrollbar { display: none; }
-      .pills .pill { flex: none; }
       .jobs { margin: 10px 14px 0; }
       .list { padding: 0 14px 84px; }
       .mode { right: 12px; left: 12px; bottom: 12px; gap: 6px; justify-content: flex-end; }
@@ -105,9 +96,8 @@ export class V2HomeComponent implements OnDestroy {
   private readonly router = inject(Router);
   readonly marks = inject(MarksService);
   readonly ingest = inject(IngestService);
-  /** `?q=`, `?layer=`, `?view=`, `?sel=`. */
+  /** `?q=`, `?view=`, `?sel=`. */
   readonly q = input<string>();
-  readonly layer = input<string>();
   readonly view = input<string>();
   readonly sel = input<string>();
 
@@ -134,9 +124,6 @@ export class V2HomeComponent implements OnDestroy {
 
   readonly found = computed(() => { const d = this.data(); return d ? searchRecords(this.text(), d.records, d.index) : []; });
   readonly hits = computed(() => (this.text().trim() ? new Set(this.found().map((f) => f.id)) : null));
-  readonly lay = computed<MapLayer>(() => (MAP_LAYERS.find((l) => l[0] === this.layer())?.[0] ?? 'all'));
-  /** The pills of the layers, each with the number of lines the board draws on it. */
-  readonly layers = computed(() => { const lines = this.data()?.map?.lines ?? []; return MAP_LAYERS.map(([id, name]) => ({ id, name, n: mapLines(lines, id).length })); });
 
   private readonly media = typeof matchMedia === 'function' ? matchMedia(PHONE) : null;
   readonly phone = signal(!!this.media?.matches);

@@ -3,7 +3,11 @@
 // album page. That's the most visually striking thing we have, it should not be buried."
 // Top to bottom: the head on the cyan plate (the large cover, the title as a poster line, the players as cards, the tags
 // of the whole record, "Listened" and "Listen blind"); the tracks in the order of the record, each with its strip and
-// its notes in sight, beside the essay; the connections to other records in three lists.
+// its notes in sight, beside the essay; the connections to other records. Since trane-a113 these are the curated
+// lists: five alike and two apart at most, each one a card with its text and its ground (`story.ts`), every card open
+// (pre-brief q1 A). "More by the leader" stays a list of its own, and the engine's other connections stand in one
+// closed list at the foot, "Also computed". A record with no curated list shows the engine's lists, cut at five and
+// two, as rows with no text.
 // On a narrow page the first paragraph of the essay stands above the tracks, with "Read on".
 // The data is the v2 bundle: `record/<id>.json`, `strips/<id>.json`, `connections/<id>.json` and `records.json`. The
 // strips load beside the page: a track keeps its place while they come.
@@ -26,7 +30,8 @@ import { DuoDirective } from './duo';
 import { FootComponent } from './foot';
 import { V2HeadComponent } from './head';
 import { PortraitDirective } from './portrait';
-import { STEMS, byDisc, essayOf, essayParts, groups, headPeople, headTags, initials, posterSize, rolesOf } from './pure';
+import { STEMS, byDisc, essayOf, essayParts, headPeople, headTags, initials, posterSize, recordLists, rolesOf } from './pure';
+import { StoryComponent } from './story';
 import { V2TrackComponent } from './track';
 import { V2DataService } from './v2-data.service';
 import type { V2Person, V2RecordLine } from './types';
@@ -37,7 +42,7 @@ const TERMS = 5;
 
 @Component({
   selector: 'app-v2-record',
-  imports: [ConnectionComponent, CoverDirective, DuoDirective, FootComponent, ListenedComponent, MdComponent, PanelComponent, PortraitDirective, V2HeadComponent, V2TrackComponent],
+  imports: [ConnectionComponent, CoverDirective, DuoDirective, FootComponent, ListenedComponent, MdComponent, PanelComponent, PortraitDirective, StoryComponent, V2HeadComponent, V2TrackComponent],
   template: `
     <div class="page">
       <app-v2-head/>
@@ -101,22 +106,40 @@ const TERMS = 5;
           </div>
 
           <section class="conns" aria-label="Connections to other records">
-            <div class="sec"><h2>Connections</h2></div>
-            @if (v.g.alike.length + v.g.apart.length + v.g.same.length === 0) {<p class="muted">No connection to another record yet.</p>}
-            <div class="lists">
+            <div class="sec"><h2>Connections</h2>@if (v.g.curated) {<span class="sub">five alike and two apart at most · each one a short text over its ground</span>}</div>
+            @if (v.g.alike.length + v.g.apart.length + v.g.same.length + v.g.also.length === 0) {<p class="muted">No connection to another record yet.</p>}
+            @if (v.g.curated) {
               @if (v.g.alike.length) {
-                <div><h3><span class="plate alike">Alike</span> <span class="count num">{{ v.g.alike.length }}</span></h3>
-                @for (c of v.g.alike; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records"/>}</div>
+                <h3><span class="plate">Alike</span> <span class="count num">{{ v.g.alike.length }}</span></h3>
+                @for (c of v.g.alike; track c.other) {<app-story [c]="c" [me]="v.r.record.id" [records]="v.records"/>}
               }
               @if (v.g.apart.length) {
-                <div><h3><span class="plate apart">Apart</span> <span class="count num">{{ v.g.apart.length }}</span></h3>
-                @for (c of v.g.apart; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records" [apart]="true"/>}</div>
+                <h3><span class="plate ink">Apart</span> <span class="count num">{{ v.g.apart.length }}</span></h3>
+                @for (c of v.g.apart; track c.other) {<app-story [c]="c" [me]="v.r.record.id" [records]="v.records"/>}
               }
-              @if (v.g.same.length) {
-                <div><h3><span class="plate plain">More by {{ v.r.record.artist }}</span> <span class="count num">{{ v.g.same.length }}</span></h3>
-                @for (c of v.g.same; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records"/>}</div>
-              }
-            </div>
+            } @else {
+              <div class="lists">
+                @if (v.g.alike.length) {
+                  <div><h3><span class="plate alike">Alike</span> <span class="count num">{{ v.g.alike.length }}</span></h3>
+                  @for (c of v.g.alike; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records"/>}</div>
+                }
+                @if (v.g.apart.length) {
+                  <div><h3><span class="plate apart">Apart</span> <span class="count num">{{ v.g.apart.length }}</span></h3>
+                  @for (c of v.g.apart; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records" [apart]="true"/>}</div>
+                }
+              </div>
+            }
+            @if (v.g.same.length) {
+              <div class="rest"><h3><span class="plate plain">More by {{ v.r.record.artist }}</span> <span class="count num">{{ v.g.same.length }}</span></h3>
+              @for (c of v.g.same; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records"/>}</div>
+            }
+            @if (v.g.also.length) {
+              <div class="rest also">
+                <button type="button" class="alsobtn" [attr.aria-expanded]="also()" (click)="also.set(!also())">Also computed {{ also() ? '▾' : '▸' }} <span class="count num">{{ v.g.also.length }}</span>
+                  <span class="what">the other connections of the engine, with their measures</span></button>
+                @if (also()) {@for (c of v.g.also; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records" [apart]="!c.shows.aligned"/>}}
+              </div>
+            }
           </section>
         </div>
       } @else if (load.error()) {
@@ -171,7 +194,11 @@ const TERMS = 5;
     .disc { font-size: 13px; color: var(--muted); margin: 22px 0 0; }
     .conns { margin-top: 54px; }
     .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 10px 56px; align-items: start; }
-    .lists > div { min-width: 0; } .lists h3 { margin: 18px 0 4px; font-size: 14px; } .count { color: var(--muted); font-weight: 400; margin-left: 6px; }
+    .lists > div { min-width: 0; } .conns h3 { margin: 22px 0 4px; font-size: 14px; } .count { color: var(--muted); font-weight: 400; margin-left: 6px; }
+    .sec .sub { color: var(--muted); font-size: 16px; }
+    .rest { margin-top: 26px; max-width: 900px; } .rest h3 { margin-top: 0; }
+    .alsobtn { border: 0; background: none; padding: 8px 0; min-height: 40px; cursor: pointer; text-align: left; color: var(--accent); font: 500 14px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .alsobtn .what { color: var(--muted); margin-left: 10px; font-size: 12px; }
     .loading { padding: 80px 16px; text-align: center; color: var(--muted); }
 
     @container record (max-width: 1099px) {
@@ -215,7 +242,7 @@ export class V2RecordComponent {
     params: () => this.record(),
     loader: async ({ params: id }) => {
       const [r, c, list] = await Promise.all([this.v2.record(id), this.v2.connections(id), this.v2.records()]);
-      return { r, c, discs: byDisc(r.tracks), g: groups(c.records), records: new Map<string, V2RecordLine>(list.map((x) => [x.id, x])) };
+      return { r, c, discs: byDisc(r.tracks), g: recordLists(c.records), records: new Map<string, V2RecordLine>(list.map((x) => [x.id, x])) };
     },
   });
   readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
@@ -228,6 +255,8 @@ export class V2RecordComponent {
   readonly essay = computed(() => { const v = this.v(), of = v ? essayOf(v.r) : null; return of ? { of, ...essayParts(of.body) } : null; });
   /** On a narrow page: the whole essay shows. */
   readonly readOn = signal(false);
+  /** "Also computed" is open. */
+  readonly also = signal(false);
   readonly size = computed(() => posterSize(this.v()?.r.record.title ?? ''));
   readonly meta = computed(() => {
     const r = this.v()?.r, n = r?.tracks.length ?? 0;
@@ -257,7 +286,7 @@ export class V2RecordComponent {
       untracked(() => {
         if (!v || this.entered === v.r.record.id) return;
         this.entered = v.r.record.id;
-        this.more.set(false); this.moreTags.set(false); this.readOn.set(false);
+        this.more.set(false); this.moreTags.set(false); this.readOn.set(false); this.also.set(false);
         if (!this.track()) window.scrollTo({ top: 0, behavior: 'instant' });
       });
     });

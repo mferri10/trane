@@ -6,13 +6,14 @@
 //   three arrangements: the constellation on a wide window (near means connected, and no axis means anything), the
 //   same turned on a phone (its long side down), and By year (one column per year, under a ruler).
 // - The ground is paper with a dot grid that moves and zooms with the camera.
-// - A line is one of the best connections of a record (`mapLines`). It hangs as a curve from the edge of one card to
-//   the edge of the other, with a dot at each end. Alike is solid cyan; apart is dotted ink; a connection that is
-//   both draws both. Two records of one leader that are only alike get one thin grey line.
-// - The overlay is a state. A record in focus shows every connection it has; it and its neighbours stay in full
-//   colour and every other cover goes under the cyan overlay. Each of its lines carries the word of the layer that
-//   joins the two records most (`whyOf`). The same holds for the records a search did not find.
-//   Nothing on the board is half transparent.
+// - A line is a pair that a record keeps in its curated lists (`boardLines`; trane-a113, pre-brief q3 B: "the board
+//   draws the curated lines only"). It hangs as a curve from the edge of one card to the edge of the other, with a dot
+//   at each end. Alike is solid cyan; apart is dotted ink; a pair that one record keeps as alike and the other as
+//   apart draws both. A pair that stands on the model's memory alone is a hollow line: the mark of memory is in sight
+//   on the board too.
+// - The overlay is a state. A record in focus shows its own lists (`linesOfRecord`), as its sheet does; it and its
+//   neighbours stay in full colour and every other cover goes under the cyan overlay. The same holds for the records
+//   a search did not find. Nothing on the board is half transparent.
 // - The camera: a drag moves it, the wheel or two fingers zoom, the arrow keys travel to the nearest record in that
 //   direction, `Esc` goes back. A click on a record flies to it and its neighbours and opens the sheet. A small map in
 //   a corner shows every record and the window; a press or a drag on it moves the camera.
@@ -24,11 +25,13 @@ import { Component, ElementRef, NgZone, OnDestroy, afterNextRender, computed, ef
 import { CoverDirective } from '../shared/cover';
 import { BoardSheetComponent } from './board-sheet';
 import { DuoDirective } from './duo';
-import { ZOOM_MAX, ZOOM_MIN, aim, between, boxOf, flyStep, hang, linesOf, mapLines, midOf, restCam, travel, whyOf, zoomAt } from './pure';
-import type { BoardView, Cam, MapLayer, MapLine } from './pure';
+import { ZOOM_MAX, ZOOM_MIN, aim, between, boxOf, boardLines, flyStep, hang, linesOfRecord, midOf, restCam, travel, zoomAt } from './pure';
+import type { BoardLine, BoardView, Cam } from './pure';
 import type { Arrangement, Places, V2Card, V2Map, V2RecordLine } from './types';
 
-interface Seg { key: string; kind: 'alike' | 'apart' | 'obvious'; d: string; ends: string; w: string; off: boolean }
+interface Seg { key: string; kind: 'alike' | 'apart'; d: string; ends: string; w: string; off: boolean; mem: boolean }
+/** The width of a line in px of the screen; a line from memory alone is wider, so its hollow middle shows. */
+const LINE = 2.2, HOLLOW = 5;
 
 const CARD: V2Card = { w: 160, h: 224 };
 /** The width of the sheet on a wide window, and the height of the ruler of By year. */
@@ -49,6 +52,7 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
         <svg class="links" aria-hidden="true">
           @for (s of g().segs; track s.key) {
             <path [attr.class]="'ln ' + s.kind + (s.off ? ' off' : '')" [attr.d]="s.d" [style.--w]="s.w"/>
+            @if (s.mem) {<path [attr.class]="'ln in ' + s.kind" [attr.d]="s.d" [style.--w]="s.w"/>}
             <path [attr.class]="'end ' + s.kind + (s.off ? ' off' : '')" [attr.d]="s.ends" [style.--w]="s.w"/>
           }
         </svg>
@@ -60,7 +64,6 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
             <span class="lbl"><b>{{ p.title }}</b><span class="by"><i>{{ p.artist }}</i><u>{{ p.year }}</u></span></span>
           </a>
         }
-        @for (w of g().whys; track w.key) {<span class="why" [class.apart]="w.apart" [style.left.px]="w.x" [style.top.px]="w.y">{{ w.word }}</span>}
       </div>
     </nav>
     <div class="ruler" #ruler [hidden]="!years()" aria-hidden="true">
@@ -76,6 +79,7 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
     <p class="foot" aria-label="How to read and move the board">
       <span><svg width="34" height="10" aria-hidden="true"><path d="M2 3 Q17 12 32 3" class="k-alike"/></svg>Alike</span>
       <span><svg width="34" height="10" aria-hidden="true"><path d="M2 3 Q17 12 32 3" class="k-apart"/></svg>Apart</span>
+      <span title="No stored source joins the two records: the model proposed the connection from its memory."><svg width="34" height="10" aria-hidden="true"><path d="M2 3 Q17 12 32 3" class="k-mem"/><path d="M2 3 Q17 12 32 3" class="k-mem in"/></svg>From memory alone</span>
       <span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> travel</span><span><kbd>Esc</kbd> back</span><span>Drag to move · wheel to zoom</span>
     </p>
   `,
@@ -91,9 +95,11 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
     /* a line: a hanging curve from card edge to card edge, with a dot at each end */
     .ln { fill: none; stroke-linecap: round; stroke-width: calc(var(--w) * 1px / var(--k)); transition: stroke .25s; }
     .end { fill: none; stroke-linecap: round; stroke-width: calc((var(--w) * 1px + 5px) / var(--k)); transition: stroke .25s; }
-    .alike { stroke: var(--cyan-deep); } .apart { stroke: var(--ink); } .obvious { stroke: var(--faint); }
+    .alike { stroke: var(--cyan-deep); } .apart { stroke: var(--ink); }
     .ln.apart { stroke-dasharray: calc(1px / var(--k)) calc(8px / var(--k)); }
     .off { stroke: var(--off); }
+    /* a line from memory alone is hollow: the same curve again in the colour of the ground, thinner */
+    .ln.in { stroke: var(--paper); stroke-width: calc((var(--w) * 1px - 2.6px) / var(--k)); }
 
     /* a record: one opaque card, the cover and its plate */
     .pt { position: absolute; display: block; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); background: var(--face); text-decoration: none;
@@ -112,11 +118,6 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
     .pt.kin { z-index: 3; }
     .pt.sel { transform: scale(1.14); z-index: 5; box-shadow: 0 0 0 calc(3.5px / var(--k)) var(--ink), calc(10px / var(--k)) calc(10px / var(--k)) 0 0 var(--cyan); }
     .pt.far .lbl { background: var(--card); } .pt.far .lbl b { color: var(--muted); }
-    .why { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; z-index: 4; font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .12em;
-           font-size: calc(10.5px / var(--k)); padding: calc(2px / var(--k)) calc(7px / var(--k)); background: var(--cyan); color: var(--on-cyan); }
-    .why.apart { background: var(--ink); color: var(--paper); }
-    /* From far away the words would cover the cards: they show from the zoom where a card shows its artist. */
-    .world.farview .why { display: none; }
 
     /* by year: a line at each decade, and a ruler under the head. The ruler moves with the camera. */
     .yr { position: absolute; top: -6000px; height: 12000px; border-left: calc(1.5px / var(--k)) solid var(--faint); display: none; pointer-events: none; }
@@ -139,8 +140,11 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
     .foot svg { vertical-align: middle; margin-right: 7px; }
     .foot path { fill: none; stroke-linecap: round; }
     .k-alike { stroke: var(--cyan-deep); stroke-width: 3; } .k-apart { stroke: var(--ink); stroke-width: 2.6; stroke-dasharray: 1 6; }
+    .k-mem { stroke: var(--cyan-deep); stroke-width: 5; } .k-mem.in { stroke: var(--paper); stroke-width: 2.2; }
     .foot kbd { font: inherit; border: 1.5px solid var(--faint); padding: 1px 5px; color: var(--ink); }
-    @media (max-width: 1100px) { .foot span:nth-child(n + 3) { display: none; } }
+    @media (max-width: 1100px) { .foot span:nth-child(n + 4) { display: none; } }
+    /* beside the open sheet the keys give way to the three lines */
+    @media (max-width: 1900px) { :host(.sheet-up) .foot span:nth-child(n + 4) { display: none; } }
     @media (max-width: 720px) {
       .foot { display: none; }
       .mini { right: 12px; bottom: calc(58px + var(--sheet-b, 0px)); transition: bottom .4s cubic-bezier(.22, .8, .24, 1); }
@@ -153,7 +157,6 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
 export class V2MapComponent implements OnDestroy {
   readonly map = input.required<V2Map>();
   readonly records = input.required<V2RecordLine[]>();
-  readonly layer = input<MapLayer>('all');
   /** The records the search found: they stay in full colour, the others wear the overlay. Null: no search. */
   readonly hits = input<Set<string> | null>(null);
   /** The arrangement By year, in place of the constellation. */
@@ -195,32 +198,32 @@ export class V2MapComponent implements OnDestroy {
   /** The places on the way from one arrangement to the next. Null: every card stands at its place. */
   private readonly moving = signal<Places | null>(null);
   private readonly pos = computed(() => this.moving() ?? this.target());
-  private readonly lines = computed(() => { const at = this.target(); return this.map().lines.filter((l) => at[l.a] && at[l.b]); });
+  /** The lines of the board, and of one record, between cards that stand. */
+  private readonly lines = computed(() => { const at = this.target(); return boardLines(this.map()).filter((l) => at[l.a] && at[l.b]); });
+  private linesOf(id: string): BoardLine[] { const at = this.target(); return linesOfRecord(this.map(), id).filter((l) => at[l.a] && at[l.b]); }
 
   readonly selId = computed(() => { const id = this.sel(); return id && this.target()[id] ? id : null; });
   readonly selRec = computed(() => (this.selId() ? this.byId().get(this.selId()!) ?? null : null));
 
   /** Everything the template draws: the lines, the cards and the words on the lines of the record in focus. */
   readonly g = computed(() => {
-    const at = this.pos(), card = this.card(), layer = this.layer(), hits = this.hits(), sel = this.selId(), hot = sel ? this.hot() : null, all = this.lines();
-    const mine = sel ? linesOf(all, sel, layer) : [];
+    const at = this.pos(), card = this.card(), hits = this.hits(), sel = this.selId(), hot = sel ? this.hot() : null;
+    const mine = sel ? this.linesOf(sel) : [];
     const kin = new Set(mine.map((l) => (l.a === sel ? l.b : l.a)));
-    const raw = new Map(all.map((l) => [`${l.a}|${l.b}`, l]));
-    const segs: Seg[] = [], whys: { key: string; x: number; y: number; word: string; apart: boolean }[] = [];
-    const draw = (l: MapLine, lit: boolean, off: boolean): void => {
-      const kinds: Seg['kind'][] = l.obvious ? ['obvious'] : [...(l.alike ? ['alike' as const] : []), ...(l.apart ? ['apart' as const] : [])];
-      const w = ((l.obvious ? 1.2 : 1.6 + Math.min(3, l.score) * 0.9) * (lit ? 1.7 : 1)).toFixed(2);
+    const own = new Set(mine.map((l) => `${l.a}|${l.b}`));
+    const segs: Seg[] = [];
+    const draw = (l: BoardLine, lit: boolean, off: boolean): void => {
+      const kinds: Seg['kind'][] = [...(l.alike ? ['alike' as const] : []), ...(l.apart ? ['apart' as const] : [])];
+      const w = ((l.memory ? HOLLOW : LINE) * (lit ? 1.5 : 1)).toFixed(2);
       kinds.forEach((kind, i) => {
         const h = hang(at[l.a], at[l.b], i ? -1 : 1, card);
-        if (!h) return;
-        segs.push({ key: `${l.a}|${l.b}|${kind}`, kind, d: h.d, ends: h.ends, w, off });
-        const why = lit && !i && !l.obvious ? whyOf(raw.get(`${l.a}|${l.b}`)!) : null;
-        if (why) whys.push({ key: `${l.a}|${l.b}`, x: h.mid[0], y: h.mid[1], ...why });
+        if (h) segs.push({ key: `${l.a}|${l.b}|${kind}`, kind, d: h.d, ends: h.ends, w, off, mem: l.memory });
       });
     };
-    // The lines of the record in focus come last: they lie over the others.
-    for (const l of mapLines(all, layer)) {
-      if (sel && (l.a === sel || l.b === sel)) continue;
+    // The lines of the record in focus come last: they lie over the others. A pair that only the other record keeps
+    // stays a line of the rest.
+    for (const l of this.lines()) {
+      if (own.has(`${l.a}|${l.b}`)) continue;
       draw(l, false, !!sel || (!!hits && !(hits.has(l.a) && hits.has(l.b))));
     }
     for (const l of mine) draw(l, true, !!hot && l.a !== hot && l.b !== hot);
@@ -231,7 +234,7 @@ export class V2MapComponent implements OnDestroy {
       return [{ id, x: p[0], y: p[1], title: rec.title, artist: rec.artist, year: rec.year, sel: me, kin: !!sel && kin.has(id), lit,
         label: `${rec.title}, ${rec.artist}${rec.year ? `, ${rec.year}` : ''}` }];
     });
-    return { segs, cards, whys, kin };
+    return { segs, cards, kin };
   });
 
   /** The columns of By year, for the ruler, and the lines of the decades. */
@@ -376,7 +379,7 @@ export class V2MapComponent implements OnDestroy {
 
   /** Fly to a record and its neighbours. On a phone the neighbours may not fit: the record then stands in the middle. */
   private focus(id: string, anim: boolean, at: Places = this.target(), ms = FLY_MS): void {
-    const kin = linesOf(this.lines(), id, this.layer()).map((l) => (l.a === id ? l.b : l.a));
+    const kin = this.linesOf(id).map((l) => (l.a === id ? l.b : l.a));
     this.go(aim([id, ...kin], at, this.card(), this.view(), this.phone() ? 0.4 : 0, id), anim, ms);
   }
 

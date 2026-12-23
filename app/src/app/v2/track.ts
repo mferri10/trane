@@ -3,7 +3,8 @@
 // number and its time. The same number stands on the strip. A note and its number light each other, and a click on
 // either plays from that time. A click on the strip plays from there.
 // "Detail" opens the rest: the full strip with the tempo curve (`shared/strip.ts`), the tags that stand on the track,
-// and its connections to tracks of other records. The analysis and the evidence load only then.
+// and its connections to tracks of other records: five alike and two apart at most, as the bundle gives them
+// (trane-a113), each with its A and B clips and no text. The analysis and the evidence load only then.
 // Listen blind shows one grey shape and hides the notes, their numbers, the text of the featured track and "Detail".
 
 import { Component, computed, inject, input, output, resource, signal } from '@angular/core';
@@ -16,7 +17,7 @@ import { FmtPipe, MdComponent } from '../shared/md';
 import { ListeningStripComponent, type Seek } from '../shared/strip';
 import { ConnectionComponent } from './connection';
 import { FootComponent } from './foot';
-import { detailWords, featuredText, noteMarks, notesOf, trackGroups, trackTags } from './pure';
+import { detailWords, featuredText, noteMarks, notesOf, trackLists, trackTags } from './pure';
 import { V2StripComponent } from './strip';
 import type { V2Connection, V2Record, V2RecordLine, V2Strip, V2Text, V2Track } from './types';
 
@@ -157,7 +158,7 @@ export class V2TrackComponent {
   readonly times = computed(() => this.notes().filter((n) => n.t != null).map((n) => n.t!));
   readonly marks = computed(() => noteMarks(this.notes()));
   readonly tags = computed(() => trackTags(this.r(), this.t()));
-  readonly g = computed(() => trackGroups(this.conns(), this.t().id));
+  readonly g = computed(() => trackLists(this.conns(), this.t().id));
   readonly words = computed(() => detailWords(this.tags().length, this.g().alike.length, this.g().apart.length));
 
   private readonly mine = computed(() => this.player.isLoaded(this.rec(), this.t().slug));

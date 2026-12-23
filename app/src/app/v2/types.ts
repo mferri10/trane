@@ -135,7 +135,31 @@ export interface V2Factor {
   /** The clip of the pair's first item and of its second, by id order: `clipsOf` turns them to "mine" and "theirs". */
   clip_a: V2Span | null;
   clip_b: V2Span | null;
-  data: { audible?: boolean; passages?: V2Passage[] } & Record<string, unknown>;
+  data: { audible?: boolean; passages?: V2Passage[]; said?: V2Linking[]; credits?: V2Credit[] } & Record<string, unknown>;
+}
+
+/** A critic's text that links two records, as the engine read it (trane-a105): one line, and the verbatim words. */
+export interface V2Linking { author?: string; year?: number | null; line?: string; words?: string; ref?: string; relation?: string }
+/** The words of a text that a credit stands on (trane-a113): the discography does not hold that credit. */
+export interface V2Credit { words: string; who: string; year: number | null }
+
+/* ---------------- the curated lists (trane-a108, trane-a113) ---------------- */
+
+export type CuratedList = 'alike' | 'apart';
+/** Where a record keeps a connection. `basis` `memory`: no point of its story stands on the store. */
+export interface V2Curated { list: CuratedList; position: number; basis?: 'grounded' | 'memory'; pinned?: boolean }
+/** One sentence of a text. `grounds`: the references it stands on. `memory`: it stands on the model's memory. */
+export interface V2Sentence { text: string; memory: boolean; grounds: string[] }
+/** What one reference held on the day of the reading, and the part of the card that shows it. */
+export type GroundPart = 'critic' | 'players' | 'hear' | 'facts';
+export interface V2Ground { ref: string; kind: string; part: GroundPart; says: string; words: string; who: string; year: number | null }
+export interface V2StorySide { track: string; title: string; clip: V2Span | null }
+/** A pair of tracks under a text. `a` is a track of the first record of the pair in string order. */
+export interface V2StoryPair { a: V2StorySide; b: V2StorySide; factor: number; line: string; list: CuratedList | null }
+/** The text of a pair of records. `grounds`: absent in a bundle from before trane-a113. */
+export interface V2Story {
+  head: string; body: string; sentences: V2Sentence[]; grounds?: V2Ground[]; tracks: V2StoryPair[];
+  sources: (V2Foot | string)[] | null; written_by?: string;
 }
 
 export interface V2Connection {
@@ -154,6 +178,11 @@ export interface V2Connection {
   layers: Partial<Record<Layer, { aligned: number; oppositional: number; own: boolean }>>;
   lines: Partial<Record<Layer, string>>;
   factors: V2Factor[];
+  /** The list this record, or this track, keeps the connection in; null: in none. Absent: a bundle from before
+   * trane-a108. */
+  curated?: V2Curated | null;
+  /** The text of the pair, when this record keeps it. A pair of tracks has none. */
+  story?: V2Story | null;
 }
 
 export interface V2Connections { record: string; records: V2Connection[]; tracks: V2Connection[] }
@@ -208,7 +237,11 @@ export interface V2MapLine {
   /** layer → [aligned score, oppositional score]. */
   layers: Partial<Record<Layer, [number, number]>>;
 }
-export interface V2Map { card?: V2Card; places?: Record<Arrangement, Places>; years?: V2YearColumn[]; lines: V2MapLine[] }
+/** A pair that a record keeps (trane-a108). `kept`: the list in which each of the two keeps it. `memory`: every record
+ * that keeps it keeps it on memory alone (trane-a113). `engine`: the engine holds a connection of the pair. */
+export interface V2MapCurated { a: string; b: string; kept: { a: CuratedList | null; b: CuratedList | null }; memory?: boolean; engine: boolean }
+/** `curated`: absent in a bundle from before trane-a108; the board then draws the engine's lines. */
+export interface V2Map { card?: V2Card; places?: Record<Arrangement, Places>; years?: V2YearColumn[]; lines: V2MapLine[]; curated?: V2MapCurated[] }
 
 /** `search.json`: what the search box reads beside `records.json`. */
 export interface V2SearchRecord {

@@ -1,5 +1,5 @@
-import { READ, ZOOM_MAX, aim, between, boxOf, claimHeads, clipsOf, clock, contrastWords, detailWords, essayParts, figRows, flyStep, fold, glossaryOf, greyPath, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, lineOn, linesOf, mapLines, markRows, midOf, noteMarks, notesOf, posterSize, recordMatcher, restCam, searchRecords, trackGroups, trackTags, travel, wallOf, whyOf, yearsOf, zoomAt } from './pure';
-import type { IngestRequest, V2Claim, V2Connection, V2Factor, V2MapLine, V2Player, V2Record, V2RecordLine, V2Search, V2TagLine } from './types';
+import { READ, ZOOM_MAX, aim, between, boardLines, boxOf, claimHeads, clipsOf, clock, contrastWords, detailWords, essayParts, figRows, flyStep, fold, glossaryOf, greyPath, groundOf, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, linesOfRecord, markRows, midOf, noteMarks, notesOf, posterSize, recordLists, recordMatcher, restCam, rowLead, searchRecords, trackGroups, trackLists, trackTags, travel, wallOf, yearsOf, zoomAt } from './pure';
+import type { IngestRequest, V2Claim, V2Connection, V2Factor, V2Ground, V2MapCurated, V2MapLine, V2Player, V2Record, V2RecordLine, V2Search, V2Story, V2TagLine } from './types';
 
 const factor = (over: Partial<V2Factor>): V2Factor => ({ id: 1, layer: 'sound', kind: 'measure:tempo', direction: 'aligned', strength: 0.5, line: 'a line', evidence: ['feature:1'], clip_a: null, clip_b: null, data: {}, ...over });
 const conn = (over: Partial<V2Connection>): V2Connection => ({ other: 'b', strength: 1, direction: 'aligned', aligned: 1, oppositional: 0, shows: { aligned: true, oppositional: false }, same_leader: false, layers: {}, lines: {}, factors: [], ...over });
@@ -98,6 +98,93 @@ describe('the lists', () => {
   });
 });
 
+describe('the curated lists', () => {
+  const story = (over: Partial<V2Story> = {}): V2Story => ({ head: 'A head', body: '', sentences: [], tracks: [], sources: [], ...over });
+  const kept = (other: string, list: 'alike' | 'apart', position: number, over: Partial<V2Connection> = {}) => conn({ other, curated: { list, position, basis: 'grounded' }, story: story(), ...over });
+  it('come in the order of the curator, with the rest of the engine behind them', () => {
+    const list = [
+      conn({ other: 'engine', aligned: 3, strength: 3, curated: null }),
+      kept('second', 'alike', 2, { aligned: 9 }), kept('first', 'alike', 1, { aligned: 0.1 }),
+      kept('book', 'apart', 1, { strength: 0, aligned: 0, shows: { aligned: false, oppositional: false } }),
+      kept('leader', 'alike', 3, { same_leader: true }),
+      conn({ other: 'more', same_leader: true, curated: null }),
+      conn({ other: 'both', strength: 5, shows: { aligned: true, oppositional: true }, curated: null }),
+    ];
+    const g = recordLists(list);
+    expect(g.curated).toBe(true);
+    expect(g.alike.map((c) => c.other)).toEqual(['first', 'second', 'leader']);     // a kept record of the leader stays in its list
+    expect(g.apart.map((c) => c.other)).toEqual(['book']);                          // a pair that only a book joins
+    expect(g.same.map((c) => c.other)).toEqual(['more']);
+    expect(g.also.map((c) => c.other)).toEqual(['both', 'engine']);                 // once each, the strongest first
+  });
+  it('are the lists of the engine, cut at five and two, for a record with no curated list', () => {
+    const many = Array.from({ length: 8 }, (_, i) => conn({ other: `r${i}`, aligned: 9 - i, strength: 9 - i, oppositional: i < 3 ? 5 - i : 0, shows: { aligned: true, oppositional: i < 3 } }));
+    const g = recordLists(many);
+    expect(g.curated).toBe(false);
+    expect(g.alike.map((c) => c.other)).toEqual(['r0', 'r1', 'r2', 'r3', 'r4']);
+    expect(g.apart.map((c) => c.other)).toEqual(['r0', 'r1']);
+    expect(g.also.map((c) => c.other)).toEqual(['r5', 'r6', 'r7']);                 // r2 is apart too, but it shows as alike
+  });
+  it('show a track what the bundle keeps for it, and the cut lists of the engine in an older bundle', () => {
+    const t = (other: string, curated: V2Connection['curated'], al = 2) => conn({ track: 'r/t', other, aligned: al, curated });
+    const g = trackLists([t('x/1', { list: 'alike', position: 2 }), t('x/2', null, 9), t('x/3', { list: 'alike', position: 1 }), t('x/4', { list: 'apart', position: 1 })], 'r/t');
+    expect(g.alike.map((c) => c.other)).toEqual(['x/3', 'x/1']);
+    expect(g.apart.map((c) => c.other)).toEqual(['x/4']);
+    const old = trackLists(Array.from({ length: 7 }, (_, i) => conn({ track: 'r/t', other: `x/${i}`, aligned: 9 - i })), 'r/t');
+    expect(old.alike.length).toBe(5);
+  });
+  it('lead a row with the head of the story, and with the line of code when there is none', () => {
+    const lines = { layers: { social: { aligned: 0.9, oppositional: 0, own: true } }, lines: { social: 'X plays on both' } };
+    expect(rowLead(kept('a', 'alike', 1, lines), false)).toBe('A head');
+    expect(rowLead(conn(lines), false)).toBe('X plays on both');
+  });
+});
+
+describe('the ground of a text', () => {
+  const ground = (over: Partial<V2Ground>): V2Ground => ({ ref: 'claim:1', kind: 'claim', part: 'critic', says: 'A says B', words: 'the words', who: 'Ann Author', year: 1970, ...over });
+  const sentence = (grounds: string[], memory = false) => ({ text: 't', memory, grounds });
+  const c = conn({
+    other: 'b', curated: { list: 'alike', position: 1 },
+    factors: [
+      factor({ id: 5, layer: 'social', line: 'X leads *A* and plays on *B*', data: { credits: [{ words: 'X on tenor', who: 'The Label', year: 2023 }] } }),
+      factor({ id: 6, layer: 'sound', line: 'both have sparse drums', data: { audible: true } }),
+      factor({ id: 7, layer: 'sound', kind: 'embed:mix', line: 'sound alike to the network', data: { audible: false } }),
+      factor({ id: 8, layer: 'critical', line: 'crit', data: { said: [{ author: 'Carl Critic', year: 1960, line: 'B follows A.', words: 'B follows where A ended', ref: 'source:crit' }, { author: 'Old Hand', line: 'Seen.', words: 'the words' }] } }),
+    ],
+    story: {
+      head: 'h', body: '', sources: [],
+      sentences: [sentence(['claim:1', 'record:a']), sentence(['factor:9', 'factor:5']), sentence([], true)],
+      grounds: [ground({}), ground({}), ground({ ref: 'quote:q', kind: 'quote', says: 'Unused .', words: '… kept , tidy …', who: 'Q', year: null }),
+        ground({ ref: 'source:ch', kind: 'chapter', says: 'One chapter', words: 'w2' }), ground({ ref: 'factor:9', kind: 'tracks', part: 'hear', says: 'pair line', words: '', who: '', year: null }),
+        ground({ ref: 'factor:3', kind: 'factor', part: 'facts', says: 'both play “Tune”', words: '', who: '', year: null }), ground({ ref: 'record:a', kind: 'essay', part: 'facts', says: '', words: '', who: '', year: null })],
+      tracks: [{ a: { track: 'a/one', title: 'One', clip: { start: 1, end: 2 } }, b: { track: 'b/two', title: 'Two', clip: { start: 3, end: 4 } }, factor: 9, line: 'the pair', list: 'alike' }],
+    },
+  });
+  const g = groundOf(c, 'b', (id) => id.toUpperCase());
+  it('shows the texts that the story uses, and puts the others behind a count', () => {
+    expect(g.critic.map((x) => [x.ref, x.words, x.cite])).toEqual([['claim:1', 'the words', 'Ann Author, 1970']]);       // one item per statement
+    expect(g.more.map((x) => [x.ref, x.words, x.cite])).toEqual([
+      ['quote:q', 'kept, tidy', 'Q'], ['source:ch', 'w2', 'Ann Author, 1970 · one chapter treats both'], ['source:crit', 'B follows where A ended', 'Carl Critic, 1960']]);
+    expect(g.more[0].says).toBe('Unused.');
+  });
+  it('lists who plays with the words behind a credit from a text', () => {
+    expect(g.players.map((x) => [x.ref, x.used, x.credits?.[0].words])).toEqual([['factor:5', true, 'X on tenor']]);
+  });
+  it('gives the listener the clip of the record of the page as A, then the audible measures', () => {
+    expect(g.hear.map((x) => [x.ref, x.says, x.used])).toEqual([['factor:9', 'the pair', true], ['factor:6', 'both have sparse drums', false]]);
+    expect(g.hear[0].clips).toEqual({ a: { track: 'b/two', title: 'Two', span: { start: 3, end: 4 } }, b: { track: 'a/one', title: 'One', span: { start: 1, end: 2 } } });
+  });
+  it('names the stored facts of a record that a sentence stands on', () => {
+    expect(g.facts.map((x) => [x.ref, x.says])).toEqual([['factor:3', 'both play “Tune”'], ['record:a', 'The stored facts of *A*: its players, its dates, its label and its tracks, and its essay.']]);
+    expect([...g.refs]).toEqual(expect.arrayContaining(['claim:1', 'factor:5', 'factor:9', 'record:a']));
+  });
+  it('is empty for a connection with no text, and reads a bundle that has no grounds yet', () => {
+    expect(groundOf(conn({}), 'a', String).refs.size).toBe(0);
+    const old = groundOf(conn({ story: { head: 'h', body: '', sentences: [sentence(['record:a'])], tracks: [], sources: [] } }), 'a', String);
+    expect(old.facts.length).toBe(1);
+  });
+});
+
 describe('the first line', () => {
   it('is the strongest contrast in the Apart list', () => {
     const c = conn({ factors: [factor({ direction: 'oppositional', strength: 0.3, line: 'weak' }), factor({ direction: 'oppositional', strength: 0.9, line: 'far apart' }), factor({ strength: 1, line: 'alike' })] });
@@ -177,41 +264,28 @@ describe('tags and texts', () => {
 
 const line = (a: string, b: string, over: Partial<V2MapLine> = {}): V2MapLine => ({ a, b, strength: 1, aligned: true, oppositional: false, same_leader: false, layers: { social: [0.6, 0], sound: [0.3, 0] }, ...over });
 
-describe('the lines of the map', () => {
-  it('reads a connection as the lists of the record page do', () => {
-    expect(lineOn(line('a', 'b'), 'all')).toMatchObject({ alike: true, apart: false, obvious: false, score: 1 });
-    expect(lineOn(line('a', 'b', { oppositional: true }), 'all')).toMatchObject({ alike: true, apart: true, obvious: false });
-    // Two records of one leader: only alike is obvious; apart is news, and only apart.
-    expect(lineOn(line('a', 'b', { same_leader: true }), 'all')).toMatchObject({ alike: false, apart: false, obvious: true });
-    expect(lineOn(line('a', 'b', { same_leader: true, oppositional: true }), 'all')).toMatchObject({ alike: false, apart: true, obvious: false });
+describe('the lines of the board', () => {
+  const pair = (a: string, b: string, ka: 'alike' | 'apart' | null, kb: 'alike' | 'apart' | null, memory = false): V2MapCurated => ({ a, b, kept: { a: ka, b: kb }, memory, engine: true });
+  const map = { lines: [line('x', 'y')], curated: [pair('a', 'b', 'alike', null), pair('a', 'c', 'apart', 'alike'), pair('b', 'c', null, 'alike', true), pair('c', 'd', null, null)] };
+  it('are the pairs that a record keeps, never the lines of the engine', () => {
+    expect(boardLines(map)).toEqual([
+      { a: 'a', b: 'b', alike: true, apart: false, memory: false },
+      { a: 'a', b: 'c', alike: true, apart: true, memory: false },        // alike for one record, apart for the other: both
+      { a: 'b', b: 'c', alike: true, apart: false, memory: true },        // on memory alone
+    ]);
   });
-  it('reads one layer by its own two scores, and nothing under the floor of a layer', () => {
-    const l = line('a', 'b', { layers: { sound: [0.05, 0.6], social: [0.9, 0], critical: [0.09, 0.02] } });
-    expect(lineOn(l, 'sound')).toMatchObject({ alike: false, apart: true, score: 0.6 });
-    expect(lineOn(l, 'social')).toMatchObject({ alike: true, apart: false, score: 0.9 });
-    expect(lineOn(l, 'critical')).toBeNull();
-    expect(lineOn(l, 'tune')).toBeNull();
+  it('are the own lists of the record in focus', () => {
+    expect(linesOfRecord(map, 'a').map((l) => [l.b, l.alike, l.apart])).toEqual([['b', true, false], ['c', false, true]]);
+    expect(linesOfRecord(map, 'c').map((l) => [l.a, l.alike, l.apart])).toEqual([['a', true, false], ['b', true, false]]);
+    expect(linesOfRecord(map, 'b')).toEqual([]);                          // only the others keep b
   });
-  it('draws the best connections of each record, and a line that either record keeps', () => {
+  it('are the best connections of the engine in a bundle with no curated list', () => {
     const hub = ['b', 'c', 'd', 'e', 'f'].map((x, i) => line('a', x, { strength: 5 - i }));
-    const drawn = mapLines([...hub, line('e', 'f', { strength: 0.2 })], 'all', 3);
-    // a keeps b, c, d; e and f keep their line to a too, because it is among their own best.
+    const drawn = boardLines({ lines: [...hub, line('e', 'f', { strength: 0.2 }), line('a', 'z', { same_leader: true, strength: 9 })] }, 3);
+    // a keeps b, c, d; e and f keep their line to a too. Two records of one leader that are only alike draw no line.
     expect(drawn.map((l) => l.a + l.b)).toEqual(['ab', 'ac', 'ad', 'ae', 'af', 'ef']);
-    const far = mapLines([...hub, line('e', 'f', { strength: 9 }), line('e', 'g', { strength: 8 }), line('e', 'h', { strength: 7 })], 'all', 3);
-    expect(far.map((l) => l.a + l.b)).not.toContain('ae');     // neither a nor e keeps it
-    expect(far.map((l) => l.a + l.b)).toContain('af');
-  });
-  it('draws one grey line per record to another record of its leader, beside the best', () => {
-    const same = ['b', 'c', 'd'].map((x, i) => line('a', x, { same_leader: true, strength: 9 - i }));
-    const drawn = mapLines([...same, line('a', 'x'), line('a', 'y'), line('a', 'z')], 'all', 3);
-    expect(drawn.filter((l) => l.obvious).map((l) => l.b)).toEqual(['b', 'c', 'd']);    // a keeps one; c and d keep their own
-    expect(mapLines([same[0], same[1], line('b', 'c', { same_leader: true, strength: 10 })], 'all', 3).filter((l) => l.obvious).length).toBe(2);
-    expect(drawn.filter((l) => !l.obvious).length).toBe(3);
-  });
-  it('shows every connection of a chosen record', () => {
-    const all = [line('a', 'b'), line('c', 'a', { oppositional: true }), line('a', 'd', { same_leader: true }), line('a', 'e', { same_leader: true, oppositional: true }), line('x', 'y')];
-    expect(linesOf(all, 'a', 'all').length).toBe(4);
-    expect(linesOf(all, 'a', 'tune').length).toBe(0);
+    expect(drawn[0]).toEqual({ a: 'a', b: 'b', alike: true, apart: false, memory: false });
+    expect(linesOfRecord({ lines: [...hub, line('x', 'y')] }, 'a').length).toBe(5);
   });
 });
 
@@ -284,11 +358,6 @@ describe('a line of the board', () => {
   });
   it('draws no line between two cards that touch', () => {
     expect(hang([0, 0], [180, 0], 1, card)).toBeNull();
-  });
-  it('names the layer that joins the two records most, never the date', () => {
-    expect(whyOf(line('a', 'b', { layers: { social: [0.9, 0], historical: [1, 0], sound: [0.2, 0.6] } }))).toEqual({ word: 'Players', apart: false });
-    expect(whyOf(line('a', 'b', { layers: { sound: [0.2, 0.6] } }))).toEqual({ word: 'Sound', apart: true });
-    expect(whyOf(line('a', 'b', { layers: { historical: [1, 0] } }))).toBeNull();
   });
   it('moves the cards from one arrangement to the other', () => {
     const to = { a: [100, 0], b: [0, 50] } as Record<string, [number, number]>;

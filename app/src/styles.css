@@ -257,7 +257,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
    stand last in the file: they have the weight of the dark rules above and win by their place. */
 :root.v2 {
   color-scheme: light;
-  --paper: #efe9da; --card: #f8f4e9; --face: #fff; --cyan: #12a5c4; --cyan-deep: #0a7c95; --on-cyan: #121210;
+  --paper: #efe9da; --card: #f8f4e9; --face: #fff; --cyan: #12a5c4; --cyan-deep: #0a7c95; --on-cyan: #121210; --cyan-wash: #cfe9ee;
   --dot: #a99f86; --off: #d9d1bd;
   --bg: var(--paper); --surface: var(--card); --ink: #121210; --muted: #6a655a; --faint: #b8b1a0; --rule: #d6cebb;
   --accent: var(--cyan-deep); --accent-ink: #fff;
@@ -286,6 +286,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 .v2 .plate.alike { background: var(--alike); color: var(--paper); }
 .v2 .plate.apart, .v2 .plate.ink { background: var(--ink); color: var(--paper); }
 .v2 .plate.plain { background: none; color: var(--muted); border: 0; box-shadow: inset 0 0 0 1.5px var(--rule); }
+/* The mark of memory (trane-a113): a sentence that stands on the model's memory, with no stored source behind it. One
+   class for every page that shows such a sentence; it is never hidden behind a click. */
+.v2 .mem { text-decoration: underline dotted var(--cyan-deep) 2px; text-underline-offset: 4px; }
 .v2 .sq { font: 500 11.5px/1.5 "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 7px 12px 6px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--face); color: var(--ink); white-space: nowrap; cursor: pointer; text-decoration: none; display: inline-block; }
 .v2 .sq.ink { background: var(--ink); color: var(--paper); }
 .v2 .sq:disabled { opacity: .5; cursor: default; }
