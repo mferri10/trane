@@ -445,6 +445,7 @@ class Import:
         albums = {a: content.load_yaml(f"albums/{a}.yaml", {}) for a in {r["album"] for r in records if r.get("album")}}
         self.album_record = {r["album"]: r["id"] for r in records if r.get("album")}
         chosen = [r for r in records if not only or r["id"] in only]
+        paid = self.paid(chosen)
         self.clear(chosen, whole=not only)
         self.sources()
         self.terms()
@@ -453,9 +454,29 @@ class Import:
         for r in chosen:
             self.log(f"{r['id']} …")
             self.record(r, albums.get(r.get("album")) or {})
+        self.put_back(paid)
         self.manual_works({r["id"] for r in chosen})
         self.eras(chosen)
         return self.report
+
+    def paid(self, records: list) -> dict:
+        """What the pipeline made for a legacy record (trane-a100): its texts and the links of its harvest. `clear` would
+        drop them with the record."""
+        ids = [r["id"] for r in records]
+        marks = ", ".join("?" for _ in ids)
+        return {t: [dict(r) for r in self.conn.execute(f"SELECT * FROM {t} WHERE record IN ({marks}) AND record IN "
+                                                       "(SELECT id FROM records WHERE came_from = 'legacy')", ids)]
+                for t in ("texts", "record_sources")}
+
+    def put_back(self, paid: dict) -> None:
+        records = {r[0] for r in self.conn.execute("SELECT id FROM records")}
+        tracks = {r[0] for r in self.conn.execute("SELECT id FROM tracks")}
+        for table, rows in paid.items():
+            for r in rows:
+                if r["record"] not in records or (r.get("track") and r["track"] not in tracks):
+                    self.report["unresolved"].append(f"{table}: a row of {r['record']} has lost its record or track")
+                    continue
+                self.conn.execute(f"INSERT OR IGNORE INTO {table} ({', '.join(r)}) VALUES ({', '.join('?' * len(r))})", list(r.values()))
 
     def clear(self, records: list, whole: bool) -> None:
         """Drop the rows that came from legacy, so the import runs again without harm."""

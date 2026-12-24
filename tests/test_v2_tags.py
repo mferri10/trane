@@ -135,6 +135,7 @@ def test_a_track_deep_in_a_tail_gets_the_term(db, monkeypatch):
 def test_the_panel_rules(db):
     with store.writer() as conn:
         for tid, type_, body in (("person:ann-tester", "person", ""), ("person:pic-taker", "person", ""), ("term:vamp", "term", "A legacy text."),
+                                 ("term:alone", "term", "Another legacy text."),
                                  ("term:ostinato", "term", ""), ("tune:x", "tune", "")):
             conn.execute("INSERT INTO tags (id, type, name, body) VALUES (?, ?, ?, ?)", (tid, type_, tid, body))
         conn.execute("INSERT INTO credits (record, tag, role, fact) VALUES ('alpha', 'person:ann-tester', 'leader', 'mb:release/x')")
@@ -148,7 +149,9 @@ def test_the_panel_rules(db):
     assert rule["person:ann-tester"] == "a leader"
     assert "person:pic-taker" not in rule        # a photograph does not put a person on a record
     assert rule["tune:x"] == "tune"             # tunes joined after the panel bench
-    assert tags.due(conn, "term:vamp", 9)[0] == "legacy"
+    assert tags.due(conn, "term:vamp", 9)[0] == "write"       # a legacy text is written again (trane-a100)
+    assert tags.due(conn, "term:vamp", 1)[0] == "plain"       # a thin pack: the old text stays
+    assert rule["term:alone"] == "a legacy text"              # on no record, and still admitted
     assert tags.due(conn, "term:ostinato", None)[0] == "plain"
     assert tags.due(conn, "term:ostinato", 1)[0] == "plain"
     assert tags.due(conn, "term:ostinato", 2)[0] == "write"

@@ -382,7 +382,8 @@ def view(pack: dict, kind: str, track: str | None = None) -> str:
     if kind == "essay":
         record = [c for c in claims if c["about"] == "record"][:ESSAY_CLAIMS]
         tracks = [c for c in claims if c["about"] != "record" and c["weight"] >= 2]
-        body = "Claims about the record, heaviest first:\n\n" + "\n".join(_claim_lines(c, pack) for c in record)
+        body = "Claims about the record, heaviest first:\n\n" + "\n".join(
+            _claim_lines(c, pack) + "".join(f"\n    disputed: {d}" for d in c.get("disputed") or []) for c in record)
         if tracks:
             body += "\n\nClaims about single tracks that two or more independent sources state:\n\n" + "\n".join(_claim_lines(c, pack) for c in tracks)
     else:
@@ -605,12 +606,17 @@ def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledge
     if only:
         jobs = [j for j in jobs if j[0] in only]
 
+    waits = []   # a bulk run: the calls whose answer comes with the next batch
+
     def one(job, already=""):
         try:
             r = write_one(pack, job[0], job[1], writer=writer, effort=effort, ledger=ledger, limits=limits, max_notes=max_notes,
                           chat=chat, corpus=corpus, mark=mark, already=already,
                           sections=(hearing.get(job[1]) or {}).get("sections") if job[0] == "notes" else None, max_form=max_form,
                           outliers=outliers.get(job[1]) if job[0] == "notes" else None)
+        except ledger_mod.Pending:
+            waits.append(job)
+            return None
         except (model.ModelError, ledger_mod.ReplyError) as e:
             r = {"kind": job[0], "track": job[1], "ok": False, "error": str(e)[:300], "attempts": 0}
         log(f"  {job[0]:8} {job[1] or '':44} {'ok' if r['ok'] else 'FAILED'} after {r['attempts']} call(s)"
@@ -624,8 +630,10 @@ def write_record(pack: dict, *, writer: str = WRITER, effort: str = "low", ledge
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         for job, r in zip(first, pool.map(one, first)):
             done[job] = r
-    if feat_notes in jobs:
+    if feat_notes in jobs and ("featured", pack["featured"]) not in waits:
         done[feat_notes] = one(feat_notes, (done.get(("featured", pack.get("featured"))) or {}).get("text", ""))
+    if waits:
+        raise ledger_mod.Pending(f"{len(waits)} texts of {pack['record']}")
     return {
         "version": VERSION, "record": pack["record"], "writer": writer, "effort": effort, "pack_version": pack["version"],
         "reader": pack["reader"], "limits": limits or LIMITS, "max_notes": max_notes,

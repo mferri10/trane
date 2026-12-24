@@ -17,9 +17,9 @@ discography: persons, labels, places, tunes, and the terms of the legacy excerpt
                       window where the value holds. Origin `feature:<id>`.
 
 The panel of a tag (`due`, `store_panel`): a written text from the tag pack (`trane.v2.pack.build_tag`, the writer
-`trane.v2.write.write_panel`) for a tag that `WRITTEN` admits and whose pack holds `LEAST_SOURCES` independent sources
-or more; a plain panel (its facts, its records, its links) for any other. A legacy text is kept as it is and never
-written again (Marco, 2026-12-17). A written panel is written again when its pack holds twice the independent sources
+`trane.v2.write.write_panel`) for a tag that `WRITTEN` admits, or that has a legacy text, and whose pack holds
+`LEAST_SOURCES` independent sources or more; a plain panel (its facts, its records, its links) for any other. A legacy
+text stays in `tags.body` and shows until a written panel stands (trane-a100; before that it was never written again). A written panel is written again when its pack holds twice the independent sources
 it was written from (`REFRESH`).
 
     uv run python -m trane.v2.tags classify --budget USD [--dry-run]   the calls; the classes go to `tag_classes`
@@ -421,7 +421,8 @@ def _quote_for(conn, lib: Library, c: dict) -> str | None:
 # ---------------------------------------------------------------- which tags get a written panel
 #
 # Pre-brief, 2026-12-17: a person on two records or more, every leader, every label, era, style and term, when its pack
-# holds two independent sources or more; any other tag gets a plain panel. Tunes joined after the bench (Marco, same day). A legacy text stays as it is. A written
+# holds two independent sources or more; any other tag gets a plain panel. Tunes joined after the bench (Marco, same day).
+# A legacy text admits its tag too (Marco, 2026-12-23). A written
 # panel is written again when its pack has doubled.
 
 WRITTEN = ("label", "era", "style", "term", "tune")   # tunes: Marco, 2026-12-17, after the panel bench
@@ -443,7 +444,7 @@ def by_rule(conn) -> dict:
     for c in conn.execute("SELECT tag, record, role FROM credits"):
         if c["role"].split(",")[0].split("/")[0].strip().lower() not in NOT_ON_RECORD:
             plays[c["tag"]].add(c["record"])
-    for t in conn.execute("SELECT id, type FROM tags"):
+    for t in conn.execute("SELECT id, type, body FROM tags"):
         if t["type"] == "person":
             if t["id"] in leaders:
                 out[t["id"]] = "a leader"
@@ -451,16 +452,16 @@ def by_rule(conn) -> dict:
                 out[t["id"]] = f"on {len(plays[t['id']])} records"
         elif t["type"] in WRITTEN and on[t["id"]]:
             out[t["id"]] = t["type"]
+        if t["id"] not in out and t["body"].strip():
+            out[t["id"]] = "a legacy text"
     return out
 
 
 def due(conn, tag: str, independent: int | None) -> tuple:
-    """(verdict, why) for one tag: `write`, `rewrite`, `keep` (a text stands and needs nothing), `legacy` (a legacy
-    text: never written), `plain`. `independent` is the count of independent sources of its pack (None: no pack)."""
-    t = conn.execute("SELECT * FROM tags WHERE id = ?", (tag,)).fetchone()
+    """(verdict, why) for one tag: `write`, `rewrite`, `keep` (a panel stands and needs nothing), `plain`.
+    `independent` is the count of independent sources of its pack (None: no pack). A tag with a legacy text and no panel
+    is due like any other; its old text shows until a panel stands (Marco, 2026-12-23)."""
     last = conn.execute("SELECT basis FROM texts WHERE kind = 'panel' AND tag = ? ORDER BY id DESC LIMIT 1", (tag,)).fetchone()
-    if t["body"].strip() and last is None:
-        return "legacy", "a legacy text, kept as it is"
     rule = by_rule(conn).get(tag)
     if rule is None:
         return "plain", "the type rule does not admit it"

@@ -63,6 +63,8 @@ def runnable(db=None, now: float | None = None) -> dict | None:
     """The next job to run: a queued one, or a waiting one whose time has come; the oldest first."""
     now = time.time() if now is None else now
     for j in J.all_jobs(db):
+        if j["result"].get("batch"):   # a bulk run moves its own jobs (trane.v2.ingest.batch)
+            continue
         if j["status"] == "queued" or (j["status"] == "waiting" and j["result"].get("wake_at", 0) <= now):
             return j
     return None
@@ -167,7 +169,7 @@ def serve(db=None, echo=print) -> None:
         pass
     # A job that was running when the worker died runs again from its stage.
     for j in J.all_jobs(db):
-        if j["status"] == "running":
+        if j["status"] == "running" and not j["result"].get("batch"):
             J.update(j["id"], db=db, status="queued")
             J.log(j["id"], f"the worker restarted during {j['stage']}: the stage runs again", db=db, echo=echo)
     echo("trane-ingest: ready", flush=True)
@@ -246,12 +248,17 @@ def main(argv=None) -> None:
     s.add_argument("job", nargs="?", type=int)
     rs = sub.add_parser("restem", help="the stems of done jobs again on the graphics card")
     rs.add_argument("jobs", nargs="*", type=int, help="default: every done job whose record took Demucs")
+    from trane.v2.ingest import batch
+
+    batch.parser(sub.add_parser("batch", help="many records in one run (trane-a100)"))
     r = sub.add_parser("resume")
     r.add_argument("job", type=int)
     r.add_argument("--from", dest="from_stage")
     args = ap.parse_args(argv)
     if args.cmd == "run":
         serve()
+    elif args.cmd == "batch":
+        batch.main(args)
     elif args.cmd == "once":
         names = [n for n, _ in ST.STAGES]
         if args.until and args.until not in names:

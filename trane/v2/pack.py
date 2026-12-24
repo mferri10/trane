@@ -652,7 +652,12 @@ def build(record: str, reader: str = READER, ledger: Path | None = None, effort:
         if read_file:
             read_file.parent.mkdir(parents=True, exist_ok=True)
             read_file.write_text(json.dumps(got, ensure_ascii=False, indent=1) + "\n")
-    claims, dropped, failed = [c for c in got["claims"] if c["source"] in catalogue], got["dropped"], list(got["failed"])
+    # The claims of the literature that name this record (trane-a107) join its own: the grouping puts the same point
+    # together, and one source or one author counts once (Marco, pre-brief of trane-a100).
+    from trane.v2 import claim_sets
+
+    said = [c for c in claim_sets.for_pack(conn, "", rows=claim_sets.of_record(conn, record)) if c["source"] in catalogue]
+    claims, dropped, failed = [c for c in got["claims"] if c["source"] in catalogue] + said, got["dropped"], list(got["failed"])
     twin_of = {t: p["source"] for p in found for t in p["twins"]}
     groups, group_failed = group(claims, grouper or reader, ledger, record, effort=effort, chat=chat, log=log)
     failed += group_failed
@@ -670,7 +675,8 @@ def build(record: str, reader: str = READER, ledger: Path | None = None, effort:
         "facts": f, "featured": featured(f, merged), "sources": src, "claims": merged,
         "stats": {
             "passages": len(found), "passage_words": sum(p["words"] for p in found), "sources_read": len({p["source"] for p in found}),
-            "claims_read": len(claims) + sum(dropped.values()), "claims_kept": len(claims), "dropped": dropped,
+            "claims_read": len(claims) - len(said) + sum(dropped.values()), "claims_kept": len(claims) - len(said), "dropped": dropped,
+            "claims_of_literature": len(said),
             "claims": len(merged), "repeated": sum(1 for c in merged if c["weight"] > 1), "sources_used": len(used),
             "failed": failed,
         },

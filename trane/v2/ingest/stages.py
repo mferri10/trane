@@ -20,6 +20,7 @@ to hand the worker back and come again later, `OverLimit` when the next paid cal
 
 import concurrent.futures
 import contextlib
+import fcntl
 import json
 import os
 import re
@@ -249,6 +250,14 @@ def gpu_ready(host: str) -> tuple[bool, str]:
     return True, ""
 
 
+def _sync_code(host: str, root: str) -> None:
+    """The bench code and the ML module of the evidence stages, as on master."""
+    run = ["rsync", "-a", "--timeout=120"]
+    subprocess.run(run + ["--include=*/", "--include=*.py", "--include=*.yaml", "--exclude=*", f"{content.ROOT}/bench/",
+                          f"{host}:{root}/repo/bench/"], check=True, timeout=600)
+    subprocess.run(run + [f"{content.ROOT}/trane/evidence/_ml.py", f"{host}:{root}/repo/trane/evidence/_ml.py"], check=True, timeout=120)
+
+
 def gpu_stems(ctx: Ctx, tracks: list, folder_name: str) -> Path:
     """Copy the audio of the record to the machine with the graphics card, separate it there, copy the stems home.
     Returns the folder for TRANE_STEMS_FROM (`<folder>/<record>/<slug>/`). Steps of the deploy notes (trane-a87)."""
@@ -258,16 +267,13 @@ def gpu_stems(ctx: Ctx, tracks: list, folder_name: str) -> Path:
     _ssh(host, f"mkdir -p {q(root)}/music/{q(folder_name)} {q(root)}/lists")
     run = ["rsync", "-a", "--timeout=120"]
     subprocess.run(run + [f"{content.MUSIC_ROOT / folder_name}/", f"{host}:{root}/music/{folder_name}/"], check=True, timeout=3600)
-    # the bench code and the stage's ML module, as on master
-    subprocess.run(run + ["--include=*/", "--include=*.py", "--include=*.yaml", "--exclude=*", f"{content.ROOT}/bench/",
-                          f"{host}:{root}/repo/bench/"], check=True, timeout=600)
-    subprocess.run(run + [f"{content.ROOT}/trane/evidence/_ml.py", f"{host}:{root}/repo/trane/evidence/_ml.py"], check=True, timeout=120)
+    _sync_code(host, root)
     lines = "".join(f"{t['id']}\t{folder_name}/{t['file']}\n" for t in tracks)
     listing = f"{root}/lists/{ctx.record}.tsv"
     _ssh(host, f"cat > {q(listing)} <<'TRANE_EOF'\n{lines}TRANE_EOF\n")
     ctx.log(f"stems: {len(tracks)} tracks on {host}")
     t0 = time.time()
-    p = _ssh(host, f"cd {q(root)} && . ./env.sh && cd repo/bench && \"$TRANE_DEMUCS_PY\" candidates/stems.py --separator {sep} "
+    p = _ssh(host, f"set -o pipefail; cd {q(root)} && . ./env.sh && cd repo/bench && \"$TRANE_DEMUCS_PY\" candidates/stems.py --separator {sep} "
                    f"--device cuda --tracks \"$HOME\"/{q(listing)} 2>&1 | tail -n 20", timeout=4 * 3600, check=False)
     if p.returncode != 0:
         raise RuntimeError(f"the separator on {host} failed: {(p.stdout + p.stderr).strip()[-400:]}")
@@ -276,6 +282,49 @@ def gpu_stems(ctx: Ctx, tracks: list, folder_name: str) -> Path:
     subprocess.run(run + [f"{host}:{root}/repo/data/bench/stems/{sep}/{ctx.record}/", f"{dest / ctx.record}/"], check=True, timeout=3600)
     ctx.log(f"stems: separated on {host} in {time.time() - t0:.0f} s")
     return dest
+
+
+def gpu_embed(ctx: Ctx, tracks: list) -> Path | None:
+    """The sound vectors of the `embed` stage, made on the machine with the graphics card from the Opus stems of the
+    stage (trane-a100): minutes at home, seconds there. Returns the folder for TRANE_EMBED_FROM, or None when that machine
+    is off, busy or fails: the stage then runs at home. One record at a time uses the card for this."""
+    host, root = S.gpu_host(), S.gpu_dir()
+    lock_file = J.root() / "gpu-embed.lock"
+    lock_file.parent.mkdir(parents=True, exist_ok=True)
+    q = shlex.quote
+    with open(lock_file, "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        ready, why = gpu_ready(host)
+        if not ready:
+            ctx.log(f"embed: {why}; the vectors run at home")
+            return None
+        try:
+            folder = ctx.job["folder"]
+            stage, listing = f"{root}/stage/{ctx.record}", f"{root}/lists/{ctx.record}.embed.tsv"
+            files = {t["id"]: t["file"] for t in ctx.tracks()}
+            lines = "".join(f"{t.key}\t{folder}/{files[t.key]}\n" for t in tracks)
+            _ssh(host, f"mkdir -p {q(root)}/music/{q(folder)} {q(root)}/lists {q(stage)} && cat > {q(listing)} <<'TRANE_EOF'\n{lines}TRANE_EOF\n")
+            run = ["rsync", "-a", "--timeout=120"]
+            subprocess.run(run + [f"{content.MUSIC_ROOT / folder}/", f"{host}:{root}/music/{folder}/"], check=True, timeout=3600)
+            subprocess.run(run + ["--include=*/", "--include=*.opus", "--exclude=*", "--prune-empty-dirs", f"{tracks[0].dir.parent}/",
+                                  f"{host}:{stage}/"], check=True, timeout=3600)
+            _sync_code(host, root)
+            t0 = time.time()
+            p = _ssh(host, f"set -o pipefail; cd {q(root)} && . ./env.sh && rm -rf {q('repo/data/bench/embed/mert@stage/' + ctx.record)} && cd repo && "
+                           f"../venv-embed/bin/python bench/candidates/embed.py --model mert --list \"$HOME\"/{q(listing)} "
+                           f"--evidence \"$HOME\"/{q(root)}/stage 2>&1 | tail -n 20", timeout=2 * 3600, check=False)
+            if p.returncode != 0:
+                raise RuntimeError((p.stdout + p.stderr).strip()[-300:])
+            dest = ctx.dir / "embed"
+            (dest / ctx.record).mkdir(parents=True, exist_ok=True)
+            subprocess.run(run + [f"{host}:{root}/repo/data/bench/embed/mert@stage/{ctx.record}/", f"{dest / ctx.record}/"], check=True, timeout=600)
+            _ssh(host, f"rm -rf {q(stage)}", check=False)
+            got = sum((dest / f"{t.key}.json").exists() for t in tracks)
+            ctx.log(f"embed: {got} of {len(tracks)} tracks on {host} in {time.time() - t0:.0f} s")
+            return dest
+        except (subprocess.SubprocessError, RuntimeError, OSError) as e:
+            ctx.log(f"embed: {host} failed ({str(e)[:200]}); the vectors run at home")
+            return None
 
 
 def stems(ctx: Ctx) -> None:
@@ -330,8 +379,11 @@ def evidence(ctx: Ctx) -> None:
         with environ(TRANE_HEARING_BUDGET_USD=f"{cap:.6f}"):
             with concurrent.futures.ThreadPoolExecutor(S.HEARING_JOBS) as pool:
                 list(pool.map(lambda t: core.run(t, ["hearing"], log=ctx.log), todo))
-    for t in tracks:
-        core.run(t, ["features", "embed"], log=ctx.log)
+    late = [t for t in tracks if not core.fresh(t, "embed", core.manifest(t))]
+    vectors = gpu_embed(ctx, late) if late else None
+    with environ(**({"TRANE_EMBED_FROM": vectors} if vectors else {})):
+        for t in tracks:
+            core.run(t, ["features", "embed"], log=ctx.log)
     features.load([ctx.record], log=ctx.log)
     for t in tracks:
         dest = analyze.OUT / f"{t.key}.json"
@@ -351,15 +403,19 @@ def harvest(ctx: Ctx) -> None:
     ctx.result(harvest={"selected": len(report["selected"]), "wanted": len(report["wanted"]), "failed": len(report["failed"])})
 
 
+def save_pack(record: str, p: dict) -> None:
+    packs_dir().mkdir(parents=True, exist_ok=True)
+    tmp = packs_dir() / f".{record}.json.tmp"
+    tmp.write_text(json.dumps(p, ensure_ascii=False, indent=1) + "\n")
+    tmp.replace(packs_dir() / f"{record}.json")
+
+
 def pack(ctx: Ctx) -> None:
     from trane.v2 import pack as P
 
     ctx.need(S.ESTIMATE["pack"], "the source pack")
     p = P.build(ctx.record, ledger=ctx.ledger, read_file=ctx.dir / "read.json", log=ctx.log)
-    packs_dir().mkdir(parents=True, exist_ok=True)
-    tmp = packs_dir() / f".{ctx.record}.json.tmp"
-    tmp.write_text(json.dumps(p, ensure_ascii=False, indent=1) + "\n")
-    tmp.replace(packs_dir() / f"{ctx.record}.json")
+    save_pack(ctx.record, p)
     ctx.log("pack: " + P.summary(p).replace("\n", " · "))
     ctx.result(pack={k: p["stats"][k] for k in ("passages", "sources_read", "claims", "sources_used")} | {"featured": p["featured"],
                                                                                                            "failed": len(p["stats"]["failed"])})
@@ -431,12 +487,13 @@ def curate(ctx: Ctx) -> None:
     ctx.result(curate={k: got[k] for k in ("applied", "refused", "left", "texts", "failed", "dropped", "entered")})
 
 
-def write(ctx: Ctx) -> None:
+def writing(ctx: Ctx) -> tuple:
+    """(the pack, the keyword arguments of `write.write_record`): what the writer sees of this record."""
     from trane.evidence import core
     from trane.v2 import write as W
 
     p = json.loads((packs_dir() / f"{ctx.record}.json").read_text())
-    hearing, ranks = {}, []
+    hearing = {}
     for t in core.select_store([ctx.record]):
         if t.path("hearing").exists():
             hearing[t.key.split("/", 1)[1]] = core.load(t, "hearing")
@@ -445,8 +502,10 @@ def write(ctx: Ctx) -> None:
         ranks = [dict(r) for r in conn.execute("SELECT r.* FROM ranks r JOIN tracks t ON t.id = r.track WHERE t.record = ?", (ctx.record,))]
     finally:
         conn.close()
-    ctx.need(S.ESTIMATE["write"], "the writing")
-    texts = W.write_record(p, ledger=ctx.ledger, mark={"job": ctx.id}, hearing=hearing, outliers=W.outliers(ranks), log=ctx.log)
+    return p, {"ledger": ctx.ledger, "mark": {"job": ctx.id}, "hearing": hearing, "outliers": W.outliers(ranks)}
+
+
+def store_texts(ctx: Ctx, texts: dict) -> None:
     (ctx.dir / "texts.json").write_text(json.dumps(texts, ensure_ascii=False, indent=1) + "\n")
     rows, failed = text_rows(ctx.record, texts)
     with store.writer(ctx.db) as conn:
@@ -456,6 +515,14 @@ def write(ctx: Ctx) -> None:
                          (r["kind"], ctx.record, r["track"], r["t"], r["body"], json.dumps(r["sources"]), r["written_by"], r["place"], r["reason"]))
     ctx.result(failed_texts=failed, texts=len(rows))
     ctx.log(f"write: {len(rows)} texts stored; {len(failed)} failed the check twice")
+
+
+def write(ctx: Ctx) -> None:
+    from trane.v2 import write as W
+
+    p, kw = writing(ctx)
+    ctx.need(S.ESTIMATE["write"], "the writing")
+    store_texts(ctx, W.write_record(p, log=ctx.log, **kw))
 
 
 def text_rows(record: str, texts: dict) -> tuple[list, list]:

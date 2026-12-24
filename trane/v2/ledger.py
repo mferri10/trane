@@ -11,6 +11,7 @@ import argparse
 import collections
 import datetime
 import json
+import os
 import re
 import threading
 from pathlib import Path
@@ -22,6 +23,19 @@ _LOCK = threading.Lock()
 
 class ReplyError(RuntimeError):
     pass
+
+
+class Pending(Exception):
+    """The answer of this call is not here yet: a bulk run sends it with the next batch (`trane.v2.openai_batch`)."""
+
+
+def _default_chat(model_id: str):
+    """OpenRouter, or OpenAI's own key for its models when TRANE_OPENAI_DIRECT is set (the canon batch, trane-a100)."""
+    if model_id.startswith("openai/") and os.environ.get("TRANE_OPENAI_DIRECT") == "1":
+        from trane.v2 import openai_batch
+
+        return openai_batch.chat
+    return model.chat
 
 
 def parse_json(text: str) -> dict:
@@ -43,7 +57,7 @@ def parse_json(text: str) -> dict:
 def call(model_id: str, messages: list, *, ledger: Path | None, what: str, record: str = "", effort: str = "low",
          timeout: float = 600, chat=None, **extra) -> dict:
     """One JSON call. Returns the parsed object. Writes one ledger line, also for a call that fails."""
-    chat = chat or model.chat
+    chat = chat or _default_chat(model_id)
     row = {"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "what": what, "record": record,
            "model": model_id, "effort": effort} | extra
     try:
@@ -52,7 +66,8 @@ def call(model_id: str, messages: list, *, ledger: Path | None, what: str, recor
         _write(ledger, row | {"error": str(e)[:300], "in": 0, "out": 0, "reasoning": 0, "cached": 0, "usd": 0.0})
         raise
     row |= model.tokens(r["usage"]) | {"usd": round(r["cost"], 6), "finish": r["finish"]}
-    _write(ledger, row)
+    if not r.get("replay"):   # a kept answer of a bulk run is billed once
+        _write(ledger, row)
     if r["finish"] == "length":
         raise ReplyError(f"{what}: the reply was cut off at the model's limit")
     return parse_json(r["message"].get("content") or "")

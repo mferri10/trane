@@ -229,10 +229,16 @@ def spread(items: list, most: int, kind) -> list:
     return (first + late)[:most]
 
 
-def for_pack(conn, tag: str, most: int = 60) -> list:
-    """The claims of a tag in the shape of `trane.v2.pack`, the first `most` groups: the pack counts them again among its own."""
+def of_record(conn, record: str) -> list:
+    """The claims that name the record, as subject or as object."""
+    return conn.execute("SELECT * FROM claims WHERE subject_record = ? OR object_record = ?", (record, record)).fetchall()
+
+
+def for_pack(conn, tag: str, most: int = 60, rows: list | None = None) -> list:
+    """The claims of a tag in the shape of `trane.v2.pack`, the first `most` groups: the pack counts them again among its own.
+    `rows` gives the claims of a record instead (`of_record`): the essay reads them too (trane-a100)."""
     groups, against = collections.defaultdict(list), disputes(conn)
-    for c in sorted(of_tag(conn, tag), key=lambda c: rank(c, c["grp"] in against, tag)):
+    for c in sorted(of_tag(conn, tag) if rows is None else rows, key=lambda c: rank(c, c["grp"] in against, tag)):
         groups[c["grp"]].append(c)
     lines = {c["id"]: c["line"] for c in conn.execute("SELECT id, line FROM claims WHERE id IN (SELECT a FROM claim_disputes UNION SELECT b FROM claim_disputes)")}
     return [{"text": c["line"], "relation": c["relation"], "disputed": [f"{point}: {lines[o]}" for o, point in against.get(c["grp"], [])[:1]],
