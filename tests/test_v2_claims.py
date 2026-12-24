@@ -125,6 +125,19 @@ def test_the_check_keeps_what_the_text_says_and_nothing_else(work):
     assert len(bad) == 10
 
 
+def test_who_speaks_of_himself_may_be_named_in_another_piece(work):
+    meta = {n: {"source": "wilmer", "ids": ["wilmer"], "chapter": None, "title": "", "first": None, "last": None, "words": 9} for n in ("1", "2")}
+    folder = work / "queue" / "001"
+    folder.mkdir(parents=True)
+    (folder / "pieces.json").write_text(json.dumps(meta))
+    (folder / "01.txt").write_text("=== piece 1 ===\nWe met Archie Shepp at home.\n\n=== piece 2 ===\nI took my sound from Ben Webster in those days.\n")
+    own = said(piece=2, relation="from", subject="Archie Shepp", object="Ben Webster", line="Archie Shepp took his sound from Ben Webster.",
+               quote="I took my sound from Ben Webster in those days", speaker="Archie Shepp")
+    hand_in(work, own, own | {"speaker": None, "quote": "I took my sound from Ben Webster in those"})
+    good, bad = claims.checked("001", work)
+    assert len(good) == 1 and len(bad) == 1 and "does not name Archie Shepp" in bad[0]
+
+
 # ---- the store ----
 
 

@@ -210,9 +210,15 @@ def _strange(line: str, corpus: textcheck.Corpus) -> list:
     return [w for kind, w in textcheck.held(line.replace("’", "'"), corpus) if kind == "number" or w.lower() not in corpus.lower]
 
 
+def _names(subject: str, text: str) -> bool:
+    words = set(sources.norm(text).split())
+    return any(w in words for w in sources.norm(subject).split() if len(w) > 2)
+
+
 def checked(name: str, work=None) -> tuple[list, list]:
     """(claims, problems) of one slice. A claim stays when its quote stands in the piece, when each name and number of its
-    line stands in the text that the slice holds of that source, and when the piece names its subject."""
+    line stands in the text that the slice holds of that source, and when the piece names its subject. A musician who speaks
+    of himself for a whole piece of an interview counts when another piece of that text names him."""
     work = work or WORK
     folder = work / "queue" / name
     meta, body = json.loads((folder / "pieces.json").read_text()), _bodies(folder)
@@ -249,8 +255,9 @@ def checked(name: str, work=None) -> tuple[list, list]:
             no(f"the quote does not stand in piece {n}")
         elif (miss := _strange(x["line"], known[meta[n]["source"]])):
             no(f"the line names what the text does not hold: {', '.join(miss)}")
-        elif x["subject_kind"] in ("person", "group", "record", "label") and not any(
-                w in sources.norm(body[n] + " " + meta[n]["title"]).split() for w in sources.norm(x["subject"]).split() if len(w) > 2):
+        elif x["subject_kind"] in ("person", "group", "record", "label") and not _names(x["subject"], body[n] + " " + meta[n]["title"]) and not (
+                sources.norm(x["speaker"]) == sources.norm(x["subject"]) and
+                _names(x["subject"], " ".join(body[m] for m, p in meta.items() if p["source"] == meta[n]["source"]))):
             no(f"piece {n} does not name {x['subject']}")
         elif (key := (x["relation"], sources.norm(x["subject"]), sources.norm(x["quote"]))) in seen:
             no("the same claim twice")
