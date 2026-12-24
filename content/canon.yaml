@@ -518,7 +518,7 @@
   artist: Bix Beiderbecke
   title: Singin' the Blues
   year: 1927
-  mbid: f2927c6a-9803-4306-939f-03cef1d730a4
+  mbid: 06f62d64-fa5c-313e-9a1a-d62eeba39460
   lists:
   - penguin-core
   - ratliff
@@ -562,11 +562,11 @@
   - ratliff
   - ejr
   by_hand: false
-- id: the-complete-aladdin-sessions
+- id: the-complete-aladdin-recordings-of-lester-young
   artist: Lester Young
-  title: The Complete Aladdin Sessions
+  title: The Complete Aladdin Recordings of Lester Young
   year: 1942
-  mbid: 5393cd05-ed89-3f92-84bb-72243cd464f8
+  mbid: 13f98b18-22a1-3cf6-ae31-9542392dc192
   lists:
   - penguin-core
   - ratliff
@@ -638,7 +638,7 @@
   - jost
   by_hand: false
 - id: city-of-glass
-  artist: Stan Kenton conducts Bob Graettinger
+  artist: Stan Kenton
   title: City of Glass
   year: 1953
   mbid: 24e550c2-2eb5-419f-9953-be9089c0dbab

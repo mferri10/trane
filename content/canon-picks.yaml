@@ -63,7 +63,7 @@
   artist: Bix Beiderbecke
   title: Singin' the Blues
   year: 1927
-  mbid: f2927c6a-9803-4306-939f-03cef1d730a4
+  mbid: 06f62d64-fa5c-313e-9a1a-d62eeba39460
 - 33e408de-fcc3-3ab6-a49f-5a9868d9e5fb
 - babc3026-3b79-3b66-861a-2203c5457a9c
 - 3e342e47-e33e-38cc-8ccd-6d8e17265ddd
@@ -72,9 +72,9 @@
   year: 1937
   mbid: e56f0a31-ffab-370d-a866-f2056661634c
 - key: pre:lester young
-  title: The Complete Aladdin Sessions
+  title: The Complete Aladdin Recordings of Lester Young
   year: 1942
-  mbid: 5393cd05-ed89-3f92-84bb-72243cd464f8
+  mbid: 13f98b18-22a1-3cf6-ae31-9542392dc192
 - 49b2a15d-fb81-3f54-803d-ddf817022aae
 - key: pre:benny goodman
   title: The Famous 1938 Carnegie Hall Jazz Concert
@@ -86,7 +86,8 @@
 - 035a7881-3e2c-39d2-b110-fe26a4de94e5
 - key: d3118da0-8317-487a-8ec1-2d7c363c955f
   mbid: 89896a3e-e309-3ed3-a1a9-36be29ae76b0
-- 24e550c2-2eb5-419f-9953-be9089c0dbab
+- key: 24e550c2-2eb5-419f-9953-be9089c0dbab
+  artist: Stan Kenton
 - c4d4589f-c6d0-31d1-a9cd-38e31e7cfa70
 - 51db7b5c-c0f0-3b16-bbca-a30927663c03
 - ff2f01fe-66fb-3ee3-b29d-7560359c7879
