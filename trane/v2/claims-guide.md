@@ -36,7 +36,7 @@ Leave out:
 - `side`: `music` or `society`.
 - `line`: one plain, dry sentence in English, 25 words at most, that states the claim with the names in it. Keep the limits and the doubts of the text ("of importance", "in Chicago", "perhaps"). When somebody other than the author says it, name them: "Lester Bowie holds that …". Never "the author says", "the book" or "the passage". Every name and number of the line stands in the text.
 - `quote`: the words that state the claim, copied exactly from the file and in its language, 6 to 50 words. Prefer the run that holds a name. Two mends are allowed, because a reader will see it: join a word that a line end splits ("improvi-", "sation"), and jump over a page head or a footnote with " … ". Correct nothing else.
-- `speaker`: the full name of the person whose words or view the text reports, when it is not the author; else null.
+- `speaker`: the full name of the person whose words or view the text reports, when it is not the author; else null. A whole issue of a magazine holds many writers, and its head names one of them or none: there, `speaker` is always the writer who signs the piece (a byline, or initials that the issue explains), or the musician who speaks. Null there means that you found no name.
 - `weight`: 3 when it belongs in the history of the music: who was first with an idea, what a musician broke with, whose playing came out of whose, two ways of playing set against each other. 2 for a true and specific claim of less reach. Below that, leave it out.
 
 A name that you only infer (initials with no key, a garbled scan, a heading that is out of step with the text) is not evidence: when the text around does not settle who it is, leave the claim out.

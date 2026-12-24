@@ -111,7 +111,7 @@ LIGATURE_SPLIT = re.compile(r"(?<=Th|ff|fi|fl)\s+(?=[a-z])")
 def norm(s: str, join: bool = False, fold: bool = False) -> str:
     """Lower case, no accents, no soft hyphens, every run of non-word characters as one space.
 
-    `join` joins words split by a hyphen at a line end ("improvi-\\nsation"). A real hyphen at a
+    `join` joins words split by a hyphen at a line end ("improvi-\\nsation"), or by the "¬" of some scans. A real hyphen at a
     line end ("major-\\nkey") needs the plain form, so `find` tries both.
     `fold` drops the space a PDF puts after a ligature ("ﬁ rst", "Th e"). It also joins a real
     "Sufi poetry", so `find` tries it last, on the quote and the text alike.
@@ -122,7 +122,7 @@ def norm(s: str, join: bool = False, fold: bool = False) -> str:
         s = LIGATURE_SPLIT.sub("", s)
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
     if join:
-        s = re.sub(r"(\w)(?:-[ \t]*| -)\n\s*(\w)", r"\1\2", s)
+        s = re.sub(r"(\w)(?:(?:-[ \t]*| -)\n|¬)\s*(\w)", r"\1\2", s)
     s = re.sub(r"[^\w]+", " ", s)
     return s.strip()
 

@@ -87,6 +87,12 @@ def test_the_queue_leaves_those_pages_out(work, monkeypatch):
     assert claims.queue(work, only=["wilmer"], log=lambda *_: None) == []
 
 
+def test_a_word_that_a_scan_splits_is_found_whole_and_split():
+    text = "He bought a Syn¬\nthesizer and an or¬ gan that year."
+    for quote in ("a Synthesizer and an organ", "a Syn¬ thesizer and an or¬ gan", "a Syn-thesizer and an or-gan"):
+        assert claims.sources.find(quote, text) is not None and claims.sources.lost([quote], text) == []
+
+
 # ---- the check of a reading ----
 
 
