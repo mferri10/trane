@@ -93,6 +93,25 @@ SLICE_WORDS, FILE_WORDS = 60000, 9000    # what one reader reads, and what one f
 # The schools of criticism first, so that a run that stops has read the best texts.
 ORDER = ("social", "historiography", "formal", "interaction", "idiom", "musician", "unset", "press", "reference")
 
+# A stored issue of a trade or hi-fi magazine holds a page or two on jazz (trane-a100). Its other pages are not read. A
+# jazz magazine is read whole.
+GENERAL = re.compile(r"worldradiohistory\.com/(?!.*(?:down-?beat|coda|jazz))", re.I)
+JAZZ = re.compile(r"\b(?:jazz\w*|be-?bop|hard bop|improvis\w*|avant-?garde|dixieland|ragtime|free music)\b", re.I)
+
+
+def _people() -> re.Pattern:
+    conn = store.reader()
+    try:
+        names = {r[0] for r in conn.execute("SELECT name FROM tags WHERE type = 'person'") if len(r[0].split()) > 1}
+    finally:
+        conn.close()
+    return re.compile(r"(?<!\w)(?:" + "|".join(sorted(map(re.escape, names), key=len, reverse=True)) + r")(?!\w)", re.I) if names else re.compile(r"(?!)")
+
+
+def on_jazz(text: str, people: re.Pattern) -> bool:
+    """The page says a word of jazz, or names two musicians whom the store knows."""
+    return bool(JAZZ.search(text)) or len({m.group().lower() for m in people.finditer(text)}) > 1
+
 
 def _cite(sid: str, catalogue: dict) -> str:
     s = catalogue.get(sid) or {}
@@ -113,6 +132,11 @@ def queue(work=None, only: list | None = None, log=print) -> list:
     ids.sort(key=lambda s: (rank.get((catalogue.get(s) or {}).get("stance") or "unset", len(ORDER)), -len(texts[s]), s))
     with concurrent.futures.ProcessPoolExecutor(8, mp_context=multiprocessing.get_context("fork")) as pool:
         cut = list(pool.map(pieces, ids, [texts[s] for s in ids], chunksize=4))
+    general = {s for s in ids if GENERAL.search((catalogue.get(s) or {}).get("url") or "")}
+    if general:
+        people, whole = _people(), sum(p["words"] for ps in cut for p in ps)
+        cut = [[p for p in ps if s not in general or on_jazz(p["text"], people)] for s, ps in zip(ids, cut)]
+        log(f"{len(general)} issues of general magazines: {whole - sum(p['words'] for ps in cut for p in ps):,} words with no jazz left out")
     slices, now, size = [], [], 0
     for p in (p for ps in cut for p in ps):
         # A slice closes when it is full; a text of its own size or less is not cut for a few words.

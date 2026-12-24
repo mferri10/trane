@@ -69,6 +69,24 @@ def test_a_copy_is_read_once_and_a_second_queue_takes_only_what_is_new(work):
     assert claims.queue(work, only=["wilmer", "copy"], log=lambda *_: None) == []
 
 
+def test_an_issue_of_a_general_magazine_gives_only_its_pages_on_jazz():
+    base = "https://www.worldradiohistory.com/"
+    assert claims.GENERAL.search(base + "Archive-All-Music/Billboard/60s/1963/x.pdf") and claims.GENERAL.search(base + "UK/Hi-Fi/x.pdf")
+    for own in ("Archive-All-Music/DownBeat/60s/x.pdf", "Archive-All-Music/CODA/1971/x.pdf", "Archive-All-Music/Jazz-Journal/x.pdf"):
+        assert not claims.GENERAL.search(base + own)
+    assert not claims.GENERAL.search("https://example.org/an-interview")
+    people = claims.re.compile("Lester Bowie|Roscoe Mitchell", claims.re.I)
+    assert claims.on_jazz("A new avant-garde.", people) and claims.on_jazz("LESTER BOWIE met Roscoe Mitchell.", people)
+    assert not claims.on_jazz("Lester Bowie, and Lester Bowie again, beside a tape deck.", people)
+
+
+def test_the_queue_leaves_those_pages_out(work, monkeypatch):
+    monkeypatch.setattr(store, "catalogue", lambda *a: {"wilmer": CATALOGUE["wilmer"] | {"url": "https://www.worldradiohistory.com/Billboard/x.pdf"}})
+    monkeypatch.setattr(claims, "_people", lambda: claims.re.compile("(?!)"))
+    monkeypatch.setattr(claims, "on_jazz", lambda text, people: False)
+    assert claims.queue(work, only=["wilmer"], log=lambda *_: None) == []
+
+
 # ---- the check of a reading ----
 
 
