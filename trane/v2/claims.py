@@ -334,7 +334,11 @@ COLUMNS = ("id", "source", "chapter", "chapter_title", "pages", "relation", "sid
 def load(conn, claims: list, made_by: str = MADE_BY) -> int:
     """Puts claims in the table. A claim that stands there keeps its row; its own group is itself until `group` runs."""
     n = 0
+    # The same words about the same subject in a text that came later: a reprint of a claim that stands (trane-a100).
+    stands = {(sources.norm(r["quote"]), sources.norm(r["subject"])): r["source"] for r in conn.execute("SELECT quote, subject, source FROM claims")}
     for c in claims:
+        if stands.get((sources.norm(c["quote"]), sources.norm(c["subject"])), c["source"]) != c["source"]:
+            continue
         row = [(c | {"made_by": made_by})[k] for k in COLUMNS]
         n += conn.execute(f"INSERT OR IGNORE INTO claims ({', '.join(COLUMNS)}, grp) VALUES ({', '.join('?' * (len(COLUMNS) + 1))})",
                           [*row, c["id"]]).rowcount

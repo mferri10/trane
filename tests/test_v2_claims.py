@@ -177,6 +177,38 @@ def test_groups_count_voices_and_a_dispute_has_two_sides(conn, work):
     assert merged[0]["weight"] == 2 and "first" in merged[0]["relations"] and merged[0]["disputed"][0].startswith("Who left the key first: ")
 
 
+def test_a_later_round_takes_only_what_is_new_and_keeps_the_sets_before(conn, work):
+    """trane-a100: a batch of records brings new texts; the first round stays as it was read."""
+    a, b = put(conn), put(conn, source="other", quote="Cecil Taylor brought atonality in before anybody else did")
+    t = [put(conn, source=s, subject="Lennie Tristano", quote=q) for s, q in (("other", "Tristano had dropped the key in 1949"), ("wilmer", "Tristano played with no key"))]
+    lone = put(conn, subject="Sunny Murray", relation="break", quote="Murray gave up the beat")
+    first = claim_sets.sheets(conn, work)
+    kept = {f.name: f.read_text() for f in (work / "sheets").glob("*.txt")}
+    assert "subject-01" in first and " | NEW" not in "".join(kept.values()) and lone not in kept["subject-01.txt"]
+    (work / "sets" / "subject-01.json").write_text(json.dumps({"same": [[a, b], t], "disputes": [[a, t[0]]]}))
+    assert claim_sets.docket(conn, work) == 1
+    (work / "sets" / "disputes-01.json").write_text(json.dumps({"keep": [{"ids": [a, t[0]], "point": "Who left the key first"}]}))
+    claim_sets.apply(conn, work, log=lambda *_: None)
+    before = {i: (row(conn, i)["grp"], row(conn, i)["voices"]) for i in (a, b, *t)}
+    kept = {f.name: f.read_text() for f in (work / "sheets").glob("*.txt")}
+    assert claim_sets.sheets(conn, work) == [] and claim_sets.docket(conn, work) == 0      # nothing new: nothing to read
+
+    assert claims.load(conn, [dict(row(conn, a)) | {"id": "f" * 12, "source": "again"}], "test") == 0   # a reprint is no new claim
+    n = put(conn, source="again", quote="it was Taylor who first left the key behind him")
+    m = put(conn, source="again", subject="Sunny Murray", relation="break", quote="with Murray the beat was gone")
+    second = claim_sets.sheets(conn, work)
+    assert second == ["subject-02", *[f"firsts-{int(first[-1][-2:]) + k:02d}" for k in range(1, len(second))]]
+    text = (work / "sheets" / "subject-02.txt").read_text()
+    assert all(i in text for i in (a, b, n, m, lone)) and t[0] not in text                  # whole subjects, only those with a new claim
+    assert {line[:12] for line in text.splitlines() if line.endswith("| NEW")} == {n, m, lone}
+    assert all((work / "sheets" / k).read_text() == v for k, v in kept.items())
+    (work / "sets" / "subject-02.json").write_text(json.dumps({"same": [[n, a], [m, lone]], "disputes": [[n, t[1]]]}))
+    assert claim_sets.docket(conn, work) == 0                                              # the same two sides: judged before
+    done = claim_sets.apply(conn, work, log=lambda *_: None)
+    assert done["disputes"] == 1 and row(conn, n)["grp"] == row(conn, a)["grp"] and row(conn, m)["grp"] == row(conn, lone)["grp"]
+    assert {i: (row(conn, i)["grp"], row(conn, i)["voices"]) for i in t} == {i: before[i] for i in t}   # the other groups stand
+
+
 def test_the_music_stands_before_the_business():
     c = {"side": "music", "voices": 1, "weight": 2, "id": "a", "relation": "from", "subject_tag": "x"}
     rows = [c | {"side": "society", "voices": 4, "weight": 3, "id": "s"}, c, c | {"weight": 3, "id": "b"}, c | {"voices": 2, "id": "v"}, c | {"id": "d"},

@@ -6,6 +6,8 @@ A sheet lists claims that books and articles on jazz make about people and ideas
 
 A `subject` sheet stands in blocks, one per subject: compare inside a block. A `firsts` sheet leaves out the relation and the source, and is there for the disputes: compare across the whole sheet, and look for one thing that two subjects are each called the first to do, or to bring in. Its `same` list may stay empty.
 
+In a later round some lines end in `NEW`. The lines without it were compared before: hand in only the sets and the disputes that hold a NEW claim. A new claim that belongs to an old set needs one id of that set beside its own.
+
 Find two things.
 
 ## `same`: the claims that make the same point

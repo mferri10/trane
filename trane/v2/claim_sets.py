@@ -46,14 +46,30 @@ def _line(c, catalogue: dict) -> str:
     return f"{c['id']} | {c['relation']} | {c['subject']} > {c['object']} | {c['line']} | {who}, {s.get('year') or 'n.d.'}"
 
 
+def _listed(work, kind: str) -> tuple[set, int]:
+    """(the claims that the sheets of this kind hold, the number of the last sheet): what an earlier round compared."""
+    ids, last = set(), 0
+    for f in (work / "sheets").glob(f"{kind}-*.txt"):
+        last = max(last, int(f.stem.rsplit("-", 1)[1]))
+        ids |= set(re.findall(r"^([0-9a-f]{12}) \|", f.read_text(), re.M))
+    return ids, last
+
+
 def sheets(conn, work, size: int = SHEET) -> list:
     """`subject-NN.txt` (a subject is never cut in two) and `firsts-NN.txt`: every `first` about the music on each of the
     five sheets, with a fifth of the `brought`, and every `first` about the business on a sixth. A subject with one
-    claim needs no reader."""
+    claim needs no reader.
+
+    A later round (trane-a100) takes only what new claims touch, and leaves the sheets and the sets of the rounds
+    before as they are: the subjects with a new claim, whole; every `first` with the new `brought`, and the new
+    `first` with every `brought`. A new claim is marked NEW at the end of its line. The numbers go on."""
     catalogue = store.catalogue()
     rows = conn.execute("SELECT * FROM claims ORDER BY id").fetchall()
     folder = work / "sheets"
     folder.mkdir(parents=True, exist_ok=True)
+    old = {kind: _listed(work, kind) for kind in ("subject", "firsts")}
+    later = any(last for _, last in old.values())
+    mark = lambda c, kind: " | NEW" if later and c["id"] not in old[kind][0] else ""  # noqa: E731
     by = collections.defaultdict(list)
     for c in rows:
         by[c["subject_tag"] or c["subject_record"] or (surname(c["subject"]) if c["subject_kind"] == "person" else sources.norm(c["subject"]))].append(c)
@@ -61,29 +77,38 @@ def sheets(conn, work, size: int = SHEET) -> list:
 
     def close(kind):
         if now:
-            name = f"{kind}-{sum(n.startswith(kind) for n in out) + 1:02d}"
+            name = f"{kind}-{old[kind][1] + sum(n.startswith(kind) for n in out) + 1:02d}"
             (folder / f"{name}.txt").write_text("\n".join(now) + "\n")
             out.append(name)
             now.clear()
 
     for key in sorted(by):
         cs = by[key]
-        if len(cs) < 2:
+        if len(cs) < 2 or all(c["id"] in old["subject"][0] for c in cs):
             continue
         if len(now) + len(cs) > size:
             close("subject")
         now.append(f"\n## {key} ({len(cs)})")
-        now += [_line(c, catalogue) for c in sorted(cs, key=lambda c: (HEADS.index(c["relation"]), sources.norm(c["object"])))]
+        now += [_line(c, catalogue) + mark(c, "subject") for c in sorted(cs, key=lambda c: (HEADS.index(c["relation"]), sources.norm(c["object"])))]
     close("subject")
     order = lambda c: (c["object_tag"] or "", sources.norm(c["object"]))  # noqa: E731
     first = sorted((c for c in rows if c["relation"] == "first"), key=order)
     brought = sorted((c for c in rows if c["relation"] == "brought" and c["side"] == "music"), key=order)
-    short = lambda c: f"{c['id']} | {c['subject']} > {c['object']} | {c['line']}"  # noqa: E731
-    for k in range(5):
-        now += ["## first"] + [short(c) for c in first if c["side"] == "music"] + ["", "## brought"] + [short(c) for c in brought[k::5]]
+    music, business = [c for c in first if c["side"] == "music"], [c for c in first if c["side"] != "music"]
+    short = lambda c: f"{c['id']} | {c['subject']} > {c['object']} | {c['line']}" + mark(c, "firsts")  # noqa: E731
+    new = lambda cs: [c for c in cs if c["id"] not in old["firsts"][0]]  # noqa: E731
+    if later:
+        pairs = [(music, new(brought))] if new(music) or new(brought) else []
+        pairs += [(new(music), brought)] if new(music) else []
+        business = business if new(business) else []
+    else:
+        pairs = [(music, brought[k::5]) for k in range(5)]
+    for a, b in pairs:
+        now += ["## first"] + [short(c) for c in a] + ["", "## brought"] + [short(c) for c in b]
         close("firsts")
-    now += ["## first"] + [short(c) for c in first if c["side"] != "music"]
-    close("firsts")
+    if business or not later:
+        now += ["## first"] + [short(c) for c in business]
+        close("firsts")
     return out
 
 
@@ -141,11 +166,17 @@ def _sheets_read(work) -> list:
 
 
 def docket(conn, work, size: int = 250) -> int:
-    """Every dispute that the sheets gave, once per pair of groups: `sheets/disputes-NN.txt`, `size` on each."""
+    """Every dispute that the sheets gave and no docket holds yet, once per pair of groups: `sheets/disputes-NN.txt`,
+    `size` on each. Returns how many."""
     catalogue = store.catalogue()
     rows = {c["id"]: c for c in conn.execute("SELECT * FROM claims").fetchall()}
     group, _ = _groups(rows, work)
-    seen, out = set(), []
+    # The disputes of an earlier docket are judged: a later one holds the new ones only (trane-a100).
+    seen, out, last = set(), [], _listed(work, DOCKET)[1]
+    for f in (work / "sheets").glob(f"{DOCKET}-*.txt"):
+        for block in re.split(r"^## \d+$", f.read_text(), flags=re.M)[1:]:
+            seen.add(tuple(sorted({group[i] for i in re.findall(r"^([0-9a-f]{12}) \|", block, re.M) if i in rows})))
+    judged = len(seen)
     for f in _sheets_read(work):
         for ids in json.loads(f.read_text()).get("disputes") or []:
             ids = [i for i in ids if i in rows]
@@ -153,10 +184,10 @@ def docket(conn, work, size: int = 250) -> int:
             if len(key) < 2 or key in seen:
                 continue
             seen.add(key)
-            out.append("\n".join([f"\n## {len(seen)}"] + [_line(rows[i], catalogue) + f"\n    “{rows[i]['quote']}”" for i in ids]))
+            out.append("\n".join([f"\n## {len(out) + 1}"] + [_line(rows[i], catalogue) + f"\n    “{rows[i]['quote']}”" for i in ids]))
     for k in range(0, len(out), size):
-        (work / "sheets" / f"{DOCKET}-{k // size + 1:02d}.txt").write_text("\n".join(out[k:k + size]) + "\n")
-    return len(seen)
+        (work / "sheets" / f"{DOCKET}-{last + k // size + 1:02d}.txt").write_text("\n".join(out[k:k + size]) + "\n")
+    return len(seen) - judged
 
 
 def apply(conn, work, log=print) -> dict:
