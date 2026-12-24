@@ -106,7 +106,7 @@ def select_store(selectors: list[str]) -> list[Track]:
         if album and any(x["id"] == r["slug"] for x in album["allTracks"]):
             out.append(track(r["record"], r["slug"], albums))
         else:
-            out.append(Track(r["id"], content.MUSIC_ROOT / r["folder"] / r["file"], EVIDENCE / r["record"] / r["slug"]))
+            out.append(Track(r["id"], content.MUSIC_ROOT / content.shelf_path(r["folder"], r["file"]), EVIDENCE / r["record"] / r["slug"]))
     return out
 
 

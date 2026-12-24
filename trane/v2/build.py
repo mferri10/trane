@@ -487,7 +487,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
                 "lines": sorted(map_lines, key=lambda m: (-m["strength"], m["a"], m["b"])),
                 # The curated lists (trane-a108): each pair that a record keeps, and in which list each side keeps it.
                 "curated": [map_curated[k] for k in sorted(map_curated)]}
-    out[AUDIO] = {"tracks": {t["id"]: f"{titles[t['record']]['folder']}/{t['file']}"
+    out[AUDIO] = {"tracks": {t["id"]: content.shelf_path(titles[t["record"]]["folder"], t["file"])
                              for t in tracks if titles[t["record"]]["folder"] and t["file"]},
                   "folders": {r["id"]: r["folder"] for r in records if r["folder"]}}
     out[ABOUT] = _about(out, records, tracks, credits, tags, sources, quotes, kept, stories)

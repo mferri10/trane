@@ -345,3 +345,22 @@ def test_the_store_drops_the_tracks_of_the_box_and_keeps_their_quotes(v2):
         assert conn.execute("SELECT featured FROM records").fetchone()[0] is None
         assert conn.execute("SELECT count(*) FROM paths").fetchone()[0] == 0
         assert tuple(conn.execute("SELECT relation, track, words FROM tag_classes").fetchone()) == ("mentions", None, "")   # `tags assign` runs
+
+
+def test_a_track_that_the_folder_lacks_comes_from_another_folder(v2, monkeypatch):
+    here, there = content.MUSIC_ROOT / "Tester__1960__Alpha", content.MUSIC_ROOT / "Tester__2003__Alpha_Remaster"
+    for d, n in ((here, "x.mp3"), (there, "01 First.mp3"), (there, "02 One.mp3")):
+        d.mkdir(parents=True, exist_ok=True)
+        (d / n).write_bytes(b"")
+    (content.CONTENT / "originals.yaml").write_text(
+        "Tester__1960__Alpha:\n  tracks:\n  - file: ../Tester__2003__Alpha_Remaster/01 First.mp3\n    title: First\n  - x.mp3\n")
+    assert [(t["file"], t["title"]) for t in import_legacy.shelf_tracks(here)] == [
+        ("../Tester__2003__Alpha_Remaster/01 First.mp3", "First"), ("x.mp3", "x")]
+    monkeypatch.setattr(originals.mb, "release", lambda i: None)
+    with store.writer() as conn:
+        conn.execute("UPDATE records SET folder = 'Tester__1960__Alpha' WHERE id = 'alpha'")
+        assert originals.apply(conn) == {"alpha": {"added": ["first"]}}
+        assert originals.apply(conn) == {}
+        assert [tuple(r) for r in conn.execute("SELECT id, position FROM tracks ORDER BY position")] == [("alpha/first", 1), ("alpha/one", 2)]
+        assert [r["id"] for r in ST.holders(conn, "Tester__2003__Alpha_Remaster")] == ["alpha"]   # no second record from that folder
+    assert content.shelf_path("Tester__1960__Alpha", "../Tester__2003__Alpha_Remaster/01 First.mp3") == "Tester__2003__Alpha_Remaster/01 First.mp3"

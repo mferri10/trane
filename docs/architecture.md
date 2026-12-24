@@ -1145,6 +1145,8 @@ The app of the new version (trane-a97, `app/src/app/v2/`). `docs/ux-map.md` stat
 
 **The original tracks** (Marco, 2026-12-24: "i don't care about tracks not in the originals"). Eleven folders of the canon hold a box, a complete edition or a reissue with extra tracks. `content/originals.yaml` names the files of the original album in each, by the first release of its MusicBrainz group. `import_legacy.shelf_tracks` reads a folder through that list, so a new record gets those tracks only. `python -m trane.v2.originals apply [--dry]` takes the other tracks out of the store for the records that are in it already; the audio and the evidence stay on the disk. After it, `connect run` and `paths run` write again what pointed at them. A record whose canon entry is itself a compilation counts whole. The legacy app does not read the list.
 
+A track that the folder lacks comes from another folder: `file: ../<folder>/<file>`, with its `title`. *Giant Steps* had five of seven tracks and *Let Freedom Ring* one of four. The tracks that were there keep their files, because their evidence and the times of their quotes belong to those files. `originals apply` adds the new tracks with their works and players; then the stages `stems`, `evidence`, `pack` and `tags` of the record run again. `content.shelf_path` gives the path under the music root to every reader.
+
 **The budget** (`--budget`) bounds the spend on OpenRouter. The credit of the OpenAI account bounds the writer.
 
 ## The cloud host

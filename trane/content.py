@@ -9,6 +9,7 @@ import copy
 import functools
 import json
 import os
+import posixpath
 import re
 import threading
 import time
@@ -65,6 +66,12 @@ def forget() -> None:
 
 def parse_yaml(text: str):
     return yaml.load(text, Loader=LOADER)
+
+
+def shelf_path(folder: str, file: str) -> str:
+    """The path of an audio file under the music root. The file of a track can lie in another folder than its record
+    (`../<folder>/<file>`, `content/originals.yaml`)."""
+    return posixpath.normpath(f"{folder}/{file}")
 
 
 def slug(s: str) -> str:

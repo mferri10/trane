@@ -68,15 +68,24 @@ ORIGINALS = "originals.yaml"
 def original_files(folder: str) -> list | None:
     """The files of the original album in this folder, in its order; None when the whole folder is the album."""
     entry = (content.load_yaml(ORIGINALS, {}) or {}).get(folder)
-    return list(entry["tracks"]) if entry else None
+    return [t["file"] if isinstance(t, dict) else t for t in entry["tracks"]] if entry else None
+
+
+def original_titles(folder: str) -> dict:
+    """{file: title} for the files whose tags carry more than the title of the track."""
+    entry = (content.load_yaml(ORIGINALS, {}) or {}).get(folder) or {}
+    return {t["file"]: t["title"] for t in entry.get("tracks") or [] if isinstance(t, dict) and t.get("title")}
 
 
 def shelf_tracks(folder: Path) -> list:
     """The audio files of a record folder: `{file, title, duration, disc, number}`. In path order; but a folder that
     `content/originals.yaml` names gives only the tracks of the original album, in the order of that album (a box or a
-    reissue stands on the shelf in its place, trane-a100)."""
+    reissue stands on the shelf in its place, trane-a100). A track that the folder lacks comes from another one
+    (`../<folder>/<file>`)."""
     out = []
-    for p in sorted(folder.rglob("*")):
+    keep, titles = original_files(folder.name), original_titles(folder.name)
+    others = [folder / f for f in keep or [] if f.startswith("../") and (folder / f).is_file()]
+    for p in sorted(folder.rglob("*")) + others:
         if not p.is_file() or p.suffix.lower() not in AUDIO_EXT:
             continue
         title, disc, number, duration = p.stem, 1, None, None
@@ -90,8 +99,8 @@ def shelf_tracks(folder: Path) -> list:
                 number = _int((tags.get("tracknumber") or [""])[0])
         except Exception:
             pass
-        out.append({"file": str(p.relative_to(folder)), "title": title, "duration": duration, "disc": disc, "number": number})
-    keep = original_files(folder.name)
+        file = str(p.relative_to(folder))
+        out.append({"file": file, "title": titles.get(file, title), "duration": duration, "disc": disc, "number": number})
     if keep is None:
         return out
     by_file = {x["file"]: x for x in out}
@@ -251,23 +260,9 @@ class Import:
                 sl, n = f"{base}-{n}", n + 1
             used_slugs.add(sl)
             per_disc[s["disc"]] = per_disc.get(s["disc"], 0) + 1
-            m = self.match_track(s, title, mb_tracks)
-            tid = f"{rid}/{sl}"
-            if m:
-                by_recording[m["recording"]["id"]] = tid
-            self.conn.execute(
-                "INSERT INTO tracks (id, record, slug, disc, position, title, duration, file, mb_recording) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (tid, rid, sl, s["disc"], per_disc[s["disc"]], title, s["duration"], s["file"], m["recording"]["id"] if m else None),
-            )
-            if m:
-                for w in m["recording"].get("relations", []):
-                    if w.get("target-type") == "work" and w.get("type") == "performance" and w.get("work", {}).get("id"):
-                        self.conn.execute("INSERT OR IGNORE INTO track_works (track, mb_work, title) VALUES (?, ?, ?)",
-                                          (tid, w["work"]["id"], w["work"].get("title", "")))
-                        self.tune(w["work"], tid, rid, f"mb:recording/{m['recording']['id']}")
-                        self.work_credits(w["work"]["id"], mb.writers(w["work"]), f"mb:work/{w['work']['id']}")
-            elif rel:
-                self.report["unresolved"].append(f"{tid}: no track of release {rel['id']} matches \"{title}\"")
+            recording = self.shelf_track(rid, s, title, sl, per_disc[s["disc"]], rel, mb_tracks)
+            if recording:
+                by_recording[recording] = f"{rid}/{sl}"
         self.people(r, album, rel, by_recording)
         self.places_and_labels(rid, album, rel)
         lid = r.get("album") or rid
@@ -288,6 +283,25 @@ class Import:
                     continue
                 t = e.get("t") if track else None
                 self.tagging(tagid, rid, "quote", f"quote:{qid}", track, t)
+
+    def shelf_track(self, rid: str, s: dict, title: str, sl: str, position: int, rel: dict | None, mb_tracks: list) -> str | None:
+        """One track of a record with the works it plays. Returns its MusicBrainz recording."""
+        m = self.match_track(s, title, mb_tracks)
+        tid = f"{rid}/{sl}"
+        self.conn.execute(
+            "INSERT INTO tracks (id, record, slug, disc, position, title, duration, file, mb_recording) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (tid, rid, sl, s["disc"], position, title, s["duration"], s["file"], m["recording"]["id"] if m else None),
+        )
+        if m:
+            for w in m["recording"].get("relations", []):
+                if w.get("target-type") == "work" and w.get("type") == "performance" and w.get("work", {}).get("id"):
+                    self.conn.execute("INSERT OR IGNORE INTO track_works (track, mb_work, title) VALUES (?, ?, ?)",
+                                      (tid, w["work"]["id"], w["work"].get("title", "")))
+                    self.tune(w["work"], tid, rid, f"mb:recording/{m['recording']['id']}")
+                    self.work_credits(w["work"]["id"], mb.writers(w["work"]), f"mb:work/{w['work']['id']}")
+        elif rel:
+            self.report["unresolved"].append(f"{tid}: no track of release {rel['id']} matches \"{title}\"")
+        return m["recording"]["id"] if m else None
 
     def resolve_release(self, r: dict, album: dict, shelf: list):
         rg_id = r.get("mbid")

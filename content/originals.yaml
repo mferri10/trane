@@ -127,3 +127,27 @@ Thelonious_Monk_with_John_Coltrane__1961__Thelonious_Monk_with_John_Coltrane:
   - 04 Nutty.mp3
   - 05 Epistrophy.mp3
   - 06 Functional.mp3
+Jackie_McLean__1962__Let_Freedom_Ring:
+  # The folder holds one track of four. The others come from the Rudy Van Gelder edition; the first keeps its analysis.
+  record: let-freedom-ring
+  tracks:
+  - file: ../Jackie_McLean__1963__Let_Freedom_Ring_Rudy_Van_Gelder_Edition/Jackie McLean_Let Freedom Ring_01_Melody for Melonae.mp3
+    title: Melody for Melonae
+  - 02 - I'll Keep Loving You.mp3
+  - file: ../Jackie_McLean__1963__Let_Freedom_Ring_Rudy_Van_Gelder_Edition/Jackie McLean_Let Freedom Ring_03_Rene.mp3
+    title: Rene
+  - file: ../Jackie_McLean__1963__Let_Freedom_Ring_Rudy_Van_Gelder_Edition/Jackie McLean_Let Freedom Ring_04_Omega.mp3
+    title: Omega
+John_Coltrane__1959__Giant_Steps:
+  # The folder lacks two tracks of seven. They come from the full copy; the other five keep their analysis.
+  record: giant-steps
+  tracks:
+  - 01 giant steps.mp3
+  - file: ../John_Coltrane__1960__Giant_Steps/02 Cousin Mary.mp3
+    title: Cousin Mary
+  - file: ../John_Coltrane__1960__Giant_Steps/03 Countdown.mp3
+    title: Countdown
+  - 04 spiral.mp3
+  - 05 syeeda's song flute.mp3
+  - 06 naima.mp3
+  - 07 mr. p.c..mp3

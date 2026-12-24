@@ -32,7 +32,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path, PurePosixPath
 
-from trane.content import ROOT
+from trane.content import ROOT, shelf_path
 
 TICKS = 10_000_000  # Jellyfin counts time in 100 ns ticks.
 CLIENT = 'MediaBrowser Client="trane", Device="trane", DeviceId="trane-home", Version="1"'
@@ -285,7 +285,7 @@ def store_map(client: Client, db: Path | None = None) -> dict:
     with store.writer(db) as conn:
         albums: dict = {}
         for t in conn.execute("SELECT t.id, t.record, t.file, r.folder FROM tracks t JOIN records r ON r.id = t.record").fetchall():
-            hit = items.get(f"{t['folder']}/{t['file']}") if t["folder"] and t["file"] else None
+            hit = items.get(shelf_path(t["folder"], t["file"])) if t["folder"] and t["file"] else None
             conn.execute("UPDATE tracks SET jellyfin_id = ? WHERE id = ?", (hit[0] if hit else None, t["id"]))
             if hit:
                 got["tracks"] += 1

@@ -161,7 +161,7 @@ def holders(conn, folder: str) -> list:
     out = []
     for r in conn.execute("SELECT id, folder, came_from FROM records WHERE folder IS NOT NULL").fetchall():
         files = conn.execute("SELECT file FROM tracks WHERE record = ? AND file IS NOT NULL", (r["id"],))
-        if folder in build.folder_map({r["id"]: r["folder"]}, [(r["id"], f"{r['folder']}/{t['file']}") for t in files]):
+        if folder in build.folder_map({r["id"]: r["folder"]}, [(r["id"], content.shelf_path(r["folder"], t["file"])) for t in files]):
             out.append(r)
     return out
 
@@ -213,7 +213,7 @@ def resolve(ctx: Ctx) -> None:
         if j["album"] and client.configured():
             by_path = {t["path"]: t["id"] for t in client.tracks(j["album"]) if t.get("path")}
             for t in conn.execute("SELECT id, file FROM tracks WHERE record = ?", (rid,)).fetchall():
-                item = by_path.get(f"{j['folder']}/{t['file']}")
+                item = by_path.get(content.shelf_path(j["folder"], t["file"]))
                 if item:
                     conn.execute("UPDATE tracks SET jellyfin_id = ? WHERE id = ?", (item, t["id"]))
                     mapped += 1
@@ -258,17 +258,27 @@ def _sync_code(host: str, root: str) -> None:
     subprocess.run(run + [f"{content.ROOT}/trane/evidence/_ml.py", f"{host}:{root}/repo/trane/evidence/_ml.py"], check=True, timeout=120)
 
 
+def _send_audio(host: str, root: str, folder: str, files: list) -> dict:
+    """Copy the audio of a record to the machine with the graphics card: its folder, and any other folder that holds one
+    of its tracks. {file: path under the music root}."""
+    paths = {f: content.shelf_path(folder, f) for f in files}
+    for d in sorted({folder} | {p.split("/", 1)[0] for p in paths.values() if not p.startswith(f"{folder}/")}):
+        _ssh(host, f"mkdir -p {shlex.quote(root)}/music/{shlex.quote(d)}")
+        subprocess.run(["rsync", "-a", "--timeout=120", f"{content.MUSIC_ROOT / d}/", f"{host}:{root}/music/{d}/"], check=True, timeout=3600)
+    return paths
+
+
 def gpu_stems(ctx: Ctx, tracks: list, folder_name: str) -> Path:
     """Copy the audio of the record to the machine with the graphics card, separate it there, copy the stems home.
     Returns the folder for TRANE_STEMS_FROM (`<folder>/<record>/<slug>/`). Steps of the deploy notes (trane-a87)."""
     host, root = S.gpu_host(), S.gpu_dir()
     sep = "bs-roformer-sw"
     q = shlex.quote
-    _ssh(host, f"mkdir -p {q(root)}/music/{q(folder_name)} {q(root)}/lists")
+    _ssh(host, f"mkdir -p {q(root)}/lists")
     run = ["rsync", "-a", "--timeout=120"]
-    subprocess.run(run + [f"{content.MUSIC_ROOT / folder_name}/", f"{host}:{root}/music/{folder_name}/"], check=True, timeout=3600)
+    paths = _send_audio(host, root, folder_name, [t["file"] for t in tracks])
     _sync_code(host, root)
-    lines = "".join(f"{t['id']}\t{folder_name}/{t['file']}\n" for t in tracks)
+    lines = "".join(f"{t['id']}\t{paths[t['file']]}\n" for t in tracks)
     listing = f"{root}/lists/{ctx.record}.tsv"
     _ssh(host, f"cat > {q(listing)} <<'TRANE_EOF'\n{lines}TRANE_EOF\n")
     ctx.log(f"stems: {len(tracks)} tracks on {host}")
@@ -302,10 +312,10 @@ def gpu_embed(ctx: Ctx, tracks: list) -> Path | None:
             folder = ctx.job["folder"]
             stage, listing = f"{root}/stage/{ctx.record}", f"{root}/lists/{ctx.record}.embed.tsv"
             files = {t["id"]: t["file"] for t in ctx.tracks()}
-            lines = "".join(f"{t.key}\t{folder}/{files[t.key]}\n" for t in tracks)
-            _ssh(host, f"mkdir -p {q(root)}/music/{q(folder)} {q(root)}/lists {q(stage)} && cat > {q(listing)} <<'TRANE_EOF'\n{lines}TRANE_EOF\n")
+            paths = _send_audio(host, root, folder, [files[t.key] for t in tracks])
+            lines = "".join(f"{t.key}\t{paths[files[t.key]]}\n" for t in tracks)
+            _ssh(host, f"mkdir -p {q(root)}/lists {q(stage)} && cat > {q(listing)} <<'TRANE_EOF'\n{lines}TRANE_EOF\n")
             run = ["rsync", "-a", "--timeout=120"]
-            subprocess.run(run + [f"{content.MUSIC_ROOT / folder}/", f"{host}:{root}/music/{folder}/"], check=True, timeout=3600)
             subprocess.run(run + ["--include=*/", "--include=*.opus", "--exclude=*", "--prune-empty-dirs", f"{tracks[0].dir.parent}/",
                                   f"{host}:{stage}/"], check=True, timeout=3600)
             _sync_code(host, root)
