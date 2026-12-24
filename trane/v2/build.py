@@ -329,7 +329,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
             said = [quotes[e[6:]] for e in v["evidence"] or [] if e.startswith("quote:") and e[6:] in quotes]
             if said:
                 v["data"] = (v["data"] or {}) | {"credits": [
-                    {"words": q["quote"], "who": (sources.get(q["source"]) or {}).get("author") or q["source"],
+                    {"words": q["quote"], "who": (sources.get(q["source"]) or {}).get("author") or (sources.get(q["source"]) or {}).get("venue") or q["source"],
                      "year": (sources.get(q["source"]) or {}).get("year")} for q in said]}
         return v
 

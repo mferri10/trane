@@ -42,7 +42,7 @@ def voice(c, catalogue: dict) -> str:
 
 def _line(c, catalogue: dict) -> str:
     s = catalogue.get(c["source"]) or {}
-    who = c["speaker"] or s.get("author") or c["source"]
+    who = c["speaker"] or s.get("author") or s.get("in") or c["source"]
     return f"{c['id']} | {c['relation']} | {c['subject']} > {c['object']} | {c['line']} | {who}, {s.get('year') or 'n.d.'}"
 
 

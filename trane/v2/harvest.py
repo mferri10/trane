@@ -52,7 +52,7 @@ from pathlib import Path
 from trane import content, sources
 from trane.ask import index, model
 from trane.v2 import ledger as ledger_mod
-from trane.v2 import pack, store
+from trane.v2 import issues, pack, store
 
 VERSION = "harvest-1"
 SELECTOR = pack.READER
@@ -445,6 +445,8 @@ def bibliography(reply: dict, page: dict, text: str, record_year: int | None = N
             year = y
             break
     kind = reply.get("kind") if reply.get("kind") in content.SOURCE_KINDS else "web"
+    if issue := issues.of(page.get("url") or ""):     # the file holds every writer of the issue
+        return {"author": "", "title": issue["title"], "venue": issue["venue"], "year": issue["year"] or year, "kind": kind}
     return {"author": str(author).strip(), "title": str(title).strip()[:300], "venue": str(venue).strip()[:200], "year": year, "kind": kind}
 
 
