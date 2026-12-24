@@ -7,7 +7,7 @@ import pytest
 
 import trane.content as content
 from trane.ask import model
-from trane.v2 import claim_sets, import_legacy, store, write
+from trane.v2 import claim_sets, import_legacy, originals, store, write
 from trane.v2 import ledger as ledger_mod
 from trane.v2 import openai_batch as O
 from trane.v2.ingest import batch as B
@@ -310,3 +310,35 @@ def test_a_failure_of_the_card_leaves_the_vectors_to_the_home_machine(v2, monkey
     ctx.log = lines.append
     monkeypatch.setattr(ST, "gpu_ready", lambda host: (False, "ayler does not answer"))
     assert ST.gpu_embed(ctx, []) is None and "run at home" in lines[0]
+
+
+def test_a_box_on_the_shelf_gives_only_the_tracks_of_the_original_album(v2):
+    folder = content.MUSIC_ROOT / "Tester__1960__Alpha_Box"
+    folder.mkdir(parents=True)
+    for n in ("01 One (take 2).mp3", "02 Two.mp3", "03 One.mp3"):
+        (folder / n).write_bytes(b"")
+    assert len(import_legacy.shelf_tracks(folder)) == 3
+    listing = content.CONTENT / "originals.yaml"
+    listing.write_text("Tester__1960__Alpha_Box:\n  tracks:\n  - 03 One.mp3\n  - 02 Two.mp3\n")
+    assert [t["file"] for t in import_legacy.shelf_tracks(folder)] == ["03 One.mp3", "02 Two.mp3"]   # in the order of the album
+    listing.write_text("Tester__1960__Alpha_Box:\n  tracks:\n  - 04 Gone.mp3\n")
+    with pytest.raises(ValueError, match="04 Gone.mp3"):
+        import_legacy.shelf_tracks(folder)
+
+
+def test_the_store_drops_the_tracks_of_the_box_and_keeps_their_quotes(v2):
+    (content.CONTENT / "originals.yaml").write_text("Tester__1960__Alpha:\n  tracks:\n  - z.mp3\n  - x.mp3\n")
+    with store.writer() as conn:
+        conn.execute("INSERT INTO tracks (id, record, slug, position, title, duration, file) VALUES ('alpha/zero', 'alpha', 'zero', 0, 'Zero', 60, 'y.mp3')")
+        conn.execute("INSERT INTO tracks (id, record, slug, position, title, duration, file) VALUES ('alpha/two', 'alpha', 'two', 2, 'Two', 60, 'z.mp3')")
+        conn.execute("UPDATE records SET featured = 'zero' WHERE id = 'alpha'")
+        conn.execute("INSERT INTO sources (id, title, kind) VALUES ('s1', 'A book', 'book')")
+        conn.execute("INSERT INTO quotes (id, source, quote, record, track, t) VALUES ('q', 's1', 'Zero is short', 'alpha', 'alpha/zero', 3)")
+        conn.execute("INSERT INTO paths (id, title) VALUES ('p', 'A path')")
+        conn.execute("INSERT INTO path_steps (path, position, track) VALUES ('p', 1, 'alpha/zero')")
+        assert originals.apply(conn) == {"alpha": {"dropped": ["zero"], "paths": ["p"]}}
+        assert originals.apply(conn) == {}
+        assert [tuple(r) for r in conn.execute("SELECT id, position FROM tracks ORDER BY position")] == [("alpha/two", 1), ("alpha/one", 2)]
+        assert tuple(conn.execute("SELECT record, track FROM quotes WHERE id = 'q'").fetchone()) == ("alpha", None)
+        assert conn.execute("SELECT featured FROM records").fetchone()[0] is None
+        assert conn.execute("SELECT count(*) FROM paths").fetchone()[0] == 0

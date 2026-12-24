@@ -1,0 +1,129 @@
+# The original album, for a folder of the shelf that holds a box, a complete edition or a reissue with extra tracks
+# (Marco, 2026-12-24: "i don't care about tracks not in the originals"). `tracks`: the files to use, in the order of the
+# first release (`first`: its MusicBrainz release). The new version reads the folder through this list
+# (trane/v2/import_legacy.py, trane/v2/originals.py). A folder that is not here counts whole.
+Eric_Dolphy_Quartet__2012__Eric_Dolphy_Quartet_In_Europe_The_Complete_1961_Copenhagen_Concerts:
+  record: dolphy-in-europe
+  first: f32d2b2c-7b5b-4406-9443-a788dd51e627
+  tracks:
+  - 11 - Hi-Fly.mp3
+  - 08 - Glad To Be Unhappy.mp3
+  - 09 - God Bless The Child.mp3
+  - 12 - Oleo.mp3
+Charlie_Parker__2004__Complete_Jazz_at_Massey_Hall:
+  record: jazz-at-massey-hall
+  first: 85852184-01f4-4770-bd03-87b42b8108fa
+  tracks:
+  - 01. Perdido.mp3
+  - 02. Salt Peanuts.mp3
+  - 03. All The Things You Are.mp3
+  - 12. Wee (Allen's Alley).mp3
+  - 13. Hot House.mp3
+  - 14. A Night In Tunisia.mp3
+Sonny_Rollins__1962__Our_Man_In_Jazz:
+  record: our-man-in-jazz
+  first: 006f8bc3-cc52-4158-b6c8-84f06748b6fa
+  tracks:
+  - 01 Oleo.mp3
+  - 02 Dearly Beloved.mp3
+  - 03 Doxy.mp3
+Sonny_Rollins__1958__Freedom_Suite:
+  record: freedom-suite
+  first: de437c7e-bb9e-4d1d-987a-1407cb6c2c22
+  tracks:
+  - 01 - The Freedom Suite.mp3
+  - 02 - Someday I'll Find You.mp3
+  - 03 - Will You Still Be Mine_.mp3
+  - 04 - Till There Was You (take 4).mp3
+  - 06 - Shadow Waltz.mp3
+Cecil_Taylor_Quartet__1956__Jazz_Advance:
+  record: jazz-advance
+  first: e5357b9f-ce4a-4b03-baa5-7eed099eb34f
+  tracks:
+  - 01 - Bemsha Swing.mp3
+  - 02 - Charge 'em Blues.mp3
+  - 03 - Azure.mp3
+  - 04 - Song.mp3
+  - 05 - You'd be so nice to come home to.mp3
+  - 06 - Rick Kick Shaw.mp3
+Benny_Goodman__1950__The_Famous_1938_Carnegie_Hall_Jazz_Concert:
+  record: the-famous-1938-carnegie-hall-jazz-concert
+  first: f9b8c887-a91b-4236-971f-a6065fbfe80f
+  tracks:
+  - 1-02 Don't Be That Way.mp3
+  - 1-04 One O'Clock Jump.mp3
+  - 1-06 Sensation Rag.mp3
+  - 1-07 I'm Coming Virginia.mp3
+  - 1-08 When My Baby Smiles at Me.mp3
+  - 1-09 Shine.mp3
+  - 1-10 Blue Reverie.mp3
+  - 1-12 Life Goes to a Party.mp3
+  - 1-14 Honeysuckle Rose.mp3
+  - 1-16 Body and Soul.mp3
+  - 1-18 Avalon.mp3
+  - 1-19 The Man I Love.mp3
+  - 1-20 I Got Rhythm.mp3
+  - 2-01 Blue Skies.mp3
+  - 2-02 Loch Lomond.mp3
+  - 2-04 Blue Room.mp3
+  - 2-05 Swingtime in the Rockies.mp3
+  - 2-07 Bei mir bist Du schön.mp3
+  - 2-09 China Boy.mp3
+  - 2-10 Stompin' at the Savoy.mp3
+  - 2-12 Dizzy Spells.mp3
+  - 2-14 Sing Sing Sing (With a Swing).mp3
+  - 2-18 Big John's Special.mp3
+George_Russell_Smalltet__1957__The_Jazz_Workshop:
+  record: the-jazz-workshop
+  first: 1042198e-37f7-448b-a535-79d22c3a0e56
+  tracks:
+  - George Russell Smalltet - The Jazz Workshop - 01 - Ye Hypocrite, Ye Beelzebub.mp3
+  - George Russell Smalltet - The Jazz Workshop - 02 - Jack's Blues.mp3
+  - George Russell Smalltet - The Jazz Workshop - 03 - Livingstone I Presume.mp3
+  - George Russell Smalltet - The Jazz Workshop - 04 - Ezz-thetic.mp3
+  - George Russell Smalltet - The Jazz Workshop - 05 - Night Sound.mp3
+  - George Russell Smalltet - The Jazz Workshop - 06 - Round Johnny Rondo.mp3
+  - George Russell Smalltet - The Jazz Workshop - 07 - Fellow Delegates.mp3
+  - George Russell Smalltet - The Jazz Workshop - 08 - Witch Hunt.mp3
+  - George Russell Smalltet - The Jazz Workshop - 09 - The Sad Sergeant.mp3
+  - George Russell Smalltet - The Jazz Workshop - 10 - Knights of the Steamtable.mp3
+  - George Russell Smalltet - The Jazz Workshop - 11 - Ballad of Hix Blewitt.mp3
+  - George Russell Smalltet - The Jazz Workshop - 12 - Concerto for Billy the Kid.mp3
+Wayne_Shorter__1965__Speak_No_Evil:
+  record: speak-no-evil
+  first: 2e2833d1-a6b0-48a4-aba0-4d5fc1a0c436
+  tracks:
+  - 01 witch hunt.mp3
+  - 02 fee-fi-fo-fum.mp3
+  - 03 dance cadaverous.mp3
+  - 04 speak no evil.mp3
+  - 05 infant eyes.mp3
+  - 06 wild flower.mp3
+Archie_Shepp__1965__Fire_Music:
+  record: fire-music
+  first: 0c801d46-afea-3610-b466-a9e5b813b275
+  tracks:
+  - 1 - Hambone.mp3
+  - 2 - Los Olivados.mp3
+  - 3 - Malcolm, Malcolm - Semper Malcolm.mp3
+  - 4 - Prelude to a Kiss.mp3
+  - 5 - The Girl from Ipanema.mp3
+Roscoe_Mitchell_Sextet__1966__Sound:
+  record: sound
+  first: 344db9e5-8dd4-42d4-905f-ab4d33f85727
+  tracks:
+  - 04 Ornette.mp3
+  - 03 The Little Suite.mp3
+  # The LP is a splice of the two takes, so both stay.
+  - 02 Sound 1.mp3
+  - 05 Sound 2.mp3
+Thelonious_Monk_with_John_Coltrane__1961__Thelonious_Monk_with_John_Coltrane:
+  record: thelonious-monk-with-john-coltrane
+  first: 4f1b80df-2f09-47ef-828a-e609332653ca
+  tracks:
+  - 01 Ruby, My Dear.mp3
+  - 02 Trinkle, Tinkle.mp3
+  - 03 Off Minor.mp3
+  - 04 Nutty.mp3
+  - 05 Epistrophy.mp3
+  - 06 Functional.mp3

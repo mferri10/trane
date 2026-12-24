@@ -62,8 +62,19 @@ def slug(s: str) -> str:
 
 # --- the shelf -------------------------------------------------------------------------------------------------
 
+ORIGINALS = "originals.yaml"
+
+
+def original_files(folder: str) -> list | None:
+    """The files of the original album in this folder, in its order; None when the whole folder is the album."""
+    entry = (content.load_yaml(ORIGINALS, {}) or {}).get(folder)
+    return list(entry["tracks"]) if entry else None
+
+
 def shelf_tracks(folder: Path) -> list:
-    """Every audio file under a record folder, in path order: `{file, title, duration, disc, number}`."""
+    """The audio files of a record folder: `{file, title, duration, disc, number}`. In path order; but a folder that
+    `content/originals.yaml` names gives only the tracks of the original album, in the order of that album (a box or a
+    reissue stands on the shelf in its place, trane-a100)."""
     out = []
     for p in sorted(folder.rglob("*")):
         if not p.is_file() or p.suffix.lower() not in AUDIO_EXT:
@@ -80,7 +91,14 @@ def shelf_tracks(folder: Path) -> list:
         except Exception:
             pass
         out.append({"file": str(p.relative_to(folder)), "title": title, "duration": duration, "disc": disc, "number": number})
-    return out
+    keep = original_files(folder.name)
+    if keep is None:
+        return out
+    by_file = {x["file"]: x for x in out}
+    lost = [f for f in keep if f not in by_file]
+    if lost:
+        raise ValueError(f"content/originals.yaml names files that are not in {folder.name}: {', '.join(lost)}")
+    return [by_file[f] for f in keep]
 
 
 def _int(s: str):
