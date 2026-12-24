@@ -336,9 +336,12 @@ def test_the_store_drops_the_tracks_of_the_box_and_keeps_their_quotes(v2):
         conn.execute("INSERT INTO quotes (id, source, quote, record, track, t) VALUES ('q', 's1', 'Zero is short', 'alpha', 'alpha/zero', 3)")
         conn.execute("INSERT INTO paths (id, title) VALUES ('p', 'A path')")
         conn.execute("INSERT INTO path_steps (path, position, track) VALUES ('p', 1, 'alpha/zero')")
+        conn.execute("INSERT INTO tag_classes (key, tag, record, track, ref, source, text, relation, named_by, words, model) VALUES "
+                     "('k', 'style:bebop', 'alpha', 'alpha/zero', 'quote:q', 's1', 'Zero is bebop', 'applies', 'critic', 'is bebop', 'm')")
         assert originals.apply(conn) == {"alpha": {"dropped": ["zero"], "paths": ["p"]}}
         assert originals.apply(conn) == {}
         assert [tuple(r) for r in conn.execute("SELECT id, position FROM tracks ORDER BY position")] == [("alpha/two", 1), ("alpha/one", 2)]
         assert tuple(conn.execute("SELECT record, track FROM quotes WHERE id = 'q'").fetchone()) == ("alpha", None)
         assert conn.execute("SELECT featured FROM records").fetchone()[0] is None
         assert conn.execute("SELECT count(*) FROM paths").fetchone()[0] == 0
+        assert tuple(conn.execute("SELECT relation, track, words FROM tag_classes").fetchone()) == ("mentions", None, "")   # `tags assign` runs

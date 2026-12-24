@@ -43,6 +43,8 @@ def apply(conn) -> dict:
         paths = [p[0] for p in conn.execute(f"SELECT DISTINCT path FROM path_steps WHERE track IN ({marks}) ORDER BY path", ids)]
         conn.executemany("DELETE FROM paths WHERE id = ?", [(p,) for p in paths])
         conn.execute(f"UPDATE quotes SET track = NULL, t = NULL WHERE track IN ({marks})", ids)
+        # A sentence that gives an era or a style to such a track says nothing about the original album.
+        conn.execute(f"UPDATE tag_classes SET relation = 'mentions', track = NULL, named_by = NULL, words = '' WHERE track IN ({marks})", ids)
         conn.execute(f"DELETE FROM tracks WHERE id IN ({marks})", ids)
         if r["featured"] in {t["slug"] for t in gone} | set(ids):
             conn.execute("UPDATE records SET featured = NULL WHERE id = ?", (r["id"],))
