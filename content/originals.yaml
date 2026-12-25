@@ -173,16 +173,23 @@ Miles_Davis__1972__The_Complete_On_The_Corner_Sessions:
   - 04. One And One.mp3
   - 05. Helen Butte,Mr. Freedom X.mp3
 Thelonious_Monk__1951__1947_Genius_of_Modern_Music_Vol1:
-  # The LP of 1956 has twelve tracks. The CD lacks I Mean You, Epistrophy and Misterioso (1948).
+  # The LP of 1956 has twelve tracks. The CD lacks I Mean You, Epistrophy and Misterioso (1948): they come from a copy
+  # of the LP (trane-a118).
   record: genius-of-modern-music-volume-1
   first: a87f990c-88ff-4f6c-9014-e7a200a294b4
   tracks:
   - 20 - 'Round Midnight.mp3
   - 11 - Off Minor.mp3
   - 08 - Ruby My Dear.mp3
+  - file: ../Thelonious_Monk__1951__Genius_of_Modern_Music_Volume_One/04 I Mean You.mp3
+    title: I Mean You
   - 10 - April In Paris.mp3
   - 17 - In Walked Bud.mp3
   - 04 - Thelonious.mp3
+  - file: ../Thelonious_Monk__1951__Genius_of_Modern_Music_Volume_One/08 Epistrophy.mp3
+    title: Epistrophy
+  - file: ../Thelonious_Monk__1951__Genius_of_Modern_Music_Volume_One/09 Misterioso.mp3
+    title: Misterioso
   - 09 - Well You Needn't.mp3
   - 12 - Introspection.mp3
   - 01 - Humph.mp3
