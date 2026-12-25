@@ -377,3 +377,27 @@ def test_a_track_that_the_folder_lacks_comes_from_another_folder(v2, monkeypatch
         assert [tuple(r) for r in conn.execute("SELECT id, position FROM tracks ORDER BY position")] == [("alpha/first", 1), ("alpha/one", 2)]
         assert [r["id"] for r in ST.holders(conn, "Tester__2003__Alpha_Remaster")] == ["alpha"]   # no second record from that folder
     assert content.shelf_path("Tester__1960__Alpha", "../Tester__2003__Alpha_Remaster/01 First.mp3") == "Tester__2003__Alpha_Remaster/01 First.mp3"
+
+
+def test_an_incomplete_tag_pack_is_built_again(monkeypatch, tmp_path):
+    from trane.v2 import pack as P
+
+    class FakeBatch:
+        name, db, dir, ledger, log = "x", None, tmp_path, tmp_path / "l.jsonl", staticmethod(lambda *_: None)
+
+        def room(self, share, what):
+            return share
+
+    built = []
+
+    def build_tag(tag, **_):
+        built.append(tag)
+        cut = tag == "tune:b" and built.count(tag) == 1
+        return {"tag": tag, "stats": {"failed": [{"batch": "group:record", "error": "cut off"}] if cut else [], "independent": 3}}
+
+    monkeypatch.setattr(P, "build_tag", build_tag)
+    monkeypatch.setattr(store, "reader", lambda *_: type("C", (), {"close": lambda self: None})())
+    B.tag_packs(FakeBatch(), ["tune:a", "tune:b"])
+    B.tag_packs(FakeBatch(), ["tune:a", "tune:b"])
+    B.tag_packs(FakeBatch(), ["tune:a", "tune:b"])
+    assert sorted(built) == ["tune:a", "tune:b", "tune:b"]

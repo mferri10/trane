@@ -390,13 +390,13 @@ def tag_file(b: Batch, tag: str, kind: str) -> Path:
 
 
 def tag_packs(b: Batch, tags: list) -> dict:
-    """{tag: its pack}: read once and kept, so a second run pays for nothing."""
+    """{tag: its pack}: read once and kept, so a second run pays for nothing. A pack with a failed call is built again."""
     from trane.v2 import pack as P
 
     def one(tag):
         f = tag_file(b, tag, "pack")
-        if f.exists():
-            return tag, json.loads(f.read_text())
+        if f.exists() and not (kept := json.loads(f.read_text()))["stats"]["failed"]:
+            return tag, kept
         b.room(0.35, "the packs of the tags")
         conn = store.reader(b.db)
         try:
@@ -451,7 +451,7 @@ def panels(b: Batch) -> None:
     due, thin = {}, []
     for tag, p in packs.items():
         n = p["stats"]["independent"]
-        if n < T.LEAST_SOURCES:
+        if n < T.least(tag, tag in old):
             thin.append(tag)
         elif tag not in last or (last[tag] and n >= T.REFRESH * last[tag]):
             due[tag] = p

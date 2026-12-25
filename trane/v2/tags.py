@@ -19,7 +19,8 @@ discography: persons, labels, places, tunes, and the terms of the legacy excerpt
 The panel of a tag (`due`, `store_panel`): a written text from the tag pack (`trane.v2.pack.build_tag`, the writer
 `trane.v2.write.write_panel`) for a tag that `WRITTEN` admits, or that has a legacy text, and whose pack holds
 `LEAST_SOURCES` independent sources or more; a plain panel (its facts, its records, its links) for any other. A legacy
-text stays in `tags.body` and shows until a written panel stands (trane-a100; before that it was never written again). A written panel is written again when its pack holds twice the independent sources
+text stays in `tags.body` and shows until a written panel stands (trane-a100; before that it was never written again); its
+tag needs `LEAST_FOR_OLD` sources, and a tag of `KEEPS_OLD` keeps it. A written panel is written again when its pack holds twice the independent sources
 it was written from (`REFRESH`).
 
     uv run python -m trane.v2.tags classify --budget USD [--dry-run]   the calls; the classes go to `tag_classes`
@@ -429,7 +430,18 @@ WRITTEN = ("label", "era", "style", "term", "tune")   # tunes: Marco, 2026-12-17
 NOT_ON_RECORD = ("liner notes", "design", "photography", "art direction", "graphic design", "mastering", "transfer", "illustration",
                  "booklet editor", "compiler")
 LEAST_SOURCES = 2
+# The 65 legacy texts read beside the new ones (trane-a100, 2026-12-25): with two to four sources, all five new texts said
+# less than the old one (a march with no word on what a march is). From six up, one was worse.
+LEAST_FOR_OLD = 5
+KEEPS_OLD = {"term:through-composed": "the new text left out that the piece does not return to its start"}
 REFRESH = 2.0
+
+
+def least(tag: str, old: bool) -> float:
+    """The independent sources that the pack of a tag needs for a written panel. `old`: the tag has a legacy text."""
+    if old and tag in KEEPS_OLD:
+        return float("inf")
+    return LEAST_FOR_OLD if old else LEAST_SOURCES
 
 
 def by_rule(conn) -> dict:
@@ -467,7 +479,10 @@ def due(conn, tag: str, independent: int | None) -> tuple:
         return "plain", "the type rule does not admit it"
     if independent is None:
         return "plain", f"{rule}; no pack yet"
-    if independent < LEAST_SOURCES:
+    old = conn.execute("SELECT trim(body) != '' FROM tags WHERE id = ?", (tag,)).fetchone()
+    if old and old[0] and tag in KEEPS_OLD:
+        return "plain", f"the legacy text stays: {KEEPS_OLD[tag]}"
+    if independent < least(tag, bool(old and old[0])):
         return "plain", f"{rule}; {independent} independent source(s) in the pack"
     if last is None:
         return "write", f"{rule}; {independent} independent sources"

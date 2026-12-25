@@ -132,7 +132,7 @@ def test_a_track_deep_in_a_tail_gets_the_term(db, monkeypatch):
 # ---- which tags get a written panel --------------------------------------------------------------------------
 
 
-def test_the_panel_rules(db):
+def test_the_panel_rules(db, monkeypatch):
     with store.writer() as conn:
         for tid, type_, body in (("person:ann-tester", "person", ""), ("person:pic-taker", "person", ""), ("term:vamp", "term", "A legacy text."),
                                  ("term:alone", "term", "Another legacy text."),
@@ -150,7 +150,10 @@ def test_the_panel_rules(db):
     assert "person:pic-taker" not in rule        # a photograph does not put a person on a record
     assert rule["tune:x"] == "tune"             # tunes joined after the panel bench
     assert tags.due(conn, "term:vamp", 9)[0] == "write"       # a legacy text is written again (trane-a100)
-    assert tags.due(conn, "term:vamp", 1)[0] == "plain"       # a thin pack: the old text stays
+    assert tags.due(conn, "term:vamp", 4)[0] == "plain"       # a thin pack: the old text stays
+    assert tags.due(conn, "term:vamp", 5)[0] == "write"
+    monkeypatch.setitem(tags.KEEPS_OLD, "term:vamp", "it said less")
+    assert tags.due(conn, "term:vamp", 9) == ("plain", "the legacy text stays: it said less")
     assert rule["term:alone"] == "a legacy text"              # on no record, and still admitted
     assert tags.due(conn, "term:ostinato", None)[0] == "plain"
     assert tags.due(conn, "term:ostinato", 1)[0] == "plain"
