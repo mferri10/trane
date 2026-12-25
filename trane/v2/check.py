@@ -16,7 +16,8 @@ Problems:
 - the class of a model points at a quote or a source that does not exist;
 - a nomination names a chunk outside its chapter;
 - a claim of the literature stands in a group that does not exist, a group disagrees on its count, or a side of a
-  dispute is not the head of a group. `--quotes` also tests the quote of every claim against its stored text.
+  dispute is not the head of a group. `--quotes` also tests the quote of every claim against its stored text, and
+  the quotes of `content/tag-seeds.yaml`.
 
 Warnings: an outside id that is still unresolved (a record with no MusicBrainz release, a track with no recording,
 a person tag with no artist id), and a stored quote that is not found but that nothing uses.
@@ -412,6 +413,19 @@ def verify_quotes(conn: sqlite3.Connection) -> int:
     return changed
 
 
+def seeds() -> list:
+    """The claims of `content/tag-seeds.yaml` whose quote the stored text of the source does not hold."""
+    from trane.v2 import pack
+
+    out = []
+    for tag in content.load_yaml("tag-seeds.yaml", {}) or {}:
+        try:
+            pack.seed_claims(tag)
+        except (ValueError, OSError) as e:
+            out.append(str(e))
+    return out
+
+
 def lost_claims(conn: sqlite3.Connection) -> list:
     """The claims whose quote no longer stands in the stored text."""
     by: dict = {}
@@ -437,7 +451,7 @@ def main(argv=None) -> None:
     errs, warns = problems(args.db)
     if args.quotes:
         with store.reader(args.db) as conn:
-            errs += lost_claims(conn)
+            errs += lost_claims(conn) + seeds()
     for w in warns:
         print(f"warning: {w}")
     for e in errs:

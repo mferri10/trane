@@ -5,7 +5,7 @@ import json
 import pytest
 
 from trane.v2 import build as v2_build
-from trane.v2 import pack, store, tags, write
+from trane.v2 import check, pack, store, tags, write
 from trane.v2.connect.core import Library
 
 RECORDS = [("alpha", "Alpha Suite", "Ann Tester", 1960), ("beta", "Beta Blues", "Bob Other", 1961)]
@@ -288,17 +288,6 @@ def test_a_failed_reading_batch_is_read_again_in_two_halves(tmp_path):
 # ---------------- what a panel must not miss (trane-a118) ----------------
 
 
-def test_every_seed_names_a_tag_a_source_and_a_point():
-    seeds = pack.content.load_yaml("tag-seeds.yaml", {})
-    catalogue = pack.content.load_yaml("sources.yaml", {})
-    known = {s["id"] for s in catalogue} if isinstance(catalogue, list) else set(catalogue)
-    assert seeds
-    for tag, s in seeds.items():
-        assert ":" in tag and s["point"] and s["claims"], tag
-        for c in s["claims"]:
-            assert set(c) == {"text", "source", "quote"} and c["source"] in known, (tag, c)
-
-
 def test_a_seed_becomes_a_claim_only_when_its_source_holds_the_quote(tmp_path, monkeypatch):
     monkeypatch.setattr(pack.sources, "SOURCES", tmp_path)
     (tmp_path / "a-book.txt").write_text("Melodies were property,\nwhereas chords were not.")
@@ -310,6 +299,7 @@ def test_a_seed_becomes_a_claim_only_when_its_source_holds_the_quote(tmp_path, m
     seed["quote"] = "chords were property too"
     with pytest.raises(ValueError, match="does not hold"):
         pack.seed_claims("term:contrafact")
+    assert "does not hold" in check.seeds()[0]
 
 
 def test_the_writer_gets_the_point_of_a_seeded_tag():
