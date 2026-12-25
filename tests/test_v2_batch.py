@@ -385,19 +385,31 @@ def test_an_incomplete_tag_pack_is_built_again(monkeypatch, tmp_path):
     class FakeBatch:
         name, db, dir, ledger, log = "x", None, tmp_path, tmp_path / "l.jsonl", staticmethod(lambda *_: None)
 
-        def room(self, share, what):
-            return share
+        def rounds(self, fn):
+            fn(None)   # the first round: every call is noted, none is answered
+            return fn(lambda *_, **__: None)
 
     built = []
 
-    def build_tag(tag, **_):
+    def build_tag(tag, reader, chat, **_):
+        assert reader.startswith("openai/")
+        if chat is None:
+            raise ledger_mod.Pending(tag)
         built.append(tag)
         cut = tag == "tune:b" and built.count(tag) == 1
         return {"tag": tag, "stats": {"failed": [{"batch": "group:record", "error": "cut off"}] if cut else [], "independent": 3}}
 
     monkeypatch.setattr(P, "build_tag", build_tag)
+    monkeypatch.setattr(P, "tag_facts", lambda conn, tag: {})
+    monkeypatch.setattr(P, "tag_passages", lambda f: [])
     monkeypatch.setattr(store, "reader", lambda *_: type("C", (), {"close": lambda self: None})())
     B.tag_packs(FakeBatch(), ["tune:a", "tune:b"])
     B.tag_packs(FakeBatch(), ["tune:a", "tune:b"])
     B.tag_packs(FakeBatch(), ["tune:a", "tune:b"])
     assert sorted(built) == ["tune:a", "tune:b", "tune:b"]
+
+
+def test_a_batch_can_refuse_every_call_on_openrouter(monkeypatch):
+    monkeypatch.setenv("TRANE_NO_OPENROUTER", "1")
+    with pytest.raises(model.ModelError, match="no call on OpenRouter"):
+        model.chat("deepseek/deepseek-v4.1-flash", [{"role": "user", "content": "x"}])

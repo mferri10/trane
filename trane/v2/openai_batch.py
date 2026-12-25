@@ -25,8 +25,8 @@ from trane.v2 import ledger as ledger_mod
 
 API = "https://api.openai.com/v1"
 PREFIX = "openai/"
-# USD per million tokens: input, cached input, output. The batch form costs half (OpenAI's model page, 2026-12-24).
-PRICES = {"gpt-6.3-astra": (8.0, 0.4, 40.0)}
+# USD per million tokens: input, cached input, output. The batch form costs half (OpenAI's model pages, 2026-12-25).
+PRICES = {"gpt-6.3-astra": (8.0, 0.4, 40.0), "gpt-6.1-terra": (1.0, 0.05, 5.0), "gpt-6-luna": (0.1, 0.01, 0.5)}
 BATCH_SHARE = 0.5
 POLL = 60                      # seconds between two looks at a batch
 QUEUE_TOKENS = 1_500_000       # input tokens of one batch at most: the queue of a model has a limit per account

@@ -54,6 +54,9 @@ LANES = {"resolve": ("musicbrainz", 1), "stems": ("card", 1), "evidence": ("proc
 JOB_LIMIT = 15.0        # USD: a box set of ten hours costs about 6 for the hearing alone
 SHARES = {"connect": 12.0, "paths": 6.0}   # USD at most, for the whole batch
 TAG_JOBS = 6
+# The reader of the tag packs. On twelve tunes it found as many independent sources as DeepSeek (270 against 274), with no
+# call cut off, at about 0.03 USD a pack; gpt-6-luna found half the claims (trane-a100, 2026-12-25).
+TAG_READER = "openai/gpt-6.1-terra"
 
 
 def folder(name: str) -> Path:
@@ -390,32 +393,44 @@ def tag_file(b: Batch, tag: str, kind: str) -> Path:
 
 
 def tag_packs(b: Batch, tags: list) -> dict:
-    """{tag: its pack}: read once and kept, so a second run pays for nothing. A pack with a failed call is built again."""
+    """{tag: its pack}: read once and kept, so a second run pays for nothing. A pack with a failed call is built again.
+    `TAG_READER` reads and groups, in batches on OpenAI's own key (Marco, 2026-12-25)."""
     from trane.v2 import pack as P
 
-    def one(tag):
+    out, found = {}, {}
+    for tag in tags:
         f = tag_file(b, tag, "pack")
         if f.exists() and not (kept := json.loads(f.read_text()))["stats"]["failed"]:
-            return tag, kept
-        b.room(0.35, "the packs of the tags")
+            out[tag] = kept
+    todo = [t for t in tags if t not in out]
+    if not todo:
+        return out
+    b.log(f"panels: {len(out)} of {len(tags)} packs are kept, {len(todo)} to build with {TAG_READER}")
+
+    def one(tag, chat):
         conn = store.reader(b.db)
         try:
-            p = P.build_tag(tag, ledger=b.ledger, conn=conn, log=lambda *_: None, read_file=tag_file(b, tag, "read"))
+            if tag not in found:   # the same passages in every round, so the same calls
+                found[tag] = P.tag_passages(P.tag_facts(conn, tag))
+            p = P.build_tag(tag, reader=TAG_READER, ledger=b.ledger, conn=conn, chat=chat, log=lambda *_: None,
+                            read_file=tag_file(b, tag, "read"), found=found[tag])
+        except ledger_mod.Pending:
+            return
         finally:
             conn.close()
         if p["stats"]["failed"]:
             b.log(f"pack {tag}: {len(p['stats']['failed'])} calls failed")
+        f = tag_file(b, tag, "pack")
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(p, ensure_ascii=False) + "\n")
-        return tag, p
+        out[tag] = p
 
-    out = {}
-    with concurrent.futures.ThreadPoolExecutor(TAG_JOBS) as pool:
-        for n, (tag, p) in enumerate(pool.map(one, tags), 1):
-            out[tag] = p
-            if n % 50 == 0:
-                b.log(f"panels: {n} of {len(tags)} packs; {spent(b.name, b.db):.2f} USD")
-    return out
+    def every(chat):
+        with concurrent.futures.ThreadPoolExecutor(TAG_JOBS) as pool:
+            list(pool.map(lambda t: one(t, chat), [t for t in todo if t not in out]))
+
+    b.rounds(every)
+    return {t: out[t] for t in tags}
 
 
 def write_panels(b: Batch, packs: dict) -> dict:
@@ -501,6 +516,8 @@ def second_half(name: str, until: str | None = None, db=None, log=None, stages=N
     b = Batch(name, db, log)
     whole = WHOLE if whole is None else whole
     os.environ["TRANE_OPENAI_DIRECT"] = "1"   # the calls of the writer that no batch takes: the paths
+    if b.state.get("no_openrouter"):
+        os.environ["TRANE_NO_OPENROUTER"] = "1"
     late = [j["id"] for j in jobs(name, db) if HOLD not in j["done"]]
     if late:
         b.log(f"{len(late)} jobs are not at the hold and stay behind: {late}")
@@ -572,6 +589,7 @@ def parser(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("--budget", type=float, help="USD on OpenRouter for the whole batch")
     ap.add_argument("--folders", type=Path, help="where the audio is: kay's batch .jsonl, or a YAML map release group -> folder")
     ap.add_argument("--until", help="go: hold after this stage")
+    ap.add_argument("--no-openrouter", action="store_true", help="go: refuse every call on OpenRouter, from now on in this batch")
     ap.add_argument("--only", nargs="*", default=[], help="panels: the tags of the trial")
     ap.add_argument("--job", type=int)
     ap.add_argument("--stage")
@@ -602,6 +620,8 @@ def main(args) -> None:
     elif args.do == "go":
         if args.until and args.until not in [n for n, _ in ST.STAGES]:
             raise SystemExit(f"no stage {args.until}")
+        if args.no_openrouter:
+            save(load(args.name) | {"no_openrouter": True})
         second_half(args.name, args.until)
     elif args.do == "panels":
         b = Batch(args.name)

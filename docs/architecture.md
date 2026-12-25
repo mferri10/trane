@@ -1147,7 +1147,7 @@ The app of the new version (trane-a97, `app/src/app/v2/`). `docs/ux-map.md` stat
 
 A track that the folder lacks comes from another folder: `file: ../<folder>/<file>`, with its `title`. *Giant Steps* had five of seven tracks and *Let Freedom Ring* one of four. The tracks that were there keep their files, because their evidence and the times of their quotes belong to those files. `originals apply` adds the new tracks with their works and players; then the stages `stems`, `evidence`, `pack` and `tags` of the record run again. `content.shelf_path` gives the path under the music root to every reader.
 
-**The budget** (`--budget`) bounds the spend on OpenRouter. The credit of the OpenAI account bounds the writer.
+**The budget** (`--budget`) bounds the spend on OpenRouter: the hearing, the packs of the records and the linking texts. The credit of the OpenAI account bounds the writer and the packs of the tags (`TAG_READER`, `openai/gpt-6.1-terra`, in batches). `go --no-openrouter` refuses every call on OpenRouter for the rest of the batch; the canon batch has it since 2026-12-25 (Marco).
 
 ## The cloud host
 

@@ -6,6 +6,7 @@ neither prices is an error: an unpriced call is never counted as free.
 """
 
 import json
+import os
 import urllib.error
 import urllib.request
 
@@ -35,6 +36,8 @@ def _post(body: dict, timeout: float = TIMEOUT) -> dict:
 
 
 def _post_once(body: dict, timeout: float = TIMEOUT) -> dict:
+    if os.environ.get("TRANE_NO_OPENROUTER") == "1":   # a batch that Marco pays on OpenAI's own key (trane-a100)
+        raise ModelError(f"no call on OpenRouter in this run: {body.get('model')}")
     req = urllib.request.Request(
         URL,
         data=json.dumps(body).encode(),
