@@ -881,6 +881,19 @@ each call carries about 620 tokens of prompt and about 510 tokens of answer. Gem
 per minute of audio at 4 USD per million, and the answer at 20 USD per million. The whole of trane-a87 spent
 20.62 USD on hearing, of a budget of 25.
 
+### Astra with the same prompt (trane-a117, 2026-12-25)
+
+The nine whole tracks with truth, one hearing by GPT-6.3 Astra on OpenAI's own key, against the three hearings by Carbon:
+
+| Hearer | who | who (family) | change within 3 s | median miss | error of the lead shares | sections | USD per minute |
+|---|---|---|---|---|---|---|---|
+| GPT-6.3 Astra | 0.89 | 0.90 | 0.88 | 1.6 s | 0.10 | 9.0 | 0.017 |
+| Gemini 4 Carbon | 0.86 | 0.88 | 0.85 | 1.7 s | 0.10 | 7.7 | 0.008 |
+
+- Equal within what nine tracks can show; Astra cuts a little finer and costs twice as much. Astra was heard once, so its repeat is not measured here.
+- One track of 20 minutes (*Oska T.*, Ahmed) went out in two parts: the joined map has 17 sections, Carbon's 13, and the leaders agree on the large ones.
+- The maps of the 101 records of the canon are Carbon's. A new record gets Astra's.
+
 ## Embeddings (trane-a87)
 
 An embedding is a list of numbers that a neural network computes from audio. Two tracks with close lists sound

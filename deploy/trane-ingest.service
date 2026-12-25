@@ -7,7 +7,7 @@
 #   systemctl --user enable --now trane-ingest
 #
 # The settings come from the checkout's .env: OPENROUTER_API_KEY, the Oxylabs pair, TRANE_JELLYFIN_KEY, and the
-# optional TRANE_INGEST_LIMIT_USD (3), TRANE_INGEST_PANELS (1), TRANE_GPU_HOST (mferri@ayler), TRANE_GPU_DIR (trane-a87).
+# TRANE_MODELS (openai) in .env names the account that pays the models. optional TRANE_INGEST_LIMIT_USD (3), TRANE_INGEST_PANELS (1), TRANE_GPU_HOST (mferri@ayler), TRANE_GPU_DIR (trane-a87).
 # A long job runs on the lower cores at the lowest priority: nice 19, cores 0-9 (the box serves Jellyfin too).
 [Unit]
 Description=Trane ingest runner: one Jellyfin album in, one record of the new version out

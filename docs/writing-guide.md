@@ -102,7 +102,7 @@ Limits of the check. It tests words, not statements: a false sentence made only 
 
 ## The ledger
 
-`trane/v2/ledger.py`. Every call of the pack and of the writer writes one JSON line: the model, the tokens in, the tokens out, the hidden reasoning tokens inside the output, the cost in USD that OpenRouter reports, and what the call was for. A failed call writes a line too. `uv run python -m trane.v2.ledger <file> [--by what|record|model]` sums it. No call caps its output tokens (standing rule 34).
+`trane/v2/ledger.py`. Every call of the pack and of the writer writes one JSON line: the model, the tokens in, the tokens out, the hidden reasoning tokens inside the output, the cost in USD (as OpenRouter reports it, or from `openai_batch.PRICES` for OpenAI's own key), and what the call was for. A failed call writes a line too. `uv run python -m trane.v2.ledger <file> [--by what|record|model]` sums it. No call caps its output tokens (standing rule 34).
 
 ## The bench
 
