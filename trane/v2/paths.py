@@ -41,7 +41,7 @@ import re
 from pathlib import Path
 
 from trane.v2 import ledger as ledger_mod
-from trane.v2 import store
+from trane.v2 import curate, store
 from trane.v2.connect import clips, social
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import Library
@@ -792,6 +792,7 @@ def run(db_path=None, *, budget: float = 0.0, ledger: Path | None = None, chat=N
                 data = json.loads(p["data"])
                 if data.get("seen") != seen and p["id"] not in out["grown"] and not any(g[0]["id"] == p["id"] for g in todo["grown"]):
                     conn.execute("UPDATE paths SET data = ? WHERE id = ?", (store.dumps(data | {"seen": seen}), p["id"]))
+        curate.repin(conn)
     log(f"paths: {len(out['kept'])} new, {len(out['grown'])} grown, {len(out['refused'])} refused, {len(out['failed'])} failed the check, "
         f"{out['usd']:.4f} USD")
     return out

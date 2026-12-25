@@ -112,6 +112,17 @@ def pinned_pairs(conn) -> set:
     return out
 
 
+def repin(conn) -> int:
+    """The `pinned` mark of every curated connection as the shown paths have it now. Whatever writes or drops a path calls
+    this (trane-a100). Returns how many marks changed."""
+    pins, n = pinned_pairs(conn), 0
+    for r in conn.execute("SELECT record, other, pinned FROM curated").fetchall():
+        now = int(tuple(sorted((r["record"], r["other"]))) in pins)
+        if now != r["pinned"]:
+            n += conn.execute("UPDATE curated SET pinned = ? WHERE record = ? AND other = ?", (now, r["record"], r["other"])).rowcount
+    return n
+
+
 def _has_table(conn, name: str) -> bool:
     return conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)).fetchone() is not None
 

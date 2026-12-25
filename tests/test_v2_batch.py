@@ -338,12 +338,25 @@ def test_the_store_drops_the_tracks_of_the_box_and_keeps_their_quotes(v2):
         conn.execute("INSERT INTO path_steps (path, position, track) VALUES ('p', 1, 'alpha/zero')")
         conn.execute("INSERT INTO tag_classes (key, tag, record, track, ref, source, text, relation, named_by, words, model) VALUES "
                      "('k', 'style:bebop', 'alpha', 'alpha/zero', 'quote:q', 's1', 'Zero is bebop', 'applies', 'critic', 'is bebop', 'm')")
+        conn.execute("INSERT INTO tags (id, type, name, clip) VALUES ('term:riff', 'term', 'Riff', '{\"track\": \"alpha/zero\"}'), "
+                     "('term:head', 'term', 'Head', '{\"track\": \"alpha/two\"}'), ('person:w', 'person', 'W', NULL)")
+        conn.execute("INSERT INTO work_credits (mb_work, tag, role, fact) VALUES ('w-gone', 'person:w', 'composer', 'mb:work/w-gone')")
+        conn.execute("INSERT INTO factors (id, grain, a, b, layer, direction, strength, evidence, made_by) VALUES "
+                     "(77, 'track', 'alpha/zero', 'beta/x', 'sound', 'aligned', 1, '[\"feature:1\"]', 'm')")
+        said = [{"text": "Zero is fast.", "grounds": ["factor:77"]}, {"text": "Both swing.", "grounds": ["record:alpha"]}]
+        conn.execute("INSERT INTO texts (kind, a, b, head, body, sources, written_by, written_at, sentences) VALUES ('connection', 'alpha', 'beta', 'Swing', 'Zero is fast. Both swing.', '[]', 'm', '2026-01-01', ?)", (json.dumps(said),))
+        conn.execute("INSERT INTO curated (record, other, list, position, basis, pinned, points, tracks, made_by, day) VALUES "
+                     "('alpha', 'beta', 'alike', 1, 'memory', 1, '[{\"text\": \"Swing.\", \"grounds\": []}, {\"text\": \"Zero.\", \"grounds\": [{\"ref\": \"factor:77\"}]}]', '[{\"a\": \"alpha/zero\", \"b\": \"alpha/two\"}]', 'm', '2026-01-01')")
         assert originals.apply(conn) == {"alpha": {"dropped": ["zero"], "paths": ["p"]}}
         assert originals.apply(conn) == {}
         assert [tuple(r) for r in conn.execute("SELECT id, position FROM tracks ORDER BY position")] == [("alpha/two", 1), ("alpha/one", 2)]
         assert tuple(conn.execute("SELECT record, track FROM quotes WHERE id = 'q'").fetchone()) == ("alpha", None)
         assert conn.execute("SELECT featured FROM records").fetchone()[0] is None
         assert conn.execute("SELECT count(*) FROM paths").fetchone()[0] == 0
+        assert [tuple(r) for r in conn.execute("SELECT id, clip IS NULL FROM tags WHERE type = 'term' ORDER BY id")] == [("term:head", 0), ("term:riff", 1)]
+        assert conn.execute("SELECT count(*) FROM work_credits WHERE mb_work = 'w-gone'").fetchone()[0] == 0
+        assert tuple(conn.execute("SELECT pinned, tracks, json_array_length(points) FROM curated").fetchone()) == (0, "[]", 1)
+        assert conn.execute("SELECT body FROM texts WHERE kind = 'connection'").fetchone()[0] == "Both swing."
         assert tuple(conn.execute("SELECT relation, track, words FROM tag_classes").fetchone()) == ("mentions", None, "")   # `tags assign` runs
 
 

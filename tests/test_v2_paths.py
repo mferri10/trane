@@ -194,8 +194,14 @@ def test_a_run_stores_the_kept_paths_and_the_check_is_green(db):
     with_term(4)
     with_player()
     seen = []
+    with store.writer() as conn:   # a mark that no shown path backs, as a dropped path leaves it
+        conn.execute("INSERT INTO curated (record, other, list, position, basis, pinned, points, made_by, day) VALUES "
+                     "('ra', 'rd', 'alike', 1, 'memory', 1, '[{\"text\": \"Both vamp.\", \"memory\": true, \"grounds\": []}]', 'm', '2026-01-01')")
     out = paths.run(budget=1.0, chat=fake(seen, keep=["term-vamp"]), log=quiet, today="2026-12-19")
     assert out["kept"] == ["term-vamp"] and out["refused"] == ["player-sam-side"] and out["usd"] == pytest.approx(0.02)
+    with store.writer() as conn:
+        assert conn.execute("SELECT pinned FROM curated").fetchone()[0] == 0
+        conn.execute("DELETE FROM curated")
     conn = store.reader()
     p = paths.stored(conn)["term-vamp"]
     assert p["title"] == "The vamp in four bands" and p["created_at"] == p["changed_at"] == "2026-12-19"

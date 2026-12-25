@@ -14,7 +14,7 @@ import argparse
 import json
 
 from trane import content
-from trane.v2 import import_legacy, store
+from trane.v2 import curate, import_legacy, store
 from trane.v2 import musicbrainz as mb
 
 
@@ -72,7 +72,36 @@ def apply(conn) -> dict:
         if r["featured"] in {t["slug"] for t in gone} | set(ids):
             conn.execute("UPDATE records SET featured = NULL WHERE id = ?", (r["id"],))
         out[r["id"]] = out.get(r["id"], {}) | {"dropped": [t["slug"] for t in gone], "paths": paths}
+    left_behind(conn)
     return out
+
+
+def left_behind(conn) -> None:
+    """What still points at a dropped track with no foreign key: the credits of a work that no track plays any more, the
+    clip of a term (the build then takes the best measured passage of the term, or the moment of a quote), what a
+    curated connection says and shows of such a track, and the mark that a path uses a connection."""
+    conn.execute("DELETE FROM work_credits WHERE mb_work NOT IN (SELECT mb_work FROM track_works)")
+    tracks = {t[0] for t in conn.execute("SELECT id FROM tracks")}
+    for t in conn.execute("SELECT id, clip FROM tags WHERE clip IS NOT NULL").fetchall():
+        if (store.loads(t["clip"]) or {}).get("track") not in tracks:
+            conn.execute("UPDATE tags SET clip = NULL WHERE id = ?", (t["id"],))
+    # A point or a sentence that rests on a link of a dropped track speaks of that track: it goes whole. The record is due
+    # again at the next curating, which writes the text anew.
+    gone = {f"factor:{f['id']}" for f in conn.execute("SELECT id, a, b FROM factors WHERE grain = 'track'") if not {f["a"], f["b"]} <= tracks}
+    for c in conn.execute("SELECT record, other, points, tracks FROM curated").fetchall():
+        points, pairs = store.loads(c["points"]), store.loads(c["tracks"])
+        said = [p for p in points if not gone & {g["ref"] for g in p.get("grounds") or []}] or points   # none left: the check says so
+        keep = [p for p in pairs if p["a"] in tracks and p["b"] in tracks]
+        if len(said) < len(points) or len(keep) < len(pairs):
+            conn.execute("UPDATE curated SET points = ?, tracks = ? WHERE record = ? AND other = ?", (store.dumps(said), store.dumps(keep), c["record"], c["other"]))
+    for t in conn.execute("SELECT id, body, sentences FROM texts WHERE kind = 'connection'").fetchall():
+        sentences, body = store.loads(t["sentences"]) or [], t["body"]
+        out = [s for s in sentences if gone & set(s.get("grounds") or [])]
+        for s in out:
+            body = " ".join(body.replace(s["text"], " ").split())
+        if out:
+            conn.execute("UPDATE texts SET body = ?, sentences = ? WHERE id = ?", (body, store.dumps([s for s in sentences if s not in out]), t["id"]))
+    curate.repin(conn)
 
 
 def main(argv=None) -> None:
