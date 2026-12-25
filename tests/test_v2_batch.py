@@ -412,4 +412,4 @@ def test_an_incomplete_tag_pack_is_built_again(monkeypatch, tmp_path):
 def test_a_batch_can_refuse_every_call_on_openrouter(monkeypatch):
     monkeypatch.setenv("TRANE_NO_OPENROUTER", "1")
     with pytest.raises(model.ModelError, match="no call on OpenRouter"):
-        model.chat("deepseek/deepseek-v4.1-flash", [{"role": "user", "content": "x"}])
+        model._post_once({"model": "deepseek/deepseek-v4.1-flash"})
