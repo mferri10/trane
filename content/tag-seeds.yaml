@@ -1,0 +1,44 @@
+# What the panel of a tag must not miss (trane-a118). The pack of a tag reads 40 passages at most, picked by how often they
+# name the tag: a passage that explains it in other words stays out. `claims` puts what such a passage says into the pack,
+# as `text`, with its source and an exact quote; code looks the quote up in the stored text. `point` goes to the writer.
+# The examples are tunes of this library: a listener can play them.
+
+term:contrafact:
+  point: why players wrote new melodies over old chords (what copyright covered and what it did not), and “Hot House” as the example
+  claims:
+  - text: A melody counted as intellectual property and a chord progression did not, so a new tune on the chords of an old one avoided its copyright.
+    source: levy-2022-colossus
+    quote: Melodies were considered intellectual property, whereas chord progressions were not.
+  - text: Of a popular song, copyright covered the melody and the lyrics only. Jazz musicians kept the chords and left the melody out.
+    source: deveaux-2009-jazz
+    quote: the only part of the song (along with the lyrics) covered by copyright
+
+term:blues:
+  point: the map of the twelve bars (home chord, the change to the IV chord in the fifth bar, home again, the V chord, home), and “Freddie Freeloader” as the example
+  claims:
+  - text: Three lines of four bars make the twelve bars. The first line stays on the home chord, I. The second line begins with the first big change, to the IV chord, and after two bars it returns to I. The third line has the V chord and returns to I by its end.
+    source: deveaux-2009-jazz
+    quote: the third line is underscored with the V chord, the dominant, before also returning by line’s end to I
+  - text: The V chord is the point of highest tension in the pattern, and the return to the home chord at the close resolves it.
+    source: berliner-1994-thinking
+    quote: This highest point of harmonic tension is finally resolved by a return to the tonic
+  - text: “Freddie Freeloader” is a 12-bar blues. Its change to the IV chord comes in the fifth bar, and its last bars go to a flat-VII chord and not home to I.
+    source: jazzvideolessons-nd-freddie
+    quote: It omits the typical move to the IV chord in the second bar, delaying it until the fifth bar.
+
+term:dynamics:
+  point: McCoy Tyner’s solo on “Afro Blue” as the example of a crescendo that shapes the music
+  claims:
+  - text: At the end of McCoy Tyner’s solo on “Afro Blue” the whole band gets louder over thirty-two bars, and John Coltrane enters for his solo at the loudest point.
+    source: michaelsen-2013-interaction
+    quote: the ensemble crescendos throughout these thirty-two bars, setting the stage for Coltrane’s entrance for his solo
+
+term:half-time:
+  point: “Harlem Air Shaft” as the example, and “Oleo” in Sonny Rollins’s version where there is room
+  claims:
+  - text: In the middle of Duke Ellington’s “Harlem Air Shaft” the rhythm section drops out and the horns play a calmer theme in half time; then the drummer Sonny Greer brings the band back in full force.
+    source: gioia-2011-history
+    quote: drummer Sonny Greer leads the band back in full force
+  - text: Sonny Rollins’s “Oleo” on Our Man in Jazz opens at a fast tempo, with half-time passages between the fast phrases.
+    source: rosenthal-1992-hardbop
+    quote: deep-funk figures and half-time passages

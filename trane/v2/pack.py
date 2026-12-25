@@ -831,6 +831,22 @@ def tag_search(f: dict) -> tuple:
     return aliases, lambda text: sum(len(rx.findall(text)) for rx in rxs)
 
 
+def tag_seeds(tag: str) -> dict:
+    """What `content/tag-seeds.yaml` asks for this tag: {point, claims}; {} for most tags."""
+    return (content.load_yaml("tag-seeds.yaml", {}) or {}).get(tag) or {}
+
+
+def seed_claims(tag: str) -> list:
+    """The claims of `tag_seeds` in the shape of the reading. A quote that the stored text does not hold is an error."""
+    out = []
+    for n, c in enumerate(tag_seeds(tag).get("claims") or [], 1):
+        if not sources.find(c["quote"], (sources.SOURCES / f"{c['source']}.txt").read_text()):
+            raise ValueError(f"tag-seeds.yaml: {tag}: {c['source']} does not hold {c['quote']!r}")
+        out.append({"text": c["text"], "about": "record", "track": None, "moment": None, "topic": "sound", "kind": "fact", "speaker": None,
+                    "quote": c["quote"], "passage": f"seed:{n}", "source": c["source"], "pages": "", "lift": False})
+    return out
+
+
 def tag_passages(f: dict, db=None) -> list:
     """The index chunks about the tag: TAG_PER_SOURCE per text, TAG_MAX_CHUNKS in all, the best chunk of every text first."""
     phrases, accept = tag_search(f)
@@ -897,7 +913,9 @@ TAG_ABOUT = {
            "disagree about it or reject it.",
     "style": "what the name covers, when, who coined or used it, what the music sounds like, who plays it, where writers "
              "disagree about it or reject it.",
-    "term": "what it means, how a listener hears it in a performance, how players use it, where it comes from.",
+    "term": "what it means, how a listener hears it in a performance, how players use it, where it comes from. When the passage "
+            "tells of it in one recording or one tune, name that recording or tune and its player in the text of the claim: a "
+            "claim about “the piece” or “the band” helps nobody.",
     "theory": "what it means, how a listener hears it in a performance, how players use it, where it comes from.",
     "tune": "who wrote it, when, how it is built, who recorded it first, how players treat it.",
     "event": "what happened, when, where, who took part, what it changed.",
@@ -947,7 +965,10 @@ def build_tag(tag: str, reader: str | None = None, ledger: Path | None = None, e
     claims, dropped, failed = got["claims"] + said, got["dropped"], list(got["failed"])
     groups, group_failed = group(claims, reader, ledger, tag, effort=effort, chat=chat, log=log, system=TAG_GROUP_SYSTEM)
     failed += group_failed
-    merged = merge(claims, groups, catalogue, {})
+    # A seed stays a claim of its own, before the others: a group would give it another wording.
+    merged = merge(seed_claims(tag), [], catalogue, {}) + merge(claims, groups, catalogue, {})
+    for i, c in enumerate(merged, 1):
+        c["id"] = f"c{i}"
     used = sorted({s["source"] for c in merged for s in c["support"]})
     src = {}
     for sid in used:
@@ -959,7 +980,7 @@ def build_tag(tag: str, reader: str | None = None, ledger: Path | None = None, e
     return {
         "version": VERSION, "record": tag, "tag": tag, "reader": reader, "grouper": reader, "effort": effort,
         "built_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "facts": f, "featured": None, "sources": src, "claims": merged,
+        "facts": f, "featured": None, "sources": src, "claims": merged, "point": tag_seeds(tag).get("point", ""),
         "stats": {
             "passages": len(found), "passage_words": sum(p["words"] for p in found), "sources_read": len({p["source"] for p in found}),
             "claims_read": len(got["claims"]) + sum(dropped.values()), "claims_kept": len(got["claims"]), "dropped": dropped,

@@ -277,6 +277,8 @@ def panel_messages(pack: dict, limits: dict | None = None) -> list:
     task = KINDS["panel"].format(type=f["type"], name=f["name"], limit=(limits or LIMITS)["panel"], lifts=MAX_LIFTS["panel"],
                                  about=PANEL_ABOUT.get(f["type"], ""),
                                  story=PANEL_STORY.format(type=f["type"]) if any(c.get("relations") for c in pack["claims"]) else "")
+    if pack.get("point"):
+        task += f"\n\nThe editor asks for this: {pack['point']}. The first claims of the pack hold it. Give it the most room."
     return [{"role": "system", "content": PANEL_RULES}, {"role": "user", "content": panel_view(pack) + "\n\n" + task}]
 
 

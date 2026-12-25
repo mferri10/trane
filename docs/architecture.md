@@ -69,6 +69,7 @@ Every variable may also sit in the checkout's `.env`; the environment wins.
 | `content/concepts.yaml` | Concept cards and glossary terms. Notes and pairings link to them by `id`. Texts link to them by alias |
 | `content/pairings.yaml` | A/B clip comparisons across albums |
 | `content/threads.yaml` | Threads: one concept followed across the albums, clip after clip |
+| `content/tag-seeds.yaml` | What the panel of a tag must not miss: claims with a source and a quote, and the point for the writer. See The panels |
 | `content/sources.yaml` | Bibliographic records of the literature |
 | `content/stances.yaml` | The rule that gives each source its stance: tables of kinds, authors, venues and sites |
 | `content/literature/*.yaml` | One file per album, plus `intro.yaml` and `eras.yaml`: excerpts from the literature |
@@ -994,6 +995,10 @@ The check (`write._connection_checked`): the head and the body pass the text che
 - the pack of the tag holds `LEAST_SOURCES` (2) independent sources or more;
 - a tag with a legacy text (the seven eras, 57 terms, modal jazz) is due like any other, also when no record carries it (Marco, 2026-12-23). The old text stays in `tags.body` and shows until a written panel stands: a panel that fails the check twice keeps it, and so does a pack with fewer than `LEAST_FOR_OLD` (5) independent sources, because the new texts from two to four sources said less than the old ones (all 65 read side by side, trane-a100). `KEEPS_OLD` names a tag whose new text was worse for another reason;
 - a written panel is written again when its pack holds twice the independent sources it was written from (`REFRESH`, `texts.basis`).
+
+**What a panel must not miss** (`content/tag-seeds.yaml`, trane-a118). The pack of a tag reads 40 passages at most, picked by how often they name the tag, so a passage that explains the tag in other words stays out. For a tag in this file, `claims` puts a hand-written claim with its source and an exact quote at the head of the pack, and `point` tells the writer what to give the most room. `pack.seed_claims` looks each quote up in the stored text and stops on one that is not there. Code checks the quote and not the wording of the claim: who adds a seed reads the passage. The panel goes through the same check as any other. The file has *contrafact*, *blues*, *dynamics* and *half-time*, each with an example that the library plays.
+
+`uv run python -m trane.v2.tags rewrite <tag>… --budget USD` builds the packs and writes the texts into `data/v2/tag-rewrites/`; after a reading, the same command with `--store` puts them into the store and calls no model.
 
 Any other tag gets a plain panel: its facts, its records and tracks, its links, with no text. `uv run python -m trane.v2.tags due [--packs DIR]` prints the verdict of each tag the type rule admits. On the 37 records it admitted 122 tags with no legacy text before tunes joined (56 persons, 19 labels, 8 styles, 39 terms; 52 more keep their legacy texts); the tunes add 187 more candidates, as many as their packs allow. `store_panel` writes a panel that passed the check into `texts`. The ingest (`trane-a96`) and the first 100 (`trane-a100`) write them in bulk; this action wrote only the bench.
 

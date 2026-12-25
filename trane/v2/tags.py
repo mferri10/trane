@@ -500,6 +500,37 @@ def store_panel(conn, tag: str, panel: dict, pack: dict, writer: str) -> int:
                         (tag, panel["text"], json.dumps(sources), writer, pack["stats"]["independent"])).lastrowid
 
 
+def rewrite(tags: list, budget: float, folder: Path, store_it: bool = False, db_path=None, ledger: Path | None = None, chat=None, log=print) -> dict:
+    """The panels of these tags again: a new pack, then a new text, kept in `folder`. With `store_it` the kept texts go into the
+    store, and no model is called. A text that failed the check is not stored: the old one stays."""
+    from trane.v2 import write
+
+    folder.mkdir(parents=True, exist_ok=True)
+    ledger, out = ledger or LEDGER, {}
+    start = spent(ledger)
+    for tag in tags:
+        f = folder / (tag.replace(":", "-") + ".json")
+        if store_it:
+            got = json.loads(f.read_text())
+            with store.writer(db_path) as conn:
+                store_panel(conn, tag, got["panel"], got["pack"], f"{write.WRITER} {write.VERSION}")
+            log(f"{tag}: stored")
+            continue
+        if spent(ledger) - start >= budget:
+            log(f"budget reached: {spent(ledger) - start:.2f} USD; {tag} and the rest stay as they are")
+            break
+        conn = store.reader(db_path)
+        try:
+            p = pack.build_tag(tag, ledger=ledger, conn=conn, chat=chat, log=lambda *_: None)
+        finally:
+            conn.close()
+        x = write.write_panel(p, ledger=ledger, chat=chat)
+        f.write_text(json.dumps({"panel": x, "pack": p}, ensure_ascii=False, indent=1) + "\n")
+        out[tag] = x
+        log(f"\n## {tag}: {'ok' if x.get('ok') else 'FAILED THE CHECK'}; {p['stats']['independent']} independent sources\n{x.get('text') or x.get('error')}")
+    return out
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -510,8 +541,15 @@ def main(argv=None) -> None:
     sub.add_parser("assign")
     d = sub.add_parser("due")
     d.add_argument("--packs", type=Path, help="a folder of tag packs (<type>-<slug>.json)")
+    r = sub.add_parser("rewrite", help="the panels of some tags again: read them in --dir, then run it with --store")
+    r.add_argument("tags", nargs="+")
+    r.add_argument("--dir", type=Path, default=store.DIR / "tag-rewrites")
+    r.add_argument("--budget", type=float, default=0.0, help="USD at most")
+    r.add_argument("--store", action="store_true", help="store the texts of the last run; no model call")
     args = ap.parse_args(argv)
-    if args.cmd == "classify":
+    if args.cmd == "rewrite":
+        rewrite(args.tags, args.budget, args.dir, store_it=args.store)
+    elif args.cmd == "classify":
         classify(args.budget, dry_run=args.dry_run, only=args.only)
     elif args.cmd == "assign":
         assign()

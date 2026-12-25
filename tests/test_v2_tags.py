@@ -283,3 +283,51 @@ def test_a_failed_reading_batch_is_read_again_in_two_halves(tmp_path):
     found = [{"id": f"s#{n}", "source": "s", "pages": "", "words": 100, "text": "x"} for n in range(4)]
     got = pack.read(f, found, "test/reader", tmp_path / "l.jsonl", chat=chat, log=lambda m: None, messages_fn=pack.tag_read_messages)
     assert calls == [4, 2, 2] and got["failed"] == []
+
+
+# ---------------- what a panel must not miss (trane-a118) ----------------
+
+
+def test_every_seed_names_a_tag_a_source_and_a_point():
+    seeds = pack.content.load_yaml("tag-seeds.yaml", {})
+    catalogue = pack.content.load_yaml("sources.yaml", {})
+    known = {s["id"] for s in catalogue} if isinstance(catalogue, list) else set(catalogue)
+    assert seeds
+    for tag, s in seeds.items():
+        assert ":" in tag and s["point"] and s["claims"], tag
+        for c in s["claims"]:
+            assert set(c) == {"text", "source", "quote"} and c["source"] in known, (tag, c)
+
+
+def test_a_seed_becomes_a_claim_only_when_its_source_holds_the_quote(tmp_path, monkeypatch):
+    monkeypatch.setattr(pack.sources, "SOURCES", tmp_path)
+    (tmp_path / "a-book.txt").write_text("Melodies were property,\nwhereas chords were not.")
+    seed = {"text": "Chords were free.", "source": "a-book", "quote": "whereas chords were not"}
+    monkeypatch.setattr(pack.content, "load_yaml", lambda name, default=None: {"term:contrafact": {"point": "why", "claims": [seed]}})
+    (c,) = pack.seed_claims("term:contrafact")
+    assert (c["text"], c["quote"], c["source"]) == (seed["text"], seed["quote"], "a-book")
+    assert pack.seed_claims("term:swing") == []
+    seed["quote"] = "chords were property too"
+    with pytest.raises(ValueError, match="does not hold"):
+        pack.seed_claims("term:contrafact")
+
+
+def test_the_writer_gets_the_point_of_a_seeded_tag():
+    tp = tag_pack()
+    assert "The editor asks" not in write.panel_messages(tp)[1]["content"]
+    tp["point"] = "the map of the twelve bars"
+    assert "The editor asks for this: the map of the twelve bars." in write.panel_messages(tp)[1]["content"]
+
+
+def test_a_rewrite_waits_in_its_folder_until_it_is_stored(tmp_path, monkeypatch):
+    calls, kept = [], []
+    monkeypatch.setattr(pack, "build_tag", lambda tag, **_: calls.append(tag) or {"stats": {"independent": 7}})
+    monkeypatch.setattr(write, "write_panel", lambda p, **_: {"ok": True, "text": "New words.", "foot": []})
+    monkeypatch.setattr(store, "reader", lambda path=None: type("C", (), {"close": lambda self: None})())
+    monkeypatch.setattr(tags, "store_panel", lambda conn, tag, panel, p, writer: kept.append((tag, panel["text"])))
+    monkeypatch.setattr(store, "writer", lambda path=None: __import__("contextlib").nullcontext())
+    args = dict(ledger=tmp_path / "ledger.jsonl", log=lambda *_: None)
+    tags.rewrite(["term:blues"], 1.0, tmp_path, **args)
+    assert calls == ["term:blues"] and kept == []
+    tags.rewrite(["term:blues"], 0.0, tmp_path, store_it=True, **args)
+    assert calls == ["term:blues"] and kept == [("term:blues", "New words.")]
