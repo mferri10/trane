@@ -13,6 +13,7 @@ interview are one voice, and so are two books by one author.
 
 import collections
 import json
+import math
 import re
 import unicodedata
 
@@ -22,6 +23,7 @@ from trane.v2.pack import family
 from trane.v2.textcheck import COMMON, ordinary
 
 SHEET = 900              # claims on one sheet: what one reader compares
+FIRSTS = 3300            # lines on a sheet of firsts: more does not fit one reader (trane-a100)
 DOCKET = "disputes"      # the last sheets, and what their readers hand in
 TOP = 8                  # what the pane of a tag shows before a tap
 WHOLE = set("off staff stuff riff cliff sniff stiff puff bluff buff cuff scoff fluff gruff whiff tariff sheriff".split())   # no half of a word
@@ -62,7 +64,7 @@ def sheets(conn, work, size: int = SHEET) -> list:
 
     A later round (trane-a100) takes only what new claims touch, and leaves the sheets and the sets of the rounds
     before as they are: the subjects with a new claim, whole; every `first` with the new `brought`, and the new
-    `first` with every `brought`. A new claim is marked NEW at the end of its line. The numbers go on."""
+    `first` with every `brought`, cut where one reader could not hold the list. A new claim is marked NEW at the end of its line. The numbers go on."""
     catalogue = store.catalogue()
     rows = conn.execute("SELECT * FROM claims ORDER BY id").fetchall()
     folder = work / "sheets"
@@ -100,6 +102,7 @@ def sheets(conn, work, size: int = SHEET) -> list:
     if later:
         pairs = [(music, new(brought))] if new(music) or new(brought) else []
         pairs += [(new(music), brought)] if new(music) else []
+        pairs = [(a, b[k::n]) for a, b in pairs for n in [max(1, math.ceil(len(b) / max(FIRSTS - len(a), FIRSTS // 6)))] for k in range(n)]
         business = business if new(business) else []
     else:
         pairs = [(music, brought[k::5]) for k in range(5)]

@@ -246,6 +246,17 @@ def test_a_later_round_takes_only_what_is_new_and_keeps_the_sets_before(conn, wo
     assert {i: (row(conn, i)["grp"], row(conn, i)["voices"]) for i in t} == {i: before[i] for i in t}   # the other groups stand
 
 
+def test_a_long_list_of_firsts_is_cut_and_every_pair_still_meets(conn, work, monkeypatch):
+    monkeypatch.setattr(claim_sets, "FIRSTS", 6)
+    put(conn)
+    claim_sets.sheets(conn, work)
+    first = put(conn, source="other", subject="Lennie Tristano", quote="Tristano had dropped the key in 1949")
+    brought = {put(conn, source="again", subject="Max Roach", relation="brought", quote=f"Roach brought {w} into it") for w in "abcdefghijklm"}
+    texts = [(work / "sheets" / f"{n}.txt").read_text() for n in claim_sets.sheets(conn, work) if n.startswith("firsts")]
+    assert all(len(t.splitlines()) <= 10 for t in texts)
+    assert brought == {i for t in texts if first in t for i in brought if i in t}
+
+
 def test_the_music_stands_before_the_business():
     c = {"side": "music", "voices": 1, "weight": 2, "id": "a", "relation": "from", "subject_tag": "x"}
     rows = [c | {"side": "society", "voices": 4, "weight": 3, "id": "s"}, c, c | {"weight": 3, "id": "b"}, c | {"voices": 2, "id": "v"}, c | {"id": "d"},
