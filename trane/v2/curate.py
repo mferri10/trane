@@ -20,6 +20,7 @@ The interpreter has two routes with one instructions file (`curate_prompt.md`) a
     uv run python -m trane.v2.curate check <record> [--dir DIR]         what code refuses in a reading
     uv run python -m trane.v2.curate read <record> … --budget USD       the api route of the interpreter
     uv run python -m trane.v2.curate apply [<record> …] --budget USD    check, write the texts, store
+        --batch                                                         the texts in batches on OpenAI's own key
 """
 
 import argparse
@@ -828,7 +829,7 @@ def apply(records: list | None = None, folder: Path | None = None, *, budget: fl
         conn.close()
 
     stories = {key: story([mine[r] for r in key if r in mine], facts={r: facts[r] for r in key}) for key, mine in pairs.items()}
-    written, failed, left = {}, set(), []
+    written, failed, left, waits = {}, set(), [], 0
     start = _spent(ledger)
     for rid, x in todo.items():
         for sd in x["sides"]:
@@ -841,6 +842,9 @@ def apply(records: list | None = None, folder: Path | None = None, *, budget: fl
             try:
                 out = W.write_connection(stories[key], ledger=ledger, chat=chat, mark=mark, **({"writer": writer} if writer else {}),
                                          **({"manner": manner} if manner else {}))
+            except ledger_mod.Pending:   # a bulk run: note every call of this round, store nothing yet
+                waits += 1
+                continue
             except (W.model.ModelError, ledger_mod.ReplyError) as e:
                 out = {"ok": False, "problems": [{"kind": "call", "what": str(e)[:200], "where": ""}]}
             if out["ok"]:
@@ -848,6 +852,8 @@ def apply(records: list | None = None, folder: Path | None = None, *, budget: fl
             else:
                 failed.add(key)
                 log(f"  {key[0]} | {key[1]}: the text failed twice: " + "; ".join(p["what"] for p in out["problems"][:2]))
+    if waits:
+        raise ledger_mod.Pending(f"{waits} texts")
     done, dropped = [], []
     with store.writer(db_path) as w:
         for rid, x in todo.items():
@@ -892,6 +898,20 @@ def apply(records: list | None = None, folder: Path | None = None, *, budget: fl
     log(f"curate: {len(done)} records applied, {len(refused)} refused, {len(left)} left at the budget; {len(written)} texts written, "
         f"{len(failed)} failed twice; {got['usd']:.2f} USD")
     return got
+
+
+def apply_in_batches(records: list | None = None, folder: Path | None = None, *, log=print, send: dict | None = None, **kw) -> dict:
+    """`apply` with the writer's calls as batches on OpenAI's own key, at half the price (trane-a100). The store changes
+    once, in the last round, when every text is there. A run that stops goes on from the answers on disk."""
+    from trane.v2 import openai_batch as O
+
+    def one(chat):
+        try:
+            return apply(records, folder, chat=chat, log=log, **kw)
+        except ledger_mod.Pending:
+            return None
+
+    return O.rounds(one, O.Replies((folder or WORK) / "replies"), log=log, **(send or {}))
 
 
 # ---------------------------------------------------------------- the tracks, by code
@@ -972,6 +992,7 @@ def main(argv=None) -> None:
     a.add_argument("records", nargs="*")
     a.add_argument("--dir", type=Path)
     a.add_argument("--budget", type=float, required=True, help="USD: the most that the writer's calls of this run may cost")
+    a.add_argument("--batch", action="store_true", help="the texts in batches on OpenAI's own key, at half the price")
     a.add_argument("--made-by", help="the interpreter of a reading that does not name it: harness:<model>")
     c = sub.add_parser("check", help="what code refuses in the reading of one record")
     c.add_argument("record")
@@ -990,7 +1011,7 @@ def main(argv=None) -> None:
         conn = store.reader()
         print("\n".join(due(conn)) or "no record is due")
     elif args.do == "apply":
-        got = apply(args.records or None, args.dir, budget=args.budget, made_by=args.made_by)
+        got = (apply_in_batches if args.batch else apply)(args.records or None, args.dir, budget=args.budget, made_by=args.made_by)
         sys.exit(1 if got["refused"] else 0)
     elif args.do == "check":
         pack, reading = load(args.record, args.dir)

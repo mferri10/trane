@@ -680,3 +680,14 @@ def test_migration_12_keeps_the_texts(tmp_path):
         w.execute("INSERT INTO texts (kind, a, b, head, body, sentences, sources, written_by) VALUES ('connection', 'ra', 'rb', 'h', 'x', '[]', '[]', 'test')")
         with pytest.raises(sqlite3.IntegrityError):   # one text per pair
             w.execute("INSERT INTO texts (kind, a, b, head, body, sentences, sources, written_by) VALUES ('connection', 'ra', 'rb', 'h', 'x', '[]', '[]', 'test')")
+
+
+def test_the_texts_come_in_one_batch_and_the_store_changes_once(db):
+    from test_v2_batch import FakeOpenAI
+
+    p = packed()
+    hand_in(p, reading(p))
+    fake = FakeOpenAI(lambda body: writer()("m", body["messages"])["message"]["content"])
+    got = curate.apply_in_batches(budget=1, made_by=HARNESS, log=quiet, send={"request": fake, "sleep": lambda s: None})
+    assert fake.sent == [2] and got["applied"] == ["ra"] and got["texts"] == 2
+    assert store.reader().execute("SELECT count(*) FROM texts WHERE kind = 'connection'").fetchone()[0] == 2

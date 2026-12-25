@@ -931,7 +931,7 @@ On 2026-12-22, 39 records give 181 nominations from 61 sources: 89 pairs, 11 of 
 | The reading | The interpreter writes `<record>.reading.json` beside the pack. Its rules are one file, `trane/v2/curate_prompt.md`, on both routes |
 | `curate check <record>` | The check of one reading. A subagent runs it itself and mends what it refuses |
 | `curate read <record> … --budget USD` | The API route of the interpreter |
-| `curate apply [<record> …] --budget USD [--made-by harness:<model>]` | Checks each reading, calls the writer, stores the lists and the texts in one transaction |
+| `curate apply [<record> …] --budget USD [--made-by harness:<model>]` | Checks each reading, calls the writer, stores the lists and the texts in one transaction. `--batch` sends the texts as batches on OpenAI's own key, at half the price (`apply_in_batches`, trane-a100) |
 
 **The pack** (`Packer.pack`, `view`). For one record: its facts; what the store holds about it (its essay, twelve stored quotes, the claims of the books about the record and its leader); its present lists; its candidates; and one line for every other record of the library. A **candidate** is a record that the engine connects with it, that a chapter nominates with it, or that a claim of the books joins to it: a claim whose two sides name the record or a leader of each (pre-brief q2, Marco 2026-12-23; the brief named the engine and the chapters only). In the bench 10 of 29 kept connections came from such a claim alone, and all five of *Hot Fives & Sevens*, which the engine connects with nothing. A candidate carries its facts in short and its refs. A **ref** has an id of the pack and a reference of the store:
 
