@@ -26,7 +26,7 @@ import re
 from trane import sources as stored
 from trane.ask import model
 from trane.v2 import ledger as ledger_mod
-from trane.v2 import store
+from trane.v2 import provider, store
 from trane.v2.connect import critical, text_credits
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import Library
@@ -197,7 +197,8 @@ def read_one(lib: Library, item: dict, model_id: str, ledger=None, chat=None) ->
     """One call, and what of its reply holds."""
     grain, a, b = item["grain"], item["a"], item["b"]
     msgs = messages(lib, grain, a, b, item["text"], item.get("about"))
-    reply = ledger_mod.call(model_id, msgs, ledger=ledger, what="classify", record=f"{a}|{b}", chat=chat)
+    reply = ledger_mod.call(model_id, msgs, ledger=ledger, what="classify", record=f"{a}|{b}", chat=chat,
+                            effort=provider.classifier_effort())
     side = lambda x: (x, None) if grain == "record" else (lib.record_of(x), x)  # noqa: E731
     title = lambda x: (lib.records if grain == "record" else lib.tracks)[x]["title"]  # noqa: E731
     return verified(reply, item["text"], {"A": side(a), "B": side(b)}, msgs[1]["content"].split("\n\nPassage:")[0], {"A": title(a), "B": title(b)})
@@ -207,7 +208,7 @@ def run(budget: float, model_id: str | None = None, db_path=None, ledger=None, c
         again: str | None = None) -> dict:
     """Read every linking text that has no reading, within the budget (USD, the whole ledger counts). `again` names
     a relation whose stored readings are dropped first, or `all` (after a change of the prompt); a reading by hand stays."""
-    model_id = model_id or S.CLASSIFIER
+    model_id = model_id or provider.model_of("classifier")
     ledger = ledger or LEDGER
     if again and not dry_run:
         with store.writer(db_path) as w:

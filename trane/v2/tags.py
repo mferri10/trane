@@ -42,14 +42,13 @@ import numpy as np
 from trane import sources as stored
 from trane.ask import model
 from trane.v2 import ledger as ledger_mod
-from trane.v2 import pack, store
+from trane.v2 import pack, provider, store
 from trane.v2.connect import clips, texts
 from trane.v2.connect import settings as S
 from trane.v2.connect.core import Library
 from trane.v2.connect.sound import Sound
 
 LEDGER = store.DIR / "tags-ledger.jsonl"
-CLASSIFIER = S.CLASSIFIER
 PER_PAIR = 6          # sentences of one name and one record that get a class: the stored quotes first, then the shortest
 WINDOW_WORDS = 90     # a window longer than this keeps only the sentence of the name
 WORKERS = 8
@@ -260,7 +259,7 @@ def classify(budget: float, db_path=None, ledger: Path | None = None, chat=None,
              model_id: str | None = None, log=print) -> dict:
     """Class every candidate sentence that has no class, within the budget (USD; the whole ledger counts). A stored
     window whose words are not in the stored text of its source is not sent."""
-    model_id, ledger = model_id or CLASSIFIER, ledger or LEDGER
+    model_id, ledger = model_id or provider.model_of("classifier"), ledger or LEDGER
     conn = store.reader(db_path)
     try:
         lib = Library(conn)
@@ -277,7 +276,7 @@ def classify(budget: float, db_path=None, ledger: Path | None = None, chat=None,
     def one(item):
         try:
             reply = ledger_mod.call(model_id, messages(lib, item), ledger=ledger, what="tag-class", record=item["record"], chat=chat,
-                                    tag=item["tag"])
+                                    effort=provider.classifier_effort(), tag=item["tag"])
         except (model.ModelError, ledger_mod.ReplyError) as e:
             return item, None, str(e)[:200]
         return item, verified(reply, item, lib), ""

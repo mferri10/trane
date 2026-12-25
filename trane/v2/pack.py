@@ -35,10 +35,9 @@ from pathlib import Path
 from trane import content, sources
 from trane.ask import index, model
 from trane.v2 import ledger as ledger_mod
-from trane.v2 import store, textcheck
+from trane.v2 import provider, store, textcheck
 
 VERSION = "pack-1"
-READER = "deepseek/deepseek-v4.1-flash"
 SHORT_WORDS = 8000        # a stored text this short is read whole
 MAX_CHUNKS = 240          # index chunks of long texts, per record
 MAX_PER_SOURCE = 12       # index chunks of one long text
@@ -633,10 +632,11 @@ def citable(found: list, catalogue: dict, log=print) -> list:
     return keep
 
 
-def build(record: str, reader: str = READER, ledger: Path | None = None, effort: str = "low", found: list | None = None,
+def build(record: str, reader: str | None = None, ledger: Path | None = None, effort: str = "low", found: list | None = None,
           conn=None, chat=None, log=print, read_file: Path | None = None, grouper: str | None = None) -> dict:
     """The pack of one record. `read_file` keeps the verified claims of the reading: a second build groups them again
     and reads nothing. `grouper` is the model that groups; the reader by default."""
+    reader = reader or provider.model_of("reader")
     conn = conn or store.reader()
     f = facts(conn, record)
     if found is None:
@@ -918,10 +918,11 @@ def tag_read_messages(f: dict, batch: list, catalogue: dict) -> list:
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
-def build_tag(tag: str, reader: str = READER, ledger: Path | None = None, effort: str = "low", conn=None, chat=None, log=print,
+def build_tag(tag: str, reader: str | None = None, ledger: Path | None = None, effort: str = "low", conn=None, chat=None, log=print,
               read_file: Path | None = None, found: list | None = None) -> dict:
     """The pack of one tag. `stats.independent` counts its independent sources: the measure of the panel rules
     (`trane.v2.tags.due`)."""
+    reader = reader or provider.model_of("reader")
     conn = conn or store.reader()
     f = tag_facts(conn, tag)
     if found is None:
@@ -972,7 +973,7 @@ def build_tag(tag: str, reader: str = READER, ledger: Path | None = None, effort
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("record")
-    ap.add_argument("--reader", default=READER)
+    ap.add_argument("--reader", help="default: the reader of the setting TRANE_MODELS")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--ledger", type=Path)

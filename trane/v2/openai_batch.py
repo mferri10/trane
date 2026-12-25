@@ -27,6 +27,10 @@ API = "https://api.openai.com/v1"
 PREFIX = "openai/"
 # USD per million tokens: input, cached input, output. The batch form costs half (OpenAI's model pages, 2026-12-25).
 PRICES = {"gpt-6.3-astra": (8.0, 0.4, 40.0), "gpt-6.1-terra": (1.0, 0.05, 5.0), "gpt-6-luna": (0.1, 0.01, 0.5)}
+CACHE_WRITE = 1.25             # a token written to the cache costs this much of a fresh one
+# Explicit mode with no breakpoint: no cache write. Left alone, OpenAI writes every prompt to the cache and bills it at
+# 1.25 of the input price; the pipeline sends hardly any prompt twice (5 % of the tokens of the canon batch were hits).
+NO_CACHE = {"mode": "explicit"}
 BATCH_SHARE = 0.5
 POLL = 60                      # seconds between two looks at a batch
 QUEUE_TOKENS = 1_500_000       # input tokens of one batch at most: the queue of a model has a limit per account
@@ -64,7 +68,7 @@ def _request(path: str, data: bytes | None = None, kind: str = "application/json
 def body_of(model_id: str, messages: list, effort: str = "low") -> dict:
     """The body of one call, the same in both forms. No output cap (standing rule 34)."""
     return {"model": model_id.removeprefix(PREFIX), "messages": messages, "reasoning_effort": effort,
-            "response_format": {"type": "json_object"}}
+            "response_format": {"type": "json_object"}, "prompt_cache_options": NO_CACHE}
 
 
 def cost(model_id: str, usage: dict, share: float = 1.0) -> float:
@@ -73,7 +77,8 @@ def cost(model_id: str, usage: dict, share: float = 1.0) -> float:
         raise model.ModelError(f"no price for {model_id}: the call is not counted as free")
     fresh, cached, out = PRICES[name]
     hit = (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0
-    n = (usage.get("prompt_tokens", 0) - hit) * fresh + hit * cached + usage.get("completion_tokens", 0) * out
+    wrote = (usage.get("prompt_tokens_details") or {}).get("cache_write_tokens") or 0
+    n = (usage.get("prompt_tokens", 0) - hit - wrote) * fresh + wrote * fresh * CACHE_WRITE + hit * cached + usage.get("completion_tokens", 0) * out
     return round(n / 1e6 * share, 6)
 
 
@@ -84,12 +89,43 @@ def _reply(model_id: str, body: dict, share: float) -> dict:
             "cost": cost(model_id, usage, share)}
 
 
+def has_audio(messages: list) -> bool:
+    return any(p.get("type") == "input_audio" for m in messages if isinstance(m["content"], list) for p in m["content"])
+
+
+def audio_body(model_id: str, messages: list, effort: str) -> dict:
+    """The body of a call that sends audio. OpenAI takes audio in the Responses API only (its guide, 2026-12-25)."""
+    def part(p):
+        if p["type"] == "input_audio":
+            a = p["input_audio"]
+            return {"type": "input_audio", "audio_url": f"data:audio/{'mpeg' if a['format'] == 'mp3' else a['format']};base64,{a['data']}"}
+        return {"type": "input_text", "text": p["text"]}
+    return {"model": model_id.removeprefix(PREFIX), "reasoning": {"effort": effort}, "text": {"format": {"type": "json_object"}}, "store": False,
+            "prompt_cache_options": NO_CACHE,
+            "input": [{"role": m["role"], "content": [part(p) for p in (m["content"] if isinstance(m["content"], list) else
+                                                                        [{"type": "text", "text": m["content"]}])]} for m in messages]}
+
+
+def _audio_reply(model_id: str, body: dict) -> dict:
+    """The answer of the Responses API in the shape of the chat form."""
+    if body.get("status") not in ("completed", "incomplete"):
+        raise model.ModelError(f"OpenAI: {body.get('status')}: {json.dumps(body.get('error'))[:300]}")
+    u = body.get("usage") or {}
+    usage = {"prompt_tokens": u.get("input_tokens", 0), "completion_tokens": u.get("output_tokens", 0),
+             "prompt_tokens_details": u.get("input_tokens_details") or {}, "completion_tokens_details": u.get("output_tokens_details") or {}}
+    text = "".join(c.get("text", "") for o in body.get("output") or [] if o.get("type") == "message" for c in o.get("content") or [])
+    return {"message": {"content": text}, "finish": "stop" if body["status"] == "completed" else "length", "usage": usage,
+            "cost": cost(model_id, usage)}
+
+
 def chat(model_id: str, messages: list, effort: str = "low", timeout: float = 600, json_reply: bool = True) -> dict:
     """One call now, at the plain price. The same shape as `trane.ask.model.chat`."""
-    data = json.dumps(body_of(model_id, messages, effort)).encode()
+    heard = has_audio(messages)
+    data = json.dumps((audio_body if heard else body_of)(model_id, messages, effort)).encode()
     for attempt in (1, 2, 3):
         try:
-            return _reply(model_id, json.loads(_request("/chat/completions", data, timeout=timeout)), 1.0)
+            got = json.loads(_request("/responses" if heard else "/chat/completions", data, timeout=timeout))
+            return _audio_reply(model_id, got) if heard else _reply(model_id, got, 1.0)
         except model.ModelError as e:
             if attempt == 3 or getattr(e, "code", 503) not in (429, 500, 502, 503, 504):
                 raise

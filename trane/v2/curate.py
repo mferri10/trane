@@ -13,7 +13,7 @@ The interpreter never touches the store.
 The interpreter has two routes with one instructions file (`curate_prompt.md`) and one check (`check_reading`):
 
     harness   a session gives each pack to a subagent; `made_by` is `harness:<model>`. For bulk runs.
-    api       `read` sends the instructions and the pack text to INTERPRETER through OpenRouter. For the ingest.
+    api       `read` sends the instructions and the pack text to the curator of `trane.v2.provider`. For the ingest.
 
     uv run python -m trane.v2.curate due                                the records whose candidates changed
     uv run python -m trane.v2.curate plan [<record> …] [--all]          the packs of the due records
@@ -32,7 +32,7 @@ import re
 import sys
 from pathlib import Path
 
-from trane.v2 import claim_sets, ledger as ledger_mod, pack as pack_mod, store, textcheck
+from trane.v2 import claim_sets, ledger as ledger_mod, pack as pack_mod, provider, store, textcheck
 from trane.v2.connect import nominate, social, texts
 from trane.v2.connect.core import Library, passes
 
@@ -40,7 +40,6 @@ VERSION = "curate-1"
 WORK = store.DIR / "curate"
 LEDGER = store.DIR / "curate-ledger.jsonl"
 PROMPT = Path(__file__).with_name("curate_prompt.md")
-INTERPRETER = "anthropic/claude-opus-5.6"   # the api route; the harness route runs the same model as a subagent
 EFFORT = "medium"
 TIMEOUT = 900
 
@@ -962,9 +961,10 @@ def messages(pack: dict) -> list:
             {"role": "user", "content": view(pack) + "\nReply with the reading: one JSON object, as the instructions state it."}]
 
 
-def read(pack: dict, *, model_id: str = INTERPRETER, effort: str = EFFORT, ledger: Path | None = None, chat=None, mark: dict | None = None) -> dict:
+def read(pack: dict, *, model_id: str | None = None, effort: str = EFFORT, ledger: Path | None = None, chat=None, mark: dict | None = None) -> dict:
     """The reading of one pack through the API: one call, the check, one more call that names the misses. A reading
     that still fails keeps `problems`; `apply` refuses it."""
+    model_id = model_id or provider.model_of("curator")
     msgs = messages(pack)
     reading, bad = {}, []
     for attempt in (1, 2):
@@ -1002,7 +1002,7 @@ def main(argv=None) -> None:
     r.add_argument("--dir", type=Path)
     r.add_argument("--budget", type=float, required=True, help="USD: the run stops before the ledger crosses it")
     r.add_argument("--ledger", type=Path)
-    r.add_argument("--model", default=INTERPRETER)
+    r.add_argument("--model", help="default: the curator of the setting TRANE_MODELS")
     r.add_argument("--effort", default=EFFORT)
     args = ap.parse_args(argv)
     if args.do == "plan":

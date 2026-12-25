@@ -43,7 +43,7 @@ READS = ROOT / "data" / "bench" / "writing" / "reads"   # the verified claims of
 CAP_USD = 18.0   # 15 in the brief; Marco raised it by 3 on 2026-12-15, for the third round
 # The readers of the bench. `flash` and `astra` are the two of the brief; `luna` and `haiku` are cheap models added
 # after the first numbers: flash found a third of Astra's claims, and Astra cost 100 times more.
-READERS = {"flash": pack_mod.READER, "astra": write.WRITER, "luna": "openai/gpt-6-luna", "haiku": "anthropic/claude-haiku-5.5",
+READERS = {"flash": "deepseek/deepseek-v4.1-flash", "astra": write.WRITER, "luna": "openai/gpt-6-luna", "haiku": "anthropic/claude-haiku-5.5",
            "terra": "openai/gpt-6.1-terra"}
 
 

@@ -75,6 +75,7 @@ ERAS = """\
 def library(tmp_path, monkeypatch):
     # The login is off for every test but tests/test_login.py, which turns it on.
     monkeypatch.setenv("TRANE_AUTH", "0")
+    monkeypatch.delenv("TRANE_MODELS", raising=False)   # the default: OpenAI (trane-a117)
     monkeypatch.setenv("TRANE_USERS", str(tmp_path / "data" / "users.sqlite"))
     monkeypatch.delenv("TRANE_SHELF", raising=False)
     # Jellyfin and the home link (trane-a95): no key, no token, no home .env; the home store in tmp.

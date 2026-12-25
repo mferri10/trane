@@ -40,7 +40,6 @@ PICKS = content.ROOT / "content" / "canon-picks.yaml"
 CANON = content.ROOT / "content" / "canon.yaml"
 WANTED = content.ROOT / "content" / "canon-wanted.txt"
 
-EXTRACT_MODEL = "deepseek/deepseek-v4.1-flash"
 MB = "https://musicbrainz.org/ws/2/"
 USER_AGENT = "trane/0.1 (https://github.com/mferri10/trane)"
 SIZE = 100
@@ -246,9 +245,11 @@ def chunks(text: str, size: int = 7000) -> list:
 
 def extract(chunk: str, hint: str) -> tuple[list, float]:
     from trane.ask import model
+    from trane.v2 import provider
+    reader = provider.model_of("reader")
     for attempt in range(3):
         try:
-            r = model.chat(EXTRACT_MODEL, [{"role": "user", "content": PROMPT.format(hint=hint, chunk=chunk)}])
+            r = provider.chat_for(reader)(reader, [{"role": "user", "content": PROMPT.format(hint=hint, chunk=chunk)}])
             body = r["message"].get("content") or ""
             body = body[body.find("{"): body.rfind("}") + 1]
             return json.loads(body).get("records", []), r["cost"]

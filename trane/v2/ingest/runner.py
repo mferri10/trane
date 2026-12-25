@@ -6,6 +6,7 @@ time (`stages.STAGES`):
 
 - a stage that raises `Wait` hands the worker back; the job is `waiting` and comes again at its time;
 - a stage that raises `OverLimit` stops the job (`stopped`): the next paid call would pass the limit of the job;
+- a stage that meets an OpenAI account with no credit stops the job too: `resume` goes on after a top-up;
 - a stage that raises `Refused` fails the job at once (an album the store holds, a folder with no audio);
 - any other failure runs the stage again after `settings.RETRY`, up to `settings.TRIES` runs; then the job is
   `failed`, and `resume` runs it again from that stage.
@@ -24,6 +25,7 @@ from trane.v2 import store
 from trane.v2.ingest import job as J
 from trane.v2.ingest import settings as S
 from trane.v2.ingest import stages as ST
+from trane.v2.openai_batch import OutOfCredit
 
 
 def home_db():
@@ -97,6 +99,8 @@ def run_job(j: dict, db=None, stages=None, echo=print, until: str | None = None)
             return "waiting"
         except ST.OverLimit as e:
             return _end(ctx, name, before, "stopped", f"stopped at the spend limit: {e}")
+        except OutOfCredit as e:
+            return _end(ctx, name, before, "stopped", f"paused: the OpenAI account cannot pay: {e}")
         except ST.Refused as e:
             return _end(ctx, name, before, "failed", f"refused: {e}")
         except Exception as e:

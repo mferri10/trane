@@ -23,8 +23,8 @@ again with those claims, from the readings that are kept.
 engine, the paths, the build and the push run once, the texts and the panels go to the writer as batches at half the
 price (`trane.v2.openai_batch`). Any other stage runs per job. `curate` is off in a batch: a session curates.
 
-Money: `--budget` bounds what the batch spends on OpenRouter. The writer runs on OpenAI's own key, and the credit of
-that account is its limit: when it runs out, the run stops and keeps every answer (Marco, pre-brief 2026-12-24).
+Money: `--budget` bounds what the batch spends (`spent`). The writer and the packs of the tags run on OpenAI's own key as
+batches. When the credit of that account runs out, the run stops and keeps every answer (Marco, pre-brief 2026-12-24).
 """
 
 import argparse
@@ -41,7 +41,7 @@ import time
 from pathlib import Path
 
 from trane import content
-from trane.v2 import claim_sets, store
+from trane.v2 import claim_sets, provider, store
 from trane.v2 import ledger as ledger_mod
 from trane.v2.ingest import job as J
 from trane.v2.ingest import runner as R
@@ -197,23 +197,35 @@ def enlist(state: dict, known: dict, db=None, log=print, find_album=jellyfin_alb
 
 
 def by_route(ledger: Path) -> collections.Counter:
-    """USD of a ledger: `writer` (OpenAI's own key) and `openrouter`."""
+    """USD of a ledger by account: `openai` (OpenAI's own key) and `openrouter`."""
     out = collections.Counter()
     for r in ledger_mod.rows(ledger):
-        out["writer" if str(r.get("model", "")).startswith("openai/") else "openrouter"] += r.get("usd", 0.0)
+        out[account(r)] += r.get("usd", 0.0)
     return out
+
+
+def account(row: dict) -> str:
+    return "openai" if str(row.get("model", "")).startswith(provider.PREFIX) else "openrouter"
 
 
 def cost_of(j: dict) -> collections.Counter:
     """USD of one job by route. The hearing counts when this job made it: a legacy record was heard before."""
     out = by_route(J.ledger(j["id"]))
-    out["openrouter"] += j["costs"].get("evidence", 0.0)
+    if usd := j["costs"].get("evidence", 0.0):   # the hearing lines stay in one ledger for all records
+        from trane.evidence import hearing
+
+        lines = [r for r in ledger_mod.rows(hearing.ledger_path()) if str(r.get("record", "")).startswith(f"{j['record']}/")]
+        out[account(lines[-1]) if lines else "openrouter"] += usd
     return out
 
 
 def spent(name: str, db=None) -> float:
-    """USD of the batch on OpenRouter: the calls of its jobs and of its own ledger, but for the writer's."""
-    return round(sum(cost_of(j)["openrouter"] for j in jobs(name, db)) + by_route(folder(name) / "ledger.jsonl")["openrouter"], 4)
+    """USD that the budget of the batch bounds: the calls of its jobs and of its own ledger. With TRANE_MODELS=openai
+    that is every call; with `openrouter`, the calls on OpenRouter (the credit of the OpenAI account bounds the writer)."""
+    got = by_route(folder(name) / "ledger.jsonl")
+    for j in jobs(name, db):
+        got += cost_of(j)
+    return round(sum(got.values()) if provider.name() == "openai" else got["openrouter"], 4)
 
 
 # ---------------- the first half ----------------
@@ -293,7 +305,7 @@ def first_half(name: str, db=None, spawn=None, log=None, stages=None) -> dict:
         finished.wait()
     for p in pools.values():
         p.shutdown()
-    log(f"the first half ends: {dict(ended)}; {spent(name, db):.2f} USD on OpenRouter")
+    log(f"the first half ends: {dict(ended)}; {spent(name, db):.2f} USD spent")
     return dict(ended)
 
 
@@ -315,7 +327,7 @@ class Batch:
     def room(self, share: float, what: str) -> float:
         left = self.state["budget"] - spent(self.name, self.db)
         if left < 0.05:
-            raise ST.OverLimit(f"{what}: the budget of {self.state['budget']:.2f} USD on OpenRouter is spent")
+            raise ST.OverLimit(f"{what}: the budget of {self.state['budget']:.2f} USD is spent")
         return min(share, left)
 
     def rounds(self, fn):
@@ -541,7 +553,7 @@ def second_half(name: str, until: str | None = None, db=None, log=None, stages=N
                     for j in todo:
                         if R.run_job(J.get(j["id"], db), db, stages=[(stage, fns[stage])]) != "done":
                             raise RuntimeError(f"{stage}: job {j['id']}: {J.get(j['id'], db)['error']}")
-                b.log(f"{stage} done in {time.time() - t0:.0f} s; {spent(name, db):.2f} USD on OpenRouter")
+                b.log(f"{stage} done in {time.time() - t0:.0f} s; {spent(name, db):.2f} USD spent")
             if stage == until:
                 b.log(f"held after {stage}")
                 return "held"
@@ -574,7 +586,7 @@ def report(name: str, db=None) -> str:
     bad = [f"- {j['record'] or j['title']} (job {j['id']}): {j['stage']}: {j['error'][:200]}" for j in rows
            if j["error"] and not j["error"].startswith("held by hand")]
     return "\n".join([f"# Batch {name}, {datetime.date.today().isoformat()}", "",
-                      f"{len(rows)} records; OpenRouter {spent(name, db):.2f} USD of {state['budget']:.2f}, the writer on OpenAI {calls['writer']:.2f} USD.",
+                      f"{len(rows)} records; budget {state['budget']:.2f} USD; OpenRouter {calls['openrouter']:.2f} USD, OpenAI {calls['openai']:.2f} USD.",
                       f"No audio: {', '.join(state.get('missing', [])) or 'none'}.", "", *lines, "", "## Failures", "", *(bad or ["none"]), "",
                       "## Panels and paths", "", json.dumps({k: state.get(k) for k in ("panels", "paths")}, ensure_ascii=False, indent=1)])
 
@@ -586,7 +598,7 @@ def parser(ap: argparse.ArgumentParser) -> None:
     ap.add_argument("do", choices=("start", "add", "run", "go", "step", "panels", "report"))
     ap.add_argument("list", nargs="?", type=Path, help="start: the records, a YAML list with id, artist, title, mbid")
     ap.add_argument("--name", default="canon")
-    ap.add_argument("--budget", type=float, help="USD on OpenRouter for the whole batch")
+    ap.add_argument("--budget", type=float, help="USD for the whole batch (with TRANE_MODELS=openrouter: on OpenRouter)")
     ap.add_argument("--folders", type=Path, help="where the audio is: kay's batch .jsonl, or a YAML map release group -> folder")
     ap.add_argument("--until", help="go: hold after this stage")
     ap.add_argument("--no-openrouter", action="store_true", help="go: refuse every call on OpenRouter, from now on in this batch")

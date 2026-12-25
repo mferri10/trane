@@ -52,10 +52,9 @@ from pathlib import Path
 from trane import content, sources
 from trane.ask import index, model
 from trane.v2 import ledger as ledger_mod
-from trane.v2 import issues, pack, store
+from trane.v2 import issues, pack, provider, store
 
 VERSION = "harvest-1"
-SELECTOR = pack.READER
 # Per record (Marco, pre-brief of trane-a94). TRANE_HARVEST_SEARCHES, _FETCHES and _SELECTS override them.
 LIMITS = {"searches": 12, "fetches": 40, "selects": 40}
 SELECT_WORDS = 3000      # what one select call reads of a text, at most
@@ -482,13 +481,14 @@ def new_id(bib: dict, host: str, taken: set, skip=()) -> str:
 # ---------------- the job ----------------
 
 
-def harvest(record: str, *, ledger: Path | None = None, selector: str = SELECTOR, effort: str = "low", chat=None,
+def harvest(record: str, *, ledger: Path | None = None, selector: str | None = None, effort: str = "low", chat=None,
             search=None, fetch=None, build_index: bool = True, log=print, **given) -> dict:
     """Harvest one record. Returns the report, also written to data/v2/harvest/<record>.json.
 
     `search(query) -> hits` and `fetch(url) -> (text, meta, raw)` default to `trane.sources`; tests give fakes.
     `given` holds the limits: searches, fetches, selects.
     """
+    selector = selector or provider.model_of("reader")
     search = search or sources.search
     fetch = fetch or sources.fetch_text
     lim = limits(**given)
@@ -866,7 +866,7 @@ def main(argv=None) -> None:
         p = sub.add_parser(name)
         p.add_argument("records", nargs="+")
         p.add_argument("--ledger", type=Path)
-        p.add_argument("--selector", default=SELECTOR)
+        p.add_argument("--selector", help="default: the reader of the setting TRANE_MODELS")
         for k in LIMITS:
             p.add_argument(f"--{k}", type=int)
         if name == "measure":

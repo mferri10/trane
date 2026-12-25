@@ -81,7 +81,6 @@ STATED = 0.6
 NAMED = {"quote": 0.15, "passage": 0.075}
 UNREAD = {"quote": 0.6, "passage": 0.3}   # the engine with no reading at all (`--no-classes`)
 USE_CLASSES = True       # False: every linking quote and passage is an aligned factor
-CLASSIFIER = "deepseek/deepseek-v4.1-flash"
 CREDIT_SOURCES = 2       # independent texts for a new player on a record whose line-up the discography holds; else one
 
 # ---------------------------------------------------------------- nominations (trane-a106): no factor, no weight in the sum

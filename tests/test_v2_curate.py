@@ -15,6 +15,7 @@ from trane.v2.connect import aggregate
 RECORDS = [("ra", "Alpha Suite", "Ann Tester", 1960, "1960-05-01"), ("rb", "Beta Blues", "Bob Other", 1961, "1961-02-01"),
            ("rc", "Gamma Rays", "Cy Third", 1962, "1962-03-03"), ("rd", "Delta Days", "Dee Solo", 1975, "1975-01-01")]
 HARNESS = "harness:test-model"
+CURATOR = "openai/gpt-6.3-astra"   # the curator of the setting TRANE_MODELS=openai, which is the default
 
 
 def add_record(conn, rid, title, artist, year, on):
@@ -601,7 +602,7 @@ def test_the_api_route_gets_one_more_call_on_a_miss(db):
         return {"message": {"content": json.dumps(replies[len(seen) - 1])}, "finish": "stop", "cost": 0.2, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
 
     got = curate.read(p, chat=chat)
-    assert got["problems"] == [] and got["made_by"] == curate.INTERPRETER and got["pack"] == p["signature"]
+    assert got["problems"] == [] and got["made_by"] == CURATOR and got["pack"] == p["signature"]
     assert len(seen) == 2 and "S99 is no ref" in seen[1][-1]["content"]
     assert seen[0][0]["content"] == curate.PROMPT.read_text() and "[S1] a critic likens" in seen[0][1]["content"]
 
@@ -611,7 +612,7 @@ def test_the_api_route_gets_one_more_call_on_a_miss(db):
 
 def _stage(monkeypatch, limit=3.0, reply=None):
     """The curate stage for the record `ra`, with a model that hands in `reply` as the reading and writes the texts."""
-    from trane.ask import model
+    from trane.v2 import openai_batch
     from trane.v2.connect import nominate
     from trane.v2.ingest import job as J
     from trane.v2.ingest import stages as ST
@@ -621,11 +622,11 @@ def _stage(monkeypatch, limit=3.0, reply=None):
 
     def chat(model_id, messages, **kw):
         calls.append(model_id)
-        if model_id == curate.INTERPRETER:
+        if model_id == CURATOR and messages[0]["content"] == curate.PROMPT.read_text():   # the writer is the same model
             return {"message": {"content": json.dumps(reply)}, "finish": "stop", "cost": 0.3, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
         return text(model_id, messages, **kw)
 
-    monkeypatch.setattr(model, "chat", chat)
+    monkeypatch.setattr(openai_batch, "chat", chat)
     monkeypatch.setattr(nominate, "run", lambda: {"nominations": 0})
     jid = J.create("a1", "Tester__1960__Alpha", "Alpha Suite", "Ann Tester", "", "marco", limit=limit)
     J.update(jid, record="ra")
@@ -639,10 +640,10 @@ def test_the_ingest_curates_the_new_record_through_the_api(db, monkeypatch):
 
     assert [n for n, _ in ST.STAGES][6:8] == ["connect", "curate"]
     ctx, calls = _stage(monkeypatch, reply=reading(packed()))
-    assert calls == [curate.INTERPRETER, W.WRITER, W.WRITER]
+    assert calls == [CURATOR, W.WRITER, W.WRITER]
     assert ctx.job["result"]["curate"]["applied"] == ["ra"] and ctx.job["result"]["curate"]["texts"] == 2
     conn = store.reader()
-    assert {r[0] for r in conn.execute("SELECT made_by FROM curated")} == {curate.INTERPRETER}
+    assert {r[0] for r in conn.execute("SELECT made_by FROM curated")} == {CURATOR}
     assert ctx.spent() == pytest.approx(0.32) and (ctx.dir / "curate" / "ra.reading.json").exists()
     assert v2_check.problems()[0] == []
 
@@ -653,7 +654,7 @@ def test_the_curate_stage_never_stops_a_job(db, monkeypatch):
     bad = reading(packed())
     bad["connections"][0]["other"] = "nowhere"
     ctx, calls = _stage(monkeypatch, reply=bad)                                    # a reading that the check refuses twice
-    assert calls == [curate.INTERPRETER] * 2 and "ra" in ctx.job["result"]["curate"]["refused"]
+    assert calls == [CURATOR] * 2 and "ra" in ctx.job["result"]["curate"]["refused"]
     monkeypatch.setenv("TRANE_INGEST_CURATE", "0")
     assert _stage(monkeypatch, reply=reading(packed()))[1] == []
     assert store.reader().execute("SELECT count(*) FROM curated").fetchone()[0] == 0

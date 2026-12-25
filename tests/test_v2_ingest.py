@@ -54,6 +54,17 @@ def resolve_fake(ctx):
 
 # ---- the runner ---------------------------------------------------------------------------------------------
 
+def test_an_account_with_no_credit_pauses_the_job_and_resume_goes_on(v2):
+    from trane.v2.openai_batch import OutOfCredit
+
+    def dry(ctx):
+        raise OutOfCredit("OpenAI 429: insufficient_quota")
+    jid = _job()
+    assert R.run_job(J.get(jid), stages=[("resolve", resolve_fake), ("pack", dry)], echo=None) == "stopped"
+    assert "cannot pay" in J.get(jid)["error"] and J.get(jid)["done"] == ["resolve"]
+    assert R.run_job(J.get(jid), stages=[("resolve", resolve_fake), ("pack", paid(0.1))], echo=None) == "done"
+
+
 def test_a_job_runs_every_stage_in_order_and_keeps_its_costs(v2):
     ran = []
     stages = [("resolve", resolve_fake), ("pack", paid(0.2)), ("write", paid(0.5)), ("build", lambda ctx: ran.append("build"))]

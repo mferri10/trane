@@ -384,7 +384,7 @@ def evidence(ctx: Ctx) -> None:
     minutes = sum((x["duration"] or 0) for x in ctx.tracks()) / 60
     todo = [t for t in tracks if not core.fresh(t, "hearing", core.manifest(t))]
     if todo:
-        ctx.need(S.ESTIMATE["hearing_per_min"] * minutes, f"hearing {minutes:.0f} minutes")
+        ctx.need(S.estimate("hearing_per_min") * minutes, f"hearing {minutes:.0f} minutes")
         cap = hearing.spent(hearing.ledger_path()) + ctx.remaining()
         with environ(TRANE_HEARING_BUDGET_USD=f"{cap:.6f}"):
             with concurrent.futures.ThreadPoolExecutor(S.HEARING_JOBS) as pool:
@@ -407,7 +407,7 @@ def evidence(ctx: Ctx) -> None:
 def harvest(ctx: Ctx) -> None:
     from trane.v2 import harvest as H
 
-    ctx.need(S.ESTIMATE["harvest"], "the harvest")
+    ctx.need(S.estimate("harvest"), "the harvest")
     report = H.harvest(ctx.record, ledger=ctx.ledger, log=ctx.log)
     ctx.log("harvest: " + H.summary(report).replace("\n", " · "))
     ctx.result(harvest={"selected": len(report["selected"]), "wanted": len(report["wanted"]), "failed": len(report["failed"])})
@@ -423,7 +423,7 @@ def save_pack(record: str, p: dict) -> None:
 def pack(ctx: Ctx) -> None:
     from trane.v2 import pack as P
 
-    ctx.need(S.ESTIMATE["pack"], "the source pack")
+    ctx.need(S.estimate("pack"), "the source pack")
     p = P.build(ctx.record, ledger=ctx.ledger, read_file=ctx.dir / "read.json", log=ctx.log)
     save_pack(ctx.record, p)
     ctx.log("pack: " + P.summary(p).replace("\n", " · "))
@@ -436,8 +436,8 @@ def pack(ctx: Ctx) -> None:
 def tags(ctx: Ctx) -> None:
     from trane.v2 import tags as T
 
-    ctx.need(S.ESTIMATE["tags"], "the classes of the tags")
-    got = T.classify(J.own_spend(ctx.id) + S.ESTIMATE["tags"], ledger=ctx.ledger, only=[ctx.record], log=ctx.log)
+    ctx.need(S.estimate("tags"), "the classes of the tags")
+    got = T.classify(J.own_spend(ctx.id) + S.estimate("tags"), ledger=ctx.ledger, only=[ctx.record], log=ctx.log)
     ctx.log(f"tags: classes {got}")
     T.assign(log=ctx.log)
     # The claims of the literature about somebody whom this record brings in join the new tag (trane-a107).
@@ -449,8 +449,8 @@ def connect(ctx: Ctx) -> None:
     from trane.v2.connect import aggregate, classify
     from trane.v2.connect.__main__ import packs_in
 
-    ctx.need(S.ESTIMATE["connect"], "the reading of the linking texts")
-    got = classify.run(J.own_spend(ctx.id) + S.ESTIMATE["connect"], ledger=ctx.ledger, log=ctx.log)
+    ctx.need(S.estimate("connect"), "the reading of the linking texts")
+    got = classify.run(J.own_spend(ctx.id) + S.estimate("connect"), ledger=ctx.ledger, log=ctx.log)
     ctx.log(f"connect: readings {got}")
     res = aggregate.run(packs=packs_in(packs_dir()), log=ctx.log)
     ctx.log(f"connect: {res.counts}")
@@ -470,7 +470,7 @@ def curate(ctx: Ctx) -> None:
     if not S.curate():
         ctx.log("curate: off (TRANE_INGEST_CURATE)")
         return
-    if min(S.ESTIMATE["curate"], ctx.remaining()) < S.CURATE_LEAST:
+    if min(S.estimate("curate"), ctx.remaining()) < S.CURATE_LEAST:
         ctx.log(f"curate: the limit leaves no room ({ctx.remaining():.2f} USD); the record stays due")
         return
     if ctx.db is None:   # the chapters that treat the new record with another: no model, about 2 s
@@ -492,7 +492,7 @@ def curate(ctx: Ctx) -> None:
         ctx.result(curate={"error": str(e)[:200]})
         return
     (folder / f"{ctx.record}.reading.json").write_text(json.dumps(reading, ensure_ascii=False, indent=1) + "\n")
-    got = C.apply([ctx.record], folder, budget=max(0.0, min(S.ESTIMATE["curate"], ctx.remaining())), ledger=ctx.ledger,
+    got = C.apply([ctx.record], folder, budget=max(0.0, min(S.estimate("curate"), ctx.remaining())), ledger=ctx.ledger,
                   mark={"job": ctx.id}, db_path=ctx.db, log=ctx.log)
     ctx.result(curate={k: got[k] for k in ("applied", "refused", "left", "texts", "failed", "dropped", "entered")})
 
@@ -531,7 +531,7 @@ def write(ctx: Ctx) -> None:
     from trane.v2 import write as W
 
     p, kw = writing(ctx)
-    ctx.need(S.ESTIMATE["write"], "the writing")
+    ctx.need(S.estimate("write"), "the writing")
     store_texts(ctx, W.write_record(p, log=ctx.log, **kw))
 
 
@@ -584,7 +584,7 @@ def panels(ctx: Ctx) -> None:
         conn.close()
     written, plain, left = 0, 0, 0
     for n, tag in enumerate(todo):
-        if S.ESTIMATE["panel"] > ctx.remaining():
+        if S.estimate("panel") > ctx.remaining():
             left = len(todo) - n
             ctx.log(f"panels: the limit leaves no room for {left} more")
             break
@@ -614,7 +614,7 @@ def paths(ctx: Ctx) -> None:
     stops a job: with no room under the limit it leaves the paths as they are, and the next ingest looks again."""
     from trane.v2 import paths as P
 
-    room = min(S.ESTIMATE["paths"], ctx.remaining())
+    room = min(S.estimate("paths"), ctx.remaining())
     if room < S.PATHS_LEAST:
         ctx.log(f"paths: the limit leaves no room ({ctx.remaining():.2f} USD); the paths stay as they are")
         return

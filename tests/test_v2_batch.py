@@ -263,14 +263,15 @@ def test_no_credit_pauses_the_second_half_and_it_goes_on_later(v2):
     assert B.second_half("t", whole={"write": lambda b: None}, **kw) == "done"
 
 
-def test_the_money_of_the_writer_counts_apart(v2):
+def test_the_money_of_the_writer_counts_apart_on_openrouter(v2, monkeypatch):
+    monkeypatch.setenv("TRANE_MODELS", "openrouter")
     _state(v2)
     i, = _jobs(1)
     for m, usd in (("deepseek/x", 0.2), (ASTRA, 0.7)):
         ledger_mod._write(J.ledger(i), {"what": "x", "model": m, "usd": usd})
     J.update(i, costs={"evidence": 0.3})
     assert B.spent("t") == pytest.approx(0.5)
-    assert "the writer on OpenAI 0.70 USD" in B.report("t")
+    assert "OpenRouter 0.50 USD, OpenAI 0.70 USD" in B.report("t")
 
 
 # ---- the claims in the pack of a record, the legacy import ---------------------------------------------------

@@ -11,7 +11,6 @@ import argparse
 import collections
 import datetime
 import json
-import os
 import re
 import threading
 from pathlib import Path
@@ -30,12 +29,10 @@ class Pending(Exception):
 
 
 def _default_chat(model_id: str):
-    """OpenRouter, or OpenAI's own key for its models when TRANE_OPENAI_DIRECT is set (the canon batch, trane-a100)."""
-    if model_id.startswith("openai/") and os.environ.get("TRANE_OPENAI_DIRECT") == "1":
-        from trane.v2 import openai_batch
+    """The account that the setting `TRANE_MODELS` names (`trane.v2.provider`)."""
+    from trane.v2 import provider
 
-        return openai_batch.chat
-    return model.chat
+    return provider.chat_for(model_id)
 
 
 def parse_json(text: str) -> dict:
