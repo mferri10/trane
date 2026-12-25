@@ -566,3 +566,13 @@ def test_a_long_name_makes_a_short_slug():
     s = import_legacy.slug(long)
     assert len(s) <= import_legacy.SLUG_MAX and s != import_legacy.slug(long + "x")
     assert import_legacy.slug("So What") == "so-what"
+
+
+def test_a_performer_named_by_mistake_becomes_the_one_who_plays():
+    def vibes(aid, name):
+        return {"target-type": "artist", "type": "instrument", "attributes": ["vibraphone"], "artist": {"id": aid, "name": name}}
+
+    (wrong, (right, name)), = mb.WRONG_ARTIST.items()
+    rec = {"id": "r1", "title": "Misterioso", "relations": [vibes(wrong, "Milton Jackson"), vibes(right, name)]}
+    got = mb.performers({"media": [{"position": 1, "tracks": [{"position": 1, "title": "Misterioso", "recording": rec}]}]})
+    assert got == {right: {"name": "Milt Jackson", "roles": {"vibraphone"}, "recordings": {"r1"}}}

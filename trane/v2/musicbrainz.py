@@ -304,6 +304,12 @@ def match_release(rg_mbid: str, local: list) -> tuple[dict | None, str]:
 
 # --- people ----------------------------------------------------------------------------------------------------
 
+# A performer that MusicBrainz names by mistake -> the one who plays (trane-a118). Each pair was looked up by hand.
+WRONG_ARTIST = {
+    "fc0cd900-7428-431b-a430-11e7e10bb28a": ("2e38e1de-2890-4620-8467-5b0bb4641cb9", "Milt Jackson"),   # Milton Jackson, a DJ from Glasgow
+}
+
+
 def performers(rel: dict) -> dict:
     """Artist id -> {name, roles: set, recordings: set} from the release's and its recordings' artist relations."""
     out: dict = {}
@@ -314,7 +320,8 @@ def performers(rel: dict) -> dict:
         a = rel_item.get("artist") or {}
         if not a.get("id"):
             return
-        row = out.setdefault(a["id"], {"name": a.get("name", ""), "roles": set(), "recordings": set()})
+        aid, name = WRONG_ARTIST.get(a["id"], (a["id"], a.get("name", "")))
+        row = out.setdefault(aid, {"name": name, "roles": set(), "recordings": set()})
         role = rel_item.get("type", "")
         attrs = [a for a in rel_item.get("attributes") or [] if a not in ("additional", "guest", "solo", "minor")]
         if role in ("instrument", "vocal") and attrs:
