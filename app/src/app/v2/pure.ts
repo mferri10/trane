@@ -495,8 +495,9 @@ export function travel(from: Place, dir: [number, number], pool: string[], at: P
 
 /** A line of the board: it hangs between two cards like a cable, from the edge of one card to the edge of the other,
  * with a dot at each end (`ends`). `sign` picks the side it hangs to: a connection that is alike and apart draws one
- * curve on each side. Null: the two cards stand too near for a line. `mid`: the middle of the curve. */
-export function hang(pa: Place, pb: Place, sign: 1 | -1, card: V2Card): { d: string; ends: string; mid: Place } | null {
+ * curve on each side. Null: the two cards stand too near for a line. `q`: the curve as its three points; `d` and
+ * `ends`: the same as SVG paths. `mid`: the middle of the curve. */
+export function hang(pa: Place, pb: Place, sign: 1 | -1, card: V2Card): { q: [Place, Place, Place]; d: string; ends: string; mid: Place } | null {
   let a = pa, b = pb;
   if (a[0] > b[0]) [a, b] = [b, a];
   const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, sag = Math.min(150, len * 0.15) * sign;
@@ -509,7 +510,7 @@ export function hang(pa: Place, pb: Place, sign: 1 | -1, card: V2Card): { d: str
   while (t1 > 0.5 && !out(at(t1, t1), b)) t1 -= 0.01;
   if (t1 - t0 < 0.03) return null;
   const p0 = at(t0, t0), p1 = at(t0, t1), p2 = at(t1, t1), f = (p: Place): string => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-  return { d: `M${f(p0)}Q${f(p1)} ${f(p2)}`, ends: `M${f(p0)}h.01M${f(p2)}h.01`, mid: at((t0 + t1) / 2, (t0 + t1) / 2) };
+  return { q: [p0, p1, p2], d: `M${f(p0)}Q${f(p1)} ${f(p2)}`, ends: `M${f(p0)}h.01M${f(p2)}h.01`, mid: at((t0 + t1) / 2, (t0 + t1) / 2) };
 }
 
 /** The places between two arrangements, `e` from 0 to 1. A record with no old place starts at its new one. */

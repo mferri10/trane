@@ -25,11 +25,13 @@ import { Component, ElementRef, NgZone, OnDestroy, afterNextRender, computed, ef
 import { CoverDirective } from '../shared/cover';
 import { BoardSheetComponent } from './board-sheet';
 import { DuoDirective } from './duo';
+import { LinePainter, rgb } from './lines';
+import type { Line } from './lines';
 import { ZOOM_MAX, ZOOM_MIN, aim, between, boxOf, boardLines, flyStep, hang, linesOfRecord, midOf, restCam, travel, zoomAt } from './pure';
 import type { BoardLine, BoardView, Cam } from './pure';
 import type { Arrangement, Places, V2Card, V2Map, V2RecordLine } from './types';
 
-interface Seg { key: string; kind: 'alike' | 'apart'; d: string; ends: string; w: string; off: boolean; mem: boolean }
+interface Seg extends Line { d: string; ends: string }
 /** The width of a line in px of the screen; a line from memory alone is wider, so its hollow middle shows. */
 const LINE = 2.2, HOLLOW = 5;
 
@@ -39,8 +41,9 @@ const SHEET = 460, RULER = 32;
 /** Under this zoom a card shows its title only. */
 const FAR = 0.56;
 const FLY_MS = 720, MOVE_MS = 850;
-/** The zoom may move by this share before the styles that read it follow. */
-const K_STEP = 0.07;
+/** In motion the zoom may change this many times over before the styles that read it follow. At rest they always do.
+ * The lines as SVG read it too, and they are dear to draw: they wait longer. */
+const K_STEP = 2, K_STEP_SVG = 4;
 const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
 
 @Component({
@@ -48,7 +51,9 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
   imports: [BoardSheetComponent, CoverDirective, DuoDirective],
   template: `
     <nav class="stage" #stage aria-label="The board of the records">
+      <canvas class="ink" #ink aria-hidden="true" [hidden]="painter() === null"></canvas>
       <div class="world" #world [class.years]="years()" [style.--cw.px]="card().w" [style.--ch.px]="card().h">
+        @if (painter() === null) {
         <svg class="links" aria-hidden="true">
           @for (s of g().segs; track s.key) {
             <path [attr.class]="'ln ' + s.kind + (s.off ? ' off' : '')" [attr.d]="s.d" [style.--w]="s.w"/>
@@ -56,6 +61,7 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
             <path [attr.class]="'end ' + s.kind + (s.off ? ' off' : '')" [attr.d]="s.ends" [style.--w]="s.w"/>
           }
         </svg>
+        }
         @for (d of decades(); track d.year) {<div class="yr" [style.left.px]="d.left"></div>}
         @for (p of g().cards; track p.id) {
           <a class="pt" [href]="'#/v2/record/' + p.id" [class.sel]="p.sel" [class.kin]="p.kin" [class.far]="!p.lit" draggable="false"
@@ -88,11 +94,13 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
     /* the ground: paper with a faint dot grid that moves and zooms with the camera */
     .stage { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
              background-color: var(--paper); background-image: radial-gradient(circle, var(--dot) 1.2px, transparent 1.75px); }
+    .ink { position: absolute; left: 0; top: 0; pointer-events: none; }
     .stage.drag { cursor: grabbing; }
     .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; --k: 1; }
     .links { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
 
-    /* a line: a hanging curve from card edge to card edge, with a dot at each end */
+    /* a line: a hanging curve from card edge to card edge, with a dot at each end. These rules draw it where there is no
+       graphics card (lines.ts). */
     .ln { fill: none; stroke-linecap: round; stroke-width: calc(var(--w) * 1px / var(--k)); transition: stroke .25s; }
     .end { fill: none; stroke-linecap: round; stroke-width: calc((var(--w) * 1px + 5px) / var(--k)); transition: stroke .25s; }
     .alike { stroke: var(--cyan-deep); } .apart { stroke: var(--ink); }
@@ -173,6 +181,7 @@ export class V2MapComponent implements OnDestroy {
   private readonly zone = inject(NgZone);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
+  private readonly ink = viewChild.required<ElementRef<HTMLCanvasElement>>('ink');
   private readonly world = viewChild.required<ElementRef<HTMLElement>>('world');
   private readonly ruler = viewChild.required<ElementRef<HTMLElement>>('ruler');
   private readonly mini = viewChild.required<ElementRef<HTMLElement>>('mini');
@@ -214,10 +223,10 @@ export class V2MapComponent implements OnDestroy {
     const segs: Seg[] = [];
     const draw = (l: BoardLine, lit: boolean, off: boolean): void => {
       const kinds: Seg['kind'][] = [...(l.alike ? ['alike' as const] : []), ...(l.apart ? ['apart' as const] : [])];
-      const w = ((l.memory ? HOLLOW : LINE) * (lit ? 1.5 : 1)).toFixed(2);
+      const w = (l.memory ? HOLLOW : LINE) * (lit ? 1.5 : 1);
       kinds.forEach((kind, i) => {
         const h = hang(at[l.a], at[l.b], i ? -1 : 1, card);
-        if (h) segs.push({ key: `${l.a}|${l.b}|${kind}`, kind, d: h.d, ends: h.ends, w, off, mem: l.memory });
+        if (h) segs.push({ key: `${l.a}|${l.b}|${kind}`, kind, q: h.q, d: h.d, ends: h.ends, w, off, mem: l.memory });
       });
     };
     // The lines of the record in focus come last: they lie over the others. A pair that only the other record keeps
@@ -250,6 +259,8 @@ export class V2MapComponent implements OnDestroy {
 
   /* ---------------- the camera ---------------- */
 
+  /** What draws the lines. Null: this machine has no graphics card, and the template draws them as SVG. */
+  readonly painter = signal<LinePainter | null | undefined>(undefined);
   private cam: Cam = { x: 0, y: 0, k: 1 };
   private flying = 0;
   private ready = false;
@@ -287,6 +298,8 @@ export class V2MapComponent implements OnDestroy {
     effect(() => { const h = this.peek(); untracked(() => { if (this.ready && this.phone() && h > 0 && this.selId()) this.focus(this.selId()!, true); }); });
     // The window or the head changed size: the view at rest fits again. A record in focus keeps its view.
     effect(() => { this.size(); this.top(); untracked(() => { if (this.ready) { if (this.selId()) this.apply(this.cam); else this.rest(false); } }); });
+    // The lines, on the graphics card.
+    effect(() => { const p = this.painter(), segs = this.g().segs; if (p) untracked(() => this.zone.runOutsideAngular(() => p.set(segs))); });
     // The corner of the home screen keeps clear of the sheet.
     effect(() => {
       const open = !!this.selId(), phone = this.phone(), peek = this.peek(), root = document.documentElement.style;
@@ -296,6 +309,9 @@ export class V2MapComponent implements OnDestroy {
     });
     afterNextRender(() => {
       this.ready = true;
+      const css = getComputedStyle(this.world().nativeElement), token = (name: string) => rgb(css.getPropertyValue(name));
+      this.painter.set(LinePainter.on(this.ink().nativeElement, { alike: token('--cyan-deep'), apart: token('--ink'), off: token('--off'), paper: token('--paper') },
+        this.still, () => this.painter.set(null)));
       this.listen();
       const id = this.selId();
       if (id) this.focus(id, false);
@@ -307,6 +323,7 @@ export class V2MapComponent implements OnDestroy {
   ngOnDestroy(): void {
     this.flying++;
     clearTimeout(this.settle);
+    this.painter()?.drop();
     for (const f of this.off) f();
     const root = document.documentElement;
     root.style.removeProperty('--sheet');
@@ -321,20 +338,23 @@ export class V2MapComponent implements OnDestroy {
     return { w: Math.max(240, innerWidth - (open ? SHEET : 0)), top, h: Math.max(120, innerHeight - top - 52) };
   }
 
-  /** Move the layer: one transform. The dot grid, the small map and the ruler follow. */
+  /** Move the layer: one transform. The lines, the dot grid, the small map and the ruler follow. */
   private apply(c: Cam): void {
     this.cam = c;
-    const world = this.world().nativeElement, stage = this.stage().nativeElement;
-    world.style.transform = `translate(${c.x}px, ${c.y}px) scale(${c.k})`;
-    // The lines, the outlines and the titles keep their size on the screen: they read the zoom from `--k`. A new
-    // value restyles every card and every line, so a zoom in motion writes it by steps and once more when it rests.
-    if (Math.abs(c.k / this.styled - 1) > K_STEP) this.style(c.k);
-    else if (c.k !== this.styled) { clearTimeout(this.settle); this.settle = setTimeout(() => this.style(this.cam.k), 140); }
+    this.world().nativeElement.style.transform = `translate(${c.x}px, ${c.y}px) scale(${c.k})`;
+    this.painter()?.draw(c);
+    // The outlines and the titles keep their size on the screen: they read the zoom from `--k`. A new value restyles
+    // and paints every card, so in motion they scale with the picture, and `--k` follows when the camera rests. A
+    // long zoom writes it on the way too (`K_STEP`): the last step is then never a jump.
+    clearTimeout(this.settle);
+    if (Math.max(c.k / this.styled, this.styled / c.k) >= (this.painter() ? K_STEP : K_STEP_SVG)) this.style(c.k);
+    else if (c.k !== this.styled) this.settle = setTimeout(() => this.style(this.cam.k), 140);
     let s = 60 * c.k;
     while (s < 22) s *= 2;
     while (s > 88) s /= 2;
-    stage.style.backgroundSize = `${s}px ${s}px`;
-    stage.style.backgroundPosition = `${c.x}px ${c.y}px`;
+    const ground = this.stage().nativeElement.style;
+    ground.backgroundSize = `${s}px ${s}px`;
+    ground.backgroundPosition = `${c.x}px ${c.y}px`;
     // The window on the small map: all that is not under the head.
     const win = this.win().nativeElement, top = this.top() + (this.years() ? RULER : 0);
     win.setAttribute('x', String(-c.x / c.k));
