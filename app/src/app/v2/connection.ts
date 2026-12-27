@@ -5,16 +5,19 @@
 // In a list, a connection is one row: the cover, the name, the small figure, one line. A tap opens the whole figure in
 // place. A tap on a row of the figure shows its factors: a critic's own words for a contrast, and for a factor that
 // can be heard its two clips, A (the track of this page) then B, through the one player.
+// On a track of the record page (`compact`, trane-a125) the row is one line: Alike or Apart, the small cover, the other
+// track with its record and year, the reason, and the two clips of that reason, which play with no tap to open first.
 // Since trane-a113 the figure is the scaffold. A row leads with the head of the story when the connection has one
 // (`rowLead`). The card of a curated connection (`story.ts`) shows the figure alone behind "The measures" (`bare`).
 
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { PlayerService, type PlayReq } from '../core/player.service';
 import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe } from '../shared/md';
 import { HeardDirective } from './heard';
-import { clipsOf, contrastWords, figRows, recordOf, rowLead, slugOf, type FigRow } from './pure';
+import { clipsOf, contrastWords, figRows, recordOf, rowLead, slugOf, trackLine, type FigRow } from './pure';
 import type { Layer, V2Connection, V2Factor, V2RecordLine, V2Span } from './types';
 
 /** The small figure of a list row: the five rows as thin bars, no text. */
@@ -41,9 +44,26 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
 
 @Component({
   selector: 'app-connection',
-  imports: [CoverDirective, HeardDirective, IconComponent, FmtPipe, InlinePipe, MiniFigureComponent],
+  imports: [CoverDirective, HeardDirective, IconComponent, FmtPipe, InlinePipe, MiniFigureComponent, NgTemplateOutlet],
   template: `
-    @if (!bare()) {
+    <ng-template #ab let-f let-k="k">
+      <span class="clips">
+        <button type="button" class="clip" [class.on]="on(f, 'a')" (click)="play(f, 'a')" [attr.aria-label]="'Play clip A: ' + meTitle()"><app-icon [name]="on(f, 'a') ? 'pause' : 'play'"/>A <span class="num">{{ k.a.start | fmt }}</span></button>
+        <button type="button" class="clip" [class.on]="on(f, 'b')" (click)="play(f, 'b')" [attr.aria-label]="'Play clip B: ' + title()"><app-icon [name]="on(f, 'b') ? 'pause' : 'play'"/>B <span class="num">{{ k.b.start | fmt }}</span></button>
+      </span>
+    </ng-template>
+    @if (compact()) {
+      <div class="crow">
+        <button type="button" class="copen" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+          <span class="plate" [class.apart]="apart()" [class.alike]="!apart()">{{ apart() ? 'Apart' : 'Alike' }}</span>
+          <span class="cov" [appHeard]="rec()" #h="appHeard"><img [appCover]="rec()" [size]="44" [alt]="h.on() ? 'Listened.' : ''" loading="lazy"></span>
+          <span class="lwho"><b>{{ title() }}</b><span class="sub"><i>{{ line()?.title }}</i> · <span class="num">{{ line()?.year }}</span></span></span>
+          <span class="lline" [innerHTML]="said().line | inline"></span>
+          <span class="caret" aria-hidden="true">{{ open() ? '▾' : '▸' }}</span>
+        </button>
+        @if (said().factor; as f) {<ng-container [ngTemplateOutlet]="ab" [ngTemplateOutletContext]="{ $implicit: f, k: clipsFor(f) }"/>}
+      </div>
+    } @else if (!bare()) {
       <button type="button" class="lrow" [attr.aria-expanded]="open()" (click)="open.set(!open())">
         <span class="cov" [appHeard]="rec()" #h="appHeard"><img [appCover]="rec()" [size]="44" [alt]="h.on() ? 'Listened.' : ''" loading="lazy"></span>
         <span class="lwho"><b>{{ title() }}</b><span class="sub">{{ line()?.artist }}@if (c().track) { · <i>{{ line()?.title }}</i>} · <span class="num">{{ line()?.year }}</span></span></span>
@@ -82,12 +102,7 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
                       <li>
                         <span class="dot" [class.apart]="v.f.direction === 'oppositional'"></span>
                         @if (v.words; as w) {<span class="fline"><q>{{ w.words }}</q>{{ ' ' }}<span class="cite">{{ w.who }}</span></span>} @else {<span class="fline" [innerHTML]="v.f.line | inline"></span>}
-                        @if (v.clips; as k) {
-                          <span class="clips">
-                            <button type="button" class="clip" [class.on]="on(v.f, 'a')" (click)="play(v.f, 'a')" [attr.aria-label]="'Play clip A: ' + meTitle()"><app-icon [name]="on(v.f, 'a') ? 'pause' : 'play'"/>A <span class="num">{{ k.a.start | fmt }}</span></button>
-                            <button type="button" class="clip" [class.on]="on(v.f, 'b')" (click)="play(v.f, 'b')" [attr.aria-label]="'Play clip B: ' + title()"><app-icon [name]="on(v.f, 'b') ? 'pause' : 'play'"/>B <span class="num">{{ k.b.start | fmt }}</span></button>
-                          </span>
-                        }
+                        @if (v.clips; as k) {<ng-container [ngTemplateOutlet]="ab" [ngTemplateOutletContext]="{ $implicit: v.f, k }"/>}
                       </li>
                     }
                   </ul>
@@ -110,6 +125,11 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
     :host { display: block; border-bottom: 1px solid var(--rule); container-type: inline-size; }
     :host(.bare) { border-bottom: 0; } :host(.bare) .full { padding: 0; } :host(.bare) .fig { margin-top: 0; }
     .lrow { display: grid; grid-template-columns: 44px minmax(120px, 210px) 84px minmax(0, 1fr) 14px; gap: 12px; align-items: center; width: 100%; padding: 9px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+    .crow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+    .copen { display: grid; grid-template-columns: 50px 36px minmax(120px, 220px) minmax(0, 1fr) 12px; gap: 12px; align-items: center; min-height: 48px; padding: 6px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+    .copen .plate { justify-self: start; } .copen .cov { width: 36px; height: 36px; border-radius: 0; }
+    .copen .lwho b { font-size: 15px; } .copen .sub { font-size: 13px; line-height: 1.25; } .copen .lline { font-size: 14px; }
+    @media (hover: hover) { .copen:hover b { color: var(--accent); } }
     .cov { position: relative; width: 44px; height: 44px; border-radius: 3px; overflow: hidden; background: var(--rule); display: block; } .cov img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .lwho { display: grid; min-width: 0; } .lwho b { font: 600 16px/1.15 "Oswald", sans-serif; text-transform: uppercase; }
     .sub { font-size: 13.5px; color: var(--muted); }
@@ -150,6 +170,9 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
     @container (max-width: 560px) {
       .lrow { grid-template-columns: 44px minmax(0, 1fr) 84px; }
       .lline { grid-column: 2 / -1; } .lrow .caret { display: none; }
+      .crow { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 8px; }
+      .copen { grid-template-columns: 50px 36px minmax(0, 1fr) 12px; gap: 4px 10px; } .copen .caret { grid-column: 4; grid-row: 1; } .copen .lline { grid-column: 1 / -1; }
+      .crow .clips { grid-column: 1; }
       .axis, .row { grid-template-columns: 64px minmax(0, 1fr); }
       .axis > span:last-child { display: none; }
       .ltext { grid-column: 1 / -1; padding-top: 4px; }
@@ -170,6 +193,8 @@ export class ConnectionComponent {
   readonly records = input.required<Map<string, V2RecordLine>>();
   /** The figure alone, always open, with no row: "The measures" of a story card. */
   readonly bare = input(false);
+  /** One line with its clips: a connection of one track, under the notes of the track. */
+  readonly compact = input(false);
 
   readonly open = signal(false);
   /** The layer whose factors show. Until the listener picks one, a pair of tracks shows the layer that can be heard. */
@@ -182,6 +207,8 @@ export class ConnectionComponent {
   readonly title = computed(() => (this.c().track ? this.c().other_title || slugOf(this.c().other) : this.line()?.title || this.c().other));
   readonly href = computed(() => (this.c().track ? `#/v2/record/${this.rec()}/${slugOf(this.c().other)}` : `#/v2/record/${this.c().other}`));
   readonly rows = computed(() => figRows(this.c()));
+  readonly said = computed(() => trackLine(this.c(), this.apart()));
+  clipsFor(f: V2Factor): { a: V2Span; b: V2Span } | null { return clipsOf(f, this.me(), this.c().other); }
   readonly lead = computed(() => rowLead(this.c(), this.apart()));
   /** The strongest factor with two clips, for "Play A, then B". */
   readonly best = computed(() => (this.c().track ? [...this.c().factors].sort((a, b) => b.strength - a.strength).find((f) => f.clip_a && f.clip_b) ?? null : null));

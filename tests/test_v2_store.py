@@ -465,6 +465,29 @@ def test_the_strips_of_a_record(v2):
     assert one["piano"] is None and one["bass"] and one["horn"]   # the leak is gone, a faint part stays
 
 
+def test_the_tempo_of_a_strip(v2):
+    """The tempo stands only where a steady beat runs (trane-a125): free music gets a null, never a false tempo."""
+    d = evidence.EVIDENCE / "alpha" / "side-one"
+    d.mkdir(parents=True)
+    beats = lambda *bs: (d / "beats.json").write_text(json.dumps({"beats": list(bs)}))  # noqa: E731
+    line = lambda n=100: v2_build.tempo_line("alpha/side-one", 100.0, n)  # noqa: E731
+    assert line() is None                                              # no beats file
+    beats(*[i * 0.5 for i in range(101)])                              # 50 s of a steady beat, then nothing
+    got = line()
+    assert set(got[:50]) == {100} and set(got[51:]) == {None}
+    t, slow = 0.0, []
+    for i in range(140):                                               # from 0.5 s to 0.6 s a beat, little by little
+        slow.append(t)
+        t += 0.5 + 0.1 * i / 139
+    beats(*slow)
+    got = [x for x in line() if x is not None]
+    assert got[0] > 105 and got[-1] < 95 and got == sorted(got, reverse=True)
+    beats(*[sum(0.2 + 0.9 * ((k * 37) % 11) / 10 for k in range(i)) for i in range(120)])   # beats on free music
+    assert line() is None
+    (d / "lanes.json").write_text(json.dumps({"step": 0.5, "source": "test", "lanes": {"horn": [1.0] * 200}}))
+    assert v2_build.strip("alpha/side-one", 100.0)["tempo"] is None
+
+
 def test_the_featured_track_is_the_one_its_text_is_about(v2):
     run_import()
     with store.writer() as conn:

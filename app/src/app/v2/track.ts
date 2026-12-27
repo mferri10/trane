@@ -2,28 +2,28 @@
 // number, the title, the length, the strip of the four stems, the text of the featured track, and every note with its
 // number and its time. The same number stands on the strip. A note and its number light each other, and a click on
 // either plays from that time. A click on the strip plays from there.
-// "Detail" opens the rest: the full strip with the tempo curve (`shared/strip.ts`), the tags that stand on the track,
-// and its connections to tracks of other records: five alike and two apart at most, as the bundle gives them
-// (trane-a113), each with its A and B clips and no text. The analysis and the evidence load only then.
-// Listen blind shows one grey shape and hides the notes, their numbers, the text of the featured track and "Detail".
+// Nothing stands behind a control (trane-a125; Marco: "there just is not reason to hide anything"). The strip carries
+// the tempo in a band of its own. The tags of the track stand under its title; a tag with a time plays from there and
+// opens its pane. The connections to tracks of other records stand under the notes, one line each: five alike and two
+// apart at most, as the bundle gives them (trane-a113). The whole figure of a pair opens from its line.
+// Listen blind shows one grey shape and hides the tempo, the tags, the notes, the connections and the text of the
+// featured track.
+// A track far from the window is not laid out (`content-visibility`): one record has 88 of them.
 
-import { Component, computed, inject, input, output, resource, signal } from '@angular/core';
-import { DataService } from '../core/data.service';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { PlayerService } from '../core/player.service';
 import { PrefsService } from '../core/prefs.service';
-import { LANES } from '../core/viz';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, MdComponent } from '../shared/md';
-import { ListeningStripComponent, type Seek } from '../shared/strip';
 import { ConnectionComponent } from './connection';
 import { FootComponent } from './foot';
-import { detailWords, featuredText, noteMarks, notesOf, trackLists, trackTags } from './pure';
+import { featuredText, notesOf, trackLists, trackTags } from './pure';
 import { V2StripComponent } from './strip';
 import type { V2Connection, V2Record, V2RecordLine, V2Strip, V2Text, V2Track } from './types';
 
 @Component({
   selector: 'app-v2-track',
-  imports: [IconComponent, FmtPipe, MdComponent, ListeningStripComponent, ConnectionComponent, FootComponent, V2StripComponent],
+  imports: [IconComponent, FmtPipe, MdComponent, ConnectionComponent, FootComponent, V2StripComponent],
   template: `
     <button type="button" class="pbtn" [class.on]="playing()" [attr.aria-label]="(playing() ? 'Pause ' : 'Play ') + t().title" (click)="playPause()"><app-icon [name]="playing() ? 'pause' : 'play'"/></button>
     <div class="thead">
@@ -33,7 +33,15 @@ import type { V2Connection, V2Record, V2RecordLine, V2Strip, V2Text, V2Track } f
       <span class="dur num">{{ t().duration | fmt }}</span>
     </div>
     <div class="tbody">
-      <app-v2-strip [strip]="strip()" [duration]="t().duration || 0" [marks]="times()" [hot]="hot()" [now]="now()" [blind]="prefs.blind()"
+      @if (!prefs.blind() && tags().length) {
+        <div class="chips" aria-label="Tags of the track">
+          @for (g of tags(); track g.id) {
+            @if (g.at !== null) {<button type="button" class="chip" [attr.data-pane]="'tag:' + g.id" [title]="'Play from ' + (g.at | fmt)" (click)="playAt(g.at)">{{ g.name }} <span class="num when">▸ {{ g.at | fmt }}</span></button>}
+            @else {<button type="button" class="chip" [attr.data-pane]="'tag:' + g.id">{{ g.name }}</button>}
+          }
+        </div>
+      }
+      <app-v2-strip [strip]="strip()" [duration]="t().duration || 0" [marks]="times()" [hot]="hot()" [now]="now()" [blind]="prefs.blind()" [tempo]="true"
         (seek)="playAt($event)" (note)="playNote(notes()[$event])" (over)="hot.set($event)"/>
       @if (!prefs.blind()) {
         @if (featured() && ftext(); as x) {<div class="ftext"><app-md [text]="x.body"/><app-foot [of]="x"/></div>}
@@ -48,38 +56,17 @@ import type { V2Connection, V2Record, V2RecordLine, V2Strip, V2Text, V2Track } f
             }
           </ol>
         }
-        <button type="button" class="det" [attr.aria-expanded]="open()" (click)="flip()">Detail <span aria-hidden="true">{{ open() ? '▾' : '▸' }}</span> <span class="what">{{ words() }}</span></button>
-        @if (open()) {
-          <div class="detail">
-            @if (v(); as v) {
-              <app-strip class="viz" [an]="v.an" [ev]="v.ev" [notes]="marks()" [now]="now() ?? 0" (seek)="seek($event)"/>
-              <div class="viz-legend">
-                <span class="lanes-key">@if (v.ev?.lanes) {@for (l of LANES; track l[0]) {<i [style.background]="'var(' + l[1] + ')'"></i>{{ l[2] }} }}</span>
-                <span class="num">{{ now() ?? 0 | fmt }} / {{ t().duration | fmt }}</span>
-              </div>
-            } @else if (load.error()) {
-              <div class="nowave muted">No tempo curve for this track yet.</div>
-            } @else {
-              <div class="nowave caps muted">Loading…</div>
-            }
-            @if (tags().length) {
-              <div class="chips">@for (g of tags(); track g.id) {<button type="button" class="chip" [attr.data-pane]="'tag:' + g.id">{{ g.name }}@if (g.at !== null) {{{ ' ' }}<span class="num when">{{ g.at | fmt }}</span>}</button>}</div>
-            }
-            @if (g().alike.length) {
-              <div class="h3">Alike <span class="cnt">{{ g().alike.length }}</span></div>
-              @for (c of g().alike; track c.other) {<app-connection [c]="c" [me]="t().id" [meTitle]="t().title" [records]="records()"/>}
-            }
-            @if (g().apart.length) {
-              <div class="h3">Apart <span class="cnt">{{ g().apart.length }}</span></div>
-              @for (c of g().apart; track c.other) {<app-connection [c]="c" [me]="t().id" [meTitle]="t().title" [records]="records()" [apart]="true"/>}
-            }
+        @if (pairs().length) {
+          <div class="pairs" aria-label="Connections of the track">
+            @for (x of pairs(); track x.c.other) {<app-connection [c]="x.c" [me]="t().id" [meTitle]="t().title" [records]="records()" [apart]="x.apart" [compact]="true"/>}
           </div>
         }
       }
     </div>
   `,
   styles: `
-    :host { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding: 18px 0 16px; border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--bar-h, 0px) + 8px); }
+    /* The padding at the sides keeps the numbers at the ends of a strip inside the box, which content-visibility clips. */
+    :host { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding: 18px 10px 20px; margin: 0 -10px; content-visibility: auto; contain-intrinsic-size: auto 460px; background: linear-gradient(var(--rule), var(--rule)) center bottom / calc(100% - 20px) 1px no-repeat; scroll-margin-top: calc(var(--bar-h, 0px) + 8px); }
     .pbtn { grid-column: 1; grid-row: 1 / 3; align-self: start; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: var(--ink); color: var(--paper); display: grid; place-items: center; cursor: pointer; }
     .pbtn.on { background: var(--cyan); color: var(--on-cyan); }
     @media (hover: hover) { .pbtn:not(.on):hover { background: var(--cyan-deep); } }
@@ -99,14 +86,9 @@ import type { V2Connection, V2Record, V2RecordLine, V2Strip, V2Text, V2Track } f
     .at b { display: grid; place-items: center; width: 19px; height: 19px; background: var(--ink); color: var(--paper); font-weight: 500; font-size: 11.5px; }
     .at.whole { font: 500 11px/1.3 "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: default; }
     li.hot .at { color: var(--cyan-deep); } li.hot .at b { background: var(--cyan); color: var(--on-cyan); }
-    .det { margin-top: 8px; border: 0; background: none; padding: 6px 0; min-height: 32px; cursor: pointer; text-align: left; font: 500 12px/1.4 "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-    .what { color: var(--muted); margin-left: 4px; }
-    .detail { padding: 2px 0 8px; }
-    .nowave { min-height: 64px; display: grid; place-items: center; font-size: 13px; }
-    .chips { gap: 6px; margin: 14px 0 0; } .chip { border-radius: 0; }
-    .when { font-size: 12px; color: var(--muted); }
-    .cnt { color: var(--muted); font-weight: 400; letter-spacing: .08em; }
-    .h3 { font: 500 12px "Oswald", sans-serif; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin: 18px 0 0; }
+    .chips { gap: 6px; margin: 0 0 8px; } .chip { border-radius: 0; padding: 2px 10px; min-height: 28px; }
+    .when { font-size: 12px; color: var(--muted); margin-left: 3px; } 
+    .pairs { margin-top: 16px; border-top: 1px solid var(--ink); } .pairs app-connection:last-child { border-bottom: 0; }
     @container record (max-width: 719px) {
       :host { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; }
       .pbtn { grid-row: 1; width: 40px; height: 40px; }
@@ -114,16 +96,14 @@ import type { V2Connection, V2Record, V2RecordLine, V2Strip, V2Text, V2Track } f
       h3 { font-size: 19px; }
       .tbody { grid-column: 1 / -1; }
       .notes { grid-template-columns: minmax(0, 1fr); }
-      .det { min-height: 44px; margin-top: 4px; }
+      .chip { min-height: 34px; }
     }
   `,
   host: { '[id]': "'t-' + t().slug", '[class.here]': 'here()' },
 })
 export class V2TrackComponent {
-  private readonly data = inject(DataService);
   readonly player = inject(PlayerService);
   readonly prefs = inject(PrefsService);
-  readonly LANES = LANES;
 
   readonly r = input.required<V2Record>();
   readonly t = input.required<V2Track>();
@@ -135,31 +115,19 @@ export class V2TrackComponent {
   /** Every connection between a track of this record and a track of another one. */
   readonly conns = input<V2Connection[]>([]);
   readonly records = input.required<Map<string, V2RecordLine>>();
-  /** "Detail" opened (true) or folded. */
-  readonly detail = output<boolean>();
 
-  readonly open = signal(false);
   /** The note under the pointer, by its place in the list. */
   readonly hot = signal<number | null>(null);
 
   private readonly rec = computed(() => this.r().record.id);
-  readonly load = resource({
-    params: () => (this.open() ? { rec: this.rec(), slug: this.t().slug } : undefined),
-    loader: async ({ params: p }) => {
-      const [an, ev] = await Promise.all([this.data.analysis(p.rec, p.slug), this.data.evidence(p.rec, p.slug)]);
-      return { an, ev };
-    },
-  });
-  readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
 
   readonly ftext = computed(() => featuredText(this.r()));
   /** The timed notes first, in the order of their times: the place in the list is the number. */
   readonly notes = computed(() => notesOf(this.r(), this.t().id));
   readonly times = computed(() => this.notes().filter((n) => n.t != null).map((n) => n.t!));
-  readonly marks = computed(() => noteMarks(this.notes()));
   readonly tags = computed(() => trackTags(this.r(), this.t()));
-  readonly g = computed(() => trackLists(this.conns(), this.t().id));
-  readonly words = computed(() => detailWords(this.tags().length, this.g().alike.length, this.g().apart.length));
+  /** The connections of this track, the alike ones first. */
+  readonly pairs = computed(() => { const g = trackLists(this.conns(), this.t().id); return [...g.alike.map((c) => ({ c, apart: false })), ...g.apart.map((c) => ({ c, apart: true }))]; });
 
   private readonly mine = computed(() => this.player.isLoaded(this.rec(), this.t().slug));
   readonly playing = computed(() => this.mine() && !this.player.paused() && !this.player.clip());
@@ -182,13 +150,5 @@ export class V2TrackComponent {
     const el = e.target as HTMLElement;
     if (el.closest('a, dfn, [data-pane], button:not(.at)') || window.getSelection()?.toString()) return;
     this.playNote(n);
-  }
-
-  flip(): void { this.open.update((o) => !o); this.detail.emit(this.open()); }
-
-  /** A drag on the full strip moves the play head of a loaded track; a tap on the strip of another track loads it there. */
-  seek({ t, commit }: Seek): void {
-    if (this.mine()) this.player.seek(t);
-    else if (commit) void this.player.cue(this.rec(), this.t().slug, t, true);
   }
 }

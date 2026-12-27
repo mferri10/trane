@@ -71,8 +71,8 @@ def _states(lib, track: str, state: str, high: bool, duration) -> dict | None:
     return _middle(*runs[0], duration) if runs else None
 
 
-def steady_runs(track: str) -> list | None:
-    """[(start, end)] of the runs of 16 or more steady beats, from the tracked beats; None with no beats file."""
+def beat_runs(track: str) -> list | None:
+    """The runs of 16 or more steady beats, each as the times of its beats at one level; None with no beats file."""
     path = evidence.EVIDENCE / track / "beats.json"
     if not path.exists():
         return None
@@ -86,9 +86,15 @@ def steady_runs(track: str) -> list | None:
         while j < len(ok) and ok[j]:
             j += 1
         if j - i >= RUN_BEATS:
-            out.append((float(b[i]), float(b[j])))
+            out.append([float(x) for x in b[i:j + 1]])
         i = max(j, i + 1)
     return out
+
+
+def steady_runs(track: str) -> list | None:
+    """[(start, end)] of the runs of 16 or more steady beats, from the tracked beats; None with no beats file."""
+    runs = beat_runs(track)
+    return None if runs is None else [(r[0], r[-1]) for r in runs]
 
 
 def _grid(track: str, high: bool, duration) -> dict | None:

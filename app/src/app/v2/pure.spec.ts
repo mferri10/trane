@@ -1,4 +1,4 @@
-import { READ, ZOOM_MAX, aim, between, boardLines, boxOf, claimHeads, clipsOf, clock, contrastWords, detailWords, essayParts, figRows, flyStep, fold, glossaryOf, greyPath, groundOf, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, linesOfRecord, markRows, midOf, noteMarks, notesOf, posterSize, recordLists, recordMatcher, restCam, rowLead, searchRecords, trackGroups, trackLists, trackTags, travel, wallOf, yearsOf, zoomAt } from './pure';
+import { READ, ZOOM_MAX, aim, between, boardLines, boxOf, claimHeads, clipsOf, clock, contrastWords, essayParts, figRows, flyStep, fold, glossaryOf, greyPath, groundOf, groups, hang, headPeople, headTags, initials, jobView, laneShapes, leadLine, linesOfRecord, markRows, midOf, notesOf, posterSize, recordLists, recordMatcher, restCam, rowLead, searchRecords, tempoPath, trackGroups, trackLine, trackLists, trackTags, travel, wallOf, yearsOf, zoomAt } from './pure';
 import type { IngestRequest, V2Claim, V2Connection, V2Factor, V2Ground, V2MapCurated, V2MapLine, V2Player, V2Record, V2RecordLine, V2Search, V2Story, V2TagLine } from './types';
 
 const factor = (over: Partial<V2Factor>): V2Factor => ({ id: 1, layer: 'sound', kind: 'measure:tempo', direction: 'aligned', strength: 0.5, line: 'a line', evidence: ['feature:1'], clip_a: null, clip_b: null, data: {}, ...over });
@@ -46,6 +46,11 @@ describe('the light strip', () => {
     expect(markRows([10, 10, 10, 300], 300, 600, 21)).toEqual([0, 1, 2, 0]);
     expect(markRows([], 300, 600, 21)).toEqual([]);
   });
+  it('draws the tempo around the middle, with a gap where no steady beat runs', () => {
+    expect(tempoPath([100, 100, null, 200, 50], 10, 6)).toBe('M0 10.0h.5L1 10.0M3 5.0h.5L4 15.0');
+    expect(tempoPath(null, 10, 6)).toBe('');
+    expect(tempoPath([null, null], 10, 6)).toBe('');
+  });
 });
 
 describe('the head of a record', () => {
@@ -59,9 +64,17 @@ describe('the head of a record', () => {
     expect(essayParts('One.\n\nTwo.\n\nThree.')).toEqual({ first: 'One.', rest: 'Two.\n\nThree.' });
     expect(essayParts('One.')).toEqual({ first: 'One.', rest: '' });
   });
-  it('says what stands behind Detail', () => {
-    expect(detailWords(0, 0, 0)).toBe('tempo');
-    expect(detailWords(1, 5, 2)).toBe('tempo · 1 tag · 5 alike · 2 apart');
+});
+
+describe('the line of a connection of a track', () => {
+  const heard = { clip_a: { start: 1, end: 2 }, clip_b: { start: 3, end: 4 } };
+  it('says the strongest reason of its list that can be heard', () => {
+    const c = conn({ factors: [factor({ id: 1, strength: 0.9, line: 'mute' }), factor({ id: 2, strength: 0.5, line: 'loud', ...heard }), factor({ id: 3, strength: 0.8, line: 'other side', direction: 'oppositional', ...heard })] });
+    expect([trackLine(c, false).line, trackLine(c, false).factor?.id, trackLine(c, true).factor?.id]).toEqual(['loud', 2, 3]);
+  });
+  it('has no clips when no reason of its list can be heard', () => {
+    const c = conn({ track: 'r/one', factors: [factor({ id: 1, line: 'mute' }), factor({ id: 3, direction: 'oppositional', ...heard })] });
+    expect(trackLine(c, false)).toEqual({ line: 'mute', factor: null });
   });
 });
 
@@ -253,10 +266,8 @@ describe('tags and texts', () => {
     expect(trackTags(r, r.tracks[0])).toEqual([{ id: 'term:vamp', name: 'Vamp', at: 12 }, { id: 'tune:one', name: 'One', at: null }]);
     expect(trackTags(r, r.tracks[1])).toEqual([]);
   });
-  it('orders the notes of a track by time, the untimed last, and marks only the timed ones', () => {
-    const ns = notesOf(r, 'r/one');
-    expect(ns.map((n) => n.body)).toEqual(['early', 'late', 'whole']);
-    expect(noteMarks(ns).map((m) => [m.t, m.kind])).toEqual([[5, undefined], [40, 'literature']]);
+  it('orders the notes of a track by time, the untimed last', () => {
+    expect(notesOf(r, 'r/one').map((n) => n.body)).toEqual(['early', 'late', 'whole']);
   });
 });
 

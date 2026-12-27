@@ -7,8 +7,7 @@
 // glossary: who shows in which order, and which words the box finds. Tested in pure.spec.ts.
 
 import type { UrlMatchResult, UrlSegment } from '@angular/router';
-import type { Note } from '../core/types';
-import type { CuratedList, Family, IngestRequest, Layer, Place, Places, V2Card, V2Claim, V2Connection, V2Credit, V2Factor, V2Map, V2MapLine, V2Person, V2Player, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2TagLine, V2Text, V2Track, WallOrder } from './types';
+import type { CuratedList, Family, IngestRequest, Layer, Place, Places, V2Card, V2Claim, V2Connection, V2Credit, V2Factor, V2Lane, V2Map, V2MapLine, V2Person, V2Player, V2Record, V2RecordLine, V2Search, V2Span, V2Strip, V2Tag, V2TagLine, V2Text, V2Track, WallOrder } from './types';
 
 /** `v2/record/<id>` and `v2/record/<id>/<track>` as ONE route, so a track that opens keeps the page component. */
 export function recordMatcher(segs: UrlSegment[]): UrlMatchResult | null {
@@ -292,11 +291,6 @@ export function notesOf(r: V2Record, trackId: string): V2Text[] {
   return [...ns.filter((x) => x.t != null).sort((a, b) => a.t! - b.t!), ...ns.filter((x) => x.t == null)];
 }
 
-/** The timed notes as the marks of the listening strip. A note from a source is a filled diamond, as in legacy. */
-export function noteMarks(notes: V2Text[]): Note[] {
-  return notes.filter((x) => x.t != null).map((x) => ({ id: String(x.id), t: x.t!, title: x.where || '', kind: x.reason === 'source' ? 'literature' : undefined, checked: true }));
-}
-
 /** The foot of a text: one entry per source, with the words to show and the link out. */
 export function footOf(x: { sources: V2Text['sources'] } | null | undefined): { label: string; title: string; href: string }[] {
   return (x?.sources || []).map((s) => (typeof s === 'string' ? { label: s, title: '', href: '' } : { label: s.short || s.cite || s.id || '', title: s.cite || '', href: s.url || '' }))
@@ -317,7 +311,7 @@ export function byDisc(tracks: V2Track[]): { disc: number; tracks: V2Track[] }[]
 
 /** The four lanes of the light strip, top to bottom, with their colours. All horns share one stem: "Horns", never the
  * name of one instrument. */
-export const STEMS: readonly [keyof V2Strip, string, string][] = [
+export const STEMS: readonly [V2Lane, string, string][] = [
   ['horn', '--k-sax', 'Horns'], ['piano', '--k-piano', 'Piano'], ['bass', '--k-bass', 'Bass'], ['drums', '--k-drums', 'Drums'],
 ];
 
@@ -376,9 +370,26 @@ export function essayParts(body: string): { first: string; rest: string } {
   return { first, rest: rest.join('\n\n') };
 }
 
-/** What stands behind "Detail" of a track: "tempo · 2 tags · 5 alike · 1 apart". */
-export function detailWords(tags: number, alike: number, apart: number): string {
-  return ['tempo', tags ? `${tags} ${tags === 1 ? 'tag' : 'tags'}` : '', alike ? `${alike} alike` : '', apart ? `${apart} apart` : ''].filter(Boolean).join(' · ');
+/** The tempo of a strip as one line around `mid`, at most `amp` px to each side, over a box 360 wide (trane-a125). The
+ * middle is the track's own tempo; higher is faster. The scale opens small changes and presses large ones: 5 % is a
+ * quarter of the way, twice the tempo five sixths. A stretch with no steady beat is a gap. Empty: no line. */
+export function tempoPath(line: (number | null)[] | null | undefined, mid: number, amp: number): string {
+  if (!line) return '';
+  const y = (v: number) => { const q = Math.log2(v / 100); return (mid - (q / (Math.abs(q) + 0.2)) * amp).toFixed(1); };
+  let d = '', on = false;
+  line.forEach((v, i) => {
+    if (v) d += on ? `L${i} ${y(v)}` : `M${i} ${y(v)}h.5`;
+    on = !!v;
+  });
+  return d;
+}
+
+/** What one connection of a track says on its line, and the reason whose two clips stand beside the words (trane-a125):
+ * the strongest reason of its list that can be heard, so the words and the clips agree. With none that can be heard:
+ * the line that a row shows (`rowLead`), and no clips. */
+export function trackLine(c: V2Connection, apart: boolean): { line: string; factor: V2Factor | null } {
+  const f = c.factors.filter((x) => x.direction === (apart ? 'oppositional' : 'aligned') && x.clip_a && x.clip_b).sort((a, b) => b.strength - a.strength)[0];
+  return f ? { line: f.line, factor: f } : { line: rowLead(c, apart), factor: null };
 }
 
 /* ---------------- the lines of the board (trane-a98, trane-a113) ---------------- */

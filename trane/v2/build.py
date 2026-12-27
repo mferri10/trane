@@ -12,12 +12,15 @@ A shape change is an action.
 """
 
 import argparse
+import bisect
 import datetime
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
+import statistics
 import sys
 import tempfile
 import threading
@@ -64,6 +67,8 @@ LANES = ("horn", "piano", "bass", "drums")
 STRIP_POINTS = 360
 # A stem this far under the loudest stem of its track holds only the leak of the separation: nobody plays there.
 SILENT_DB = 60.0
+# The tempo of a strip (trane-a125) is the length of this many beats in a row, inside a run of steady beats only.
+TEMPO_BEATS = 8
 SEARCH_TAGS = ("style", "era", "label", "place", "event", "term", "tune")
 # A role that puts no player on a record: the rule of the chips of the record's head (`STAFF` in `v2/pure.ts`).
 STAFF = re.compile(r"^(engineer|recording|liner notes|mastering|artwork|photography|design|art direction|graphic design|"
@@ -97,9 +102,9 @@ def squeeze(values: list, n: int = STRIP_POINTS) -> list:
     return [round(100 * max(values[a:max(b, a + 1)])) for a, b in zip(cut, cut[1:])]
 
 
-def strip(track_id: str) -> dict | None:
-    """The four lanes of one track for its strip. A lane is null when its instrument does not play. None: the track
-    has no stems yet."""
+def strip(track_id: str, duration: float | None = None) -> dict | None:
+    """The four lanes of one track for its strip, and its tempo (`tempo_line`). A lane is null when its instrument does
+    not play. None: the track has no stems yet."""
     folder = evidence.EVIDENCE / track_id
 
     def read(name: str) -> dict:
@@ -112,7 +117,28 @@ def strip(track_id: str) -> dict | None:
     if not any(lanes.get(k) for k in LANES):
         return None
     top = max(levels.values(), default=0.0)
-    return {k: squeeze(lanes[k]) if lanes.get(k) and any(lanes[k]) and levels.get(k, top) > top - SILENT_DB else None for k in LANES}
+    return {k: squeeze(lanes[k]) if lanes.get(k) and any(lanes[k]) and levels.get(k, top) > top - SILENT_DB else None for k in LANES} \
+        | {"tempo": tempo_line(track_id, duration)}
+
+
+def tempo_line(track_id: str, duration: float | None, n: int = STRIP_POINTS) -> list | None:
+    """The tempo of one track along its strip: `n` whole numbers, 100 at the track's own tempo, 110 where it is 10 %
+    faster. A point outside the runs of steady beats (`clips.beat_runs`, the runs behind `grid_share`) is null: the
+    tracker gives beats on free music too, and they are no tempo. None: the track has no steady run, or no beats."""
+    from trane.v2.connect import clips  # numpy: the cloud host serves the bundle and never builds it
+    runs = clips.beat_runs(track_id)
+    if not runs or not duration:
+        return None
+    lengths = [[(r[min(i + TEMPO_BEATS, len(r) - 1)] - r[max(0, min(i, len(r) - 1 - TEMPO_BEATS))]) / TEMPO_BEATS
+                for i in range(len(r))] for r in runs]
+    own = statistics.median(x for run in lengths for x in run)
+    out: list = [None] * n
+    for r, ls in zip(runs, lengths):
+        for k in range(math.ceil(r[0] / duration * n), min(n, math.floor(r[-1] / duration * n) + 1)):
+            # The eight beats around the point.
+            i = max(0, bisect.bisect_right(r, k * duration / n) - 1 - TEMPO_BEATS // 2)
+            out[k] = round(100 * own / ls[i])
+    return out if any(x is not None for x in out) else None
 
 
 def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None = None, faces: dict | None = None) -> dict:
@@ -425,7 +451,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
             "connections": {"records": len(rconn["records"]), "tracks": len(rconn["tracks"])},
         }
         out[f"connections/{rid}.json"] = {"record": rid, **rconn}
-        out[f"strips/{rid}.json"] = {"record": rid, "tracks": {t["slug"]: strip(t["id"]) for t in rtracks}}
+        out[f"strips/{rid}.json"] = {"record": rid, "tracks": {t["slug"]: strip(t["id"], t["duration"]) for t in rtracks}}
         search.append({
             "id": rid,
             # Who plays or produces, with the plain roles: "Elvin Jones", "drums".

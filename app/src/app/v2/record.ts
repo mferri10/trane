@@ -5,13 +5,15 @@
 // of the whole record, "Listened" and "Listen blind"); the tracks in the order of the record, each with its strip and
 // its notes in sight, beside the essay; the connections to other records. Since trane-a113 these are the curated
 // lists: five alike and two apart at most, each one a card with its text and its ground (`story.ts`), every card open
-// (pre-brief q1 A). "More by the leader" stays a list of its own, and the engine's other connections stand in one
-// closed list at the foot, "Also computed". A record with no curated list shows the engine's lists, cut at five and
+// (pre-brief q1 A). "More by the leader" stays a list of its own, and the engine's other connections stand in a list
+// at the foot, "Also computed". A record with no curated list shows the engine's lists, cut at five and
 // two, as rows with no text.
+// Nothing stands behind a control (trane-a125): every player, every tag, every list shows. A record with many players
+// has smaller tiles.
 // On a narrow page the first paragraph of the essay stands above the tracks, with "Read on".
 // The data is the v2 bundle: `record/<id>.json`, `strips/<id>.json`, `connections/<id>.json` and `records.json`. The
 // strips load beside the page: a track keeps its place while they come.
-// The URL names one track: a link to a track scrolls to it. "Detail" of a track writes it (the entry replaced).
+// The URL names one track: a link to a track scrolls to it.
 // A card or a chip opens the tag pane in the panel. The page answers to its own width, so an open panel narrows it well.
 
 import { Component, afterRenderEffect, computed, effect, inject, input, resource, signal, untracked } from '@angular/core';
@@ -37,9 +39,8 @@ import { V2TrackComponent } from './track';
 import { V2DataService } from './v2-data.service';
 import type { V2Person, V2RecordLine } from './types';
 
-/** The players and the terms that show before "+ n more". */
-const PEOPLE = 8;
-const TERMS = 5;
+/** With more players than this, the tiles are small. */
+const MANY = 10;
 
 @Component({
   selector: 'app-v2-record',
@@ -55,22 +56,20 @@ const TERMS = 5;
             <h1 [class]="size()">{{ v.r.record.title }}</h1>
             <div class="who">{{ v.r.record.artist }}</div>
             @if (v.r.record.recorded && v.r.record.recorded !== '' + v.r.record.year) {<div class="rec">{{ v.r.record.recorded }}</div>}
-            @if (people().all.length) {
-              <div class="band" aria-label="The players">
-                @for (p of more() ? people().all : people().first; track p.tag) {
+            @if (people().length) {
+              <div class="band" [class.many]="people().length > MANY" aria-label="The players">
+                @for (p of people(); track p.tag) {
                   <button type="button" class="card live" [attr.data-pane]="'tag:' + p.tag">
                     @if (p.portrait; as f) {<span class="face" [appDuo]="false"><img [appPortrait]="f" [size]="58" alt="" loading="lazy"></span>}
                     @else {<span class="face" aria-hidden="true">{{ initials(p.name) }}</span>}
                     <span class="cw"><b>{{ p.name }}</b><span>{{ plays(p) }}</span></span>
                   </button>
                 }
-                @if (!more() && people().rest) {<button type="button" class="sq morebtn" (click)="more.set(true)">+ {{ people().rest }} more</button>}
               </div>
             }
-            @if (tags().first.length) {
+            @if (tags().length) {
               <div class="chips" aria-label="Tags of the record">
-                @for (g of moreTags() ? tags().all : tags().first; track g.id) {<button type="button" class="chip" [attr.data-pane]="'tag:' + g.id">{{ g.name }}</button>}
-                @if (!moreTags() && tags().rest) {<button type="button" class="chip morebtn" (click)="moreTags.set(true)">+ {{ tags().rest }} more</button>}
+                @for (g of tags(); track g.id) {<button type="button" class="chip" [attr.data-pane]="'tag:' + g.id">{{ g.name }}</button>}
               </div>
             }
             <div class="tools">
@@ -93,14 +92,14 @@ const TERMS = 5;
             }
             <section class="tracks" aria-label="The tracks">
               <div class="sec"><h2>The tracks</h2>
-                @if (!prefs.blind()) {<span class="legend">@for (l of STEMS; track l[0]) {<span><i [style.background]="'var(' + l[1] + ')'"></i>{{ l[2] }}</span>}</span>}
+                @if (!prefs.blind()) {<span class="legend">@for (l of STEMS; track l[0]) {<span><i [style.background]="'var(' + l[1] + ')'"></i>{{ l[2] }}</span>}<span title="The middle of the band is the track's own tempo. Higher is faster. A gap has no steady beat."><i class="line"></i>Tempo, higher is faster</span></span>}
               </div>
-              @if (prefs.blind()) {<p class="blindnote">Listening blind: one grey shape per track. The stems, the notes and the tags of the tracks are hidden. “Listen blind” brings them back.</p>}
+              @if (prefs.blind()) {<p class="blindnote">Listening blind: one grey shape per track. The stems, the tempo, the notes, the tags and the connections of the tracks are hidden. “Listen blind” brings them back.</p>}
               @for (d of v.discs; track d.disc) {
                 @if (v.discs.length > 1) {<div class="disc caps">Disc {{ d.disc }}</div>}
                 @for (t of d.tracks; track t.id) {
                   <app-v2-track [r]="v.r" [t]="t" [featured]="t.id === v.r.record.featured" [here]="t.slug === track()" [strip]="stripOf(t.slug)"
-                    [conns]="v.c.tracks" [records]="v.records" (detail)="name(t.slug, $event)"/>
+                    [conns]="v.c.tracks" [records]="v.records"/>
                 }
               }
             </section>
@@ -136,9 +135,8 @@ const TERMS = 5;
             }
             @if (v.g.also.length) {
               <div class="rest also">
-                <button type="button" class="alsobtn" [attr.aria-expanded]="also()" (click)="also.set(!also())">Also computed {{ also() ? '▾' : '▸' }} <span class="count num">{{ v.g.also.length }}</span>
-                  <span class="what">the other connections of the engine, with their measures</span></button>
-                @if (also()) {@for (c of v.g.also; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records" [apart]="!c.shows.aligned"/>}}
+                <h3><span class="plate plain">Also computed</span> <span class="count num">{{ v.g.also.length }}</span> <span class="what">the other connections of the engine, with their measures</span></h3>
+                @for (c of v.g.also; track c.other) {<app-connection [c]="c" [me]="v.r.record.id" [meTitle]="v.r.record.title" [records]="v.records" [apart]="!c.shows.aligned"/>}
               </div>
             }
           </section>
@@ -176,9 +174,10 @@ const TERMS = 5;
     .cw { display: grid; gap: 2px; padding: 6px 0; } .cw b { font: 600 14px/1.1 "Oswald", sans-serif; letter-spacing: .05em; text-transform: uppercase; }
     .cw span { font-size: 13px; line-height: 1.2; color: var(--muted); }
     @media (hover: hover) { .card:hover { background: var(--face); } .card:hover .cw b { color: var(--cyan-deep); } }
+    .many { gap: 8px; } .many .card { grid-template-columns: 38px auto; gap: 8px; min-height: 44px; padding-right: 10px; } .many .face { font-size: 18px; }
+    .many .cw { padding: 3px 0; gap: 0; } .many .cw b { font-size: 12.5px; } .many .cw span { font-size: 12px; }
     .chips { gap: 6px; margin-top: 18px; }
     .chip { border: 1px solid var(--ink); border-radius: 0; background: var(--card); padding: 3px 10px; min-height: 30px; }
-    .chip.morebtn { background: none; border-style: dashed; }
     .tools { gap: 10px; margin-top: 18px; align-items: center; }
 
     .wide { max-width: 1500px; margin: 0 auto; padding: 0 28px; }
@@ -187,8 +186,8 @@ const TERMS = 5;
     .essay { grid-column: 2; grid-row: 1; } .tracks { grid-column: 1; grid-row: 1; min-width: 0; }
     .sec { display: flex; align-items: baseline; gap: 6px 18px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 4px; }
     h2 { font: 600 30px/1 "Oswald", sans-serif; letter-spacing: .01em; text-transform: uppercase; margin: 0; }
-    .legend { margin-left: auto; display: flex; gap: 14px; font: 400 11px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+    .legend { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 11px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; } .legend i.line { width: 16px; height: 0; border-top: 1.5px solid var(--ink); vertical-align: 3px; }
     .essay { font-size: 18px; line-height: 1.5; } .essay .first { margin-top: 16px; } .essay app-md.rest { margin-top: .9em; }
     .readon { display: none; margin-top: 14px; }
     .blindnote { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
@@ -198,8 +197,7 @@ const TERMS = 5;
     .lists > div { min-width: 0; } .conns h3 { margin: 22px 0 4px; font-size: 14px; } .count { color: var(--muted); font-weight: 400; margin-left: 6px; }
     .sec .sub { color: var(--muted); font-size: 16px; }
     .rest { margin-top: 26px; max-width: 900px; } .rest h3 { margin-top: 0; }
-    .alsobtn { border: 0; background: none; padding: 8px 0; min-height: 40px; cursor: pointer; text-align: left; color: var(--accent); font: 500 14px "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-    .alsobtn .what { color: var(--muted); margin-left: 10px; font-size: 12px; }
+    .also .what { color: var(--muted); margin-left: 10px; font-size: 14px; font-weight: 400; }
     .loading { padding: 80px 16px; text-align: center; color: var(--muted); }
 
     @container record (max-width: 1099px) {
@@ -215,7 +213,7 @@ const TERMS = 5;
       h1.xl { font-size: 17cqi; } h1.l { font-size: 12.8cqi; } h1.m { font-size: 10.6cqi; } h1.s { font-size: 8.6cqi; }
       .who { font-size: 24px; margin-top: 6px; }
       .band { flex-wrap: nowrap; overflow-x: auto; gap: 10px; margin: 16px -16px 0; padding: 0 16px 2px; scrollbar-width: none; }
-      .card, .band .morebtn { flex: none; }
+      .card { flex: none; }
       .wide { padding: 0 16px; } .cols { margin-top: 26px; }
       .legend { margin-left: 0; }
     }
@@ -231,6 +229,7 @@ export class V2RecordComponent {
   readonly prefs = inject(PrefsService);
 
   readonly STEMS = STEMS;
+  readonly MANY = MANY;
   readonly initials = initials;
 
   /** The URL: the record, the track it lands on, the pane stack. */
@@ -256,26 +255,19 @@ export class V2RecordComponent {
   readonly essay = computed(() => { const v = this.v(), of = v ? essayOf(v.r) : null; return of ? { of, ...essayParts(of.body) } : null; });
   /** On a narrow page: the whole essay shows. */
   readonly readOn = signal(false);
-  /** "Also computed" is open. */
-  readonly also = signal(false);
   readonly size = computed(() => posterSize(this.v()?.r.record.title ?? ''));
   readonly meta = computed(() => {
     const r = this.v()?.r, n = r?.tracks.length ?? 0;
     return r ? [r.record.year, r.record.label, `${n} ${n === 1 ? 'track' : 'tracks'}`].filter(Boolean).join(' · ') : '';
   });
 
-  /** The players as cards, the leader first; the rest of a long band stands behind "+ n more". */
-  readonly more = signal(false);
-  readonly people = computed(() => { const all = this.v() ? headPeople(this.v()!.r) : []; return { all, first: all.slice(0, PEOPLE), rest: Math.max(0, all.length - PEOPLE) }; });
+  /** The players as cards, the leader first. */
+  readonly people = computed(() => (this.v() ? headPeople(this.v()!.r) : []));
   /** What a player plays; "leader" stands only for a leader with no instrument in the credits. */
   plays(p: V2Person): string { return rolesOf({ ...p, roles: p.roles.length > 1 ? p.roles.filter((x) => x !== 'leader') : p.roles }).replace(/ \(drum set\)/g, ''); }
 
-  /** The tags of the whole record: what it is (style, era, label, place), then the first terms. */
-  readonly moreTags = signal(false);
-  readonly tags = computed(() => {
-    const all = this.v() ? headTags(this.v()!.r.tags) : [], kinds = all.filter((t) => t.type !== 'term').length;
-    return { all, first: all.slice(0, kinds + TERMS), rest: Math.max(0, all.length - kinds - TERMS) };
-  });
+  /** The tags of the whole record: what it is (style, era, label, place), then its terms. */
+  readonly tags = computed(() => (this.v() ? headTags(this.v()!.r.tags) : []));
 
   private entered: string | null = null;
   private landed: string | null = null;
@@ -287,14 +279,14 @@ export class V2RecordComponent {
       untracked(() => {
         if (!v || this.entered === v.r.record.id) return;
         this.entered = v.r.record.id;
-        this.more.set(false); this.moreTags.set(false); this.readOn.set(false); this.also.set(false);
+        this.readOn.set(false);
         if (!this.track()) window.scrollTo({ top: 0, behavior: 'instant' });
       });
     });
     // A track the record does not have drops from the URL.
     effect(() => {
       const v = this.v(), slug = this.track();
-      if (v && slug && !v.r.tracks.some((t) => t.slug === slug)) untracked(() => this.go(null));
+      if (v && slug && !v.r.tracks.some((t) => t.slug === slug)) untracked(() => void this.router.navigate(['/v2/record', this.record()], { queryParamsHandling: 'preserve', replaceUrl: true }));
     });
     // A link to a track lands on it, once per link.
     afterRenderEffect(() => {
@@ -312,17 +304,6 @@ export class V2RecordComponent {
       });
     });
     effect(() => { const v = this.v(); this.title.setTitle(v ? `${v.r.record.title} · Trane` : 'Trane'); });
-  }
-
-  private go(slug: string | null): void {
-    void this.router.navigate(slug ? ['/v2/record', this.record(), slug] : ['/v2/record', this.record()], { queryParamsHandling: 'preserve', replaceUrl: true });
-  }
-
-  /** "Detail" of a track opened: the URL names the track, and the page stays where it is. Folded: the URL lets it go. */
-  name(slug: string, open: boolean): void {
-    if (open === (this.track() === slug)) return;
-    if (open) this.landed = `${this.record()}/${slug}`;
-    this.go(open ? slug : null);
   }
 
   onClick(e: MouseEvent): void {

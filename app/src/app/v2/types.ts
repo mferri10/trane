@@ -114,8 +114,11 @@ export interface V2Record {
   connections: { records: number; tracks: number };
 }
 
-/** The strip of one track (trane-a110): 360 whole numbers from 0 to 100 per lane. A null lane: its instrument does not play. */
-export type V2Strip = Record<'horn' | 'piano' | 'bass' | 'drums', number[] | null>;
+export type V2Lane = 'horn' | 'piano' | 'bass' | 'drums';
+/** The strip of one track (trane-a110): 360 whole numbers from 0 to 100 per lane. A null lane: its instrument does not play.
+ * `tempo` (trane-a125): 360 whole numbers, 100 at the track's own tempo, null where no steady beat runs. A null `tempo`:
+ * the track has no steady beat. No `tempo`: a bundle from before. */
+export type V2Strip = Record<V2Lane, number[] | null> & { tempo?: (number | null)[] | null };
 /** `strips/<record>.json`: a strip per track slug; null: the track has no stems yet. */
 export interface V2Strips { record: string; tracks: Record<string, V2Strip | null> }
 
