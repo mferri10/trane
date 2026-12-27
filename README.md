@@ -98,7 +98,8 @@ The page is trane-p5. The Status column of `docs/ux-map.md` says which rows are 
 
 | Path | What |
 |---|---|
-| `/#/` | the page: a short head (the manifesto's lead), then the twelve stops in recording order as blocks, era headers between them; `/#/stops` is the same page |
+| `/#/` | opens the new version, `/#/v2`: the board of the records; "Legacy" in its head opens `/#/stops` |
+| `/#/stops` | the page of the first version: a short head (the manifesto's lead), then the twelve stops in recording order as blocks, era headers between them |
 | `/#/stops/<id>?p=<panes>` | the page scrolled to one stop; `p` the pane stack (excerpt, concept, thread, pair, text, ask) |
 | `/#/threads`, `/#/threads/<id>` | the Threads tab: the six threads; one unfolds to its clips in order, each linking to its stop |
 | `/#/albums` | the Albums tab: every record in recording order |

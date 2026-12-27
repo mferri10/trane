@@ -1,4 +1,4 @@
-// The page: one vertical surface at `#/`, `#/stops` and `#/stops/<id>` (docs/ux-map.md, "The path"). A short head (the
+// The page: one vertical surface at `#/stops` and `#/stops/<id>` (docs/ux-map.md, "The path"). A short head (the
 // manifesto's lead, the progress, the intro and About links; the manifesto itself is on the About tab since trane-a84);
 // the twelve stops follow in recording order, one block each, with an era header where an era begins. The
 // split pane docks beside the page on a desktop (sticky under the player bar) and is the bottom sheet on a phone; it
@@ -35,7 +35,7 @@ import type { Stop } from '../core/types';
     <div class="page">
       @if (v(); as v) {
         <header class="head">
-          <a class="brand" href="#/" aria-label="Trane: the two doors">Tra<span>ne</span></a>
+          <a class="brand" href="#/" aria-label="Trane: the new version">Tra<span>ne</span></a>
           <app-tabs tab="stops"/>
           <app-md class="lead" [text]="v.L.lead"/>
           <app-progress tab="stops"/>

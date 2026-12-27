@@ -104,7 +104,7 @@ const meter = (page) => {
 console.log(`\n## Routes on a phone, cold${throttle ? ` (${throttle.downloadThroughput * 8 / 1e6} Mbit/s, ${throttle.latency} ms)` : ''}\n`);
 row('Route', 'content ms', 'idle ms', 'requests', 'wire KB');
 row('---', '---:', '---:', '---:', '---:');
-const routes = ['#/', `#/stops/${ALBUM}`, `#/stops/${ALBUM}?open=${ALBUM}`, `#/album/${ALBUM}/${TRACK}`, `#/stops?p=concept:${CONCEPT}`, '#/threads', thread ? `#/threads/${thread}` : null].filter(Boolean);
+const routes = ['#/stops', `#/stops/${ALBUM}`, `#/stops/${ALBUM}?open=${ALBUM}`, `#/album/${ALBUM}/${TRACK}`, `#/stops?p=concept:${CONCEPT}`, '#/threads', thread ? `#/threads/${thread}` : null].filter(Boolean);
 for (const r of routes) {
   const ctx = await browser.newContext({ ...devices['Pixel 7'] });
   const page = await ctx.newPage();
@@ -125,7 +125,7 @@ for (const r of routes) {
   const page = await ctx.newPage();
   await fake(page);
   const m = meter(page);
-  await page.goto(H + '/#/', { waitUntil: 'load' });
+  await page.goto(H + '/#/stops', { waitUntil: 'load' });
   await page.waitForFunction(ready, null, { timeout: 60000 }).catch(() => {});
   await page.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
   console.log(`\nDesktop page, cold: ${m.n} requests, ${kb(m.bytes)} KB on the wire, ${m.covers} covers, the last one answered at ${m.lastCover} ms.`);

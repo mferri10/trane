@@ -25,7 +25,7 @@ import { TabsComponent } from './tabs';
     <div class="page">
       @if (v(); as v) {
         <header class="head">
-          <a class="brand" href="#/" aria-label="Trane: the two doors">Tra<span>ne</span></a>
+          <a class="brand" href="#/" aria-label="Trane: the new version">Tra<span>ne</span></a>
           <app-tabs tab="about"/>
           <p class="lead">What Trane is for, and how its notes are made.</p>
         </header>

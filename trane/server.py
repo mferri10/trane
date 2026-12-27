@@ -513,10 +513,11 @@ async def index(request):
 
 # Runs in the shell before the app: it starts the first content reads at once, beside main.js, instead of one round
 # trip after another (shell → main.js → library → timeline → stops). The app's fetches pick up the preloads: the same
-# URL, the same mode. `S` is the stop ids the page reads; `V` the bundle version.
+# URL, the same mode. `S` is the stop ids the page reads; `V` the bundle version. `#/` opens the new version (trane-a123),
+# which reads none of the legacy files: only an old link `#/?p=<panes>` still means the page.
 PRELOAD = r"""<meta name="trane-v" content="%(v)s"><script>(function(){var V="%(v)s",S=%(stops)s,h=location.hash,u=["library.json"],m;
 if((m=/^#\/album\/([^/?]+)/.exec(h)))u.push("record/"+m[1]+".json");
-else if(/^(#\/?(stops\b.*|\?.*)?)?$/.test(h)){u.push("timeline.json","landing.json");S.forEach(function(i){u.push("stop/"+i+".json")})}
+else if(/^#\/?(stops\b|\?(.*&)?p=[^&])/.test(h)){u.push("timeline.json","landing.json");S.forEach(function(i){u.push("stop/"+i+".json")})}
 else if(/^#\/threads\b/.test(h))u.push("timeline.json","landing.json");
 else if(/^#\/about\b/.test(h))u.push("timeline.json","landing.json","about.json");
 u.forEach(function(p){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="/content/"+p+"?v="+V;document.head.appendChild(l)})})()</script>"""

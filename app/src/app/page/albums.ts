@@ -32,7 +32,7 @@ const ROLE: Record<TimelineRecord['role'], string> = { classic: 'The stop', avan
     <div class="page">
       @if (v(); as v) {
         <header class="head">
-          <a class="brand" href="#/" aria-label="Trane: the two doors">Tra<span>ne</span></a>
+          <a class="brand" href="#/" aria-label="Trane: the new version">Tra<span>ne</span></a>
           <app-tabs tab="albums"/>
           <p class="lead">Every record, in the order it was made. Each one has its own page: the history, the reception, every track whole.</p>
           <app-progress tab="albums"/>

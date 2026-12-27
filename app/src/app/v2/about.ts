@@ -170,7 +170,7 @@ import type { V2About, V2RecordLine } from './types';
           }
         </section>
 
-        <p class="legacy">The first version stays behind the Legacy door, with <a href="#/about">its own About page</a>.</p>
+        <p class="legacy">The first version is still here, behind the word Legacy at the top of every page, with <a href="#/about">its own About page</a>.</p>
       </div>
     </div>
     <app-panel/>

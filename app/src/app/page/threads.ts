@@ -27,7 +27,7 @@ import { ThreadClipsComponent } from './thread-clips';
     <div class="page">
       @if (v(); as v) {
         <header class="head">
-          <a class="brand" href="#/" aria-label="Trane: the two doors">Tra<span>ne</span></a>
+          <a class="brand" href="#/" aria-label="Trane: the new version">Tra<span>ne</span></a>
           <app-tabs tab="threads"/>
           @if (v.line) {<p class="lead">{{ v.line }}</p>}
           <app-progress tab="threads"/>
