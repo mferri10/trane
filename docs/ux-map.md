@@ -32,6 +32,8 @@ The page, the block (trane-a55), the rail and the Threads tab (trane-a57) are bu
 | `#/v2/record/<id>/<track>?p=<panes>` | A track on the record page | As above | As above | Built (trane-a97, trane-a110). The page lands on `<track>`, and its number stands on cyan. A track the record does not have drops from the URL |
 | `#/v2/paths?kind=<kind>&p=<panes>` | The paths of the new version, on one line of years | `content/v2/paths.json`, `content/v2/records.json` (the covers, the years) | Keeps playing | Built (trane-a99, trane-a111), below. `kind` is `player`, `measure`, `term` or `tune`; a filter replaces the entry |
 | `#/v2/paths/<id>?kind=<kind>&p=<panes>` | The same page with one path open under the line | As above, plus `content/v2/path/<id>.json`; per step `content/v2/strips/<record>.json` and `content/v2/record/<record>.json`; `GET /api/me` (the marks of its clips) | "Play the path" runs its steps, as clips or as whole tracks; a step plays from its place on; a click on a strip plays from there | Built (trane-a99, trane-a111), below. A link lands on the open path. The document title names the path. An unknown path says so |
+| `#/v2/eras` | The second mode of Paths: the eras on one line of years | `content/v2/eras.json`, `content/v2/records.json` (the covers, the years); `GET /api/me` (the marks) | Keeps playing | Built (trane-a122), below. The document title is "Eras" |
+| `#/v2/eras/<id>` | The same page with one era open in its row | As above, plus `content/v2/record/<record>.json` of the tracks to hear (their titles) | "Hear it" plays its tracks whole, one after the other, then stops | Built (trane-a122), below. A link lands on the open era. The document title names the era. An unknown era says so |
 | `#/v2/players?p=<panes>` | The players of the new version | `content/v2/people.json`, `content/v2/records.json` (the covers) | Keeps playing | Built (trane-a112), below. The document title is "Players". The family and the order are not in the URL |
 | `#/v2/glossary?p=<panes>` | The glossary of the new version | `content/v2/tags.json` | Keeps playing; the pane of a word plays its clip | Built (trane-a112), below. The document title is "Glossary". The text in the box is not in the URL |
 | `#/v2/about?p=<panes>` | The About page of the new version | `content/v2/about.json`, `content/v2/records.json`, `content/v2/map.json`; for its pictures the record, strips and connections files of the examples that `about.json` names | Keeps playing; a click on its strip plays that track from there | Built (trane-a114), below. The document title is "About" |
@@ -258,6 +260,25 @@ Marco, on the first list: "We need filters/visual separation between player-driv
 - The line shows no mark and no count of what is left (11). The order of the rows is the year, not a recommendation.
 - The legacy threads stay in legacy. No legacy pairing and no legacy thread is a path (pre-brief q2 A, 2026-12-19).
 
+### The eras
+
+`#/v2/eras` and `#/v2/eras/<id>` (trane-a122), the second mode of Paths. Marco: "i want record-based listening paths based on classic periodization (which we will need to problematize via the literature), where we have main eras, [a] description of the era [...], and then the records." The mock-up is his "perfect" of 2026-12-27. The data and the texts are of `docs/architecture.md`, The eras.
+
+| Part | Content | Status |
+|---|---|---|
+| The switch | At the head of Paths, on both modes: "One thing followed" (`#/v2/paths`) and "Eras". Two links. "Paths" in the head bar opens the first one (pre-brief q1 A). A bundle with no `eras.json` shows no switch | Built (trane-a122) |
+| The line of eras | One axis from the first year of an era or a record to the last; every year is as wide as any other. One row per era, by its years: the name, "6 records, 2 listened", a bar over its years with the years in words, and one small box per record at its year, filled when the user marked the record. The records of one year stand under each other. A home goes by style, so a box can stand beside the bar | Built (trane-a122) |
+| An open era | A click on a row opens the era in it, and a second click closes it. One is open at a time (pre-brief q2 A), and the row stays where the listener clicked it. The years of the axis stay at the top while the rows scroll, but not over an open text | Built (trane-a122) |
+| The usual story | The prose, then the turn to the disputes. A sentence from memory wears the dotted line, and one line of legend says what it means | Built (trane-a122) |
+| A dispute | The question as a heading and the prose. "Read the n passages" opens the longer passages, each with who says it and where (a link when the source is on the web), the words that the prose lifts from it marked | Built (trane-a122) |
+| Hear it | Beside a dispute, on a narrow page under its prose: the covers, each with a play button and the title of its track (opens the track on its record page), then the line on what to listen for. The tracks play whole, from their start, one after the other; then the music stops. The player bar names the era and the question, and leads back | Built (trane-a122) |
+| The records | By first session: the cover (the cut corner when listened), the title, the artist, the year, "Critics also say ..." with the other names that stored critics give it (those that speak of single tracks only are named so), and the "Listened" circle. "Why here" opens the reason for its home, dotted when it rests on memory. A click opens the record page | Built (trane-a122) |
+| A narrow page | Under 1,050 px there is no axis: the years stand in words and the boxes in a row | Built (trane-a122) |
+
+- The count and the boxes are a place in the material (11): no bar fills up, nothing says what comes next, nothing praises.
+- The mark of a record is one mark everywhere: set here, it shows on the board, its sheet and the record page.
+- An era with no text shows its records alone. Records with no home are counted in one line under the eras.
+
 ### The players
 
 `#/v2/players` (trane-a112). Marco: "This is a private app, so we can use player portraits, and why not, also have a player section for the players for which we have bios and profiles". It is one of two ways in beside the board: by the people. The profile of a player is the tag pane; no player has a page.
@@ -301,7 +322,7 @@ Eight parts. Each has a number, a heading, a short text, and one picture made fr
 | 4. How it reads | The search for texts; the stance of a source; the reader, and the rule that a quote must stand in its stored text; one author is one voice | One stored quote with its source, the stance of the source in words, and the mark of the quote check | Built (trane-a114) |
 | 5. How connections are made | The five layers as the scaffold; the curator's five alike and two apart; the writer's 80 words | The kept list of one record: the list, the cover, the head of each text, and under it the layers that carry the connection, or "outside the scaffold" | Built (trane-a114) |
 | 6. What a model may say | The rule for names, dates and credits; what the curator may take from memory; the mark | One real text of a pair of records with its memory sentence under the dotted line, the legend, the foot of sources; in the text beside it, how many sentences carry the mark today | Built (trane-a114) |
-| 7. More ways in | — | Paths, Players, Glossary and Tags, one line each with its link. The Tags line carries one real chip that opens its tag pane | Built (trane-a114) |
+| 7. More ways in | — | Paths, Eras (trane-a122; only when the bundle has them), Players, Glossary and Tags, one line each with its link. The Tags line carries one real chip that opens its tag pane | Built (trane-a114) |
 | 8. Today | — | Five numbers: records, tracks, stored texts, kept connections, paths | Built (trane-a114) |
 
 - **The text** has 600 words at most over the whole page, in the dry voice of `docs/writing-guide.md`. Marco read it before it shipped (pre-brief, 2026-12-23). It describes the present: an action that changes the method changes this text.

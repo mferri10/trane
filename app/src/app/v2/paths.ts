@@ -20,19 +20,21 @@ import { CoverDirective } from '../shared/cover';
 import { DuoDirective } from './duo';
 import { V2HeadComponent } from './head';
 import { V2PathComponent } from './path';
+import { PathsModeComponent } from './paths-mode';
 import { lane, pathChange, pathGroups, pathRunKey, pathSpan, yearLine } from './path-pure';
 import { V2DataService } from './v2-data.service';
 import type { V2PathFile, V2PathLine, V2RecordLine } from './types';
 
 @Component({
   selector: 'app-v2-paths',
-  imports: [CoverDirective, DuoDirective, PanelComponent, V2HeadComponent, V2PathComponent],
+  imports: [CoverDirective, DuoDirective, PanelComponent, PathsModeComponent, V2HeadComponent, V2PathComponent],
   template: `
     <div class="page">
       <app-v2-head here="paths"/>
       <div class="wide">
         <div class="headline">
           <h1>Paths</h1>
+          <app-paths-mode here="paths"/>
           <p>One thing followed across records, in clips of about 30 seconds or in whole tracks. Each row is a path; each cover stands at the year it was recorded.</p>
           @if (groups().length > 1) {
             <div class="pills" role="group" aria-label="What a path follows">

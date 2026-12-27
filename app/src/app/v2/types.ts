@@ -376,3 +376,23 @@ export interface V2PathFile {
   steps: V2PathStep[];
   intro: { body: string; sources: V2Foot[] } | null;
 }
+
+/* ---------------- the eras (trane-a120, trane-a121, trane-a122) ---------------- */
+
+/** A stored passage that a dispute stands on. `speaker`: the person quoted, when it is not the author. */
+export interface V2EraPassage { id: string; words: string; speaker: string; author: string; year: number | null; pages: string; short: string; cite: string; href: string }
+/** A question that the literature quarrels over, in prose, and the tracks that test it by ear (`<record>/<slug>`). */
+export interface V2EraDispute {
+  question: string; sentences: V2Sentence[]; passages: V2EraPassage[];
+  hear: { head: string; text: string; tracks: string[] } | null;
+}
+/** The text of an era: the usual story, the turn to the disputes, the disputes. */
+export interface V2EraText { story: V2Sentence[]; turn: V2Sentence[]; disputes: V2EraDispute[] }
+/** `records`: ids, by first session date. `text`: null until it is written. */
+export interface V2Era { id: string; name: string; from: number; to: number; records: string[]; text: V2EraText | null }
+/** Another name that critics give a record. `record` false: they speak of single tracks only. */
+export interface V2EraAlso { tag: string; name: string; sources: number; record: boolean }
+/** The one home of a record, why it stands there, and whether that reason rests on the model's memory. */
+export interface V2EraHome { era: string; reason: string; memory: boolean; also: V2EraAlso[] }
+/** `eras.json`. `unfiled`: the records with no home. */
+export interface V2Eras { eras: V2Era[]; records: Record<string, V2EraHome>; unfiled: string[] }

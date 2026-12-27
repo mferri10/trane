@@ -5,7 +5,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { DataService } from '../core/data.service';
 import { getJSON } from '../core/util';
 import type { Album } from '../core/types';
-import type { V2About, V2Claims, V2Connections, V2Cover, V2Map, V2PathFile, V2PathLine, V2Player, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile, V2TagLine } from './types';
+import type { V2About, V2Claims, V2Connections, V2Cover, V2Eras, V2Map, V2PathFile, V2PathLine, V2Player, V2Record, V2RecordLine, V2Search, V2Strips, V2TagFile, V2TagLine } from './types';
 
 const ROOT = '/content/v2/';
 
@@ -96,6 +96,12 @@ export class V2DataService {
   /** The paths, the one that changed last first (trane-a99). An older bundle has no such file: no path. */
   async paths(): Promise<V2PathLine[]> {
     return (await this.get<{ paths: V2PathLine[] }>('paths.json').catch(() => ({ paths: [] }))).paths;
+  }
+
+  /** The eras, the home of each record and the texts (trane-a122). A bundle from before them has no such file: null. */
+  async eras(): Promise<V2Eras | null> {
+    const e = await this.get<V2Eras>('eras.json').catch(() => null);
+    return e?.eras.length ? e : null;
   }
 
   /** What the About page reads (trane-a114). A bundle from before it has no such file: null. */

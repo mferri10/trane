@@ -154,6 +154,7 @@ import type { V2About, V2RecordLine } from './types';
           <div class="pic">
             <ul class="ways">
               <li><b>Paths</b><span>A chain of clips that follows one player, one term or one measure across records.</span><a href="#/v2/paths">Paths →</a></li>
+              @if (eras()) {<li><b>Eras</b><span>The records on one line of years, each in the style it belongs to, with what the books dispute about it.</span><a href="#/v2/eras">Eras →</a></li>}
               <li><b>Players</b><span>The people who lead a record or play on two.</span><a href="#/v2/players">Players →</a></li>
               <li><b>Glossary</b><span>Every style, era and term that stands on a record.</span><a href="#/v2/glossary">Glossary →</a></li>
               <li><b>Tags</b><span>A chip on a record, a track or a moment. A click opens its panel.</span>@if (about()?.examples?.tag; as t) {<button type="button" class="plate chip" [attr.data-pane]="'tag:' + t.id">{{ t.name }}</button>}</li>
@@ -292,12 +293,13 @@ export class V2AboutComponent {
   readonly load = resource({
     params: () => this.v2.epoch(),
     loader: async () => {
-      const [about, records, map] = await Promise.all([this.v2.about(), this.v2.records(), this.v2.map()]);
-      return { about, records, map };
+      const [about, records, map, eras] = await Promise.all([this.v2.about(), this.v2.records(), this.v2.map(), this.v2.eras()]);
+      return { about, records, map, eras: !!eras };
     },
   });
   private readonly v = computed(() => (this.load.hasValue() ? this.load.value() : null));
   readonly about = computed<V2About | null>(() => this.v()?.about ?? null);
+  readonly eras = computed(() => !!this.v()?.eras);
   private readonly byId = computed(() => new Map((this.v()?.records ?? []).map((r) => [r.id, r] as [string, V2RecordLine])));
 
   /** The files of the examples. One that does not load leaves its picture out. */

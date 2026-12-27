@@ -28,8 +28,10 @@ export interface PlayReq {
 /** An ordered list of steps that the player holds while it plays them (trane-a111: a path). A step is a clip or a
  * whole track. After a step the next one starts, also after a whole track: a run never goes on into the album. */
 export interface Run {
-  /** `path:<path>`. */
+  /** `path:<path>`, or `era:<era>:<n>` for "Hear it" of a dispute (trane-a122). */
   key: string;
+  /** What the bar calls it: "Path" when absent. */
+  what?: string;
   label: string;
   /** Where the bar leads back to. */
   href: string;

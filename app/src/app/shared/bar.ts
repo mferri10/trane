@@ -18,7 +18,7 @@ import { IconComponent } from './icon';
       @if (player.a()?.record; as rec) {<img class="pbar-cover" [appCover]="rec" [size]="40" alt="">}
       <span class="pbar-text">
         <span class="pbar-title">{{ player.t()?.title }}</span>
-        <span class="pbar-sub">@if (player.clip(); as clip) {<b>Clip</b> · {{ clip.label }}} @else if (player.run(); as run) {<b>Path</b> · {{ run.label }}} @else {{{ player.a()?.artist }} · {{ player.a()?.title }}}</span>
+        <span class="pbar-sub">@if (player.clip(); as clip) {<b>Clip</b> · {{ clip.label }}} @else if (player.run(); as run) {<b>{{ run.what ?? 'Path' }}</b> · {{ run.label }}} @else {{{ player.a()?.artist }} · {{ player.a()?.title }}}</span>
       </span>
       <span class="pbar-back" aria-hidden="true"><app-icon name="back"/></span>
     </a>
