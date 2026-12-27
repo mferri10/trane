@@ -1,0 +1,402 @@
+# The first texts of the eras (trane-a121): Marco read and accepted them. `python -m trane.v2.era_texts load` stores them,
+# and the writer gets them as examples. A sentence rests on its refs (p1: the first passage under the dispute; g1: the first of
+# `grounds`; facts: the credits of the era's records), or it wears `memory: true`. A sentence with neither only draws the consequence.
+eras:
+  bebop:
+    name: Bebop
+    by: claude-session (Marco read it, 2026-12-27)
+    story:
+    - text: In the early 1940s young players from the swing bands met after work to play for each other, at Minton's Playhouse and other rooms in Harlem.
+      refs:
+      - g1
+      - g2
+      - g3
+    - text: Tempos rose, chords grew denser, and the drummer kept time on the ride cymbal, with the bass drum free for accents.
+      memory: true
+    - text: 'By 1945 Charlie Parker and Dizzy Gillespie had taken the music to 52nd Street and onto records: two horns, piano, bass and drums, for people
+        who sat and listened.'
+      memory: true
+    turn:
+    - text: That is the usual story, and its outline holds.
+    - text: Three parts of it are in dispute.
+    disputes:
+    - question: Did bebop break with swing?
+      sentences:
+      - text: Parker was quoted in 1949 as saying that bop was “something entirely separate and apart from jazz”.
+        refs:
+        - p1
+      - text: Sixty years later the textbook by Scott DeVeaux and Gary Giddins reports that historians “tend to treat bebop as an evolution from swing”.
+        refs:
+        - p2
+      - text: More than a date is at stake.
+      - text: If bebop was a break, jazz moves by revolts.
+      - text: If it was not, jazz is one tradition, and the dance bands belong at its centre.
+      passages:
+      - source: deveaux-1991-constructing
+        author: DeVeaux, Scott
+        speaker: Charlie Parker
+        year: 1991
+        pages: '556'
+        words: the controversial 1949 interview with Charlie Parker in which he was quoted as saying that "bop is something entirely separate and apart
+          from jazz," that it "drew little from jazz [and] has no roots in it....
+      - source: deveaux-2009-jazz
+        author: DeVeaux, Scott and Giddins, Gary
+        year: 2009
+        pages: '280'
+        words: Historians today, however, tend to treat bebop as an evolution from swing, placing it firmly in the center of the jazz tradition. Indeed,
+          it has been strongly argued that bebop is the first jazz style to cement its status as an art music.
+      hear:
+        head: Perdido, twice
+        text: Ellington's dance band recorded it, and Parker and Gillespie's 1953 concert album opens with it. The tune is the same; listen for what the
+          drums and the solos do to it.
+        tracks:
+        - never-no-lament/perdido
+        - jazz-at-massey-hall/perdido
+    - question: Did it turn its back on the market?
+      sentences:
+      - text: 'For the poet and critic Amiri Baraka, writing in 1963, the beboppers came “to drag it outside the mainstream of American culture again”:
+          swing had dissolved black music into the popular song, and bebop restored its separateness.'
+        refs:
+        - p1
+      - text: DeVeaux quotes that very line in 1997 in order to reject it.
+        refs:
+        - p2
+      - text: The first boppers were dance-band professionals, he answers.
+        refs:
+        - p2
+      - text: What they felt was not disgust with commerce but “frustration that things could no longer be made to work to their advantage”.
+        refs:
+        - p2
+      - text: One man hears a refusal, the other a career blocked.
+      passages:
+      - source: baraka-1963-blues
+        author: Baraka, Amiri
+        year: 1963
+        pages: '181'
+        words: When the moderns, the beboppers, showed up to restore jazz, in some sense, to its original separateness, to drag it outside the mainstream
+          of American culture again, most middle-class Negroes (as most Americans) were stuck
+      - source: deveaux-1997-bebop
+        author: DeVeaux, Scott
+        year: 1997
+        pages: '170'
+        words: Their reaction to the Swing Era, to both its music and its business arrangements, was not revulsion that art and commerce had promiscuously
+          been allowed to mix, but frustration that things could no longer be made to work to their advantage.
+      - source: baraka-1963-blues
+        author: Baraka, Amiri
+        year: 1963
+        pages: 199–200
+        words: the melody of one of Charlie Parker’s bebop originals, Now’s the Time, was used by blues people as the tune of an inordinately popular rhythm
+          & blues number called The Hucklebuck, which people danced to every night while it was popular until they dropped.
+      hear:
+        head: Now's the Time
+        text: 'Baraka supplies the awkward evidence himself: this Parker blues came back as The Hucklebuck, a rhythm and blues hit that people danced to
+          every night.'
+        tracks:
+        - the-complete-savoy-and-dial-studio-recordings/now-s-the-time
+        refs:
+        - p3
+    - question: Was Monk a bopper?
+      sentences:
+      - text: Thelonious Monk was the house pianist at Minton's, and the others learned harmony from him.
+        refs:
+        - p2
+        - p5
+      - text: 'In 1948 a newspaper came to interview him as the creator of bebop, and he refused the word: “I don''t like to think of my music as bebop”.'
+        refs:
+        - p1
+      - text: 'In the 1960s he claimed the thing itself: Parker and Gillespie “only interpreted my ideas”.'
+        refs:
+        - p2
+      - text: Critics still divide along that line.
+        refs:
+        - p3
+        - p4
+      - text: If bebop is a harmony, Monk is at its source.
+      - text: If it is a way of playing, fast and full of notes, he stands outside it.
+      - text: Hence John Litweiler's paradox of 1984, “the inventor of bop who never played it”.
+        refs:
+        - p4
+      passages:
+      - source: kelley-2009-monk
+        author: Kelley, Robin D. G.
+        speaker: Thelonious Monk
+        year: 2009
+        pages: '135'
+        words: I don't like to think of my music as bebop—but as modern music. I don't dig the word. It doesn't mean anything
+        said: 1948
+      - source: kelley-2009-monk
+        author: Kelley, Robin D. G.
+        speaker: Thelonious Monk
+        year: 2009
+        pages: '105'
+        words: In fact, they were the ones who came to me with questions, but they got all the credit. They're supposed to be the founders of modern jazz
+          when most of the time they only interpreted my ideas.
+        said: 1960s
+      - source: williams-1993-tradition
+        author: Williams, Martin
+        year: 1993
+        pages: '156'
+        words: Whatever his contributions to bop had been, Monk was not a bopper. He had been working on something else all along.
+      - source: litweiler-1984-freedom
+        author: Litweiler, John
+        year: 1984
+        pages: '19'
+        words: Pianist-composer Thelonious Monk was really the inventor of bop who never played it (bop, of course, had other inventors).
+      - source: kelley-2009-monk
+        author: Kelley, Robin D. G.
+        year: 2009
+        words: But in 1941, when Thelonious Monk became the house pianist at Minton’s, most of these stories had not yet occurred. Minton’s regulars tended
+          to be unknown swing musicians, not bebop pioneers.
+      hear:
+        head: Misterioso, then Ornithology
+        text: First Monk in 1948, slow, with long silences between the notes. Then Bud Powell, the model bebop pianist, with a fast right hand that hardly
+          stops.
+        tracks:
+        - genius-of-modern-music-volume-1/misterioso
+        - the-amazing-bud-powell/ornithology
+    grounds:
+    - source: gordon-1986-westcoast
+      words: bop had been incubated in New York's Harlem itself, in clubs like Minton's Playhouse
+    - source: taylor-1977-notes
+      words: Our music developed at Minton’s, though some people have said it developed at Monroe’s Up Town House.
+    - source: baraka-1963-coltrane
+      words: all of this began in the midst of the Swing Era, when the arranger, not the soloist, was the important man in jazz.
+  cool-arrangers:
+    name: Cool and the arrangers
+    by: claude-session (Marco read it, 2026-12-27)
+    story:
+    - text: In 1949 and 1950 Miles Davis recorded with nine players, French horn and tuba among them.
+      refs:
+      - facts
+    - text: Gerry Mulligan, Gil Evans and John Lewis wrote arrangements for the band.
+      refs:
+      - facts
+    - text: The tempos eased, the tone grew lighter, and the writing counted as much as the solo.
+      memory: true
+    - text: In the fifties the manner spread, above all in California, where Mulligan led a quartet with no piano.
+      memory: true
+    - text: Lennie Tristano and his pupils, Dave Brubeck and the Modern Jazz Quartet are usually told as part of the same story.
+      memory: true
+    turn:
+    - text: 'That is the usual story: bebop was hot, and cool was the answer.'
+    - text: 'Its three parts are in dispute: the answer, the colour and the temperature.'
+    disputes:
+    - question: Did cool turn its back on bebop?
+      sentences:
+      - text: Amiri Baraka thought so in 1963.
+        refs:
+        - p1
+      - text: As a public music, he wrote, cool served “to obscure the most precious advances Parker and the other boppers had made”.
+        refs:
+        - p1
+      - text: He spared Miles Davis, and blamed the musicians who “abandoned (or didn't properly understand) Parker's rhythmic innovations”.
+        refs:
+        - p1
+      - text: 'In 2009 the textbook by Scott DeVeaux and Gary Giddins sees no such break: cool and hard bop alike were “the natural development of bop in
+          a changing world”.'
+        refs:
+        - p2
+      - text: If Baraka is right, cool is a loss that others had to repair.
+      - text: If the textbook is right, bebop simply had two heirs.
+      passages:
+      - source: baraka-1963-blues
+        author: Amiri Baraka (LeRoi Jones)
+        year: 1963
+        pages: '222'
+        words: in its final use as a “public” music, it did serve to obscure the most precious advances Parker and the other boppers had made. Except for
+          individuals like Miles Davis, who is always cited as the innovator of the post-bop cool approach, most of the musicians readily associated with
+          the style were white musicians who abandoned (or didn't properly understand) Parker's rhythmic innovations, and put to dubious use his melodic
+          and harmonic examples.
+      - source: deveaux-2009-jazz
+        author: Scott DeVeaux and Gary Giddins
+        year: 2009
+        pages: 345–348
+        words: Ultimately, the contrast between cool and hard bop, though unmistakable, was not radical enough to suggest a schism like the one that divided
+          swing and bop. For the most part, cool and hard bop represented the natural development of bop in a changing world.
+      hear:
+        head: Budo
+        text: Bud Powell's tune, arranged by John Lewis for the nonet. The horns play the fast melody in close harmony; at 0:40 they drop out, and the trumpet
+          runs on over very little piano. Listen for what the arrangement keeps of bebop's speed.
+        tracks:
+        - birth-of-the-cool/budo
+    - question: Did it make the music white?
+      sentences:
+      - text: 'Frank Kofsky made the charge in 1970, in a book on black nationalism: cool was “a more or less conscious attempt to ‘whiten’ the music, to
+          ‘bleach out’ its Afro-American roots”.'
+        refs:
+        - p1
+      - text: His argument is about power.
+      - text: Once work dried up for black musicians, he says, the playing and the control of jazz were left to whites.
+        refs:
+        - p1
+      - text: Krin Gabbard, writing on Charles Mingus in 2016, answers that cool “was not a whitening of the music, as many have charged”.
+        refs:
+        - p2
+      - text: His argument is about records.
+      - text: The charge is unfair to Davis's nonet, he says, and to the Red Norvo Trio, where Mingus played bass.
+        refs:
+        - p2
+      - text: One asks who was hired, the other what was played.
+      passages:
+      - source: kofsky-1970-nationalism
+        author: Frank Kofsky
+        year: 1970
+        pages: 29–32
+        words: Besides being a musical parallel to Beat literature, however, cool jazz also represented a more or less conscious attempt to "whiten" the
+          music, to "bleach out" its Afro-American roots.
+      - source: gabbard-2016-mingus
+        author: Krin Gabbard
+        year: 2016
+        pages: ''
+        words: Cool jazz was not a whitening of the music, as many have charged, nor was it an attempt to commercialize jazz. Those charges are as unfair
+          to Davis's nonet as they are to the Norvo Trio.
+      hear:
+        head: Israel, then Bernie's Tune
+        text: 'First Davis''s nonet in New York. Then Mulligan''s quartet: at 1:53 saxophone and trumpet improvise two lines at once, with no piano under
+          them. Listen for how much each band plays together, and how much alone.'
+        tracks:
+        - birth-of-the-cool/israel
+        - gerry-mulligan-quartet/bernie-s-tune
+    - question: Was it cold?
+      sentences:
+      - text: The name became a verdict on feeling.
+      - text: In Down Beat in 1961, John Tynan praised another pianist because his music avoided “the coldness that condemned the offerings of Tristano”.
+        refs:
+        - p1
+      - text: The same year Nat Hentoff answered the general charge.
+        refs:
+        - p2
+      - text: 'The style “was not as detached as the term connoted”: the texture was lighter, but the music was “often bitterly intense and aggressive”.'
+        refs:
+        - p2
+      - text: 'What is at stake is where feeling is allowed to sit: on the surface of the sound, or inside a quiet line.'
+      passages:
+      - source: welding-1961-favoritethings
+        author: Pete Welding
+        speaker: John Tynan
+        year: 1961
+        pages: '28'
+        words: Bell's music avoids the coldness that condemned the offerings of Tristano. It's intellectual, but it's got heart.
+      - source: hentoff-1961-jazz
+        author: Nat Hentoff
+        year: 1961
+        pages: 88–93
+        words: The “cool” jazz style that was largely introduced by such recordings as those by the Miles Davis units on Capitol in 1949 and 1950 was not
+          as detached as the term connoted. It was lighter in texture both in ensemble and solo passages, and the rhythm sections were subtler. But for
+          all the audience-be-damned, limp stance of many of its players, the music they produced was often bitterly intense and aggressive.
+      hear:
+        head: Requiem
+        text: Tristano began recording this blues when he heard of Charlie Parker's death. It opens with slow, soft chords; from 1:55 one hand improvises
+          long lines on a blues scale.
+        tracks:
+        - lennie-tristano/requiem
+  after-the-single-story:
+    name: After the single story
+    by: claude-session (Marco read it, 2026-12-27)
+    story:
+    - text: Up to about 1970 jazz is usually told as one line, where each style answers the one before.
+      memory: true
+    - text: After 2000 nobody tells it that way.
+      memory: true
+    - text: Players take the whole past at once, together with chamber music, rock and electronics, and no style leads.
+      memory: true
+    - text: 'The eight records here show the spread: a Swedish orchestra of 28, a suite on the civil rights movement, a quartet that takes Monk apart.'
+      refs:
+      - facts
+      - g1
+    turn:
+    - text: That is the usual story, and it is a thin one.
+    - text: The two quarrels under it are older than these records.
+    - text: They began in the 1980s, around the trumpeter Wynton Marsalis.
+    disputes:
+    - question: Who keeps the tradition?
+      sentences:
+      - text: For Marsalis jazz had rules, swing and the blues first, and the seventies had nearly lost them.
+        refs:
+        - p1
+      - text: Fusion was one dead end.
+        refs:
+        - p1
+      - text: 'The avant-garde was the other: players “trying to destroy our music by coming up with something nobody likes under the auspices of innovation”.'
+        refs:
+        - p1
+      - text: 'Lester Bowie, the trumpeter of the Art Ensemble of Chicago, had studied the same Louis Armstrong and Miles Davis, and drew the opposite lesson:
+          “rebellion is the actual tradition of jazz”.'
+        refs:
+        - p2
+      - text: For the one, tradition is a body of music that can be lost.
+      - text: For the other, it is a habit, and to repeat the old records is to break it.
+      passages:
+      - source: solis-2008-monksmusic
+        author: Gabriel Solis
+        speaker: Wynton Marsalis
+        year: 2008
+        pages: ''
+        words: The avant-garde is not jazz, but rather, “a reaction to the European avant-garde,” “trying to destroy our music by coming up with something
+          nobody likes under the auspices of innovation”
+      - source: steinbeck-2017-folks
+        author: Paul Steinbeck
+        speaker: Lester Bowie
+        year: 2017
+        pages: '232'
+        words: members of the Art Ensemble were “traditionalists in [a] sense,” according to Bowie, because “rebellion is the actual tradition of jazz.”
+      hear:
+        head: '''Round Midnight, twice'
+        text: 'Monk first, in the forties: the slow melody enters on the piano at 0:31. Then the quartet [Ahmed] in 2025: a lone alto saxophone over bowed
+          bass, and only at 1:47 a rising motif that it repeats and speeds up. Each side could claim the second one.'
+        tracks:
+        - genius-of-modern-music-volume-1/round-midnight
+        - ahmed-play-monk/round-midnight
+    - question: Is jazz still the word?
+      sentences:
+      - text: In 2016 the Pulitzer committee called Henry Threadgill one of “the most important artists in jazz”.
+        refs:
+        - p1
+      - text: He had already declined the title.
+        refs:
+        - p1
+      - text: 'In 2010 he said of the word: “I think it''s lost its meaning, and I don''t think it''s relevant anymore”.'
+        refs:
+        - p1
+      - text: He prefers creative improvised music.
+        refs:
+        - p1
+      - text: Anthony Braxton came out of the same Chicago circle.
+        memory: true
+      - text: He refuses the word in another way.
+        refs:
+        - p2
+      - text: Jazz once meant individuals with their own values, he says; now “there's a way to play and you better not step outside of that”.
+        refs:
+        - p2
+      - text: 'Hence his line: “I''m not jazz, but I''m what jazz used to be!”.'
+        refs:
+        - p2
+      - text: Threadgill lets the name go.
+      - text: Braxton says that it was taken.
+      passages:
+      - source: capuzzo-2025-texture
+        author: Guy Capuzzo
+        speaker: Henry Threadgill
+        year: 2025
+        pages: 1–3
+        words: the 2016 Pulitzer Prize committee wrote that he is “widely considered to be among the most important artists in jazz” (The Pulitzer Prizes
+          2016). [1.4] Notwithstanding these accolades, Threadgill has never considered himself a jazz musician, for two reasons. In a 2010 interview, he
+          stated, I don't really like the term jazz; I prefer creative improvised music, because there's confusion about what jazz means now. I think it's
+          lost its meaning, and I don't think it's relevant anymore.
+      - source: corbett-2016-microgroove
+        author: John Corbett
+        speaker: Anthony Braxton
+        year: 2015
+        pages: ''
+        words: Nowadays, when you say “jazz” it's like going to a Dixieland festival, there's a way to play and you better not step outside of that or it's
+          not jazz. They've closed off the definitions in a way that's laughable. I'm not jazz, but I'm what jazz used to be!
+      hear:
+        head: Ceroepic
+        text: From the work that won Threadgill the prize. At 4:11 a fast, angular melody arrives and the whole band stops dead; at 10:31 the others fall
+          silent and the drums play alone. Some of this is written and some improvised; listen for how the two meet.
+        tracks:
+        - in-for-a-penny-in-for-a-pound/ceroepic-for-drums-and-percussion
+    grounds:
+    - source: owen-2013-exit
+      words: convening a 28-piece Fire! Orchestra from the burgeoning Swedish jazz, improv and avant rock scene

@@ -32,6 +32,7 @@ from trane.evidence import core as evidence
 from trane.v2 import check as checker
 from trane.v2 import claim_sets
 from trane.v2 import curate
+from trane.v2 import era_texts
 from trane.v2 import eras
 from trane.v2 import layout
 from trane.v2 import portraits
@@ -476,7 +477,7 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
                     named_on.setdefault(rid, []).append({"tag": tid, "name": tags[tid]["name"], "sources": n["sources"], "record": n["record"]})
     for names in named_on.values():
         names.sort(key=lambda x: (-x["sources"], x["name"].lower()))
-    out[ERAS] = eras.views(conn, named_on)
+    out[ERAS] = eras.views(conn, named_on, era_texts.views(conn, claim_cite))
     out[SEARCH] = {"records": search}
 
     # ---- the people of the Players page (trane-a112)

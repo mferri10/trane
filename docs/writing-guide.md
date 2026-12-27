@@ -198,6 +198,21 @@ Marco approved four changes after round 2. A turn of the form is now the opening
 - **The reader's output ceiling:** a batch of 6,000 words, and now and then one of 3,000, ran out of output in hidden reasoning. A failed batch is now read again once, in two halves.
 - **Cost per written panel,** plain price: reading and grouping about 0.05 USD (median; Monk 0.27), writing 0.054 USD (mean). About 0.10 to 0.13 USD a panel; batch halves the writing part. On 37 records the type rule adds about three written panels per new record (2.7 over the last 20 in recording order), about 0.35 USD per record. The bench spent 3.64 USD of 5, with the classes of eras and styles (0.39).
 
+## The text of an era
+
+Each era has one text of about 400 words (trane-a121; Architecture, The texts of the eras). The rules of the texts above hold, with these changes:
+
+1. **The usual story,** four or five sentences: who, where, what changed in the sound, and against what. It may rest on memory; such a sentence is marked, and it may name what the store does not hold. It quotes nobody. One or two sentences then turn to the disputes. 130 words at most together.
+2. **Two or three disputes,** 55 to 125 words each. Two voices that disagree about one thing, from two sources by two authors; the best case is a direct answer. The question is the heading, 9 words at most.
+3. **The weight of a dispute.** First whether the music is jazz, a break or a continuation, and whether the players accept its name. Then whose music it is: race, money, the public. Then what the players wanted with it. A quarrel about scales, or about the lineage of one player, comes last.
+4. **The text says who speaks and when.** A book that quotes a player is not the player: the text names the one who holds the opinion. A book is one source, whoever speaks in it.
+5. **A quotation stands inside a sentence of the argument.** The passage under the dispute shows 8 to 110 words around it, copied exactly. A quotation whose sense changes with the words around it is not used.
+6. **What is at stake** closes the paragraph in plain words: if the one is right, the records are this; if the other is right, they are that. The text does not decide.
+7. **One or two tracks to hear,** 60 words at most. A time comes from the section map or a note. An instrument comes from the credits or a note: a map names instruments by ear and can be wrong.
+8. **A dispute may be older than its era** when a record of the era takes a side in it or can be heard as an answer (Marco, pre-brief of trane-a121, 2026-12-27).
+
+The prompts are `trane/v2/era_finder_prompt.md` and `trane/v2/era_writer_prompt.md`. The texts that Marco read and accepted stand in `trane/v2/era_texts_first.yaml`; the writer gets them as examples, never the one of the era itself. Read every new text before it ships: code checks the words, the names, the dates and the times, and not whether a paraphrase is fair.
+
 ## The text of a connection
 
 A record keeps five connections alike and two apart, at most, and each kept pair of records has one text (trane-a108; Architecture, The curator). The rules of the texts above hold, with these changes:

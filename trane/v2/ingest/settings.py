@@ -22,11 +22,12 @@ def limit_usd() -> float:
 # curate: the most that the stage may spend. One reading of the interpreter through the API cost 0.08 USD (a thin record)
 # to 0.40 USD (a heavy one, two calls); a text of a pair costs about 0.023 USD, seven at most (bench of trane-a108).
 ESTIMATE = {"hearing_per_min": 0.012, "harvest": 0.05, "pack": 0.35, "tags": 0.05, "connect": 0.25, "curate": 0.6, "write": 0.8,
-            "panel": 0.15, "paths": 0.25, "eras": 0.15}
+            "panel": 0.15, "paths": 0.25, "eras": 0.15, "era_text": 1.0}
 # The same with TRANE_MODELS=openai, at the plain price (trane-a117). hearing: 0.017 measured. pack: 0.65 for a record with 160,000
 # words of passages. connect: 0.0018 a text. curate: 0.25 to 0.33 for one reading, and the texts of the pairs.
 ESTIMATE_OPENAI = ESTIMATE | {"hearing_per_min": 0.018, "harvest": 0.25, "pack": 0.8, "tags": 0.1, "connect": 0.3, "curate": 0.7}
 ERAS_LEAST = 0.05           # USD: with less room than this, the eras stage files no record: one answer must fit
+ERA_TEXT_LEAST = 0.7        # USD: with less room than this, an era that the job founded gets no text: the finder and the writer must fit
 PATHS_LEAST = 0.05          # USD: with less room than this under the limit, the paths stage calls no model
 CURATE_LEAST = 0.45         # USD: with less room than this, the curate stage calls no model: a reading must fit
 

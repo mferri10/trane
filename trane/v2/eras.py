@@ -463,15 +463,16 @@ def load(conn, path: Path | None = None, day: str | None = None) -> dict:
 
 # ---------------------------------------------------------------- the bundle and the check
 
-def views(conn, also: dict) -> dict:
+def views(conn, also: dict, texts: dict | None = None) -> dict:
     """`eras.json`. `also`: record -> the names that critics use, `[{tag, name, sources, record}]`, from the build: the ones
-    that the home does not stand for show beside it."""
+    that the home does not stand for show beside it. `texts`: the text of each era (`era_texts.views`)."""
     tag_names = {t["id"]: t["name"] for t in conn.execute("SELECT id, name FROM tags WHERE type IN ('era', 'style')")}
     eras, homes = [], {}
     for e in stored(conn):
         eras.append({"id": e["id"], "name": e["name"], "from": e["year_from"], "to": e["year_to"], "scope": e["scope"],
                      "tags": [{"id": t, "name": tag_names.get(t, t)} for t in e["tags"]], "founded": e["founded"] or None,
-                     "made_by": e["made_by"], "made_on": e["made_on"], "records": [h["record"] for h in e["records"]]})
+                     "made_by": e["made_by"], "made_on": e["made_on"], "records": [h["record"] for h in e["records"]],
+                     "text": (texts or {}).get(e["id"])})
         for h in e["records"]:
             homes[h["record"]] = {"era": e["id"], "reason": h["reason"], "refs": h["refs"], "memory": bool(h["memory"]), "filed_by": h["filed_by"],
                                   "filed_on": h["filed_on"], "moved_from": h["moved_from"],

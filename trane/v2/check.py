@@ -34,7 +34,7 @@ import sys
 from pathlib import Path
 
 from trane import content, sources as legacy_sources
-from trane.v2 import eras, store, works_manual
+from trane.v2 import era_texts, eras, store, works_manual
 from trane.v2.connect.core import tune_alone
 from trane.v2.connect.text_credits import names_person
 
@@ -332,6 +332,7 @@ def problems(db: Path | None = None) -> tuple[list, list]:
         era_errs, era_warns = eras.check(conn, refs)
         errs += era_errs
         warns += era_warns
+        errs += era_texts.check(conn, refs)
 
         for r in conn.execute("SELECT id, mb_note FROM records WHERE mb_release IS NULL"):
             warns.append(f"record {r['id']}: no MusicBrainz release ({r['mb_note']})")
@@ -456,7 +457,7 @@ def main(argv=None) -> None:
     errs, warns = problems(args.db)
     if args.quotes:
         with store.reader(args.db) as conn:
-            errs += lost_claims(conn) + seeds()
+            errs += lost_claims(conn) + era_texts.lost_passages(conn) + seeds()
     for w in warns:
         print(f"warning: {w}")
     for e in errs:

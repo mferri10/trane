@@ -514,6 +514,12 @@ def eras(ctx: Ctx) -> None:
         conn.close()
     got = E.file(todo, budget=min(S.estimate("eras"), ctx.remaining()), least=S.ERAS_LEAST, ledger=ctx.ledger, db_path=ctx.db,
                  mark={"job": ctx.id}, log=ctx.log)
+    # An era that this job founded gets its text; no other text changes (Marco, op3 of trane-p11).
+    if got["founded"]:
+        from trane.v2 import era_texts as T
+
+        got["texts"] = T.write(got["founded"], budget=min(S.estimate("era_text"), ctx.remaining()),
+                               least=S.ERA_TEXT_LEAST, ledger=ctx.ledger, db_path=ctx.db, mark={"job": ctx.id}, log=ctx.log)
     ctx.result(eras=got)
 
 

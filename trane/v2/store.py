@@ -27,7 +27,8 @@ ORIGINS = ("quote", "measurement", "discography")
 LAYERS = ("social", "historical", "sound", "critical", "tune")
 DIRECTIONS = ("aligned", "oppositional")
 TEXT_KINDS_1 = ("essay", "featured", "note", "panel", "path")                 # migration 1
-TEXT_KINDS = (*TEXT_KINDS_1, "connection")                                    # migration 12
+TEXT_KINDS_12 = (*TEXT_KINDS_1, "connection")                                 # migration 12
+TEXT_KINDS = (*TEXT_KINDS_12, "era")                                          # migration 14
 CURATED_LISTS = ("alike", "apart")       # the two lists of a record (trane-a108)
 CURATED_BASIS = ("grounded", "memory")   # memory: the pair is no candidate of the store, or no point of its story has a ground
 CLASS_RELATIONS = ("likens", "contrasts", "names")                          # migration 2
@@ -485,7 +486,7 @@ MIGRATIONS = [
     );
     CREATE TABLE texts_12 (
         id INTEGER PRIMARY KEY,
-        kind TEXT NOT NULL CHECK ({_in('kind', TEXT_KINDS)}),
+        kind TEXT NOT NULL CHECK ({_in('kind', TEXT_KINDS_12)}),
         record TEXT REFERENCES records(id) ON DELETE CASCADE,
         track TEXT REFERENCES tracks(id) ON DELETE CASCADE,
         t REAL,
@@ -540,6 +541,43 @@ MIGRATIONS = [
         moved_from TEXT REFERENCES eras(id)   -- the home before this one
     );
     CREATE INDEX era_records_era ON era_records(era);
+    """,
+    # 14: the text of an era (trane-a121): one `texts` row of kind `era` per era. `body` is the plain text; `sentences` holds
+    # its parts: the usual story, the turn to the disputes, and each dispute with its passages and its tracks to hear.
+    f"""
+    CREATE TABLE texts_14 (
+        id INTEGER PRIMARY KEY,
+        kind TEXT NOT NULL CHECK ({_in('kind', TEXT_KINDS)}),
+        record TEXT REFERENCES records(id) ON DELETE CASCADE,
+        track TEXT REFERENCES tracks(id) ON DELETE CASCADE,
+        t REAL,
+        tag TEXT REFERENCES tags(id),
+        path TEXT REFERENCES paths(id) ON DELETE CASCADE,
+        body TEXT NOT NULL,
+        sources TEXT NOT NULL CHECK (json_valid(sources)),
+        written_by TEXT NOT NULL,
+        written_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+        basis INTEGER,
+        place TEXT,
+        reason TEXT CHECK (reason IS NULL OR {_in('reason', NOTE_REASONS)}),
+        a TEXT,                               -- a connection: the pair of records, a < b
+        b TEXT,
+        head TEXT,                            -- a connection: 8 words at most
+        sentences TEXT CHECK (sentences IS NULL OR json_valid(sentences)),   -- a connection: [{{text, memory, grounds: [refs]}}]; an era: {{story, turn, disputes}}
+        seen TEXT,                            -- a connection: a hash of the points it was written from
+        era TEXT REFERENCES eras(id) ON DELETE CASCADE,
+        CHECK (kind <> 'connection' OR (a IS NOT NULL AND b IS NOT NULL AND a < b AND head IS NOT NULL AND sentences IS NOT NULL)),
+        CHECK ((kind = 'era') = (era IS NOT NULL)),
+        CHECK (kind <> 'era' OR sentences IS NOT NULL)
+    );
+    INSERT INTO texts_14 (id, kind, record, track, t, tag, path, body, sources, written_by, written_at, basis, place, reason, a, b, head, sentences, seen)
+        SELECT id, kind, record, track, t, tag, path, body, sources, written_by, written_at, basis, place, reason, a, b, head, sentences, seen FROM texts;
+    DROP TABLE texts;
+    ALTER TABLE texts_14 RENAME TO texts;
+    CREATE INDEX texts_tag ON texts(tag);
+    CREATE INDEX texts_path ON texts(path);
+    CREATE UNIQUE INDEX texts_pair ON texts(a, b) WHERE kind = 'connection';
+    CREATE UNIQUE INDEX texts_era ON texts(era) WHERE kind = 'era';
     """,
 ]
 
