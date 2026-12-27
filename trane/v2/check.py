@@ -15,12 +15,14 @@ Problems:
 - the featured track of a record is not a track of that record;
 - the class of a model points at a quote or a source that does not exist;
 - a nomination names a chunk outside its chapter;
+- a home names an unknown era or an unknown record, a record has two homes, or an era names an unknown tag (`trane.v2.eras`);
 - a claim of the literature stands in a group that does not exist, a group disagrees on its count, or a side of a
   dispute is not the head of a group. `--quotes` also tests the quote of every claim against its stored text, and
   the quotes of `content/tag-seeds.yaml`.
 
 Warnings: an outside id that is still unresolved (a record with no MusicBrainz release, a track with no recording,
-a person tag with no artist id), and a stored quote that is not found but that nothing uses.
+a person tag with no artist id), a stored quote that is not found but that nothing uses, a record with no era, and a
+reason of a home whose reference is gone.
 """
 
 import argparse
@@ -32,7 +34,7 @@ import sys
 from pathlib import Path
 
 from trane import content, sources as legacy_sources
-from trane.v2 import store, works_manual
+from trane.v2 import eras, store, works_manual
 from trane.v2.connect.core import tune_alone
 from trane.v2.connect.text_credits import names_person
 
@@ -327,6 +329,9 @@ def problems(db: Path | None = None) -> tuple[list, list]:
                 warns.append(f"quote {q['id']}: not found in a stored text; nothing uses it")
 
         errs += _curated(conn, refs)
+        era_errs, era_warns = eras.check(conn, refs)
+        errs += era_errs
+        warns += era_warns
 
         for r in conn.execute("SELECT id, mb_note FROM records WHERE mb_release IS NULL"):
             warns.append(f"record {r['id']}: no MusicBrainz release ({r['mb_note']})")

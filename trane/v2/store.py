@@ -513,6 +513,34 @@ MIGRATIONS = [
     CREATE INDEX texts_path ON texts(path);
     CREATE UNIQUE INDEX texts_pair ON texts(a, b) WHERE kind = 'connection';
     """,
+    # 13: the eras of jazz (trane-a120). A record has one home: the record is the key. An era is no tag; it names the era
+    # and style tags that it stands for. No foreign key to `records`, for the reason of migration 12.
+    """
+    CREATE TABLE eras (
+        id TEXT PRIMARY KEY,                  -- a slug: hard-bop
+        name TEXT NOT NULL UNIQUE CHECK (name <> ''),
+        year_from INTEGER NOT NULL,           -- for the bar on the screen: a record outside the years is allowed
+        year_to INTEGER NOT NULL,
+        scope TEXT NOT NULL CHECK (scope <> ''),   -- what belongs and what does not: the filer reads it
+        tags TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(tags)),       -- JSON list of era and style tag ids
+        founded TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(founded)), -- an era of the filer: {record, reason, nearest: [{era, why}]}
+        made_by TEXT NOT NULL,                -- session, or the model id
+        made_on TEXT NOT NULL,                -- YYYY-MM-DD
+        changed_on TEXT NOT NULL,
+        CHECK (year_from <= year_to)
+    );
+    CREATE TABLE era_records (
+        record TEXT PRIMARY KEY,
+        era TEXT NOT NULL REFERENCES eras(id),
+        reason TEXT NOT NULL CHECK (reason <> ''),   -- one line
+        refs TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(refs)),   -- JSON list: quote:, claim:, record: (a kept connection), facts
+        memory INTEGER NOT NULL DEFAULT 0 CHECK (memory IN (0, 1)),  -- 1: the reason rests on memory, in whole or in part
+        filed_by TEXT NOT NULL,               -- marco, session, or the model id
+        filed_on TEXT NOT NULL,               -- YYYY-MM-DD; the day of the move when the record moved
+        moved_from TEXT REFERENCES eras(id)   -- the home before this one
+    );
+    CREATE INDEX era_records_era ON era_records(era);
+    """,
 ]
 
 

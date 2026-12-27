@@ -32,6 +32,7 @@ from trane.evidence import core as evidence
 from trane.v2 import check as checker
 from trane.v2 import claim_sets
 from trane.v2 import curate
+from trane.v2 import eras
 from trane.v2 import layout
 from trane.v2 import portraits
 from trane.v2 import store
@@ -51,6 +52,8 @@ MAP = "map.json"
 SEARCH = "search.json"
 # The paths (trane-a99): the list. One file per path stands beside it: `path/<id>.json`.
 PATHS = "paths.json"
+# The eras (trane-a120): each with its records, and the home of each record with the names that critics use beside it.
+ERAS = "eras.json"
 # The people of the Players page (trane-a112): one row per person on the wall.
 PEOPLE = "people.json"
 # The About page (trane-a114): the numbers that no other file holds, and the examples of its pictures.
@@ -462,6 +465,18 @@ def views(conn, cover_map: dict, old_map: dict | None = None, wall: list | None 
                      for i in rtag_ids if tags[i]["type"] in SEARCH_TAGS and any(not g["dissent"] for g in rtags if g["tag"] == i)],
         })
     out["records.json"] = {"records": listing}
+
+    # ---- the eras (trane-a120)
+    named_on: dict = {}
+    for tid, gs in tag_rows.items():
+        if tags[tid]["type"] in ("era", "style"):
+            for rid in {g["record"] for g in gs}:
+                n = named([g for g in gs if g["record"] == rid])
+                if n and n["sources"]:   # a quote that only refuses the name gives no name
+                    named_on.setdefault(rid, []).append({"tag": tid, "name": tags[tid]["name"], "sources": n["sources"], "record": n["record"]})
+    for names in named_on.values():
+        names.sort(key=lambda x: (-x["sources"], x["name"].lower()))
+    out[ERAS] = eras.views(conn, named_on)
     out[SEARCH] = {"records": search}
 
     # ---- the people of the Players page (trane-a112)

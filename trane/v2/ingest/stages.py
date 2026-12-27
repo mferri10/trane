@@ -8,6 +8,7 @@
     pack      the source pack (`trane.v2.pack`), kept as `data/v2/packs/<record>.json`
     tags      the classes of the new sentences (paid), then every tagging of `trane.v2.tags` again
     connect   the classes of the new linking texts (paid), then the connection engine over the whole library
+    eras      the home of the record in the history: an era, or a new one (paid); a failure stops nothing
     write     the essay, the featured track and the notes (paid) into `texts`
     panels    the panels of the record's tags that the type rule admits (paid)
     paths     the paths again: a stored path may grow, a new one may appear; the writer for those only (paid)
@@ -497,6 +498,25 @@ def curate(ctx: Ctx) -> None:
     ctx.result(curate={k: got[k] for k in ("applied", "refused", "left", "texts", "failed", "dropped", "entered")})
 
 
+def eras(ctx: Ctx) -> None:
+    """The home of the record in the eras (trane-a120). The filer names a present era, or founds one, which may move
+    older records. Then the records that an earlier job left with no home. The stage never stops a job: on a failure, or with
+    no room under the limit, the record stays with no home, the log says so, and the next run files it."""
+    from trane.v2 import eras as E
+
+    conn = store.reader(ctx.db)
+    try:
+        if not conn.execute("SELECT 1 FROM eras").fetchone():
+            ctx.log("eras: the store has none (python -m trane.v2.eras load)")
+            return
+        todo = sorted(E.homeless(conn), key=lambda r: r != ctx.record)
+    finally:
+        conn.close()
+    got = E.file(todo, budget=min(S.estimate("eras"), ctx.remaining()), least=S.ERAS_LEAST, ledger=ctx.ledger, db_path=ctx.db,
+                 mark={"job": ctx.id}, log=ctx.log)
+    ctx.result(eras=got)
+
+
 def writing(ctx: Ctx) -> tuple:
     """(the pack, the keyword arguments of `write.write_record`): what the writer sees of this record."""
     from trane.evidence import core
@@ -649,4 +669,4 @@ def push(ctx: Ctx) -> None:
 
 
 STAGES = [("resolve", resolve), ("stems", stems), ("evidence", evidence), ("harvest", harvest), ("pack", pack), ("tags", tags),
-          ("connect", connect), ("curate", curate), ("write", write), ("panels", panels), ("paths", paths), ("build", build), ("push", push)]
+          ("connect", connect), ("curate", curate), ("eras", eras), ("write", write), ("panels", panels), ("paths", paths), ("build", build), ("push", push)]

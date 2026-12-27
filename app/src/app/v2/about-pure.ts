@@ -7,7 +7,7 @@ import type { CuratedList, Layer, Places, V2Connection, V2RecordLine } from './t
  * model. A stage that the page does not know yet shows its own name. */
 const STAGE: Record<string, [string, boolean]> = {
   resolve: ['Record', false], stems: ['Stems', false], evidence: ['Evidence', true], harvest: ['Literature', true], pack: ['Claims', true],
-  tags: ['Tags', true], connect: ['Connections', true], curate: ['Curator', true], write: ['Texts', true], panels: ['Panels', true],
+  tags: ['Tags', true], connect: ['Connections', true], curate: ['Curator', true], eras: ['Eras', true], write: ['Texts', true], panels: ['Panels', true],
   paths: ['Paths', true], build: ['Bundle', false], push: ['Cloud', false],
 };
 export function stageView(names: string[]): { name: string; label: string; model: boolean }[] {

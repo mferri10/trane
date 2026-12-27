@@ -1,0 +1,206 @@
+# The first eras and the first homes (trane-a120): loaded once into the store by `python -m trane.v2.eras load`. After that the
+# store is the truth: a home moves with `eras move`, a new era comes from the filer. A session wrote this file from the
+# stored evidence; Marco settled the rule on 2026-12-27: a critic's name for a record is a hint, never a vote.
+# `refs`: what carries the reason (quote:, claim:, record: a kept connection, facts). `memory: true`: some of it rests on memory.
+day: 2026-12-27
+eras:
+- id: new-orleans-chicago
+  name: New Orleans and Chicago
+  from: 1917
+  to: 1929
+  tags: [era:new-orleans-chicago]
+  scope: >-
+    The first recorded jazz: small bands with cornet, clarinet and trombone in collective play, and the first great soloists
+    who step out of it. No big band that plays for dancers of the thirties, and no later revival.
+  records:
+    birth-of-the-hot: {why: "Jelly Roll Morton leads a small band of cornet, clarinet and trombone in 1926 and 1927, with collective play set out by a composer.", refs: [facts], memory: true}
+    singin-the-blues: {why: "Trumbauer and Beiderbecke turn a pop song of 1927 into a slow, varied melody: the soloist steps out of the band.", refs: ["claim:571c97dcf744", facts]}
+    hot-fives-and-sevens: {why: "Louis Armstrong's small bands of 1926 to 1928, where the solo takes over from the collective play of New Orleans.", refs: [facts], memory: true}
+- id: swing
+  name: Swing
+  from: 1930
+  to: 1945
+  tags: [era:swing, style:kansas-city, style:stride]
+  scope: >-
+    The big bands, Kansas City, and the soloists formed in them, with an even four beats and the song form. Later sessions by these
+    players in this manner belong here. Not the small groups of young players who break with it after 1944.
+  records:
+    the-complete-decca-recordings: {why: "The Count Basie band of 1937 to 1939: the riffs and the light four beats of Kansas City, with Lester Young among its soloists.", refs: [facts, "record:the-complete-aladdin-recordings-of-lester-young"], memory: true}
+    the-famous-1938-carnegie-hall-jazz-concert: {why: "Benny Goodman takes the swing big band into the concert hall in 1938, at the height of its fame.", refs: ["claim:97b0647cf981"], memory: true}
+    body-and-soul: {why: "Coleman Hawkins's solo of 1939 is called an apotheosis of swing-era improvisation; it also points to the harmony of bebop.", refs: ["quote:tags:99fb2fdd70e0be91", "claim:fe01bb97d861"]}
+    never-no-lament: {why: "Duke Ellington's big band of 1940 to 1942, with Jimmie Blanton and Ben Webster: the swing orchestra as a composer's instrument.", refs: [facts], memory: true}
+    the-complete-aladdin-recordings-of-lester-young: {why: "Lester Young, formed in the Basie band, plays small groups of the 1940s in his own swing manner while bebop starts around him.", refs: [facts, "record:the-complete-decca-recordings"], memory: true}
+    the-tatum-group-masterpieces: {why: "Recorded in 1956, but Art Tatum and Ben Webster play songs as they did in the swing years: the style decides, not the date.", refs: [facts], memory: true}
+- id: bebop
+  name: Bebop
+  from: 1944
+  to: 1954
+  tags: [era:bebop]
+  scope: >-
+    Parker, Gillespie, Powell, Monk and their circle: small groups, fast lines on rich chords, music for listeners. Later sessions by its
+    first players in this manner belong here. Not the calmer, arranged answer to it, nor the blues and gospel turn of the mid fifties.
+  records:
+    the-complete-savoy-and-dial-studio-recordings: {why: "Charlie Parker's studio sessions of 1944 to 1948: here the language of bebop is set down on record.", refs: [facts], memory: true}
+    genius-of-modern-music-volume-1: {why: "Thelonious Monk's first sessions as a leader, from 1947, filed by a critic as bebop. He helped to make the style and kept his own way in it.", refs: ["quote:tags:6b4cbc8dc5975ba1", facts], memory: true}
+    the-amazing-bud-powell: {why: "Bud Powell brings the lines of bebop to the piano in 1949 and 1951, with Fats Navarro and Max Roach beside him.", refs: [facts], memory: true}
+    jazz-at-massey-hall: {why: "Charlie Parker and Dizzy Gillespie on one stage in 1953: DeVeaux and Giddins call it a bebop pinnacle.", refs: ["quote:jazz-at-massey-hall:deveaux-pinnacle", "claim:afda8aea5ce8"]}
+    sarah-vaughan: {why: "A singer who came up with the boppers phrases like a horn beside Clifford Brown in 1954. It stands at the edge of hard bop.", refs: [facts], memory: true}
+    our-man-in-paris: {why: "Often tagged the last bebop album: in 1963 Dexter Gordon plays bop songs in a bop style with Bud Powell and Kenny Clarke.", refs: ["quote:tags:f45d6e7cd889ea41", "quote:tags:c87a354e157dec6a", "claim:0ca48c530c59"]}
+- id: cool-arrangers
+  name: Cool and the arrangers
+  from: 1949
+  to: 1961
+  tags: [style:cool-jazz, style:west-coast-jazz, style:third-stream, style:chamber-jazz]
+  scope: >-
+    The calm, written and light-toned answer to bebop: the nonet of Miles Davis, the West Coast, Tristano's school, the third stream, and
+    the arrangers who treat a band as a palette. Not the small-group blowing session, and not music built on modes alone.
+  records:
+    birth-of-the-cool: {why: "The nonet of Miles Davis sets a reserved, arranged manner against the frenetic energy of bebop, and gives the style its name.", refs: ["claim:b88a07729d39", "quote:tags:05bf3f7c943f53b7"]}
+    city-of-glass: {why: "Robert Graettinger's score for Stan Kenton puts the composition before the soloist; a source names it on the way to the third stream.", refs: ["claim:92d585e6765f", "quote:tags:83d24d0f9a1f014a"]}
+    gerry-mulligan-quartet: {why: "A quartet with no piano, sparse and light in tone: a source names it the example of West Coast cool jazz in 1952.", refs: ["quote:tags:143fa09fb4a28776", "quote:tags:791c674c2f1d90c1"]}
+    lennie-tristano: {why: "Tristano and Lee Konitz lead their own school: long, even lines and a cool tone. Critics also hear bebop in it, and a step to free play.", refs: [facts], memory: true}
+    the-jazz-workshop: {why: "George Russell writes for a small group in 1956 as a composer, and his modes point to Kind of Blue. The writing decides.", refs: ["claim:3b9ca8d05bb0", "record:kind-of-blue"], memory: true}
+    time-out: {why: "Critics name this style cool jazz, and West Coast jazz too: the Brubeck Quartet, light in tone, in meters that jazz seldom used.", refs: ["quote:tags:d4f7ee67db88b8aa", "claim:aa268786ecaa"]}
+    out-of-the-cool: {why: "Gil Evans extends the ideas of his work with Miles Davis: the arranger's orchestra, calm and moody.", refs: ["claim:b27d783ecee7", "quote:tags:206953b8a8121147"]}
+    focus: {why: "Stan Getz improvises against Eddie Sauter's written suite for strings; several critics name it a peak of the third stream.", refs: ["quote:tags:165888bb0341d7ee", "quote:tags:040a62be82afb72d"], memory: true}
+- id: hard-bop
+  name: Hard bop
+  from: 1954
+  to: 1965
+  tags: [era:hard-bop, style:soul-jazz]
+  scope: >-
+    The small groups that bring blues, gospel and a heavier beat back into bebop, and the leaders who stretch that form with longer pieces and
+    harder chords. Chords still lead the solo. Not music that rests on modes, and not music that leaves the chords.
+  records:
+    horace-silver-and-the-jazz-messengers: {why: "The record that may have started hard bop: blues and gospel music come into the bebop quintet in 1954.", refs: ["claim:f4046e0330bb", "quote:tags:053fc7e95a6f623f"]}
+    pithecanthropus-erectus: {why: "Mingus stretches the hard bop quintet of 1956 into a long, dramatic form. Critics hear post-bop, modes and free play coming: it stands at the edge.", refs: ["claim:234f778f2c36", "claim:6fe08888c9ed"], memory: true}
+    saxophone-colossus: {why: "Sonny Rollins in 1956: a hard bop classic of a heavily bluesy nature, as its critics say.", refs: ["quote:tags:e0209169f188f843", "quote:tags:e0d51f368a680ad8"]}
+    brilliant-corners: {why: "Monk leads a hard bop band of 1956 through his own odd forms; Rosenthal called it a classic hard bop session.", refs: ["quote:tags:07017114ef3be0a6", "claim:e098a1c9bdfd"]}
+    thelonious-monk-with-john-coltrane: {why: "Monk's band of 1957 with Coltrane, Art Blakey and Coleman Hawkins: the players and the beat of hard bop on Monk's tunes.", refs: [facts], memory: true}
+    a-night-at-the-village-vanguard: {why: "Sonny Rollins with bass and drums only: regarded as quintessential hard bop, though some scholars hear the avant-garde in it.", refs: ["quote:tags:e485c619115603ad", "claim:e81ff1739c5e"]}
+    milestones: {why: "Fast speeds, angular phrases and driving rhythms: the album is indebted to hard bop. The modal name rests mostly on its title track.", refs: ["quote:tags:3193748cb7e005e8"]}
+    freedom-suite: {why: "Rollins's one piece in four movements: a source ties hard bop's return to the black roots of the music with protest like his.", refs: ["quote:tags:da7f128111b7c9a3", "claim:a93dd3a72ee5"]}
+    somethin-else: {why: "A Blue Note session of 1958, called a hard bop classic: Cannonball Adderley with Miles Davis and Hank Jones.", refs: ["quote:tags:5ac11f34aef9ee0d", facts]}
+    reflections: {why: "Steve Lacy plays Monk's tunes in 1958 with Mal Waldron and Elvin Jones: a quartet of the hard bop years, on the way to somewhere else.", refs: [facts], memory: true}
+    giant-steps: {why: "“A bop record, or a hard bop record”, says Ravi Coltrane; others hear the logical end of bebop and its chords.", refs: ["quote:giant-steps:ravi-bop-record", "claim:ee67e0b1dc62"]}
+    mingus-ah-um: {why: "Rosenthal calls it a quintessential hard bop session and a high point of the school: gospel, blues and Mingus's own stamp.", refs: ["quote:tags:505bf4fe8263b8a7", "claim:c781ed750ed0"]}
+    jazz-in-silhouette: {why: "Sun Ra's band in his Chicago years, a coda to his bebop and hard bop periods before the space music.", refs: ["quote:tags:5df529e0de660f09", "quote:tags:6a2c92bf3e3a9537"], memory: true}
+    we-insist: {why: "Max Roach turns the hard bop group to open protest in 1960; a source ties the style to the demand for freedom.", refs: ["quote:tags:06a6cd5e57dcf5e4", "claim:f3592fbfa376"]}
+- id: modal-post-bop
+  name: Modal jazz and post-bop
+  from: 1959
+  to: 1968
+  tags: [style:modal-jazz, style:post-bop]
+  scope: >-
+    Music that opens the harmony of bop without leaving form: modes and pedal points in place of quick chords, and the composers of the sixties
+    who bend the quintet. Not music where the band gives up a common form or beat, and not the rock beat.
+  records:
+    kind-of-blue: {why: "Much of it rests on modes and static harmony instead of complex chord progressions: the static harmony that defined modal jazz stands here.", refs: ["claim:4c235d0319a9", "quote:kind-of-blue:berkman-drone"]}
+    my-favorite-things: {why: "Coltrane sets a show tune among open, harmonically static solos: critics name it a first case of his modal playing.", refs: ["claim:677d2fdfc9e9", "quote:tags:3c3bcee9f09389b2"]}
+    sunday-at-the-village-vanguard: {why: "Bill Evans, the pianist of Kind of Blue, and Scott LaFaro make the trio a conversation of equals: form kept, harmony opened.", refs: [facts, "record:kind-of-blue"], memory: true}
+    let-freedom-ring: {why: "Jackie McLean pushes from bop harmony to a rugged post-bop, closer to Coltrane's quartet than to Ornette Coleman. Critics also say avant-garde.", refs: ["quote:let-freedom-ring:lfr-cook-2008-penguin-1", "claim:66a51f4ef6fe"]}
+    black-saint-and-the-sinner-lady: {why: "Mingus's suite of 1963 looks back to Ellington and out past hard bop at once. No era holds it easily; its form keeps it here.", refs: ["claim:2eba941806bf", "claim:7e3a4030d16d"], memory: true}
+    live-at-birdland: {why: "Coltrane's quartet with McCoy Tyner in 1963: a critic calls it opulent modal music.", refs: ["quote:tags:f837b3c9a5a0e0d0", facts]}
+    point-of-departure: {why: "Andrew Hill, Dolphy and Henderson step out of hard bop into a more experimental sound, with a distinctive post-bop tone.", refs: ["quote:tags:bea2e4e62f859f6e", "quote:tags:b5d8f23dff9571d7"]}
+    a-love-supreme: {why: "The modal quartet of Coltrane at its peak: critics name its modal improvisation most. Spiritual jazz starts from it.", refs: ["quote:tags:c115cb306c40d583", "claim:bc02163bb7e2"], memory: true}
+    speak-no-evil: {why: "Wayne Shorter's quintet of 1964 at the centre of Blue Note's post-bop; as many critics still say hard bop.", refs: ["quote:tags:c73bbda69cc8fc1c", "quote:tags:65cd4004e8f3fd36"], memory: true}
+    maiden-voyage: {why: "Herbie Hancock's title piece is modal jazz on a repeated rhythm, by the young players of the middle sixties.", refs: ["quote:tags:9c78d1eed0ead7d4", facts], memory: true}
+    the-real-mccoy: {why: "McCoy Tyner after Coltrane, in 1967: one of a handful of recordings that define post-bop.", refs: ["quote:tags:1783e4ac1310bec6", "quote:tags:eba855f3fee70424"]}
+- id: free-jazz
+  name: Free jazz
+  from: 1956
+  to: 1967
+  tags: [style:free-jazz, style:avant-garde, era:new-thing, style:free-improvisation]
+  scope: >-
+    The new thing in New York and its first signs: Taylor, Coleman, Ayler, late Coltrane and their circle, who leave the chords, the common beat or
+    the fixed form. Not the groups that later build on it in Chicago, in Europe and in the lofts.
+  records:
+    jazz-advance: {why: "Cecil Taylor's first record, of 1956: an early example of free improvisation by a member of the coming avant-garde.", refs: ["quote:tags:5addfabd75d2d061", facts], memory: true}
+    something-else: {why: "Litweiler lets the era of free jazz begin with this first document of Ornette Coleman, though the songs keep their bebop changes.", refs: ["quote:something-else:litweiler-freedom", "claim:00fc084782e0"]}
+    looking-ahead: {why: "Cecil Taylor in 1958, in the free jazz tradition that he made, while the rhythm section still keeps the swing.", refs: ["quote:tags:8b48df2196d43931", "claim:34c93c1419e1"]}
+    shape-of-jazz-to-come: {why: "Ornette Coleman's album of 1959 helped to establish free jazz, and pushed younger musicians to stretch the limits of the music.", refs: ["claim:5daa2a106083", "claim:d57c6bb2bd13"]}
+    change-of-the-century: {why: "Ornette Coleman's quartet of 1959 again. It still leans on bebop, with a composed head and traded solos, but the chords no longer lead.", refs: ["claim:9a3d4aee1097", "record:shape-of-jazz-to-come"], memory: true}
+    charles-mingus-presents-charles-mingus: {why: "Mingus with Eric Dolphy and no piano in 1960: his answer to Ornette Coleman, and his freest band.", refs: [facts, "record:shape-of-jazz-to-come"], memory: true}
+    free-jazz: {why: "The double quartet of 1960 gave the style its name: no soloist is bound to a harmonic, tonal or rhythmic framework.", refs: ["quote:tags:b46d5b6503b22476", "claim:8e9b7fa267a2"], memory: true}
+    the-world-of-cecil-taylor: {why: "Cecil Taylor in 1960 with the young Archie Shepp: he takes standards apart from the inside, on the way to Unit Structures.", refs: [facts, "record:unit-structures"], memory: true}
+    dolphy-in-europe: {why: "Eric Dolphy plays standards alone and with a local band in 1961. The tunes are old, the leaps are new: it stands at the edge.", refs: [facts], memory: true}
+    live-at-the-village-vanguard: {why: "Coltrane with Dolphy in 1961: Baraka heard free improvisation revived here, though chords and forms still hold.", refs: ["quote:live-at-the-village-vanguard:baraka-a10-individual", "quote:live-at-the-village-vanguard:shepp-not-totally-free"], memory: true}
+    our-man-in-jazz: {why: "Sonny Rollins with Don Cherry in 1962: literally free jazz to Nisenson, with nothing taken for granted. Rollins himself said logical music.", refs: ["quote:our-man-in-jazz:nisenson-oleo-free", "quote:our-man-in-jazz:levy-logical-music"], memory: true}
+    out-to-lunch: {why: "Dolphy's magnum opus of 1964: critics name it avant-garde above all. The basic pulse is implied rather than stated.", refs: ["quote:tags:79db35ea38172a13", "claim:7499ce554333"]}
+    spiritual-unity: {why: "Albert Ayler's trio with Gary Peacock and Sunny Murray, recognized as a landmark in free jazz.", refs: ["quote:tags:cfd152a34994698e", "claim:861f558b422f"]}
+    four-for-trane: {why: "Archie Shepp pulls Coltrane's tunes apart in 1964 with Roswell Rudd and John Tchicai, players of the new thing.", refs: [facts, "record:giant-steps"], memory: true}
+    new-york-art-quartet: {why: "Some of the most powerful music in the free jazz underground, on the ESP label in 1964.", refs: ["quote:tags:8ce8ec9fe14fd055", "quote:tags:9ef25077118e524a"]}
+    fire-music: {why: "Archie Shepp in 1965: far from the first free jazz album, but one that joins its fury to old jazz and to protest.", refs: ["quote:tags:ca27aa4ca73fe570", "quote:tags:181e5b69a0047029"], memory: true}
+    the-heliocentric-worlds-of-sun-ra-volume-1: {why: "Sun Ra's band leaves songs and swing in 1965, on ESP, the label of the New York avant-garde.", refs: [facts], memory: true}
+    spirits-rejoice: {why: "Ayler in 1965: marches and bugle calls blown up into free play, one of the records that shaped free jazz.", refs: ["quote:tags:4f9b3f6367dcdf33", "claim:4c061ec6fdc3"], memory: true}
+    meditations: {why: "Coltrane goes on from A Love Supreme to a radically freer work, called a free jazz masterpiece.", refs: ["quote:tags:1f85774829590968", "quote:tags:655b0c139b90a800"], memory: true}
+    complete-communion: {why: "Don Cherry strings themes into one suite: Jost counts it among the most important records in free jazz of the sixties.", refs: ["quote:tags:44ff1e71aa5f2b6a", "claim:bc3067773d0d"]}
+    unit-structures: {why: "Gioia ranks it with Free Jazz and Spiritual Unity as a defining record. It is composed, and too exacting for complete freedom.", refs: ["quote:tags:99623d2af8a90cd9", "claim:b691f086067a"]}
+    in-greenwich-village: {why: "Albert Ayler live in 1966: free jazz that was messy and volatile, as a critic says.", refs: ["quote:tags:c2163950b31fc908", facts]}
+    interstellar-space: {why: "Coltrane and Rashied Ali alone in 1967: a free jazz duet that leaves out piano and bass and rests on melody.", refs: ["quote:tags:08520c1396525aa6", "claim:bfd2a50c13cc"]}
+    intents-and-purposes: {why: "A cornerstone of the new thing by Bill Dixon in 1967, though it was scored and arranged.", refs: ["quote:tags:7f0ed6ab91f1e07e", "claim:64e0b4e54bf3"]}
+- id: second-wave
+  name: "The second wave: Chicago, Europe, the lofts"
+  from: 1966
+  to: 1980
+  tags: [style:free-jazz, style:avant-garde, style:free-improvisation, style:loft-jazz]
+  scope: >-
+    What musicians build on free jazz after its first years in New York: the AACM in Chicago, the European improvisers, and the bands of
+    the New York lofts. Space, little instruments, solo records, composition. Not the first New York records, nor the devotional line after Coltrane.
+  records:
+    sound: {why: "Roscoe Mitchell's debut opens a new approach to free improvisation, with little instruments: in effect the first record of the Art Ensemble of Chicago.", refs: ["quote:tags:5ddf198b233f053b", "claim:2bc9246d7964", "claim:8fa6c3867fca"]}
+    numbers-1-2: {why: "Lester Bowie, Mitchell, Jarman and Favors in 1967: the Art Ensemble before its name, with no steady beat and no basic harmony.", refs: [facts, "claim:57d349700996"], memory: true}
+    song-for: {why: "Joseph Jarman's first record, Chicago 1967: the AACM on Delmark, with poetry and open space.", refs: [facts, "record:sound"], memory: true}
+    levels-and-degrees-of-light: {why: "The first recording by Abrams, a founder of the AACM, sets sweetness and order against the free jazz of 1967.", refs: ["claim:50dc95d96766"], memory: true}
+    machine-gun: {why: "Peter Brötzmann's octet of 1968: the breakthrough of European free jazz, which some regard as the first European jazz recording.", refs: ["quote:tags:8217d3277257b72f", "claim:19a11f23a460"]}
+    for-alto: {why: "Anthony Braxton of the AACM makes a double record for alto saxophone alone: a landmark that encouraged solo recordings in jazz.", refs: ["quote:tags:3715f656b91132db", "claim:44905a6ca999"], memory: true}
+    people-in-sorrow: {why: "The Art Ensemble of Chicago in 1969: one long, quiet piece of the group that carried the Chicago music to Europe.", refs: [facts, "record:sound"], memory: true}
+    liberation-music-orchestra: {why: "Charlie Haden and Carla Bley gather the New York players of free jazz into an orchestra with a political song book in 1969.", refs: ["quote:tags:79394bcf5656c8bc", "claim:53fc5b0c5024"], memory: true}
+    air-song: {why: "Henry Threadgill, Fred Hopkins and Steve McCall in 1975: a trio of the Chicago AACM that plays as three equals.", refs: [facts], memory: true}
+    urban-bushmen: {why: "The Art Ensemble live in 1980, at its best to Swenson: African talking percussion tied directly to free jazz.", refs: ["quote:urban-bushmen:swenson-talking-percussion", facts]}
+    ming: {why: "David Murray's octet of 1980, with players from the New York lofts and from Chicago: free jazz that recalls Mingus.", refs: ["quote:tags:1dcc4b54bc389eb6", "claim:da4f33e765c0", facts], memory: true}
+    aida: {why: "Derek Bailey alone with an acoustic guitar in 1980: the European line that drops the idiom of jazz itself.", refs: [facts, "record:machine-gun"], memory: true}
+- id: spiritual-jazz
+  name: Spiritual jazz
+  from: 1969
+  to: 1976
+  tags: [era:spiritual]
+  scope: >-
+    The devotional line after Coltrane's A Love Supreme: chants, drones, long grooves, harp, hand drums and African or Indian colours. The
+    name came from critics later. Not music whose first aim is to break form, nor the electric funk of Miles Davis.
+  records:
+    karma: {why: "It did more than perhaps any other record to spread the name spiritual jazz. More critics say free jazz, but the chant and the groove decide.", refs: ["quote:tags:166d6dd88c8779dc", "claim:45123e246fe5"]}
+    journey-in-satchidananda: {why: "Alice Coltrane joins spiritual jazz with Hindustani music, after her meeting with Swami Satchidananda.", refs: ["quote:tags:edb02324ca966f77", "claim:e8da015be503"]}
+    space-is-the-place: {why: "Sun Ra's chant of 1972 rides one long groove as a promise of another world, beside Karma more than beside his free records.", refs: [facts, "record:karma"], memory: true}
+    lawrence-of-newark: {why: "Larry Young's organ over layers of percussion in 1973, with Pharoah Sanders: long, chanting grooves at the edge of fusion.", refs: [facts, "record:space-is-the-place"], memory: true}
+    pharoah: {why: "Pharoah Sanders in 1976 with harmonium, guitar and chant: the quiet end of the line that Karma began.", refs: [facts, "record:karma"], memory: true}
+- id: fusion
+  name: Fusion and electric funk
+  from: 1968
+  to: 1978
+  tags: [style:jazz-rock]
+  scope: >-
+    Jazz musicians who take the beat, the electric instruments or the studio methods of rock, soul and funk. The beat and the sound decide.
+    Not a jazz group that only borrows a tune, nor an acoustic chant over hand drums.
+  records:
+    new-grass: {why: "Albert Ayler turns to R&B, gospel and electric blues in 1968. A critic still files it as free jazz; the songs and the beat say otherwise.", refs: ["claim:bde7ad9fe88c", facts], memory: true}
+    bitches-brew: {why: "Miles Davis's record initiated the era of jazz-rock fusion in 1969.", refs: ["claim:d806197cecb7"]}
+    on-the-corner: {why: "Miles Davis draws explicitly on the funk of Sly Stone and James Brown in 1972.", refs: ["claim:f8d250540a58", facts]}
+    lanquidity: {why: "Sun Ra's slow, electric funk of 1978, mixed late at night in Philadelphia: closer to On the Corner than to his space music.", refs: [facts, "record:on-the-corner"], memory: true}
+- id: after-the-single-story
+  name: After the single story
+  from: 2000
+  to: 2025
+  tags: []
+  scope: >-
+    The music from about 2000 on, when no one style leads and players use the whole past at once: free, composed, historical, electronic.
+    The date decides here. Not the records of the eighties and nineties, which have their own quarrels.
+  records:
+    pastoral-composure: {why: "Matthew Shipp in 2000 goes back to tunes and swing after years of free music: hard bop, soul jazz and free jazz in one record.", refs: [facts], memory: true}
+    o-neal-s-porch: {why: "William Parker and Hamid Drake in 2000 let the free quartet swing and sing again, with Ornette Coleman behind it.", refs: [facts, "record:shape-of-jazz-to-come"], memory: true}
+    new-orbit: {why: "Shipp and Wadada Leo Smith in 2000: slow, spare music that critics call free jazz, a generation after its first years.", refs: [facts, "record:pastoral-composure"], memory: true}
+    ten-freedom-summers: {why: "Wadada Leo Smith looks back on the civil rights years in 2011, in composed and improvised passages: jazz as history.", refs: ["claim:a6932cd3638c", facts]}
+    coin-coin-chapter-one-gens-de-couleur-libres: {why: "Matana Roberts tells the history of her family in sound, song and speech in 2011: the past of the music as the subject.", refs: [facts], memory: true}
+    exit: {why: "A Swedish big band of 2013 throws funk, soul, prog rock and free jazz together: no one style leads.", refs: [facts], memory: true}
+    in-for-a-penny-in-for-a-pound: {why: "Henry Threadgill's Zooid in 2015: a composer's own system for a small band, which no style name covers.", refs: [facts, "record:air-song"], memory: true}
+    ahmed-play-monk: {why: "A European quartet of 2025 grinds Monk's tunes down to long, repeated blocks: the old book read by free players.", refs: [facts, "record:reflections"], memory: true}
