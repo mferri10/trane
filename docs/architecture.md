@@ -1027,7 +1027,7 @@ On ten records with a known home the filer named the same era for nine (2026-12-
 
 **The check** (`problems`) decides alone. A quotation stands in a shown passage, and the shown words stand unbroken in the source. A name or a number of a sentence stands in its grounds, and outside the usual story a memory sentence names nothing that the material lacks. Each dispute has two authors, names its voices and gives a year or a decade. A listening line names tracks of the store, times of a note or a map, and no instrument that neither a credit nor a note holds. A refused answer gets one more call that names the misses. An era that fails twice keeps the text it had, or has none, and the page shows its records.
 
-**When a text is written.** An ingest writes the text of an era that it founds, and changes no other (Marco, `op3` of trane-p11): a new record in an era leaves its text as it stands. A rewrite is a command, on Marco's word. The ledger is `data/v2/era-texts-ledger.jsonl`; an era costs about 0.70 USD.
+**When a text is written.** An ingest writes the text of an era that it founds, and changes no other (Marco, `op3` of trane-p11): a new record in an era leaves its text as it stands. A rewrite is a command, on Marco's word. The ledger is `data/v2/era-texts-ledger.jsonl`; an era costs about 0.75 USD (12 texts on 2026-12-27, trials included: 8.36 USD).
 
 ### The tags
 

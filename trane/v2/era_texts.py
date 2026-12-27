@@ -115,8 +115,10 @@ def window(source: str, quote: str) -> str:
     at = _locate(quote, text)
     if at is None:
         return claim_sets.readable(quote)
-    before = re.search(r"(?:\S+ ){0,%d}\S*$" % WINDOW[0], text[:at[0]]).group()
-    return before + text[at[0]:at[1]] + re.match(r"\S*(?: \S+){0,%d}" % WINDOW[1], text[at[1]:]).group()
+    near = text[max(0, at[0] - 20 * WINDOW[0]):at[0]]   # a slice: a search from the start of a book is slow
+    before = " ".join(near.split(" ")[-WINDOW[0] - 1:])
+    after = " ".join(text[at[1]:at[1] + 20 * WINDOW[1]].split(" ")[:WINDOW[1] + 1])
+    return before + text[at[0]:at[1]] + after
 
 
 # ---------------------------------------------------------------- the pack
