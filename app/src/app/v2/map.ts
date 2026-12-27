@@ -25,6 +25,7 @@ import { Component, ElementRef, NgZone, OnDestroy, afterNextRender, computed, ef
 import { CoverDirective } from '../shared/cover';
 import { BoardSheetComponent } from './board-sheet';
 import { DuoDirective } from './duo';
+import { HeardDirective } from './heard';
 import { LinePainter, rgb } from './lines';
 import type { Line } from './lines';
 import { ZOOM_MAX, ZOOM_MIN, aim, between, boxOf, boardLines, flyStep, hang, linesOfRecord, midOf, restCam, travel, zoomAt } from './pure';
@@ -48,7 +49,7 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
 
 @Component({
   selector: 'app-v2-map',
-  imports: [BoardSheetComponent, CoverDirective, DuoDirective],
+  imports: [BoardSheetComponent, CoverDirective, DuoDirective, HeardDirective],
   template: `
     <nav class="stage" #stage aria-label="The board of the records">
       <canvas class="ink" #ink aria-hidden="true" [hidden]="painter() === null"></canvas>
@@ -64,8 +65,8 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
         }
         @for (d of decades(); track d.year) {<div class="yr" [style.left.px]="d.left"></div>}
         @for (p of g().cards; track p.id) {
-          <a class="pt" [href]="'#/v2/record/' + p.id" [class.sel]="p.sel" [class.kin]="p.kin" [class.far]="!p.lit" draggable="false"
-             [style.left.px]="p.x" [style.top.px]="p.y" [attr.aria-label]="p.label" [attr.aria-current]="p.sel ? 'true' : null" (click)="tap($event, p.id)">
+          <a class="pt" [appHeard]="p.id" #h="appHeard" [href]="'#/v2/record/' + p.id" [class.sel]="p.sel" [class.kin]="p.kin" [class.far]="!p.lit" draggable="false"
+             [style.left.px]="p.x" [style.top.px]="p.y" [attr.aria-label]="p.label + (h.on() ? ', listened' : '')" [attr.aria-current]="p.sel ? 'true' : null" (click)="tap($event, p.id)">
             <span class="cov" [appDuo]="p.lit"><img [appCover]="p.id" [size]="184" alt="" draggable="false" loading="lazy"></span>
             <span class="lbl"><b>{{ p.title }}</b><span class="by"><i>{{ p.artist }}</i><u>{{ p.year }}</u></span></span>
           </a>
@@ -112,6 +113,8 @@ const ease = (u: number): number => 1 - Math.pow(1 - u, 3);
     /* a record: one opaque card, the cover and its plate */
     .pt { position: absolute; display: block; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); background: var(--face); text-decoration: none;
           box-shadow: 0 0 0 calc(1.6px / var(--k)) var(--ink); transition: transform .2s cubic-bezier(.2, .8, .3, 1), box-shadow .2s; -webkit-touch-callout: none; }
+    /* a listened record: the cut goes through the card, so the ground shows in the corner */
+    .pt { --cut: calc(var(--cw) * .26); --cut-w: calc(1.6px / var(--k)); } .pt.sel, .pt:focus-visible { --cut-w: calc(3.5px / var(--k)); }
     .pt .cov { width: var(--cw); height: var(--cw); }
     .pt img { pointer-events: none; }
     .lbl { display: block; height: calc(var(--ch) - var(--cw)); padding: 7px 9px 0; border-top: calc(1.6px / var(--k)) solid var(--ink); overflow: hidden; }

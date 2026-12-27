@@ -278,6 +278,13 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
   a:hover > .duo.live img, .live:hover > .duo img, .duo.live:hover img { filter: none; }
 }
 
+/* The mark of a listened record (`v2/heard.ts`, trane-a119): the top right corner is cut, with a line of ink along the
+   cut. The polygon runs far outside the box, so an outline or a shadow around it stays, and only the corner goes.
+   `--cut` is the side of the cut (a length where the box is not square), `--cut-w` the line, `--cut-ink` its colour. */
+.heard { clip-path: polygon(-400px -400px, calc(100% - var(--cut, 26%) - 400px) -400px, calc(100% + 400px) calc(var(--cut, 26%) + 400px), calc(100% + 400px) calc(100% + 400px), -400px calc(100% + 400px)); }
+.heard::after { content: ''; position: absolute; top: 0; right: 0; width: var(--cut, 26%); aspect-ratio: 1; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - var(--cut-w, 1.6px) - .4px), var(--cut-ink, var(--ink)) calc(50% - var(--cut-w, 1.6px))); }
+
 /* The shared parts: the pill, the plate, the square button. */
 .v2 .pill { border: 1.5px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); padding: 7px 14px 6px; min-height: 0; line-height: 1.5; }
 .v2 .pill[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -298,5 +305,13 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; color
 /* The "Listened" toggle as a pill of the look; the first letter of an essay (rendered markdown). */
 .v2 .listened { border: 1.5px solid var(--ink); border-radius: 0; background: var(--card); color: var(--ink); padding: 7px 14px 6px; min-height: 0; line-height: 1.5; }
 .v2 .listened.on { background: var(--ink); color: var(--paper); }
+.v2 .listened.cell { justify-content: center; padding: 0 12px; border: 0; background: none; font-weight: 400; letter-spacing: .08em; } .v2 .listened.cell.on { background: var(--ink); }
+.v2 .listened.ring { justify-content: center; width: 44px; min-height: 44px; padding: 0; border: 0; background: none; }
+.v2 .listened.ring .box { width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--card); color: var(--paper); font-size: 12px; line-height: 17px; letter-spacing: 0; text-align: center; }
+.v2 .listened.ring.on .box { background: var(--ink); }
+/* On the ink ground of a story card the pill turns: an outline when off, filled when on. */
+.v2 app-story .listened { border-color: var(--paper); background: none; color: var(--paper); padding: 6px 9px 5px; letter-spacing: .06em; }
+.v2 app-story .listened.on { background: var(--paper); color: var(--ink); }
+@media (hover: hover) { .v2 .listened.cell:not(.on):hover, .v2 .listened.ring:not(.on):hover .box { background: var(--cyan-wash); } }
 .v2 .essay .first p:first-child::first-letter { font: 600 3.6em/.82 "Oswald", sans-serif; float: left; padding: .06em .08em 0 0; }
 @media (prefers-reduced-motion: reduce) { .duo, .duo img { transition: none; } }

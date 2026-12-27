@@ -1,7 +1,7 @@
 // The card of one curated connection on the record page (trane-a113; docs/ux-map.md, "A connection"). Marco: "In
 // connections themselves, we need to make it evident what exactly is being said, first of all. Just referencing a
 // mention is not going to carry us anywhere."
-// Three columns: the two covers; the plate Alike or Apart, the head and the text of the curator; and the ground of the
+// Three columns: the two covers, each with its "Listened" toggle (trane-a119); the plate Alike or Apart, the head and the text of the curator; and the ground of the
 // text, in parts: what a critic says (the verbatim words, with who wrote them), who plays, what you can hear (with
 // the A and B clips of the named pairs of tracks), and the stored facts of the two records.
 // The mark of memory is always in sight: a sentence that stands on the model's memory wears a dotted underline
@@ -14,12 +14,14 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { PlayerService, type PlayReq } from '../core/player.service';
+import { ListenedComponent } from '../shared/chips';
 import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe } from '../shared/md';
 import { ConnectionComponent } from './connection';
 import { DuoDirective } from './duo';
 import { FootComponent } from './foot';
+import { HeardDirective } from './heard';
 import { groundOf, recordOf, slugOf, type GroundItem } from './pure';
 import type { V2Connection, V2RecordLine } from './types';
 
@@ -27,17 +29,17 @@ type Side = 'a' | 'b';
 
 @Component({
   selector: 'app-story',
-  imports: [ConnectionComponent, CoverDirective, DuoDirective, FmtPipe, FootComponent, IconComponent, InlinePipe, NgTemplateOutlet],
+  imports: [ConnectionComponent, CoverDirective, DuoDirective, FmtPipe, FootComponent, HeardDirective, IconComponent, InlinePipe, ListenedComponent, NgTemplateOutlet],
   template: `
     @if (c().story; as s) {
       <div class="pair">
         <div class="two">
-          <span [appDuo]="true"><img [appCover]="me()" [size]="150" alt="" loading="lazy"></span>
-          <a [appDuo]="true" [href]="href()" [attr.aria-label]="'Open ' + title(c().other)"><img [appCover]="c().other" [size]="150" alt="" loading="lazy"></a>
+          <span [appDuo]="true" [appHeard]="me()"><img [appCover]="me()" [size]="150" alt="" loading="lazy"></span>
+          <a [appDuo]="true" [appHeard]="c().other" [href]="href()" [attr.aria-label]="'Open ' + title(c().other)"><img [appCover]="c().other" [size]="150" alt="" loading="lazy"></a>
         </div>
         <div class="lab">
-          <span [class.hot]="lit().has('record:' + me())">{{ title(me()) }}<i>{{ by(me()) }}</i></span>
-          <a [href]="href()" [class.hot]="lit().has('record:' + c().other)">{{ title(c().other) }}<i>{{ by(c().other) }}</i></a>
+          <div><span class="nm" [class.hot]="lit().has('record:' + me())">{{ title(me()) }}<i>{{ by(me()) }}</i></span><app-listened kind="record" [id]="me()" [name]="title(me())"/></div>
+          <div><a class="nm" [href]="href()" [class.hot]="lit().has('record:' + c().other)">{{ title(c().other) }}<i>{{ by(c().other) }}</i></a><app-listened kind="record" [id]="c().other" [name]="title(c().other)"/></div>
         </div>
       </div>
       <div class="body">
@@ -92,9 +94,10 @@ type Side = 'a' | 'b';
   styles: `
     :host { display: grid; grid-template-columns: 300px minmax(0, 1fr) 420px; background: var(--card); box-shadow: 0 0 0 2px var(--ink); margin-top: 18px; container: story / inline-size; }
     .pair { background: var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .two { display: grid; grid-template-columns: 1fr 1fr; } .two > * { aspect-ratio: 1; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; --cut-ink: var(--paper); } .two > * { aspect-ratio: 1; }
     .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; color: var(--paper); font: 500 12px/1.25 "Oswald", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
-    .lab > * { padding: 3px 5px; margin: -3px -5px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    .lab > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
+    .nm { padding: 3px 5px; margin: -3px -5px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
     .lab i { display: block; font-style: normal; font-weight: 400; opacity: .7; }
     .lab .hot { background: var(--cyan); color: var(--on-cyan); }
     .body { padding: 22px 30px 20px; min-width: 0; }
@@ -124,7 +127,7 @@ type Side = 'a' | 'b';
     .clip app-icon { display: inline-flex; width: 12px; height: 12px; } .clip .num { color: var(--muted); } .clip.on .num { color: inherit; }
     .none { font-size: 14px; color: var(--muted); margin: 0; }
     @container record (max-width: 1240px) {
-      :host { grid-template-columns: 220px minmax(0, 1fr); }
+      :host { grid-template-columns: 248px minmax(0, 1fr); }
       .ground { grid-column: 1 / -1; border-left: 0; border-top: 2px solid var(--ink); }
     }
     @container record (max-width: 719px) {

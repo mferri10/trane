@@ -46,12 +46,13 @@ export class DoneComponent {
   readonly on = input<unknown>();
 }
 
-/** "Listened": the user's toggle for a stop, a thread clip or an album. Nothing shows when nobody can mark. */
+/** "Listened": the user's toggle for a stop, a clip, an album or a record. Nothing shows when nobody can mark.
+ * `look`: a pill; a cell of a row of actions (`cell`); a small circle with no word (`ring`), which needs `name`. */
 @Component({
   selector: 'app-listened',
   template: `@if (marks.user()) {
-    <button type="button" class="listened" [class.on]="on()" [attr.aria-pressed]="on()" [title]="title()" (click)="toggle($event)">
-      <span class="box" aria-hidden="true">{{ on() ? '✓' : '○' }}</span><span>Listened</span>
+    <button type="button" [class]="'listened ' + look()" [class.on]="on()" [attr.aria-pressed]="on()" [attr.aria-label]="name() ? 'Listened: ' + name() : null" [title]="title()" (click)="toggle($event)">
+      <span class="box" aria-hidden="true">{{ on() ? '✓' : look() === 'ring' ? '' : '○' }}</span>@if (look() !== 'ring') {<span>Listened</span>}
     </button>
   }`,
   host: { style: 'display: contents' },
@@ -60,6 +61,9 @@ export class ListenedComponent {
   readonly marks = inject(MarksService);
   readonly kind = input.required<MarkKind>();
   readonly id = input.required<string>();
+  readonly look = input<'' | 'cell' | 'ring'>('');
+  /** What the mark is for, for a screen reader, where several toggles stand together. */
+  readonly name = input('');
   readonly on = computed(() => this.marks.has(this.kind(), this.id()));
   readonly title = computed(() => { const d = this.marks.marks()[this.kind()][this.id()]; return d ? `Listened on ${fmtDay(d)}. Tap to take the mark off` : 'Mark as listened'; });
   toggle(e: Event): void { e.preventDefault(); e.stopPropagation(); void this.marks.toggle(this.kind(), this.id()); }

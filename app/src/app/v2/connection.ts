@@ -13,6 +13,7 @@ import { PlayerService, type PlayReq } from '../core/player.service';
 import { CoverDirective } from '../shared/cover';
 import { IconComponent } from '../shared/icon';
 import { FmtPipe, InlinePipe } from '../shared/md';
+import { HeardDirective } from './heard';
 import { clipsOf, contrastWords, figRows, recordOf, rowLead, slugOf, type FigRow } from './pure';
 import type { Layer, V2Connection, V2Factor, V2RecordLine, V2Span } from './types';
 
@@ -40,11 +41,11 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
 
 @Component({
   selector: 'app-connection',
-  imports: [CoverDirective, IconComponent, FmtPipe, InlinePipe, MiniFigureComponent],
+  imports: [CoverDirective, HeardDirective, IconComponent, FmtPipe, InlinePipe, MiniFigureComponent],
   template: `
     @if (!bare()) {
       <button type="button" class="lrow" [attr.aria-expanded]="open()" (click)="open.set(!open())">
-        <img class="cov" [appCover]="rec()" [size]="44" alt="" loading="lazy">
+        <span class="cov" [appHeard]="rec()" #h="appHeard"><img [appCover]="rec()" [size]="44" [alt]="h.on() ? 'Listened.' : ''" loading="lazy"></span>
         <span class="lwho"><b>{{ title() }}</b><span class="sub">{{ line()?.artist }}@if (c().track) { · <i>{{ line()?.title }}</i>} · <span class="num">{{ line()?.year }}</span></span></span>
         <app-mini-figure [rows]="rows()"/>
         <span class="lline" [innerHTML]="lead() | inline"></span>
@@ -109,7 +110,7 @@ interface FactorView { f: V2Factor; words: { words: string; who: string } | null
     :host { display: block; border-bottom: 1px solid var(--rule); container-type: inline-size; }
     :host(.bare) { border-bottom: 0; } :host(.bare) .full { padding: 0; } :host(.bare) .fig { margin-top: 0; }
     .lrow { display: grid; grid-template-columns: 44px minmax(120px, 210px) 84px minmax(0, 1fr) 14px; gap: 12px; align-items: center; width: 100%; padding: 9px 0; border: 0; background: none; text-align: left; cursor: pointer; }
-    .cov { width: 44px; height: 44px; border-radius: 3px; object-fit: cover; background: var(--rule); display: block; }
+    .cov { position: relative; width: 44px; height: 44px; border-radius: 3px; overflow: hidden; background: var(--rule); display: block; } .cov img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .lwho { display: grid; min-width: 0; } .lwho b { font: 600 16px/1.15 "Oswald", sans-serif; text-transform: uppercase; }
     .sub { font-size: 13.5px; color: var(--muted); }
     .lline { font-size: 14.5px; color: var(--muted); line-height: 1.3; }

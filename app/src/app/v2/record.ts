@@ -29,6 +29,7 @@ import { ConnectionComponent } from './connection';
 import { DuoDirective } from './duo';
 import { FootComponent } from './foot';
 import { V2HeadComponent } from './head';
+import { HeardDirective } from './heard';
 import { PortraitDirective } from './portrait';
 import { STEMS, byDisc, essayOf, essayParts, headPeople, headTags, initials, posterSize, recordLists, rolesOf } from './pure';
 import { StoryComponent } from './story';
@@ -42,13 +43,13 @@ const TERMS = 5;
 
 @Component({
   selector: 'app-v2-record',
-  imports: [ConnectionComponent, CoverDirective, DuoDirective, FootComponent, ListenedComponent, MdComponent, PanelComponent, PortraitDirective, StoryComponent, V2HeadComponent, V2TrackComponent],
+  imports: [ConnectionComponent, CoverDirective, DuoDirective, FootComponent, HeardDirective, ListenedComponent, MdComponent, PanelComponent, PortraitDirective, StoryComponent, V2HeadComponent, V2TrackComponent],
   template: `
     <div class="page">
       <app-v2-head/>
       @if (v(); as v) {
         <header class="hero"><div class="in">
-          <span class="cover" [appDuo]="true"><img [appCover]="v.r.record.id" size="(max-width: 719px) 100vw, 380px" alt=""></span>
+          <span class="cover" [appDuo]="true" [appHeard]="v.r.record.id"><img [appCover]="v.r.record.id" size="(max-width: 719px) 100vw, 380px" alt=""></span>
           <div class="words">
             <div class="meta">{{ meta() }}</div>
             <h1 [class]="size()">{{ v.r.record.title }}</h1>
@@ -161,7 +162,7 @@ const TERMS = 5;
 
     .hero { background: var(--cyan); color: var(--on-cyan); border-bottom: 2px solid var(--ink); }
     .in { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 40px; max-width: 1500px; margin: 0 auto; padding: 34px 28px 40px; align-items: end; }
-    .cover { width: 100%; aspect-ratio: 1; box-shadow: 0 0 0 2px var(--ink), 14px 14px 0 0 var(--ink); }
+    .cover { --cut-w: 2px; width: 100%; aspect-ratio: 1; box-shadow: 0 0 0 2px var(--ink), 14px 14px 0 0 var(--ink); }
     .meta { font: 500 14px "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
     h1 { font: 600 60px/.98 "Oswald", sans-serif; letter-spacing: -.01em; text-transform: uppercase; margin: 4px 0 0; overflow-wrap: anywhere; }
     h1.xl { font-size: clamp(64px, 10.4cqi, 150px); } h1.l { font-size: clamp(52px, 7cqi, 104px); }
